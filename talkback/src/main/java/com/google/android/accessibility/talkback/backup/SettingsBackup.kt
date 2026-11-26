@@ -37,6 +37,7 @@ import com.google.android.accessibility.talkback.gesture.AppShortcutActions
 import com.google.android.accessibility.talkback.labeling.LabelBackup
 import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
 import com.google.android.accessibility.talkback.migration.MigrationFiles
+import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerStore
 import com.google.android.accessibility.talkback.quicksettings.SystemTiles
 import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
@@ -113,6 +114,7 @@ object SettingsBackup {
       // The SandFly account sign-in, and where this phone's sound themes came from.
       SandflyAccount.PREFS,
       SoundThemeOrigins.PREFS,
+      PlaceMarkerStore.FILE,
     )
 
   /** Files of libraries, such as Google Play services and WebView, which hold their own state. */

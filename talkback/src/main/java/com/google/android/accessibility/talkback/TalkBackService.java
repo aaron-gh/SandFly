@@ -1639,6 +1639,10 @@ public class TalkBackService extends AccessibilityServiceCompat
         && gestureController != null
         && !touchLocked) {
       gestureController.onUserInputStarted();
+      // A touch stops a place marker search where it is.
+      if (selectorController != null) {
+        selectorController.cancelPlaceMarkers();
+      }
     }
     if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
       // TODO: Could move the logic of TOUCH_INTERACTION related event handling out of
@@ -1991,6 +1995,11 @@ public class TalkBackService extends AccessibilityServiceCompat
       // Repeats of a held key, such as the one that started the collection, don't end it.
       if (keyEvent.getRepeatCount() == 0) {
         stopContinuousCopy();
+        // A key pressed stops a place marker search where it is; the repeats of a held key, such as
+        // the one of the shortcut that started it, don't.
+        if (selectorController != null) {
+          selectorController.cancelPlaceMarkers();
+        }
         if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && focuser != null) {
           focuser.onBack();
         }
