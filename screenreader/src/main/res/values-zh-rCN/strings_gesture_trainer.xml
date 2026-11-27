@@ -76,7 +76,7 @@
     <string name="gesture_trainer_results_tries">你的尝试</string>
     <string name="gesture_trainer_results_change">需要改变的地方</string>
     <string name="gesture_trainer_results_close">接近极限</string>
-    <string name="gesture_trainer_results_all_good">所有尝试均在极限内被识别。</string>
+    <string name="gesture_trainer_results_all_good">所有尝试均被识别且未接近极限。</string>
     <string name="gesture_trainer_results_settings">可能有帮助的设置</string>
     <string name="gesture_trainer_next">下一个练习</string>
     <string name="gesture_trainer_repeat">重复</string>
