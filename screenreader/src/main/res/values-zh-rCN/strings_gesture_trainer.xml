@@ -68,15 +68,15 @@
     <string name="gesture_trainer_corner_warning">角落越大，点击角落附近的控件（例如左上角的“返回”）时，越可能改为执行角落手势。</string>
     <string name="gesture_trainer_rating_precise">已识别，精确</string>
     <string name="gesture_trainer_rating_good">已识别，良好</string>
-    <string name="gesture_trainer_rating_borderline">已识别，但接近限值</string>
+    <string name="gesture_trainer_rating_borderline">已识别，但接近极限</string>
     <string name="gesture_trainer_try_recognized">第 <xliff:g id="number">%1$d</xliff:g> 次尝试：<xliff:g id="rating">%2$s</xliff:g>。</string>
     <string name="gesture_trainer_try_nothing">第 <xliff:g id="number">%1$d</xliff:g> 次尝试：未识别。</string>
     <string name="gesture_trainer_try_other">第 <xliff:g id="number">%1$d</xliff:g> 次尝试：识别为<xliff:g id="gesture">%2$s</xliff:g>。</string>
     <string name="gesture_trainer_results_heading"><xliff:g id="gesture">%1$s</xliff:g>：<xliff:g id="tries">%3$d</xliff:g> 次中识别 <xliff:g id="recognized">%2$d</xliff:g> 次</string>
     <string name="gesture_trainer_results_tries">你的尝试</string>
     <string name="gesture_trainer_results_change">需要改变的地方</string>
-    <string name="gesture_trainer_results_close">接近限值</string>
-    <string name="gesture_trainer_results_all_good">所有尝试均在限值内被识别。</string>
+    <string name="gesture_trainer_results_close">接近极限</string>
+    <string name="gesture_trainer_results_all_good">所有尝试均在极限内被识别。</string>
     <string name="gesture_trainer_results_settings">可能有帮助的设置</string>
     <string name="gesture_trainer_next">下一个练习</string>
     <string name="gesture_trainer_repeat">重复</string>
@@ -168,7 +168,7 @@
     <string name="gesture_trainer_tip_edge_sideways">从边缘直接向内滑，或直接沿边缘滑，不要斜着滑。</string>
     <string name="gesture_trainer_tip_corner_missed">将手指正好放入角落，同时接触两条边缘。</string>
     <string name="gesture_trainer_tip_corner_tap_slow">触摸角落后更快地抬起。</string>
-    <string name="gesture_trainer_close_to_limit">接近限值：<xliff:g id="finding">%1$s</xliff:g></string>
+    <string name="gesture_trainer_close_to_limit">接近极限：<xliff:g id="finding">%1$s</xliff:g></string>
     <string name="gesture_trainer_advice_start_time">滑动开始得慢。将“<xliff:g id="setting">%1$s</xliff:g>”设得更长可允许更慢的开始。</string>
     <string name="gesture_trainer_advice_tap_time">点击较慢。将“<xliff:g id="setting">%1$s</xliff:g>”设得更长可允许更慢的点击。</string>
     <string name="gesture_trainer_advice_edge_width">滑动起点离边缘太远。将“<xliff:g id="setting">%1$s</xliff:g>”设得更大也会把从边缘附近开始的滑动变为边缘滑动。</string>
