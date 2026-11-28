@@ -2963,6 +2963,9 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   private int currentGestureSet;
   private final SharedPreferences prefs;
   private int previousScreenLayout = 0;
+  // Whether the map was last loaded while the gesture navigation areas passed through to Android,
+  // which leaves out edge and corner gestures.
+  private boolean loadedForAndroidGestureNavigation;
   private final List<HashMap<String, GestureCollector>> actionToGesture = new ArrayList<>();
   private final List<HashMap<Integer, String>> gestureIdToActionKey = new ArrayList<>();
   private HashMap<Integer, String> fingerprintGestureIdToActionKey = new HashMap<>();
@@ -3034,10 +3037,17 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   }
 
   public void onConfigurationChanged(Configuration newConfig) {
-    if (newConfig != null && newConfig.screenLayout != previousScreenLayout) {
+    if (newConfig == null) {
+      return;
+    }
+    if (newConfig.screenLayout != previousScreenLayout) {
       loadGestureIdToActionKeyMap();
       loadGestureKeys();
       previousScreenLayout = newConfig.screenLayout;
+    } else if (AndroidGestureNavigation.isOn(context) != loadedForAndroidGestureNavigation) {
+      // A change of Android's navigation mode comes with the same screen layout, and decides
+      // whether edge and corner gestures are in the map.
+      loadGestureIdToActionKeyMap();
     }
   }
 
@@ -3334,6 +3344,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     boolean isFirstRun = actionToGesture.isEmpty();
     boolean swipesBeforeLift = SwipesBeforeLift.isOn(context);
     boolean androidGestureNavigation = AndroidGestureNavigation.isOn(context);
+    loadedForAndroidGestureNavigation = androidGestureNavigation;
 
     HashMap<Integer, String> newFingerPrintGestureIdToActionKey = new HashMap<>();
     for (int index = 0; index < NUMBER_OF_GESTURE_SET; index++) {
