@@ -2537,11 +2537,13 @@ public class SpeechControllerImpl implements SpeechController {
           feedbackItem.getUtteranceId(),
           commandText,
           feedbackItem.shouldFlushGlobalTtsQueue(),
-          // Only popups: pasted and cut text interrupt their own group too, but must not stop a
-          // command's result that the voice says over SandFly's speech.
-          feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_POPUPS
-              && feedbackItem.hasFlag(
-                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP),
+          // Only the result of a command or a popup, each in its own group: pasted and cut text
+          // interrupt their own group too, but must not stop what the voice says of another.
+          feedbackItem.hasFlag(
+                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP)
+              && (feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_POPUPS
+                  || feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_COMMAND_FEEDBACK),
+          feedbackItem.getUtteranceGroup(),
           preventDeviceSleep,
           () ->
               failoverTts.speak(
@@ -2598,7 +2600,11 @@ public class SpeechControllerImpl implements SpeechController {
    *
    * @param flush whether the item interrupts what SandFly is saying, as it does when the speech
    *     engine says it
-   * @param replacesEarlier whether the item is a popup that replaces the popup before it
+   * @param replacesEarlier whether the item replaces the one before it of its utterance group (a
+   *     popup or the result of a command). Said over SandFly's speech, the one before it has
+   *     ended in the speech queue already, so the voice stops what it says of that group
+   * @param group the utterance group of the item, so that the voice stops only the texts of that
+   *     group
    * @param holdScreen whether the screen is kept on while the voice says it, as SandFly's voice
    *     would; not for speech said over SandFly's speech, which ends at once in the queue
    * @param fallback says the fragment in SandFly's voice, when the command voice can't
@@ -2610,6 +2616,7 @@ public class SpeechControllerImpl implements SpeechController {
       CharSequence text,
       boolean flush,
       boolean replacesEarlier,
+      int group,
       boolean holdScreen,
       Runnable fallback) {
     if (voice == null || !voice.isActive()) {
@@ -2620,7 +2627,7 @@ public class SpeechControllerImpl implements SpeechController {
     if (over && replacesEarlier) {
       // Said over SandFly's speech, the item before it has ended in the speech queue already, so
       // there is nothing there for the group to interrupt: the voice stops what it says of it.
-      voice.stop(/* includingOverSpeech= */ true);
+      voice.stopGroup(group, /* includingOverSpeech= */ true);
     }
     if (flush) {
       // The speech engine would have stopped what SandFly is saying, and its emoji and language
@@ -2632,6 +2639,7 @@ public class SpeechControllerImpl implements SpeechController {
     }
     voice.say(
         text,
+        group,
         new CommandVoice.Callback() {
           @Override
           public void onStart() {

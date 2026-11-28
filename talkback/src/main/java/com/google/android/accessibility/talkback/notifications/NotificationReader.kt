@@ -1263,6 +1263,8 @@ object NotificationReader {
     val owner: CommandVoice,
     val voice: NotificationVoice,
     val over: Boolean,
+    /** The utterance group of the item, so that the texts of one group can be stopped alone. */
+    val group: Int,
     val callback: CommandVoice.Callback?,
   ) : NotificationVoice.Listener {
     var started = false
@@ -1328,13 +1330,13 @@ object NotificationReader {
       return SharedPreferencesUtils.getSharedPreferences(context).getBoolean(overSpeechKey, false)
     }
 
-    override fun say(text: CharSequence, callback: CommandVoice.Callback?) {
+    override fun say(text: CharSequence, group: Int, callback: CommandVoice.Callback?) {
       val voice = chosenVoice()
       if (voice == null) {
         callback?.onUnavailable()
         return
       }
-      val request = FeedbackSaid(this, voice, isOverSpeech(), callback)
+      val request = FeedbackSaid(this, voice, isOverSpeech(), group, callback)
       feedbackSaid += request
       // A text whose voice hasn't started in time is said in SandFly's voice, in the queue, rather
       // than after the speech that followed it. Said over SandFly's speech, it is dropped. It is
@@ -1360,6 +1362,14 @@ object NotificationReader {
     override fun stop(includingOverSpeech: Boolean) {
       for (request in feedbackSaid.toList()) {
         if (request.owner !== this) continue
+        if (request.over && !includingOverSpeech) continue
+        request.voice.stop(request)
+      }
+    }
+
+    override fun stopGroup(group: Int, includingOverSpeech: Boolean) {
+      for (request in feedbackSaid.toList()) {
+        if (request.owner !== this || request.group != group) continue
         if (request.over && !includingOverSpeech) continue
         request.voice.stop(request)
       }
