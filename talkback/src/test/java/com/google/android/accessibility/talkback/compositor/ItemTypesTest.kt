@@ -17,12 +17,15 @@
 package com.google.android.accessibility.talkback.compositor
 
 import android.content.Context
+import android.content.res.Configuration
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.controlsounds.ControlSounds
 import com.google.android.accessibility.utils.monitor.CollectionState
 import com.google.android.accessibility.utils.monitor.InputModeTracker
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -146,6 +149,23 @@ class ItemTypesTest {
       ItemTypes.OTHER,
       ItemTypes.of(node("android.view.View", roleDescription = "Chip")),
     )
+  }
+
+  @Test
+  fun tabRoleDescription_inTheLanguageOfThePhone() {
+    val configuration = Configuration(context.resources.configuration)
+    configuration.setLocale(Locale.forLanguageTag("sk"))
+    val slovak = context.createConfigurationContext(configuration)
+
+    // As Instagram describes its tabs on a phone in Slovak.
+    assertTrue(ControlSounds.isTabDescription("Karta", slovak))
+    assertTrue(ControlSounds.isTabDescription("karta", slovak))
+    assertTrue(ControlSounds.isTabDescription("Tab", slovak))
+    assertFalse(ControlSounds.isTabDescription("Odkaz", slovak))
+    assertFalse(ControlSounds.isTabDescription(null, slovak))
+    // Without SandFly running, only the English word.
+    assertTrue(ControlSounds.isTabDescription("tab", null))
+    assertFalse(ControlSounds.isTabDescription("Karta", null))
   }
 
   @Test
