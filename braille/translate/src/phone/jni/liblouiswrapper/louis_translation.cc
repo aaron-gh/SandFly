@@ -268,7 +268,9 @@ JNIEXPORT jstring JNICALL JNI_METHOD(backTranslateNative)(
 
 // Returns whether the table list defines each UTF-16 unit of the text: a unit
 // is defined if translating it alone, with undefined characters left out,
-// gives at least one cell. Returns null if the table list doesn't compile.
+// gives at least one cell. Both units of a surrogate pair are translated
+// together and get the same answer. Returns null if the table list doesn't
+// compile.
 // The caller holds the lock of all liblouis calls.
 JNIEXPORT jbooleanArray JNICALL JNI_METHOD(definedCharactersNative)(
     JNIEnv* env, jclass clazz, jstring text, jstring tableName) {
@@ -293,16 +295,27 @@ JNIEXPORT jbooleanArray JNICALL JNI_METHOD(definedCharactersNative)(
   // One character can give many cells, such as a word sign with its
   // indicators.
   widechar out_buf[64];
-  for (int i = 0; i < in_len; ++i) {
-    widechar in = chars[i];
-    int in_used = 1;
+  for (int i = 0; i < in_len;) {
+    // A character outside the Basic Multilingual Plane, such as an emoji, is a
+    // surrogate pair, which tables define as both units together.
+    const bool pair = i + 1 < in_len && (chars[i] & 0xFC00) == 0xD800 &&
+                      (chars[i + 1] & 0xFC00) == 0xDC00;
+    const int length = pair ? 2 : 1;
+    widechar in[2] = {chars[i],
+                      pair ? chars[i + 1] : static_cast<widechar>(0)};
+    int in_used = length;
     int out_used = sizeof(out_buf) / sizeof(out_buf[0]);
-    int result = lou_translate(table_name_utf8, &in, &in_used, out_buf,
+    int result = lou_translate(table_name_utf8, in, &in_used, out_buf,
                                &out_used, /* typeform= */ nullptr,
                                /* spacing= */ nullptr, /* outputPos= */ nullptr,
                                /* inputPos= */ nullptr, /* cursorPos= */ nullptr,
                                dotsIO | noUndefined);
-    defined[i] = result != 0 && out_used > 0 ? JNI_TRUE : JNI_FALSE;
+    const jboolean is_defined =
+        result != 0 && out_used > 0 ? JNI_TRUE : JNI_FALSE;
+    for (int j = 0; j < length; ++j) {
+      defined[i + j] = is_defined;
+    }
+    i += length;
   }
   table->undefined = undefined_rule;
   env->ReleaseStringUTFChars(tableName, table_name_utf8);
