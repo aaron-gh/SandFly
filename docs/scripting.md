@@ -1026,7 +1026,7 @@ Put a JSON file for each language in the `locales` folder of the zip, named by l
 }
 ```
 
-SandFly reads the file of the device language, and of the language without its region, with the more specific file winning. It translates the name and description of the script, the titles, summaries and option labels of settings, the labels, speech, states, hints and action titles of rules, and the titles of commands and navigation entries. In code:
+SandFly reads the file of the device language, and of the language without its region, with the more specific file winning. It translates the name and description of the script, the titles, summaries and option labels of settings, the labels, speech, states, hints, action titles and texts before read parts of rules, and the titles of commands and navigation entries. In code:
 
 *   **`sf._(text, params)`** gives the translation of `text`, or `text`, with `{name}` placeholders filled from `params`.
 *   **`sf.ngettext(singular, plural, count, params)`** gives the plural form for `count` in the language, with `{count}` and the other placeholders filled. The translation is looked up by `singular`.

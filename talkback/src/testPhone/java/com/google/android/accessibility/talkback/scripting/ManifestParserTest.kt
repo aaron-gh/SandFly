@@ -459,4 +459,19 @@ class ManifestParserTest {
     assertTrue(torch.onDemand)
     assertEquals(listOf("torch"), torch.commands.map { it.id })
   }
+
+  @Test
+  fun translatingAManifestTranslatesTheTextBeforeEachReadPart() {
+    val manifest =
+      parse(
+        ""","permissions":["speech"],"rules":[{"id":"row","label":"Chat","read":""" +
+          """[{"from":"name"},{"from":"time","before":"at"}]}]"""
+      )
+    val words = mapOf("Chat" to "Obrolan", "at" to "pada")
+
+    val rule = manifest.translated { words[it] ?: it }.rules.single()
+
+    assertEquals("Obrolan", rule.label)
+    assertEquals(listOf(null, "pada"), rule.read.map { it.before })
+  }
 }
