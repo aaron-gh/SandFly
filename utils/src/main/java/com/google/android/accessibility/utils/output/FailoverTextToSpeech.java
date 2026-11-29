@@ -2542,8 +2542,9 @@ public class FailoverTextToSpeech {
       @Nullable Set<Voice> voices = null;
       try {
         voices = connection.getVoices();
-      } catch (RuntimeException e) {
-        LogUtils.w(TAG, "Listing the voices again failed: %s", e);
+      } catch (Throwable t) {
+        // Also OutOfMemoryError, which would otherwise end the process from this thread.
+        LogUtils.w(TAG, "Listing the voices again failed: %s", t);
       }
       synchronized (this) {
         answered = true;
@@ -2569,7 +2570,7 @@ public class FailoverTextToSpeech {
           () -> {
             try {
               connection.shutdown();
-            } catch (RuntimeException e) {
+            } catch (Throwable t) {
               // Closing anyway.
             } finally {
               onEngineBusy(engine, /* busy= */ false);
