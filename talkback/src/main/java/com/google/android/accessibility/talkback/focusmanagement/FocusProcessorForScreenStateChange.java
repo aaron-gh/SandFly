@@ -207,18 +207,22 @@ public class FocusProcessorForScreenStateChange {
     }
   }
 
+  /**
+   * Whether accessibility focus is in {@code window} now. The window is the copy taken when the
+   * windows settled, up to the window-change delay before, so its own accessibility focus state
+   * misses focus that the app or the user moved there since, such as an app focusing its first
+   * item. Placing initial focus then moves focus again, or says the same item twice.
+   */
   private boolean hasValidAccessibilityFocusInWindow(AccessibilityWindowInfo window) {
-    if (!window.isAccessibilityFocused()) {
-      LogUtils.w(
-          TAG,
-          "hasValidAccessibilityFocusInWindow: window %d not accessibilityFocused",
-          window.getId());
-      return false;
-    }
     AccessibilityNodeInfoCompat currentFocus =
         accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
-    return (currentFocus != null)
-        && AccessibilityNodeInfoUtils.isVisible(currentFocus)
-        && (currentFocus.getWindowId() == window.getId());
+    boolean valid =
+        (currentFocus != null)
+            && AccessibilityNodeInfoUtils.isVisible(currentFocus)
+            && (currentFocus.getWindowId() == window.getId());
+    if (!valid) {
+      LogUtils.d(TAG, "hasValidAccessibilityFocusInWindow: no focus in window %d", window.getId());
+    }
+    return valid;
   }
 }
