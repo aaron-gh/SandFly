@@ -875,6 +875,12 @@ class GestureTrainerActivity : AppCompatActivity() {
       add(FindingKind.TAPS_TOO_SLOW, R.string.gesture_trainer_advice_tap_time, R.string.pref_multi_tap_timeout_key)
     }
     add(FindingKind.SWIPE_HOLD_TOO_SHORT, R.string.gesture_trainer_advice_swipe_hold, R.string.pref_swipe_hold_time_key)
+    // Only where the Tap and hold time sets how long the hold is: not for the recovery gesture, or
+    // a multi-finger hold that waits past the tap timeout.
+    val shape = exercise.shape
+    if (shape is Shape.CornerTaps || (shape is Shape.Taps && limits.holdMs(shape) <= limits.longPressMs)) {
+      add(FindingKind.HOLD_TOO_SHORT, R.string.gesture_trainer_advice_tap_hold, R.string.pref_tap_hold_time_key)
+    }
     add(
       FindingKind.BACK_TAP_TOO_LIGHT,
       R.string.gesture_trainer_advice_back_tap_sensitivity,
@@ -915,6 +921,7 @@ class GestureTrainerActivity : AppCompatActivity() {
         R.string.pref_screen_edge_menu_left_key -> R.string.title_pref_edge_menu_left
         R.string.pref_screen_edge_menu_right_key -> R.string.title_pref_edge_menu_right
         R.string.pref_swipe_hold_time_key -> R.string.title_pref_swipe_hold_time
+        R.string.pref_tap_hold_time_key -> R.string.title_pref_tap_hold_time
         R.string.pref_back_tap_sensitivity_key -> R.string.title_pref_back_tap_sensitivity
         R.string.pref_shake_sensitivity_key -> R.string.title_pref_shake_sensitivity
         R.string.pref_two_stroke_swipe_time_key -> R.string.title_pref_two_stroke_swipe_time
@@ -1346,7 +1353,7 @@ class GestureTrainerActivity : AppCompatActivity() {
                 R.string.gesture_trainer_how_taps_hold,
                 tapsName(shape.taps),
                 fingersName(shape.fingers),
-                limits.longPressMs.toInt(),
+                limits.holdMs(shape).toInt(),
               )
             else -> getString(R.string.gesture_trainer_how_taps, tapsName(shape.taps), fingersName(shape.fingers))
           }
@@ -1366,7 +1373,7 @@ class GestureTrainerActivity : AppCompatActivity() {
                 )
           }
         val turnsOff =
-          if (limits.holdMs(shape) > limits.longPressMs) " " + getString(R.string.gesture_trainer_how_long_hold_turns_off)
+          if (TrainerLimits.isRecoveryHold(shape)) " " + getString(R.string.gesture_trainer_how_long_hold_turns_off)
           else ""
         main + quick + half + turnsOff
       }

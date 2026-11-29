@@ -412,12 +412,13 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
       }
       val moved = touch.fingers.maxOf { it.farthestFromStart() }
       check.atMost(FindingKind.TAP_MOVED, limits.toMm(moved), limits.toMm(limits.touchSlopPx * fingers))
-      val held = touch.durationMs.toFloat()
+      // The matchers time a tap or a hold from the last finger landing to the first lifting.
+      val allDown = touch.allFingersDownMs.toFloat()
       if (shape.hold && index == shape.taps - 1) {
-        check.atLeast(FindingKind.HOLD_TOO_SHORT, held, limits.holdMs(shape).toFloat())
+        check.atLeast(FindingKind.HOLD_TOO_SHORT, allDown, limits.holdMs(shape).toFloat())
       } else {
-        check.measure(MeasureKind.TAP_MS, held)
-        check.atMost(FindingKind.TAP_HELD_LONG, held, limits.longPressMs.toFloat())
+        check.measure(MeasureKind.TAP_MS, touch.durationMs.toFloat())
+        check.atMost(FindingKind.TAP_HELD_LONG, allDown, limits.tapMs(fingers).toFloat())
       }
     }
     val gapLimit = if (fingers == 1) limits.multiTapGapMs else limits.multiFingerTapGapMs

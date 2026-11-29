@@ -764,15 +764,30 @@ class TrainerLimits(
 
   /**
    * How long the last tap of [shape] must be held. Two fingers held once is TalkBack's recovery
-   * gesture, which waits much longer than a long press.
+   * gesture, which waits much longer than a long press. Other multi-finger holds wait at least a
+   * little longer than [tapMs], as the matchers do.
    */
   fun holdMs(shape: Shape.Taps): Long =
-    if (shape.fingers == 2 && shape.taps == 1) GestureConfiguration.TWO_FINGER_LONG_HOLD_MS.toLong()
-    else longPressMs
+    when {
+      isRecoveryHold(shape) -> GestureConfiguration.TWO_FINGER_LONG_HOLD_MS.toLong()
+      shape.fingers > 1 ->
+        maxOf(longPressMs, tapMs(shape.fingers) + GestureConfiguration.MULTI_FINGER_HOLD_MARGIN_MS)
+      else -> longPressMs
+    }
+
+  /**
+   * How long the fingers of a tap of [fingers] fingers that isn't held may stay down, from the last
+   * landing to the first lifting, as the tap matchers allow.
+   */
+  fun tapMs(fingers: Int): Long = fingers * tapTimeoutMs
 
   companion object {
     private const val SWIPE_START_MS_PER_CM = 150
     private const val SWIPE_CONTINUE_MS_PER_CM = 350
+
+    /** Whether [shape] is two fingers held once, TalkBack's recovery gesture. */
+    fun isRecoveryHold(shape: Shape.Taps): Boolean =
+      shape.hold && shape.fingers == 2 && shape.taps == 1
 
     fun read(context: Context, screenWidth: Int, screenHeight: Int, rotation: Int): TrainerLimits {
       val prefs = SharedPreferencesUtils.getSharedPreferences(context)

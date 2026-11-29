@@ -75,6 +75,13 @@ class Touch {
   val durationMs: Long
     get() = upMs - downMs
 
+  /** The time all fingers were down, from the last landing to the first lifting. */
+  val allFingersDownMs: Long
+    get() {
+      val firstUp = fingers.filter { it.upMs >= 0 }.minOfOrNull { it.upMs } ?: upMs
+      return maxOf(firstUp - fingers.maxOf { it.downMs }, 0L)
+    }
+
   /** The time between the first finger landing and the last. */
   val landingSpreadMs: Long
     get() = fingers.maxOf { it.downMs } - downMs
