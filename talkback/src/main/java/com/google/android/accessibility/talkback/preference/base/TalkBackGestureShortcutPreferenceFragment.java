@@ -43,6 +43,7 @@ import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift;
 import com.google.android.accessibility.talkback.gesture.VibrationWatchGestureSettings;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
+import com.google.android.accessibility.talkback.trainer.GestureTrainerActivity;
 import com.google.android.accessibility.talkback.training.TutorialInitiator;
 import com.google.android.accessibility.utils.Consumer;
 import com.google.android.accessibility.utils.FeatureSupport;
@@ -134,6 +135,14 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
         findPreference(getString(R.string.pref_practice_gestures_entry_point_key));
     if (practiceGesturesPreference != null) {
       practiceGesturesPreference.setIntent(TutorialInitiator.createPracticeGesturesIntent(context));
+    }
+    @Nullable Preference trainer = findPreference("pref_gesture_trainer_gestures");
+    if (trainer != null) {
+      if (FormFactorUtils.isAndroidWear() || FormFactorUtils.isAndroidTv()) {
+        trainer.setVisible(false);
+      } else {
+        trainer.setIntent(GestureTrainerActivity.intent(context));
+      }
     }
 
     boolean gestureSetEnabled =

@@ -6,6 +6,10 @@
       android:title="@string/practice_gestures_title"
       android:key="@string/pref_practice_gestures_entry_point_key" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="pref_gesture_trainer_gestures"
+      android:persistent="false"
+      android:title="@string/gesture_trainer_title" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:title="@string/reset_gesture_settings_title"
       android:key="@string/pref_reset_gesture_settings_key"
       app:allowDividerBelow="true"/>

@@ -37,6 +37,7 @@ import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceClickListener;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
+import com.google.android.accessibility.material.preference.AccessibilitySuitePreference;
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory;
 import com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference;
 import com.google.android.accessibility.talkback.R;
@@ -44,6 +45,9 @@ import com.google.android.accessibility.talkback.gesture.AppShortcutActions;
 import com.google.android.accessibility.talkback.preference.base.GestureListPreference.ActionItem;
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
 import com.google.android.accessibility.talkback.scripting.ScriptRuntime;
+import com.google.android.accessibility.talkback.trainer.GestureTrainerActivity;
+import com.google.android.accessibility.talkback.trainer.TrainerExercises;
+import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.PreferenceSettingsUtils;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.ArrayList;
@@ -62,6 +66,7 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
   private static final String GESTURE_TITLE = "GESTURE_TITLE";
   private static final String GESTURE_INITIAL_VALUE = "GESTURE_INITIAL_VALUE";
   private static final String GESTURE_DEFAULT_ROW_TEXT = "GESTURE_DEFAULT_ROW_TEXT";
+  private static final String GESTURE_KEY = "GESTURE_KEY";
   private static final String COMMAND_SETTING_RESULT_KEY = "COMMAND_SETTING_RESULT_KEY";
   private static final String COMMAND_SETTING_TAG = "COMMAND_SETTING_TAG";
   private static final String COMMAND_SETTING_CHOICE_LABELS = "COMMAND_SETTING_CHOICE_LABELS";
@@ -77,6 +82,10 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
   private CharSequence title;
   private String initialValue;
   private String preferenceKey;
+
+  // The gesture's preference key without a layout, set or profile, for Try gesture, or null for a
+  // script's command setting.
+  @Nullable private String gestureKey;
 
   // For a script's command setting: the key of the fragment result that gets the chosen command,
   // or null when the list assigns a command to a gesture.
@@ -162,6 +171,7 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
     bundle.putString(GESTURE_INITIAL_VALUE, preference.getCurrentValue());
     // The command list is rebuilt in the fragment: it is too large to keep in saved state.
     bundle.putString(GESTURE_DEFAULT_ROW_TEXT, preference.getDefaultRowText());
+    bundle.putString(GESTURE_KEY, preference.getGestureKey());
     return bundle;
   }
 
@@ -236,6 +246,7 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
     title = bundle.getCharSequence(GESTURE_TITLE);
     initialValue = bundle.getString(GESTURE_INITIAL_VALUE);
     preferenceKey = rootKey;
+    gestureKey = bundle.getString(GESTURE_KEY);
     resultKey = bundle.getString(COMMAND_SETTING_RESULT_KEY);
     resultTag = bundle.getString(COMMAND_SETTING_TAG);
     String[] labels = bundle.getStringArray(COMMAND_SETTING_CHOICE_LABELS);
@@ -273,6 +284,13 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
     SettingsSearch.addSearchItem(preferenceScreen, this::searchCommands);
 
     AccessibilitySuitePreferenceCategory category = null;
+    @Nullable Preference tryGesture = createTryGesture(context);
+    if (tryGesture != null) {
+      // Above Unassigned, in the category without a title that starts the list.
+      category = new AccessibilitySuitePreferenceCategory(context);
+      preferenceScreen.addPreference(category);
+      category.addPreference(tryGesture);
+    }
     @Nullable AccessibilitySuitePreferenceCategory selectedCategory = null;
     List<AccessibilitySuitePreferenceCategory> titledCategories = new ArrayList<>();
     ActionItem item;
@@ -324,6 +342,29 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
     selectedPosition = findSelectedPosition(preferenceScreen);
 
     return preferenceScreen;
+  }
+
+  /**
+   * Returns Try gesture, which opens the gesture trainer at the exercise of the gesture, or null
+   * for a script's command setting and gestures the trainer has no exercise for.
+   */
+  @Nullable
+  private Preference createTryGesture(Context context) {
+    if (resultKey != null
+        || gestureKey == null
+        || FormFactorUtils.isAndroidWear()
+        || FormFactorUtils.isAndroidTv()
+        || TrainerExercises.INSTANCE.find(context, gestureKey) == null) {
+      return null;
+    }
+    Preference preference = new AccessibilitySuitePreference(context);
+    preference.setTitle(R.string.gesture_trainer_try_gesture);
+    preference.setIconSpaceReserved(false);
+    preference.setSingleLineTitle(false);
+    // Before the commands, whose orders are their places in the list.
+    preference.setOrder(-1);
+    preference.setIntent(GestureTrainerActivity.intent(context, gestureKey));
+    return preference;
   }
 
   /** Returns the position in the list of the action in use, among the rows shown, or 0. */

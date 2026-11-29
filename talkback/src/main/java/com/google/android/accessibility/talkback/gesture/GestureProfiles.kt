@@ -214,6 +214,12 @@ object GestureProfiles {
     return true
   }
 
+  /**
+   * Returns the preference key of the gesture of row [key] of a profile's screen, or null when
+   * [key] isn't a row's key.
+   */
+  @JvmStatic fun rowGestureKey(key: String?): String? = parseRowKey(key)?.second
+
   private fun parseRowKey(key: String?): Pair<String, String>? {
     if (!isRowKey(key)) return null
     val rest = key!!.removePrefix(ROW_PREFIX)

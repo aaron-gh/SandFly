@@ -30,6 +30,7 @@ import com.google.android.accessibility.talkback.gesture.EdgeMenus
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.Edge
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
 import com.google.android.accessibility.talkback.gesture.GestureLayout
+import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
 import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift
 import com.google.android.accessibility.talkback.gesture.TwoStrokeSwipes
 import com.google.android.accessibility.talkback.trainer.Direction.DOWN
@@ -613,6 +614,34 @@ object TrainerExercises {
   const val BACK_QUADRUPLE_TAP_ID = -90004
 
   const val SHAKE_ID = -90010
+
+  /**
+   * Returns the preference key on the Gestures screen, without a gesture layout or set, of the
+   * gesture of [exercise], or null for an edge menu choice, which is no gesture.
+   */
+  fun gestureKey(context: Context, exercise: Exercise): String? =
+    when (exercise.gestureId) {
+      MENU_GESTURE_ID -> null
+      BACK_DOUBLE_TAP_ID -> context.getString(R.string.pref_shortcut_back_tap_double_key)
+      BACK_TRIPLE_TAP_ID -> context.getString(R.string.pref_shortcut_back_tap_triple_key)
+      BACK_QUADRUPLE_TAP_ID -> context.getString(R.string.pref_shortcut_back_tap_quadruple_key)
+      SHAKE_ID -> context.getString(R.string.pref_shortcut_shake_key)
+      else -> GestureShortcutMapping.getGestureBaseKey(context, exercise.gestureId, false)
+    }
+
+  /**
+   * Returns the group of the exercise of the gesture with preference key [gestureKey], and its
+   * place in the group, or null when the trainer has no exercise for it with the settings in use.
+   */
+  fun find(context: Context, gestureKey: String): Pair<TrainerGroup, Int>? {
+    for (group in TrainerGroup.entries) {
+      // Edge menu choices are no gestures, and their items are drawn anew each time.
+      if (group == TrainerGroup.EDGE_MENUS) continue
+      val index = of(context, group).exercises.indexOfFirst { gestureKey(context, it) == gestureKey }
+      if (index >= 0) return group to index
+    }
+    return null
+  }
 
   /** The trainer's id of [taps] on the back, or null for a number of taps that is no gesture. */
   fun backTapId(taps: Int): Int? =
