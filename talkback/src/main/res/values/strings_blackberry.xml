@@ -15,7 +15,7 @@
     <!-- Action at the top of the Gestures > Quick Tasks screen that gives Quick Tasks their default gestures again. -->
     <string name="title_pref_reset_quick_tasks">Reset Quick Tasks</string>
     <!-- Message of the dialog that Reset Quick Tasks opens. -->
-    <string name="quick_tasks_reset_confirm">Give Quick Tasks their default gestures?</string>
+    <string name="quick_tasks_reset_confirm">Reset Quick Tasks to the default commands?</string>
     <!-- Name of the keymap with keys similar to those of the BlackBerry 10 Screen Reader, for keyboard phones, in the keymap list. Keep "BlackBerry" untranslated. -->
     <string name="value_blackberry_keymap">BlackBerry keymap</string>
     <!-- Spoken when BlackBerry mode is turned on. -->
