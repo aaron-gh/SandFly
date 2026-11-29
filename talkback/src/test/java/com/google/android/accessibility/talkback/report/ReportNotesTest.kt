@@ -16,6 +16,8 @@
 
 package com.google.android.accessibility.talkback.report
 
+import com.google.android.accessibility.utils.Performance
+import com.google.android.accessibility.utils.Performance.EventId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -99,5 +101,38 @@ class ReportNotesTest {
     assertEquals(ReportNotes.MAX_APP_SPEECH_TEXT + 1, quoted.length)
     assertTrue(quoted.startsWith("line one x"))
     assertTrue(quoted.endsWith("…"))
+  }
+
+  @Test
+  fun screenOffNote_withSpeech_namesSourceFlagsAndScreenState() {
+    assertEquals(
+      "Screen off. Speech: TYPE_WINDOW_CONTENT_CHANGED, 2400 characters, queued 34.2 s before, " +
+        "flags: none. Continuous reading: off. Screen: not kept on, removed 31.0 s before",
+      ReportNotes.screenOffNote(
+        "TYPE_WINDOW_CONTENT_CHANGED",
+        null,
+        2400,
+        34_200,
+        reading = false,
+        "not kept on, removed 31.0 s before",
+      ),
+    )
+  }
+
+  @Test
+  fun screenOffNote_withoutSpeech() {
+    assertEquals(
+      "Screen off. Speech: none. Continuous reading: on. Screen: kept on for reading",
+      ReportNotes.screenOffNote(null, null, 0, 0, reading = true, "kept on for reading"),
+    )
+  }
+
+  @Test
+  fun speechSource_namesEventTypes() {
+    assertEquals("no event", ReportNotes.speechSource(null))
+    assertEquals(
+      "EVENT_TYPE_KEY",
+      ReportNotes.speechSource(EventId(0, Performance.EVENT_TYPE_KEY, 24)),
+    )
   }
 }

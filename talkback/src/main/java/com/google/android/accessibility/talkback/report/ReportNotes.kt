@@ -16,6 +16,10 @@
 package com.google.android.accessibility.talkback.report
 
 import androidx.annotation.VisibleForTesting
+import com.google.android.accessibility.utils.AccessibilityEventUtils
+import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
+import com.google.android.accessibility.utils.Performance
+import com.google.android.accessibility.utils.Performance.EventId
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -133,5 +137,62 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      * what the field's window had when there was none.
      */
     @JvmField val sendButton = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * Each time the screen turns off: what SandFly was speaking, whether that speech keeps the
+     * screen on, whether it was reading continuously and whether the window that keeps the screen
+     * on was shown, as screen off stops speech.
+     */
+    @JvmField val screenOff = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * A [screenOff] note. [source] is what caused the speech, as [speechSource] names it, or null
+     * when nothing was spoken; [flags] are its feedback flags, [textLength] the length of its text
+     * and [queuedMs] how long ago it was queued. [screenKeptOn] is from KeepScreenOn.describe.
+     */
+    @JvmStatic
+    fun screenOffNote(
+      source: String?,
+      flags: String?,
+      textLength: Int,
+      queuedMs: Long,
+      reading: Boolean,
+      screenKeptOn: String,
+    ): String {
+      val note = StringBuilder("Screen off. Speech: ")
+      if (source == null) {
+        note.append("none")
+      } else {
+        note
+          .append(source)
+          .append(", ")
+          .append(textLength)
+          .append(" characters, queued ")
+          .append(String.format(Locale.ROOT, "%.1f s", queuedMs.coerceAtLeast(0) / 1000.0))
+          .append(" before, flags: ")
+          .append(if (flags.isNullOrEmpty()) "none" else flags)
+      }
+      note
+        .append(". Continuous reading: ")
+        .append(if (reading) "on" else "off")
+        .append(". Screen: ")
+        .append(screenKeptOn)
+      return note.toString()
+    }
+
+    /** The event that caused speech, such as TYPE_VIEW_ACCESSIBILITY_FOCUSED or a gesture. */
+    @JvmStatic
+    fun speechSource(eventId: EventId?): String {
+      if (eventId == null) return "no event"
+      return when (eventId.eventType) {
+        Performance.EVENT_TYPE_ACCESSIBILITY ->
+          AccessibilityEventUtils.typeToString(eventId.eventSubtype)
+        Performance.EVENT_TYPE_GESTURE ->
+          AccessibilityServiceCompatUtils.gestureIdToString(eventId.eventSubtype)
+        else ->
+          Performance.EVENT_TYPE_NAMES.getOrNull(eventId.eventType)
+            ?: "event type ${eventId.eventType}"
+      }
+    }
   }
 }

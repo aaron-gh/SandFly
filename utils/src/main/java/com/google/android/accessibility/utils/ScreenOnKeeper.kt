@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.utils
 
+import java.util.Locale
 import java.util.function.LongSupplier
 
 /**
@@ -52,6 +53,8 @@ class ScreenOnKeeper(
   private var shown = false
   // When the window is removed after the last request ended, or NONE.
   private var hideAtMs = NONE
+  // When the window was last removed, or NONE.
+  private var hiddenAtMs = NONE
 
   /** Whether the window is shown. */
   val isShown: Boolean
@@ -95,6 +98,22 @@ class ScreenOnKeeper(
     }
   }
 
+  /**
+   * Whether the window is shown and for which owners, or how long ago it was removed, for the
+   * screen-off notes of problem reports.
+   */
+  fun describe(): String {
+    val now = clock.asLong
+    val owners = deadlines.filterValues { it > now }.keys.sorted()
+    return when {
+      shown && owners.isNotEmpty() -> "kept on for ${owners.joinToString(", ")}"
+      shown && hideAtMs != NONE -> "kept on, removed in ${seconds(hideAtMs - now)}"
+      shown -> "kept on, no request"
+      hiddenAtMs == NONE -> "not kept on"
+      else -> "not kept on, removed ${seconds(now - hiddenAtMs)} before"
+    }
+  }
+
   /** Called by [Timer] when a request may have ended or the window is due to be removed. */
   fun onTimer() {
     update(immediate = false)
@@ -135,6 +154,9 @@ class ScreenOnKeeper(
       return
     }
     this.shown = shown
+    if (!shown) {
+      hiddenAtMs = clock.asLong
+    }
     window.setShown(shown)
   }
 
@@ -143,5 +165,8 @@ class ScreenOnKeeper(
     const val HIDE_DELAY_MS = 2_000L
 
     private const val NONE = -1L
+
+    private fun seconds(ms: Long): String =
+      String.format(Locale.ROOT, "%.1f s", ms.coerceAtLeast(0) / 1000.0)
   }
 }

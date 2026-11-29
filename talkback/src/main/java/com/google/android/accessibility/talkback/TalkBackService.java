@@ -331,6 +331,7 @@ import com.google.android.accessibility.talkback.tutorial.TutorialHooks;
 import com.google.android.accessibility.talkback.report.PreferenceChangeLog;
 import com.google.android.accessibility.talkback.report.ProblemReportSender;
 import com.google.android.accessibility.talkback.report.ReportInbox;
+import com.google.android.accessibility.talkback.report.ReportNotes;
 import com.google.android.accessibility.talkback.report.StallLog;
 import com.google.android.accessibility.talkback.report.TurnOffLog;
 import com.google.android.accessibility.talkback.report.EnterKeyLog;
@@ -2817,6 +2818,29 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
   }
 
+  /**
+   * Notes for problem reports what was spoken when the screen turned off, and whether the screen
+   * was kept on, as screen off stops speech.
+   */
+  private void noteScreenOff() {
+    @Nullable FeedbackItem item = speechController == null ? null : speechController.getSpokenItem();
+    boolean reading = fullScreenReadActor != null && fullScreenReadActor.isActive();
+    String keptOn = KeepScreenOn.describe();
+    if (item == null) {
+      ReportNotes.screenOff.add(ReportNotes.screenOffNote(null, null, 0, 0, reading, keptOn));
+      return;
+    }
+    CharSequence text = item.getAggregateText();
+    ReportNotes.screenOff.add(
+        ReportNotes.screenOffNote(
+            ReportNotes.speechSource(item.getEventId()),
+            FeedbackItem.flagsToString(item.getFlags()),
+            text == null ? 0 : text.length(),
+            System.currentTimeMillis() - item.getCreationTime(),
+            reading,
+            keptOn));
+  }
+
   @Override
   protected void onServiceConnected() {
     ExitAfterTurnOff.cancel();
@@ -3612,6 +3636,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     ringerModeAndScreenMonitor.addScreenChangedListener(
         (isInteractive, eventId) -> {
           if (!isInteractive) {
+            // Before anything stops speech; the queues are cleared after the listeners.
+            noteScreenOff();
             boolean touching = isTouchInteracting;
             // Android cancels the touch, which ends with no TYPE_TOUCH_INTERACTION_END.
             forgetTouchInteraction("screen off");

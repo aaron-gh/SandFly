@@ -555,6 +555,11 @@ public class SpeechControllerImpl implements SpeechController {
     return mIsSpeaking;
   }
 
+  /** The item being spoken, or null when nothing is. Main thread only. */
+  public @Nullable FeedbackItem getSpokenItem() {
+    return mIsSpeaking ? currentFeedbackItem : null;
+  }
+
   @Override
   public boolean readyToPause() {
     // Speech is still playing when the pause gesture did not start a new touch interaction, for

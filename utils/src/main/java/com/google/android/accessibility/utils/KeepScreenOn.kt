@@ -81,6 +81,10 @@ object KeepScreenOn {
     post { it.release(owner) }
   }
 
+  /** Whether the screen is kept on now; see [ScreenOnKeeper.describe]. Called on the main thread. */
+  @JvmStatic
+  fun describe(): String = keeper?.describe() ?: "not attached"
+
   /** Takes the screen state. Called on the main thread. */
   @JvmStatic
   fun setScreenOn(on: Boolean) {
