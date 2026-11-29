@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.actor;
 
+import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.FOCUS_ACCESSIBILITY;
 import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.FOCUS_INPUT;
 import static androidx.core.view.accessibility.AccessibilityWindowInfoCompat.TYPE_INPUT_METHOD;
 import static com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
@@ -148,6 +149,24 @@ public class FocusActorForScreenStateChange {
         && AccessibilityNodeInfoUtils.hasDescendant(windowRoot, node);
   }
 
+  /**
+   * Whether accessibility focus is now in the window with {@code windowId}. Finding the node to
+   * focus can take hundreds of milliseconds in a large window, and an app can focus its own item
+   * meanwhile, such as the first item of a menu; focusing another one would move focus away from
+   * it, and following the app's input focus back says the item twice.
+   */
+  private boolean hasFocusInWindow(int windowId) {
+    AccessibilityNodeInfoCompat focus = focusFinder.findFocusCompat(FOCUS_ACCESSIBILITY);
+    boolean found =
+        (focus != null)
+            && (focus.getWindowId() == windowId)
+            && AccessibilityNodeInfoUtils.isVisible(focus);
+    if (found) {
+      LogUtils.d(TAG, "Initial focus left alone: focus arrived in window %d meanwhile", windowId);
+    }
+    return found;
+  }
+
   /** Restores last focus from {@link AccessibilityFocusActionHistory} to the active window. */
   public boolean restoreLastFocusedNode(ScreenState screenState, EventId eventId) {
 
@@ -241,6 +260,9 @@ public class FocusActorForScreenStateChange {
       LogUtils.e(TAG, "Do not restore focus from the invalid node " + nodeToRestoreFocus);
       return false;
     }
+    if (hasFocusInWindow(windowId)) {
+      return true;
+    }
     boolean success =
         // TODO: Remove workaround solution. Adds setForceRefocus(true) to forces
         // node to clear accessibility focus because nodeToRestoreFocus from
@@ -292,6 +314,9 @@ public class FocusActorForScreenStateChange {
             .setForceMuteFeedback(forceMuteFeedback)
             .build();
 
+    if (hasFocusInWindow(screenState.getActiveWindow().getId())) {
+      return true;
+    }
     boolean success =
         pipeline.returnFeedback(eventId, Feedback.focus(nodeForSync, focusActionInfo));
 
@@ -468,6 +493,9 @@ public class FocusActorForScreenStateChange {
               .build();
     }
 
+    if (nodeToFocus != null && hasFocusInWindow(currentActiveWindow.getId())) {
+      return true;
+    }
     boolean success =
         (nodeToFocus != null)
             && pipeline.returnFeedback(eventId, Feedback.focus(nodeToFocus, focusActionInfo));

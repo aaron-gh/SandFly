@@ -97,6 +97,9 @@ class FocusActorForScreenStateChangeTest {
   private lateinit var actor: FocusActorForScreenStateChange
   private val focused = mutableListOf<AccessibilityNodeInfoCompat?>()
 
+  /** The node an app focused itself, which the screen reader finds as the focus. */
+  private var appFocus: AccessibilityNodeInfoCompat? = null
+
   @Before
   fun setUp() {
     service = Robolectric.setupService(TestService::class.java)
@@ -106,7 +109,11 @@ class FocusActorForScreenStateChangeTest {
       FocusActorForScreenStateChange(
         service,
         InputMethodMonitor(service),
-        FocusFinder(service),
+        object : FocusFinder(service) {
+          override fun findFocusCompat(focusType: Int): AccessibilityNodeInfoCompat? =
+            if (focusType == AccessibilityNodeInfo.FOCUS_ACCESSIBILITY) appFocus
+            else super.findFocusCompat(focusType)
+        },
         PrimesController(),
       )
     actor.setActorState(
@@ -163,6 +170,19 @@ class FocusActorForScreenStateChangeTest {
     assertEquals(listOf("Play"), focused.map { it?.text?.toString() })
     // One root serves to find the node and to check that the node is still in the window.
     assertEquals(1, RootsShadow.rootRequests)
+  }
+
+  @Test
+  fun focusAnAppPutInTheWindowMeanwhileStays() {
+    val root = root()
+    val app = window(APP, AccessibilityWindowInfo.TYPE_APPLICATION, root)
+    history.onAccessibilityFocusAction(button(app, root), focusInfo(), 1, screen(app))
+    shadowOf(service).setWindows(listOf(app))
+    // The app focused its own item after the screen reader found no focus in the window.
+    appFocus = button(app, root).also { assertEquals(APP, it.windowId) }
+
+    assertTrue(restore(app))
+    assertTrue(focused.isEmpty())
   }
 
   /** Restores the last focus into [active], counting only the roots that fetches. */
