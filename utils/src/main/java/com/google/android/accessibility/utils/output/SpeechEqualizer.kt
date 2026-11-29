@@ -176,8 +176,8 @@ object SpeechEqualizer {
   /** The most Bluetooth devices whose effects are kept for one voice. */
   const val MAX_DEVICES = 50
 
-  /** The longest Bluetooth device name kept, in characters. */
-  const val MAX_DEVICE_NAME_LENGTH = 100
+  /** The longest Bluetooth device name kept, in characters: the longest Bluetooth allows. */
+  const val MAX_DEVICE_NAME_LENGTH = 248
 
   /**
    * The effects of [output], or of the Bluetooth device called [device] if it is not null, when
@@ -249,8 +249,9 @@ object SpeechEqualizer {
   }
 
   /**
-   * Saves [effects] for the device called [name], last if it is new. The first device is dropped
-   * when more than [MAX_DEVICES] would be kept.
+   * Saves [effects] for the device called [name], last, as the one changed most recently. When
+   * more than [MAX_DEVICES] would be kept, the device changed least recently is dropped, one without
+   * separate effects first.
    */
   private fun saveDevice(
     prefs: SharedPreferences,
@@ -260,8 +261,14 @@ object SpeechEqualizer {
   ) {
     if (name.isEmpty() || name.length > MAX_DEVICE_NAME_LENGTH) return
     val devices = readDevices(prefs, profileId)
+    devices.remove(name)
     devices[name] = effects
-    while (devices.size > MAX_DEVICES) devices.remove(devices.keys.first())
+    while (devices.size > MAX_DEVICES) {
+      val dropped =
+        devices.entries.firstOrNull { it.key != name && !it.value.separate }?.key
+          ?: devices.keys.first()
+      devices.remove(dropped)
+    }
     prefs.edit { putString(devicesKey(profileId), formatDevices(devices)) }
   }
 
@@ -356,6 +363,17 @@ object SpeechEqualizer {
       else putString(devicesKey(to), formatDevices(devices))
     }
   }
+
+  /**
+   * Whether any output or Bluetooth device has separate effects, for SandFly default or any voice
+   * profile, so that the output speech plays on matters.
+   */
+  @JvmStatic
+  fun hasSeparateEffects(prefs: SharedPreferences): Boolean =
+    (listOf("") + VoiceProfiles.ids(prefs)).any { id ->
+      Output.entries.any { isSeparate(prefs, id, it) } ||
+        readDevices(prefs, id).values.any { it.separate }
+    }
 
   /** Whether [target] has effects of its own for profile [profileId], or for SandFly default. */
   @JvmStatic
@@ -482,40 +500,6 @@ object SpeechEqualizer {
   }
 
   /**
-   * Changes band [band] of the equalizer of [profileId], or SandFly default's if empty, for
-   * [output], by [step] dB within [MAX_GAIN_DB], and returns its new gain.
-   */
-  @JvmStatic
-  @JvmOverloads
-  fun changeGain(
-    prefs: SharedPreferences,
-    profileId: String,
-    band: Int,
-    step: Int,
-    output: Output = Output.ALL,
-  ): Int {
-    val gains = read(prefs, profileId, output)
-    gains[band] = (gains[band] + step).coerceIn(-MAX_GAIN_DB, MAX_GAIN_DB)
-    save(prefs, profileId, gains, output)
-    return gains[band]
-  }
-
-  /** The gains of profile [profileId], or of SandFly default if empty, for [output]. */
-  @JvmStatic
-  @JvmOverloads
-  fun read(prefs: SharedPreferences, profileId: String, output: Output = Output.ALL): IntArray =
-    parse(stored(prefs, profileId, output))
-
-  /** The effect levels of profile [profileId], or of SandFly default if empty, for [output]. */
-  @JvmStatic
-  @JvmOverloads
-  fun readEffects(
-    prefs: SharedPreferences,
-    profileId: String,
-    output: Output = Output.ALL,
-  ): IntArray = parseEffects(stored(prefs, profileId, output))
-
-  /**
    * The gains and effect levels of profile [profileId], or of SandFly default if empty, for
    * [output]. An output that never had effects of its own has [Output.ALL]'s.
    */
@@ -530,36 +514,6 @@ object SpeechEqualizer {
     } catch (e: ClassCastException) {
       null
     }
-
-  /**
-   * Saves [gains] for profile [profileId], or for SandFly default if empty, for [output], keeping
-   * its effects.
-   */
-  @JvmStatic
-  @JvmOverloads
-  fun save(
-    prefs: SharedPreferences,
-    profileId: String,
-    gains: IntArray,
-    output: Output = Output.ALL,
-  ) {
-    save(prefs, profileId, Values(gains, readEffects(prefs, profileId, output)), output)
-  }
-
-  /**
-   * Saves [effects] for profile [profileId], or for SandFly default if empty, for [output], keeping
-   * its gains.
-   */
-  @JvmStatic
-  @JvmOverloads
-  fun saveEffects(
-    prefs: SharedPreferences,
-    profileId: String,
-    effects: IntArray,
-    output: Output = Output.ALL,
-  ) {
-    save(prefs, profileId, Values(read(prefs, profileId, output), effects), output)
-  }
 
   /** Saves [values] for profile [profileId], or for SandFly default if empty, for [output]. */
   @JvmStatic

@@ -48,6 +48,23 @@ public class VoiceProfilesTest {
         prefs, "done", "shared", "voice", "selected", "OLD_VALUE", "NEW_VALUE");
   }
 
+  private static final SpeechEqualizer.Target ALL =
+      SpeechEqualizer.Target.of(SpeechEqualizer.Output.ALL);
+
+  /** Saves {@code gains} for All outputs of profile {@code id}, keeping its effects. */
+  private void saveGains(String id, int[] gains) {
+    SpeechEqualizer.save(
+        prefs,
+        id,
+        new SpeechEqualizer.Values(gains, SpeechEqualizer.readValues(prefs, id).effects()),
+        ALL);
+  }
+
+  /** The gains of All outputs of profile {@code id}. */
+  private int[] gains(String id) {
+    return SpeechEqualizer.readValues(prefs, id).gains();
+  }
+
   @Test
   public void readingControlKeepsBothForAnyoneWithAProfile() {
     create("Reading", "com.example.eloquence");
@@ -333,19 +350,19 @@ public class VoiceProfilesTest {
   @Test
   public void equalizerOffKeepsGainsAndFiltersNothing() {
     int[] gains = SpeechEqualizer.Preset.CLARITY.gains();
-    SpeechEqualizer.save(prefs, "", gains);
+    saveGains("", gains);
     assertTrue(Arrays.equals(gains, SpeechEqualizer.inUse(prefs).gains()));
 
     SpeechEqualizer.setOn(prefs, "", false);
 
     assertNull(SpeechEqualizer.inUse(prefs));
-    assertTrue(Arrays.equals(gains, SpeechEqualizer.read(prefs, "")));
+    assertTrue(Arrays.equals(gains, gains("")));
   }
 
   @Test
   public void equalizerInUseIsTheActiveProfiles() {
     String id = create("Reading", "com.example.eloquence");
-    SpeechEqualizer.save(prefs, id, SpeechEqualizer.Preset.BASS_CUT.gains());
+    saveGains(id, SpeechEqualizer.Preset.BASS_CUT.gains());
     assertNull(SpeechEqualizer.inUse(prefs));
 
     prefs.edit().putString(VoiceProfiles.PREF_ACTIVE, id).apply();
@@ -359,30 +376,36 @@ public class VoiceProfilesTest {
   @Test
   public void gainsAndEffectsAreSavedApart() {
     int[] effects = {2, 0, 1};
-    SpeechEqualizer.saveEffects(prefs, "", effects);
-    SpeechEqualizer.save(prefs, "", SpeechEqualizer.Preset.CLARITY.gains());
-    SpeechEqualizer.changeGain(prefs, "", 0, 1);
+    SpeechEqualizer.save(
+        prefs,
+        "",
+        new SpeechEqualizer.Values(SpeechEqualizer.Preset.CLARITY.gains(), effects),
+        ALL);
+    SpeechEqualizer.changeGain(prefs, "", 0, 1, ALL);
 
-    assertTrue(Arrays.equals(effects, SpeechEqualizer.readEffects(prefs, "")));
-    SpeechEqualizer.saveEffects(prefs, "", new int[SpeechEqualizer.EFFECTS]);
+    assertTrue(Arrays.equals(effects, SpeechEqualizer.readValues(prefs, "").effects()));
     int[] gains = SpeechEqualizer.Preset.CLARITY.gains();
     gains[0]++;
-    assertTrue(Arrays.equals(gains, SpeechEqualizer.read(prefs, "")));
+    assertTrue(Arrays.equals(gains, gains("")));
   }
 
   @Test
   public void effectsAloneFilterSpeech() {
-    SpeechEqualizer.saveEffects(prefs, "", new int[] {0, 1, 0});
+    SpeechEqualizer.save(
+        prefs,
+        "",
+        new SpeechEqualizer.Values(new int[SpeechEqualizer.BANDS], new int[] {0, 1, 0}),
+        ALL);
     assertTrue(Arrays.equals(new int[] {0, 1, 0}, SpeechEqualizer.inUse(prefs).effects()));
   }
 
   @Test
   public void equalizerGainStepsStopAtTheLimit() {
     for (int i = 0; i < 20; i++) {
-      SpeechEqualizer.changeGain(prefs, "", 5, 1);
+      SpeechEqualizer.changeGain(prefs, "", 5, 1, ALL);
     }
-    assertEquals(SpeechEqualizer.MAX_GAIN_DB, SpeechEqualizer.read(prefs, "")[5]);
-    assertEquals(SpeechEqualizer.MAX_GAIN_DB - 1, SpeechEqualizer.changeGain(prefs, "", 5, -1));
+    assertEquals(SpeechEqualizer.MAX_GAIN_DB, gains("")[5]);
+    assertEquals(SpeechEqualizer.MAX_GAIN_DB - 1, SpeechEqualizer.changeGain(prefs, "", 5, -1, ALL));
   }
 
   @Test
@@ -480,14 +503,74 @@ public class VoiceProfilesTest {
   public void bandStepsChangeTheChosenOutput() {
     SpeechEqualizer.Output bluetooth = SpeechEqualizer.Output.BLUETOOTH;
     SpeechEqualizer.setSeparate(prefs, "", bluetooth, true);
-    SpeechEqualizer.changeGain(prefs, "", 0, 3, bluetooth);
-    assertEquals(3, SpeechEqualizer.read(prefs, "", bluetooth)[0]);
-    assertEquals(0, SpeechEqualizer.read(prefs, "")[0]);
+    SpeechEqualizer.changeGain(prefs, "", 0, 3, SpeechEqualizer.Target.of(bluetooth));
+    assertEquals(3, SpeechEqualizer.readValues(prefs, "", bluetooth).gains()[0]);
+    assertEquals(0, gains("")[0]);
     assertEquals(
         bluetooth, SpeechEqualizer.effectsOutput(prefs, "", bluetooth));
     assertEquals(
         SpeechEqualizer.Output.ALL,
         SpeechEqualizer.effectsOutput(prefs, "", SpeechEqualizer.Output.SPEAKER));
+  }
+
+  @Test
+  public void separateEffectsAreFoundInAnyVoice() {
+    assertFalse(SpeechEqualizer.hasSeparateEffects(prefs));
+    String id = create("Reading", "com.example.eloquence");
+    SpeechEqualizer.setSeparate(prefs, id, SpeechEqualizer.Output.WIRED, true);
+    assertTrue(SpeechEqualizer.hasSeparateEffects(prefs));
+    SpeechEqualizer.setSeparate(prefs, id, SpeechEqualizer.Output.WIRED, false);
+    assertFalse(SpeechEqualizer.hasSeparateEffects(prefs));
+
+    SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("Car"), true);
+    assertTrue(SpeechEqualizer.hasSeparateEffects(prefs));
+  }
+
+  @Test
+  public void devicesPastTheLimitDropTheLeastRecentlyChanged() {
+    SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("Everyday"), true);
+    for (int i = 1; i < SpeechEqualizer.MAX_DEVICES; i++) {
+      SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("Device " + i), true);
+    }
+    // Changed again, so no longer the least recently changed.
+    SpeechEqualizer.save(
+        prefs,
+        "",
+        SpeechEqualizer.Preset.WARM.equalizerValues(),
+        SpeechEqualizer.Target.device("Everyday"));
+    SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("New"), true);
+
+    java.util.List<String> names = SpeechEqualizer.deviceNames(prefs, "");
+    assertEquals(SpeechEqualizer.MAX_DEVICES, names.size());
+    assertTrue(names.contains("Everyday"));
+    assertTrue(names.contains("New"));
+    assertFalse(names.contains("Device 1"));
+  }
+
+  @Test
+  public void devicesPastTheLimitDropOnesWithoutSeparateEffectsFirst() {
+    SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("Oldest"), true);
+    SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("Unused"), true);
+    SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("Unused"), false);
+    for (int i = 2; i < SpeechEqualizer.MAX_DEVICES + 1; i++) {
+      SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("Device " + i), true);
+    }
+
+    java.util.List<String> names = SpeechEqualizer.deviceNames(prefs, "");
+    assertEquals(SpeechEqualizer.MAX_DEVICES, names.size());
+    assertTrue(names.contains("Oldest"));
+    assertFalse(names.contains("Unused"));
+  }
+
+  @Test
+  public void longBluetoothNamesKeepEffects() {
+    StringBuilder name = new StringBuilder();
+    while (name.length() < SpeechEqualizer.MAX_DEVICE_NAME_LENGTH) {
+      name.append('a');
+    }
+    SpeechEqualizer.Target device = SpeechEqualizer.Target.device(name.toString());
+    SpeechEqualizer.setSeparate(prefs, "", device, true);
+    assertTrue(SpeechEqualizer.isSeparate(prefs, "", device));
   }
 
   @Test

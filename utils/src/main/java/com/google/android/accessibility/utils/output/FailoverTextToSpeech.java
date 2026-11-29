@@ -603,8 +603,14 @@ public class FailoverTextToSpeech {
   /** Whether Android could not make {@link #sessionEqualizer}. */
   private boolean sessionEqualizerFailed;
 
-  /** Finds the output speech plays on, for the voice effects of each output. */
+  /**
+   * Finds the output speech plays on, for the voice effects of each output. Made last in the
+   * constructor, so that its thread and callbacks aren't left running if an earlier step fails.
+   */
   private final SpeechOutput.Watcher speechOutput;
+
+  /** Whether any voice has separate effects for an output, so that speech checks the output. */
+  private volatile boolean outputEffectsUsed;
   public static final String PREF_SWITCH_LANGUAGES_KEY = "pref_switch_languages";
   public static final String PREF_SWITCH_DIALECTS_KEY = "pref_switch_dialects";
   private static final boolean SWITCH_LANGUAGES_DEFAULT = true;
@@ -633,6 +639,7 @@ public class FailoverTextToSpeech {
             || PREF_SPEECH_STREAM_KEY.equals(key)
             || PREF_ROUTE_FORCED_KEY.equals(key)) {
           applyAudioAttributes();
+          outputRouteChanged();
         } else if (CapturePolicy.PREF_KEEP_OFF_CASTS.equals(key)) {
           CapturePolicy.applyToProcess(FailoverTextToSpeech.this.context, sharedPrefs);
           applyAudioAttributes();
@@ -655,10 +662,12 @@ public class FailoverTextToSpeech {
           readLanguageSwitches(sharedPrefs);
         } else if (SpeechEqualizer.isKey(key)) {
           // Before profile settings, as each profile's equalizer is one of them.
+          outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(sharedPrefs);
           readEqualizer(sharedPrefs);
         } else if (VoiceProfiles.isProfileKey(key)) {
           readVoiceProfile(sharedPrefs);
           updateWarmEngines();
+          outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(sharedPrefs);
           readEqualizer(sharedPrefs);
         } else if (PREF_KEEP_PREVIOUS_ENGINE_KEY.equals(key)) {
           keepPreviousEngine = sharedPrefs.getBoolean(key, false);
@@ -901,10 +910,8 @@ public class FailoverTextToSpeech {
     keepPreviousEngine = prefs.getBoolean(PREF_KEEP_PREVIOUS_ENGINE_KEY, false);
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
     readEqualizer(prefs);
+    outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(prefs);
     prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
-    speechOutput =
-        new SpeechOutput.Watcher(
-            context, () -> speechUsage(context), mHandler, this::readOutputEffects);
     CapturePolicy.applyToProcess(context, prefs);
     PowerManager power = context.getSystemService(PowerManager.class);
     screenOn = power == null || power.isInteractive();
@@ -921,6 +928,13 @@ public class FailoverTextToSpeech {
     audioManager = (AudioManager) this.context.getSystemService(Context.AUDIO_SERVICE);
     lastAudioMode = AudioModes.current(audioManager);
     telephonyManager = (TelephonyManager) this.context.getSystemService(Context.TELEPHONY_SERVICE);
+    speechOutput =
+        new SpeechOutput.Watcher(
+            context,
+            () -> speechUsage(context),
+            () -> outputEffectsUsed,
+            mHandler,
+            this::readOutputEffects);
   }
 
   @VisibleForTesting(otherwise = VisibleForTesting.NONE)
@@ -1148,6 +1162,8 @@ public class FailoverTextToSpeech {
       return;
     }
     text = withSpanTextWritten(utteranceId, text);
+    // For every voice, the emoji and language voices too.
+    speechOutput.speechStarted();
 
     if (utteranceId != null
         && params.containsKey(EmojiSpeech.SPEECH_PARAM_EMOJI)
@@ -1918,7 +1934,6 @@ public class FailoverTextToSpeech {
       locale = getUsedLocale();
     }
 
-    speechOutput.speechStarted();
     return speakWithCacheOrTts(utteranceId, text, queueMode, locale, bundle);
   }
 
@@ -1952,6 +1967,14 @@ public class FailoverTextToSpeech {
     if (sessionEqualizer != null) {
       sessionEqualizer.release();
       sessionEqualizer = null;
+    }
+  }
+
+  /** Finds the output again, as the usage it is found for changed. */
+  @SuppressWarnings("ConstantConditions") // Null while the constructor runs.
+  private void outputRouteChanged() {
+    if (speechOutput != null) {
+      speechOutput.routeChanged();
     }
   }
 
