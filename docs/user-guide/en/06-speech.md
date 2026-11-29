@@ -126,11 +126,13 @@ It works as **Voice for command feedback and text editing** does: speech that is
 
 ### Voice effects {#voice-effects}
 
-**Speech** > **Voice effects** sets an 11-band equalizer and compression effects for **SandFly default**. **Voice effects** on the screen of a voice profile sets them for that profile. A new profile starts with the voice effects of **SandFly default**. Voice effects aren't available on watches.
+**Speech** > **Voice effects** sets an 11-band equalizer and compression effects for **SandFly default**. **Voice effects** on the screen of a voice profile sets them for that profile. A new profile starts with the voice effects of **SandFly default**, including the separate effects of each output. Voice effects aren't available on watches.
 
 The **Voice effects** screen has:
 
 - **Use voice effects**: turns the equalizer and effects on or off without changing them. On by default.
+- **Output**: **All outputs**, **Phone speaker**, **Wired headphones** or **Bluetooth**. The settings below are those of the chosen output. The output that speech plays on now is marked "in use". The screen opens with the output in use if it has separate effects, otherwise **All outputs**.
+- **Separate effects for this output**: shown for **Phone speaker**, **Wired headphones** and **Bluetooth**. On: the output uses its own preset, effects and bands, which start as those of **All outputs**. Off: it uses those of **All outputs**, and its own are kept. Off by default.
 - **Preset**: **Flat**, **Clarity**, **Bass boost**, **Bass cut**, **Treble boost**, **Treble cut**, **Warm**, **Reduce harshness**, **Reduce sibilance**, **Small speaker** or **Deep bass**, then your saved presets. A preset sets the bands and the effects. The bands start flat and the effects off. Changing a band or an effect sets **Preset** to **Custom**.
 - **Save as preset**: saves the bands and effects as a preset with a name. Saved presets are listed for **SandFly default** and for every voice profile. You can save up to 50 presets.
 - **Saved presets**: renames or deletes a saved preset. Deleting a preset doesn't change voice effects set to it.
@@ -139,9 +141,11 @@ The **Voice effects** screen has:
 
 When a band boosts or an effect is on, a limiter keeps speech from clipping.
 
+**Phone speaker** includes the earpiece. **Wired headphones** includes USB headphones and headsets. **Bluetooth** includes Bluetooth speakers and hearing aids. Every Bluetooth device uses the same effects. Other outputs, such as HDMI and casting, use the effects of **All outputs**. SandFly checks the output when an output is connected or removed, and at most every 2 seconds when speech starts. After a change in Android's output switcher, the first speech can still have the effects of the previous output.
+
 Voice effects apply to speech that SandFly plays through **Audio output** > **Low-latency audio**. With **Low-latency audio** off, they apply as an audio effect on Android 9 and later where the device supports it. Otherwise the **Voice effects** item reads "Needs Audio output > Low-latency audio". Engines that pass text on to other engines apply the effect only if they pass the audio session on as well. See [](#sound).
 
-Reading controls: **Voice effects** turns the voice effects of the voice in use on or off, and each equalizer band has a reading control, such as **Equalizer 1 kHz**. Swipe up or down to change the band by 1 dB. They aren't in the reading controls by default. To add them, go to **Reading controls**. The **Use voice effects** command, in the **Speech** group of commands, turns voice effects on or off.
+Reading controls: **Voice effects** turns the voice effects of the voice in use on or off, and each equalizer band has a reading control, such as **Equalizer 1 kHz**. Swipe up or down to change the band by 1 dB. The band reading controls change the bands of the output in use if it has separate effects, otherwise those of **All outputs**. They aren't in the reading controls by default. To add them, go to **Reading controls**. The **Use voice effects** command, in the **Speech** group of commands, turns voice effects on or off.
 
 ### Languages {#speech-languages}
 

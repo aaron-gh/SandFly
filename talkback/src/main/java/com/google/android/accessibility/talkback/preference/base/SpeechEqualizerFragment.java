@@ -46,9 +46,11 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
 import com.google.android.accessibility.utils.output.SessionEqualizer;
 import com.google.android.accessibility.utils.output.SpeechEqualizer;
+import com.google.android.accessibility.utils.output.SpeechEqualizer.Output;
 import com.google.android.accessibility.utils.output.SpeechEqualizer.Preset;
 import com.google.android.accessibility.utils.output.SpeechEqualizer.SavedPreset;
 import com.google.android.accessibility.utils.output.SpeechEqualizer.Values;
+import com.google.android.accessibility.utils.output.SpeechOutput;
 import com.google.android.accessibility.utils.output.VoiceProfiles;
 import com.google.android.accessibility.utils.widget.KeyboardSafeEditText;
 import java.text.NumberFormat;
@@ -57,10 +59,12 @@ import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * The voice effects of SandFly default or of one voice profile: a switch, a preset list, buttons
- * that save the bands and effects as a preset and rename or delete saved presets, a list per
- * effect, and a slider per equalizer band. Saved presets are shared by SandFly default and every
- * voice profile.
+ * The voice effects of SandFly default or of one voice profile: a switch, an output list with a
+ * switch that gives the chosen output effects of its own, a preset list, buttons that save the
+ * bands and effects as a preset and rename or delete saved presets, a list per effect, and a slider
+ * per equalizer band. The presets, effects and bands are those of the chosen output, and are hidden
+ * while it uses those of all outputs. Saved presets are shared by SandFly default and every voice
+ * profile.
  */
 public class SpeechEqualizerFragment extends TalkbackBaseFragment {
 
@@ -72,10 +76,18 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
   // Starts the preset list's value of a saved preset, followed by its name.
   private static final String SAVED_PREFIX = "saved:";
 
+  private static final String STATE_OUTPUT = "output";
+
   private SharedPreferences prefs;
   private String id = "";
   private @Nullable ListPreference presetPref;
   private @Nullable AccessibilitySuiteSwitchPreference onPref;
+  private @Nullable ListPreference outputPref;
+  private @Nullable AccessibilitySuiteSwitchPreference separatePref;
+  // The output whose effects the screen shows and changes.
+  private Output output = Output.ALL;
+  // The preferences hidden while the output uses the effects of all outputs.
+  private final List<Preference> outputEffects = new ArrayList<>();
   private @Nullable Preference savedPresetsPref;
   private final List<BandPreference> bands = new ArrayList<>();
   private final List<ListPreference> effects = new ArrayList<>();
@@ -109,6 +121,45 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     onPref.setIconSpaceReserved(false);
     screen.addPreference(onPref);
 
+    output = SpeechEqualizer.effectsOutput(prefs, id, SpeechOutput.current());
+    if (savedInstanceState != null) {
+      Output saved = outputNamed(savedInstanceState.getString(STATE_OUTPUT));
+      if (saved != null) {
+        output = saved;
+      }
+    }
+    outputPref = new AccessibilitySuiteListPreference(context);
+    outputPref.setKey("speech_equalizer_output");
+    outputPref.setPersistent(false);
+    outputPref.setTitle(R.string.title_pref_speech_equalizer_output);
+    outputPref.setDialogTitle(R.string.title_pref_speech_equalizer_output);
+    outputPref.setIconSpaceReserved(false);
+    outputPref.setOnPreferenceChangeListener(
+        (preference, newValue) -> {
+          Output chosen = outputNamed((String) newValue);
+          if (chosen != null) {
+            output = chosen;
+            update();
+          }
+          return false;
+        });
+    screen.addPreference(outputPref);
+
+    separatePref = new AccessibilitySuiteSwitchPreference(context);
+    separatePref.setKey("speech_equalizer_output_separate");
+    separatePref.setPersistent(false);
+    separatePref.setTitle(R.string.title_pref_speech_equalizer_output_separate);
+    separatePref.setIconSpaceReserved(false);
+    separatePref.setOnPreferenceChangeListener(
+        (preference, newValue) -> {
+          if (output != Output.ALL) {
+            SpeechEqualizer.setSeparate(prefs, id, output, (Boolean) newValue);
+            update();
+          }
+          return false;
+        });
+    screen.addPreference(separatePref);
+
     presetPref = new AccessibilitySuiteListPreference(context);
     presetPref.setKey("speech_equalizer_preset");
     presetPref.setPersistent(false);
@@ -131,12 +182,13 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
             }
           }
           if (values != null) {
-            SpeechEqualizer.save(prefs, id, values);
+            SpeechEqualizer.save(prefs, id, values, output);
             update();
           }
           return false;
         });
     screen.addPreference(presetPref);
+    outputEffects.add(presetPref);
 
     Preference savePresetPref = new AccessibilitySuitePreference(context);
     savePresetPref.setKey("speech_equalizer_save_preset");
@@ -149,6 +201,7 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
           return true;
         });
     screen.addPreference(savePresetPref);
+    outputEffects.add(savePresetPref);
 
     savedPresetsPref = new AccessibilitySuitePreference(context);
     savedPresetsPref.setKey("speech_equalizer_saved_presets");
@@ -190,19 +243,20 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
       list.setIconSpaceReserved(false);
       list.setOnPreferenceChangeListener(
           (preference, newValue) -> {
-            int[] levels = SpeechEqualizer.readEffects(prefs, id);
+            int[] levels = SpeechEqualizer.readEffects(prefs, id, output);
             levels[effect] = Integer.parseInt((String) newValue);
             saving = true;
             try {
-              SpeechEqualizer.saveEffects(prefs, id, levels);
+              SpeechEqualizer.saveEffects(prefs, id, levels, output);
             } finally {
               saving = false;
             }
-            updatePreset(SpeechEqualizer.readValues(prefs, id));
+            updatePreset(SpeechEqualizer.readValues(prefs, id, output));
             return true;
           });
       screen.addPreference(list);
       effects.add(list);
+      outputEffects.add(list);
     }
 
     PreferenceCategory bandsCategory = new PreferenceCategory(context);
@@ -210,6 +264,7 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     bandsCategory.setTitle(R.string.title_pref_speech_equalizer_bands);
     bandsCategory.setIconSpaceReserved(false);
     screen.addPreference(bandsCategory);
+    outputEffects.add(bandsCategory);
     for (int i = 0; i < SpeechEqualizer.BANDS; i++) {
       int band = i;
       BandPreference bar = new BandPreference(context);
@@ -222,16 +277,16 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
       bar.setIconSpaceReserved(false);
       bar.setOnPreferenceChangeListener(
           (preference, newValue) -> {
-            int[] gains = SpeechEqualizer.read(prefs, id);
+            int[] gains = SpeechEqualizer.read(prefs, id, output);
             gains[band] = (Integer) newValue;
             saving = true;
             try {
-              SpeechEqualizer.save(prefs, id, gains);
+              SpeechEqualizer.save(prefs, id, gains, output);
             } finally {
               saving = false;
             }
             bar.describe((Integer) newValue);
-            updatePreset(SpeechEqualizer.readValues(prefs, id));
+            updatePreset(SpeechEqualizer.readValues(prefs, id, output));
             return true;
           });
       bandsCategory.addPreference(bar);
@@ -244,12 +299,74 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
   private final OnSharedPreferenceChangeListener prefsListener =
       (sharedPrefs, key) -> {
         if (!saving
-            && (TextUtils.equals(key, SpeechEqualizer.key(id))
+            && (TextUtils.equals(key, SpeechEqualizer.key(id, output))
+                || (output != Output.ALL
+                    && TextUtils.equals(key, SpeechEqualizer.separateKey(id, output)))
                 || TextUtils.equals(key, SpeechEqualizer.onKey(id))
                 || TextUtils.equals(key, SpeechEqualizer.PREF_PRESETS))) {
           update();
         }
       };
+
+  @Override
+  public void onSaveInstanceState(@NonNull Bundle outState) {
+    super.onSaveInstanceState(outState);
+    outState.putString(STATE_OUTPUT, output.name());
+  }
+
+  private static @Nullable Output outputNamed(@Nullable String name) {
+    for (Output each : Output.values()) {
+      if (each.name().equals(name)) {
+        return each;
+      }
+    }
+    return null;
+  }
+
+  private static String outputName(Context context, Output output) {
+    int resId =
+        switch (output) {
+          case ALL -> R.string.speech_equalizer_output_all;
+          case SPEAKER -> R.string.speech_equalizer_output_speaker;
+          case WIRED -> R.string.speech_equalizer_output_wired;
+          case BLUETOOTH -> R.string.speech_equalizer_output_bluetooth;
+        };
+    return context.getString(resId);
+  }
+
+  /**
+   * Lists the outputs, the one speech plays on now marked as in use, shows the separate switch for
+   * one kind of output, and hides its effects while it uses those of all outputs.
+   */
+  private void updateOutput() {
+    if (outputPref == null || separatePref == null) {
+      return;
+    }
+    Context context = requireContext();
+    Output current = SpeechOutput.current();
+    Output[] outputs = Output.values();
+    CharSequence[] entries = new CharSequence[outputs.length];
+    CharSequence[] values = new CharSequence[outputs.length];
+    for (int i = 0; i < outputs.length; i++) {
+      String name = outputName(context, outputs[i]);
+      entries[i] =
+          (outputs[i] != Output.ALL && outputs[i] == current)
+              ? context.getString(R.string.speech_equalizer_output_in_use, name)
+              : name;
+      values[i] = outputs[i].name();
+    }
+    outputPref.setEntries(entries);
+    outputPref.setEntryValues(values);
+    outputPref.setValue(output.name());
+    outputPref.setSummary("%s");
+    boolean separate = SpeechEqualizer.isSeparate(prefs, id, output);
+    separatePref.setVisible(output != Output.ALL);
+    separatePref.setChecked(separate);
+    boolean shown = output == Output.ALL || separate;
+    for (Preference preference : outputEffects) {
+      preference.setVisible(shown);
+    }
+  }
 
   @Override
   public void onResume() {
@@ -268,7 +385,8 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     if (onPref != null) {
       onPref.setChecked(SpeechEqualizer.isOn(prefs, id));
     }
-    Values values = SpeechEqualizer.readValues(prefs, id);
+    updateOutput();
+    Values values = SpeechEqualizer.readValues(prefs, id, output);
     int[] gains = values.gains();
     for (int i = 0; i < bands.size(); i++) {
       bands.get(i).setValue(gains[i]);
@@ -292,7 +410,10 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     Context context = requireContext();
     List<SavedPreset> saved = SpeechEqualizer.readPresets(prefs);
     if (savedPresetsPref != null) {
-      savedPresetsPref.setVisible(!saved.isEmpty());
+      // Hidden with the presets while the output uses the effects of all outputs.
+      savedPresetsPref.setVisible(
+          !saved.isEmpty()
+              && (output == Output.ALL || SpeechEqualizer.isSeparate(prefs, id, output)));
     }
     Preset current = SpeechEqualizer.presetOf(equalizer);
     SavedPreset currentSaved =
@@ -338,7 +459,8 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
         R.string.title_pref_speech_equalizer_save_preset,
         /* name= */ null,
         name -> {
-          if (SpeechEqualizer.addPreset(prefs, name, SpeechEqualizer.readValues(prefs, id))) {
+          if (SpeechEqualizer.addPreset(
+              prefs, name, SpeechEqualizer.readValues(prefs, id, output))) {
             announce(getString(R.string.speech_equalizer_preset_saved, name));
           }
         });
@@ -490,8 +612,8 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
   }
 
   /**
-   * What the equalizer of profile {@code profileId}, or of SandFly default if empty, is set to, for
-   * the screen that opens it.
+   * What the equalizer of profile {@code profileId}, or of SandFly default if empty, is set to for
+   * the output speech plays on, for the screen that opens it.
    */
   static String summary(Context context, SharedPreferences prefs, String profileId) {
     if (!SessionEqualizer.isAvailable()
@@ -503,7 +625,11 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     if (!SpeechEqualizer.isOn(prefs, profileId)) {
       return context.getString(R.string.speech_equalizer_off);
     }
-    Values values = SpeechEqualizer.readValues(prefs, profileId);
+    Values values =
+        SpeechEqualizer.readValues(
+            prefs,
+            profileId,
+            SpeechEqualizer.effectsOutput(prefs, profileId, SpeechOutput.current()));
     Preset preset = SpeechEqualizer.presetOf(values);
     if (preset != null) {
       return presetName(context, preset);

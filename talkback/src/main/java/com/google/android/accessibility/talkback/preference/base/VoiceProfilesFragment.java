@@ -385,6 +385,7 @@ public class VoiceProfilesFragment extends TalkbackBaseFragment {
                 getResources().getBoolean(R.bool.pref_speak_in_phrases_default)),
             SpeechEqualizer.format(SpeechEqualizer.readValues(prefs, "")),
             SpeechEqualizer.isOn(prefs, ""));
+    SpeechEqualizer.copyOutputs(prefs, "", id);
     reloadRows();
     updateInUse();
     open(id);

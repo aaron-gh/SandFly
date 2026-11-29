@@ -78,12 +78,18 @@ internal object CodeSettingTitles {
           screen(EQUALIZER_SCREEN_KEY)
       LanguageVoices.PREF_LANGUAGES -> return screens[LANGUAGE_VOICES_SCREEN_KEY]
     }
+    outputSetting(context, key, "", screen(EQUALIZER_SCREEN_KEY))?.let {
+      return it
+    }
     VOICE_PROFILE_FIELD.matchEntire(key)?.let { match ->
       val (id, field) = match.destructured
-      val titleRes = FIELD_TITLES[field] ?: return null
       val prefs = SharedPreferencesUtils.getSharedPreferences(context)
       val name = VoiceProfiles.read(prefs, id).name().ifEmpty { id }
       val profile = screen(voiceProfilesKey) + name
+      outputSetting(context, key, id, profile + title(R.string.title_pref_speech_equalizer))?.let {
+        return it
+      }
+      val titleRes = FIELD_TITLES[field] ?: return null
       val path =
         if (field == VoiceProfiles.EQUALIZER_ON) profile + title(R.string.title_pref_speech_equalizer)
         else profile
@@ -97,6 +103,37 @@ internal object CodeSettingTitles {
       val script = scriptName(key.removePrefix(SCRIPT_PREFIX))
       return context.getString(R.string.title_pref_script_language, script) to
         screen(LANGUAGE_VOICES_SCREEN_KEY)
+    }
+    return null
+  }
+
+  /**
+   * The title and path of [key] if it is the voice effects of an output, or the switch that gives an
+   * output effects of its own, of profile [profileId] or of SandFly default if empty, whose Voice
+   * effects screen is at [effectsPath].
+   */
+  private fun outputSetting(
+    context: Context,
+    key: String,
+    profileId: String,
+    effectsPath: List<String>,
+  ): Pair<String, List<String>>? {
+    for (output in SpeechEqualizer.Output.entries) {
+      if (output == SpeechEqualizer.Output.ALL) continue
+      val outputName =
+        context.getString(
+          when (output) {
+            SpeechEqualizer.Output.SPEAKER -> R.string.speech_equalizer_output_speaker
+            SpeechEqualizer.Output.WIRED -> R.string.speech_equalizer_output_wired
+            else -> R.string.speech_equalizer_output_bluetooth
+          }
+        )
+      val outputPath = effectsPath + context.getString(R.string.title_pref_speech_equalizer_output)
+      if (key == SpeechEqualizer.key(profileId, output)) return outputName to outputPath
+      if (key == SpeechEqualizer.separateKey(profileId, output)) {
+        return context.getString(R.string.title_pref_speech_equalizer_output_separate) to
+          outputPath + outputName
+      }
     }
     return null
   }
