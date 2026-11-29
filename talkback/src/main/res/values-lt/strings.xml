@@ -3006,4 +3006,7 @@
     <string name="edge_menu_links_list">Nuorodų sąrašas</string>
     <string name="edge_menu_controls_list">Valdiklių sąrašas</string>
     <string name="edge_menu_tables_list">Lentelių sąrašas</string>
+    <string name="title_pref_edge_submenu_other_edge">Atidaryti kitame krašte</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, kairysis kraštas</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, dešinysis kraštas</string>
 </resources>

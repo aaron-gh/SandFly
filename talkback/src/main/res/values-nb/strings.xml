@@ -2982,4 +2982,7 @@
     <string name="edge_menu_links_list">Linkliste</string>
     <string name="edge_menu_controls_list">Liste over kontroller</string>
     <string name="edge_menu_tables_list">Tabelliste</string>
+    <string name="title_pref_edge_submenu_other_edge">Åpne i den andre kanten</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, venstre kant</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, høyre kant</string>
 </resources>

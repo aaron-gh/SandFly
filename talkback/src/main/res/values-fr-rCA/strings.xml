@@ -2993,4 +2993,7 @@
     <string name="edge_menu_links_list">Liste des liens</string>
     <string name="edge_menu_controls_list">Liste des commandes</string>
     <string name="edge_menu_tables_list">Liste des tableaux</string>
+    <string name="title_pref_edge_submenu_other_edge">Ouvrir sur l\'autre bord</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, bord gauche</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, bord droit</string>
 </resources>

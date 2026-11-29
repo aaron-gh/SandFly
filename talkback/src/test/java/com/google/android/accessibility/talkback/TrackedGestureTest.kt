@@ -602,6 +602,83 @@ class TrackedGestureTest {
     assertEquals(listOf<String>(), service.commands)
   }
 
+  /**
+   * Makes the left edge a menu of Home and a submenu of [commands], which opens on the right edge
+   * while [otherEdge] is true.
+   */
+  private fun leftEdgeMenuWithSubmenu(vararg commands: Int, otherEdge: Boolean = false) {
+    leftEdgeMenu(R.string.shortcut_value_home)
+    val prefs = SharedPreferencesUtils.getSharedPreferences(service)
+    val unassigned = service.getString(R.string.shortcut_value_unassigned)
+    val id = EdgeMenus.addSubmenu(prefs, EdgeMenus.listName(MenuEdge.LEFT), "Navigation", unassigned)!!
+    EdgeMenus.setItems(prefs, EdgeMenus.submenuList(id), commands.map { service.getString(it) })
+    prefs.edit().putBoolean(EdgeMenus.otherEdgeKey(id), otherEdge).commit()
+  }
+
+  @Test
+  fun submenuOpensOnTheSameEdgeAndClosesAfterItsCommand() {
+    // Home is the top half of the edge and the submenu the bottom half; in the submenu, Back is
+    // the top half and Overview the bottom half.
+    leftEdgeMenuWithSubmenu(R.string.shortcut_value_back, R.string.shortcut_value_overview)
+    slide(5f, 100f, 400f)
+    assertEquals(listOf<String>(), service.commands)
+    slide(5f, 400f, 150f)
+    slide(5f, 400f, 150f)
+    assertEquals(
+      listOf(service.getString(R.string.shortcut_value_back), service.getString(R.string.shortcut_value_home)),
+      service.commands,
+    )
+    assertEquals(listOf<Int>(), service.gestures)
+  }
+
+  @Test
+  fun submenuOpensOnTheOtherEdge() {
+    leftEdgeMenuWithSubmenu(R.string.shortcut_value_back, R.string.shortcut_value_overview, otherEdge = true)
+    slide(5f, 100f, 400f)
+    // The right edge is no menu of its own, and shows the submenu.
+    slide(315f, 100f, 400f)
+    // The left edge still shows its own menu.
+    slide(5f, 400f, 150f)
+    assertEquals(
+      listOf(service.getString(R.string.shortcut_value_overview), service.getString(R.string.shortcut_value_home)),
+      service.commands,
+    )
+  }
+
+  @Test
+  fun liftingAwayFromASubmenuGoesBackToTheMenuBefore() {
+    leftEdgeMenuWithSubmenu(R.string.shortcut_value_back, R.string.shortcut_value_overview)
+    slide(5f, 100f, 400f)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 5f, 100f)
+    touchAt(ACTION_MOVE, 10, 5f, 130f)
+    touchAt(ACTION_MOVE, 20, 5f, 170f)
+    touchAt(ACTION_MOVE, 30, 60f, 170f)
+    touchAt(ACTION_MOVE, 40, 120f, 170f)
+    touchAt(ACTION_MOVE, 50, 160f, 170f)
+    touchAt(ACTION_UP, 60, 160f, 170f)
+    runUntil(560)
+    slide(5f, 400f, 150f)
+    assertEquals(listOf(service.getString(R.string.shortcut_value_home)), service.commands)
+  }
+
+  @Test
+  fun anotherTouchClosesTheOpenSubmenu() {
+    leftEdgeMenuWithSubmenu(R.string.shortcut_value_back, R.string.shortcut_value_overview)
+    slide(5f, 100f, 400f)
+    slide(160f, 400f, 150f)
+    slide(5f, 400f, 150f)
+    assertEquals(listOf(service.getString(R.string.shortcut_value_home)), service.commands)
+  }
+
+  @Test
+  fun emptySubmenuIsLeftOutOfTheMenu() {
+    // With the submenu left out, Home is the whole edge.
+    leftEdgeMenuWithSubmenu()
+    slide(5f, 100f, 400f)
+    assertEquals(listOf(service.getString(R.string.shortcut_value_home)), service.commands)
+  }
+
   @Test
   fun leavingAMenuEdgeAndLiftingRunsNothing() {
     leftEdgeMenu(R.string.shortcut_value_home)

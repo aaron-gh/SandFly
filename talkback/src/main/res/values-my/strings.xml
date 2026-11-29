@@ -2974,4 +2974,7 @@
     <string name="edge_menu_links_list">လင့်ခ်စာရင်း</string>
     <string name="edge_menu_controls_list">ထိန်းချုပ်မှုများ စာရင်း</string>
     <string name="edge_menu_tables_list">ဇယားစာရင်း</string>
+    <string name="title_pref_edge_submenu_other_edge">အခြားအစွန်းတွင် ဖွင့်ရန်</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>၊ ဘယ်ဘက်အစွန်း</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>၊ ညာဘက်အစွန်း</string>
 </resources>

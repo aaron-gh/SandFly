@@ -2983,4 +2983,7 @@
     <string name="edge_menu_links_list">فهرست پیوندها</string>
     <string name="edge_menu_controls_list">فهرست کنترل‌ها</string>
     <string name="edge_menu_tables_list">فهرست جدول‌ها</string>
+    <string name="title_pref_edge_submenu_other_edge">باز کردن در لبه دیگر</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، لبه چپ</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، لبه راست</string>
 </resources>

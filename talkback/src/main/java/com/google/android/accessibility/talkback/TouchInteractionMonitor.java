@@ -308,6 +308,11 @@ public class TouchInteractionMonitor
   private EdgeMenus.Menu leftEdgeMenu = EdgeMenus.Menu.NONE;
   private EdgeMenus.Menu rightEdgeMenu = EdgeMenus.Menu.NONE;
   private EdgeMenus.Menu touchEdgeMenu = EdgeMenus.Menu.NONE;
+  // The submenus opened from the edge menus, shown in place of the edges' own menus.
+  private final EdgeMenus.OpenSubmenus openEdgeSubmenus = new EdgeMenus.OpenSubmenus();
+  // Whether the current touch has not ended an edge menu slide. A touch that ends without one closes
+  // the open submenus.
+  private boolean touchWithoutEdgeMenu;
   private final float pixelsPerCm;
   // Why the current two-finger touch last waited before going to the app, for the gesture log.
   @Nullable private String twoFingerWait;
@@ -866,11 +871,23 @@ public class TouchInteractionMonitor
         || context.getString(R.string.pref_edge_scroll_bottom_key).equals(key);
   }
 
-  /** Reads the menus along the left and right edges. */
+  /** Reads the menus along the left and right edges, and closes the submenus opened from them. */
   private void readEdgeMenus(SharedPreferences prefs) {
     String unassigned = context.getString(R.string.shortcut_value_unassigned);
     leftEdgeMenu = EdgeMenus.read(prefs, MenuEdge.LEFT, unassigned);
     rightEdgeMenu = EdgeMenus.read(prefs, MenuEdge.RIGHT, unassigned);
+    openEdgeSubmenus.clear();
+  }
+
+  /** Closes the open edge submenus when the touch that just ended was no edge menu slide. */
+  private void closeEdgeSubmenusAfterOtherTouch() {
+    if (touchWithoutEdgeMenu && !openEdgeSubmenus.isEmpty()) {
+      if (GestureLog.getEnabled()) {
+        Log.d(DEBUG_GESTURE_TAG, "Edge submenus closed by another touch");
+      }
+      openEdgeSubmenus.clear();
+    }
+    touchWithoutEdgeMenu = false;
   }
 
   /**
@@ -878,7 +895,8 @@ public class TouchInteractionMonitor
    * when it lands on the keyboard, so that typing on the keys at the edge works as usual.
    */
   private int edgeMenuItemCount(MenuEdge edge) {
-    EdgeMenus.Menu menu = edge == MenuEdge.LEFT ? leftEdgeMenu : rightEdgeMenu;
+    EdgeMenus.Menu menu =
+        openEdgeSubmenus.menu(edge, edge == MenuEdge.LEFT ? leftEdgeMenu : rightEdgeMenu);
     if (menu.getSize() == 0) {
       List<String> practiceItems = GestureTrainerHooks.practiceMenuItems(edge);
       if (practiceItems != null) {
@@ -987,6 +1005,9 @@ public class TouchInteractionMonitor
     }
     if (action == ACTION_DOWN) {
       twoStrokeSwipes.onTouchDown();
+      // A touch whose end was not seen counts as ended without an edge menu.
+      closeEdgeSubmenusAfterOtherTouch();
+      touchWithoutEdgeMenu = true;
     } else if (action == ACTION_POINTER_DOWN) {
       // A gesture with more fingers is no second swipe.
       twoStrokeSwipes.flush();
@@ -994,6 +1015,7 @@ public class TouchInteractionMonitor
     handleMotionEvent(event);
     if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
       twoStrokeSwipes.onTouchUp();
+      closeEdgeSubmenusAfterOtherTouch();
     }
   }
 
@@ -2611,15 +2633,33 @@ public class TouchInteractionMonitor
 
         @Override
         public void onEdgeMenuEnded(MenuEdge edge, int item) {
-          @Nullable String command = touchEdgeMenu.command(item);
+          touchWithoutEdgeMenu = false;
+          EdgeMenus.Menu menu = touchEdgeMenu;
+          @Nullable String command = menu.command(item);
+          EdgeMenus.@Nullable Submenu submenu = menu.submenu(item);
           touchEdgeMenu = EdgeMenus.Menu.NONE;
           if (GestureTrainerHooks.isWaitingForAttempts()) {
             mainHandler.post(() -> GestureTrainerHooks.onEdgeMenuChoice(edge, item));
             return;
           }
-          if (command == null) {
+          if (submenu != null) {
+            MenuEdge shownOn = openEdgeSubmenus.open(edge, submenu);
+            if (GestureLog.getEnabled()) {
+              Log.d(
+                  DEBUG_GESTURE_TAG,
+                  "Edge menu " + edge.name() + ": submenu opened on " + shownOn.name());
+            }
+            speakEdgeMenuOn(shownOn, submenu);
             return;
           }
+          if (command == null) {
+            // Lifted away from the menu: back to the menu before.
+            if (openEdgeSubmenus.back(edge)) {
+              speakEdgeMenuOn(edge, openEdgeSubmenus.submenuOn(edge));
+            }
+            return;
+          }
+          openEdgeSubmenus.clear();
           if (GestureLog.getEnabled()) {
             Log.d(DEBUG_GESTURE_TAG, "Edge menu " + edge.name() + ": " + command);
           }
@@ -2638,6 +2678,42 @@ public class TouchInteractionMonitor
               });
         }
       };
+
+  /**
+   * Says which menu {@code edge} now shows: {@code submenu}, or the edge's own menu for null, which
+   * is said only while the edge is a menu.
+   */
+  private void speakEdgeMenuOn(MenuEdge edge, EdgeMenus.@Nullable Submenu submenu) {
+    Pipeline.@Nullable FeedbackReturner feedback = service.getFeedbackReturner();
+    if (feedback == null) {
+      return;
+    }
+    CharSequence text;
+    if (submenu != null) {
+      text =
+          context.getString(
+              edge == MenuEdge.LEFT
+                  ? R.string.edge_submenu_on_left_edge
+                  : R.string.edge_submenu_on_right_edge,
+              context.getString(R.string.template_radial_menu_submenu, submenu.getName()));
+    } else if ((edge == MenuEdge.LEFT ? leftEdgeMenu : rightEdgeMenu).getSize() > 0) {
+      text =
+          context.getString(
+              edge == MenuEdge.LEFT
+                  ? R.string.title_pref_edge_menu_left
+                  : R.string.title_pref_edge_menu_right);
+    } else {
+      return;
+    }
+    feedback.returnFeedback(
+        Performance.EVENT_ID_UNTRACKED,
+        Feedback.speech(
+                text,
+                SpeakOptions.create()
+                    .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
+                    .setFlags(FeedbackItem.FLAG_NO_HISTORY | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL))
+            .vibration(R.array.view_actionable_pattern));
+  }
 
   /**
    * With Speak command at each click on, speaks the name of the command that lifting at {@code

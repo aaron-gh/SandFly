@@ -2994,4 +2994,7 @@
     <string name="edge_menu_links_list">Lista de linkuri</string>
     <string name="edge_menu_controls_list">Lista de comenzi</string>
     <string name="edge_menu_tables_list">Lista de tabele</string>
+    <string name="title_pref_edge_submenu_other_edge">Deschide pe cealaltă margine</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, marginea din stânga</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, marginea din dreapta</string>
 </resources>

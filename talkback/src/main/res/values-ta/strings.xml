@@ -2982,4 +2982,7 @@
     <string name="edge_menu_links_list">இணைப்புகளின் பட்டியல்</string>
     <string name="edge_menu_controls_list">கட்டுப்பாடுகளின் பட்டியல்</string>
     <string name="edge_menu_tables_list">அட்டவணைகளின் பட்டியல்</string>
+    <string name="title_pref_edge_submenu_other_edge">மற்ற விளிம்பில் திற</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, இடது விளிம்பு</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, வலது விளிம்பு</string>
 </resources>

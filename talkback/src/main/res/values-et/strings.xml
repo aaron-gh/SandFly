@@ -2982,4 +2982,7 @@
     <string name="edge_menu_links_list">Linkide loend</string>
     <string name="edge_menu_controls_list">Juhtelementide loend</string>
     <string name="edge_menu_tables_list">Tabelite loend</string>
+    <string name="title_pref_edge_submenu_other_edge">Ava teisel serval</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, vasak serv</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, parem serv</string>
 </resources>

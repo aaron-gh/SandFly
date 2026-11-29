@@ -2994,4 +2994,7 @@
     <string name="edge_menu_links_list">רשימת הקישורים</string>
     <string name="edge_menu_controls_list">רשימת אמצעי הבקרה</string>
     <string name="edge_menu_tables_list">רשימת הטבלאות</string>
+    <string name="title_pref_edge_submenu_other_edge">פתיחה בקצה השני</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, הקצה השמאלי</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, הקצה הימני</string>
 </resources>

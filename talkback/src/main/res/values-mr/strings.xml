@@ -2985,4 +2985,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="edge_menu_links_list">लिंकशी संबंधित सूची</string>
     <string name="edge_menu_controls_list">नियंत्रणाशी संबंधित सूची</string>
     <string name="edge_menu_tables_list">सारणीशी संबंधित सूची</string>
+    <string name="title_pref_edge_submenu_other_edge">दुसऱ्या काठावर उघडा</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, डावा काठ</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, उजवा काठ</string>
 </resources>

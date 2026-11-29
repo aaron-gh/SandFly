@@ -3006,4 +3006,7 @@
     <string name="edge_menu_links_list">Zoznam odkazov</string>
     <string name="edge_menu_controls_list">Zoznam ovládacích prvkov</string>
     <string name="edge_menu_tables_list">Zoznam tabuliek</string>
+    <string name="title_pref_edge_submenu_other_edge">Otvoriť na druhom okraji</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ľavý okraj</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, pravý okraj</string>
 </resources>

@@ -2836,4 +2836,7 @@
     <string name="edge_menu_links_list">Lista linków</string>
     <string name="edge_menu_controls_list">Lista elementów sterujących</string>
     <string name="edge_menu_tables_list">Lista tabel</string>
+    <string name="title_pref_edge_submenu_other_edge">Otwieraj na drugiej krawędzi</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, lewa krawędź</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, prawa krawędź</string>
 </resources>

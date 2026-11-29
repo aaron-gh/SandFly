@@ -2974,4 +2974,7 @@
     <string name="edge_menu_links_list">링크 목록</string>
     <string name="edge_menu_controls_list">컨트롤 목록</string>
     <string name="edge_menu_tables_list">표 목록</string>
+    <string name="title_pref_edge_submenu_other_edge">반대쪽 가장자리에서 열기</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, 왼쪽 가장자리</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, 오른쪽 가장자리</string>
 </resources>
