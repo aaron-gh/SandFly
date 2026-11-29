@@ -2801,6 +2801,14 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     PASTE(R.string.shortcut_value_paste, android.R.string.paste),
     SUBMIT_TEXT(R.string.shortcut_value_submit_text, R.string.shortcut_submit_text),
     CLEAR_TEXT(R.string.shortcut_value_clear_text, R.string.shortcut_clear_text),
+    COPY_TO_START_OF_DOCUMENT(
+        R.string.shortcut_value_copy_to_start_of_document, R.string.shortcut_copy_to_start_of_document),
+    COPY_TO_END_OF_DOCUMENT(
+        R.string.shortcut_value_copy_to_end_of_document, R.string.shortcut_copy_to_end_of_document),
+    DELETE_TO_START_OF_DOCUMENT(
+        R.string.shortcut_value_delete_to_start_of_document, R.string.shortcut_delete_to_start_of_document),
+    DELETE_TO_END_OF_DOCUMENT(
+        R.string.shortcut_value_delete_to_end_of_document, R.string.shortcut_delete_to_end_of_document),
     CHARACTER_COUNT(R.string.shortcut_value_character_count, R.string.shortcut_character_count),
     COPY_LAST_SPOKEN_UTTERANCE(
         R.string.shortcut_value_copy_last_spoken_phrase, R.string.title_copy_last_spoken_phrase),

@@ -2906,6 +2906,10 @@
   <string name="shortcut_value_submit_text" translatable="false">SUBMIT_TEXT</string>
   <string name="shortcut_value_new_line" translatable="false">NEW_LINE</string>
   <string name="shortcut_value_clear_text" translatable="false">CLEAR_TEXT</string>
+  <string name="shortcut_value_copy_to_start_of_document" translatable="false">COPY_TO_START_OF_DOCUMENT</string>
+  <string name="shortcut_value_copy_to_end_of_document" translatable="false">COPY_TO_END_OF_DOCUMENT</string>
+  <string name="shortcut_value_delete_to_start_of_document" translatable="false">DELETE_TO_START_OF_DOCUMENT</string>
+  <string name="shortcut_value_delete_to_end_of_document" translatable="false">DELETE_TO_END_OF_DOCUMENT</string>
   <string name="shortcut_value_switch_keyboard" translatable="false">SWITCH_KEYBOARD</string>
   <string name="shortcut_value_character_count" translatable="false">CHARACTER_COUNT</string>
   <string name="shortcut_value_read_text_field" translatable="false">READ_TEXT_FIELD</string>

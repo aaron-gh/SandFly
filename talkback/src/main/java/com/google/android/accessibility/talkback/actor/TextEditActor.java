@@ -803,7 +803,8 @@ public class TextEditActor {
         Feedback.speech(
             SpannableUtils.getSpannedFormattedString(
                 service.getString(R.string.template_text_copied),
-                CompositorUtils.refineInputText(service, range)),
+                SpeechCleanupUtils.shortenLongTextFeedback(
+                    service, CompositorUtils.refineInputText(service, range))),
             SPEAK_OPTIONS));
     return true;
   }
@@ -856,7 +857,8 @@ public class TextEditActor {
         Feedback.speech(
             SpannableUtils.getSpannedFormattedString(
                 service.getString(R.string.template_text_removed),
-                CompositorUtils.refineInputText(service, range)),
+                SpeechCleanupUtils.shortenLongTextFeedback(
+                    service, CompositorUtils.refineInputText(service, range))),
             SPEAK_OPTIONS));
     return true;
   }

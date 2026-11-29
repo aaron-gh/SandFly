@@ -3115,6 +3115,14 @@
     <string name="shortcut_new_line">New line</string>
     <!-- Label for the command that removes all text from the focused edit box. [CHAR_LIMIT=NONE] -->
     <string name="shortcut_clear_text">Clear text</string>
+    <!-- Label for the command that copies the text from the cursor to the start of the text in the focused edit box. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_copy_to_start_of_document">Copy to start of document</string>
+    <!-- Label for the command that copies the text from the cursor to the end of the text in the focused edit box. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_copy_to_end_of_document">Copy to end of document</string>
+    <!-- Label for the command that deletes the text from the cursor to the start of the text in the focused edit box. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_delete_to_start_of_document">Delete to start of document</string>
+    <!-- Label for the command that deletes the text from the cursor to the end of the text in the focused edit box. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_delete_to_end_of_document">Delete to end of document</string>
     <!-- Label for the command that says how many characters and words the text in the focused edit box has. [CHAR LIMIT=NONE] -->
     <string name="shortcut_character_count">Character count</string>
     <!-- Spoken by the Character count command: the length of the text in the focused edit box. %1$s is the number of characters, such as "12 characters", %2$s the number of words, such as "3 words". [CHAR LIMIT=NONE] -->
