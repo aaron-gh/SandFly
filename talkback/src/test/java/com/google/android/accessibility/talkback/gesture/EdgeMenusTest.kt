@@ -26,6 +26,7 @@ import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut as Key
 import com.google.android.accessibility.talkback.speech.VoiceProfileNames
+import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.VoiceProfiles
 import org.junit.Assert.assertEquals
@@ -81,7 +82,7 @@ class EdgeMenusTest {
     assertFalse(EdgeMenus.read(prefs, MenuEdge.RIGHT, "UNASSIGNED").horizontal)
   }
 
-  private val context = RuntimeEnvironment.getApplication()
+  private val context = RuntimeEnvironment.getApplication().also { FormFactorUtils.initialize(it) }
   private val shared = SharedPreferencesUtils.getSharedPreferences(context)
 
   @Test
