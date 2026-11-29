@@ -614,7 +614,17 @@ public class GestureController {
         || action.equals(service.getString(R.string.shortcut_value_paste))
         || action.equals(service.getString(R.string.shortcut_value_select_all))
         || action.equals(service.getString(R.string.shortcut_value_clear_selection))
-        || action.equals(service.getString(R.string.shortcut_value_add_to_clipboard));
+        || action.equals(service.getString(R.string.shortcut_value_add_to_clipboard))
+        || action.equals(service.getString(R.string.shortcut_value_copy_to_start_of_document))
+        || action.equals(service.getString(R.string.shortcut_value_copy_to_end_of_document));
+  }
+
+  /** Copy or Delete to start or end of document. */
+  private boolean isDocumentEdgeEdit(String action) {
+    return action.equals(service.getString(R.string.shortcut_value_copy_to_start_of_document))
+        || action.equals(service.getString(R.string.shortcut_value_copy_to_end_of_document))
+        || action.equals(service.getString(R.string.shortcut_value_delete_to_start_of_document))
+        || action.equals(service.getString(R.string.shortcut_value_delete_to_end_of_document));
   }
 
   /** Runs {@code action}, over an input overlay as well. */
@@ -648,17 +658,6 @@ public class GestureController {
       // These record speech too, which voice editing does between its commands.
       VoiceEditing.end();
     }
-    boolean copyToStart =
-        action.equals(service.getString(R.string.shortcut_value_copy_to_start_of_document));
-    boolean copyToEnd =
-        action.equals(service.getString(R.string.shortcut_value_copy_to_end_of_document));
-    boolean deleteToEnd =
-        action.equals(service.getString(R.string.shortcut_value_delete_to_end_of_document));
-    boolean documentEdgeEdit =
-        copyToStart
-            || copyToEnd
-            || deleteToEnd
-            || action.equals(service.getString(R.string.shortcut_value_delete_to_start_of_document));
     boolean result = true;
     if (action.equals(service.getString(R.string.switch_gesture_set))) {
       speak(
@@ -1368,7 +1367,13 @@ public class GestureController {
       } else {
         result = pipeline.returnFeedback(eventId, Feedback.edit(node, CLEAR_TEXT));
       }
-    } else if (documentEdgeEdit) {
+    } else if (isDocumentEdgeEdit(action)) {
+      boolean copyToStart =
+          action.equals(service.getString(R.string.shortcut_value_copy_to_start_of_document));
+      boolean copyToEnd =
+          action.equals(service.getString(R.string.shortcut_value_copy_to_end_of_document));
+      boolean deleteToEnd =
+          action.equals(service.getString(R.string.shortcut_value_delete_to_end_of_document));
       AccessibilityNodeInfoCompat node = getEditTextFocus();
       Feedback.EditText.Builder edit =
           node == null

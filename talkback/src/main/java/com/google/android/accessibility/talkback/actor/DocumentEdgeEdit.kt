@@ -31,7 +31,7 @@ import java.util.Locale
  * Copy to start of document, Copy to end of document, Delete to start of document and Delete to
  * end of document: the text from the cursor to the start or end of the text of an edit field, as
  * the voice commands "copy to the start" and "delete to the end" find it. Copied text is without
- * the white space at its ends.
+ * the white space at its ends. Deleting needs the cursor of a field with input focus.
  */
 object DocumentEdgeEdit {
   /** Receives what to say. */
@@ -41,8 +41,8 @@ object DocumentEdgeEdit {
 
   /**
    * The edit that copies ([copy]) or deletes the text of [field] from the cursor to its start, or
-   * its [end], or null after announcing why there is none: a password field, or the cursor at
-   * that start or end already.
+   * its [end], or null after announcing why there is none: a password field, a delete without a
+   * known cursor, or the cursor at that start or end already.
    */
   @JvmStatic
   fun feedback(
@@ -54,6 +54,11 @@ object DocumentEdgeEdit {
   ): Feedback.EditText.Builder? {
     if (field.isPassword) {
       announcer.announce(context.getString(R.string.voice_commands_text_password))
+      return null
+    }
+    if (!copy && !hasKnownCursor(field.isFocused, field.textSelectionStart, field.textSelectionEnd)) {
+      // Deleting from an end of the text that stands in for the cursor could empty the field.
+      announcer.announce(context.getString(R.string.document_edge_edit_no_cursor))
       return null
     }
     val text = if (field.isShowingHintText) "" else field.text?.toString().orEmpty()
@@ -79,6 +84,15 @@ object DocumentEdgeEdit {
       }
     }
   }
+
+  /**
+   * Whether the cursor of a field is known: the field has input focus and reports a selection. A
+   * field with accessibility focus only can report no cursor (-1) or 0 wherever the cursor was.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun hasKnownCursor(focused: Boolean, selectionStart: Int, selectionEnd: Int): Boolean =
+    focused && selectionStart >= 0 && selectionEnd >= 0
 
   /**
    * What copying ([copy]) or deleting from the selection of [text] to its start, or its [end],
