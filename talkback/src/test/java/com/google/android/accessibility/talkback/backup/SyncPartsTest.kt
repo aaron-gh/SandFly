@@ -18,7 +18,9 @@ package com.google.android.accessibility.talkback.backup
 
 import android.content.Context
 import com.google.android.accessibility.talkback.backup.SyncParts.Part
+import com.google.android.accessibility.talkback.gesture.AppGestures
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
+import com.google.android.accessibility.talkback.macros.Macros
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.VoiceProfiles
@@ -60,6 +62,17 @@ class SyncPartsTest {
     assertFalse(VoiceProfiles.PREF_ACTIVE in settings)
     assertEquals(setOf(GestureProfiles.KEY), keys(Part.GESTURE_PROFILES))
     assertEquals(setOf(VoiceProfiles.PREF_IDS, VoiceProfiles.key("1", VoiceProfiles.NAME)), keys(Part.VOICE_PROFILES))
+  }
+
+  @Test
+  fun macrosAndGesturesInAppsAreTheirOwnParts() {
+    prefs.edit().putString("a_string", "x").putString(Macros.KEY, "[]").putString(AppGestures.KEY, "{}").commit()
+    val settings = keys(Part.SETTINGS)
+    assertTrue("a_string" in settings)
+    assertFalse(Macros.KEY in settings)
+    assertFalse(AppGestures.KEY in settings)
+    assertEquals(setOf(Macros.KEY), keys(Part.MACROS))
+    assertEquals(setOf(AppGestures.KEY), keys(Part.APP_GESTURES))
   }
 
   @Test

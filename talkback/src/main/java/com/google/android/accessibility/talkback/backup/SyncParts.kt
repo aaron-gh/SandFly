@@ -24,8 +24,10 @@ import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.commands.RemovedCommands
+import com.google.android.accessibility.talkback.gesture.AppGestures
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
 import com.google.android.accessibility.talkback.labeling.LabelBackup
+import com.google.android.accessibility.talkback.macros.Macros
 import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
@@ -50,14 +52,16 @@ import org.json.JSONObject
  * [applyFile].
  *
  * Settings leave out what [SettingsBackup] leaves out of settings profiles (the state of this
- * phone, API keys, the updater's state), the gesture and voice profiles, which are parts of their
- * own, which of them is in use, and preference files that hold content or state rather than
- * settings.
+ * phone, API keys, the updater's state), the gesture and voice profiles, gestures and keyboard
+ * shortcuts in apps, and macros, which are parts of their own, which profiles are in use, and
+ * preference files that hold content or state rather than settings.
  */
 object SyncParts {
   enum class Part(val id: String, val files: Boolean = false) {
     SETTINGS("settings"),
     GESTURE_PROFILES("gesture_profiles"),
+    APP_GESTURES("app_gestures"),
+    MACROS("macros"),
     VOICE_PROFILES("voice_profiles"),
     SETTINGS_PROFILES("settings_profiles"),
     LABELS("labels"),
@@ -139,6 +143,15 @@ object SyncParts {
   private val SKIPPED_KEY_PREFIXES =
     listOf("pref_sandfly_keyboard_recent_", "pref_brailleime_calibration_points_")
 
+  /** The parts that are one setting of the main file each, which Settings leaves out. */
+  private val SETTING_OF =
+    mapOf(
+      Part.GESTURE_PROFILES to GestureProfiles.KEY,
+      // Gestures in apps and Keyboard shortcuts in apps.
+      Part.APP_GESTURES to AppGestures.KEY,
+      Part.MACROS to Macros.KEY,
+    )
+
   // ---------------------------------------------------------------------------------------------
   // Values parts
 
@@ -147,7 +160,8 @@ object SyncParts {
   @Throws(IOException::class)
   fun values(context: Context, part: Part): Map<String, JSONObject> =
     when (part) {
-      Part.SETTINGS, Part.GESTURE_PROFILES, Part.VOICE_PROFILES -> settingValues(context, part)
+      Part.SETTINGS, Part.GESTURE_PROFILES, Part.APP_GESTURES, Part.MACROS, Part.VOICE_PROFILES ->
+        settingValues(context, part)
       Part.SETTINGS_PROFILES -> ItemFiles.syncSettingsProfiles(context)
       Part.LABELS -> LabelBackup.syncValues(context)
       Part.SCRIPTS -> ScriptHostFactory.syncValues(context)
@@ -197,7 +211,7 @@ object SyncParts {
   fun applyValues(context: Context, part: Part, changes: Map<String, JSONObject?>) {
     if (changes.isEmpty()) return
     when (part) {
-      Part.SETTINGS, Part.GESTURE_PROFILES, Part.VOICE_PROFILES ->
+      Part.SETTINGS, Part.GESTURE_PROFILES, Part.APP_GESTURES, Part.MACROS, Part.VOICE_PROFILES ->
         writeSettingValues(context, part, changes)
       Part.SETTINGS_PROFILES -> ItemFiles.applySyncSettingsProfiles(context, changes)
       Part.LABELS -> LabelBackup.applySync(context, changes)
@@ -267,12 +281,12 @@ object SyncParts {
     if (SettingsBackup.isLeftOut(context, name, key, forProfile = true)) return false
     val isDefault = name == SettingsBackup.defaultName(context)
     return when (part) {
-      Part.GESTURE_PROFILES -> key == GestureProfiles.KEY
+      Part.GESTURE_PROFILES, Part.APP_GESTURES, Part.MACROS -> key == SETTING_OF[part]
       Part.VOICE_PROFILES -> isVoiceProfileKey(key)
       else ->
         key !in SKIPPED_KEYS &&
           SKIPPED_KEY_PREFIXES.none { key.startsWith(it) } &&
-          (!isDefault || (key != GestureProfiles.KEY && !isVoiceProfileKey(key)))
+          (!isDefault || (key !in SETTING_OF.values && !isVoiceProfileKey(key)))
     }
   }
 
