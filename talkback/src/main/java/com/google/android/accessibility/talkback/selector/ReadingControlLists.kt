@@ -32,9 +32,9 @@ import org.json.JSONObject
  * screen. The commands go through a list's controls in its own order.
  */
 object ReadingControlLists {
-  private const val KEY = "pref_reading_control_lists"
+  const val KEY = "pref_reading_control_lists"
   // The ID of the list in use; none for the main list.
-  private const val IN_USE_KEY = "pref_reading_control_list_in_use"
+  const val IN_USE_KEY = "pref_reading_control_list_in_use"
   // Start and end the value of a list's commands. They must never change once released.
   private const val PREFIX = "READING_CONTROL_LIST:"
   private const val NEXT = ":NEXT"

@@ -76,6 +76,29 @@ class SyncPartsTest {
   }
 
   @Test
+  fun menusReadingControlsAndKeymapsAreTheirOwnParts() {
+    val parts =
+      mapOf(
+        Part.READING_CONTROLS to listOf("pref_selector_granularity_key", "pref_reading_controls_order", "pref_custom_reading_controls", "pref_reading_control_letter_GRANULARITY"),
+        Part.READING_CONTROL_LISTS to listOf("pref_reading_control_lists"),
+        Part.SANDFLY_MENU to listOf("pref_sandfly_menu_tree", "pref_custom_menus", "pref_sandfly_menu_order", "pref_show_context_menu_navigation_category"),
+        Part.EDGE_MENUS to listOf("pref_edge_menu_left"),
+        Part.KEYMAPS to listOf("pref_select_keymap", "nvda_key_combo_model|x|key_combo_code", "pref_custom_keymap_ids", "pref_nvda_keymap_trigger_modifier"),
+      )
+    val edit = prefs.edit().putString("a_string", "x").putString("pref_reading_control_list_in_use", "l1")
+    for (key in parts.values.flatten()) edit.putString(key, "v")
+    edit.commit()
+    val settings = keys(Part.SETTINGS)
+    assertTrue("a_string" in settings)
+    for ((part, list) in parts) {
+      assertEquals(part.id, list.toSet(), keys(part))
+      for (key in list) assertFalse(key, key in settings)
+    }
+    // Which list is in use stays on the phone.
+    assertFalse("pref_reading_control_list_in_use" in settings)
+  }
+
+  @Test
   fun stateSecretsAndContentFilesStayOnThePhone() {
     prefs
       .edit()

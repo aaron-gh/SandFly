@@ -43,7 +43,7 @@ object EdgeMenus {
   /** The most levels of submenus used. */
   const val MAX_DEPTH = 12
 
-  private const val PREFIX = "pref_edge_menu_"
+  const val PREFIX = "pref_edge_menu_"
   private const val SUBMENU_LIST_PREFIX = "sub_"
   private const val SUBMENU_VALUE_PREFIX = "EDGE_SUBMENU:"
 
