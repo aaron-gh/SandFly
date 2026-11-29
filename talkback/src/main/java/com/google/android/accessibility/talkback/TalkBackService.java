@@ -5864,7 +5864,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
 
     if (ipcClientCallback.hasTrainingPageSwitched) {
-      prefs.edit().putBoolean(getString(R.string.has_training_page_switched), true);
+      prefs.edit().putBoolean(getString(R.string.has_training_page_switched), true).apply();
     }
     prefs
         .edit()

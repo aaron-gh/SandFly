@@ -4387,6 +4387,8 @@
     <string name="talkback_off_timestamp">talkback_off_timestamp</string>
     <!-- TalkBack user has switched and navigated the training pages. -->
     <string name="has_training_page_switched">has_training_page_switched</string>
+    <!-- The user has set Show instructions for turning off SandFly, so it isn't turned off automatically. -->
+    <string name="pref_show_exit_watermark_user_set_key">pref_show_exit_watermark_user_set</string>
 
     <!-- Default volume preference. -->
     <integer name="pef_default_a11y_volume">-1</integer>
