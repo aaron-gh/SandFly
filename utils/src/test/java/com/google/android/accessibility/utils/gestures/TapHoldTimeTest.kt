@@ -31,6 +31,7 @@ import com.google.common.collect.ImmutableList
 import java.util.concurrent.TimeUnit
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -155,7 +156,48 @@ class TapHoldTimeTest {
     assertEquals(delay, GestureConfiguration.getTapHoldTimeMs())
     GestureConfiguration.setTapHoldTimeMs(60_000)
     assertEquals(delay, GestureConfiguration.getTapHoldTimeMs())
+    GestureConfiguration.setTapHoldTimeMs(150)
+    assertEquals(delay, GestureConfiguration.getTapHoldTimeMs())
+    GestureConfiguration.setTapHoldTimeMs(2500)
+    assertEquals(delay, GestureConfiguration.getTapHoldTimeMs())
     GestureConfiguration.setTapHoldTimeMs(200)
     assertEquals(200, GestureConfiguration.getTapHoldTimeMs())
+    GestureConfiguration.setTapHoldTimeMs(2000)
+    assertEquals(2000, GestureConfiguration.getTapHoldTimeMs())
+  }
+
+  @Test
+  fun shortTapAndHoldTimeWaitsPastTheMultiFingerTapTimeout() {
+    GestureConfiguration.setTapHoldTimeMs(200)
+    val lift = GestureConfiguration.multiFingerTapLiftTimeoutMs(2).toLong()
+    val hold = GestureConfiguration.multiFingerTapHoldTimeMs(2).toLong()
+    assertTrue(hold > lift)
+    assertTrue(hold >= 200)
+    doubleTapAndHold()
+    idle(lift)
+    assertEquals(listOf<Int>(), completed)
+    idle(hold - lift + 20)
+    assertEquals(listOf(GESTURE_2_FINGER_DOUBLE_TAP_AND_HOLD), completed)
+  }
+
+  @Test
+  fun tapThatLiftsWithinTheMultiFingerTapTimeoutIsNoHold() {
+    GestureConfiguration.setTapHoldTimeMs(200)
+    val lift = GestureConfiguration.multiFingerTapLiftTimeoutMs(2).toLong()
+    doubleTapAndHold()
+    // Each lift comes within the tap timeout of the event before it, as MultiFingerMultiTap
+    // accepts, and the last one after the hold time.
+    idle(lift - 10)
+    send(ACTION_POINTER_UP, 1, 2)
+    idle(lift - 10)
+    send(ACTION_UP, 0, 1)
+    idle(1000)
+    assertEquals(listOf<Int>(), completed)
+  }
+
+  @Test
+  fun longTapAndHoldTimeIsUsedForMultiFingerHolds() {
+    GestureConfiguration.setTapHoldTimeMs(1500)
+    assertEquals(1500, GestureConfiguration.multiFingerTapHoldTimeMs(4))
   }
 }

@@ -43,7 +43,21 @@ class MultiFingerMultiTapAndHold extends MultiFingerMultiTap {
   protected void onPointerDown(EventId eventId, MotionEvent event) {
     super.onPointerDown(eventId, event);
     if (isTargetFingerCountReached && completedTapCount + 1 == mTargetTapCount) {
-      completeAfterLongPressTimeout(eventId, event);
+      // Not before a tap that MultiFingerMultiTap accepts could still lift, whatever the Tap and
+      // hold time.
+      completeAfter(
+          GestureConfiguration.multiFingerTapHoldTimeMs(targetFingerCount), eventId, event);
+    }
+  }
+
+  @Override
+  protected void onPointerUp(EventId eventId, MotionEvent event) {
+    if (isTargetFingerCountReached && completedTapCount + 1 == mTargetTapCount) {
+      // A finger lifted from the last tap before the hold completed: this is no hold, and the
+      // other fingers may still lift as a tap that MultiFingerMultiTap accepts.
+      cancelGesture(event);
+    } else {
+      super.onPointerUp(eventId, event);
     }
   }
 

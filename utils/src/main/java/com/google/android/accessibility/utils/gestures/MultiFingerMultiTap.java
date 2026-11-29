@@ -77,7 +77,7 @@ class MultiFingerMultiTap extends GestureMatcher {
     mTargetTapCount = taps;
     targetFingerCount = fingers;
     doubleTapSlop = ViewConfiguration.get(context).getScaledDoubleTapSlop() * fingers;
-    tapTimeout = targetFingerCount * ViewConfiguration.getTapTimeout();
+    tapTimeout = GestureConfiguration.multiFingerTapLiftTimeoutMs(targetFingerCount);
     touchSlop = ViewConfiguration.get(context).getScaledTouchSlop() * fingers;
 
     bases = new PointF[targetFingerCount];
