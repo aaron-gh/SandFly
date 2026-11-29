@@ -1260,7 +1260,7 @@ Most shortcuts use the SandFly key, which **Keyboard shortcuts** > **Choose Sand
 
 ### Shortcuts in a row and while editing
 
-In the SandFly and VoiceOver keymaps, and keymaps copied from them, a shortcut can be the SandFly key + R or the SandFly key + O followed by a third key within 3 seconds, such as SandFly key + O, then H. **Only while editing**, in the shortcut dialog, makes a shortcut without the SandFly key that works only while a text field is being edited, such as "Alt + Space while editing".
+In the SandFly and VoiceOver keymaps, and keymaps copied from them, a shortcut can be the SandFly key + R or the SandFly key + O followed by a third key within 3 seconds, such as SandFly key + O, then H. **Only while editing**, in the shortcut dialog, makes a shortcut without the SandFly key that works only while a text field is being edited, such as "Alt + Space while editing". **Record Enter, Backspace and Escape**, in the shortcut dialog, records those keys as part of a shortcut instead of saving, clearing and closing the dialog.
 
 ### Keyboard shortcuts in apps
 

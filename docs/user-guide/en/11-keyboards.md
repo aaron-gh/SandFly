@@ -114,6 +114,7 @@ In the dialog:
 - Backspace clears the shortcut, so the command has none. **Clear** does the same.
 - Ctrl + Backspace sets the default shortcut again, in the SandFly and VoiceOver keymaps and in keymaps copied from them.
 - Escape, or **Cancel**, closes the dialog without a change.
+- **Record Enter, Backspace and Escape**, off each time the dialog opens: while it is on, these keys are recorded as part of the shortcut, alone or with other keys, such as Enter alone in a keymap that you made, or Ctrl + Backspace. Select **Save**, **Clear** or **Cancel** instead, or press Back to close the dialog.
 
 If another command has the keys, SandFly shows "Currently assigned to" and the name of that command. When you save, the **Key already in use** dialog asks whether to take the keys from that command; select **OK** to assign them to the command you are changing.
 
@@ -142,7 +143,7 @@ In the keyboard phone keymaps, a shortcut can also be:
 - Modifier keys held down on their own for half a second, such as Alt + Shift held.
 - Another key held down, such as K held. While you type, held keys type as usual.
 
-To record these, press the keys the same way in the shortcut dialog. In these keymaps, Enter pressed once saves the shortcut a moment later; Enter pressed twice records Enter twice. Backspace clears the shortcut.
+To record these, press the keys the same way in the shortcut dialog. In these keymaps, Enter pressed once saves the shortcut a moment later; Enter pressed twice records Enter twice. Backspace clears the shortcut. With **Record Enter, Backspace and Escape** on, Enter and Backspace are recorded like other keys.
 
 ### Keyboard shortcuts in apps {#keyboards-app-shortcuts}
 
