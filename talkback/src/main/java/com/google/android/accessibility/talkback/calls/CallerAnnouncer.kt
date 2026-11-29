@@ -23,6 +23,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.telephony.TelephonyManager
+import android.util.Log
 import androidx.annotation.MainThread
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
@@ -65,6 +66,8 @@ constructor(
   private val listenerConnected: BooleanSupplier = BooleanSupplier {
     NotificationListService.instance != null
   },
+  /** The call notifications in the shade, without their text, for the log; null without access. */
+  private val callsInShade: () -> String? = { CallNotifications.describeCallsInShade(context) },
   private val clock: () -> Long = SystemClock::uptimeMillis,
   private val handler: Handler = Handler(Looper.getMainLooper()),
 ) : CallStateMonitor.CallStateChangedListener {
@@ -131,6 +134,37 @@ constructor(
     lastCallerAt = clock()
   }
 
+  /**
+   * Logs, at debug level and without its text, a call notification of [packageName] from an
+   * accessibility event: whether it is [incoming], has a title, text and a full-screen intent, and
+   * the call state and audio mode.
+   */
+  @MainThread
+  fun logCallNotification(packageName: CharSequence?, notification: Notification, incoming: Boolean) {
+    if (LogUtils.getLogLevel() > Log.DEBUG) return
+    val (title, text) =
+      try {
+        val extras = notification.extras
+        !extras?.getCharSequence(Notification.EXTRA_TITLE).isNullOrBlank() to
+          !extras?.getCharSequence(Notification.EXTRA_TEXT).isNullOrBlank()
+      } catch (e: RuntimeException) {
+        // BadParcelableException from an app's extras.
+        null to null
+      }
+    LogUtils.d(
+      TAG,
+      "Call notification of %s: incoming call %b, title %s, text %s, full screen %b," +
+        " call state %d, audio mode %d",
+      packageName,
+      incoming,
+      title,
+      text,
+      notification.fullScreenIntent != null,
+      callState.asInt,
+      audioMode.asInt,
+    )
+  }
+
   /** Whether the notification of an incoming call is announced as it arrives. */
   fun announcesIncomingCalls(): Boolean = mode(context) != Mode.OFF
 
@@ -167,12 +201,26 @@ constructor(
     val state = callState.asInt
     val mode = audioMode.asInt
     val recent = lastCaller?.takeIf { clock() - lastCallerAt < RECENT_MS }
+    val inShade = callerInShade()
+    val connected = listenerConnected.asBoolean
+    if (LogUtils.getLogLevel() <= Log.DEBUG) LogUtils.d(
+      TAG,
+      "Say caller: call state %d, audio mode %d, caller in the shade %b, recent caller %b," +
+        " last caller %d ms ago, listener %b, calls in the shade: %s",
+      state,
+      mode,
+      inShade != null,
+      recent != null,
+      if (lastCaller == null) -1L else clock() - lastCallerAt,
+      connected,
+      if (connected) callsInShade() else null,
+    )
     return choose(
-      inShade = callerInShade(),
+      inShade = inShade,
       recent = recent,
       ringing = AnswerCall.isRinging(state, mode),
       inCall = isInCall(state, mode),
-      listenerConnected = listenerConnected.asBoolean,
+      listenerConnected = connected,
     )
       ?: context.getString(
         if (AnswerCall.isRinging(state, mode)) R.string.say_caller_unknown

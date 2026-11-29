@@ -50,6 +50,8 @@ object CallNotifications {
   /** How long a ringing call's notification from an accessibility event is used for. */
   private const val EVENT_RINGING_MS = 60_000L
   private const val MAX_EVENTS = 8
+  /** Call notifications [describeCallsInShade] describes at most. */
+  private const val MAX_DESCRIBED = 5
   /**
    * How long a command keeps the notification listener connected. Short: while it is connected and
    * the device is locked, notifications are read from it rather than from their events.
@@ -171,6 +173,28 @@ object CallNotifications {
       ?.filter { it.notice.packageName != context.packageName && CallNotices.isIncoming(it.notice) }
       ?.maxByOrNull { it.notice.postTime }
       ?.notification
+
+  /**
+   * The call notifications in the shade, for the log: each one's app, call type, whether it has a
+   * full-screen intent, answer, decline and hang-up intents, how many actions, and whether it counts
+   * as an incoming call. No text. Null when the notification listener isn't connected.
+   */
+  @JvmStatic
+  @MainThread
+  fun describeCallsInShade(context: Context): String? =
+    shadeCandidates()?.let { calls ->
+      if (calls.isEmpty()) "none"
+      else
+        calls.take(MAX_DESCRIBED).joinToString("; ") {
+          val notice = it.notice
+          "${notice.packageName} type=${notice.callType} category=${notice.callCategory}" +
+            " fullScreen=${notice.fullScreen} ongoing=${notice.ongoing}" +
+            " answer=${notice.hasAnswerIntent} decline=${notice.hasDeclineIntent}" +
+            " hangUp=${notice.hasHangUpIntent} actions=${notice.actionTitles.size}" +
+            " incoming=${CallNotices.isIncoming(notice)}" +
+            if (notice.packageName == context.packageName) " own" else ""
+        }
+    }
 
   /** Whether [notification], from an accessibility event of [packageName], is an incoming call. */
   @JvmStatic

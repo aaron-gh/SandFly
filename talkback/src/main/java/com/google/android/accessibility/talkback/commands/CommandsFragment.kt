@@ -39,6 +39,7 @@ import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFra
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
  * Commands: a search field, which stays at the top, then one entry per category of commands, or
@@ -63,6 +64,7 @@ class CommandsFragment : TalkbackBaseFragment() {
     preferenceManager.setStorageDeviceProtected()
     val context = requireContext()
     query = savedInstanceState?.getString(STATE_QUERY).orEmpty()
+    LogUtils.d(TAG, "Commands screen created, %d characters of search restored", query.length)
     categories = Commands.categories(context)
     preferenceScreen = preferenceManager.createPreferenceScreen(context)
     show(announce = false)
@@ -72,6 +74,7 @@ class CommandsFragment : TalkbackBaseFragment() {
       categories = Commands.categories(context)
       // The categories, unless one came or went, stay as they are.
       if (SettingsSearch.words(query.trim()).isNotEmpty() || categories.map { it.titleRes } != shown) {
+        LogUtils.d(TAG, "App shortcuts changed; showing the list again")
         shownQuery = null
         show(announce = false)
       }
@@ -153,9 +156,11 @@ class CommandsFragment : TalkbackBaseFragment() {
     shownQuery = trimmed
     screen.removeAll()
     if (SettingsSearch.words(trimmed).isEmpty()) {
+      LogUtils.d(TAG, "Showing the categories")
       addCategories(context, screen)
     } else {
       val found = CommandSearch.find(categories, trimmed)
+      LogUtils.d(TAG, "Showing %d commands found for %d characters", found.size, trimmed.length)
       for (result in found) {
         screen.addPreference(
           AccessibilitySuitePreference(context).apply {
@@ -196,6 +201,7 @@ class CommandsFragment : TalkbackBaseFragment() {
   }
 
   private companion object {
+    const val TAG = "CommandsFragment"
     const val STATE_QUERY = "commands_search_query"
 
     /** How long after the last change to the search field its results are shown. */
