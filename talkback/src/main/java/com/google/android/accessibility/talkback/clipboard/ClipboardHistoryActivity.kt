@@ -29,16 +29,20 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SwitchCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.backup.ItemFileLauncher
 import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
+import com.google.android.accessibility.talkback.shizuku.ShizukuClipboard
+import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 import com.google.android.accessibility.utils.ClipboardHistory
 import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
 
 /**
  * The parts of the clipboard history that need an activity, opened from [ClipboardHistoryOverlay]
- * while its window is closed: Edit, a dialog that changes the text of an entry, Limits, a dialog
- * that sets how many texts the history keeps and for how many days, and Export to file,
+ * while its window is closed: Edit, a dialog that changes the text of an entry, Settings, a dialog
+ * that sets how many texts the history keeps and for how many days, and whether copies in other
+ * apps are added while Shizuku allows SandFly, and Export to file,
  * which saves the whole history, or the texts [ClipboardHistoryOverlay.exportedEntries], as a UTF-8
  * text file in the format [ClipboardHistory.exportText] describes. The window shows again when the
  * dialog closes or the file picker returns. Leaving a dialog for another screen discards the
@@ -72,7 +76,7 @@ class ClipboardHistoryActivity : AppCompatActivity() {
         val entry = ClipboardHistoryOverlay.editedEntry
         if (entry == null) finishWithoutWindow() else showEditor(entry)
       }
-      MODE_LIMITS -> showLimits()
+      MODE_SETTINGS -> showSettings()
       MODE_EXPORT -> {
         // After a configuration change the file picker is already open, and its result comes to
         // this activity.
@@ -136,10 +140,11 @@ class ClipboardHistoryActivity : AppCompatActivity() {
 
   /**
    * Shows the number fields for the most texts the history keeps, from 1 to
-   * [ClipboardHistory.MAX_ENTRIES], and the days it keeps them, empty for no limit. Larger numbers
-   * are saved as the largest.
+   * [ClipboardHistory.MAX_ENTRIES], and the days it keeps them, empty for no limit, and, while
+   * Shizuku allows SandFly, the switch Add copies from other apps. Larger numbers are saved as the
+   * largest. Save applies all of them.
    */
-  private fun showLimits() {
+  private fun showSettings() {
     val maxField =
       numberField(ClipboardHistory.MAX_ENTRIES.toString().length).apply {
         setText(ClipboardHistory.maxEntries(this@ClipboardHistoryActivity).toString())
@@ -162,13 +167,26 @@ class ClipboardHistoryActivity : AppCompatActivity() {
         )
         addLabelled(getString(R.string.clipboard_history_days), daysField)
       }
+    // Copies in other apps are read through Shizuku.
+    val otherApps =
+      if (ShizukuShell.isAllowed()) {
+        SwitchCompat(this).apply {
+          setText(R.string.title_clipboard_history_other_apps)
+          isChecked = ShizukuClipboard.isWanted(this@ClipboardHistoryActivity)
+          minHeight = (resources.displayMetrics.density * MIN_ROW_HEIGHT_DP).toInt()
+        }
+      } else {
+        null
+      }
+    otherApps?.let(fields::addView)
     val limits =
       AlertDialog.Builder(this)
-        .setTitle(R.string.clipboard_history_limits)
+        .setTitle(R.string.clipboard_history_settings)
         .setView(fields)
         .setPositiveButton(R.string.granular_editing_save) { _, _ ->
           val max = number(maxField) ?: return@setPositiveButton
           ClipboardHistory.setLimits(this, max, number(daysField) ?: 0)
+          otherApps?.let { ShizukuClipboard.setWanted(this, it.isChecked) }
           end(focusText = null)
         }
         .setNegativeButton(android.R.string.cancel) { _, _ -> end(focusText = null) }
@@ -257,10 +275,11 @@ class ClipboardHistoryActivity : AppCompatActivity() {
     const val EXTRA_MODE = "mode"
     const val MODE_EDIT = "edit"
     const val MODE_EXPORT = "export"
-    const val MODE_LIMITS = "limits"
+    const val MODE_SETTINGS = "settings"
     private const val MAX_LINES = 12
     /** The most digits of Days kept: up to 99,999 days. */
     private const val DAYS_DIGITS = 5
     private const val PADDING_DP = 24
+    private const val MIN_ROW_HEIGHT_DP = 48
   }
 }
