@@ -533,11 +533,17 @@ private constructor(
   companion object {
     private const val TAG = "BacktalkLocalOrder"
 
-    /** Reads a child with its siblings and some of its descendants, on Android 13 and later. */
+    /**
+     * Reads a child with its siblings and some of its descendants, on Android 13 and later. Android
+     * drops the extra nodes of an ordinary request when the next request has already been sent,
+     * which here it always has, so they are asked to be sent with the answer, as in
+     * [WindowNodePrefetcher].
+     */
     @SuppressLint("InlinedApi")
     private const val PREFETCH_CHILDREN =
       AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS or
-        AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID
+        AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID or
+        AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE
 
     /** Most nodes read before the whole order is built instead. */
     @VisibleForTesting const val MAX_NODES = 150
