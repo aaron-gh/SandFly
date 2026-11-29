@@ -178,4 +178,36 @@ class LanguageDetectorTest {
     assertEquals(setOf("Latn"), shared.keys)
     assertEquals(listOf("en-GB", "fr"), shared["Latn"]!!.map { it.toLanguageTag() })
   }
+
+  @Test
+  fun scriptWithNoKnownLanguage_lettersOnlyOneLanguageHasChooseIt() {
+    val czech = Locale.forLanguageTag("cs-CZ")
+    assertEquals(listOf("Привіт, як справи?=uk"), detect("Привіт, як справи?", czech))
+    assertEquals(listOf("Їжак їсть яблуко.=uk"), detect("Їжак їсть яблуко.", czech))
+    assertEquals(listOf("Ґанок є.=uk"), detect("Ґанок є.", czech))
+    assertEquals(listOf("Ўсё добра.=be"), detect("Ўсё добра.", czech))
+    assertEquals(listOf("Ђорђе ће доћи.=sr"), detect("Ђорђе ће доћи.", czech))
+    assertEquals(listOf("Ѓорѓи, ѕвезда.=mk"), detect("Ѓорѓи, ѕвезда.", czech))
+    assertEquals(listOf("Ұлы дала.=kk"), detect("Ұлы дала.", czech))
+  }
+
+  @Test
+  fun scriptWithNoKnownLanguage_staysTheUsualLanguage() {
+    val czech = Locale.forLanguageTag("cs-CZ")
+    assertEquals(listOf("Добрый день.=ru"), detect("Добрый день.", czech))
+    // One Ukrainian name in a Russian sentence with letters Ukrainian doesn't have.
+    assertEquals(
+      listOf("Мы были в Київі вчера, это было здорово.=ru"),
+      detect("Мы были в Київі вчера, это было здорово.", czech),
+    )
+  }
+
+  @Test
+  fun scriptWithNoKnownLanguage_scriptSetForItWins() {
+    val czech = Locale.forLanguageTag("cs-CZ")
+    assertEquals(
+      listOf("Привіт.=ru"),
+      detect("Привіт.", czech, state(scripts = mapOf("Cyrl" to "ru"))),
+    )
+  }
 }
