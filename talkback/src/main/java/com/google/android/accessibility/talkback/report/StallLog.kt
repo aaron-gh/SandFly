@@ -128,6 +128,9 @@ object StallLog {
       append(time).append(" pid ").append(Process.myPid())
       append(": main thread not responding for ").append(stalledMs / 1000).append(" s\n")
       if (first) append("App in front: ").append(AppGestures.appShown().ifEmpty { "unknown" }).append('\n')
+      if (first) {
+        PreferenceChangeLog.read()?.let { append("Last preference changes:\n").append(it).append('\n') }
+      }
       append(stacks())
       append('\n')
     }
