@@ -25,12 +25,14 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.database.ContentObserver
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.text.SpannableString
 import android.text.Spanned
@@ -269,7 +271,7 @@ object NotificationReader {
           key == VoiceProfiles.PREF_IDS ||
           VoiceProfiles.isProfileKey(key) ||
           key == NotificationSettings.Companion.Keys.STREAM ||
-          isSandFlyVoiceKey(key)
+          (isSandFlyVoiceKey(key) && usesOwnStream(prefs))
       ) {
         updateVoices(prefs)
       }
@@ -279,6 +281,27 @@ object NotificationReader {
         context?.let { NotificationListService.onSandFlyStarted(it) }
       }
     }
+
+  /**
+   * Follows a change of Android's default speech engine, which [SANDFLY_VOICE] speaks with when no
+   * voice profile is in use and SandFly has no engine of its own chosen.
+   */
+  private val defaultEngineObserver =
+    object : ContentObserver(handler) {
+      override fun onChange(selfChange: Boolean) {
+        val context = context ?: return
+        val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+        if (usesOwnStream(prefs)) updateVoices(prefs)
+      }
+    }
+
+  /**
+   * Whether notifications are read at another volume than SandFly's speech plays at, by
+   * [SANDFLY_VOICE] on an engine connection of its own.
+   */
+  private fun usesOwnStream(prefs: SharedPreferences): Boolean =
+    NotificationStream.of(prefs.getString(NotificationSettings.Companion.Keys.STREAM, null)) !=
+      NotificationStream.SPEECH
 
   /**
    * Called when SandFly starts, with how to speak and how to stop notification speech, whether
@@ -316,6 +339,13 @@ object NotificationReader {
       ContextCompat.RECEIVER_NOT_EXPORTED,
     )
     SharedPreferencesUtils.getSharedPreferences(app).registerOnSharedPreferenceChangeListener(settingsListener)
+    runCatching {
+      app.contentResolver.registerContentObserver(
+        Settings.Secure.getUriFor(Settings.Secure.TTS_DEFAULT_SYNTH),
+        false,
+        defaultEngineObserver,
+      )
+    }
     schedules =
       SpokenSchedules(
           app,
@@ -349,6 +379,7 @@ object NotificationReader {
     cachedSettings = null
     runCatching { app.unregisterReceiver(screenOnReceiver) }
     SharedPreferencesUtils.getSharedPreferences(app).unregisterOnSharedPreferenceChangeListener(settingsListener)
+    runCatching { app.contentResolver.unregisterContentObserver(defaultEngineObserver) }
     languageIdentifier?.close()
     languageIdentifier = null
     sensors?.stop()
