@@ -59,7 +59,7 @@ import org.json.JSONObject
  * Settings leave out what [SettingsBackup] leaves out of settings profiles (the state of this
  * phone, API keys, the updater's state), the parts that are settings of their own (profiles,
  * gestures and keyboard shortcuts in apps, macros, reading controls, reading control lists, the
- * SandFly menu, edge menus and keymaps), which profiles and reading control list are in use, and
+ * SandFly menu, edge menus and keymaps' shortcuts), which profiles and reading control list are in use, and
  * preference files that hold content or state rather than settings.
  */
 object SyncParts {
@@ -179,13 +179,12 @@ object SyncParts {
           key.endsWith("_menu_setting_key")
       },
       Part.EDGE_MENUS to { key -> key.startsWith(EdgeMenus.PREFIX) },
-      // The keymap in use, each keymap's shortcuts and SandFly key, and custom keymaps.
+      // Each keymap's shortcuts and SandFly key, and custom keymaps. Which keymap is in use is a
+      // setting.
       Part.KEYMAPS to { key ->
         key.contains("key_combo_model") ||
           key.contains("key_combo_code") ||
           key.startsWith("pref_custom_keymap_") ||
-          key == "pref_select_keymap" ||
-          key == "pref_keyboard_phone_keymap_chosen" ||
           (key.startsWith("pref_") && key.endsWith("_keymap_trigger_modifier"))
       },
     )

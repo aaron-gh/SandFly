@@ -83,9 +83,9 @@ class SyncPartsTest {
         Part.READING_CONTROL_LISTS to listOf("pref_reading_control_lists"),
         Part.SANDFLY_MENU to listOf("pref_sandfly_menu_tree", "pref_custom_menus", "pref_sandfly_menu_order", "pref_show_context_menu_navigation_category"),
         Part.EDGE_MENUS to listOf("pref_edge_menu_left"),
-        Part.KEYMAPS to listOf("pref_select_keymap", "nvda_key_combo_model|x|key_combo_code", "pref_custom_keymap_ids", "pref_nvda_keymap_trigger_modifier"),
+        Part.KEYMAPS to listOf("nvda_key_combo_model|x|key_combo_code", "pref_custom_keymap_ids", "pref_nvda_keymap_trigger_modifier"),
       )
-    val edit = prefs.edit().putString("a_string", "x").putString("pref_reading_control_list_in_use", "l1")
+    val edit = prefs.edit().putString("a_string", "x").putString("pref_reading_control_list_in_use", "l1").putString("pref_select_keymap", "nvda_keymap")
     for (key in parts.values.flatten()) edit.putString(key, "v")
     edit.commit()
     val settings = keys(Part.SETTINGS)
@@ -94,8 +94,10 @@ class SyncPartsTest {
       assertEquals(part.id, list.toSet(), keys(part))
       for (key in list) assertFalse(key, key in settings)
     }
-    // Which list is in use stays on the phone.
+    // Which list is in use stays on the phone; which keymap is in use is a setting.
     assertFalse("pref_reading_control_list_in_use" in settings)
+    assertTrue("pref_select_keymap" in settings)
+    assertFalse("pref_select_keymap" in keys(Part.KEYMAPS))
   }
 
   @Test
