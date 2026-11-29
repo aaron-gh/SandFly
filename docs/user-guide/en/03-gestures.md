@@ -251,7 +251,7 @@ Each gesture profile can turn this setting on or off for itself; see [](#gesture
 
 With **Use Android navigation gestures** on, touches that start in Android's gesture navigation areas at the bottom, left and right edges of the screen go to Android without touch exploration. Android's navigation gestures then work in every app, SandFly included: swipe up from the bottom for **Home**, swipe up from the bottom and hold for **Recent apps**, and swipe in from the left or right edge for **Back**. A tap in these areas can activate what is under the finger without focusing it first. Android sets the size of the areas.
 
-The setting turns off and hides the **Edges** and **Corners** categories, and the edge and corner groups of the gesture trainer. It applies only while Android uses gesture navigation, and the switch is hidden with other navigation modes. It's off by default. Needs Android 11 or later. Not on watches or TVs.
+The setting turns off and hides the **Edges** and **Corners** categories, and the edge and corner groups of the gesture trainer. It applies whatever navigation mode Android uses; with three-button navigation, taps on the navigation bar go to Android without touch exploration. It's off by default. Needs Android 11 or later. Not on watches or TVs.
 
 ### Change what a gesture does {#gestures-change}
 

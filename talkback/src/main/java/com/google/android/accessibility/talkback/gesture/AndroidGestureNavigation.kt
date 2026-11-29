@@ -23,6 +23,7 @@ import android.graphics.Region
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.util.TypedValue
 import android.view.WindowInsets
 import android.view.WindowManager
@@ -37,8 +38,10 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * Use Android navigation gestures: touches that start in Android's gesture navigation areas at the
  * bottom, left and right edges of the screen pass through to Android, so that its swipe up for
  * Home, swipe up and hold for Recent apps and swipe in from a side for Back work as without a
- * screen reader. Applies only while Android uses gesture navigation. SandFly's edge and corner
- * gestures start in the same places, so they are off and hidden while it applies.
+ * screen reader. Applies whatever navigation Android reports, as some phones, such as HONOR's,
+ * have gesture navigation that SandFly can't recognize. With three-button navigation, the area is
+ * the navigation bar. SandFly's edge and corner gestures start in the same places, so they are off
+ * and hidden while it applies.
  */
 object AndroidGestureNavigation {
   private const val TAG = "AndroidGestureNavigation"
@@ -63,15 +66,17 @@ object AndroidGestureNavigation {
         context.resources.getBoolean(R.bool.pref_android_gesture_navigation_default),
       )
 
-  /** Returns whether Android uses gesture navigation, the only kind that the switch applies to. */
+  /**
+   * Returns whether Android's resources give gesture navigation. Some phones, such as HONOR's, have
+   * gesture navigation of their own that this doesn't recognize.
+   */
   @JvmStatic
   fun isGestureNavigation(context: Context): Boolean =
     FeatureSupport.isGestureNavigateEnabled(context)
 
   /** Returns whether the gesture navigation areas pass through to Android now. */
   @JvmStatic
-  fun isOn(context: Context): Boolean =
-    isSupported() && isSwitchedOn(context) && isGestureNavigation(context)
+  fun isOn(context: Context): Boolean = isSupported() && isSwitchedOn(context)
 
   /** Returns whether the Gestures screen category with [key] is hidden. */
   @JvmStatic
@@ -117,6 +122,56 @@ object AndroidGestureNavigation {
     }
     return region(bounds, left, right, bottom)
   }
+
+  /**
+   * Describes Android's navigation for problem reports: the navigation mode in Android's resources,
+   * which [isGestureNavigation] reads, Android's navigation mode setting, the gesture navigation
+   * settings that Huawei and Honor phones keep, and the system gesture areas, in pixels.
+   */
+  @JvmStatic
+  fun describeNavigation(context: Context): String {
+    val resources = context.resources
+    val id = resources.getIdentifier("config_navBarInteractionMode", "integer", "android")
+    val resolver = context.contentResolver
+    val text =
+      StringBuilder("navigation mode ")
+        .append(if (id > 0) resources.getInteger(id).toString() else "none")
+        .append(", navigation_mode ")
+        .append(setting { Settings.Secure.getString(resolver, "navigation_mode") })
+        .append(", secure_gesture_navigation ")
+        .append(setting { Settings.Secure.getString(resolver, "secure_gesture_navigation") })
+        .append(", navigationbar_is_min ")
+        .append(setting { Settings.Global.getString(resolver, "navigationbar_is_min") })
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      val insets =
+        context.getSystemService(WindowManager::class.java)?.currentWindowMetrics?.windowInsets
+      if (insets != null) {
+        val gestures = insets.getInsetsIgnoringVisibility(WindowInsets.Type.systemGestures())
+        val mandatory =
+          insets.getInsetsIgnoringVisibility(WindowInsets.Type.mandatorySystemGestures())
+        text
+          .append(", gesture areas left ")
+          .append(gestures.left)
+          .append(", right ")
+          .append(gestures.right)
+          .append(", bottom ")
+          .append(gestures.bottom)
+          .append(", mandatory bottom ")
+          .append(mandatory.bottom)
+      }
+    }
+    return text.toString()
+  }
+
+  /** The value [read] returns, "none" when unset, or "unreadable" when Android refuses it. */
+  private inline fun setting(read: () -> String?): String =
+    try {
+      read() ?: "none"
+    } catch (e: SecurityException) {
+      "unreadable"
+    } catch (e: IllegalArgumentException) {
+      "unreadable"
+    }
 
   /** Returns the strips of [bounds] [left], [right] and [bottom] pixels wide at those edges. */
   @JvmStatic

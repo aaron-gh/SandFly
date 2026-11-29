@@ -122,7 +122,9 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
 
     /**
      * Each change of the touch exploration passthrough region SandFly gives Android, where touches
-     * go to apps without touch exploration or gestures.
+     * go to apps without touch exploration or gestures, and what Android reports about its
+     * navigation when the Gestures screen opens on a phone whose gesture navigation SandFly doesn't
+     * recognize.
      */
     @JvmField val passthrough = ReportNotes(MAX_ENTRIES)
 

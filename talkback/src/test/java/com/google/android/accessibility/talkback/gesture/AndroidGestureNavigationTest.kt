@@ -91,6 +91,14 @@ class AndroidGestureNavigationTest {
   }
 
   @Test
+  fun theNavigationDescriptionNamesWhatAndroidReports() {
+    val text = AndroidGestureNavigation.describeNavigation(context)
+    assertTrue(text, text.startsWith("navigation mode "))
+    assertTrue(text, text.contains(", navigation_mode none, secure_gesture_navigation none, "))
+    assertTrue(text, text.contains(", gesture areas left "))
+  }
+
+  @Test
   fun nothingIsHiddenWhileTheSwitchIsOff() {
     val edges = context.getString(R.string.pref_category_edge_shortcuts_key)
     assertFalse(AndroidGestureNavigation.isSwitchedOn(context))
@@ -98,16 +106,17 @@ class AndroidGestureNavigationTest {
   }
 
   @Test
-  fun theSwitchAppliesOnlyWithGestureNavigation() {
+  fun theSwitchAppliesWhateverTheNavigation() {
     prefs
       .edit()
       .putBoolean(context.getString(R.string.pref_android_gesture_navigation_key), true)
       .commit()
     assertTrue(AndroidGestureNavigation.isSwitchedOn(context))
     val edges = context.getString(R.string.pref_category_edge_shortcuts_key)
-    val gestural = AndroidGestureNavigation.isGestureNavigation(context)
-    assertEquals(gestural, AndroidGestureNavigation.isOn(context))
-    assertEquals(gestural, AndroidGestureNavigation.hidesCategory(context, edges))
+    // Robolectric's Android uses three-button navigation.
+    assertFalse(AndroidGestureNavigation.isGestureNavigation(context))
+    assertTrue(AndroidGestureNavigation.isOn(context))
+    assertTrue(AndroidGestureNavigation.hidesCategory(context, edges))
     assertFalse(
       AndroidGestureNavigation.hidesCategory(
         context,

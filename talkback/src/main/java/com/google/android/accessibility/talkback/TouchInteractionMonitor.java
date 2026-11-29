@@ -332,8 +332,7 @@ public class TouchInteractionMonitor
   private final CornerTapTracker cornerTapTracker;
   // Watches have their own edge swipes, so SandFly's edge and corner gestures are off there.
   private final boolean isWatch = FormFactorUtils.isAndroidWear();
-  // Whether Use Android navigation gestures is on, which turns edge and corner gestures off while
-  // Android uses gesture navigation.
+  // Whether Use Android navigation gestures is on, which turns edge and corner gestures off.
   private boolean androidGestureNavigationSwitchedOn;
   // The system tap timeout, the default corner tap time limit.
   private final long systemTapTimeoutMs;
@@ -936,9 +935,7 @@ public class TouchInteractionMonitor
    * areas pass through to Android.
    */
   private boolean edgeGesturesOff() {
-    return isWatch
-        || (androidGestureNavigationSwitchedOn
-            && AndroidGestureNavigation.isGestureNavigation(context));
+    return isWatch || androidGestureNavigationSwitchedOn;
   }
 
   /** Returns whether a slide along an edge, such as {@code ALONG_LEFT_UP}, scrolls the app. */

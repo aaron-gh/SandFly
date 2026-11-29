@@ -45,6 +45,7 @@ import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift;
 import com.google.android.accessibility.talkback.gesture.VibrationWatchGestureSettings;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
+import com.google.android.accessibility.talkback.report.ReportNotes;
 import com.google.android.accessibility.talkback.trainer.GestureTrainerActivity;
 import com.google.android.accessibility.talkback.training.TutorialInitiator;
 import com.google.android.accessibility.utils.Consumer;
@@ -327,17 +328,22 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
       };
 
   /**
-   * Use Android navigation gestures shows only while Android uses gesture navigation, and edge and
-   * corner gestures are hidden while it applies.
+   * Use Android navigation gestures shows on every phone from Android 11, and edge and corner
+   * gestures are hidden while it is on.
    */
   private void updateAndroidGestureNavigation() {
     Context context = requireContext();
     TwoStatePreference toggle = findPreference(getString(R.string.pref_android_gesture_navigation_key));
     if (toggle != null) {
-      toggle.setVisible(
-          AndroidGestureNavigation.isSupported()
-              && AndroidGestureNavigation.isGestureNavigation(context));
+      toggle.setVisible(AndroidGestureNavigation.isSupported());
       toggle.setChecked(AndroidGestureNavigation.isSwitchedOn(context));
+      if (AndroidGestureNavigation.isSupported()
+          && !AndroidGestureNavigation.isGestureNavigation(context)) {
+        // For reports from phones whose gesture navigation SandFly doesn't recognize.
+        ReportNotes.passthrough.add(
+            "Gesture navigation not recognized: "
+                + AndroidGestureNavigation.describeNavigation(context));
+      }
     }
     for (String key : AndroidGestureNavigation.categoryKeys(context)) {
       Preference category = findPreference(key);
