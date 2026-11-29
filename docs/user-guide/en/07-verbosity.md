@@ -123,7 +123,7 @@ The **Announcements** group sets what SandFly says when something changes:
 
 #### Status readout {#verbosity-status-readout}
 
-**Verbosity** > **Status readout** lists the items that the **Speak status** command says, in order: **Time**, **Battery**, **Wi-Fi**, **Mobile network**, **Ringer and Do Not Disturb**, **Airplane mode** and **Hidden screen**. All are on by default. Items in their usual state, such as the ringer when it rings, are left out.
+**Verbosity** > **Status readout** lists the items that the **Speak status** command says, in order: **Time**, **Day of the week**, **Date**, **Week number**, **Battery**, **Wi-Fi**, **Mobile network**, **Ringer and Do Not Disturb**, **Airplane mode** and **Hidden screen**. **Day of the week**, **Date** and **Week number** are off by default; the others are on. **Week number** follows the week rules of the device language and region, such as ISO weeks in most of Europe. Items in their usual state, such as the ringer when it rings, are left out.
 
 - To turn an item off or on, choose it.
 - To change the order, use the **Move up** and **Move down** actions of an item.

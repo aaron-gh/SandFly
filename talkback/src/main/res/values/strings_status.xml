@@ -25,6 +25,8 @@
     <string name="status_ringer_vibrate" tools:ignore="MissingTranslation">Vibrate</string>
     <!-- Status readout: the ringer is silent. [CHAR LIMIT=NONE] -->
     <string name="status_ringer_silent" tools:ignore="MissingTranslation">Silent</string>
+    <!-- Status readout: the week of the year. [CHAR LIMIT=NONE] -->
+    <string name="template_status_week_number">Week <xliff:g id="week" example="48">%1$d</xliff:g></string>
     <!-- Status readout: airplane mode is on. [CHAR LIMIT=NONE] -->
     <string name="status_airplane_mode" tools:ignore="MissingTranslation">Airplane mode</string>
 
@@ -35,6 +37,12 @@
     <string name="status_item_time" tools:ignore="MissingTranslation">Time</string>
     <!-- Status readout settings: summary of the time item. [CHAR LIMIT=NONE] -->
     <string name="status_item_time_summary" tools:ignore="MissingTranslation">The current time</string>
+    <!-- Status readout settings: title of the item that says the day of the week, such as "Sunday". [CHAR LIMIT=40] -->
+    <string name="status_item_day_of_week">Day of the week</string>
+    <!-- Status readout settings: title of the item that says the date with the year. [CHAR LIMIT=40] -->
+    <string name="status_item_date">Date</string>
+    <!-- Status readout settings: title of the item that says the week of the year, by the week rules of the device locale. [CHAR LIMIT=40] -->
+    <string name="status_item_week_number">Week number</string>
     <!-- Status readout settings: title of the battery item. [CHAR LIMIT=40] -->
     <string name="status_item_battery" tools:ignore="MissingTranslation">Battery</string>
     <!-- Status readout settings: summary of the battery item. [CHAR LIMIT=NONE] -->

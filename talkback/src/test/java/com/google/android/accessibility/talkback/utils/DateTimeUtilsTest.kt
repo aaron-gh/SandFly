@@ -138,4 +138,23 @@ class DateTimeUtilsTest {
       DateTimeUtils.getScreenOnTime(context, DateTimeUtils.TIME_FEEDBACK_FORMAT_24_HOURS)
     assertFalse(screenOn, screenOn.contains("05:09"))
   }
+
+  @Test
+  fun saysTheDayOfTheWeekAndTheDate() {
+    assertEquals("Tuesday", DateTimeUtils.getCurrentDayOfWeek(context))
+    assertEquals("November 17, 2026", DateTimeUtils.getCurrentDate(context))
+  }
+
+  @Test
+  fun weekNumbersFollowTheLocale() {
+    val utc = TimeZone.getTimeZone("UTC")
+    // Sunday 2026-01-04: ISO week 1 in Germany, the second week in the United States.
+    val sunday = Instant.parse("2026-01-04T12:00:00Z").toEpochMilli()
+    assertEquals(1, DateTimeUtils.weekNumber(sunday, Locale.GERMANY, utc))
+    assertEquals(2, DateTimeUtils.weekNumber(sunday, Locale.US, utc))
+    // Friday 2027-01-01 is in ISO week 53 of 2026.
+    val newYear = Instant.parse("2027-01-01T12:00:00Z").toEpochMilli()
+    assertEquals(53, DateTimeUtils.weekNumber(newYear, Locale.GERMANY, utc))
+    assertEquals(47, DateTimeUtils.weekNumber(millis, Locale.GERMANY, utc))
+  }
 }

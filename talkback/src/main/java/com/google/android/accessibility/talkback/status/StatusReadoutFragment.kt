@@ -98,7 +98,9 @@ class StatusReadoutFragment : TalkbackBaseFragment() {
       isPersistent = false
       layoutResource = R.layout.listitem_2texts
       setTitle(item.title)
-      setSummary(item.summary)
+      if (item.summary != 0) {
+        setSummary(item.summary)
+      }
       isChecked = StatusSettings.isEnabled(prefs, item)
       setOnPreferenceChangeListener { _, newValue ->
         StatusSettings.setEnabled(prefs, item, newValue as Boolean)
