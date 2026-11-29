@@ -53,6 +53,7 @@ import static com.google.android.accessibility.talkback.Feedback.FocusDirection.
 import static com.google.android.accessibility.talkback.Feedback.FocusDirection.Action.SCROLL_RIGHT;
 import static com.google.android.accessibility.talkback.Feedback.FocusDirection.Action.SCROLL_UP;
 import static com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.PASSTHROUGH_CONFIRM_DIALOG;
+import static com.google.android.accessibility.talkback.Feedback.Speech.Action.APPEND_LAST;
 import static com.google.android.accessibility.talkback.Feedback.Speech.Action.COPY_LAST;
 import static com.google.android.accessibility.talkback.Feedback.Speech.Action.REPEAT_LAST;
 import static com.google.android.accessibility.talkback.Feedback.Speech.Action.REPEAT_LAST_SLOWER;
@@ -526,6 +527,7 @@ public class GestureController {
     R.string.shortcut_value_cut,
     R.string.shortcut_value_paste,
     R.string.shortcut_value_copy_last_spoken_phrase,
+    R.string.shortcut_value_add_last_spoken_phrase_to_clipboard,
     R.string.shortcut_value_continuous_copy,
     R.string.shortcut_value_submit_text,
     R.string.shortcut_value_new_line,
@@ -1393,6 +1395,11 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_copy_last_spoken_phrase))) {
       pipeline.returnFeedback(
           eventId, Feedback.part().setSpeech(Feedback.Speech.create(COPY_LAST)));
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_add_last_spoken_phrase_to_clipboard))) {
+      result =
+          pipeline.returnFeedback(
+              eventId, Feedback.part().setSpeech(Feedback.Speech.create(APPEND_LAST)));
     } else if (action.equals(
         service.getString(R.string.shortcut_value_select_last_spoken_phrase_word_by_word))) {
       WordSelectionDialog.showForLastUtterance(service, pipeline, /* fromMenu= */ false);

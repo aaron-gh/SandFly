@@ -1147,6 +1147,7 @@ These commands are in the **Text editing** category:
 - **Read text field** speaks the whole text of the text field with input focus, or else of the focused text field. A text field without text, or showing its hint, is "Empty", followed by the hint. With no text field, it speaks "Not editable". The text goes into the speech history, except in a password field.
 - **Switch keyboard** switches to the next on-screen keyboard turned on in the Android keyboard settings, after the last one to the first, and speaks its name. It announces "No other keyboard turned on" when there is only one. It needs Android 11 or later.
 - **Add to clipboard** adds the selected text, or the text of the focused item, to the end of the text on the clipboard, on a new line.
+- **Add last spoken phrase to clipboard** adds the last phrase that SandFly spoke to the end of the text on the clipboard, on a new line.
 - **Editing menu** opens a menu of **Clipboard history**, **Copy**, **Add to clipboard**, **Cut**, **Paste**, **Clear text**, **Select all** and **Start or end selection mode**.
 - **Paste**, **Cut**, **Clear text**, **Move cursor to beginning** and **Move cursor to end** also work while focus is on a key of the on-screen keyboard, on the text field that the keyboard types into. TalkBack announces "Not editable" unless the text field has focus.
 

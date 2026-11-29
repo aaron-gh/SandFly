@@ -1264,6 +1264,8 @@ public abstract class Feedback {
       SAVE_LAST,
       COPY_SAVED,
       COPY_LAST,
+      /** Adds the last spoken phrase to the end of the clipboard's text, on a new line. */
+      APPEND_LAST,
       REPEAT_SAVED,
       REPEAT_LAST,
       /** Repeats the last spoken phrase once, at the rate Repeat slower by sets. */

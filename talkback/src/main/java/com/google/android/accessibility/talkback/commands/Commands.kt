@@ -934,6 +934,10 @@ object Commands {
           Key.COPY_LAST_SPOKEN_PHRASE,
         )
         gesture(
+          R.string.shortcut_value_add_last_spoken_phrase_to_clipboard,
+          R.string.title_add_last_spoken_phrase_to_clipboard,
+        )
+        gesture(
           R.string.shortcut_value_select_last_spoken_phrase_word_by_word,
           R.string.title_select_last_spoken_phrase_word_by_word,
         )

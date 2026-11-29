@@ -3109,6 +3109,8 @@
     <string name="title_read_from_top">Read from top</string>
     <!-- Label for the menu item that lets the user copies the last spoken phrase. [CHAR_LIMIT=130] -->
     <string name="title_copy_last_spoken_phrase">Copy last spoken phrase</string>
+    <!-- Label for the command that adds the last phrase SandFly spoke to the end of the text on the clipboard, on a new line, as Add to clipboard does with the focused item. [CHAR_LIMIT=130] -->
+    <string name="title_add_last_spoken_phrase_to_clipboard">Add last spoken phrase to clipboard</string>
     <!-- Label for the command that sends the text in the focused edit box, with the app's send button or the keyboard's action. [CHAR_LIMIT=NONE] -->
     <string name="shortcut_submit_text">Submit text</string>
     <!-- Label for the command that types a new line in a text field of several lines, or performs the action of a field of one line, such as Search, as Enter does. Also spoken after the new line is typed. [CHAR LIMIT=NONE] -->
