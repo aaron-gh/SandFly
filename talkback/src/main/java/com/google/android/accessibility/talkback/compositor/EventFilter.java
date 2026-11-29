@@ -317,6 +317,9 @@ public class EventFilter {
           isCall
               && (callerAnnouncer != null)
               && callerAnnouncer.isIncomingCall(event.getPackageName(), notification);
+      if (isCall && (callerAnnouncer != null)) {
+        callerAnnouncer.logCallNotification(event.getPackageName(), notification, isIncomingCall);
+      }
       if (isIncomingCall) {
         // Say caller says it whatever Announce caller and Do Not Disturb are.
         callerAnnouncer.onIncomingCall(notification);

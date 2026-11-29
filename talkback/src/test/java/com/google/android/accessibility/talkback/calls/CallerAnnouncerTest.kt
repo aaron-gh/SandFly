@@ -23,8 +23,10 @@ import android.os.Looper
 import android.telephony.TelephonyManager.CALL_STATE_IDLE
 import android.telephony.TelephonyManager.CALL_STATE_OFFHOOK
 import android.telephony.TelephonyManager.CALL_STATE_RINGING
+import android.util.Log
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.time.Duration
 import java.util.function.BooleanSupplier
 import java.util.function.IntSupplier
@@ -377,5 +379,43 @@ class CallerAnnouncerTest {
     assertTrue(CallerAnnouncer.isInCall(CALL_STATE_OFFHOOK, AudioManager.MODE_NORMAL))
     assertTrue(CallerAnnouncer.isInCall(CALL_STATE_IDLE, AudioManager.MODE_IN_COMMUNICATION))
     assertTrue(!CallerAnnouncer.isInCall(CALL_STATE_RINGING, AudioManager.MODE_RINGTONE))
+  }
+
+  @Test
+  fun debugLog_readsTheShadeOnlyWithTheListener_andKeepsWhatSayCallerSays() {
+    val level = LogUtils.getLogLevel()
+    LogUtils.setLogLevel(Log.DEBUG)
+    try {
+      var shadeReads = 0
+      val logging =
+        CallerAnnouncer(
+          context = context,
+          speak = { spoken += it.toString() },
+          callState = IntSupplier { callState },
+          isSpeaking = BooleanSupplier { speaking },
+          audioMode = IntSupplier { audioMode },
+          callerInShade = { inShade },
+          listenerConnected = BooleanSupplier { listener },
+          callsInShade = {
+            shadeReads++
+            "none"
+          },
+        )
+      callState = CALL_STATE_RINGING
+      assertEquals(context.getString(R.string.say_caller_unknown), logging.sayCallerText().toString())
+      assertEquals(0, shadeReads)
+      listener = true
+      inShade = "Alex"
+      assertEquals("Alex", logging.sayCallerText().toString())
+      assertEquals(1, shadeReads)
+      logging.logCallNotification(
+        "com.example.dialer",
+        Notification.Builder(context, "calls").setCategory(Notification.CATEGORY_CALL).build(),
+        incoming = true,
+      )
+      logging.shutdown()
+    } finally {
+      LogUtils.setLogLevel(level)
+    }
   }
 }
