@@ -2,7 +2,7 @@
 
 SandFly reads new notifications as they arrive, and can read the notifications in the shade on request or at a set time. **Notifications** in SandFly settings sets which notifications SandFly reads, what it says, in which voice, and when. It also turns on the SandFly notification list, which can take the place of the notification shade.
 
-Incoming calls are read whatever the notification settings are. **Verbosity** > **Announce caller** sets whether the caller is said once, repeated while the call rings, or not said. See [](#verbosity-announcements).
+Incoming calls are read whatever the notification settings are. **Verbosity** > **Announce caller** sets whether the caller is said once, two to five times, repeated while the call rings, or not said. See [](#verbosity-announcements).
 
 ### Notification access {#notifications-access}
 

@@ -102,6 +102,10 @@ class CallerAnnouncerTest {
   @Test
   fun settingValues_areParsed_withOnceForAnythingElse() {
     assertEquals(CallerAnnouncer.Mode.ONCE, CallerAnnouncer.parse("once"))
+    assertEquals(CallerAnnouncer.Mode.TWICE, CallerAnnouncer.parse("twice"))
+    assertEquals(CallerAnnouncer.Mode.THREE_TIMES, CallerAnnouncer.parse("three_times"))
+    assertEquals(CallerAnnouncer.Mode.FOUR_TIMES, CallerAnnouncer.parse("four_times"))
+    assertEquals(CallerAnnouncer.Mode.FIVE_TIMES, CallerAnnouncer.parse("five_times"))
     assertEquals(CallerAnnouncer.Mode.REPEAT, CallerAnnouncer.parse("repeat"))
     assertEquals(CallerAnnouncer.Mode.OFF, CallerAnnouncer.parse("off"))
     assertEquals(CallerAnnouncer.Mode.ONCE, CallerAnnouncer.parse(null))
@@ -121,6 +125,114 @@ class CallerAnnouncerTest {
     ring("Sam")
     idle(30_000)
     assertEquals(emptyList<String>(), spoken)
+  }
+
+  @Test
+  fun settingValues_matchTheList() {
+    val values = context.resources.getStringArray(R.array.pref_announce_caller_values)
+    assertEquals(
+      listOf("once", "twice", "three_times", "four_times", "five_times", "repeat", "off"),
+      values.toList(),
+    )
+    assertEquals(
+      values.size,
+      context.resources.getStringArray(R.array.pref_announce_caller_entries).size,
+    )
+    assertEquals(
+      listOf(1, 2, 3, 4, 5, Int.MAX_VALUE, 0),
+      values.map { CallerAnnouncer.parse(it).announcements },
+    )
+  }
+
+  @Test
+  fun twice_countsTheCallNotificationAsTheFirst() {
+    setMode("twice")
+    ring("Sam")
+    idle(CallerAnnouncer.REPEAT_MS)
+    assertEquals(1, spoken.size)
+    assertTrue(spoken[0].contains("Sam"))
+    idle(60_000)
+    assertEquals(1, spoken.size)
+  }
+
+  @Test
+  fun counts_sayTheCallerThatNumberOfTimesInAll() {
+    for ((value, announcements) in
+      listOf("three_times" to 3, "four_times" to 4, "five_times" to 5)) {
+      setMode(value)
+      spoken.clear()
+      ring("Sam")
+      idle(CallerAnnouncer.REPEAT_MS * (announcements - 2))
+      assertEquals(value, announcements - 2, spoken.size)
+      idle(CallerAnnouncer.REPEAT_MS)
+      assertEquals(value, announcements - 1, spoken.size)
+      idle(60_000)
+      assertEquals(value, announcements - 1, spoken.size)
+      callState = CALL_STATE_IDLE
+      announcer.onCallStateChanged(CALL_STATE_RINGING, CALL_STATE_IDLE)
+    }
+  }
+
+  @Test
+  fun counts_includeAnotherCallNotificationAnnouncement() {
+    setMode("three_times")
+    ring("Sam")
+    idle(CallerAnnouncer.REPEAT_MS)
+    assertEquals(1, spoken.size)
+    // The call notification is announced again: the third announcement.
+    announcer.onIncomingCallAnnounced()
+    idle(60_000)
+    assertEquals(1, spoken.size)
+  }
+
+  @Test
+  fun counts_doNotCountWaitsForSpeech() {
+    setMode("twice")
+    ring("Sam")
+    speaking = true
+    idle(CallerAnnouncer.REPEAT_MS + 3 * CallerAnnouncer.BUSY_RETRY_MS)
+    assertEquals(0, spoken.size)
+    speaking = false
+    idle(CallerAnnouncer.BUSY_RETRY_MS)
+    assertEquals(1, spoken.size)
+    idle(60_000)
+    assertEquals(1, spoken.size)
+  }
+
+  @Test
+  fun counts_stopWhenTheCallIsAnswered() {
+    setMode("five_times")
+    ring("Sam")
+    idle(CallerAnnouncer.REPEAT_MS)
+    callState = CALL_STATE_OFFHOOK
+    announcer.onCallStateChanged(CALL_STATE_RINGING, CALL_STATE_OFFHOOK)
+    idle(60_000)
+    assertEquals(1, spoken.size)
+  }
+
+  @Test
+  fun counts_startAgainForTheNextCall() {
+    setMode("twice")
+    ring("Sam")
+    idle(60_000)
+    assertEquals(1, spoken.size)
+    callState = CALL_STATE_IDLE
+    announcer.onCallStateChanged(CALL_STATE_RINGING, CALL_STATE_IDLE)
+    ring("Alex")
+    idle(60_000)
+    assertEquals(2, spoken.size)
+    assertTrue(spoken[1].contains("Alex"))
+  }
+
+  @Test
+  fun counts_followALowerCountChosenWhileTheCallRings() {
+    setMode("five_times")
+    ring("Sam")
+    idle(CallerAnnouncer.REPEAT_MS)
+    assertEquals(1, spoken.size)
+    setMode("twice")
+    idle(60_000)
+    assertEquals(1, spoken.size)
   }
 
   @Test

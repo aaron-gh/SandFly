@@ -570,11 +570,19 @@
     <!-- Announce caller: the values CallerAnnouncer.parse reads. -->
     <string-array name="pref_announce_caller_entries">
         <item>@string/announce_caller_once</item>
+        <item>@string/announce_caller_twice</item>
+        <item>@string/announce_caller_three_times</item>
+        <item>@string/announce_caller_four_times</item>
+        <item>@string/announce_caller_five_times</item>
         <item>@string/announce_caller_repeat</item>
         <item>@string/screen_on_battery_off</item>
     </string-array>
     <string-array name="pref_announce_caller_values" translatable="false">
         <item>once</item>
+        <item>twice</item>
+        <item>three_times</item>
+        <item>four_times</item>
+        <item>five_times</item>
         <item>repeat</item>
         <item>off</item>
     </string-array>
