@@ -3004,4 +3004,7 @@
     <string name="edge_menu_links_list">Спіс спасылак</string>
     <string name="edge_menu_controls_list">Спіс налад</string>
     <string name="edge_menu_tables_list">Спіс табліц</string>
+    <string name="title_pref_edge_submenu_other_edge">Адкрываць на другім краі</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, левы край</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, правы край</string>
 </resources>

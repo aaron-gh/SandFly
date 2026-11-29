@@ -2983,4 +2983,7 @@
     <string name="edge_menu_links_list">Bağlantı listesi</string>
     <string name="edge_menu_controls_list">Kontrol listesi</string>
     <string name="edge_menu_tables_list">Tablo listesi</string>
+    <string name="title_pref_edge_submenu_other_edge">Diğer kenarda aç</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, sol kenar</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, sağ kenar</string>
 </resources>

@@ -2983,4 +2983,7 @@
     <string name="edge_menu_links_list">Lijst met links</string>
     <string name="edge_menu_controls_list">Lijst met bedieningselementen</string>
     <string name="edge_menu_tables_list">Lijst met tabellen</string>
+    <string name="title_pref_edge_submenu_other_edge">Openen aan de andere rand</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, linkerrand</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, rechterrand</string>
 </resources>

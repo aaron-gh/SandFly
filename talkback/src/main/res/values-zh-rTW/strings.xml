@@ -2975,4 +2975,7 @@
     <string name="edge_menu_links_list">連結清單</string>
     <string name="edge_menu_controls_list">控制選項清單</string>
     <string name="edge_menu_tables_list">表格清單</string>
+    <string name="title_pref_edge_submenu_other_edge">在另一側邊緣開啟</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>，左邊緣</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>，右邊緣</string>
 </resources>

@@ -2982,4 +2982,7 @@
     <string name="edge_menu_links_list">Linkkilista</string>
     <string name="edge_menu_controls_list">Ohjainlista</string>
     <string name="edge_menu_tables_list">Taulukkolista</string>
+    <string name="title_pref_edge_submenu_other_edge">Avaa toisessa reunassa</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, vasen reuna</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, oikea reuna</string>
 </resources>

@@ -2994,4 +2994,7 @@
     <string name="edge_menu_links_list">Popis veza</string>
     <string name="edge_menu_controls_list">Popis kontrola</string>
     <string name="edge_menu_tables_list">Popis tablica</string>
+    <string name="title_pref_edge_submenu_other_edge">Otvori na drugom rubu</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, lijevi rub</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, desni rub</string>
 </resources>

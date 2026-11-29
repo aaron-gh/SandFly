@@ -2982,4 +2982,7 @@
     <string name="edge_menu_links_list">Uhlu lwamalinki</string>
     <string name="edge_menu_controls_list">Uhlu lwezilawuli</string>
     <string name="edge_menu_tables_list">Uhlu lwamathebula</string>
+    <string name="title_pref_edge_submenu_other_edge">Vula kolunye unqenqema</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, unqenqema lwesokunxele</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, unqenqema lwesokudla</string>
 </resources>

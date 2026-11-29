@@ -2994,4 +2994,7 @@
     <string name="edge_menu_links_list">Листа линкова</string>
     <string name="edge_menu_controls_list">Листа контрола</string>
     <string name="edge_menu_tables_list">Листа табела</string>
+    <string name="title_pref_edge_submenu_other_edge">Отвори на другој ивици</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, лева ивица</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, десна ивица</string>
 </resources>

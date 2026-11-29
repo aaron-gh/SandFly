@@ -2982,4 +2982,7 @@
     <string name="edge_menu_links_list">ਲਿੰਕਾਂ ਦੀ ਸੂਚੀ</string>
     <string name="edge_menu_controls_list">ਕੰਟਰੋਲਾਂ ਦੀ ਸੂਚੀ</string>
     <string name="edge_menu_tables_list">ਸਾਰਨੀਆਂ ਦੀ ਸੂਚੀ</string>
+    <string name="title_pref_edge_submenu_other_edge">ਦੂਜੇ ਕਿਨਾਰੇ ਉੱਤੇ ਖੋਲ੍ਹੋ</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ਖੱਬਾ ਕਿਨਾਰਾ</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ਸੱਜਾ ਕਿਨਾਰਾ</string>
 </resources>

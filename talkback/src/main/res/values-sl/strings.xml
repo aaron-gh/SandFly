@@ -3006,4 +3006,7 @@
     <string name="edge_menu_links_list">Seznam povezav</string>
     <string name="edge_menu_controls_list">Seznam kontrolnikov</string>
     <string name="edge_menu_tables_list">Seznam tabel</string>
+    <string name="title_pref_edge_submenu_other_edge">Odpri na drugem robu</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, levi rob</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, desni rob</string>
 </resources>

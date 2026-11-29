@@ -2974,4 +2974,7 @@
     <string name="edge_menu_links_list">បញ្ជីតំណ</string>
     <string name="edge_menu_controls_list">បញ្ជីគ្រប់គ្រង</string>
     <string name="edge_menu_tables_list">បញ្ជីតារាង</string>
+    <string name="title_pref_edge_submenu_other_edge">បើកនៅគែមម្ខាងទៀត</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, គែមខាងឆ្វេង</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, គែមខាងស្ដាំ</string>
 </resources>

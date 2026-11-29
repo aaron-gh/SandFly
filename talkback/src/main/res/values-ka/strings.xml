@@ -2982,4 +2982,7 @@
     <string name="edge_menu_links_list">ბმულების სია</string>
     <string name="edge_menu_controls_list">მართვის საშუალებების სია</string>
     <string name="edge_menu_tables_list">ცხრილების სია</string>
+    <string name="title_pref_edge_submenu_other_edge">გახსნა მეორე კიდეზე</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, მარცხენა კიდე</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, მარჯვენა კიდე</string>
 </resources>

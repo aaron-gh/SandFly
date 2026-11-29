@@ -2974,4 +2974,7 @@
     <string name="edge_menu_links_list">Senarai pautan</string>
     <string name="edge_menu_controls_list">Senarai kawalan</string>
     <string name="edge_menu_tables_list">Senarai jadual</string>
+    <string name="title_pref_edge_submenu_other_edge">Buka di tepi yang satu lagi</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, tepi kiri</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, tepi kanan</string>
 </resources>

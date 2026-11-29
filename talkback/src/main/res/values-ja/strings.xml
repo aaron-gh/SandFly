@@ -2972,4 +2972,7 @@
     <string name="edge_menu_links_list">リンク リスト</string>
     <string name="edge_menu_controls_list">コントロール リスト</string>
     <string name="edge_menu_tables_list">表リスト</string>
+    <string name="title_pref_edge_submenu_other_edge">反対側の端で開く</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>、左端</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>、右端</string>
 </resources>

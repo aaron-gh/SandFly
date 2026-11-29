@@ -2974,4 +2974,7 @@
     <string name="edge_menu_links_list">ລາຍຊື່ລິ້ງ</string>
     <string name="edge_menu_controls_list">ລາຍຊື່ການຄວບຄຸມ</string>
     <string name="edge_menu_tables_list">ລາຍຊື່ຕາຕະລາງ</string>
+    <string name="title_pref_edge_submenu_other_edge">ເປີດຢູ່ຂອບອີກດ້ານ</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ຂອບຊ້າຍ</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ຂອບຂວາ</string>
 </resources>

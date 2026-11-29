@@ -2979,4 +2979,7 @@
     <string name="edge_menu_links_list">লিংকৰ সূচী</string>
     <string name="edge_menu_controls_list">নিয়ন্ত্ৰণৰ সূচীখন</string>
     <string name="edge_menu_tables_list">তালিকাৰ সূচীখন</string>
+    <string name="title_pref_edge_submenu_other_edge">আনটো কাষত খোলক</string>
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, বাওঁফালৰ কাষ</string>
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, সোঁফালৰ কাষ</string>
 </resources>
