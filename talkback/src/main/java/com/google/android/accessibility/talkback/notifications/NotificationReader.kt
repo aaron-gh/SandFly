@@ -40,6 +40,7 @@ import android.util.LruCache
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.MainThread
+import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
@@ -103,7 +104,7 @@ object NotificationReader {
    * The key in [voices] of SandFly's voice on an engine connection of its own, which reads
    * notifications at another volume than SandFly's speech plays at.
    */
-  private const val SANDFLY_VOICE = "sandfly"
+  @VisibleForTesting internal const val SANDFLY_VOICE = "sandfly"
   /** How long after both volume keys go down their ups are taken. */
   private const val VOLUME_UP_WAIT_MS = 2_000L
   /** Marks the callbacks of readouts that wait for SandFly to be quiet, to drop them on stop. */
@@ -1037,7 +1038,7 @@ object NotificationReader {
     }
     watchSpeech()
     if (voice != null && !isSilenced(overMedia, duringCalls)) {
-      val overSpeech = settings.overOtherVoice && !limitsSpeech()
+      val overSpeech = readsOverSpeech(voiceKey, settings.overOtherVoice, limitsSpeech())
       whenSandFlyIsQuiet(
         SystemClock.uptimeMillis(),
         maxWait = if (overSpeech) 0L else NOTIFICATION_QUIET_WAIT_MS,
@@ -1544,6 +1545,16 @@ object NotificationReader {
     // The first goes to its voice; those for another voice are held again behind it.
     held.forEach { speak(it) }
   }
+
+  /**
+   * Whether a notification for the voice with key [voiceKey] is read over SandFly's speech rather
+   * than after it: with Read over SandFly's speech in a different voice, [overOtherVoice], on, and
+   * speech not [limited]. [SANDFLY_VOICE] is SandFly's own voice, which always waits.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun readsOverSpeech(voiceKey: String, overOtherVoice: Boolean, limited: Boolean): Boolean =
+    overOtherVoice && !limited && voiceKey != SANDFLY_VOICE
 
   /**
    * Whether speech other than of focus the user moved is left out now, by Speak only focus moved
