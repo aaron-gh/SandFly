@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.distribution
 
 import android.content.Context
+import androidx.annotation.VisibleForTesting
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.preference.base.CommandSwitchPreference
@@ -70,8 +71,7 @@ object Distribution {
     preference.isChecked = wanted
     preference.summary =
       fragment.getString(
-        if (wanted && !isPlay) R.string.summary_pref_play_installer_pending
-        else R.string.summary_pref_play_installer
+        playInstallerSummary(wanted, isPlay) { PlayInstaller.isReinstalledWithoutPlay(context) }
       )
     preference.command = PlayInstaller.command(context, !isPlay)
     preference.onToggle = CommandSwitchPreference.Toggle { checked, done ->
@@ -83,4 +83,21 @@ object Distribution {
       }
     }
   }
+
+  /**
+   * The summary of Appear installed from Google Play: what it does, or, while it is on and Google
+   * Play isn't recorded, whether SandFly still waits for Shizuku or Android didn't keep Google Play
+   * after the reinstall.
+   */
+  @VisibleForTesting
+  internal fun playInstallerSummary(
+    wanted: Boolean,
+    isPlay: Boolean,
+    reinstalledWithoutPlay: () -> Boolean,
+  ): Int =
+    when {
+      !wanted || isPlay -> R.string.summary_pref_play_installer
+      reinstalledWithoutPlay() -> R.string.summary_pref_play_installer_not_recorded
+      else -> R.string.summary_pref_play_installer_pending
+    }
 }
