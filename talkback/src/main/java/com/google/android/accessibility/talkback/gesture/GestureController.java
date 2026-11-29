@@ -116,6 +116,7 @@ import com.google.android.accessibility.talkback.commands.ButtonCommands;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.actor.ContinuousCopy;
+import com.google.android.accessibility.talkback.actor.DocumentEdgeEdit;
 import com.google.android.accessibility.talkback.actor.ImageSharer;
 import com.google.android.accessibility.talkback.actor.SpeechRateAndPitchActor;
 import com.google.android.accessibility.talkback.actor.SystemActionPerformer;
@@ -532,6 +533,10 @@ public class GestureController {
     R.string.shortcut_value_submit_text,
     R.string.shortcut_value_new_line,
     R.string.shortcut_value_clear_text,
+    R.string.shortcut_value_copy_to_start_of_document,
+    R.string.shortcut_value_copy_to_end_of_document,
+    R.string.shortcut_value_delete_to_start_of_document,
+    R.string.shortcut_value_delete_to_end_of_document,
     R.string.shortcut_value_character_count,
     R.string.shortcut_value_read_text_field,
     R.string.shortcut_value_split_typing,
@@ -629,6 +634,17 @@ public class GestureController {
       // These record speech too, which voice editing does between its commands.
       VoiceEditing.end();
     }
+    boolean copyToStart =
+        action.equals(service.getString(R.string.shortcut_value_copy_to_start_of_document));
+    boolean copyToEnd =
+        action.equals(service.getString(R.string.shortcut_value_copy_to_end_of_document));
+    boolean deleteToEnd =
+        action.equals(service.getString(R.string.shortcut_value_delete_to_end_of_document));
+    boolean documentEdgeEdit =
+        copyToStart
+            || copyToEnd
+            || deleteToEnd
+            || action.equals(service.getString(R.string.shortcut_value_delete_to_start_of_document));
     boolean result = true;
     if (action.equals(service.getString(R.string.switch_gesture_set))) {
       speak(
@@ -1338,6 +1354,18 @@ public class GestureController {
       } else {
         result = pipeline.returnFeedback(eventId, Feedback.edit(node, CLEAR_TEXT));
       }
+    } else if (documentEdgeEdit) {
+      AccessibilityNodeInfoCompat node = getEditTextFocus();
+      Feedback.EditText.Builder edit =
+          node == null
+              ? null
+              : DocumentEdgeEdit.feedback(
+                  service,
+                  node,
+                  /* copy= */ copyToStart || copyToEnd,
+                  /* end= */ copyToEnd || deleteToEnd,
+                  said -> speak(said.toString()));
+      result = edit != null && pipeline.returnFeedback(eventId, edit);
     } else if (action.equals(service.getString(R.string.shortcut_value_character_count))) {
       AccessibilityNodeInfoCompat node = getEditTextFocus();
       if (node == null) {
