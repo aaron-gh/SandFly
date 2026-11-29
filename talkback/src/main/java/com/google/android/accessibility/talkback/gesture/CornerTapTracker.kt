@@ -34,8 +34,9 @@ import kotlin.math.hypot
  * end:
  * - with a gesture of that tap count that has an action, it is reported as [Result.Gesture];
  * - otherwise they are reported as [Result.Taps], which act as ordinary taps;
- * - a tap held past [tapTimeoutMs] becomes a hold, reported after [holdTimeoutMs] from its landing,
- *   or at once when [tapTimeoutMs] is longer, when its hold gesture has an action.
+ * - a tap whose hold gesture has an action becomes a hold when it is held past the shorter of
+ *   [tapTimeoutMs] and [holdTimeoutMs], and the hold is reported [holdTimeoutMs] after its landing,
+ *   also when [tapTimeoutMs] is longer.
  *
  * Any other touch, such as a finger that moves, lands a second finger, holds without a hold
  * gesture or lands away from the previous tap, isn't a corner gesture: [Result.Released] hands back
@@ -224,7 +225,7 @@ class CornerTapTracker(
     }
     if (hold != null && assigned(current, hold)) {
       if (now >= downTime + holdTimeoutMs()) {
-        // The tap timeout is as long as the hold timeout or longer.
+        // The hold timeout is as short as the tap timeout or shorter.
         reset()
         return Result.Gesture(current, hold)
       }
@@ -289,7 +290,15 @@ class CornerTapTracker(
     downX = event.x
     downY = event.y
     downTime = event.eventTime
-    deadline = downTime + tapTimeoutMs
+    val current = corner
+    val hold = Kind.of(taps + 1, hold = true)
+    deadline =
+      if (current != null && hold != null && assigned(current, hold)) {
+        // A hold completes at the tap and hold time, also when the tap timeout is longer.
+        downTime + minOf(tapTimeoutMs, holdTimeoutMs())
+      } else {
+        downTime + tapTimeoutMs
+      }
   }
 
   private fun resolve(current: Corner): Result {

@@ -230,14 +230,38 @@ class CornerTapTrackerTest {
   }
 
   @Test
-  fun tapTimeoutPastTheHoldTimeoutReportsTheHoldAtOnce() {
+  fun tapTimeoutPastTheHoldTimeoutReportsTheHoldAtTheHoldTime() {
     inUse = setOf(Corner.TOP_LEFT to Kind.DOUBLE_TAP_AND_HOLD)
     tracker.setTapTimeout(500)
     taps(0)
     send(MotionEvent.ACTION_DOWN, 150)
-    assertEquals(650L, tracker.deadline)
-    assertEquals(Result.Gesture(Corner.TOP_LEFT, Kind.DOUBLE_TAP_AND_HOLD), tracker.onTimeout(650))
+    assertEquals(550L, tracker.deadline)
+    assertEquals(Result.Gesture(Corner.TOP_LEFT, Kind.DOUBLE_TAP_AND_HOLD), tracker.onTimeout(550))
     assertFalse(tracker.isActive)
+  }
+
+  @Test
+  fun holdShorterThanTheTapTimeoutIsAHold() {
+    // Corner tap time 500 ms, Tap and hold time 200 ms: a 300 ms hold is the hold gesture.
+    holdMs = 200
+    inUse = setOf(Corner.TOP_LEFT to Kind.DOUBLE_TAP_AND_HOLD)
+    tracker.setTapTimeout(500)
+    taps(0)
+    send(MotionEvent.ACTION_DOWN, 150)
+    assertEquals(350L, tracker.deadline)
+    assertEquals(Result.Gesture(Corner.TOP_LEFT, Kind.DOUBLE_TAP_AND_HOLD), tracker.onTimeout(350))
+    assertEquals(Result.Ignored, send(MotionEvent.ACTION_UP, 450))
+  }
+
+  @Test
+  fun tapWithoutAHoldGestureKeepsTheLongerTapTimeout() {
+    holdMs = 200
+    inUse = setOf(Corner.TOP_LEFT to Kind.DOUBLE_TAP)
+    tracker.setTapTimeout(500)
+    taps(0)
+    send(MotionEvent.ACTION_DOWN, 150)
+    assertEquals(650L, tracker.deadline)
+    assertEquals(Result.Gesture(Corner.TOP_LEFT, Kind.DOUBLE_TAP), send(MotionEvent.ACTION_UP, 450))
   }
 
   @Test
