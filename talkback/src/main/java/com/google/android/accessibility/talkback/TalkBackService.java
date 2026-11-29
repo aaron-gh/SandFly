@@ -1588,6 +1588,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       LynxCards.clear();
     }
     WindowNodePrefetcher.onAccessibilityEvent(event);
+    if (selectorController != null) {
+      selectorController.onAccessibilityEvent(event);
+    }
     PreparedFocusSpeech.onAccessibilityEvent(event);
     if (directTouchController != null) {
       directTouchController.onAccessibilityEvent(event);
