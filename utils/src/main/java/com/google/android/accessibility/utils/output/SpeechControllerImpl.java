@@ -2539,10 +2539,10 @@ public class SpeechControllerImpl implements SpeechController {
           feedbackItem.shouldFlushGlobalTtsQueue(),
           // Only the result of a command or a popup, each in its own group: pasted and cut text
           // interrupt their own group too, but must not stop what the voice says of another.
-          feedbackItem.hasFlag(
-                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP)
-              && (feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_POPUPS
-                  || feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_COMMAND_FEEDBACK),
+          replacesEarlierText(
+              feedbackItem.getUtteranceGroup(),
+              feedbackItem.hasFlag(
+                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP)),
           feedbackItem.getUtteranceGroup(),
           preventDeviceSleep,
           () ->
@@ -2591,6 +2591,19 @@ public class SpeechControllerImpl implements SpeechController {
         ttsOverlay.displayText(text);
       }
     }
+  }
+
+  /**
+   * Whether an item of {@code utteranceGroup} that interrupts its group replaces the texts that a
+   * voice profile is saying of the same group, said over SandFly's speech: the result of a command
+   * and a popup do. Pasted and cut text interrupt their own group too, but must not stop what the
+   * voice says of another group.
+   */
+  @VisibleForTesting
+  static boolean replacesEarlierText(int utteranceGroup, boolean interruptsItsGroup) {
+    return interruptsItsGroup
+        && (utteranceGroup == UTTERANCE_GROUP_POPUPS
+            || utteranceGroup == UTTERANCE_GROUP_COMMAND_FEEDBACK);
   }
 
   /**
