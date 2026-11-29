@@ -129,7 +129,8 @@ public class LouisTranslation {
 
   /**
    * Whether [tableName] defines each UTF-16 unit of [text], that is, gives at least one cell for it
-   * alone, or null if the table doesn't compile.
+   * alone, or null if the table doesn't compile. A surrogate pair, such as an emoji, is checked as
+   * one character, and both its units get the answer.
    */
   @Nullable
   static boolean[] definedCharacters(String text, String tableName) {

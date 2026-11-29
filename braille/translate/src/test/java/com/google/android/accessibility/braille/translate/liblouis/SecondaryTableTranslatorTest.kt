@@ -64,20 +64,38 @@ class SecondaryTableTranslatorTest {
     }
   }
 
-  /** The main table defines everything but Han characters, Cyrillic and Greek capitals. */
+  /**
+   * The main table defines everything but Han characters, Cyrillic and Greek capitals, and of the
+   * characters outside the BMP only the new moon, as the Slovak table does. As liblouis is asked,
+   * a surrogate pair is checked whole, and a lone surrogate is undefined.
+   */
   private inner class Definitions : SecondaryTableTranslator.CharacterDefinitions {
     var generation = 0
     val checked = mutableListOf<String>()
 
     override fun defined(text: String): BooleanArray {
       checked += text
-      return BooleanArray(text.length) {
-        val c = text[it]
-        Character.UnicodeScript.of(c.code) != Character.UnicodeScript.HAN &&
-          Character.UnicodeScript.of(c.code) != Character.UnicodeScript.CYRILLIC &&
-          !(Character.UnicodeScript.of(c.code) == Character.UnicodeScript.GREEK &&
-            Character.isUpperCase(c))
+      val defined = BooleanArray(text.length)
+      var i = 0
+      while (i < text.length) {
+        val codePoint = text.codePointAt(i)
+        val end = i + Character.charCount(codePoint)
+        val script = Character.UnicodeScript.of(codePoint)
+        defined.fill(
+          when {
+            Character.isSupplementaryCodePoint(codePoint) -> codePoint == NEW_MOON
+            Character.isSurrogate(text[i]) -> false
+            else ->
+              script != Character.UnicodeScript.HAN &&
+                script != Character.UnicodeScript.CYRILLIC &&
+                !(script == Character.UnicodeScript.GREEK && Character.isUpperCase(codePoint))
+          },
+          i,
+          end,
+        )
+        i = end
       }
+      return defined
     }
 
     override fun generation(): Int = generation
@@ -151,6 +169,40 @@ class SecondaryTableTranslatorTest {
   fun cursorAfterTheMainTableRun() {
     assertEquals(3, translator().translate("中a", 2).cursorBytePosition())
     assertEquals(2, translator().translate("中a", 1).cursorBytePosition())
+  }
+
+  @Test
+  fun emojiTheMainTableDefinesStaysWithIt() {
+    translator().translate("Test $NEW_MOON_TEXT mesiac", -1)
+    assertEquals(listOf("main [Test $NEW_MOON_TEXT mesiac] -1"), calls)
+  }
+
+  @Test
+  fun emojiThatShareTheirFirstUnitAreCheckedApart() {
+    // Both are U+D83C followed by a second unit; only the new moon is defined.
+    val translator = translator()
+    translator.translate("a$NEW_MOON_TEXT$GLOBE_TEXT", -1)
+    assertEquals(listOf("main [a$NEW_MOON_TEXT] -1", "secondary [$GLOBE_TEXT] -1"), calls)
+    assertEquals(listOf("a$NEW_MOON_TEXT$GLOBE_TEXT"), definitions.checked)
+    calls.clear()
+    translator.translate("$GLOBE_TEXT$NEW_MOON_TEXT", -1)
+    assertEquals(listOf("secondary [$GLOBE_TEXT] -1", "main [$NEW_MOON_TEXT] -1"), calls)
+    assertEquals(1, definitions.checked.size)
+  }
+
+  @Test
+  fun loneSurrogatesAreCheckedApartAndKept() {
+    // The halves of the new moon, each alone, as in a label cut in the middle of an emoji.
+    val high = NEW_MOON_TEXT[0]
+    val low = NEW_MOON_TEXT[1]
+    val translator = translator()
+    assertArrayEquals(
+      booleanArrayOf(true, false, true),
+      translator.secondaryCharacters("${high}x$low"),
+    )
+    assertEquals(listOf("$high x$low"), definitions.checked)
+    translator.secondaryCharacters("${high}x$low")
+    assertEquals(1, definitions.checked.size)
   }
 
   @Test
@@ -228,5 +280,12 @@ class SecondaryTableTranslatorTest {
     // The first characters were removed from the cache and are checked again.
     assertEquals(text.substring(0, 10), definitions.checked.last())
     assertArrayEquals(BooleanArray(10) { true }, translator.secondaryCharacters(text.substring(0, 10)))
+  }
+
+  private companion object {
+    const val NEW_MOON = 0x1F311
+    const val GLOBE = 0x1F30D
+    val NEW_MOON_TEXT = String(Character.toChars(NEW_MOON))
+    val GLOBE_TEXT = String(Character.toChars(GLOBE))
   }
 }
