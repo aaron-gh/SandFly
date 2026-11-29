@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.report
 
+import android.media.AudioManager
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -43,5 +44,14 @@ class VolumeKeyLogTest {
     assertEquals(VolumeKeyLog.MAX_ENTRIES, lines.size)
     assertTrue(lines.first().endsWith(" entry 6"))
     assertTrue(lines.last().endsWith(" entry ${VolumeKeyLog.MAX_ENTRIES + 5}"))
+  }
+
+  @Test
+  fun streamName_namesTheStreamsOfVolumeKeys() {
+    assertEquals("media", VolumeKeyLog.streamName(AudioManager.STREAM_MUSIC))
+    assertEquals("accessibility", VolumeKeyLog.streamName(AudioManager.STREAM_ACCESSIBILITY))
+    assertEquals("ring", VolumeKeyLog.streamName(AudioManager.STREAM_RING))
+    assertEquals("default stream", VolumeKeyLog.streamName(AudioManager.USE_DEFAULT_STREAM_TYPE))
+    assertEquals("stream 42", VolumeKeyLog.streamName(42))
   }
 }
