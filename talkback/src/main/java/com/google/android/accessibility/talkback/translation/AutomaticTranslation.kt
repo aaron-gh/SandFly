@@ -100,7 +100,7 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
     val moved = queueMode and SpeechController.QUEUE_MODE_BIT_INTERRUPT != 0 ||
       flags and FeedbackItem.FLAG_ADVANCE_CONTINUOUS_READING != 0
     if (moved || lastSeen == null) lastSeen = plain
-    val known = if (letters(plain) < MIN_LETTERS) NO_LANGUAGE else languages.get(plain)?.language
+    val known = if (isLeftAsItIs(text)) NO_LANGUAGE else languages.get(plain)?.language
     if (pending.isEmpty() && known != null && !translates(known)) return false
     val held =
       Held(text, queueMode and SpeechController.QUEUE_MODE_BIT_UNINTERRUPTIBLE_BY_NEW_SPEECH != 0, release)
@@ -135,7 +135,7 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
         done(result)
       }
     }
-    if (letters(plain) < MIN_LETTERS) return finish(text)
+    if (isLeftAsItIs(text)) return finish(text)
     inFlight += timeout
     handler.postDelayed(timeout, MAX_WAIT_MS)
     val waitForDownload = {
@@ -163,6 +163,36 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
   internal fun translateNotification(text: CharSequence, done: (CharSequence) -> Unit) =
     process(text, notification = true, done)
 
+  /**
+   * Whether [text] is spoken as it is without identifying its language: it has fewer than
+   * [MIN_LETTERS] letters, or its letters are marked with languages that aren't translated, apart
+   * from fewer than [MIN_LETTERS] unmarked ones. Keyboards mark their keys with the keyboard's
+   * language and SandFly marks phonetic words with theirs; identification of such short text is
+   * unsure, and took the Gboard key "o, oscar" for another language.
+   */
+  private fun isLeftAsItIs(text: CharSequence): Boolean {
+    if (letters(text.toString()) < MIN_LETTERS) return true
+    if (text !is Spanned) return false
+    var marked = 0
+    var unmarked = 0
+    var start = 0
+    while (start < text.length) {
+      val end = text.nextSpanTransition(start, text.length, LocaleSpan::class.java)
+      val locale = text.getSpans(start, end, LocaleSpan::class.java).firstOrNull()?.locale
+      val count = letters(text.substring(start, end))
+      if (locale == null) {
+        unmarked += count
+      } else if (count > 0) {
+        // A language translation doesn't know can't be translated from.
+        val language = TranslationLanguages.normalize(locale.toLanguageTag())
+        if (language != null && translates(language)) return false
+        marked += count
+      }
+      start = end
+    }
+    return marked > 0 && unmarked < MIN_LETTERS
+  }
+
   /** Whether text in [language] is translated: it isn't the target or a language left as it is. */
   private fun translates(language: String): Boolean {
     if (language == NO_LANGUAGE) return false
@@ -189,7 +219,10 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
     val service = TranslationSettings.autoService(prefs, engine.onDeviceAvailable)
     val to = TranslationSettings.target(prefs)
     val key = translationKey(service, from, to, text)
-    translations.get(key)?.let { return done(spoken(it, to)) }
+    translations.get(key)?.let {
+      LogUtils.d(TAG, "Speech translated from %s to %s, as before", from, to)
+      return done(spoken(it, to))
+    }
     val downloads =
       when {
         !downloadsFor(text, detection) -> Translator.Downloads.NONE
@@ -201,6 +234,7 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
       when (result) {
         is Translator.Result.Done -> {
           translations.put(key, result.translation.text)
+          LogUtils.d(TAG, "Speech translated from %s to %s", from, to)
           done(spoken(result.translation.text, to))
         }
         is Translator.Result.Downloading -> {

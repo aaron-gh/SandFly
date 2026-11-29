@@ -71,7 +71,7 @@ To turn automatic translation on and off without opening settings, use the **Aut
 
 #### How automatic translation works {#translation-automatic-details}
 
-SandFly identifies the language of each utterance on the phone. Text that is in the target language, in one of **Languages not translated**, or, when **Translate from** is a language, in any other language, is read as it is and isn't sent to a service. Text with fewer than three letters isn't checked.
+SandFly identifies the language of each utterance on the phone. Text that is in the target language, in one of **Languages not translated**, or, when **Translate from** is a language, in any other language, is read as it is and isn't sent to a service. Text with fewer than three letters isn't checked, and neither is text marked with a language that isn't translated, such as keyboard keys and phonetic letters.
 
 The sounds and vibrations of an utterance play at once, and the words follow when the translation is ready. A translation that takes longer than 3 seconds, or fails, is replaced by the original text. SandFly keeps recent translations, so moving back to an item doesn't translate it again.
 
