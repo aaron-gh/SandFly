@@ -30,12 +30,23 @@ enum class RecognitionMode(
   POINT_AND_SPEAK(R.string.live_recognition_point, true),
   PEOPLE(R.string.live_recognition_people, true),
   DOORS(R.string.live_recognition_doors, true),
+  /** Answers the question the user set, about each frame. */
+  ASK(R.string.live_recognition_ask, true),
   COLORS(R.string.live_recognition_colors, false),
   LIGHT(R.string.live_recognition_light, false, usesCamera = false),
   LIGHT_TONE(R.string.live_recognition_light_tone, false);
 
   fun step(forward: Boolean): RecognitionMode =
     entries[ValueSteps.step(ordinal, entries.size, forward)]
+
+  companion object {
+    /**
+     * The modes of [enabled] that frames are sent to AI for. Ask counts only with a [question]: it
+     * says nothing until one is set.
+     */
+    fun aiRequests(enabled: Set<RecognitionMode>, question: String): Set<RecognitionMode> =
+      enabled.filterTo(mutableSetOf()) { it.usesAi && (it != ASK || question.isNotBlank()) }
+  }
 }
 
 /** Turns light sensor readings into the levels Live recognition speaks. */
@@ -78,6 +89,11 @@ internal class RecognitionAnnouncements {
   }
 
   fun clear() = last.clear()
+
+  /** Lets the next result of [source] be spoken at once, as after a new question. */
+  fun forget(source: String) {
+    last.remove(source)
+  }
 
   companion object {
     private const val MIN_INTERVAL_MS = 4_000L

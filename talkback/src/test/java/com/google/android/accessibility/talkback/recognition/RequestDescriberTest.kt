@@ -34,7 +34,7 @@ class RequestDescriberTest {
   private var cancels = 0
 
   private fun describer(minIntervalMs: Long = 0) = RequestDescriber(
-    prompt = { modes, above -> "prompt $modes $above" },
+    prompt = { modes, above, question -> "prompt $modes $above$question" },
     ask = { prompt, jpeg, done -> asked.add(prompt to jpeg); answers.add(done) },
     cancel = { cancels++ },
     minIntervalMs = minIntervalMs,
@@ -111,6 +111,31 @@ class RequestDescriberTest {
     describer.describe("a", setOf(RecognitionMode.SCENES), true)
     answers.last()(null, GeminiFailure(GeminiFailure.Kind.TIMEOUT))
     assertEquals(1, failures.size)
+  }
+
+  @Test fun aNewQuestionCancelsTheRequestAndTakesTheNextFrameAtOnce() {
+    val describer = describer(minIntervalMs = 4_000)
+    describer.describe("a", setOf(RecognitionMode.ASK), true, " old?")
+    val oldAnswer = answers.last()
+    describer.restart()
+    assertEquals(1, cancels)
+    assertTrue(describer.canRequest())
+    describer.describe("b", setOf(RecognitionMode.ASK), true, " new?")
+    oldAnswer("The old answer", null)
+    assertTrue(results.isEmpty())
+    answers.last()("The new answer", null)
+    assertEquals(listOf("The new answer"), results)
+    assertEquals("prompt [ASK] true new?" to "b", asked.last())
+  }
+
+  @Test fun restartingWithoutARequestOnlyEndsTheWait() {
+    val describer = describer(minIntervalMs = 4_000)
+    describer.describe("a", setOf(RecognitionMode.SCENES), true)
+    answers.last()("A chair", null)
+    assertFalse(describer.canRequest())
+    describer.restart()
+    assertEquals(0, cancels)
+    assertTrue(describer.canRequest())
   }
 
   @Test fun closingCancelsAndDropsTheLateAnswer() {

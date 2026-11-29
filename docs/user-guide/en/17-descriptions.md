@@ -216,6 +216,7 @@ Each mode turns on and off by itself, with a check box on the screen:
 - **Point and Speak**: reads the text at your fingertip in the camera view. Choose **Read above the fingertip** (the default) or **Read below the fingertip**.
 - **People detection**: describes people in the camera view.
 - **Door detection**: describes doors in the camera view.
+- **Ask**: answers a question or request about each new camera view, such as "Is the light on?" or "Tell me when you see a bus stop sign". See [](#descriptions-live-recognition-ask).
 - **Color detection**: names the colors in the centre of the camera view, such as "Dark blue", "Light gray" or "Red and white", or says "Mixed colors" when no color covers enough of it. A color is spoken when it changes and has held for about half a second. Light and dark depend on the light and on the automatic exposure of the camera. Colors are recognized on the phone.
 - **Light level**: reads the light level from the light sensor: **Dark**, **Dim light**, **Normal light**, **Bright light** or **Very bright light**. It doesn't use the camera.
 - **Light level tone**: plays a continuous tone whose pitch rises with the brightness of the rear camera view, from 200 Hz in the dark to 1600 Hz in sunlight. The tone plays at the volume of SandFly sounds, and stops when the mode is turned off or the screen is left.
@@ -235,11 +236,22 @@ While the screen is open:
 - Two-finger tap: stops speech and reads the next result.
 - Two-finger scrub: turns off every mode and closes the screen.
 
-Results are read with the SandFly voice, also while other audio plays. The microphone isn't used. Leaving the screen, locking the phone, pausing SandFly or turning off every mode turns off the camera.
+Results are read with the SandFly voice, also while other audio plays. The microphone is used only by **Dictate question**. Leaving the screen, locking the phone, pausing SandFly or turning off every mode turns off the camera.
+
+#### Ask {#descriptions-live-recognition-ask}
+
+While **Ask** is on, the Live recognition screen shows a **Question** field under it, with two buttons:
+
+- **Set question**: makes the text in the field the question. **Done** on the keyboard does the same.
+- **Dictate question**: records the question with SandFly dictation, which stops after a pause in speech, and sets it. **Stop dictation** stops recording. SandFly asks for the microphone permission the first time.
+
+The question is sent with each camera image, at the same rate as **Scenes**, and the answer is read. The same answer isn't read again for 30 seconds, and nothing is read when the view doesn't answer the question. Results aren't read while the question is recorded. A new question applies at once, and stays set until it is changed, also after the screen is closed. Clearing the field and choosing **Set question** removes the question.
+
+When **Ask** is turned on, SandFly says the question, or **No question set**. Without a question, **Ask** sends nothing.
 
 #### What describes the camera view {#descriptions-live-recognition-ai}
 
-**Scenes**, **Point and Speak**, **People detection** and **Door detection** use the same as **Describe image**:
+**Scenes**, **Point and Speak**, **People detection**, **Door detection** and **Ask** use the same as **Describe image**:
 
 - With **Use on-device AI** on, the model on the phone. Nothing leaves the phone.
 - Otherwise the AI service in use, such as SandFly Pro or Claude, which gets a camera image every few seconds.

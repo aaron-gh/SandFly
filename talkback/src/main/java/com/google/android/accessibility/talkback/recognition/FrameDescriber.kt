@@ -20,6 +20,12 @@ internal interface FrameDescriber : AutoCloseable {
   /** Whether [describe] would take a frame now. Can be called from any thread. */
   fun canRequest(): Boolean
 
-  /** Describes [jpeg], base64 JPEG, for [modes], if [canRequest]. */
-  fun describe(jpeg: String, modes: Set<RecognitionMode>, pointAbove: Boolean)
+  /** Describes [jpeg], base64 JPEG, for [modes], if [canRequest]. [question] is for Ask. */
+  fun describe(jpeg: String, modes: Set<RecognitionMode>, pointAbove: Boolean, question: String = "")
+
+  /**
+   * Drops the answer that is on its way and takes the next frame as soon as it can, as after a new
+   * question.
+   */
+  fun restart()
 }
