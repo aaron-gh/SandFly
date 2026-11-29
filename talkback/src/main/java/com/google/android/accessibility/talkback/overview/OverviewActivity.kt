@@ -83,6 +83,9 @@ class OverviewActivity : AppCompatActivity() {
   /** The view in the list that has accessibility focus, if one has. */
   private var focusedView: View? = null
 
+  /** The button below the list that has accessibility focus, if one has. */
+  private var focusedButton: View? = null
+
   /** Whether the list has just opened, so focus goes to the most recent task. */
   private var opening = false
 
@@ -165,6 +168,7 @@ class OverviewActivity : AppCompatActivity() {
         addView(scroll, FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
         addView(closeAll)
         addView(systemOverview)
+        accessibilityDelegate = ButtonFocusTracker()
       }
     ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
       val bars =
@@ -277,9 +281,13 @@ class OverviewActivity : AppCompatActivity() {
     var focusAfter: View? = null
     var scrollToEnd = false
     if (opening && loaded) {
-      // Otherwise focus can start on whatever the screen reader focused last in this window.
+      // Otherwise focus can start on whatever the screen reader focused last in this window. Focus
+      // the user moved to a button while the list loaded stays there.
       opening = false
-      focusAfter = if (newestLast) views.last() else views.first()
+      if (focusedButton == null && (focusedView == null || focusedView === message)) {
+        focusedView = null
+        focusAfter = if (newestLast) views.last() else views.first()
+      }
       scrollToEnd = newestLast
     }
     focusIndex?.let { index ->
@@ -491,6 +499,26 @@ class OverviewActivity : AppCompatActivity() {
           if (focusedView === child) {
             focusedView = null
           }
+      }
+      return super.onRequestSendAccessibilityEvent(host, child, event)
+    }
+  }
+
+  /** Notes which of the buttons below the list has focus. */
+  private inner class ButtonFocusTracker : View.AccessibilityDelegate() {
+    override fun onRequestSendAccessibilityEvent(
+      host: ViewGroup,
+      child: View,
+      event: AccessibilityEvent,
+    ): Boolean {
+      if (child !== scroll) {
+        when (event.eventType) {
+          AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED -> focusedButton = child
+          AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED ->
+            if (focusedButton === child) {
+              focusedButton = null
+            }
+        }
       }
       return super.onRequestSendAccessibilityEvent(host, child, event)
     }

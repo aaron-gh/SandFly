@@ -225,9 +225,13 @@ class NotificationListActivity : AppCompatActivity(), NotificationList.Listener 
         views.add(clearAll)
       }
       if (waitingForList && NotificationList.isConnected) {
-        // Opened before the notifications were known, so focus went elsewhere.
+        // Opened before the notifications were known, so focus went elsewhere. Focus the user
+        // moved to a button meanwhile stays there.
         waitingForList = false
-        focusAfter = views.first()
+        if (focusedView == null || focusedView === message) {
+          focusedView = null
+          focusAfter = views.first()
+        }
       }
     }
     views.add(quickSettings)
