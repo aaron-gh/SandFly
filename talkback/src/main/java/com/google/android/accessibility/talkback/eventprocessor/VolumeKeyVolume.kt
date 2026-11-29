@@ -27,6 +27,7 @@ import android.util.Log
 import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
 import com.google.android.accessibility.talkback.notificationlist.NotificationListService
+import com.google.android.accessibility.talkback.report.VolumeKeyLog
 
 /**
  * Changes the volume for a volume key press kept from Android, as Android does for the key.
@@ -61,22 +62,27 @@ class VolumeKeyVolume(private val context: Context) {
     val session = session
     val info = session?.playbackInfo
     if (session == null || info == null) {
-      audio.adjustSuggestedStreamVolume(
-        direction,
-        streamWithoutSession(stream, audio.isMusicActive),
-        flags,
-      )
+      val suggested = streamWithoutSession(stream, audio.isMusicActive)
+      note(repeated, "suggests ${VolumeKeyLog.streamName(suggested)}")
+      audio.adjustSuggestedStreamVolume(direction, suggested, flags)
       return
     }
     if (info.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE) {
+      note(repeated, "changes the volume of ${session.packageName}")
       session.adjustVolume(direction, flags)
       return
     }
-    audio.adjustSuggestedStreamVolume(
-      direction,
-      localSessionStream(info.audioAttributes.volumeControlStream, stream, audio.isMusicActive),
-      flags,
-    )
+    val suggested =
+      localSessionStream(info.audioAttributes.volumeControlStream, stream, audio.isMusicActive)
+    note(repeated, "suggests ${VolumeKeyLog.streamName(suggested)} for ${session.packageName}")
+    audio.adjustSuggestedStreamVolume(direction, suggested, flags)
+  }
+
+  /** Logs what a press, not a repeat while the key is held, changes. */
+  private fun note(repeated: Boolean, change: String) {
+    if (!repeated) {
+      VolumeKeyLog.note("Volume key press $change")
+    }
   }
 
   /** Whether Android changes [stream] rather than the session's volume: it is playing. */

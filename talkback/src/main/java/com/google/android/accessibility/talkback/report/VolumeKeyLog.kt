@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.report
 
+import android.media.AudioManager
 import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
 import java.text.SimpleDateFormat
@@ -56,6 +57,22 @@ object VolumeKeyLog {
   fun note(text: String) {
     add(text)
   }
+
+  /** The English name of an audio stream, for the log. */
+  @JvmStatic
+  fun streamName(stream: Int): String =
+    when (stream) {
+      AudioManager.USE_DEFAULT_STREAM_TYPE -> "default stream"
+      AudioManager.STREAM_VOICE_CALL -> "call"
+      AudioManager.STREAM_SYSTEM -> "system"
+      AudioManager.STREAM_RING -> "ring"
+      AudioManager.STREAM_MUSIC -> "media"
+      AudioManager.STREAM_ALARM -> "alarm"
+      AudioManager.STREAM_NOTIFICATION -> "notification"
+      AudioManager.STREAM_DTMF -> "dial tones"
+      AudioManager.STREAM_ACCESSIBILITY -> "accessibility"
+      else -> "stream $stream"
+    }
 
   @VisibleForTesting
   internal fun add(text: String) {

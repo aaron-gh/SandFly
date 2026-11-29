@@ -38,6 +38,7 @@ import com.google.android.accessibility.talkback.Feedback.Speech;
 import com.google.android.accessibility.talkback.Feedback.Speech.Action;
 import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.talkback.report.VolumeKeyLog;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.Performance.EventId;
@@ -527,6 +528,12 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
 
       if (typeAlias < 0 || value < 0 || prevValue < 0) {
         return;
+      }
+      // Android reports a change once for each stream of the alias group; logged once.
+      if (type == typeAlias && value != prevValue) {
+        VolumeKeyLog.note(
+            "Volume of " + VolumeKeyLog.streamName(type) + " changed from " + prevValue + " to "
+                + value);
       }
       if (VolumeToneGateKt.isLinkedVolumeReport(type, typeAlias)) {
         // A call ringing switches the dial tones volume to the call volume, reported as a change
