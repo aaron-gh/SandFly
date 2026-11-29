@@ -93,12 +93,15 @@ import android.accessibilityservice.FingerprintGestureController;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Rect;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.KeyEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.recognition.PictureDescriptionActivity;
@@ -129,6 +132,7 @@ import com.google.android.accessibility.talkback.dialog.WordSelectionDialog;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages;
 import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget;
 import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor;
 import com.google.android.accessibility.talkback.blackberry.BlackBerryMode;
@@ -804,9 +808,13 @@ public class GestureController {
           pullToRefresh.pullIfAtTop(eventId)
               || pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_DOWN));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_left))) {
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_LEFT));
+      result =
+          pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_LEFT))
+              || swipeSidewaysOnHomeScreen(action, /* left= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_right))) {
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_RIGHT));
+      result =
+          pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_RIGHT))
+              || swipeSidewaysOnHomeScreen(action, /* left= */ false);
     } else if (action.equals(service.getString(R.string.shortcut_value_first_in_screen))) {
       result = pipeline.returnFeedback(eventId, Feedback.focusTop(INPUT_MODE_TOUCH));
     } else if (action.equals(service.getString(R.string.shortcut_value_last_in_screen))) {
@@ -1855,7 +1863,7 @@ public class GestureController {
         gestureId,
         GestureShortcutMapping.getGestureString(service, gestureId),
         action);
-    if (swipeUpForScrollUp(action)) {
+    if (swipeForVerticalScroll(action)) {
       return;
     }
     GestureSpeechTiming.onGesture(action);
@@ -1880,26 +1888,83 @@ public class GestureController {
    * While SandFly takes two-finger swipes, the lock screen and the launcher never see one, so the
    * gesture for Scroll up, Two-finger swipe up by default, sends SandFly's own swipe up there
    * instead of scrolling: two fingers on the lock screen to unlock it or show the PIN, pattern or
-   * password, one finger on the launcher to open its apps list. A gesture with another command,
-   * Two-finger swipe up included, runs that command. Returns whether the swipe was sent.
+   * password, one finger on the launcher to open its apps list. Scroll down, Two-finger swipe down
+   * by default, sends a one-finger swipe down on the launcher, which opens the notification shade
+   * where the launcher does that. A gesture with another command, Two-finger swipe up included,
+   * runs that command. Returns whether the swipe was sent.
    */
-  private boolean swipeUpForScrollUp(@Nullable String action) {
-    if (action == null
-        || !action.equals(service.getString(R.string.shortcut_value_scroll_up))
+  private boolean swipeForVerticalScroll(@Nullable String action) {
+    if (action == null) {
+      return false;
+    }
+    boolean up = action.equals(service.getString(R.string.shortcut_value_scroll_up));
+    if ((!up && !action.equals(service.getString(R.string.shortcut_value_scroll_down)))
         || !GestureLayout.handlesTwoFingerSwipes(
             SharedPreferencesUtils.getSharedPreferences(service))) {
       return false;
     }
     boolean sent;
-    if (swipeUp.isLockScreenShown()) {
+    if (up && swipeUp.isLockScreenShown()) {
       sent = swipeUp.swipeUp(/* fingers= */ 2);
+    } else if (swipeUp.isHomeScreenShown()) {
+      sent = up ? swipeUp.swipeUp(/* fingers= */ 1) : swipeUp.swipeDown();
     } else {
-      sent = swipeUp.isHomeScreenShown() && swipeUp.swipeUp(/* fingers= */ 1);
+      sent = false;
     }
     if (sent) {
-      LogUtils.i(LOG_TAG, "Scroll up sent a swipe up to the lock screen or the launcher");
+      LogUtils.i(
+          LOG_TAG,
+          "%s sent a swipe %s to the lock screen or the launcher",
+          action,
+          up ? "up" : "down");
+    } else {
+      logNoHomeScreenSwipe(action);
     }
     return sent;
+  }
+
+  /**
+   * While SandFly takes two-finger swipes, Scroll left or Scroll right on the home screen that
+   * scrolled nothing, as Scroll right does on the first page, sends a one-finger swipe across the
+   * screen, as a two-finger swipe passed to the launcher does: One UI Home shows Samsung Free or
+   * Google Discover to the left of the first page. Returns whether the swipe was sent.
+   */
+  private boolean swipeSidewaysOnHomeScreen(String action, boolean left) {
+    if (!GestureLayout.handlesTwoFingerSwipes(
+        SharedPreferencesUtils.getSharedPreferences(service))) {
+      return false;
+    }
+    if (!swipeUp.isHomeScreenShown()) {
+      logNoHomeScreenSwipe(action);
+      return false;
+    }
+    DisplayMetrics metrics = service.getResources().getDisplayMetrics();
+    Rect screen = new Rect(0, 0, metrics.widthPixels, metrics.heightPixels);
+    float[] line = SidewaysSwipe.swipeLine(screen, screen, left);
+    boolean sent = line != null && SidewaysSwipe.send(service, line);
+    if (sent) {
+      LogUtils.i(LOG_TAG, "%s sent a swipe %s to the launcher", action, left ? "left" : "right");
+    } else {
+      logNoHomeScreenSwipe(action);
+    }
+    return sent;
+  }
+
+  /** Logs why [action] sent no swipe to the lock screen or the launcher. */
+  private void logNoHomeScreenSwipe(String action) {
+    if (!LogUtils.shouldLog(Log.DEBUG)) {
+      return;
+    }
+    LogUtils.d(
+        LOG_TAG,
+        "%s sent no swipe: lock screen %b, active window of %s, app in front %s, home apps %s,"
+            + " touches can be sent %b",
+        action,
+        swipeUp.isLockScreenShown(),
+        swipeUp.activeWindowPackage(),
+        AppGestures.appShown(),
+        HomeScreenPages.launcherPackages(service),
+        SyntheticTouches.isAvailable());
   }
 
   /** Opens the Add label or Edit label dialog for the focused item. */

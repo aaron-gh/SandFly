@@ -21,14 +21,17 @@ import android.accessibilityservice.GestureDescription
 import android.graphics.Path
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.VisibleForTesting
 import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages
+import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
 import com.google.android.accessibility.utils.monitor.ScreenMonitor
 
 /**
  * SandFly's own swipe up, sent to what is in front as it is; see [SyntheticTouches]. On the lock
  * screen, two fingers unlock it or show the PIN, pattern or password, for the Home gesture of the
  * VoiceOver layout, as Home does on an iPhone. On the home screen, one finger opens the apps list,
- * as a two-finger swipe passed to the launcher does, for when SandFly takes two-finger swipes.
+ * as a two-finger swipe passed to the launcher does, for when SandFly takes two-finger swipes; a
+ * swipe down there opens the notification shade where the launcher does that.
  */
 class SwipeUp(private val service: AccessibilityService) {
   private val handler = Handler(Looper.getMainLooper())
@@ -42,26 +45,41 @@ class SwipeUp(private val service: AccessibilityService) {
   }
 
   /**
-   * Returns whether a home app is the app in front and its window is active, not covered by the
-   * lock screen, the notification shade or quick settings. Any home app counts, as Android may not
-   * name the one in use while more than one is installed.
+   * Returns whether the home screen is in front: the active window is a home app's, not the lock
+   * screen, the notification shade, quick settings or a SandFly window. The active window alone
+   * decides, not also the app last noted in front, and any home app counts, whatever priority its
+   * home activity has (report 747).
    */
   fun isHomeScreenShown(): Boolean =
-    HomeScreenPages.isLauncherPackage(service, AppGestures.appShown()) &&
-      HomeScreenPages.isLauncherPackage(service, service.rootInActiveWindow?.packageName)
+    HomeScreenPages.isHomeAppPackage(service, activeWindowPackage())
+
+  /** The package of the active window, from its root or else from the window list. */
+  fun activeWindowPackage(): CharSequence? {
+    service.rootInActiveWindow?.packageName?.let {
+      return it
+    }
+    for (window in AccessibilityServiceCompatUtils.getWindows(service)) {
+      if (window.isActive) return window.root?.packageName
+    }
+    return null
+  }
 
   /**
    * Swipes up with [fingers] fingers, one or two, in the middle of the screen. Returns whether it
    * was sent.
    */
-  fun swipeUp(fingers: Int): Boolean {
+  fun swipeUp(fingers: Int): Boolean = swipe(fingers, up = true)
+
+  /** Swipes down with one finger in the middle of the screen. Returns whether it was sent. */
+  fun swipeDown(): Boolean = swipe(fingers = 1, up = false)
+
+  private fun swipe(fingers: Int, up: Boolean): Boolean {
     if (!SyntheticTouches.isAvailable() || pending != null) return false
     val metrics = service.resources.displayMetrics
     val width = metrics.widthPixels.toFloat()
     val height = metrics.heightPixels.toFloat()
     if (width <= 0f || height <= 0f) return false
-    val startY = height * START_FRACTION
-    val endY = height * END_FRACTION
+    val (startY, endY) = verticalLine(height, up)
     val builder = GestureDescription.Builder()
     val xs =
       if (fingers >= 2) listOf(width * LEFT_FINGER_FRACTION, width * RIGHT_FINGER_FRACTION)
@@ -92,13 +110,25 @@ class SwipeUp(private val service: AccessibilityService) {
     }
   }
 
-  private companion object {
-    const val SYSTEM_UI = "com.android.systemui"
-    const val START_FRACTION = 0.75f
-    const val END_FRACTION = 0.3f
-    const val LEFT_FINGER_FRACTION = 0.4f
-    const val RIGHT_FINGER_FRACTION = 0.6f
-    const val SWIPE_DURATION_MS = 300L
-    const val GESTURE_END_WAIT_MS = 150L
+  companion object {
+    /**
+     * The y the swipe starts and ends at on a screen [height] high: from three quarters down to
+     * under a third for a swipe [up], the other way for a swipe down.
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun verticalLine(height: Float, up: Boolean): Pair<Float, Float> {
+      val low = height * START_FRACTION
+      val high = height * END_FRACTION
+      return if (up) low to high else high to low
+    }
+
+    private const val SYSTEM_UI = "com.android.systemui"
+    private const val START_FRACTION = 0.75f
+    private const val END_FRACTION = 0.3f
+    private const val LEFT_FINGER_FRACTION = 0.4f
+    private const val RIGHT_FINGER_FRACTION = 0.6f
+    private const val SWIPE_DURATION_MS = 300L
+    private const val GESTURE_END_WAIT_MS = 150L
   }
 }
