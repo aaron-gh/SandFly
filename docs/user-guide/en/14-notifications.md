@@ -80,6 +80,7 @@ Under **Notifications** > **Reading notifications** > **Voice**:
 - **Voice**: reads notifications with one of your voice profiles, with all of its settings, such as another speech engine, rate and pitch. The default is **SandFly's voice**.
 - **Voice profiles**: opens the voice profiles, where you make and change them. See [](#speech-voice-profiles).
 - **Read over SandFly's speech in a different voice**: see below. Off by default.
+- **Volume control for notification speech**: the volume notifications are read at: **Same as speech**, the default, **Accessibility volume**, **Media volume**, **Notification volume**, **Ring volume**, **Alarm volume** or **Call volume, earpiece**. **Same as speech** follows **Audio output** > **Volume control for speech**. See [](#sound-speech-volume). With another volume, a notification in SandFly's voice is read on a speech engine connection of its own, after the current speech, as a notification in a different voice is. It plays on the device Android uses for that volume, not on one chosen in **Audio output**, and other audio isn't lowered while it plays. The notification, ring and alarm volumes follow silent mode and Do Not Disturb as Android applies them to that volume. The sound before notifications plays at the volume of SandFly's sounds.
 - **Detect language**: says each notification in the language it is written in. It needs **Speech** > **Switch language automatically**. See [](#speech-languages). Off by default.
 - **Sound before notifications**: plays a sound before each notification. Off by default.
 

@@ -38,8 +38,8 @@ import java.util.Locale
 
 /**
  * A speech engine of its own for notifications, set up from one of the user's voice profiles, so
- * that notifications are read in another engine or voice than SandFly's. It plays on the
- * accessibility stream, as SandFly's speech does.
+ * that notifications are read in another engine or voice than SandFly's. It plays at the volume
+ * SandFly's speech plays at, unless a text is given another audio usage.
  *
  * The engine is connected only while there is something to say, and released [IDLE_MS] after, as
  * an engine kept connected while idle can be stopped by Android or the engine itself, and the
@@ -64,6 +64,8 @@ class NotificationVoice(private val context: Context) {
     val flush: Boolean,
     val locale: Locale?,
     val listener: Listener?,
+    /** The audio usage it plays with, or null for that of SandFly's speech. */
+    val usage: Int?,
   ) {
     /** Whether it was sent again on a new connection after the engine didn't take it. */
     var retried = false
@@ -196,15 +198,6 @@ class NotificationVoice(private val context: Context) {
       unavailable()
       return
     }
-    tts.setAudioAttributes(
-      CapturePolicy.applyTo(
-          AudioAttributes.Builder()
-            .setUsage(FailoverTextToSpeech.speechUsage(context))
-            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH),
-          SharedPreferencesUtils.getSharedPreferences(context),
-        )
-        .build()
-    )
     tts.setOnUtteranceProgressListener(
       object : UtteranceProgressListener() {
         override fun onStart(utteranceId: String) {
@@ -428,6 +421,7 @@ class NotificationVoice(private val context: Context) {
   /**
    * Says [text], after what this voice is saying unless [flush]. [locale] is the language the
    * text is written in, when it was detected. The profile's rate, pitch, volume and phrases apply.
+   * It plays with audio [usage], or that of SandFly's speech when null.
    */
   @MainThread
   fun speak(
@@ -435,9 +429,10 @@ class NotificationVoice(private val context: Context) {
     flush: Boolean,
     locale: Locale?,
     listener: Listener?,
+    usage: Int? = null,
   ) {
     handler.removeCallbacks(release)
-    val request = Request("notification_${nextId++}", text, flush, locale, listener)
+    val request = Request("notification_${nextId++}", text, flush, locale, listener, usage)
     if (ready) {
       speakNow(request)
       return
@@ -489,6 +484,16 @@ class NotificationVoice(private val context: Context) {
     val volume = maxOf(profile.volume, minVolume) / 100f
     val params =
       Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume.coerceIn(0f, 1f)) }
+    // Each text is sent with the audio attributes set when it is sent.
+    tts.setAudioAttributes(
+      CapturePolicy.applyTo(
+          AudioAttributes.Builder()
+            .setUsage(request.usage ?: FailoverTextToSpeech.speechUsage(context))
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH),
+          SharedPreferencesUtils.getSharedPreferences(context),
+        )
+        .build()
+    )
     request.listener?.let { listeners[request.id] = it }
     unstarted[request.id] = request
     val text = request.text.let { if (it.length > MAX_LENGTH) it.subSequence(0, MAX_LENGTH) else it }
@@ -565,7 +570,7 @@ class NotificationVoice(private val context: Context) {
     val again =
       unstarted.values
         .filter { it.id != id }
-        .map { Request("notification_${nextId++}", it.text, false, it.locale, it.listener) }
+        .map { Request("notification_${nextId++}", it.text, false, it.locale, it.listener, it.usage) }
     (unstarted.keys.toList() + id).forEach(::forget)
     handler.removeCallbacks(startTimeout)
     if (ready) runCatching { tts?.stop() }

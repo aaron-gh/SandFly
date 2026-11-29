@@ -6,6 +6,15 @@
         <item>REPLACE</item>
         <item>OMIT</item>
     </string-array>
+    <string-array name="notification_stream_values" translatable="false">
+        <item>SPEECH</item>
+        <item>ACCESSIBILITY</item>
+        <item>MEDIA</item>
+        <item>NOTIFICATION</item>
+        <item>RING</item>
+        <item>ALARM</item>
+        <item>CALL</item>
+    </string-array>
     <string-array name="notification_queue_values" translatable="false">
         <item>QUEUE</item>
         <item>INTERRUPT</item>

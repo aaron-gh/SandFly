@@ -53,6 +53,7 @@ import com.google.android.accessibility.talkback.translation.AutomaticTranslatio
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.CommandVoice
+import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.accessibility.utils.output.FeedbackItem
 import com.google.android.accessibility.utils.output.SpeechController
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
@@ -98,6 +99,11 @@ object NotificationReader {
   private const val NOTIFICATION_QUIET_WAIT_MS = 45_000L
   /** The most voice profiles whose engines are kept running for notifications. */
   private const val MAX_VOICES = 8
+  /**
+   * The key in [voices] of SandFly's voice on an engine connection of its own, which reads
+   * notifications at another volume than SandFly's speech plays at.
+   */
+  private const val SANDFLY_VOICE = "sandfly"
   /** How long after both volume keys go down their ups are taken. */
   private const val VOLUME_UP_WAIT_MS = 2_000L
   /** Marks the callbacks of readouts that wait for SandFly to be quiet, to drop them on stop. */
@@ -260,7 +266,9 @@ object NotificationReader {
           key == NotificationSettings.Companion.Keys.APPS ||
           key == NotificationSettings.Companion.Keys.RULES ||
           key == VoiceProfiles.PREF_IDS ||
-          VoiceProfiles.isProfileKey(key)
+          VoiceProfiles.isProfileKey(key) ||
+          key == NotificationSettings.Companion.Keys.STREAM ||
+          isSandFlyVoiceKey(key)
       ) {
         updateVoices(prefs)
       }
@@ -311,12 +319,12 @@ object NotificationReader {
       SpokenSchedules(
           app,
           readSummary = { readSummary() },
-          sayTime = { text -> announce(text, interrupt = false, clockVoice(settings(app))) },
+          sayTime = { text -> announce(text, interrupt = false, clockProfile(settings(app))) },
         )
         .also { it.start() }
     batteryLevels =
       BatteryLevelAnnouncements(app) { text ->
-        announce(text, interrupt = false, batteryVoice(app, settings(app)))
+        announce(text, interrupt = false, batteryProfile(app))
       }
         .also { it.start() }
     updateVoices(SharedPreferencesUtils.getSharedPreferences(app))
@@ -710,7 +718,7 @@ object NotificationReader {
     stopSummary()
     summaryReading = true
     summaryNumber++
-    summaryVoiceKey = settings.voiceProfile
+    summaryVoiceKey = announcingVoiceKey(context, settings)
     sensors?.start(settings)
     handler.postAtTime({ endSummary() }, SUMMARY_TOKEN, SystemClock.uptimeMillis() + SUMMARY_MAX_MS)
     SpokenSchedules.readSummary(context) { text, interrupt, last ->
@@ -736,7 +744,13 @@ object NotificationReader {
           if (last) endSummary()
           return@whenSandFlyIsQuiet
         }
-        voice.speak(text, interrupt, null, if (last) summaryEndListener(end) else null)
+        voice.speak(
+          text,
+          interrupt,
+          null,
+          if (last) summaryEndListener(end) else null,
+          usage = streamUsage(context, settings),
+        )
       }
       return
     }
@@ -976,13 +990,10 @@ object NotificationReader {
     waiting.remove(readout)
     if (readout.cancelled) return
     val feedback = feedback ?: return
+    val app = context ?: return
     val settings = readout.settings
-    // A notification in the voice profile SandFly speaks with goes to SandFly's speech, after what
-    // it is saying.
-    val voice =
-      voiceFor(readout.decision.voiceProfile ?: settings.voiceProfile)
-        ?.takeIf { it.currentProfile?.id() != VoiceProfiles.active()?.id() }
-    readout.voiceKey = voice?.currentProfile?.id().orEmpty()
+    val (voiceKey, voice) = readingVoice(app, readout.decision.voiceProfile ?: settings.voiceProfile, settings)
+    readout.voiceKey = voiceKey
     // Another voice reading, or about to, would talk over this one.
     val others = (listOfNotNull(reading) + queued).filter { !it.cancelled && it.voiceKey != readout.voiceKey }
     val busy = reading != null || others.isNotEmpty()
@@ -1042,6 +1053,7 @@ object NotificationReader {
           if (readout.translated) readout.text.toString() else readout.text,
           flush = interrupt,
           locale = if (readout.translated) null else localeOf(readout.text),
+          usage = streamUsage(app, settings),
           listener =
             object : NotificationVoice.Listener {
               init {
@@ -1325,8 +1337,8 @@ object NotificationReader {
   @JvmField val popupVoice: CommandVoice = FeedbackVoice(KEY_POPUP_VOICE, KEY_POPUP_OVER_SPEECH)
 
   /**
-   * Says [text] in the notification voice, or SandFly's when there is none: summaries and time
-   * announcements.
+   * Says [text] in voice profile [profile], empty for SandFly's speech, or in the notification
+   * voice at the notification volume when null: summaries and time announcements.
    */
   private fun announce(
     text: CharSequence,
@@ -1338,11 +1350,12 @@ object NotificationReader {
     val settings = settings(context)
     val overMedia = settings.media != MediaBehavior.SKIP
     val duringCalls = settings.duringCalls
-    val voice = voiceFor(profile ?: settings.voiceProfile)
+    val voice = voiceFor(profile ?: announcingVoiceKey(context, settings))
+    val usage = if (profile == null) streamUsage(context, settings) else null
     if (voice != null && !isSilenced(overMedia, duringCalls)) {
       whenSandFlyIsQuiet(SystemClock.uptimeMillis()) {
         if (isSilenced(overMedia, duringCalls)) return@whenSandFlyIsQuiet
-        voice.speak(text, interrupt, null, null)
+        voice.speak(text, interrupt, null, null, usage)
       }
       return
     }
@@ -1363,6 +1376,23 @@ object NotificationReader {
     feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(text, options))
   }
 
+  /**
+   * The voice profile the time is said with, empty for SandFly's own voice, or null for the
+   * notification voice.
+   */
+  private fun clockProfile(settings: NotificationSettings): String? =
+    settings.clockVoiceProfile.takeIf { it != NotificationSettings.CLOCK_VOICE_NOTIFICATIONS }
+
+  /**
+   * The voice profile the battery level is said with, empty for SandFly's own voice, or null for
+   * the notification voice.
+   */
+  private fun batteryProfile(context: Context): String? =
+    SharedPreferencesUtils.getSharedPreferences(context)
+      .getString(BatteryLevelAnnouncements.KEY_VOICE, null)
+      .orEmpty()
+      .takeIf { it != NotificationSettings.CLOCK_VOICE_NOTIFICATIONS }
+
   /** The voice profile the time is said with, empty for SandFly's own voice. */
   private fun clockVoice(settings: NotificationSettings): String =
     if (settings.clockVoiceProfile == NotificationSettings.CLOCK_VOICE_NOTIFICATIONS) {
@@ -1378,6 +1408,83 @@ object NotificationReader {
         .getString(BatteryLevelAnnouncements.KEY_VOICE, null)
         .orEmpty()
     return if (value == NotificationSettings.CLOCK_VOICE_NOTIFICATIONS) settings.voiceProfile else value
+  }
+
+  /**
+   * The audio usage notifications are read with, or null when it is the one SandFly's speech plays
+   * with, so that SandFly's speech can read them.
+   */
+  private fun streamUsage(context: Context, settings: NotificationSettings): Int? =
+    settings.stream.usage?.takeIf { it != FailoverTextToSpeech.speechUsage(context) }
+
+  /**
+   * The key in [voices] and the voice a notification for voice profile [id] is read with, or an
+   * empty key and null for SandFly's speech. The profile SandFly speaks with is SandFly's speech,
+   * unless notifications are read at another volume: then [SANDFLY_VOICE] reads them.
+   */
+  private fun readingVoice(
+    context: Context,
+    id: String,
+    settings: NotificationSettings,
+  ): Pair<String, NotificationVoice?> {
+    val voice = voiceFor(id)?.takeIf { it.currentProfile?.id() != VoiceProfiles.active()?.id() }
+    if (voice != null) return id to voice
+    if (streamUsage(context, settings) == null) return "" to null
+    return voiceFor(SANDFLY_VOICE)?.let { SANDFLY_VOICE to it } ?: ("" to null)
+  }
+
+  /**
+   * The key in [voices] of the voice summaries and announcements in the notification voice are said
+   * with, or empty for SandFly's speech. Unlike notifications, they are said in the voice profile
+   * SandFly speaks with too, when it is the notification voice.
+   */
+  private fun announcingVoiceKey(context: Context, settings: NotificationSettings): String =
+    settings.voiceProfile.takeIf { voiceFor(it) != null }
+      ?: readingVoice(context, settings.voiceProfile, settings).first
+
+  /** Whether [key] is one of the settings of SandFly's voice that [SANDFLY_VOICE] follows. */
+  private fun isSandFlyVoiceKey(key: String?): Boolean {
+    val context = context ?: return false
+    return key == FailoverTextToSpeech.PREF_TTS_ENGINE_KEY ||
+      key == FailoverTextToSpeech.PREF_SPEAK_IN_PHRASES_KEY ||
+      key == context.getString(R.string.pref_speech_rate_key) ||
+      key == context.getString(R.string.pref_speech_pitch_key) ||
+      key == context.getString(R.string.pref_speech_volume_key)
+  }
+
+  /**
+   * SandFly's voice as a voice profile: the voice profile it speaks with, or its own engine and
+   * speech settings, with the engine's default voice.
+   */
+  private fun sandFlyVoiceProfile(context: Context, prefs: SharedPreferences): VoiceProfiles.VoiceProfile {
+    VoiceProfiles.readActive(prefs)?.let { return it }
+    val res = context.resources
+    return VoiceProfiles.VoiceProfile(
+      SANDFLY_VOICE,
+      "",
+      FailoverTextToSpeech.getSelectedEngine(context).orEmpty(),
+      "",
+      "",
+      SharedPreferencesUtils.getIntFromStringPref(
+        prefs,
+        res,
+        R.string.pref_speech_volume_key,
+        R.string.pref_speech_volume_default,
+      ),
+      SharedPreferencesUtils.getFloatFromStringPref(
+        prefs,
+        res,
+        R.string.pref_speech_rate_key,
+        R.string.pref_speech_rate_default,
+      ),
+      SharedPreferencesUtils.getFloatFromStringPref(
+        prefs,
+        res,
+        R.string.pref_speech_pitch_key,
+        R.string.pref_speech_pitch_default,
+      ),
+      prefs.getBoolean(FailoverTextToSpeech.PREF_SPEAK_IN_PHRASES_KEY, false),
+    )
   }
 
   /**
@@ -1412,10 +1519,19 @@ object NotificationReader {
         .filter { it.isNotEmpty() && it in ids }
         .distinct()
         .take(MAX_VOICES)
-    for (id in voices.keys - wanted.toSet()) voices.remove(id)?.shutdown()
+    // SandFly's voice reads notifications on an engine connection of its own while they are read
+    // at another volume than SandFly's speech plays at.
+    val ownStream = settings.stream != NotificationStream.SPEECH
+    val keys = if (ownStream) wanted + SANDFLY_VOICE else wanted
+    for (id in voices.keys - keys.toSet()) voices.remove(id)?.shutdown()
     for (id in wanted) {
       val profile = VoiceProfiles.read(prefs, id)
       val voice = voices.getOrPut(id) { NotificationVoice(context) }
+      if (voice.currentProfile != profile) voice.use(profile)
+    }
+    if (ownStream) {
+      val profile = sandFlyVoiceProfile(context, prefs)
+      val voice = voices.getOrPut(SANDFLY_VOICE) { NotificationVoice(context) }
       if (voice.currentProfile != profile) voice.use(profile)
     }
   }
