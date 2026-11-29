@@ -70,6 +70,20 @@ object PlayInstaller {
   fun isWanted(context: Context): Boolean =
     SharedPreferencesUtils.getSharedPreferences(context).getBoolean(PREF_WANTED, false)
 
+  /**
+   * Whether SandFly reinstalled this build through Shizuku to record Google Play, and Android still
+   * records another installer. On some phones Android doesn't keep the installer the reinstall
+   * names, and SandFly doesn't reinstall again until the next build.
+   */
+  fun isReinstalledWithoutPlay(context: Context): Boolean {
+    val appContext = context.applicationContext
+    return isWanted(appContext) &&
+      !isPlay(appContext) &&
+      ShizukuShell.isAllowed() &&
+      SharedPreferencesUtils.getSharedPreferences(appContext).getLong(PREF_REINSTALLED_BUILD, -1L) ==
+        build(appContext)
+  }
+
   @Suppress("DEPRECATION") // getInstallerPackageName is the only way before Android 11.
   private fun installer(context: Context): String? =
     try {
@@ -106,7 +120,12 @@ object PlayInstaller {
       putBoolean(PREF_WANTED, play)
       if (play) putLong(PREF_REINSTALLED_BUILD, build(appContext))
     }
-    install(appContext, target(appContext, play)) { worked -> onDone.accept(worked) }
+    install(appContext, target(appContext, play)) { worked ->
+      // The reinstall restarts SandFly when it works, so this runs mostly when it failed. A failed
+      // one doesn't count as done for this build.
+      if (!worked) forgetReinstall(appContext)
+      onDone.accept(worked)
+    }
   }
 
   /**
@@ -131,7 +150,13 @@ object PlayInstaller {
     prefs.edit(commit = true) { putLong(PREF_REINSTALLED_BUILD, build) }
     install(appContext, PLAY) { worked ->
       LogUtils.i(TAG, "Restored Google Play as the installer: %s", worked)
+      // A failed reinstall doesn't restart SandFly, so trying again at the next start can't loop.
+      if (!worked) forgetReinstall(appContext)
     }
+  }
+
+  private fun forgetReinstall(context: Context) {
+    SharedPreferencesUtils.getSharedPreferences(context).edit { remove(PREF_REINSTALLED_BUILD) }
   }
 
   /**
