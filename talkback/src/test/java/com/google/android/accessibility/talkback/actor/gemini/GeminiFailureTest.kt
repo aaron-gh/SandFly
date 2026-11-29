@@ -164,9 +164,10 @@ class GeminiFailureTest {
   @Test
   fun retryAfterHeaderIsParsedAndClamped() {
     assertEquals(3_000L, GeminiFailure.parseRetryAfterMs(mapOf("retry-after" to "3")))
-    assertEquals(8_000L, GeminiFailure.parseRetryAfterMs(mapOf("Retry-After" to "60")))
+    assertEquals(60_000L, GeminiFailure.parseRetryAfterMs(mapOf("Retry-After" to "60")))
+    assertEquals(60_000L, GeminiFailure.parseRetryAfterMs(mapOf("Retry-After" to "1800")))
     assertEquals(
-      8_000L,
+      60_000L,
       GeminiFailure.parseRetryAfterMs(mapOf("Retry-After" to Long.MAX_VALUE.toString())),
     )
     assertEquals(0L, GeminiFailure.parseRetryAfterMs(mapOf("Retry-After" to "invalid")))

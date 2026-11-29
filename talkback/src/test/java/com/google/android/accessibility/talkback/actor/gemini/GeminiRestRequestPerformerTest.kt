@@ -358,6 +358,43 @@ class GeminiRestRequestPerformerTest {
     assertEquals(1, failures.size)
   }
 
+  @Test
+  fun retryAfterLongerThanWindowIsNotRetried() {
+    val queue = RecordingRequestQueue()
+    val performer = GeminiRestRequestPerformer(queue)
+    val failures = mutableListOf<GeminiFailure>()
+    val quotaBody =
+      """{"error":{"code":429,"status":"RESOURCE_EXHAUSTED","message":"You exceeded your quota."}}"""
+        .toByteArray()
+    performer.performRequest(
+      listOf(url("gemini-2.5-flash")),
+      "key",
+      postData,
+      recordingCallback(mutableListOf(), failures),
+    )
+    queue.requests.single().deliverError(
+      ClientError(
+        NetworkResponse(429, quotaBody, false, 0L, listOf(Header("Retry-After", "1800")))
+      )
+    )
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(30))
+    assertEquals(1, queue.requests.size)
+    assertEquals(1, failures.size)
+
+    performer.performRequest(
+      listOf(url("gemini-2.5-flash")),
+      "key",
+      postData,
+      recordingCallback(mutableListOf(), failures),
+    )
+    queue.requests[1].deliverError(
+      ServerError(NetworkResponse(503, ByteArray(0), false, 0L, listOf(Header("Retry-After", "30"))))
+    )
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(30))
+    assertEquals(2, queue.requests.size)
+    assertEquals(2, failures.size)
+  }
+
   private fun geminiSuccessJson(): JSONObject =
     JSONObject()
       .put(

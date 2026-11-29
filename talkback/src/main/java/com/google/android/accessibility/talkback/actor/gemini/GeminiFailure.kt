@@ -107,7 +107,8 @@ class GeminiFailure(
 
   companion object {
     private const val MAX_SPOKEN_DETAILS = 200
-    private const val MAX_RETRY_AFTER_MS = 8_000L
+    // Longer than the retry windows, so that a longer wait ends the retries.
+    private const val MAX_RETRY_AFTER_MS = 60_000L
     private const val MAX_RETRY_AFTER_SECONDS = MAX_RETRY_AFTER_MS / 1_000L
 
     /** A failure on the phone, such as an answer that could not be read. */
@@ -162,7 +163,8 @@ class GeminiFailure(
 
     /**
      * Parses a numeric `Retry-After` HTTP header (in seconds) into milliseconds, clamped to
-     * [MAX_RETRY_AFTER_MS], or returns 0 when absent or unparseable.
+     * [MAX_RETRY_AFTER_MS], or returns 0 when absent or unparseable. A retry that would start past
+     * the retry window after this wait is not sent.
      */
     @JvmStatic
     fun parseRetryAfterMs(headers: Map<String, String>?): Long {

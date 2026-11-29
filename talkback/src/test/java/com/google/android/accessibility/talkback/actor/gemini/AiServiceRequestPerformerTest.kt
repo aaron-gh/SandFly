@@ -286,6 +286,32 @@ class AiServiceRequestPerformerTest {
   }
 
   @Test
+  fun retryAfterLongerThanWindowIsNotRetried() {
+    val queue = RecordingRequestQueue()
+    val performer =
+      AiServiceRequestPerformer(RuntimeEnvironment.getApplication(), queueOverride = queue)
+    val failures = mutableListOf<GeminiFailure>()
+    performer.performRequest(
+      "https://example.com",
+      "model",
+      "key",
+      validRequest,
+      recordingCallback(failures),
+    )
+
+    queue.requests.single().deliverError(
+      ClientError(
+        NetworkResponse(429, ByteArray(0), false, 0L, listOf(Header("Retry-After", "1800")))
+      )
+    )
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(30))
+
+    assertEquals(1, queue.requests.size)
+    assertEquals(1, failures.size)
+    assertEquals(429, failures.single().statusCode)
+  }
+
+  @Test
   fun retryKeepsLastAttemptInside35sAndStopsPastWindow() {
     val queue = RecordingRequestQueue()
     val performer =
