@@ -83,7 +83,7 @@ When a lesson is complete, SandFly says which gesture starts the next lesson and
 
 In a lesson, gestures that would leave the tutorial, such as Back, Home, recent apps and notifications, don't leave it. SandFly says what the gesture would have done. Turning speech off and pausing SandFly work the same way. Back still closes the keyboard and menus. To choose another lesson or leave the tutorial, use **Contents**, which lists the lessons, says which are done, and opens any of them. **Close tutorial** in **Contents** closes the tutorial.
 
-The tutorial opens again at the lesson you were on, or at the next lesson if that one is done.
+The tutorial opens by itself only the first time SandFly starts. Opened again, it starts at the lesson you were on, or at the next lesson if that one is done.
 
 In **Gesture practice**, each gesture says its name and the command assigned to it, without running the command. Moving to the next and previous item and activating still work, so that you can reach **End practice**. To open this lesson directly, use **Help & feedback** > **Practice gestures**, or **Practice gestures** at the top of the **Gestures** screen.
 
