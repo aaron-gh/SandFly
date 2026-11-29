@@ -648,7 +648,8 @@ public class AccessibilityNodeInfoUtils {
       return text;
     }
 
-    return null;
+    // A Lynx card is named by the texts drawn on it, which are its siblings.
+    return LynxCards.label(node);
   }
 
   /**
@@ -1021,6 +1022,10 @@ public class AccessibilityNodeInfoUtils {
       LogUtils.v(TAG, "Don't focus, a Telegram share button is in its message's actions");
       return false;
     }
+    if (LynxCards.cardOf(node) != null) {
+      LogUtils.v(TAG, "Don't focus, a Lynx card is named by this text");
+      return false;
+    }
     if (NodeOverrides.grouped(node)) {
       return isVisible(node);
     }
@@ -1319,6 +1324,11 @@ public class AccessibilityNodeInfoUtils {
    */
   public static AccessibilityNodeInfoCompat findFocusFromHover(
       @Nullable AccessibilityNodeInfoCompat touched) {
+    // A text drawn on a Lynx card is a sibling of the card, which is focused in its place.
+    @Nullable AccessibilityNodeInfoCompat card = touched == null ? null : LynxCards.cardOf(touched);
+    if (card != null) {
+      return card;
+    }
     return AccessibilityNodeInfoUtils.getSelfOrMatchingAncestor(
         touched, FILTER_SHOULD_FOCUS_EXCEPT_WEB_VIEW);
   }
@@ -1355,6 +1365,9 @@ public class AccessibilityNodeInfoUtils {
       result = true;
     } else if (node.isCheckable()) { // Special case for check boxes.
       LogUtils.v(TAG, "Speaking, is checkable");
+      result = true;
+    } else if (LynxCards.label(node) != null) {
+      LogUtils.v(TAG, "Speaking, a Lynx card with texts");
       result = true;
     } else if (hasNonActionableSpeakingChildren(node, speakingNodesCache, visitedNodes)) {
       // Special case for containers with non-focusable content. In this case, the container should

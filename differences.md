@@ -523,6 +523,10 @@ In Telegram and apps built from it, such as Nekogram, the quote of the message t
 
 In Telegram and apps built from it, the Share button beside each message in a channel is a separate item, so that each message takes two swipes. SandFly skips it when you swipe and when you touch the screen. It is in the actions of the message, under the name that Telegram gives it, such as **Share**.
 
+### Cards in apps built with Lynx
+
+Apps built with Lynx, such as the Shop tab of TikTok, can draw a card, such as a product in a flash sale, as a clickable item with no text, and put the texts drawn on it, such as the price and the name, beside it instead of inside it. TalkBack reads the card as "Unlabelled" and each text as an item of its own. SandFly reads the card by those texts, in their order: the texts that follow the card and lie within its bounds, up to the next card. The texts aren't focused on their own, and touching one focuses the card. With **Navigation** > **Focus text inside items separately** on, the card and its texts are items as the app has them.
+
 ### Touching the home screen
 
 Touching between the icons of the home screen doesn't read the page, such as "Home screen 1 of 2". Swiping still reaches it. On Android 13 and later, SandFly clears the cached copy of the home screen when it opens again, so that its icons can be reached after you leave the app list of a launcher, as in Hyperion.

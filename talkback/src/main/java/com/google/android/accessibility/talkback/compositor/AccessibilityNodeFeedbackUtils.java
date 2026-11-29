@@ -42,6 +42,7 @@ import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.BuildVersionUtils;
 import com.google.android.accessibility.utils.Filter;
 import com.google.android.accessibility.utils.LocaleUtils;
+import com.google.android.accessibility.utils.LynxCards;
 import com.google.android.accessibility.utils.PackageManagerUtils;
 import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
@@ -141,6 +142,10 @@ public class AccessibilityNodeFeedbackUtils {
     CharSequence pictureInPictureLabel = PictureInPictureItem.label(context, node);
     if (pictureInPictureLabel != null) {
       return pictureInPictureLabel;
+    }
+    CharSequence lynxCardLabel = LynxCards.label(node);
+    if (lynxCardLabel != null) {
+      return lynxCardLabel;
     }
     CharSequence contentAndSupplementalDescription =
         getNodeContentAndSupplementalDescription(node, context, globalVariables);
