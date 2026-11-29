@@ -112,6 +112,9 @@ class NotificationListActivity : AppCompatActivity(), NotificationList.Listener 
   /** Whether Clear all was used, so focus goes to the first notification that is left. */
   private var focusFirstAfterClear = false
 
+  /** The view that gets accessibility focus when the list's window has input focus. */
+  private var pendingFocus: View? = null
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     setTitle(R.string.notification_list_title)
@@ -255,8 +258,33 @@ class NotificationListActivity : AppCompatActivity(), NotificationList.Listener 
         focusAfter = views[minOf(index, views.size - 1)]
       }
     setChildren(views)
-    focusAfter?.let { view ->
-      view.post { view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null) }
+    focusAfter?.let { focus(it) }
+  }
+
+  /**
+   * Moves accessibility focus to [view] once the list's window has input focus. Focus moved before
+   * the window is shown to the screen reader is lost, and the screen reader focuses the same item
+   * again, so it is said twice.
+   */
+  private fun focus(view: View) {
+    pendingFocus = view
+    if (hasWindowFocus()) {
+      view.post { focusPending() }
+    }
+  }
+
+  private fun focusPending() {
+    val view = pendingFocus ?: return
+    pendingFocus = null
+    if (view.parent === column) {
+      view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+    }
+  }
+
+  override fun onWindowFocusChanged(hasFocus: Boolean) {
+    super.onWindowFocusChanged(hasFocus)
+    if (hasFocus && pendingFocus != null) {
+      column.post { focusPending() }
     }
   }
 
