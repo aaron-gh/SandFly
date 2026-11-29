@@ -2432,7 +2432,11 @@ public class SpeechControllerImpl implements SpeechController {
           feedbackItem.getUtteranceId(),
           commandText,
           feedbackItem.shouldFlushGlobalTtsQueue(),
-          feedbackItem.hasFlag(FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP),
+          // Only popups: pasted and cut text interrupt their own group too, but must not stop a
+          // command's result that the voice says over SandFly's speech.
+          feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_POPUPS
+              && feedbackItem.hasFlag(
+                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP),
           () ->
               failoverTts.speak(
                   commandText,
@@ -2488,6 +2492,7 @@ public class SpeechControllerImpl implements SpeechController {
    *
    * @param flush whether the item interrupts what SandFly is saying, as it does when the speech
    *     engine says it
+   * @param replacesEarlier whether the item is a popup that replaces the popup before it
    * @param fallback says the fragment in SandFly's voice, when the command voice can't
    * @return false if there is no command voice, so the speech engine says the fragment
    */
