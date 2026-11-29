@@ -457,6 +457,7 @@ public class VoiceProfilesTest {
     SpeechEqualizer.Output wired = SpeechEqualizer.Output.WIRED;
     SpeechEqualizer.setSeparate(prefs, "", wired, true);
     SpeechEqualizer.save(prefs, "", SpeechEqualizer.Preset.WARM.equalizerValues(), wired);
+    SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("Car"), true);
     String id = create("Reading", "com.example.eloquence");
 
     SpeechEqualizer.copyOutputs(prefs, "", id);
@@ -464,6 +465,9 @@ public class VoiceProfilesTest {
     assertTrue(SpeechEqualizer.isSeparate(prefs, id, wired));
     assertEquals(
         SpeechEqualizer.Preset.WARM.equalizerValues(), SpeechEqualizer.inUse(prefs, id, wired));
+    assertTrue(SpeechEqualizer.isSeparate(prefs, id, SpeechEqualizer.Target.device("Car")));
+    assertTrue(SpeechEqualizer.isKey(SpeechEqualizer.devicesKey(id)));
+    assertTrue(SpeechEqualizer.isKey(SpeechEqualizer.devicesKey("")));
 
     VoiceProfiles.delete(prefs, id);
 
@@ -484,6 +488,83 @@ public class VoiceProfilesTest {
     assertEquals(
         SpeechEqualizer.Output.ALL,
         SpeechEqualizer.effectsOutput(prefs, "", SpeechEqualizer.Output.SPEAKER));
+  }
+
+  @Test
+  public void bluetoothDevicesUseBluetoothEffectsUntilSeparate() {
+    SpeechEqualizer.Output bluetooth = SpeechEqualizer.Output.BLUETOOTH;
+    SpeechEqualizer.Target headphones = SpeechEqualizer.Target.device("Headphones");
+    SpeechEqualizer.save(prefs, "", SpeechEqualizer.Preset.DEEP_BASS.equalizerValues());
+    SpeechEqualizer.setSeparate(prefs, "", bluetooth, true);
+    SpeechEqualizer.save(prefs, "", SpeechEqualizer.Preset.WARM.equalizerValues(), bluetooth);
+    assertEquals(
+        SpeechEqualizer.Preset.WARM.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", bluetooth, "Headphones"));
+
+    SpeechEqualizer.setSeparate(prefs, "", headphones, true);
+    // Separate effects start as those the device used.
+    assertEquals(
+        SpeechEqualizer.Preset.WARM.equalizerValues(),
+        SpeechEqualizer.readValues(prefs, "", headphones));
+    SpeechEqualizer.save(prefs, "", SpeechEqualizer.Preset.SMALL_SPEAKER.equalizerValues(), headphones);
+
+    assertEquals(
+        SpeechEqualizer.Preset.SMALL_SPEAKER.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", bluetooth, "Headphones"));
+    assertEquals(
+        SpeechEqualizer.Preset.WARM.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", bluetooth, "Car"));
+    assertEquals(
+        SpeechEqualizer.Preset.WARM.equalizerValues(), SpeechEqualizer.inUse(prefs, "", bluetooth));
+    // A device name only counts on Bluetooth.
+    assertEquals(
+        SpeechEqualizer.Preset.DEEP_BASS.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", SpeechEqualizer.Output.SPEAKER, "Headphones"));
+    assertEquals(Arrays.asList("Headphones"), SpeechEqualizer.deviceNames(prefs, ""));
+
+    SpeechEqualizer.changeGain(prefs, "", 0, 1, headphones);
+    assertEquals(
+        SpeechEqualizer.Preset.SMALL_SPEAKER.gains()[0] + 1,
+        SpeechEqualizer.readValues(prefs, "", headphones).gains()[0]);
+
+    // Off keeps the device's own effects for later.
+    SpeechEqualizer.setSeparate(prefs, "", headphones, false);
+    assertEquals(
+        SpeechEqualizer.Preset.WARM.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", bluetooth, "Headphones"));
+    SpeechEqualizer.setSeparate(prefs, "", headphones, true);
+    assertEquals(
+        SpeechEqualizer.Preset.SMALL_SPEAKER.gains()[0] + 1,
+        SpeechEqualizer.inUse(prefs, "", bluetooth, "Headphones").gains()[0]);
+    assertEquals(
+        headphones, SpeechEqualizer.effectsTarget(prefs, "", bluetooth, "Headphones"));
+  }
+
+  @Test
+  public void deviceEffectsAreKeptForAtMostFiftyDevices() {
+    for (int i = 0; i <= SpeechEqualizer.MAX_DEVICES; i++) {
+      SpeechEqualizer.setSeparate(prefs, "", SpeechEqualizer.Target.device("Device " + i), true);
+    }
+    assertEquals(SpeechEqualizer.MAX_DEVICES, SpeechEqualizer.deviceNames(prefs, "").size());
+    // The first device went.
+    assertFalse(SpeechEqualizer.deviceNames(prefs, "").contains("Device 0"));
+    assertTrue(
+        SpeechEqualizer.isSeparate(
+            prefs, "", SpeechEqualizer.Target.device("Device " + SpeechEqualizer.MAX_DEVICES)));
+  }
+
+  @Test
+  public void damagedDeviceEffectsAreIgnored() {
+    prefs.values.put(SpeechEqualizer.devicesKey(""), "not json");
+    assertTrue(SpeechEqualizer.deviceNames(prefs, "").isEmpty());
+    prefs.values.put(
+        SpeechEqualizer.devicesKey(""),
+        "[{\"name\":\"\"},{\"name\":\"A\",\"separate\":true},{\"name\":\"A\"},3]");
+    assertEquals(Arrays.asList("A"), SpeechEqualizer.deviceNames(prefs, ""));
+    assertTrue(SpeechEqualizer.isSeparate(prefs, "", SpeechEqualizer.Target.device("A")));
+    // Separate without saved effects uses those of Bluetooth.
+    assertNull(
+        SpeechEqualizer.inUse(prefs, "", SpeechEqualizer.Output.BLUETOOTH, "A"));
   }
 
   private String create(String name, String engine) {

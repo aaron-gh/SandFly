@@ -194,9 +194,11 @@
     <string name="speech_equalizer_output_wired">Wired headphones</string>
     <!-- Choice of Output on the Voice effects screen: Bluetooth headphones, speakers and hearing aids. [CHAR LIMIT=40] -->
     <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
-    <!-- Choice of Output on the Voice effects screen for the kind of output speech plays on now. [CHAR LIMIT=60] -->
+    <!-- Name of the setting that holds the voice effects of each Bluetooth device, by device name, shown where changed settings are listed, such as in settings profiles. [CHAR LIMIT=40] -->
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth devices</string>
+    <!-- Choice of Output on the Voice effects screen for the kind of output or the Bluetooth device speech plays on now. [CHAR LIMIT=60] -->
     <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, in use</string>
-    <!-- Switch on the Voice effects screen, shown when Output is one kind of output. On: that output uses its own voice effects, set below. Off: it uses those of All outputs. [CHAR LIMIT=60] -->
+    <!-- Switch on the Voice effects screen, shown when Output is one kind of output or one Bluetooth device. On: it uses its own voice effects, set below. Off: an output uses those of All outputs, and a Bluetooth device those of Bluetooth. [CHAR LIMIT=60] -->
     <string name="title_pref_speech_equalizer_output_separate">Separate effects for this output</string>
     <!-- Summary of Voice effects while Use voice effects is off, and the Off level of a voice effect. [CHAR LIMIT=20] -->
     <string name="speech_equalizer_off">Off</string>

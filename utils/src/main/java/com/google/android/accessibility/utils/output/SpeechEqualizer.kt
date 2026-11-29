@@ -42,7 +42,9 @@ import org.json.JSONObject
  * profile, in [PREF_PRESETS].
  *
  * Each [Output] other than [Output.ALL] can have effects of its own, used while speech plays on it
- * (see [SpeechOutput]) and its separate switch is on. Without them, it uses [Output.ALL]'s.
+ * (see [SpeechOutput]) and its separate switch is on. Without them, it uses [Output.ALL]'s. Each
+ * Bluetooth device, by name, can have effects of its own too, kept in [devicesKey]. Without them,
+ * it uses those of [Output.BLUETOOTH].
  */
 object SpeechEqualizer {
 
@@ -169,6 +171,108 @@ object SpeechEqualizer {
 
   private const val SEPARATE = "separate"
 
+  private const val DEVICES = "btdevices"
+
+  /** The most Bluetooth devices whose effects are kept for one voice. */
+  const val MAX_DEVICES = 50
+
+  /** The longest Bluetooth device name kept, in characters. */
+  const val MAX_DEVICE_NAME_LENGTH = 100
+
+  /**
+   * The effects of [output], or of the Bluetooth device called [device] if it is not null, when
+   * [output] is [Output.BLUETOOTH].
+   */
+  data class Target(val output: Output, val device: String?) {
+    companion object {
+      /** The effects of [output]. */
+      @JvmStatic fun of(output: Output): Target = Target(output, null)
+
+      /** The effects of the Bluetooth device called [name]. */
+      @JvmStatic fun device(name: String): Target = Target(Output.BLUETOOTH, name)
+    }
+  }
+
+  /**
+   * The setting that holds the effects of each Bluetooth device of profile [profileId], or of
+   * SandFly default if empty: a JSON array of objects with a "name", the saved "effects", if any,
+   * and whether they are "separate", in the order the devices got them.
+   */
+  @JvmStatic
+  fun devicesKey(profileId: String): String =
+    if (profileId.isEmpty()) PREF_DEFAULT + "_" + DEVICES
+    else VoiceProfiles.key(profileId, VoiceProfiles.EQUALIZER + DEVICES)
+
+  /** The effects saved for one Bluetooth device, or null if none, and whether it uses them. */
+  private class DeviceEffects(val values: String?, val separate: Boolean)
+
+  private fun readDevices(prefs: SharedPreferences, profileId: String): LinkedHashMap<String, DeviceEffects> =
+    parseDevices(
+      try {
+        prefs.getString(devicesKey(profileId), null)
+      } catch (e: ClassCastException) {
+        null
+      }
+    )
+
+  /**
+   * The devices in a saved [value]. A device without a name, with a name used earlier or longer
+   * than [MAX_DEVICE_NAME_LENGTH], or after [MAX_DEVICES], is left out.
+   */
+  private fun parseDevices(value: String?): LinkedHashMap<String, DeviceEffects> {
+    val devices = LinkedHashMap<String, DeviceEffects>()
+    if (value.isNullOrEmpty()) return devices
+    val array =
+      try {
+        JSONArray(value)
+      } catch (e: JSONException) {
+        return devices
+      }
+    for (i in 0 until array.length()) {
+      if (devices.size >= MAX_DEVICES) break
+      val json = array.opt(i) as? JSONObject ?: continue
+      val name = json.opt("name") as? String ?: continue
+      if (name.isEmpty() || name.length > MAX_DEVICE_NAME_LENGTH || name in devices) continue
+      devices[name] = DeviceEffects(json.opt("effects") as? String, json.optBoolean("separate"))
+    }
+    return devices
+  }
+
+  private fun formatDevices(devices: Map<String, DeviceEffects>): String {
+    val array = JSONArray()
+    for ((name, effects) in devices) {
+      val json = JSONObject().put("name", name).put("separate", effects.separate)
+      if (effects.values != null) json.put("effects", effects.values)
+      array.put(json)
+    }
+    return array.toString()
+  }
+
+  /**
+   * Saves [effects] for the device called [name], last if it is new. The first device is dropped
+   * when more than [MAX_DEVICES] would be kept.
+   */
+  private fun saveDevice(
+    prefs: SharedPreferences,
+    profileId: String,
+    name: String,
+    effects: DeviceEffects,
+  ) {
+    if (name.isEmpty() || name.length > MAX_DEVICE_NAME_LENGTH) return
+    val devices = readDevices(prefs, profileId)
+    devices[name] = effects
+    while (devices.size > MAX_DEVICES) devices.remove(devices.keys.first())
+    prefs.edit { putString(devicesKey(profileId), formatDevices(devices)) }
+  }
+
+  /**
+   * The names of the Bluetooth devices with effects kept for profile [profileId], or for SandFly
+   * default if empty, in the order they got them.
+   */
+  @JvmStatic
+  fun deviceNames(prefs: SharedPreferences, profileId: String): List<String> =
+    readDevices(prefs, profileId).keys.toList()
+
   /**
    * The setting that holds the equalizer of profile [profileId], or of SandFly default if empty,
    * for [output].
@@ -200,14 +304,15 @@ object SpeechEqualizer {
       .filter { it != Output.ALL }
       .flatMap {
         listOf(VoiceProfiles.EQUALIZER + it.field, VoiceProfiles.EQUALIZER + it.field + SEPARATE)
-      }
+      } + (VoiceProfiles.EQUALIZER + DEVICES)
 
   private val PROFILE_FIELDS: Set<String> =
     setOf(VoiceProfiles.EQUALIZER, VoiceProfiles.EQUALIZER_ON) + outputProfileFields()
 
   private val DEFAULT_KEYS: Set<String> =
     setOf(PREF_DEFAULT, PREF_DEFAULT_ON) +
-      Output.entries.filter { it != Output.ALL }.flatMap { listOf(key("", it), separateKey("", it)) }
+      Output.entries.filter { it != Output.ALL }.flatMap { listOf(key("", it), separateKey("", it)) } +
+      devicesKey("")
 
   /** Whether [output] has effects of its own for profile [profileId], or for SandFly default. */
   @JvmStatic
@@ -233,7 +338,10 @@ object SpeechEqualizer {
     }
   }
 
-  /** Gives profile [to] the effects of each output, and their switches, of profile [from]. */
+  /**
+   * Gives profile [to] the effects of each output and Bluetooth device, and their switches, of
+   * profile [from].
+   */
   @JvmStatic
   fun copyOutputs(prefs: SharedPreferences, from: String, to: String) {
     prefs.edit {
@@ -243,7 +351,96 @@ object SpeechEqualizer {
         if (values == null) remove(key(to, output)) else putString(key(to, output), values)
         putBoolean(separateKey(to, output), isSeparate(prefs, from, output))
       }
+      val devices = readDevices(prefs, from)
+      if (devices.isEmpty()) remove(devicesKey(to))
+      else putString(devicesKey(to), formatDevices(devices))
     }
+  }
+
+  /** Whether [target] has effects of its own for profile [profileId], or for SandFly default. */
+  @JvmStatic
+  fun isSeparate(prefs: SharedPreferences, profileId: String, target: Target): Boolean =
+    if (target.device == null) isSeparate(prefs, profileId, target.output)
+    else readDevices(prefs, profileId)[target.device]?.separate == true
+
+  /**
+   * Gives [target] effects of its own for profile [profileId], or for SandFly default if empty, or
+   * makes it use those it otherwise has again, keeping its own. Effects it never had start as those
+   * it uses now.
+   */
+  @JvmStatic
+  fun setSeparate(prefs: SharedPreferences, profileId: String, target: Target, separate: Boolean) {
+    val device = target.device
+    if (device == null) {
+      setSeparate(prefs, profileId, target.output, separate)
+      return
+    }
+    val saved = readDevices(prefs, profileId)[device]?.values
+    val values = saved ?: if (separate) format(readValues(prefs, profileId, target)) else null
+    saveDevice(prefs, profileId, device, DeviceEffects(values, separate))
+  }
+
+  /**
+   * The effects used while speech plays on [output], and on the Bluetooth device called [device]
+   * if it is not null, for profile [profileId]: the device's if it has its own, else the output's
+   * if it has its own, else those of [Output.ALL].
+   */
+  @JvmStatic
+  fun effectsTarget(
+    prefs: SharedPreferences,
+    profileId: String,
+    output: Output,
+    device: String?,
+  ): Target {
+    if (output == Output.BLUETOOTH && device != null) {
+      val target = Target.device(device)
+      if (isSeparate(prefs, profileId, target)) return target
+    }
+    return Target.of(effectsOutput(prefs, profileId, output))
+  }
+
+  /**
+   * The gains and effect levels of [target] for profile [profileId], or for SandFly default if
+   * empty. A device that never had effects of its own has those it uses without them.
+   */
+  @JvmStatic
+  fun readValues(prefs: SharedPreferences, profileId: String, target: Target): Values {
+    val device = target.device ?: return readValues(prefs, profileId, target.output)
+    readDevices(prefs, profileId)[device]?.values?.let {
+      return parseValues(it)
+    }
+    return readValues(prefs, profileId, effectsOutput(prefs, profileId, Output.BLUETOOTH))
+  }
+
+  /** Saves [values] for [target], for profile [profileId], or for SandFly default if empty. */
+  @JvmStatic
+  fun save(prefs: SharedPreferences, profileId: String, values: Values, target: Target) {
+    val device = target.device
+    if (device == null) {
+      save(prefs, profileId, values, target.output)
+      return
+    }
+    val separate = readDevices(prefs, profileId)[device]?.separate == true
+    saveDevice(prefs, profileId, device, DeviceEffects(format(values), separate))
+  }
+
+  /**
+   * Changes band [band] of [target]'s equalizer for profile [profileId], or SandFly default if
+   * empty, by [step] dB within [MAX_GAIN_DB], and returns its new gain.
+   */
+  @JvmStatic
+  fun changeGain(
+    prefs: SharedPreferences,
+    profileId: String,
+    band: Int,
+    step: Int,
+    target: Target,
+  ): Int {
+    val values = readValues(prefs, profileId, target)
+    val gains = values.gains()
+    gains[band] = (gains[band] + step).coerceIn(-MAX_GAIN_DB, MAX_GAIN_DB)
+    save(prefs, profileId, Values(gains, values.effects()), target)
+    return gains[band]
   }
 
   /** [output] if it has effects of its own for profile [profileId], or else [Output.ALL]. */
@@ -390,16 +587,25 @@ object SpeechEqualizer {
    */
   @JvmStatic
   fun inUse(prefs: SharedPreferences, profileId: String): Values? =
-    inUse(prefs, profileId, SpeechOutput.current())
+    inUse(prefs, profileId, SpeechOutput.current(), SpeechOutput.currentDevice())
 
   /**
    * The values of profile [profileId], or of SandFly default if empty, while speech plays on
    * [output], or null if its equalizer is off, or flat with no effects.
    */
   @JvmStatic
-  fun inUse(prefs: SharedPreferences, profileId: String, output: Output): Values? {
+  fun inUse(prefs: SharedPreferences, profileId: String, output: Output): Values? =
+    inUse(prefs, profileId, output, null)
+
+  /**
+   * The values of profile [profileId], or of SandFly default if empty, while speech plays on
+   * [output], and on the Bluetooth device called [device] if it is not null, or null if its
+   * equalizer is off, or flat with no effects.
+   */
+  @JvmStatic
+  fun inUse(prefs: SharedPreferences, profileId: String, output: Output, device: String?): Values? {
     if (!isOn(prefs, profileId)) return null
-    val values = readValues(prefs, profileId, effectsOutput(prefs, profileId, output))
+    val values = readValues(prefs, profileId, effectsTarget(prefs, profileId, output, device))
     return if (values.isNeutral()) null else values
   }
 

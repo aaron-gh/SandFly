@@ -13,6 +13,8 @@ dependencies {
     phoneImplementation libs.tesseract4android
     testImplementation libs.junit
     testImplementation libs.robolectric
+    // Android's org.json is a stub in unit tests.
+    testImplementation libs.json
 }
 
 android {

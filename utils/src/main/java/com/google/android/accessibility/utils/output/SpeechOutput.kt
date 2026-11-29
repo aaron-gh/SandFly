@@ -43,10 +43,62 @@ object SpeechOutput {
   /** The shortest time between the checks [Watcher.speechStarted] makes. */
   private const val RECHECK_MS = 2000L
 
-  @Volatile private var current = Output.ALL
+  /** The kind of output speech plays on, and the name of the Bluetooth device, if it is one. */
+  private data class Found(val output: Output, val device: String?)
+
+  @Volatile private var current = Found(Output.ALL, null)
 
   /** The output speech plays on, or [Output.ALL] if it is not known or of no [Output] kind. */
-  @JvmStatic fun current(): Output = current
+  @JvmStatic fun current(): Output = current.output
+
+  /** The name of the Bluetooth device speech plays on, or null if it plays on none. */
+  @JvmStatic fun currentDevice(): String? = current.device
+
+  /** [device]'s name, if it is a Bluetooth output with one. */
+  private fun bluetoothName(device: AudioDeviceInfo): String? =
+    if (outputOf(device.type) == Output.BLUETOOTH) {
+      device.productName?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+    } else {
+      null
+    }
+
+  /** The kind of output and Bluetooth device name of [device]. */
+  private fun foundOf(device: AudioDeviceInfo): Found =
+    Found(outputOf(device.type), bluetoothName(device))
+
+  /**
+   * Before Android 13: the output media most likely goes to among the connected [outputs], with
+   * the name of the Bluetooth device it is.
+   */
+  private fun likelyFound(outputs: List<AudioDeviceInfo>): Found {
+    val output = likelyOutput(outputs.map { it.type })
+    val device =
+      if (output == Output.BLUETOOTH) {
+        outputs
+          .firstOrNull { it.type != AudioDeviceInfo.TYPE_BLUETOOTH_SCO && bluetoothName(it) != null }
+          ?.let { bluetoothName(it) }
+      } else {
+        null
+      }
+    return Found(output, device)
+  }
+
+  /**
+   * The names of the Bluetooth outputs connected now, for the Voice effects screen, or none if
+   * Android can't list them.
+   */
+  @JvmStatic
+  fun connectedBluetoothNames(context: Context): List<String> =
+    try {
+      context
+        .getSystemService(AudioManager::class.java)
+        ?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+        ?.mapNotNull { bluetoothName(it) }
+        ?.distinct()
+        .orEmpty()
+    } catch (e: RuntimeException) {
+      emptyList()
+    }
 
   /** The kind of output of [AudioDeviceInfo] type [type], or [Output.ALL] for others. */
   @VisibleForTesting
@@ -99,7 +151,7 @@ object SpeechOutput {
     private val handler = Handler(thread.looper)
     @Volatile private var lastCheck = 0L
     // What this watcher found last. Several speech connections each have a watcher.
-    private var found = Output.ALL
+    private var found = Found(Output.ALL, null)
     @Volatile private var stopped = false
     private val check = Runnable { check() }
     private val devices =
@@ -140,12 +192,12 @@ object SpeechOutput {
       val next = find() ?: return
       current = next
       if (next == found) return
-      LogUtils.d(TAG, "Speech output: %s", next)
+      LogUtils.d(TAG, "Speech output: %s %s", next.output, next.device ?: "")
       found = next
       callbackHandler.post { if (!stopped) onChange.run() }
     }
 
-    private fun find(): Output? {
+    private fun find(): Found? {
       val am = audioManager ?: return null
       return try {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -155,10 +207,10 @@ object SpeechOutput {
               .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
               .build()
           am.getAudioDevicesForAttributes(attributes).firstOrNull()?.let {
-            return outputOf(it.type)
+            return foundOf(it)
           }
         }
-        likelyOutput(am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).map { it.type })
+        likelyFound(am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList())
       } catch (e: RuntimeException) {
         LogUtils.w(TAG, "Cannot find the speech output: %s", e)
         null

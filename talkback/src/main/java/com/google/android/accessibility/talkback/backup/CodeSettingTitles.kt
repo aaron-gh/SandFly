@@ -118,6 +118,10 @@ internal object CodeSettingTitles {
     profileId: String,
     effectsPath: List<String>,
   ): Pair<String, List<String>>? {
+    if (key == SpeechEqualizer.devicesKey(profileId)) {
+      return context.getString(R.string.speech_equalizer_output_bluetooth_devices) to
+        effectsPath + context.getString(R.string.title_pref_speech_equalizer_output)
+    }
     for (output in SpeechEqualizer.Output.entries) {
       if (output == SpeechEqualizer.Output.ALL) continue
       val outputName =
