@@ -27,6 +27,7 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.actor.ImageCaptioner
 import com.google.android.accessibility.talkback.commands.CommandFragment
 import com.google.android.accessibility.talkback.commands.Commands
+import com.google.android.accessibility.talkback.gesture.AndroidGestureNavigation
 import com.google.android.accessibility.talkback.gesture.GestureLayout
 import com.google.android.accessibility.talkback.notificationlist.NotificationListService
 import com.google.android.accessibility.talkback.notifications.NotificationXmlFragment
@@ -273,6 +274,15 @@ class SettingsIndexTest {
   fun twoFingerSwipesSwitchIsFoundOnlyWithMultiFingerGestures() {
     assertTrue(GestureLayout.TWO_FINGER_SWIPES_KEY in keys())
     assertFalse(GestureLayout.TWO_FINGER_SWIPES_KEY in keysOnAndroid9())
+  }
+
+  @Test
+  fun androidNavigationGesturesSwitchIsNotFoundWithoutGestureNavigation() {
+    // Robolectric's Android uses three-button navigation, where the Gestures screen hides it.
+    assertFalse(AndroidGestureNavigation.isGestureNavigation(context))
+    val key = context.getString(R.string.pref_android_gesture_navigation_key)
+    assertFalse(key in keys())
+    assertTrue(key in SettingsIndex.build(context, includeHidden = true).mapNotNull { it.key })
   }
 
   @Test
