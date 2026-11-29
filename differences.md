@@ -690,7 +690,7 @@ Voice profiles are also used for notifications, emoji, languages and braille key
 
 ### Voices installed while SandFly runs
 
-TalkBack lists the voices of the speech engine when it needs them. SandFly keeps the list from the first time it is needed after the engine starts, as an engine can take seconds to make it, and lists the voices again in the background, over a connection of its own, so that speech doesn't wait while they are listed again. Menus that use the list, such as the **Spoken language** reading control, list it again when it is more than a minute old, and use the new list the next time. A list with fewer voices, as an engine that has just restarted can give, replaces the kept list only when the next listing gives the same, as after a voice was uninstalled.
+TalkBack lists the speech engine's voices each time it needs them. SandFly keeps the list from the first time it is needed after the engine starts. When a menu such as the **Spoken language** reading control uses a list more than a minute old, SandFly lists the voices again in the background and the menu uses the new list the next time. A list with fewer voices replaces the kept one only when the next listing gives the same voices.
 
 ### Voices by language
 
