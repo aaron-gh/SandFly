@@ -56,6 +56,7 @@ import com.google.android.accessibility.utils.output.VoiceProfiles;
 import com.google.android.accessibility.utils.widget.KeyboardSafeEditText;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.TreeSet;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -384,7 +385,11 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
               : name);
       values.add(each.name());
     }
-    TreeSet<String> devices = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+    // Sorted without regard to case, but names that differ only in case are listed apart, as
+    // their effects are kept apart.
+    TreeSet<String> devices =
+        new TreeSet<>(
+            String.CASE_INSENSITIVE_ORDER.thenComparing(Comparator.naturalOrder()));
     devices.addAll(SpeechEqualizer.deviceNames(prefs, id));
     devices.addAll(SpeechOutput.connectedBluetoothNames(context));
     if (target.getDevice() != null) {
@@ -410,10 +415,21 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     }
   }
 
+  /** Marks the output in use again when speech moves to another output. */
+  private final Runnable outputListener =
+      () -> {
+        if (isResumed()) {
+          updateOutput();
+        }
+      };
+
   @Override
   public void onResume() {
     super.onResume();
     prefs.registerOnSharedPreferenceChangeListener(prefsListener);
+    SpeechOutput.addListener(outputListener);
+    // Speech checks the output only while an output has separate effects.
+    SpeechOutput.recheckAll();
     update();
   }
 
@@ -421,6 +437,7 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
   public void onPause() {
     super.onPause();
     prefs.unregisterOnSharedPreferenceChangeListener(prefsListener);
+    SpeechOutput.removeListener(outputListener);
   }
 
   private void update() {

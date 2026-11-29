@@ -1042,7 +1042,12 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         LogUtils.w(TAG, "Cannot find the media output: %s", e)
         return
       }
+    val moved = detour?.id != target?.id
     detour = target
+    if (moved) {
+      // The voice effects of each output follow where the track plays.
+      SpeechOutput.recheckAll()
+    }
     try {
       if (output.preferredDevice?.id == target?.id) {
         if (target == null || output.routedDevice?.type != AudioDeviceInfo.TYPE_BUILTIN_EARPIECE) {
@@ -1287,6 +1292,13 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       for (player in players) player.remake()
     }
 
+    /**
+     * The output the player for audio of [usage] sends its track to instead of where Android routes
+     * that audio, or null if it plays where Android routes it or there is no player.
+     */
+    @JvmStatic
+    fun detourFor(usage: Int): AudioDeviceInfo? = synchronized(instances) { instances[usage] }?.detour
+
     /** Whether a player sends its track to the media output, away from the earpiece. */
     @JvmStatic fun isAvoidingEarpiece(): Boolean = players().any { it.detour != null }
 
@@ -1306,6 +1318,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       val players = synchronized(instances) { instances.values.toList().also { instances.clear() } }
       for (player in players) player.shutdown()
       stopWatchingRoutes()
+      // A detour of the players ends with them.
+      SpeechOutput.recheckAll()
     }
 
     /**

@@ -24,15 +24,19 @@ import android.media.AudioManager
 import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
 import com.google.android.accessibility.utils.output.SpeechEqualizer.Output
 import com.google.android.libraries.accessibility.utils.log.LogUtils
+import java.util.concurrent.CopyOnWriteArraySet
+import java.util.concurrent.Executor
 
 /**
  * The kind of output speech plays on, for the voice effects of each output in [SpeechEqualizer].
- * [Watcher] finds it when outputs are connected or removed, and when speech starts, at most every
- * [RECHECK_MS], so that a change in Android's output switcher is found by the next speech.
+ * [Watcher] finds it when outputs are connected or removed, when the communication device or the
+ * low-latency track's output changes, when [recheckAll] is called, and when speech starts, at most
+ * every [RECHECK_MS], so that a change in Android's output switcher is found by the next speech.
  */
 object SpeechOutput {
   private const val TAG = "SpeechOutput"
@@ -46,7 +50,23 @@ object SpeechOutput {
   /** The kind of output speech plays on, and the name of the Bluetooth device, if it is one. */
   private data class Found(val output: Output, val device: String?)
 
-  @Volatile private var current = Found(Output.ALL, null)
+  private val NONE = Found(Output.ALL, null)
+
+  @Volatile private var current = NONE
+
+  /** The names of the connected Bluetooth outputs, while a [Watcher] runs; null otherwise. */
+  @Volatile private var bluetoothNames: List<String>? = null
+
+  /** The watchers running now. */
+  private val watchers = CopyOnWriteArraySet<Watcher>()
+
+  /** Run on the main thread when [current] changes. */
+  private val listeners = CopyOnWriteArraySet<Runnable>()
+
+  private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
+
+  /** Guards writes to [current] against a watcher stopping at the same time. */
+  private val lock = Any()
 
   /** The output speech plays on, or [Output.ALL] if it is not known or of no [Output] kind. */
   @JvmStatic fun current(): Output = current.output
@@ -54,10 +74,33 @@ object SpeechOutput {
   /** The name of the Bluetooth device speech plays on, or null if it plays on none. */
   @JvmStatic fun currentDevice(): String? = current.device
 
-  /** [device]'s name, if it is a Bluetooth output with one. */
+  /** Makes every running watcher check the output now and once Android has settled. */
+  @JvmStatic
+  fun recheckAll() {
+    for (watcher in watchers) watcher.routeChanged()
+  }
+
+  /** Runs [listener] on the main thread whenever the output speech plays on changes. */
+  @JvmStatic
+  fun addListener(listener: Runnable) {
+    listeners.add(listener)
+  }
+
+  @JvmStatic
+  fun removeListener(listener: Runnable) {
+    listeners.remove(listener)
+  }
+
+  /**
+   * [device]'s name, if it is a Bluetooth output with one no longer than
+   * [SpeechEqualizer.MAX_DEVICE_NAME_LENGTH].
+   */
   private fun bluetoothName(device: AudioDeviceInfo): String? =
     if (outputOf(device.type) == Output.BLUETOOTH) {
-      device.productName?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+      device.productName
+        ?.toString()
+        ?.trim()
+        ?.takeIf { it.isNotEmpty() && it.length <= SpeechEqualizer.MAX_DEVICE_NAME_LENGTH }
     } else {
       null
     }
@@ -83,22 +126,24 @@ object SpeechOutput {
     return Found(output, device)
   }
 
+  /** The names of the Bluetooth outputs among [outputs]. */
+  private fun bluetoothNamesOf(outputs: Array<AudioDeviceInfo>?): List<String> =
+    outputs?.mapNotNull { bluetoothName(it) }?.distinct().orEmpty()
+
   /**
    * The names of the Bluetooth outputs connected now, for the Voice effects screen, or none if
-   * Android can't list them.
+   * Android can't list them. While a [Watcher] runs, the names it keeps, without asking Android.
    */
   @JvmStatic
   fun connectedBluetoothNames(context: Context): List<String> =
-    try {
-      context
-        .getSystemService(AudioManager::class.java)
-        ?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
-        ?.mapNotNull { bluetoothName(it) }
-        ?.distinct()
-        .orEmpty()
-    } catch (e: RuntimeException) {
-      emptyList()
-    }
+    bluetoothNames
+      ?: try {
+        bluetoothNamesOf(
+          context.getSystemService(AudioManager::class.java)?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+        )
+      } catch (e: Throwable) {
+        emptyList()
+      }
 
   /** The kind of output of [AudioDeviceInfo] type [type], or [Output.ALL] for others. */
   @VisibleForTesting
@@ -138,11 +183,13 @@ object SpeechOutput {
   /**
    * Finds the output that audio of [usage] plays on, and calls [onChange] on [callbackHandler]
    * when it changes. Its own thread asks Android, which can take hundreds of milliseconds while a
-   * call starts.
+   * call starts. [checksWhenSpeaking] says whether [speechStarted] checks the output: false while
+   * no voice has separate effects for an output.
    */
   class Watcher(
     context: Context,
     private val usage: () -> Int,
+    private val checksWhenSpeaking: () -> Boolean,
     private val callbackHandler: Handler,
     private val onChange: Runnable,
   ) {
@@ -150,8 +197,9 @@ object SpeechOutput {
     private val thread = HandlerThread(TAG).apply { start() }
     private val handler = Handler(thread.looper)
     @Volatile private var lastCheck = 0L
-    // What this watcher found last. Several speech connections each have a watcher.
-    private var found = Found(Output.ALL, null)
+    // What this watcher found last, or null before its first check. Several speech connections
+    // each have a watcher.
+    private var found: Found? = null
     @Volatile private var stopped = false
     private val check = Runnable { check() }
     private val devices =
@@ -161,36 +209,70 @@ object SpeechOutput {
         override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) =
           outputsChanged()
       }
+    private var communicationListener: Any? = null
 
     init {
+      watchers.add(this)
       try {
         // Called once with the outputs connected now.
         audioManager?.registerAudioDeviceCallback(devices, handler)
-      } catch (e: RuntimeException) {
+      } catch (e: Throwable) {
         LogUtils.w(TAG, "Cannot watch the outputs: %s", e)
+      }
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        // Routing to a communication device moves accessibility audio without an output change.
+        try {
+          val listener = AudioManager.OnCommunicationDeviceChangedListener { routeChanged() }
+          audioManager?.addOnCommunicationDeviceChangedListener(Executor { handler.post(it) }, listener)
+          communicationListener = listener
+        } catch (e: Throwable) {
+          LogUtils.w(TAG, "Cannot watch the communication device: %s", e)
+        }
       }
       handler.post(check)
     }
 
     /** Checks the output again, unless it was checked less than [RECHECK_MS] ago. */
     fun speechStarted() {
-      if (SystemClock.uptimeMillis() - lastCheck >= RECHECK_MS) {
+      if (SystemClock.uptimeMillis() - lastCheck >= RECHECK_MS && checksWhenSpeaking()) {
         lastCheck = SystemClock.uptimeMillis()
         handler.post(check)
       }
     }
 
-    private fun outputsChanged() {
+    /** Checks the output now and once Android has settled, as the route of speech changed. */
+    fun routeChanged() {
+      if (stopped) return
       handler.removeCallbacks(check)
       handler.post(check)
       handler.postDelayed(check, SETTLE_MS)
     }
 
+    private fun outputsChanged() {
+      if (stopped) return
+      try {
+        bluetoothNames = bluetoothNamesOf(audioManager?.getDevices(AudioManager.GET_DEVICES_OUTPUTS))
+      } catch (e: Throwable) {
+        LogUtils.w(TAG, "Cannot list the outputs: %s", e)
+      }
+      routeChanged()
+    }
+
     private fun check() {
       if (stopped) return
       lastCheck = SystemClock.uptimeMillis()
-      val next = find() ?: return
-      current = next
+      // Before the first answer, an output that can't be found counts as none of the kinds.
+      val next = find() ?: (if (found == null) NONE else return)
+      val previous: Found
+      synchronized(lock) {
+        // A watcher stopped while Android answered must not change what a newer one found.
+        if (stopped) return
+        previous = current
+        current = next
+      }
+      if (previous != next) {
+        for (listener in listeners) mainHandler.post(listener)
+      }
       if (next == found) return
       LogUtils.d(TAG, "Speech output: %s %s", next.output, next.device ?: "")
       found = next
@@ -200,10 +282,15 @@ object SpeechOutput {
     private fun find(): Found? {
       val am = audioManager ?: return null
       return try {
+        val usage = usage()
+        // The low-latency track can play away from where Android routes this usage.
+        LowLatencyAudio.detourFor(usage)?.let {
+          return foundOf(it)
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
           val attributes =
             AudioAttributes.Builder()
-              .setUsage(usage())
+              .setUsage(usage)
               .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
               .build()
           am.getAudioDevicesForAttributes(attributes).firstOrNull()?.let {
@@ -211,19 +298,37 @@ object SpeechOutput {
           }
         }
         likelyFound(am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList())
-      } catch (e: RuntimeException) {
+      } catch (e: Throwable) {
         LogUtils.w(TAG, "Cannot find the speech output: %s", e)
         null
       }
     }
 
-    /** Stops watching, and ends the thread. */
+    /**
+     * Stops watching, and ends the thread. When no watcher is left, the output is no longer known.
+     */
     fun stop() {
-      stopped = true
+      synchronized(lock) {
+        stopped = true
+        watchers.remove(this)
+        if (watchers.isEmpty()) {
+          current = NONE
+          bluetoothNames = null
+        }
+      }
       try {
         audioManager?.unregisterAudioDeviceCallback(devices)
-      } catch (e: RuntimeException) {
+      } catch (e: Throwable) {
         // Not registered.
+      }
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        (communicationListener as? AudioManager.OnCommunicationDeviceChangedListener)?.let {
+          try {
+            audioManager?.removeOnCommunicationDeviceChangedListener(it)
+          } catch (e: Throwable) {
+            // Not registered.
+          }
+        }
       }
       handler.removeCallbacksAndMessages(null)
       thread.quitSafely()
