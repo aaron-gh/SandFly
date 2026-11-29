@@ -59,6 +59,7 @@ import com.google.android.accessibility.talkback.trainingcommon.content.Table;
 import com.google.android.accessibility.talkback.trainingcommon.content.Tabs;
 import com.google.android.accessibility.talkback.trainingcommon.content.Text;
 import com.google.android.accessibility.talkback.trainingcommon.content.Text.Paragraph;
+import com.google.android.accessibility.talkback.trainingcommon.content.VoicePhrases;
 import com.google.android.accessibility.talkback.trainingcommon.content.Text.TextWithActualGestureParameter;
 import com.google.android.accessibility.talkback.trainingcommon.content.TextWithIcon;
 import com.google.android.accessibility.talkback.trainingcommon.content.TextWithNumber;
@@ -273,8 +274,10 @@ public abstract class PageConfig {
     PAGE_ID_VOICE_COMMAND_FIND_ITEMS,
     PAGE_ID_VOICE_COMMAND_FIND_ITEMS_FOR_WATCH,
     PAGE_ID_VOICE_COMMAND_TEXT_EDITING,
+    PAGE_ID_VOICE_COMMAND_TEXT_FIELD,
     PAGE_ID_VOICE_COMMAND_DEVICE_NAVIGATION,
     PAGE_ID_VOICE_COMMAND_OTHER_COMMANDS,
+    PAGE_ID_VOICE_COMMAND_MORE,
     PAGE_ID_ADDITIONAL_TIPS_MAKING_CALLS,
     PAGE_ID_ADDITIONAL_TIPS_SENDING_MESSAGES,
     PAGE_ID_ADDITIONAL_TIPS_READING_WEB_EMAILS,
@@ -815,6 +818,25 @@ public abstract class PageConfig {
               .provideText(
                   Paragraph.builder(textResId).build(),
                   Paragraph.builder(textWithBulletResId).setBulletPoint(true).build()));
+      return this;
+    }
+
+    /**
+     * Adds the phrases of a voice command pattern array, one on each line, with a bullet point. See
+     * {@link VoicePhrases}.
+     */
+    @CanIgnoreReturnValue
+    public Builder addVoicePhrases(@ArrayRes int patternsResId) {
+      this.contents.add(
+          new VoicePhrases.GeneratedText(
+              /* bullet= */ true, context -> VoicePhrases.phrases(context, patternsResId)));
+      return this;
+    }
+
+    /** Adds a text that is made when the page is shown, with a bullet point if {@code bullet}. */
+    @CanIgnoreReturnValue
+    public Builder addGeneratedText(boolean bullet, VoicePhrases.TextMaker maker) {
+      this.contents.add(new VoicePhrases.GeneratedText(bullet, maker));
       return this;
     }
 

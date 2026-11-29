@@ -23,6 +23,7 @@ import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.trainingcommon.PageConfig;
 import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
 import com.google.android.accessibility.talkback.trainingcommon.TrainingConfig;
+import com.google.android.accessibility.talkback.trainingcommon.content.VoicePhrases;
 import com.google.common.collect.ImmutableList;
 
 /** The {@link PageConfig} and {@link TrainingConfig} of voice command and help page. */
@@ -55,6 +56,11 @@ final class VoiceCommandAndHelpConfigs {
               R.drawable.quantum_gm_ic_text_fields_alt_googblue_24,
               R.string.shortcut_title_text_editing)
           .addLink(
+              R.string.voice_commands_help_text_field_title,
+              R.string.voice_commands_help_text_field_description,
+              R.drawable.quantum_gm_ic_text_fields_alt_googblue_24,
+              R.string.voice_commands_help_text_field_title)
+          .addLink(
               R.string.voice_commands_help_device_navigation_title,
               R.string.voice_commands_help_device_navigation_description,
               R.drawable.quantum_gm_ic_smartphone_googblue_24,
@@ -63,7 +69,13 @@ final class VoiceCommandAndHelpConfigs {
               R.string.voice_commands_help_other_commands_title,
               R.string.voice_commands_help_other_commands_description,
               R.drawable.quantum_gm_ic_more_horiz_googblue_24,
-              R.string.voice_commands_help_other_commands_title);
+              R.string.voice_commands_help_other_commands_title)
+          .addLink(
+              R.string.voice_commands_help_more_title,
+              R.string.voice_commands_help_more_description,
+              R.drawable.quantum_gm_ic_more_horiz_googblue_24,
+              R.string.voice_commands_help_more_title)
+          .addText(R.string.voice_commands_help_user_guide);
 
   static final PageConfig.Builder VoiceCommandReadingControls =
       PageConfig.builder(
@@ -113,6 +125,68 @@ final class VoiceCommandAndHelpConfigs {
           .addTextWithBullet(android.R.string.paste)
           .addTextWithBullet(R.string.voice_commands_edit_options);
 
+  /** SandFly's phrases for the text of a text field, from the phrases voice commands accept. */
+  static final PageConfig.Builder VoiceCommandTextField =
+      PageConfig.builder(
+              PageId.PAGE_ID_VOICE_COMMAND_TEXT_FIELD, R.string.voice_commands_help_text_field_title)
+          .addGeneratedText(
+              /* bullet= */ false,
+              context ->
+                  VoicePhrases.withUnitWords(context, R.string.voice_commands_help_text_field_units))
+          .addVoicePhrases(R.array.voice_commands_text_next)
+          .addSubText(R.string.voice_commands_help_text_next_description)
+          .addVoicePhrases(R.array.voice_commands_text_previous)
+          .addSubText(R.string.voice_commands_help_text_previous_description)
+          .addVoicePhrases(R.array.voice_commands_text_start)
+          .addSubText(R.string.voice_commands_help_text_start_description)
+          .addVoicePhrases(R.array.voice_commands_text_end)
+          .addSubText(R.string.voice_commands_help_text_end_description)
+          .addVoicePhrases(R.array.voice_commands_text_move)
+          .addSubText(R.string.voice_commands_help_text_move_description)
+          .addVoicePhrases(R.array.voice_commands_text_select)
+          .addSubText(R.string.voice_commands_help_text_select_description)
+          .addVoicePhrases(R.array.voice_commands_text_copy)
+          .addSubText(R.string.voice_commands_help_text_copy_description)
+          .addVoicePhrases(R.array.voice_commands_text_cut)
+          .addSubText(R.string.voice_commands_help_text_cut_description)
+          .addVoicePhrases(R.array.voice_commands_text_delete)
+          .addSubText(R.string.voice_commands_help_text_delete_description)
+          .addVoicePhrases(R.array.voice_commands_type_text)
+          .addSubText(R.string.voice_commands_help_type_description)
+          .addVoicePhrases(R.array.voice_commands_new_line)
+          .addSubText(R.string.voice_commands_help_new_line_description);
+
+  /** SandFly's other phrases, from the phrases voice commands accept. */
+  static final PageConfig.Builder VoiceCommandMore =
+      PageConfig.builder(PageId.PAGE_ID_VOICE_COMMAND_MORE, R.string.voice_commands_help_more_title)
+          .addVoicePhrases(R.array.voice_commands_open)
+          .addSubText(R.string.voice_commands_help_open_description)
+          .addVoicePhrases(R.array.voice_commands_run)
+          .addSubText(R.string.voice_commands_help_run_description)
+          .addVoicePhrases(R.array.voice_commands_tap)
+          .addSubText(R.string.voice_commands_help_tap_description)
+          .addVoicePhrases(R.array.voice_commands_call)
+          .addSubText(R.string.voice_commands_help_call_description)
+          .addVoicePhrases(R.array.voice_commands_message)
+          .addSubText(R.string.voice_commands_help_message_description)
+          .addVoicePhrases(R.array.voice_commands_describe_screen)
+          .addSubText(R.string.voice_commands_help_describe_screen_description)
+          .addVoicePhrases(R.array.voice_commands_describe_image)
+          .addSubText(R.string.voice_commands_help_describe_image_description)
+          .addVoicePhrases(R.array.voice_commands_send_image_description)
+          .addSubText(R.string.voice_commands_help_send_image_description)
+          .addVoicePhrases(R.array.voice_commands_send_screen_description)
+          .addSubText(R.string.voice_commands_help_send_screen_description)
+          .addVoicePhrases(R.array.voice_commands_send_previous)
+          .addSubText(R.string.voice_commands_help_send_previous_description)
+          .addVoicePhrases(R.array.voice_commands_copy_result)
+          .addSubText(R.string.voice_commands_help_copy_result_description)
+          .addVoicePhrases(R.array.voice_commands_wait)
+          .addSubText(R.string.voice_commands_help_wait_description)
+          .addGeneratedText(
+              /* bullet= */ true,
+              context -> VoicePhrases.withChainWords(context, R.string.voice_commands_help_chain));
+
   static final PageConfig.Builder VoiceCommandDeviceNavigation =
       PageConfig.builder(
               PageId.PAGE_ID_VOICE_COMMAND_DEVICE_NAVIGATION,
@@ -153,8 +227,10 @@ final class VoiceCommandAndHelpConfigs {
           .addPageEndOfSection(VoiceCommandReadingControls)
           .addPageEndOfSection(VoiceCommandFindItems)
           .addPageEndOfSection(VoiceCommandTextEditing)
+          .addPageEndOfSection(VoiceCommandTextField)
           .addPageEndOfSection(VoiceCommandDeviceNavigation)
           .addPageEndOfSection(VoiceCommandOtherCommands)
+          .addPageEndOfSection(VoiceCommandMore)
           .setButtons(DEFAULT_BUTTONS)
           .setSupportNavigateUpArrow(true)
           .build();
