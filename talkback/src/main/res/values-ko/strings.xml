@@ -2977,4 +2977,10 @@
     <string name="title_pref_edge_submenu_other_edge">반대쪽 가장자리에서 열기</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, 왼쪽 가장자리</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, 오른쪽 가장자리</string>
+    <string name="title_pref_edge_menu_top">위쪽 가장자리 메뉴</string>
+    <string name="title_pref_edge_menu_bottom">아래쪽 가장자리 메뉴</string>
+    <string name="title_pref_edge_menu_top_switch">위쪽 가장자리를 메뉴로 사용</string>
+    <string name="title_pref_edge_menu_bottom_switch">아래쪽 가장자리를 메뉴로 사용</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, 위쪽 가장자리</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, 아래쪽 가장자리</string>
 </resources>

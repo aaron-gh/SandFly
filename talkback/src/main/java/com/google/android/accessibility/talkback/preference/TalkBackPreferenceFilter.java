@@ -557,6 +557,12 @@ public class TalkBackPreferenceFilter {
     EDGE_MENU_RIGHT(
         R.string.pref_screen_edge_menu_right_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    EDGE_MENU_TOP(
+        R.string.pref_screen_edge_menu_top_key,
+        SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    EDGE_MENU_BOTTOM(
+        R.string.pref_screen_edge_menu_bottom_key,
+        SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
     // SandFly's own double-tap handling moves the cursor.
     DOUBLE_TAP_MOVES_CURSOR(
         R.string.pref_double_tap_moves_cursor_key, SHOW_IF_SERVICE_GESTURE_DETECTION),

@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Отваряне на другия ръб</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ляв ръб</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, десен ръб</string>
+    <string name="title_pref_edge_menu_top">Меню на горния ръб</string>
+    <string name="title_pref_edge_menu_bottom">Меню на долния ръб</string>
+    <string name="title_pref_edge_menu_top_switch">Използване на горния ръб като меню</string>
+    <string name="title_pref_edge_menu_bottom_switch">Използване на долния ръб като меню</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, горен ръб</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, долен ръб</string>
 </resources>

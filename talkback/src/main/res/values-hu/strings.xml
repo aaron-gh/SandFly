@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Megnyitás a másik szélen</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, bal szél</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, jobb szél</string>
+    <string name="title_pref_edge_menu_top">Felső szél menüje</string>
+    <string name="title_pref_edge_menu_bottom">Alsó szél menüje</string>
+    <string name="title_pref_edge_menu_top_switch">A felső szél használata menüként</string>
+    <string name="title_pref_edge_menu_bottom_switch">Az alsó szél használata menüként</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, felső szél</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, alsó szél</string>
 </resources>

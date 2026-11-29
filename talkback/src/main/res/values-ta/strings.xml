@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">மற்ற விளிம்பில் திற</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, இடது விளிம்பு</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, வலது விளிம்பு</string>
+    <string name="title_pref_edge_menu_top">மேல் விளிம்பு மெனு</string>
+    <string name="title_pref_edge_menu_bottom">கீழ் விளிம்பு மெனு</string>
+    <string name="title_pref_edge_menu_top_switch">மேல் விளிம்பை மெனுவாகப் பயன்படுத்து</string>
+    <string name="title_pref_edge_menu_bottom_switch">கீழ் விளிம்பை மெனுவாகப் பயன்படுத்து</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, மேல் விளிம்பு</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, கீழ் விளிம்பு</string>
 </resources>

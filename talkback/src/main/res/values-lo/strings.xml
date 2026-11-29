@@ -2977,4 +2977,10 @@
     <string name="title_pref_edge_submenu_other_edge">ເປີດຢູ່ຂອບອີກດ້ານ</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ຂອບຊ້າຍ</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ຂອບຂວາ</string>
+    <string name="title_pref_edge_menu_top">ເມນູຂອບເທິງ</string>
+    <string name="title_pref_edge_menu_bottom">ເມນູຂອບລຸ່ມ</string>
+    <string name="title_pref_edge_menu_top_switch">ໃຊ້ຂອບເທິງເປັນເມນູ</string>
+    <string name="title_pref_edge_menu_bottom_switch">ໃຊ້ຂອບລຸ່ມເປັນເມນູ</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ຂອບເທິງ</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ຂອບລຸ່ມ</string>
 </resources>

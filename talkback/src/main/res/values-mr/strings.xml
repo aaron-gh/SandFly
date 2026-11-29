@@ -2988,4 +2988,10 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="title_pref_edge_submenu_other_edge">दुसऱ्या काठावर उघडा</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, डावा काठ</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, उजवा काठ</string>
+    <string name="title_pref_edge_menu_top">वरच्या काठाचा मेनू</string>
+    <string name="title_pref_edge_menu_bottom">खालच्या काठाचा मेनू</string>
+    <string name="title_pref_edge_menu_top_switch">वरचा काठ मेनू म्हणून वापरा</string>
+    <string name="title_pref_edge_menu_bottom_switch">खालचा काठ मेनू म्हणून वापरा</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, वरचा काठ</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, खालचा काठ</string>
 </resources>

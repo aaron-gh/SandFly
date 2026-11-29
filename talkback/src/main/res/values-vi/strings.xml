@@ -2973,4 +2973,10 @@
     <string name="title_pref_edge_submenu_other_edge">Mở ở cạnh còn lại</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, cạnh trái</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, cạnh phải</string>
+    <string name="title_pref_edge_menu_top">Trình đơn cạnh trên</string>
+    <string name="title_pref_edge_menu_bottom">Trình đơn cạnh dưới</string>
+    <string name="title_pref_edge_menu_top_switch">Dùng cạnh trên làm trình đơn</string>
+    <string name="title_pref_edge_menu_bottom_switch">Dùng cạnh dưới làm trình đơn</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, cạnh trên</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, cạnh dưới</string>
 </resources>

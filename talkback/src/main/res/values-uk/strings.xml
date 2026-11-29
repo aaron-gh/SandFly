@@ -2999,4 +2999,10 @@
     <string name="title_pref_edge_submenu_other_edge">Відкривати на іншому краю</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, лівий край</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, правий край</string>
+    <string name="title_pref_edge_menu_top">Меню верхнього краю</string>
+    <string name="title_pref_edge_menu_bottom">Меню нижнього краю</string>
+    <string name="title_pref_edge_menu_top_switch">Використовувати верхній край як меню</string>
+    <string name="title_pref_edge_menu_bottom_switch">Використовувати нижній край як меню</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, верхній край</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, нижній край</string>
 </resources>

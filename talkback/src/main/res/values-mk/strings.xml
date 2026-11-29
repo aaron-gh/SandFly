@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Отвори на другиот раб</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, лев раб</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, десен раб</string>
+    <string name="title_pref_edge_menu_top">Мени на горниот раб</string>
+    <string name="title_pref_edge_menu_bottom">Мени на долниот раб</string>
+    <string name="title_pref_edge_menu_top_switch">Користи го горниот раб како мени</string>
+    <string name="title_pref_edge_menu_bottom_switch">Користи го долниот раб како мени</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, горен раб</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, долен раб</string>
 </resources>

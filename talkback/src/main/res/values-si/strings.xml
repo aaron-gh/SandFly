@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">අනෙක් කෙළවරේ විවෘත කරන්න</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, වම් කෙළවර</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, දකුණු කෙළවර</string>
+    <string name="title_pref_edge_menu_top">ඉහළ කෙළවරේ මෙනුව</string>
+    <string name="title_pref_edge_menu_bottom">පහළ කෙළවරේ මෙනුව</string>
+    <string name="title_pref_edge_menu_top_switch">ඉහළ කෙළවර මෙනුවක් ලෙස භාවිතා කරන්න</string>
+    <string name="title_pref_edge_menu_bottom_switch">පහළ කෙළවර මෙනුවක් ලෙස භාවිතා කරන්න</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ඉහළ කෙළවර</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, පහළ කෙළවර</string>
 </resources>

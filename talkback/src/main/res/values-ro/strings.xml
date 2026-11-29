@@ -2997,4 +2997,10 @@
     <string name="title_pref_edge_submenu_other_edge">Deschide pe cealaltă margine</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, marginea din stânga</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, marginea din dreapta</string>
+    <string name="title_pref_edge_menu_top">Meniul marginii de sus</string>
+    <string name="title_pref_edge_menu_bottom">Meniul marginii de jos</string>
+    <string name="title_pref_edge_menu_top_switch">Folosește marginea de sus ca meniu</string>
+    <string name="title_pref_edge_menu_bottom_switch">Folosește marginea de jos ca meniu</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, marginea de sus</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, marginea de jos</string>
 </resources>

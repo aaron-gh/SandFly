@@ -2986,4 +2986,10 @@
     <string name="title_pref_edge_submenu_other_edge">Diğer kenarda aç</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, sol kenar</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, sağ kenar</string>
+    <string name="title_pref_edge_menu_top">Üst kenar menüsü</string>
+    <string name="title_pref_edge_menu_bottom">Alt kenar menüsü</string>
+    <string name="title_pref_edge_menu_top_switch">Üst kenarı menü olarak kullan</string>
+    <string name="title_pref_edge_menu_bottom_switch">Alt kenarı menü olarak kullan</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, üst kenar</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, alt kenar</string>
 </resources>

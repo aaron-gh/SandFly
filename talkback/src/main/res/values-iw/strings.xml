@@ -2997,4 +2997,10 @@
     <string name="title_pref_edge_submenu_other_edge">פתיחה בקצה השני</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, הקצה השמאלי</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, הקצה הימני</string>
+    <string name="title_pref_edge_menu_top">תפריט הקצה העליון</string>
+    <string name="title_pref_edge_menu_bottom">תפריט הקצה התחתון</string>
+    <string name="title_pref_edge_menu_top_switch">שימוש בקצה העליון כתפריט</string>
+    <string name="title_pref_edge_menu_bottom_switch">שימוש בקצה התחתון כתפריט</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, הקצה העליון</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, הקצה התחתון</string>
 </resources>

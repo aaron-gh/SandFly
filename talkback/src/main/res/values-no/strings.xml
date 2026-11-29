@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Åpne i den andre kanten</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, venstre kant</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, høyre kant</string>
+    <string name="title_pref_edge_menu_top">Meny i øvre kant</string>
+    <string name="title_pref_edge_menu_bottom">Meny i nedre kant</string>
+    <string name="title_pref_edge_menu_top_switch">Bruk øvre kant som meny</string>
+    <string name="title_pref_edge_menu_bottom_switch">Bruk nedre kant som meny</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, øvre kant</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, nedre kant</string>
 </resources>

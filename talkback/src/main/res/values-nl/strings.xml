@@ -2986,4 +2986,10 @@
     <string name="title_pref_edge_submenu_other_edge">Openen aan de andere rand</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, linkerrand</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, rechterrand</string>
+    <string name="title_pref_edge_menu_top">Menu bovenrand</string>
+    <string name="title_pref_edge_menu_bottom">Menu onderrand</string>
+    <string name="title_pref_edge_menu_top_switch">Bovenrand als menu gebruiken</string>
+    <string name="title_pref_edge_menu_bottom_switch">Onderrand als menu gebruiken</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, bovenrand</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, onderrand</string>
 </resources>

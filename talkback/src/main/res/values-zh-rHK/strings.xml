@@ -2976,4 +2976,10 @@
     <string name="title_pref_edge_submenu_other_edge">在另一側邊緣開啟</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>，左邊緣</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>，右邊緣</string>
+    <string name="title_pref_edge_menu_top">上邊緣選單</string>
+    <string name="title_pref_edge_menu_bottom">下邊緣選單</string>
+    <string name="title_pref_edge_menu_top_switch">將上邊緣用作選單</string>
+    <string name="title_pref_edge_menu_bottom_switch">將下邊緣用作選單</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>，上邊緣</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>，下邊緣</string>
 </resources>

@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">অন্য প্রান্তে খুলুন</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, বাম প্রান্ত</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ডান প্রান্ত</string>
+    <string name="title_pref_edge_menu_top">উপরের প্রান্তের মেনু</string>
+    <string name="title_pref_edge_menu_bottom">নিচের প্রান্তের মেনু</string>
+    <string name="title_pref_edge_menu_top_switch">উপরের প্রান্তকে মেনু হিসেবে ব্যবহার করুন</string>
+    <string name="title_pref_edge_menu_bottom_switch">নিচের প্রান্তকে মেনু হিসেবে ব্যবহার করুন</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, উপরের প্রান্ত</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, নিচের প্রান্ত</string>
 </resources>

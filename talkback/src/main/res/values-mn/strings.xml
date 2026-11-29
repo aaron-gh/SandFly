@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Нөгөө ирмэгт нээх</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, зүүн ирмэг</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, баруун ирмэг</string>
+    <string name="title_pref_edge_menu_top">Дээд ирмэгийн цэс</string>
+    <string name="title_pref_edge_menu_bottom">Доод ирмэгийн цэс</string>
+    <string name="title_pref_edge_menu_top_switch">Дээд ирмэгийг цэс болгон ашиглах</string>
+    <string name="title_pref_edge_menu_bottom_switch">Доод ирмэгийг цэс болгон ашиглах</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, дээд ирмэг</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, доод ирмэг</string>
 </resources>

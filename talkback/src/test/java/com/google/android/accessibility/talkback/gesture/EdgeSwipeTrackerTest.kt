@@ -79,7 +79,7 @@ class EdgeSwipeTrackerTest {
           }
         },
       menuItemCount = { menus[it] ?: 0 },
-      menuHorizontal = { it in horizontalMenus },
+      menuSlidesIn = { it in horizontalMenus },
     )
   private var time = 0L
 

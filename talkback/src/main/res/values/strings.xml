@@ -4494,7 +4494,15 @@
     <string name="title_pref_edge_menu_left_switch">Use the left edge as a menu</string>
     <!-- Title of the switch that makes one finger sliding up or down the right edge of the screen go through a menu of commands. [CHAR LIMIT=NONE]-->
     <string name="title_pref_edge_menu_right_switch">Use the right edge as a menu</string>
-    <!-- Title of the switch, on the screen of the left or right edge menu, that makes the menu go across the screen: one finger slides in from that edge toward the middle of the screen, instead of sliding up or down along the edge. [CHAR LIMIT=NONE]-->
+    <!-- Title of the screen with the menu that one finger sliding left or right along the top edge of the screen goes through. [CHAR LIMIT=NONE]-->
+    <string name="title_pref_edge_menu_top">Top edge menu</string>
+    <!-- Title of the screen with the menu that one finger sliding left or right along the bottom edge of the screen goes through. [CHAR LIMIT=NONE]-->
+    <string name="title_pref_edge_menu_bottom">Bottom edge menu</string>
+    <!-- Title of the switch that makes one finger sliding left or right along the top edge of the screen go through a menu of commands. [CHAR LIMIT=NONE]-->
+    <string name="title_pref_edge_menu_top_switch">Use the top edge as a menu</string>
+    <!-- Title of the switch that makes one finger sliding left or right along the bottom edge of the screen go through a menu of commands. [CHAR LIMIT=NONE]-->
+    <string name="title_pref_edge_menu_bottom_switch">Use the bottom edge as a menu</string>
+    <!-- Title of the switch, on the screen of an edge menu, that makes the menu go in from the edge: one finger slides in from that edge toward the middle of the screen, instead of sliding along the edge. [CHAR LIMIT=NONE]-->
     <string name="title_pref_edge_menu_horizontal">Slide in from the edge</string>
     <!-- Button that adds a command at the end of an edge menu. [CHAR LIMIT=NONE]-->
     <string name="edge_menu_add_command">Add command</string>
@@ -4522,6 +4530,10 @@
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, left edge</string>
     <!-- Spoken when a submenu of an edge menu opens on the right edge of the screen. %1$s is the submenu's name followed by "menu", such as "Media menu". [CHAR LIMIT=NONE]-->
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, right edge</string>
+    <!-- Spoken when a submenu of an edge menu opens on the top edge of the screen. %1$s is the submenu's name followed by "menu", such as "Media menu". [CHAR LIMIT=NONE]-->
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, top edge</string>
+    <!-- Spoken when a submenu of an edge menu opens on the bottom edge of the screen. %1$s is the submenu's name followed by "menu", such as "Media menu". [CHAR LIMIT=NONE]-->
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, bottom edge</string>
     <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->
     <string name="value_distance_5mm">0.5 cm</string>
     <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->

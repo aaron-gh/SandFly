@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">બીજી ધાર પર ખોલો</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ડાબી ધાર</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, જમણી ધાર</string>
+    <string name="title_pref_edge_menu_top">ઉપરની ધારનું મેનૂ</string>
+    <string name="title_pref_edge_menu_bottom">નીચેની ધારનું મેનૂ</string>
+    <string name="title_pref_edge_menu_top_switch">ઉપરની ધારનો મેનૂ તરીકે ઉપયોગ કરો</string>
+    <string name="title_pref_edge_menu_bottom_switch">નીચેની ધારનો મેનૂ તરીકે ઉપયોગ કરો</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ઉપરની ધાર</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, નીચેની ધાર</string>
 </resources>

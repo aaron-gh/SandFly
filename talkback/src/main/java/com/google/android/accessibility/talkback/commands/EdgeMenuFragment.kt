@@ -33,8 +33,8 @@ import com.google.android.accessibility.talkback.preference.base.positionText
 import com.google.android.accessibility.talkback.preference.base.setMoveActions
 
 /**
- * Gestures > Edges > Left edge menu or Right edge menu: the switch that makes the edge a menu, the
- * switch that makes the menu go across the screen, and the menu's commands and submenus in order.
+ * Gestures > Edges > Left edge menu, Right edge menu, Top edge menu or Bottom edge menu: the switch
+ * that makes the edge a menu, the switch that makes the menu go in from the edge, and the menu's commands and submenus in order.
  * Each command has Change command, Move up, Move down and Remove; each submenu has Open, Move up,
  * Move down, Rename and Delete.
  *
@@ -44,7 +44,7 @@ import com.google.android.accessibility.talkback.preference.base.setMoveActions
 class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_left) {
 
   private val edge: MenuEdge by lazy {
-    if (arguments?.getString(ARG_EDGE) == MenuEdge.RIGHT.name) MenuEdge.RIGHT else MenuEdge.LEFT
+    MenuEdge.entries.firstOrNull { it.name == arguments?.getString(ARG_EDGE) } ?: MenuEdge.LEFT
   }
 
   // The submenu this screen shows, or null for the edge's own menu.
@@ -57,11 +57,7 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
     get() = getString(R.string.shortcut_value_unassigned)
 
   override fun getTitle(): CharSequence =
-    submenuId?.let { EdgeMenus.submenuName(prefs, it) }
-      ?: getText(
-        if (edge == MenuEdge.LEFT) R.string.title_pref_edge_menu_left
-        else R.string.title_pref_edge_menu_right
-      )
+    submenuId?.let { EdgeMenus.submenuName(prefs, it) } ?: getText(EdgeMenus.title(edge))
 
   override fun build(screen: PreferenceGroup) {
     val context = requireContext()
@@ -103,10 +99,7 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
     // Which way the menu goes can only be changed while the edge is a menu.
     lateinit var horizontalSwitch: Preference
     screen.switch(
-      getString(
-        if (edge == MenuEdge.LEFT) R.string.title_pref_edge_menu_left_switch
-        else R.string.title_pref_edge_menu_right_switch
-      ),
+      getString(EdgeMenus.switchTitle(edge)),
       prefs.getBoolean(switchKey, false),
     ) {
       prefs.edit { putBoolean(switchKey, it) }
@@ -291,7 +284,7 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
   }
 
   companion object {
-    /** The argument naming the edge, LEFT or RIGHT. */
+    /** The argument naming the edge: LEFT, RIGHT, TOP or BOTTOM. */
     const val ARG_EDGE = "edge"
 
     /** The argument with the ID of the submenu the screen shows, absent for the edge's own menu. */

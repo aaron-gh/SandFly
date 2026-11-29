@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.gesture
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.annotation.StringRes
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.braillecommands.BrailleCommands
 import com.google.android.accessibility.talkback.commands.Commands
@@ -28,8 +29,8 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.util.UUID
 
 /**
- * The settings of the menus along the left and right edges: a switch for each edge, a switch that
- * makes its menu go across the screen, and the commands and submenus of its menu in order, one
+ * The settings of the menus of the left, right, top and bottom edges: a switch for each edge, a
+ * switch that makes its menu go in from the edge instead of along it, and the commands and submenus of its menu in order, one
  * setting for each position.
  *
  * A submenu has a name, a switch that opens it on the other edge, and its own commands and
@@ -49,7 +50,7 @@ object EdgeMenus {
   /** The key of the switch that makes [edge] a menu. */
   @JvmStatic fun switchKey(edge: MenuEdge): String = PREFIX + listName(edge)
 
-  /** The key of the switch that makes the menu of [edge] go across the screen instead of along it. */
+  /** The key of the switch that makes the menu of [edge] go in from the edge instead of along it. */
   @JvmStatic fun horizontalKey(edge: MenuEdge): String = switchKey(edge) + "_horizontal"
 
   /** The key of the command at [position], from 1, in the menu along [edge]. */
@@ -227,8 +228,48 @@ object EdgeMenus {
     return Menu(commands, horizontal, submenus)
   }
 
-  /** The other side edge. */
-  @JvmStatic fun other(edge: MenuEdge): MenuEdge = if (edge == MenuEdge.LEFT) MenuEdge.RIGHT else MenuEdge.LEFT
+  /** The opposite edge: right for left, bottom for top, and the other way round. */
+  @JvmStatic
+  fun other(edge: MenuEdge): MenuEdge =
+    when (edge) {
+      MenuEdge.LEFT -> MenuEdge.RIGHT
+      MenuEdge.RIGHT -> MenuEdge.LEFT
+      MenuEdge.TOP -> MenuEdge.BOTTOM
+      MenuEdge.BOTTOM -> MenuEdge.TOP
+    }
+
+  /** The title of the screen of the menu of [edge], also spoken when the edge returns to it. */
+  @JvmStatic
+  @StringRes
+  fun title(edge: MenuEdge): Int =
+    when (edge) {
+      MenuEdge.LEFT -> R.string.title_pref_edge_menu_left
+      MenuEdge.RIGHT -> R.string.title_pref_edge_menu_right
+      MenuEdge.TOP -> R.string.title_pref_edge_menu_top
+      MenuEdge.BOTTOM -> R.string.title_pref_edge_menu_bottom
+    }
+
+  /** The title of the switch that makes [edge] a menu. */
+  @JvmStatic
+  @StringRes
+  fun switchTitle(edge: MenuEdge): Int =
+    when (edge) {
+      MenuEdge.LEFT -> R.string.title_pref_edge_menu_left_switch
+      MenuEdge.RIGHT -> R.string.title_pref_edge_menu_right_switch
+      MenuEdge.TOP -> R.string.title_pref_edge_menu_top_switch
+      MenuEdge.BOTTOM -> R.string.title_pref_edge_menu_bottom_switch
+    }
+
+  /** What is spoken when a submenu opens on [edge], with the submenu's name as the argument. */
+  @JvmStatic
+  @StringRes
+  fun submenuOnEdgeText(edge: MenuEdge): Int =
+    when (edge) {
+      MenuEdge.LEFT -> R.string.edge_submenu_on_left_edge
+      MenuEdge.RIGHT -> R.string.edge_submenu_on_right_edge
+      MenuEdge.TOP -> R.string.edge_submenu_on_top_edge
+      MenuEdge.BOTTOM -> R.string.edge_submenu_on_bottom_edge
+    }
 
   /**
    * The name an edge menu says for the command [value] when it is shorter than the name in the
