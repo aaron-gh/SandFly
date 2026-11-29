@@ -2769,14 +2769,25 @@ public class FocusProcessorForLogicalNavigation {
       @Nullable AccessibilityNodeInfoCompat localRoot = TraversalTreeCache.localRootFor(pivot);
       if (localRoot != null) {
         TraversalTreeCache.rememberPivot(pivot);
-        localOrder =
-            LocalTraversalOrder.start(
-                pivot,
-                localRoot,
-                // A logical direction, which always gives an ordered strategy.
-                () -> (OrderedTraversalStrategy) buildWindowOrder(localRoot, searchDirection));
-        if (localOrder != null) {
-          rootNode = localRoot;
+        boolean rtl = WindowUtils.isScreenLayoutRTL(service);
+        if (TraversalTreeCache.takeLocalOverLimit(
+            pivot, TraversalStrategyUtils.getLogicalDirection(searchDirection, rtl))) {
+          // The swipe prediction from here went over the time or node limit, and the window has
+          // not changed since: the same search would read the same nodes again.
+          if (LogUtils.shouldLog(Log.DEBUG)) {
+            Log.d(
+                "BacktalkLocalOrder", "Navigation: whole order, the prediction went over a limit");
+          }
+        } else {
+          localOrder =
+              LocalTraversalOrder.start(
+                  pivot,
+                  localRoot,
+                  // A logical direction, which always gives an ordered strategy.
+                  () -> (OrderedTraversalStrategy) buildWindowOrder(localRoot, searchDirection));
+          if (localOrder != null) {
+            rootNode = localRoot;
+          }
         }
       }
     }
