@@ -430,11 +430,12 @@ public abstract class GestureMatcher {
   }
 
   /**
-   * Signals that this gesture has been completed after the tap timeout has expired. Used to ensure
-   * that there is no conflict with another gesture or for gestures that explicitly require a hold.
+   * Signals that this gesture has been completed after the tap and hold time has expired (see
+   * {@link GestureConfiguration#getTapHoldTimeMs}). Used for gestures that explicitly require a
+   * hold.
    */
   protected final void completeAfterLongPressTimeout(EventId eventId, MotionEvent event) {
-    completeAfter(ViewConfiguration.getLongPressTimeout(), eventId, event);
+    completeAfter(GestureConfiguration.getTapHoldTimeMs(), eventId, event);
   }
 
   /**

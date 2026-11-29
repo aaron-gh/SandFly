@@ -775,7 +775,7 @@ class TrainerLimits(
         doubleTapSlopPx =
           config.scaledDoubleTapSlop * FeatureFlagReader.gestureDoubleTapSlopMultiplier(context),
         tapTimeoutMs = ViewConfiguration.getTapTimeout().toLong(),
-        longPressMs = ViewConfiguration.getLongPressTimeout().toLong(),
+        longPressMs = GestureConfiguration.getTapHoldTimeMs().toLong(),
         multiTapGapMs = GestureConfiguration.getMultiTapTimeoutMs().toLong(),
         multiFingerTapGapMs = GestureConfiguration.getMultiFingerTapTimeoutMs().toLong(),
         swipeStartMs =

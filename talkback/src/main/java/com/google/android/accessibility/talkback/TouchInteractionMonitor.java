@@ -659,7 +659,7 @@ public class TouchInteractionMonitor
             ViewConfiguration.get(context).getScaledDoubleTapSlop()
                 * FeatureFlagReader.gestureDoubleTapSlopMultiplier(service),
             systemTapTimeoutMs,
-            ViewConfiguration.getLongPressTimeout(),
+            () -> (long) GestureConfiguration.getTapHoldTimeMs(),
             () -> (long) GestureConfiguration.getMultiTapTimeoutMs(),
             this::isCornerGestureAssigned);
     readEdgeClickDistances(prefs);
@@ -784,6 +784,12 @@ public class TouchInteractionMonitor
             context.getResources(),
             R.string.pref_swipe_hold_time_key,
             R.string.pref_swipe_hold_time_default));
+    GestureConfiguration.setTapHoldTimeMs(
+        SharedPreferencesUtils.getIntFromStringPref(
+            prefs,
+            context.getResources(),
+            R.string.pref_tap_hold_time_key,
+            R.string.pref_tap_hold_time_default));
     GestureConfiguration.setSwipeStartTimeMs(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,
@@ -990,6 +996,7 @@ public class TouchInteractionMonitor
                   - 50;
         } else if (context.getString(R.string.pref_multi_tap_timeout_key).equals(key)
             || context.getString(R.string.pref_swipe_hold_time_key).equals(key)
+            || context.getString(R.string.pref_tap_hold_time_key).equals(key)
             || context.getString(R.string.pref_swipe_start_time_key).equals(key)
             || context.getString(R.string.pref_swipes_before_lift_key).equals(key)
             || context.getString(R.string.pref_two_stroke_swipe_time_key).equals(key)

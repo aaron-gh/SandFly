@@ -96,6 +96,32 @@ public final class GestureConfiguration {
             : DEFAULT_SWIPE_HOLD_TIME_MS;
   }
 
+  /** The shortest and longest tap and hold times the setting offers. */
+  private static final int MIN_TAP_HOLD_TIME_MS = 100;
+
+  private static final int MAX_TAP_HOLD_TIME_MS = 5000;
+
+  // 0 while tap and hold gestures use Android's touch and hold delay.
+  private static volatile int tapHoldTimeMs = 0;
+
+  /**
+   * Returns how long the last tap of a tap and hold gesture is held before the gesture completes:
+   * the Tap and hold time setting, or Android's touch and hold delay while that is System default.
+   */
+  public static int getTapHoldTimeMs() {
+    int timeMs = tapHoldTimeMs;
+    return timeMs > 0 ? timeMs : ViewConfiguration.getLongPressTimeout();
+  }
+
+  /**
+   * Sets the tap and hold time. 0, or a value outside the setting's choices, such as from a restored
+   * settings file, uses Android's touch and hold delay.
+   */
+  public static void setTapHoldTimeMs(int timeMs) {
+    tapHoldTimeMs =
+        timeMs >= MIN_TAP_HOLD_TIME_MS && timeMs <= MAX_TAP_HOLD_TIME_MS ? timeMs : 0;
+  }
+
   /**
    * The default time a one-finger swipe has to move the gesture confirm distance before touch
    * exploration starts: config_max_time_to_start_swipe_ms_per_cm times

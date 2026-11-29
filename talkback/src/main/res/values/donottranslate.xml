@@ -324,6 +324,7 @@
     </string-array>
     <string name="pref_multi_tap_timeout_key" translatable="false">pref_multi_tap_timeout</string>
     <string name="pref_swipe_hold_time_key" translatable="false">pref_swipe_hold_time</string>
+    <string name="pref_tap_hold_time_key" translatable="false">pref_tap_hold_time</string>
     <string name="pref_swipe_start_time_key" translatable="false">pref_swipe_start_time</string>
     <string name="pref_swipes_before_lift_key" translatable="false">pref_swipes_before_lift</string>
     <string name="pref_android_gesture_navigation_key" translatable="false">pref_android_gesture_navigation</string>
@@ -2358,6 +2359,31 @@
 
     <string name="pref_multi_tap_timeout_default" translatable="false">250</string>
     <string name="pref_swipe_hold_time_default" translatable="false">250</string>
+
+  <!-- Tap and hold time: 0 is Android's touch and hold delay. -->
+    <string name="pref_tap_hold_time_default" translatable="false">0</string>
+    <string-array name="pref_tap_hold_time_entries">
+      <item>@string/value_corner_tap_time_system</item>
+      <item>@string/value_handwriting_wait_200</item>
+      <item>@string/value_handwriting_wait_300</item>
+      <item>@string/value_handwriting_wait_400</item>
+      <item>@string/value_focus_delay_500ms</item>
+      <item>@string/value_focus_delay_750ms</item>
+      <item>@string/value_focus_delay_1000ms</item>
+      <item>@string/value_focus_delay_1500ms</item>
+      <item>@string/value_focus_delay_2000ms</item>
+    </string-array>
+    <string-array name="pref_tap_hold_time_values">
+      <item>0</item>
+      <item>200</item>
+      <item>300</item>
+      <item>400</item>
+      <item>500</item>
+      <item>750</item>
+      <item>1000</item>
+      <item>1500</item>
+      <item>2000</item>
+    </string-array>
 
   <!-- Gesture start time entries: how long a one-finger swipe may take to move 1 cm. -->
     <string-array name="pref_swipe_start_time_entries">
