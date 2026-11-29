@@ -561,11 +561,7 @@ object SettingsIndex {
     )
     hideIf(!wear, R.string.pref_reserve_vibration_watch_gestures_key)
     hideIf(!FeatureSupport.isMultiFingerGestureSupported(), GestureLayout.TWO_FINGER_SWIPES_KEY)
-    hideIf(
-      !AndroidGestureNavigation.isSupported() ||
-        !AndroidGestureNavigation.isGestureNavigation(context),
-      R.string.pref_android_gesture_navigation_key,
-    )
+    hideIf(!AndroidGestureNavigation.isSupported(), R.string.pref_android_gesture_navigation_key)
     return keys
   }
 }

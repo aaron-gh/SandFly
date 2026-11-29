@@ -277,12 +277,12 @@ class SettingsIndexTest {
   }
 
   @Test
-  fun androidNavigationGesturesSwitchIsNotFoundWithoutGestureNavigation() {
-    // Robolectric's Android uses three-button navigation, where the Gestures screen hides it.
+  fun androidNavigationGesturesSwitchIsFoundFromAndroid11WhateverTheNavigation() {
+    // Robolectric's Android uses three-button navigation.
     assertFalse(AndroidGestureNavigation.isGestureNavigation(context))
     val key = context.getString(R.string.pref_android_gesture_navigation_key)
-    assertFalse(key in keys())
-    assertTrue(key in SettingsIndex.build(context, includeHidden = true).mapNotNull { it.key })
+    assertTrue(key in keys())
+    assertFalse(key in keysOnAndroid9())
   }
 
   @Test

@@ -38,8 +38,10 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * Use Android navigation gestures: touches that start in Android's gesture navigation areas at the
  * bottom, left and right edges of the screen pass through to Android, so that its swipe up for
  * Home, swipe up and hold for Recent apps and swipe in from a side for Back work as without a
- * screen reader. Applies only while Android uses gesture navigation. SandFly's edge and corner
- * gestures start in the same places, so they are off and hidden while it applies.
+ * screen reader. Applies whatever navigation Android reports, as some phones, such as HONOR's,
+ * have gesture navigation that SandFly can't recognize. With three-button navigation, the area is
+ * the navigation bar. SandFly's edge and corner gestures start in the same places, so they are off
+ * and hidden while it applies.
  */
 object AndroidGestureNavigation {
   private const val TAG = "AndroidGestureNavigation"
@@ -64,15 +66,17 @@ object AndroidGestureNavigation {
         context.resources.getBoolean(R.bool.pref_android_gesture_navigation_default),
       )
 
-  /** Returns whether Android uses gesture navigation, the only kind that the switch applies to. */
+  /**
+   * Returns whether Android's resources give gesture navigation. Some phones, such as HONOR's, have
+   * gesture navigation of their own that this doesn't recognize.
+   */
   @JvmStatic
   fun isGestureNavigation(context: Context): Boolean =
     FeatureSupport.isGestureNavigateEnabled(context)
 
   /** Returns whether the gesture navigation areas pass through to Android now. */
   @JvmStatic
-  fun isOn(context: Context): Boolean =
-    isSupported() && isSwitchedOn(context) && isGestureNavigation(context)
+  fun isOn(context: Context): Boolean = isSupported() && isSwitchedOn(context)
 
   /** Returns whether the Gestures screen category with [key] is hidden. */
   @JvmStatic
@@ -121,8 +125,8 @@ object AndroidGestureNavigation {
 
   /**
    * Describes Android's navigation for problem reports: the navigation mode in Android's resources,
-   * which decides whether the switch applies, Android's navigation mode setting, the gesture
-   * navigation settings that Huawei and Honor phones keep, and the system gesture areas, in pixels.
+   * which [isGestureNavigation] reads, Android's navigation mode setting, the gesture navigation
+   * settings that Huawei and Honor phones keep, and the system gesture areas, in pixels.
    */
   @JvmStatic
   fun describeNavigation(context: Context): String {

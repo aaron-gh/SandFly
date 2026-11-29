@@ -300,20 +300,20 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
       };
 
   /**
-   * Use Android navigation gestures shows only while Android uses gesture navigation, and edge and
-   * corner gestures are hidden while it applies.
+   * Use Android navigation gestures shows on every phone from Android 11, and edge and corner
+   * gestures are hidden while it is on.
    */
   private void updateAndroidGestureNavigation() {
     Context context = requireContext();
     TwoStatePreference toggle = findPreference(getString(R.string.pref_android_gesture_navigation_key));
     if (toggle != null) {
-      boolean gestureNavigation = AndroidGestureNavigation.isGestureNavigation(context);
-      toggle.setVisible(AndroidGestureNavigation.isSupported() && gestureNavigation);
+      toggle.setVisible(AndroidGestureNavigation.isSupported());
       toggle.setChecked(AndroidGestureNavigation.isSwitchedOn(context));
-      if (AndroidGestureNavigation.isSupported() && !gestureNavigation) {
+      if (AndroidGestureNavigation.isSupported()
+          && !AndroidGestureNavigation.isGestureNavigation(context)) {
         // For reports from phones whose gesture navigation SandFly doesn't recognize.
         ReportNotes.passthrough.add(
-            "Use Android navigation gestures hidden: "
+            "Gesture navigation not recognized: "
                 + AndroidGestureNavigation.describeNavigation(context));
       }
     }
