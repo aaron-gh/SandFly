@@ -99,7 +99,8 @@ object SystemOverviewRedirect {
   /**
    * When SandFly's overview last came on screen. The launcher's events from before then can still
    * be waiting to be handled, such as focus on its first task, which would be spoken before the
-   * first item of SandFly's overview.
+   * first item of SandFly's overview. While it is on screen, the launcher's overview behind it also
+   * moves input focus to a task as it loses window focus.
    */
   private var shownAt = 0L
   private var openedFromHome = false
@@ -170,6 +171,9 @@ object SystemOverviewRedirect {
           event.windowChanges and WINDOW_CHANGES != 0
         else -> false
       }
+    if (!windowEvent && isFromRecents && OverviewActivity.isShown()) {
+      return true
+    }
     // The setting is read only for window events: reading it opens the preferences, which every
     // event of fast typing or swiping would otherwise do. Events are dropped only for a while after
     // the overview was redirected, which needs the setting on.
