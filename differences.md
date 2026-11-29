@@ -778,6 +778,8 @@ TalkBack stops speaking as soon as an app starts recording without headphones. S
 
 With **Speech** > **Stopping speech** > **Quiet while recording** on, SandFly is quiet while an app records without headphones, except for speech within 2 seconds of a touch, gesture, key or braille input, so that notifications and other speech that you didn't request aren't recorded. It's off by default.
 
+When an app starts recording without headphones while a double tap and hold holds one of its buttons down, such as a WhatsApp voice message, SandFly stops speaking and is quiet until the next touch, gesture or key after the hold, whatever **Quiet while recording** is set to. That includes window names and **Always speak number of list items**, which TalkBack speaks during recordings. Lifting the finger that held the button doesn't count as input.
+
 ### Screen kept on while SandFly speaks
 
 TalkBack keeps the screen on only while it speaks the item that focus moved to, so other long speech, such as the new text of the focused item, stops when the screen times out. SandFly keeps the screen on while it speaks anything, through a wake lock and a one-pixel window that keeps the screen on, as the wake lock doesn't on some Samsung phones. The window is removed 2 seconds after speech ends, at once when the screen turns off or SandFly pauses, and after 10 minutes of one utterance at most. On the lock screen, only speech of the focused item and image descriptions keep the screen on; notification readouts never do, and nothing does while the screen is off.
