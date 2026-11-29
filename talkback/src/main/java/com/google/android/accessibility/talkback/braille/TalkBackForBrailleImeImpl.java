@@ -402,6 +402,11 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   }
 
   @Override
+  public void toggleDictation() {
+    service.dictateFromBrailleKeyboard();
+  }
+
+  @Override
   public void resetGranularity() {
     if (SelectorController.getCurrentSetting(service) == GRANULARITY_CHARACTERS) {
       return;

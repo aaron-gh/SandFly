@@ -158,6 +158,8 @@ public class BrailleImeActor {
       case NEXT_BRAILLE_TABLE -> callback.switchToNextBrailleTable();
       case EMOJI_SEARCH -> callback.startEmojiSearch();
       case NEXT_BRAILLE_MODE -> result = talkBackForBrailleIme.showBrailleCommands();
+      // The braille being typed goes into the field first, so that dictated text comes after it.
+      case DICTATE -> performTextAction(imeConnection, talkBackForBrailleIme::toggleDictation);
       case NEXT_GRANULARITY ->
           performTextAction(imeConnection, ScreenReaderAction.NEXT_READING_CONTROL);
       case PREVIOUS_GRANULARITY ->

@@ -129,4 +129,10 @@ public interface TalkBackForBrailleIme {
    * Returns false when they can't be shown.
    */
   boolean showBrailleCommands();
+
+  /**
+   * Starts dictation into the field being typed in, as the screen reader's Dictate command does, or
+   * stops it while it records.
+   */
+  void toggleDictation();
 }

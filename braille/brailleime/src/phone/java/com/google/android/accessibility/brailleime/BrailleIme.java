@@ -362,7 +362,7 @@ public class BrailleIme extends InputMethodService {
       brailleDisplayConnectedAndNotSuspended =
           brailleDisplayForBrailleIme.isBrailleDisplayConnectedAndNotSuspended();
     }
-    emojiSearch = new BrailleEmojiSearch(this, this::insertEmoji);
+    emojiSearch = new BrailleEmojiSearch(this, this::insertText);
     keyboardView = createKeyboardView();
     escapeReminder = new EscapeReminder(this, escapeReminderCallback);
     talkbackOffDialog = new TalkBackOffDialog(this, talkBackOffDialogCallback);
@@ -1438,6 +1438,11 @@ public class BrailleIme extends InputMethodService {
               ? BrailleTyping.BRAILLE_DISPLAY
               : BrailleTyping.ON_SCREEN;
         }
+
+        @Override
+        public boolean commitText(CharSequence text) {
+          return isInputViewShown() && insertText(text);
+        }
       };
 
   // We need this because in some situations BrailleImeForTalkBack is set to null. There is no
@@ -1550,8 +1555,8 @@ public class BrailleIme extends InputMethodService {
         }
       };
 
-  /** Commits the text being typed, then inserts {@code emoji} at the cursor. */
-  private boolean insertEmoji(String emoji) {
+  /** Commits the text being typed, then inserts {@code text} at the cursor. */
+  private boolean insertText(CharSequence text) {
     if (!isConnectionValid()) {
       return false;
     }
@@ -1559,7 +1564,7 @@ public class BrailleIme extends InputMethodService {
     if (editBuffer != null) {
       editBuffer.commit(imeConnection);
     }
-    return imeConnection.inputConnection.commitText(emoji, 1);
+    return imeConnection.inputConnection.commitText(text, 1);
   }
 
   /**

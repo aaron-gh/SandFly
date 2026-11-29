@@ -749,13 +749,16 @@ class AiDictation(
     }
     if (text.isEmpty()) return
     val start = SystemClock.uptimeMillis()
+    if (!target.refresh()) {
+      speak(service.getString(R.string.dictation_field_gone))
+      return
+    }
+    val typed = spaced(textBeforeCursor(target), text, textAfterCursor(target))
+    // The braille keyboard keeps the braille being typed apart from the field's text, so text for
+    // the field it types into goes through it.
     if (
-      !target.refresh() ||
-        !pipeline.returnFeedback(
-          EVENT_ID_UNTRACKED,
-          Feedback.edit(target, INSERT)
-            .setText(spaced(textBeforeCursor(target), text, textAfterCursor(target))),
-        )
+      !(target.isFocused && service.typeWithBrailleKeyboard(typed)) &&
+        !pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.edit(target, INSERT).setText(typed))
     ) {
       speak(service.getString(R.string.dictation_field_gone))
       return

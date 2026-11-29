@@ -65,7 +65,8 @@ public enum BrailleImeAction implements ImeAction {
   TOGGLE_ORIENTATION_LOCK(R.string.bk_gesture_toggle_orientation_lock),
   NEXT_BRAILLE_TABLE(R.string.bk_gesture_next_braille_table),
   EMOJI_SEARCH(R.string.bk_gesture_emoji_search),
-  NEXT_BRAILLE_MODE(R.string.bk_gesture_next_braille_mode);
+  NEXT_BRAILLE_MODE(R.string.bk_gesture_next_braille_mode),
+  DICTATE(R.string.bk_gesture_dictate);
 
   @StringRes private final int descriptionRes;
   private final BrailleImeAction rootAction;

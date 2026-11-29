@@ -108,7 +108,8 @@ public class BrailleImeGestureController {
           TOGGLE_ORIENTATION_LOCK,
           NEXT_BRAILLE_TABLE,
           EMOJI_SEARCH,
-          NEXT_BRAILLE_MODE ->
+          NEXT_BRAILLE_MODE,
+          DICTATE ->
           BrailleImeVibrator.getInstance(context).vibrate(VibrationType.OTHER_GESTURES);
       case NEXT_GRANULARITY,
           PREVIOUS_GRANULARITY,

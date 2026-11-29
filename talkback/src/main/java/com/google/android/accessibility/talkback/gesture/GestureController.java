@@ -413,6 +413,11 @@ public class GestureController {
     runAction(action, eventId);
   }
 
+  /** Runs Dictate from the braille keyboard, whose field it types into. */
+  public void dictateFromBrailleKeyboard() {
+    runAction(service.getString(R.string.shortcut_value_dictate), EVENT_ID_UNTRACKED);
+  }
+
   /** Whether the on-screen braille keyboard, braille input or a handwriting overlay is shown. */
   private boolean isInputOverlayShown() {
     return service.isOnScreenBrailleKeyboardShown()
@@ -554,6 +559,9 @@ public class GestureController {
     R.string.shortcut_value_character_count,
     R.string.shortcut_value_read_text_field,
     R.string.shortcut_value_split_typing,
+    // Dictation types through the braille keyboard while it is shown.
+    R.string.shortcut_value_dictate,
+    R.string.shortcut_value_dictate_or_media_control,
     R.string.shortcut_value_braille_keyboard,
     // Braille commands and app search show over the braille keyboard on purpose.
     R.string.shortcut_value_braille_commands,

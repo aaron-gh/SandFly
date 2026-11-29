@@ -1369,6 +1369,10 @@ Hold dots 4, 5 and 6 and swipe down to switch to the next language of the braill
 
 Hold dots 4, 5 and 6 and swipe right to search for an emoji. Type words of its name in uncontracted braille of the keyboard language, and SandFly speaks each character and the first emoji whose name contains every word, with the number of matches. A character that leaves no emoji is dropped. Swipe down or up with one finger for the next or previous emoji, right with one finger for a space between words, and left to delete. Swipe right with two fingers to insert the emoji; the search stays open for another. Any other gesture closes the search. The names are the Unicode CLDR names that SandFly speaks emoji with, in the language of the braille table, or in English where CLDR has none. Skin tone variants aren't offered, and a search finds at most 100 emoji.
 
+### Dictation from the braille keyboard
+
+Hold dot 4 and swipe right on the braille keyboard to start **Dictate**, and again to stop it. SandFly types the text through the braille keyboard, after the braille typed so far, and the keyboard stays open. In TalkBack, you switch to another keyboard to dictate. You can change the gesture in **Braille** > **Braille keyboard** > **Gestures**.
+
 ### Mongolian and Romanian braille
 
 The braille languages include Mongolian, uncontracted and contracted, from the liblouis tables, and **Romanian**, 6-dot uncontracted braille, besides **Romanian 8-dot Computer Braille**. Both are on the braille keyboard and on braille displays.
@@ -1435,7 +1439,7 @@ If you swiped to another control while the braille keyboard opened, TalkBack mov
 
 ### No windows over the braille keyboard
 
-While the braille keyboard is shown, gestures run only commands that open no window, such as navigation and reading controls, so that no window opens over the keyboard. Braille commands still open over it.
+While the braille keyboard is shown, gestures run only commands that open no window, such as navigation, reading controls and **Dictate**, so that no window opens over the keyboard. Braille commands still open over it.
 
 ### Dots that follow how you hold the device
 
