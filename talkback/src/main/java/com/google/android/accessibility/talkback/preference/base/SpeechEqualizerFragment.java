@@ -49,6 +49,7 @@ import com.google.android.accessibility.utils.output.SpeechEqualizer;
 import com.google.android.accessibility.utils.output.SpeechEqualizer.Output;
 import com.google.android.accessibility.utils.output.SpeechEqualizer.Preset;
 import com.google.android.accessibility.utils.output.SpeechEqualizer.SavedPreset;
+import com.google.android.accessibility.utils.output.SpeechEqualizer.Target;
 import com.google.android.accessibility.utils.output.SpeechEqualizer.Values;
 import com.google.android.accessibility.utils.output.SpeechOutput;
 import com.google.android.accessibility.utils.output.VoiceProfiles;
@@ -56,14 +57,16 @@ import com.google.android.accessibility.utils.widget.KeyboardSafeEditText;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.TreeSet;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * The voice effects of SandFly default or of one voice profile: a switch, an output list with a
- * switch that gives the chosen output effects of its own, a preset list, buttons that save the
+ * The voice effects of SandFly default or of one voice profile: a switch, a list of outputs and
+ * Bluetooth devices with a switch that gives the chosen one effects of its own, a preset list,
+ * buttons that save the
  * bands and effects as a preset and rename or delete saved presets, a list per effect, and a slider
- * per equalizer band. The presets, effects and bands are those of the chosen output, and are hidden
- * while it uses those of all outputs. Saved presets are shared by SandFly default and every voice
+ * per equalizer band. The presets, effects and bands are those of the chosen output or device, and
+ * are hidden while it has none of its own. Saved presets are shared by SandFly default and every voice
  * profile.
  */
 public class SpeechEqualizerFragment extends TalkbackBaseFragment {
@@ -78,15 +81,18 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
 
   private static final String STATE_OUTPUT = "output";
 
+  // Starts the output list's value of a Bluetooth device, followed by its name.
+  private static final String DEVICE_PREFIX = "device:";
+
   private SharedPreferences prefs;
   private String id = "";
   private @Nullable ListPreference presetPref;
   private @Nullable AccessibilitySuiteSwitchPreference onPref;
   private @Nullable ListPreference outputPref;
   private @Nullable AccessibilitySuiteSwitchPreference separatePref;
-  // The output whose effects the screen shows and changes.
-  private Output output = Output.ALL;
-  // The preferences hidden while the output uses the effects of all outputs.
+  // The output or Bluetooth device whose effects the screen shows and changes.
+  private Target target = Target.of(Output.ALL);
+  // The preferences hidden while the output or device has no effects of its own.
   private final List<Preference> outputEffects = new ArrayList<>();
   private @Nullable Preference savedPresetsPref;
   private final List<BandPreference> bands = new ArrayList<>();
@@ -121,11 +127,13 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     onPref.setIconSpaceReserved(false);
     screen.addPreference(onPref);
 
-    output = SpeechEqualizer.effectsOutput(prefs, id, SpeechOutput.current());
+    target =
+        SpeechEqualizer.effectsTarget(
+            prefs, id, SpeechOutput.current(), SpeechOutput.currentDevice());
     if (savedInstanceState != null) {
-      Output saved = outputNamed(savedInstanceState.getString(STATE_OUTPUT));
+      Target saved = targetOf(savedInstanceState.getString(STATE_OUTPUT));
       if (saved != null) {
-        output = saved;
+        target = saved;
       }
     }
     outputPref = new AccessibilitySuiteListPreference(context);
@@ -136,9 +144,9 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     outputPref.setIconSpaceReserved(false);
     outputPref.setOnPreferenceChangeListener(
         (preference, newValue) -> {
-          Output chosen = outputNamed((String) newValue);
+          Target chosen = targetOf((String) newValue);
           if (chosen != null) {
-            output = chosen;
+            target = chosen;
             update();
           }
           return false;
@@ -152,8 +160,8 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     separatePref.setIconSpaceReserved(false);
     separatePref.setOnPreferenceChangeListener(
         (preference, newValue) -> {
-          if (output != Output.ALL) {
-            SpeechEqualizer.setSeparate(prefs, id, output, (Boolean) newValue);
+          if (target.getOutput() != Output.ALL) {
+            SpeechEqualizer.setSeparate(prefs, id, target, (Boolean) newValue);
             update();
           }
           return false;
@@ -182,7 +190,7 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
             }
           }
           if (values != null) {
-            SpeechEqualizer.save(prefs, id, values, output);
+            SpeechEqualizer.save(prefs, id, values, target);
             update();
           }
           return false;
@@ -243,15 +251,17 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
       list.setIconSpaceReserved(false);
       list.setOnPreferenceChangeListener(
           (preference, newValue) -> {
-            int[] levels = SpeechEqualizer.readEffects(prefs, id, output);
+            Values before = SpeechEqualizer.readValues(prefs, id, target);
+            int[] levels = before.effects();
             levels[effect] = Integer.parseInt((String) newValue);
+            Values after = new Values(before.gains(), levels);
             saving = true;
             try {
-              SpeechEqualizer.saveEffects(prefs, id, levels, output);
+              SpeechEqualizer.save(prefs, id, after, target);
             } finally {
               saving = false;
             }
-            updatePreset(SpeechEqualizer.readValues(prefs, id, output));
+            updatePreset(after);
             return true;
           });
       screen.addPreference(list);
@@ -277,16 +287,18 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
       bar.setIconSpaceReserved(false);
       bar.setOnPreferenceChangeListener(
           (preference, newValue) -> {
-            int[] gains = SpeechEqualizer.read(prefs, id, output);
+            Values before = SpeechEqualizer.readValues(prefs, id, target);
+            int[] gains = before.gains();
             gains[band] = (Integer) newValue;
+            Values after = new Values(gains, before.effects());
             saving = true;
             try {
-              SpeechEqualizer.save(prefs, id, gains, output);
+              SpeechEqualizer.save(prefs, id, after, target);
             } finally {
               saving = false;
             }
             bar.describe((Integer) newValue);
-            updatePreset(SpeechEqualizer.readValues(prefs, id, output));
+            updatePreset(after);
             return true;
           });
       bandsCategory.addPreference(bar);
@@ -299,9 +311,11 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
   private final OnSharedPreferenceChangeListener prefsListener =
       (sharedPrefs, key) -> {
         if (!saving
-            && (TextUtils.equals(key, SpeechEqualizer.key(id, output))
-                || (output != Output.ALL
-                    && TextUtils.equals(key, SpeechEqualizer.separateKey(id, output)))
+            && (TextUtils.equals(key, SpeechEqualizer.key(id, target.getOutput()))
+                || TextUtils.equals(key, SpeechEqualizer.devicesKey(id))
+                || (target.getOutput() != Output.ALL
+                    && TextUtils.equals(
+                        key, SpeechEqualizer.separateKey(id, target.getOutput())))
                 || TextUtils.equals(key, SpeechEqualizer.onKey(id))
                 || TextUtils.equals(key, SpeechEqualizer.PREF_PRESETS))) {
           update();
@@ -311,13 +325,27 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
   @Override
   public void onSaveInstanceState(@NonNull Bundle outState) {
     super.onSaveInstanceState(outState);
-    outState.putString(STATE_OUTPUT, output.name());
+    outState.putString(STATE_OUTPUT, valueOf(target));
   }
 
-  private static @Nullable Output outputNamed(@Nullable String name) {
+  /** The output list's value for {@code target}. */
+  private static String valueOf(Target target) {
+    String device = target.getDevice();
+    return (device == null) ? target.getOutput().name() : DEVICE_PREFIX + device;
+  }
+
+  /** The output or device of the output list's {@code value}, or null. */
+  private static @Nullable Target targetOf(@Nullable String value) {
+    if (value == null) {
+      return null;
+    }
+    if (value.startsWith(DEVICE_PREFIX)) {
+      String name = value.substring(DEVICE_PREFIX.length());
+      return name.isEmpty() ? null : Target.device(name);
+    }
     for (Output each : Output.values()) {
-      if (each.name().equals(name)) {
-        return each;
+      if (each.name().equals(value)) {
+        return Target.of(each);
       }
     }
     return null;
@@ -335,8 +363,9 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
   }
 
   /**
-   * Lists the outputs, the one speech plays on now marked as in use, shows the separate switch for
-   * one kind of output, and hides its effects while it uses those of all outputs.
+   * Lists the outputs, then the Bluetooth devices connected now or with effects kept, the ones
+   * speech plays on now marked as in use, shows the separate switch for one output or device, and
+   * hides its effects while it has none of its own.
    */
   private void updateOutput() {
     if (outputPref == null || separatePref == null) {
@@ -344,25 +373,38 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     }
     Context context = requireContext();
     Output current = SpeechOutput.current();
-    Output[] outputs = Output.values();
-    CharSequence[] entries = new CharSequence[outputs.length];
-    CharSequence[] values = new CharSequence[outputs.length];
-    for (int i = 0; i < outputs.length; i++) {
-      String name = outputName(context, outputs[i]);
-      entries[i] =
-          (outputs[i] != Output.ALL && outputs[i] == current)
+    String currentDevice = SpeechOutput.currentDevice();
+    List<CharSequence> entries = new ArrayList<>();
+    List<CharSequence> values = new ArrayList<>();
+    for (Output each : Output.values()) {
+      String name = outputName(context, each);
+      entries.add(
+          (each != Output.ALL && each == current)
               ? context.getString(R.string.speech_equalizer_output_in_use, name)
-              : name;
-      values[i] = outputs[i].name();
+              : name);
+      values.add(each.name());
     }
-    outputPref.setEntries(entries);
-    outputPref.setEntryValues(values);
-    outputPref.setValue(output.name());
+    TreeSet<String> devices = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+    devices.addAll(SpeechEqualizer.deviceNames(prefs, id));
+    devices.addAll(SpeechOutput.connectedBluetoothNames(context));
+    if (target.getDevice() != null) {
+      devices.add(target.getDevice());
+    }
+    for (String device : devices) {
+      entries.add(
+          (current == Output.BLUETOOTH && device.equals(currentDevice))
+              ? context.getString(R.string.speech_equalizer_output_in_use, device)
+              : device);
+      values.add(DEVICE_PREFIX + device);
+    }
+    outputPref.setEntries(entries.toArray(new CharSequence[0]));
+    outputPref.setEntryValues(values.toArray(new CharSequence[0]));
+    outputPref.setValue(valueOf(target));
     outputPref.setSummary("%s");
-    boolean separate = SpeechEqualizer.isSeparate(prefs, id, output);
-    separatePref.setVisible(output != Output.ALL);
+    boolean separate = SpeechEqualizer.isSeparate(prefs, id, target);
+    separatePref.setVisible(target.getOutput() != Output.ALL);
     separatePref.setChecked(separate);
-    boolean shown = output == Output.ALL || separate;
+    boolean shown = target.getOutput() == Output.ALL || separate;
     for (Preference preference : outputEffects) {
       preference.setVisible(shown);
     }
@@ -386,7 +428,7 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
       onPref.setChecked(SpeechEqualizer.isOn(prefs, id));
     }
     updateOutput();
-    Values values = SpeechEqualizer.readValues(prefs, id, output);
+    Values values = SpeechEqualizer.readValues(prefs, id, target);
     int[] gains = values.gains();
     for (int i = 0; i < bands.size(); i++) {
       bands.get(i).setValue(gains[i]);
@@ -413,7 +455,8 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
       // Hidden with the presets while the output uses the effects of all outputs.
       savedPresetsPref.setVisible(
           !saved.isEmpty()
-              && (output == Output.ALL || SpeechEqualizer.isSeparate(prefs, id, output)));
+              && (target.getOutput() == Output.ALL
+                  || SpeechEqualizer.isSeparate(prefs, id, target)));
     }
     Preset current = SpeechEqualizer.presetOf(equalizer);
     SavedPreset currentSaved =
@@ -460,7 +503,7 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
         /* name= */ null,
         name -> {
           if (SpeechEqualizer.addPreset(
-              prefs, name, SpeechEqualizer.readValues(prefs, id, output))) {
+              prefs, name, SpeechEqualizer.readValues(prefs, id, target))) {
             announce(getString(R.string.speech_equalizer_preset_saved, name));
           }
         });
@@ -629,7 +672,8 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
         SpeechEqualizer.readValues(
             prefs,
             profileId,
-            SpeechEqualizer.effectsOutput(prefs, profileId, SpeechOutput.current()));
+            SpeechEqualizer.effectsTarget(
+                prefs, profileId, SpeechOutput.current(), SpeechOutput.currentDevice()));
     Preset preset = SpeechEqualizer.presetOf(values);
     if (preset != null) {
       return presetName(context, preset);

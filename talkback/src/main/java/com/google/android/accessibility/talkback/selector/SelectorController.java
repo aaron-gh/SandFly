@@ -1480,7 +1480,7 @@ public class SelectorController implements UserInputEventListener {
           EQUALIZER_16K -> {
         String id = VoiceProfiles.activeId(prefs);
         return equalizerGainText(
-            SpeechEqualizer.read(prefs, id, equalizerOutput(id))[
+            SpeechEqualizer.readValues(prefs, id, equalizerTarget(id)).gains()[
                 EQUALIZER_BANDS.indexOf(setting)]);
       }
       default -> {
@@ -3549,11 +3549,12 @@ public class SelectorController implements UserInputEventListener {
   }
 
   /**
-   * The output whose effects the Equalizer reading controls change for profile {@code id}: the
-   * output speech plays on if it has effects of its own, or else every output.
+   * The effects the Equalizer reading controls change for profile {@code id}: those of the
+   * Bluetooth device or output speech plays on if it has its own, or else of every output.
    */
-  private SpeechEqualizer.Output equalizerOutput(String id) {
-    return SpeechEqualizer.effectsOutput(prefs, id, SpeechOutput.current());
+  private SpeechEqualizer.Target equalizerTarget(String id) {
+    return SpeechEqualizer.effectsTarget(
+        prefs, id, SpeechOutput.current(), SpeechOutput.currentDevice());
   }
 
   /**
@@ -3563,7 +3564,7 @@ public class SelectorController implements UserInputEventListener {
   private void changeEqualizerGain(EventId eventId, int band, boolean increase) {
     String id = VoiceProfiles.activeId(prefs);
     int gain =
-        SpeechEqualizer.changeGain(prefs, id, band, increase ? 1 : -1, equalizerOutput(id));
+        SpeechEqualizer.changeGain(prefs, id, band, increase ? 1 : -1, equalizerTarget(id));
     String displayText = equalizerGainText(gain);
     String announcement =
         SpeechEqualizer.isOn(prefs, id)
