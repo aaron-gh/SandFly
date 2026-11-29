@@ -255,6 +255,8 @@ On a physical keyboard, every key except modifier keys, lock keys and the volume
 
 While another app records from the microphone and during calls, SandFly still speaks what you ask for with a gesture or key, such as the time, the battery level or the window title.
 
+The screen doesn't time out while SandFly speaks, and the screen timeout starts again when speech ends. On the lock screen, only speech of the focused item and image descriptions keep the screen on, and notification readouts never do. Turning the screen off, with the power key or when it times out, stops speech.
+
 ### Speech history {#speech-history}
 
 The **Speech history** command, in the **Reading** group of commands, opens a list of the last 100 texts SandFly spoke, newest first.

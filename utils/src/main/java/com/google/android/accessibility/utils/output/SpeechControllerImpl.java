@@ -54,9 +54,11 @@ import com.google.android.accessibility.utils.BuildVersionUtils;
 import com.google.android.accessibility.utils.ClipboardHistory;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
+import com.google.android.accessibility.utils.KeepScreenOn;
 import com.google.android.accessibility.utils.Logger;
 import com.google.android.accessibility.utils.Performance;
 import com.google.android.accessibility.utils.monitor.RecentUserInput;
+import com.google.android.accessibility.utils.monitor.ScreenMonitor;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.R;
 import com.google.android.accessibility.utils.SpannableUtils;
@@ -553,6 +555,25 @@ public class SpeechControllerImpl implements SpeechController {
   @Override
   public boolean isSpeaking() {
     return mIsSpeaking;
+  }
+
+  /** The screen-off count of {@link KeepScreenOn} when the phone was last seen unlocked, or -1. */
+  private volatile int unlockedAtScreenOffCount = -1;
+
+  /**
+   * Whether the keyguard is showing. Once it isn't, it isn't asked again until the screen turns
+   * off, so that speech doesn't ask Android each time.
+   */
+  private boolean isDeviceLocked() {
+    int screenOffCount = KeepScreenOn.screenOffCount();
+    if (unlockedAtScreenOffCount == screenOffCount) {
+      return false;
+    }
+    boolean locked = ScreenMonitor.isDeviceLocked(mContext);
+    if (!locked) {
+      unlockedAtScreenOffCount = screenOffCount;
+    }
+    return locked;
   }
 
   /** The item being spoken, or null when nothing is. Main thread only. */
@@ -2439,7 +2460,13 @@ public class SpeechControllerImpl implements SpeechController {
     }
     final Locale locale = fragment.getLocale();
 
-    final boolean preventDeviceSleep = feedbackItem.hasFlag(FeedbackItem.FLAG_NO_DEVICE_SLEEP);
+    final boolean preventDeviceSleep =
+        text != null
+            && SpeechScreenHold.keepsScreenOn(
+                feedbackItem.getFlags(),
+                feedbackItem.getUtteranceGroup(),
+                KeepScreenOn.isScreenOn(),
+                this::isDeviceLocked);
 
     // for capital letter, or a phonetic word said in place of one
     if (text != null
@@ -2515,6 +2542,7 @@ public class SpeechControllerImpl implements SpeechController {
           feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_POPUPS
               && feedbackItem.hasFlag(
                   FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP),
+          preventDeviceSleep,
           () ->
               failoverTts.speak(
                   commandText,
@@ -2571,6 +2599,8 @@ public class SpeechControllerImpl implements SpeechController {
    * @param flush whether the item interrupts what SandFly is saying, as it does when the speech
    *     engine says it
    * @param replacesEarlier whether the item is a popup that replaces the popup before it
+   * @param holdScreen whether the screen is kept on while the voice says it, as SandFly's voice
+   *     would; not for speech said over SandFly's speech, which ends at once in the queue
    * @param fallback says the fragment in SandFly's voice, when the command voice can't
    * @return false if there is no command voice, so the speech engine says the fragment
    */
@@ -2580,11 +2610,13 @@ public class SpeechControllerImpl implements SpeechController {
       CharSequence text,
       boolean flush,
       boolean replacesEarlier,
+      boolean holdScreen,
       Runnable fallback) {
     if (voice == null || !voice.isActive()) {
       return false;
     }
     final boolean over = voice.isOverSpeech();
+    final boolean holds = holdScreen && !over;
     if (over && replacesEarlier) {
       // Said over SandFly's speech, the item before it has ended in the speech queue already, so
       // there is nothing there for the group to interrupt: the voice stops what it says of it.
@@ -2594,6 +2626,9 @@ public class SpeechControllerImpl implements SpeechController {
       // The speech engine would have stopped what SandFly is saying, and its emoji and language
       // voices, before saying this: the old speech must not play on under the command voice.
       failoverTts.stopFromTalkBack();
+    }
+    if (holds) {
+      failoverTts.holdScreenForOtherVoice(utteranceId);
     }
     voice.say(
         text,
@@ -2607,6 +2642,9 @@ public class SpeechControllerImpl implements SpeechController {
 
           @Override
           public void onDone(boolean spoken) {
+            if (holds) {
+              failoverTts.endScreenHoldForOtherVoice(utteranceId);
+            }
             if (!over) {
               mHandler.post(
                   () ->
@@ -2620,6 +2658,9 @@ public class SpeechControllerImpl implements SpeechController {
             // In the speech queue, SandFly's voice says it and ends the item, as for any text. Text
             // said over SandFly's speech has ended already, so it is dropped. Not if the item was
             // interrupted meanwhile: the old text must not follow the speech that replaced it.
+            if (holds) {
+              failoverTts.endScreenHoldForOtherVoice(utteranceId);
+            }
             if (!over) {
               mHandler.post(
                   () -> {

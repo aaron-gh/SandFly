@@ -1515,6 +1515,23 @@ public class FailoverTextToSpeech {
   }
 
   /**
+   * Keeps the screen on while a voice other than this one, such as the command voice, says
+   * {@code utteranceId}, until {@link #endScreenHoldForOtherVoice} with the same ID.
+   */
+  public void holdScreenForOtherVoice(String utteranceId) {
+    addRecentUtteranceId(utteranceId);
+    preventDeviceSleep();
+  }
+
+  /**
+   * Ends the hold of {@link #holdScreenForOtherVoice}, unless speech started after it. Can be
+   * called on any thread.
+   */
+  public void endScreenHoldForOtherVoice(String utteranceId) {
+    mHandler.post(() -> allowDeviceSleep(utteranceId));
+  }
+
+  /**
    * How long the {@link WakeLock} is kept after speech stops or ends, for speech that follows at
    * once, as when moving to the next item. Releasing and acquiring it are calls to Android each.
    */

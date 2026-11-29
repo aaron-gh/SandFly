@@ -144,7 +144,7 @@ While SandFly reads continuously:
 
 The first time you start continuous reading, SandFly shows **How continuous reading works**. To show it each time, select **Always show this message**.
 
-SandFly keeps the screen on while it reads.
+SandFly keeps the screen on while it reads. See [](#speech-stop).
 
 ### Scroll {#reading-scroll}
 

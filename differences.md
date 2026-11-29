@@ -774,6 +774,10 @@ While another app records from the microphone without headphones, and during cal
 
 With **Speech** > **Stopping speech** > **Quiet while recording** on, SandFly is quiet while an app records without headphones, except for speech within 2 seconds of a touch, gesture, key or braille input, so that notifications and other speech that you didn't request aren't recorded. It's off by default.
 
+### Screen kept on while SandFly speaks
+
+TalkBack keeps the screen on only while it speaks the item that focus moved to, so other long speech, such as the new text of the focused item, stops when the screen times out. SandFly keeps the screen on while it speaks anything, through a wake lock and a one-pixel window that keeps the screen on, as the wake lock doesn't on some Samsung phones. The window is removed 2 seconds after speech ends, at once when the screen turns off or SandFly pauses, and after 10 minutes of one utterance at most. On the lock screen, only speech of the focused item and image descriptions keep the screen on; notification readouts never do, and nothing does while the screen is off.
+
 ### Speech history
 
 The **Speech history** command, in the **Reading** category, opens a list of the last 100 texts that SandFly spoke, newest first. Double-tap a text for **Copy**, and for **Show all** when the list shortens the text. **Clear history** removes every text. The history is kept in memory only, is never saved or logged, and is cleared when SandFly turns off. It leaves out speech while a password field has focus, speech while the list is open, and the hints and messages that **Repeat last spoken phrase** also leaves out. Each text is kept to 2,000 characters.
