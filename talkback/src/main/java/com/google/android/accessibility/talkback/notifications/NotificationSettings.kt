@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.notifications
 
 import android.content.SharedPreferences
+import android.media.AudioAttributes
 import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONException
@@ -47,6 +48,24 @@ enum class QueueBehavior {
 
   companion object {
     fun of(name: String?): QueueBehavior = entries.firstOrNull { it.name == name } ?: QUEUE
+  }
+}
+
+/**
+ * The volume control notification speech plays at, as an audio usage; [SPEECH] plays at the one
+ * SandFly's speech plays at.
+ */
+enum class NotificationStream(val usage: Int?) {
+  SPEECH(null),
+  ACCESSIBILITY(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY),
+  MEDIA(AudioAttributes.USAGE_MEDIA),
+  NOTIFICATION(AudioAttributes.USAGE_NOTIFICATION),
+  RING(AudioAttributes.USAGE_NOTIFICATION_RINGTONE),
+  ALARM(AudioAttributes.USAGE_ALARM),
+  CALL(AudioAttributes.USAGE_VOICE_COMMUNICATION);
+
+  companion object {
+    fun of(name: String?): NotificationStream = entries.firstOrNull { it.name == name } ?: SPEECH
   }
 }
 
@@ -255,6 +274,8 @@ data class NotificationSettings(
    * speech, rather than after it.
    */
   val overOtherVoice: Boolean = false,
+  /** The volume control notifications are read at. */
+  val stream: NotificationStream = NotificationStream.SPEECH,
   val soundBefore: Boolean = false,
   val delaySeconds: Int = 0,
   val queueBehavior: QueueBehavior = QueueBehavior.QUEUE,
@@ -349,6 +370,7 @@ data class NotificationSettings(
       const val VOICE_PROFILE = "pref_notification_voice_profile"
       const val CLOCK_VOICE_PROFILE = "pref_notification_clock_voice_profile"
       const val OVER_OTHER_VOICE = "pref_notification_over_other_voice"
+      const val STREAM = "pref_notification_stream"
       const val SOUND_BEFORE = "pref_notification_sound_before"
       const val DELAY = "pref_notification_delay"
       const val QUEUE = "pref_notification_queue"
@@ -424,6 +446,7 @@ data class NotificationSettings(
         voiceProfile = s(Keys.VOICE_PROFILE, ""),
         clockVoiceProfile = s(Keys.CLOCK_VOICE_PROFILE, d.clockVoiceProfile),
         overOtherVoice = b(Keys.OVER_OTHER_VOICE, d.overOtherVoice),
+        stream = NotificationStream.of(prefs.getString(Keys.STREAM, null)),
         soundBefore = b(Keys.SOUND_BEFORE, d.soundBefore),
         delaySeconds = i(Keys.DELAY, d.delaySeconds).coerceIn(0, 60),
         queueBehavior = QueueBehavior.of(prefs.getString(Keys.QUEUE, null)),
