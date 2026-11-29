@@ -24,6 +24,7 @@ import static com.google.android.accessibility.utils.output.SpeechController.QUE
 import android.accessibilityservice.AccessibilityService;
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.PixelFormat;
 import android.os.SystemClock;
 import android.text.TextUtils;
@@ -268,10 +269,17 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
     return talkbackExitWatermark != null;
   }
 
-  /** Disable TalkBack-exit watermark settings and hide the UI. */
+  /**
+   * Disable TalkBack-exit watermark settings and hide the UI, unless the user has set the switch
+   * in Pause and turn off.
+   */
   public void disableTalkBackExitWatermark(Context context) {
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    if (prefs.getBoolean(context.getString(R.string.pref_show_exit_watermark_user_set_key), false)) {
+      return;
+    }
     SharedPreferencesUtils.putBooleanPref(
-        SharedPreferencesUtils.getSharedPreferences(context),
+        prefs,
         context.getResources(),
         R.string.pref_show_exit_watermark_key,
         false);

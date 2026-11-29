@@ -28,6 +28,7 @@ import com.google.android.accessibility.talkback.trainingcommon.tv.VendorConfigR
 import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.PreferenceSettingsUtils;
+import com.google.android.accessibility.utils.SharedPreferencesUtils;
 
 /**
  * A small screen of the main settings screen, such as Pause and turn off or Updates and
@@ -57,6 +58,18 @@ public class AdvancedSettingFragment extends TalkbackBaseFragment {
     if (!TalkbackFeatureSupport.supportTalkBackExitBanner(getContext())) {
       PreferenceSettingsUtils.hidePreference(
           getContext(), getPreferenceScreen(), R.string.pref_show_exit_watermark_key);
+    }
+    Preference exitWatermark = findPreference(getString(R.string.pref_show_exit_watermark_key));
+    if (exitWatermark != null) {
+      // Once the user sets the switch, SandFly no longer turns it off automatically.
+      exitWatermark.setOnPreferenceChangeListener(
+          (preference, newValue) -> {
+            SharedPreferencesUtils.getSharedPreferences(requireContext())
+                .edit()
+                .putBoolean(getString(R.string.pref_show_exit_watermark_user_set_key), true)
+                .apply();
+            return true;
+          });
     }
     Distribution.setUpPreferences(this);
     SettingsBackup.setUpPreferences(this);
