@@ -699,6 +699,12 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** Whether TalkBack training has been exited by user's request. */
   public static final String PREF_HAS_TRAINING_FINISHED = "has_training_exit";
 
+  /**
+   * Whether SandFly's tutorial has opened. A tutorial left with Home or another app isn't opened
+   * again at the next start; it stays in the settings, on the same lesson.
+   */
+  public static final String PREF_TUTORIAL_OPENED = "sandfly_tutorial_opened";
+
   /** Whether TalkBack onboarding has been exited by user's request. */
   public static final String PREF_HAS_ONBOARDING_FINISHED = "has_onboarding_exit";
 
@@ -2908,6 +2914,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       if (skipShowingTutorialInLaunching()) {
         // Jump to training finished state if RRO overlays the skip tutorial in launching TalkBack
         // stage.
+        ipcClientCallback.onTrainingFinish();
+      } else if (prefs.getBoolean(PREF_TUTORIAL_OPENED, false)) {
+        // Opened at an earlier start and left without closing it: counts as closed.
         ipcClientCallback.onTrainingFinish();
       } else {
         // The method of requestPhonePermissionIfNeeded, which is triggered after the tutorial is
