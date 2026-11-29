@@ -125,5 +125,11 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      * go to apps without touch exploration or gestures.
      */
     @JvmField val passthrough = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * Each press of the send button next to a field by the braille keyboard's submit gesture, and
+     * what the field's window had when there was none.
+     */
+    @JvmField val sendButton = ReportNotes(MAX_ENTRIES)
   }
 }

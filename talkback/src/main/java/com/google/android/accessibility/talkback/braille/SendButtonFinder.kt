@@ -38,6 +38,12 @@ object SendButtonFinder {
   /** Labels longer than this are text, such as a message that starts with "Send", not a button. */
   private const val MAX_LABEL_LENGTH = 50
 
+  /** How many of the views nearest the field [describeMiss] names. */
+  private const val MAX_NOTED_VIEWS = 8
+
+  /** How much of a label [describeMiss] keeps. */
+  private const val MAX_NOTED_LABEL = 30
+
   /** Words in the view ids of send buttons. */
   private val SEND_ID_WORDS = setOf("send", "toot")
 
@@ -95,6 +101,76 @@ object SendButtonFinder {
     }
     return best?.node
   }
+
+  /**
+   * Describes, for a problem report, the field and the views that take clicks nearest to it in its
+   * window, when [find] found no send button: the start of each label, how surely it names a send
+   * button, its view id and class, and whether it is in the field's row or a button.
+   */
+  @JvmStatic
+  fun describeMiss(field: AccessibilityNodeInfoCompat, sendWords: Collection<String>): String {
+    val fieldBounds = Rect().also { field.getBoundsInScreen(it) }
+    val note =
+      StringBuilder("No send button for a field in ")
+        .append(field.packageName)
+        .append(": class ")
+        .append(shortClass(field.className))
+        .append(", view ID ")
+        .append(field.viewIdResourceName)
+        .append(", bounds ")
+        .append(fieldBounds.toShortString())
+        .append(", send words ")
+        .append(sendWords)
+    val root = AccessibilityNodeInfoUtils.getRoot(field) ?: return note.append(", no window").toString()
+    val views = ArrayList<Pair<Long, String>>()
+    val queue = ArrayDeque<AccessibilityNodeInfoCompat>().apply { add(root) }
+    var visited = 0
+    while (queue.isNotEmpty() && visited < MAX_NODES) {
+      val node = queue.removeFirst()
+      visited++
+      for (i in 0 until node.childCount) {
+        node.getChild(i)?.let { queue.add(it) }
+      }
+      if (node.isEditable) {
+        continue
+      }
+      // Views that take clicks, and views labeled like a send button that don't.
+      val strength = matchStrength(node, sendWords)
+      if (!node.isClickable && strength == Strength.NONE) {
+        continue
+      }
+      val bounds = Rect().also { node.getBoundsInScreen(it) }
+      if (bounds.contains(fieldBounds)) {
+        continue
+      }
+      val label = node.contentDescription ?: node.text ?: node.tooltipText
+      val sameRow = bounds.top < fieldBounds.bottom && bounds.bottom > fieldBounds.top
+      views +=
+        distance(bounds, fieldBounds) to
+          "\"" +
+            label?.toString().orEmpty().replace('\n', ' ').take(MAX_NOTED_LABEL) +
+            "\" " +
+            strength +
+            ", view ID " +
+            node.viewIdResourceName +
+            ", class " +
+            shortClass(node.className) +
+            (if (sameRow) ", same row" else "") +
+            (if (isButton(node)) ", button" else "") +
+            (if (node.isClickable) "" else if (clickTarget(node) == null) ", no click" else ", in a click") +
+            (if (node.isEnabled) "" else ", disabled") +
+            (if (node.isVisibleToUser) "" else ", not visible")
+    }
+    note.append("; ").append(views.size).append(" views")
+    views
+      .sortedBy { it.first }
+      .take(MAX_NOTED_VIEWS)
+      .forEach { note.append("; ").append(it.second) }
+    return note.toString()
+  }
+
+  private fun shortClass(className: CharSequence?): String =
+    className?.toString()?.substringAfterLast('.') ?: "none"
 
   /** Returns whether [viewId], such as `com.whatsapp:id/send`, names a send button. */
   @JvmStatic

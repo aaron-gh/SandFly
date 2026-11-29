@@ -35,6 +35,7 @@ import com.google.android.accessibility.talkback.focusmanagement.record.FocusAct
 import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings;
 import com.google.android.accessibility.talkback.monitor.ProximitySensorMonitor;
 import com.google.android.accessibility.talkback.pause.PauseController;
+import com.google.android.accessibility.talkback.report.ReportNotes;
 import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.talkback.selector.SelectorController.AnnounceType;
 import com.google.android.accessibility.talkback.selector.SelectorController.Setting;
@@ -173,12 +174,24 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   public boolean clickSendButton(List<String> sendWords) {
     AccessibilityNodeInfoCompat inputFocus = createFocusFinder().findFocusCompat(FOCUS_INPUT);
     if (inputFocus == null) {
+      ReportNotes.sendButton.add("No send button: no field has input focus");
       return false;
     }
     inputFocus.refresh();
     AccessibilityNodeInfoCompat sendButton = SendButtonFinder.find(inputFocus, sendWords);
-    return sendButton != null
-        && sendButton.performAction(AccessibilityNodeInfoCompat.ACTION_CLICK);
+    if (sendButton == null) {
+      ReportNotes.sendButton.add(SendButtonFinder.describeMiss(inputFocus, sendWords));
+      return false;
+    }
+    boolean clicked = sendButton.performAction(AccessibilityNodeInfoCompat.ACTION_CLICK);
+    ReportNotes.sendButton.add(
+        (clicked ? "Pressed the send button in " : "The send button took no click in ")
+            + inputFocus.getPackageName()
+            + ": class "
+            + sendButton.getClassName()
+            + ", view ID "
+            + sendButton.getViewIdResourceName());
+    return clicked;
   }
 
   @Override
