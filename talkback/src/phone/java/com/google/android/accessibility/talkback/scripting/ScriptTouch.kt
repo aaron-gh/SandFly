@@ -26,6 +26,7 @@ import android.os.Looper
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.brailleime.keyboardview.AccessibilityOverlayKeyboardView
 import com.google.android.accessibility.talkback.gesture.SyntheticTouches
 import com.google.android.accessibility.talkback.shizuku.ShizukuCommand
 import com.google.android.accessibility.talkback.touchlock.TouchLock
@@ -40,15 +41,18 @@ class ScriptTouch(private val service: AccessibilityService, private val feedbac
   private var gestures = 0
   // Whether the gestures under way set the pass-through region, and so clear it at the end.
   private var ownsPassThrough = false
+  // Gestures of overKeyboard commands under way, which pass through the braille keyboard.
+  private var keyboardGestures = 0
   // Set on the main thread once scripts are off: gestures still waiting aren't performed.
   private var closed = false
 
   /**
    * Performs strokes on the screen. Each stroke is `{ points, start, duration }`: a list of
    * `{ x, y }` in screen pixels, followed in [duration] milliseconds from [start] milliseconds
-   * after the gesture begins.
+   * after the gesture begins. With [overKeyboard], the strokes reach the app under the braille
+   * keyboard instead of typing dots.
    */
-  fun gesture(strokes: JSONArray?, done: (Boolean) -> Unit) {
+  fun gesture(strokes: JSONArray?, overKeyboard: Boolean, done: (Boolean) -> Unit) {
     apiCheck(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
       "Touching the screen needs Android 11 or later"
     }
@@ -83,10 +87,16 @@ class ScriptTouch(private val service: AccessibilityService, private val feedbac
       // apps until the gesture ends. A lock the person or another SandFly screen holds stays theirs.
       if (gestures++ == 0) ownsPassThrough = !feedback.services.isPassThroughActive()
       if (gestures == 1 && ownsPassThrough) feedback.passThrough(true)
+      if (overKeyboard && keyboardGestures++ == 0) {
+        AccessibilityOverlayKeyboardView.setTouchesPassThrough(this, true)
+      }
       val ended = injecting()
       val finish = { performed: Boolean ->
         if (--gestures == 0) SyntheticTouches.stopExpectingAll()
         if (gestures == 0 && ownsPassThrough) feedback.passThrough(false)
+        if (overKeyboard && --keyboardGestures == 0) {
+          AccessibilityOverlayKeyboardView.setTouchesPassThrough(this, false)
+        }
         ended()
         done(performed)
       }
@@ -126,7 +136,11 @@ class ScriptTouch(private val service: AccessibilityService, private val feedbac
 
   /** Stops gestures that haven't started. Called from any thread once scripts are off. */
   fun close() {
-    mainHandler.post { closed = true }
+    mainHandler.post {
+      closed = true
+      // The braille keyboard takes touches again, also while a gesture is still being performed.
+      AccessibilityOverlayKeyboardView.setTouchesPassThrough(this, false)
+    }
   }
 
   /** Presses keys, given as names such as `enter` or `KEYCODE_TAB`, through Shizuku. */

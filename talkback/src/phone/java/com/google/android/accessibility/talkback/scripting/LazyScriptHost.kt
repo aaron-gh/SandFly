@@ -25,6 +25,7 @@ import android.os.PowerManager
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.content.ContextCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.brailleime.keyboardview.AccessibilityOverlayKeyboardView
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
 import com.google.android.libraries.accessibility.utils.log.LogUtils
@@ -98,6 +99,8 @@ class LazyScriptHost(
     store.removeListener(this)
     service.unregisterReceiver(screenReceiver)
     update()
+    // The braille keyboard outlives SandFly's service, and must not stay untouchable.
+    AccessibilityOverlayKeyboardView.stopAllTouchesPassingThrough()
   }
 
   /**
@@ -211,6 +214,8 @@ class LazyScriptHost(
     if (manager == null && store.onDemandScriptOf(value) != null) start()
     return manager?.runScriptCommand(value) == true
   }
+
+  override fun runsOverKeyboard(value: String): Boolean = store.runsOverKeyboard(value)
 
   override fun readingControls(): List<ScriptReadingControl> =
     manager?.readingControls().orEmpty()

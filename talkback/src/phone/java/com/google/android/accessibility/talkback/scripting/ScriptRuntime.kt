@@ -161,6 +161,10 @@ class ScriptRuntime(
     lua = null
   }
 
+  /** Whether [commandId] is one of this script's commands with `overKeyboard`. */
+  private fun isOverKeyboardCommand(commandId: String): Boolean =
+    script.manifest.commands.any { it.overKeyboard && it.id == commandId }
+
   fun appliesTo(packageName: String?): Boolean = script.manifest.runsIn(packageName)
 
   fun allowed(permission: ScriptPermission, user: String): Boolean =
@@ -335,7 +339,8 @@ class ScriptRuntime(
     on("touch.unlock") { TouchLock.releaseOwner(id, "unlocked") }
     on("touch.gesture", ACTIONS) { args ->
       val strokes = args.optJSONArray("strokes")
-      promise { settle -> manager.touch.gesture(strokes) { settle(true, it) } }
+      val overKeyboard = isOverKeyboardCommand(args.optString("command"))
+      promise { settle -> manager.touch.gesture(strokes, overKeyboard) { settle(true, it) } }
     }
     on("keys.press", ACTIONS) { args ->
       val keys = args.optJSONArray("keys").strings()
