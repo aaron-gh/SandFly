@@ -32,6 +32,7 @@ import java.util.function.BooleanSupplier
 import java.util.function.IntSupplier
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -185,6 +186,34 @@ class CallerAnnouncerTest {
     announcer.onIncomingCallAnnounced()
     idle(60_000)
     assertEquals(1, spoken.size)
+  }
+
+  @Test
+  fun counts_aCallNotificationAnnouncedAgainAfterTheCountIsNotAnnounced() {
+    setMode("twice")
+    ring("Sam")
+    idle(CallerAnnouncer.REPEAT_MS)
+    assertEquals(1, spoken.size)
+    assertFalse(announcer.onIncomingCallAnnounced())
+    idle(60_000)
+    assertEquals(1, spoken.size)
+    // The next call counts again.
+    callState = CALL_STATE_IDLE
+    announcer.onCallStateChanged(CALL_STATE_RINGING, CALL_STATE_IDLE)
+    ring("Sam")
+    idle(CallerAnnouncer.REPEAT_MS)
+    assertEquals(2, spoken.size)
+  }
+
+  @Test
+  fun counts_anotherCallerCountsAgain() {
+    setMode("twice")
+    ring("Sam")
+    idle(CallerAnnouncer.REPEAT_MS)
+    ring("Alex")
+    idle(CallerAnnouncer.REPEAT_MS)
+    assertEquals(2, spoken.size)
+    assertTrue(spoken[1].contains("Alex"))
   }
 
   @Test

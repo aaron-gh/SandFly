@@ -23,6 +23,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.telephony.TelephonyManager
+import android.text.TextUtils
 import android.util.Log
 import androidx.annotation.MainThread
 import com.google.android.accessibility.talkback.Feedback
@@ -90,6 +91,11 @@ constructor(
   private var repeatsStartedAt: Long? = null
   /** The announcements of the ringing call since repeats started, call notification included. */
   private var announced = 0
+  /** Whether the caller has been announced the number of times chosen, until the call state changes. */
+  private var countReached = false
+  /** The caller and time for [countReached]: another caller, or a later call, counts again. */
+  private var countReachedFor: CharSequence? = null
+  private var countReachedAt = 0L
 
   private val repeat =
     object : Runnable {
@@ -97,6 +103,7 @@ constructor(
         val started = repeatsStartedAt ?: return
         val announcements = mode(context).announcements
         if (announced >= announcements || clock() - started >= MAX_REPEAT_MS) {
+          markCountReached()
           stopRepeats()
           return
         }
@@ -118,6 +125,7 @@ constructor(
         speak(caller)
         announced++
         if (announced >= announcements) {
+          markCountReached()
           stopRepeats()
           return
         }
@@ -171,11 +179,23 @@ constructor(
   /**
    * Called when the notification of an incoming call is announced, to repeat it while the call
    * rings with Announce caller set to more than one announcement. The announcement is the first.
+   * Returns false when the call notification isn't announced: the caller has been announced the
+   * number of times chosen already.
    */
   @MainThread
-  fun onIncomingCallAnnounced() {
+  fun onIncomingCallAnnounced(): Boolean {
     val mode = mode(context)
-    if (mode.announcements <= 1) return
+    if (mode.announcements <= 1) return true
+    if (
+      repeatsStartedAt == null &&
+        countReached &&
+        TextUtils.equals(countReachedFor, lastCaller) &&
+        clock() - countReachedAt < MAX_REPEAT_MS
+    ) {
+      LogUtils.d(TAG, "Caller announced %d times already", mode.announcements)
+      return false
+    }
+    countReached = false
     handler.removeCallbacks(repeat)
     if (repeatsStartedAt == null) {
       LogUtils.d(TAG, "Repeating the caller while the call rings: %s", mode)
@@ -184,10 +204,18 @@ constructor(
     }
     announced++
     if (announced >= mode.announcements) {
+      markCountReached()
       stopRepeats()
-      return
+      return true
     }
     handler.postDelayed(repeat, REPEAT_MS)
+    return true
+  }
+
+  private fun markCountReached() {
+    countReached = true
+    countReachedFor = lastCaller
+    countReachedAt = clock()
   }
 
   /** Whether [notification] of [packageName], in the call category, is an incoming call. */
@@ -232,6 +260,7 @@ constructor(
     if (newState == TelephonyManager.CALL_STATE_RINGING) return
     // Answered, declined or ended.
     stopRepeats()
+    countReached = false
     lastCaller = null
   }
 
@@ -239,6 +268,7 @@ constructor(
   @MainThread
   fun shutdown() {
     stopRepeats()
+    countReached = false
     lastCaller = null
   }
 
