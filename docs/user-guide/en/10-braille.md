@@ -59,7 +59,7 @@ The braille keyboard has its own gestures. The most common, with the default ges
 | Three-finger swipe down | Switch to next keyboard |
 | Three-finger swipe right or left | Switch to next or previous granularity |
 
-Gestures that start with held dots, such as holding dot 4, 5 or 6 and swiping up or down, move by line, word or character and select text. Holding dot 4 and swiping with three fingers cuts, copies, pastes or selects all. Holding dots 4, 5 and 6 and swiping runs these actions:
+Gestures that start with held dots, such as holding dot 4, 5 or 6 and swiping up or down, move by line, word or character and select text. Holding dot 4 and swiping with three fingers cuts, copies, pastes or selects all, and holding dot 4 and swiping right starts or stops dictation; see [](#braille-keyboard-dictate). Holding dots 4, 5 and 6 and swiping runs these actions:
 
 | Gesture | Action |
 | --- | --- |
@@ -150,6 +150,14 @@ Entering a character again for the same table replaces the earlier entry. Rules 
 
 Any other gesture closes the search. The names are the Unicode CLDR names in the language of the braille table, or in English where CLDR has none. Skin tone variants aren't offered, and a search finds at most 100 emoji.
 
+#### Dictate {#braille-keyboard-dictate}
+
+1. Hold dot 4 and swipe right. A chime plays, and recording starts.
+2. Speak.
+3. Hold dot 4 and swipe right again. A second chime plays, and SandFly types the text at the cursor, after the braille typed so far.
+
+The braille keyboard stays open. Dictation uses the settings in **Typing** > **Dictation**; see [](#typing-dictate). To change the gesture, go to **Braille** > **Braille keyboard** > **Gestures** > **Basic controls** > **Dictate**.
+
 #### Other braille keyboard settings {#braille-keyboard-settings}
 
 In **Braille** > **Braille keyboard**:
@@ -164,7 +172,7 @@ In **Braille** > **Braille keyboard**:
 
 The braille keyboard uses the same vibration effects as the rest of SandFly. Submitting text vibrates as closing or switching the keyboard does. Deleting in an empty field plays a soft vibration that fades out.
 
-While the braille keyboard is shown, gestures run only commands that open no window, such as navigation and reading controls, so that no window opens over the keyboard. Braille commands still open over it. See [](#braille-commands).
+While the braille keyboard is shown, gestures run only commands that open no window, such as navigation, reading controls and **Dictate**, so that no window opens over the keyboard. Braille commands still open over it. See [](#braille-commands).
 
 ### Braille commands {#braille-commands}
 

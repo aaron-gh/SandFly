@@ -54,4 +54,12 @@ public interface BrailleImeForTalkBack {
 
   /** Returns what the user types with through the braille keyboard. */
   BrailleTyping getBrailleTyping();
+
+  /**
+   * Types {@code text} at the cursor of the field that the braille keyboard types into, after the
+   * braille being typed, and returns whether it did.
+   */
+  default boolean commitText(CharSequence text) {
+    return false;
+  }
 }

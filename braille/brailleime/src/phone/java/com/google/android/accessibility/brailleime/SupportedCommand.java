@@ -25,6 +25,7 @@ import static com.google.android.accessibility.braille.common.BrailleImeAction.C
 import static com.google.android.accessibility.braille.common.BrailleImeAction.CUT;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.DELETE_WORD;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.DICTATE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.EMOJI_SEARCH;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.END_OF_PAGE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.HEAR_NEXT_SPELLING_SUGGESTION;
@@ -101,6 +102,7 @@ public class SupportedCommand {
           .add(new SupportedCommand(TOGGLE_ORIENTATION_LOCK, BASIC, KEYBOARD))
           .add(new SupportedCommand(NEXT_BRAILLE_TABLE, BASIC, KEYBOARD))
           .add(new SupportedCommand(EMOJI_SEARCH, BASIC, TYPING))
+          .add(new SupportedCommand(DICTATE, BASIC, TYPING))
           .add(new SupportedCommand(NEXT_BRAILLE_MODE, BASIC, KEYBOARD))
           .add(new SupportedCommand(PREVIOUS_CHARACTER, CURSOR_MOVEMENT, CHARACTER))
           .add(new SupportedCommand(NEXT_CHARACTER, CURSOR_MOVEMENT, CHARACTER))

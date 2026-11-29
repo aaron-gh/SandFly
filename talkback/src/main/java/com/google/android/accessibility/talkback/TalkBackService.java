@@ -4174,6 +4174,23 @@ public class TalkBackService extends AccessibilityServiceCompat
         && brailleIme.getBrailleTyping() == BrailleImeForTalkBack.BrailleTyping.ON_SCREEN;
   }
 
+  /** Runs Dictate from the braille keyboard. Does nothing while SandFly is off. */
+  public void dictateFromBrailleKeyboard() {
+    if (gestureController != null) {
+      gestureController.dictateFromBrailleKeyboard();
+    }
+  }
+
+  /**
+   * Types {@code text} at the cursor through the braille keyboard while it is the input method in
+   * use, after the braille being typed, and returns whether it did.
+   */
+  public boolean typeWithBrailleKeyboard(CharSequence text) {
+    BrailleImeForTalkBack brailleIme =
+        brailleImeForTalkBackProvider == null ? null : getBrailleImeForTalkBack();
+    return brailleIme != null && brailleIme.commitText(text);
+  }
+
   /**
    * Braille commands, app search and recording of braille cells on the screen, or null while
    * SandFly is off.
