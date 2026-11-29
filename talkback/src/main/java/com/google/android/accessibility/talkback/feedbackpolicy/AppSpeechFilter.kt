@@ -36,6 +36,7 @@ import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
 import com.google.android.accessibility.utils.KeyboardUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.ValueSteps
+import com.google.android.accessibility.utils.monitor.OwnPlayback
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
@@ -466,24 +467,31 @@ object AppSpeechFilter {
         }
       }
 
+    /** Checks again once SandFly's own playback of a usage no longer counts. */
+    private val ownPlaybackEnded = Runnable {
+      if (registered) audioManager?.let { update(it.activePlaybackConfigurations) }
+    }
+
     fun start() {
       val manager = audioManager ?: return
       if (registered) return
       registered = true
       // The callback runs on the main thread.
       manager.registerAudioPlaybackCallback(callback, null)
+      OwnPlayback.addListener(ownPlaybackEnded)
       update(manager.activePlaybackConfigurations)
     }
 
     fun stop() {
       if (!registered) return
       registered = false
+      OwnPlayback.removeListener(ownPlaybackEnded)
       audioManager?.unregisterAudioPlaybackCallback(callback)
     }
 
     private fun update(configs: List<AudioPlaybackConfiguration>) {
       val manager = audioManager ?: return
-      val usages = configs.map { it.audioAttributes.usage }
+      val usages = OwnPlayback.otherUsages(configs)
       onChange(othersPlayAssistantOrCall(usages, ownUsage(), AudioModes.current(manager)))
     }
   }

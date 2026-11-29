@@ -29,6 +29,7 @@ import android.speech.tts.Voice
 import androidx.annotation.MainThread
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.accessibility.utils.monitor.OwnPlayback
 import com.google.android.accessibility.utils.output.CapturePolicy
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.accessibility.utils.output.SpeechChunker
@@ -71,7 +72,8 @@ class NotificationVoice(private val context: Context) {
     var retried = false
   }
 
-  private class Piece(val request: String, val first: Boolean, val last: Boolean)
+  /** A piece of request [request], played with audio [usage]. */
+  private class Piece(val request: String, val first: Boolean, val last: Boolean, val usage: Int)
 
   private val handler = Handler(Looper.getMainLooper())
   private var tts: TextToSpeech? = null
@@ -167,6 +169,7 @@ class NotificationVoice(private val context: Context) {
     pieces.clear()
     unstarted.clear()
     speaking.clear()
+    reportPlayback()
     runCatching { tts?.shutdown() }
     tts = null
     ready = false
@@ -215,6 +218,7 @@ class NotificationVoice(private val context: Context) {
         override fun onDone(utteranceId: String) {
           handler.post {
             val piece = pieces.remove(utteranceId) ?: return@post
+            reportPlayback()
             if (piece.last) {
               speaking.remove(piece.request)
               listeners.remove(piece.request)?.onDone(true)
@@ -282,6 +286,7 @@ class NotificationVoice(private val context: Context) {
   private fun endRequest(utteranceId: String) {
     val request = pieces.remove(utteranceId)?.request ?: return
     pieces.values.removeAll { it.request == request }
+    reportPlayback()
     unstarted.remove(request)
     speaking.remove(request)
     listeners.remove(request)?.onDone(false)
@@ -307,6 +312,7 @@ class NotificationVoice(private val context: Context) {
   /** Drops what is kept about request [id], without telling its listener. */
   private fun forget(id: String) {
     pieces.values.removeAll { it.request == id }
+    reportPlayback()
     unstarted.remove(id)
     speaking.remove(id)
     listeners.remove(id)
@@ -368,10 +374,9 @@ class NotificationVoice(private val context: Context) {
       LogUtils.e(TAG, "%s stopped saying %s without ending it", profile?.engine, speaking.joinToString())
       val ended = speaking.toList()
       speaking.clear()
-      ended.forEach { id ->
-        pieces.values.removeAll { it.request == id }
-        listeners.remove(id)?.onDone(false)
-      }
+      ended.forEach { id -> pieces.values.removeAll { it.request == id } }
+      reportPlayback()
+      ended.forEach { id -> listeners.remove(id)?.onDone(false) }
       watchStart()
       releaseWhenIdle()
       return
@@ -484,11 +489,13 @@ class NotificationVoice(private val context: Context) {
     val volume = maxOf(profile.volume, minVolume) / 100f
     val params =
       Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume.coerceIn(0f, 1f)) }
-    // Each text is sent with the audio attributes set when it is sent.
+    // Each text is sent with the audio attributes set when it is sent. OwnPlayback leaves out
+    // players of this usage with the speech content type while the text is taken.
+    val usage = request.usage ?: FailoverTextToSpeech.speechUsage(context)
     tts.setAudioAttributes(
       CapturePolicy.applyTo(
           AudioAttributes.Builder()
-            .setUsage(request.usage ?: FailoverTextToSpeech.speechUsage(context))
+            .setUsage(usage)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH),
           SharedPreferencesUtils.getSharedPreferences(context),
         )
@@ -505,7 +512,7 @@ class NotificationVoice(private val context: Context) {
     for (i in starts.indices) {
       val last = i == starts.lastIndex
       val pieceId = if (starts.size == 1) request.id else "${request.id}_$i"
-      pieces[pieceId] = Piece(request.id, first = i == 0, last = last)
+      pieces[pieceId] = Piece(request.id, first = i == 0, last = last, usage = usage)
       val piece = text.subSequence(starts[i], if (last) text.length else starts[i + 1])
       val queueMode =
         if (i == 0 && request.flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
@@ -527,11 +534,12 @@ class NotificationVoice(private val context: Context) {
           // Finish the request with the pieces that were queued.
           pieces.remove(pieceId)
           val previousId = "${request.id}_${i - 1}"
-          pieces[previousId] = Piece(request.id, first = i == 1, last = true)
+          pieces[previousId] = Piece(request.id, first = i == 1, last = true, usage = usage)
         }
         break
       }
     }
+    reportPlayback()
     // The detected language applies to this text only.
     if (request.locale != null) applyVoice()
     // Text sent behind other text the engine hasn't started on waits for the same check.
@@ -594,6 +602,14 @@ class NotificationVoice(private val context: Context) {
     return pending.any { other(it.listener) } ||
       unstarted.values.any { other(it.listener) } ||
       speaking.any { other(listeners[it]) }
+  }
+
+  /**
+   * Tells [OwnPlayback] the audio usages of the text the engine has taken and not finished, so that
+   * its players don't count as another app's audio.
+   */
+  private fun reportPlayback() {
+    OwnPlayback.update(this, pieces.values.mapTo(HashSet()) { it.usage })
   }
 
   @MainThread

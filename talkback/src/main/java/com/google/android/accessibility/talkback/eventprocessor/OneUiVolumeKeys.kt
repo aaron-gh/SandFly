@@ -28,6 +28,7 @@ import android.provider.Settings
 import android.telephony.TelephonyManager
 import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
+import com.google.android.accessibility.utils.monitor.OwnPlayback
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 
 /**
@@ -132,7 +133,7 @@ class OneUiVolumeKeys(
   private fun isAppCall(): Boolean {
     val audio = audioManager ?: return false
     return VolumeKeyPresses.isAppCall(
-      audio.activePlaybackConfigurations.map { it.audioAttributes.usage },
+      OwnPlayback.otherUsages(audio.activePlaybackConfigurations),
       FailoverTextToSpeech.speechUsage(context),
       audio.mode,
     )

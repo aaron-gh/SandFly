@@ -31,6 +31,7 @@ import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses
 import com.google.android.accessibility.talkback.pause.PauseController
 import com.google.android.accessibility.talkback.soundthemes.SoundThemeManifest
 import com.google.android.accessibility.utils.FeatureSupport
+import com.google.android.accessibility.utils.monitor.OwnPlayback
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.accessibility.utils.output.FeedbackController
 import com.google.android.libraries.accessibility.utils.log.LogUtils
@@ -280,7 +281,7 @@ class VolumeChangeFeedback(private val context: Context) {
    */
   private fun isMediaActive(): Boolean {
     val audio = context.getSystemService(AudioManager::class.java) ?: return false
-    val players = audio.activePlaybackConfigurations.map { it.audioAttributes }
+    val players = OwnPlayback.others(audio.activePlaybackConfigurations).map { it.audioAttributes }
     return isMediaPlaying(
       players.map { it.usage },
       players.map { it.contentType },
@@ -294,7 +295,7 @@ class VolumeChangeFeedback(private val context: Context) {
   private fun isAppCallActive(): Boolean {
     val audio = context.getSystemService(AudioManager::class.java) ?: return false
     return VolumeKeyPresses.isAppCall(
-      audio.activePlaybackConfigurations.map { it.audioAttributes.usage },
+      OwnPlayback.otherUsages(audio.activePlaybackConfigurations),
       FailoverTextToSpeech.speechUsage(context),
       audio.mode,
     )
