@@ -7,7 +7,15 @@
       android:key="@string/pref_practice_gestures_entry_point_key" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:title="@string/reset_gesture_settings_title"
-      android:key="@string/pref_reset_gesture_settings_key"
+      android:key="@string/pref_reset_gesture_settings_key"/>
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="pref_export_gesture_layout"
+      android:persistent="false"
+      android:title="@string/item_file_export" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="pref_import_gesture_layout"
+      android:persistent="false"
+      android:title="@string/item_file_import"
       app:allowDividerBelow="true"/>
   <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
       android:dialogTitle="@string/title_pref_gesture_layout"

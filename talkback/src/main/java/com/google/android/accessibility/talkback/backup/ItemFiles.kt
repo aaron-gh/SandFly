@@ -25,9 +25,12 @@ import androidx.annotation.WorkerThread
 import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacters
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.actor.voicecommands.CustomVoiceCommands
+import com.google.android.accessibility.talkback.commands.CommandBindings
 import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.gesture.AppGestures
+import com.google.android.accessibility.talkback.gesture.GestureLayout
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
+import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
 import com.google.android.accessibility.talkback.gesture.OpenAppActions
 import com.google.android.accessibility.talkback.keyboard.CustomKeymaps
 import com.google.android.accessibility.talkback.keyboard.KeyCombo
@@ -130,8 +133,15 @@ object ItemFiles {
     /** The file is of a later version of the format. */
     data object Newer : Result()
 
-    /** How many items of each kind were added or replaced, and what was left out. */
-    data class Imported(val counts: Map<Kind, Int>, val problems: List<String>) : Result() {
+    /**
+     * How many items of each kind were added or replaced, how many gestures of the Gestures screen
+     * were changed, and what was left out.
+     */
+    data class Imported(
+      val counts: Map<Kind, Int>,
+      val problems: List<String>,
+      val gestures: Int = 0,
+    ) : Result() {
       val keyboardChanged: Boolean
         get() = (counts[Kind.KEYMAPS] ?: 0) > 0 || (counts[Kind.APPS] ?: 0) > 0
     }
@@ -183,6 +193,43 @@ object ItemFiles {
     }
     return withMacros(context, newFile().put(Kind.GESTURE_PROFILES.key, array), profiles.flatMap { it.gestures.values })
   }
+
+  /**
+   * Returns a file of the gestures of the Gestures screen in the gesture layout and set in use, as
+   * a gesture profile named after the layout in which every gesture is set, and the macros they
+   * run.
+   */
+  fun exportGestureLayout(context: Context): String {
+    val prefs = prefs(context)
+    val gestures = layoutGestures(context, prefs)
+    val item =
+      JSONObject()
+        .put("name", gestureLayoutName(context, GestureLayout.current(prefs)))
+        .put("gestures", JSONObject(gestures.toSortedMap()))
+    return withMacros(context, newFile().put(Kind.GESTURE_PROFILES.key, JSONArray().put(item)), gestures.values)
+  }
+
+  /** The commands of every gesture of the Gestures screen, in the gesture layout and set in use. */
+  internal fun layoutGestures(context: Context, prefs: SharedPreferences): Map<String, String> {
+    val set = CommandBindings.gestureSet(context, prefs)
+    val gestures = LinkedHashMap<String, String>()
+    for ((baseKey, sandFlyDefault) in gestureDefaults(context)) {
+      val key = GestureShortcutMapping.getPrefKeyWithGestureSet(GestureLayout.key(prefs, baseKey), set)
+      val default = GestureLayout.defaultValue(context, prefs, baseKey, sandFlyDefault)
+      gestures[baseKey] = CommandBindings.GestureSlot(key, baseKey, default, baseKey).value(context, prefs)
+    }
+    return gestures
+  }
+
+  /** The name of the gesture layout [layout], such as SandFly gestures. */
+  fun gestureLayoutName(context: Context, layout: String): String =
+    context.getString(
+      when (layout) {
+        GestureLayout.VOICEOVER -> R.string.gesture_layout_voiceover
+        GestureLayout.BLACKBERRY -> R.string.gesture_layout_blackberry
+        else -> R.string.gesture_layout_sandfly
+      }
+    )
 
   /** Returns a file of the macros with [ids], or all for null, with the macros they run. */
   fun exportMacros(context: Context, ids: Set<String>? = null): String {
@@ -360,10 +407,14 @@ object ItemFiles {
 
   /**
    * Reads [text] as an items file and adds or replaces its items. Text before the first "{" and
-   * after the last "}", such as the code fence around a file an AI chat wrote, is ignored.
+   * after the last "}", such as the code fence around a file an AI chat wrote, is ignored. With
+   * [intoGestureLayout], the gestures of the file's first gesture profile are given to the Gestures
+   * screen, in the gesture layout and set in use, instead of being added as a profile; gestures the
+   * profile leaves out keep their commands.
    */
   @WorkerThread
-  fun import(context: Context, text: String): Result {
+  @JvmOverloads
+  fun import(context: Context, text: String, intoGestureLayout: Boolean = false): Result {
     val start = text.indexOf('{')
     val end = text.lastIndexOf('}')
     if (start < 0 || end <= start) return Result.NotRead
@@ -378,13 +429,25 @@ object ItemFiles {
     if (format.isNotEmpty() && format != FORMAT) return Result.NotRead
     if (Kind.entries.none { root.has(it.key) }) return Result.NotRead
     if (root.optInt("version", VERSION) > VERSION) return Result.Newer
-    return Importer(context, root).run()
+    return Importer(context, root, intoGestureLayout).run()
   }
 
   /** The gestures that can be assigned, by preference key, with their names, from the Gestures screen. */
-  fun gestures(context: Context): Map<String, String> {
-    val gestures = LinkedHashMap<String, String>()
+  fun gestures(context: Context): Map<String, String> =
+    gestureRows(context).associateTo(LinkedHashMap()) { (key, title, _) -> key to title }
+
+  /**
+   * The gestures that can be assigned, by preference key, with the commands they run until changed
+   * in SandFly's gesture layout, from the Gestures screen.
+   */
+  private fun gestureDefaults(context: Context): Map<String, String> =
+    gestureRows(context).associateTo(LinkedHashMap()) { (key, _, default) -> key to default }
+
+  // The key, name and SandFly default of each gesture row of the Gestures screen.
+  private fun gestureRows(context: Context): List<Triple<String, String, String>> {
+    val rows = ArrayList<Triple<String, String, String>>()
     val android = "http://schemas.android.com/apk/res/android"
+    val unassigned = context.getString(R.string.shortcut_value_unassigned)
     context.resources.getXml(R.xml.gesture_preferences).use { parser ->
       while (parser.next() != XmlPullParser.END_DOCUMENT) {
         if (parser.eventType != XmlPullParser.START_TAG || !parser.name.endsWith(".GestureListPreference")) {
@@ -392,19 +455,30 @@ object ItemFiles {
         }
         val key = parser.getAttributeResourceValue(android, "key", 0)
         val title = parser.getAttributeResourceValue(android, "title", 0)
+        val default = parser.getAttributeResourceValue(android, "defaultValue", 0)
         if (key == 0) continue
-        gestures[context.getString(key)] = if (title == 0) context.getString(key) else context.getString(title)
+        rows +=
+          Triple(
+            context.getString(key),
+            if (title == 0) context.getString(key) else context.getString(title),
+            if (default == 0) unassigned else context.getString(default),
+          )
       }
     }
-    return gestures
+    return rows
   }
 
   /** Imports one file's items, keeping what was left out. */
-  private class Importer(private val context: Context, private val root: JSONObject) {
+  private class Importer(
+    private val context: Context,
+    private val root: JSONObject,
+    private val intoGestureLayout: Boolean,
+  ) {
     private val prefs = prefs(context)
     private val counts = LinkedHashMap<Kind, Int>()
     private val problems = mutableListOf<String>()
     private var moreProblems = false
+    private var layoutGestures = 0
 
     // Macros and gesture profiles by their IDs and lowercase names, in the file and on the phone.
     private val macroIds = HashMap<String, String>()
@@ -420,7 +494,7 @@ object ItemFiles {
       planIds()
       known = knownCommands()
       importMacros()
-      importGestureProfiles()
+      if (intoGestureLayout) importIntoGestureLayout() else importGestureProfiles()
       importKeymaps()
       importApps()
       importVoiceCommands()
@@ -430,7 +504,7 @@ object ItemFiles {
       importBrailleCharacters()
       importSettingsProfiles()
       if (moreProblems) problems += context.getString(R.string.item_file_problem_more)
-      return Result.Imported(counts, problems)
+      return Result.Imported(counts, problems, layoutGestures)
     }
 
     private fun problem(@StringRes text: Int, vararg args: Any) {
@@ -481,6 +555,8 @@ object ItemFiles {
         macroIds[name.lowercase()] = id
         imported += Macros.commandOf(id)
       }
+      // Into the Gestures screen, the file's profile isn't added, so nothing can change to it.
+      if (intoGestureLayout) return
       val phoneProfiles = GestureProfiles.read(prefs).associateBy { it.name.lowercase() }
       val fileProfileNames = HashMap<String, String>()
       for ((_, item) in rawItems(Kind.GESTURE_PROFILES)) {
@@ -645,6 +721,30 @@ object ItemFiles {
       }
       GestureProfiles.write(prefs, all)
       counted(Kind.GESTURE_PROFILES, count)
+    }
+
+    /**
+     * Gives the gestures of the file's first gesture profile to the Gestures screen, in the gesture
+     * layout and set in use. A gesture set to the command it runs until changed goes back to that
+     * default, so that it follows the layout again.
+     */
+    private fun importIntoGestureLayout() {
+      val items = items(Kind.GESTURE_PROFILES)
+      val item = items.firstOrNull()?.second ?: return
+      if (items.size > 1) problem(R.string.item_file_problem_other_profiles)
+      val name = itemName(item).ifEmpty { context.getString(R.string.title_pref_category_manage_gestures) }
+      val gestures = gestureMap(name, item.optJSONObject("gestures"))
+      val defaults = gestureDefaults(context)
+      val unassigned = context.getString(R.string.shortcut_value_unassigned)
+      val set = CommandBindings.gestureSet(context, prefs)
+      val editor = prefs.edit()
+      for ((baseKey, value) in gestures) {
+        val key = GestureShortcutMapping.getPrefKeyWithGestureSet(GestureLayout.key(prefs, baseKey), set)
+        val default = GestureLayout.defaultValue(context, prefs, baseKey, defaults[baseKey] ?: unassigned)
+        if (value == default) editor.remove(key) else editor.putString(key, value)
+      }
+      editor.apply()
+      layoutGestures = gestures.size
     }
 
     private fun importKeymaps() {
@@ -894,7 +994,11 @@ object ItemFiles {
       Result.Newer -> context.getString(R.string.item_file_newer)
       is Result.Imported -> {
         val parts =
-          result.counts.map { (kind, count) -> context.resources.getQuantityString(kind.count, count, count) }
+          (if (result.gestures > 0) {
+            listOf(context.resources.getQuantityString(R.plurals.item_file_count_gestures, result.gestures, result.gestures))
+          } else {
+            emptyList()
+          }) + result.counts.map { (kind, count) -> context.resources.getQuantityString(kind.count, count, count) }
         val summary =
           if (parts.isEmpty()) context.getString(R.string.item_file_nothing_imported)
           else context.getString(R.string.item_file_imported, parts.joinToString(", "))

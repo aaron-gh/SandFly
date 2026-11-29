@@ -44,6 +44,8 @@
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: at most <xliff:g id="number" example="500">%2$d</xliff:g> items</string>
     <!-- Last line of the list of what an import left out, when the list is too long to show. [CHAR_LIMIT=NONE] -->
     <string name="item_file_problem_more">More was left out</string>
+    <!-- In the list of what an import left out: Import from file on the Gestures screen takes the gestures of a file's first gesture profile, and the other profiles of the file are not imported. [CHAR_LIMIT=NONE] -->
+    <string name="item_file_problem_other_profiles">Gesture profiles after the first</string>
 
     <!-- How many macros an import added or replaced. [CHAR_LIMIT=NONE] -->
     <plurals name="item_file_count_macros">
@@ -94,5 +96,10 @@
     <plurals name="item_file_count_voice_commands">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> custom voice command</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> custom voice commands</item>
+    </plurals>
+    <!-- How many gestures of the Gestures screen an import changed. [CHAR_LIMIT=NONE] -->
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gesture</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gestures</item>
     </plurals>
 </resources>

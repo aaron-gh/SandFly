@@ -36,6 +36,8 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.TwoStatePreference;
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.talkback.backup.ItemFileLauncher;
+import com.google.android.accessibility.talkback.backup.ItemFiles;
 import com.google.android.accessibility.talkback.gesture.AndroidGestureNavigation;
 import com.google.android.accessibility.talkback.gesture.GestureLayout;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
@@ -54,6 +56,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import kotlin.Unit;
 
 /** Panel holding a set of shortcut preferences. Recreated when preset value changes. */
 public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragment
@@ -64,6 +67,21 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
   private SharedPreferences prefs;
 
   private boolean shouldUpdatePreferenceOnResume = false;
+
+  private static final String EXPORT_KEY = "pref_export_gesture_layout";
+  private static final String IMPORT_KEY = "pref_import_gesture_layout";
+
+  // Import from file gives a file's gesture profile to the gestures of this screen.
+  private final ItemFileLauncher files =
+      new ItemFileLauncher(
+          this,
+          /* intoGestureLayout= */ true,
+          () -> {
+            for (GestureListPreference row : gestureRows()) {
+              row.refresh();
+            }
+            return Unit.INSTANCE;
+          });
 
   public TalkBackGestureShortcutPreferenceFragment() {
     super(R.xml.gesture_preferences);
@@ -150,6 +168,7 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
     }
     setUpGestureLayout();
     updatePreferenceKeys();
+    setUpGestureFiles();
 
     Preference resetGesturePreferenceScreen =
         (Preference) findPreference(getString(R.string.pref_reset_gesture_settings_key));
@@ -423,6 +442,46 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
         twoFingerSwipes.setVisible(false);
       }
     }
+  }
+
+  /**
+   * Export to file saves every gesture of the layout and set in use as a gesture profile; Import
+   * from file gives them the gestures of a file's gesture profile, after a confirmation.
+   */
+  private void setUpGestureFiles() {
+    @Nullable Preference export = findPreference(EXPORT_KEY);
+    @Nullable Preference imported = findPreference(IMPORT_KEY);
+    if (export == null || imported == null) {
+      return;
+    }
+    if (!ItemFileLauncher.isAvailable()) {
+      export.setVisible(false);
+      imported.setVisible(false);
+      return;
+    }
+    export.setOnPreferenceClickListener(
+        preference -> {
+          files.export(
+              ItemFiles.INSTANCE.gestureLayoutName(requireContext(), GestureLayout.current(prefs)),
+              ItemFiles.INSTANCE::exportGestureLayout);
+          return true;
+        });
+    imported.setOnPreferenceClickListener(
+        preference -> {
+          A11yAlertDialogWrapper.materialDialogBuilder(
+                  getContext(), getActivity().getSupportFragmentManager())
+              .setTitle(R.string.gesture_layout_import_title)
+              .setMessage(
+                  getString(
+                      R.string.gesture_layout_import_message,
+                      ItemFiles.INSTANCE.gestureLayoutName(
+                          requireContext(), GestureLayout.current(prefs))))
+              .setPositiveButton(R.string.item_file_import, (dialog, which) -> files.importFile())
+              .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.cancel())
+              .create()
+              .show();
+          return true;
+        });
   }
 
   /**
