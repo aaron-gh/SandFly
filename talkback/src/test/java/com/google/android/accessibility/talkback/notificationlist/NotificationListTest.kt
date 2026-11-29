@@ -72,6 +72,44 @@ class NotificationListTest {
   }
 
   @Test
+  fun xiaomiSystemServiceNotificationsAreLeftOut() {
+    val service =
+      Notification.FLAG_FOREGROUND_SERVICE or Notification.FLAG_NO_CLEAR or Notification.FLAG_ONGOING_EVENT
+    fun hidden(
+      manufacturer: String? = "Xiaomi",
+      packageName: String = "com.xiaomi.mi_connect_service",
+      systemApp: Boolean = true,
+      flags: Int = service,
+      category: String? = null,
+      media: Boolean = false,
+    ) = NotificationList.isHiddenXiaomiService(manufacturer, packageName, systemApp, flags, category, media)
+
+    // Report #698: Mi Connect and Cross-device connection services, not in the HyperOS shade.
+    assertEquals(true, hidden())
+    assertEquals(
+      true,
+      hidden(
+        packageName = "com.xiaomi.mirror",
+        flags = Notification.FLAG_FOREGROUND_SERVICE or Notification.FLAG_NO_CLEAR,
+      ),
+    )
+    assertEquals(true, hidden(packageName = "com.miui.securitycenter"))
+    assertEquals(true, hidden(manufacturer = "xiaomi"))
+    // Other phones, other apps, and notifications that aren't foreground service ones.
+    assertEquals(false, hidden(manufacturer = "samsung"))
+    assertEquals(false, hidden(manufacturer = null))
+    assertEquals(false, hidden(packageName = "com.google.android.apps.maps"))
+    assertEquals(false, hidden(packageName = "com.xiaomi.smarthome", systemApp = false))
+    assertEquals(false, hidden(flags = Notification.FLAG_ONGOING_EVENT))
+    assertEquals(false, hidden(flags = 0))
+    // Media, calls, navigation and alarms show in the shade.
+    assertEquals(false, hidden(packageName = "com.miui.player", media = true))
+    assertEquals(false, hidden(category = Notification.CATEGORY_CALL))
+    assertEquals(false, hidden(category = Notification.CATEGORY_NAVIGATION))
+    assertEquals(false, hidden(category = Notification.CATEGORY_ALARM))
+  }
+
+  @Test
   fun oneUiMediaActivityIsLeftOut() {
     val player = posted("com.example.player", 2, Notification.Builder(context, "playing").setContentTitle("Episode").build())
     NotificationList.onConnected(arrayOf(posted("com.android.systemui", 1, mediaActivity()), player), null)

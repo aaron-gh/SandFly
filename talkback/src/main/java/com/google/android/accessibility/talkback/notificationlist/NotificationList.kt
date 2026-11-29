@@ -192,9 +192,9 @@ object NotificationList {
       all.filter {
         !isPlaceholder(it) &&
           !(leaveOutMedia && NotificationInfo.isMedia(it.notification)) &&
-          !isHiddenInShade(it)
+          !isHiddenInShade(context, it)
       }
-    logContents(all, ranked.size)
+    logContents(context, all, ranked.size)
     val groups = ranked.groupBy { it.groupKey }
     val shownGroups = HashSet<String>()
     val result = ArrayList<NotificationItem>()
@@ -243,9 +243,23 @@ object NotificationList {
 
   /**
    * Whether the system's shade hides [notification]: that of a suspended app, one that Do Not
-   * Disturb hides from the notification list, or one on a blocked channel.
+   * Disturb hides from the notification list, one on a blocked channel, or, on Xiaomi phones, a
+   * foreground service notification of a Xiaomi system app, as [isHiddenXiaomiService] tells.
    */
-  private fun isHiddenInShade(notification: StatusBarNotification): Boolean {
+  private fun isHiddenInShade(context: Context, notification: StatusBarNotification): Boolean {
+    val posted = notification.notification
+    if (
+      isHiddenXiaomiService(
+        Build.MANUFACTURER,
+        notification.packageName,
+        isSystemApp(context, notification.packageName),
+        posted.flags,
+        posted.category,
+        NotificationInfo.isMedia(posted),
+      )
+    ) {
+      return true
+    }
     val map = ranking ?: return false
     val notificationRanking = Ranking()
     if (!map.getRanking(notification.key, notificationRanking)) return false
@@ -266,13 +280,56 @@ object NotificationList {
         suppressedEffects and NotificationManager.Policy.SUPPRESSED_EFFECT_NOTIFICATION_LIST != 0)
 
   /**
-   * Logs what the list is built from, without the notifications' text: for each notification its
-   * app, channel, importance, flags, whether it has a title and text, and the names of extras that
-   * aren't Android's own, which some systems use to hide notifications from the shade. Logged
-   * only when the notifications differ from those last logged, as updates such as progress
-   * rebuild the list often.
+   * Whether HyperOS and MIUI leave [packageName]'s notification out of their shade: those phones
+   * don't show the foreground service notifications of Xiaomi's own system apps, such as Mi
+   * Connect's, whatever their importance. Media, call, navigation, alarm and stopwatch
+   * notifications are kept.
    */
-  private fun logContents(all: List<StatusBarNotification>, shown: Int) {
+  internal fun isHiddenXiaomiService(
+    manufacturer: String?,
+    packageName: String,
+    systemApp: Boolean,
+    flags: Int,
+    category: String?,
+    media: Boolean,
+  ): Boolean =
+    manufacturer.equals("Xiaomi", ignoreCase = true) &&
+      systemApp &&
+      XIAOMI_PACKAGE_PREFIXES.any { packageName.startsWith(it) } &&
+      flags and android.app.Notification.FLAG_FOREGROUND_SERVICE != 0 &&
+      !media &&
+      category !in KEPT_CATEGORIES
+
+  private val XIAOMI_PACKAGE_PREFIXES = listOf("com.xiaomi.", "com.miui.")
+  private val KEPT_CATEGORIES =
+    setOf(
+      android.app.Notification.CATEGORY_CALL,
+      android.app.Notification.CATEGORY_NAVIGATION,
+      android.app.Notification.CATEGORY_TRANSPORT,
+      android.app.Notification.CATEGORY_ALARM,
+      android.app.Notification.CATEGORY_STOPWATCH,
+    )
+
+  /** Whether [packageName] is preinstalled on the system image, cached per package. */
+  private fun isSystemApp(context: Context, packageName: String): Boolean =
+    systemApps.getOrPut(packageName) {
+      runCatching {
+          context.packageManager.getApplicationInfo(packageName, 0).flags and
+            android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0
+        }
+        .getOrDefault(false)
+    }
+
+  private val systemApps = HashMap<String, Boolean>()
+
+  /**
+   * Logs what the list is built from, without the notifications' text: for each notification its
+   * app, channel, importance, flags, category, whether its app is a system app, whether it has a
+   * title and text, and the names of extras that aren't Android's own, which some systems use to
+   * hide notifications from the shade. Logged only when the notifications differ from those last
+   * logged, as updates such as progress rebuild the list often.
+   */
+  private fun logContents(context: Context, all: List<StatusBarNotification>, shown: Int) {
     if (LogUtils.getLogLevel() > android.util.Log.DEBUG) return
     val keys = all.map { it.key }
     if (keys == lastLoggedKeys) return
@@ -290,10 +347,11 @@ object NotificationList {
         "%s",
         "${it.packageName} channel=${posted.channelId} importance=$importance" +
           " flags=0x${Integer.toHexString(posted.flags)} ongoing=${it.isOngoing}" +
+          " category=${posted.category} system=${isSystemApp(context, it.packageName)}" +
           " title=${!extras?.getCharSequence(android.app.Notification.EXTRA_TITLE).isNullOrBlank()}" +
           " text=${!extras?.getCharSequence(android.app.Notification.EXTRA_TEXT).isNullOrBlank()}" +
           " custom=${posted.contentView != null || posted.bigContentView != null}" +
-          " hidden=${isHiddenInShade(it)} extras=$other",
+          " hidden=${isHiddenInShade(context, it)} extras=$other",
       )
     }
   }
