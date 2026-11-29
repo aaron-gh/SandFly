@@ -91,6 +91,14 @@ class AndroidGestureNavigationTest {
   }
 
   @Test
+  fun theNavigationDescriptionNamesWhatAndroidReports() {
+    val text = AndroidGestureNavigation.describeNavigation(context)
+    assertTrue(text, text.startsWith("navigation mode "))
+    assertTrue(text, text.contains(", navigation_mode none, secure_gesture_navigation none, "))
+    assertTrue(text, text.contains(", gesture areas left "))
+  }
+
+  @Test
   fun nothingIsHiddenWhileTheSwitchIsOff() {
     val edges = context.getString(R.string.pref_category_edge_shortcuts_key)
     assertFalse(AndroidGestureNavigation.isSwitchedOn(context))

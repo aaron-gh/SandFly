@@ -23,6 +23,7 @@ import android.graphics.Region
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.util.TypedValue
 import android.view.WindowInsets
 import android.view.WindowManager
@@ -117,6 +118,56 @@ object AndroidGestureNavigation {
     }
     return region(bounds, left, right, bottom)
   }
+
+  /**
+   * Describes Android's navigation for problem reports: the navigation mode in Android's resources,
+   * which decides whether the switch applies, Android's navigation mode setting, the gesture
+   * navigation settings that Huawei and Honor phones keep, and the system gesture areas, in pixels.
+   */
+  @JvmStatic
+  fun describeNavigation(context: Context): String {
+    val resources = context.resources
+    val id = resources.getIdentifier("config_navBarInteractionMode", "integer", "android")
+    val resolver = context.contentResolver
+    val text =
+      StringBuilder("navigation mode ")
+        .append(if (id > 0) resources.getInteger(id).toString() else "none")
+        .append(", navigation_mode ")
+        .append(setting { Settings.Secure.getString(resolver, "navigation_mode") })
+        .append(", secure_gesture_navigation ")
+        .append(setting { Settings.Secure.getString(resolver, "secure_gesture_navigation") })
+        .append(", navigationbar_is_min ")
+        .append(setting { Settings.Global.getString(resolver, "navigationbar_is_min") })
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      val insets =
+        context.getSystemService(WindowManager::class.java)?.currentWindowMetrics?.windowInsets
+      if (insets != null) {
+        val gestures = insets.getInsetsIgnoringVisibility(WindowInsets.Type.systemGestures())
+        val mandatory =
+          insets.getInsetsIgnoringVisibility(WindowInsets.Type.mandatorySystemGestures())
+        text
+          .append(", gesture areas left ")
+          .append(gestures.left)
+          .append(", right ")
+          .append(gestures.right)
+          .append(", bottom ")
+          .append(gestures.bottom)
+          .append(", mandatory bottom ")
+          .append(mandatory.bottom)
+      }
+    }
+    return text.toString()
+  }
+
+  /** The value [read] returns, "none" when unset, or "unreadable" when Android refuses it. */
+  private inline fun setting(read: () -> String?): String =
+    try {
+      read() ?: "none"
+    } catch (e: SecurityException) {
+      "unreadable"
+    } catch (e: IllegalArgumentException) {
+      "unreadable"
+    }
 
   /** Returns the strips of [bounds] [left], [right] and [bottom] pixels wide at those edges. */
   @JvmStatic
