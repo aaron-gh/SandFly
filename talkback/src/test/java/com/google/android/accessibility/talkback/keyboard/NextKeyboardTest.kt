@@ -16,9 +16,12 @@
 
 package com.google.android.accessibility.talkback.keyboard
 
+import com.google.android.accessibility.talkback.keyboard.NextKeyboard.isKeyboardSubtypes
 import com.google.android.accessibility.talkback.keyboard.NextKeyboard.nextIndex
 import com.google.android.accessibility.talkback.keyboard.NextKeyboard.previousIndex
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
@@ -75,5 +78,24 @@ class NextKeyboardTest {
   fun previousWithOnlyTheCurrentOrNone_hasNone() {
     assertEquals(-1, previousIndex(listOf("gboard"), "gboard"))
     assertEquals(-1, previousIndex(emptyList<String>(), "gboard"))
+  }
+
+  @Test
+  fun keyboards_areKept() {
+    // Gboard: keyboard subtypes for each language.
+    assertTrue(isKeyboardSubtypes(listOf("keyboard" to false, "keyboard" to false)))
+    // A keyboard that declares no subtypes.
+    assertTrue(isKeyboardSubtypes(emptyList()))
+    // A keyboard with an auxiliary voice subtype besides its keyboard ones.
+    assertTrue(isKeyboardSubtypes(listOf("keyboard" to false, "voice" to true)))
+    assertTrue(isKeyboardSubtypes(listOf(null to false)))
+  }
+
+  @Test
+  fun voiceAndAuxiliaryInputMethods_areSkipped() {
+    // Google voice typing: auxiliary voice subtypes only.
+    assertFalse(isKeyboardSubtypes(listOf("voice" to true, "voice" to true)))
+    assertFalse(isKeyboardSubtypes(listOf("voice" to false)))
+    assertFalse(isKeyboardSubtypes(listOf("keyboard" to true)))
   }
 }

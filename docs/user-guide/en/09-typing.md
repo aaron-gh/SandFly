@@ -144,7 +144,7 @@ The **Text editing** group of **Commands** also has:
 - **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos.
 - **Dictate**: see [](#typing-dictate).
 - **Start voice editing**: records voice commands for the text field one after another. See [](#voice-commands-editing).
-- **Switch keyboard**: changes to the next keyboard. Available on Android 11 and later.
+- **Switch keyboard**: changes to the next keyboard. Voice typing input methods, such as Google voice typing, are skipped. Available on Android 11 and later.
 - **Previous keyboard**: changes to the keyboard before the current one, the other way through the keyboards from **Switch keyboard**. Available on Android 11 and later.
 - **Search emoji**, **Choose a symbol**, **Turn editing mode on or off**, **Spell the password field**, **Next word suggestion**, **Previous word suggestion** and **Type word suggestion**: commands of the SandFly keyboard. See [](#keyboards).
 

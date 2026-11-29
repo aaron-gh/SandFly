@@ -19,15 +19,19 @@ package com.google.android.accessibility.talkback.keyboard
 import android.accessibilityservice.AccessibilityService
 import android.content.ComponentName
 import android.os.Build
+import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodManager
+import android.view.inputmethod.InputMethodSubtype
 import androidx.annotation.VisibleForTesting
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.KeyboardUtils
 
 /**
  * Switch keyboard and Previous keyboard: switch to the enabled input method after or before the
- * current one, with the soft keyboard controller of Android 11 and later. Android shows its input method picker only to the
- * app in focus and the current input method, so there is no fallback for earlier versions.
+ * current one, with the soft keyboard controller of Android 11 and later. Android shows its input
+ * method picker only to the app in focus and the current input method, so there is no fallback for
+ * earlier versions. Input methods that only record speech or are only auxiliary, such as Google
+ * voice typing, are skipped.
  */
 object NextKeyboard {
   /** Receives what to say. */
@@ -57,7 +61,11 @@ object NextKeyboard {
     forward: Boolean,
   ): Boolean {
     val enabled =
-      service.getSystemService(InputMethodManager::class.java)?.enabledInputMethodList.orEmpty()
+      service
+        .getSystemService(InputMethodManager::class.java)
+        ?.enabledInputMethodList
+        .orEmpty()
+        .filter(::isKeyboard)
     val current =
       KeyboardUtils.getCurrentInputMethod(service)?.let { ComponentName.unflattenFromString(it) }
     val components = enabled.map { it.component }
@@ -109,4 +117,25 @@ object NextKeyboard {
       else -> (at - 1 + enabled.size) % enabled.size
     }
   }
+
+  /** Whether [info] types text, rather than only recording speech or being auxiliary. */
+  private fun isKeyboard(info: InputMethodInfo): Boolean =
+    isKeyboard((0 until info.subtypeCount).map { info.getSubtypeAt(it) })
+
+  private fun isKeyboard(subtypes: List<InputMethodSubtype>): Boolean =
+    isKeyboardSubtypes(subtypes.map { it.mode to it.isAuxiliary })
+
+  /**
+   * Whether an input method with subtypes of these modes and auxiliary flags is a keyboard: one with
+   * no subtypes, or with a subtype that is neither of the voice mode nor auxiliary. Voice typing
+   * input methods, such as Google voice typing and Samsung voice input, declare only auxiliary
+   * subtypes of the voice mode.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun isKeyboardSubtypes(subtypes: List<Pair<String?, Boolean>>): Boolean =
+    subtypes.isEmpty() ||
+      subtypes.any { (mode, auxiliary) -> !auxiliary && !MODE_VOICE.equals(mode, ignoreCase = true) }
+
+  private const val MODE_VOICE = "voice"
 }
