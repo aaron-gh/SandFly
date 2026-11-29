@@ -85,8 +85,6 @@ object NotificationReader {
   const val KEY_POPUP_VOICE = "pref_popup_voice_profile"
   /** The voice profile the caller of an incoming call is said with; empty for SandFly's. */
   const val KEY_CALLER_VOICE = "pref_caller_voice_profile"
-  /** The volume the caller is said at in that voice: one of the speech volumes, or "speech" for the speech volume. */
-  const val KEY_CALLER_STREAM = FailoverTextToSpeech.PREF_CALLER_STREAM_KEY
   /** Whether that voice talks over SandFly's speech instead of waiting for it to end. */
   const val KEY_POPUP_OVER_SPEECH = "pref_popup_over_speech"
   /** Whether a popup waits for the one before it, or replaces it. On by default. */
@@ -1308,11 +1306,7 @@ object NotificationReader {
    * popups. The speech controller does the muting, the filters, the history and the queue; this
    * says the text of an item in the profile's voice, and stops only what it said itself.
    */
-  private class FeedbackVoice(
-    private val voiceKey: String,
-    private val overSpeechKey: String?,
-    private val streamKey: String? = null,
-  ) : CommandVoice {
+  private class FeedbackVoice(private val voiceKey: String, private val overSpeechKey: String?) : CommandVoice {
     private fun chosenVoice(): NotificationVoice? {
       val context = context ?: return null
       val id = SharedPreferencesUtils.getSharedPreferences(context).getString(voiceKey, null).orEmpty()
@@ -1336,14 +1330,13 @@ object NotificationReader {
       return SharedPreferencesUtils.getSharedPreferences(context).getBoolean(overSpeechKey, false)
     }
 
-    override fun say(text: CharSequence, callback: CommandVoice.Callback?) {
+    override fun say(text: CharSequence, usage: Int?, callback: CommandVoice.Callback?) {
       val voice = chosenVoice()
       if (voice == null) {
         callback?.onUnavailable()
         return
       }
       val request = FeedbackSaid(this, voice, isOverSpeech(), callback)
-      val usage = usage()
       feedbackSaid += request
       // A text whose voice hasn't started in time is said in SandFly's voice, in the queue, rather
       // than after the speech that followed it. Said over SandFly's speech, it is dropped. It is
@@ -1366,19 +1359,6 @@ object NotificationReader {
       voice.speak(text, flush = false, locale = null, listener = request, usage = usage)
     }
 
-    /** The audio usage the texts of this voice play with, or null for the one of SandFly's speech. */
-    private fun usage(): Int? {
-      val context = context ?: return null
-      val key = streamKey ?: return null
-      val stream = SharedPreferencesUtils.getSharedPreferences(context).getString(key, null)
-      // The call volume plays on the earpiece when no headset is connected: it isn't offered.
-      return if (stream == null ||
-          stream !in FailoverTextToSpeech.STREAM_VALUES ||
-          stream == FailoverTextToSpeech.STREAM_VALUE_CALL
-      ) null
-      else FailoverTextToSpeech.usageForStream(stream)
-    }
-
     override fun stop(includingOverSpeech: Boolean) {
       for (request in feedbackSaid.toList()) {
         if (request.owner !== this) continue
@@ -1395,7 +1375,7 @@ object NotificationReader {
   @JvmField val popupVoice: CommandVoice = FeedbackVoice(KEY_POPUP_VOICE, KEY_POPUP_OVER_SPEECH)
 
   /** The voice profile chosen for the caller of an incoming call, for [SpeechControllerImpl]. It waits in the queue. */
-  @JvmField val callerVoice: CommandVoice = FeedbackVoice(KEY_CALLER_VOICE, null, KEY_CALLER_STREAM)
+  @JvmField val callerVoice: CommandVoice = FeedbackVoice(KEY_CALLER_VOICE, null)
 
   /**
    * Says [text] in voice profile [profile], empty for SandFly's speech, or in the notification

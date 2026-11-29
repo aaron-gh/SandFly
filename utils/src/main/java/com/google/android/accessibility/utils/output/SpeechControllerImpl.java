@@ -2453,6 +2453,9 @@ public class SpeechControllerImpl implements SpeechController {
         callerStream == null
             ? FailoverTextToSpeech.getSpeechAudioStream(mContext)
             : FailoverTextToSpeech.audioStreamOf(callerStream);
+    // The volume of the caller goes with the text to whichever voice says it.
+    final @Nullable Integer callerUsage =
+        callerStream == null ? null : FailoverTextToSpeech.usageForStream(callerStream);
     params.put(Engine.KEY_PARAM_UTTERANCE_ID, feedbackItem.getUtteranceId());
     params.put(Engine.KEY_PARAM_STREAM, String.valueOf(stream));
     if (callerStream != null) {
@@ -2573,6 +2576,7 @@ public class SpeechControllerImpl implements SpeechController {
               && feedbackItem.hasFlag(
                   FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP),
           preventDeviceSleep,
+          callerUsage,
           () ->
               failoverTts.speak(
                   commandText,
@@ -2631,6 +2635,8 @@ public class SpeechControllerImpl implements SpeechController {
    * @param replacesEarlier whether the item is a popup that replaces the popup before it
    * @param holdScreen whether the screen is kept on while the voice says it, as SandFly's voice
    *     would; not for speech said over SandFly's speech, which ends at once in the queue
+   * @param usage the audio usage the voice plays the fragment with, such as the volume of the
+   *     caller of a call, or null for the one of SandFly's speech
    * @param fallback says the fragment in SandFly's voice, when the command voice can't
    * @return false if there is no command voice, so the speech engine says the fragment
    */
@@ -2641,6 +2647,7 @@ public class SpeechControllerImpl implements SpeechController {
       boolean flush,
       boolean replacesEarlier,
       boolean holdScreen,
+      @Nullable Integer usage,
       Runnable fallback) {
     if (voice == null || !voice.isActive()) {
       return false;
@@ -2662,6 +2669,7 @@ public class SpeechControllerImpl implements SpeechController {
     }
     voice.say(
         text,
+        usage,
         new CommandVoice.Callback() {
           @Override
           public void onStart() {
