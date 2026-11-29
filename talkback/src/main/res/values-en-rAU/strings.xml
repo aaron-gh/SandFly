@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Voice for popups</string>
     <string name="title_pref_popup_over_speech">Read popups over SandFly\'s speech</string>
     <string name="title_pref_popup_queue">Queue popups</string>
+    <string name="announce_caller_twice">Twice</string>
+    <string name="announce_caller_three_times">Three times</string>
+    <string name="announce_caller_four_times">Four times</string>
+    <string name="announce_caller_five_times">Five times</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, voice profile</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, gesture profile</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, braille command profile</string>
+    <string name="edge_menu_headings_list">Headings list</string>
+    <string name="edge_menu_landmarks_list">Landmarks list</string>
+    <string name="edge_menu_links_list">Links list</string>
+    <string name="edge_menu_controls_list">Controls list</string>
+    <string name="edge_menu_tables_list">Tables list</string>
 </resources>

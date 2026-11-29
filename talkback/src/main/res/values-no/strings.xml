@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Stemme for oppsprettmeldinger</string>
     <string name="title_pref_popup_over_speech">Les oppsprettmeldinger over SandFlys tale</string>
     <string name="title_pref_popup_queue">Sett oppsprettmeldinger i kø</string>
+    <string name="announce_caller_twice">To ganger</string>
+    <string name="announce_caller_three_times">Tre ganger</string>
+    <string name="announce_caller_four_times">Fire ganger</string>
+    <string name="announce_caller_five_times">Fem ganger</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, stemmeprofil</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, bevegelsesprofil</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, profil for punktskriftkommandoer</string>
+    <string name="edge_menu_headings_list">Overskriftsliste</string>
+    <string name="edge_menu_landmarks_list">Liste over landemerker</string>
+    <string name="edge_menu_links_list">Linkliste</string>
+    <string name="edge_menu_controls_list">Liste over kontroller</string>
+    <string name="edge_menu_tables_list">Tabelliste</string>
 </resources>

@@ -2994,4 +2994,16 @@
     <string name="title_pref_popup_voice">Iššokančiųjų pranešimų balsas</string>
     <string name="title_pref_popup_over_speech">Skaityti iššokančiuosius pranešimus kartu su SandFly kalba</string>
     <string name="title_pref_popup_queue">Įtraukti iššokančiuosius pranešimus į eilę</string>
+    <string name="announce_caller_twice">Du kartus</string>
+    <string name="announce_caller_three_times">Tris kartus</string>
+    <string name="announce_caller_four_times">Keturis kartus</string>
+    <string name="announce_caller_five_times">Penkis kartus</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, balso profilis</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, gestų profilis</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, Brailio komandų profilis</string>
+    <string name="edge_menu_headings_list">Antraščių sąrašas</string>
+    <string name="edge_menu_landmarks_list">Orientyrų sąrašas</string>
+    <string name="edge_menu_links_list">Nuorodų sąrašas</string>
+    <string name="edge_menu_controls_list">Valdiklių sąrašas</string>
+    <string name="edge_menu_tables_list">Lentelių sąrašas</string>
 </resources>

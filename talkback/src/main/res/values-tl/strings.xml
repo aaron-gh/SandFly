@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Boses para sa mga popup</string>
     <string name="title_pref_popup_over_speech">Basahin ang mga popup habang nagsasalita ang SandFly</string>
     <string name="title_pref_popup_queue">I-queue ang mga popup</string>
+    <string name="announce_caller_twice">Dalawang beses</string>
+    <string name="announce_caller_three_times">Tatlong beses</string>
+    <string name="announce_caller_four_times">Apat na beses</string>
+    <string name="announce_caller_five_times">Limang beses</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, profile ng boses</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, profile ng galaw</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, profile ng braille command</string>
+    <string name="edge_menu_headings_list">Listahan ng mga heading</string>
+    <string name="edge_menu_landmarks_list">Listahan ng mga landmark</string>
+    <string name="edge_menu_links_list">Listahan ng mga link</string>
+    <string name="edge_menu_controls_list">Listahan ng mga kontrol</string>
+    <string name="edge_menu_tables_list">Listahan ng mga talahanayan</string>
 </resources>

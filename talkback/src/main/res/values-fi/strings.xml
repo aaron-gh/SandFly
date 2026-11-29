@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Ponnahdusviestien ääni</string>
     <string name="title_pref_popup_over_speech">Lue ponnahdusviestit SandFlyn puheen päälle</string>
     <string name="title_pref_popup_queue">Aseta ponnahdusviestit jonoon</string>
+    <string name="announce_caller_twice">Kahdesti</string>
+    <string name="announce_caller_three_times">Kolmesti</string>
+    <string name="announce_caller_four_times">Neljästi</string>
+    <string name="announce_caller_five_times">Viidesti</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, ääniprofiili</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, eleprofiili</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, pistekirjoituskomentojen profiili</string>
+    <string name="edge_menu_headings_list">Otsikkolista</string>
+    <string name="edge_menu_landmarks_list">Maamerkkilista</string>
+    <string name="edge_menu_links_list">Linkkilista</string>
+    <string name="edge_menu_controls_list">Ohjainlista</string>
+    <string name="edge_menu_tables_list">Taulukkolista</string>
 </resources>

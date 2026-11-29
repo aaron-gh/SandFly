@@ -2971,4 +2971,16 @@
     <string name="title_pref_popup_voice">صدا برای پیام‌های بازشو</string>
     <string name="title_pref_popup_over_speech">خواندن پیام‌های بازشو روی گفتار SandFly</string>
     <string name="title_pref_popup_queue">قرار دادن پیام‌های بازشو در صف</string>
+    <string name="announce_caller_twice">دو بار</string>
+    <string name="announce_caller_three_times">سه بار</string>
+    <string name="announce_caller_four_times">چهار بار</string>
+    <string name="announce_caller_five_times">پنج بار</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>، نمایه صدا</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>، نمایه اشاره</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>، نمایه فرمان بریل</string>
+    <string name="edge_menu_headings_list">فهرست عناوین</string>
+    <string name="edge_menu_landmarks_list">فهرست نشانگر مکانی</string>
+    <string name="edge_menu_links_list">فهرست پیوندها</string>
+    <string name="edge_menu_controls_list">فهرست کنترل‌ها</string>
+    <string name="edge_menu_tables_list">فهرست جدول‌ها</string>
 </resources>

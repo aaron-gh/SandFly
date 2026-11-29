@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Ձայն ելնող հաղորդագրությունների համար</string>
     <string name="title_pref_popup_over_speech">Կարդալ ելնող հաղորդագրությունները SandFly-ի խոսքի վրայով</string>
     <string name="title_pref_popup_queue">Ելնող հաղորդագրությունները դնել հերթի մեջ</string>
+    <string name="announce_caller_twice">Երկու անգամ</string>
+    <string name="announce_caller_three_times">Երեք անգամ</string>
+    <string name="announce_caller_four_times">Չորս անգամ</string>
+    <string name="announce_caller_five_times">Հինգ անգամ</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, ձայնի պրոֆիլ</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, ժեստերի պրոֆիլ</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, բրայլյան հրամանների պրոֆիլ</string>
+    <string name="edge_menu_headings_list">Վերնագրերի ցանկ</string>
+    <string name="edge_menu_landmarks_list">Ուղենիշների ցանկ</string>
+    <string name="edge_menu_links_list">Հղումների ցանկ</string>
+    <string name="edge_menu_controls_list">Կարգավորումների ցանկ</string>
+    <string name="edge_menu_tables_list">Աղյուսակների ցանկ</string>
 </resources>

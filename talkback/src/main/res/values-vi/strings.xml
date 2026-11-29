@@ -2958,4 +2958,16 @@
     <string name="title_pref_popup_voice">Giọng cho cửa sổ bật lên</string>
     <string name="title_pref_popup_over_speech">Đọc cửa sổ bật lên chồng lên lời nói của SandFly</string>
     <string name="title_pref_popup_queue">Đưa cửa sổ bật lên vào hàng đợi</string>
+    <string name="announce_caller_twice">Hai lần</string>
+    <string name="announce_caller_three_times">Ba lần</string>
+    <string name="announce_caller_four_times">Bốn lần</string>
+    <string name="announce_caller_five_times">Năm lần</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, hồ sơ giọng nói</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, hồ sơ cử chỉ</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, hồ sơ lệnh chữ nổi</string>
+    <string name="edge_menu_headings_list">Danh sách tiêu đề</string>
+    <string name="edge_menu_landmarks_list">Danh sách điểm mốc</string>
+    <string name="edge_menu_links_list">Danh sách đường liên kết</string>
+    <string name="edge_menu_controls_list">Danh sách nút điều khiển</string>
+    <string name="edge_menu_tables_list">Danh sách bảng</string>
 </resources>

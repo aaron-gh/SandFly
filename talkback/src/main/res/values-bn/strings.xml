@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">পপআপের জন্য ভয়েস</string>
     <string name="title_pref_popup_over_speech">SandFly-এর স্পিচের উপর পপআপ পড়ুন</string>
     <string name="title_pref_popup_queue">পপআপ সারিতে রাখুন</string>
+    <string name="announce_caller_twice">দুবার</string>
+    <string name="announce_caller_three_times">তিনবার</string>
+    <string name="announce_caller_four_times">চারবার</string>
+    <string name="announce_caller_five_times">পাঁচবার</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, ভয়েস প্রোফাইল</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, জেসচার প্রোফাইল</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, ব্রেইল কমান্ড প্রোফাইল</string>
+    <string name="edge_menu_headings_list">শিরোনামের তালিকা</string>
+    <string name="edge_menu_landmarks_list">ল্যান্ডমার্কের তালিকা</string>
+    <string name="edge_menu_links_list">লিঙ্কের তালিকা</string>
+    <string name="edge_menu_controls_list">কন্ট্রোলের তালিকা</string>
+    <string name="edge_menu_tables_list">টেবিলের তালিকা</string>
 </resources>

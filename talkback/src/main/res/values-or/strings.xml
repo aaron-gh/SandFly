@@ -2969,4 +2969,16 @@
     <string name="title_pref_popup_voice">ପପଅପ ପାଇଁ ସ୍ୱର</string>
     <string name="title_pref_popup_over_speech">SandFlyର ସ୍ପିଚ ସମୟରେ ପପଅପ ପଢ଼ନ୍ତୁ</string>
     <string name="title_pref_popup_queue">ପପଅପକୁ ଧାଡ଼ିରେ ରଖନ୍ତୁ</string>
+    <string name="announce_caller_twice">ଦୁଇଥର</string>
+    <string name="announce_caller_three_times">ତିନିଥର</string>
+    <string name="announce_caller_four_times">ଚାରିଥର</string>
+    <string name="announce_caller_five_times">ପାଞ୍ଚଥର</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, ଭଏସ୍ ପ୍ରୋଫାଇଲ୍</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, ଜେଶ୍ଚର ପ୍ରୋଫାଇଲ</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, ବ୍ରେଲି କମାଣ୍ଡ ପ୍ରୋଫାଇଲ</string>
+    <string name="edge_menu_headings_list">ହେଡିଂ ତାଲିକା</string>
+    <string name="edge_menu_landmarks_list">ଲେଣ୍ଡମାର୍କ ତାଲିକା</string>
+    <string name="edge_menu_links_list">ଲିଙ୍କ ତାଲିକା</string>
+    <string name="edge_menu_controls_list">ନିୟନ୍ତ୍ରଣ ତାଲିକା</string>
+    <string name="edge_menu_tables_list">ଟେବଲ ତାଲିକା</string>
 </resources>

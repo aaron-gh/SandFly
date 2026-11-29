@@ -2973,4 +2973,16 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="title_pref_popup_voice">पॉपअपसाठी व्हॉइस</string>
     <string name="title_pref_popup_over_speech">SandFly च्या स्पीचवर पॉपअप वाचा</string>
     <string name="title_pref_popup_queue">पॉपअप रांगेत ठेवा</string>
+    <string name="announce_caller_twice">दोनदा</string>
+    <string name="announce_caller_three_times">तीनदा</string>
+    <string name="announce_caller_four_times">चारदा</string>
+    <string name="announce_caller_five_times">पाचदा</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, व्हॉइस प्रोफाइल</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, जेश्चर प्रोफाइल</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, ब्रेल कमांड प्रोफाइल</string>
+    <string name="edge_menu_headings_list">शीर्षकाशी संबंधित सूची</string>
+    <string name="edge_menu_landmarks_list">लँडमार्कशी संबंधित सूची</string>
+    <string name="edge_menu_links_list">लिंकशी संबंधित सूची</string>
+    <string name="edge_menu_controls_list">नियंत्रणाशी संबंधित सूची</string>
+    <string name="edge_menu_tables_list">सारणीशी संबंधित सूची</string>
 </resources>

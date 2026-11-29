@@ -3019,4 +3019,16 @@
     <string name="title_pref_popup_voice">الصوت للرسائل المنبثقة</string>
     <string name="title_pref_popup_over_speech">قراءة الرسائل المنبثقة فوق كلام SandFly</string>
     <string name="title_pref_popup_queue">وضع الرسائل المنبثقة في قائمة انتظار</string>
+    <string name="announce_caller_twice">مرتان</string>
+    <string name="announce_caller_three_times">ثلاث مرات</string>
+    <string name="announce_caller_four_times">أربع مرات</string>
+    <string name="announce_caller_five_times">خمس مرات</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>، الملف الصوتي</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>، ملف الإيماءات</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>، ملف أوامر برايل</string>
+    <string name="edge_menu_headings_list">قائمة العناوين</string>
+    <string name="edge_menu_landmarks_list">قائمة المعالم</string>
+    <string name="edge_menu_links_list">قائمة الروابط</string>
+    <string name="edge_menu_controls_list">قائمة عناصر التحكّم</string>
+    <string name="edge_menu_tables_list">قائمة الجداول</string>
 </resources>

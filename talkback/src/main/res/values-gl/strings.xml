@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Voz para as mensaxes emerxentes</string>
     <string name="title_pref_popup_over_speech">Ler as mensaxes emerxentes por riba da voz de SandFly</string>
     <string name="title_pref_popup_queue">Poñer en cola as mensaxes emerxentes</string>
+    <string name="announce_caller_twice">Dúas veces</string>
+    <string name="announce_caller_three_times">Tres veces</string>
+    <string name="announce_caller_four_times">Catro veces</string>
+    <string name="announce_caller_five_times">Cinco veces</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, perfil de voz</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, perfil de xestos</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, perfil de comandos braille</string>
+    <string name="edge_menu_headings_list">Lista de títulos</string>
+    <string name="edge_menu_landmarks_list">Lista de puntos de referencia</string>
+    <string name="edge_menu_links_list">Lista de ligazóns</string>
+    <string name="edge_menu_controls_list">Lista de controis</string>
+    <string name="edge_menu_tables_list">Lista de táboas</string>
 </resources>

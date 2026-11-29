@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">ხმა ამომხტარი შეტყობინებებისთვის</string>
     <string name="title_pref_popup_over_speech">ამომხტარი შეტყობინებების წაკითხვა SandFly-ის მეტყველების პარალელურად</string>
     <string name="title_pref_popup_queue">ამომხტარი შეტყობინებების რიგში ჩაყენება</string>
+    <string name="announce_caller_twice">ორჯერ</string>
+    <string name="announce_caller_three_times">სამჯერ</string>
+    <string name="announce_caller_four_times">ოთხჯერ</string>
+    <string name="announce_caller_five_times">ხუთჯერ</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, ხმის პროფილი</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, ჟესტების პროფილი</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, ბრაილის ბრძანებების პროფილი</string>
+    <string name="edge_menu_headings_list">სათაურების სია</string>
+    <string name="edge_menu_landmarks_list">ორიენტირების სია</string>
+    <string name="edge_menu_links_list">ბმულების სია</string>
+    <string name="edge_menu_controls_list">მართვის საშუალებების სია</string>
+    <string name="edge_menu_tables_list">ცხრილების სია</string>
 </resources>

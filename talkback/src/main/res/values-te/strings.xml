@@ -2961,4 +2961,16 @@
     <string name="title_pref_popup_voice">పాప్-అప్‌ల కోసం వాయిస్</string>
     <string name="title_pref_popup_over_speech">SandFly స్పీచ్‌పై పాప్-అప్‌లను చదువు</string>
     <string name="title_pref_popup_queue">పాప్-అప్‌లను క్యూలో ఉంచు</string>
+    <string name="announce_caller_twice">రెండుసార్లు</string>
+    <string name="announce_caller_three_times">మూడుసార్లు</string>
+    <string name="announce_caller_four_times">నాలుగుసార్లు</string>
+    <string name="announce_caller_five_times">ఐదుసార్లు</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, వాయిస్ ప్రొఫైల్</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, సంజ్ఞ ప్రొఫైల్</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, బ్రెయిలీ ఆదేశ ప్రొఫైల్</string>
+    <string name="edge_menu_headings_list">హెడ్డింగ్స్ లిస్ట్</string>
+    <string name="edge_menu_landmarks_list">ల్యాండ్‌మార్క్‌ల లిస్ట్</string>
+    <string name="edge_menu_links_list">లింక్‌ల లిస్ట్</string>
+    <string name="edge_menu_controls_list">కంట్రోల్స్ లిస్ట్</string>
+    <string name="edge_menu_tables_list">టేబుల్స్ లిస్ట్</string>
 </resources>

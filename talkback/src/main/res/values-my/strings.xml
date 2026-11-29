@@ -2962,4 +2962,16 @@
     <string name="title_pref_popup_voice">ပေါ့ပ်အပ်များအတွက် အသံ</string>
     <string name="title_pref_popup_over_speech">ပေါ့ပ်အပ်များကို SandFly ၏ စကားပြောနှင့် တပြိုင်နက် ဖတ်ရန်</string>
     <string name="title_pref_popup_queue">ပေါ့ပ်အပ်များကို တန်းစီရန်</string>
+    <string name="announce_caller_twice">နှစ်ကြိမ်</string>
+    <string name="announce_caller_three_times">သုံးကြိမ်</string>
+    <string name="announce_caller_four_times">လေးကြိမ်</string>
+    <string name="announce_caller_five_times">ငါးကြိမ်</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>၊ အသံပရိုဖိုင်</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>၊ လက်ဟန် ပရိုဖိုင်</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>၊ ဘရေးလ် ကွန်မန်း ပရိုဖိုင်</string>
+    <string name="edge_menu_headings_list">ခေါင်းစီးစာရင်း</string>
+    <string name="edge_menu_landmarks_list">အထူးနေရာစာရင်း</string>
+    <string name="edge_menu_links_list">လင့်ခ်စာရင်း</string>
+    <string name="edge_menu_controls_list">ထိန်းချုပ်မှုများ စာရင်း</string>
+    <string name="edge_menu_tables_list">ဇယားစာရင်း</string>
 </resources>

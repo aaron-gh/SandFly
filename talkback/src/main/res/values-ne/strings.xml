@@ -2971,4 +2971,16 @@
     <string name="title_pref_popup_voice">पपअपका लागि आवाज</string>
     <string name="title_pref_popup_over_speech">पपअपहरू SandFly को स्पिचमाथि पढ्नुहोस्</string>
     <string name="title_pref_popup_queue">पपअपहरू लाइनमा राख्नुहोस्</string>
+    <string name="announce_caller_twice">दुई पटक</string>
+    <string name="announce_caller_three_times">तीन पटक</string>
+    <string name="announce_caller_four_times">चार पटक</string>
+    <string name="announce_caller_five_times">पाँच पटक</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, आवाज प्रोफाइल</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, जेस्चर प्रोफाइल</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, ब्रेल आदेश प्रोफाइल</string>
+    <string name="edge_menu_headings_list">शीर्षकहरूको सूची</string>
+    <string name="edge_menu_landmarks_list">ल्यान्डमार्कहरूको सूची</string>
+    <string name="edge_menu_links_list">लिंकहरूको सूची</string>
+    <string name="edge_menu_controls_list">कन्ट्रोलहरूको सूची</string>
+    <string name="edge_menu_tables_list">तालिकाहरूको सूची</string>
 </resources>

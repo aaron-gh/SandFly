@@ -2982,4 +2982,16 @@
     <string name="title_pref_popup_voice">קול להודעות קופצות</string>
     <string name="title_pref_popup_over_speech">הקראת הודעות קופצות מעל הדיבור של SandFly</string>
     <string name="title_pref_popup_queue">הוספת הודעות קופצות לתור</string>
+    <string name="announce_caller_twice">פעמיים</string>
+    <string name="announce_caller_three_times">שלוש פעמים</string>
+    <string name="announce_caller_four_times">ארבע פעמים</string>
+    <string name="announce_caller_five_times">חמש פעמים</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, פרופיל קול</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, פרופיל תנועות</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, פרופיל פקודות ברייל</string>
+    <string name="edge_menu_headings_list">רשימת הכותרות</string>
+    <string name="edge_menu_landmarks_list">רשימת ציוני הדרך</string>
+    <string name="edge_menu_links_list">רשימת הקישורים</string>
+    <string name="edge_menu_controls_list">רשימת אמצעי הבקרה</string>
+    <string name="edge_menu_tables_list">רשימת הטבלאות</string>
 </resources>

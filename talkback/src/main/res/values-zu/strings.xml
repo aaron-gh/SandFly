@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Izwi lemilayezo eqhamukayo</string>
     <string name="title_pref_popup_over_speech">Funda imilayezo eqhamukayo phezu kwenkulumo ye-SandFly</string>
     <string name="title_pref_popup_queue">Faka imilayezo eqhamukayo kulayini</string>
+    <string name="announce_caller_twice">Kabili</string>
+    <string name="announce_caller_three_times">Kathathu</string>
+    <string name="announce_caller_four_times">Kane</string>
+    <string name="announce_caller_five_times">Kahlanu</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, iphrofayili yezwi</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, iphrofayili yokunyakaza</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, iphrofayili yemiyalo ye-braille</string>
+    <string name="edge_menu_headings_list">Uhlu lwezihloko</string>
+    <string name="edge_menu_landmarks_list">Uhlu lwezibonisindawo</string>
+    <string name="edge_menu_links_list">Uhlu lwamalinki</string>
+    <string name="edge_menu_controls_list">Uhlu lwezilawuli</string>
+    <string name="edge_menu_tables_list">Uhlu lwamathebula</string>
 </resources>

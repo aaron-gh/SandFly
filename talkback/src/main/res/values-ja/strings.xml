@@ -2960,4 +2960,16 @@
     <string name="title_pref_popup_voice">ポップアップの音声</string>
     <string name="title_pref_popup_over_speech">SandFly の読み上げ中にポップアップを読み上げる</string>
     <string name="title_pref_popup_queue">ポップアップをキューに入れる</string>
+    <string name="announce_caller_twice">2 回</string>
+    <string name="announce_caller_three_times">3 回</string>
+    <string name="announce_caller_four_times">4 回</string>
+    <string name="announce_caller_five_times">5 回</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>、音声プロファイル</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>、ジェスチャー プロファイル</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>、点字コマンド プロファイル</string>
+    <string name="edge_menu_headings_list">見出しリスト</string>
+    <string name="edge_menu_landmarks_list">ランドマーク リスト</string>
+    <string name="edge_menu_links_list">リンク リスト</string>
+    <string name="edge_menu_controls_list">コントロール リスト</string>
+    <string name="edge_menu_tables_list">表リスト</string>
 </resources>

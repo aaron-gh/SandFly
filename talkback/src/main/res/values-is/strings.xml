@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Rödd fyrir sprettiskilaboð</string>
     <string name="title_pref_popup_over_speech">Lesa sprettiskilaboð yfir tal SandFly</string>
     <string name="title_pref_popup_queue">Setja sprettiskilaboð í biðröð</string>
+    <string name="announce_caller_twice">Tvisvar</string>
+    <string name="announce_caller_three_times">Þrisvar</string>
+    <string name="announce_caller_four_times">Fjórum sinnum</string>
+    <string name="announce_caller_five_times">Fimm sinnum</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, raddsnið</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, bendingasnið</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, snið blindraletursskipana</string>
+    <string name="edge_menu_headings_list">Listi með fyrirsögnum</string>
+    <string name="edge_menu_landmarks_list">Listi yfir kennileiti</string>
+    <string name="edge_menu_links_list">Listi yfir tengla</string>
+    <string name="edge_menu_controls_list">Listi yfir stýringar</string>
+    <string name="edge_menu_tables_list">Töflulisti</string>
 </resources>

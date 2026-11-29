@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Mezu gainerakorren ahotsa</string>
     <string name="title_pref_popup_over_speech">Irakurri mezu gainerakorrak SandFly-ren hizketaren gainetik</string>
     <string name="title_pref_popup_queue">Jarri mezu gainerakorrak ilaran</string>
+    <string name="announce_caller_twice">Bitan</string>
+    <string name="announce_caller_three_times">Hirutan</string>
+    <string name="announce_caller_four_times">Lautan</string>
+    <string name="announce_caller_five_times">Bostan</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, ahots-profila</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, keinu-profila</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, braille-aginduen profila</string>
+    <string name="edge_menu_headings_list">Goiburuen zerrenda</string>
+    <string name="edge_menu_landmarks_list">Mugarrien zerrenda</string>
+    <string name="edge_menu_links_list">Esteken zerrenda</string>
+    <string name="edge_menu_controls_list">Kontrolatzeko aukeren zerrenda</string>
+    <string name="edge_menu_tables_list">Taulen zerrenda</string>
 </resources>

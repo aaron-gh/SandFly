@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Гарч ирэх мессежийн дуу хоолой</string>
     <string name="title_pref_popup_over_speech">Гарч ирэх мессежийг SandFly-н ярианы дээгүүр унших</string>
     <string name="title_pref_popup_queue">Гарч ирэх мессежийг дараалалд оруулах</string>
+    <string name="announce_caller_twice">Хоёр удаа</string>
+    <string name="announce_caller_three_times">Гурван удаа</string>
+    <string name="announce_caller_four_times">Дөрвөн удаа</string>
+    <string name="announce_caller_five_times">Таван удаа</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, дуут профайл</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, зангааны профайл</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, Брайл тушаалын профайл</string>
+    <string name="edge_menu_headings_list">Гарчгийн жагсаалт</string>
+    <string name="edge_menu_landmarks_list">Газрын тэмдэглэгээний жагсаалт</string>
+    <string name="edge_menu_links_list">Холбоосны жагсаалт</string>
+    <string name="edge_menu_controls_list">Тохиргооны жагсаалт</string>
+    <string name="edge_menu_tables_list">Хүснэгтийн жагсаалт</string>
 </resources>

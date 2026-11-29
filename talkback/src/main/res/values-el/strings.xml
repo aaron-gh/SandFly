@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Φωνή για τα αναδυόμενα μηνύματα</string>
     <string name="title_pref_popup_over_speech">Εκφώνηση αναδυόμενων μηνυμάτων πάνω από την ομιλία του SandFly</string>
     <string name="title_pref_popup_queue">Τοποθέτηση αναδυόμενων μηνυμάτων σε ουρά</string>
+    <string name="announce_caller_twice">Δύο φορές</string>
+    <string name="announce_caller_three_times">Τρεις φορές</string>
+    <string name="announce_caller_four_times">Τέσσερις φορές</string>
+    <string name="announce_caller_five_times">Πέντε φορές</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, προφίλ φωνής</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, προφίλ κινήσεων</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, προφίλ εντολών μπράιγ</string>
+    <string name="edge_menu_headings_list">Λίστα επικεφαλίδων</string>
+    <string name="edge_menu_landmarks_list">Λίστα ορόσημων</string>
+    <string name="edge_menu_links_list">Λίστα συνδέσμων</string>
+    <string name="edge_menu_controls_list">Λίστα στοιχείων ελέγχου</string>
+    <string name="edge_menu_tables_list">Λίστα πινάκων</string>
 </resources>

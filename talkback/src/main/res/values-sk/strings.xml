@@ -2994,4 +2994,16 @@
     <string name="title_pref_popup_voice">Hlas pre vyskakovacie správy</string>
     <string name="title_pref_popup_over_speech">Čítať vyskakovacie správy cez reč SandFly</string>
     <string name="title_pref_popup_queue">Radiť vyskakovacie správy do frontu</string>
+    <string name="announce_caller_twice">Dvakrát</string>
+    <string name="announce_caller_three_times">Trikrát</string>
+    <string name="announce_caller_four_times">Štyrikrát</string>
+    <string name="announce_caller_five_times">Päťkrát</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, hlasový profil</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, profil gest</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, profil braillovských príkazov</string>
+    <string name="edge_menu_headings_list">Zoznam nadpisov</string>
+    <string name="edge_menu_landmarks_list">Zoznam orientačných bodov</string>
+    <string name="edge_menu_links_list">Zoznam odkazov</string>
+    <string name="edge_menu_controls_list">Zoznam ovládacích prvkov</string>
+    <string name="edge_menu_tables_list">Zoznam tabuliek</string>
 </resources>

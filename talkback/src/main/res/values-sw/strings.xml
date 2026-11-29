@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Sauti ya ujumbe ibukizi</string>
     <string name="title_pref_popup_over_speech">Soma ujumbe ibukizi juu ya matamshi ya SandFly</string>
     <string name="title_pref_popup_queue">Panga ujumbe ibukizi kwenye foleni</string>
+    <string name="announce_caller_twice">Mara mbili</string>
+    <string name="announce_caller_three_times">Mara tatu</string>
+    <string name="announce_caller_four_times">Mara nne</string>
+    <string name="announce_caller_five_times">Mara tano</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, wasifu wa sauti</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, wasifu wa ishara</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, wasifu wa amri za nukta nundu</string>
+    <string name="edge_menu_headings_list">Orodha ya vichwa</string>
+    <string name="edge_menu_landmarks_list">Orodha ya alama muhimu</string>
+    <string name="edge_menu_links_list">Orodha ya viungo</string>
+    <string name="edge_menu_controls_list">Orodha ya vidhibiti</string>
+    <string name="edge_menu_tables_list">Orodha ya majedwali</string>
 </resources>

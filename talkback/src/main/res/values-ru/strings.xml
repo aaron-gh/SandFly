@@ -2996,4 +2996,16 @@
     <string name="title_pref_popup_voice">Голос для всплывающих сообщений</string>
     <string name="title_pref_popup_over_speech">Озвучивать всплывающие сообщения поверх речи SandFly</string>
     <string name="title_pref_popup_queue">Ставить всплывающие сообщения в очередь</string>
+    <string name="announce_caller_twice">Два раза</string>
+    <string name="announce_caller_three_times">Три раза</string>
+    <string name="announce_caller_four_times">Четыре раза</string>
+    <string name="announce_caller_five_times">Пять раз</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, голосовой профиль</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, профиль жестов</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, профиль команд Брайля</string>
+    <string name="edge_menu_headings_list">Список заголовков</string>
+    <string name="edge_menu_landmarks_list">Список ориентиров</string>
+    <string name="edge_menu_links_list">Список ссылок</string>
+    <string name="edge_menu_controls_list">Список элементов управления</string>
+    <string name="edge_menu_tables_list">Список таблиц</string>
 </resources>

@@ -2992,4 +2992,16 @@
     <string name="title_pref_popup_voice">Голас для ўсплывальных паведамленняў</string>
     <string name="title_pref_popup_over_speech">Чытаць усплывальныя паведамленні паверх маўлення SandFly</string>
     <string name="title_pref_popup_queue">Ставіць усплывальныя паведамленні ў чаргу</string>
+    <string name="announce_caller_twice">Два разы</string>
+    <string name="announce_caller_three_times">Тры разы</string>
+    <string name="announce_caller_four_times">Чатыры разы</string>
+    <string name="announce_caller_five_times">Пяць разоў</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, галасавы профіль</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, профіль жэстаў</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, профіль каманд Брайля</string>
+    <string name="edge_menu_headings_list">Спіс загалоўкаў</string>
+    <string name="edge_menu_landmarks_list">Спіс арыенціраў</string>
+    <string name="edge_menu_links_list">Спіс спасылак</string>
+    <string name="edge_menu_controls_list">Спіс налад</string>
+    <string name="edge_menu_tables_list">Спіс табліц</string>
 </resources>

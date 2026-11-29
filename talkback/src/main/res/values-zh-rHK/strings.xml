@@ -2961,4 +2961,16 @@
     <string name="title_pref_popup_voice">彈出訊息的語音</string>
     <string name="title_pref_popup_over_speech">在 SandFly 語音期間同時朗讀彈出訊息</string>
     <string name="title_pref_popup_queue">將彈出訊息排隊</string>
+    <string name="announce_caller_twice">兩次</string>
+    <string name="announce_caller_three_times">三次</string>
+    <string name="announce_caller_four_times">四次</string>
+    <string name="announce_caller_five_times">五次</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>，語音設定檔</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>，手勢設定檔</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>，點字命令設定檔</string>
+    <string name="edge_menu_headings_list">標題清單</string>
+    <string name="edge_menu_landmarks_list">地標清單</string>
+    <string name="edge_menu_links_list">連結清單</string>
+    <string name="edge_menu_controls_list">控制項清單</string>
+    <string name="edge_menu_tables_list">表格清單</string>
 </resources>
