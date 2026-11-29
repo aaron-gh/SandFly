@@ -180,6 +180,15 @@ public interface SpeechController {
 
     boolean isMicrophoneActiveAndHeadphoneOff();
 
+    /**
+     * Whether all speech is left out because an app records something the user holds down, such as
+     * a voice message, and the user has done nothing since. Unlike {@link
+     * #isMicrophoneActiveAndHeadphoneOff}, speech forced through the microphone is left out too.
+     */
+    default boolean isHeldRecordingQuiet() {
+      return false;
+    }
+
     boolean isSsbActive();
 
     boolean isPhoneCallActive();

@@ -30,6 +30,7 @@ import androidx.annotation.IntDef;
 import androidx.annotation.VisibleForTesting;
 import com.google.android.accessibility.talkback.monitor.CallStateMonitor;
 import com.google.android.accessibility.talkback.notifications.NotificationReader;
+import com.google.android.accessibility.talkback.report.ReportNotes;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.monitor.AudioPlaybackMonitor;
 import com.google.android.accessibility.utils.monitor.HeadphoneStateMonitor;
@@ -78,6 +79,8 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
 
   private final Runnable interruptForVoiceInput = this::interruptForVoiceInput;
 
+  private final HeldRecording heldRecording = new HeldRecording();
+
   /** Defines voice action sources that would interrupt TalkBack audio. */
   @IntDef({
     SSB,
@@ -92,22 +95,34 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
       new MicrophoneStateChangedListener() {
         @Override
         public void onMicrophoneActivated() {
+          boolean touchPassedToApp =
+              Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                  && TouchInteractionMonitor.isTouchPassedToApp();
+          heldRecording.onRecordingStarted(touchPassedToApp);
+          if (touchPassedToApp) {
+            ReportNotes.audio.add(
+                "Recording started during a held touch: quiet until the next input");
+          }
           if (isHeadphoneOn()) {
             return;
           }
           // A recording usually starts because the user pressed record, so what Backtalk says about
-          // that is left to finish.
+          // that is left to finish, except while the record button is held down, as for a voice
+          // message, which would record it.
           if (speechStateMonitor.isListening()) {
             interruptForVoiceInput();
           } else if (mediaRecorderMonitor.isVoiceRecognitionActive()) {
             mainHandler.removeCallbacks(interruptForVoiceInput);
             mainHandler.postDelayed(interruptForVoiceInput, VOICE_INPUT_SETTLE_MS);
+          } else if (heldRecording.isQuiet()) {
+            interruptTalkBackAudio(MEDIA_RECORDER);
           }
         }
 
         @Override
         public void onMicrophoneDeactivated() {
           mainHandler.removeCallbacks(interruptForVoiceInput);
+          heldRecording.onRecordingStopped();
         }
       };
 
@@ -194,6 +209,8 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
    * during a recording if the user chose to keep it quiet. Speech within a moment of something the
    * user did still counts as answering them, such as the home screen after the gesture that goes
    * home, or a deletion on the braille keyboard, which the app reports rather than Backtalk.
+   * During a recording started while a touch was passed to the app, such as a voice message held
+   * down, it is quiet whatever the setting; see {@link #isHeldRecordingQuiet}.
    */
   public boolean isMicrophoneActiveAndHeadphoneOff() {
     if (isHeadphoneOn()) {
@@ -202,9 +219,29 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
     if (isListeningForVoice()) {
       return true;
     }
-    return mediaRecorderMonitor.isMicrophoneActive()
-        && quietsSpeechWhileRecording()
-        && !RecentUserInput.isRecent();
+    if (!mediaRecorderMonitor.isMicrophoneActive()) {
+      return false;
+    }
+    if (heldRecording.isQuiet()) {
+      return true;
+    }
+    return quietsSpeechWhileRecording() && !RecentUserInput.isRecent();
+  }
+
+  /**
+   * Returns {@code true} if an app records a recording that was started while a touch was passed
+   * to it, such as a WhatsApp voice message held down with a double tap and hold, without
+   * headphones, and the user has done nothing since the hold. All speech is quiet then, including
+   * speech that is otherwise spoken during recordings, such as window names and the number of list
+   * items, which the app's own changes for the recording cause.
+   */
+  public boolean isHeldRecordingQuiet() {
+    return heldRecording.isQuiet() && mediaRecorderMonitor.isMicrophoneActive() && !isHeadphoneOn();
+  }
+
+  /** A touch has ended, after it was marked as user input. */
+  public void onTouchInteractionEnd() {
+    heldRecording.onTouchInteractionEnded();
   }
 
   private boolean isListeningForVoice() {
@@ -253,6 +290,7 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
 
   public void onSuspendInfrastructure() {
     mainHandler.removeCallbacks(interruptForVoiceInput);
+    heldRecording.onRecordingStopped();
     mediaRecorderMonitor.onSuspendInfrastructure();
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       audioPlaybackMonitor.onSuspendInfrastructure();

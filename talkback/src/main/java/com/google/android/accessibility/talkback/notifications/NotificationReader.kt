@@ -185,6 +185,8 @@ object NotificationReader {
   /** Notifications read while the screen was off, said again until it turns on. */
   private val repeating = mutableListOf<Readout>()
   private var focusRequest: AudioFocusRequest? = null
+  /** When a reading last gave back the audio focus it took, in uptime milliseconds. */
+  private var focusAbandonedAt = -1L
   private var volumeUpDownAt = 0L
   private var volumeDownDownAt = 0L
   /** The volume keys whose ups are taken, after both went down to stop speech, and until when. */
@@ -1728,7 +1730,13 @@ object NotificationReader {
 
   private fun requestFocus() {
     val context = context ?: return
+    if (focusRequest != null) return
     val audio = context.getSystemService(AudioManager::class.java) ?: return
+    val sinceAbandoned =
+      if (focusAbandonedAt < 0) -1L else SystemClock.uptimeMillis() - focusAbandonedAt
+    // Only media playing now is paused: a paused player that holds focus may start playing when
+    // it gets focus back.
+    if (!MediaPause.shouldPause(context, sinceAbandoned)) return
     val request =
       AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
         .setAudioAttributes(
@@ -1746,6 +1754,7 @@ object NotificationReader {
   private fun abandonFocus() {
     val request = focusRequest ?: return
     focusRequest = null
+    focusAbandonedAt = SystemClock.uptimeMillis()
     context?.getSystemService(AudioManager::class.java)?.abandonAudioFocusRequest(request)
   }
 

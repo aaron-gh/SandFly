@@ -1612,6 +1612,9 @@ public class TalkBackService extends AccessibilityServiceCompat
         || eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
       RecentUserInput.mark();
     }
+    if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END && voiceActionMonitor != null) {
+      voiceActionMonitor.onTouchInteractionEnd();
+    }
     // A touch while touch is locked does nothing, so it doesn't end a mute or stop speech either.
     boolean touchLocked = TouchLock.isLocked();
     if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START && !touchLocked) {
@@ -2711,6 +2714,11 @@ public class TalkBackService extends AccessibilityServiceCompat
   @Override
   public boolean isMicrophoneActiveAndHeadphoneOff() {
     return voiceActionMonitor.isMicrophoneActiveAndHeadphoneOff();
+  }
+
+  @Override
+  public boolean isHeldRecordingQuiet() {
+    return voiceActionMonitor != null && voiceActionMonitor.isHeldRecordingQuiet();
   }
 
   @Override

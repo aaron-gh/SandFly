@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.scripting
 import android.app.Application
 import android.content.Context
 import com.google.android.accessibility.talkback.macros.Macros
+import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.IOException
 import org.json.JSONArray
 import org.json.JSONObject
@@ -100,14 +101,29 @@ object BuiltScriptMacros : Macros.ExternalMacros {
     val list = draft.optJSONArray(place.list) ?: return
     val index = (0 until list.length()).firstOrNull { list.optJSONObject(it)?.optString("id") == place.entryId } ?: return
     list.remove(index)
+    // A script run on demand needs a command. Without its last one, a script that has nothing else
+    // to run is an ordinary script; one with triggers or code stays as it was, as save refuses it.
+    if (place.list == COMMANDS && list.length() == 0 && doesNothingElse(draft)) {
+      draft.remove("onDemand")
+    }
     save(context, draft)
   }
+
+  private fun doesNothingElse(draft: JSONObject): Boolean =
+    (draft.optJSONArray(TRIGGERS)?.length() ?: 0) == 0 && draft.optString("code").isBlank()
 
   private fun save(context: Context, draft: JSONObject) {
     try {
       ScriptBuilder.save(context, draft)
     } catch (e: IOException) {
       // The draft stays as it was; the editor shows the macro as saved before.
+      LogUtils.w(TAG, "Built script not saved: %s", e.message)
+    } catch (e: IllegalArgumentException) {
+      // A manifest SandFly refuses, such as a ManifestException for a change that made the draft
+      // invalid. The script stays as it was, and SandFly keeps running.
+      LogUtils.w(TAG, "Built script not saved: %s", e.message)
+    } catch (e: ScriptApiException) {
+      LogUtils.w(TAG, "Built script not saved: %s", e.message)
     }
   }
 
@@ -118,6 +134,7 @@ object BuiltScriptMacros : Macros.ExternalMacros {
   /** [macro] as the JSON object a draft keeps, and a macro file holds in a list. */
   fun macroJson(macro: Macros.Macro): String = JSONArray(Macros.macroToJson(macro)).getJSONObject(0).toString()
 
+  private const val TAG = "BuiltScriptMacros"
   const val COMMANDS = "commands"
   const val TRIGGERS = "triggers"
   private val LISTS = setOf(COMMANDS, TRIGGERS)

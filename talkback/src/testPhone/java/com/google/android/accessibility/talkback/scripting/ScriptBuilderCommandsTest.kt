@@ -121,6 +121,48 @@ class ScriptBuilderCommandsTest {
     assertEquals(listOf("c2"), store.find(id)!!.manifest.commands.map { it.id })
   }
 
+  private fun onDemandScript(withTrigger: Boolean): String {
+    val id = ScriptBuilder.create(context, "On demand")
+    val draft = ScriptBuilder.draft(store, id)!!
+    draft.put("onDemand", true)
+    draft.put(
+      "commands",
+      JSONArray().put(JSONObject().put("id", "c1").put("title", "Read").put("macro", macroJson(Macros.SpeakText("Hi")))),
+    )
+    if (withTrigger) {
+      draft.put(
+        "triggers",
+        JSONArray().put(JSONObject().put("id", "t1").put("when", ScriptBuilder.WHEN_ANNOUNCEMENT).put("text", "Sent").put("macro", macroJson(Macros.SpeakText("x")))),
+      )
+    }
+    ScriptBuilder.save(context, draft)
+    assertTrue(store.find(id)!!.manifest.onDemand)
+    return id
+  }
+
+  @Test
+  fun deletingTheLastCommandOfAnOnDemandScript_makesItAnOrdinaryScript() {
+    val id = onDemandScript(withTrigger = false)
+
+    Macros.delete(context, prefs, BuiltScriptMacros.idOf(id, BuiltScriptMacros.COMMANDS, "c1"))
+
+    val saved = store.find(id)!!
+    assertFalse(saved.manifest.onDemand)
+    assertTrue(saved.manifest.commands.isEmpty())
+  }
+
+  @Test
+  fun deletingTheLastCommandOfAnOnDemandScriptWithTriggers_leavesItAsItWas() {
+    val id = onDemandScript(withTrigger = true)
+
+    // Report 747: the refused manifest was thrown on the main thread and SandFly crashed.
+    Macros.delete(context, prefs, BuiltScriptMacros.idOf(id, BuiltScriptMacros.COMMANDS, "c1"))
+
+    val saved = store.find(id)!!
+    assertTrue(saved.manifest.onDemand)
+    assertEquals(listOf("c1"), saved.manifest.commands.map { it.id })
+  }
+
   @Test
   fun codeAndExtraPermissions_areAdded_andTurnedOffPermissionsStayOff() {
     val id = ScriptBuilder.create(context, "Java")

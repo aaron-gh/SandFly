@@ -19,6 +19,8 @@ package com.google.android.accessibility.talkback.focusmanagement
 import android.content.pm.ActivityInfo
 import android.content.pm.ResolveInfo
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -72,6 +74,44 @@ class HomeScreenPagesTest {
       HomeScreenPages.launchersInUse(fallbackHome) {
         listOf(samsung, fallbackHome, home("android"))
       },
+    )
+  }
+
+  @Test
+  fun homeApp_isALauncherInUse() {
+    assertTrue(
+      HomeScreenPages.isHomeApp(
+        "com.sec.android.app.launcher",
+        setOf("com.sec.android.app.launcher"),
+        resolvedHome = null,
+      )
+    )
+  }
+
+  @Test
+  fun homeApp_isTheResolvedHomeApp_evenWhenNoLauncherCounts() {
+    // A home activity with a negative priority leaves the launchers in use empty.
+    assertTrue(
+      HomeScreenPages.isHomeApp(
+        "com.sec.android.app.launcher",
+        emptySet(),
+        resolvedHome = "com.sec.android.app.launcher",
+      )
+    )
+  }
+
+  @Test
+  fun homeApp_isNeverTheAppChooserOrAnotherApp() {
+    assertFalse(HomeScreenPages.isHomeApp("android", setOf("android"), resolvedHome = "android"))
+    assertFalse(
+      HomeScreenPages.isHomeApp(
+        "io.github.aaron_gh.sandfly",
+        setOf("com.sec.android.app.launcher"),
+        resolvedHome = "com.sec.android.app.launcher",
+      )
+    )
+    assertFalse(
+      HomeScreenPages.isHomeApp(null, setOf("com.sec.android.app.launcher"), resolvedHome = null)
     )
   }
 }
