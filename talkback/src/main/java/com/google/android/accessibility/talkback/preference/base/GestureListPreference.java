@@ -213,6 +213,15 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     return baseKey != null ? baseKey : getKey();
   }
 
+  /**
+   * Returns the gesture's preference key without a gesture layout, set or profile, also for a row
+   * of a gesture profile's screen.
+   */
+  public String getGestureKey() {
+    @Nullable String profileGesture = GestureProfiles.rowGestureKey(getKey());
+    return profileGesture != null ? profileGesture : getBaseKey();
+  }
+
   /** Returns the command the gesture runs until changed with SandFly's gestures. */
   public String getSandFlyDefault() {
     return sandFlyDefault != null ? sandFlyDefault : initialValue;

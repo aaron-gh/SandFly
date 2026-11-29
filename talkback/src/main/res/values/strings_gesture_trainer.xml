@@ -2,6 +2,8 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <!-- Title of the gesture trainer, in Tutorial and help, which teaches how to make gestures so that SandFly recognizes them. [CHAR_LIMIT=40] -->
   <string name="gesture_trainer_title">Gesture trainer</string>
+  <!-- First row of a gesture's list of commands on the Gestures screen, above Unassigned. Opens the gesture trainer at the exercise of that gesture. [CHAR_LIMIT=NONE] -->
+  <string name="gesture_trainer_try_gesture">Try gesture</string>
   <!-- Opening text of the gesture trainer. %1$d is the number of tries for each gesture. -->
   <string name="gesture_trainer_intro">Choose a group of gestures. Each exercise describes a gesture. Make the gesture <xliff:g id="tries">%1$d</xliff:g> times; the result of each try is spoken. After the last try, the screen lists the measurements of each try, what to change and related settings.</string>
   <string name="gesture_trainer_group_one_finger">One finger</string>

@@ -186,6 +186,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 
 - **Search**: finds a gesture by its name or by the command it runs, and opens its list of commands.
 - **Practice gestures**: opens a page where SandFly says what each gesture you make does. See [](#gestures-practice).
+- **Gesture trainer**: see [](#gestures-trainer).
 - **Reset gesture settings**: see [](#gestures-reset).
 - **Export to file** and **Import from file**: see [](#gestures-files).
 - **Gesture layout** and **Handle two-finger swipes in SandFly**: see [](#gestures-layout) and [](#gestures-two-finger-swipes).
@@ -257,7 +258,7 @@ The setting turns off and hides the **Edges** and **Corners** categories, and th
 3. Activate the gesture. A list of commands opens.
 4. Choose a command. **Unassigned** makes the gesture do nothing.
 
-The list starts with **Search** and **Unassigned**, followed by the categories of commands. Each category is collapsed, except the one with the command that the gesture runs now. To find a gesture by the command it runs, use **Search** at the top of the **Gestures** screen.
+The list starts with **Search**, **Try gesture** and **Unassigned**, followed by the categories of commands. **Try gesture** opens the gesture trainer at the exercise of the gesture; Back returns to the list. It's shown only for gestures that the trainer has an exercise for with the settings in use; see [](#gestures-trainer). Each category is collapsed, except the one with the command that the gesture runs now. To find a gesture by the command it runs, use **Search** at the top of the **Gestures** screen.
 
 You can also give a command a gesture from the **Commands** screen; see [](#commands).
 
@@ -328,7 +329,7 @@ The shortcut is added to the list, where you can rename or delete it. See [](#co
 
 ### Gesture trainer {#gestures-trainer}
 
-**Help & feedback** > **Gesture trainer** measures gestures against the limits SandFly uses with your settings. It needs Android 13 or later, and isn't on watches or TVs.
+**Gestures** > **Gesture trainer** and **Help & feedback** > **Gesture trainer** measure gestures against the limits SandFly uses with your settings. It needs Android 13 or later, and isn't on watches or TVs.
 
 1. Choose a group, such as **One finger**, **Edge menus** or **Back tap**.
 2. Read the description of the gesture, and choose **Start**.

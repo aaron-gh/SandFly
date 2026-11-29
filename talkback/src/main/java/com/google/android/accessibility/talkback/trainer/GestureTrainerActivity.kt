@@ -95,6 +95,12 @@ class GestureTrainerActivity : AppCompatActivity() {
   /** Counts the screens shown, so that a callback can tell whether its screen is still shown. */
   private var screenCount = 0
 
+  /**
+   * Whether Back closes the trainer: it was opened at the exercise of one gesture, from that
+   * gesture's list of commands, and the list of groups wasn't shown since.
+   */
+  private var closeOnBack = false
+
   /** Whether a settings screen was opened from here, whose changes the trainer must show. */
   private var settingsOpened = false
 
@@ -277,6 +283,7 @@ class GestureTrainerActivity : AppCompatActivity() {
           when {
             takingTries -> showExercise()
             screen == Screen.STATISTICS -> closeStatistics()
+            closeOnBack -> finish()
             group != null -> showGroups()
             else -> finish()
           }
@@ -284,7 +291,14 @@ class GestureTrainerActivity : AppCompatActivity() {
       },
     )
     readLimits()
-    showGroups()
+    val found =
+      intent.getStringExtra(EXTRA_GESTURE)?.let { TrainerExercises.find(this, it) }
+    if (found != null && FeatureSupport.supportGestureDetection()) {
+      closeOnBack = true
+      openGroup(found.first, found.second)
+    } else {
+      showGroups()
+    }
   }
 
   private fun isActivation(gestureId: Int): Boolean =
@@ -393,6 +407,7 @@ class GestureTrainerActivity : AppCompatActivity() {
     stopTries()
     enterScreen(Screen.GROUPS)
     group = null
+    closeOnBack = false
     content.removeAllViews()
     val title = heading(getString(R.string.gesture_trainer_title))
     content.addView(title)
@@ -415,12 +430,13 @@ class GestureTrainerActivity : AppCompatActivity() {
     showTop(title)
   }
 
-  private fun openGroup(group: TrainerGroup) {
+  /** Opens [group] at its exercise [at]. */
+  private fun openGroup(group: TrainerGroup, at: Int = 0) {
     val list = TrainerExercises.of(this, group)
     this.group = group
     exercises = list.exercises
     leftOut = list.leftOut
-    index = 0
+    index = if (at in exercises.indices) at else 0
     groupResults.clear()
     showExercise()
   }
@@ -1594,7 +1610,18 @@ class GestureTrainerActivity : AppCompatActivity() {
     /** How long after the device stops moving a shake try ends. */
     private const val SHAKE_QUIET_MS = 1000L
 
+    /** The preference key of the gesture whose exercise the trainer opens at, in the intent. */
+    private const val EXTRA_GESTURE = "gesture"
+
     @JvmStatic
     fun intent(context: Context): Intent = Intent(context, GestureTrainerActivity::class.java)
+
+    /**
+     * Returns the intent that opens the trainer at the exercise of the gesture with preference key
+     * [gestureKey], without a gesture layout or set; Back then closes it.
+     */
+    @JvmStatic
+    fun intent(context: Context, gestureKey: String): Intent =
+      intent(context).putExtra(EXTRA_GESTURE, gestureKey)
   }
 }
