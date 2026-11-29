@@ -48,7 +48,6 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
 import androidx.annotation.StringRes
-import androidx.appcompat.widget.SwitchCompat
 import androidx.core.os.HandlerCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -61,7 +60,6 @@ import com.google.android.accessibility.talkback.backup.ItemFileLauncher
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch
 import com.google.android.accessibility.talkback.shizuku.ShizukuClipboard
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 import com.google.android.accessibility.utils.ClipboardHistory
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.monitor.ScreenMonitor
@@ -546,17 +544,6 @@ object ClipboardHistoryOverlay {
     page.removeAllViews()
     val title = heading(page, context.getString(R.string.title_clipboard_history))
     if (!select) searchField = addSearchField(page)
-    if (!select && ShizukuShell.isAllowed()) {
-      page.addView(
-        SwitchCompat(context).apply {
-          setText(R.string.title_clipboard_history_other_apps)
-          isChecked = ShizukuClipboard.isWanted(context)
-          minHeight = dp(context, MIN_ROW_HEIGHT_DP)
-          setOnCheckedChangeListener { _, checked -> ShizukuClipboard.setWanted(context, checked) }
-        },
-        wrapHeight(),
-      )
-    }
     // Each text's actions are also its row's accessibility actions.
     val adapter =
       if (select) {
@@ -638,8 +625,8 @@ object ClipboardHistoryOverlay {
           refreshList()
           focusLater(PAGE_FOCUS_DELAY_MS) { empty }
         }
-      button(page, R.string.clipboard_history_limits) {
-        openActivity(ClipboardHistoryActivity.MODE_LIMITS, entry = null)
+      button(page, R.string.clipboard_history_settings) {
+        openActivity(ClipboardHistoryActivity.MODE_SETTINGS, entry = null)
       }
       button(page, R.string.close_string) { close(restoreFocus = true) }
     }

@@ -96,7 +96,7 @@ Without Shizuku or root, these features are unavailable or work in a limited way
 - **Volume keys** > **Volume key shortcuts with the screen off** works only through Shizuku, not root. See [](#buttons).
 - **Overview** > **Use SandFly's overview** reads and opens the recent apps through Shizuku or root. Without them, the overview of the system opens instead. Alt+Tab, opening apps in split screen, and the **Older app** and **Newer app** commands also need Shizuku or root. See [](#display).
 - The switches of the SandFly quick settings panel, such as Wi-Fi, Bluetooth, mobile data and airplane mode, and its brightness, auto-rotate, night light, extra dim, color and display size controls. Without Shizuku or root, some switches open the settings of the system instead. See [](#display).
-- The clipboard history adds text copied in other apps only through Shizuku or root, with **Add copies from other apps** in the history. See [](#typing).
+- The clipboard history adds text copied in other apps only through Shizuku or root, with **Add copies from other apps** in **Settings** of the history. See [](#typing).
 - Gboard plays its own key feedback, such as **Vibrate on keypress**, while you explore its keys only through Shizuku or root. See [](#typing).
 - Commands that run the accessibility shortcut of another accessibility service. See [](#commands).
 - The **App tiles** and **System tiles** commands, and **Add system tile** in the quick settings panel settings. Without Shizuku or root, a tile works only if it is in the system quick settings, and **Add system tile** looks through the system quick settings to find the tiles. See [](#commands-categories) and [](#display-quick-settings).
