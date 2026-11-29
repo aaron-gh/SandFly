@@ -40,14 +40,15 @@ import java.util.function.BooleanSupplier
 import java.util.function.IntSupplier
 
 /**
- * The caller of an incoming call: Announce caller, which says the call notification once, repeats
- * it while the call rings, or leaves it unsaid, and the Say caller command. The caller is said as
- * the call notification's announcement says it.
+ * The caller of an incoming call: Announce caller, which says the call notification once, a set
+ * number of times, repeats it while the call rings, or leaves it unsaid, and the Say caller command.
+ * The caller is said as the call notification's announcement says it.
  *
- * Repeats run only while a call rings: from the first announcement until neither the call state, the
- * audio mode nor an incoming call notification in the shade shows a ringing call, the call state
- * changes, the setting changes, [MAX_REPEAT_MS] has passed, or SandFly stops. Without notification
- * access, an app's call is repeated only while the audio mode is the ringtone's.
+ * Repeats run only while a call rings: from the first announcement until the setting's number of
+ * announcements is said, neither the call state, the audio mode nor an incoming call notification in
+ * the shade shows a ringing call, the call state changes, the setting changes, [MAX_REPEAT_MS] has
+ * passed, or SandFly stops. The call notification's announcements count as announcements. Without
+ * notification access, an app's call is repeated only while the audio mode is the ringtone's.
  */
 class CallerAnnouncer
 @JvmOverloads
@@ -68,11 +69,15 @@ constructor(
   private val handler: Handler = Handler(Looper.getMainLooper()),
 ) : CallStateMonitor.CallStateChangedListener {
 
-  /** Announce caller choices. */
-  enum class Mode {
-    ONCE,
-    REPEAT,
-    OFF,
+  /** Announce caller choices, with the number of announcements per call. */
+  enum class Mode(val announcements: Int) {
+    ONCE(1),
+    TWICE(2),
+    THREE_TIMES(3),
+    FOUR_TIMES(4),
+    FIVE_TIMES(5),
+    REPEAT(Int.MAX_VALUE),
+    OFF(0),
   }
 
   /** The caller of the last incoming call notification, until the call state changes. */
@@ -80,12 +85,15 @@ constructor(
   private var lastCallerAt = 0L
   /** When repeats started, or null while none run. */
   private var repeatsStartedAt: Long? = null
+  /** The announcements of the ringing call since repeats started, call notification included. */
+  private var announced = 0
 
   private val repeat =
     object : Runnable {
       override fun run() {
         val started = repeatsStartedAt ?: return
-        if (mode(context) != Mode.REPEAT || clock() - started >= MAX_REPEAT_MS) {
+        val announcements = mode(context).announcements
+        if (announced >= announcements || clock() - started >= MAX_REPEAT_MS) {
           stopRepeats()
           return
         }
@@ -105,6 +113,11 @@ constructor(
           return
         }
         speak(caller)
+        announced++
+        if (announced >= announcements) {
+          stopRepeats()
+          return
+        }
         handler.postDelayed(this, REPEAT_MS)
       }
     }
@@ -123,15 +136,22 @@ constructor(
 
   /**
    * Called when the notification of an incoming call is announced, to repeat it while the call
-   * rings with Announce caller set to repeat.
+   * rings with Announce caller set to more than one announcement. The announcement is the first.
    */
   @MainThread
   fun onIncomingCallAnnounced() {
-    if (mode(context) != Mode.REPEAT) return
+    val mode = mode(context)
+    if (mode.announcements <= 1) return
     handler.removeCallbacks(repeat)
     if (repeatsStartedAt == null) {
-      LogUtils.d(TAG, "Repeating the caller while the call rings")
+      LogUtils.d(TAG, "Repeating the caller while the call rings: %s", mode)
       repeatsStartedAt = clock()
+      announced = 0
+    }
+    announced++
+    if (announced >= mode.announcements) {
+      stopRepeats()
+      return
     }
     handler.postDelayed(repeat, REPEAT_MS)
   }
@@ -178,6 +198,7 @@ constructor(
     handler.removeCallbacks(repeat)
     if (repeatsStartedAt != null) LogUtils.d(TAG, "Caller repeats stopped")
     repeatsStartedAt = null
+    announced = 0
   }
 
   companion object {
@@ -192,6 +213,10 @@ constructor(
     /** How long the caller of a call notification is kept for Say caller without the shade. */
     const val RECENT_MS = 60_000L
 
+    private const val MODE_TWICE = "twice"
+    private const val MODE_THREE_TIMES = "three_times"
+    private const val MODE_FOUR_TIMES = "four_times"
+    private const val MODE_FIVE_TIMES = "five_times"
     private const val MODE_REPEAT = "repeat"
     private const val MODE_OFF = "off"
 
@@ -210,6 +235,10 @@ constructor(
     @JvmStatic
     fun parse(value: String?): Mode =
       when (value) {
+        MODE_TWICE -> Mode.TWICE
+        MODE_THREE_TIMES -> Mode.THREE_TIMES
+        MODE_FOUR_TIMES -> Mode.FOUR_TIMES
+        MODE_FIVE_TIMES -> Mode.FIVE_TIMES
         MODE_REPEAT -> Mode.REPEAT
         MODE_OFF -> Mode.OFF
         else -> Mode.ONCE

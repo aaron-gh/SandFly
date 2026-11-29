@@ -524,10 +524,18 @@
     <string name="battery_level_every_hour">Every hour</string>
     <!-- List: the voice the Battery level announcements are said with: the notification voice, SandFly's voice or a voice profile. [CHAR LIMIT=NONE] -->
     <string name="title_pref_battery_level_voice">Battery level voice</string>
-    <!-- List: how often SandFly says the caller of an incoming phone call or app call, such as a WhatsApp call: once, repeatedly while the call rings, or not at all. [CHAR LIMIT=NONE] -->
+    <!-- List: how often SandFly says the caller of an incoming phone call or app call, such as a WhatsApp call: once, two to five times, repeatedly while the call rings, or not at all. [CHAR LIMIT=NONE] -->
     <string name="title_pref_announce_caller">Announce caller</string>
     <!-- Choice in the Announce caller list: say the caller once when the call starts ringing. [CHAR LIMIT=40] -->
     <string name="announce_caller_once">Once</string>
+    <!-- Choice in the Announce caller list: say the caller two times in all, a few seconds apart, unless the call is answered, declined or ends first. [CHAR LIMIT=40] -->
+    <string name="announce_caller_twice">Twice</string>
+    <!-- Choice in the Announce caller list: say the caller three times in all, a few seconds apart, unless the call is answered, declined or ends first. [CHAR LIMIT=40] -->
+    <string name="announce_caller_three_times">Three times</string>
+    <!-- Choice in the Announce caller list: say the caller four times in all, a few seconds apart, unless the call is answered, declined or ends first. [CHAR LIMIT=40] -->
+    <string name="announce_caller_four_times">Four times</string>
+    <!-- Choice in the Announce caller list: say the caller five times in all, a few seconds apart, unless the call is answered, declined or ends first. [CHAR LIMIT=40] -->
+    <string name="announce_caller_five_times">Five times</string>
     <!-- Choice in the Announce caller list: say the caller again every few seconds until the call is answered, declined or ends. [CHAR LIMIT=40] -->
     <string name="announce_caller_repeat">Repeat while ringing</string>
     <!-- Title of a setting, in Speech, that chooses the voice profile that the result of a command (such as battery level and status) and of a text edit (paste, cut, copy) is said with. -->
