@@ -2310,6 +2310,10 @@ public class SpeechControllerImpl implements SpeechController {
       LogUtils.v(TAG, "SilenceSpeechWhenSsbActive");
       return true;
     }
+    if (mDelegate.isHeldRecordingQuiet()) {
+      LogUtils.v(TAG, "SilenceSpeechWhenRecordingHeld");
+      return true;
+    }
     if (shouldSilenceSpeechWhenMicrophoneActive(item)) {
       LogUtils.v(TAG, "SilenceSpeechWhenMicrophoneActive");
       return true;

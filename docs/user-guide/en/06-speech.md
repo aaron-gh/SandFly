@@ -257,6 +257,8 @@ While another app records from the microphone and during calls, SandFly still sp
 
 Without headphones, SandFly stops speaking when an app has recorded voice input, such as dictation or a voice assistant, for half a second.
 
+Without headphones, when an app starts recording while you hold a button down with a double tap and hold, such as the voice message button in WhatsApp, SandFly stops speaking and says nothing more until you touch the screen, make a gesture or press a key again, whatever the **Quiet while recording** setting. Lifting the finger from the button, which locks the recording in WhatsApp, doesn't count.
+
 The screen doesn't time out while SandFly speaks, and the screen timeout starts again when speech ends. On the lock screen, only speech of the focused item and image descriptions keep the screen on, and notification readouts never do. Turning the screen off, with the power key or when it times out, stops speech.
 
 ### Speech history {#speech-history}
