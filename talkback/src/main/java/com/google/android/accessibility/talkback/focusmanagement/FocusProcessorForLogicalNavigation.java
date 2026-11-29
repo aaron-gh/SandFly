@@ -4894,41 +4894,6 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
-   * Whether the item of {@code scrollable} that holds {@code pivot} is at least nine tenths as wide
-   * as {@code scrollable}, as a page of a carousel is. A scroll view's only child holds all of its
-   * content and its bounds are cut to the scroll view's, so its items are that child's children
-   * (report 449, Tasker's project bar).
-   */
-  @VisibleForTesting
-  static boolean showsOnePage(
-      AccessibilityNodeInfoCompat scrollable, AccessibilityNodeInfoCompat pivot) {
-    boolean scrollView = OffscreenContent.keepsAllContent(scrollable);
-    int maxDepth = scrollView ? MAX_ITEM_DEPTH + 1 : MAX_ITEM_DEPTH;
-    AccessibilityNodeInfoCompat item = pivot;
-    AccessibilityNodeInfoCompat belowItem = null;
-    AccessibilityNodeInfoCompat parent = pivot.getParent();
-    for (int depth = 0; parent != null && !parent.equals(scrollable); depth++) {
-      if (depth >= maxDepth) {
-        return false;
-      }
-      belowItem = item;
-      item = parent;
-      parent = parent.getParent();
-    }
-    if (parent == null) {
-      return false;
-    }
-    if (scrollView && belowItem != null) {
-      item = belowItem;
-    }
-    Rect list = new Rect();
-    scrollable.getBoundsInScreen(list);
-    Rect itemBounds = new Rect();
-    item.getBoundsInScreen(itemBounds);
-    return !list.isEmpty() && itemBounds.width() * 10 >= list.width() * 9;
-  }
-
-  /**
    * Returns whether {@code node} scrolls left and right: a pager, a horizontal scroll view, a node
    * with left or right scroll or page actions, or a collection of one row.
    */
@@ -5167,17 +5132,6 @@ public class FocusProcessorForLogicalNavigation {
             scrollableNode, pivot, logicalDirection == SEARCH_FOCUS_FORWARD, rtl)) {
       edgeScrollNote = kind + ":nothingOffscreen";
       LogUtils.d(TAG, "autoScrollAtEdge: nothing after the pivot is off screen; not scrolling.");
-      return false;
-    }
-
-    // A carousel that only scrolls sideways and shows one page at a time works as a pager: a swipe
-    // to the next or previous item goes past it, as for a ViewPager, rather than turning its page
-    // (report 383). Carousels showing several items still scroll.
-    if ((logicalDirection == SEARCH_FOCUS_FORWARD || logicalDirection == SEARCH_FOCUS_BACKWARD)
-        && AccessibilityNodeInfoUtils.scrollsOnlySideways(scrollableNode)
-        && showsOnePage(scrollableNode, pivot)) {
-      edgeScrollNote = kind + ":sidewaysPage";
-      LogUtils.d(TAG, "autoScrollAtEdge: a carousel showing one page; not turning it.");
       return false;
     }
 
