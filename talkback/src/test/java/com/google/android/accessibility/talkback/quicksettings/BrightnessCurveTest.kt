@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.quicksettings
 
+import android.os.Build
 import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -46,5 +47,24 @@ class BrightnessCurveTest {
     assertEquals(100, (wide.toSlider(2047) * 100).roundToInt())
     assertEquals(83, (wide.toSlider(1 + (102 - 1) * 2046 / 254) * 100).roundToInt())
     assertEquals(2047, wide.toSetting(1.0))
+  }
+
+  @Test
+  fun android11PlusWithStandardMax_usesOneAsMinimum() {
+    val curve = BrightnessCurve.forConfig(10, 255, Build.VERSION_CODES.R)
+    assertEquals(1, curve.min)
+    assertEquals(255, curve.max)
+    assertEquals(1, curve.toSetting(0.0))
+  }
+
+  @Test
+  fun preAndroid11AndWideRanges_keepConfiguredMinimum() {
+    val legacy = BrightnessCurve.forConfig(10, 255, Build.VERSION_CODES.Q)
+    assertEquals(10, legacy.min)
+    assertEquals(255, legacy.max)
+
+    val wide = BrightnessCurve.forConfig(10, 2047, Build.VERSION_CODES.R)
+    assertEquals(10, wide.min)
+    assertEquals(2047, wide.max)
   }
 }
