@@ -284,4 +284,44 @@
         <item>nineteen</item>
         <item>twenty</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Every phrase is listed in Help &amp; feedback, User guide, Appendix C: Voice commands.</string>
+    <string name="voice_commands_help_text_field_title">Text in a text field</string>
+    <string name="voice_commands_help_text_field_description">Move the cursor, and select, copy, cut or delete text, by a number of words, sentences and more</string>
+    <string name="voice_commands_help_text_field_units">These act on the text field with input focus. UNITS is a number, such as 3 or five, and one of: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. UNIT is one of: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Moves the cursor forward over the units, such as \"next 3 words\"</string>
+    <string name="voice_commands_help_text_previous_description">Moves the cursor back over the units, such as \"left five words\"</string>
+    <string name="voice_commands_help_text_start_description">Moves the cursor to the start of the unit, or of the text</string>
+    <string name="voice_commands_help_text_end_description">Moves the cursor to the end of the unit, or of the text</string>
+    <string name="voice_commands_help_text_move_description">TARGET is one of the phrases above, such as \"move left five words\" or \"go to the end of the line\"</string>
+    <string name="voice_commands_help_text_select_description">Selects the text from the cursor, such as \"select next 2 words\", or a text in the field</string>
+    <string name="voice_commands_help_text_copy_description">Copies the text from the cursor, such as \"copy previous sentence\", or a text in the field</string>
+    <string name="voice_commands_help_text_cut_description">Cuts the text from the cursor, such as \"cut to end of paragraph\"</string>
+    <string name="voice_commands_help_text_delete_description">Deletes the text from the cursor, such as \"delete last 5 words\"</string>
+    <string name="voice_commands_help_type_description">Types the text</string>
+    <string name="voice_commands_help_new_line_description">Types a new line, or performs the action of a field of one line</string>
+    <string name="voice_commands_help_more_title">Apps, calls, messages and more</string>
+    <string name="voice_commands_help_more_description">Open apps, run commands, call, send messages, describe the screen, and chain commands</string>
+    <string name="voice_commands_help_open_description">Opens the app</string>
+    <string name="voice_commands_help_run_description">Runs the command, macro or script command with that name</string>
+    <string name="voice_commands_help_tap_description">Activates the item on the screen with that name</string>
+    <string name="voice_commands_help_call_description">Calls a contact or a phone number</string>
+    <string name="voice_commands_help_message_description">Writes a message and reads it back; saying yes sends it</string>
+    <string name="voice_commands_help_describe_screen_description">Describes the screen</string>
+    <string name="voice_commands_help_describe_image_description">Describes the focused image</string>
+    <string name="voice_commands_help_send_image_description">Describes the focused image and sends the description as a message</string>
+    <string name="voice_commands_help_send_screen_description">Describes the screen and sends the description as a message</string>
+    <string name="voice_commands_help_send_previous_description">Sends the result of the command before, such as a description</string>
+    <string name="voice_commands_help_copy_result_description">Copies the result of the command before, or the last phrase spoken</string>
+    <string name="voice_commands_help_wait_description">Waits before the next command</string>
+    <string name="voice_commands_help_chain">Say several commands one after another, joined by one of: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. For example: \"go home then open Messages\".</string>
+    <string name="voice_commands_help_placeholder_target">TARGET</string>
+    <string name="voice_commands_help_placeholder_units">UNITS</string>
+    <string name="voice_commands_help_placeholder_unit">UNIT</string>
+    <string name="voice_commands_help_placeholder_who">NAME</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NAME MESSAGE</string>
+    <string name="voice_commands_help_placeholder_text">TEXT</string>
+    <string name="voice_commands_help_placeholder_app">APP</string>
+    <string name="voice_commands_help_placeholder_number">NUMBER</string>
+    <string name="voice_commands_help_placeholder_command">COMMAND</string>
+    <string name="voice_commands_help_placeholder_label">ITEM</string>
 </resources>

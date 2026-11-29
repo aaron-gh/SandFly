@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Të përdoren gjestet e BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Gjestet e BlackBerry janë të ngjashme me ato të lexuesit të ekranit të BlackBerry 10. Ka shumë të ngjarë që të jenë të panjohura nëse nuk e ke përdorur BlackBerry 10. Për t\'u kthyer, cakto Gjestet > Struktura e gjesteve në Gjestet e SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Përdor</string>
+    <string name="quick_tasks_not_included">Jo te Detyrat e shpejta</string>
+    <string name="title_pref_reset_quick_tasks">Rivendos Detyrat e shpejta</string>
+    <string name="quick_tasks_reset_confirm">Të rivendosen Detyrat e shpejta te komandat e parazgjedhura?</string>
 </resources>

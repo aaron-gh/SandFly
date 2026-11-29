@@ -269,4 +269,44 @@
         <item>арван ес</item>
         <item>хорь|хорин</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Бүх хэллэг Тусламж, санал хүсэлт, Хэрэглэгчийн гарын авлага, Хавсралт C: Дуут тушаал хэсэгт байна.</string>
+    <string name="voice_commands_help_text_field_title">Текстийн талбар дахь текст</string>
+    <string name="voice_commands_help_text_field_description">Курсорыг зөөж, текстийг тодорхой тооны үг, өгүүлбэр болон бусад нэгжээр сонгох, хуулах, таслах, устгах</string>
+    <string name="voice_commands_help_text_field_units">Эдгээр нь оруулах фокустай текстийн талбарт үйлчилнэ. НЭГЖҮҮД нь 3 эсвэл тав гэх мэт тоо болон дараахын аль нэг юм: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. НЭГЖ нь дараахын аль нэг юм: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Курсорыг нэгжээр урагш зөөнө, жишээ нь “дараагийн 3 үг”</string>
+    <string name="voice_commands_help_text_previous_description">Курсорыг нэгжээр хойш зөөнө, жишээ нь “зүүн таван үг”</string>
+    <string name="voice_commands_help_text_start_description">Курсорыг нэгжийн эсвэл текстийн эхлэл рүү зөөнө</string>
+    <string name="voice_commands_help_text_end_description">Курсорыг нэгжийн эсвэл текстийн төгсгөл рүү зөөнө</string>
+    <string name="voice_commands_help_text_move_description">ЗОРИЛГО нь дээрх хэллэгүүдийн нэг, жишээ нь “курсорыг зүүн таван үг зөөх” эсвэл “мөр төгсгөл рүү очих”</string>
+    <string name="voice_commands_help_text_select_description">Курсороос эхлэн текст сонгоно, жишээ нь “дараагийн 2 үг сонгох”, эсвэл талбар дахь текстийг сонгоно</string>
+    <string name="voice_commands_help_text_copy_description">Курсороос эхлэн текст хуулна, жишээ нь “өмнөх өгүүлбэр хуулах”, эсвэл талбар дахь текстийг хуулна</string>
+    <string name="voice_commands_help_text_cut_description">Курсороос эхлэн текст таслана, жишээ нь “догол мөр төгсгөл рүү таслах”</string>
+    <string name="voice_commands_help_text_delete_description">Курсороос эхлэн текст устгана, жишээ нь “сүүлийн 5 үг устгах”</string>
+    <string name="voice_commands_help_type_description">Текстийг бичнэ</string>
+    <string name="voice_commands_help_new_line_description">Шинэ мөр бичнэ, эсвэл нэг мөрт талбарын үйлдлийг гүйцэтгэнэ</string>
+    <string name="voice_commands_help_more_title">Апп, дуудлага, мессеж болон бусад</string>
+    <string name="voice_commands_help_more_description">Апп нээх, тушаал ажиллуулах, залгах, мессеж илгээх, дэлгэцийг тайлбарлах, тушаалуудыг холбох</string>
+    <string name="voice_commands_help_open_description">Аппыг нээнэ</string>
+    <string name="voice_commands_help_run_description">Тухайн нэртэй тушаал, макро эсвэл скриптийн тушаалыг ажиллуулна</string>
+    <string name="voice_commands_help_tap_description">Дэлгэц дээрх тухайн нэртэй зүйлийг идэвхжүүлнэ</string>
+    <string name="voice_commands_help_call_description">Харилцагч эсвэл утасны дугаар руу залгана</string>
+    <string name="voice_commands_help_message_description">Мессеж бичиж, уншиж өгнө; тийм гэж хэлбэл илгээнэ</string>
+    <string name="voice_commands_help_describe_screen_description">Дэлгэцийг тайлбарлана</string>
+    <string name="voice_commands_help_describe_image_description">Фокустай зургийг тайлбарлана</string>
+    <string name="voice_commands_help_send_image_description">Фокустай зургийг тайлбарлаж, тайлбарыг мессежээр илгээнэ</string>
+    <string name="voice_commands_help_send_screen_description">Дэлгэцийг тайлбарлаж, тайлбарыг мессежээр илгээнэ</string>
+    <string name="voice_commands_help_send_previous_description">Өмнөх тушаалын үр дүнг, жишээ нь тайлбарыг илгээнэ</string>
+    <string name="voice_commands_help_copy_result_description">Өмнөх тушаалын үр дүн эсвэл сүүлд хэлсэн хэллэгийг хуулна</string>
+    <string name="voice_commands_help_wait_description">Дараагийн тушаалын өмнө хүлээнэ</string>
+    <string name="voice_commands_help_chain">Хэд хэдэн тушаалыг дараахын аль нэгээр холбож, дараалан хэлнэ үү: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Жишээ нь: “нүүр дэлгэц рүү очих дараа нь Мессеж нээ”.</string>
+    <string name="voice_commands_help_placeholder_target">ЗОРИЛГО</string>
+    <string name="voice_commands_help_placeholder_units">НЭГЖҮҮД</string>
+    <string name="voice_commands_help_placeholder_unit">НЭГЖ</string>
+    <string name="voice_commands_help_placeholder_who">НЭР</string>
+    <string name="voice_commands_help_placeholder_who_and_text">НЭР МЕССЕЖ</string>
+    <string name="voice_commands_help_placeholder_text">ТЕКСТ</string>
+    <string name="voice_commands_help_placeholder_app">АПП</string>
+    <string name="voice_commands_help_placeholder_number">ТОО</string>
+    <string name="voice_commands_help_placeholder_command">ТУШААЛ</string>
+    <string name="voice_commands_help_placeholder_label">ЗҮЙЛ</string>
 </resources>

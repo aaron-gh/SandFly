@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Uiteenspreiden</string>
     <string name="gesture_trainer_kind_rotate">Draaien</string>
     <string name="gesture_trainer_kind_scrub">Snel heen en weer vegen</string>
+    <string name="gesture_trainer_try_gesture">Gebaar proberen</string>
 </resources>

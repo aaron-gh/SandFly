@@ -286,4 +286,44 @@
         <item>on doqquz</item>
         <item>iyirmi</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Bütün ifadələr Yardım və rəy, İstifadəçi təlimatı, Əlavə C: Səs əmrləri bölməsində verilib.</string>
+    <string name="voice_commands_help_text_field_title">Mətn sahəsindəki mətn</string>
+    <string name="voice_commands_help_text_field_description">Kursoru hərəkət etdirin, mətni bir neçə söz, cümlə və s. üzrə seçin, kopiyalayın, kəsin və ya silin</string>
+    <string name="voice_commands_help_text_field_units">Bunlar daxiletmə fokusu olan mətn sahəsinə aiddir. VAHİDLƏR 3 və ya beş kimi bir rəqəm və bunlardan biridir: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. VAHİD bunlardan biridir: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Kursoru vahidlər qədər irəli aparır, məsələn, «növbəti 3 söz»</string>
+    <string name="voice_commands_help_text_previous_description">Kursoru vahidlər qədər geri aparır, məsələn, «sola beş söz»</string>
+    <string name="voice_commands_help_text_start_description">Kursoru vahidin və ya mətnin əvvəlinə aparır</string>
+    <string name="voice_commands_help_text_end_description">Kursoru vahidin və ya mətnin sonuna aparır</string>
+    <string name="voice_commands_help_text_move_description">HƏDƏF yuxarıdakı ifadələrdən biridir, məsələn, «kursoru sola beş söz apar» və ya «sətir sonuna get»</string>
+    <string name="voice_commands_help_text_select_description">Mətni kursordan seçir, məsələn, «növbəti 2 söz seç», və ya sahədəki mətni</string>
+    <string name="voice_commands_help_text_copy_description">Mətni kursordan kopiyalayır, məsələn, «əvvəlki cümlə kopyala», və ya sahədəki mətni</string>
+    <string name="voice_commands_help_text_cut_description">Mətni kursordan kəsir, məsələn, «abzas sonuna kəs»</string>
+    <string name="voice_commands_help_text_delete_description">Mətni kursordan silir, məsələn, «sonuncu 5 söz sil»</string>
+    <string name="voice_commands_help_type_description">Mətni yazır</string>
+    <string name="voice_commands_help_new_line_description">Yeni sətir yazır və ya birsətirli sahənin əməliyyatını icra edir</string>
+    <string name="voice_commands_help_more_title">Tətbiqlər, zənglər, mesajlar və s.</string>
+    <string name="voice_commands_help_more_description">Tətbiqləri açın, əmrləri işə salın, zəng edin, mesaj göndərin, ekranı təsvir edin və əmrləri ardıcıl birləşdirin</string>
+    <string name="voice_commands_help_open_description">Tətbiqi açır</string>
+    <string name="voice_commands_help_run_description">Həmin adlı əmri, makronu və ya skript əmrini işə salır</string>
+    <string name="voice_commands_help_tap_description">Ekranda həmin adlı elementi aktiv edir</string>
+    <string name="voice_commands_help_call_description">Kontakta və ya telefon nömrəsinə zəng edir</string>
+    <string name="voice_commands_help_message_description">Mesaj yazır və onu oxuyur; «bəli» desəniz, göndərir</string>
+    <string name="voice_commands_help_describe_screen_description">Ekranı təsvir edir</string>
+    <string name="voice_commands_help_describe_image_description">Fokusdakı şəkli təsvir edir</string>
+    <string name="voice_commands_help_send_image_description">Fokusdakı şəkli təsvir edir və təsviri mesaj kimi göndərir</string>
+    <string name="voice_commands_help_send_screen_description">Ekranı təsvir edir və təsviri mesaj kimi göndərir</string>
+    <string name="voice_commands_help_send_previous_description">Əvvəlki əmrin nəticəsini göndərir, məsələn, təsviri</string>
+    <string name="voice_commands_help_copy_result_description">Əvvəlki əmrin nəticəsini və ya son səsləndirilən ifadəni kopiyalayır</string>
+    <string name="voice_commands_help_wait_description">Növbəti əmrdən əvvəl gözləyir</string>
+    <string name="voice_commands_help_chain">Bir neçə əmri ardıcıl deyin, bunlardan biri ilə birləşdirərək: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Məsələn: «əsas səhifəyə get sonra Mesajlar tətbiqini aç».</string>
+    <string name="voice_commands_help_placeholder_target">HƏDƏF</string>
+    <string name="voice_commands_help_placeholder_units">VAHİDLƏR</string>
+    <string name="voice_commands_help_placeholder_unit">VAHİD</string>
+    <string name="voice_commands_help_placeholder_who">AD</string>
+    <string name="voice_commands_help_placeholder_who_and_text">AD MESAJ</string>
+    <string name="voice_commands_help_placeholder_text">MƏTN</string>
+    <string name="voice_commands_help_placeholder_app">TƏTBİQ</string>
+    <string name="voice_commands_help_placeholder_number">RƏQƏM</string>
+    <string name="voice_commands_help_placeholder_command">ƏMR</string>
+    <string name="voice_commands_help_placeholder_label">ELEMENT</string>
 </resources>

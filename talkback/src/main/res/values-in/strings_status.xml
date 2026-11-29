@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Hanya jika mode pesawat aktif</string>
     <string name="status_item_hidden_screen">Layar tersembunyi</string>
     <string name="status_item_hidden_screen_summary">Hanya saat layar disembunyikan</string>
+    <string name="template_status_week_number">Minggu ke-<xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Hari</string>
+    <string name="status_item_date">Tanggal</string>
+    <string name="status_item_week_number">Nomor minggu</string>
 </resources>

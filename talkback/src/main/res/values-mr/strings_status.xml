@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">विमान मोड चालू असतानाच</string>
     <string name="status_item_hidden_screen">लपवलेली स्क्रीन</string>
     <string name="status_item_hidden_screen_summary">फक्त स्क्रीन लपवलेली असताना</string>
+    <string name="template_status_week_number">आठवडा <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">आठवड्याचा दिवस</string>
+    <string name="status_item_date">तारीख</string>
+    <string name="status_item_week_number">आठवडा क्रमांक</string>
 </resources>

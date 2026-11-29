@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Endast när flygplansläget är på</string>
     <string name="status_item_hidden_screen">Dold skärm</string>
     <string name="status_item_hidden_screen_summary">Endast när skärmen är dold</string>
+    <string name="template_status_week_number">Vecka <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Veckodag</string>
+    <string name="status_item_date">Datum</string>
+    <string name="status_item_week_number">Veckonummer</string>
 </resources>

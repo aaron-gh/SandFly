@@ -316,4 +316,44 @@
         <item>δεκαεννέα|δεκαεννιά</item>
         <item>είκοσι</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Όλες οι φράσεις αναφέρονται στο Βοήθεια και σχόλια, Οδηγός χρήσης, Παράρτημα C: Φωνητικές εντολές.</string>
+    <string name="voice_commands_help_text_field_title">Κείμενο σε πεδίο κειμένου</string>
+    <string name="voice_commands_help_text_field_description">Μετακίνηση του δρομέα και επιλογή, αντιγραφή, αποκοπή ή διαγραφή κειμένου κατά αριθμό λέξεων, προτάσεων και άλλα</string>
+    <string name="voice_commands_help_text_field_units">Αυτές οι φράσεις εφαρμόζονται στο πεδίο κειμένου με την εστίαση εισόδου. ΜΟΝΑΔΕΣ είναι ένας αριθμός, όπως 3 ή πέντε, και ένα από τα εξής: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ΜΟΝΑΔΑ είναι ένα από τα εξής: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Μετακινεί τον δρομέα μπροστά κατά τις μονάδες, όπως «επόμενες 3 λέξεις»</string>
+    <string name="voice_commands_help_text_previous_description">Μετακινεί τον δρομέα πίσω κατά τις μονάδες, όπως «αριστερά πέντε λέξεις»</string>
+    <string name="voice_commands_help_text_start_description">Μετακινεί τον δρομέα στην αρχή της μονάδας ή του κειμένου</string>
+    <string name="voice_commands_help_text_end_description">Μετακινεί τον δρομέα στο τέλος της μονάδας ή του κειμένου</string>
+    <string name="voice_commands_help_text_move_description">ΣΤΟΧΟΣ είναι μία από τις παραπάνω φράσεις, όπως «μετακίνησε αριστερά πέντε λέξεις» ή «πήγαινε στο τέλος της γραμμής»</string>
+    <string name="voice_commands_help_text_select_description">Επιλέγει το κείμενο από τον δρομέα, όπως «επίλεξε τις επόμενες 2 λέξεις», ή ένα κείμενο του πεδίου</string>
+    <string name="voice_commands_help_text_copy_description">Αντιγράφει το κείμενο από τον δρομέα, όπως «αντίγραψε την προηγούμενη πρόταση», ή ένα κείμενο του πεδίου</string>
+    <string name="voice_commands_help_text_cut_description">Αποκόπτει το κείμενο από τον δρομέα, όπως «κόψε στο τέλος της παραγράφου»</string>
+    <string name="voice_commands_help_text_delete_description">Διαγράφει το κείμενο από τον δρομέα, όπως «διέγραψε τις τελευταίες 5 λέξεις»</string>
+    <string name="voice_commands_help_type_description">Πληκτρολογεί το κείμενο</string>
+    <string name="voice_commands_help_new_line_description">Πληκτρολογεί νέα γραμμή ή εκτελεί την ενέργεια ενός πεδίου μίας γραμμής</string>
+    <string name="voice_commands_help_more_title">Εφαρμογές, κλήσεις, μηνύματα και άλλα</string>
+    <string name="voice_commands_help_more_description">Άνοιγμα εφαρμογών, εκτέλεση εντολών, κλήσεις, αποστολή μηνυμάτων, περιγραφή της οθόνης και αλυσίδες εντολών</string>
+    <string name="voice_commands_help_open_description">Ανοίγει την εφαρμογή</string>
+    <string name="voice_commands_help_run_description">Εκτελεί την εντολή, τη μακροεντολή ή την εντολή σεναρίου με αυτό το όνομα</string>
+    <string name="voice_commands_help_tap_description">Ενεργοποιεί το στοιχείο της οθόνης με αυτό το όνομα</string>
+    <string name="voice_commands_help_call_description">Καλεί μια επαφή ή έναν αριθμό τηλεφώνου</string>
+    <string name="voice_commands_help_message_description">Γράφει ένα μήνυμα και το διαβάζει· με «ναι» αποστέλλεται</string>
+    <string name="voice_commands_help_describe_screen_description">Περιγράφει την οθόνη</string>
+    <string name="voice_commands_help_describe_image_description">Περιγράφει την εστιασμένη εικόνα</string>
+    <string name="voice_commands_help_send_image_description">Περιγράφει την εστιασμένη εικόνα και στέλνει την περιγραφή ως μήνυμα</string>
+    <string name="voice_commands_help_send_screen_description">Περιγράφει την οθόνη και στέλνει την περιγραφή ως μήνυμα</string>
+    <string name="voice_commands_help_send_previous_description">Στέλνει το αποτέλεσμα της προηγούμενης εντολής, όπως μια περιγραφή</string>
+    <string name="voice_commands_help_copy_result_description">Αντιγράφει το αποτέλεσμα της προηγούμενης εντολής ή την τελευταία φράση που εκφωνήθηκε</string>
+    <string name="voice_commands_help_wait_description">Περιμένει πριν από την επόμενη εντολή</string>
+    <string name="voice_commands_help_chain">Πείτε πολλές εντολές τη μία μετά την άλλη, ενωμένες με ένα από τα εξής: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Για παράδειγμα: «αρχική σελίδα και μετά άνοιξε Μηνύματα».</string>
+    <string name="voice_commands_help_placeholder_target">ΣΤΟΧΟΣ</string>
+    <string name="voice_commands_help_placeholder_units">ΜΟΝΑΔΕΣ</string>
+    <string name="voice_commands_help_placeholder_unit">ΜΟΝΑΔΑ</string>
+    <string name="voice_commands_help_placeholder_who">ΟΝΟΜΑ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ΟΝΟΜΑ ΜΗΝΥΜΑ</string>
+    <string name="voice_commands_help_placeholder_text">ΚΕΙΜΕΝΟ</string>
+    <string name="voice_commands_help_placeholder_app">ΕΦΑΡΜΟΓΗ</string>
+    <string name="voice_commands_help_placeholder_number">ΑΡΙΘΜΟΣ</string>
+    <string name="voice_commands_help_placeholder_command">ΕΝΤΟΛΗ</string>
+    <string name="voice_commands_help_placeholder_label">ΣΤΟΙΧΕΙΟ</string>
 </resources>

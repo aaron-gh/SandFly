@@ -268,4 +268,44 @@
         <item>දහනවය</item>
         <item>විස්ස</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">සෑම වැකිකඩක්ම “උදවු සහ ප්‍රතිපෝෂණ”, “පරිශීලක මාර්ගෝපදේශය”, “උපග්‍රන්ථය C: කටහඬ විධාන” හි ලැයිස්තුගත කර ඇත.</string>
+    <string name="voice_commands_help_text_field_title">පෙළ ක්ෂේත්‍රයක ඇති පෙළ</string>
+    <string name="voice_commands_help_text_field_description">වචන, වාක්‍ය සහ තවත් ගණනකින් කර්සරය ගෙන යන්න, සහ පෙළ තෝරන්න, පිටපත් කරන්න, කපන්න හෝ මකන්න</string>
+    <string name="voice_commands_help_text_field_units">මේවා ආදාන නාභිගත කිරීම ඇති පෙළ ක්ෂේත්‍රයේ ක්‍රියා කරයි. ඒකක යනු 3 හෝ පහ වැනි අංකයක් සහ මේවායින් එකකි: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ඒකකය යනු මේවායින් එකකි: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">කර්සරය ඒකක ඔස්සේ ඉදිරියට ගෙන යයි, උදා. “ඊළඟ වචන 3”</string>
+    <string name="voice_commands_help_text_previous_description">කර්සරය ඒකක ඔස්සේ පසුපසට ගෙන යයි, උදා. “වමට වචන පහ”</string>
+    <string name="voice_commands_help_text_start_description">කර්සරය ඒකකයේ හෝ පෙළේ ආරම්භයට ගෙන යයි</string>
+    <string name="voice_commands_help_text_end_description">කර්සරය ඒකකයේ හෝ පෙළේ අවසානයට ගෙන යයි</string>
+    <string name="voice_commands_help_text_move_description">ඉලක්කය යනු ඉහත වැකිකඩවලින් එකකි, උදා. “කර්සරය වමට වචන පහ වෙත ගෙන යන්න” හෝ “පේළියේ අගට යන්න”</string>
+    <string name="voice_commands_help_text_select_description">කර්සරයේ සිට පෙළ තෝරයි, උදා. “ඊළඟ වචන 2 තෝරන්න”, හෝ ක්ෂේත්‍රයේ ඇති පෙළක්</string>
+    <string name="voice_commands_help_text_copy_description">කර්සරයේ සිට පෙළ පිටපත් කරයි, උදා. “කලින් වාක්‍යය පිටපත් කරන්න”, හෝ ක්ෂේත්‍රයේ ඇති පෙළක්</string>
+    <string name="voice_commands_help_text_cut_description">කර්සරයේ සිට පෙළ කපයි, උදා. “ඡේදයේ අගට කපන්න”</string>
+    <string name="voice_commands_help_text_delete_description">කර්සරයේ සිට පෙළ මකයි, උදා. “කලින් වචන 5 මකන්න”</string>
+    <string name="voice_commands_help_type_description">පෙළ ටයිප් කරයි</string>
+    <string name="voice_commands_help_new_line_description">නව පේළියක් ටයිප් කරයි, හෝ එක් පේළියක ක්ෂේත්‍රයක ක්‍රියාව සිදු කරයි</string>
+    <string name="voice_commands_help_more_title">යෙදුම්, ඇමතුම්, පණිවිඩ සහ තවත්</string>
+    <string name="voice_commands_help_more_description">යෙදුම් විවෘත කරන්න, විධාන ක්‍රියාත්මක කරන්න, අමතන්න, පණිවිඩ යවන්න, තිරය විස්තර කරන්න, සහ විධාන එකට සම්බන්ධ කරන්න</string>
+    <string name="voice_commands_help_open_description">යෙදුම විවෘත කරයි</string>
+    <string name="voice_commands_help_run_description">එම නම ඇති විධානය, මැක්‍රෝව හෝ ස්ක්‍රිප්ට් විධානය ක්‍රියාත්මක කරයි</string>
+    <string name="voice_commands_help_tap_description">තිරයේ එම නම ඇති අයිතමය සක්‍රිය කරයි</string>
+    <string name="voice_commands_help_call_description">සම්බන්ධතාවයක් හෝ දුරකථන අංකයක් අමතයි</string>
+    <string name="voice_commands_help_message_description">පණිවිඩයක් ලියා එය කියවයි; “ඔව්” කීමෙන් එය යවයි</string>
+    <string name="voice_commands_help_describe_screen_description">තිරය විස්තර කරයි</string>
+    <string name="voice_commands_help_describe_image_description">නාභිගත රූපය විස්තර කරයි</string>
+    <string name="voice_commands_help_send_image_description">නාභිගත රූපය විස්තර කර විස්තරය පණිවිඩයක් ලෙස යවයි</string>
+    <string name="voice_commands_help_send_screen_description">තිරය විස්තර කර විස්තරය පණිවිඩයක් ලෙස යවයි</string>
+    <string name="voice_commands_help_send_previous_description">පෙර විධානයේ ප්‍රතිඵලය යවයි, උදා. විස්තරයක්</string>
+    <string name="voice_commands_help_copy_result_description">පෙර විධානයේ ප්‍රතිඵලය හෝ අවසන් වරට කථනය කළ වැකිකඩ පිටපත් කරයි</string>
+    <string name="voice_commands_help_wait_description">ඊළඟ විධානයට පෙර රැඳී සිටියි</string>
+    <string name="voice_commands_help_chain">විධාන කිහිපයක් එකින් එක කියන්න, මේවායින් එකකින් සම්බන්ධ කර: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. උදාහරණයක් ලෙස: “මුල් පිටුවට යන්න ඉන්පසු පණිවිඩ විවෘත කරන්න”.</string>
+    <string name="voice_commands_help_placeholder_target">ඉලක්කය</string>
+    <string name="voice_commands_help_placeholder_units">ඒකක</string>
+    <string name="voice_commands_help_placeholder_unit">ඒකකය</string>
+    <string name="voice_commands_help_placeholder_who">නම</string>
+    <string name="voice_commands_help_placeholder_who_and_text">නම පණිවිඩය</string>
+    <string name="voice_commands_help_placeholder_text">පෙළ</string>
+    <string name="voice_commands_help_placeholder_app">යෙදුම</string>
+    <string name="voice_commands_help_placeholder_number">අංකය</string>
+    <string name="voice_commands_help_placeholder_command">විධානය</string>
+    <string name="voice_commands_help_placeholder_label">අයිතමය</string>
 </resources>

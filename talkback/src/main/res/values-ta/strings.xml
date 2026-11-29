@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">கீழ் விளிம்பை மெனுவாகப் பயன்படுத்து</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, மேல் விளிம்பு</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, கீழ் விளிம்பு</string>
+    <string name="summary_pref_play_installer_not_recorded">ஆன், ஆனால் SandFly தன்னை Shizuku மூலம் மீண்டும் நிறுவியபோது Android, Google Play ஐ நிறுவியாகப் பதிவு செய்யவில்லை.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">கடைசியாக வாசித்த சொற்றொடரைக் கிளிப்போர்டில் சேர்</string>
+    <string name="shortcut_copy_to_start_of_document">ஆவணத்தின் தொடக்கம் வரை நகலெடு</string>
+    <string name="shortcut_copy_to_end_of_document">ஆவணத்தின் முடிவு வரை நகலெடு</string>
+    <string name="shortcut_delete_to_start_of_document">ஆவணத்தின் தொடக்கம் வரை நீக்கு</string>
+    <string name="shortcut_delete_to_end_of_document">ஆவணத்தின் முடிவு வரை நீக்கு</string>
+    <string name="shortcut_previous_keyboard">முந்தைய கீபோர்டு</string>
+    <string name="clipboard_history_settings">அமைப்புகள்</string>
+    <string name="clipboard_history_max_entries">அதிகபட்ச உரைகள், 1 முதல் <xliff:g id="max" example="5000">%1$d</xliff:g> வரை</string>
+    <string name="clipboard_history_days">வைத்திருக்கும் நாட்கள்</string>
+    <string name="clipboard_history_days_unlimited">வரம்பற்றது</string>
+    <string name="title_pref_tap_hold_time">தட்டிப் பிடித்திருக்கும் நேரம்</string>
+    <string name="title_pref_android_gesture_navigation">Android வழிசெலுத்தல் சைகைகளைப் பயன்படுத்து</string>
+    <string name="summary_pref_android_gesture_navigation">கீழ், இடது, வலது விளிம்புகளிலிருந்து தொடங்கும் ஸ்வைப்களை Android க்கு அனுப்பும். விளிம்பு மற்றும் மூலைச் சைகைகளை முடக்கும்.</string>
 </resources>

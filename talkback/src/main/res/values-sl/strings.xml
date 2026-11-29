@@ -3015,4 +3015,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Uporaba spodnjega roba kot menija</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, zgornji rob</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, spodnji rob</string>
+    <string name="summary_pref_play_installer_not_recorded">Vklopljeno, vendar Android ni zabeležil Google Play kot namestitveni program, ko se je SandFly znova namestil prek Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Dodaj nazadnje izgovorjeno frazo v odložišče</string>
+    <string name="shortcut_copy_to_start_of_document">Kopiraj do začetka dokumenta</string>
+    <string name="shortcut_copy_to_end_of_document">Kopiraj do konca dokumenta</string>
+    <string name="shortcut_delete_to_start_of_document">Izbriši do začetka dokumenta</string>
+    <string name="shortcut_delete_to_end_of_document">Izbriši do konca dokumenta</string>
+    <string name="shortcut_previous_keyboard">Prejšnja tipkovnica</string>
+    <string name="clipboard_history_settings">Nastavitve</string>
+    <string name="clipboard_history_max_entries">Največ besedil, od 1 do <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Dnevi hranjenja</string>
+    <string name="clipboard_history_days_unlimited">Neomejeno</string>
+    <string name="title_pref_tap_hold_time">Čas pridržanja po dotiku</string>
+    <string name="title_pref_android_gesture_navigation">Uporabi navigacijske poteze sistema Android</string>
+    <string name="summary_pref_android_gesture_navigation">Vlečenja s spodnjega, levega in desnega roba preda sistemu Android. Izklopi poteze robov in kotov.</string>
 </resources>

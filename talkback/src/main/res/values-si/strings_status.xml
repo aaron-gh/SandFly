@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">ගුවන් යානා මාදිලිය ක්‍රියාත්මක විට පමණි</string>
     <string name="status_item_hidden_screen">සැඟවූ තිරය</string>
     <string name="status_item_hidden_screen_summary">තිරය සඟවා ඇති විට පමණි</string>
+    <string name="template_status_week_number">සතිය <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">සතියේ දිනය</string>
+    <string name="status_item_date">දිනය</string>
+    <string name="status_item_week_number">සති අංකය</string>
 </resources>

@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">მწკრივი <xliff:g id="row">%1$d</xliff:g> <xliff:g id="row_count">%2$d</xliff:g>-დან, სვეტი <xliff:g id="column">%3$d</xliff:g> <xliff:g id="column_count">%4$d</xliff:g>-დან</string>
     <string name="speak_position_none">პოზიცია არ არის</string>
     <string name="gesture_layout_blackberry">BlackBerry-ის ჟესტები</string>
+    <string name="gesture_layout_import_title">ჩანაცვლდეს ჟესტები?</string>
+    <string name="gesture_layout_import_message">ფაილის ჟესტები ჩაანაცვლებს <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>-ის ჟესტებს. ჟესტები, რომლებიც ფაილში არ არის, არ იცვლება.</string>
 </resources>

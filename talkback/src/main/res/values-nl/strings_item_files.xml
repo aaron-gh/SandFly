@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> aangepast brailleteken</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> aangepaste brailletekens</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Gebarenprofielen na het eerste</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gebaar</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gebaren</item>
+    </plurals>
 </resources>

@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Gunakan gerakan BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Gerakan BlackBerry mirip dengan gerakan pembaca layar BlackBerry 10. Gerakan ini kemungkinan terasa asing jika Anda belum pernah menggunakan BlackBerry 10. Untuk kembali, setel Gerakan > Tata letak gerakan ke Gerakan SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Gunakan</string>
+    <string name="quick_tasks_not_included">Tidak ada di Tugas Cepat</string>
+    <string name="title_pref_reset_quick_tasks">Setel ulang Tugas Cepat</string>
+    <string name="quick_tasks_reset_confirm">Setel ulang Tugas Cepat ke perintah default?</string>
 </resources>

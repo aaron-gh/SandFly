@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Használja a BlackBerry-kézmozdulatokat?</string>
     <string name="blackberry_gestures_confirm_message">A BlackBerry-kézmozdulatok a BlackBerry 10 képernyőolvasójának kézmozdulataihoz hasonlók. Ezek valószínűleg ismeretlenek, ha nem használta a BlackBerry 10-et. A visszaváltáshoz a Kézmozdulatok > Kézmozdulat-elrendezés beállításnál válassza ezt: SandFly-kézmozdulatok.</string>
     <string name="blackberry_gestures_confirm_button">Használat</string>
+    <string name="quick_tasks_not_included">Nem része a Gyors feladatoknak</string>
+    <string name="title_pref_reset_quick_tasks">Gyors feladatok visszaállítása</string>
+    <string name="quick_tasks_reset_confirm">Visszaállítja a Gyors feladatok alapértelmezett parancsait?</string>
 </resources>

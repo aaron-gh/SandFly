@@ -277,4 +277,44 @@
         <item>उन्नाइस</item>
         <item>बीस</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">सबै वाक्यांशहरू मद्दत र प्रतिक्रिया, प्रयोगकर्ता गाइड, परिशिष्ट C: बोलेर दिइने निर्देशनहरू मा सूचीबद्ध छन्।</string>
+    <string name="voice_commands_help_text_field_title">टेक्स्ट फिल्डको टेक्स्ट</string>
+    <string name="voice_commands_help_text_field_description">निश्चित सङ्ख्याका शब्द, वाक्य र अन्य एकाइअनुसार कर्सर सार्नुहोस्, र टेक्स्ट चयन, कपी, काट्ने वा मेटाउने गर्नुहोस्</string>
+    <string name="voice_commands_help_text_field_units">यी इनपुट फोकस भएको टेक्स्ट फिल्डमा काम गर्छन्। एकाइहरू भनेको 3 वा पाँच जस्तो सङ्ख्या र यीमध्ये एउटा हो: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>। एकाइ भनेको यीमध्ये एउटा हो: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>।</string>
+    <string name="voice_commands_help_text_next_description">कर्सरलाई एकाइहरूअनुसार अगाडि सार्छ, जस्तै “अर्को 3 शब्द”</string>
+    <string name="voice_commands_help_text_previous_description">कर्सरलाई एकाइहरूअनुसार पछाडि सार्छ, जस्तै “बायाँ पाँच शब्द”</string>
+    <string name="voice_commands_help_text_start_description">कर्सरलाई एकाइ वा टेक्स्टको सुरुमा सार्छ</string>
+    <string name="voice_commands_help_text_end_description">कर्सरलाई एकाइ वा टेक्स्टको अन्त्यमा सार्छ</string>
+    <string name="voice_commands_help_text_move_description">लक्ष्य भनेको माथिका वाक्यांशमध्ये एउटा हो, जस्तै “कर्सर बायाँ पाँच शब्द सार्नुहोस्” वा “लाइनको अन्त्यमा जानुहोस्”</string>
+    <string name="voice_commands_help_text_select_description">कर्सरदेखिको टेक्स्ट चयन गर्छ, जस्तै “अर्को 2 शब्द चयन गर्नुहोस्”, वा फिल्डको कुनै टेक्स्ट</string>
+    <string name="voice_commands_help_text_copy_description">कर्सरदेखिको टेक्स्ट कपी गर्छ, जस्तै “अघिल्लो वाक्य कपी गर्नुहोस्”, वा फिल्डको कुनै टेक्स्ट</string>
+    <string name="voice_commands_help_text_cut_description">कर्सरदेखिको टेक्स्ट काट्छ, जस्तै “अनुच्छेदको अन्त्यमा काट्नुहोस्”</string>
+    <string name="voice_commands_help_text_delete_description">कर्सरदेखिको टेक्स्ट मेटाउँछ, जस्तै “पछिल्लो 5 शब्द मेट्नुहोस्”</string>
+    <string name="voice_commands_help_type_description">टेक्स्ट टाइप गर्छ</string>
+    <string name="voice_commands_help_new_line_description">नयाँ लाइन टाइप गर्छ, वा एक लाइनको फिल्डको कार्य गर्छ</string>
+    <string name="voice_commands_help_more_title">एप, कल, सन्देश र थप</string>
+    <string name="voice_commands_help_more_description">एप खोल्ने, आदेश चलाउने, कल गर्ने, सन्देश पठाउने, स्क्रिन वर्णन गर्ने र आदेशहरू जोड्ने</string>
+    <string name="voice_commands_help_open_description">एप खोल्छ</string>
+    <string name="voice_commands_help_run_description">त्यो नामको आदेश, म्याक्रो वा स्क्रिप्ट आदेश चलाउँछ</string>
+    <string name="voice_commands_help_tap_description">स्क्रिनमा त्यो नामको वस्तु सक्रिय गर्छ</string>
+    <string name="voice_commands_help_call_description">सम्पर्क वा फोन नम्बरमा कल गर्छ</string>
+    <string name="voice_commands_help_message_description">सन्देश लेख्छ र पढेर सुनाउँछ; हो भन्दा पठाइन्छ</string>
+    <string name="voice_commands_help_describe_screen_description">स्क्रिन वर्णन गर्छ</string>
+    <string name="voice_commands_help_describe_image_description">फोकस गरिएको फोटो वर्णन गर्छ</string>
+    <string name="voice_commands_help_send_image_description">फोकस गरिएको फोटो वर्णन गर्छ र वर्णनलाई सन्देशको रूपमा पठाउँछ</string>
+    <string name="voice_commands_help_send_screen_description">स्क्रिन वर्णन गर्छ र वर्णनलाई सन्देशको रूपमा पठाउँछ</string>
+    <string name="voice_commands_help_send_previous_description">अघिल्लो आदेशको नतिजा पठाउँछ, जस्तै वर्णन</string>
+    <string name="voice_commands_help_copy_result_description">अघिल्लो आदेशको नतिजा वा अन्तिम पटक बोलिएको वाक्यांश कपी गर्छ</string>
+    <string name="voice_commands_help_wait_description">अर्को आदेशअघि पर्खन्छ</string>
+    <string name="voice_commands_help_chain">यीमध्ये एउटाले जोडेर धेरै आदेशहरू एकपछि अर्को गरी भन्नुहोस्: <xliff:g id="words" example="then, and then">%1$s</xliff:g>। उदाहरणका लागि: “होममा जानुहोस् त्यसपछि सन्देशहरू खोल्नुहोस्”।</string>
+    <string name="voice_commands_help_placeholder_target">लक्ष्य</string>
+    <string name="voice_commands_help_placeholder_units">एकाइहरू</string>
+    <string name="voice_commands_help_placeholder_unit">एकाइ</string>
+    <string name="voice_commands_help_placeholder_who">नाम</string>
+    <string name="voice_commands_help_placeholder_who_and_text">नाम सन्देश</string>
+    <string name="voice_commands_help_placeholder_text">टेक्स्ट</string>
+    <string name="voice_commands_help_placeholder_app">एप</string>
+    <string name="voice_commands_help_placeholder_number">नम्बर</string>
+    <string name="voice_commands_help_placeholder_command">आदेश</string>
+    <string name="voice_commands_help_placeholder_label">वस्तु</string>
 </resources>

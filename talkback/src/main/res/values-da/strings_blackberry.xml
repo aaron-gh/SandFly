@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Brug BlackBerry-bevægelser?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-bevægelser ligner bevægelserne fra BlackBerry 10-skærmlæseren. De er sandsynligvis ukendte, hvis du ikke har brugt BlackBerry 10. Du kan skifte tilbage ved at indstille Bevægelser > Bevægelseslayout til SandFly-bevægelser.</string>
     <string name="blackberry_gestures_confirm_button">Brug</string>
+    <string name="quick_tasks_not_included">Ikke i Hurtige opgaver</string>
+    <string name="title_pref_reset_quick_tasks">Nulstil Hurtige opgaver</string>
+    <string name="quick_tasks_reset_confirm">Vil du nulstille Hurtige opgaver til standardkommandoerne?</string>
 </resources>

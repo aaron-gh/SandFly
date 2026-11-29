@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry ඉංගිත භාවිත කරන්නද?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry ඉංගිත BlackBerry 10 තිර කියවනයේ ඉංගිතවලට සමානයි. ඔබ BlackBerry 10 භාවිත කර නොමැති නම් ඒවා ඔබට නුහුරු විය හැක. ආපසු යාමට, ඉංගිත > ඉංගිත පිරිසැලසුම SandFly ඉංගිත ලෙස සකසන්න.</string>
     <string name="blackberry_gestures_confirm_button">භාවිත කරන්න</string>
+    <string name="quick_tasks_not_included">ඉක්මන් කාර්යයන්හි නැත</string>
+    <string name="title_pref_reset_quick_tasks">ඉක්මන් කාර්යයන් යළි සකසන්න</string>
+    <string name="quick_tasks_reset_confirm">ඉක්මන් කාර්යයන් පෙරනිමි විධානවලට යළි සකසන්නද?</string>
 </resources>

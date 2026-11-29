@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">လေယာဉ်ပျံမုဒ်ကို ဖွင့်ထားမှသာ</string>
     <string name="status_item_hidden_screen">ဝှက်ထားသော ဖန်သားပြင်</string>
     <string name="status_item_hidden_screen_summary">ဖန်သားပြင် ဝှက်ထားချိန်တွင်သာ</string>
+    <string name="template_status_week_number">အပတ် <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">ရက်သတ္တပတ်ရှိ နေ့</string>
+    <string name="status_item_date">ရက်စွဲ</string>
+    <string name="status_item_week_number">အပတ် နံပါတ်</string>
 </resources>

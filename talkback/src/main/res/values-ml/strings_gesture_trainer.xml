@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">പരത്തലുകൾ</string>
     <string name="gesture_trainer_kind_rotate">തിരിക്കലുകൾ</string>
     <string name="gesture_trainer_kind_scrub">സ്‌ക്രബുകൾ</string>
+    <string name="gesture_trainer_try_gesture">ജെസ്‌ച്ചർ പരീക്ഷിക്കുക</string>
 </resources>

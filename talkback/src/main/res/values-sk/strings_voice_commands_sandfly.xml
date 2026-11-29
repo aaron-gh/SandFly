@@ -302,4 +302,44 @@
         <item>devätnásť</item>
         <item>dvadsať</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Všetky frázy sú uvedené v sekcii „Pomocník a spätná väzba“, „Používateľská príručka“, „Príloha C: Hlasové príkazy“.</string>
+    <string name="voice_commands_help_text_field_title">Text v textovom poli</string>
+    <string name="voice_commands_help_text_field_description">Posúvanie kurzora a výber, kopírovanie, vystrihovanie alebo odstraňovanie textu o počet slov, viet a ďalších jednotiek</string>
+    <string name="voice_commands_help_text_field_units">Tieto príkazy pôsobia na textové pole so vstupným zameraním. JEDNOTKY je číslo, napríklad 3 alebo päť, a jedno z: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. JEDNOTKA je jedno z: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Posunie kurzor dopredu o jednotky, napríklad „ďalšie 3 slová“</string>
+    <string name="voice_commands_help_text_previous_description">Posunie kurzor dozadu o jednotky, napríklad „doľava o päť slov“</string>
+    <string name="voice_commands_help_text_start_description">Posunie kurzor na začiatok jednotky alebo textu</string>
+    <string name="voice_commands_help_text_end_description">Posunie kurzor na koniec jednotky alebo textu</string>
+    <string name="voice_commands_help_text_move_description">CIEĽ je jedna z fráz vyššie, napríklad „presuň kurzor doľava o päť slov“ alebo „choď na koniec riadka“</string>
+    <string name="voice_commands_help_text_select_description">Vyberie text od kurzora, napríklad „vyber ďalšie 2 slová“, alebo text v poli</string>
+    <string name="voice_commands_help_text_copy_description">Skopíruje text od kurzora, napríklad „skopíruj predchádzajúcu vetu“, alebo text v poli</string>
+    <string name="voice_commands_help_text_cut_description">Vystrihne text od kurzora, napríklad „vystrihni na koniec odseku“</string>
+    <string name="voice_commands_help_text_delete_description">Odstráni text od kurzora, napríklad „zmaž posledných 5 slov“</string>
+    <string name="voice_commands_help_type_description">Napíše text</string>
+    <string name="voice_commands_help_new_line_description">Napíše nový riadok alebo vykoná akciu jednoriadkového poľa</string>
+    <string name="voice_commands_help_more_title">Aplikácie, hovory, správy a ďalšie</string>
+    <string name="voice_commands_help_more_description">Otváranie aplikácií, spúšťanie príkazov, volanie, odosielanie správ, opis obrazovky a reťazenie príkazov</string>
+    <string name="voice_commands_help_open_description">Otvorí aplikáciu</string>
+    <string name="voice_commands_help_run_description">Spustí príkaz, makro alebo príkaz skriptu s týmto názvom</string>
+    <string name="voice_commands_help_tap_description">Aktivuje položku na obrazovke s týmto názvom</string>
+    <string name="voice_commands_help_call_description">Zavolá kontaktu alebo na telefónne číslo</string>
+    <string name="voice_commands_help_message_description">Napíše správu a prečíta ju; po odpovedi „áno“ sa odošle</string>
+    <string name="voice_commands_help_describe_screen_description">Opíše obrazovku</string>
+    <string name="voice_commands_help_describe_image_description">Opíše zameraný obrázok</string>
+    <string name="voice_commands_help_send_image_description">Opíše zameraný obrázok a odošle opis ako správu</string>
+    <string name="voice_commands_help_send_screen_description">Opíše obrazovku a odošle opis ako správu</string>
+    <string name="voice_commands_help_send_previous_description">Odošle výsledok predchádzajúceho príkazu, napríklad opis</string>
+    <string name="voice_commands_help_copy_result_description">Skopíruje výsledok predchádzajúceho príkazu alebo poslednú vyslovenú frázu</string>
+    <string name="voice_commands_help_wait_description">Počká pred ďalším príkazom</string>
+    <string name="voice_commands_help_chain">Povedzte niekoľko príkazov za sebou, spojených jedným z: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Napríklad: „plocha a potom otvor Správy“.</string>
+    <string name="voice_commands_help_placeholder_target">CIEĽ</string>
+    <string name="voice_commands_help_placeholder_units">JEDNOTKY</string>
+    <string name="voice_commands_help_placeholder_unit">JEDNOTKA</string>
+    <string name="voice_commands_help_placeholder_who">MENO</string>
+    <string name="voice_commands_help_placeholder_who_and_text">MENO SPRÁVA</string>
+    <string name="voice_commands_help_placeholder_text">TEXT</string>
+    <string name="voice_commands_help_placeholder_app">APLIKÁCIA</string>
+    <string name="voice_commands_help_placeholder_number">ČÍSLO</string>
+    <string name="voice_commands_help_placeholder_command">PRÍKAZ</string>
+    <string name="voice_commands_help_placeholder_label">POLOŽKA</string>
 </resources>

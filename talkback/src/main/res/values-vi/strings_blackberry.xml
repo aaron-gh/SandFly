@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Sử dụng cử chỉ BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Cử chỉ BlackBerry tương tự như cử chỉ của trình đọc màn hình BlackBerry 10. Nếu bạn chưa từng dùng BlackBerry 10, có thể bạn sẽ không quen với chúng. Để quay lại, hãy đặt Cử chỉ > Bố cục cử chỉ thành Cử chỉ SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Sử dụng</string>
+    <string name="quick_tasks_not_included">Không có trong Tác vụ nhanh</string>
+    <string name="title_pref_reset_quick_tasks">Đặt lại Tác vụ nhanh</string>
+    <string name="quick_tasks_reset_confirm">Đặt lại Tác vụ nhanh về các lệnh mặc định?</string>
 </resources>

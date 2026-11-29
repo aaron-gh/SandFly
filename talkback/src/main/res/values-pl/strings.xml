@@ -2845,4 +2845,16 @@
     <string name="title_pref_edge_menu_bottom_switch">Używaj dolnej krawędzi jako menu</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, górna krawędź</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, dolna krawędź</string>
+    <string name="summary_pref_play_installer_not_recorded">Włączone, ale Android nie zapisał Google Play jako źródła instalacji, gdy SandFly zainstalował się ponownie przez Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Dodaj ostatnią wypowiedź do schowka</string>
+    <string name="shortcut_copy_to_start_of_document">Kopiuj do początku dokumentu</string>
+    <string name="shortcut_copy_to_end_of_document">Kopiuj do końca dokumentu</string>
+    <string name="shortcut_delete_to_start_of_document">Usuń do początku dokumentu</string>
+    <string name="shortcut_delete_to_end_of_document">Usuń do końca dokumentu</string>
+    <string name="shortcut_previous_keyboard">Poprzednia klawiatura</string>
+    <string name="clipboard_history_settings">Ustawienia</string>
+    <string name="clipboard_history_max_entries">Maksymalna liczba tekstów, od 1 do <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Dni przechowywania</string>
+    <string name="clipboard_history_days_unlimited">Bez limitu</string>
+    <string name="title_pref_tap_hold_time">Czas przytrzymania po naciśnięciu</string>
 </resources>

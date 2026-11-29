@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Tik tada, kai įjungtas lėktuvo režimas</string>
     <string name="status_item_hidden_screen">Paslėptas ekranas</string>
     <string name="status_item_hidden_screen_summary">Tik kai ekranas paslėptas</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g> savaitė</string>
+    <string name="status_item_day_of_week">Savaitės diena</string>
+    <string name="status_item_date">Data</string>
+    <string name="status_item_week_number">Savaitės numeris</string>
 </resources>

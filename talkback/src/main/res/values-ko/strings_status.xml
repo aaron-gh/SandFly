@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">비행기 모드가 켜져 있을 때만</string>
     <string name="status_item_hidden_screen">화면 숨김</string>
     <string name="status_item_hidden_screen_summary">화면이 숨겨져 있을 때만</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>주차</string>
+    <string name="status_item_day_of_week">요일</string>
+    <string name="status_item_date">날짜</string>
+    <string name="status_item_week_number">주차</string>
 </resources>

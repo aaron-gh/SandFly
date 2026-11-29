@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">از اشاره‌های BlackBerry استفاده شود؟</string>
     <string name="blackberry_gestures_confirm_message">اشاره‌های BlackBerry مشابه اشاره‌های صفحه‌خوان BlackBerry 10 هستند. اگر از BlackBerry 10 استفاده نکرده‌اید، احتمالاً با آن‌ها آشنا نیستید. برای بازگشت، اشاره‌ها > چیدمان اشاره‌ها را روی اشاره‌های SandFly تنظیم کنید.</string>
     <string name="blackberry_gestures_confirm_button">استفاده</string>
+    <string name="quick_tasks_not_included">خارج از کارهای سریع</string>
+    <string name="title_pref_reset_quick_tasks">بازنشانی کارهای سریع</string>
+    <string name="quick_tasks_reset_confirm">کارهای سریع به فرمان‌های پیش‌فرض بازنشانی شود؟</string>
 </resources>

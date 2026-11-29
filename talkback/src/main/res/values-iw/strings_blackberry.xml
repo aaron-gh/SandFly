@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">להשתמש בתנועות של BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">התנועות של BlackBerry דומות לתנועות של קורא המסך של BlackBerry 10. סביר להניח שהן לא יהיו מוכרות למי שלא השתמש ב-BlackBerry 10. כדי לחזור, יש להגדיר את תנועות > פריסת התנועות לערך התנועות של SandFly.</string>
     <string name="blackberry_gestures_confirm_button">שימוש</string>
+    <string name="quick_tasks_not_included">לא במשימות מהירות</string>
+    <string name="title_pref_reset_quick_tasks">איפוס המשימות המהירות</string>
+    <string name="quick_tasks_reset_confirm">לאפס את המשימות המהירות לפקודות ברירת המחדל?</string>
 </resources>

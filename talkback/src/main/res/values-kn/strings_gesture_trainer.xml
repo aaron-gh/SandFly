@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">ಹರಡುವಿಕೆಗಳು</string>
     <string name="gesture_trainer_kind_rotate">ತಿರುಗಿಸುವಿಕೆಗಳು</string>
     <string name="gesture_trainer_kind_scrub">ಸ್ಕ್ರಬ್‌ಗಳು</string>
+    <string name="gesture_trainer_try_gesture">ಜೆಸ್ಚರ್ ಪ್ರಯತ್ನಿಸಿ</string>
 </resources>

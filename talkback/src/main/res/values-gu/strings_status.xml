@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">માત્ર એરપ્લેન મોડ ચાલુ હોય ત્યારે</string>
     <string name="status_item_hidden_screen">છુપાવેલી સ્ક્રીન</string>
     <string name="status_item_hidden_screen_summary">ફક્ત સ્ક્રીન છુપાવેલી હોય ત્યારે</string>
+    <string name="template_status_week_number">અઠવાડિયું <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">અઠવાડિયાનો દિવસ</string>
+    <string name="status_item_date">તારીખ</string>
+    <string name="status_item_week_number">અઠવાડિયાનો નંબર</string>
 </resources>

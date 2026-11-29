@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Aralamalar</string>
     <string name="gesture_trainer_kind_rotate">Fırlatmalar</string>
     <string name="gesture_trainer_kind_scrub">Silmələr</string>
+    <string name="gesture_trainer_try_gesture">Jesti sınayın</string>
 </resources>

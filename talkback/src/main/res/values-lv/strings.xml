@@ -2986,4 +2986,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Izmantot apakšējo malu kā izvēlni</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, augšējā mala</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, apakšējā mala</string>
+    <string name="summary_pref_play_installer_not_recorded">Ieslēgts, bet Android nereģistrēja Google Play kā instalētāju, kad SandFly sevi atkārtoti instalēja, izmantojot Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Pievienot pēdējo izrunāto frāzi starpliktuvei</string>
+    <string name="shortcut_copy_to_start_of_document">Kopēt līdz dokumenta sākumam</string>
+    <string name="shortcut_copy_to_end_of_document">Kopēt līdz dokumenta beigām</string>
+    <string name="shortcut_delete_to_start_of_document">Dzēst līdz dokumenta sākumam</string>
+    <string name="shortcut_delete_to_end_of_document">Dzēst līdz dokumenta beigām</string>
+    <string name="shortcut_previous_keyboard">Iepriekšējā tastatūra</string>
+    <string name="clipboard_history_settings">Iestatījumi</string>
+    <string name="clipboard_history_max_entries">Maksimālais tekstu skaits, no 1 līdz <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Glabāšanas dienas</string>
+    <string name="clipboard_history_days_unlimited">Neierobežoti</string>
+    <string name="title_pref_tap_hold_time">Pieskāriena un turēšanas laiks</string>
+    <string name="title_pref_android_gesture_navigation">Izmantot Android navigācijas žestus</string>
+    <string name="summary_pref_android_gesture_navigation">Nodod Android vilkšanas no apakšējās, kreisās un labās malas. Izslēdz malu un stūru žestus.</string>
 </resources>

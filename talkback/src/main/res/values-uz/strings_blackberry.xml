@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry imo-ishoralaridan foydalanilsinmi?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry imo-ishoralari BlackBerry 10 ekrandan oʻqish vositasining imo-ishoralariga oʻxshaydi. Agar BlackBerry 10 dan foydalanmagan boʻlsangiz, ular sizga notanish boʻlishi mumkin. Qaytish uchun Imo-ishoralar > Imo-ishoralar tartibi boʻlimida SandFly imo-ishoralari variantini tanlang.</string>
     <string name="blackberry_gestures_confirm_button">Foydalanish</string>
+    <string name="quick_tasks_not_included">Tezkor vazifalarda yoʻq</string>
+    <string name="title_pref_reset_quick_tasks">Tezkor vazifalarni asliga qaytarish</string>
+    <string name="quick_tasks_reset_confirm">Tezkor vazifalar standart buyruqlarga qaytarilsinmi?</string>
 </resources>

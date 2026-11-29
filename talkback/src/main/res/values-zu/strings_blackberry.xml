@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Sebenzisa ukunyakaza kwe-BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Ukunyakaza kwe-BlackBerry kufana nokunyakaza kwesifundi sesikrini se-BlackBerry 10. Kungenzeka ukuthi ngeke ukujwayele uma ungakaze uyisebenzise i-BlackBerry 10. Ukuze ubuyele emuva, setha Ukunyakaza > Isakhiwo sokunyakaza sibe ngu-Ukunyakaza kwe-SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Sebenzisa</string>
+    <string name="quick_tasks_not_included">Akukho ku-Imisebenzi esheshayo</string>
+    <string name="title_pref_reset_quick_tasks">Setha kabusha Imisebenzi esheshayo</string>
+    <string name="quick_tasks_reset_confirm">Setha kabusha Imisebenzi esheshayo ibe imiyalo ezenzakalelayo?</string>
 </resources>

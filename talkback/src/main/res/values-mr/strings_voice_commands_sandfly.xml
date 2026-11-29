@@ -277,4 +277,44 @@
         <item>एकोणीस</item>
         <item>वीस</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">प्रत्येक वाक्यांश मदत आणि अभिप्राय, वापरकर्ता मार्गदर्शक, परिशिष्ट C: व्हॉइस कमांड मध्ये दिलेला आहे.</string>
+    <string name="voice_commands_help_text_field_title">टेक्स्ट फील्डमधील मजकूर</string>
+    <string name="voice_commands_help_text_field_description">ठरावीक संख्येच्या शब्द, वाक्ये आणि इतर एककांनुसार कर्सर हलवा आणि मजकूर निवडा, कॉपी करा, कट करा किंवा हटवा</string>
+    <string name="voice_commands_help_text_field_units">हे इनपुट फोकस असलेल्या टेक्स्ट फील्डवर काम करतात. एकके म्हणजे 3 किंवा पाच यासारखी संख्या आणि यांपैकी एक: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. एकक म्हणजे यांपैकी एक: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">कर्सर एककांनुसार पुढे हलवते, उदा. “पुढील 3 शब्द”</string>
+    <string name="voice_commands_help_text_previous_description">कर्सर एककांनुसार मागे हलवते, उदा. “डावीकडे पाच शब्द”</string>
+    <string name="voice_commands_help_text_start_description">कर्सर एककाच्या किंवा मजकुराच्या सुरुवातीला हलवते</string>
+    <string name="voice_commands_help_text_end_description">कर्सर एककाच्या किंवा मजकुराच्या शेवटी हलवते</string>
+    <string name="voice_commands_help_text_move_description">लक्ष्य म्हणजे वरीलपैकी एक वाक्यांश, उदा. “कर्सर डावीकडे पाच शब्द हलवा” किंवा “ओळीच्या शेवटी जा”</string>
+    <string name="voice_commands_help_text_select_description">कर्सरपासून मजकूर निवडते, उदा. “पुढील 2 शब्द निवडा”, किंवा फील्डमधील मजकूर</string>
+    <string name="voice_commands_help_text_copy_description">कर्सरपासून मजकूर कॉपी करते, उदा. “मागील वाक्य कॉपी करा”, किंवा फील्डमधील मजकूर</string>
+    <string name="voice_commands_help_text_cut_description">कर्सरपासून मजकूर कट करते, उदा. “परिच्छेदाच्या शेवटी कट करा”</string>
+    <string name="voice_commands_help_text_delete_description">कर्सरपासून मजकूर हटवते, उदा. “शेवटचे 5 शब्द हटवा”</string>
+    <string name="voice_commands_help_type_description">मजकूर टाइप करते</string>
+    <string name="voice_commands_help_new_line_description">नवीन ओळ टाइप करते, किंवा एका ओळीच्या फील्डची क्रिया करते</string>
+    <string name="voice_commands_help_more_title">ॲप्स, कॉल, मेसेज आणि बरेच काही</string>
+    <string name="voice_commands_help_more_description">ॲप्स उघडा, कमांड चालवा, कॉल करा, मेसेज पाठवा, स्क्रीनचे वर्णन करा आणि कमांड जोडा</string>
+    <string name="voice_commands_help_open_description">ॲप उघडते</string>
+    <string name="voice_commands_help_run_description">त्या नावाची कमांड, मॅक्रो किंवा स्क्रिप्ट कमांड चालवते</string>
+    <string name="voice_commands_help_tap_description">स्क्रीनवरील त्या नावाचा आयटम सक्रिय करते</string>
+    <string name="voice_commands_help_call_description">संपर्काला किंवा फोन नंबरवर कॉल करते</string>
+    <string name="voice_commands_help_message_description">मेसेज लिहिते आणि वाचून दाखवते; हो म्हटल्यास तो पाठवला जातो</string>
+    <string name="voice_commands_help_describe_screen_description">स्क्रीनचे वर्णन करते</string>
+    <string name="voice_commands_help_describe_image_description">फोकस केलेल्या इमेजचे वर्णन करते</string>
+    <string name="voice_commands_help_send_image_description">फोकस केलेल्या इमेजचे वर्णन करते आणि वर्णन मेसेज म्हणून पाठवते</string>
+    <string name="voice_commands_help_send_screen_description">स्क्रीनचे वर्णन करते आणि वर्णन मेसेज म्हणून पाठवते</string>
+    <string name="voice_commands_help_send_previous_description">आधीच्या कमांडचा परिणाम पाठवते, उदा. वर्णन</string>
+    <string name="voice_commands_help_copy_result_description">आधीच्या कमांडचा परिणाम किंवा शेवटचा बोललेला वाक्यांश कॉपी करते</string>
+    <string name="voice_commands_help_wait_description">पुढील कमांडपूर्वी थांबते</string>
+    <string name="voice_commands_help_chain">यांपैकी एकाने जोडून अनेक कमांड एकामागून एक बोला: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. उदाहरणार्थ: “होम स्क्रीनवर जा मग संदेश उघडा”.</string>
+    <string name="voice_commands_help_placeholder_target">लक्ष्य</string>
+    <string name="voice_commands_help_placeholder_units">एकके</string>
+    <string name="voice_commands_help_placeholder_unit">एकक</string>
+    <string name="voice_commands_help_placeholder_who">नाव</string>
+    <string name="voice_commands_help_placeholder_who_and_text">नाव मेसेज</string>
+    <string name="voice_commands_help_placeholder_text">मजकूर</string>
+    <string name="voice_commands_help_placeholder_app">ॲप</string>
+    <string name="voice_commands_help_placeholder_number">संख्या</string>
+    <string name="voice_commands_help_placeholder_command">कमांड</string>
+    <string name="voice_commands_help_placeholder_label">आयटम</string>
 </resources>

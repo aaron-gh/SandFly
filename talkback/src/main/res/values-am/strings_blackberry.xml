@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">የBlackBerry የእጅ ምልክቶችን ይጠቀሙ?</string>
     <string name="blackberry_gestures_confirm_message">የBlackBerry የእጅ ምልክቶች ከBlackBerry 10 የማያ ገጽ አንባቢ የእጅ ምልክቶች ጋር ይመሳሰላሉ። BlackBerry 10ን ካልተጠቀሙ እነዚህ ምናልባት እንግዳ ይሆኑብዎታል። ለመመለስ በየእጅ ምልክቶች > የእጅ ምልክት አቀማመጥ ውስጥ የSandFly የእጅ ምልክቶችን ይምረጡ።</string>
     <string name="blackberry_gestures_confirm_button">ተጠቀም</string>
+    <string name="quick_tasks_not_included">በፈጣን ተግባራት ውስጥ የለም</string>
+    <string name="title_pref_reset_quick_tasks">ፈጣን ተግባራትን ዳግም አስጀምር</string>
+    <string name="quick_tasks_reset_confirm">ፈጣን ተግባራት ወደ ነባሪ ትዕዛዞቹ ዳግም ይጀመሩ?</string>
 </resources>

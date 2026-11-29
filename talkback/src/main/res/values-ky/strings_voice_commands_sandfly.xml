@@ -266,4 +266,44 @@
         <item>он тогуз</item>
         <item>жыйырма</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Бардык фразалар Жардам жана пикир билдирүү, Колдонуу нускамасы, C тиркемеси: Үн буйруктары бөлүмүндө келтирилген.</string>
+    <string name="voice_commands_help_text_field_title">Текст талаасындагы текст</string>
+    <string name="voice_commands_help_text_field_description">Курсорду жылдыруу жана текстти бир нече сөз, сүйлөм жана башкалар боюнча тандоо, көчүрүү, кесүү же өчүрүү</string>
+    <string name="voice_commands_help_text_field_units">Булар киргизүү фокусу турган текст талаасында иштейт. БИРДИКТЕР – 3 же беш сыяктуу сан жана булардын бири: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. БИРДИК – булардын бири: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Курсорду бирдиктер боюнча алдыга жылдырат, мисалы, «кийинки 3 сөз»</string>
+    <string name="voice_commands_help_text_previous_description">Курсорду бирдиктер боюнча артка жылдырат, мисалы, «солго беш сөз»</string>
+    <string name="voice_commands_help_text_start_description">Курсорду бирдиктин же тексттин башына жылдырат</string>
+    <string name="voice_commands_help_text_end_description">Курсорду бирдиктин же тексттин аягына жылдырат</string>
+    <string name="voice_commands_help_text_move_description">МАКСАТ – жогорудагы фразалардын бири, мисалы, «курсорду солго беш сөз жылдыр» же «курсорду сап аягына жылдыр»</string>
+    <string name="voice_commands_help_text_select_description">Курсордон баштап текстти тандайт, мисалы, «кийинки 2 сөз танда», же талаадагы текстти тандайт</string>
+    <string name="voice_commands_help_text_copy_description">Курсордон баштап текстти көчүрөт, мисалы, «мурунку сүйлөм көчүр», же талаадагы текстти көчүрөт</string>
+    <string name="voice_commands_help_text_cut_description">Курсордон баштап текстти кесет, мисалы, «абзац аягына кес»</string>
+    <string name="voice_commands_help_text_delete_description">Курсордон баштап текстти өчүрөт, мисалы, «акыркы 5 сөз өчүр»</string>
+    <string name="voice_commands_help_type_description">Текстти терет</string>
+    <string name="voice_commands_help_new_line_description">Жаңы сап терет же бир саптуу талаанын аракетин аткарат</string>
+    <string name="voice_commands_help_more_title">Колдонмолор, чалуулар, билдирүүлөр ж.б.</string>
+    <string name="voice_commands_help_more_description">Колдонмолорду ачуу, буйруктарды аткаруу, чалуу, билдирүү жөнөтүү, экранды сүрөттөө жана буйруктарды бириктирүү</string>
+    <string name="voice_commands_help_open_description">Колдонмону ачат</string>
+    <string name="voice_commands_help_run_description">Ушул аталыштагы буйрукту, макросту же скрипт буйругун аткарат</string>
+    <string name="voice_commands_help_tap_description">Экрандагы ушул аталыштагы элементти иштетет</string>
+    <string name="voice_commands_help_call_description">Байланышка же телефон номерине чалат</string>
+    <string name="voice_commands_help_message_description">Билдирүү жазып, аны окуп берет; «ооба» десеңиз, жөнөтүлөт</string>
+    <string name="voice_commands_help_describe_screen_description">Экранды сүрөттөйт</string>
+    <string name="voice_commands_help_describe_image_description">Фокустагы сүрөттү сүрөттөйт</string>
+    <string name="voice_commands_help_send_image_description">Фокустагы сүрөттү сүрөттөп, сүрөттөмөнү билдирүү катары жөнөтөт</string>
+    <string name="voice_commands_help_send_screen_description">Экранды сүрөттөп, сүрөттөмөнү билдирүү катары жөнөтөт</string>
+    <string name="voice_commands_help_send_previous_description">Мурунку буйруктун натыйжасын, мисалы, сүрөттөмөнү жөнөтөт</string>
+    <string name="voice_commands_help_copy_result_description">Мурунку буйруктун натыйжасын же акыркы айтылган фразаны көчүрөт</string>
+    <string name="voice_commands_help_wait_description">Кийинки буйруктун алдында күтөт</string>
+    <string name="voice_commands_help_chain">Бир нече буйрукту булардын бири менен бириктирип, удаама-удаа айтыңыз: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Мисалы: «башкы экранга өт анан Билдирүүлөрдү ач».</string>
+    <string name="voice_commands_help_placeholder_target">МАКСАТ</string>
+    <string name="voice_commands_help_placeholder_units">БИРДИКТЕР</string>
+    <string name="voice_commands_help_placeholder_unit">БИРДИК</string>
+    <string name="voice_commands_help_placeholder_who">АТЫ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">АТЫ БИЛДИРҮҮ</string>
+    <string name="voice_commands_help_placeholder_text">ТЕКСТ</string>
+    <string name="voice_commands_help_placeholder_app">КОЛДОНМО</string>
+    <string name="voice_commands_help_placeholder_number">САН</string>
+    <string name="voice_commands_help_placeholder_command">БУЙРУК</string>
+    <string name="voice_commands_help_placeholder_label">ЭЛЕМЕНТ</string>
 </resources>

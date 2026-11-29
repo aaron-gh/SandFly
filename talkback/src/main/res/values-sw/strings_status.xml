@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Hali ya ndege ikiwa imewashwa tu</string>
     <string name="status_item_hidden_screen">Skrini iliyofichwa</string>
     <string name="status_item_hidden_screen_summary">Ikiwa skrini imefichwa pekee</string>
+    <string name="template_status_week_number">Wiki ya <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Siku ya wiki</string>
+    <string name="status_item_date">Tarehe</string>
+    <string name="status_item_week_number">Nambari ya wiki</string>
 </resources>

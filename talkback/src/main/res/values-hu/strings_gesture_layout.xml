@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row">%1$d</xliff:g>/<xliff:g id="row_count">%2$d</xliff:g>. sor, <xliff:g id="column">%3$d</xliff:g>/<xliff:g id="column_count">%4$d</xliff:g>. oszlop</string>
     <string name="speak_position_none">Nincs pozíció</string>
     <string name="gesture_layout_blackberry">BlackBerry-kézmozdulatok</string>
+    <string name="gesture_layout_import_title">Lecseréli a kézmozdulatokat?</string>
+    <string name="gesture_layout_import_message">A fájlban lévő kézmozdulatok lecserélik a(z) <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> kézmozdulatait. Azok a kézmozdulatok, amelyek nincsenek a fájlban, nem változnak.</string>
 </resources>

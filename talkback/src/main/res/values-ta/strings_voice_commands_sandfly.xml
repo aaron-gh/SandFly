@@ -286,4 +286,44 @@
         <item>பத்தொன்பது</item>
         <item>இருபது</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">எல்லாச் சொற்றொடர்களும் உதவி &amp; கருத்து, பயனர் வழிகாட்டி, பின்னிணைப்பு C: குரல் கட்டளைகள் என்பதில் பட்டியலிடப்பட்டுள்ளன.</string>
+    <string name="voice_commands_help_text_field_title">உரைப் புலத்தில் உள்ள உரை</string>
+    <string name="voice_commands_help_text_field_description">கர்சரை நகர்த்தவும், சொற்கள், வாக்கியங்கள் மற்றும் பலவற்றின் எண்ணிக்கையின்படி உரையைத் தேர்ந்தெடுக்கவும், நகலெடுக்கவும், வெட்டவும், நீக்கவும்</string>
+    <string name="voice_commands_help_text_field_units">இவை உள்ளீட்டு ஃபோகஸ் உள்ள உரைப் புலத்தில் செயல்படும். அலகுகள் என்பது 3 அல்லது ஐந்து போன்ற ஒரு எண்ணும், இவற்றில் ஒன்றும்: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. அலகு என்பது இவற்றில் ஒன்று: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">அலகுகளின்படி கர்சரை முன்னோக்கி நகர்த்தும், எடுத்துக்காட்டாக “அடுத்த 3 சொற்கள்”</string>
+    <string name="voice_commands_help_text_previous_description">அலகுகளின்படி கர்சரைப் பின்னோக்கி நகர்த்தும், எடுத்துக்காட்டாக “இடது ஐந்து சொற்கள்”</string>
+    <string name="voice_commands_help_text_start_description">கர்சரை அலகின் அல்லது உரையின் தொடக்கத்திற்கு நகர்த்தும்</string>
+    <string name="voice_commands_help_text_end_description">கர்சரை அலகின் அல்லது உரையின் முடிவுக்கு நகர்த்தும்</string>
+    <string name="voice_commands_help_text_move_description">இலக்கு என்பது மேலே உள்ள சொற்றொடர்களில் ஒன்று, எடுத்துக்காட்டாக “கர்சரை இடது ஐந்து சொற்கள் க்கு நகர்த்து” அல்லது “வரி முடிவுக்கு செல்”</string>
+    <string name="voice_commands_help_text_select_description">கர்சரிலிருந்து உரையைத் தேர்ந்தெடுக்கும், எடுத்துக்காட்டாக “அடுத்த 2 சொற்கள் தேர்ந்தெடு”, அல்லது புலத்தில் உள்ள ஓர் உரையைத் தேர்ந்தெடுக்கும்</string>
+    <string name="voice_commands_help_text_copy_description">கர்சரிலிருந்து உரையை நகலெடுக்கும், எடுத்துக்காட்டாக “முந்தைய வாக்கியம் நகலெடு”, அல்லது புலத்தில் உள்ள ஓர் உரையை நகலெடுக்கும்</string>
+    <string name="voice_commands_help_text_cut_description">கர்சரிலிருந்து உரையை வெட்டும், எடுத்துக்காட்டாக “பத்தி முடிவுக்கு வெட்டு”</string>
+    <string name="voice_commands_help_text_delete_description">கர்சரிலிருந்து உரையை நீக்கும், எடுத்துக்காட்டாக “முந்தைய 5 சொற்கள் நீக்கு”</string>
+    <string name="voice_commands_help_type_description">உரையைத் தட்டச்சு செய்யும்</string>
+    <string name="voice_commands_help_new_line_description">புதிய வரியைத் தட்டச்சு செய்யும், அல்லது ஒரு வரிப் புலத்தின் செயலைச் செய்யும்</string>
+    <string name="voice_commands_help_more_title">ஆப்ஸ், அழைப்புகள், மெசேஜ்கள் மற்றும் பல</string>
+    <string name="voice_commands_help_more_description">ஆப்ஸைத் திறக்கலாம், கட்டளைகளை இயக்கலாம், அழைக்கலாம், மெசேஜ்களை அனுப்பலாம், திரையை விளக்கலாம், கட்டளைகளைத் தொடராக இணைக்கலாம்</string>
+    <string name="voice_commands_help_open_description">ஆப்ஸைத் திறக்கும்</string>
+    <string name="voice_commands_help_run_description">அந்தப் பெயருள்ள கட்டளை, மேக்ரோ அல்லது ஸ்கிரிப்ட் கட்டளையை இயக்கும்</string>
+    <string name="voice_commands_help_tap_description">திரையில் அந்தப் பெயருள்ள உருப்படியைச் செயல்படுத்தும்</string>
+    <string name="voice_commands_help_call_description">ஒரு தொடர்பையோ ஃபோன் எண்ணையோ அழைக்கும்</string>
+    <string name="voice_commands_help_message_description">மெசேஜை எழுதி மீண்டும் வாசிக்கும்; ஆம் என்று சொன்னால் அனுப்பும்</string>
+    <string name="voice_commands_help_describe_screen_description">திரையை விளக்கும்</string>
+    <string name="voice_commands_help_describe_image_description">ஃபோகஸ் செய்யப்பட்ட படத்தை விளக்கும்</string>
+    <string name="voice_commands_help_send_image_description">ஃபோகஸ் செய்யப்பட்ட படத்தை விளக்கி, விளக்கத்தை மெசேஜாக அனுப்பும்</string>
+    <string name="voice_commands_help_send_screen_description">திரையை விளக்கி, விளக்கத்தை மெசேஜாக அனுப்பும்</string>
+    <string name="voice_commands_help_send_previous_description">முந்தைய கட்டளையின் முடிவை அனுப்பும், எடுத்துக்காட்டாக ஒரு விளக்கம்</string>
+    <string name="voice_commands_help_copy_result_description">முந்தைய கட்டளையின் முடிவை, அல்லது கடைசியாக வாசித்த சொற்றொடரை நகலெடுக்கும்</string>
+    <string name="voice_commands_help_wait_description">அடுத்த கட்டளைக்கு முன் காத்திருக்கும்</string>
+    <string name="voice_commands_help_chain">பல கட்டளைகளை ஒன்றன்பின் ஒன்றாகச் சொல்லவும், இவற்றில் ஒன்றால் இணைக்கவும்: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. எடுத்துக்காட்டாக: “முகப்புக்குச் செல் பிறகு Messages ஐத் திற”.</string>
+    <string name="voice_commands_help_placeholder_target">இலக்கு</string>
+    <string name="voice_commands_help_placeholder_units">அலகுகள்</string>
+    <string name="voice_commands_help_placeholder_unit">அலகு</string>
+    <string name="voice_commands_help_placeholder_who">பெயர்</string>
+    <string name="voice_commands_help_placeholder_who_and_text">பெயர் மெசேஜ்</string>
+    <string name="voice_commands_help_placeholder_text">உரை</string>
+    <string name="voice_commands_help_placeholder_app">ஆப்ஸ்</string>
+    <string name="voice_commands_help_placeholder_number">எண்</string>
+    <string name="voice_commands_help_placeholder_command">கட்டளை</string>
+    <string name="voice_commands_help_placeholder_label">உருப்படி</string>
 </resources>

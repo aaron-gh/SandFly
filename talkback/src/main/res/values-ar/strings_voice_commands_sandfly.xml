@@ -308,4 +308,44 @@
         <item>تسعة عشر|تسع عشرة</item>
         <item>عشرون|عشرين</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">كل العبارات مدرجة في المساعدة والملاحظات، دليل المستخدم، الملحق C: الطلبات الصوتية.</string>
+    <string name="voice_commands_help_text_field_title">النص في حقل نص</string>
+    <string name="voice_commands_help_text_field_description">تحريك المؤشر، وتحديد النص أو نسخه أو قصّه أو حذفه، بعدد من الكلمات والجمل والمزيد</string>
+    <string name="voice_commands_help_text_field_units">تعمل هذه العبارات على حقل النص الذي عليه تركيز الإدخال. الوحدات هي رقم، مثل 3 أو خمس، وواحدة من: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. الوحدة هي واحدة من: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">ينقل المؤشر للأمام بمقدار الوحدات، مثل «للأمام 3 كلمات»</string>
+    <string name="voice_commands_help_text_previous_description">ينقل المؤشر للخلف بمقدار الوحدات، مثل «للخلف خمس كلمات»</string>
+    <string name="voice_commands_help_text_start_description">ينقل المؤشر إلى بداية الوحدة أو النص</string>
+    <string name="voice_commands_help_text_end_description">ينقل المؤشر إلى نهاية الوحدة أو النص</string>
+    <string name="voice_commands_help_text_move_description">الهدف هو إحدى العبارات أعلاه، مثل «حرك المؤشر للخلف خمس كلمات» أو «انتقل إلى نهاية السطر»</string>
+    <string name="voice_commands_help_text_select_description">يحدّد النص من المؤشر، مثل «حدد للأمام 2 كلمات»، أو نصًا في الحقل</string>
+    <string name="voice_commands_help_text_copy_description">ينسخ النص من المؤشر، مثل «انسخ الجملة السابقة»، أو نصًا في الحقل</string>
+    <string name="voice_commands_help_text_cut_description">يقصّ النص من المؤشر، مثل «قص إلى نهاية الفقرة»</string>
+    <string name="voice_commands_help_text_delete_description">يحذف النص من المؤشر، مثل «احذف للخلف 5 كلمات»</string>
+    <string name="voice_commands_help_type_description">يكتب النص</string>
+    <string name="voice_commands_help_new_line_description">يكتب سطرًا جديدًا، أو ينفّذ إجراء حقل من سطر واحد</string>
+    <string name="voice_commands_help_more_title">التطبيقات والمكالمات والرسائل والمزيد</string>
+    <string name="voice_commands_help_more_description">فتح التطبيقات وتشغيل الأوامر والاتصال وإرسال الرسائل ووصف الشاشة وتسلسل الأوامر</string>
+    <string name="voice_commands_help_open_description">يفتح التطبيق</string>
+    <string name="voice_commands_help_run_description">يشغّل الأمر أو الماكرو أو أمر النص البرمجي الذي يحمل هذا الاسم</string>
+    <string name="voice_commands_help_tap_description">يفعّل العنصر الذي يحمل هذا الاسم على الشاشة</string>
+    <string name="voice_commands_help_call_description">يتصل بجهة اتصال أو برقم هاتف</string>
+    <string name="voice_commands_help_message_description">يكتب رسالة ويقرؤها؛ قول «نعم» يرسلها</string>
+    <string name="voice_commands_help_describe_screen_description">يصف الشاشة</string>
+    <string name="voice_commands_help_describe_image_description">يصف الصورة التي عليها التركيز</string>
+    <string name="voice_commands_help_send_image_description">يصف الصورة التي عليها التركيز ويرسل الوصف كرسالة</string>
+    <string name="voice_commands_help_send_screen_description">يصف الشاشة ويرسل الوصف كرسالة</string>
+    <string name="voice_commands_help_send_previous_description">يرسل نتيجة الأمر السابق، مثل وصف</string>
+    <string name="voice_commands_help_copy_result_description">ينسخ نتيجة الأمر السابق، أو آخر عبارة منطوقة</string>
+    <string name="voice_commands_help_wait_description">ينتظر قبل الأمر التالي</string>
+    <string name="voice_commands_help_chain">قل عدة أوامر واحدًا تلو الآخر، مع الربط بينها بإحدى الكلمات: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. مثال: «انتقل إلى الشاشة الرئيسية ثم افتح الرسائل».</string>
+    <string name="voice_commands_help_placeholder_target">الهدف</string>
+    <string name="voice_commands_help_placeholder_units">الوحدات</string>
+    <string name="voice_commands_help_placeholder_unit">الوحدة</string>
+    <string name="voice_commands_help_placeholder_who">الاسم</string>
+    <string name="voice_commands_help_placeholder_who_and_text">الاسم الرسالة</string>
+    <string name="voice_commands_help_placeholder_text">النص</string>
+    <string name="voice_commands_help_placeholder_app">التطبيق</string>
+    <string name="voice_commands_help_placeholder_number">الرقم</string>
+    <string name="voice_commands_help_placeholder_command">الأمر</string>
+    <string name="voice_commands_help_placeholder_label">العنصر</string>
 </resources>

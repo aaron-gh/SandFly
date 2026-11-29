@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Faqat samolyot rejimi yoqilganda</string>
     <string name="status_item_hidden_screen">Berkitilgan ekran</string>
     <string name="status_item_hidden_screen_summary">Faqat ekran berkitilganda</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>-hafta</string>
+    <string name="status_item_day_of_week">Hafta kuni</string>
+    <string name="status_item_date">Sana</string>
+    <string name="status_item_week_number">Hafta raqami</string>
 </resources>

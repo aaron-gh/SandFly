@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">پھیلانا</string>
     <string name="gesture_trainer_kind_rotate">گھمانا</string>
     <string name="gesture_trainer_kind_scrub">رگڑنا</string>
+    <string name="gesture_trainer_try_gesture">اشارہ آزمائیں</string>
 </resources>

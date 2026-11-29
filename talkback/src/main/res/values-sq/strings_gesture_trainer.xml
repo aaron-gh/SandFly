@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Largime</string>
     <string name="gesture_trainer_kind_rotate">Rrotullime</string>
     <string name="gesture_trainer_kind_scrub">Lëvizje para-mbrapa</string>
+    <string name="gesture_trainer_try_gesture">Provo gjestin</string>
 </resources>

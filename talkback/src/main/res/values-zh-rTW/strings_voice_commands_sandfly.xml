@@ -300,4 +300,44 @@
         <item>十九|19</item>
         <item>二十|20</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">所有說法都列在「說明與意見回饋」>「使用指南」>「附錄 C：語音指令」中。</string>
+    <string name="voice_commands_help_text_field_title">文字欄位中的文字</string>
+    <string name="voice_commands_help_text_field_description">以若干字詞、句子等為單位移動游標，以及選取、複製、剪下或刪除文字</string>
+    <string name="voice_commands_help_text_field_units">這些說法適用於具有輸入焦點的文字欄位。「單位數」是一個數字（例如 3 或五）加上下列其中之一：<xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>。「單位」是下列其中之一：<xliff:g id="unit" example="word, line, text">%2$s</xliff:g>。</string>
+    <string name="voice_commands_help_text_next_description">依單位將游標向前移動，例如「向前3個詞」</string>
+    <string name="voice_commands_help_text_previous_description">依單位將游標向後移動，例如「向左五個詞」</string>
+    <string name="voice_commands_help_text_start_description">將游標移到單位或文字的開頭</string>
+    <string name="voice_commands_help_text_end_description">將游標移到單位或文字的結尾</string>
+    <string name="voice_commands_help_text_move_description">「目標」是上方的說法之一，例如「向左五個詞」或「前往行結尾」</string>
+    <string name="voice_commands_help_text_select_description">從游標處選取文字（例如「選取向前2個詞」），或選取欄位中的某段文字</string>
+    <string name="voice_commands_help_text_copy_description">從游標處複製文字（例如「複製上一個句子」），或複製欄位中的某段文字</string>
+    <string name="voice_commands_help_text_cut_description">從游標處剪下文字，例如「剪下到段落結尾」</string>
+    <string name="voice_commands_help_text_delete_description">從游標處刪除文字，例如「刪除向後5個詞」</string>
+    <string name="voice_commands_help_type_description">輸入該文字</string>
+    <string name="voice_commands_help_new_line_description">輸入換行，或執行單行欄位的動作</string>
+    <string name="voice_commands_help_more_title">應用程式、通話、訊息等</string>
+    <string name="voice_commands_help_more_description">開啟應用程式、執行命令、撥打電話、傳送訊息、描述畫面，以及串連多個命令</string>
+    <string name="voice_commands_help_open_description">開啟該應用程式</string>
+    <string name="voice_commands_help_run_description">執行具有該名稱的命令、巨集或指令碼命令</string>
+    <string name="voice_commands_help_tap_description">啟用畫面上具有該名稱的項目</string>
+    <string name="voice_commands_help_call_description">撥打電話給聯絡人或電話號碼</string>
+    <string name="voice_commands_help_message_description">撰寫訊息並唸出；說「是」即傳送</string>
+    <string name="voice_commands_help_describe_screen_description">描述畫面</string>
+    <string name="voice_commands_help_describe_image_description">描述取得焦點的圖片</string>
+    <string name="voice_commands_help_send_image_description">描述取得焦點的圖片，並將描述以訊息傳送</string>
+    <string name="voice_commands_help_send_screen_description">描述畫面，並將描述以訊息傳送</string>
+    <string name="voice_commands_help_send_previous_description">傳送上一個命令的結果，例如描述</string>
+    <string name="voice_commands_help_copy_result_description">複製上一個命令的結果，或系統最後唸出的詞組</string>
+    <string name="voice_commands_help_wait_description">在下一個命令之前等待</string>
+    <string name="voice_commands_help_chain">連續說出多個命令，並以下列其中一個詞連接：<xliff:g id="words" example="then, and then">%1$s</xliff:g>。例如：「回到主畫面然後開啟 Messages」。</string>
+    <string name="voice_commands_help_placeholder_target">目標</string>
+    <string name="voice_commands_help_placeholder_units">單位數</string>
+    <string name="voice_commands_help_placeholder_unit">單位</string>
+    <string name="voice_commands_help_placeholder_who">姓名</string>
+    <string name="voice_commands_help_placeholder_who_and_text">姓名 訊息</string>
+    <string name="voice_commands_help_placeholder_text">文字</string>
+    <string name="voice_commands_help_placeholder_app">應用程式</string>
+    <string name="voice_commands_help_placeholder_number">數字</string>
+    <string name="voice_commands_help_placeholder_command">命令</string>
+    <string name="voice_commands_help_placeholder_label">項目</string>
 </resources>

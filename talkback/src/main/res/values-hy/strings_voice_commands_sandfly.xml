@@ -265,4 +265,44 @@
         <item>տասնինը</item>
         <item>քսան</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Բոլոր արտահայտությունները նշված են Օգնություն և հետադարձ կապ, Օգտագործողի ուղեցույց, Հավելված C՝ Ձայնային հրամաններ բաժնում։</string>
+    <string name="voice_commands_help_text_field_title">Տեքստը տեքստային դաշտում</string>
+    <string name="voice_commands_help_text_field_description">Տեղափոխել կուրսորը և ընտրել, պատճենել, կտրել կամ ջնջել տեքստը որոշակի քանակով բառերով, նախադասություններով և այլն</string>
+    <string name="voice_commands_help_text_field_units">Սրանք գործում են մուտքի ֆոկուսով տեքստային դաշտում։ ՄԻԱՎՈՐՆԵՐ՝ թիվ, օրինակ՝ 3 կամ հինգ, և հետևյալներից մեկը՝ <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>։ ՄԻԱՎՈՐ՝ հետևյալներից մեկը՝ <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>։</string>
+    <string name="voice_commands_help_text_next_description">Կուրսորը տեղափոխում է առաջ՝ միավորներով, օրինակ՝ «հաջորդ 3 բառ»</string>
+    <string name="voice_commands_help_text_previous_description">Կուրսորը տեղափոխում է հետ՝ միավորներով, օրինակ՝ «ձախ հինգ բառ»</string>
+    <string name="voice_commands_help_text_start_description">Կուրսորը տեղափոխում է միավորի կամ տեքստի սկիզբ</string>
+    <string name="voice_commands_help_text_end_description">Կուրսորը տեղափոխում է միավորի կամ տեքստի վերջ</string>
+    <string name="voice_commands_help_text_move_description">ԹԻՐԱԽ՝ վերևի արտահայտություններից մեկը, օրինակ՝ «տեղափոխել ձախ հինգ բառ» կամ «անցնել տողի վերջ»</string>
+    <string name="voice_commands_help_text_select_description">Ընտրում է տեքստը կուրսորից, օրինակ՝ «ընտրել հաջորդ 2 բառ», կամ դաշտի որևէ տեքստ</string>
+    <string name="voice_commands_help_text_copy_description">Պատճենում է տեքստը կուրսորից, օրինակ՝ «պատճենել նախորդ նախադասություն», կամ դաշտի որևէ տեքստ</string>
+    <string name="voice_commands_help_text_cut_description">Կտրում է տեքստը կուրսորից, օրինակ՝ «կտրել մինչև պարբերության վերջ»</string>
+    <string name="voice_commands_help_text_delete_description">Ջնջում է տեքստը կուրսորից, օրինակ՝ «ջնջել վերջին 5 բառ»</string>
+    <string name="voice_commands_help_type_description">Մուտքագրում է տեքստը</string>
+    <string name="voice_commands_help_new_line_description">Մուտքագրում է նոր տող կամ կատարում է մեկ տողանի դաշտի գործողությունը</string>
+    <string name="voice_commands_help_more_title">Հավելվածներ, զանգեր, հաղորդագրություններ և այլն</string>
+    <string name="voice_commands_help_more_description">Բացել հավելվածներ, գործարկել հրամաններ, զանգել, ուղարկել հաղորդագրություններ, նկարագրել էկրանը և շղթայել հրամանները</string>
+    <string name="voice_commands_help_open_description">Բացում է հավելվածը</string>
+    <string name="voice_commands_help_run_description">Գործարկում է այդ անունով հրամանը, մակրոն կամ սկրիպտի հրամանը</string>
+    <string name="voice_commands_help_tap_description">Ակտիվացնում է էկրանի այդ անունով տարրը</string>
+    <string name="voice_commands_help_call_description">Զանգում է կոնտակտին կամ հեռախոսահամարին</string>
+    <string name="voice_commands_help_message_description">Գրում է հաղորդագրությունը և կարդում այն․ «այո» ասելով այն ուղարկվում է</string>
+    <string name="voice_commands_help_describe_screen_description">Նկարագրում է էկրանը</string>
+    <string name="voice_commands_help_describe_image_description">Նկարագրում է ֆոկուսում գտնվող պատկերը</string>
+    <string name="voice_commands_help_send_image_description">Նկարագրում է ֆոկուսում գտնվող պատկերը և նկարագրությունն ուղարկում որպես հաղորդագրություն</string>
+    <string name="voice_commands_help_send_screen_description">Նկարագրում է էկրանը և նկարագրությունն ուղարկում որպես հաղորդագրություն</string>
+    <string name="voice_commands_help_send_previous_description">Ուղարկում է նախորդ հրամանի արդյունքը, օրինակ՝ նկարագրություն</string>
+    <string name="voice_commands_help_copy_result_description">Պատճենում է նախորդ հրամանի արդյունքը կամ վերջին հնչեցված արտահայտությունը</string>
+    <string name="voice_commands_help_wait_description">Սպասում է հաջորդ հրամանից առաջ</string>
+    <string name="voice_commands_help_chain">Ասեք մի քանի հրաման իրար հետևից՝ միացված հետևյալներից մեկով՝ <xliff:g id="words" example="then, and then">%1$s</xliff:g>։ Օրինակ՝ «անցիր հիմնական էկրան, հետո բացիր Հաղորդագրություններ»։</string>
+    <string name="voice_commands_help_placeholder_target">ԹԻՐԱԽ</string>
+    <string name="voice_commands_help_placeholder_units">ՄԻԱՎՈՐՆԵՐ</string>
+    <string name="voice_commands_help_placeholder_unit">ՄԻԱՎՈՐ</string>
+    <string name="voice_commands_help_placeholder_who">ԱՆՈՒՆ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ԱՆՈՒՆ ՀԱՂՈՐԴԱԳՐՈՒԹՅՈՒՆ</string>
+    <string name="voice_commands_help_placeholder_text">ՏԵՔՍՏ</string>
+    <string name="voice_commands_help_placeholder_app">ՀԱՎԵԼՎԱԾ</string>
+    <string name="voice_commands_help_placeholder_number">ԹԻՎ</string>
+    <string name="voice_commands_help_placeholder_command">ՀՐԱՄԱՆ</string>
+    <string name="voice_commands_help_placeholder_label">ՏԱՐՐ</string>
 </resources>

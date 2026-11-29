@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> कस्टम ब्रेल वर्ण</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> कस्टम ब्रेल वर्ण</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">पहिल्यानंतरच्या जेश्चर प्रोफाइल</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> जेश्चर</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> जेश्चर</item>
+    </plurals>
 </resources>

@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Gunakan gerak isyarat BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Gerak isyarat BlackBerry serupa dengan gerak isyarat pembaca skrin BlackBerry 10. Gerak isyarat ini mungkin tidak biasa bagi anda jika anda belum pernah menggunakan BlackBerry 10. Untuk kembali, tetapkan Gerak isyarat > Susun atur gerak isyarat kepada Gerak isyarat SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Gunakan</string>
+    <string name="quick_tasks_not_included">Tiada dalam Tugas pantas</string>
+    <string name="title_pref_reset_quick_tasks">Tetapkan semula Tugas pantas</string>
+    <string name="quick_tasks_reset_confirm">Tetapkan semula Tugas pantas kepada perintah lalai?</string>
 </resources>

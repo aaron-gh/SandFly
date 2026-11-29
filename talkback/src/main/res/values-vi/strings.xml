@@ -2979,4 +2979,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Dùng cạnh dưới làm trình đơn</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, cạnh trên</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, cạnh dưới</string>
+    <string name="summary_pref_play_installer_not_recorded">Đang bật, nhưng Android không ghi nhận Google Play là trình cài đặt khi SandFly tự cài đặt lại qua Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Thêm cụm từ được nói gần đây nhất vào khay nhớ tạm</string>
+    <string name="shortcut_copy_to_start_of_document">Sao chép đến đầu tài liệu</string>
+    <string name="shortcut_copy_to_end_of_document">Sao chép đến cuối tài liệu</string>
+    <string name="shortcut_delete_to_start_of_document">Xóa đến đầu tài liệu</string>
+    <string name="shortcut_delete_to_end_of_document">Xóa đến cuối tài liệu</string>
+    <string name="shortcut_previous_keyboard">Bàn phím trước</string>
+    <string name="clipboard_history_settings">Cài đặt</string>
+    <string name="clipboard_history_max_entries">Số văn bản tối đa, từ 1 đến <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Số ngày lưu giữ</string>
+    <string name="clipboard_history_days_unlimited">Không giới hạn</string>
+    <string name="title_pref_tap_hold_time">Thời gian nhấn và giữ</string>
+    <string name="title_pref_android_gesture_navigation">Dùng cử chỉ điều hướng của Android</string>
+    <string name="summary_pref_android_gesture_navigation">Chuyển các thao tác vuốt từ cạnh dưới, cạnh trái và cạnh phải cho Android. Tắt cử chỉ cạnh và góc.</string>
 </resources>

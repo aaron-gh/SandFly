@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Kutanua</string>
     <string name="gesture_trainer_kind_rotate">Kuzungusha</string>
     <string name="gesture_trainer_kind_scrub">Kusugua</string>
+    <string name="gesture_trainer_try_gesture">Jaribu ishara</string>
 </resources>

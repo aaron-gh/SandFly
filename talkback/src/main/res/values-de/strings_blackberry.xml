@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry-Gesten verwenden?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-Gesten ähneln den Gesten des Screenreaders von BlackBerry 10. Wenn du BlackBerry 10 nicht verwendet hast, sind sie dir wahrscheinlich nicht vertraut. Zum Zurückwechseln setze „Touch-Gesten“ > „Gestenlayout“ auf „SandFly-Gesten“.</string>
     <string name="blackberry_gestures_confirm_button">Verwenden</string>
+    <string name="quick_tasks_not_included">Nicht in Schnellaufgaben</string>
+    <string name="title_pref_reset_quick_tasks">Schnellaufgaben zurücksetzen</string>
+    <string name="quick_tasks_reset_confirm">Schnellaufgaben auf die Standardbefehle zurücksetzen?</string>
 </resources>

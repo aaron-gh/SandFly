@@ -303,4 +303,44 @@
         <item>negentien</item>
         <item>twintig</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Alle zinnen staan in Hulp en feedback, Gebruikershandleiding, Bijlage C: Spraakopdrachten.</string>
+    <string name="voice_commands_help_text_field_title">Tekst in een tekstveld</string>
+    <string name="voice_commands_help_text_field_description">De cursor verplaatsen en tekst selecteren, kopiëren, knippen of verwijderen, per aantal woorden, zinnen en meer</string>
+    <string name="voice_commands_help_text_field_units">Deze werken in het tekstveld met invoerfocus. EENHEDEN is een getal, zoals 3 of vijf, en een van: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. EENHEID is een van: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Verplaatst de cursor vooruit over de eenheden, zoals ‘volgende 3 woorden’</string>
+    <string name="voice_commands_help_text_previous_description">Verplaatst de cursor terug over de eenheden, zoals ‘links vijf woorden’</string>
+    <string name="voice_commands_help_text_start_description">Verplaatst de cursor naar het begin van de eenheid of van de tekst</string>
+    <string name="voice_commands_help_text_end_description">Verplaatst de cursor naar het einde van de eenheid of van de tekst</string>
+    <string name="voice_commands_help_text_move_description">DOEL is een van de zinnen hierboven, zoals ‘verplaats de cursor links vijf woorden’ of ‘ga naar het einde van de regel’</string>
+    <string name="voice_commands_help_text_select_description">Selecteert de tekst vanaf de cursor, zoals ‘selecteer volgende 2 woorden’, of een tekst in het veld</string>
+    <string name="voice_commands_help_text_copy_description">Kopieert de tekst vanaf de cursor, zoals ‘kopieer vorige zin’, of een tekst in het veld</string>
+    <string name="voice_commands_help_text_cut_description">Knipt de tekst vanaf de cursor, zoals ‘knip naar het einde van de alinea’</string>
+    <string name="voice_commands_help_text_delete_description">Verwijdert de tekst vanaf de cursor, zoals ‘verwijder laatste 5 woorden’</string>
+    <string name="voice_commands_help_type_description">Typt de tekst</string>
+    <string name="voice_commands_help_new_line_description">Typt een nieuwe regel, of voert de actie uit van een veld van één regel</string>
+    <string name="voice_commands_help_more_title">Apps, bellen, berichten en meer</string>
+    <string name="voice_commands_help_more_description">Apps openen, commando\'s uitvoeren, bellen, berichten sturen, het scherm beschrijven en commando\'s achter elkaar geven</string>
+    <string name="voice_commands_help_open_description">Opent de app</string>
+    <string name="voice_commands_help_run_description">Voert het commando, de macro of het scriptcommando met die naam uit</string>
+    <string name="voice_commands_help_tap_description">Activeert het item op het scherm met die naam</string>
+    <string name="voice_commands_help_call_description">Belt een contact of een telefoonnummer</string>
+    <string name="voice_commands_help_message_description">Schrijft een bericht en leest het voor; als je ja zegt, wordt het verstuurd</string>
+    <string name="voice_commands_help_describe_screen_description">Beschrijft het scherm</string>
+    <string name="voice_commands_help_describe_image_description">Beschrijft de gefocuste afbeelding</string>
+    <string name="voice_commands_help_send_image_description">Beschrijft de gefocuste afbeelding en stuurt de beschrijving als bericht</string>
+    <string name="voice_commands_help_send_screen_description">Beschrijft het scherm en stuurt de beschrijving als bericht</string>
+    <string name="voice_commands_help_send_previous_description">Stuurt het resultaat van het vorige commando, zoals een beschrijving</string>
+    <string name="voice_commands_help_copy_result_description">Kopieert het resultaat van het vorige commando of de laatst uitgesproken woordgroep</string>
+    <string name="voice_commands_help_wait_description">Wacht voor het volgende commando</string>
+    <string name="voice_commands_help_chain">Zeg meerdere commando\'s na elkaar, verbonden door een van: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Bijvoorbeeld: ‘home en dan open Berichten’.</string>
+    <string name="voice_commands_help_placeholder_target">DOEL</string>
+    <string name="voice_commands_help_placeholder_units">EENHEDEN</string>
+    <string name="voice_commands_help_placeholder_unit">EENHEID</string>
+    <string name="voice_commands_help_placeholder_who">NAAM</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NAAM BERICHT</string>
+    <string name="voice_commands_help_placeholder_text">TEKST</string>
+    <string name="voice_commands_help_placeholder_app">APP</string>
+    <string name="voice_commands_help_placeholder_number">NUMMER</string>
+    <string name="voice_commands_help_placeholder_command">COMMANDO</string>
+    <string name="voice_commands_help_placeholder_label">ITEM</string>
 </resources>

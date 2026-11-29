@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">फैलाउने जेस्चरहरू</string>
     <string name="gesture_trainer_kind_rotate">घुमाउने जेस्चरहरू</string>
     <string name="gesture_trainer_kind_scrub">स्क्रबहरू</string>
+    <string name="gesture_trainer_try_gesture">जेस्चर प्रयास गर्नुहोस्</string>
 </resources>

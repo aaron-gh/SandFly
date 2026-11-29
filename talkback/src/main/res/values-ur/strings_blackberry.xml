@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry اشارے استعمال کریں؟</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry اشارے BlackBerry 10 اسکرین ریڈر کے اشاروں سے ملتے جلتے ہیں۔ اگر آپ نے BlackBerry 10 استعمال نہیں کیا ہے تو یہ غالباً آپ کے لیے نامانوس ہوں گے۔ واپس جانے کے لیے اشارے > اشاروں کا لے آؤٹ کو SandFly اشارے پر سیٹ کریں۔</string>
     <string name="blackberry_gestures_confirm_button">استعمال کریں</string>
+    <string name="quick_tasks_not_included">فوری کام میں نہیں</string>
+    <string name="title_pref_reset_quick_tasks">فوری کام ری سیٹ کریں</string>
+    <string name="quick_tasks_reset_confirm">فوری کام کو ڈیفالٹ کمانڈز پر ری سیٹ کریں؟</string>
 </resources>

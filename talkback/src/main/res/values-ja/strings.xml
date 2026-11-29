@@ -2981,4 +2981,18 @@
     <string name="title_pref_edge_menu_bottom_switch">下端をメニューとして使用</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>、上端</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>、下端</string>
+    <string name="summary_pref_play_installer_not_recorded">オンですが、SandFly が Shizuku 経由で自身を再インストールしたときに、Android は Google Play をインストール元として記録しませんでした。</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">最後に読み上げたフレーズをクリップボードに追加</string>
+    <string name="shortcut_copy_to_start_of_document">文書の先頭までコピー</string>
+    <string name="shortcut_copy_to_end_of_document">文書の末尾までコピー</string>
+    <string name="shortcut_delete_to_start_of_document">文書の先頭まで削除</string>
+    <string name="shortcut_delete_to_end_of_document">文書の末尾まで削除</string>
+    <string name="shortcut_previous_keyboard">前のキーボード</string>
+    <string name="clipboard_history_settings">設定</string>
+    <string name="clipboard_history_max_entries">テキストの最大数（1～<xliff:g id="max" example="5000">%1$d</xliff:g>）</string>
+    <string name="clipboard_history_days">保存日数</string>
+    <string name="clipboard_history_days_unlimited">無制限</string>
+    <string name="title_pref_tap_hold_time">タップして長押しする時間</string>
+    <string name="title_pref_android_gesture_navigation">Android のナビゲーション ジェスチャーを使用</string>
+    <string name="summary_pref_android_gesture_navigation">画面の下端、左端、右端からのスワイプを Android に渡します。エッジと四隅のジェスチャーはオフになります。</string>
 </resources>

@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g>টাৰ ভিতৰত শাৰী <xliff:g id="row">%1$d</xliff:g>, <xliff:g id="column_count">%4$d</xliff:g>টাৰ ভিতৰত স্তম্ভ <xliff:g id="column">%3$d</xliff:g></string>
     <string name="speak_position_none">কোনো অৱস্থান নাই</string>
     <string name="gesture_layout_blackberry">BlackBerryৰ আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ</string>
+    <string name="gesture_layout_import_title">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশসমূহ সলনি কৰিবনে?</string>
+    <string name="gesture_layout_import_message">ফাইলটোৰ আঙুলিৰ স্পৰ্শৰে নিৰ্দেশসমূহে <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>ৰ নিৰ্দেশসমূহ সলনি কৰে। ফাইলটোত নথকা নিৰ্দেশসমূহ সলনি নহয়।</string>
 </resources>

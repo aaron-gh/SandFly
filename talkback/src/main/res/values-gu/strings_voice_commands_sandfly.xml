@@ -279,4 +279,44 @@
         <item>ઓગણીસ</item>
         <item>વીસ</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">દરેક વાક્યાંશ મદદ અને પ્રતિસાદ, વપરાશકર્તા માર્ગદર્શિકા, પરિશિષ્ટ C: વૉઇસ આદેશોમાં સૂચિબદ્ધ છે.</string>
+    <string name="voice_commands_help_text_field_title">ટેક્સ્ટ ફીલ્ડમાંની ટેક્સ્ટ</string>
+    <string name="voice_commands_help_text_field_description">કર્સર ખસેડો, અને શબ્દો, વાક્યો અને વધુની સંખ્યા મુજબ ટેક્સ્ટ પસંદ કરો, કૉપિ કરો, કાપો અથવા ડિલીટ કરો</string>
+    <string name="voice_commands_help_text_field_units">આ ઇનપુટ ફોકસ ધરાવતી ટેક્સ્ટ ફીલ્ડ પર કામ કરે છે. એકમો એક સંખ્યા છે, જેમ કે 3 અથવા પાંચ, અને આમાંથી એક: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. એકમ આમાંથી એક છે: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">કર્સરને એકમો જેટલું આગળ ખસેડે છે, જેમ કે “આગળના 3 શબ્દો”</string>
+    <string name="voice_commands_help_text_previous_description">કર્સરને એકમો જેટલું પાછળ ખસેડે છે, જેમ કે “ડાબે પાંચ શબ્દો”</string>
+    <string name="voice_commands_help_text_start_description">કર્સરને એકમની અથવા ટેક્સ્ટની શરૂઆતમાં ખસેડે છે</string>
+    <string name="voice_commands_help_text_end_description">કર્સરને એકમના અથવા ટેક્સ્ટના અંતે ખસેડે છે</string>
+    <string name="voice_commands_help_text_move_description">લક્ષ્ય ઉપરના વાક્યાંશોમાંથી એક છે, જેમ કે “કર્સર ડાબે પાંચ શબ્દો પર ખસેડો” અથવા “લાઇનના અંતે જાઓ”</string>
+    <string name="voice_commands_help_text_select_description">કર્સરથી ટેક્સ્ટ પસંદ કરે છે, જેમ કે “આગળના 2 શબ્દો પસંદ કરો”, અથવા ફીલ્ડમાંની કોઈ ટેક્સ્ટ</string>
+    <string name="voice_commands_help_text_copy_description">કર્સરથી ટેક્સ્ટ કૉપિ કરે છે, જેમ કે “પાછળનું વાક્ય કૉપિ કરો”, અથવા ફીલ્ડમાંની કોઈ ટેક્સ્ટ</string>
+    <string name="voice_commands_help_text_cut_description">કર્સરથી ટેક્સ્ટ કાપે છે, જેમ કે “ફકરાના અંત સુધી કાપો”</string>
+    <string name="voice_commands_help_text_delete_description">કર્સરથી ટેક્સ્ટ ડિલીટ કરે છે, જેમ કે “છેલ્લા 5 શબ્દો ડિલીટ કરો”</string>
+    <string name="voice_commands_help_type_description">ટેક્સ્ટ ટાઇપ કરે છે</string>
+    <string name="voice_commands_help_new_line_description">નવી લાઇન ટાઇપ કરે છે, અથવા એક લાઇનની ફીલ્ડની ક્રિયા કરે છે</string>
+    <string name="voice_commands_help_more_title">ઍપ, કૉલ, સંદેશા અને વધુ</string>
+    <string name="voice_commands_help_more_description">ઍપ ખોલો, આદેશો ચલાવો, કૉલ કરો, સંદેશા મોકલો, સ્ક્રીનનું વર્ણન કરો અને આદેશોને સાંકળો</string>
+    <string name="voice_commands_help_open_description">ઍપ ખોલે છે</string>
+    <string name="voice_commands_help_run_description">તે નામનો આદેશ, મેક્રો અથવા સ્ક્રિપ્ટ આદેશ ચલાવે છે</string>
+    <string name="voice_commands_help_tap_description">સ્ક્રીન પરની તે નામની આઇટમ સક્રિય કરે છે</string>
+    <string name="voice_commands_help_call_description">સંપર્કને અથવા ફોન નંબરને કૉલ કરે છે</string>
+    <string name="voice_commands_help_message_description">સંદેશ લખે છે અને તેને વાંચી સંભળાવે છે; “હા” કહેવાથી તે મોકલાય છે</string>
+    <string name="voice_commands_help_describe_screen_description">સ્ક્રીનનું વર્ણન કરે છે</string>
+    <string name="voice_commands_help_describe_image_description">ફોકસ કરેલી છબીનું વર્ણન કરે છે</string>
+    <string name="voice_commands_help_send_image_description">ફોકસ કરેલી છબીનું વર્ણન કરે છે અને વર્ણનને સંદેશ તરીકે મોકલે છે</string>
+    <string name="voice_commands_help_send_screen_description">સ્ક્રીનનું વર્ણન કરે છે અને વર્ણનને સંદેશ તરીકે મોકલે છે</string>
+    <string name="voice_commands_help_send_previous_description">પહેલાંના આદેશનું પરિણામ મોકલે છે, જેમ કે વર્ણન</string>
+    <string name="voice_commands_help_copy_result_description">પહેલાંના આદેશનું પરિણામ અથવા છેલ્લે બોલવામાં આવેલો શબ્દસમૂહ કૉપિ કરે છે</string>
+    <string name="voice_commands_help_wait_description">આગલા આદેશ પહેલાં રાહ જુએ છે</string>
+    <string name="voice_commands_help_chain">એક પછી એક ઘણા આદેશો બોલો, જે આમાંથી એક વડે જોડાયેલા હોય: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. ઉદાહરણ તરીકે: “હોમ અને પછી સંદેશાઓ ખોલો”.</string>
+    <string name="voice_commands_help_placeholder_target">લક્ષ્ય</string>
+    <string name="voice_commands_help_placeholder_units">એકમો</string>
+    <string name="voice_commands_help_placeholder_unit">એકમ</string>
+    <string name="voice_commands_help_placeholder_who">નામ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">નામ સંદેશ</string>
+    <string name="voice_commands_help_placeholder_text">ટેક્સ્ટ</string>
+    <string name="voice_commands_help_placeholder_app">ઍપ</string>
+    <string name="voice_commands_help_placeholder_number">નંબર</string>
+    <string name="voice_commands_help_placeholder_command">આદેશ</string>
+    <string name="voice_commands_help_placeholder_label">આઇટમ</string>
 </resources>

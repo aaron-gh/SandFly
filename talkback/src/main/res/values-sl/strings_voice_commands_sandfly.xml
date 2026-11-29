@@ -297,4 +297,44 @@
         <item>devetnajst</item>
         <item>dvajset</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Vse fraze so navedene v razdelku »Pomoč in povratne informacije«, »Uporabniški priročnik«, »Dodatek C: Glasovni ukazi«.</string>
+    <string name="voice_commands_help_text_field_title">Besedilo v besedilnem polju</string>
+    <string name="voice_commands_help_text_field_description">Premikanje kazalca ter izbiranje, kopiranje, izrezovanje ali brisanje besedila za število besed, stavkov in drugih enot</string>
+    <string name="voice_commands_help_text_field_units">Ti ukazi delujejo v besedilnem polju s fokusom vnosa. ENOTE so število, na primer 3 ali pet, in eno od: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ENOTA je eno od: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Premakne kazalec naprej za enote, na primer »naslednje 3 besede«</string>
+    <string name="voice_commands_help_text_previous_description">Premakne kazalec nazaj za enote, na primer »levo za pet besed«</string>
+    <string name="voice_commands_help_text_start_description">Premakne kazalec na začetek enote ali besedila</string>
+    <string name="voice_commands_help_text_end_description">Premakne kazalec na konec enote ali besedila</string>
+    <string name="voice_commands_help_text_move_description">CILJ je ena od zgornjih fraz, na primer »premakni levo za pet besed« ali »pojdi na konec vrstice«</string>
+    <string name="voice_commands_help_text_select_description">Izbere besedilo od kazalca, na primer »izberi naslednje 2 besede«, ali besedilo v polju</string>
+    <string name="voice_commands_help_text_copy_description">Kopira besedilo od kazalca, na primer »kopiraj prejšnji stavek«, ali besedilo v polju</string>
+    <string name="voice_commands_help_text_cut_description">Izreže besedilo od kazalca, na primer »izreži na konec odstavka«</string>
+    <string name="voice_commands_help_text_delete_description">Izbriše besedilo od kazalca, na primer »izbriši prejšnjih 5 besed«</string>
+    <string name="voice_commands_help_type_description">Vnese besedilo</string>
+    <string name="voice_commands_help_new_line_description">Vnese novo vrstico ali izvede dejanje enovrstičnega polja</string>
+    <string name="voice_commands_help_more_title">Aplikacije, klici, sporočila in drugo</string>
+    <string name="voice_commands_help_more_description">Odpiranje aplikacij, izvajanje ukazov, klicanje, pošiljanje sporočil, opis zaslona in veriženje ukazov</string>
+    <string name="voice_commands_help_open_description">Odpre aplikacijo</string>
+    <string name="voice_commands_help_run_description">Izvede ukaz, makro ali ukaz skripta s tem imenom</string>
+    <string name="voice_commands_help_tap_description">Aktivira element na zaslonu s tem imenom</string>
+    <string name="voice_commands_help_call_description">Pokliče stik ali telefonsko številko</string>
+    <string name="voice_commands_help_message_description">Napiše sporočilo in ga prebere; odgovor »da« ga pošlje</string>
+    <string name="voice_commands_help_describe_screen_description">Opiše zaslon</string>
+    <string name="voice_commands_help_describe_image_description">Opiše sliko s fokusom</string>
+    <string name="voice_commands_help_send_image_description">Opiše sliko s fokusom in pošlje opis kot sporočilo</string>
+    <string name="voice_commands_help_send_screen_description">Opiše zaslon in pošlje opis kot sporočilo</string>
+    <string name="voice_commands_help_send_previous_description">Pošlje rezultat prejšnjega ukaza, na primer opis</string>
+    <string name="voice_commands_help_copy_result_description">Kopira rezultat prejšnjega ukaza ali nazadnje izgovorjeno frazo</string>
+    <string name="voice_commands_help_wait_description">Počaka pred naslednjim ukazom</string>
+    <string name="voice_commands_help_chain">Izgovorite več ukazov zapored, povezanih z enim od: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Na primer: »začetni zaslon in nato odpri Sporočila«.</string>
+    <string name="voice_commands_help_placeholder_target">CILJ</string>
+    <string name="voice_commands_help_placeholder_units">ENOTE</string>
+    <string name="voice_commands_help_placeholder_unit">ENOTA</string>
+    <string name="voice_commands_help_placeholder_who">IME</string>
+    <string name="voice_commands_help_placeholder_who_and_text">IME SPOROČILO</string>
+    <string name="voice_commands_help_placeholder_text">BESEDILO</string>
+    <string name="voice_commands_help_placeholder_app">APLIKACIJA</string>
+    <string name="voice_commands_help_placeholder_number">ŠTEVILKA</string>
+    <string name="voice_commands_help_placeholder_command">UKAZ</string>
+    <string name="voice_commands_help_placeholder_label">ELEMENT</string>
 </resources>

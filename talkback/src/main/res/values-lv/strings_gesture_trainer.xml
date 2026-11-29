@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Izplešana</string>
     <string name="gesture_trainer_kind_rotate">Pagriešana</string>
     <string name="gesture_trainer_kind_scrub">Ātra vilkšana šurpu turpu</string>
+    <string name="gesture_trainer_try_gesture">Izmēģināt žestu</string>
 </resources>

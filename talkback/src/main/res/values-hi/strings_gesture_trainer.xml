@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">उंगलियां दूर ले जाना</string>
     <string name="gesture_trainer_kind_rotate">घुमाना</string>
     <string name="gesture_trainer_kind_scrub">रगड़ना</string>
+    <string name="gesture_trainer_try_gesture">जेस्चर आज़माएं</string>
 </resources>

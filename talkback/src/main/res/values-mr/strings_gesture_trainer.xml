@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">बोटे पसरवणे</string>
     <string name="gesture_trainer_kind_rotate">फिरवणे</string>
     <string name="gesture_trainer_kind_scrub">घासणे</string>
+    <string name="gesture_trainer_try_gesture">जेश्चर करून पहा</string>
 </resources>

@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Ред <xliff:g id="row">%1$d</xliff:g> от <xliff:g id="row_count">%2$d</xliff:g>, колона <xliff:g id="column">%3$d</xliff:g> от <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Няма позиция</string>
     <string name="gesture_layout_blackberry">Жестове на BlackBerry</string>
+    <string name="gesture_layout_import_title">Да се заменят ли жестовете?</string>
+    <string name="gesture_layout_import_message">Жестовете от файла заменят тези на <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Жестовете, които липсват във файла, не се променят.</string>
 </resources>

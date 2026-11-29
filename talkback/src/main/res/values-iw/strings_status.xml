@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">רק כאשר מצב טיסה מופעל</string>
     <string name="status_item_hidden_screen">מסך מוסתר</string>
     <string name="status_item_hidden_screen_summary">רק כשהמסך מוסתר</string>
+    <string name="template_status_week_number">שבוע <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">היום בשבוע</string>
+    <string name="status_item_date">תאריך</string>
+    <string name="status_item_week_number">מספר השבוע</string>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Жайуулар</string>
     <string name="gesture_trainer_kind_rotate">Айлантуулар</string>
     <string name="gesture_trainer_kind_scrub">Сүртүүлөр</string>
+    <string name="gesture_trainer_try_gesture">Жаңсоону сынап көрүү</string>
 </resources>

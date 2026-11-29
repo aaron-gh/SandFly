@@ -315,4 +315,44 @@
         <item>devatenáct</item>
         <item>dvacet</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Všechny fráze jsou uvedeny v části Nápověda a zpětná vazba, Uživatelská příručka, Příloha C: Hlasové příkazy.</string>
+    <string name="voice_commands_help_text_field_title">Text v textovém poli</string>
+    <string name="voice_commands_help_text_field_description">Posouvání kurzoru a výběr, kopírování, vyjmutí nebo smazání textu o určitý počet slov, vět a dalších jednotek</string>
+    <string name="voice_commands_help_text_field_units">Tyto fráze pracují s textovým polem s fokusem vstupu. JEDNOTKY jsou číslo, například 3 nebo pět, a jedno z: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. JEDNOTKA je jedno z: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Posune kurzor vpřed o jednotky, například „další 3 slova“</string>
+    <string name="voice_commands_help_text_previous_description">Posune kurzor zpět o jednotky, například „doleva o pět slov“</string>
+    <string name="voice_commands_help_text_start_description">Posune kurzor na začátek jednotky nebo textu</string>
+    <string name="voice_commands_help_text_end_description">Posune kurzor na konec jednotky nebo textu</string>
+    <string name="voice_commands_help_text_move_description">CÍL je jedna z frází výše, například „přesuň kurzor doleva o pět slov“ nebo „jdi na konec řádku“</string>
+    <string name="voice_commands_help_text_select_description">Vybere text od kurzoru, například „vyber další 2 slova“, nebo text v poli</string>
+    <string name="voice_commands_help_text_copy_description">Zkopíruje text od kurzoru, například „zkopíruj předchozí větu“, nebo text v poli</string>
+    <string name="voice_commands_help_text_cut_description">Vyjme text od kurzoru, například „vyjmi na konec odstavce“</string>
+    <string name="voice_commands_help_text_delete_description">Smaže text od kurzoru, například „smaž posledních 5 slov“</string>
+    <string name="voice_commands_help_type_description">Napíše text</string>
+    <string name="voice_commands_help_new_line_description">Napíše nový řádek nebo provede akci jednořádkového pole</string>
+    <string name="voice_commands_help_more_title">Aplikace, hovory, zprávy a další</string>
+    <string name="voice_commands_help_more_description">Otevírání aplikací, spouštění příkazů, volání, posílání zpráv, popis obrazovky a řetězení příkazů</string>
+    <string name="voice_commands_help_open_description">Otevře aplikaci</string>
+    <string name="voice_commands_help_run_description">Spustí příkaz, makro nebo příkaz skriptu s tímto názvem</string>
+    <string name="voice_commands_help_tap_description">Aktivuje položku na obrazovce s tímto názvem</string>
+    <string name="voice_commands_help_call_description">Zavolá kontaktu nebo na telefonní číslo</string>
+    <string name="voice_commands_help_message_description">Napíše zprávu a přečte ji; po vyslovení „ano“ ji odešle</string>
+    <string name="voice_commands_help_describe_screen_description">Popíše obrazovku</string>
+    <string name="voice_commands_help_describe_image_description">Popíše obrázek s fokusem</string>
+    <string name="voice_commands_help_send_image_description">Popíše obrázek s fokusem a odešle popis jako zprávu</string>
+    <string name="voice_commands_help_send_screen_description">Popíše obrazovku a odešle popis jako zprávu</string>
+    <string name="voice_commands_help_send_previous_description">Odešle výsledek předchozího příkazu, například popis</string>
+    <string name="voice_commands_help_copy_result_description">Zkopíruje výsledek předchozího příkazu nebo poslední vyslovenou frázi</string>
+    <string name="voice_commands_help_wait_description">Počká před dalším příkazem</string>
+    <string name="voice_commands_help_chain">Řekněte několik příkazů za sebou, spojených jedním ze slov: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Například: „jdi domů a potom otevři Zprávy“.</string>
+    <string name="voice_commands_help_placeholder_target">CÍL</string>
+    <string name="voice_commands_help_placeholder_units">JEDNOTKY</string>
+    <string name="voice_commands_help_placeholder_unit">JEDNOTKA</string>
+    <string name="voice_commands_help_placeholder_who">JMÉNO</string>
+    <string name="voice_commands_help_placeholder_who_and_text">JMÉNO ZPRÁVA</string>
+    <string name="voice_commands_help_placeholder_text">TEXT</string>
+    <string name="voice_commands_help_placeholder_app">APLIKACE</string>
+    <string name="voice_commands_help_placeholder_number">ČÍSLO</string>
+    <string name="voice_commands_help_placeholder_command">PŘÍKAZ</string>
+    <string name="voice_commands_help_placeholder_label">POLOŽKA</string>
 </resources>

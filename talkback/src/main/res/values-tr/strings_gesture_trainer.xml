@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Açmalar</string>
     <string name="gesture_trainer_kind_rotate">Döndürmeler</string>
     <string name="gesture_trainer_kind_scrub">Hızlı ileri geri kaydırmalar</string>
+    <string name="gesture_trainer_try_gesture">Hareketi dene</string>
 </resources>

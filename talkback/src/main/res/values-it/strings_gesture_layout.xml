@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Riga <xliff:g id="row">%1$d</xliff:g> di <xliff:g id="row_count">%2$d</xliff:g>, colonna <xliff:g id="column">%3$d</xliff:g> di <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Nessuna posizione</string>
     <string name="gesture_layout_blackberry">Gesti BlackBerry</string>
+    <string name="gesture_layout_import_title">Sostituire i gesti?</string>
+    <string name="gesture_layout_import_message">I gesti del file sostituiscono quelli di <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. I gesti non presenti nel file non cambiano.</string>
 </resources>

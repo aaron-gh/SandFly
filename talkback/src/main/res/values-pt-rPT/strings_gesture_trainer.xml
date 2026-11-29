@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Afastar dedos</string>
     <string name="gesture_trainer_kind_rotate">Rotações</string>
     <string name="gesture_trainer_kind_scrub">Esfregar</string>
+    <string name="gesture_trainer_try_gesture">Experimentar gesto</string>
 </resources>

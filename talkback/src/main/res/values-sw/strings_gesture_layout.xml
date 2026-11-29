@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Safu mlalo <xliff:g id="row">%1$d</xliff:g> kati ya <xliff:g id="row_count">%2$d</xliff:g>, safu wima <xliff:g id="column">%3$d</xliff:g> kati ya <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Hakuna nafasi</string>
     <string name="gesture_layout_blackberry">Ishara za BlackBerry</string>
+    <string name="gesture_layout_import_title">Ungependa kubadilisha ishara?</string>
+    <string name="gesture_layout_import_message">Ishara zilizo kwenye faili zinachukua nafasi ya ishara za <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Ishara ambazo hazipo kwenye faili hazibadiliki.</string>
 </resources>

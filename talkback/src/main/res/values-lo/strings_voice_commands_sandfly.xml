@@ -268,4 +268,44 @@
         <item>ສິບເກົ້າ</item>
         <item>ຊາວ</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">ທຸກປະໂຫຍກມີລາຍການຢູ່ໃນ ຊ່ວຍເຫຼືອ ແລະ ຕິຊົມ, ຄູ່ມືຜູ້ໃຊ້, ພາກຜະໜວກ C: ຄຳສັ່ງສຽງ.</string>
+    <string name="voice_commands_help_text_field_title">ຂໍ້ຄວາມໃນຊ່ອງຂໍ້ຄວາມ</string>
+    <string name="voice_commands_help_text_field_description">ຍ້າຍເຄີເຊີ ແລະ ເລືອກ, ສຳເນົາ, ຕັດ ຫຼື ລຶບຂໍ້ຄວາມ ຕາມຈຳນວນຄຳ, ປະໂຫຍກ ແລະ ອື່ນໆ</string>
+    <string name="voice_commands_help_text_field_units">ສິ່ງເຫຼົ່ານີ້ເຮັດວຽກກັບຊ່ອງຂໍ້ຄວາມທີ່ມີໂຟກັສການປ້ອນຂໍ້ມູນ. ຫົວໜ່ວຍຈຳນວນ ແມ່ນຕົວເລກ ເຊັ່ນ 3 ຫຼື ຫ້າ ແລະ ໜຶ່ງໃນ: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ຫົວໜ່ວຍ ແມ່ນໜຶ່ງໃນ: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">ຍ້າຍເຄີເຊີໄປໜ້າຕາມຫົວໜ່ວຍ, ເຊັ່ນ “3 ຄຳຖັດໄປ”</string>
+    <string name="voice_commands_help_text_previous_description">ຍ້າຍເຄີເຊີຖອຍຫຼັງຕາມຫົວໜ່ວຍ, ເຊັ່ນ “ຊ້າຍ ຫ້າ ຄຳ”</string>
+    <string name="voice_commands_help_text_start_description">ຍ້າຍເຄີເຊີໄປຫາຈຸດເລີ່ມຕົ້ນຂອງຫົວໜ່ວຍ ຫຼື ຂອງຂໍ້ຄວາມ</string>
+    <string name="voice_commands_help_text_end_description">ຍ້າຍເຄີເຊີໄປຫາທ້າຍຂອງຫົວໜ່ວຍ ຫຼື ຂອງຂໍ້ຄວາມ</string>
+    <string name="voice_commands_help_text_move_description">ເປົ້າໝາຍ ແມ່ນໜຶ່ງໃນປະໂຫຍກຂ້າງເທິງ, ເຊັ່ນ “ຍ້າຍເຄີເຊີ ຊ້າຍ ຫ້າ ຄຳ” ຫຼື “ໄປ ທ້າຍຂອງ ແຖວ”</string>
+    <string name="voice_commands_help_text_select_description">ເລືອກຂໍ້ຄວາມຈາກເຄີເຊີ, ເຊັ່ນ “ເລືອກ 2 ຄຳຖັດໄປ”, ຫຼື ຂໍ້ຄວາມໃນຊ່ອງ</string>
+    <string name="voice_commands_help_text_copy_description">ສຳເນົາຂໍ້ຄວາມຈາກເຄີເຊີ, ເຊັ່ນ “ສຳເນົາ ປະໂຫຍກກ່ອນໜ້າ”, ຫຼື ຂໍ້ຄວາມໃນຊ່ອງ</string>
+    <string name="voice_commands_help_text_cut_description">ຕັດຂໍ້ຄວາມຈາກເຄີເຊີ, ເຊັ່ນ “ຕັດ ທ້າຍຂອງ ວັກ”</string>
+    <string name="voice_commands_help_text_delete_description">ລຶບຂໍ້ຄວາມຈາກເຄີເຊີ, ເຊັ່ນ “ລຶບ 5 ຄຳທີ່ຜ່ານມາ”</string>
+    <string name="voice_commands_help_type_description">ພິມຂໍ້ຄວາມ</string>
+    <string name="voice_commands_help_new_line_description">ພິມແຖວໃໝ່ ຫຼື ດຳເນີນຄຳສັ່ງຂອງຊ່ອງແຖວດຽວ</string>
+    <string name="voice_commands_help_more_title">ແອັບ, ການໂທ, ຂໍ້ຄວາມ ແລະ ອື່ນໆ</string>
+    <string name="voice_commands_help_more_description">ເປີດແອັບ, ເອີ້ນໃຊ້ຄຳສັ່ງ, ໂທ, ສົ່ງຂໍ້ຄວາມ, ອະທິບາຍໜ້າຈໍ ແລະ ເຊື່ອມຄຳສັ່ງຕໍ່ກັນ</string>
+    <string name="voice_commands_help_open_description">ເປີດແອັບ</string>
+    <string name="voice_commands_help_run_description">ເອີ້ນໃຊ້ຄຳສັ່ງ, ມາໂຄຣ ຫຼື ຄຳສັ່ງສະຄຣິບທີ່ມີຊື່ນັ້ນ</string>
+    <string name="voice_commands_help_tap_description">ເປີດໃຊ້ລາຍການເທິງໜ້າຈໍທີ່ມີຊື່ນັ້ນ</string>
+    <string name="voice_commands_help_call_description">ໂທຫາລາຍຊື່ຕິດຕໍ່ ຫຼື ເບີໂທລະສັບ</string>
+    <string name="voice_commands_help_message_description">ຂຽນຂໍ້ຄວາມ ແລະ ອ່ານໃຫ້ຟັງ; ເວົ້າວ່າ ແມ່ນ ເພື່ອສົ່ງ</string>
+    <string name="voice_commands_help_describe_screen_description">ອະທິບາຍໜ້າຈໍ</string>
+    <string name="voice_commands_help_describe_image_description">ອະທິບາຍຮູບທີ່ໂຟກັສຢູ່</string>
+    <string name="voice_commands_help_send_image_description">ອະທິບາຍຮູບທີ່ໂຟກັສຢູ່ ແລະ ສົ່ງຄຳອະທິບາຍເປັນຂໍ້ຄວາມ</string>
+    <string name="voice_commands_help_send_screen_description">ອະທິບາຍໜ້າຈໍ ແລະ ສົ່ງຄຳອະທິບາຍເປັນຂໍ້ຄວາມ</string>
+    <string name="voice_commands_help_send_previous_description">ສົ່ງຜົນຂອງຄຳສັ່ງກ່ອນໜ້າ, ເຊັ່ນ ຄຳອະທິບາຍ</string>
+    <string name="voice_commands_help_copy_result_description">ສຳເນົາຜົນຂອງຄຳສັ່ງກ່ອນໜ້າ ຫຼື ປະໂຫຍກທີ່ເວົ້າຫຼ້າສຸດ</string>
+    <string name="voice_commands_help_wait_description">ລໍຖ້າກ່ອນຄຳສັ່ງຕໍ່ໄປ</string>
+    <string name="voice_commands_help_chain">ເວົ້າຫຼາຍຄຳສັ່ງຕໍ່ກັນ, ເຊື່ອມດ້ວຍໜຶ່ງໃນ: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. ຕົວຢ່າງ: “ໄປໜ້າຫຼັກ ຈາກນັ້ນ ເປີດ ຂໍ້ຄວາມ”.</string>
+    <string name="voice_commands_help_placeholder_target">ເປົ້າໝາຍ</string>
+    <string name="voice_commands_help_placeholder_units">ຫົວໜ່ວຍຈຳນວນ</string>
+    <string name="voice_commands_help_placeholder_unit">ຫົວໜ່ວຍ</string>
+    <string name="voice_commands_help_placeholder_who">ຊື່</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ຊື່ ຂໍ້ຄວາມ</string>
+    <string name="voice_commands_help_placeholder_text">ຂໍ້ຄວາມ</string>
+    <string name="voice_commands_help_placeholder_app">ແອັບ</string>
+    <string name="voice_commands_help_placeholder_number">ຕົວເລກ</string>
+    <string name="voice_commands_help_placeholder_command">ຄຳສັ່ງ</string>
+    <string name="voice_commands_help_placeholder_label">ລາຍການ</string>
 </resources>

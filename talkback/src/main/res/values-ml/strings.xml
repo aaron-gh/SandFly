@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">താഴത്തെ അരിക് മെനുവായി ഉപയോഗിക്കുക</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, മുകളിലെ അരിക്</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, താഴത്തെ അരിക്</string>
+    <string name="summary_pref_play_installer_not_recorded">ഓണാണ്, എന്നാൽ Shizuku വഴി SandFly സ്വയം വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്തപ്പോൾ Android, Google Play-യെ ഇൻസ്റ്റാളറായി രേഖപ്പെടുത്തിയില്ല.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">അവസാനം സംസാരിച്ച വാചകം ക്ലിപ്പ്ബോർഡിലേക്ക് ചേർക്കുക</string>
+    <string name="shortcut_copy_to_start_of_document">ഡോക്യുമെന്റിന്റെ തുടക്കം വരെ പകർത്തുക</string>
+    <string name="shortcut_copy_to_end_of_document">ഡോക്യുമെന്റിന്റെ അവസാനം വരെ പകർത്തുക</string>
+    <string name="shortcut_delete_to_start_of_document">ഡോക്യുമെന്റിന്റെ തുടക്കം വരെ ഇല്ലാതാക്കുക</string>
+    <string name="shortcut_delete_to_end_of_document">ഡോക്യുമെന്റിന്റെ അവസാനം വരെ ഇല്ലാതാക്കുക</string>
+    <string name="shortcut_previous_keyboard">മുമ്പത്തെ കീബോർഡ്</string>
+    <string name="clipboard_history_settings">ക്രമീകരണം</string>
+    <string name="clipboard_history_max_entries">പരമാവധി ടെക്സ്റ്റുകൾ, 1 മുതൽ <xliff:g id="max" example="5000">%1$d</xliff:g> വരെ</string>
+    <string name="clipboard_history_days">സൂക്ഷിക്കുന്ന ദിവസങ്ങൾ</string>
+    <string name="clipboard_history_days_unlimited">പരിധിയില്ല</string>
+    <string name="title_pref_tap_hold_time">ടാപ്പ് ചെയ്‌ത് പിടിക്കുന്ന സമയം</string>
+    <string name="title_pref_android_gesture_navigation">Android നാവിഗേഷൻ ജെസ്‌ച്ചറുകൾ ഉപയോഗിക്കുക</string>
+    <string name="summary_pref_android_gesture_navigation">താഴെ, ഇടത്, വലത് അരികുകളിൽ നിന്നുള്ള സ്വൈപ്പുകൾ Android-ലേക്ക് കൈമാറുന്നു. അരിക്, കോർണർ ജെസ്‌ച്ചറുകൾ ഓഫാക്കുന്നു.</string>
 </resources>

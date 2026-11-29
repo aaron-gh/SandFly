@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g>ରୁ ଧାଡ଼ି <xliff:g id="row">%1$d</xliff:g>, <xliff:g id="column_count">%4$d</xliff:g>ରୁ ସ୍ତମ୍ଭ <xliff:g id="column">%3$d</xliff:g></string>
     <string name="speak_position_none">କୌଣସି ସ୍ଥିତି ନାହିଁ</string>
     <string name="gesture_layout_blackberry">BlackBerry ଜେଶ୍ଚର</string>
+    <string name="gesture_layout_import_title">ଜେଶ୍ଚରଗୁଡ଼ିକୁ ବଦଳାଇବେ?</string>
+    <string name="gesture_layout_import_message">ଫାଇଲର ଜେଶ୍ଚରଗୁଡ଼ିକ <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>ର ଜେଶ୍ଚରଗୁଡ଼ିକୁ ବଦଳାଏ। ଫାଇଲରେ ନଥିବା ଜେଶ୍ଚରଗୁଡ଼ିକ ବଦଳେ ନାହିଁ।</string>
 </resources>

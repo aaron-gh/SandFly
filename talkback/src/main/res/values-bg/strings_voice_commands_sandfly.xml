@@ -421,4 +421,44 @@
         <item>деветнадесет|деветнайсет</item>
         <item>двадесет|двайсет</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Всички фрази са изброени в Помощ и отзиви, Ръководство за потребителя, Приложение C: Гласови команди.</string>
+    <string name="voice_commands_help_text_field_title">Текст в текстово поле</string>
+    <string name="voice_commands_help_text_field_description">Преместване на курсора и избиране, копиране, изрязване или изтриване на текст с определен брой думи, изречения и др.</string>
+    <string name="voice_commands_help_text_field_units">Тези фрази действат в текстовото поле с фокус за въвеждане. ЕДИНИЦИ е число, например 3 или пет, и едно от: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ЕДИНИЦА е едно от: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Премества курсора напред с единиците, например „следващите 3 думи“</string>
+    <string name="voice_commands_help_text_previous_description">Премества курсора назад с единиците, например „наляво с пет думи“</string>
+    <string name="voice_commands_help_text_start_description">Премества курсора в началото на единицата или на текста</string>
+    <string name="voice_commands_help_text_end_description">Премества курсора в края на единицата или на текста</string>
+    <string name="voice_commands_help_text_move_description">ЦЕЛ е една от фразите по-горе, например „премести курсора наляво с пет думи“ или „отиди към края на реда“</string>
+    <string name="voice_commands_help_text_select_description">Избира текста от курсора, например „избери следващите 2 думи“, или текст в полето</string>
+    <string name="voice_commands_help_text_copy_description">Копира текста от курсора, например „копирай предишното изречение“, или текст в полето</string>
+    <string name="voice_commands_help_text_cut_description">Изрязва текста от курсора, например „изрежи към края на абзаца“</string>
+    <string name="voice_commands_help_text_delete_description">Изтрива текста от курсора, например „изтрий последните 5 думи“</string>
+    <string name="voice_commands_help_type_description">Въвежда текста</string>
+    <string name="voice_commands_help_new_line_description">Въвежда нов ред или изпълнява действието на едноредово поле</string>
+    <string name="voice_commands_help_more_title">Приложения, обаждания, съобщения и др.</string>
+    <string name="voice_commands_help_more_description">Отваряне на приложения, изпълнение на команди, обаждания, изпращане на съобщения, описание на екрана и свързване на команди</string>
+    <string name="voice_commands_help_open_description">Отваря приложението</string>
+    <string name="voice_commands_help_run_description">Изпълнява командата, макроса или командата на скрипт с това име</string>
+    <string name="voice_commands_help_tap_description">Активира елемента на екрана с това име</string>
+    <string name="voice_commands_help_call_description">Обажда се на контакт или телефонен номер</string>
+    <string name="voice_commands_help_message_description">Написва съобщение и го прочита; с „да“ съобщението се изпраща</string>
+    <string name="voice_commands_help_describe_screen_description">Описва екрана</string>
+    <string name="voice_commands_help_describe_image_description">Описва изображението на фокус</string>
+    <string name="voice_commands_help_send_image_description">Описва изображението на фокус и изпраща описанието като съобщение</string>
+    <string name="voice_commands_help_send_screen_description">Описва екрана и изпраща описанието като съобщение</string>
+    <string name="voice_commands_help_send_previous_description">Изпраща резултата от предишната команда, например описание</string>
+    <string name="voice_commands_help_copy_result_description">Копира резултата от предишната команда или последната изговорена фраза</string>
+    <string name="voice_commands_help_wait_description">Изчаква преди следващата команда</string>
+    <string name="voice_commands_help_chain">Кажете няколко команди една след друга, свързани с една от думите: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Например: „отиди на началния екран и после отвори Съобщения“.</string>
+    <string name="voice_commands_help_placeholder_target">ЦЕЛ</string>
+    <string name="voice_commands_help_placeholder_units">ЕДИНИЦИ</string>
+    <string name="voice_commands_help_placeholder_unit">ЕДИНИЦА</string>
+    <string name="voice_commands_help_placeholder_who">ИМЕ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ИМЕ СЪОБЩЕНИЕ</string>
+    <string name="voice_commands_help_placeholder_text">ТЕКСТ</string>
+    <string name="voice_commands_help_placeholder_app">ПРИЛОЖЕНИЕ</string>
+    <string name="voice_commands_help_placeholder_number">ЧИСЛО</string>
+    <string name="voice_commands_help_placeholder_command">КОМАНДА</string>
+    <string name="voice_commands_help_placeholder_label">ЕЛЕМЕНТ</string>
 </resources>

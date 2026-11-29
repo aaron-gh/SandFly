@@ -317,4 +317,44 @@
         <item>19|十九|じゅうきゅう|じゅうく</item>
         <item>20|二十|にじゅう</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">すべてのフレーズは [ヘルプとフィードバック]、[ユーザーガイド]、[付録 C: 音声コマンド] に記載されています。</string>
+    <string name="voice_commands_help_text_field_title">テキスト フィールドのテキスト</string>
+    <string name="voice_commands_help_text_field_description">単語、文などの数を指定して、カーソルの移動と、テキストの選択、コピー、切り取り、削除を行います</string>
+    <string name="voice_commands_help_text_field_units">これらは入力フォーカスのあるテキスト フィールドで動作します。単位数は 3 や「五」などの数と、次のいずれかです: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>。単位は次のいずれかです: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>。</string>
+    <string name="voice_commands_help_text_next_description">カーソルを単位数だけ先へ移動します（例:「次の 3 単語」）</string>
+    <string name="voice_commands_help_text_previous_description">カーソルを単位数だけ前へ戻します（例:「左へ 5 単語」）</string>
+    <string name="voice_commands_help_text_start_description">カーソルを単位またはテキストの先頭に移動します</string>
+    <string name="voice_commands_help_text_end_description">カーソルを単位またはテキストの末尾に移動します</string>
+    <string name="voice_commands_help_text_move_description">対象は上のフレーズのいずれかです（例:「カーソルを左へ 5 単語移動」、「行の末尾へ移動」）</string>
+    <string name="voice_commands_help_text_select_description">カーソル位置からテキストを選択するか（例:「次の 2 単語を選択」）、フィールド内のテキストを選択します</string>
+    <string name="voice_commands_help_text_copy_description">カーソル位置からテキストをコピーするか（例:「前の文をコピー」）、フィールド内のテキストをコピーします</string>
+    <string name="voice_commands_help_text_cut_description">カーソル位置からテキストを切り取ります（例:「段落の末尾まで切り取り」）</string>
+    <string name="voice_commands_help_text_delete_description">カーソル位置からテキストを削除します（例:「直前の 5 単語を削除」）</string>
+    <string name="voice_commands_help_type_description">テキストを入力します</string>
+    <string name="voice_commands_help_new_line_description">改行を入力するか、1 行のフィールドのアクションを実行します</string>
+    <string name="voice_commands_help_more_title">アプリ、通話、メッセージなど</string>
+    <string name="voice_commands_help_more_description">アプリを開く、コマンドを実行する、電話をかける、メッセージを送る、画面を説明する、コマンドをつなげる</string>
+    <string name="voice_commands_help_open_description">アプリを開きます</string>
+    <string name="voice_commands_help_run_description">その名前のコマンド、マクロ、スクリプト コマンドを実行します</string>
+    <string name="voice_commands_help_tap_description">画面上のその名前の項目を有効にします</string>
+    <string name="voice_commands_help_call_description">連絡先または電話番号に電話をかけます</string>
+    <string name="voice_commands_help_message_description">メッセージを作成して読み上げます。「はい」と言うと送信します</string>
+    <string name="voice_commands_help_describe_screen_description">画面を説明します</string>
+    <string name="voice_commands_help_describe_image_description">フォーカスのある画像を説明します</string>
+    <string name="voice_commands_help_send_image_description">フォーカスのある画像を説明し、その説明をメッセージとして送信します</string>
+    <string name="voice_commands_help_send_screen_description">画面を説明し、その説明をメッセージとして送信します</string>
+    <string name="voice_commands_help_send_previous_description">直前のコマンドの結果（説明など）を送信します</string>
+    <string name="voice_commands_help_copy_result_description">直前のコマンドの結果、または最後に読み上げたフレーズをコピーします</string>
+    <string name="voice_commands_help_wait_description">次のコマンドの前に待機します</string>
+    <string name="voice_commands_help_chain">複数のコマンドを続けて言います。コマンドは次のいずれかでつなぎます: <xliff:g id="words" example="then, and then">%1$s</xliff:g>。例:「ホームに移動、それからメッセージを開いて」。</string>
+    <string name="voice_commands_help_placeholder_target">対象</string>
+    <string name="voice_commands_help_placeholder_units">単位数</string>
+    <string name="voice_commands_help_placeholder_unit">単位</string>
+    <string name="voice_commands_help_placeholder_who">名前</string>
+    <string name="voice_commands_help_placeholder_who_and_text">名前 メッセージ</string>
+    <string name="voice_commands_help_placeholder_text">テキスト</string>
+    <string name="voice_commands_help_placeholder_app">アプリ</string>
+    <string name="voice_commands_help_placeholder_number">数</string>
+    <string name="voice_commands_help_placeholder_command">コマンド</string>
+    <string name="voice_commands_help_placeholder_label">項目</string>
 </resources>

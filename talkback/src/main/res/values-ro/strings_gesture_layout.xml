@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Rândul <xliff:g id="row">%1$d</xliff:g> din <xliff:g id="row_count">%2$d</xliff:g>, coloana <xliff:g id="column">%3$d</xliff:g> din <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Nicio poziție</string>
     <string name="gesture_layout_blackberry">Gesturi BlackBerry</string>
+    <string name="gesture_layout_import_title">Înlocuiești gesturile?</string>
+    <string name="gesture_layout_import_message">Gesturile din fișier le înlocuiesc pe cele din <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Gesturile care lipsesc din fișier nu se schimbă.</string>
 </resources>

@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry жаңсоолорун колдоносузбу?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry жаңсоолору BlackBerry 10 экрандан окугучунун жаңсоолоруна окшош. BlackBerry 10 колдонбогон болсоңуз, алар сизге тааныш эмес болушу мүмкүн. Кайтуу үчүн Жаңсоолор > Жаңсоолордун жайгашуусу тизмесинен SandFly жаңсоолорун тандаңыз.</string>
     <string name="blackberry_gestures_confirm_button">Колдонуу</string>
+    <string name="quick_tasks_not_included">Ыкчам тапшырмаларда жок</string>
+    <string name="title_pref_reset_quick_tasks">Ыкчам тапшырмаларды баштапкы абалга келтирүү</string>
+    <string name="quick_tasks_reset_confirm">Ыкчам тапшырмалар демейки буйруктарга кайтарылсынбы?</string>
 </resources>

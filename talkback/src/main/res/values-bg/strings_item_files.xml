@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> персонализиран брайлов знак</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> персонализирани брайлови знака</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Профили на жестове след първия</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> жест</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> жеста</item>
+    </plurals>
 </resources>

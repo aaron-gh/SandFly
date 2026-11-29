@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Use the bottom edge as a menu</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, top edge</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, bottom edge</string>
+    <string name="summary_pref_play_installer_not_recorded">On, but Android didn\'t record Google Play as the installer when SandFly reinstalled itself through Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Add last spoken phrase to clipboard</string>
+    <string name="shortcut_copy_to_start_of_document">Copy to start of document</string>
+    <string name="shortcut_copy_to_end_of_document">Copy to end of document</string>
+    <string name="shortcut_delete_to_start_of_document">Delete to start of document</string>
+    <string name="shortcut_delete_to_end_of_document">Delete to end of document</string>
+    <string name="shortcut_previous_keyboard">Previous keyboard</string>
+    <string name="clipboard_history_settings">Settings</string>
+    <string name="clipboard_history_max_entries">Maximum texts, 1 to <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Days kept</string>
+    <string name="clipboard_history_days_unlimited">Unlimited</string>
+    <string name="title_pref_tap_hold_time">Tap and hold time</string>
+    <string name="title_pref_android_gesture_navigation">Use Android navigation gestures</string>
+    <string name="summary_pref_android_gesture_navigation">Passes swipes from the bottom, left and right edges to Android. Turns off edge and corner gestures.</string>
 </resources>

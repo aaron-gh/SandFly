@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Levitykset</string>
     <string name="gesture_trainer_kind_rotate">Kierrot</string>
     <string name="gesture_trainer_kind_scrub">Nopeat edestakaiset pyyhkäisyt</string>
+    <string name="gesture_trainer_try_gesture">Kokeile elettä</string>
 </resources>

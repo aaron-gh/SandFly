@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g> errenkadatik <xliff:g id="row">%1$d</xliff:g>garrena, <xliff:g id="column_count">%4$d</xliff:g> zutabetatik <xliff:g id="column">%3$d</xliff:g>garrena</string>
     <string name="speak_position_none">Ez dago kokapenik</string>
     <string name="gesture_layout_blackberry">BlackBerry-ren keinuak</string>
+    <string name="gesture_layout_import_title">Keinuak ordeztu nahi dituzu?</string>
+    <string name="gesture_layout_import_message">Fitxategiko keinuek <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> diseinuko keinuak ordezten dituzte. Fitxategian ez dauden keinuak ez dira aldatzen.</string>
 </resources>

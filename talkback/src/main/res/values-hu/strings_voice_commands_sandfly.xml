@@ -308,4 +308,44 @@
         <item>tizenkilenc</item>
         <item>húsz</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Minden kifejezés megtalálható itt: Súgó és visszajelzés, Felhasználói útmutató, C függelék: Hangalapú utasítások.</string>
+    <string name="voice_commands_help_text_field_title">Szövegmező szövege</string>
+    <string name="voice_commands_help_text_field_description">A kurzor mozgatása, valamint szöveg kijelölése, másolása, kivágása vagy törlése adott számú szóval, mondattal és egyebekkel</string>
+    <string name="voice_commands_help_text_field_units">Ezek a beviteli fókusszal rendelkező szövegmezőre vonatkoznak. Az EGYSÉGEK egy szám, például 3 vagy öt, és ezek egyike: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. Az EGYSÉG ezek egyike: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Előre viszi a kurzort az egységeken, például: „következő 3 szó”</string>
+    <string name="voice_commands_help_text_previous_description">Visszaviszi a kurzort az egységeken, például: „balra öt szó”</string>
+    <string name="voice_commands_help_text_start_description">Az egység vagy a szöveg elejére viszi a kurzort</string>
+    <string name="voice_commands_help_text_end_description">Az egység vagy a szöveg végére viszi a kurzort</string>
+    <string name="voice_commands_help_text_move_description">A CÉL a fenti kifejezések egyike, például: „lépj balra öt szót” vagy „ugorj a sor végére”</string>
+    <string name="voice_commands_help_text_select_description">Kijelöli a szöveget a kurzortól, például: „jelöld ki a következő 2 szót”, vagy egy szöveget a mezőben</string>
+    <string name="voice_commands_help_text_copy_description">Másolja a szöveget a kurzortól, például: „másold az előző mondatot”, vagy egy szöveget a mezőben</string>
+    <string name="voice_commands_help_text_cut_description">Kivágja a szöveget a kurzortól, például: „vágd ki a bekezdés végéig”</string>
+    <string name="voice_commands_help_text_delete_description">Törli a szöveget a kurzortól, például: „töröld az utolsó 5 szót”</string>
+    <string name="voice_commands_help_type_description">Beírja a szöveget</string>
+    <string name="voice_commands_help_new_line_description">Új sort ír be, vagy végrehajtja az egysoros mező műveletét</string>
+    <string name="voice_commands_help_more_title">Alkalmazások, hívások, üzenetek és egyebek</string>
+    <string name="voice_commands_help_more_description">Alkalmazások megnyitása, parancsok futtatása, hívás, üzenetküldés, a képernyő leírása és parancsok összefűzése</string>
+    <string name="voice_commands_help_open_description">Megnyitja az alkalmazást</string>
+    <string name="voice_commands_help_run_description">Futtatja az adott nevű parancsot, makrót vagy szkriptparancsot</string>
+    <string name="voice_commands_help_tap_description">Aktiválja a képernyőn az adott nevű elemet</string>
+    <string name="voice_commands_help_call_description">Felhív egy névjegyet vagy telefonszámot</string>
+    <string name="voice_commands_help_message_description">Megírja az üzenetet, és felolvassa; az „igen” elküldi</string>
+    <string name="voice_commands_help_describe_screen_description">Leírja a képernyőt</string>
+    <string name="voice_commands_help_describe_image_description">Leírja a fókuszban lévő képet</string>
+    <string name="voice_commands_help_send_image_description">Leírja a fókuszban lévő képet, és üzenetként elküldi a leírást</string>
+    <string name="voice_commands_help_send_screen_description">Leírja a képernyőt, és üzenetként elküldi a leírást</string>
+    <string name="voice_commands_help_send_previous_description">Elküldi az előző parancs eredményét, például egy leírást</string>
+    <string name="voice_commands_help_copy_result_description">Másolja az előző parancs eredményét vagy az utolsó felolvasott mondatot</string>
+    <string name="voice_commands_help_wait_description">Vár a következő parancs előtt</string>
+    <string name="voice_commands_help_chain">Mondjon több parancsot egymás után, ezek egyikével összekötve: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Például: „ugorj a kezdőképernyőre, aztán nyisd meg: Üzenetek”.</string>
+    <string name="voice_commands_help_placeholder_target">CÉL</string>
+    <string name="voice_commands_help_placeholder_units">EGYSÉGEK</string>
+    <string name="voice_commands_help_placeholder_unit">EGYSÉG</string>
+    <string name="voice_commands_help_placeholder_who">NÉV</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NÉV ÜZENET</string>
+    <string name="voice_commands_help_placeholder_text">SZÖVEG</string>
+    <string name="voice_commands_help_placeholder_app">ALKALMAZÁS</string>
+    <string name="voice_commands_help_placeholder_number">SZÁM</string>
+    <string name="voice_commands_help_placeholder_command">PARANCS</string>
+    <string name="voice_commands_help_placeholder_label">ELEM</string>
 </resources>

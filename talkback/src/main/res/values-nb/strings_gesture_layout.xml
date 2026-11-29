@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Rad <xliff:g id="row">%1$d</xliff:g> av <xliff:g id="row_count">%2$d</xliff:g>, kolonne <xliff:g id="column">%3$d</xliff:g> av <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Ingen posisjon</string>
     <string name="gesture_layout_blackberry">BlackBerry-bevegelser</string>
+    <string name="gesture_layout_import_title">Vil du erstatte bevegelsene?</string>
+    <string name="gesture_layout_import_message">Bevegelsene i filen erstatter bevegelsene i <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Bevegelser som ikke er i filen, endres ikke.</string>
 </resources>

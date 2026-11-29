@@ -61,4 +61,9 @@
         <item quantity="one">Herufi <xliff:g id="count" example="1">%d</xliff:g> maalum ya nukta nundu</item>
         <item quantity="other">Herufi <xliff:g id="count" example="2">%d</xliff:g> maalum za nukta nundu</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Wasifu wa ishara baada ya wa kwanza</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one">Ishara <xliff:g id="count" example="1">%d</xliff:g></item>
+        <item quantity="other">Ishara <xliff:g id="count" example="2">%d</xliff:g></item>
+    </plurals>
 </resources>

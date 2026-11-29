@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g>-аас <xliff:g id="row">%1$d</xliff:g>-р мөр, <xliff:g id="column_count">%4$d</xliff:g>-аас <xliff:g id="column">%3$d</xliff:g>-р багана</string>
     <string name="speak_position_none">Байрлал байхгүй</string>
     <string name="gesture_layout_blackberry">BlackBerry-н зангаа</string>
+    <string name="gesture_layout_import_title">Зангааг солих уу?</string>
+    <string name="gesture_layout_import_message">Файл дахь зангаа нь <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>-н зангааг солино. Файлд байхгүй зангаа өөрчлөгдөхгүй.</string>
 </resources>

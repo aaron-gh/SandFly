@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">ਫੈਲਾਉਣਾ</string>
     <string name="gesture_trainer_kind_rotate">ਘੁਮਾਉਣਾ</string>
     <string name="gesture_trainer_kind_scrub">ਰਗੜਨਾ</string>
+    <string name="gesture_trainer_try_gesture">ਇਸ਼ਾਰਾ ਅਜ਼ਮਾਓ</string>
 </resources>

@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry ଜେଶ୍ଚର ବ୍ୟବହାର କରିବେ?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry ଜେଶ୍ଚର BlackBerry 10 ସ୍କ୍ରିନ ରିଡରର ଜେଶ୍ଚର ସଦୃଶ। ଯଦି ଆପଣ BlackBerry 10 ବ୍ୟବହାର କରିନାହାଁନ୍ତି, ତେବେ ଏଗୁଡ଼ିକ ସମ୍ଭବତଃ ଅପରିଚିତ ଲାଗିବ। ଫେରିବାକୁ, ଜେଶ୍ଚର > ଜେଶ୍ଚର ଲେଆଉଟରେ SandFly ଜେଶ୍ଚର ସେଟ କରନ୍ତୁ।</string>
     <string name="blackberry_gestures_confirm_button">ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="quick_tasks_not_included">ଦ୍ରୁତ କାର୍ଯ୍ୟରେ ନାହିଁ</string>
+    <string name="title_pref_reset_quick_tasks">ଦ୍ରୁତ କାର୍ଯ୍ୟ ରିସେଟ୍ କରନ୍ତୁ</string>
+    <string name="quick_tasks_reset_confirm">ଦ୍ରୁତ କାର୍ଯ୍ୟକୁ ଡିଫଲ୍ଟ ନିର୍ଦ୍ଦେଶକୁ ରିସେଟ୍ କରିବେ?</string>
 </resources>

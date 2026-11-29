@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Yoyishlar</string>
     <string name="gesture_trainer_kind_rotate">Aylantirishlar</string>
     <string name="gesture_trainer_kind_scrub">Ishqalashlar</string>
+    <string name="gesture_trainer_try_gesture">Imo-ishorani sinash</string>
 </resources>

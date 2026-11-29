@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Vai izmantot BlackBerry žestus?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry žesti ir līdzīgi BlackBerry 10 ekrāna lasītāja žestiem. Ja BlackBerry 10 nav izmantots, tie, visticamāk, būs nepazīstami. Lai atgrieztos, sadaļā Žesti > Žestu izkārtojums atlasiet SandFly žesti.</string>
     <string name="blackberry_gestures_confirm_button">Izmantot</string>
+    <string name="quick_tasks_not_included">Nav ātrajos uzdevumos</string>
+    <string name="title_pref_reset_quick_tasks">Atiestatīt ātros uzdevumus</string>
+    <string name="quick_tasks_reset_confirm">Vai atiestatīt ātros uzdevumus uz noklusējuma komandām?</string>
 </resources>

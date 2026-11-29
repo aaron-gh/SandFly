@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Zeile <xliff:g id="row">%1$d</xliff:g> von <xliff:g id="row_count">%2$d</xliff:g>, Spalte <xliff:g id="column">%3$d</xliff:g> von <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Keine Position</string>
     <string name="gesture_layout_blackberry">BlackBerry-Gesten</string>
+    <string name="gesture_layout_import_title">Gesten ersetzen?</string>
+    <string name="gesture_layout_import_message">Die Gesten aus der Datei ersetzen die von <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Gesten, die in der Datei fehlen, bleiben unverändert.</string>
 </resources>

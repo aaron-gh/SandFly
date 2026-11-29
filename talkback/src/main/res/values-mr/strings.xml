@@ -2994,4 +2994,18 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="title_pref_edge_menu_bottom_switch">खालचा काठ मेनू म्हणून वापरा</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, वरचा काठ</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, खालचा काठ</string>
+    <string name="summary_pref_play_installer_not_recorded">चालू आहे, परंतु SandFly ने Shizuku द्वारे स्वतःला पुन्हा इंस्टॉल केले तेव्हा Android ने Google Play ला इंस्टॉलर म्हणून रेकॉर्ड केले नाही.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">शेवटचा बोललेला वाक्यांश क्लिपबोर्डवर जोडा</string>
+    <string name="shortcut_copy_to_start_of_document">दस्तऐवजाच्या सुरुवातीपर्यंत कॉपी करा</string>
+    <string name="shortcut_copy_to_end_of_document">दस्तऐवजाच्या शेवटपर्यंत कॉपी करा</string>
+    <string name="shortcut_delete_to_start_of_document">दस्तऐवजाच्या सुरुवातीपर्यंत हटवा</string>
+    <string name="shortcut_delete_to_end_of_document">दस्तऐवजाच्या शेवटपर्यंत हटवा</string>
+    <string name="shortcut_previous_keyboard">मागील कीबोर्ड</string>
+    <string name="clipboard_history_settings">सेटिंग्ज</string>
+    <string name="clipboard_history_max_entries">कमाल मजकूर, 1 ते <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">ठेवण्याचे दिवस</string>
+    <string name="clipboard_history_days_unlimited">अमर्यादित</string>
+    <string name="title_pref_tap_hold_time">टॅप करून धरून ठेवण्याचा वेळ</string>
+    <string name="title_pref_android_gesture_navigation">Android नेव्हिगेशन जेश्चर वापरा</string>
+    <string name="summary_pref_android_gesture_navigation">तळाच्या, डाव्या आणि उजव्या कडांवरून केलेले स्वाइप Android कडे पाठवते. कडा आणि कोपरा जेश्चर बंद करते.</string>
 </resources>

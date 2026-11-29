@@ -277,4 +277,44 @@
         <item>ਉੱਨੀ</item>
         <item>ਵੀਹ</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">ਹਰ ਵਾਕਾਂਸ਼ “ਮਦਦ ਅਤੇ ਵਿਚਾਰ”, “ਵਰਤੋਂਕਾਰ ਗਾਈਡ”, “ਅੰਤਿਕਾ C: ਅਵਾਜ਼ੀ ਆਦੇਸ਼” ਵਿੱਚ ਸੂਚੀਬੱਧ ਹੈ।</string>
+    <string name="voice_commands_help_text_field_title">ਟੈਕਸਟ ਖੇਤਰ ਵਿੱਚ ਟੈਕਸਟ</string>
+    <string name="voice_commands_help_text_field_description">ਕਰਸਰ ਨੂੰ ਹਿਲਾਓ, ਅਤੇ ਸ਼ਬਦਾਂ, ਵਾਕਾਂ ਆਦਿ ਦੀ ਗਿਣਤੀ ਮੁਤਾਬਕ ਟੈਕਸਟ ਚੁਣੋ, ਕਾਪੀ ਕਰੋ, ਕੱਟੋ ਜਾਂ ਮਿਟਾਓ</string>
+    <string name="voice_commands_help_text_field_units">ਇਹ ਇਨਪੁੱਟ ਫੋਕਸ ਵਾਲੇ ਟੈਕਸਟ ਖੇਤਰ \'ਤੇ ਕੰਮ ਕਰਦੇ ਹਨ। ਇਕਾਈਆਂ ਇੱਕ ਨੰਬਰ ਹੈ, ਜਿਵੇਂ 3 ਜਾਂ ਪੰਜ, ਅਤੇ ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>। ਇਕਾਈ ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>।</string>
+    <string name="voice_commands_help_text_next_description">ਕਰਸਰ ਨੂੰ ਇਕਾਈਆਂ ਜਿੰਨਾ ਅੱਗੇ ਲੈ ਜਾਂਦਾ ਹੈ, ਜਿਵੇਂ “ਅਗਲੇ 3 ਸ਼ਬਦ”</string>
+    <string name="voice_commands_help_text_previous_description">ਕਰਸਰ ਨੂੰ ਇਕਾਈਆਂ ਜਿੰਨਾ ਪਿੱਛੇ ਲੈ ਜਾਂਦਾ ਹੈ, ਜਿਵੇਂ “ਖੱਬੇ ਪੰਜ ਸ਼ਬਦ”</string>
+    <string name="voice_commands_help_text_start_description">ਕਰਸਰ ਨੂੰ ਇਕਾਈ ਦੇ, ਜਾਂ ਟੈਕਸਟ ਦੇ ਸ਼ੁਰੂ ਤੱਕ ਲੈ ਜਾਂਦਾ ਹੈ</string>
+    <string name="voice_commands_help_text_end_description">ਕਰਸਰ ਨੂੰ ਇਕਾਈ ਦੇ, ਜਾਂ ਟੈਕਸਟ ਦੇ ਅੰਤ ਤੱਕ ਲੈ ਜਾਂਦਾ ਹੈ</string>
+    <string name="voice_commands_help_text_move_description">ਟੀਚਾ ਉੱਪਰਲੇ ਵਾਕਾਂਸ਼ਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ, ਜਿਵੇਂ “ਕਰਸਰ ਨੂੰ ਖੱਬੇ ਪੰਜ ਸ਼ਬਦ ਲੈ ਜਾਓ” ਜਾਂ “ਲਾਈਨ ਦੇ ਅੰਤ ਤੱਕ ਜਾਓ”</string>
+    <string name="voice_commands_help_text_select_description">ਕਰਸਰ ਤੋਂ ਟੈਕਸਟ ਚੁਣਦਾ ਹੈ, ਜਿਵੇਂ “ਅਗਲੇ 2 ਸ਼ਬਦ ਚੁਣੋ”, ਜਾਂ ਖੇਤਰ ਵਿੱਚ ਕੋਈ ਟੈਕਸਟ</string>
+    <string name="voice_commands_help_text_copy_description">ਕਰਸਰ ਤੋਂ ਟੈਕਸਟ ਕਾਪੀ ਕਰਦਾ ਹੈ, ਜਿਵੇਂ “ਪਿਛਲਾ ਵਾਕ ਕਾਪੀ ਕਰੋ”, ਜਾਂ ਖੇਤਰ ਵਿੱਚ ਕੋਈ ਟੈਕਸਟ</string>
+    <string name="voice_commands_help_text_cut_description">ਕਰਸਰ ਤੋਂ ਟੈਕਸਟ ਕੱਟਦਾ ਹੈ, ਜਿਵੇਂ “ਪੈਰੇ ਦੇ ਅੰਤ ਤੱਕ ਕੱਟੋ”</string>
+    <string name="voice_commands_help_text_delete_description">ਕਰਸਰ ਤੋਂ ਟੈਕਸਟ ਮਿਟਾਉਂਦਾ ਹੈ, ਜਿਵੇਂ “ਆਖਰੀ 5 ਸ਼ਬਦ ਮਿਟਾਓ”</string>
+    <string name="voice_commands_help_type_description">ਟੈਕਸਟ ਟਾਈਪ ਕਰਦਾ ਹੈ</string>
+    <string name="voice_commands_help_new_line_description">ਨਵੀਂ ਲਾਈਨ ਟਾਈਪ ਕਰਦਾ ਹੈ, ਜਾਂ ਇੱਕ ਲਾਈਨ ਵਾਲੇ ਖੇਤਰ ਦੀ ਕਾਰਵਾਈ ਕਰਦਾ ਹੈ</string>
+    <string name="voice_commands_help_more_title">ਐਪਾਂ, ਕਾਲਾਂ, ਸੁਨੇਹੇ ਅਤੇ ਹੋਰ</string>
+    <string name="voice_commands_help_more_description">ਐਪਾਂ ਖੋਲ੍ਹੋ, ਕਮਾਂਡਾਂ ਚਲਾਓ, ਕਾਲ ਕਰੋ, ਸੁਨੇਹੇ ਭੇਜੋ, ਸਕ੍ਰੀਨ ਦਾ ਵਰਣਨ ਕਰੋ, ਅਤੇ ਕਮਾਂਡਾਂ ਜੋੜੋ</string>
+    <string name="voice_commands_help_open_description">ਐਪ ਖੋਲ੍ਹਦਾ ਹੈ</string>
+    <string name="voice_commands_help_run_description">ਉਸ ਨਾਮ ਵਾਲੀ ਕਮਾਂਡ, ਮੈਕਰੋ ਜਾਂ ਸਕ੍ਰਿਪਟ ਕਮਾਂਡ ਚਲਾਉਂਦਾ ਹੈ</string>
+    <string name="voice_commands_help_tap_description">ਸਕ੍ਰੀਨ \'ਤੇ ਉਸ ਨਾਮ ਵਾਲੀ ਆਈਟਮ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਦਾ ਹੈ</string>
+    <string name="voice_commands_help_call_description">ਕਿਸੇ ਸੰਪਰਕ ਜਾਂ ਫ਼ੋਨ ਨੰਬਰ \'ਤੇ ਕਾਲ ਕਰਦਾ ਹੈ</string>
+    <string name="voice_commands_help_message_description">ਸੁਨੇਹਾ ਲਿਖਦਾ ਹੈ ਅਤੇ ਪੜ੍ਹ ਕੇ ਸੁਣਾਉਂਦਾ ਹੈ; “ਹਾਂ” ਕਹਿਣ \'ਤੇ ਇਹ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ</string>
+    <string name="voice_commands_help_describe_screen_description">ਸਕ੍ਰੀਨ ਦਾ ਵਰਣਨ ਕਰਦਾ ਹੈ</string>
+    <string name="voice_commands_help_describe_image_description">ਫੋਕਸ ਕੀਤੇ ਚਿੱਤਰ ਦਾ ਵਰਣਨ ਕਰਦਾ ਹੈ</string>
+    <string name="voice_commands_help_send_image_description">ਫੋਕਸ ਕੀਤੇ ਚਿੱਤਰ ਦਾ ਵਰਣਨ ਕਰਦਾ ਹੈ ਅਤੇ ਵਰਣਨ ਨੂੰ ਸੁਨੇਹੇ ਵਜੋਂ ਭੇਜਦਾ ਹੈ</string>
+    <string name="voice_commands_help_send_screen_description">ਸਕ੍ਰੀਨ ਦਾ ਵਰਣਨ ਕਰਦਾ ਹੈ ਅਤੇ ਵਰਣਨ ਨੂੰ ਸੁਨੇਹੇ ਵਜੋਂ ਭੇਜਦਾ ਹੈ</string>
+    <string name="voice_commands_help_send_previous_description">ਪਿਛਲੀ ਕਮਾਂਡ ਦਾ ਨਤੀਜਾ ਭੇਜਦਾ ਹੈ, ਜਿਵੇਂ ਕੋਈ ਵਰਣਨ</string>
+    <string name="voice_commands_help_copy_result_description">ਪਿਛਲੀ ਕਮਾਂਡ ਦਾ ਨਤੀਜਾ, ਜਾਂ ਬੋਲਿਆ ਗਿਆ ਆਖਰੀ ਵਾਕਾਂਸ਼ ਕਾਪੀ ਕਰਦਾ ਹੈ</string>
+    <string name="voice_commands_help_wait_description">ਅਗਲੀ ਕਮਾਂਡ ਤੋਂ ਪਹਿਲਾਂ ਉਡੀਕ ਕਰਦਾ ਹੈ</string>
+    <string name="voice_commands_help_chain">ਕਈ ਕਮਾਂਡਾਂ ਇੱਕ ਤੋਂ ਬਾਅਦ ਇੱਕ ਬੋਲੋ, ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਨਾਲ ਜੋੜ ਕੇ: <xliff:g id="words" example="then, and then">%1$s</xliff:g>। ਉਦਾਹਰਨ ਲਈ: “ਹੋਮ ਫਿਰ ਸੁਨੇਹੇ ਖੋਲ੍ਹੋ”।</string>
+    <string name="voice_commands_help_placeholder_target">ਟੀਚਾ</string>
+    <string name="voice_commands_help_placeholder_units">ਇਕਾਈਆਂ</string>
+    <string name="voice_commands_help_placeholder_unit">ਇਕਾਈ</string>
+    <string name="voice_commands_help_placeholder_who">ਨਾਮ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ਨਾਮ ਸੁਨੇਹਾ</string>
+    <string name="voice_commands_help_placeholder_text">ਟੈਕਸਟ</string>
+    <string name="voice_commands_help_placeholder_app">ਐਪ</string>
+    <string name="voice_commands_help_placeholder_number">ਨੰਬਰ</string>
+    <string name="voice_commands_help_placeholder_command">ਕਮਾਂਡ</string>
+    <string name="voice_commands_help_placeholder_label">ਆਈਟਮ</string>
 </resources>

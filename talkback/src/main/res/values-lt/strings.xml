@@ -3015,4 +3015,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Naudoti apatinį kraštą kaip meniu</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, viršutinis kraštas</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, apatinis kraštas</string>
+    <string name="summary_pref_play_installer_not_recorded">Įjungta, bet kai SandFly iš naujo įsidiegė per „Shizuku“, Android neužregistravo „Google Play“ kaip diegimo programos.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Pridėti paskutinę pasakytą frazę prie iškarpinės</string>
+    <string name="shortcut_copy_to_start_of_document">Kopijuoti iki dokumento pradžios</string>
+    <string name="shortcut_copy_to_end_of_document">Kopijuoti iki dokumento pabaigos</string>
+    <string name="shortcut_delete_to_start_of_document">Ištrinti iki dokumento pradžios</string>
+    <string name="shortcut_delete_to_end_of_document">Ištrinti iki dokumento pabaigos</string>
+    <string name="shortcut_previous_keyboard">Ankstesnė klaviatūra</string>
+    <string name="clipboard_history_settings">Nustatymai</string>
+    <string name="clipboard_history_max_entries">Daugiausia tekstų, nuo 1 iki <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Laikymo dienos</string>
+    <string name="clipboard_history_days_unlimited">Neribota</string>
+    <string name="title_pref_tap_hold_time">Palietimo ir palaikymo laikas</string>
+    <string name="title_pref_android_gesture_navigation">Naudoti Android naršymo gestus</string>
+    <string name="summary_pref_android_gesture_navigation">Perduoda perbraukimus nuo apatinio, kairiojo ir dešiniojo kraštų Android. Išjungia kraštų ir kampų gestus.</string>
 </resources>

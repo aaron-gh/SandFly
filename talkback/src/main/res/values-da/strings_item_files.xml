@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> tilpasset brailletegn</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> tilpassede brailletegn</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Bevægelsesprofiler efter den første</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> bevægelse</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> bevægelser</item>
+    </plurals>
 </resources>

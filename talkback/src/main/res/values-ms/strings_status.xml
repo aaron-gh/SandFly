@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Hanya apabila mod kapal terbang dihidupkan</string>
     <string name="status_item_hidden_screen">Skrin tersembunyi</string>
     <string name="status_item_hidden_screen_summary">Hanya apabila skrin disembunyikan</string>
+    <string name="template_status_week_number">Minggu <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Hari dalam minggu</string>
+    <string name="status_item_date">Tarikh</string>
+    <string name="status_item_week_number">Nombor minggu</string>
 </resources>

@@ -296,4 +296,44 @@
         <item>תשעה עשר|תשע עשרה</item>
         <item>עשרים</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">כל הביטויים מופיעים בעזרה ומשוב, מדריך למשתמש, נספח C: פקודות קוליות.</string>
+    <string name="voice_commands_help_text_field_title">טקסט בשדה טקסט</string>
+    <string name="voice_commands_help_text_field_description">הזזת הסמן, ובחירה, העתקה, גזירה או מחיקה של טקסט לפי מספר מילים, משפטים ועוד</string>
+    <string name="voice_commands_help_text_field_units">הביטויים האלה פועלים על שדה הטקסט שבו נמצא מיקוד הקלט. יחידות הוא מספר, כמו 3 או חמש, ואחד מהבאים: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. יחידה היא אחד מהבאים: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">מזיז את הסמן קדימה לפי היחידות, למשל ״3 המילים הבאות״</string>
+    <string name="voice_commands_help_text_previous_description">מזיז את הסמן אחורה לפי היחידות, למשל ״שמאלה חמש מילים״</string>
+    <string name="voice_commands_help_text_start_description">מזיז את הסמן לתחילת היחידה או הטקסט</string>
+    <string name="voice_commands_help_text_end_description">מזיז את הסמן לסוף היחידה או הטקסט</string>
+    <string name="voice_commands_help_text_move_description">יעד הוא אחד מהביטויים שלמעלה, למשל ״הזז שמאלה חמש מילים״ או ״עבור לסוף השורה״</string>
+    <string name="voice_commands_help_text_select_description">בוחר את הטקסט מהסמן, למשל ״בחר את 2 המילים הבאות״, או טקסט בשדה</string>
+    <string name="voice_commands_help_text_copy_description">מעתיק את הטקסט מהסמן, למשל ״העתק את המשפט הקודם״, או טקסט בשדה</string>
+    <string name="voice_commands_help_text_cut_description">גוזר את הטקסט מהסמן, למשל ״גזור עד סוף הפסקה״</string>
+    <string name="voice_commands_help_text_delete_description">מוחק את הטקסט מהסמן, למשל ״מחק את 5 המילים האחרונות״</string>
+    <string name="voice_commands_help_type_description">מקליד את הטקסט</string>
+    <string name="voice_commands_help_new_line_description">מקליד שורה חדשה, או מבצע את הפעולה של שדה בן שורה אחת</string>
+    <string name="voice_commands_help_more_title">אפליקציות, שיחות, הודעות ועוד</string>
+    <string name="voice_commands_help_more_description">פתיחת אפליקציות, הפעלת פקודות, התקשרות, שליחת הודעות, תיאור המסך ושרשור פקודות</string>
+    <string name="voice_commands_help_open_description">פותח את האפליקציה</string>
+    <string name="voice_commands_help_run_description">מפעיל את הפקודה, המאקרו או פקודת הסקריפט בשם הזה</string>
+    <string name="voice_commands_help_tap_description">מפעיל את הפריט במסך בשם הזה</string>
+    <string name="voice_commands_help_call_description">מתקשר לאיש קשר או למספר טלפון</string>
+    <string name="voice_commands_help_message_description">כותב הודעה ומקריא אותה; אמירת ״כן״ שולחת אותה</string>
+    <string name="voice_commands_help_describe_screen_description">מתאר את המסך</string>
+    <string name="voice_commands_help_describe_image_description">מתאר את התמונה שבמיקוד</string>
+    <string name="voice_commands_help_send_image_description">מתאר את התמונה שבמיקוד ושולח את התיאור כהודעה</string>
+    <string name="voice_commands_help_send_screen_description">מתאר את המסך ושולח את התיאור כהודעה</string>
+    <string name="voice_commands_help_send_previous_description">שולח את התוצאה של הפקודה הקודמת, למשל תיאור</string>
+    <string name="voice_commands_help_copy_result_description">מעתיק את התוצאה של הפקודה הקודמת, או את האמירה האחרונה</string>
+    <string name="voice_commands_help_wait_description">ממתין לפני הפקודה הבאה</string>
+    <string name="voice_commands_help_chain">אפשר לומר כמה פקודות בזו אחר זו, מחוברות באחד מהבאים: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. לדוגמה: ״עבור למסך הבית ואז פתח את הודעות״.</string>
+    <string name="voice_commands_help_placeholder_target">יעד</string>
+    <string name="voice_commands_help_placeholder_units">יחידות</string>
+    <string name="voice_commands_help_placeholder_unit">יחידה</string>
+    <string name="voice_commands_help_placeholder_who">שם</string>
+    <string name="voice_commands_help_placeholder_who_and_text">שם הודעה</string>
+    <string name="voice_commands_help_placeholder_text">טקסט</string>
+    <string name="voice_commands_help_placeholder_app">אפליקציה</string>
+    <string name="voice_commands_help_placeholder_number">מספר</string>
+    <string name="voice_commands_help_placeholder_command">פקודה</string>
+    <string name="voice_commands_help_placeholder_label">פריט</string>
 </resources>

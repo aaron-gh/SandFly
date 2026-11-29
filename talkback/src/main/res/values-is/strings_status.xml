@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Aðeins þegar kveikt er á flugstillingu</string>
     <string name="status_item_hidden_screen">Falinn skjár</string>
     <string name="status_item_hidden_screen_summary">Aðeins þegar skjárinn er falinn</string>
+    <string name="template_status_week_number">Vika <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Vikudagur</string>
+    <string name="status_item_date">Dagsetning</string>
+    <string name="status_item_week_number">Vikunúmer</string>
 </resources>

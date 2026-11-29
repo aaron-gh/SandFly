@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Ainult siis, kui lennukirežiim on sees</string>
     <string name="status_item_hidden_screen">Peidetud ekraanikuva</string>
     <string name="status_item_hidden_screen_summary">Ainult siis, kui ekraanikuva on peidetud</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>. nädal</string>
+    <string name="status_item_day_of_week">Nädalapäev</string>
+    <string name="status_item_date">Kuupäev</string>
+    <string name="status_item_week_number">Nädala number</string>
 </resources>

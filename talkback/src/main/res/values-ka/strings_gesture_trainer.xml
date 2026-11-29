@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">გაშლები</string>
     <string name="gesture_trainer_kind_rotate">დატრიალებები</string>
     <string name="gesture_trainer_kind_scrub">წინ-უკან გასმები</string>
+    <string name="gesture_trainer_try_gesture">ჟესტის ცდა</string>
 </resources>

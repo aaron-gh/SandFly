@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Vain kun lentokonetila on päällä</string>
     <string name="status_item_hidden_screen">Piilotettu näyttö</string>
     <string name="status_item_hidden_screen_summary">Vain kun näyttö on piilotettu</string>
+    <string name="template_status_week_number">Viikko <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Viikonpäivä</string>
+    <string name="status_item_date">Päivämäärä</string>
+    <string name="status_item_week_number">Viikkonumero</string>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">张开</string>
     <string name="gesture_trainer_kind_rotate">旋转</string>
     <string name="gesture_trainer_kind_scrub">来回滑动</string>
+    <string name="gesture_trainer_try_gesture">试试手势</string>
 </resources>

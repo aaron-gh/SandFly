@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">ਸਿਰਫ਼ ਉਦੋਂ ਜਦੋਂ ਏਅਰਪਲੇਨ ਮੋਡ ਚਾਲੂ ਹੋਵੇ</string>
     <string name="status_item_hidden_screen">ਲੁਕਾਈ ਸਕ੍ਰੀਨ</string>
     <string name="status_item_hidden_screen_summary">ਸਿਰਫ਼ ਜਦੋਂ ਸਕ੍ਰੀਨ ਲੁਕਾਈ ਹੋਵੇ</string>
+    <string name="template_status_week_number">ਹਫ਼ਤਾ <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">ਹਫ਼ਤੇ ਦਾ ਦਿਨ</string>
+    <string name="status_item_date">ਤਾਰੀਖ</string>
+    <string name="status_item_week_number">ਹਫ਼ਤਾ ਨੰਬਰ</string>
 </resources>

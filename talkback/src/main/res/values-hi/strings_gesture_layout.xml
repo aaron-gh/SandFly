@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g> में से पंक्ति <xliff:g id="row">%1$d</xliff:g>, <xliff:g id="column_count">%4$d</xliff:g> में से कॉलम <xliff:g id="column">%3$d</xliff:g></string>
     <string name="speak_position_none">कोई स्थिति नहीं</string>
     <string name="gesture_layout_blackberry">BlackBerry जेस्चर</string>
+    <string name="gesture_layout_import_title">जेस्चर बदलें?</string>
+    <string name="gesture_layout_import_message">फ़ाइल के जेस्चर, <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> के जेस्चर की जगह ले लेते हैं। जो जेस्चर फ़ाइल में नहीं हैं, वे नहीं बदलते।</string>
 </resources>

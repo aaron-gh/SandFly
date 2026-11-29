@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">විහිදීම්</string>
     <string name="gesture_trainer_kind_rotate">කරකැවීම්</string>
     <string name="gesture_trainer_kind_scrub">ස්ක්‍රබ්</string>
+    <string name="gesture_trainer_try_gesture">ඉංගිතය උත්සාහ කරන්න</string>
 </resources>

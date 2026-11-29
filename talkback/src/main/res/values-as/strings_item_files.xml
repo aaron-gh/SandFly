@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টা কাষ্টম ব্ৰেইল বৰ্ণ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g>টা কাষ্টম ব্ৰেইল বৰ্ণ</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">প্ৰথমটোৰ পাছৰ আঙুলিৰ স্পৰ্শৰে নিৰ্দেশৰ প্ৰ’ফাইল</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টা আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g>টা আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ</item>
+    </plurals>
 </resources>

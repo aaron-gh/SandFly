@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry સંકેતોનો ઉપયોગ કરીએ?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry સંકેતો BlackBerry 10 સ્ક્રીન રીડરના સંકેતો જેવા છે. જો તમે BlackBerry 10 વાપર્યું ન હોય, તો તે કદાચ અજાણ્યા લાગશે. પાછા જવા માટે, સંકેતો > સંકેતોનું લેઆઉટમાં SandFly સંકેતો પસંદ કરો.</string>
     <string name="blackberry_gestures_confirm_button">ઉપયોગ કરો</string>
+    <string name="quick_tasks_not_included">ઝડપી કાર્યોમાં નથી</string>
+    <string name="title_pref_reset_quick_tasks">ઝડપી કાર્યો રીસેટ કરો</string>
+    <string name="quick_tasks_reset_confirm">ઝડપી કાર્યોને ડિફૉલ્ટ આદેશો પર રીસેટ કરીએ?</string>
 </resources>

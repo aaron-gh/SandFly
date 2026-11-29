@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Χρήση κινήσεων BlackBerry;</string>
     <string name="blackberry_gestures_confirm_message">Οι κινήσεις BlackBerry είναι παρόμοιες με τις κινήσεις του αναγνώστη οθόνης του BlackBerry 10. Πιθανότατα θα σας είναι άγνωστες, αν δεν έχετε χρησιμοποιήσει BlackBerry 10. Για επιστροφή, ορίστε το Κινήσεις > Διάταξη κινήσεων σε Κινήσεις SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Χρήση</string>
+    <string name="quick_tasks_not_included">Εκτός Γρήγορων εργασιών</string>
+    <string name="title_pref_reset_quick_tasks">Επαναφορά Γρήγορων εργασιών</string>
+    <string name="quick_tasks_reset_confirm">Επαναφορά των Γρήγορων εργασιών στις προεπιλεγμένες εντολές;</string>
 </resources>

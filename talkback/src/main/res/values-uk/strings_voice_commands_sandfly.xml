@@ -324,4 +324,44 @@
         <item>дев\'ятнадцять|дев\'ятнадцяти</item>
         <item>двадцять|двадцяти</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Усі фрази наведено в розділі Довідка й відгуки, Посібник користувача, Додаток C: Голосові команди.</string>
+    <string name="voice_commands_help_text_field_title">Текст у текстовому полі</string>
+    <string name="voice_commands_help_text_field_description">Переміщення курсора, а також виділення, копіювання, вирізання й видалення тексту на кілька слів, речень тощо</string>
+    <string name="voice_commands_help_text_field_units">Ці фрази діють у текстовому полі з фокусом введення. ОДИНИЦІ — це число, наприклад 3 або п’ять, і одне з: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ОДИНИЦЯ — одне з: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Переміщує курсор уперед на одиниці, наприклад «вперед на 3 слова»</string>
+    <string name="voice_commands_help_text_previous_description">Переміщує курсор назад на одиниці, наприклад «вліво на п’ять слів»</string>
+    <string name="voice_commands_help_text_start_description">Переміщує курсор на початок одиниці або тексту</string>
+    <string name="voice_commands_help_text_end_description">Переміщує курсор у кінець одиниці або тексту</string>
+    <string name="voice_commands_help_text_move_description">ЦІЛЬ — одна з фраз вище, наприклад «перемісти курсор вліво на п’ять слів» або «перейди в кінець рядка»</string>
+    <string name="voice_commands_help_text_select_description">Виділяє текст від курсора, наприклад «виділи наступних 2 слова», або текст у полі</string>
+    <string name="voice_commands_help_text_copy_description">Копіює текст від курсора, наприклад «скопіюй попереднє речення», або текст у полі</string>
+    <string name="voice_commands_help_text_cut_description">Вирізає текст від курсора, наприклад «виріж до кінця абзацу»</string>
+    <string name="voice_commands_help_text_delete_description">Видаляє текст від курсора, наприклад «видали останні 5 слів»</string>
+    <string name="voice_commands_help_type_description">Вводить текст</string>
+    <string name="voice_commands_help_new_line_description">Вводить новий рядок або виконує дію однорядкового поля</string>
+    <string name="voice_commands_help_more_title">Додатки, виклики, повідомлення тощо</string>
+    <string name="voice_commands_help_more_description">Відкриття додатків, виконання команд, виклики, надсилання повідомлень, опис екрана й ланцюжки команд</string>
+    <string name="voice_commands_help_open_description">Відкриває додаток</string>
+    <string name="voice_commands_help_run_description">Виконує команду, макрос або команду скрипта з такою назвою</string>
+    <string name="voice_commands_help_tap_description">Активує елемент на екрані з такою назвою</string>
+    <string name="voice_commands_help_call_description">Телефонує контакту або на номер телефону</string>
+    <string name="voice_commands_help_message_description">Пише повідомлення й зачитує його; якщо сказати «так», воно надсилається</string>
+    <string name="voice_commands_help_describe_screen_description">Описує екран</string>
+    <string name="voice_commands_help_describe_image_description">Описує зображення у фокусі</string>
+    <string name="voice_commands_help_send_image_description">Описує зображення у фокусі й надсилає опис як повідомлення</string>
+    <string name="voice_commands_help_send_screen_description">Описує екран і надсилає опис як повідомлення</string>
+    <string name="voice_commands_help_send_previous_description">Надсилає результат попередньої команди, наприклад опис</string>
+    <string name="voice_commands_help_copy_result_description">Копіює результат попередньої команди або останню озвучену фразу</string>
+    <string name="voice_commands_help_wait_description">Чекає перед наступною командою</string>
+    <string name="voice_commands_help_chain">Скажіть кілька команд одну за одною, поєднавши їх одним зі слів: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Наприклад: «на головний екран потім відкрий Messages».</string>
+    <string name="voice_commands_help_placeholder_target">ЦІЛЬ</string>
+    <string name="voice_commands_help_placeholder_units">ОДИНИЦІ</string>
+    <string name="voice_commands_help_placeholder_unit">ОДИНИЦЯ</string>
+    <string name="voice_commands_help_placeholder_who">ІМ’Я</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ІМ’Я ПОВІДОМЛЕННЯ</string>
+    <string name="voice_commands_help_placeholder_text">ТЕКСТ</string>
+    <string name="voice_commands_help_placeholder_app">ДОДАТОК</string>
+    <string name="voice_commands_help_placeholder_number">ЧИСЛО</string>
+    <string name="voice_commands_help_placeholder_command">КОМАНДА</string>
+    <string name="voice_commands_help_placeholder_label">ЕЛЕМЕНТ</string>
 </resources>

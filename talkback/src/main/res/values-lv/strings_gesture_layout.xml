@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Rinda <xliff:g id="row">%1$d</xliff:g> no <xliff:g id="row_count">%2$d</xliff:g>, kolonna <xliff:g id="column">%3$d</xliff:g> no <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Nav pozīcijas</string>
     <string name="gesture_layout_blackberry">BlackBerry žesti</string>
+    <string name="gesture_layout_import_title">Vai aizstāt žestus?</string>
+    <string name="gesture_layout_import_message">Faila žesti aizstāj izkārtojuma <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> žestus. Žesti, kuru failā nav, nemainās.</string>
 </resources>

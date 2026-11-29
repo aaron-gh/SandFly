@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">การกาง</string>
     <string name="gesture_trainer_kind_rotate">การหมุน</string>
     <string name="gesture_trainer_kind_scrub">การขัด</string>
+    <string name="gesture_trainer_try_gesture">ลองท่าทางสัมผัส</string>
 </resources>

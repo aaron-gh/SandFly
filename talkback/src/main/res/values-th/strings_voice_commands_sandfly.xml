@@ -280,4 +280,44 @@
         <item>สิบเก้า|19</item>
         <item>ยี่สิบ|20</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">วลีทั้งหมดอยู่ในความช่วยเหลือและความคิดเห็น คู่มือผู้ใช้ ภาคผนวก C: คำสั่งเสียง</string>
+    <string name="voice_commands_help_text_field_title">ข้อความในช่องข้อความ</string>
+    <string name="voice_commands_help_text_field_description">ย้ายเคอร์เซอร์ และเลือก คัดลอก ตัด หรือลบข้อความตามจำนวนคำ ประโยค และอื่นๆ</string>
+    <string name="voice_commands_help_text_field_units">คำสั่งเหล่านี้ทำงานกับช่องข้อความที่มีโฟกัสการป้อนข้อมูล จำนวนหน่วยคือตัวเลข เช่น 3 หรือห้า ตามด้วยหนึ่งในรายการต่อไปนี้: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g> หน่วยคือหนึ่งในรายการต่อไปนี้: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g></string>
+    <string name="voice_commands_help_text_next_description">ย้ายเคอร์เซอร์ไปข้างหน้าตามหน่วย เช่น “3 คำถัดไป”</string>
+    <string name="voice_commands_help_text_previous_description">ย้ายเคอร์เซอร์ถอยหลังตามหน่วย เช่น “ซ้าย ห้าคำ”</string>
+    <string name="voice_commands_help_text_start_description">ย้ายเคอร์เซอร์ไปที่จุดเริ่มต้นของหน่วยหรือของข้อความ</string>
+    <string name="voice_commands_help_text_end_description">ย้ายเคอร์เซอร์ไปที่จุดสิ้นสุดของหน่วยหรือของข้อความ</string>
+    <string name="voice_commands_help_text_move_description">เป้าหมายคือหนึ่งในวลีด้านบน เช่น “ย้ายไปซ้าย ห้าคำ” หรือ “ไปที่จุดสิ้นสุดของบรรทัด”</string>
+    <string name="voice_commands_help_text_select_description">เลือกข้อความจากเคอร์เซอร์ เช่น “เลือก 2 คำถัดไป” หรือข้อความในช่อง</string>
+    <string name="voice_commands_help_text_copy_description">คัดลอกข้อความจากเคอร์เซอร์ เช่น “คัดลอกประโยคก่อนหน้า” หรือข้อความในช่อง</string>
+    <string name="voice_commands_help_text_cut_description">ตัดข้อความจากเคอร์เซอร์ เช่น “ตัดไปที่จุดสิ้นสุดของย่อหน้า”</string>
+    <string name="voice_commands_help_text_delete_description">ลบข้อความจากเคอร์เซอร์ เช่น “ลบ 5 คำที่แล้ว”</string>
+    <string name="voice_commands_help_type_description">พิมพ์ข้อความ</string>
+    <string name="voice_commands_help_new_line_description">พิมพ์บรรทัดใหม่ หรือดำเนินการของช่องที่มีบรรทัดเดียว</string>
+    <string name="voice_commands_help_more_title">แอป การโทร ข้อความ และอื่นๆ</string>
+    <string name="voice_commands_help_more_description">เปิดแอป เรียกใช้คำสั่ง โทร ส่งข้อความ อธิบายหน้าจอ และต่อคำสั่งเข้าด้วยกัน</string>
+    <string name="voice_commands_help_open_description">เปิดแอป</string>
+    <string name="voice_commands_help_run_description">เรียกใช้คำสั่ง มาโคร หรือคำสั่งสคริปต์ที่มีชื่อนั้น</string>
+    <string name="voice_commands_help_tap_description">เปิดใช้งานรายการบนหน้าจอที่มีชื่อนั้น</string>
+    <string name="voice_commands_help_call_description">โทรหารายชื่อติดต่อหรือหมายเลขโทรศัพท์</string>
+    <string name="voice_commands_help_message_description">เขียนข้อความและอ่านให้ฟัง พูดว่าใช่เพื่อส่ง</string>
+    <string name="voice_commands_help_describe_screen_description">อธิบายหน้าจอ</string>
+    <string name="voice_commands_help_describe_image_description">อธิบายรูปภาพที่โฟกัสอยู่</string>
+    <string name="voice_commands_help_send_image_description">อธิบายรูปภาพที่โฟกัสอยู่และส่งคำอธิบายเป็นข้อความ</string>
+    <string name="voice_commands_help_send_screen_description">อธิบายหน้าจอและส่งคำอธิบายเป็นข้อความ</string>
+    <string name="voice_commands_help_send_previous_description">ส่งผลลัพธ์ของคำสั่งก่อนหน้า เช่น คำอธิบาย</string>
+    <string name="voice_commands_help_copy_result_description">คัดลอกผลลัพธ์ของคำสั่งก่อนหน้า หรือวลีที่พูดล่าสุด</string>
+    <string name="voice_commands_help_wait_description">รอก่อนคำสั่งถัดไป</string>
+    <string name="voice_commands_help_chain">พูดหลายคำสั่งต่อกัน โดยเชื่อมด้วยคำใดคำหนึ่งต่อไปนี้: <xliff:g id="words" example="then, and then">%1$s</xliff:g> ตัวอย่างเช่น “ไปที่หน้าแรก แล้ว เปิด Messages”</string>
+    <string name="voice_commands_help_placeholder_target">เป้าหมาย</string>
+    <string name="voice_commands_help_placeholder_units">จำนวนหน่วย</string>
+    <string name="voice_commands_help_placeholder_unit">หน่วย</string>
+    <string name="voice_commands_help_placeholder_who">ชื่อ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ชื่อ ข้อความ</string>
+    <string name="voice_commands_help_placeholder_text">ข้อความ</string>
+    <string name="voice_commands_help_placeholder_app">แอป</string>
+    <string name="voice_commands_help_placeholder_number">ตัวเลข</string>
+    <string name="voice_commands_help_placeholder_command">คำสั่ง</string>
+    <string name="voice_commands_help_placeholder_label">รายการ</string>
 </resources>

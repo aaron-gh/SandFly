@@ -276,4 +276,44 @@
         <item>ಹತ್ತೊಂಬತ್ತು</item>
         <item>ಇಪ್ಪತ್ತು</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">ಎಲ್ಲಾ ನುಡಿಗಟ್ಟುಗಳನ್ನು ಸಹಾಯ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ, ಬಳಕೆದಾರ ಮಾರ್ಗದರ್ಶಿ, ಅನುಬಂಧ C: ಧ್ವನಿ ಆಜ್ಞೆಗಳು ಎಂಬಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="voice_commands_help_text_field_title">ಪಠ್ಯ ಕ್ಷೇತ್ರದಲ್ಲಿನ ಪಠ್ಯ</string>
+    <string name="voice_commands_help_text_field_description">ಪದಗಳು, ವಾಕ್ಯಗಳು ಮತ್ತು ಇನ್ನಷ್ಟರ ಸಂಖ್ಯೆಯ ಪ್ರಕಾರ ಕರ್ಸರ್ ಅನ್ನು ಸರಿಸಿ, ಮತ್ತು ಪಠ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ, ನಕಲಿಸಿ, ಕತ್ತರಿಸಿ ಅಥವಾ ಅಳಿಸಿ</string>
+    <string name="voice_commands_help_text_field_units">ಇವು ಇನ್‌ಪುಟ್ ಫೋಕಸ್ ಹೊಂದಿರುವ ಪಠ್ಯ ಕ್ಷೇತ್ರದ ಮೇಲೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ. ಘಟಕಗಳು ಎಂದರೆ 3 ಅಥವಾ ಐದು ಎಂಬಂತಹ ಸಂಖ್ಯೆ ಮತ್ತು ಇವುಗಳಲ್ಲಿ ಒಂದು: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ಘಟಕ ಎಂದರೆ ಇವುಗಳಲ್ಲಿ ಒಂದು: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">ಕರ್ಸರ್ ಅನ್ನು ಘಟಕಗಳಷ್ಟು ಮುಂದಕ್ಕೆ ಸರಿಸುತ್ತದೆ, ಉದಾಹರಣೆಗೆ “ಮುಂದಿನ 3 ಪದಗಳು”</string>
+    <string name="voice_commands_help_text_previous_description">ಕರ್ಸರ್ ಅನ್ನು ಘಟಕಗಳಷ್ಟು ಹಿಂದಕ್ಕೆ ಸರಿಸುತ್ತದೆ, ಉದಾಹರಣೆಗೆ “ಎಡಕ್ಕೆ ಐದು ಪದಗಳು”</string>
+    <string name="voice_commands_help_text_start_description">ಕರ್ಸರ್ ಅನ್ನು ಘಟಕದ ಅಥವಾ ಪಠ್ಯದ ಆರಂಭಕ್ಕೆ ಸರಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_text_end_description">ಕರ್ಸರ್ ಅನ್ನು ಘಟಕದ ಅಥವಾ ಪಠ್ಯದ ಕೊನೆಗೆ ಸರಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_text_move_description">ಗುರಿ ಎಂದರೆ ಮೇಲಿನ ನುಡಿಗಟ್ಟುಗಳಲ್ಲಿ ಒಂದು, ಉದಾಹರಣೆಗೆ “ಕರ್ಸರ್ ಅನ್ನು ಎಡಕ್ಕೆ ಐದು ಪದ ಸರಿಸಿ” ಅಥವಾ “ಸಾಲು ಕೊನೆಗೆ ಹೋಗಿ”</string>
+    <string name="voice_commands_help_text_select_description">ಕರ್ಸರ್‌ನಿಂದ ಪಠ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡುತ್ತದೆ, ಉದಾಹರಣೆಗೆ “ಮುಂದಿನ 2 ಪದಗಳು ಆಯ್ಕೆಮಾಡಿ”, ಅಥವಾ ಕ್ಷೇತ್ರದಲ್ಲಿನ ಒಂದು ಪಠ್ಯವನ್ನು</string>
+    <string name="voice_commands_help_text_copy_description">ಕರ್ಸರ್‌ನಿಂದ ಪಠ್ಯವನ್ನು ನಕಲಿಸುತ್ತದೆ, ಉದಾಹರಣೆಗೆ “ಹಿಂದಿನ ವಾಕ್ಯ ನಕಲಿಸಿ”, ಅಥವಾ ಕ್ಷೇತ್ರದಲ್ಲಿನ ಒಂದು ಪಠ್ಯವನ್ನು</string>
+    <string name="voice_commands_help_text_cut_description">ಕರ್ಸರ್‌ನಿಂದ ಪಠ್ಯವನ್ನು ಕತ್ತರಿಸುತ್ತದೆ, ಉದಾಹರಣೆಗೆ “ಪ್ಯಾರಾಗ್ರಾಫ್ ಕೊನೆಯವರೆಗೆ ಕತ್ತರಿಸಿ”</string>
+    <string name="voice_commands_help_text_delete_description">ಕರ್ಸರ್‌ನಿಂದ ಪಠ್ಯವನ್ನು ಅಳಿಸುತ್ತದೆ, ಉದಾಹರಣೆಗೆ “ಕೊನೆಯ 5 ಪದಗಳು ಅಳಿಸಿ”</string>
+    <string name="voice_commands_help_type_description">ಪಠ್ಯವನ್ನು ಟೈಪ್ ಮಾಡುತ್ತದೆ</string>
+    <string name="voice_commands_help_new_line_description">ಹೊಸ ಸಾಲನ್ನು ಟೈಪ್ ಮಾಡುತ್ತದೆ, ಅಥವಾ ಒಂದು ಸಾಲಿನ ಕ್ಷೇತ್ರದ ಕ್ರಿಯೆಯನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_more_title">ಆ್ಯಪ್‌ಗಳು, ಕರೆಗಳು, ಸಂದೇಶಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು</string>
+    <string name="voice_commands_help_more_description">ಆ್ಯಪ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ, ಆಜ್ಞೆಗಳನ್ನು ರನ್ ಮಾಡಿ, ಕರೆ ಮಾಡಿ, ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸಿ, ಸ್ಕ್ರೀನ್ ಅನ್ನು ವಿವರಿಸಿ ಮತ್ತು ಆಜ್ಞೆಗಳನ್ನು ಸರಣಿಯಾಗಿ ಜೋಡಿಸಿ</string>
+    <string name="voice_commands_help_open_description">ಆ್ಯಪ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ</string>
+    <string name="voice_commands_help_run_description">ಆ ಹೆಸರಿನ ಆಜ್ಞೆ, ಮ್ಯಾಕ್ರೋ ಅಥವಾ ಸ್ಕ್ರಿಪ್ಟ್ ಆಜ್ಞೆಯನ್ನು ರನ್ ಮಾಡುತ್ತದೆ</string>
+    <string name="voice_commands_help_tap_description">ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿರುವ ಆ ಹೆಸರಿನ ಐಟಂ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_call_description">ಸಂಪರ್ಕಕ್ಕೆ ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡುತ್ತದೆ</string>
+    <string name="voice_commands_help_message_description">ಸಂದೇಶವನ್ನು ಬರೆದು ಅದನ್ನು ಓದುತ್ತದೆ; “ಹೌದು” ಎಂದು ಹೇಳಿದರೆ ಕಳುಹಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_describe_screen_description">ಸ್ಕ್ರೀನ್ ಅನ್ನು ವಿವರಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_describe_image_description">ಫೋಕಸ್ ಮಾಡಿದ ಚಿತ್ರವನ್ನು ವಿವರಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_send_image_description">ಫೋಕಸ್ ಮಾಡಿದ ಚಿತ್ರವನ್ನು ವಿವರಿಸುತ್ತದೆ ಮತ್ತು ವಿವರಣೆಯನ್ನು ಸಂದೇಶವಾಗಿ ಕಳುಹಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_send_screen_description">ಸ್ಕ್ರೀನ್ ಅನ್ನು ವಿವರಿಸುತ್ತದೆ ಮತ್ತು ವಿವರಣೆಯನ್ನು ಸಂದೇಶವಾಗಿ ಕಳುಹಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_send_previous_description">ಹಿಂದಿನ ಆಜ್ಞೆಯ ಫಲಿತಾಂಶವನ್ನು ಕಳುಹಿಸುತ್ತದೆ, ಉದಾಹರಣೆಗೆ ವಿವರಣೆ</string>
+    <string name="voice_commands_help_copy_result_description">ಹಿಂದಿನ ಆಜ್ಞೆಯ ಫಲಿತಾಂಶವನ್ನು ಅಥವಾ ಕೊನೆಯದಾಗಿ ಮಾತನಾಡಿದ ನುಡಿಗಟ್ಟನ್ನು ನಕಲಿಸುತ್ತದೆ</string>
+    <string name="voice_commands_help_wait_description">ಮುಂದಿನ ಆಜ್ಞೆಗೆ ಮೊದಲು ಕಾಯುತ್ತದೆ</string>
+    <string name="voice_commands_help_chain">ಹಲವಾರು ಆಜ್ಞೆಗಳನ್ನು ಒಂದರ ನಂತರ ಒಂದರಂತೆ ಹೇಳಿ, ಇವುಗಳಲ್ಲಿ ಒಂದರಿಂದ ಜೋಡಿಸಿ: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. ಉದಾಹರಣೆಗೆ: “ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ ನಂತರ ಸಂದೇಶಗಳು ತೆರೆಯಿರಿ”.</string>
+    <string name="voice_commands_help_placeholder_target">ಗುರಿ</string>
+    <string name="voice_commands_help_placeholder_units">ಘಟಕಗಳು</string>
+    <string name="voice_commands_help_placeholder_unit">ಘಟಕ</string>
+    <string name="voice_commands_help_placeholder_who">ಹೆಸರು</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ಹೆಸರು ಸಂದೇಶ</string>
+    <string name="voice_commands_help_placeholder_text">ಪಠ್ಯ</string>
+    <string name="voice_commands_help_placeholder_app">ಆ್ಯಪ್</string>
+    <string name="voice_commands_help_placeholder_number">ಸಂಖ್ಯೆ</string>
+    <string name="voice_commands_help_placeholder_command">ಆಜ್ಞೆ</string>
+    <string name="voice_commands_help_placeholder_label">ಐಟಂ</string>
 </resources>

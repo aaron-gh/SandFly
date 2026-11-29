@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Auseinanderziehen</string>
     <string name="gesture_trainer_kind_rotate">Drehen</string>
     <string name="gesture_trainer_kind_scrub">Hin und her wischen</string>
+    <string name="gesture_trainer_try_gesture">Geste ausprobieren</string>
 </resources>

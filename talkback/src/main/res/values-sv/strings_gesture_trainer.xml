@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Dra isär</string>
     <string name="gesture_trainer_kind_rotate">Vridningar</string>
     <string name="gesture_trainer_kind_scrub">Snabba svepningar fram och tillbaka</string>
+    <string name="gesture_trainer_try_gesture">Prova rörelsen</string>
 </resources>

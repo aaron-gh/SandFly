@@ -101,4 +101,13 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> حرف برايل مخصص</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> حرف برايل مخصص</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">ملفات الإيماءات بعد الأول</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="zero"><xliff:g id="count" example="2">%d</xliff:g> إيماءة</item>
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> إيماءة</item>
+        <item quantity="two"><xliff:g id="count" example="2">%d</xliff:g> إيماءتان</item>
+        <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> إيماءات</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> إيماءة</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> إيماءة</item>
+    </plurals>
 </resources>

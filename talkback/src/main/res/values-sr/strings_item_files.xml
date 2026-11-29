@@ -71,4 +71,10 @@
         <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> прилагођена Брајева знака</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> прилагођених Брајевих знакова</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Профили покрета после првог</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> покрет</item>
+        <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> покрета</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> покрета</item>
+    </plurals>
 </resources>

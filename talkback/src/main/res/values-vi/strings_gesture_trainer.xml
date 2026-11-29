@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Tách</string>
     <string name="gesture_trainer_kind_rotate">Xoay</string>
     <string name="gesture_trainer_kind_scrub">Chà</string>
+    <string name="gesture_trainer_try_gesture">Thử cử chỉ</string>
 </resources>

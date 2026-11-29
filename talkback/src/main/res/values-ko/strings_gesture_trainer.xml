@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">펼치기</string>
     <string name="gesture_trainer_kind_rotate">회전</string>
     <string name="gesture_trainer_kind_scrub">문지르기</string>
+    <string name="gesture_trainer_try_gesture">동작 해 보기</string>
 </resources>

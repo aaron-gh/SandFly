@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> өзгөчө брайль белгиси</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> өзгөчө брайль белгиси</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Биринчисинен кийинки жаңсоо профилдери</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> жаңсоо</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> жаңсоо</item>
+    </plurals>
 </resources>

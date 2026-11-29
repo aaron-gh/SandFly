@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Користи го долниот раб како мени</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, горен раб</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, долен раб</string>
+    <string name="summary_pref_play_installer_not_recorded">Вклучено, но Android не го запиша Google Play како инсталатор кога SandFly се преинсталираше преку Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Додај ја последната изговорена фраза во клипборд</string>
+    <string name="shortcut_copy_to_start_of_document">Копирај до почетокот на документот</string>
+    <string name="shortcut_copy_to_end_of_document">Копирај до крајот на документот</string>
+    <string name="shortcut_delete_to_start_of_document">Избриши до почетокот на документот</string>
+    <string name="shortcut_delete_to_end_of_document">Избриши до крајот на документот</string>
+    <string name="shortcut_previous_keyboard">Претходна тастатура</string>
+    <string name="clipboard_history_settings">Поставки</string>
+    <string name="clipboard_history_max_entries">Најмногу текстови, од 1 до <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Денови на чување</string>
+    <string name="clipboard_history_days_unlimited">Неограничено</string>
+    <string name="title_pref_tap_hold_time">Време на допир и задржување</string>
+    <string name="title_pref_android_gesture_navigation">Користи движења за навигација на Android</string>
+    <string name="summary_pref_android_gesture_navigation">Ги пренесува повлекувањата од долниот, левиот и десниот раб до Android. Ги исклучува движењата на рабовите и аглите.</string>
 </resources>

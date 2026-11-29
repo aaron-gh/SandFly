@@ -319,4 +319,44 @@
         <item>উনিশ</item>
         <item>কুড়ি|বিশ</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">প্রতিটি বাক্যাংশ সহায়তা ও মতামত, ব্যবহারকারী নির্দেশিকা, পরিশিষ্ট C: ভয়েস কমান্ড-এ তালিকাভুক্ত আছে।</string>
+    <string name="voice_commands_help_text_field_title">টেক্সট ফিল্ডের টেক্সট</string>
+    <string name="voice_commands_help_text_field_description">কার্সার সরান, এবং কয়েকটি শব্দ, বাক্য ও আরও অনুযায়ী টেক্সট বেছে নিন, কপি, কাট বা মুছুন</string>
+    <string name="voice_commands_help_text_field_units">এগুলি ইনপুট ফোকাস থাকা টেক্সট ফিল্ডে কাজ করে। এককগুলি হল একটি সংখ্যা, যেমন 3 বা পাঁচ, এবং এগুলির একটি: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>। একক হল এগুলির একটি: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>।</string>
+    <string name="voice_commands_help_text_next_description">কার্সার এককগুলি পেরিয়ে সামনে সরায়, যেমন “পরবর্তী 3 শব্দ”</string>
+    <string name="voice_commands_help_text_previous_description">কার্সার এককগুলি পেরিয়ে পিছনে সরায়, যেমন “বামে পাঁচ শব্দ”</string>
+    <string name="voice_commands_help_text_start_description">কার্সার এককের বা টেক্সটের শুরুতে সরায়</string>
+    <string name="voice_commands_help_text_end_description">কার্সার এককের বা টেক্সটের শেষে সরায়</string>
+    <string name="voice_commands_help_text_move_description">লক্ষ্য হল উপরের বাক্যাংশগুলির একটি, যেমন “কার্সার বামে পাঁচ শব্দ সরাও” বা “লাইনের শেষে যাও”</string>
+    <string name="voice_commands_help_text_select_description">কার্সার থেকে টেক্সট নির্বাচন করে, যেমন “পরবর্তী 2 শব্দ নির্বাচন করো”, বা ফিল্ডের কোনও টেক্সট</string>
+    <string name="voice_commands_help_text_copy_description">কার্সার থেকে টেক্সট কপি করে, যেমন “আগের বাক্য কপি করো”, বা ফিল্ডের কোনও টেক্সট</string>
+    <string name="voice_commands_help_text_cut_description">কার্সার থেকে টেক্সট কাট করে, যেমন “অনুচ্ছেদের শেষে কাট করো”</string>
+    <string name="voice_commands_help_text_delete_description">কার্সার থেকে টেক্সট মোছে, যেমন “শেষ 5 শব্দ মুছো”</string>
+    <string name="voice_commands_help_type_description">টেক্সটটি টাইপ করে</string>
+    <string name="voice_commands_help_new_line_description">একটি নতুন লাইন টাইপ করে, বা এক লাইনের ফিল্ডের অ্যাকশন চালায়</string>
+    <string name="voice_commands_help_more_title">অ্যাপ, কল, মেসেজ এবং আরও</string>
+    <string name="voice_commands_help_more_description">অ্যাপ খুলুন, কমান্ড চালান, কল করুন, মেসেজ পাঠান, স্ক্রিনের বিবরণ নিন এবং কমান্ড পরপর জুড়ুন</string>
+    <string name="voice_commands_help_open_description">অ্যাপটি খোলে</string>
+    <string name="voice_commands_help_run_description">ওই নামের কমান্ড, ম্যাক্রো বা স্ক্রিপ্ট কমান্ড চালায়</string>
+    <string name="voice_commands_help_tap_description">স্ক্রিনে ওই নামের আইটেম চালু করে</string>
+    <string name="voice_commands_help_call_description">কোনও পরিচিতি বা ফোন নম্বরে কল করে</string>
+    <string name="voice_commands_help_message_description">মেসেজ লেখে এবং পড়ে শোনায়; “হ্যাঁ” বললে পাঠায়</string>
+    <string name="voice_commands_help_describe_screen_description">স্ক্রিনের বিবরণ দেয়</string>
+    <string name="voice_commands_help_describe_image_description">ফোকাস থাকা ছবির বিবরণ দেয়</string>
+    <string name="voice_commands_help_send_image_description">ফোকাস থাকা ছবির বিবরণ দেয় এবং বিবরণটি মেসেজ হিসেবে পাঠায়</string>
+    <string name="voice_commands_help_send_screen_description">স্ক্রিনের বিবরণ দেয় এবং বিবরণটি মেসেজ হিসেবে পাঠায়</string>
+    <string name="voice_commands_help_send_previous_description">আগের কমান্ডের ফলাফল পাঠায়, যেমন একটি বিবরণ</string>
+    <string name="voice_commands_help_copy_result_description">আগের কমান্ডের ফলাফল, বা শেষ বলা বাক্যাংশ কপি করে</string>
+    <string name="voice_commands_help_wait_description">পরের কমান্ডের আগে অপেক্ষা করে</string>
+    <string name="voice_commands_help_chain">একটির পর একটি কয়েকটি কমান্ড বলুন, এগুলির একটি দিয়ে জুড়ে: <xliff:g id="words" example="then, and then">%1$s</xliff:g>। উদাহরণ: “হোমে যাও তারপর মেসেজ খোলো”।</string>
+    <string name="voice_commands_help_placeholder_target">লক্ষ্য</string>
+    <string name="voice_commands_help_placeholder_units">এককগুলি</string>
+    <string name="voice_commands_help_placeholder_unit">একক</string>
+    <string name="voice_commands_help_placeholder_who">নাম</string>
+    <string name="voice_commands_help_placeholder_who_and_text">নাম মেসেজ</string>
+    <string name="voice_commands_help_placeholder_text">টেক্সট</string>
+    <string name="voice_commands_help_placeholder_app">অ্যাপ</string>
+    <string name="voice_commands_help_placeholder_number">সংখ্যা</string>
+    <string name="voice_commands_help_placeholder_command">কমান্ড</string>
+    <string name="voice_commands_help_placeholder_label">আইটেম</string>
 </resources>

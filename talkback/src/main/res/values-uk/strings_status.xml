@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Лише коли ввімкнено режим польоту</string>
     <string name="status_item_hidden_screen">Прихований екран</string>
     <string name="status_item_hidden_screen_summary">Лише коли екран приховано</string>
+    <string name="template_status_week_number">Тиждень <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">День тижня</string>
+    <string name="status_item_date">Дата</string>
+    <string name="status_item_week_number">Номер тижня</string>
 </resources>

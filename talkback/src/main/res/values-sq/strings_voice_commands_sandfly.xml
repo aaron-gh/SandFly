@@ -280,4 +280,44 @@
         <item>nëntëmbëdhjetë</item>
         <item>njëzet</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Çdo frazë renditet te Ndihma dhe komentet, Udhëzuesi i përdoruesit, Shtojca C: Komandat zanore.</string>
+    <string name="voice_commands_help_text_field_title">Teksti në një fushë teksti</string>
+    <string name="voice_commands_help_text_field_description">Lëviz kursorin dhe përzgjidh, kopjo, prit ose fshi tekstin me një numër fjalësh, fjalish e më shumë</string>
+    <string name="voice_commands_help_text_field_units">Këto veprojnë në fushën e tekstit me fokusin e hyrjes. NJËSITË është një numër, si 3 ose pesë, dhe një nga: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. NJËSIA është një nga: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Lëviz kursorin përpara me njësitë, si “3 fjalë tjetër”</string>
+    <string name="voice_commands_help_text_previous_description">Lëviz kursorin prapa me njësitë, si “majtas pesë fjalë”</string>
+    <string name="voice_commands_help_text_start_description">Lëviz kursorin në fillim të njësisë ose të tekstit</string>
+    <string name="voice_commands_help_text_end_description">Lëviz kursorin në fund të njësisë ose të tekstit</string>
+    <string name="voice_commands_help_text_move_description">OBJEKTIVI është një nga frazat më sipër, si “lëviz kursorin majtas pesë fjalë” ose “shko te fundi i rreshtit”</string>
+    <string name="voice_commands_help_text_select_description">Përzgjedh tekstin nga kursori, si “përzgjidh 2 fjalë tjetër”, ose një tekst në fushë</string>
+    <string name="voice_commands_help_text_copy_description">Kopjon tekstin nga kursori, si “kopjo fjalinë e mëparshme”, ose një tekst në fushë</string>
+    <string name="voice_commands_help_text_cut_description">Pret tekstin nga kursori, si “prit te fundi i paragrafit”</string>
+    <string name="voice_commands_help_text_delete_description">Fshin tekstin nga kursori, si “fshi 5 fjalët e fundit”</string>
+    <string name="voice_commands_help_type_description">Shkruan tekstin</string>
+    <string name="voice_commands_help_new_line_description">Shkruan një rresht të ri ose kryen veprimin e një fushe me një rresht</string>
+    <string name="voice_commands_help_more_title">Aplikacione, telefonata, mesazhe e më shumë</string>
+    <string name="voice_commands_help_more_description">Hap aplikacione, ekzekuto komanda, telefono, dërgo mesazhe, përshkruaj ekranin dhe lidh komanda njëra pas tjetrës</string>
+    <string name="voice_commands_help_open_description">Hap aplikacionin</string>
+    <string name="voice_commands_help_run_description">Ekzekuton komandën, makron ose komandën e skriptit me atë emër</string>
+    <string name="voice_commands_help_tap_description">Aktivizon artikullin në ekran me atë emër</string>
+    <string name="voice_commands_help_call_description">Telefonon një kontakt ose një numër telefoni</string>
+    <string name="voice_commands_help_message_description">Shkruan një mesazh dhe e lexon; nëse thua “po”, mesazhi dërgohet</string>
+    <string name="voice_commands_help_describe_screen_description">Përshkruan ekranin</string>
+    <string name="voice_commands_help_describe_image_description">Përshkruan imazhin në fokus</string>
+    <string name="voice_commands_help_send_image_description">Përshkruan imazhin në fokus dhe e dërgon përshkrimin si mesazh</string>
+    <string name="voice_commands_help_send_screen_description">Përshkruan ekranin dhe e dërgon përshkrimin si mesazh</string>
+    <string name="voice_commands_help_send_previous_description">Dërgon rezultatin e komandës së mëparshme, si një përshkrim</string>
+    <string name="voice_commands_help_copy_result_description">Kopjon rezultatin e komandës së mëparshme ose frazën e fundit të shqiptuar</string>
+    <string name="voice_commands_help_wait_description">Pret para komandës tjetër</string>
+    <string name="voice_commands_help_chain">Thuaj disa komanda njëra pas tjetrës, të lidhura me një nga: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Për shembull: “ekrani bazë pastaj hap Mesazhet”.</string>
+    <string name="voice_commands_help_placeholder_target">OBJEKTIVI</string>
+    <string name="voice_commands_help_placeholder_units">NJËSITË</string>
+    <string name="voice_commands_help_placeholder_unit">NJËSIA</string>
+    <string name="voice_commands_help_placeholder_who">EMRI</string>
+    <string name="voice_commands_help_placeholder_who_and_text">EMRI MESAZHI</string>
+    <string name="voice_commands_help_placeholder_text">TEKSTI</string>
+    <string name="voice_commands_help_placeholder_app">APLIKACIONI</string>
+    <string name="voice_commands_help_placeholder_number">NUMRI</string>
+    <string name="voice_commands_help_placeholder_command">KOMANDA</string>
+    <string name="voice_commands_help_placeholder_label">ARTIKULLI</string>
 </resources>

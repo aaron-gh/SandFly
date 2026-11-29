@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Baris <xliff:g id="row">%1$d</xliff:g> daripada <xliff:g id="row_count">%2$d</xliff:g>, lajur <xliff:g id="column">%3$d</xliff:g> daripada <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Tiada kedudukan</string>
     <string name="gesture_layout_blackberry">Gerak isyarat BlackBerry</string>
+    <string name="gesture_layout_import_title">Gantikan gerak isyarat?</string>
+    <string name="gesture_layout_import_message">Gerak isyarat dalam fail menggantikan gerak isyarat <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Gerak isyarat yang tiada dalam fail tidak berubah.</string>
 </resources>

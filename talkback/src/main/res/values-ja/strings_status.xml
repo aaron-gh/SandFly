@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">機内モードがオンの場合のみ</string>
     <string name="status_item_hidden_screen">画面の非表示</string>
     <string name="status_item_hidden_screen_summary">画面が非表示のときのみ</string>
+    <string name="template_status_week_number">第 <xliff:g id="week" example="48">%1$d</xliff:g> 週</string>
+    <string name="status_item_day_of_week">曜日</string>
+    <string name="status_item_date">日付</string>
+    <string name="status_item_week_number">週番号</string>
 </resources>

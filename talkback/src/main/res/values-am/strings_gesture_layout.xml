@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">ረድፍ <xliff:g id="row">%1$d</xliff:g> ከ<xliff:g id="row_count">%2$d</xliff:g>፣ አምድ <xliff:g id="column">%3$d</xliff:g> ከ<xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">ምንም ቦታ የለም</string>
     <string name="gesture_layout_blackberry">የBlackBerry የእጅ ምልክቶች</string>
+    <string name="gesture_layout_import_title">የእጅ ምልክቶች ይተኩ?</string>
+    <string name="gesture_layout_import_message">በፋይሉ ውስጥ ያሉ የእጅ ምልክቶች በ<xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> ውስጥ ያሉትን ይተካሉ። ፋይሉ የማያካትታቸው የእጅ ምልክቶች አይቀየሩም።</string>
 </resources>

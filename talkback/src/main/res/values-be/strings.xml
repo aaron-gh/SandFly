@@ -3013,4 +3013,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Выкарыстоўваць ніжні край як меню</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, верхні край</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ніжні край</string>
+    <string name="summary_pref_play_installer_not_recorded">Уключана, але Android не запісаў Google Play як праграму ўстаноўкі, калі SandFly пераўсталяваў сябе праз Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Дадаць апошнюю агучаную фразу ў буфер абмену</string>
+    <string name="shortcut_copy_to_start_of_document">Капіраваць да пачатку дакумента</string>
+    <string name="shortcut_copy_to_end_of_document">Капіраваць да канца дакумента</string>
+    <string name="shortcut_delete_to_start_of_document">Выдаліць да пачатку дакумента</string>
+    <string name="shortcut_delete_to_end_of_document">Выдаліць да канца дакумента</string>
+    <string name="shortcut_previous_keyboard">Папярэдняя клавіятура</string>
+    <string name="clipboard_history_settings">Налады</string>
+    <string name="clipboard_history_max_entries">Максімум тэкстаў, ад 1 да <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Дні захоўвання</string>
+    <string name="clipboard_history_days_unlimited">Без абмежаванняў</string>
+    <string name="title_pref_tap_hold_time">Час націскання з утрыманнем</string>
+    <string name="title_pref_android_gesture_navigation">Выкарыстоўваць жэсты навігацыі Android</string>
+    <string name="summary_pref_android_gesture_navigation">Перадае Android правядзенні пальцам ад ніжняга, левага і правага краёў. Выключае жэсты краёў і кутоў.</string>
 </resources>

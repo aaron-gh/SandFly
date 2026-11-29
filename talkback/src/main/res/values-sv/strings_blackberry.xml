@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Använda BlackBerry-rörelser?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-rörelser liknar rörelserna från skärmläsaren i BlackBerry 10. De är troligen obekanta om du inte har använt BlackBerry 10. Du går tillbaka genom att ställa in Rörelser > Rörelselayout på SandFly-rörelser.</string>
     <string name="blackberry_gestures_confirm_button">Använd</string>
+    <string name="quick_tasks_not_included">Inte i Snabbuppgifter</string>
+    <string name="title_pref_reset_quick_tasks">Återställ Snabbuppgifter</string>
+    <string name="quick_tasks_reset_confirm">Vill du återställa Snabbuppgifter till standardkommandona?</string>
 </resources>

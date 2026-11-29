@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">የታችኛውን ጠርዝ እንደ ምናሌ ተጠቀም</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, የላይኛው ጠርዝ</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, የታችኛው ጠርዝ</string>
+    <string name="summary_pref_play_installer_not_recorded">በርቷል፣ ግን SandFly ራሱን በShizuku በኩል እንደገና ሲጭን Android Google Playን እንደ ጫኝ አልመዘገበም።</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">የመጨረሻውን የተነገረ ሐረግ ወደ ቅንጥብ ሰሌዳ አክል</string>
+    <string name="shortcut_copy_to_start_of_document">እስከ ሰነዱ መጀመሪያ ቅዳ</string>
+    <string name="shortcut_copy_to_end_of_document">እስከ ሰነዱ መጨረሻ ቅዳ</string>
+    <string name="shortcut_delete_to_start_of_document">እስከ ሰነዱ መጀመሪያ ሰርዝ</string>
+    <string name="shortcut_delete_to_end_of_document">እስከ ሰነዱ መጨረሻ ሰርዝ</string>
+    <string name="shortcut_previous_keyboard">ቀዳሚ ቁልፍ ሰሌዳ</string>
+    <string name="clipboard_history_settings">ቅንብሮች</string>
+    <string name="clipboard_history_max_entries">ከፍተኛ የጽሑፎች ብዛት፣ ከ1 እስከ <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">የሚቆዩ ቀናት</string>
+    <string name="clipboard_history_days_unlimited">ያልተገደበ</string>
+    <string name="title_pref_tap_hold_time">የመታ አድርጎ መያዝ ጊዜ</string>
+    <string name="title_pref_android_gesture_navigation">የAndroid የአሰሳ የእጅ ምልክቶችን ተጠቀም</string>
+    <string name="summary_pref_android_gesture_navigation">ከታች፣ ከግራ እና ከቀኝ ጠርዞች የሚጀምሩ ማንሸራተቶችን ወደ Android ያስተላልፋል። የጠርዝ እና የማዕዘን የእጅ ምልክቶችን ያጠፋል።</string>
 </resources>

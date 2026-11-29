@@ -271,4 +271,44 @@
         <item>он тоғыз</item>
         <item>жиырма</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Барлық фраза мына жерде берілген: Анықтама және пікір, Пайдаланушы нұсқаулығы, C қосымшасы: Дауыстық пәрмендер.</string>
+    <string name="voice_commands_help_text_field_title">Мәтін өрісіндегі мәтін</string>
+    <string name="voice_commands_help_text_field_description">Курсорды жылжыту және мәтінді сөздер, сөйлемдер және т.б. саны бойынша таңдау, көшіру, қиып алу немесе жою</string>
+    <string name="voice_commands_help_text_field_units">Бұлар енгізу фокусы бар мәтін өрісіне әсер етеді. БІРЛІКТЕР – сан, мысалы 3 немесе бес, және мыналардың бірі: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. БІРЛІК – мыналардың бірі: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Курсорды бірліктер бойынша алға жылжытады, мысалы «келесі 3 сөз»</string>
+    <string name="voice_commands_help_text_previous_description">Курсорды бірліктер бойынша артқа жылжытады, мысалы «солға бес сөз»</string>
+    <string name="voice_commands_help_text_start_description">Курсорды бірліктің немесе мәтіннің басына жылжытады</string>
+    <string name="voice_commands_help_text_end_description">Курсорды бірліктің немесе мәтіннің соңына жылжытады</string>
+    <string name="voice_commands_help_text_move_description">НЫСАНА – жоғарыдағы фразалардың бірі, мысалы «курсорды солға бес сөз жылжыту» немесе «жол соңына өту»</string>
+    <string name="voice_commands_help_text_select_description">Курсордан бастап мәтінді таңдайды, мысалы «келесі 2 сөзді таңдау», немесе өрістегі мәтінді</string>
+    <string name="voice_commands_help_text_copy_description">Курсордан бастап мәтінді көшіреді, мысалы «алдыңғы сөйлемді көшіру», немесе өрістегі мәтінді</string>
+    <string name="voice_commands_help_text_cut_description">Курсордан бастап мәтінді қиып алады, мысалы «абзац соңына дейін қиып алу»</string>
+    <string name="voice_commands_help_text_delete_description">Курсордан бастап мәтінді жояды, мысалы «соңғы 5 сөзді жою»</string>
+    <string name="voice_commands_help_type_description">Мәтінді тереді</string>
+    <string name="voice_commands_help_new_line_description">Жаңа жол тереді немесе бір жолды өрістің әрекетін орындайды</string>
+    <string name="voice_commands_help_more_title">Қолданбалар, қоңыраулар, хабарлар және т.б.</string>
+    <string name="voice_commands_help_more_description">Қолданбаларды ашу, пәрмендерді іске қосу, қоңырау шалу, хабар жіберу, экранды сипаттау және пәрмендерді тізбектеу</string>
+    <string name="voice_commands_help_open_description">Қолданбаны ашады</string>
+    <string name="voice_commands_help_run_description">Осы атауы бар пәрменді, макросты немесе скрипт пәрменін іске қосады</string>
+    <string name="voice_commands_help_tap_description">Экрандағы осы атауы бар элементті іске қосады</string>
+    <string name="voice_commands_help_call_description">Контактіге немесе телефон нөміріне қоңырау шалады</string>
+    <string name="voice_commands_help_message_description">Хабар жазып, оны оқып береді; «иә» десеңіз, жіберіледі</string>
+    <string name="voice_commands_help_describe_screen_description">Экранды сипаттайды</string>
+    <string name="voice_commands_help_describe_image_description">Фокустағы суретті сипаттайды</string>
+    <string name="voice_commands_help_send_image_description">Фокустағы суретті сипаттап, сипаттаманы хабар ретінде жібереді</string>
+    <string name="voice_commands_help_send_screen_description">Экранды сипаттап, сипаттаманы хабар ретінде жібереді</string>
+    <string name="voice_commands_help_send_previous_description">Алдыңғы пәрменнің нәтижесін жібереді, мысалы сипаттаманы</string>
+    <string name="voice_commands_help_copy_result_description">Алдыңғы пәрменнің нәтижесін немесе соңғы айтылған фразаны көшіреді</string>
+    <string name="voice_commands_help_wait_description">Келесі пәрменнің алдында күтеді</string>
+    <string name="voice_commands_help_chain">Бірнеше пәрменді бірінен соң бірін айтыңыз, оларды мыналардың бірімен жалғаңыз: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Мысалы: «негізгі экранға өт, содан кейін Хабарламалар қолданбасын аш».</string>
+    <string name="voice_commands_help_placeholder_target">НЫСАНА</string>
+    <string name="voice_commands_help_placeholder_units">БІРЛІКТЕР</string>
+    <string name="voice_commands_help_placeholder_unit">БІРЛІК</string>
+    <string name="voice_commands_help_placeholder_who">АТЫ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">АТЫ ХАБАР</string>
+    <string name="voice_commands_help_placeholder_text">МӘТІН</string>
+    <string name="voice_commands_help_placeholder_app">ҚОЛДАНБА</string>
+    <string name="voice_commands_help_placeholder_number">САН</string>
+    <string name="voice_commands_help_placeholder_command">ПӘРМЕН</string>
+    <string name="voice_commands_help_placeholder_label">ЭЛЕМЕНТ</string>
 </resources>

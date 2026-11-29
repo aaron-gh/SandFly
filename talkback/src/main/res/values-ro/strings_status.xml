@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Numai când modul avion este activat</string>
     <string name="status_item_hidden_screen">Ecran ascuns</string>
     <string name="status_item_hidden_screen_summary">Numai când ecranul este ascuns</string>
+    <string name="template_status_week_number">Săptămâna <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Ziua săptămânii</string>
+    <string name="status_item_date">Data</string>
+    <string name="status_item_week_number">Numărul săptămânii</string>
 </resources>

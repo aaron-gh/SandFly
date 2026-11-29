@@ -291,4 +291,44 @@
         <item>labinsiyam|labing-siyam|labing siyam</item>
         <item>dalawampu</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Nakalista ang bawat parirala sa Tulong at feedback, Gabay sa paggamit, Apendiks C: Mga command gamit ang boses.</string>
+    <string name="voice_commands_help_text_field_title">Text sa isang text field</string>
+    <string name="voice_commands_help_text_field_description">Ilipat ang cursor, at pumili, kopyahin, i-cut o burahin ang text ayon sa bilang ng salita, pangungusap at iba pa</string>
+    <string name="voice_commands_help_text_field_units">Gumagana ang mga ito sa text field na may input focus. Ang MGA UNIT ay isang numero, gaya ng 3 o lima, at isa sa: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. Ang UNIT ay isa sa: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Inililipat ang cursor pasulong ayon sa mga unit, gaya ng “susunod na 3 salita”</string>
+    <string name="voice_commands_help_text_previous_description">Inililipat ang cursor paatras ayon sa mga unit, gaya ng “pakaliwa limang salita”</string>
+    <string name="voice_commands_help_text_start_description">Inililipat ang cursor sa simula ng unit, o ng text</string>
+    <string name="voice_commands_help_text_end_description">Inililipat ang cursor sa dulo ng unit, o ng text</string>
+    <string name="voice_commands_help_text_move_description">Ang TARGET ay isa sa mga parirala sa itaas, gaya ng “ilipat pakaliwa limang salita” o “pumunta sa dulo ng linya”</string>
+    <string name="voice_commands_help_text_select_description">Pinipili ang text mula sa cursor, gaya ng “piliin ang susunod na 2 salita”, o isang text sa field</string>
+    <string name="voice_commands_help_text_copy_description">Kinokopya ang text mula sa cursor, gaya ng “kopyahin ang nakaraang pangungusap”, o isang text sa field</string>
+    <string name="voice_commands_help_text_cut_description">Kina-cut ang text mula sa cursor, gaya ng “i-cut hanggang sa dulo ng talata”</string>
+    <string name="voice_commands_help_text_delete_description">Binubura ang text mula sa cursor, gaya ng “burahin ang huling 5 salita”</string>
+    <string name="voice_commands_help_type_description">Tina-type ang text</string>
+    <string name="voice_commands_help_new_line_description">Nagta-type ng bagong linya, o ginagawa ang aksyon ng field na may isang linya</string>
+    <string name="voice_commands_help_more_title">Mga app, tawag, mensahe at iba pa</string>
+    <string name="voice_commands_help_more_description">Magbukas ng mga app, magpatakbo ng mga command, tumawag, magpadala ng mga mensahe, ilarawan ang screen, at pagsunud-sunurin ang mga command</string>
+    <string name="voice_commands_help_open_description">Binubuksan ang app</string>
+    <string name="voice_commands_help_run_description">Pinapatakbo ang command, macro o script command na may ganoong pangalan</string>
+    <string name="voice_commands_help_tap_description">Ina-activate ang item sa screen na may ganoong pangalan</string>
+    <string name="voice_commands_help_call_description">Tumatawag sa isang contact o numero ng telepono</string>
+    <string name="voice_commands_help_message_description">Sumusulat ng mensahe at binabasa ito; ipinapadala ito kapag sinabing oo</string>
+    <string name="voice_commands_help_describe_screen_description">Inilalarawan ang screen</string>
+    <string name="voice_commands_help_describe_image_description">Inilalarawan ang naka-focus na larawan</string>
+    <string name="voice_commands_help_send_image_description">Inilalarawan ang naka-focus na larawan at ipinapadala ang paglalarawan bilang mensahe</string>
+    <string name="voice_commands_help_send_screen_description">Inilalarawan ang screen at ipinapadala ang paglalarawan bilang mensahe</string>
+    <string name="voice_commands_help_send_previous_description">Ipinapadala ang resulta ng naunang command, gaya ng isang paglalarawan</string>
+    <string name="voice_commands_help_copy_result_description">Kinokopya ang resulta ng naunang command, o ang huling sinabing parirala</string>
+    <string name="voice_commands_help_wait_description">Naghihintay bago ang susunod na command</string>
+    <string name="voice_commands_help_chain">Magsabi ng ilang command nang sunud-sunod, na pinagdugtong ng isa sa: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Halimbawa: “home tapos buksan ang Mga mensahe”.</string>
+    <string name="voice_commands_help_placeholder_target">TARGET</string>
+    <string name="voice_commands_help_placeholder_units">MGA UNIT</string>
+    <string name="voice_commands_help_placeholder_unit">UNIT</string>
+    <string name="voice_commands_help_placeholder_who">PANGALAN</string>
+    <string name="voice_commands_help_placeholder_who_and_text">PANGALAN MENSAHE</string>
+    <string name="voice_commands_help_placeholder_text">TEXT</string>
+    <string name="voice_commands_help_placeholder_app">APP</string>
+    <string name="voice_commands_help_placeholder_number">NUMERO</string>
+    <string name="voice_commands_help_placeholder_command">COMMAND</string>
+    <string name="voice_commands_help_placeholder_label">ITEM</string>
 </resources>

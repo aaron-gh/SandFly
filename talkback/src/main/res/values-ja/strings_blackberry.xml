@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry のジェスチャーを使用しますか？</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry のジェスチャーは、BlackBerry 10 のスクリーン リーダーのジェスチャーに似ています。BlackBerry 10 を使ったことがない場合は、なじみのない操作である可能性があります。元に戻すには、[ジェスチャー] > [ジェスチャーのレイアウト] を [SandFly のジェスチャー] に設定します。</string>
     <string name="blackberry_gestures_confirm_button">使用</string>
+    <string name="quick_tasks_not_included">クイックタスクに含めない</string>
+    <string name="title_pref_reset_quick_tasks">クイックタスクをリセット</string>
+    <string name="quick_tasks_reset_confirm">クイックタスクをデフォルトのコマンドにリセットしますか？</string>
 </resources>

@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> հատուկ բրայլյան նիշ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> հատուկ բրայլյան նիշ</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Առաջինից հետո ժեստերի պրոֆիլները</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ժեստ</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ժեստ</item>
+    </plurals>
 </resources>

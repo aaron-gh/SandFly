@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Տող <xliff:g id="row">%1$d</xliff:g>՝ <xliff:g id="row_count">%2$d</xliff:g>-ից, սյունակ <xliff:g id="column">%3$d</xliff:g>՝ <xliff:g id="column_count">%4$d</xliff:g>-ից</string>
     <string name="speak_position_none">Դիրք չկա</string>
     <string name="gesture_layout_blackberry">BlackBerry-ի ժեստեր</string>
+    <string name="gesture_layout_import_title">Փոխարինե՞լ ժեստերը</string>
+    <string name="gesture_layout_import_message">Ֆայլի ժեստերը փոխարինում են <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> դասավորության ժեստերը։ Այն ժեստերը, որոնք ֆայլում չկան, չեն փոխվում։</string>
 </resources>

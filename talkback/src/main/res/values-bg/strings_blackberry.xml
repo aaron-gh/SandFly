@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Да се използват ли жестовете на BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Жестовете на BlackBerry са подобни на тези на екранния четец на BlackBerry 10. Вероятно ще са ви непознати, ако не сте използвали BlackBerry 10. За да се върнете, задайте Жестове > Подредба на жестовете на „Жестове на SandFly“.</string>
     <string name="blackberry_gestures_confirm_button">Използване</string>
+    <string name="quick_tasks_not_included">Не е в „Бързи задачи“</string>
+    <string name="title_pref_reset_quick_tasks">Нулиране на „Бързи задачи“</string>
+    <string name="quick_tasks_reset_confirm">Да се нулират ли „Бързи задачи“ към стандартните команди?</string>
 </resources>

@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">ប្រើចលនា BlackBerry ឬ?</string>
     <string name="blackberry_gestures_confirm_message">ចលនា BlackBerry ស្រដៀងនឹងចលនារបស់កម្មវិធីអានអេក្រង់ BlackBerry 10។ ប្រសិនបើអ្នកមិនធ្លាប់ប្រើ BlackBerry 10 ទេ ពួកវាទំនងជាមិនធ្លាប់ស្គាល់សម្រាប់អ្នក។ ដើម្បីត្រឡប់វិញ សូមកំណត់ ចលនា > ប្លង់ចលនា ទៅ ចលនា SandFly។</string>
     <string name="blackberry_gestures_confirm_button">ប្រើ</string>
+    <string name="quick_tasks_not_included">មិននៅក្នុងកិច្ចការរហ័ស</string>
+    <string name="title_pref_reset_quick_tasks">កំណត់កិច្ចការរហ័សឡើងវិញ</string>
+    <string name="quick_tasks_reset_confirm">កំណត់កិច្ចការរហ័សឡើងវិញទៅពាក្យបញ្ជាលំនាំដើមឬ?</string>
 </resources>

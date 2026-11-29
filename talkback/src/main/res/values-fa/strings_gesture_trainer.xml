@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">باز کردن انگشتان</string>
     <string name="gesture_trainer_kind_rotate">چرخاندن</string>
     <string name="gesture_trainer_kind_scrub">مالش</string>
+    <string name="gesture_trainer_try_gesture">امتحان کردن اشاره</string>
 </resources>

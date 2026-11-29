@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Përdor buzën e poshtme si meny</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, buza e sipërme</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, buza e poshtme</string>
+    <string name="summary_pref_play_installer_not_recorded">Aktiv, por Android nuk e regjistroi Google Play si instalues kur SandFly u riinstalua përmes Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Shto frazën e fundit të shqiptuar në kujtesën e fragmenteve</string>
+    <string name="shortcut_copy_to_start_of_document">Kopjo deri në fillim të dokumentit</string>
+    <string name="shortcut_copy_to_end_of_document">Kopjo deri në fund të dokumentit</string>
+    <string name="shortcut_delete_to_start_of_document">Fshi deri në fillim të dokumentit</string>
+    <string name="shortcut_delete_to_end_of_document">Fshi deri në fund të dokumentit</string>
+    <string name="shortcut_previous_keyboard">Tastiera e mëparshme</string>
+    <string name="clipboard_history_settings">Cilësimet</string>
+    <string name="clipboard_history_max_entries">Numri maksimal i teksteve, nga 1 deri në <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Ditët e ruajtjes</string>
+    <string name="clipboard_history_days_unlimited">Pa kufi</string>
+    <string name="title_pref_tap_hold_time">Koha e mbajtjes pas trokitjes</string>
+    <string name="title_pref_android_gesture_navigation">Përdor gjestet e navigimit të Android</string>
+    <string name="summary_pref_android_gesture_navigation">Ia kalon Android rrëshqitjet nga skajet e poshtme, të majta dhe të djathta. Çaktivizon gjestet e skajeve dhe të cepave.</string>
 </resources>

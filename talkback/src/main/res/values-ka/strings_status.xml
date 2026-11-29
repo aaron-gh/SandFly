@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">მხოლოდ მაშინ, როდესაც თვითმფრინავის რეჟიმი ჩართულია</string>
     <string name="status_item_hidden_screen">დამალული ეკრანი</string>
     <string name="status_item_hidden_screen_summary">მხოლოდ მაშინ, როცა ეკრანი დამალულია</string>
+    <string name="template_status_week_number">კვირა <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">კვირის დღე</string>
+    <string name="status_item_date">თარიღი</string>
+    <string name="status_item_week_number">კვირის ნომერი</string>
 </resources>

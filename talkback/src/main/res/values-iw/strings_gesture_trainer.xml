@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">הרחקות</string>
     <string name="gesture_trainer_kind_rotate">סיבובים</string>
     <string name="gesture_trainer_kind_scrub">שפשופים</string>
+    <string name="gesture_trainer_try_gesture">ניסיון התנועה</string>
 </resources>

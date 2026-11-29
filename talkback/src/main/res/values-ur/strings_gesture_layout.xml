@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g> میں سے قطار <xliff:g id="row">%1$d</xliff:g>، <xliff:g id="column_count">%4$d</xliff:g> میں سے کالم <xliff:g id="column">%3$d</xliff:g></string>
     <string name="speak_position_none">کوئی پوزیشن نہیں</string>
     <string name="gesture_layout_blackberry">BlackBerry اشارے</string>
+    <string name="gesture_layout_import_title">اشارے تبدیل کریں؟</string>
+    <string name="gesture_layout_import_message">فائل کے اشارے <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> کے اشاروں کی جگہ لے لیتے ہیں۔ جو اشارے فائل میں نہیں ہیں وہ تبدیل نہیں ہوتے۔</string>
 </resources>

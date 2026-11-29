@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Ұшақ режимі қосулы болғанда ғана</string>
     <string name="status_item_hidden_screen">Жасырылған экран</string>
     <string name="status_item_hidden_screen_summary">Тек экран жасырылғанда</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>-апта</string>
+    <string name="status_item_day_of_week">Апта күні</string>
+    <string name="status_item_date">Күн</string>
+    <string name="status_item_week_number">Апта нөмірі</string>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Écartements</string>
     <string name="gesture_trainer_kind_rotate">Rotations</string>
     <string name="gesture_trainer_kind_scrub">Frottements</string>
+    <string name="gesture_trainer_try_gesture">Essayer le geste</string>
 </resources>

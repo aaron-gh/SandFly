@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Alaserva kasutamine menüüna</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ülaserv</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, alaserv</string>
+    <string name="summary_pref_play_installer_not_recorded">Sees, kuid Android ei registreerinud Google Playd installijana, kui SandFly end Shizuku kaudu uuesti installis.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Viimasena kõneldud fraasi lisamine lõikelauale</string>
+    <string name="shortcut_copy_to_start_of_document">Kopeeri dokumendi alguseni</string>
+    <string name="shortcut_copy_to_end_of_document">Kopeeri dokumendi lõpuni</string>
+    <string name="shortcut_delete_to_start_of_document">Kustuta dokumendi alguseni</string>
+    <string name="shortcut_delete_to_end_of_document">Kustuta dokumendi lõpuni</string>
+    <string name="shortcut_previous_keyboard">Eelmine klaviatuur</string>
+    <string name="clipboard_history_settings">Seaded</string>
+    <string name="clipboard_history_max_entries">Tekstide maksimumarv, 1 kuni <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Säilitatavad päevad</string>
+    <string name="clipboard_history_days_unlimited">Piiramatu</string>
+    <string name="title_pref_tap_hold_time">Puudutamise ja hoidmise aeg</string>
+    <string name="title_pref_android_gesture_navigation">Kasuta Androidi navigeerimisliigutusi</string>
+    <string name="summary_pref_android_gesture_navigation">Edastab alumisest, vasakust ja paremast servast pühkimised Androidile. Lülitab serva- ja nurgaliigutused välja.</string>
 </resources>

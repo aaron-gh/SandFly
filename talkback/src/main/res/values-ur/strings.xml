@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">نچلے کنارے کو مینو کے طور پر استعمال کریں</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، اوپری کنارہ</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، نچلا کنارہ</string>
+    <string name="summary_pref_play_installer_not_recorded">آن، لیکن جب SandFly نے Shizuku کے ذریعے خود کو دوبارہ انسٹال کیا تو Android نے Google Play کو انسٹالر کے طور پر ریکارڈ نہیں کیا۔</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">آخری بولا گیا جملہ کلپ بورڈ میں شامل کریں</string>
+    <string name="shortcut_copy_to_start_of_document">دستاویز کے آغاز تک کاپی کریں</string>
+    <string name="shortcut_copy_to_end_of_document">دستاویز کے اختتام تک کاپی کریں</string>
+    <string name="shortcut_delete_to_start_of_document">دستاویز کے آغاز تک حذف کریں</string>
+    <string name="shortcut_delete_to_end_of_document">دستاویز کے اختتام تک حذف کریں</string>
+    <string name="shortcut_previous_keyboard">پچھلا کی بورڈ</string>
+    <string name="clipboard_history_settings">ترتیبات</string>
+    <string name="clipboard_history_max_entries">زیادہ سے زیادہ متن، 1 سے <xliff:g id="max" example="5000">%1$d</xliff:g> تک</string>
+    <string name="clipboard_history_days">رکھنے کے دن</string>
+    <string name="clipboard_history_days_unlimited">لامحدود</string>
+    <string name="title_pref_tap_hold_time">تھپتھپا کر دبائے رکھنے کا وقت</string>
+    <string name="title_pref_android_gesture_navigation">Android نیویگیشن اشارے استعمال کریں</string>
+    <string name="summary_pref_android_gesture_navigation">نیچے، بائیں اور دائیں کناروں سے سوائپس Android کو بھیجتا ہے۔ کنارے اور کونے کے اشارے آف کرتا ہے۔</string>
 </resources>

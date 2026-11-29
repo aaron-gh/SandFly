@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">صرف اس وقت جب ہوائی جہاز کا موڈ آن ہو</string>
     <string name="status_item_hidden_screen">چھپی ہوئی اسکرین</string>
     <string name="status_item_hidden_screen_summary">صرف جب اسکرین چھپی ہوئی ہو</string>
+    <string name="template_status_week_number">ہفتہ <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">ہفتے کا دن</string>
+    <string name="status_item_date">تاریخ</string>
+    <string name="status_item_week_number">ہفتے کا نمبر</string>
 </resources>

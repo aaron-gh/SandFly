@@ -279,4 +279,44 @@
         <item>ishumi nesishiyagalolunye</item>
         <item>amashumi amabili</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Yonke imishwana ibhalwe ku-Usizo nempendulo, Umhlahlandlela womsebenzisi, Isijobelelo C: Imiyalo yezwi.</string>
+    <string name="voice_commands_help_text_field_title">Umbhalo osenkambuni yombhalo</string>
+    <string name="voice_commands_help_text_field_description">Hambisa ikhesa, futhi ukhethe, ukopishe, usike noma ususe umbhalo ngenani lamagama, imisho nokunye</string>
+    <string name="voice_commands_help_text_field_units">Lokhu kusebenza enkambuni yombhalo enokugxila kokufaka. AMAYUNITHI yinombolo, njengokuthi 3 noma isihlanu, kanye nokukodwa kwalokhu: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. IYUNITHI ingokukodwa kwalokhu: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Ihambisa ikhesa iye phambili ngamayunithi, njengokuthi “phambili amagama 3”</string>
+    <string name="voice_commands_help_text_previous_description">Ihambisa ikhesa iye emuva ngamayunithi, njengokuthi “kwesokunxele amagama amahlanu”</string>
+    <string name="voice_commands_help_text_start_description">Ihambisa ikhesa iye ekuqaleni kweyunithi, noma kombhalo</string>
+    <string name="voice_commands_help_text_end_description">Ihambisa ikhesa iye ekugcineni kweyunithi, noma kombhalo</string>
+    <string name="voice_commands_help_text_move_description">ISIQONDISO ngomunye wemishwana engenhla, njengokuthi “hambisa kwesokunxele amagama amahlanu” noma “hamba ekugcineni komugqa”</string>
+    <string name="voice_commands_help_text_select_description">Ikhetha umbhalo kusuka ekhesa, njengokuthi “khetha phambili amagama 2”, noma umbhalo osenkambuni</string>
+    <string name="voice_commands_help_text_copy_description">Ikopisha umbhalo kusuka ekhesa, njengokuthi “kopisha umusho odlule”, noma umbhalo osenkambuni</string>
+    <string name="voice_commands_help_text_cut_description">Isika umbhalo kusuka ekhesa, njengokuthi “sika ekugcineni kwesigaba”</string>
+    <string name="voice_commands_help_text_delete_description">Isusa umbhalo kusuka ekhesa, njengokuthi “susa emuva amagama 5”</string>
+    <string name="voice_commands_help_type_description">Ithayipha umbhalo</string>
+    <string name="voice_commands_help_new_line_description">Ithayipha umugqa omusha, noma yenza isenzo senkambu yomugqa owodwa</string>
+    <string name="voice_commands_help_more_title">Ama-app, amakholi, imilayezo nokunye</string>
+    <string name="voice_commands_help_more_description">Vula ama-app, qalisa imiyalo, shaya ucingo, thumela imilayezo, chaza isikrini, futhi uxhumanise imiyalo</string>
+    <string name="voice_commands_help_open_description">Ivula i-app</string>
+    <string name="voice_commands_help_run_description">Iqalisa umyalo, imakhro noma umyalo wesikripthi onalelo gama</string>
+    <string name="voice_commands_help_tap_description">Yenza kusebenze into esesikrinini enalelo gama</string>
+    <string name="voice_commands_help_call_description">Ishayela oxhumana naye noma inombolo yocingo</string>
+    <string name="voice_commands_help_message_description">Ibhala umlayezo futhi iwufunde; uma uthi yebo, uyathunyelwa</string>
+    <string name="voice_commands_help_describe_screen_description">Ichaza isikrini</string>
+    <string name="voice_commands_help_describe_image_description">Ichaza isithombe esigxilwe kuso</string>
+    <string name="voice_commands_help_send_image_description">Ichaza isithombe esigxilwe kuso futhi ithumele incazelo njengomlayezo</string>
+    <string name="voice_commands_help_send_screen_description">Ichaza isikrini futhi ithumele incazelo njengomlayezo</string>
+    <string name="voice_commands_help_send_previous_description">Ithumela umphumela womyalo odlule, njengencazelo</string>
+    <string name="voice_commands_help_copy_result_description">Ikopisha umphumela womyalo odlule, noma umshwana okhulunywayo wokugcina</string>
+    <string name="voice_commands_help_wait_description">Ilinda ngaphambi komyalo olandelayo</string>
+    <string name="voice_commands_help_chain">Yisho imiyalo eminingana ngokulandelana, ihlanganiswe ngokukodwa kwalokhu: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Isibonelo: “iya ekhaya bese uvula Messages”.</string>
+    <string name="voice_commands_help_placeholder_target">ISIQONDISO</string>
+    <string name="voice_commands_help_placeholder_units">AMAYUNITHI</string>
+    <string name="voice_commands_help_placeholder_unit">IYUNITHI</string>
+    <string name="voice_commands_help_placeholder_who">IGAMA</string>
+    <string name="voice_commands_help_placeholder_who_and_text">IGAMA UMLAYEZO</string>
+    <string name="voice_commands_help_placeholder_text">UMBHALO</string>
+    <string name="voice_commands_help_placeholder_app">I-APP</string>
+    <string name="voice_commands_help_placeholder_number">INOMBOLO</string>
+    <string name="voice_commands_help_placeholder_command">UMYALO</string>
+    <string name="voice_commands_help_placeholder_label">INTO</string>
 </resources>

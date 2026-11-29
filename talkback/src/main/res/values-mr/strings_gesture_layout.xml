@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g> पैकी पंक्ती <xliff:g id="row">%1$d</xliff:g>, <xliff:g id="column_count">%4$d</xliff:g> पैकी स्तंभ <xliff:g id="column">%3$d</xliff:g></string>
     <string name="speak_position_none">स्थान नाही</string>
     <string name="gesture_layout_blackberry">BlackBerry जेश्चर</string>
+    <string name="gesture_layout_import_title">जेश्चर बदलायचे आहेत का?</string>
+    <string name="gesture_layout_import_message">फाइलमधील जेश्चर <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> मधील जेश्चरची जागा घेतात. फाइलमध्ये नसलेले जेश्चर बदलत नाहीत.</string>
 </resources>

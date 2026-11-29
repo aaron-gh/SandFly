@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Solo cuando el modo avión está activado</string>
     <string name="status_item_hidden_screen">Pantalla oculta</string>
     <string name="status_item_hidden_screen_summary">Solo cuando la pantalla está oculta</string>
+    <string name="template_status_week_number">Semana <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Día de la semana</string>
+    <string name="status_item_date">Fecha</string>
+    <string name="status_item_week_number">Número de semana</string>
 </resources>

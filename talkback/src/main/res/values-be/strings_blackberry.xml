@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Выкарыстоўваць жэсты BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Жэсты BlackBerry падобныя да жэстаў праграмы чытання з экрана BlackBerry 10. Яны, хутчэй за ўсё, будуць незнаёмыя, калі вы не карысталіся BlackBerry 10. Каб вярнуцца, задайце для Жэсты > Набор жэстаў значэнне Жэсты SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Выкарыстоўваць</string>
+    <string name="quick_tasks_not_included">Не ў Хуткіх задачах</string>
+    <string name="title_pref_reset_quick_tasks">Скінуць Хуткія задачы</string>
+    <string name="quick_tasks_reset_confirm">Скінуць Хуткія задачы да стандартных каманд?</string>
 </resources>

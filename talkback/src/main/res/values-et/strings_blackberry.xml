@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Kas kasutada BlackBerry liigutusi?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry liigutused on sarnased BlackBerry 10 ekraanilugeja liigutustega. Need on tõenäoliselt võõrad, kui te pole BlackBerry 10 kasutanud. Tagasi minemiseks valige Liigutused > Liigutuste paigutus alt SandFlyi liigutused.</string>
     <string name="blackberry_gestures_confirm_button">Kasuta</string>
+    <string name="quick_tasks_not_included">Pole kiirtoimingutes</string>
+    <string name="title_pref_reset_quick_tasks">Lähtesta kiirtoimingud</string>
+    <string name="quick_tasks_reset_confirm">Kas lähtestada kiirtoimingud vaikekäskudele?</string>
 </resources>

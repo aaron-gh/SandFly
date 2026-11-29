@@ -271,4 +271,44 @@
         <item>ଉଣେଇଶ</item>
         <item>କୋଡ଼ିଏ</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">ପ୍ରତ୍ୟେକ ବାକ୍ୟାଂଶ “ସହାୟତା ଓ ମତାମତ”, “ବ୍ୟବହାରକାରୀ ଗାଇଡ”, “ପରିଶିଷ୍ଟ C: ଭଏସ୍ କମାଣ୍ଡ”ରେ ତାଲିକାଭୁକ୍ତ ଅଛି।</string>
+    <string name="voice_commands_help_text_field_title">ଟେକ୍ସଟ୍ ଫିଲ୍ଡରେ ଥିବା ଟେକ୍ସଟ୍</string>
+    <string name="voice_commands_help_text_field_description">କିଛି ସଂଖ୍ୟକ ଶବ୍ଦ, ବାକ୍ୟ ଏବଂ ଅଧିକ ଅନୁସାରେ କର୍ସର ନିଅନ୍ତୁ, ଏବଂ ଟେକ୍ସଟ୍ ଚୟନ, କପି, କଟ୍ କିମ୍ବା ଡିଲିଟ୍ କରନ୍ତୁ</string>
+    <string name="voice_commands_help_text_field_units">ଏଗୁଡ଼ିକ ଇନପୁଟ୍ ଫୋକସ୍ ଥିବା ଟେକ୍ସଟ୍ ଫିଲ୍ଡରେ କାମ କରେ। ଏକକଗୁଡ଼ିକ ହେଉଛି ଏକ ସଂଖ୍ୟା, ଯେପରି 3 କିମ୍ବା ପାଞ୍ଚ, ଏବଂ ଏଗୁଡ଼ିକ ମଧ୍ୟରୁ ଗୋଟିଏ: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>। ଏକକ ହେଉଛି ଏଗୁଡ଼ିକ ମଧ୍ୟରୁ ଗୋଟିଏ: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>।</string>
+    <string name="voice_commands_help_text_next_description">ଏକକଗୁଡ଼ିକ ଉପରେ କର୍ସରକୁ ଆଗକୁ ନିଏ, ଯେପରି “ପରବର୍ତ୍ତୀ 3 ଶବ୍ଦ”</string>
+    <string name="voice_commands_help_text_previous_description">ଏକକଗୁଡ଼ିକ ଉପରେ କର୍ସରକୁ ପଛକୁ ନିଏ, ଯେପରି “ବାମ ପାଞ୍ଚ ଶବ୍ଦ”</string>
+    <string name="voice_commands_help_text_start_description">କର୍ସରକୁ ଏକକର କିମ୍ବା ଟେକ୍ସଟ୍‌ର ଆରମ୍ଭକୁ ନିଏ</string>
+    <string name="voice_commands_help_text_end_description">କର୍ସରକୁ ଏକକର କିମ୍ବା ଟେକ୍ସଟ୍‌ର ଶେଷକୁ ନିଏ</string>
+    <string name="voice_commands_help_text_move_description">ଲକ୍ଷ୍ୟ ହେଉଛି ଉପରର ବାକ୍ୟାଂଶଗୁଡ଼ିକ ମଧ୍ୟରୁ ଗୋଟିଏ, ଯେପରି “କର୍ସରକୁ ବାମ ପାଞ୍ଚ ଶବ୍ଦ ନିଅନ୍ତୁ” କିମ୍ବା “ଧାଡ଼ିର ଶେଷକୁ ଯାଆନ୍ତୁ”</string>
+    <string name="voice_commands_help_text_select_description">କର୍ସରରୁ ଟେକ୍ସଟ୍ ଚୟନ କରେ, ଯେପରି “ପରବର୍ତ୍ତୀ 2 ଶବ୍ଦ ଚୟନ କରନ୍ତୁ”, କିମ୍ବା ଫିଲ୍ଡରେ ଥିବା ଏକ ଟେକ୍ସଟ୍</string>
+    <string name="voice_commands_help_text_copy_description">କର୍ସରରୁ ଟେକ୍ସଟ୍ କପି କରେ, ଯେପରି “ପୂର୍ବ ବାକ୍ୟ କପି କରନ୍ତୁ”, କିମ୍ବା ଫିଲ୍ଡରେ ଥିବା ଏକ ଟେକ୍ସଟ୍</string>
+    <string name="voice_commands_help_text_cut_description">କର୍ସରରୁ ଟେକ୍ସଟ୍ କଟ୍ କରେ, ଯେପରି “ଅନୁଚ୍ଛେଦର ଶେଷକୁ କଟ୍ କରନ୍ତୁ”</string>
+    <string name="voice_commands_help_text_delete_description">କର୍ସରରୁ ଟେକ୍ସଟ୍ ଡିଲିଟ୍ କରେ, ଯେପରି “ଶେଷ 5 ଶବ୍ଦ ଡିଲିଟ୍ କରନ୍ତୁ”</string>
+    <string name="voice_commands_help_type_description">ଟେକ୍ସଟ୍ ଟାଇପ୍ କରେ</string>
+    <string name="voice_commands_help_new_line_description">ଏକ ନୂଆ ଧାଡ଼ି ଟାଇପ୍ କରେ, କିମ୍ବା ଏକ-ଧାଡ଼ି ଫିଲ୍ଡର କାର୍ଯ୍ୟ କରେ</string>
+    <string name="voice_commands_help_more_title">ଆପ୍, କଲ୍, ମେସେଜ୍ ଏବଂ ଅଧିକ</string>
+    <string name="voice_commands_help_more_description">ଆପ୍ ଖୋଲନ୍ତୁ, ନିର୍ଦ୍ଦେଶ ଚଲାନ୍ତୁ, କଲ୍ କରନ୍ତୁ, ମେସେଜ୍ ପଠାନ୍ତୁ, ସ୍କ୍ରିନର ବର୍ଣ୍ଣନା କରନ୍ତୁ ଏବଂ ନିର୍ଦ୍ଦେଶଗୁଡ଼ିକୁ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="voice_commands_help_open_description">ଆପ୍ ଖୋଲେ</string>
+    <string name="voice_commands_help_run_description">ସେହି ନାମର ନିର୍ଦ୍ଦେଶ, ମାକ୍ରୋ କିମ୍ବା ସ୍କ୍ରିପ୍ଟ ନିର୍ଦ୍ଦେଶ ଚଲାଏ</string>
+    <string name="voice_commands_help_tap_description">ସ୍କ୍ରିନରେ ସେହି ନାମର ଆଇଟମକୁ ସକ୍ରିୟ କରେ</string>
+    <string name="voice_commands_help_call_description">ଏକ ଯୋଗାଯୋଗ କିମ୍ବା ଫୋନ୍ ନମ୍ବରକୁ କଲ୍ କରେ</string>
+    <string name="voice_commands_help_message_description">ଏକ ମେସେଜ୍ ଲେଖେ ଏବଂ ପଢ଼ି ଶୁଣାଏ; “ହଁ” କହିଲେ ଏହା ପଠାଯାଏ</string>
+    <string name="voice_commands_help_describe_screen_description">ସ୍କ୍ରିନର ବର୍ଣ୍ଣନା କରେ</string>
+    <string name="voice_commands_help_describe_image_description">ଫୋକସ୍ ଥିବା ଇମେଜର ବର୍ଣ୍ଣନା କରେ</string>
+    <string name="voice_commands_help_send_image_description">ଫୋକସ୍ ଥିବା ଇମେଜର ବର୍ଣ୍ଣନା କରେ ଏବଂ ବର୍ଣ୍ଣନାକୁ ମେସେଜ୍ ଭାବେ ପଠାଏ</string>
+    <string name="voice_commands_help_send_screen_description">ସ୍କ୍ରିନର ବର୍ଣ୍ଣନା କରେ ଏବଂ ବର୍ଣ୍ଣନାକୁ ମେସେଜ୍ ଭାବେ ପଠାଏ</string>
+    <string name="voice_commands_help_send_previous_description">ପୂର୍ବ ନିର୍ଦ୍ଦେଶର ଫଳାଫଳ ପଠାଏ, ଯେପରି ଏକ ବର୍ଣ୍ଣନା</string>
+    <string name="voice_commands_help_copy_result_description">ପୂର୍ବ ନିର୍ଦ୍ଦେଶର ଫଳାଫଳ, କିମ୍ବା କୁହାଯାଇଥିବା ଗତ ବାକ୍ୟାଂଶ କପି କରେ</string>
+    <string name="voice_commands_help_wait_description">ପରବର୍ତ୍ତୀ ନିର୍ଦ୍ଦେଶ ପୂର୍ବରୁ ଅପେକ୍ଷା କରେ</string>
+    <string name="voice_commands_help_chain">ଅନେକ ନିର୍ଦ୍ଦେଶ ଗୋଟିଏ ପରେ ଗୋଟିଏ କୁହନ୍ତୁ, ଏଗୁଡ଼ିକ ମଧ୍ୟରୁ ଗୋଟିଏ ଦ୍ୱାରା ଯୋଡ଼ି: <xliff:g id="words" example="then, and then">%1$s</xliff:g>। ଉଦାହରଣ: “ହୋମ ତା’ପରେ ମେସେଜ୍ ଖୋଲନ୍ତୁ”।</string>
+    <string name="voice_commands_help_placeholder_target">ଲକ୍ଷ୍ୟ</string>
+    <string name="voice_commands_help_placeholder_units">ଏକକଗୁଡ଼ିକ</string>
+    <string name="voice_commands_help_placeholder_unit">ଏକକ</string>
+    <string name="voice_commands_help_placeholder_who">ନାମ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ନାମ ମେସେଜ୍</string>
+    <string name="voice_commands_help_placeholder_text">ଟେକ୍ସଟ୍</string>
+    <string name="voice_commands_help_placeholder_app">ଆପ୍</string>
+    <string name="voice_commands_help_placeholder_number">ସଂଖ୍ୟା</string>
+    <string name="voice_commands_help_placeholder_command">ନିର୍ଦ୍ଦେଶ</string>
+    <string name="voice_commands_help_placeholder_label">ଆଇଟମ</string>
 </resources>

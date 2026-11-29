@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Spreads</string>
     <string name="gesture_trainer_kind_rotate">Rotations</string>
     <string name="gesture_trainer_kind_scrub">Scrubs</string>
+    <string name="gesture_trainer_try_gesture">Try gesture</string>
 </resources>

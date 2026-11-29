@@ -61,4 +61,9 @@
         <item quantity="one">uhlamvu lwe-braille lwangokwezifiso olu-<xliff:g id="count" example="1">%d</xliff:g></item>
         <item quantity="other">izinhlamvu ze-braille zangokwezifiso ezingu-<xliff:g id="count" example="2">%d</xliff:g></item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Amaphrofayili okunyakaza ngemuva kweyokuqala</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one">Ukunyakaza oku-<xliff:g id="count" example="1">%d</xliff:g></item>
+        <item quantity="other">Ukunyakaza oku-<xliff:g id="count" example="2">%d</xliff:g></item>
+    </plurals>
 </resources>

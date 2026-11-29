@@ -51,4 +51,8 @@
     <plurals name="item_file_count_braille_characters">
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g>个自定义盲文字符</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">第一个之后的手势配置</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g>个手势</item>
+    </plurals>
 </resources>

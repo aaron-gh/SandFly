@@ -418,4 +418,44 @@
         <item>деветнаест</item>
         <item>двадесет</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Све фразе су наведене у одељку „Помоћ и повратне информације“, „Упутство за коришћење“, „Додатак C: Гласовне команде“.</string>
+    <string name="voice_commands_help_text_field_title">Текст у текстуалном пољу</string>
+    <string name="voice_commands_help_text_field_description">Померање курсора и бирање, копирање, исецање или брисање текста за одређени број речи, реченица и друго</string>
+    <string name="voice_commands_help_text_field_units">Ове команде делују на текстуално поље са фокусом уноса. ЈЕДИНИЦЕ су број, на пример 3 или пет, и једно од: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ЈЕДИНИЦА је једно од: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Помера курсор унапред за јединице, на пример „следеће 3 речи“</string>
+    <string name="voice_commands_help_text_previous_description">Помера курсор уназад за јединице, на пример „улево за пет речи“</string>
+    <string name="voice_commands_help_text_start_description">Помера курсор на почетак јединице или текста</string>
+    <string name="voice_commands_help_text_end_description">Помера курсор на крај јединице или текста</string>
+    <string name="voice_commands_help_text_move_description">ЦИЉ је једна од фраза изнад, на пример „помери курсор улево за пет речи“ или „иди на крај реда“</string>
+    <string name="voice_commands_help_text_select_description">Бира текст од курсора, на пример „изабери следеће 2 речи“, или текст у пољу</string>
+    <string name="voice_commands_help_text_copy_description">Копира текст од курсора, на пример „копирај претходну реченицу“, или текст у пољу</string>
+    <string name="voice_commands_help_text_cut_description">Исеца текст од курсора, на пример „исеци на крај пасуса“</string>
+    <string name="voice_commands_help_text_delete_description">Брише текст од курсора, на пример „обриши претходних 5 речи“</string>
+    <string name="voice_commands_help_type_description">Уноси текст</string>
+    <string name="voice_commands_help_new_line_description">Уноси нови ред или извршава радњу поља од једног реда</string>
+    <string name="voice_commands_help_more_title">Апликације, позиви, поруке и друго</string>
+    <string name="voice_commands_help_more_description">Отварање апликација, покретање команди, позивање, слање порука, опис екрана и надовезивање команди</string>
+    <string name="voice_commands_help_open_description">Отвара апликацију</string>
+    <string name="voice_commands_help_run_description">Покреће команду, макро или команду скрипте са тим називом</string>
+    <string name="voice_commands_help_tap_description">Активира ставку на екрану са тим називом</string>
+    <string name="voice_commands_help_call_description">Позива контакт или број телефона</string>
+    <string name="voice_commands_help_message_description">Пише поруку и чита је; ако кажете „да“, порука се шаље</string>
+    <string name="voice_commands_help_describe_screen_description">Описује екран</string>
+    <string name="voice_commands_help_describe_image_description">Описује слику у фокусу</string>
+    <string name="voice_commands_help_send_image_description">Описује слику у фокусу и шаље опис као поруку</string>
+    <string name="voice_commands_help_send_screen_description">Описује екран и шаље опис као поруку</string>
+    <string name="voice_commands_help_send_previous_description">Шаље резултат претходне команде, на пример опис</string>
+    <string name="voice_commands_help_copy_result_description">Копира резултат претходне команде или последњу изговорену фразу</string>
+    <string name="voice_commands_help_wait_description">Чека пре следеће команде</string>
+    <string name="voice_commands_help_chain">Изговорите неколико команди једну за другом, повезаних једним од: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. На пример: „почетни екран, затим отвори Поруке“.</string>
+    <string name="voice_commands_help_placeholder_target">ЦИЉ</string>
+    <string name="voice_commands_help_placeholder_units">ЈЕДИНИЦЕ</string>
+    <string name="voice_commands_help_placeholder_unit">ЈЕДИНИЦА</string>
+    <string name="voice_commands_help_placeholder_who">ИМЕ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ИМЕ ПОРУКА</string>
+    <string name="voice_commands_help_placeholder_text">ТЕКСТ</string>
+    <string name="voice_commands_help_placeholder_app">АПЛИКАЦИЈА</string>
+    <string name="voice_commands_help_placeholder_number">БРОЈ</string>
+    <string name="voice_commands_help_placeholder_command">КОМАНДА</string>
+    <string name="voice_commands_help_placeholder_label">СТАВКА</string>
 </resources>

@@ -2992,4 +2992,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Aşağı kənardan menyu kimi istifadə et</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, yuxarı kənar</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, aşağı kənar</string>
+    <string name="summary_pref_play_installer_not_recorded">Aktivdir, lakin SandFly Shizuku vasitəsilə özünü yenidən quraşdırdıqda Android Google Play-i quraşdırıcı kimi qeydə almadı.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Son səsləndirilən ifadəni mübadilə buferinə əlavə et</string>
+    <string name="shortcut_copy_to_start_of_document">Sənədin əvvəlinə qədər kopiyalayın</string>
+    <string name="shortcut_copy_to_end_of_document">Sənədin sonuna qədər kopiyalayın</string>
+    <string name="shortcut_delete_to_start_of_document">Sənədin əvvəlinə qədər silin</string>
+    <string name="shortcut_delete_to_end_of_document">Sənədin sonuna qədər silin</string>
+    <string name="shortcut_previous_keyboard">Əvvəlki klaviatura</string>
+    <string name="clipboard_history_settings">Ayarlar</string>
+    <string name="clipboard_history_max_entries">Maksimum mətn sayı, 1 ilə <xliff:g id="max" example="5000">%1$d</xliff:g> arası</string>
+    <string name="clipboard_history_days">Saxlanma günləri</string>
+    <string name="clipboard_history_days_unlimited">Limitsiz</string>
+    <string name="title_pref_tap_hold_time">Toxunub saxlama vaxtı</string>
+    <string name="title_pref_android_gesture_navigation">Android naviqasiya jestlərindən istifadə edin</string>
+    <string name="summary_pref_android_gesture_navigation">Aşağı, sol və sağ kənarlardan sürüşdürmələri Android-ə ötürür. Kənar və künc jestlərini deaktiv edir.</string>
 </resources>

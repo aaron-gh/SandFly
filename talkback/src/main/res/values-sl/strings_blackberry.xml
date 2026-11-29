@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Želite uporabiti poteze BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Poteze BlackBerry so podobne potezam bralnika zaslona BlackBerry 10. Če še niste uporabljali sistema BlackBerry 10, vam verjetno ne bodo znane. Za vrnitev nastavite Poteze > Razporeditev potez na Poteze SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Uporabi</string>
+    <string name="quick_tasks_not_included">Ni v Hitrih opravilih</string>
+    <string name="title_pref_reset_quick_tasks">Ponastavi Hitra opravila</string>
+    <string name="quick_tasks_reset_confirm">Želite ponastaviti Hitra opravila na privzete ukaze?</string>
 </resources>

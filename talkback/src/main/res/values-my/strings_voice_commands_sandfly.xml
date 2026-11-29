@@ -267,4 +267,44 @@
         <item>ဆယ့်ကိုး</item>
         <item>နှစ်ဆယ်</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">စကားစုအားလုံးကို အကူအညီနှင့် အကြံပြုချက်၊ အသုံးပြုသူ လမ်းညွှန်၊ နောက်ဆက်တွဲ C- အသံကွန်မန်းများ တွင် ဖော်ပြထားသည်။</string>
+    <string name="voice_commands_help_text_field_title">စာသားအကွက်ရှိ စာသား</string>
+    <string name="voice_commands_help_text_field_description">စကားလုံး၊ ဝါကျ စသည်တို့ အရေအတွက်အလိုက် ကာဆာကို ရွှေ့ပြီး စာသားကို ရွေး၊ ကူး၊ ဖြတ် သို့မဟုတ် ဖျက်ပါ</string>
+    <string name="voice_commands_help_text_field_units">၎င်းတို့သည် ထည့်သွင်းမှု ဖိုကပ်စ်ရှိသော စာသားအကွက်တွင် လုပ်ဆောင်သည်။ ယူနစ်များ သည် 3 သို့မဟုတ် ငါး ကဲ့သို့ နံပါတ်နှင့် အောက်ပါတို့အနက် တစ်ခု ဖြစ်သည်- <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>။ ယူနစ် သည် အောက်ပါတို့အနက် တစ်ခု ဖြစ်သည်- <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>။</string>
+    <string name="voice_commands_help_text_next_description">ကာဆာကို ယူနစ်များအလိုက် ရှေ့သို့ ရွှေ့သည်၊ ဥပမာ “နောက်ထပ် 3 စကားလုံး”</string>
+    <string name="voice_commands_help_text_previous_description">ကာဆာကို ယူနစ်များအလိုက် နောက်သို့ ရွှေ့သည်၊ ဥပမာ “ဘယ်ဘက် ငါး စကားလုံး”</string>
+    <string name="voice_commands_help_text_start_description">ကာဆာကို ယူနစ် သို့မဟုတ် စာသား၏ အစသို့ ရွှေ့သည်</string>
+    <string name="voice_commands_help_text_end_description">ကာဆာကို ယူနစ် သို့မဟုတ် စာသား၏ အဆုံးသို့ ရွှေ့သည်</string>
+    <string name="voice_commands_help_text_move_description">ပစ်မှတ် သည် အထက်ပါ စကားစုများအနက် တစ်ခု ဖြစ်သည်၊ ဥပမာ “ကာဆာကို ဘယ်ဘက် ငါး စကားလုံး ရွှေ့ပါ” သို့မဟုတ် “စာကြောင်း အဆုံးသို့ သွားပါ”</string>
+    <string name="voice_commands_help_text_select_description">ကာဆာမှ စာသားကို ရွေးသည်၊ ဥပမာ “နောက်ထပ် 2 စကားလုံး ရွေးပါ”၊ သို့မဟုတ် အကွက်ထဲရှိ စာသားကို ရွေးသည်</string>
+    <string name="voice_commands_help_text_copy_description">ကာဆာမှ စာသားကို ကူးသည်၊ ဥပမာ “ယခင် ဝါကျ ကူးပါ”၊ သို့မဟုတ် အကွက်ထဲရှိ စာသားကို ကူးသည်</string>
+    <string name="voice_commands_help_text_cut_description">ကာဆာမှ စာသားကို ဖြတ်သည်၊ ဥပမာ “စာပိုဒ် အဆုံးသို့ ဖြတ်ပါ”</string>
+    <string name="voice_commands_help_text_delete_description">ကာဆာမှ စာသားကို ဖျက်သည်၊ ဥပမာ “နောက်ဆုံး 5 စကားလုံး ဖျက်ပါ”</string>
+    <string name="voice_commands_help_type_description">စာသားကို ရိုက်ထည့်သည်</string>
+    <string name="voice_commands_help_new_line_description">စာကြောင်းအသစ် ရိုက်ထည့်သည်၊ သို့မဟုတ် စာကြောင်းတစ်ကြောင်းတည်းရှိ အကွက်၏ လုပ်ဆောင်ချက်ကို လုပ်ဆောင်သည်</string>
+    <string name="voice_commands_help_more_title">အက်ပ်များ၊ ခေါ်ဆိုမှုများ၊ မက်ဆေ့ချ်များ စသည်</string>
+    <string name="voice_commands_help_more_description">အက်ပ်များ ဖွင့်ခြင်း၊ ကွန်မန်းများ လုပ်ဆောင်ခြင်း၊ ဖုန်းခေါ်ခြင်း၊ မက်ဆေ့ချ် ပို့ခြင်း၊ စခရင်ကို ဖော်ပြခြင်းနှင့် ကွန်မန်းများ ဆက်တိုက်ပြောခြင်း</string>
+    <string name="voice_commands_help_open_description">အက်ပ်ကို ဖွင့်သည်</string>
+    <string name="voice_commands_help_run_description">ထိုအမည်ရှိ ကွန်မန်း၊ မက်ခရို သို့မဟုတ် စခရစ် ကွန်မန်းကို လုပ်ဆောင်သည်</string>
+    <string name="voice_commands_help_tap_description">စခရင်ပေါ်ရှိ ထိုအမည်ရှိ ပစ္စည်းကို အသက်သွင်းသည်</string>
+    <string name="voice_commands_help_call_description">အဆက်အသွယ် သို့မဟုတ် ဖုန်းနံပါတ်ကို ခေါ်ဆိုသည်</string>
+    <string name="voice_commands_help_message_description">မက်ဆေ့ချ်ကို ရေးပြီး ပြန်ဖတ်ပြသည်၊ ဟုတ်ကဲ့ ဟုပြောလျှင် ပို့သည်</string>
+    <string name="voice_commands_help_describe_screen_description">စခရင်ကို ဖော်ပြသည်</string>
+    <string name="voice_commands_help_describe_image_description">ဖိုကပ်စ်ရှိသော ပုံကို ဖော်ပြသည်</string>
+    <string name="voice_commands_help_send_image_description">ဖိုကပ်စ်ရှိသော ပုံကို ဖော်ပြပြီး ဖော်ပြချက်ကို မက်ဆေ့ချ်အဖြစ် ပို့သည်</string>
+    <string name="voice_commands_help_send_screen_description">စခရင်ကို ဖော်ပြပြီး ဖော်ပြချက်ကို မက်ဆေ့ချ်အဖြစ် ပို့သည်</string>
+    <string name="voice_commands_help_send_previous_description">ယခင် ကွန်မန်း၏ ရလဒ်ကို ပို့သည်၊ ဥပမာ ဖော်ပြချက်</string>
+    <string name="voice_commands_help_copy_result_description">ယခင် ကွန်မန်း၏ ရလဒ် သို့မဟုတ် နောက်ဆုံးပြောခဲ့သော စကားစုကို ကူးသည်</string>
+    <string name="voice_commands_help_wait_description">နောက် ကွန်မန်းမတိုင်မီ စောင့်သည်</string>
+    <string name="voice_commands_help_chain">ကွန်မန်းများစွာကို အောက်ပါတို့အနက် တစ်ခုဖြင့် ဆက်၍ တစ်ခုပြီးတစ်ခု ပြောပါ- <xliff:g id="words" example="then, and then">%1$s</xliff:g>။ ဥပမာ- “ပင်မစာမျက်နှာသို့ သွားပါ ထို့နောက် မက်ဆေ့ချ်များ ကို ဖွင့်ပါ”။</string>
+    <string name="voice_commands_help_placeholder_target">ပစ်မှတ်</string>
+    <string name="voice_commands_help_placeholder_units">ယူနစ်များ</string>
+    <string name="voice_commands_help_placeholder_unit">ယူနစ်</string>
+    <string name="voice_commands_help_placeholder_who">အမည်</string>
+    <string name="voice_commands_help_placeholder_who_and_text">အမည် မက်ဆေ့ချ်</string>
+    <string name="voice_commands_help_placeholder_text">စာသား</string>
+    <string name="voice_commands_help_placeholder_app">အက်ပ်</string>
+    <string name="voice_commands_help_placeholder_number">နံပါတ်</string>
+    <string name="voice_commands_help_placeholder_command">ကွန်မန်း</string>
+    <string name="voice_commands_help_placeholder_label">ပစ္စည်း</string>
 </resources>

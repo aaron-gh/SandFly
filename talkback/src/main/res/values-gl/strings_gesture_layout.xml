@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Fila <xliff:g id="row">%1$d</xliff:g> de <xliff:g id="row_count">%2$d</xliff:g>, columna <xliff:g id="column">%3$d</xliff:g> de <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Sen posición</string>
     <string name="gesture_layout_blackberry">Xestos de BlackBerry</string>
+    <string name="gesture_layout_import_title">Queres substituír os xestos?</string>
+    <string name="gesture_layout_import_message">Os xestos do ficheiro substitúen os de <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Os xestos que non están no ficheiro non cambian.</string>
 </resources>

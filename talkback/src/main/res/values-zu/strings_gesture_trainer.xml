@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Ukunweba</string>
     <string name="gesture_trainer_kind_rotate">Ukuzungezisa</string>
     <string name="gesture_trainer_kind_scrub">Ukukhuhla</string>
+    <string name="gesture_trainer_try_gesture">Zama ukunyakaza</string>
 </resources>

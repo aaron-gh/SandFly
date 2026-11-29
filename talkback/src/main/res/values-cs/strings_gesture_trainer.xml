@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Roztažení prstů</string>
     <string name="gesture_trainer_kind_rotate">Otočení</string>
     <string name="gesture_trainer_kind_scrub">Drhnutí (přejetí tam a zpět více prsty)</string>
+    <string name="gesture_trainer_try_gesture">Vyzkoušet gesto</string>
 </resources>

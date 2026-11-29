@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Nota BlackBerry-bendingar?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-bendingar eru svipaðar bendingum skjálesara BlackBerry 10. Þú þekkir þær líklega ekki ef þú hefur ekki notað BlackBerry 10. Til að fara til baka skaltu stilla Bendingar > Bendingauppsetning á SandFly-bendingar.</string>
     <string name="blackberry_gestures_confirm_button">Nota</string>
+    <string name="quick_tasks_not_included">Ekki í Flýtiaðgerðum</string>
+    <string name="title_pref_reset_quick_tasks">Endurstilla Flýtiaðgerðir</string>
+    <string name="quick_tasks_reset_confirm">Endurstilla Flýtiaðgerðir á sjálfgefnar skipanir?</string>
 </resources>

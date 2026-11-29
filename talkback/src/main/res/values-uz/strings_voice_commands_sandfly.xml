@@ -265,4 +265,44 @@
         <item>o‘n to‘qqiz</item>
         <item>yigirma</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Barcha iboralar Yordam/fikr-mulohaza, Foydalanuvchi qoʻllanmasi, C ilova: Ovozli buyruqlar boʻlimida keltirilgan.</string>
+    <string name="voice_commands_help_text_field_title">Matn maydonidagi matn</string>
+    <string name="voice_commands_help_text_field_description">Kursorni siljiting, matnni bir necha soʻz, gap va boshqalar boʻyicha tanlang, nusxalang, kesing yoki oʻchiring</string>
+    <string name="voice_commands_help_text_field_units">Bular kiritish fokusi turgan matn maydonida ishlaydi. BIRLIKLAR — 3 yoki besh kabi son va quyidagilardan biri: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. BIRLIK — quyidagilardan biri: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Kursorni birliklar boʻyicha oldinga siljitadi, masalan, “keyingi 3 so‘z”</string>
+    <string name="voice_commands_help_text_previous_description">Kursorni birliklar boʻyicha orqaga siljitadi, masalan, “chapga besh so‘z”</string>
+    <string name="voice_commands_help_text_start_description">Kursorni birlik yoki matn boshiga siljitadi</string>
+    <string name="voice_commands_help_text_end_description">Kursorni birlik yoki matn oxiriga siljitadi</string>
+    <string name="voice_commands_help_text_move_description">MAQSAD — yuqoridagi iboralardan biri, masalan, “kursorni chapga besh so‘zga o‘tkaz” yoki “qator oxiriga bor”</string>
+    <string name="voice_commands_help_text_select_description">Kursordan boshlab matnni tanlaydi, masalan, “keyingi 2 so‘zni tanla”, yoki maydondagi matnni tanlaydi</string>
+    <string name="voice_commands_help_text_copy_description">Kursordan boshlab matnni nusxalaydi, masalan, “oldingi gapni nusxala”, yoki maydondagi matnni nusxalaydi</string>
+    <string name="voice_commands_help_text_cut_description">Kursordan boshlab matnni kesadi, masalan, “xatboshi oxirigacha kes”</string>
+    <string name="voice_commands_help_text_delete_description">Kursordan boshlab matnni oʻchiradi, masalan, “oldingi 5 so‘zni o‘chir”</string>
+    <string name="voice_commands_help_type_description">Matnni yozadi</string>
+    <string name="voice_commands_help_new_line_description">Yangi qator yozadi yoki bir qatorli maydon amalini bajaradi</string>
+    <string name="voice_commands_help_more_title">Ilovalar, chaqiruvlar, xabarlar va boshqalar</string>
+    <string name="voice_commands_help_more_description">Ilovalarni ochish, buyruqlarni ishga tushirish, qoʻngʻiroq qilish, xabar yuborish, ekranni tavsiflash va buyruqlarni ketma-ket ulash</string>
+    <string name="voice_commands_help_open_description">Ilovani ochadi</string>
+    <string name="voice_commands_help_run_description">Shu nomdagi buyruq, makro yoki skript buyrugʻini ishga tushiradi</string>
+    <string name="voice_commands_help_tap_description">Ekrandagi shu nomli elementni faollashtiradi</string>
+    <string name="voice_commands_help_call_description">Kontaktga yoki telefon raqamiga qoʻngʻiroq qiladi</string>
+    <string name="voice_commands_help_message_description">Xabar yozadi va uni oʻqib beradi; “ha” desangiz, yuboriladi</string>
+    <string name="voice_commands_help_describe_screen_description">Ekranni tavsiflaydi</string>
+    <string name="voice_commands_help_describe_image_description">Fokusdagi rasmni tavsiflaydi</string>
+    <string name="voice_commands_help_send_image_description">Fokusdagi rasmni tavsiflaydi va tavsifni xabar sifatida yuboradi</string>
+    <string name="voice_commands_help_send_screen_description">Ekranni tavsiflaydi va tavsifni xabar sifatida yuboradi</string>
+    <string name="voice_commands_help_send_previous_description">Oldingi buyruq natijasini yuboradi, masalan, tavsifni</string>
+    <string name="voice_commands_help_copy_result_description">Oldingi buyruq natijasini yoki oxirgi aytilgan iborani nusxalaydi</string>
+    <string name="voice_commands_help_wait_description">Keyingi buyruqdan oldin kutadi</string>
+    <string name="voice_commands_help_chain">Bir nechta buyruqni ketma-ket ayting va ularni quyidagilardan biri bilan ulang: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Masalan: “bosh ekranga bor keyin Messages och”.</string>
+    <string name="voice_commands_help_placeholder_target">MAQSAD</string>
+    <string name="voice_commands_help_placeholder_units">BIRLIKLAR</string>
+    <string name="voice_commands_help_placeholder_unit">BIRLIK</string>
+    <string name="voice_commands_help_placeholder_who">ISM</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ISM XABAR</string>
+    <string name="voice_commands_help_placeholder_text">MATN</string>
+    <string name="voice_commands_help_placeholder_app">ILOVA</string>
+    <string name="voice_commands_help_placeholder_number">SON</string>
+    <string name="voice_commands_help_placeholder_command">BUYRUQ</string>
+    <string name="voice_commands_help_placeholder_label">ELEMENT</string>
 </resources>

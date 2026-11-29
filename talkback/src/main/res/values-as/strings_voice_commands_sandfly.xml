@@ -276,4 +276,44 @@
         <item>ঊনৈশ|উনৈশ</item>
         <item>বিশ</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">প্ৰতিটো বাক্যাংশ সহায় আৰু প্ৰতিক্ৰিয়া, ব্যৱহাৰকাৰীৰ নিৰ্দেশিকা, পৰিশিষ্ট C: ভইচ কামাণ্ডত তালিকাভুক্ত কৰা আছে।</string>
+    <string name="voice_commands_help_text_field_title">লিখনি ক্ষেত্ৰৰ লিখনি</string>
+    <string name="voice_commands_help_text_field_description">কাৰ্ছাৰ লৰচৰ কৰক, আৰু কেইবাটাও শব্দ, বাক্য আৰু অধিক অনুসৰি লিখনি বাছনি, প্ৰতিলিপি, কাট বা মচক</string>
+    <string name="voice_commands_help_text_field_units">এইবোৰে ইনপুট ফ’কাছ থকা লিখনি ক্ষেত্ৰত কাম কৰে। এককসমূহ হৈছে এটা সংখ্যা, যেনে 3 বা পাঁচ, আৰু এইবোৰৰ এটা: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>। একক হৈছে এইবোৰৰ এটা: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>।</string>
+    <string name="voice_commands_help_text_next_description">কাৰ্ছাৰ এককসমূহৰ ওপৰেৰে আগলৈ নিয়ে, যেনে “পৰৱৰ্তী 3 শব্দ”</string>
+    <string name="voice_commands_help_text_previous_description">কাৰ্ছাৰ এককসমূহৰ ওপৰেৰে পিছলৈ নিয়ে, যেনে “পিছলৈ পাঁচ শব্দ”</string>
+    <string name="voice_commands_help_text_start_description">কাৰ্ছাৰ এককটোৰ বা লিখনিৰ আৰম্ভণিলৈ নিয়ে</string>
+    <string name="voice_commands_help_text_end_description">কাৰ্ছাৰ এককটোৰ বা লিখনিৰ শেষলৈ নিয়ে</string>
+    <string name="voice_commands_help_text_move_description">লক্ষ্য হৈছে ওপৰৰ বাক্যাংশসমূহৰ এটা, যেনে “কাৰ্ছাৰ পিছলৈ পাঁচ শব্দ লৈ নিয়া” বা “শাৰীৰ শেষলৈ যোৱা”</string>
+    <string name="voice_commands_help_text_select_description">কাৰ্ছাৰৰ পৰা লিখনি বাছনি কৰে, যেনে “পৰৱৰ্তী 2 শব্দ বাছনি কৰা”, বা ক্ষেত্ৰখনৰ এটা লিখনি</string>
+    <string name="voice_commands_help_text_copy_description">কাৰ্ছাৰৰ পৰা লিখনি প্ৰতিলিপি কৰে, যেনে “পূৰ্বৰ বাক্য কপি কৰা”, বা ক্ষেত্ৰখনৰ এটা লিখনি</string>
+    <string name="voice_commands_help_text_cut_description">কাৰ্ছাৰৰ পৰা লিখনি কাট কৰে, যেনে “অনুচ্ছেদৰ শেষলৈ কাট কৰা”</string>
+    <string name="voice_commands_help_text_delete_description">কাৰ্ছাৰৰ পৰা লিখনি মচে, যেনে “শেষৰ 5 শব্দ মচা”</string>
+    <string name="voice_commands_help_type_description">লিখনিটো টাইপ কৰে</string>
+    <string name="voice_commands_help_new_line_description">এটা নতুন শাৰী টাইপ কৰে, বা এক শাৰীৰ ক্ষেত্ৰৰ কাৰ্য সম্পাদন কৰে</string>
+    <string name="voice_commands_help_more_title">এপ, কল, বাৰ্তা আৰু অধিক</string>
+    <string name="voice_commands_help_more_description">এপ খোলক, কামাণ্ড চলাওক, কল কৰক, বাৰ্তা পঠিয়াওক, স্ক্ৰীনৰ বৰ্ণনা কৰক আৰু কামাণ্ড একেলগে সংযোগ কৰক</string>
+    <string name="voice_commands_help_open_description">এপটো খোলে</string>
+    <string name="voice_commands_help_run_description">সেই নামৰ কামাণ্ড, মেক্ৰ’ বা স্ক্ৰিপ্ট কামাণ্ড চলায়</string>
+    <string name="voice_commands_help_tap_description">স্ক্ৰীনত সেই নামৰ বস্তুটো সক্ৰিয় কৰে</string>
+    <string name="voice_commands_help_call_description">সম্পৰ্ক বা ফোন নম্বৰলৈ কল কৰে</string>
+    <string name="voice_commands_help_message_description">বাৰ্তা লিখে আৰু পুনৰ পঢ়ে; “হয়” ক’লে বাৰ্তাটো পঠিয়ায়</string>
+    <string name="voice_commands_help_describe_screen_description">স্ক্ৰীনৰ বৰ্ণনা কৰে</string>
+    <string name="voice_commands_help_describe_image_description">ফ’কাছ থকা প্ৰতিচ্ছবিৰ বৰ্ণনা কৰে</string>
+    <string name="voice_commands_help_send_image_description">ফ’কাছ থকা প্ৰতিচ্ছবিৰ বৰ্ণনা কৰে আৰু বৰ্ণনাটো বাৰ্তা হিচাপে পঠিয়ায়</string>
+    <string name="voice_commands_help_send_screen_description">স্ক্ৰীনৰ বৰ্ণনা কৰে আৰু বৰ্ণনাটো বাৰ্তা হিচাপে পঠিয়ায়</string>
+    <string name="voice_commands_help_send_previous_description">আগৰ কামাণ্ডৰ ফলাফল পঠিয়ায়, যেনে এটা বৰ্ণনা</string>
+    <string name="voice_commands_help_copy_result_description">আগৰ কামাণ্ডৰ ফলাফল, বা শেষত কোৱা বাক্যাংশ প্ৰতিলিপি কৰে</string>
+    <string name="voice_commands_help_wait_description">পৰৱৰ্তী কামাণ্ডৰ আগতে অপেক্ষা কৰে</string>
+    <string name="voice_commands_help_chain">কেইবাটাও কামাণ্ড এটাৰ পিছত এটাকৈ কওক, এইবোৰৰ এটাৰে সংযোগ কৰি: <xliff:g id="words" example="then, and then">%1$s</xliff:g>। উদাহৰণস্বৰূপে: “গৃহলৈ যাওক তাৰ পিছত বাৰ্তা খোলক”।</string>
+    <string name="voice_commands_help_placeholder_target">লক্ষ্য</string>
+    <string name="voice_commands_help_placeholder_units">এককসমূহ</string>
+    <string name="voice_commands_help_placeholder_unit">একক</string>
+    <string name="voice_commands_help_placeholder_who">নাম</string>
+    <string name="voice_commands_help_placeholder_who_and_text">নাম বাৰ্তা</string>
+    <string name="voice_commands_help_placeholder_text">লিখনি</string>
+    <string name="voice_commands_help_placeholder_app">এপ</string>
+    <string name="voice_commands_help_placeholder_number">সংখ্যা</string>
+    <string name="voice_commands_help_placeholder_command">কামাণ্ড</string>
+    <string name="voice_commands_help_placeholder_label">বস্তু</string>
 </resources>

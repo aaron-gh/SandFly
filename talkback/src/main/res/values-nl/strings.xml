@@ -2992,4 +2992,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Onderrand als menu gebruiken</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, bovenrand</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, onderrand</string>
+    <string name="summary_pref_play_installer_not_recorded">Aan, maar Android heeft Google Play niet als installatiebron geregistreerd toen SandFly zichzelf via Shizuku opnieuw installeerde.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Laatst uitgesproken woordgroep toevoegen aan klembord</string>
+    <string name="shortcut_copy_to_start_of_document">Kopiëren tot begin van document</string>
+    <string name="shortcut_copy_to_end_of_document">Kopiëren tot einde van document</string>
+    <string name="shortcut_delete_to_start_of_document">Verwijderen tot begin van document</string>
+    <string name="shortcut_delete_to_end_of_document">Verwijderen tot einde van document</string>
+    <string name="shortcut_previous_keyboard">Vorig toetsenbord</string>
+    <string name="clipboard_history_settings">Instellingen</string>
+    <string name="clipboard_history_max_entries">Maximum aantal teksten, 1 tot <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Dagen bewaard</string>
+    <string name="clipboard_history_days_unlimited">Onbeperkt</string>
+    <string name="title_pref_tap_hold_time">Vasthoudtijd bij tikken en vasthouden</string>
+    <string name="title_pref_android_gesture_navigation">Android-navigatiegebaren gebruiken</string>
+    <string name="summary_pref_android_gesture_navigation">Geeft swipes vanaf de onder-, linker- en rechterrand door aan Android. Zet rand- en hoekgebaren uit.</string>
 </resources>

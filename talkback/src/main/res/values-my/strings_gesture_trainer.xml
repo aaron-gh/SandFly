@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">ဖြန့်ခြင်းများ</string>
     <string name="gesture_trainer_kind_rotate">လှည့်ခြင်းများ</string>
     <string name="gesture_trainer_kind_scrub">ပွတ်တိုက်ခြင်းများ</string>
+    <string name="gesture_trainer_try_gesture">လက်ဟန်ကို စမ်းကြည့်ရန်</string>
 </resources>

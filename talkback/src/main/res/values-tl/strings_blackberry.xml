@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Gamitin ang mga galaw ng BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Ang mga galaw ng BlackBerry ay katulad ng mga galaw ng screen reader ng BlackBerry 10. Malamang na hindi pamilyar ang mga ito kung hindi ka pa nakagamit ng BlackBerry 10. Para bumalik, itakda ang Mga Galaw > Layout ng galaw sa Mga galaw ng SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Gamitin</string>
+    <string name="quick_tasks_not_included">Wala sa Quick Tasks</string>
+    <string name="title_pref_reset_quick_tasks">I-reset ang Quick Tasks</string>
+    <string name="quick_tasks_reset_confirm">I-reset ang Quick Tasks sa mga default na command?</string>
 </resources>

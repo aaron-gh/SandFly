@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Použiť gestá BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Gestá BlackBerry sú podobné gestám čítačky obrazovky BlackBerry 10. Ak ste BlackBerry 10 nepoužívali, pravdepodobne vám nebudú známe. Ak sa chcete vrátiť, nastavte v časti Gestá > Rozloženie gest možnosť Gestá SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Použiť</string>
+    <string name="quick_tasks_not_included">Mimo Rýchlych úloh</string>
+    <string name="title_pref_reset_quick_tasks">Resetovať Rýchle úlohy</string>
+    <string name="quick_tasks_reset_confirm">Chcete obnoviť predvolené príkazy Rýchlych úloh?</string>
 </resources>

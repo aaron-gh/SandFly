@@ -312,4 +312,44 @@
         <item>devyniolika|devyniolikos</item>
         <item>dvidešimt|dvidešimties</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Visos frazės pateiktos skiltyje Pagalba ir atsiliepimai, Naudotojo vadovas, C priedas: Komandos balsu.</string>
+    <string name="voice_commands_help_text_field_title">Tekstas teksto lauke</string>
+    <string name="voice_commands_help_text_field_description">Perkelti žymeklį ir pasirinkti, kopijuoti, iškirpti ar ištrinti tekstą tam tikru žodžių, sakinių ir kt. skaičiumi</string>
+    <string name="voice_commands_help_text_field_units">Šios frazės veikia teksto lauke, kuriame yra įvesties fokusas. VIENETAI – tai skaičius, pvz., 3 arba penki, ir vienas iš šių žodžių: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. VIENETAS – vienas iš šių žodžių: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Perkelia žymeklį pirmyn per vienetus, pvz., „kitus 3 žodžius“</string>
+    <string name="voice_commands_help_text_previous_description">Perkelia žymeklį atgal per vienetus, pvz., „į kairę penkis žodžius“</string>
+    <string name="voice_commands_help_text_start_description">Perkelia žymeklį į vieneto arba teksto pradžią</string>
+    <string name="voice_commands_help_text_end_description">Perkelia žymeklį į vieneto arba teksto pabaigą</string>
+    <string name="voice_commands_help_text_move_description">TIKSLAS – viena iš aukščiau pateiktų frazių, pvz., „perkelk žymeklį į kairę penkis žodžius“ arba „eik į eilutės pabaigą“</string>
+    <string name="voice_commands_help_text_select_description">Pasirenka tekstą nuo žymeklio, pvz., „pažymėk kitus 2 žodžius“, arba tekstą lauke</string>
+    <string name="voice_commands_help_text_copy_description">Kopijuoja tekstą nuo žymeklio, pvz., „kopijuok ankstesnį sakinį“, arba tekstą lauke</string>
+    <string name="voice_commands_help_text_cut_description">Iškerpa tekstą nuo žymeklio, pvz., „iškirpk į pastraipos pabaigą“</string>
+    <string name="voice_commands_help_text_delete_description">Ištrina tekstą nuo žymeklio, pvz., „ištrink paskutinius 5 žodžius“</string>
+    <string name="voice_commands_help_type_description">Įveda tekstą</string>
+    <string name="voice_commands_help_new_line_description">Įveda naują eilutę arba atlieka vienos eilutės lauko veiksmą</string>
+    <string name="voice_commands_help_more_title">Programos, skambučiai, žinutės ir kt.</string>
+    <string name="voice_commands_help_more_description">Atidaryti programas, vykdyti komandas, skambinti, siųsti žinutes, aprašyti ekraną ir jungti komandas</string>
+    <string name="voice_commands_help_open_description">Atidaro programą</string>
+    <string name="voice_commands_help_run_description">Vykdo tokio pavadinimo komandą, makrokomandą ar scenarijaus komandą</string>
+    <string name="voice_commands_help_tap_description">Suaktyvina tokio pavadinimo elementą ekrane</string>
+    <string name="voice_commands_help_call_description">Skambina kontaktui arba telefono numeriu</string>
+    <string name="voice_commands_help_message_description">Parašo žinutę ir ją perskaito; pasakius „taip“, ji išsiunčiama</string>
+    <string name="voice_commands_help_describe_screen_description">Aprašo ekraną</string>
+    <string name="voice_commands_help_describe_image_description">Aprašo vaizdą, kuriame yra fokusas</string>
+    <string name="voice_commands_help_send_image_description">Aprašo vaizdą, kuriame yra fokusas, ir išsiunčia aprašą kaip žinutę</string>
+    <string name="voice_commands_help_send_screen_description">Aprašo ekraną ir išsiunčia aprašą kaip žinutę</string>
+    <string name="voice_commands_help_send_previous_description">Išsiunčia ankstesnės komandos rezultatą, pvz., aprašą</string>
+    <string name="voice_commands_help_copy_result_description">Nukopijuoja ankstesnės komandos rezultatą arba paskutinę pasakytą frazę</string>
+    <string name="voice_commands_help_wait_description">Palaukia prieš kitą komandą</string>
+    <string name="voice_commands_help_chain">Pasakykite kelias komandas vieną po kitos, sujungdami jas vienu iš šių žodžių: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Pavyzdžiui: „eik į pagrindinį ekraną tada atidaryk Žinutes“.</string>
+    <string name="voice_commands_help_placeholder_target">TIKSLAS</string>
+    <string name="voice_commands_help_placeholder_units">VIENETAI</string>
+    <string name="voice_commands_help_placeholder_unit">VIENETAS</string>
+    <string name="voice_commands_help_placeholder_who">VARDAS</string>
+    <string name="voice_commands_help_placeholder_who_and_text">VARDAS ŽINUTĖ</string>
+    <string name="voice_commands_help_placeholder_text">TEKSTAS</string>
+    <string name="voice_commands_help_placeholder_app">PROGRAMA</string>
+    <string name="voice_commands_help_placeholder_number">SKAIČIUS</string>
+    <string name="voice_commands_help_placeholder_command">KOMANDA</string>
+    <string name="voice_commands_help_placeholder_label">ELEMENTAS</string>
 </resources>

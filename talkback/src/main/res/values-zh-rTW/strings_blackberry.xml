@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">要使用 BlackBerry 手勢嗎？</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry 手勢類似 BlackBerry 10 螢幕閱讀器的手勢。如果你沒用過 BlackBerry 10，可能會不熟悉這些手勢。如要改回，請將「手勢」>「手勢配置」設為「SandFly 手勢」。</string>
     <string name="blackberry_gestures_confirm_button">使用</string>
+    <string name="quick_tasks_not_included">不在快速工作中</string>
+    <string name="title_pref_reset_quick_tasks">重設快速工作</string>
+    <string name="quick_tasks_reset_confirm">要將快速工作重設為預設命令嗎？</string>
 </resources>

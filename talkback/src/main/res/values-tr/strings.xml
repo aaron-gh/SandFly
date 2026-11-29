@@ -2992,4 +2992,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Alt kenarı menü olarak kullan</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, üst kenar</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, alt kenar</string>
+    <string name="summary_pref_play_installer_not_recorded">Açık, ancak SandFly kendini Shizuku ile yeniden yüklediğinde Android, Google Play\'i yükleyici olarak kaydetmedi.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Son söylenen ifadeyi panoya ekle</string>
+    <string name="shortcut_copy_to_start_of_document">Belgenin başına kadar kopyala</string>
+    <string name="shortcut_copy_to_end_of_document">Belgenin sonuna kadar kopyala</string>
+    <string name="shortcut_delete_to_start_of_document">Belgenin başına kadar sil</string>
+    <string name="shortcut_delete_to_end_of_document">Belgenin sonuna kadar sil</string>
+    <string name="shortcut_previous_keyboard">Önceki klavye</string>
+    <string name="clipboard_history_settings">Ayarlar</string>
+    <string name="clipboard_history_max_entries">En fazla metin, 1 ile <xliff:g id="max" example="5000">%1$d</xliff:g> arası</string>
+    <string name="clipboard_history_days">Saklama süresi (gün)</string>
+    <string name="clipboard_history_days_unlimited">Sınırsız</string>
+    <string name="title_pref_tap_hold_time">Dokunup basılı tutma süresi</string>
+    <string name="title_pref_android_gesture_navigation">Android gezinme hareketlerini kullan</string>
+    <string name="summary_pref_android_gesture_navigation">Alt, sol ve sağ kenarlardan yapılan kaydırmaları Android\'e iletir. Kenar ve köşe hareketlerini kapatır.</string>
 </resources>

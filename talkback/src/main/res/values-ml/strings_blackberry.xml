@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry ജെസ്‌ച്ചറുകൾ ഉപയോഗിക്കണോ?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry ജെസ്‌ച്ചറുകൾ BlackBerry 10 സ്ക്രീൻ റീഡറിലെ ജെസ്‌ച്ചറുകൾക്ക് സമാനമാണ്. BlackBerry 10 ഉപയോഗിച്ചിട്ടില്ലെങ്കിൽ ഇവ പരിചിതമല്ലാത്തതാകാൻ സാധ്യതയുണ്ട്. തിരികെ പോകാൻ, ജെസ്‌ച്ചറുകൾ > ജെസ്‌ച്ചർ ലേഔട്ട് എന്നത് SandFly ജെസ്‌ച്ചറുകൾ ആയി സജ്ജീകരിക്കുക.</string>
     <string name="blackberry_gestures_confirm_button">ഉപയോഗിക്കുക</string>
+    <string name="quick_tasks_not_included">ദ്രുത ടാസ്‌ക്കുകളിൽ ഇല്ല</string>
+    <string name="title_pref_reset_quick_tasks">ദ്രുത ടാസ്‌ക്കുകൾ റീസെറ്റ് ചെയ്യുക</string>
+    <string name="quick_tasks_reset_confirm">ദ്രുത ടാസ്‌ക്കുകൾ ഡിഫോൾട്ട് കമാൻഡുകളിലേക്ക് റീസെറ്റ് ചെയ്യണോ?</string>
 </resources>

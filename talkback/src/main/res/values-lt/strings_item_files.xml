@@ -81,4 +81,11 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> tinkinto Brailio simbolio</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> tinkintų Brailio simbolių</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Gestų profiliai po pirmojo</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gestas</item>
+        <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> gestai</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> gesto</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gestų</item>
+    </plurals>
 </resources>

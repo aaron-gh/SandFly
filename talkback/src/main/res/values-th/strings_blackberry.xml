@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">ใช้ท่าทางสัมผัสของ BlackBerry ไหม</string>
     <string name="blackberry_gestures_confirm_message">ท่าทางสัมผัสของ BlackBerry คล้ายกับท่าทางสัมผัสของโปรแกรมอ่านหน้าจอ BlackBerry 10 หากคุณไม่เคยใช้ BlackBerry 10 คุณอาจไม่คุ้นเคยกับท่าทางสัมผัสเหล่านี้ หากต้องการเปลี่ยนกลับ ให้ตั้งค่า ท่าทางสัมผัส > เลย์เอาต์ท่าทางสัมผัส เป็น ท่าทางสัมผัสของ SandFly</string>
     <string name="blackberry_gestures_confirm_button">ใช้</string>
+    <string name="quick_tasks_not_included">ไม่อยู่ในงานด่วน</string>
+    <string name="title_pref_reset_quick_tasks">รีเซ็ตงานด่วน</string>
+    <string name="quick_tasks_reset_confirm">รีเซ็ตงานด่วนเป็นคำสั่งเริ่มต้นไหม</string>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Dra fra hverandre</string>
     <string name="gesture_trainer_kind_rotate">Rotering</string>
     <string name="gesture_trainer_kind_scrub">Rask sveip frem og tilbake</string>
+    <string name="gesture_trainer_try_gesture">Prøv bevegelsen</string>
 </resources>

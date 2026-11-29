@@ -51,4 +51,8 @@
     <plurals name="item_file_count_braille_characters">
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> តួអក្សរស្ទាបផ្ទាល់ខ្លួន</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">កម្រងព័ត៌មានចលនាបន្ទាប់ពីកម្រងព័ត៌មានទីមួយ</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ចលនា</item>
+    </plurals>
 </resources>

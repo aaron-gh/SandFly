@@ -310,4 +310,44 @@
         <item>十九|19</item>
         <item>二十|20</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">所有短语都列在“帮助和反馈”>“用户指南”>“附录 C：语音指令”中。</string>
+    <string name="voice_commands_help_text_field_title">文本框中的文本</string>
+    <string name="voice_commands_help_text_field_description">按若干字词、句子等移动光标，以及选择、复制、剪切或删除文本</string>
+    <string name="voice_commands_help_text_field_units">这些短语作用于具有输入焦点的文本框。“单位数”是一个数字（例如 3 或五）加上以下之一：<xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>。“单位”是以下之一：<xliff:g id="unit" example="word, line, text">%2$s</xliff:g>。</string>
+    <string name="voice_commands_help_text_next_description">将光标按单位向前移动，例如“向前3个字词”</string>
+    <string name="voice_commands_help_text_previous_description">将光标按单位向后移动，例如“向左五个字词”</string>
+    <string name="voice_commands_help_text_start_description">将光标移到单位或文本的开头</string>
+    <string name="voice_commands_help_text_end_description">将光标移到单位或文本的末尾</string>
+    <string name="voice_commands_help_text_move_description">“目标”是上方的短语之一，例如“向左五个字词”或“转到行末尾”</string>
+    <string name="voice_commands_help_text_select_description">从光标处选择文本（例如“选择向前2个字词”），或选择文本框中的某段文本</string>
+    <string name="voice_commands_help_text_copy_description">从光标处复制文本（例如“复制上一个句子”），或复制文本框中的某段文本</string>
+    <string name="voice_commands_help_text_cut_description">从光标处剪切文本，例如“剪切到段落末尾”</string>
+    <string name="voice_commands_help_text_delete_description">从光标处删除文本，例如“删除向后5个字词”</string>
+    <string name="voice_commands_help_type_description">输入该文本</string>
+    <string name="voice_commands_help_new_line_description">输入换行，或执行单行文本框的操作</string>
+    <string name="voice_commands_help_more_title">应用、通话、信息等</string>
+    <string name="voice_commands_help_more_description">打开应用、运行命令、拨打电话、发送信息、描述屏幕，以及连续执行多条命令</string>
+    <string name="voice_commands_help_open_description">打开该应用</string>
+    <string name="voice_commands_help_run_description">运行具有该名称的命令、宏或脚本命令</string>
+    <string name="voice_commands_help_tap_description">激活屏幕上具有该名称的项目</string>
+    <string name="voice_commands_help_call_description">呼叫联系人或电话号码</string>
+    <string name="voice_commands_help_message_description">编写信息并朗读；说“是”即发送</string>
+    <string name="voice_commands_help_describe_screen_description">描述屏幕</string>
+    <string name="voice_commands_help_describe_image_description">描述获得焦点的图片</string>
+    <string name="voice_commands_help_send_image_description">描述获得焦点的图片，并将描述作为信息发送</string>
+    <string name="voice_commands_help_send_screen_description">描述屏幕，并将描述作为信息发送</string>
+    <string name="voice_commands_help_send_previous_description">发送上一条命令的结果，例如描述</string>
+    <string name="voice_commands_help_copy_result_description">复制上一条命令的结果，或最后说出的词组</string>
+    <string name="voice_commands_help_wait_description">在下一条命令之前等待</string>
+    <string name="voice_commands_help_chain">连续说出多条命令，并用以下词之一连接：<xliff:g id="words" example="then, and then">%1$s</xliff:g>。例如：“回到主屏幕然后打开 Messages”。</string>
+    <string name="voice_commands_help_placeholder_target">目标</string>
+    <string name="voice_commands_help_placeholder_units">单位数</string>
+    <string name="voice_commands_help_placeholder_unit">单位</string>
+    <string name="voice_commands_help_placeholder_who">姓名</string>
+    <string name="voice_commands_help_placeholder_who_and_text">姓名 信息</string>
+    <string name="voice_commands_help_placeholder_text">文本</string>
+    <string name="voice_commands_help_placeholder_app">应用</string>
+    <string name="voice_commands_help_placeholder_number">数字</string>
+    <string name="voice_commands_help_placeholder_command">命令</string>
+    <string name="voice_commands_help_placeholder_label">项目</string>
 </resources>

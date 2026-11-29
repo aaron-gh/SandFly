@@ -286,4 +286,44 @@
         <item>sembilan belas</item>
         <item>dua puluh</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Setiap frasa disenaraikan dalam Bantuan &amp; maklum balas, Panduan pengguna, Lampiran C: Perintah suara.</string>
+    <string name="voice_commands_help_text_field_title">Teks dalam medan teks</string>
+    <string name="voice_commands_help_text_field_description">Alihkan kursor, dan pilih, salin, potong atau padam teks mengikut bilangan perkataan, ayat dan banyak lagi</string>
+    <string name="voice_commands_help_text_field_units">Frasa ini bertindak pada medan teks yang mempunyai fokus input. BILANGAN UNIT ialah nombor, seperti 3 atau lima, dan salah satu daripada: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. UNIT ialah salah satu daripada: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Mengalihkan kursor ke hadapan mengikut unit, seperti “3 perkataan seterusnya”</string>
+    <string name="voice_commands_help_text_previous_description">Mengalihkan kursor ke belakang mengikut unit, seperti “kiri lima perkataan”</string>
+    <string name="voice_commands_help_text_start_description">Mengalihkan kursor ke permulaan unit, atau permulaan teks</string>
+    <string name="voice_commands_help_text_end_description">Mengalihkan kursor ke penghujung unit, atau penghujung teks</string>
+    <string name="voice_commands_help_text_move_description">SASARAN ialah salah satu frasa di atas, seperti “alih kursor kiri lima perkataan” atau “pergi ke penghujung baris”</string>
+    <string name="voice_commands_help_text_select_description">Memilih teks dari kursor, seperti “pilih 2 perkataan seterusnya”, atau teks dalam medan</string>
+    <string name="voice_commands_help_text_copy_description">Menyalin teks dari kursor, seperti “salin ayat sebelumnya”, atau teks dalam medan</string>
+    <string name="voice_commands_help_text_cut_description">Memotong teks dari kursor, seperti “potong ke penghujung perenggan”</string>
+    <string name="voice_commands_help_text_delete_description">Memadamkan teks dari kursor, seperti “padam 5 perkataan terakhir”</string>
+    <string name="voice_commands_help_type_description">Menaip teks</string>
+    <string name="voice_commands_help_new_line_description">Menaip baris baharu, atau melakukan tindakan medan satu baris</string>
+    <string name="voice_commands_help_more_title">Apl, panggilan, mesej dan lagi</string>
+    <string name="voice_commands_help_more_description">Buka apl, jalankan perintah, buat panggilan, hantar mesej, perihalkan skrin dan rangkaikan perintah</string>
+    <string name="voice_commands_help_open_description">Membuka apl</string>
+    <string name="voice_commands_help_run_description">Menjalankan perintah, makro atau perintah skrip dengan nama itu</string>
+    <string name="voice_commands_help_tap_description">Mengaktifkan item pada skrin dengan nama itu</string>
+    <string name="voice_commands_help_call_description">Memanggil kenalan atau nombor telefon</string>
+    <string name="voice_commands_help_message_description">Menulis mesej dan membacanya semula; menyebut ya akan menghantarnya</string>
+    <string name="voice_commands_help_describe_screen_description">Memerihalkan skrin</string>
+    <string name="voice_commands_help_describe_image_description">Memerihalkan imej yang difokuskan</string>
+    <string name="voice_commands_help_send_image_description">Memerihalkan imej yang difokuskan dan menghantar perihalan sebagai mesej</string>
+    <string name="voice_commands_help_send_screen_description">Memerihalkan skrin dan menghantar perihalan sebagai mesej</string>
+    <string name="voice_commands_help_send_previous_description">Menghantar hasil perintah sebelumnya, seperti perihalan</string>
+    <string name="voice_commands_help_copy_result_description">Menyalin hasil perintah sebelumnya, atau frasa terakhir yang dituturkan</string>
+    <string name="voice_commands_help_wait_description">Menunggu sebelum perintah seterusnya</string>
+    <string name="voice_commands_help_chain">Sebut beberapa perintah satu demi satu, disambungkan oleh salah satu daripada: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Contohnya: “pergi ke skrin utama kemudian buka Mesej”.</string>
+    <string name="voice_commands_help_placeholder_target">SASARAN</string>
+    <string name="voice_commands_help_placeholder_units">BILANGAN UNIT</string>
+    <string name="voice_commands_help_placeholder_unit">UNIT</string>
+    <string name="voice_commands_help_placeholder_who">NAMA</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NAMA MESEJ</string>
+    <string name="voice_commands_help_placeholder_text">TEKS</string>
+    <string name="voice_commands_help_placeholder_app">APL</string>
+    <string name="voice_commands_help_placeholder_number">NOMBOR</string>
+    <string name="voice_commands_help_placeholder_command">PERINTAH</string>
+    <string name="voice_commands_help_placeholder_label">ITEM</string>
 </resources>

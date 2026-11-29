@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">ବିସ୍ତାର</string>
     <string name="gesture_trainer_kind_rotate">ଘୁରାଇବା</string>
     <string name="gesture_trainer_kind_scrub">ସ୍କ୍ରବ୍</string>
+    <string name="gesture_trainer_try_gesture">ଜେଶ୍ଚର ଚେଷ୍ଟା କରନ୍ତୁ</string>
 </resources>

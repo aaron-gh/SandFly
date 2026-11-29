@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">الصف <xliff:g id="row">%1$d</xliff:g> من <xliff:g id="row_count">%2$d</xliff:g>، العمود <xliff:g id="column">%3$d</xliff:g> من <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">لا يوجد موضع</string>
     <string name="gesture_layout_blackberry">إيماءات BlackBerry</string>
+    <string name="gesture_layout_import_title">هل تريد استبدال الإيماءات؟</string>
+    <string name="gesture_layout_import_message">تحلّ الإيماءات الموجودة في الملف محلّ إيماءات <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. لا تتغيّر الإيماءات التي لا يتضمّنها الملف.</string>
 </resources>

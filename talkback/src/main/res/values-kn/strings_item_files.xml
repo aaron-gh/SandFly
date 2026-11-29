@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಕಸ್ಟಮ್ ಬ್ರೈಲ್ ಅಕ್ಷರ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ಕಸ್ಟಮ್ ಬ್ರೈಲ್ ಅಕ್ಷರಗಳು</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">ಮೊದಲನೆಯದರ ನಂತರದ ಜೆಸ್ಚರ್ ಪ್ರೊಫೈಲ್‌ಗಳು</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಜೆಸ್ಚರ್</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ಜೆಸ್ಚರ್‌ಗಳು</item>
+    </plurals>
 </resources>

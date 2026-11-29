@@ -2983,4 +2983,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Gunakan tepi bawah sebagai menu</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, tepi atas</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, tepi bawah</string>
+    <string name="summary_pref_play_installer_not_recorded">Aktif, tetapi Android tidak mencatat Google Play sebagai penginstal saat SandFly menginstal ulang dirinya melalui Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Tambahkan frasa yang terakhir diucapkan ke papan klip</string>
+    <string name="shortcut_copy_to_start_of_document">Salin ke awal dokumen</string>
+    <string name="shortcut_copy_to_end_of_document">Salin ke akhir dokumen</string>
+    <string name="shortcut_delete_to_start_of_document">Hapus ke awal dokumen</string>
+    <string name="shortcut_delete_to_end_of_document">Hapus ke akhir dokumen</string>
+    <string name="shortcut_previous_keyboard">Keyboard sebelumnya</string>
+    <string name="clipboard_history_settings">Setelan</string>
+    <string name="clipboard_history_max_entries">Jumlah teks maksimum, 1 sampai <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Lama disimpan (hari)</string>
+    <string name="clipboard_history_days_unlimited">Tanpa batas</string>
+    <string name="title_pref_tap_hold_time">Waktu ketuk lalu tahan</string>
+    <string name="title_pref_android_gesture_navigation">Gunakan gerakan navigasi Android</string>
+    <string name="summary_pref_android_gesture_navigation">Meneruskan geser dari tepi bawah, kiri, dan kanan ke Android. Menonaktifkan gerakan tepi dan sudut.</string>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Тэлэх</string>
     <string name="gesture_trainer_kind_rotate">Эргүүлэх</string>
     <string name="gesture_trainer_kind_scrub">Нааш цааш хурдан шудрах</string>
+    <string name="gesture_trainer_try_gesture">Зангаа туршиж үзэх</string>
 </resources>

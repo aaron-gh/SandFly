@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">المباعدة</string>
     <string name="gesture_trainer_kind_rotate">التدوير</string>
     <string name="gesture_trainer_kind_scrub">الفرك</string>
+    <string name="gesture_trainer_try_gesture">تجربة الإيماءة</string>
 </resources>

@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Hàng <xliff:g id="row">%1$d</xliff:g>/<xliff:g id="row_count">%2$d</xliff:g>, cột <xliff:g id="column">%3$d</xliff:g>/<xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Không có vị trí</string>
     <string name="gesture_layout_blackberry">Cử chỉ BlackBerry</string>
+    <string name="gesture_layout_import_title">Thay thế cử chỉ?</string>
+    <string name="gesture_layout_import_message">Cử chỉ trong tệp sẽ thay thế cử chỉ của <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Những cử chỉ không có trong tệp sẽ không thay đổi.</string>
 </resources>

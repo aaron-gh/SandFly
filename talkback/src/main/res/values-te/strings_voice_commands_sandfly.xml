@@ -276,4 +276,44 @@
         <item>పంతొమ్మిది</item>
         <item>ఇరవై</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">ప్రతి పదబంధం సహాయం &amp; ఫీడ్‌బ్యాక్, యూజర్ గైడ్, అనుబంధం C: వాయిస్ కమాండ్‌లులో జాబితా చేయబడింది.</string>
+    <string name="voice_commands_help_text_field_title">టెక్స్ట్ ఫీల్డ్‌లోని టెక్స్ట్</string>
+    <string name="voice_commands_help_text_field_description">కర్సర్‌ను కదపండి, పదాలు, వాక్యాలు మొదలైన వాటి సంఖ్య మేరకు టెక్స్ట్‌ను ఎంచుకోండి, కాపీ చేయండి, కట్ చేయండి లేదా తొలగించండి</string>
+    <string name="voice_commands_help_text_field_units">ఇవి ఇన్‌పుట్ ఫోకస్ ఉన్న టెక్స్ట్ ఫీల్డ్‌పై పని చేస్తాయి. యూనిట్‌లు అంటే 3 లేదా ఐదు వంటి ఒక సంఖ్య, ఇంకా వీటిలో ఒకటి: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. యూనిట్ అంటే వీటిలో ఒకటి: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">కర్సర్‌ను యూనిట్‌ల మేరకు ముందుకు కదుపుతుంది, ఉదాహరణకు “తదుపరి 3 పదాలు”</string>
+    <string name="voice_commands_help_text_previous_description">కర్సర్‌ను యూనిట్‌ల మేరకు వెనుకకు కదుపుతుంది, ఉదాహరణకు “ఎడమ ఐదు పదాలు”</string>
+    <string name="voice_commands_help_text_start_description">కర్సర్‌ను యూనిట్ లేదా టెక్స్ట్ ప్రారంభానికి కదుపుతుంది</string>
+    <string name="voice_commands_help_text_end_description">కర్సర్‌ను యూనిట్ లేదా టెక్స్ట్ చివరకు కదుపుతుంది</string>
+    <string name="voice_commands_help_text_move_description">లక్ష్యం అంటే పైన ఉన్న పదబంధాలలో ఒకటి, ఉదాహరణకు “కర్సర్‌ను ఎడమ ఐదు పదాలు కు తరలించు” లేదా “లైన్ చివరకు వెళ్లు”</string>
+    <string name="voice_commands_help_text_select_description">కర్సర్ నుండి టెక్స్ట్‌ను ఎంచుకుంటుంది, ఉదాహరణకు “తదుపరి 2 పదాలు ఎంచుకో”, లేదా ఫీల్డ్‌లోని ఒక టెక్స్ట్‌ను ఎంచుకుంటుంది</string>
+    <string name="voice_commands_help_text_copy_description">కర్సర్ నుండి టెక్స్ట్‌ను కాపీ చేస్తుంది, ఉదాహరణకు “మునుపటి వాక్యం కాపీ చేయి”, లేదా ఫీల్డ్‌లోని ఒక టెక్స్ట్‌ను కాపీ చేస్తుంది</string>
+    <string name="voice_commands_help_text_cut_description">కర్సర్ నుండి టెక్స్ట్‌ను కట్ చేస్తుంది, ఉదాహరణకు “పేరా చివరకు కట్ చేయి”</string>
+    <string name="voice_commands_help_text_delete_description">కర్సర్ నుండి టెక్స్ట్‌ను తొలగిస్తుంది, ఉదాహరణకు “మునుపటి 5 పదాలు తొలగించు”</string>
+    <string name="voice_commands_help_type_description">టెక్స్ట్‌ను టైప్ చేస్తుంది</string>
+    <string name="voice_commands_help_new_line_description">కొత్త లైన్‌ను టైప్ చేస్తుంది, లేదా ఒక లైన్ ఫీల్డ్ యొక్క చర్యను అమలు చేస్తుంది</string>
+    <string name="voice_commands_help_more_title">యాప్‌లు, కాల్స్, మెసేజ్‌లు, మరిన్ని</string>
+    <string name="voice_commands_help_more_description">యాప్‌లను తెరవండి, ఆదేశాలను రన్ చేయండి, కాల్ చేయండి, మెసేజ్‌లు పంపండి, స్క్రీన్‌ను వివరించండి, ఆదేశాలను వరుసగా కలపండి</string>
+    <string name="voice_commands_help_open_description">యాప్‌ను తెరుస్తుంది</string>
+    <string name="voice_commands_help_run_description">ఆ పేరు ఉన్న ఆదేశం, మాక్రో లేదా స్క్రిప్ట్ ఆదేశాన్ని రన్ చేస్తుంది</string>
+    <string name="voice_commands_help_tap_description">స్క్రీన్‌పై ఆ పేరు ఉన్న ఐటెమ్‌ను యాక్టివేట్ చేస్తుంది</string>
+    <string name="voice_commands_help_call_description">ఒక కాంటాక్ట్‌కు లేదా ఫోన్ నంబర్‌కు కాల్ చేస్తుంది</string>
+    <string name="voice_commands_help_message_description">మెసేజ్‌ను రాసి మళ్లీ చదువుతుంది; అవును అని చెబితే పంపుతుంది</string>
+    <string name="voice_commands_help_describe_screen_description">స్క్రీన్‌ను వివరిస్తుంది</string>
+    <string name="voice_commands_help_describe_image_description">ఫోకస్‌లో ఉన్న ఇమేజ్‌ను వివరిస్తుంది</string>
+    <string name="voice_commands_help_send_image_description">ఫోకస్‌లో ఉన్న ఇమేజ్‌ను వివరించి, వివరణను మెసేజ్‌గా పంపుతుంది</string>
+    <string name="voice_commands_help_send_screen_description">స్క్రీన్‌ను వివరించి, వివరణను మెసేజ్‌గా పంపుతుంది</string>
+    <string name="voice_commands_help_send_previous_description">మునుపటి ఆదేశం ఫలితాన్ని పంపుతుంది, ఉదాహరణకు ఒక వివరణ</string>
+    <string name="voice_commands_help_copy_result_description">మునుపటి ఆదేశం ఫలితాన్ని, లేదా చివరిగా పలికిన పదబంధాన్ని కాపీ చేస్తుంది</string>
+    <string name="voice_commands_help_wait_description">తదుపరి ఆదేశానికి ముందు వేచి ఉంటుంది</string>
+    <string name="voice_commands_help_chain">అనేక ఆదేశాలను ఒకదాని తర్వాత ఒకటి చెప్పండి, వీటిలో ఒకదానితో కలుపుతూ: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. ఉదాహరణకు: “హోమ్‌కు వెళ్లు తర్వాత Messages తెరవండి”.</string>
+    <string name="voice_commands_help_placeholder_target">లక్ష్యం</string>
+    <string name="voice_commands_help_placeholder_units">యూనిట్‌లు</string>
+    <string name="voice_commands_help_placeholder_unit">యూనిట్</string>
+    <string name="voice_commands_help_placeholder_who">పేరు</string>
+    <string name="voice_commands_help_placeholder_who_and_text">పేరు మెసేజ్</string>
+    <string name="voice_commands_help_placeholder_text">టెక్స్ట్</string>
+    <string name="voice_commands_help_placeholder_app">యాప్</string>
+    <string name="voice_commands_help_placeholder_number">సంఖ్య</string>
+    <string name="voice_commands_help_placeholder_command">ఆదేశం</string>
+    <string name="voice_commands_help_placeholder_label">ఐటెమ్</string>
 </resources>

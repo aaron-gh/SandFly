@@ -3544,4 +3544,18 @@
     <string name="title_pref_edge_menu_bottom_switch">将下边缘用作菜单</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>，上边缘</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>，下边缘</string>
+    <string name="summary_pref_play_installer_not_recorded">已开启，但 SandFly 通过 Shizuku 重新安装自身时，Android 未将 Google Play 记录为安装来源。</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">将最后说出的词组添加到剪贴板</string>
+    <string name="shortcut_copy_to_start_of_document">复制到文档开头</string>
+    <string name="shortcut_copy_to_end_of_document">复制到文档末尾</string>
+    <string name="shortcut_delete_to_start_of_document">删除到文档开头</string>
+    <string name="shortcut_delete_to_end_of_document">删除到文档末尾</string>
+    <string name="shortcut_previous_keyboard">上一个键盘</string>
+    <string name="clipboard_history_settings">设置</string>
+    <string name="clipboard_history_max_entries">最多文本数，1 到 <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">保留天数</string>
+    <string name="clipboard_history_days_unlimited">无限制</string>
+    <string name="title_pref_tap_hold_time">点按并长按的时间</string>
+    <string name="title_pref_android_gesture_navigation">使用 Android 导航手势</string>
+    <string name="summary_pref_android_gesture_navigation">将从底部、左侧和右侧边缘开始的滑动传给 Android。关闭边缘和角落手势。</string>
 </resources>

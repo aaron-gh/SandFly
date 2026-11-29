@@ -51,4 +51,8 @@
     <plurals name="item_file_count_braille_characters">
         <item quantity="other">စိတ်ကြိုက် ဘရေးလ် စာလုံး <xliff:g id="count" example="2">%d</xliff:g> လုံး</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">ပထမတစ်ခုနောက်ရှိ လက်ဟန် ပရိုဖိုင်များ</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="other">လက်ဟန် <xliff:g id="count" example="2">%d</xliff:g> ခု</item>
+    </plurals>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Bereizteak</string>
     <string name="gesture_trainer_kind_rotate">Biraketak</string>
     <string name="gesture_trainer_kind_scrub">Igurtziak</string>
+    <string name="gesture_trainer_try_gesture">Probatu keinua</string>
 </resources>

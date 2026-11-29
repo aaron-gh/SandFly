@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry қимылдарын пайдалану керек пе?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry қимылдары BlackBerry 10 экранды оқу құралының қимылдарына ұқсас. BlackBerry 10 пайдаланбаған болсаңыз, олар сізге таныс болмауы мүмкін. Қайтару үшін Қимылдар > Қимылдар орналасуы тізімінен SandFly қимылдары опциясын таңдаңыз.</string>
     <string name="blackberry_gestures_confirm_button">Пайдалану</string>
+    <string name="quick_tasks_not_included">Жылдам тапсырмаларда жоқ</string>
+    <string name="title_pref_reset_quick_tasks">Жылдам тапсырмаларды қалпына келтіру</string>
+    <string name="quick_tasks_reset_confirm">Жылдам тапсырмаларды әдепкі пәрмендерге қалпына келтіру керек пе?</string>
 </resources>

@@ -62,4 +62,10 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> caractères braille personnalisés</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> caractères braille personnalisés</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Profils de gestes après le premier</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> geste</item>
+        <item quantity="many"><xliff:g id="count" example="1000000">%d</xliff:g> de gestes</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gestes</item>
+    </plurals>
 </resources>

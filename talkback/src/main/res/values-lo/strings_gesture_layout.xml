@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">ແຖວ <xliff:g id="row">%1$d</xliff:g> ຈາກ <xliff:g id="row_count">%2$d</xliff:g>, ຖັນ <xliff:g id="column">%3$d</xliff:g> ຈາກ <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">ບໍ່ມີຕຳແໜ່ງ</string>
     <string name="gesture_layout_blackberry">ທ່າທາງ BlackBerry</string>
+    <string name="gesture_layout_import_title">ແທນທີ່ທ່າທາງບໍ?</string>
+    <string name="gesture_layout_import_message">ທ່າທາງໃນໄຟລ໌ຈະແທນທີ່ທ່າທາງຂອງ <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. ທ່າທາງທີ່ບໍ່ມີໃນໄຟລ໌ຈະບໍ່ປ່ຽນແປງ.</string>
 </resources>

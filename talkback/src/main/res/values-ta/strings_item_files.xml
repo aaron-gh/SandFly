@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> தனிப்பயன் பிரெய்லி எழுத்து</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> தனிப்பயன் பிரெய்லி எழுத்துகள்</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">முதலாவதுக்குப் பிறகுள்ள சைகை சுயவிவரங்கள்</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> சைகை</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> சைகைகள்</item>
+    </plurals>
 </resources>

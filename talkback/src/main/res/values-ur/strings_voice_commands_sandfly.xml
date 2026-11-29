@@ -284,4 +284,44 @@
         <item>انیس</item>
         <item>بیس</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">تمام جملے مدد اور تاثرات، صارف گائیڈ، ضمیمہ C: صوتی کمانڈز میں درج ہیں۔</string>
+    <string name="voice_commands_help_text_field_title">ٹیکسٹ فیلڈ میں متن</string>
+    <string name="voice_commands_help_text_field_description">کرسر منتقل کریں، اور متن کو الفاظ، جملوں وغیرہ کی تعداد کے حساب سے منتخب، کاپی، کٹ یا حذف کریں</string>
+    <string name="voice_commands_help_text_field_units">یہ ان پٹ فوکس والی ٹیکسٹ فیلڈ پر کام کرتے ہیں۔ اکائیاں ایک عدد ہے، جیسے 3 یا پانچ، اور ان میں سے ایک: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>۔ اکائی ان میں سے ایک ہے: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>۔</string>
+    <string name="voice_commands_help_text_next_description">کرسر کو اکائیوں کے حساب سے آگے لے جاتا ہے، جیسے «اگلے 3 الفاظ»</string>
+    <string name="voice_commands_help_text_previous_description">کرسر کو اکائیوں کے حساب سے پیچھے لے جاتا ہے، جیسے «بائیں پانچ الفاظ»</string>
+    <string name="voice_commands_help_text_start_description">کرسر کو اکائی یا متن کے آغاز پر لے جاتا ہے</string>
+    <string name="voice_commands_help_text_end_description">کرسر کو اکائی یا متن کے اختتام پر لے جاتا ہے</string>
+    <string name="voice_commands_help_text_move_description">ہدف اوپر کے جملوں میں سے ایک ہے، جیسے «کرسر کو بائیں پانچ الفاظ پر لے جائیں» یا «لائن کے اختتام پر جائیں»</string>
+    <string name="voice_commands_help_text_select_description">کرسر سے متن منتخب کرتا ہے، جیسے «اگلے 2 الفاظ منتخب کریں»، یا فیلڈ میں کوئی متن</string>
+    <string name="voice_commands_help_text_copy_description">کرسر سے متن کاپی کرتا ہے، جیسے «پچھلا جملہ کاپی کریں»، یا فیلڈ میں کوئی متن</string>
+    <string name="voice_commands_help_text_cut_description">کرسر سے متن کاٹتا ہے، جیسے «پیراگراف کے اختتام پر کاٹیں»</string>
+    <string name="voice_commands_help_text_delete_description">کرسر سے متن حذف کرتا ہے، جیسے «پچھلے 5 الفاظ حذف کریں»</string>
+    <string name="voice_commands_help_type_description">متن ٹائپ کرتا ہے</string>
+    <string name="voice_commands_help_new_line_description">نئی لائن ٹائپ کرتا ہے، یا ایک لائن والی فیلڈ کی کارروائی انجام دیتا ہے</string>
+    <string name="voice_commands_help_more_title">ایپس، کالز، پیغامات اور مزید</string>
+    <string name="voice_commands_help_more_description">ایپس کھولیں، کمانڈز چلائیں، کال کریں، پیغامات بھیجیں، اسکرین کی وضاحت کریں، اور کمانڈز کو جوڑیں</string>
+    <string name="voice_commands_help_open_description">ایپ کھولتا ہے</string>
+    <string name="voice_commands_help_run_description">اس نام والی کمانڈ، میکرو یا اسکرپٹ کمانڈ چلاتا ہے</string>
+    <string name="voice_commands_help_tap_description">اسکرین پر اس نام والے آئٹم کو فعال کرتا ہے</string>
+    <string name="voice_commands_help_call_description">کسی رابطے یا فون نمبر پر کال کرتا ہے</string>
+    <string name="voice_commands_help_message_description">پیغام لکھتا ہے اور پڑھ کر سناتا ہے؛ ہاں کہنے پر بھیج دیتا ہے</string>
+    <string name="voice_commands_help_describe_screen_description">اسکرین کی وضاحت کرتا ہے</string>
+    <string name="voice_commands_help_describe_image_description">فوکس شدہ تصویر کی وضاحت کرتا ہے</string>
+    <string name="voice_commands_help_send_image_description">فوکس شدہ تصویر کی وضاحت کرتا ہے اور وضاحت کو پیغام کے طور پر بھیجتا ہے</string>
+    <string name="voice_commands_help_send_screen_description">اسکرین کی وضاحت کرتا ہے اور وضاحت کو پیغام کے طور پر بھیجتا ہے</string>
+    <string name="voice_commands_help_send_previous_description">پچھلی کمانڈ کا نتیجہ بھیجتا ہے، جیسے کوئی وضاحت</string>
+    <string name="voice_commands_help_copy_result_description">پچھلی کمانڈ کا نتیجہ، یا آخری بولا گیا جملہ کاپی کرتا ہے</string>
+    <string name="voice_commands_help_wait_description">اگلی کمانڈ سے پہلے انتظار کرتا ہے</string>
+    <string name="voice_commands_help_chain">کئی کمانڈز ایک کے بعد ایک بولیں، ان میں سے کسی ایک سے جوڑ کر: <xliff:g id="words" example="then, and then">%1$s</xliff:g>۔ مثال کے طور پر: «ہوم پر جائیں پھر Messages کھولیں»۔</string>
+    <string name="voice_commands_help_placeholder_target">ہدف</string>
+    <string name="voice_commands_help_placeholder_units">اکائیاں</string>
+    <string name="voice_commands_help_placeholder_unit">اکائی</string>
+    <string name="voice_commands_help_placeholder_who">نام</string>
+    <string name="voice_commands_help_placeholder_who_and_text">نام پیغام</string>
+    <string name="voice_commands_help_placeholder_text">متن</string>
+    <string name="voice_commands_help_placeholder_app">ایپ</string>
+    <string name="voice_commands_help_placeholder_number">عدد</string>
+    <string name="voice_commands_help_placeholder_command">کمانڈ</string>
+    <string name="voice_commands_help_placeholder_label">آئٹم</string>
 </resources>

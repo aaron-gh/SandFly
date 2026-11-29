@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Μόνο όταν είναι ενεργή η λειτουργία πτήσης</string>
     <string name="status_item_hidden_screen">Κρυμμένη οθόνη</string>
     <string name="status_item_hidden_screen_summary">Μόνο όταν η οθόνη είναι κρυμμένη</string>
+    <string name="template_status_week_number">Εβδομάδα <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Ημέρα της εβδομάδας</string>
+    <string name="status_item_date">Ημερομηνία</string>
+    <string name="status_item_week_number">Αριθμός εβδομάδας</string>
 </resources>

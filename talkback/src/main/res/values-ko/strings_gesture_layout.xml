@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g>개 행 중 <xliff:g id="row">%1$d</xliff:g>행, <xliff:g id="column_count">%4$d</xliff:g>개 열 중 <xliff:g id="column">%3$d</xliff:g>열</string>
     <string name="speak_position_none">위치 없음</string>
     <string name="gesture_layout_blackberry">BlackBerry 동작</string>
+    <string name="gesture_layout_import_title">동작을 대체하시겠습니까?</string>
+    <string name="gesture_layout_import_message">파일의 동작이 <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>의 동작을 대체합니다. 파일에 없는 동작은 변경되지 않습니다.</string>
 </resources>

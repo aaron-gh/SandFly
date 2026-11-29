@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerryৰ আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ ব্যৱহাৰ কৰিবনে?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerryৰ আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ BlackBerry 10 স্ক্ৰীন ৰীডাৰৰ নিৰ্দেশৰ সৈতে একে ধৰণৰ। যদি আপুনি আগতে BlackBerry 10 ব্যৱহাৰ কৰা নাই, তেন্তে এইবোৰ সম্ভৱতঃ আপোনাৰ বাবে অচিনাকি হ’ব। আগৰ অৱস্থালৈ উভতি যাবলৈ আঙুলিৰ স্পৰ্শৰে নিৰ্দেশসমূহ > আঙুলিৰ স্পৰ্শৰে নিৰ্দেশৰ লেআউট SandFlyৰ আঙুলিৰ স্পৰ্শৰে নিৰ্দেশলৈ ছেট কৰক।</string>
     <string name="blackberry_gestures_confirm_button">ব্যৱহাৰ কৰক</string>
+    <string name="quick_tasks_not_included">দ্ৰুত কাৰ্যত নাই</string>
+    <string name="title_pref_reset_quick_tasks">দ্ৰুত কাৰ্য ৰিছেট কৰক</string>
+    <string name="quick_tasks_reset_confirm">দ্ৰুত কাৰ্য ডিফ’ল্ট কামাণ্ডলৈ ৰিছেট কৰিবনে?</string>
 </resources>

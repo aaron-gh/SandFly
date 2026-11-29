@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Używać gestów BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Gesty BlackBerry są podobne do gestów czytnika ekranu BlackBerry 10. Mogą być nieznane osobom, które nie korzystały z BlackBerry 10. Aby wrócić, ustaw Gesty > Układ gestów na Gesty SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Używaj</string>
+    <string name="quick_tasks_not_included">Poza Szybkimi zadaniami</string>
+    <string name="title_pref_reset_quick_tasks">Resetuj Szybkie zadania</string>
+    <string name="quick_tasks_reset_confirm">Przywrócić domyślne polecenia Szybkich zadań?</string>
 </resources>

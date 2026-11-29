@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry jestləri istifadə edilsin?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry jestləri BlackBerry 10 ekran oxuyucusunun jestlərinə bənzəyir. BlackBerry 10 istifadə etməmisinizsə, onlar çox güman ki, sizə tanış olmayacaq. Geri qayıtmaq üçün Jestlər > Jest düzümü bölməsində SandFly jestləri seçin.</string>
     <string name="blackberry_gestures_confirm_button">İstifadə edin</string>
+    <string name="quick_tasks_not_included">Sürətli tapşırıqlarda deyil</string>
+    <string name="title_pref_reset_quick_tasks">Sürətli tapşırıqları sıfırlayın</string>
+    <string name="quick_tasks_reset_confirm">Sürətli tapşırıqlar defolt əmrlərə sıfırlansın?</string>
 </resources>

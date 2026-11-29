@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Folosiți gesturile BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Gesturile BlackBerry sunt asemănătoare celor ale cititorului de ecran BlackBerry 10. Probabil vă vor fi necunoscute dacă nu ați folosit BlackBerry 10. Pentru a reveni, setați Gesturi > Aspectul gesturilor la Gesturi SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Folosește</string>
+    <string name="quick_tasks_not_included">Nu face parte din Sarcini rapide</string>
+    <string name="title_pref_reset_quick_tasks">Resetează Sarcini rapide</string>
+    <string name="quick_tasks_reset_confirm">Resetezi Sarcini rapide la comenzile prestabilite?</string>
 </resources>

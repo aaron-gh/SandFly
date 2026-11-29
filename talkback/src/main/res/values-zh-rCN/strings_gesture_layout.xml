@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">第 <xliff:g id="row">%1$d</xliff:g> 行，共 <xliff:g id="row_count">%2$d</xliff:g> 行，第 <xliff:g id="column">%3$d</xliff:g> 列，共 <xliff:g id="column_count">%4$d</xliff:g> 列</string>
     <string name="speak_position_none">无位置</string>
     <string name="gesture_layout_blackberry">BlackBerry 手势</string>
+    <string name="gesture_layout_import_title">要替换手势吗？</string>
+    <string name="gesture_layout_import_message">文件中的手势将替换“<xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>”中的手势。文件中没有的手势不会更改。</string>
 </resources>

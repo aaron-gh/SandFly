@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Развядзенні</string>
     <string name="gesture_trainer_kind_rotate">Павароты</string>
     <string name="gesture_trainer_kind_scrub">Рухі туды і назад</string>
+    <string name="gesture_trainer_try_gesture">Паспрабаваць жэст</string>
 </resources>

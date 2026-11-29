@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Зөвхөн онгоцны горим асаалттай үед</string>
     <string name="status_item_hidden_screen">Нуусан дэлгэц</string>
     <string name="status_item_hidden_screen_summary">Зөвхөн дэлгэц нуугдсан үед</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>-р долоо хоног</string>
+    <string name="status_item_day_of_week">Гараг</string>
+    <string name="status_item_date">Огноо</string>
+    <string name="status_item_week_number">Долоо хоногийн дугаар</string>
 </resources>

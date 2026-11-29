@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Ստորին եզրն օգտագործել որպես ընտրացանկ</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, վերին եզր</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ստորին եզր</string>
+    <string name="summary_pref_play_installer_not_recorded">Միացված է, բայց Android-ը Google Play-ը որպես տեղադրող չգրանցեց, երբ SandFly-ը Shizuku-ի միջոցով վերատեղադրեց ինքն իրեն։</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Ավելացնել վերջին հնչեցված արտահայտությունը սեղմատախտակին</string>
+    <string name="shortcut_copy_to_start_of_document">Պատճենել մինչև փաստաթղթի սկիզբը</string>
+    <string name="shortcut_copy_to_end_of_document">Պատճենել մինչև փաստաթղթի վերջը</string>
+    <string name="shortcut_delete_to_start_of_document">Ջնջել մինչև փաստաթղթի սկիզբը</string>
+    <string name="shortcut_delete_to_end_of_document">Ջնջել մինչև փաստաթղթի վերջը</string>
+    <string name="shortcut_previous_keyboard">Նախորդ ստեղնաշար</string>
+    <string name="clipboard_history_settings">Կարգավորումներ</string>
+    <string name="clipboard_history_max_entries">Տեքստերի առավելագույն քանակ, 1-ից <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Պահպանման օրեր</string>
+    <string name="clipboard_history_days_unlimited">Անսահմանափակ</string>
+    <string name="title_pref_tap_hold_time">Հպելու և պահելու ժամանակը</string>
+    <string name="title_pref_android_gesture_navigation">Օգտագործել Android-ի նավիգացիոն ժեստերը</string>
+    <string name="summary_pref_android_gesture_navigation">Ներքևի, ձախ և աջ եզրերից սահեցումները փոխանցում է Android-ին։ Անջատում է եզրերի և անկյունների ժեստերը։</string>
 </resources>

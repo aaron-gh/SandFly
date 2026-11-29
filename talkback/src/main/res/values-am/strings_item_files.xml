@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ብጁ የብሬይል ቁምፊ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ብጁ የብሬይል ቁምፊዎች</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">ከመጀመሪያው በኋላ ያሉ የእጅ ምልክት መገለጫዎች</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> የእጅ ምልክት</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> የእጅ ምልክቶች</item>
+    </plurals>
 </resources>

@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Учак режими күйүп турганда гана</string>
     <string name="status_item_hidden_screen">Жашырылган экран</string>
     <string name="status_item_hidden_screen_summary">Экран жашырылганда гана</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>-апта</string>
+    <string name="status_item_day_of_week">Апта күнү</string>
+    <string name="status_item_date">Дата</string>
+    <string name="status_item_week_number">Апта номери</string>
 </resources>

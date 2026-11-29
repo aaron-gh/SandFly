@@ -71,4 +71,10 @@
         <item quantity="two"><xliff:g id="count" example="2">%d</xliff:g> תווי ברייל מותאמים אישית</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> תווי ברייל מותאמים אישית</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">פרופילי התנועות שאחרי הראשון</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> תנועה</item>
+        <item quantity="two"><xliff:g id="count" example="2">%d</xliff:g> תנועות</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> תנועות</item>
+    </plurals>
 </resources>

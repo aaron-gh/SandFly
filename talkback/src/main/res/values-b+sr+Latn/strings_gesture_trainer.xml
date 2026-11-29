@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Širenja</string>
     <string name="gesture_trainer_kind_rotate">Rotacije</string>
     <string name="gesture_trainer_kind_scrub">Brza prevlačenja napred-nazad</string>
+    <string name="gesture_trainer_try_gesture">Isprobaj pokret</string>
 </resources>

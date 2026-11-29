@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">ਕੀ BlackBerry ਇਸ਼ਾਰੇ ਵਰਤਣੇ ਹਨ?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry ਇਸ਼ਾਰੇ BlackBerry 10 ਸਕ੍ਰੀਨ ਰੀਡਰ ਦੇ ਇਸ਼ਾਰਿਆਂ ਵਰਗੇ ਹਨ। ਜੇ ਤੁਸੀਂ BlackBerry 10 ਨਹੀਂ ਵਰਤਿਆ, ਤਾਂ ਇਹ ਸ਼ਾਇਦ ਤੁਹਾਡੇ ਲਈ ਅਣਜਾਣ ਹੋਣਗੇ। ਵਾਪਸ ਜਾਣ ਲਈ, ਇਸ਼ਾਰੇ > ਇਸ਼ਾਰਿਆਂ ਦਾ ਖਾਕਾ ਨੂੰ SandFly ਇਸ਼ਾਰੇ ’ਤੇ ਸੈੱਟ ਕਰੋ।</string>
     <string name="blackberry_gestures_confirm_button">ਵਰਤੋ</string>
+    <string name="quick_tasks_not_included">ਤਤਕਾਲ ਕਾਰਜਾਂ ਵਿੱਚ ਨਹੀਂ</string>
+    <string name="title_pref_reset_quick_tasks">ਤਤਕਾਲ ਕਾਰਜ ਰੀਸੈੱਟ ਕਰੋ</string>
+    <string name="quick_tasks_reset_confirm">ਕੀ ਤਤਕਾਲ ਕਾਰਜਾਂ ਨੂੰ ਪੂਰਵ-ਨਿਰਧਾਰਤ ਕਮਾਂਡਾਂ \'ਤੇ ਰੀਸੈੱਟ ਕਰਨਾ ਹੈ?</string>
 </resources>

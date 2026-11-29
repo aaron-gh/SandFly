@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> oma pistekirjoitusmerkki</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> omaa pistekirjoitusmerkkiä</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Ensimmäisen jälkeiset eleprofiilit</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ele</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> elettä</item>
+    </plurals>
 </resources>

@@ -2983,4 +2983,18 @@
     <string name="title_pref_edge_menu_bottom_switch">အောက်အစွန်းကို မီနူးအဖြစ် သုံးရန်</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>၊ အပေါ်အစွန်း</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>၊ အောက်အစွန်း</string>
+    <string name="summary_pref_play_installer_not_recorded">ဖွင့်ထားသော်လည်း SandFly က Shizuku မှတစ်ဆင့် ၎င်းကိုယ်တိုင် ပြန်လည်ထည့်သွင်းသောအခါ Android သည် Google Play ကို ထည့်သွင်းသူအဖြစ် မှတ်တမ်းမတင်ခဲ့ပါ။</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">နောက်ဆုံးပြောခဲ့သော စကားစုကို ကလစ်ဘုတ်သို့ ထည့်ရန်</string>
+    <string name="shortcut_copy_to_start_of_document">စာရွက်စာတမ်း အစအထိ ကူးရန်</string>
+    <string name="shortcut_copy_to_end_of_document">စာရွက်စာတမ်း အဆုံးအထိ ကူးရန်</string>
+    <string name="shortcut_delete_to_start_of_document">စာရွက်စာတမ်း အစအထိ ဖျက်ရန်</string>
+    <string name="shortcut_delete_to_end_of_document">စာရွက်စာတမ်း အဆုံးအထိ ဖျက်ရန်</string>
+    <string name="shortcut_previous_keyboard">ယခင် ကီးဘုတ်</string>
+    <string name="clipboard_history_settings">ဆက်တင်များ</string>
+    <string name="clipboard_history_max_entries">အများဆုံး စာသားအရေအတွက်၊ 1 မှ <xliff:g id="max" example="5000">%1$d</xliff:g> အထိ</string>
+    <string name="clipboard_history_days">သိမ်းထားမည့် ရက်</string>
+    <string name="clipboard_history_days_unlimited">အကန့်အသတ်မရှိ</string>
+    <string name="title_pref_tap_hold_time">တို့ပြီး ဖိထားချိန်</string>
+    <string name="title_pref_android_gesture_navigation">Android လမ်းညွှန် လက်ဟန်များ သုံးရန်</string>
+    <string name="summary_pref_android_gesture_navigation">အောက်ခြေ၊ ဘယ်နှင့် ညာ အနားများမှ ပွတ်ဆွဲမှုများကို Android သို့ ပေးပို့သည်။ အနားနှင့် ထောင့် လက်ဟန်များကို ပိတ်သည်။</string>
 </resources>

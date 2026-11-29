@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">僅當飛航模式開啟時</string>
     <string name="status_item_hidden_screen">隱藏的螢幕畫面</string>
     <string name="status_item_hidden_screen_summary">僅在螢幕畫面隱藏時</string>
+    <string name="template_status_week_number">第 <xliff:g id="week" example="48">%1$d</xliff:g> 週</string>
+    <string name="status_item_day_of_week">星期</string>
+    <string name="status_item_date">日期</string>
+    <string name="status_item_week_number">週數</string>
 </resources>

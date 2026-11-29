@@ -2990,4 +2990,18 @@
     <string name="title_pref_edge_menu_bottom_switch">ତଳ ଧାରକୁ ମେନୁ ଭାବେ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ଉପର ଧାର</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ତଳ ଧାର</string>
+    <string name="summary_pref_play_installer_not_recorded">ଚାଲୁ ଅଛି, କିନ୍ତୁ SandFly Shizuku ମାଧ୍ୟମରେ ନିଜକୁ ପୁଣି ଇନଷ୍ଟଲ୍ କରିବା ସମୟରେ Android Google Playକୁ ଇନଷ୍ଟଲର୍ ଭାବେ ରେକର୍ଡ କଲା ନାହିଁ।</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">କୁହାଯାଇଥିବା ଗତ ବାକ୍ୟାଂଶକୁ କ୍ଲିପବୋର୍ଡରେ ଯୋଗ କରନ୍ତୁ</string>
+    <string name="shortcut_copy_to_start_of_document">ଡକ୍ୟୁମେଣ୍ଟର ଆରମ୍ଭ ପର୍ଯ୍ୟନ୍ତ କପି କରନ୍ତୁ</string>
+    <string name="shortcut_copy_to_end_of_document">ଡକ୍ୟୁମେଣ୍ଟର ଶେଷ ପର୍ଯ୍ୟନ୍ତ କପି କରନ୍ତୁ</string>
+    <string name="shortcut_delete_to_start_of_document">ଡକ୍ୟୁମେଣ୍ଟର ଆରମ୍ଭ ପର୍ଯ୍ୟନ୍ତ ଡିଲିଟ୍ କରନ୍ତୁ</string>
+    <string name="shortcut_delete_to_end_of_document">ଡକ୍ୟୁମେଣ୍ଟର ଶେଷ ପର୍ଯ୍ୟନ୍ତ ଡିଲିଟ୍ କରନ୍ତୁ</string>
+    <string name="shortcut_previous_keyboard">ପୂର୍ବ କୀବୋର୍ଡ</string>
+    <string name="clipboard_history_settings">ସେଟିଂସ</string>
+    <string name="clipboard_history_max_entries">ସର୍ବାଧିକ ଟେକ୍ସଟ୍, 1 ରୁ <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">ରଖାଯିବା ଦିନ</string>
+    <string name="clipboard_history_days_unlimited">ଅସୀମିତ</string>
+    <string name="title_pref_tap_hold_time">ଟାପ କରି ଧରି ରଖିବା ସମୟ</string>
+    <string name="title_pref_android_gesture_navigation">Android ନାଭିଗେସନ୍ ଜେଶ୍ଚର ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="summary_pref_android_gesture_navigation">ତଳ, ବାମ ଓ ଡାହାଣ ଧାରରୁ ସ୍ୱାଇପଗୁଡ଼ିକୁ Androidକୁ ପଠାଏ। ଧାର ଓ କୋଣ ଜେଶ୍ଚରଗୁଡ଼ିକୁ ବନ୍ଦ କରେ।</string>
 </resources>

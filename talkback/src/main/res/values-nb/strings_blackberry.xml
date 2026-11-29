@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Vil du bruke BlackBerry-bevegelser?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-bevegelser ligner bevegelsene fra BlackBerry 10-skjermleseren. De er sannsynligvis ukjente hvis du ikke har brukt BlackBerry 10. For å gå tilbake setter du Bevegelser > Bevegelsesoppsett til SandFly-bevegelser.</string>
     <string name="blackberry_gestures_confirm_button">Bruk</string>
+    <string name="quick_tasks_not_included">Ikke i Hurtigoppgaver</string>
+    <string name="title_pref_reset_quick_tasks">Tilbakestill Hurtigoppgaver</string>
+    <string name="quick_tasks_reset_confirm">Vil du tilbakestille Hurtigoppgaver til standardkommandoene?</string>
 </resources>

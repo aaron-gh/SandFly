@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Roztiahnutia</string>
     <string name="gesture_trainer_kind_rotate">Otočenia</string>
     <string name="gesture_trainer_kind_scrub">Rýchle prejdenia tam a späť</string>
+    <string name="gesture_trainer_try_gesture">Vyskúšať gesto</string>
 </resources>

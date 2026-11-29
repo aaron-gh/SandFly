@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Yalnızca uçak modu açıkken</string>
     <string name="status_item_hidden_screen">Gizli ekran</string>
     <string name="status_item_hidden_screen_summary">Yalnızca ekran gizliyken</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>. hafta</string>
+    <string name="status_item_day_of_week">Haftanın günü</string>
+    <string name="status_item_date">Tarih</string>
+    <string name="status_item_week_number">Hafta numarası</string>
 </resources>

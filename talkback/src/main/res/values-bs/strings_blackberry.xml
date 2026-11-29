@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Koristiti BlackBerry pokrete?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry pokreti su slični pokretima čitača ekrana BlackBerry 10. Vjerovatno vam neće biti poznati ako niste koristili BlackBerry 10. Da se vratite, postavite Pokreti > Raspored pokreta na SandFly pokreti.</string>
     <string name="blackberry_gestures_confirm_button">Koristi</string>
+    <string name="quick_tasks_not_included">Nije u Brzim zadacima</string>
+    <string name="title_pref_reset_quick_tasks">Vrati Brze zadatke na zadano</string>
+    <string name="quick_tasks_reset_confirm">Vratiti Brze zadatke na zadane komande?</string>
 </resources>

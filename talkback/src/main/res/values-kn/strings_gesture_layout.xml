@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g> ರಲ್ಲಿ <xliff:g id="row">%1$d</xliff:g> ನೇ ಸಾಲು, <xliff:g id="column_count">%4$d</xliff:g> ರಲ್ಲಿ <xliff:g id="column">%3$d</xliff:g> ನೇ ಕಾಲಮ್</string>
     <string name="speak_position_none">ಸ್ಥಾನವಿಲ್ಲ</string>
     <string name="gesture_layout_blackberry">BlackBerry ಜೆಸ್ಚರ್‌ಗಳು</string>
+    <string name="gesture_layout_import_title">ಜೆಸ್ಚರ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಬೇಕೇ?</string>
+    <string name="gesture_layout_import_message">ಫೈಲ್‌ನಲ್ಲಿರುವ ಜೆಸ್ಚರ್‌ಗಳು <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> ನ ಜೆಸ್ಚರ್‌ಗಳನ್ನು ಬದಲಾಯಿಸುತ್ತವೆ. ಫೈಲ್‌ನಲ್ಲಿ ಇಲ್ಲದ ಜೆಸ್ಚರ್‌ಗಳು ಬದಲಾಗುವುದಿಲ್ಲ.</string>
 </resources>

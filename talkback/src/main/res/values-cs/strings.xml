@@ -2829,4 +2829,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Používat dolní okraj jako nabídku</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, horní okraj</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, dolní okraj</string>
+    <string name="summary_pref_play_installer_not_recorded">Zapnuto, ale Android nezaznamenal Google Play jako instalační program, když se SandFly přeinstaloval přes Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Přidat poslední vyslovenou frázi do schránky</string>
+    <string name="shortcut_copy_to_start_of_document">Kopírovat po začátek dokumentu</string>
+    <string name="shortcut_copy_to_end_of_document">Kopírovat po konec dokumentu</string>
+    <string name="shortcut_delete_to_start_of_document">Smazat po začátek dokumentu</string>
+    <string name="shortcut_delete_to_end_of_document">Smazat po konec dokumentu</string>
+    <string name="shortcut_previous_keyboard">Předchozí klávesnice</string>
+    <string name="clipboard_history_settings">Nastavení</string>
+    <string name="clipboard_history_max_entries">Maximum textů, 1 až <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Počet dní uchování</string>
+    <string name="clipboard_history_days_unlimited">Neomezeně</string>
+    <string name="title_pref_tap_hold_time">Čas klepnutí a podržení</string>
+    <string name="title_pref_android_gesture_navigation">Používat navigační gesta Androidu</string>
+    <string name="summary_pref_android_gesture_navigation">Předává Androidu přejetí od dolního, levého a pravého okraje. Vypíná gesta okrajů a rohů.</string>
 </resources>

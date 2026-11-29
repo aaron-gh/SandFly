@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Använd nedre kanten som meny</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, övre kanten</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, nedre kanten</string>
+    <string name="summary_pref_play_installer_not_recorded">På, men Android registrerade inte Google Play som installationskälla när SandFly installerade om sig själv via Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Lägg till det senaste som lästes upp i urklipp</string>
+    <string name="shortcut_copy_to_start_of_document">Kopiera till början av dokumentet</string>
+    <string name="shortcut_copy_to_end_of_document">Kopiera till slutet av dokumentet</string>
+    <string name="shortcut_delete_to_start_of_document">Ta bort till början av dokumentet</string>
+    <string name="shortcut_delete_to_end_of_document">Ta bort till slutet av dokumentet</string>
+    <string name="shortcut_previous_keyboard">Föregående tangentbord</string>
+    <string name="clipboard_history_settings">Inställningar</string>
+    <string name="clipboard_history_max_entries">Högsta antal texter, 1 till <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Antal dagar som sparas</string>
+    <string name="clipboard_history_days_unlimited">Obegränsat</string>
+    <string name="title_pref_tap_hold_time">Tid för tryck och håll kvar</string>
+    <string name="title_pref_android_gesture_navigation">Använd Androids navigeringsrörelser</string>
+    <string name="summary_pref_android_gesture_navigation">Skickar svep från nedre, vänstra och högra kanten till Android. Stänger av kant- och hörnrörelser.</string>
 </resources>

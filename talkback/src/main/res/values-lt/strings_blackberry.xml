@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Naudoti BlackBerry gestus?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry gestai panašūs į BlackBerry 10 ekrano skaitytuvo gestus. Jei nesate naudoję BlackBerry 10, jie greičiausiai bus nepažįstami. Norėdami grįžti, skiltyje Gestai > Gestų išdėstymas pasirinkite SandFly gestai.</string>
     <string name="blackberry_gestures_confirm_button">Naudoti</string>
+    <string name="quick_tasks_not_included">Ne greitosiose užduotyse</string>
+    <string name="title_pref_reset_quick_tasks">Atkurti greitąsias užduotis</string>
+    <string name="quick_tasks_reset_confirm">Atkurti numatytąsias greitųjų užduočių komandas?</string>
 </resources>

@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g> இல் <xliff:g id="row">%1$d</xliff:g>வது வரிசை, <xliff:g id="column_count">%4$d</xliff:g> இல் <xliff:g id="column">%3$d</xliff:g>வது நெடுவரிசை</string>
     <string name="speak_position_none">நிலை இல்லை</string>
     <string name="gesture_layout_blackberry">BlackBerry சைகைகள்</string>
+    <string name="gesture_layout_import_title">சைகைகளை மாற்றவா?</string>
+    <string name="gesture_layout_import_message">கோப்பில் உள்ள சைகைகள் <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> இல் உள்ள சைகைகளுக்குப் பதிலாக அமையும். கோப்பில் இல்லாத சைகைகள் மாறாது.</string>
 </resources>

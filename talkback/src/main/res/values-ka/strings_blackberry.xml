@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">გსურთ BlackBerry-ის ჟესტების გამოყენება?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-ის ჟესტები BlackBerry 10-ის ეკრანის წამკითხველის ჟესტების მსგავსია. თუ BlackBerry 10 არ გამოგიყენებიათ, ისინი, სავარაუდოდ, თქვენთვის უცნობი იქნება. დასაბრუნებლად ჟესტები > ჟესტების განლაგება დააყენეთ მნიშვნელობაზე „SandFly-ის ჟესტები“.</string>
     <string name="blackberry_gestures_confirm_button">გამოყენება</string>
+    <string name="quick_tasks_not_included">არ არის სწრაფ ამოცანებში</string>
+    <string name="title_pref_reset_quick_tasks">სწრაფი ამოცანების გადაყენება</string>
+    <string name="quick_tasks_reset_confirm">გადაყენდეს სწრაფი ამოცანები ნაგულისხმევ ბრძანებებზე?</string>
 </resources>

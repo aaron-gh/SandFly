@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Χρήση της κάτω άκρης ως μενού</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, επάνω άκρη</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, κάτω άκρη</string>
+    <string name="summary_pref_play_installer_not_recorded">Ενεργό, αλλά το Android δεν καταχώρισε το Google Play ως πρόγραμμα εγκατάστασης όταν το SandFly επανεγκαταστάθηκε μέσω του Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Προσθήκη τελευταίας φράσης που εκφωνήθηκε στο πρόχειρο</string>
+    <string name="shortcut_copy_to_start_of_document">Αντιγραφή έως την αρχή του εγγράφου</string>
+    <string name="shortcut_copy_to_end_of_document">Αντιγραφή έως το τέλος του εγγράφου</string>
+    <string name="shortcut_delete_to_start_of_document">Διαγραφή έως την αρχή του εγγράφου</string>
+    <string name="shortcut_delete_to_end_of_document">Διαγραφή έως το τέλος του εγγράφου</string>
+    <string name="shortcut_previous_keyboard">Προηγούμενο πληκτρολόγιο</string>
+    <string name="clipboard_history_settings">Ρυθμίσεις</string>
+    <string name="clipboard_history_max_entries">Μέγιστος αριθμός κειμένων, 1 έως <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Ημέρες διατήρησης</string>
+    <string name="clipboard_history_days_unlimited">Απεριόριστα</string>
+    <string name="title_pref_tap_hold_time">Χρόνος παρατεταμένου πατήματος</string>
+    <string name="title_pref_android_gesture_navigation">Χρήση κινήσεων πλοήγησης Android</string>
+    <string name="summary_pref_android_gesture_navigation">Μεταβιβάζει στο Android τα συρσίματα από την κάτω, την αριστερή και τη δεξιά άκρη. Απενεργοποιεί τις κινήσεις άκρων και γωνιών.</string>
 </resources>

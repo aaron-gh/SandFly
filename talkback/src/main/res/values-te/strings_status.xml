@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">విమానం మోడ్ ఆన్‌లో ఉన్నప్పుడు మాత్రమే</string>
     <string name="status_item_hidden_screen">దాచిన స్క్రీన్</string>
     <string name="status_item_hidden_screen_summary">స్క్రీన్ దాచబడినప్పుడు మాత్రమే</string>
+    <string name="template_status_week_number">వారం <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">వారంలో రోజు</string>
+    <string name="status_item_date">తేదీ</string>
+    <string name="status_item_week_number">వారం సంఖ్య</string>
 </resources>

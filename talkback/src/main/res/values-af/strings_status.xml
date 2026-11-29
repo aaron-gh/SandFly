@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Net wanneer vliegtuigmodus aan is</string>
     <string name="status_item_hidden_screen">Versteekte skerm</string>
     <string name="status_item_hidden_screen_summary">Net wanneer die skerm versteek is</string>
+    <string name="template_status_week_number">Week <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Dag van die week</string>
+    <string name="status_item_date">Datum</string>
+    <string name="status_item_week_number">Weeknommer</string>
 </resources>

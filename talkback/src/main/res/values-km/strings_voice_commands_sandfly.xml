@@ -269,4 +269,44 @@
         <item>ដប់ប្រាំបួន</item>
         <item>ម្ភៃ</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">ឃ្លាទាំងអស់មានរាយនៅក្នុង ជំនួយ និងមតិកែលម្អ មគ្គុទ្ទេសក៍អ្នកប្រើ ឧបសម្ព័ន្ធ C៖ ការបញ្ជាដោយសំឡេង។</string>
+    <string name="voice_commands_help_text_field_title">អត្ថបទក្នុងវាលអត្ថបទ</string>
+    <string name="voice_commands_help_text_field_description">ផ្លាស់ទីទស្សន៍ទ្រនិច និងជ្រើសរើស ចម្លង កាត់ ឬលុបអត្ថបទតាមចំនួនពាក្យ ប្រយោគ និងច្រើនទៀត</string>
+    <string name="voice_commands_help_text_field_units">ឃ្លាទាំងនេះធ្វើសកម្មភាពលើវាលអត្ថបទដែលមានការផ្ដោតបញ្ចូល។ ចំនួនឯកតា គឺជាលេខ ដូចជា 3 ឬប្រាំ និងមួយក្នុងចំណោម៖ <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>។ ឯកតា គឺមួយក្នុងចំណោម៖ <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>។</string>
+    <string name="voice_commands_help_text_next_description">ផ្លាស់ទីទស្សន៍ទ្រនិចទៅមុខតាមឯកតា ដូចជា “3 ពាក្យបន្ទាប់”</string>
+    <string name="voice_commands_help_text_previous_description">ផ្លាស់ទីទស្សន៍ទ្រនិចថយក្រោយតាមឯកតា ដូចជា “ឆ្វេងប្រាំពាក្យ”</string>
+    <string name="voice_commands_help_text_start_description">ផ្លាស់ទីទស្សន៍ទ្រនិចទៅដើមឯកតា ឬដើមអត្ថបទ</string>
+    <string name="voice_commands_help_text_end_description">ផ្លាស់ទីទស្សន៍ទ្រនិចទៅចុងឯកតា ឬចុងអត្ថបទ</string>
+    <string name="voice_commands_help_text_move_description">គោលដៅ គឺជាឃ្លាមួយខាងលើ ដូចជា “ផ្លាស់ទីទៅឆ្វេងប្រាំពាក្យ” ឬ “ទៅចុងបន្ទាត់”</string>
+    <string name="voice_commands_help_text_select_description">ជ្រើសរើសអត្ថបទពីទស្សន៍ទ្រនិច ដូចជា “ជ្រើសរើស 2 ពាក្យបន្ទាប់” ឬអត្ថបទមួយក្នុងវាល</string>
+    <string name="voice_commands_help_text_copy_description">ចម្លងអត្ថបទពីទស្សន៍ទ្រនិច ដូចជា “ចម្លងប្រយោគមុន” ឬអត្ថបទមួយក្នុងវាល</string>
+    <string name="voice_commands_help_text_cut_description">កាត់អត្ថបទពីទស្សន៍ទ្រនិច ដូចជា “កាត់ទៅចុងកថាខណ្ឌ”</string>
+    <string name="voice_commands_help_text_delete_description">លុបអត្ថបទពីទស្សន៍ទ្រនិច ដូចជា “លុប 5 ពាក្យចុងក្រោយ”</string>
+    <string name="voice_commands_help_type_description">វាយបញ្ចូលអត្ថបទ</string>
+    <string name="voice_commands_help_new_line_description">វាយបញ្ចូលបន្ទាត់ថ្មី ឬធ្វើសកម្មភាពរបស់វាលដែលមានបន្ទាត់តែមួយ</string>
+    <string name="voice_commands_help_more_title">កម្មវិធី ការហៅ សារ និងច្រើនទៀត</string>
+    <string name="voice_commands_help_more_description">បើកកម្មវិធី ដំណើរការពាក្យបញ្ជា ហៅទូរសព្ទ ផ្ញើសារ ពណ៌នាអេក្រង់ និងភ្ជាប់ពាក្យបញ្ជាជាបន្តបន្ទាប់</string>
+    <string name="voice_commands_help_open_description">បើកកម្មវិធី</string>
+    <string name="voice_commands_help_run_description">ដំណើរការពាក្យបញ្ជា ម៉ាក្រូ ឬពាក្យបញ្ជាស្គ្រីបដែលមានឈ្មោះនោះ</string>
+    <string name="voice_commands_help_tap_description">ធ្វើឱ្យធាតុនៅលើអេក្រង់ដែលមានឈ្មោះនោះសកម្ម</string>
+    <string name="voice_commands_help_call_description">ហៅទៅទំនាក់ទំនង ឬលេខទូរសព្ទ</string>
+    <string name="voice_commands_help_message_description">សរសេរសារ ហើយអានវាឡើងវិញ ការនិយាយថា បាទ ឬ ចាស នឹងផ្ញើវា</string>
+    <string name="voice_commands_help_describe_screen_description">ពណ៌នាអេក្រង់</string>
+    <string name="voice_commands_help_describe_image_description">ពណ៌នារូបភាពដែលបានផ្ដោត</string>
+    <string name="voice_commands_help_send_image_description">ពណ៌នារូបភាពដែលបានផ្ដោត ហើយផ្ញើការពណ៌នាជាសារ</string>
+    <string name="voice_commands_help_send_screen_description">ពណ៌នាអេក្រង់ ហើយផ្ញើការពណ៌នាជាសារ</string>
+    <string name="voice_commands_help_send_previous_description">ផ្ញើលទ្ធផលនៃពាក្យបញ្ជាមុន ដូចជាការពណ៌នា</string>
+    <string name="voice_commands_help_copy_result_description">ចម្លងលទ្ធផលនៃពាក្យបញ្ជាមុន ឬឃ្លានិយាយចុងក្រោយ</string>
+    <string name="voice_commands_help_wait_description">រង់ចាំមុនពាក្យបញ្ជាបន្ទាប់</string>
+    <string name="voice_commands_help_chain">និយាយពាក្យបញ្ជាច្រើនបន្តបន្ទាប់គ្នា ដោយភ្ជាប់ដោយពាក្យមួយក្នុងចំណោម៖ <xliff:g id="words" example="then, and then">%1$s</xliff:g>។ ឧទាហរណ៍៖ “ទៅអេក្រង់ដើម បន្ទាប់មកបើកសារ”។</string>
+    <string name="voice_commands_help_placeholder_target">គោលដៅ</string>
+    <string name="voice_commands_help_placeholder_units">ចំនួនឯកតា</string>
+    <string name="voice_commands_help_placeholder_unit">ឯកតា</string>
+    <string name="voice_commands_help_placeholder_who">ឈ្មោះ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ឈ្មោះ សារ</string>
+    <string name="voice_commands_help_placeholder_text">អត្ថបទ</string>
+    <string name="voice_commands_help_placeholder_app">កម្មវិធី</string>
+    <string name="voice_commands_help_placeholder_number">លេខ</string>
+    <string name="voice_commands_help_placeholder_command">ពាក្យបញ្ជា</string>
+    <string name="voice_commands_help_placeholder_label">ធាតុ</string>
 </resources>

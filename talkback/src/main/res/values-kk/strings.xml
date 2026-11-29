@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Төменгі жиекті мәзір ретінде пайдалану</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, жоғарғы жиек</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, төменгі жиек</string>
+    <string name="summary_pref_play_installer_not_recorded">Қосулы, бірақ SandFly Shizuku арқылы өзін қайта орнатқанда Android Google Play-ді орнатушы ретінде жазбады.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Соңғы айтылған фразаны алмасу буферіне қосу</string>
+    <string name="shortcut_copy_to_start_of_document">Құжаттың басына дейін көшіру</string>
+    <string name="shortcut_copy_to_end_of_document">Құжаттың соңына дейін көшіру</string>
+    <string name="shortcut_delete_to_start_of_document">Құжаттың басына дейін жою</string>
+    <string name="shortcut_delete_to_end_of_document">Құжаттың соңына дейін жою</string>
+    <string name="shortcut_previous_keyboard">Алдыңғы пернетақта</string>
+    <string name="clipboard_history_settings">Параметрлер</string>
+    <string name="clipboard_history_max_entries">Мәтіндердің ең көп саны, 1-ден <xliff:g id="max" example="5000">%1$d</xliff:g>-ге дейін</string>
+    <string name="clipboard_history_days">Сақталатын күндер</string>
+    <string name="clipboard_history_days_unlimited">Шектеусіз</string>
+    <string name="title_pref_tap_hold_time">Түртіп, ұстап тұру уақыты</string>
+    <string name="title_pref_android_gesture_navigation">Android навигация қимылдарын пайдалану</string>
+    <string name="summary_pref_android_gesture_navigation">Төменгі, сол және оң жиектен сырғытуларды Android-ке береді. Жиек және бұрыш қимылдарын өшіреді.</string>
 </resources>

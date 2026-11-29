@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Spreigebare</string>
     <string name="gesture_trainer_kind_rotate">Draaigebare</string>
     <string name="gesture_trainer_kind_scrub">Skropgebare</string>
+    <string name="gesture_trainer_try_gesture">Probeer gebaar</string>
 </resources>

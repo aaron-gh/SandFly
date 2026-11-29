@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Allargamenti</string>
     <string name="gesture_trainer_kind_rotate">Rotazioni</string>
     <string name="gesture_trainer_kind_scrub">Strofinamenti</string>
+    <string name="gesture_trainer_try_gesture">Prova il gesto</string>
 </resources>

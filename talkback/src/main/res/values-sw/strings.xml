@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Tumia ukingo wa chini kama menyu</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ukingo wa juu</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ukingo wa chini</string>
+    <string name="summary_pref_play_installer_not_recorded">Imewashwa, lakini Android haikurekodi Google Play kama kisakinishi SandFly ilipojisakinisha upya kupitia Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Ongeza kauli ya mwisho iliyotamkwa kwenye ubao wa kunakili</string>
+    <string name="shortcut_copy_to_start_of_document">Nakili hadi mwanzo wa hati</string>
+    <string name="shortcut_copy_to_end_of_document">Nakili hadi mwisho wa hati</string>
+    <string name="shortcut_delete_to_start_of_document">Futa hadi mwanzo wa hati</string>
+    <string name="shortcut_delete_to_end_of_document">Futa hadi mwisho wa hati</string>
+    <string name="shortcut_previous_keyboard">Kibodi iliyotangulia</string>
+    <string name="clipboard_history_settings">Mipangilio</string>
+    <string name="clipboard_history_max_entries">Idadi ya juu ya maandishi, 1 hadi <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Siku za kuhifadhi</string>
+    <string name="clipboard_history_days_unlimited">Bila kikomo</string>
+    <string name="title_pref_tap_hold_time">Muda wa kugusa na kushikilia</string>
+    <string name="title_pref_android_gesture_navigation">Tumia ishara za usogezaji za Android</string>
+    <string name="summary_pref_android_gesture_navigation">Hupitisha utelezeshaji kutoka kingo za chini, kushoto na kulia kwa Android. Huzima ishara za kingo na pembe.</string>
 </resources>

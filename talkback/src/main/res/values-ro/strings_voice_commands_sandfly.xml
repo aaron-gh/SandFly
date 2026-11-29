@@ -332,4 +332,44 @@
         <item>nouăsprezece</item>
         <item>douăzeci</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Toate expresiile sunt enumerate în Ajutor și feedback, Ghidul utilizatorului, Anexa C: Comenzi vocale.</string>
+    <string name="voice_commands_help_text_field_title">Textul dintr-un câmp de text</string>
+    <string name="voice_commands_help_text_field_description">Mută cursorul și selectează, copiază, taie sau șterge text cu un număr de cuvinte, propoziții și altele</string>
+    <string name="voice_commands_help_text_field_units">Acestea acționează asupra câmpului de text cu focalizarea de introducere. UNITĂȚI este un număr, cum ar fi 3 sau cinci, și unul dintre: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. UNITATE este unul dintre: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Mută cursorul înainte peste unități, de exemplu „următoarele 3 cuvinte”</string>
+    <string name="voice_commands_help_text_previous_description">Mută cursorul înapoi peste unități, de exemplu „la stânga cinci cuvinte”</string>
+    <string name="voice_commands_help_text_start_description">Mută cursorul la începutul unității sau al textului</string>
+    <string name="voice_commands_help_text_end_description">Mută cursorul la sfârșitul unității sau al textului</string>
+    <string name="voice_commands_help_text_move_description">ȚINTĂ este una dintre expresiile de mai sus, de exemplu „mută cursorul la stânga cinci cuvinte” sau „du-te la sfârșitul rândului”</string>
+    <string name="voice_commands_help_text_select_description">Selectează textul de la cursor, de exemplu „selectează următoarele 2 cuvinte”, sau un text din câmp</string>
+    <string name="voice_commands_help_text_copy_description">Copiază textul de la cursor, de exemplu „copiază propoziția anterioară”, sau un text din câmp</string>
+    <string name="voice_commands_help_text_cut_description">Taie textul de la cursor, de exemplu „taie până la sfârșitul paragrafului”</string>
+    <string name="voice_commands_help_text_delete_description">Șterge textul de la cursor, de exemplu „șterge ultimele 5 cuvinte”</string>
+    <string name="voice_commands_help_type_description">Introduce textul</string>
+    <string name="voice_commands_help_new_line_description">Introduce un rând nou sau execută acțiunea unui câmp de un singur rând</string>
+    <string name="voice_commands_help_more_title">Aplicații, apeluri, mesaje și altele</string>
+    <string name="voice_commands_help_more_description">Deschide aplicații, rulează comenzi, sună, trimite mesaje, descrie ecranul și înlănțuiește comenzi</string>
+    <string name="voice_commands_help_open_description">Deschide aplicația</string>
+    <string name="voice_commands_help_run_description">Rulează comanda, macrocomanda sau comanda de script cu acel nume</string>
+    <string name="voice_commands_help_tap_description">Activează elementul de pe ecran cu acel nume</string>
+    <string name="voice_commands_help_call_description">Sună o persoană de contact sau un număr de telefon</string>
+    <string name="voice_commands_help_message_description">Scrie un mesaj și îl citește; dacă spui „da”, mesajul este trimis</string>
+    <string name="voice_commands_help_describe_screen_description">Descrie ecranul</string>
+    <string name="voice_commands_help_describe_image_description">Descrie imaginea focalizată</string>
+    <string name="voice_commands_help_send_image_description">Descrie imaginea focalizată și trimite descrierea ca mesaj</string>
+    <string name="voice_commands_help_send_screen_description">Descrie ecranul și trimite descrierea ca mesaj</string>
+    <string name="voice_commands_help_send_previous_description">Trimite rezultatul comenzii anterioare, de exemplu o descriere</string>
+    <string name="voice_commands_help_copy_result_description">Copiază rezultatul comenzii anterioare sau ultima expresie rostită</string>
+    <string name="voice_commands_help_wait_description">Așteaptă înainte de comanda următoare</string>
+    <string name="voice_commands_help_chain">Spune mai multe comenzi una după alta, legate prin unul dintre: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. De exemplu: „ecranul de pornire, apoi deschide Mesaje”.</string>
+    <string name="voice_commands_help_placeholder_target">ȚINTĂ</string>
+    <string name="voice_commands_help_placeholder_units">UNITĂȚI</string>
+    <string name="voice_commands_help_placeholder_unit">UNITATE</string>
+    <string name="voice_commands_help_placeholder_who">NUME</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NUME MESAJ</string>
+    <string name="voice_commands_help_placeholder_text">TEXT</string>
+    <string name="voice_commands_help_placeholder_app">APLICAȚIE</string>
+    <string name="voice_commands_help_placeholder_number">NUMĂR</string>
+    <string name="voice_commands_help_placeholder_command">COMANDĂ</string>
+    <string name="voice_commands_help_placeholder_label">ELEMENT</string>
 </resources>

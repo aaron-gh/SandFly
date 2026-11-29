@@ -3003,4 +3003,18 @@
     <string name="title_pref_edge_menu_bottom_switch">שימוש בקצה התחתון כתפריט</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, הקצה העליון</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, הקצה התחתון</string>
+    <string name="summary_pref_play_installer_not_recorded">פועל, אבל Android לא רשם את Google Play כמתקין כש-SandFly התקין את עצמו מחדש דרך Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">הוספת האמירה האחרונה ללוח</string>
+    <string name="shortcut_copy_to_start_of_document">העתקה עד תחילת המסמך</string>
+    <string name="shortcut_copy_to_end_of_document">העתקה עד סוף המסמך</string>
+    <string name="shortcut_delete_to_start_of_document">מחיקה עד תחילת המסמך</string>
+    <string name="shortcut_delete_to_end_of_document">מחיקה עד סוף המסמך</string>
+    <string name="shortcut_previous_keyboard">המקלדת הקודמת</string>
+    <string name="clipboard_history_settings">הגדרות</string>
+    <string name="clipboard_history_max_entries">מספר טקסטים מקסימלי, 1 עד <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">ימי שמירה</string>
+    <string name="clipboard_history_days_unlimited">ללא הגבלה</string>
+    <string name="title_pref_tap_hold_time">זמן לחיצה ארוכה</string>
+    <string name="title_pref_android_gesture_navigation">שימוש בתנועות הניווט של Android</string>
+    <string name="summary_pref_android_gesture_navigation">מעביר ל-Android החלקות מהקצה התחתון, השמאלי והימני. מכבה את תנועות הקצוות והפינות.</string>
 </resources>

@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Hegaldi modua aktibatuta dagoenean soilik</string>
     <string name="status_item_hidden_screen">Pantaila ezkutatua</string>
     <string name="status_item_hidden_screen_summary">Pantaila ezkutatuta dagoenean soilik</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>. astea</string>
+    <string name="status_item_day_of_week">Asteko eguna</string>
+    <string name="status_item_date">Data</string>
+    <string name="status_item_week_number">Astearen zenbakia</string>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Laiali liigutamised</string>
     <string name="gesture_trainer_kind_rotate">Pööramised</string>
     <string name="gesture_trainer_kind_scrub">Hõõrumised</string>
+    <string name="gesture_trainer_try_gesture">Proovi liigutust</string>
 </resources>

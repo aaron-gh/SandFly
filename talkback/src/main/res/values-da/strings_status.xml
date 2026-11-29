@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Kun når flytilstand er aktiveret</string>
     <string name="status_item_hidden_screen">Skjult skærm</string>
     <string name="status_item_hidden_screen_summary">Kun når skærmen er skjult</string>
+    <string name="template_status_week_number">Uge <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Ugedag</string>
+    <string name="status_item_date">Dato</string>
+    <string name="status_item_week_number">Ugenummer</string>
 </resources>

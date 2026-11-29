@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Usar os xestos de BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Os xestos de BlackBerry son similares aos do lector de pantalla de BlackBerry 10. Probablemente non che resulten coñecidos se non usaches BlackBerry 10. Para volver, selecciona Xestos de SandFly en Xestos > Disposición dos xestos.</string>
     <string name="blackberry_gestures_confirm_button">Usar</string>
+    <string name="quick_tasks_not_included">Non está en Tarefas rápidas</string>
+    <string name="title_pref_reset_quick_tasks">Restablecer Tarefas rápidas</string>
+    <string name="quick_tasks_reset_confirm">Queres restablecer os comandos predeterminados de Tarefas rápidas?</string>
 </resources>

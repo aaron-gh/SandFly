@@ -3003,4 +3003,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Folosește marginea de jos ca meniu</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, marginea de sus</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, marginea de jos</string>
+    <string name="summary_pref_play_installer_not_recorded">Activat, dar Android nu a înregistrat Google Play ca program de instalare când SandFly s-a reinstalat prin Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Adaugă ultima expresie rostită în clipboard</string>
+    <string name="shortcut_copy_to_start_of_document">Copiază până la începutul documentului</string>
+    <string name="shortcut_copy_to_end_of_document">Copiază până la sfârșitul documentului</string>
+    <string name="shortcut_delete_to_start_of_document">Șterge până la începutul documentului</string>
+    <string name="shortcut_delete_to_end_of_document">Șterge până la sfârșitul documentului</string>
+    <string name="shortcut_previous_keyboard">Tastatura anterioară</string>
+    <string name="clipboard_history_settings">Setări</string>
+    <string name="clipboard_history_max_entries">Numărul maxim de texte, de la 1 la <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Zile păstrate</string>
+    <string name="clipboard_history_days_unlimited">Nelimitat</string>
+    <string name="title_pref_tap_hold_time">Timp de menținere după atingere</string>
+    <string name="title_pref_android_gesture_navigation">Folosește gesturile de navigare Android</string>
+    <string name="summary_pref_android_gesture_navigation">Transmite către Android glisările de la marginile de jos, stânga și dreapta. Dezactivează gesturile de la margini și colțuri.</string>
 </resources>

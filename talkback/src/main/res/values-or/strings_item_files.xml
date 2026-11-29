@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> କଷ୍ଟମ ବ୍ରେଲି ଅକ୍ଷର</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> କଷ୍ଟମ ବ୍ରେଲି ଅକ୍ଷର</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">ପ୍ରଥମ ପରେ ଥିବା ଜେଶ୍ଚର ପ୍ରୋଫାଇଲ</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ଜେଶ୍ଚର</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ଜେଶ୍ଚର</item>
+    </plurals>
 </resources>

@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Erabili beheko ertza menu gisa</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, goiko ertza</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, beheko ertza</string>
+    <string name="summary_pref_play_installer_not_recorded">Aktibatuta, baina Android-ek ez du Google Play instalatzaile gisa erregistratu SandFly-ek Shizuku bidez bere burua berriro instalatu duenean.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Gehitu esandako azken esaldia arbelean</string>
+    <string name="shortcut_copy_to_start_of_document">Kopiatu dokumentuaren hasieraraino</string>
+    <string name="shortcut_copy_to_end_of_document">Kopiatu dokumentuaren amaieraraino</string>
+    <string name="shortcut_delete_to_start_of_document">Ezabatu dokumentuaren hasieraraino</string>
+    <string name="shortcut_delete_to_end_of_document">Ezabatu dokumentuaren amaieraraino</string>
+    <string name="shortcut_previous_keyboard">Aurreko teklatua</string>
+    <string name="clipboard_history_settings">Ezarpenak</string>
+    <string name="clipboard_history_max_entries">Gehienezko testu kopurua, 1 eta <xliff:g id="max" example="5000">%1$d</xliff:g> artean</string>
+    <string name="clipboard_history_days">Gordetzeko egunak</string>
+    <string name="clipboard_history_days_unlimited">Mugagabea</string>
+    <string name="title_pref_tap_hold_time">Sakatuta edukitzeko denbora</string>
+    <string name="title_pref_android_gesture_navigation">Erabili Android-en nabigazio-keinuak</string>
+    <string name="summary_pref_android_gesture_navigation">Beheko, ezkerreko eta eskuineko ertzetatik pasatzeak Android-i pasatzen dizkio. Ertzetako eta izkinetako keinuak desaktibatzen ditu.</string>
 </resources>

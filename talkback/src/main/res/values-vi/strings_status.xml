@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Chỉ khi bật chế độ trên máy bay</string>
     <string name="status_item_hidden_screen">Màn hình bị ẩn</string>
     <string name="status_item_hidden_screen_summary">Chỉ khi màn hình bị ẩn</string>
+    <string name="template_status_week_number">Tuần <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Thứ trong tuần</string>
+    <string name="status_item_date">Ngày</string>
+    <string name="status_item_week_number">Số tuần</string>
 </resources>

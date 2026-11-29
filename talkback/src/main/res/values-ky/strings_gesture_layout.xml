@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Катар <xliff:g id="row">%1$d</xliff:g>, бардыгы <xliff:g id="row_count">%2$d</xliff:g>; тилке <xliff:g id="column">%3$d</xliff:g>, бардыгы <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Орун жок</string>
     <string name="gesture_layout_blackberry">BlackBerry жаңсоолору</string>
+    <string name="gesture_layout_import_title">Жаңсоолор алмаштырылсынбы?</string>
+    <string name="gesture_layout_import_message">Файлдагы жаңсоолор <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> жаңсоолорун алмаштырат. Файлда жок жаңсоолор өзгөрбөйт.</string>
 </resources>

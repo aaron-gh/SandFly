@@ -2982,4 +2982,18 @@
     <string name="title_pref_edge_menu_bottom_switch">కింది అంచును మెనూగా ఉపయోగించు</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, పై అంచు</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, కింది అంచు</string>
+    <string name="summary_pref_play_installer_not_recorded">ఆన్, కానీ SandFly తనను తాను Shizuku ద్వారా మళ్లీ ఇన్‌స్టాల్ చేసినప్పుడు Android, Google Playను ఇన్‌స్టాలర్‌గా రికార్డ్ చేయలేదు.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">చివరిగా పలికిన పదబంధాన్ని క్లిప్‌బోర్డ్‌కు జోడించు</string>
+    <string name="shortcut_copy_to_start_of_document">డాక్యుమెంట్ ప్రారంభం వరకు కాపీ చేయి</string>
+    <string name="shortcut_copy_to_end_of_document">డాక్యుమెంట్ చివరి వరకు కాపీ చేయి</string>
+    <string name="shortcut_delete_to_start_of_document">డాక్యుమెంట్ ప్రారంభం వరకు తొలగించు</string>
+    <string name="shortcut_delete_to_end_of_document">డాక్యుమెంట్ చివరి వరకు తొలగించు</string>
+    <string name="shortcut_previous_keyboard">మునుపటి కీబోర్డ్</string>
+    <string name="clipboard_history_settings">సెట్టింగ్‌లు</string>
+    <string name="clipboard_history_max_entries">గరిష్ఠ టెక్స్ట్‌లు, 1 నుండి <xliff:g id="max" example="5000">%1$d</xliff:g> వరకు</string>
+    <string name="clipboard_history_days">ఉంచే రోజులు</string>
+    <string name="clipboard_history_days_unlimited">అపరిమితం</string>
+    <string name="title_pref_tap_hold_time">నొక్కి పట్టుకునే సమయం</string>
+    <string name="title_pref_android_gesture_navigation">Android నావిగేషన్ సంజ్ఞలను ఉపయోగించు</string>
+    <string name="summary_pref_android_gesture_navigation">దిగువ, ఎడమ, కుడి అంచుల నుండి చేసే స్వైప్‌లను Androidకు పంపుతుంది. అంచు, మూల సంజ్ఞలను ఆఫ్ చేస్తుంది.</string>
 </resources>

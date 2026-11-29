@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">เมื่อเปิดโหมดเครื่องบินเท่านั้น</string>
     <string name="status_item_hidden_screen">หน้าจอที่ซ่อน</string>
     <string name="status_item_hidden_screen_summary">เฉพาะเมื่อหน้าจอซ่อนอยู่</string>
+    <string name="template_status_week_number">สัปดาห์ที่ <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">วันในสัปดาห์</string>
+    <string name="status_item_date">วันที่</string>
+    <string name="status_item_week_number">หมายเลขสัปดาห์</string>
 </resources>

@@ -418,4 +418,44 @@
         <item>devetnaest</item>
         <item>dvadeset</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Sve fraze su navedene u odeljku „Pomoć i povratne informacije“, „Uputstvo za korišćenje“, „Dodatak C: Glasovne komande“.</string>
+    <string name="voice_commands_help_text_field_title">Tekst u tekstualnom polju</string>
+    <string name="voice_commands_help_text_field_description">Pomeranje kursora i biranje, kopiranje, isecanje ili brisanje teksta za određeni broj reči, rečenica i drugo</string>
+    <string name="voice_commands_help_text_field_units">Ove komande deluju na tekstualno polje sa fokusom unosa. JEDINICE su broj, na primer 3 ili pet, i jedno od: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. JEDINICA je jedno od: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Pomera kursor unapred za jedinice, na primer „sledeće 3 reči“</string>
+    <string name="voice_commands_help_text_previous_description">Pomera kursor unazad za jedinice, na primer „ulevo za pet reči“</string>
+    <string name="voice_commands_help_text_start_description">Pomera kursor na početak jedinice ili teksta</string>
+    <string name="voice_commands_help_text_end_description">Pomera kursor na kraj jedinice ili teksta</string>
+    <string name="voice_commands_help_text_move_description">CILj je jedna od fraza iznad, na primer „pomeri kursor ulevo za pet reči“ ili „idi na kraj reda“</string>
+    <string name="voice_commands_help_text_select_description">Bira tekst od kursora, na primer „izaberi sledeće 2 reči“, ili tekst u polju</string>
+    <string name="voice_commands_help_text_copy_description">Kopira tekst od kursora, na primer „kopiraj prethodnu rečenicu“, ili tekst u polju</string>
+    <string name="voice_commands_help_text_cut_description">Iseca tekst od kursora, na primer „iseci na kraj pasusa“</string>
+    <string name="voice_commands_help_text_delete_description">Briše tekst od kursora, na primer „obriši prethodnih 5 reči“</string>
+    <string name="voice_commands_help_type_description">Unosi tekst</string>
+    <string name="voice_commands_help_new_line_description">Unosi novi red ili izvršava radnju polja od jednog reda</string>
+    <string name="voice_commands_help_more_title">Aplikacije, pozivi, poruke i drugo</string>
+    <string name="voice_commands_help_more_description">Otvaranje aplikacija, pokretanje komandi, pozivanje, slanje poruka, opis ekrana i nadovezivanje komandi</string>
+    <string name="voice_commands_help_open_description">Otvara aplikaciju</string>
+    <string name="voice_commands_help_run_description">Pokreće komandu, makro ili komandu skripte sa tim nazivom</string>
+    <string name="voice_commands_help_tap_description">Aktivira stavku na ekranu sa tim nazivom</string>
+    <string name="voice_commands_help_call_description">Poziva kontakt ili broj telefona</string>
+    <string name="voice_commands_help_message_description">Piše poruku i čita je; ako kažete „da“, poruka se šalje</string>
+    <string name="voice_commands_help_describe_screen_description">Opisuje ekran</string>
+    <string name="voice_commands_help_describe_image_description">Opisuje sliku u fokusu</string>
+    <string name="voice_commands_help_send_image_description">Opisuje sliku u fokusu i šalje opis kao poruku</string>
+    <string name="voice_commands_help_send_screen_description">Opisuje ekran i šalje opis kao poruku</string>
+    <string name="voice_commands_help_send_previous_description">Šalje rezultat prethodne komande, na primer opis</string>
+    <string name="voice_commands_help_copy_result_description">Kopira rezultat prethodne komande ili poslednju izgovorenu frazu</string>
+    <string name="voice_commands_help_wait_description">Čeka pre sledeće komande</string>
+    <string name="voice_commands_help_chain">Izgovorite nekoliko komandi jednu za drugom, povezanih jednim od: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Na primer: „početni ekran, zatim otvori Poruke“.</string>
+    <string name="voice_commands_help_placeholder_target">CILj</string>
+    <string name="voice_commands_help_placeholder_units">JEDINICE</string>
+    <string name="voice_commands_help_placeholder_unit">JEDINICA</string>
+    <string name="voice_commands_help_placeholder_who">IME</string>
+    <string name="voice_commands_help_placeholder_who_and_text">IME PORUKA</string>
+    <string name="voice_commands_help_placeholder_text">TEKST</string>
+    <string name="voice_commands_help_placeholder_app">APLIKACIJA</string>
+    <string name="voice_commands_help_placeholder_number">BROJ</string>
+    <string name="voice_commands_help_placeholder_command">KOMANDA</string>
+    <string name="voice_commands_help_placeholder_label">STAVKA</string>
 </resources>

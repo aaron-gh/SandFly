@@ -2983,4 +2983,18 @@
     <string name="title_pref_edge_menu_bottom_switch">ប្រើគែមខាងក្រោមជាម៉ឺនុយ</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, គែមខាងលើ</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, គែមខាងក្រោម</string>
+    <string name="summary_pref_play_installer_not_recorded">បើក ប៉ុន្តែ Android មិនបានកត់ត្រា Google Play ជាកម្មវិធីដំឡើងទេ នៅពេល SandFly ដំឡើងខ្លួនឯងឡើងវិញតាមរយៈ Shizuku។</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">បន្ថែមឃ្លានិយាយចុងក្រោយទៅឃ្លីបបត</string>
+    <string name="shortcut_copy_to_start_of_document">ចម្លងដល់ដើមឯកសារ</string>
+    <string name="shortcut_copy_to_end_of_document">ចម្លងដល់ចុងឯកសារ</string>
+    <string name="shortcut_delete_to_start_of_document">លុបដល់ដើមឯកសារ</string>
+    <string name="shortcut_delete_to_end_of_document">លុបដល់ចុងឯកសារ</string>
+    <string name="shortcut_previous_keyboard">ក្តារចុចមុន</string>
+    <string name="clipboard_history_settings">ការកំណត់</string>
+    <string name="clipboard_history_max_entries">ចំនួនអត្ថបទអតិបរមា ពី 1 ដល់ <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">ចំនួនថ្ងៃរក្សាទុក</string>
+    <string name="clipboard_history_days_unlimited">គ្មានដែនកំណត់</string>
+    <string name="title_pref_tap_hold_time">ពេលវេលាចុចហើយឱ្យជាប់</string>
+    <string name="title_pref_android_gesture_navigation">ប្រើចលនារុករករបស់ Android</string>
+    <string name="summary_pref_android_gesture_navigation">បញ្ជូនការអូសពីគែមខាងក្រោម ខាងឆ្វេង និងខាងស្ដាំទៅ Android។ បិទចលនាគែម និងជ្រុង។</string>
 </resources>

@@ -269,4 +269,44 @@
         <item>negentien</item>
         <item>twintig</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Elke frase is gelys in Hulp en terugvoer, Gebruikersgids, Bylae C: Stemopdragte.</string>
+    <string name="voice_commands_help_text_field_title">Teks in ’n teksveld</string>
+    <string name="voice_commands_help_text_field_description">Beweeg die wyser, en kies, kopieer, knip of vee teks uit, met ’n aantal woorde, sinne en meer</string>
+    <string name="voice_commands_help_text_field_units">Hierdie werk op die teksveld met invoerfokus. EENHEDE is ’n getal, soos 3 of vyf, en een van: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. EENHEID is een van: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Beweeg die wyser vorentoe oor die eenhede, soos “volgende 3 woorde”</string>
+    <string name="voice_commands_help_text_previous_description">Beweeg die wyser terug oor die eenhede, soos “links vyf woorde”</string>
+    <string name="voice_commands_help_text_start_description">Beweeg die wyser na die begin van die eenheid, of van die teks</string>
+    <string name="voice_commands_help_text_end_description">Beweeg die wyser na die einde van die eenheid, of van die teks</string>
+    <string name="voice_commands_help_text_move_description">TEIKEN is een van die frases hierbo, soos “beweeg links vyf woorde” of “gaan na die einde van die reël”</string>
+    <string name="voice_commands_help_text_select_description">Kies die teks vanaf die wyser, soos “kies volgende 2 woorde”, of ’n teks in die veld</string>
+    <string name="voice_commands_help_text_copy_description">Kopieer die teks vanaf die wyser, soos “kopieer vorige sin”, of ’n teks in die veld</string>
+    <string name="voice_commands_help_text_cut_description">Knip die teks vanaf die wyser, soos “knip na einde van paragraaf”</string>
+    <string name="voice_commands_help_text_delete_description">Vee die teks vanaf die wyser uit, soos “vee laaste 5 woorde uit”</string>
+    <string name="voice_commands_help_type_description">Tik die teks</string>
+    <string name="voice_commands_help_new_line_description">Tik ’n nuwe reël, of voer die aksie van ’n veld van een reël uit</string>
+    <string name="voice_commands_help_more_title">Programme, oproepe, boodskappe en meer</string>
+    <string name="voice_commands_help_more_description">Maak programme oop, voer opdragte uit, bel, stuur boodskappe, beskryf die skerm en koppel opdragte aanmekaar</string>
+    <string name="voice_commands_help_open_description">Maak die program oop</string>
+    <string name="voice_commands_help_run_description">Voer die opdrag, makro of skripopdrag met daardie naam uit</string>
+    <string name="voice_commands_help_tap_description">Aktiveer die item op die skerm met daardie naam</string>
+    <string name="voice_commands_help_call_description">Bel ’n kontak of ’n foonnommer</string>
+    <string name="voice_commands_help_message_description">Skryf ’n boodskap en lees dit voor; sê ja om dit te stuur</string>
+    <string name="voice_commands_help_describe_screen_description">Beskryf die skerm</string>
+    <string name="voice_commands_help_describe_image_description">Beskryf die gefokusde prent</string>
+    <string name="voice_commands_help_send_image_description">Beskryf die gefokusde prent en stuur die beskrywing as ’n boodskap</string>
+    <string name="voice_commands_help_send_screen_description">Beskryf die skerm en stuur die beskrywing as ’n boodskap</string>
+    <string name="voice_commands_help_send_previous_description">Stuur die resultaat van die vorige opdrag, soos ’n beskrywing</string>
+    <string name="voice_commands_help_copy_result_description">Kopieer die resultaat van die vorige opdrag, of die laaste gesproke frase</string>
+    <string name="voice_commands_help_wait_description">Wag voor die volgende opdrag</string>
+    <string name="voice_commands_help_chain">Sê verskeie opdragte een ná die ander, verbind deur een van: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Byvoorbeeld: “gaan tuis toe dan maak Boodskappe oop”.</string>
+    <string name="voice_commands_help_placeholder_target">TEIKEN</string>
+    <string name="voice_commands_help_placeholder_units">EENHEDE</string>
+    <string name="voice_commands_help_placeholder_unit">EENHEID</string>
+    <string name="voice_commands_help_placeholder_who">NAAM</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NAAM BOODSKAP</string>
+    <string name="voice_commands_help_placeholder_text">TEKS</string>
+    <string name="voice_commands_help_placeholder_app">PROGRAM</string>
+    <string name="voice_commands_help_placeholder_number">GETAL</string>
+    <string name="voice_commands_help_placeholder_command">OPDRAG</string>
+    <string name="voice_commands_help_placeholder_label">ITEM</string>
 </resources>

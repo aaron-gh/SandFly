@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Gamitin ang ibabang gilid bilang menu</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, itaas na gilid</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ibabang gilid</string>
+    <string name="summary_pref_play_installer_not_recorded">Naka-on, ngunit hindi naitala ng Android ang Google Play bilang installer nang i-reinstall ng SandFly ang sarili nito sa pamamagitan ng Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Idagdag sa clipboard ang huling sinabing parirala</string>
+    <string name="shortcut_copy_to_start_of_document">Kopyahin hanggang sa simula ng dokumento</string>
+    <string name="shortcut_copy_to_end_of_document">Kopyahin hanggang sa dulo ng dokumento</string>
+    <string name="shortcut_delete_to_start_of_document">Burahin hanggang sa simula ng dokumento</string>
+    <string name="shortcut_delete_to_end_of_document">Burahin hanggang sa dulo ng dokumento</string>
+    <string name="shortcut_previous_keyboard">Naunang keyboard</string>
+    <string name="clipboard_history_settings">Mga setting</string>
+    <string name="clipboard_history_max_entries">Maximum na text, 1 hanggang <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Ilang araw itatago</string>
+    <string name="clipboard_history_days_unlimited">Walang limitasyon</string>
+    <string name="title_pref_tap_hold_time">Tagal ng pag-tap at pag-hold</string>
+    <string name="title_pref_android_gesture_navigation">Gamitin ang mga galaw sa navigation ng Android</string>
+    <string name="summary_pref_android_gesture_navigation">Ipinapasa sa Android ang mga swipe mula sa ibaba, kaliwa at kanang gilid. Ino-off ang mga galaw sa gilid at sulok.</string>
 </resources>

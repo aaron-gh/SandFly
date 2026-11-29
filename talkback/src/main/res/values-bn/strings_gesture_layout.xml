@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g>-এর মধ্যে সারি <xliff:g id="row">%1$d</xliff:g>, <xliff:g id="column_count">%4$d</xliff:g>-এর মধ্যে কলাম <xliff:g id="column">%3$d</xliff:g></string>
     <string name="speak_position_none">কোনো অবস্থান নেই</string>
     <string name="gesture_layout_blackberry">BlackBerry জেসচার</string>
+    <string name="gesture_layout_import_title">জেসচার বদলাবেন?</string>
+    <string name="gesture_layout_import_message">ফাইলের জেসচারগুলি <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>-এর জেসচারের জায়গা নেয়। ফাইলে যে জেসচার নেই সেগুলি বদলায় না।</string>
 </resources>

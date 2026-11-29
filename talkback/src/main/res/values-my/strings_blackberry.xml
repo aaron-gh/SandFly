@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry လက်ဟန်များ သုံးမလား။</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry လက်ဟန်များသည် BlackBerry 10 ဖန်သားပြင်ဖတ်စနစ်၏ လက်ဟန်များနှင့် ဆင်တူသည်။ BlackBerry 10 ကို မသုံးဖူးပါက ၎င်းတို့ကို ရင်းနှီးမည် မဟုတ်နိုင်ပါ။ ပြန်ပြောင်းရန် လက်ဟန်များ > လက်ဟန် အပြင်အဆင် ကို SandFly လက်ဟန်များ အဖြစ် သတ်မှတ်ပါ။</string>
     <string name="blackberry_gestures_confirm_button">သုံးရန်</string>
+    <string name="quick_tasks_not_included">အမြန်လုပ်ငန်းများတွင် မပါ</string>
+    <string name="title_pref_reset_quick_tasks">အမြန်လုပ်ငန်းများကို ပြန်လည်သတ်မှတ်ရန်</string>
+    <string name="quick_tasks_reset_confirm">အမြန်လုပ်ငန်းများကို ပုံသေ ကွန်မန်းများသို့ ပြန်လည်သတ်မှတ်မလား။</string>
 </resources>

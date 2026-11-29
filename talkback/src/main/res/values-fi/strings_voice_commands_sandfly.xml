@@ -294,4 +294,44 @@
         <item>yhdeksäntoista|yhdeksäätoista</item>
         <item>kaksikymmentä|kahtakymmentä</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Kaikki fraasit on lueteltu kohdassa Ohjeet ja palaute, Käyttöopas, Liite C: Äänikomennot.</string>
+    <string name="voice_commands_help_text_field_title">Tekstikentän teksti</string>
+    <string name="voice_commands_help_text_field_description">Siirrä kohdistinta ja valitse, kopioi, leikkaa tai poista tekstiä tietty määrä sanoja, lauseita ja muuta</string>
+    <string name="voice_commands_help_text_field_units">Nämä koskevat tekstikenttää, jolla on syötekohdistus. YKSIKÖT on luku, esimerkiksi 3 tai viisi, ja jokin seuraavista: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. YKSIKKÖ on jokin seuraavista: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Siirtää kohdistinta yksiköiden verran eteenpäin, esimerkiksi ”seuraavat 3 sanaa”</string>
+    <string name="voice_commands_help_text_previous_description">Siirtää kohdistinta yksiköiden verran taaksepäin, esimerkiksi ”vasemmalle viisi sanaa”</string>
+    <string name="voice_commands_help_text_start_description">Siirtää kohdistimen yksikön tai tekstin alkuun</string>
+    <string name="voice_commands_help_text_end_description">Siirtää kohdistimen yksikön tai tekstin loppuun</string>
+    <string name="voice_commands_help_text_move_description">MÄÄRÄNPÄÄ on jokin yllä olevista fraaseista, esimerkiksi ”siirrä kohdistin vasemmalle viisi sanaa” tai ”siirry rivin loppuun”</string>
+    <string name="voice_commands_help_text_select_description">Valitsee tekstiä kohdistimesta alkaen, esimerkiksi ”valitse seuraavat 2 sanaa”, tai kentän tekstin</string>
+    <string name="voice_commands_help_text_copy_description">Kopioi tekstiä kohdistimesta alkaen, esimerkiksi ”kopioi edellinen lause”, tai kentän tekstin</string>
+    <string name="voice_commands_help_text_cut_description">Leikkaa tekstiä kohdistimesta alkaen, esimerkiksi ”leikkaa kappaleen loppuun”</string>
+    <string name="voice_commands_help_text_delete_description">Poistaa tekstiä kohdistimesta alkaen, esimerkiksi ”poista edelliset 5 sanaa”</string>
+    <string name="voice_commands_help_type_description">Kirjoittaa tekstin</string>
+    <string name="voice_commands_help_new_line_description">Kirjoittaa rivinvaihdon tai suorittaa yksirivisen kentän toiminnon</string>
+    <string name="voice_commands_help_more_title">Sovellukset, puhelut, viestit ja muuta</string>
+    <string name="voice_commands_help_more_description">Avaa sovelluksia, suorita komentoja, soita, lähetä viestejä, kuvaile näyttöä ja ketjuta komentoja</string>
+    <string name="voice_commands_help_open_description">Avaa sovelluksen</string>
+    <string name="voice_commands_help_run_description">Suorittaa komennon, makron tai skriptikomennon, jolla on tämä nimi</string>
+    <string name="voice_commands_help_tap_description">Aktivoi näytön kohteen, jolla on tämä nimi</string>
+    <string name="voice_commands_help_call_description">Soittaa yhteystiedolle tai puhelinnumeroon</string>
+    <string name="voice_commands_help_message_description">Kirjoittaa viestin ja lukee sen ääneen; ”kyllä” lähettää sen</string>
+    <string name="voice_commands_help_describe_screen_description">Kuvailee näytön</string>
+    <string name="voice_commands_help_describe_image_description">Kuvailee valitun kuvan</string>
+    <string name="voice_commands_help_send_image_description">Kuvailee valitun kuvan ja lähettää kuvauksen viestinä</string>
+    <string name="voice_commands_help_send_screen_description">Kuvailee näytön ja lähettää kuvauksen viestinä</string>
+    <string name="voice_commands_help_send_previous_description">Lähettää edellisen komennon tuloksen, esimerkiksi kuvauksen</string>
+    <string name="voice_commands_help_copy_result_description">Kopioi edellisen komennon tuloksen tai viimeksi sanotun lauseen</string>
+    <string name="voice_commands_help_wait_description">Odottaa ennen seuraavaa komentoa</string>
+    <string name="voice_commands_help_chain">Sano useita komentoja peräkkäin yhdistettynä jollakin seuraavista: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Esimerkiksi: ”aloitusnäytölle ja sitten avaa Viestit”.</string>
+    <string name="voice_commands_help_placeholder_target">MÄÄRÄNPÄÄ</string>
+    <string name="voice_commands_help_placeholder_units">YKSIKÖT</string>
+    <string name="voice_commands_help_placeholder_unit">YKSIKKÖ</string>
+    <string name="voice_commands_help_placeholder_who">NIMI</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NIMI VIESTI</string>
+    <string name="voice_commands_help_placeholder_text">TEKSTI</string>
+    <string name="voice_commands_help_placeholder_app">SOVELLUS</string>
+    <string name="voice_commands_help_placeholder_number">NUMERO</string>
+    <string name="voice_commands_help_placeholder_command">KOMENTO</string>
+    <string name="voice_commands_help_placeholder_label">KOHDE</string>
 </resources>

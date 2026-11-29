@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Csak ha a repülős üzemmód be van kapcsolva</string>
     <string name="status_item_hidden_screen">Elrejtett képernyő</string>
     <string name="status_item_hidden_screen_summary">Csak ha a képernyő el van rejtve</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>. hét</string>
+    <string name="status_item_day_of_week">A hét napja</string>
+    <string name="status_item_date">Dátum</string>
+    <string name="status_item_week_number">A hét sorszáma</string>
 </resources>

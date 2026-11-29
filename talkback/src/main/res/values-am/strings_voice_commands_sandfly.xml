@@ -282,4 +282,44 @@
         <item>አሥራ ዘጠኝ|አስራ ዘጠኝ</item>
         <item>ሃያ|ሀያ</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">እያንዳንዱ ሐረግ በእገዛ እና ግብረመልስ፣ የተጠቃሚ መመሪያ፣ አባሪ C፦ የድምፅ ትዕዛዞች ውስጥ ተዘርዝሯል።</string>
+    <string name="voice_commands_help_text_field_title">በጽሑፍ መስክ ውስጥ ያለ ጽሑፍ</string>
+    <string name="voice_commands_help_text_field_description">ጠቋሚውን ያንቀሳቅሱ፣ እና ጽሑፍን በቃላት፣ በዓረፍተ ነገሮች እና በሌሎች ብዛት ይምረጡ፣ ይቅዱ፣ ይቁረጡ ወይም ይሰርዙ</string>
+    <string name="voice_commands_help_text_field_units">እነዚህ የግብዓት ትኩረት ባለው የጽሑፍ መስክ ላይ ይሰራሉ። አሃዶች እንደ 3 ወይም አምስት ያለ ቁጥር እና ከሚከተሉት አንዱ ነው፦ <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>። አሃድ ከሚከተሉት አንዱ ነው፦ <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>።</string>
+    <string name="voice_commands_help_text_next_description">ጠቋሚውን በአሃዶቹ ወደ ፊት ያንቀሳቅሳል፣ ለምሳሌ «ቀጣዩ 3 ቃላት»</string>
+    <string name="voice_commands_help_text_previous_description">ጠቋሚውን በአሃዶቹ ወደ ኋላ ያንቀሳቅሳል፣ ለምሳሌ «ወደ ኋላ አምስት ቃላት»</string>
+    <string name="voice_commands_help_text_start_description">ጠቋሚውን ወደ አሃዱ ወይም ወደ ጽሑፉ መጀመሪያ ያንቀሳቅሳል</string>
+    <string name="voice_commands_help_text_end_description">ጠቋሚውን ወደ አሃዱ ወይም ወደ ጽሑፉ መጨረሻ ያንቀሳቅሳል</string>
+    <string name="voice_commands_help_text_move_description">ዒላማ ከላይ ካሉት ሐረጎች አንዱ ነው፣ ለምሳሌ «ጠቋሚውን ወደ ኋላ አምስት ቃላት አንቀሳቅስ» ወይም «ወደ መስመር መጨረሻ ሂድ»</string>
+    <string name="voice_commands_help_text_select_description">ከጠቋሚው ጀምሮ ያለውን ጽሑፍ ይመርጣል፣ ለምሳሌ «ቀጣዩ 2 ቃላት ምረጥ»፣ ወይም በመስኩ ውስጥ ያለ ጽሑፍ</string>
+    <string name="voice_commands_help_text_copy_description">ከጠቋሚው ጀምሮ ያለውን ጽሑፍ ይቀዳል፣ ለምሳሌ «ቀዳሚው ዓረፍተ ነገር ቅዳ»፣ ወይም በመስኩ ውስጥ ያለ ጽሑፍ</string>
+    <string name="voice_commands_help_text_cut_description">ከጠቋሚው ጀምሮ ያለውን ጽሑፍ ይቆርጣል፣ ለምሳሌ «የአንቀጽ መጨረሻ ቁረጥ»</string>
+    <string name="voice_commands_help_text_delete_description">ከጠቋሚው ጀምሮ ያለውን ጽሑፍ ይሰርዛል፣ ለምሳሌ «ያለፈው 5 ቃላት ሰርዝ»</string>
+    <string name="voice_commands_help_type_description">ጽሑፉን ይተይባል</string>
+    <string name="voice_commands_help_new_line_description">አዲስ መስመር ይተይባል፣ ወይም የባለአንድ መስመር መስክን እርምጃ ያከናውናል</string>
+    <string name="voice_commands_help_more_title">መተግበሪያዎች፣ ጥሪዎች፣ መልእክቶች እና ሌሎች</string>
+    <string name="voice_commands_help_more_description">መተግበሪያዎችን ይክፈቱ፣ ትዕዛዞችን ያሂዱ፣ ይደውሉ፣ መልእክቶችን ይላኩ፣ ማያ ገጹን ያስገልጹ እና ትዕዛዞችን ያያይዙ</string>
+    <string name="voice_commands_help_open_description">መተግበሪያውን ይከፍታል</string>
+    <string name="voice_commands_help_run_description">ያንን ስም ያለውን ትዕዛዝ፣ ማክሮ ወይም የስክሪፕት ትዕዛዝ ያሂዳል</string>
+    <string name="voice_commands_help_tap_description">በማያ ገጹ ላይ ያንን ስም ያለውን ንጥል ያገብራል</string>
+    <string name="voice_commands_help_call_description">ለእውቂያ ወይም ለስልክ ቁጥር ይደውላል</string>
+    <string name="voice_commands_help_message_description">መልእክት ይጽፋል እና መልሶ ያነበዋል፤ «አዎ» ማለት ይልከዋል</string>
+    <string name="voice_commands_help_describe_screen_description">ማያ ገጹን ይገልጻል</string>
+    <string name="voice_commands_help_describe_image_description">ትኩረት ያለበትን ምስል ይገልጻል</string>
+    <string name="voice_commands_help_send_image_description">ትኩረት ያለበትን ምስል ይገልጻል እና መግለጫውን እንደ መልእክት ይልካል</string>
+    <string name="voice_commands_help_send_screen_description">ማያ ገጹን ይገልጻል እና መግለጫውን እንደ መልእክት ይልካል</string>
+    <string name="voice_commands_help_send_previous_description">የቀደመውን ትዕዛዝ ውጤት ይልካል፣ ለምሳሌ መግለጫ</string>
+    <string name="voice_commands_help_copy_result_description">የቀደመውን ትዕዛዝ ውጤት ወይም የመጨረሻውን የተነገረ ሐረግ ይቀዳል</string>
+    <string name="voice_commands_help_wait_description">ከቀጣዩ ትዕዛዝ በፊት ይጠብቃል</string>
+    <string name="voice_commands_help_chain">ብዙ ትዕዛዞችን አንዱን ከሌላው በኋላ ይናገሩ፣ ከሚከተሉት በአንዱ ተያይዘው፦ <xliff:g id="words" example="then, and then">%1$s</xliff:g>። ለምሳሌ፦ «ወደ ቤት ሂድ ከዚያ መልእክቶች ክፈት»።</string>
+    <string name="voice_commands_help_placeholder_target">ዒላማ</string>
+    <string name="voice_commands_help_placeholder_units">አሃዶች</string>
+    <string name="voice_commands_help_placeholder_unit">አሃድ</string>
+    <string name="voice_commands_help_placeholder_who">ስም</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ስም መልእክት</string>
+    <string name="voice_commands_help_placeholder_text">ጽሑፍ</string>
+    <string name="voice_commands_help_placeholder_app">መተግበሪያ</string>
+    <string name="voice_commands_help_placeholder_number">ቁጥር</string>
+    <string name="voice_commands_help_placeholder_command">ትዕዛዝ</string>
+    <string name="voice_commands_help_placeholder_label">ንጥል</string>
 </resources>

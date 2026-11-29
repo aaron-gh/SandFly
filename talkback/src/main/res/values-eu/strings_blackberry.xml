@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry-ren keinuak erabili nahi dituzu?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-ren keinuak BlackBerry 10-en pantaila-irakurgailuaren keinuen antzekoak dira. Ziurrenik ezezagunak izango zaizkizu BlackBerry 10 erabili ez baduzu. Atzera egiteko, ezarri SandFly-en keinuak aukera Keinuak > Keinuen diseinua atalean.</string>
     <string name="blackberry_gestures_confirm_button">Erabili</string>
+    <string name="quick_tasks_not_included">Ez dago Zeregin bizkorretan</string>
+    <string name="title_pref_reset_quick_tasks">Berrezarri zeregin bizkorrak</string>
+    <string name="quick_tasks_reset_confirm">Zeregin bizkorren agindu lehenetsiak berrezarri nahi dituzu?</string>
 </resources>

@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Az alsó szél használata menüként</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, felső szél</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, alsó szél</string>
+    <string name="summary_pref_play_installer_not_recorded">Be van kapcsolva, de az Android nem rögzítette a Google Playt telepítőként, amikor a SandFly a Shizukun keresztül újratelepítette magát.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Az utolsó felolvasott mondat hozzáadása a vágólaphoz</string>
+    <string name="shortcut_copy_to_start_of_document">Másolás a dokumentum elejéig</string>
+    <string name="shortcut_copy_to_end_of_document">Másolás a dokumentum végéig</string>
+    <string name="shortcut_delete_to_start_of_document">Törlés a dokumentum elejéig</string>
+    <string name="shortcut_delete_to_end_of_document">Törlés a dokumentum végéig</string>
+    <string name="shortcut_previous_keyboard">Előző billentyűzet</string>
+    <string name="clipboard_history_settings">Beállítások</string>
+    <string name="clipboard_history_max_entries">Szövegek legnagyobb száma, 1 és <xliff:g id="max" example="5000">%1$d</xliff:g> között</string>
+    <string name="clipboard_history_days">Megőrzés napjai</string>
+    <string name="clipboard_history_days_unlimited">Korlátlan</string>
+    <string name="title_pref_tap_hold_time">Koppintás és nyomva tartás ideje</string>
+    <string name="title_pref_android_gesture_navigation">Android navigációs kézmozdulatainak használata</string>
+    <string name="summary_pref_android_gesture_navigation">Az alsó, bal és jobb szélről indított csúsztatásokat az Androidnak adja át. Kikapcsolja a szélek és sarkok kézmozdulatait.</string>
 </resources>

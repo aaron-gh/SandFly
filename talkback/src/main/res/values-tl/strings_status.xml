@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Kapag naka-on lang ang airplane mode</string>
     <string name="status_item_hidden_screen">Nakatagong screen</string>
     <string name="status_item_hidden_screen_summary">Kapag nakatago lang ang screen</string>
+    <string name="template_status_week_number">Linggo <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Araw ng linggo</string>
+    <string name="status_item_date">Petsa</string>
+    <string name="status_item_week_number">Numero ng linggo</string>
 </resources>

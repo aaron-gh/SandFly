@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Да се користат движењата на BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Движењата на BlackBerry се слични на движењата на читачот на екран на BlackBerry 10. Веројатно ќе ви бидат непознати ако не сте користеле BlackBerry 10. За да се вратите, поставете Движења > Распоред на движења на Движења на SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Користи</string>
+    <string name="quick_tasks_not_included">Не е во Брзи задачи</string>
+    <string name="title_pref_reset_quick_tasks">Ресетирај Брзи задачи</string>
+    <string name="quick_tasks_reset_confirm">Да се ресетираат Брзи задачи на стандардните наредби?</string>
 </resources>

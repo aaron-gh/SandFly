@@ -370,4 +370,44 @@
         <item>dezenove</item>
         <item>vinte</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Todas as frases estão listadas em Ajuda e feedback, Guia do usuário, Apêndice C: Comandos de voz.</string>
+    <string name="voice_commands_help_text_field_title">Texto em um campo de texto</string>
+    <string name="voice_commands_help_text_field_description">Mover o cursor e selecionar, copiar, recortar ou excluir texto por um número de palavras, frases e mais</string>
+    <string name="voice_commands_help_text_field_units">Estes atuam no campo de texto com o foco de entrada. UNIDADES é um número, como 3 ou cinco, e um de: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. UNIDADE é um de: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Move o cursor para a frente pelas unidades, como “próximas 3 palavras”</string>
+    <string name="voice_commands_help_text_previous_description">Move o cursor para trás pelas unidades, como “esquerda cinco palavras”</string>
+    <string name="voice_commands_help_text_start_description">Move o cursor para o início da unidade ou do texto</string>
+    <string name="voice_commands_help_text_end_description">Move o cursor para o fim da unidade ou do texto</string>
+    <string name="voice_commands_help_text_move_description">DESTINO é uma das frases acima, como “mover o cursor para a esquerda cinco palavras” ou “ir para o fim da linha”</string>
+    <string name="voice_commands_help_text_select_description">Seleciona o texto a partir do cursor, como “selecionar próximas 2 palavras”, ou um texto no campo</string>
+    <string name="voice_commands_help_text_copy_description">Copia o texto a partir do cursor, como “copiar frase anterior”, ou um texto no campo</string>
+    <string name="voice_commands_help_text_cut_description">Recorta o texto a partir do cursor, como “cortar para o fim do parágrafo”</string>
+    <string name="voice_commands_help_text_delete_description">Exclui o texto a partir do cursor, como “apagar últimas 5 palavras”</string>
+    <string name="voice_commands_help_type_description">Digita o texto</string>
+    <string name="voice_commands_help_new_line_description">Digita uma nova linha ou executa a ação de um campo de uma linha</string>
+    <string name="voice_commands_help_more_title">Apps, chamadas, mensagens e mais</string>
+    <string name="voice_commands_help_more_description">Abrir apps, executar comandos, ligar, enviar mensagens, descrever a tela e encadear comandos</string>
+    <string name="voice_commands_help_open_description">Abre o app</string>
+    <string name="voice_commands_help_run_description">Executa o comando, a macro ou o comando de script com esse nome</string>
+    <string name="voice_commands_help_tap_description">Ativa o item na tela com esse nome</string>
+    <string name="voice_commands_help_call_description">Liga para um contato ou um número de telefone</string>
+    <string name="voice_commands_help_message_description">Escreve uma mensagem e a lê em voz alta; dizer “sim” envia a mensagem</string>
+    <string name="voice_commands_help_describe_screen_description">Descreve a tela</string>
+    <string name="voice_commands_help_describe_image_description">Descreve a imagem em foco</string>
+    <string name="voice_commands_help_send_image_description">Descreve a imagem em foco e envia a descrição como mensagem</string>
+    <string name="voice_commands_help_send_screen_description">Descreve a tela e envia a descrição como mensagem</string>
+    <string name="voice_commands_help_send_previous_description">Envia o resultado do comando anterior, como uma descrição</string>
+    <string name="voice_commands_help_copy_result_description">Copia o resultado do comando anterior ou a última frase falada</string>
+    <string name="voice_commands_help_wait_description">Espera antes do próximo comando</string>
+    <string name="voice_commands_help_chain">Diga vários comandos em sequência, ligados por um de: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Por exemplo: “tela inicial e depois abra Mensagens”.</string>
+    <string name="voice_commands_help_placeholder_target">DESTINO</string>
+    <string name="voice_commands_help_placeholder_units">UNIDADES</string>
+    <string name="voice_commands_help_placeholder_unit">UNIDADE</string>
+    <string name="voice_commands_help_placeholder_who">NOME</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NOME MENSAGEM</string>
+    <string name="voice_commands_help_placeholder_text">TEXTO</string>
+    <string name="voice_commands_help_placeholder_app">APP</string>
+    <string name="voice_commands_help_placeholder_number">NÚMERO</string>
+    <string name="voice_commands_help_placeholder_command">COMANDO</string>
+    <string name="voice_commands_help_placeholder_label">ITEM</string>
 </resources>

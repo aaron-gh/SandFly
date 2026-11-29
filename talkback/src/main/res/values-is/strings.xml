@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Nota neðri brún sem valmynd</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, efri brún</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, neðri brún</string>
+    <string name="summary_pref_play_installer_not_recorded">Kveikt, en Android skráði ekki Google Play sem uppsetningaraðila þegar SandFly setti sig upp aftur í gegnum Shizuku.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Bæta síðustu setningu sem var sögð við klippiborð</string>
+    <string name="shortcut_copy_to_start_of_document">Afrita að upphafi skjals</string>
+    <string name="shortcut_copy_to_end_of_document">Afrita að enda skjals</string>
+    <string name="shortcut_delete_to_start_of_document">Eyða að upphafi skjals</string>
+    <string name="shortcut_delete_to_end_of_document">Eyða að enda skjals</string>
+    <string name="shortcut_previous_keyboard">Fyrra lyklaborð</string>
+    <string name="clipboard_history_settings">Stillingar</string>
+    <string name="clipboard_history_max_entries">Hámarksfjöldi texta, 1 til <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Dagar sem texti er geymdur</string>
+    <string name="clipboard_history_days_unlimited">Ótakmarkað</string>
+    <string name="title_pref_tap_hold_time">Tími til að ýta og halda</string>
+    <string name="title_pref_android_gesture_navigation">Nota leiðsagnarbendingar Android</string>
+    <string name="summary_pref_android_gesture_navigation">Sendir strok frá neðri, vinstri og hægri brún til Android. Slekkur á bendingum á brúnum og hornum.</string>
 </resources>

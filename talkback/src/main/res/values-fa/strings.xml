@@ -2992,4 +2992,18 @@
     <string name="title_pref_edge_menu_bottom_switch">استفاده از لبه پایین به‌عنوان منو</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، لبه بالا</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، لبه پایین</string>
+    <string name="summary_pref_play_installer_not_recorded">روشن است، اما وقتی SandFly خودش را ازطریق Shizuku دوباره نصب کرد، Google Play ازسوی Android به‌عنوان نصب‌کننده ثبت نشد.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">افزودن آخرین عبارت گفته‌شده به بریده‌دان</string>
+    <string name="shortcut_copy_to_start_of_document">کپی تا ابتدای سند</string>
+    <string name="shortcut_copy_to_end_of_document">کپی تا انتهای سند</string>
+    <string name="shortcut_delete_to_start_of_document">حذف تا ابتدای سند</string>
+    <string name="shortcut_delete_to_end_of_document">حذف تا انتهای سند</string>
+    <string name="shortcut_previous_keyboard">صفحه‌کلید قبلی</string>
+    <string name="clipboard_history_settings">تنظیمات</string>
+    <string name="clipboard_history_max_entries">حداکثر تعداد متن‌ها، ۱ تا <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">روزهای نگهداری</string>
+    <string name="clipboard_history_days_unlimited">نامحدود</string>
+    <string name="title_pref_tap_hold_time">زمان ضربه زدن و نگه داشتن</string>
+    <string name="title_pref_android_gesture_navigation">استفاده از اشاره‌های پیمایش Android</string>
+    <string name="summary_pref_android_gesture_navigation">تند کشیدن‌ها از لبه پایین، چپ و راست را به Android می‌فرستد. اشاره‌های لبه و گوشه را خاموش می‌کند.</string>
 </resources>

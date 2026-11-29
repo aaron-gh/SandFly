@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Vetëm kur modaliteti i aeroplanit është aktiv</string>
     <string name="status_item_hidden_screen">Ekrani i fshehur</string>
     <string name="status_item_hidden_screen_summary">Vetëm kur ekrani është i fshehur</string>
+    <string name="template_status_week_number">Java <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Dita e javës</string>
+    <string name="status_item_date">Data</string>
+    <string name="status_item_week_number">Numri i javës</string>
 </resources>

@@ -294,4 +294,44 @@
         <item>üheksateist</item>
         <item>kakskümmend|kahekümne</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Kõik fraasid on loetletud jaotises Abi ja tagasiside, Kasutusjuhend, Lisa C: Häälkäsklused.</string>
+    <string name="voice_commands_help_text_field_title">Tekst tekstiväljal</string>
+    <string name="voice_commands_help_text_field_description">Kursori liigutamine ning teksti valimine, kopeerimine, lõikamine või kustutamine teatud arvu sõnade, lausete jms kaupa</string>
+    <string name="voice_commands_help_text_field_units">Need toimivad sisendfookusega tekstiväljal. ÜHIKUD on arv, näiteks 3 või viis, ja üks järgmistest: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ÜHIK on üks järgmistest: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Liigutab kursorit ühikute võrra edasi, näiteks „järgmised 3 sõna”</string>
+    <string name="voice_commands_help_text_previous_description">Liigutab kursorit ühikute võrra tagasi, näiteks „vasakule viis sõna”</string>
+    <string name="voice_commands_help_text_start_description">Liigutab kursori ühiku või teksti algusesse</string>
+    <string name="voice_commands_help_text_end_description">Liigutab kursori ühiku või teksti lõppu</string>
+    <string name="voice_commands_help_text_move_description">SIHT on üks ülaltoodud fraasidest, näiteks „liiguta kursorit vasakule viis sõna” või „mine rea lõppu”</string>
+    <string name="voice_commands_help_text_select_description">Valib teksti alates kursorist, näiteks „vali järgmised 2 sõna”, või välja teksti</string>
+    <string name="voice_commands_help_text_copy_description">Kopeerib teksti alates kursorist, näiteks „kopeeri eelmine lause”, või välja teksti</string>
+    <string name="voice_commands_help_text_cut_description">Lõikab teksti alates kursorist, näiteks „lõika lõigu lõppu”</string>
+    <string name="voice_commands_help_text_delete_description">Kustutab teksti alates kursorist, näiteks „kustuta eelmised 5 sõna”</string>
+    <string name="voice_commands_help_type_description">Sisestab teksti</string>
+    <string name="voice_commands_help_new_line_description">Sisestab uue rea või teeb üherealise välja toimingu</string>
+    <string name="voice_commands_help_more_title">Rakendused, kõned, sõnumid jm</string>
+    <string name="voice_commands_help_more_description">Rakenduste avamine, käskude käivitamine, helistamine, sõnumite saatmine, ekraani kirjeldamine ja käskude ahelad</string>
+    <string name="voice_commands_help_open_description">Avab rakenduse</string>
+    <string name="voice_commands_help_run_description">Käivitab selle nimega käsu, makro või skriptikäsu</string>
+    <string name="voice_commands_help_tap_description">Aktiveerib selle nimega ekraaniüksuse</string>
+    <string name="voice_commands_help_call_description">Helistab kontaktile või telefoninumbrile</string>
+    <string name="voice_commands_help_message_description">Kirjutab sõnumi ja loeb selle ette; „jah” saadab selle</string>
+    <string name="voice_commands_help_describe_screen_description">Kirjeldab ekraani</string>
+    <string name="voice_commands_help_describe_image_description">Kirjeldab fookuses olevat pilti</string>
+    <string name="voice_commands_help_send_image_description">Kirjeldab fookuses olevat pilti ja saadab kirjelduse sõnumina</string>
+    <string name="voice_commands_help_send_screen_description">Kirjeldab ekraani ja saadab kirjelduse sõnumina</string>
+    <string name="voice_commands_help_send_previous_description">Saadab eelmise käsu tulemuse, näiteks kirjelduse</string>
+    <string name="voice_commands_help_copy_result_description">Kopeerib eelmise käsu tulemuse või viimasena kõneldud fraasi</string>
+    <string name="voice_commands_help_wait_description">Ootab enne järgmist käsku</string>
+    <string name="voice_commands_help_chain">Öelge mitu käsku järjest, ühendatuna ühega järgmistest: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Näiteks: „avakuva ja siis ava Sõnumid”.</string>
+    <string name="voice_commands_help_placeholder_target">SIHT</string>
+    <string name="voice_commands_help_placeholder_units">ÜHIKUD</string>
+    <string name="voice_commands_help_placeholder_unit">ÜHIK</string>
+    <string name="voice_commands_help_placeholder_who">NIMI</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NIMI SÕNUM</string>
+    <string name="voice_commands_help_placeholder_text">TEKST</string>
+    <string name="voice_commands_help_placeholder_app">RAKENDUS</string>
+    <string name="voice_commands_help_placeholder_number">NUMBER</string>
+    <string name="voice_commands_help_placeholder_command">KÄSK</string>
+    <string name="voice_commands_help_placeholder_label">ÜKSUS</string>
 </resources>

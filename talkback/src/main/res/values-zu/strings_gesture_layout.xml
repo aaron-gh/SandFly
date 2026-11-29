@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Umugqa <xliff:g id="row">%1$d</xliff:g> kokungu-<xliff:g id="row_count">%2$d</xliff:g>, ikholomu <xliff:g id="column">%3$d</xliff:g> kokungu-<xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Asikho isikhundla</string>
     <string name="gesture_layout_blackberry">Ukunyakaza kwe-BlackBerry</string>
+    <string name="gesture_layout_import_title">Shintsha ukunyakaza?</string>
+    <string name="gesture_layout_import_message">Ukunyakaza okusefayeleni kuthatha indawo yokunyakaza kwe-<xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Ukunyakaza okungekho efayeleni akushintshi.</string>
 </resources>

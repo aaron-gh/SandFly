@@ -81,4 +81,11 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> vlastného braillovského znaku</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> vlastných braillovských znakov</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Profily gest za prvým</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gesto</item>
+        <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> gestá</item>
+        <item quantity="many"><xliff:g id="count" example="1.5">%d</xliff:g> gesta</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> gest</item>
+    </plurals>
 </resources>

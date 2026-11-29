@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">فقط عندما يكون وضع الطيران مفعَّلاً</string>
     <string name="status_item_hidden_screen">الشاشة المعتّمة</string>
     <string name="status_item_hidden_screen_summary">فقط عند تعتيم الشاشة</string>
+    <string name="template_status_week_number">الأسبوع <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">يوم الأسبوع</string>
+    <string name="status_item_date">التاريخ</string>
+    <string name="status_item_week_number">رقم الأسبوع</string>
 </resources>

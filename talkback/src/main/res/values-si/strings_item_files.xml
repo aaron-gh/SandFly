@@ -61,4 +61,9 @@
         <item quantity="one">අභිරුචි බ්‍රේල් අනුලකුණු <xliff:g id="count" example="1">%d</xliff:g></item>
         <item quantity="other">අභිරුචි බ්‍රේල් අනුලකුණු <xliff:g id="count" example="2">%d</xliff:g></item>
     </plurals>
+    <string name="item_file_problem_other_profiles">පළමුවැන්නෙන් පසු ඉංගිත පැතිකඩ</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one">ඉංගිත <xliff:g id="count" example="1">%d</xliff:g></item>
+        <item quantity="other">ඉංගිත <xliff:g id="count" example="2">%d</xliff:g></item>
+    </plurals>
 </resources>

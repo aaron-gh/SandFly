@@ -51,4 +51,8 @@
     <plurals name="item_file_count_braille_characters">
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> aksara braille tersuai</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Profil gerak isyarat selepas yang pertama</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gerak isyarat</item>
+    </plurals>
 </resources>

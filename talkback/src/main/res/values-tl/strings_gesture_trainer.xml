@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Mga spread</string>
     <string name="gesture_trainer_kind_rotate">Mga pag-ikot</string>
     <string name="gesture_trainer_kind_scrub">Mga scrub</string>
+    <string name="gesture_trainer_try_gesture">Subukan ang galaw</string>
 </resources>

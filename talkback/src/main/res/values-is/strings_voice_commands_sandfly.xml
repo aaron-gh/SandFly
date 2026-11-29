@@ -301,4 +301,44 @@
         <item>nítján</item>
         <item>tuttugu</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Allar setningar eru taldar upp í Hjálp og ábendingar, Notendahandbók, Viðauka C: Raddskipanir.</string>
+    <string name="voice_commands_help_text_field_title">Texti í textareit</string>
+    <string name="voice_commands_help_text_field_description">Færa bendilinn og velja, afrita, klippa eða eyða texta um tiltekinn fjölda orða, setninga og fleira</string>
+    <string name="voice_commands_help_text_field_units">Þetta á við textareitinn sem er með innsláttarfókus. EININGAR eru tala, til dæmis 3 eða fimm, og eitt af eftirfarandi: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. EINING er eitt af eftirfarandi: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Færir bendilinn áfram um einingarnar, til dæmis „næstu 3 orð“</string>
+    <string name="voice_commands_help_text_previous_description">Færir bendilinn aftur um einingarnar, til dæmis „til vinstri fimm orð“</string>
+    <string name="voice_commands_help_text_start_description">Færir bendilinn í upphaf einingarinnar eða textans</string>
+    <string name="voice_commands_help_text_end_description">Færir bendilinn í enda einingarinnar eða textans</string>
+    <string name="voice_commands_help_text_move_description">MARK er ein af setningunum hér að ofan, til dæmis „færa til vinstri fimm orð“ eða „farðu í enda línu“</string>
+    <string name="voice_commands_help_text_select_description">Velur textann frá bendlinum, til dæmis „veldu næstu 2 orð“, eða texta í reitnum</string>
+    <string name="voice_commands_help_text_copy_description">Afritar textann frá bendlinum, til dæmis „afritaðu fyrri setningu“, eða texta í reitnum</string>
+    <string name="voice_commands_help_text_cut_description">Klippir textann frá bendlinum, til dæmis „klipptu í lok málsgreinar“</string>
+    <string name="voice_commands_help_text_delete_description">Eyðir textanum frá bendlinum, til dæmis „eyddu síðustu 5 orðum“</string>
+    <string name="voice_commands_help_type_description">Slær inn textann</string>
+    <string name="voice_commands_help_new_line_description">Slær inn nýja línu, eða framkvæmir aðgerð reits sem er ein lína</string>
+    <string name="voice_commands_help_more_title">Forrit, símtöl, skilaboð og fleira</string>
+    <string name="voice_commands_help_more_description">Opna forrit, keyra skipanir, hringja, senda skilaboð, lýsa skjánum og tengja skipanir saman</string>
+    <string name="voice_commands_help_open_description">Opnar forritið</string>
+    <string name="voice_commands_help_run_description">Keyrir skipunina, fjölvann eða skriftuskipunina með þessu heiti</string>
+    <string name="voice_commands_help_tap_description">Virkjar atriðið á skjánum með þessu heiti</string>
+    <string name="voice_commands_help_call_description">Hringir í tengilið eða símanúmer</string>
+    <string name="voice_commands_help_message_description">Skrifar skilaboð og les þau upp; „já“ sendir þau</string>
+    <string name="voice_commands_help_describe_screen_description">Lýsir skjánum</string>
+    <string name="voice_commands_help_describe_image_description">Lýsir myndinni sem er með fókus</string>
+    <string name="voice_commands_help_send_image_description">Lýsir myndinni sem er með fókus og sendir lýsinguna sem skilaboð</string>
+    <string name="voice_commands_help_send_screen_description">Lýsir skjánum og sendir lýsinguna sem skilaboð</string>
+    <string name="voice_commands_help_send_previous_description">Sendir niðurstöðu skipunarinnar á undan, til dæmis lýsingu</string>
+    <string name="voice_commands_help_copy_result_description">Afritar niðurstöðu skipunarinnar á undan, eða síðustu setningu sem var sögð</string>
+    <string name="voice_commands_help_wait_description">Bíður fyrir næstu skipun</string>
+    <string name="voice_commands_help_chain">Segðu nokkrar skipanir hverja á eftir annarri, tengdar með einu af eftirfarandi: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Til dæmis: „farðu á heimaskjá og svo opnaðu Skilaboð“.</string>
+    <string name="voice_commands_help_placeholder_target">MARK</string>
+    <string name="voice_commands_help_placeholder_units">EININGAR</string>
+    <string name="voice_commands_help_placeholder_unit">EINING</string>
+    <string name="voice_commands_help_placeholder_who">NAFN</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NAFN SKILABOÐ</string>
+    <string name="voice_commands_help_placeholder_text">TEXTI</string>
+    <string name="voice_commands_help_placeholder_app">FORRIT</string>
+    <string name="voice_commands_help_placeholder_number">TALA</string>
+    <string name="voice_commands_help_placeholder_command">SKIPUN</string>
+    <string name="voice_commands_help_placeholder_label">ATRIÐI</string>
 </resources>

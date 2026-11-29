@@ -283,4 +283,44 @@
         <item>പത്തൊമ്പത്</item>
         <item>ഇരുപത്</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">എല്ലാ വാചകങ്ങളും സഹായവും പ്രതികരണവും, ഉപയോക്തൃ ഗൈഡ്, അനുബന്ധം C: ശബ്‌ദ കമാൻഡുകൾ എന്നതിൽ നൽകിയിരിക്കുന്നു.</string>
+    <string name="voice_commands_help_text_field_title">ടെക്സ്റ്റ് ഫീൽഡിലെ ടെക്സ്റ്റ്</string>
+    <string name="voice_commands_help_text_field_description">നിശ്ചിത എണ്ണം വാക്കുകൾ, വാക്യങ്ങൾ എന്നിവ അനുസരിച്ച് കഴ്‌സർ നീക്കുകയും ടെക്സ്റ്റ് തിരഞ്ഞെടുക്കുകയോ പകർത്തുകയോ മുറിക്കുകയോ ഇല്ലാതാക്കുകയോ ചെയ്യുക</string>
+    <string name="voice_commands_help_text_field_units">ഇവ ഇൻപുട്ട് ഫോക്കസുള്ള ടെക്സ്റ്റ് ഫീൽഡിൽ പ്രവർത്തിക്കുന്നു. യൂണിറ്റുകൾ എന്നത് 3 അല്ലെങ്കിൽ അഞ്ച് പോലുള്ള ഒരു സംഖ്യയും ഇവയിലൊന്നുമാണ്: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. യൂണിറ്റ് എന്നത് ഇവയിലൊന്നാണ്: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">യൂണിറ്റുകൾ അനുസരിച്ച് കഴ്‌സർ മുന്നോട്ട് നീക്കുന്നു, ഉദാ. “അടുത്ത 3 വാക്കുകൾ”</string>
+    <string name="voice_commands_help_text_previous_description">യൂണിറ്റുകൾ അനുസരിച്ച് കഴ്‌സർ പിന്നോട്ട് നീക്കുന്നു, ഉദാ. “ഇടത്തേക്ക് അഞ്ച് വാക്കുകൾ”</string>
+    <string name="voice_commands_help_text_start_description">കഴ്‌സർ യൂണിറ്റിന്റെ അല്ലെങ്കിൽ ടെക്സ്റ്റിന്റെ തുടക്കത്തിലേക്ക് നീക്കുന്നു</string>
+    <string name="voice_commands_help_text_end_description">കഴ്‌സർ യൂണിറ്റിന്റെ അല്ലെങ്കിൽ ടെക്സ്റ്റിന്റെ അവസാനത്തിലേക്ക് നീക്കുന്നു</string>
+    <string name="voice_commands_help_text_move_description">ലക്ഷ്യം എന്നത് മുകളിലുള്ള വാചകങ്ങളിൽ ഒന്നാണ്, ഉദാ. “കഴ്‌സർ ഇടത്തേക്ക് അഞ്ച് വാക്കുകൾ നീക്കുക” അല്ലെങ്കിൽ “വരി അവസാനത്തിലേക്ക് പോകുക”</string>
+    <string name="voice_commands_help_text_select_description">കഴ്‌സർ മുതലുള്ള ടെക്സ്റ്റ് തിരഞ്ഞെടുക്കുന്നു, ഉദാ. “അടുത്ത 2 വാക്കുകൾ തിരഞ്ഞെടുക്കുക”, അല്ലെങ്കിൽ ഫീൽഡിലെ ഒരു ടെക്സ്റ്റ്</string>
+    <string name="voice_commands_help_text_copy_description">കഴ്‌സർ മുതലുള്ള ടെക്സ്റ്റ് പകർത്തുന്നു, ഉദാ. “മുമ്പത്തെ വാക്യം പകർത്തുക”, അല്ലെങ്കിൽ ഫീൽഡിലെ ഒരു ടെക്സ്റ്റ്</string>
+    <string name="voice_commands_help_text_cut_description">കഴ്‌സർ മുതലുള്ള ടെക്സ്റ്റ് മുറിക്കുന്നു, ഉദാ. “ഖണ്ഡിക അവസാനത്തിലേക്ക് മുറിക്കുക”</string>
+    <string name="voice_commands_help_text_delete_description">കഴ്‌സർ മുതലുള്ള ടെക്സ്റ്റ് ഇല്ലാതാക്കുന്നു, ഉദാ. “അവസാനത്തെ 5 വാക്കുകൾ ഇല്ലാതാക്കുക”</string>
+    <string name="voice_commands_help_type_description">ടെക്സ്റ്റ് ടൈപ്പ് ചെയ്യുന്നു</string>
+    <string name="voice_commands_help_new_line_description">പുതിയ വരി ടൈപ്പ് ചെയ്യുന്നു, അല്ലെങ്കിൽ ഒറ്റ വരി ഫീൽഡിന്റെ പ്രവർത്തനം നടത്തുന്നു</string>
+    <string name="voice_commands_help_more_title">ആപ്പുകൾ, കോളുകൾ, സന്ദേശങ്ങൾ എന്നിവയും മറ്റും</string>
+    <string name="voice_commands_help_more_description">ആപ്പുകൾ തുറക്കുക, കമാൻഡുകൾ റൺ ചെയ്യുക, വിളിക്കുക, സന്ദേശങ്ങൾ അയയ്ക്കുക, സ്‌ക്രീൻ വിവരിക്കുക, കമാൻഡുകൾ ചേർത്ത് പറയുക</string>
+    <string name="voice_commands_help_open_description">ആപ്പ് തുറക്കുന്നു</string>
+    <string name="voice_commands_help_run_description">ആ പേരുള്ള കമാൻഡ്, മാക്രോ അല്ലെങ്കിൽ സ്ക്രിപ്റ്റ് കമാൻഡ് റൺ ചെയ്യുന്നു</string>
+    <string name="voice_commands_help_tap_description">സ്‌ക്രീനിലെ ആ പേരുള്ള ഇനം സജീവമാക്കുന്നു</string>
+    <string name="voice_commands_help_call_description">ഒരു കോൺടാക്റ്റിനെയോ ഫോൺ നമ്പറിനെയോ വിളിക്കുന്നു</string>
+    <string name="voice_commands_help_message_description">സന്ദേശം എഴുതി വായിച്ച് കേൾപ്പിക്കുന്നു; അതെ എന്ന് പറഞ്ഞാൽ അയയ്ക്കുന്നു</string>
+    <string name="voice_commands_help_describe_screen_description">സ്‌ക്രീൻ വിവരിക്കുന്നു</string>
+    <string name="voice_commands_help_describe_image_description">ഫോക്കസ് ചെയ്‌ത ചിത്രം വിവരിക്കുന്നു</string>
+    <string name="voice_commands_help_send_image_description">ഫോക്കസ് ചെയ്‌ത ചിത്രം വിവരിച്ച് വിവരണം സന്ദേശമായി അയയ്ക്കുന്നു</string>
+    <string name="voice_commands_help_send_screen_description">സ്‌ക്രീൻ വിവരിച്ച് വിവരണം സന്ദേശമായി അയയ്ക്കുന്നു</string>
+    <string name="voice_commands_help_send_previous_description">മുമ്പത്തെ കമാൻഡിന്റെ ഫലം അയയ്ക്കുന്നു, ഉദാ. ഒരു വിവരണം</string>
+    <string name="voice_commands_help_copy_result_description">മുമ്പത്തെ കമാൻഡിന്റെ ഫലം അല്ലെങ്കിൽ അവസാനം സംസാരിച്ച വാചകം പകർത്തുന്നു</string>
+    <string name="voice_commands_help_wait_description">അടുത്ത കമാൻഡിന് മുമ്പ് കാത്തിരിക്കുന്നു</string>
+    <string name="voice_commands_help_chain">ഇവയിലൊന്ന് ഉപയോഗിച്ച് ചേർത്ത് നിരവധി കമാൻഡുകൾ ഒന്നിനുപുറകെ ഒന്നായി പറയുക: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. ഉദാഹരണത്തിന്: “ഹോമിലേക്ക് പോകുക ശേഷം സന്ദേശങ്ങൾ തുറക്കൂ”.</string>
+    <string name="voice_commands_help_placeholder_target">ലക്ഷ്യം</string>
+    <string name="voice_commands_help_placeholder_units">യൂണിറ്റുകൾ</string>
+    <string name="voice_commands_help_placeholder_unit">യൂണിറ്റ്</string>
+    <string name="voice_commands_help_placeholder_who">പേര്</string>
+    <string name="voice_commands_help_placeholder_who_and_text">പേര് സന്ദേശം</string>
+    <string name="voice_commands_help_placeholder_text">ടെക്സ്റ്റ്</string>
+    <string name="voice_commands_help_placeholder_app">ആപ്പ്</string>
+    <string name="voice_commands_help_placeholder_number">നമ്പർ</string>
+    <string name="voice_commands_help_placeholder_command">കമാൻഡ്</string>
+    <string name="voice_commands_help_placeholder_label">ഇനം</string>
 </resources>

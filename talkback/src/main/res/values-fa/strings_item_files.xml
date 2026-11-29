@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> نویسه بریل سفارشی</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> نویسه بریل سفارشی</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">نمایه‌های اشاره بعد از اولین نمایه</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> اشاره</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> اشاره</item>
+    </plurals>
 </resources>

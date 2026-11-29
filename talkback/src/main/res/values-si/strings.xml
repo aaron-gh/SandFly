@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">පහළ කෙළවර මෙනුවක් ලෙස භාවිතා කරන්න</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ඉහළ කෙළවර</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, පහළ කෙළවර</string>
+    <string name="summary_pref_play_installer_not_recorded">ක්‍රියාත්මකයි, නමුත් SandFly Shizuku හරහා නැවත ස්ථාපනය වූ විට Android, Google Play ස්ථාපකය ලෙස සටහන් කළේ නැත.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">අවසන් වරට කථනය කළ වැකිකඩ පසුරු පුවරුවට එක් කරන්න</string>
+    <string name="shortcut_copy_to_start_of_document">ලේඛනයේ ආරම්භය දක්වා පිටපත් කරන්න</string>
+    <string name="shortcut_copy_to_end_of_document">ලේඛනයේ අවසානය දක්වා පිටපත් කරන්න</string>
+    <string name="shortcut_delete_to_start_of_document">ලේඛනයේ ආරම්භය දක්වා මකන්න</string>
+    <string name="shortcut_delete_to_end_of_document">ලේඛනයේ අවසානය දක්වා මකන්න</string>
+    <string name="shortcut_previous_keyboard">පෙර යතුරු පුවරුව</string>
+    <string name="clipboard_history_settings">සැකසීම්</string>
+    <string name="clipboard_history_max_entries">උපරිම පෙළ, 1 සිට <xliff:g id="max" example="5000">%1$d</xliff:g> දක්වා</string>
+    <string name="clipboard_history_days">තබා ගන්නා දින</string>
+    <string name="clipboard_history_days_unlimited">අසීමිත</string>
+    <string name="title_pref_tap_hold_time">තට්ටු කර අල්ලාගෙන සිටින කාලය</string>
+    <string name="title_pref_android_gesture_navigation">Android සංචාලන ඉංගිත භාවිත කරන්න</string>
+    <string name="summary_pref_android_gesture_navigation">පහළ, වම් සහ දකුණු දාරවලින් කරන ස්වයිප් Android වෙත යවයි. දාර සහ කොන් ඉංගිත ක්‍රියාවිරහිත කරයි.</string>
 </resources>

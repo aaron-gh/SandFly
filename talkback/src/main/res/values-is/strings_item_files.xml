@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> sérsniðinn blindraletursstafur</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> sérsniðnir blindraletursstafir</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Bendingasnið á eftir því fyrsta</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> bending</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> bendingar</item>
+    </plurals>
 </resources>

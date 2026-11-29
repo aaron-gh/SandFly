@@ -36,4 +36,11 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> власних символів Брайля</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> власного символу Брайля</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Профілі жестів після першого</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> жест</item>
+        <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> жести</item>
+        <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> жестів</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> жесту</item>
+    </plurals>
 </resources>

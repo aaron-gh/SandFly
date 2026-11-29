@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Օգտագործե՞լ BlackBerry-ի ժեստերը</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-ի ժեստերը նման են BlackBerry 10-ի էկրանի ընթերցիչի ժեստերին։ Եթե BlackBerry 10 չեք օգտագործել, դրանք հավանաբար անծանոթ կլինեն։ Վերադառնալու համար Ժեստեր > Ժեստերի դասավորություն բաժնում ընտրեք SandFly-ի ժեստեր։</string>
     <string name="blackberry_gestures_confirm_button">Օգտագործել</string>
+    <string name="quick_tasks_not_included">Արագ առաջադրանքներում չէ</string>
+    <string name="title_pref_reset_quick_tasks">Վերակայել Արագ առաջադրանքները</string>
+    <string name="quick_tasks_reset_confirm">Վերակայե՞լ Արագ առաջադրանքները կանխադրված հրամաններին</string>
 </resources>

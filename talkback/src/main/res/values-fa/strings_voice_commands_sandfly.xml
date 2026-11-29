@@ -304,4 +304,44 @@
         <item>نوزده</item>
         <item>بیست</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">همه عبارت‌ها در راهنما و بازخورد، راهنمای کاربر، پیوست C: فرمان‌های صوتی فهرست شده‌اند.</string>
+    <string name="voice_commands_help_text_field_title">متن در فیلد متنی</string>
+    <string name="voice_commands_help_text_field_description">حرکت دادن مکان‌نما، و انتخاب، کپی، برش یا حذف متن به تعداد واژه‌ها، جمله‌ها و موارد دیگر</string>
+    <string name="voice_commands_help_text_field_units">این عبارت‌ها روی فیلد متنی دارای تمرکز ورودی عمل می‌کنند. واحدها یک عدد است، مانند ۳ یا پنج، به‌همراه یکی از این‌ها: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. واحد یکی از این‌هاست: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">مکان‌نما را به اندازه واحدها به جلو می‌برد، مانند «۳ کلمه بعدی»</string>
+    <string name="voice_commands_help_text_previous_description">مکان‌نما را به اندازه واحدها به عقب می‌برد، مانند «به عقب پنج کلمه»</string>
+    <string name="voice_commands_help_text_start_description">مکان‌نما را به ابتدای واحد یا متن می‌برد</string>
+    <string name="voice_commands_help_text_end_description">مکان‌نما را به انتهای واحد یا متن می‌برد</string>
+    <string name="voice_commands_help_text_move_description">مقصد یکی از عبارت‌های بالا است، مانند «مکان‌نما را به عقب پنج کلمه ببر» یا «به انتهای خط برو»</string>
+    <string name="voice_commands_help_text_select_description">متن را از مکان‌نما انتخاب می‌کند، مانند «۲ کلمه بعدی را انتخاب کن»، یا متنی را در فیلد</string>
+    <string name="voice_commands_help_text_copy_description">متن را از مکان‌نما کپی می‌کند، مانند «جمله قبلی را کپی کن»، یا متنی را در فیلد</string>
+    <string name="voice_commands_help_text_cut_description">متن را از مکان‌نما برش می‌دهد، مانند «تا انتهای پاراگراف را برش بده»</string>
+    <string name="voice_commands_help_text_delete_description">متن را از مکان‌نما حذف می‌کند، مانند «۵ کلمه آخر را حذف کن»</string>
+    <string name="voice_commands_help_type_description">متن را تایپ می‌کند</string>
+    <string name="voice_commands_help_new_line_description">خط جدیدی تایپ می‌کند، یا کنش فیلد یک‌خطی را انجام می‌دهد</string>
+    <string name="voice_commands_help_more_title">برنامه‌ها، تماس‌ها، پیام‌ها و موارد دیگر</string>
+    <string name="voice_commands_help_more_description">باز کردن برنامه‌ها، اجرای فرمان‌ها، تماس، ارسال پیام، شرح صفحه‌نمایش و زنجیره کردن فرمان‌ها</string>
+    <string name="voice_commands_help_open_description">برنامه را باز می‌کند</string>
+    <string name="voice_commands_help_run_description">فرمان، ماکرو یا فرمان اسکریپت با آن نام را اجرا می‌کند</string>
+    <string name="voice_commands_help_tap_description">مورد روی صفحه با آن نام را فعال می‌کند</string>
+    <string name="voice_commands_help_call_description">با یک مخاطب یا شماره تلفن تماس می‌گیرد</string>
+    <string name="voice_commands_help_message_description">پیامی می‌نویسد و آن را می‌خواند؛ با گفتن «بله» ارسال می‌شود</string>
+    <string name="voice_commands_help_describe_screen_description">صفحه‌نمایش را شرح می‌دهد</string>
+    <string name="voice_commands_help_describe_image_description">تصویر متمرکز را شرح می‌دهد</string>
+    <string name="voice_commands_help_send_image_description">تصویر متمرکز را شرح می‌دهد و شرح را به‌صورت پیام می‌فرستد</string>
+    <string name="voice_commands_help_send_screen_description">صفحه‌نمایش را شرح می‌دهد و شرح را به‌صورت پیام می‌فرستد</string>
+    <string name="voice_commands_help_send_previous_description">نتیجه فرمان قبلی را می‌فرستد، مانند یک شرح</string>
+    <string name="voice_commands_help_copy_result_description">نتیجه فرمان قبلی یا آخرین عبارت گفته‌شده را کپی می‌کند</string>
+    <string name="voice_commands_help_wait_description">قبل از فرمان بعدی صبر می‌کند</string>
+    <string name="voice_commands_help_chain">چند فرمان را پشت سر هم بگویید که با یکی از این‌ها به هم وصل شده‌اند: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. برای مثال: «صفحه اصلی و سپس پیام‌ها را باز کن».</string>
+    <string name="voice_commands_help_placeholder_target">مقصد</string>
+    <string name="voice_commands_help_placeholder_units">واحدها</string>
+    <string name="voice_commands_help_placeholder_unit">واحد</string>
+    <string name="voice_commands_help_placeholder_who">نام</string>
+    <string name="voice_commands_help_placeholder_who_and_text">نام پیام</string>
+    <string name="voice_commands_help_placeholder_text">متن</string>
+    <string name="voice_commands_help_placeholder_app">برنامه</string>
+    <string name="voice_commands_help_placeholder_number">عدد</string>
+    <string name="voice_commands_help_placeholder_command">فرمان</string>
+    <string name="voice_commands_help_placeholder_label">مورد</string>
 </resources>

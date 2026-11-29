@@ -57,4 +57,8 @@
     <string name="status_item_airplane_mode_summary" tools:ignore="MissingTranslation">仅当飞行模式开启时</string>
     <string name="status_item_hidden_screen">屏幕画面已隐藏</string>
     <string name="status_item_hidden_screen_summary">仅在屏幕画面隐藏时</string>
+    <string name="template_status_week_number">第 <xliff:g id="week" example="48">%1$d</xliff:g> 周</string>
+    <string name="status_item_day_of_week">星期</string>
+    <string name="status_item_date">日期</string>
+    <string name="status_item_week_number">周数</string>
 </resources>

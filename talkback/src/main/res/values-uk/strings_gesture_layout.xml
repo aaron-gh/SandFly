@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">Рядок <xliff:g id="row">%1$d</xliff:g> з <xliff:g id="row_count">%2$d</xliff:g>, стовпець <xliff:g id="column">%3$d</xliff:g> з <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Немає позиції</string>
     <string name="gesture_layout_blackberry">Жести BlackBerry</string>
+    <string name="gesture_layout_import_title">Замінити жести?</string>
+    <string name="gesture_layout_import_message">Жести з файлу замінюють жести набору «<xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>». Жести, яких немає у файлі, не змінюються.</string>
 </resources>

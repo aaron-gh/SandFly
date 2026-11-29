@@ -318,4 +318,5 @@
     <string name="gesture_trainer_kind_spread">Rozsunięcia palców</string>
     <string name="gesture_trainer_kind_rotate">Obroty</string>
     <string name="gesture_trainer_kind_scrub">Wycieranie</string>
+    <string name="gesture_trainer_try_gesture">Wypróbuj gest</string>
 </resources>

@@ -308,4 +308,44 @@
         <item>mười chín|19</item>
         <item>hai mươi|20</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Mọi cụm từ đều có trong Trợ giúp và phản hồi, Hướng dẫn sử dụng, Phụ lục C: Lệnh thoại.</string>
+    <string name="voice_commands_help_text_field_title">Văn bản trong trường văn bản</string>
+    <string name="voice_commands_help_text_field_description">Di chuyển con trỏ, và chọn, sao chép, cắt hoặc xóa văn bản theo một số từ, câu và nhiều đơn vị khác</string>
+    <string name="voice_commands_help_text_field_units">Các lệnh này áp dụng cho trường văn bản có tiêu điểm nhập. SỐ ĐƠN VỊ là một số, chẳng hạn như 3 hoặc năm, và một trong các từ: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ĐƠN VỊ là một trong các từ: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Di chuyển con trỏ tới theo số đơn vị, chẳng hạn như “3 từ tiếp theo”</string>
+    <string name="voice_commands_help_text_previous_description">Di chuyển con trỏ lùi theo số đơn vị, chẳng hạn như “sang trái năm từ”</string>
+    <string name="voice_commands_help_text_start_description">Di chuyển con trỏ đến đầu đơn vị hoặc đầu văn bản</string>
+    <string name="voice_commands_help_text_end_description">Di chuyển con trỏ đến cuối đơn vị hoặc cuối văn bản</string>
+    <string name="voice_commands_help_text_move_description">ĐÍCH là một trong các cụm từ ở trên, chẳng hạn như “di chuyển sang trái năm từ” hoặc “đi đến cuối dòng”</string>
+    <string name="voice_commands_help_text_select_description">Chọn văn bản từ con trỏ, chẳng hạn như “chọn 2 từ tiếp theo”, hoặc một văn bản trong trường</string>
+    <string name="voice_commands_help_text_copy_description">Sao chép văn bản từ con trỏ, chẳng hạn như “sao chép câu trước”, hoặc một văn bản trong trường</string>
+    <string name="voice_commands_help_text_cut_description">Cắt văn bản từ con trỏ, chẳng hạn như “cắt đến cuối đoạn”</string>
+    <string name="voice_commands_help_text_delete_description">Xóa văn bản từ con trỏ, chẳng hạn như “xóa 5 từ trước”</string>
+    <string name="voice_commands_help_type_description">Nhập văn bản</string>
+    <string name="voice_commands_help_new_line_description">Nhập một dòng mới, hoặc thực hiện thao tác của trường một dòng</string>
+    <string name="voice_commands_help_more_title">Ứng dụng, cuộc gọi, tin nhắn và nhiều hơn</string>
+    <string name="voice_commands_help_more_description">Mở ứng dụng, chạy lệnh, gọi điện, gửi tin nhắn, mô tả màn hình và nối các lệnh</string>
+    <string name="voice_commands_help_open_description">Mở ứng dụng</string>
+    <string name="voice_commands_help_run_description">Chạy lệnh, macro hoặc lệnh tập lệnh có tên đó</string>
+    <string name="voice_commands_help_tap_description">Kích hoạt mục trên màn hình có tên đó</string>
+    <string name="voice_commands_help_call_description">Gọi cho một người liên hệ hoặc một số điện thoại</string>
+    <string name="voice_commands_help_message_description">Soạn tin nhắn và đọc lại; nói “có” để gửi</string>
+    <string name="voice_commands_help_describe_screen_description">Mô tả màn hình</string>
+    <string name="voice_commands_help_describe_image_description">Mô tả hình ảnh đang được lấy tiêu điểm</string>
+    <string name="voice_commands_help_send_image_description">Mô tả hình ảnh đang được lấy tiêu điểm và gửi nội dung mô tả dưới dạng tin nhắn</string>
+    <string name="voice_commands_help_send_screen_description">Mô tả màn hình và gửi nội dung mô tả dưới dạng tin nhắn</string>
+    <string name="voice_commands_help_send_previous_description">Gửi kết quả của lệnh trước, chẳng hạn như một nội dung mô tả</string>
+    <string name="voice_commands_help_copy_result_description">Sao chép kết quả của lệnh trước, hoặc cụm từ được nói gần đây nhất</string>
+    <string name="voice_commands_help_wait_description">Chờ trước lệnh tiếp theo</string>
+    <string name="voice_commands_help_chain">Nói nhiều lệnh nối tiếp nhau, nối bằng một trong các từ: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Ví dụ: “về màn hình chính rồi mở Messages”.</string>
+    <string name="voice_commands_help_placeholder_target">ĐÍCH</string>
+    <string name="voice_commands_help_placeholder_units">SỐ ĐƠN VỊ</string>
+    <string name="voice_commands_help_placeholder_unit">ĐƠN VỊ</string>
+    <string name="voice_commands_help_placeholder_who">TÊN</string>
+    <string name="voice_commands_help_placeholder_who_and_text">TÊN TIN NHẮN</string>
+    <string name="voice_commands_help_placeholder_text">VĂN BẢN</string>
+    <string name="voice_commands_help_placeholder_app">ỨNG DỤNG</string>
+    <string name="voice_commands_help_placeholder_number">SỐ</string>
+    <string name="voice_commands_help_placeholder_command">LỆNH</string>
+    <string name="voice_commands_help_placeholder_label">MỤC</string>
 </resources>

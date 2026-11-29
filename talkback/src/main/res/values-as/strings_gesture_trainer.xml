@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">মেলি দিয়া</string>
     <string name="gesture_trainer_kind_rotate">ঘূৰোৱা</string>
     <string name="gesture_trainer_kind_scrub">ঘঁহা</string>
+    <string name="gesture_trainer_try_gesture">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ চেষ্টা কৰক</string>
 </resources>

@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g> න් <xliff:g id="row">%1$d</xliff:g> වන පේළිය, <xliff:g id="column_count">%4$d</xliff:g> න් <xliff:g id="column">%3$d</xliff:g> වන තීරුව</string>
     <string name="speak_position_none">ස්ථානයක් නැත</string>
     <string name="gesture_layout_blackberry">BlackBerry ඉංගිත</string>
+    <string name="gesture_layout_import_title">ඉංගිත ප්‍රතිස්ථාපනය කරන්නද?</string>
+    <string name="gesture_layout_import_message">ගොනුවේ ඉංගිත <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> හි ඉංගිත ප්‍රතිස්ථාපනය කරයි. ගොනුවේ නැති ඉංගිත වෙනස් නොවේ.</string>
 </resources>

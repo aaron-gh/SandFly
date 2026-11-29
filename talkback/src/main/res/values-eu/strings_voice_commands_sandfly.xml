@@ -293,4 +293,44 @@
         <item>hemeretzi</item>
         <item>hogei</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Esaldi guztiak hemen daude: Laguntza eta iritziak, Erabiltzailearen gida, C eranskina: Ahozko aginduak.</string>
+    <string name="voice_commands_help_text_field_title">Testu-eremu bateko testua</string>
+    <string name="voice_commands_help_text_field_description">Mugitu kurtsorea, eta hautatu, kopiatu, ebaki edo ezabatu testua hitz, esaldi eta beste unitate kopuru batean</string>
+    <string name="voice_commands_help_text_field_units">Idazteko fokua duen testu-eremuan aplikatzen dira. UNITATEAK zenbaki bat da, adibidez 3 edo bost, eta hauetako bat: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. UNITATEA hauetako bat da: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Kurtsorea unitateetan aurrera eramaten du; adibidez, «hurrengo 3 hitzak»</string>
+    <string name="voice_commands_help_text_previous_description">Kurtsorea unitateetan atzera eramaten du; adibidez, «ezkerrera bost hitz»</string>
+    <string name="voice_commands_help_text_start_description">Kurtsorea unitatearen edo testuaren hasierara eramaten du</string>
+    <string name="voice_commands_help_text_end_description">Kurtsorea unitatearen edo testuaren amaierara eramaten du</string>
+    <string name="voice_commands_help_text_move_description">HELBURUA goiko esaldietako bat da; adibidez, «mugitu kurtsorea ezkerrera bost hitz» edo «joan lerroaren amaierara»</string>
+    <string name="voice_commands_help_text_select_description">Kurtsoretik abiatuta testua hautatzen du (adibidez, «hautatu hurrengo 2 hitzak»), edo eremuko testu bat</string>
+    <string name="voice_commands_help_text_copy_description">Kurtsoretik abiatuta testua kopiatzen du (adibidez, «kopiatu aurreko esaldia»), edo eremuko testu bat</string>
+    <string name="voice_commands_help_text_cut_description">Kurtsoretik abiatuta testua ebakitzen du; adibidez, «ebaki paragrafoaren amaierara»</string>
+    <string name="voice_commands_help_text_delete_description">Kurtsoretik abiatuta testua ezabatzen du; adibidez, «ezabatu azken 5 hitzak»</string>
+    <string name="voice_commands_help_type_description">Testua idazten du</string>
+    <string name="voice_commands_help_new_line_description">Lerro berri bat idazten du, edo lerro bakarreko eremuaren ekintza gauzatzen du</string>
+    <string name="voice_commands_help_more_title">Aplikazioak, deiak, mezuak eta beste</string>
+    <string name="voice_commands_help_more_description">Ireki aplikazioak, exekutatu aginduak, deitu, bidali mezuak, azaldu pantaila eta kateatu aginduak</string>
+    <string name="voice_commands_help_open_description">Aplikazioa irekitzen du</string>
+    <string name="voice_commands_help_run_description">Izen hori duen agindua, makroa edo scriptaren agindua exekutatzen du</string>
+    <string name="voice_commands_help_tap_description">Izen hori duen pantailako elementua aktibatzen du</string>
+    <string name="voice_commands_help_call_description">Kontaktu bati edo telefono-zenbaki bati deitzen dio</string>
+    <string name="voice_commands_help_message_description">Mezu bat idazten du eta ozen irakurtzen du; «bai» esanez gero, bidali egiten da</string>
+    <string name="voice_commands_help_describe_screen_description">Pantaila azaltzen du</string>
+    <string name="voice_commands_help_describe_image_description">Fokuratutako irudia azaltzen du</string>
+    <string name="voice_commands_help_send_image_description">Fokuratutako irudia azaltzen du eta azalpena mezu gisa bidaltzen du</string>
+    <string name="voice_commands_help_send_screen_description">Pantaila azaltzen du eta azalpena mezu gisa bidaltzen du</string>
+    <string name="voice_commands_help_send_previous_description">Aurreko aginduaren emaitza bidaltzen du, adibidez azalpen bat</string>
+    <string name="voice_commands_help_copy_result_description">Aurreko aginduaren emaitza edo esandako azken esaldia kopiatzen du</string>
+    <string name="voice_commands_help_wait_description">Itxaron egiten du hurrengo aginduaren aurretik</string>
+    <string name="voice_commands_help_chain">Esan hainbat agindu bata bestearen atzetik, hauetako batekin lotuta: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Adibidez: «orri nagusia eta gero ireki Mezuak».</string>
+    <string name="voice_commands_help_placeholder_target">HELBURUA</string>
+    <string name="voice_commands_help_placeholder_units">UNITATEAK</string>
+    <string name="voice_commands_help_placeholder_unit">UNITATEA</string>
+    <string name="voice_commands_help_placeholder_who">IZENA</string>
+    <string name="voice_commands_help_placeholder_who_and_text">IZENA MEZUA</string>
+    <string name="voice_commands_help_placeholder_text">TESTUA</string>
+    <string name="voice_commands_help_placeholder_app">APLIKAZIOA</string>
+    <string name="voice_commands_help_placeholder_number">ZENBAKIA</string>
+    <string name="voice_commands_help_placeholder_command">AGINDUA</string>
+    <string name="voice_commands_help_placeholder_label">ELEMENTUA</string>
 </resources>

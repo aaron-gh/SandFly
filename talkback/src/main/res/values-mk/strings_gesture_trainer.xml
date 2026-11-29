@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Раширувања</string>
     <string name="gesture_trainer_kind_rotate">Ротирања</string>
     <string name="gesture_trainer_kind_scrub">Брзи движења напред-назад</string>
+    <string name="gesture_trainer_try_gesture">Пробај движење</string>
 </resources>

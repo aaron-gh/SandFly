@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry-gebaren gebruiken?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-gebaren lijken op de gebaren van de BlackBerry 10-schermlezer. Ze zijn waarschijnlijk onbekend als je BlackBerry 10 niet hebt gebruikt. Zet Gebaren > Gebarenindeling op SandFly-gebaren om terug te gaan.</string>
     <string name="blackberry_gestures_confirm_button">Gebruiken</string>
+    <string name="quick_tasks_not_included">Niet in Snelle taken</string>
+    <string name="title_pref_reset_quick_tasks">Snelle taken resetten</string>
+    <string name="quick_tasks_reset_confirm">Snelle taken terugzetten naar de standaardcommando\'s?</string>
 </resources>

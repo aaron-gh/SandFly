@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Использовать жесты BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Жесты BlackBerry похожи на жесты программы чтения с экрана BlackBerry 10. Если вы не пользовались BlackBerry 10, они, скорее всего, будут вам незнакомы. Чтобы вернуться, в разделе «Жесты > Набор жестов» выберите «Жесты SandFly».</string>
     <string name="blackberry_gestures_confirm_button">Использовать</string>
+    <string name="quick_tasks_not_included">Не входит в «Быстрые задачи»</string>
+    <string name="title_pref_reset_quick_tasks">Сбросить «Быстрые задачи»</string>
+    <string name="quick_tasks_reset_confirm">Восстановить команды «Быстрых задач» по умолчанию?</string>
 </resources>

@@ -2984,4 +2984,18 @@
     <string name="title_pref_edge_menu_bottom_switch">ใช้ขอบล่างเป็นเมนู</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ขอบบน</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ขอบล่าง</string>
+    <string name="summary_pref_play_installer_not_recorded">เปิดอยู่ แต่ Android ไม่ได้บันทึก Google Play เป็นตัวติดตั้งเมื่อ SandFly ติดตั้งตัวเองใหม่ผ่าน Shizuku</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">เพิ่มวลีที่พูดล่าสุดไปยังคลิปบอร์ด</string>
+    <string name="shortcut_copy_to_start_of_document">คัดลอกไปจนถึงต้นเอกสาร</string>
+    <string name="shortcut_copy_to_end_of_document">คัดลอกไปจนถึงท้ายเอกสาร</string>
+    <string name="shortcut_delete_to_start_of_document">ลบไปจนถึงต้นเอกสาร</string>
+    <string name="shortcut_delete_to_end_of_document">ลบไปจนถึงท้ายเอกสาร</string>
+    <string name="shortcut_previous_keyboard">แป้นพิมพ์ก่อนหน้า</string>
+    <string name="clipboard_history_settings">การตั้งค่า</string>
+    <string name="clipboard_history_max_entries">จำนวนข้อความสูงสุด 1 ถึง <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">จำนวนวันที่เก็บไว้</string>
+    <string name="clipboard_history_days_unlimited">ไม่จำกัด</string>
+    <string name="title_pref_tap_hold_time">เวลาแตะค้างไว้</string>
+    <string name="title_pref_android_gesture_navigation">ใช้ท่าทางสัมผัสการนำทางของ Android</string>
+    <string name="summary_pref_android_gesture_navigation">ส่งการปัดจากขอบด้านล่าง ซ้าย และขวาไปยัง Android ปิดท่าทางสัมผัสที่ขอบและมุม</string>
 </resources>

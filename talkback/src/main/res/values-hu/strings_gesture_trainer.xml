@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Széthúzások</string>
     <string name="gesture_trainer_kind_rotate">Forgatások</string>
     <string name="gesture_trainer_kind_scrub">Dörzsölések</string>
+    <string name="gesture_trainer_try_gesture">Kézmozdulat kipróbálása</string>
 </resources>

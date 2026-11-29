@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> προσαρμοσμένος χαρακτήρας μπράιγ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> προσαρμοσμένοι χαρακτήρες μπράιγ</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">Προφίλ κινήσεων μετά το πρώτο</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> κίνηση</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> κινήσεις</item>
+    </plurals>
 </resources>

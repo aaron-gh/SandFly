@@ -388,4 +388,44 @@
         <item>дзевятнаццаць|дзевятнаццаці</item>
         <item>дваццаць|дваццаці</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Усе фразы пералічаны ў раздзеле Даведка і водгукі, Кіраўніцтва карыстальніка, Дадатак C: Галасавыя каманды.</string>
+    <string name="voice_commands_help_text_field_title">Тэкст у тэкставым полі</string>
+    <string name="voice_commands_help_text_field_description">Перамяшчэнне курсора, вылучэнне, капіраванне, выразанне або выдаленне тэксту на некалькі слоў, сказаў і іншага</string>
+    <string name="voice_commands_help_text_field_units">Гэтыя фразы дзейнічаюць у тэкставым полі з фокусам уводу. АДЗІНКІ — гэта лік, напрыклад 3 або пяць, і адно з: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. АДЗІНКА — адно з: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Перамяшчае курсор наперад на адзінкі, напрыклад «наступныя 3 словы»</string>
+    <string name="voice_commands_help_text_previous_description">Перамяшчае курсор назад на адзінкі, напрыклад «папярэднія пяць слоў»</string>
+    <string name="voice_commands_help_text_start_description">Перамяшчае курсор у пачатак адзінкі або тэксту</string>
+    <string name="voice_commands_help_text_end_description">Перамяшчае курсор у канец адзінкі або тэксту</string>
+    <string name="voice_commands_help_text_move_description">МЭТА — адна з фраз вышэй, напрыклад «перамясці курсор на папярэднія пяць слоў» або «перайдзі ў канец радка»</string>
+    <string name="voice_commands_help_text_select_description">Вылучае тэкст ад курсора, напрыклад «вылучы наступныя 2 словы», або тэкст у полі</string>
+    <string name="voice_commands_help_text_copy_description">Капіруе тэкст ад курсора, напрыклад «скапіруй папярэдні сказ», або тэкст у полі</string>
+    <string name="voice_commands_help_text_cut_description">Выразае тэкст ад курсора, напрыклад «выраж да канца абзаца»</string>
+    <string name="voice_commands_help_text_delete_description">Выдаляе тэкст ад курсора, напрыклад «выдалі апошнія 5 слоў»</string>
+    <string name="voice_commands_help_type_description">Уводзіць тэкст</string>
+    <string name="voice_commands_help_new_line_description">Уводзіць новы радок або выконвае дзеянне аднарадковага поля</string>
+    <string name="voice_commands_help_more_title">Праграмы, выклікі, паведамленні і іншае</string>
+    <string name="voice_commands_help_more_description">Адкрывайце праграмы, запускайце каманды, тэлефануйце, адпраўляйце паведамленні, апісвайце экран і аб’ядноўвайце каманды ў ланцужкі</string>
+    <string name="voice_commands_help_open_description">Адкрывае праграму</string>
+    <string name="voice_commands_help_run_description">Запускае каманду, макрас або каманду скрыпту з гэтай назвай</string>
+    <string name="voice_commands_help_tap_description">Актывуе элемент на экране з гэтай назвай</string>
+    <string name="voice_commands_help_call_description">Тэлефануе кантакту або на нумар тэлефона</string>
+    <string name="voice_commands_help_message_description">Піша паведамленне і зачытвае яго; калі сказаць «так», паведамленне адпраўляецца</string>
+    <string name="voice_commands_help_describe_screen_description">Апісвае экран</string>
+    <string name="voice_commands_help_describe_image_description">Апісвае відарыс у фокусе</string>
+    <string name="voice_commands_help_send_image_description">Апісвае відарыс у фокусе і адпраўляе апісанне як паведамленне</string>
+    <string name="voice_commands_help_send_screen_description">Апісвае экран і адпраўляе апісанне як паведамленне</string>
+    <string name="voice_commands_help_send_previous_description">Адпраўляе вынік папярэдняй каманды, напрыклад апісанне</string>
+    <string name="voice_commands_help_copy_result_description">Капіруе вынік папярэдняй каманды або апошнюю агучаную фразу</string>
+    <string name="voice_commands_help_wait_description">Чакае перад наступнай камандай</string>
+    <string name="voice_commands_help_chain">Скажыце некалькі каманд адну за адной, злучыўшы іх адным са слоў: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Напрыклад: «перайдзі на галоўны экран потым адкрый Паведамленні».</string>
+    <string name="voice_commands_help_placeholder_target">МЭТА</string>
+    <string name="voice_commands_help_placeholder_units">АДЗІНКІ</string>
+    <string name="voice_commands_help_placeholder_unit">АДЗІНКА</string>
+    <string name="voice_commands_help_placeholder_who">ІМЯ</string>
+    <string name="voice_commands_help_placeholder_who_and_text">ІМЯ ПАВЕДАМЛЕННЕ</string>
+    <string name="voice_commands_help_placeholder_text">ТЭКСТ</string>
+    <string name="voice_commands_help_placeholder_app">ПРАГРАМА</string>
+    <string name="voice_commands_help_placeholder_number">ЛІК</string>
+    <string name="voice_commands_help_placeholder_command">КАМАНДА</string>
+    <string name="voice_commands_help_placeholder_label">ЭЛЕМЕНТ</string>
 </resources>

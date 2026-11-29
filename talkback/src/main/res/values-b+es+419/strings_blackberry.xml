@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">¿Usar los gestos de BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Los gestos de BlackBerry son similares a los del lector de pantalla de BlackBerry 10. Es probable que no te resulten conocidos si no usaste BlackBerry 10. Para volver, establece Gestos > Diseño de gestos en Gestos de SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Usar</string>
+    <string name="quick_tasks_not_included">No está en Tareas rápidas</string>
+    <string name="title_pref_reset_quick_tasks">Restablecer Tareas rápidas</string>
+    <string name="quick_tasks_reset_confirm">¿Quieres restablecer los comandos predeterminados de Tareas rápidas?</string>
 </resources>

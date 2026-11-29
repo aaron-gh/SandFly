@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Iba keď je zapnutý režim v lietadle</string>
     <string name="status_item_hidden_screen">Skrytá obrazovka</string>
     <string name="status_item_hidden_screen_summary">Iba keď je obrazovka skrytá</string>
+    <string name="template_status_week_number">Týždeň <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Deň v týždni</string>
+    <string name="status_item_date">Dátum</string>
+    <string name="status_item_week_number">Číslo týždňa</string>
 </resources>

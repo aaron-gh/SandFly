@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Розведення</string>
     <string name="gesture_trainer_kind_rotate">Повороти</string>
     <string name="gesture_trainer_kind_scrub">Потирання</string>
+    <string name="gesture_trainer_try_gesture">Спробувати жест</string>
 </resources>

@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Kuphela uma imodi yendiza ivuliwe</string>
     <string name="status_item_hidden_screen">Isikrini esifihliwe</string>
     <string name="status_item_hidden_screen_summary">Kuphela uma isikrini sifihliwe</string>
+    <string name="template_status_week_number">Iviki <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Usuku lweviki</string>
+    <string name="status_item_date">Usuku lwenyanga</string>
+    <string name="status_item_week_number">Inombolo yeviki</string>
 </resources>

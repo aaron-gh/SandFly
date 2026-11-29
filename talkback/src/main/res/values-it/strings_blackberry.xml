@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Usare i gesti BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">I gesti BlackBerry sono simili a quelli dello screen reader di BlackBerry 10. Probabilmente non ti saranno familiari se non hai usato BlackBerry 10. Per tornare indietro, imposta Gesti > Schema dei gesti su Gesti SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Usa</string>
+    <string name="quick_tasks_not_included">Non incluso in Attività rapide</string>
+    <string name="title_pref_reset_quick_tasks">Reimposta Attività rapide</string>
+    <string name="quick_tasks_reset_confirm">Reimpostare Attività rapide sui comandi predefiniti?</string>
 </resources>

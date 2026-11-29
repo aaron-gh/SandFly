@@ -187,4 +187,44 @@
         <item>deviņpadsmit</item>
         <item>divdesmit</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Visas frāzes ir norādītas sadaļā Palīdzība un atsauksmes, Lietotāja rokasgrāmata, C pielikums: Balss komandas.</string>
+    <string name="voice_commands_help_text_field_title">Teksts teksta laukā</string>
+    <string name="voice_commands_help_text_field_description">Pārvietot kursoru un atlasīt, kopēt, izgriezt vai dzēst tekstu par noteiktu vārdu, teikumu u. c. skaitu</string>
+    <string name="voice_commands_help_text_field_units">Šīs frāzes darbojas teksta laukā, kurā ir ievades fokuss. VIENĪBAS ir skaitlis, piemēram, 3 vai pieci, un viens no šiem vārdiem: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. VIENĪBA ir viens no šiem vārdiem: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Pārvieto kursoru uz priekšu par vienībām, piemēram, “nākamos 3 vārdus”</string>
+    <string name="voice_commands_help_text_previous_description">Pārvieto kursoru atpakaļ par vienībām, piemēram, “pa kreisi piecus vārdus”</string>
+    <string name="voice_commands_help_text_start_description">Pārvieto kursoru uz vienības vai teksta sākumu</string>
+    <string name="voice_commands_help_text_end_description">Pārvieto kursoru uz vienības vai teksta beigām</string>
+    <string name="voice_commands_help_text_move_description">MĒRĶIS ir viena no iepriekš minētajām frāzēm, piemēram, “pārvieto kursoru pa kreisi piecus vārdus” vai “ej uz rindas beigām”</string>
+    <string name="voice_commands_help_text_select_description">Atlasa tekstu no kursora, piemēram, “atlasi nākamos 2 vārdus”, vai tekstu laukā</string>
+    <string name="voice_commands_help_text_copy_description">Kopē tekstu no kursora, piemēram, “kopē iepriekšējo teikumu”, vai tekstu laukā</string>
+    <string name="voice_commands_help_text_cut_description">Izgriež tekstu no kursora, piemēram, “izgriez uz rindkopas beigām”</string>
+    <string name="voice_commands_help_text_delete_description">Dzēš tekstu no kursora, piemēram, “dzēs pēdējos 5 vārdus”</string>
+    <string name="voice_commands_help_type_description">Ievada tekstu</string>
+    <string name="voice_commands_help_new_line_description">Ievada jaunu rindu vai izpilda vienas rindas lauka darbību</string>
+    <string name="voice_commands_help_more_title">Lietotnes, zvani, ziņas un citas</string>
+    <string name="voice_commands_help_more_description">Atvērt lietotnes, izpildīt komandas, zvanīt, sūtīt ziņas, aprakstīt ekrānu un savienot komandas</string>
+    <string name="voice_commands_help_open_description">Atver lietotni</string>
+    <string name="voice_commands_help_run_description">Izpilda komandu, makro vai skripta komandu ar šo nosaukumu</string>
+    <string name="voice_commands_help_tap_description">Aktivizē ekrānā vienumu ar šo nosaukumu</string>
+    <string name="voice_commands_help_call_description">Zvana kontaktpersonai vai uz tālruņa numuru</string>
+    <string name="voice_commands_help_message_description">Uzraksta ziņu un nolasa to; pasakot “jā”, ziņa tiek nosūtīta</string>
+    <string name="voice_commands_help_describe_screen_description">Apraksta ekrānu</string>
+    <string name="voice_commands_help_describe_image_description">Apraksta fokusēto attēlu</string>
+    <string name="voice_commands_help_send_image_description">Apraksta fokusēto attēlu un nosūta aprakstu kā ziņu</string>
+    <string name="voice_commands_help_send_screen_description">Apraksta ekrānu un nosūta aprakstu kā ziņu</string>
+    <string name="voice_commands_help_send_previous_description">Nosūta iepriekšējās komandas rezultātu, piemēram, aprakstu</string>
+    <string name="voice_commands_help_copy_result_description">Kopē iepriekšējās komandas rezultātu vai pēdējo izrunāto frāzi</string>
+    <string name="voice_commands_help_wait_description">Gaida pirms nākamās komandas</string>
+    <string name="voice_commands_help_chain">Sakiet vairākas komandas vienu pēc otras, savienojot tās ar vienu no šiem vārdiem: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Piemēram: “ej uz sākuma ekrānu tad atver Ziņas”.</string>
+    <string name="voice_commands_help_placeholder_target">MĒRĶIS</string>
+    <string name="voice_commands_help_placeholder_units">VIENĪBAS</string>
+    <string name="voice_commands_help_placeholder_unit">VIENĪBA</string>
+    <string name="voice_commands_help_placeholder_who">VĀRDS</string>
+    <string name="voice_commands_help_placeholder_who_and_text">VĀRDS ZIŅA</string>
+    <string name="voice_commands_help_placeholder_text">TEKSTS</string>
+    <string name="voice_commands_help_placeholder_app">LIETOTNE</string>
+    <string name="voice_commands_help_placeholder_number">SKAITLIS</string>
+    <string name="voice_commands_help_placeholder_command">KOMANDA</string>
+    <string name="voice_commands_help_placeholder_label">VIENUMS</string>
 </resources>

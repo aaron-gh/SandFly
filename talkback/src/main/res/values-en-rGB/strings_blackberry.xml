@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Use BlackBerry gestures?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry gestures are similar to those of the BlackBerry 10 Screen Reader. They are likely to be unfamiliar if you haven\'t used BlackBerry 10. To go back, set Gestures > Gesture layout to SandFly gestures.</string>
     <string name="blackberry_gestures_confirm_button">Use</string>
+    <string name="quick_tasks_not_included">Not in Quick Tasks</string>
+    <string name="title_pref_reset_quick_tasks">Reset Quick Tasks</string>
+    <string name="quick_tasks_reset_confirm">Reset Quick Tasks to the default commands?</string>
 </resources>

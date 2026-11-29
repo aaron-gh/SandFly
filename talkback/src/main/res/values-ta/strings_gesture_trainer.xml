@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">பரப்புதல்கள்</string>
     <string name="gesture_trainer_kind_rotate">சுழற்றுதல்கள்</string>
     <string name="gesture_trainer_kind_scrub">தேய்த்தல்கள்</string>
+    <string name="gesture_trainer_try_gesture">சைகையை முயற்சி செய்</string>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Separar</string>
     <string name="gesture_trainer_kind_rotate">Xiros</string>
     <string name="gesture_trainer_kind_scrub">Fregados</string>
+    <string name="gesture_trainer_try_gesture">Probar xesto</string>
 </resources>

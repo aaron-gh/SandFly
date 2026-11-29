@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Separaciones</string>
     <string name="gesture_trainer_kind_rotate">Giros</string>
     <string name="gesture_trainer_kind_scrub">Frotamientos</string>
+    <string name="gesture_trainer_try_gesture">Probar gesto</string>
 </resources>

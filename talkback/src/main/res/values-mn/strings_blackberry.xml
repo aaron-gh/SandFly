@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry-н зангааг ашиглах уу?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-н зангаа нь BlackBerry 10-ын дэлгэц уншигчийн зангаатай төстэй. Хэрэв та BlackBerry 10 ашиглаж байгаагүй бол эдгээр нь танд танил бус байх магадлалтай. Буцахын тулд Зангаа > Зангааны бүдүүвч хэсэгт SandFly-н зангааг сонгоно уу.</string>
     <string name="blackberry_gestures_confirm_button">Ашиглах</string>
+    <string name="quick_tasks_not_included">Шуурхай даалгаварт ороогүй</string>
+    <string name="title_pref_reset_quick_tasks">Шуурхай даалгаврыг шинэчлэх</string>
+    <string name="quick_tasks_reset_confirm">Шуурхай даалгаврыг өгөгдмөл тушаалууд руу шинэчлэх үү?</string>
 </resources>

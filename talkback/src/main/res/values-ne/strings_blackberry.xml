@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry जेस्चरहरू प्रयोग गर्ने हो?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry जेस्चरहरू BlackBerry 10 स्क्रिन रिडरका जेस्चरहरूजस्तै छन्। तपाईंले BlackBerry 10 प्रयोग नगर्नुभएको भए यी सम्भवतः तपाईंलाई अपरिचित हुनेछन्। फर्कन जेस्चरहरू > जेस्चर लेआउट लाई SandFly जेस्चरहरू मा सेट गर्नुहोस्।</string>
     <string name="blackberry_gestures_confirm_button">प्रयोग गर्नुहोस्</string>
+    <string name="quick_tasks_not_included">द्रुत कार्यहरूमा छैन</string>
+    <string name="title_pref_reset_quick_tasks">द्रुत कार्यहरू रिसेट गर्नुहोस्</string>
+    <string name="quick_tasks_reset_confirm">द्रुत कार्यहरू पूर्वनिर्धारित आदेशहरूमा रिसेट गर्ने हो?</string>
 </resources>

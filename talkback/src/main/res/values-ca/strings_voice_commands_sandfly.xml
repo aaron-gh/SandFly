@@ -313,4 +313,44 @@
         <item>dinou</item>
         <item>vint</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Totes les frases apareixen a Ajuda i suggeriments, Guia de l\'usuari, Apèndix C: Ordres de veu.</string>
+    <string name="voice_commands_help_text_field_title">Text en un camp de text</string>
+    <string name="voice_commands_help_text_field_description">Mou el cursor i selecciona, copia, retalla o esborra text per un nombre de paraules, frases i més</string>
+    <string name="voice_commands_help_text_field_units">Aquestes frases actuen sobre el camp de text amb el focus d\'entrada. UNITATS és un nombre, com ara 3 o cinc, i una d\'aquestes: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. UNITAT és una d\'aquestes: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Mou el cursor endavant per les unitats, com ara «endavant 3 paraules»</string>
+    <string name="voice_commands_help_text_previous_description">Mou el cursor enrere per les unitats, com ara «esquerra cinc paraules»</string>
+    <string name="voice_commands_help_text_start_description">Mou el cursor a l\'inici de la unitat o del text</string>
+    <string name="voice_commands_help_text_end_description">Mou el cursor al final de la unitat o del text</string>
+    <string name="voice_commands_help_text_move_description">OBJECTIU és una de les frases anteriors, com ara «mou el cursor enrere cinc paraules» o «ves al final de la línia»</string>
+    <string name="voice_commands_help_text_select_description">Selecciona el text des del cursor, com ara «selecciona endavant 2 paraules», o un text del camp</string>
+    <string name="voice_commands_help_text_copy_description">Copia el text des del cursor, com ara «copia l\'anterior frase», o un text del camp</string>
+    <string name="voice_commands_help_text_cut_description">Retalla el text des del cursor, com ara «retalla al final del paràgraf»</string>
+    <string name="voice_commands_help_text_delete_description">Esborra el text des del cursor, com ara «esborra enrere 5 paraules»</string>
+    <string name="voice_commands_help_type_description">Escriu el text</string>
+    <string name="voice_commands_help_new_line_description">Escriu una línia nova o fa l\'acció d\'un camp d\'una sola línia</string>
+    <string name="voice_commands_help_more_title">Aplicacions, trucades, missatges i més</string>
+    <string name="voice_commands_help_more_description">Obre aplicacions, executa ordres, truca, envia missatges, descriu la pantalla i encadena ordres</string>
+    <string name="voice_commands_help_open_description">Obre l\'aplicació</string>
+    <string name="voice_commands_help_run_description">Executa l\'ordre, la macro o l\'ordre d\'script amb aquest nom</string>
+    <string name="voice_commands_help_tap_description">Activa l\'element de la pantalla amb aquest nom</string>
+    <string name="voice_commands_help_call_description">Truca a un contacte o a un número de telèfon</string>
+    <string name="voice_commands_help_message_description">Escriu un missatge i el llegeix; si dius «sí», l\'envia</string>
+    <string name="voice_commands_help_describe_screen_description">Descriu la pantalla</string>
+    <string name="voice_commands_help_describe_image_description">Descriu la imatge enfocada</string>
+    <string name="voice_commands_help_send_image_description">Descriu la imatge enfocada i envia la descripció com a missatge</string>
+    <string name="voice_commands_help_send_screen_description">Descriu la pantalla i envia la descripció com a missatge</string>
+    <string name="voice_commands_help_send_previous_description">Envia el resultat de l\'ordre anterior, com ara una descripció</string>
+    <string name="voice_commands_help_copy_result_description">Copia el resultat de l\'ordre anterior o l\'última frase dita</string>
+    <string name="voice_commands_help_wait_description">Espera abans de l\'ordre següent</string>
+    <string name="voice_commands_help_chain">Digues diverses ordres una darrere l\'altra, unides per una d\'aquestes paraules: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Per exemple: «ves a la pantalla d\'inici i després obre Missatges».</string>
+    <string name="voice_commands_help_placeholder_target">OBJECTIU</string>
+    <string name="voice_commands_help_placeholder_units">UNITATS</string>
+    <string name="voice_commands_help_placeholder_unit">UNITAT</string>
+    <string name="voice_commands_help_placeholder_who">NOM</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NOM MISSATGE</string>
+    <string name="voice_commands_help_placeholder_text">TEXT</string>
+    <string name="voice_commands_help_placeholder_app">APLICACIÓ</string>
+    <string name="voice_commands_help_placeholder_number">NOMBRE</string>
+    <string name="voice_commands_help_placeholder_command">ORDRE</string>
+    <string name="voice_commands_help_placeholder_label">ELEMENT</string>
 </resources>

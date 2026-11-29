@@ -290,4 +290,44 @@
         <item>on dokuz</item>
         <item>yirmi</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Tüm ifadeler Yardım ve geri bildirim, Kullanım kılavuzu, Ek C: Sesli komutlar bölümünde listelenir.</string>
+    <string name="voice_commands_help_text_field_title">Metin alanındaki metin</string>
+    <string name="voice_commands_help_text_field_description">İmleci taşıyın; metni belirli sayıda kelime, cümle ve daha fazlası kadar seçin, kopyalayın, kesin veya silin</string>
+    <string name="voice_commands_help_text_field_units">Bunlar giriş odağı olan metin alanında çalışır. BİRİMLER, 3 veya beş gibi bir sayı ve şunlardan biridir: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. BİRİM şunlardan biridir: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">İmleci birimler kadar ileri taşır, örneğin “sonraki 3 kelime”</string>
+    <string name="voice_commands_help_text_previous_description">İmleci birimler kadar geri taşır, örneğin “sola beş kelime”</string>
+    <string name="voice_commands_help_text_start_description">İmleci birimin veya metnin başına taşır</string>
+    <string name="voice_commands_help_text_end_description">İmleci birimin veya metnin sonuna taşır</string>
+    <string name="voice_commands_help_text_move_description">HEDEF yukarıdaki ifadelerden biridir, örneğin “imleci sola beş kelime taşı” veya “satır sonuna git”</string>
+    <string name="voice_commands_help_text_select_description">İmleçten başlayarak metni (örneğin “sonraki 2 kelime seç”) veya alandaki bir metni seçer</string>
+    <string name="voice_commands_help_text_copy_description">İmleçten başlayarak metni (örneğin “önceki cümleyi kopyala”) veya alandaki bir metni kopyalar</string>
+    <string name="voice_commands_help_text_cut_description">İmleçten başlayarak metni keser, örneğin “paragraf sonuna kes”</string>
+    <string name="voice_commands_help_text_delete_description">İmleçten başlayarak metni siler, örneğin “son 5 kelimeyi sil”</string>
+    <string name="voice_commands_help_type_description">Metni yazar</string>
+    <string name="voice_commands_help_new_line_description">Yeni satır yazar veya tek satırlı bir alanın işlemini gerçekleştirir</string>
+    <string name="voice_commands_help_more_title">Uygulamalar, aramalar, mesajlar ve daha fazlası</string>
+    <string name="voice_commands_help_more_description">Uygulama açın, komut çalıştırın, arama yapın, mesaj gönderin, ekranı açıklatın ve komutları zincirleyin</string>
+    <string name="voice_commands_help_open_description">Uygulamayı açar</string>
+    <string name="voice_commands_help_run_description">Bu adı taşıyan komutu, makroyu veya komut dosyası komutunu çalıştırır</string>
+    <string name="voice_commands_help_tap_description">Ekranda bu adı taşıyan öğeyi etkinleştirir</string>
+    <string name="voice_commands_help_call_description">Bir kişiyi veya telefon numarasını arar</string>
+    <string name="voice_commands_help_message_description">Bir mesaj yazar ve okur; “evet” derseniz gönderilir</string>
+    <string name="voice_commands_help_describe_screen_description">Ekranı açıklar</string>
+    <string name="voice_commands_help_describe_image_description">Odaklanılan resmi açıklar</string>
+    <string name="voice_commands_help_send_image_description">Odaklanılan resmi açıklar ve açıklamayı mesaj olarak gönderir</string>
+    <string name="voice_commands_help_send_screen_description">Ekranı açıklar ve açıklamayı mesaj olarak gönderir</string>
+    <string name="voice_commands_help_send_previous_description">Önceki komutun sonucunu (örneğin bir açıklamayı) gönderir</string>
+    <string name="voice_commands_help_copy_result_description">Önceki komutun sonucunu veya son söylenen ifadeyi kopyalar</string>
+    <string name="voice_commands_help_wait_description">Sonraki komuttan önce bekler</string>
+    <string name="voice_commands_help_chain">Birkaç komutu art arda söyleyin ve şunlardan biriyle birleştirin: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Örneğin: “ana ekrana git sonra Mesajlar uygulamasını aç”.</string>
+    <string name="voice_commands_help_placeholder_target">HEDEF</string>
+    <string name="voice_commands_help_placeholder_units">BİRİMLER</string>
+    <string name="voice_commands_help_placeholder_unit">BİRİM</string>
+    <string name="voice_commands_help_placeholder_who">AD</string>
+    <string name="voice_commands_help_placeholder_who_and_text">AD MESAJ</string>
+    <string name="voice_commands_help_placeholder_text">METİN</string>
+    <string name="voice_commands_help_placeholder_app">UYGULAMA</string>
+    <string name="voice_commands_help_placeholder_number">SAYI</string>
+    <string name="voice_commands_help_placeholder_command">KOMUT</string>
+    <string name="voice_commands_help_placeholder_label">ÖĞE</string>
 </resources>

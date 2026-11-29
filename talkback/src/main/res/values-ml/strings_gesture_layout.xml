@@ -12,4 +12,6 @@
     <string name="speak_position_row_column"><xliff:g id="row_count">%2$d</xliff:g>-ൽ <xliff:g id="row">%1$d</xliff:g>-ാം വരി, <xliff:g id="column_count">%4$d</xliff:g>-ൽ <xliff:g id="column">%3$d</xliff:g>-ാം കോളം</string>
     <string name="speak_position_none">സ്ഥാനമില്ല</string>
     <string name="gesture_layout_blackberry">BlackBerry ജെസ്‌ച്ചറുകൾ</string>
+    <string name="gesture_layout_import_title">ജെസ്‌ച്ചറുകൾ മാറ്റിസ്ഥാപിക്കണോ?</string>
+    <string name="gesture_layout_import_message">ഫയലിലെ ജെസ്‌ച്ചറുകൾ <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g> എന്നതിലെ ജെസ്‌ച്ചറുകളെ മാറ്റിസ്ഥാപിക്കുന്നു. ഫയലിൽ ഇല്ലാത്ത ജെസ്‌ച്ചറുകൾ മാറില്ല.</string>
 </resources>

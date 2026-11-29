@@ -2991,4 +2991,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Pastki chetdan menyu sifatida foydalanish</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, yuqori chet</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, pastki chet</string>
+    <string name="summary_pref_play_installer_not_recorded">Yoniq, lekin SandFly oʻzini Shizuku orqali qayta oʻrnatganda Android Google Play’ni oʻrnatuvchi sifatida yozib olmadi.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Oxirgi iborani klipbordga qoʻshish</string>
+    <string name="shortcut_copy_to_start_of_document">Hujjat boshigacha nusxalash</string>
+    <string name="shortcut_copy_to_end_of_document">Hujjat oxirigacha nusxalash</string>
+    <string name="shortcut_delete_to_start_of_document">Hujjat boshigacha oʻchirish</string>
+    <string name="shortcut_delete_to_end_of_document">Hujjat oxirigacha oʻchirish</string>
+    <string name="shortcut_previous_keyboard">Oldingi klaviatura</string>
+    <string name="clipboard_history_settings">Sozlamalar</string>
+    <string name="clipboard_history_max_entries">Matnlar soni koʻpi bilan, 1 dan <xliff:g id="max" example="5000">%1$d</xliff:g> gacha</string>
+    <string name="clipboard_history_days">Saqlash kunlari</string>
+    <string name="clipboard_history_days_unlimited">Cheklanmagan</string>
+    <string name="title_pref_tap_hold_time">Bosib ushlab turish vaqti</string>
+    <string name="title_pref_android_gesture_navigation">Android navigatsiya imo-ishoralaridan foydalanish</string>
+    <string name="summary_pref_android_gesture_navigation">Pastki, chap va oʻng chetlardan surishlarni Android’ga uzatadi. Chet va burchak imo-ishoralarini oʻchiradi.</string>
 </resources>

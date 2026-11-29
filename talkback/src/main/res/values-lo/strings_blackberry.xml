@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">ໃຊ້ທ່າທາງ BlackBerry ບໍ?</string>
     <string name="blackberry_gestures_confirm_message">ທ່າທາງ BlackBerry ຄ້າຍຄືກັບທ່າທາງຂອງຕົວອ່ານໜ້າຈໍ BlackBerry 10. ຫາກທ່ານບໍ່ເຄີຍໃຊ້ BlackBerry 10, ທ່ານອາດຈະບໍ່ຄຸ້ນເຄີຍກັບພວກມັນ. ເພື່ອກັບຄືນ, ໃຫ້ຕັ້ງ ທ່າທາງ > ໂຄງຮ່າງທ່າທາງ ເປັນ ທ່າທາງ SandFly.</string>
     <string name="blackberry_gestures_confirm_button">ໃຊ້</string>
+    <string name="quick_tasks_not_included">ບໍ່ຢູ່ໃນໜ້າວຽກດ່ວນ</string>
+    <string name="title_pref_reset_quick_tasks">ຣີເຊັດໜ້າວຽກດ່ວນ</string>
+    <string name="quick_tasks_reset_confirm">ຣີເຊັດໜ້າວຽກດ່ວນເປັນຄຳສັ່ງເລີ່ມຕົ້ນບໍ?</string>
 </resources>

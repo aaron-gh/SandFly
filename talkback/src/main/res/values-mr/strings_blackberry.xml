@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry जेश्चर वापरायचे आहेत का?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry जेश्चर हे BlackBerry 10 स्क्रीन रीडरच्या जेश्चरसारखे आहेत. तुम्ही BlackBerry 10 वापरले नसल्यास, ते तुम्हाला बहुधा अपरिचित असतील. परत जाण्यासाठी, जेश्चर > जेश्चर लेआउट हे SandFly जेश्चर वर सेट करा.</string>
     <string name="blackberry_gestures_confirm_button">वापरा</string>
+    <string name="quick_tasks_not_included">जलद कार्यांमध्ये नाही</string>
+    <string name="title_pref_reset_quick_tasks">जलद कार्ये रीसेट करा</string>
+    <string name="quick_tasks_reset_confirm">जलद कार्ये डीफॉल्ट कमांडवर रीसेट करायची आहेत का?</string>
 </resources>

@@ -291,4 +291,44 @@
         <item>nitten</item>
         <item>tjue|tyve</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Alle fraser står i Hjelp og tilbakemelding, Brukerveiledning, Vedlegg C: Talekommandoer.</string>
+    <string name="voice_commands_help_text_field_title">Tekst i et tekstfelt</string>
+    <string name="voice_commands_help_text_field_description">Flytt markøren, og merk, kopier, klipp ut eller slett tekst med et antall ord, setninger og mer</string>
+    <string name="voice_commands_help_text_field_units">Disse virker på tekstfeltet med inndatafokus. ENHETER er et tall, for eksempel 3 eller fem, og ett av: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ENHET er ett av: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Flytter markøren fremover med enhetene, for eksempel «neste 3 ord»</string>
+    <string name="voice_commands_help_text_previous_description">Flytter markøren bakover med enhetene, for eksempel «venstre fem ord»</string>
+    <string name="voice_commands_help_text_start_description">Flytter markøren til starten av enheten eller av teksten</string>
+    <string name="voice_commands_help_text_end_description">Flytter markøren til slutten av enheten eller av teksten</string>
+    <string name="voice_commands_help_text_move_description">MÅL er en av frasene over, for eksempel «flytt markøren venstre fem ord» eller «gå til slutten av linjen»</string>
+    <string name="voice_commands_help_text_select_description">Merker teksten fra markøren, for eksempel «marker neste 2 ord», eller en tekst i feltet</string>
+    <string name="voice_commands_help_text_copy_description">Kopierer teksten fra markøren, for eksempel «kopier forrige setning», eller en tekst i feltet</string>
+    <string name="voice_commands_help_text_cut_description">Klipper ut teksten fra markøren, for eksempel «klipp ut til slutten av avsnittet»</string>
+    <string name="voice_commands_help_text_delete_description">Sletter teksten fra markøren, for eksempel «slett siste 5 ord»</string>
+    <string name="voice_commands_help_type_description">Skriver teksten</string>
+    <string name="voice_commands_help_new_line_description">Skriver en ny linje, eller utfører handlingen til et felt med én linje</string>
+    <string name="voice_commands_help_more_title">Apper, anrop, meldinger og mer</string>
+    <string name="voice_commands_help_more_description">Åpne apper, kjør kommandoer, ring, send meldinger, beskriv skjermen og kjed sammen kommandoer</string>
+    <string name="voice_commands_help_open_description">Åpner appen</string>
+    <string name="voice_commands_help_run_description">Kjører kommandoen, makroen eller skriptkommandoen med det navnet</string>
+    <string name="voice_commands_help_tap_description">Aktiverer elementet på skjermen med det navnet</string>
+    <string name="voice_commands_help_call_description">Ringer en kontakt eller et telefonnummer</string>
+    <string name="voice_commands_help_message_description">Skriver en melding og leser den opp; sier du ja, sendes den</string>
+    <string name="voice_commands_help_describe_screen_description">Beskriver skjermen</string>
+    <string name="voice_commands_help_describe_image_description">Beskriver bildet i fokus</string>
+    <string name="voice_commands_help_send_image_description">Beskriver bildet i fokus og sender beskrivelsen som en melding</string>
+    <string name="voice_commands_help_send_screen_description">Beskriver skjermen og sender beskrivelsen som en melding</string>
+    <string name="voice_commands_help_send_previous_description">Sender resultatet av kommandoen før, for eksempel en beskrivelse</string>
+    <string name="voice_commands_help_copy_result_description">Kopierer resultatet av kommandoen før, eller den sist uttalte frasen</string>
+    <string name="voice_commands_help_wait_description">Venter før neste kommando</string>
+    <string name="voice_commands_help_chain">Si flere kommandoer etter hverandre, koblet sammen med ett av: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. For eksempel: «gå til startskjermen og deretter åpne Meldinger».</string>
+    <string name="voice_commands_help_placeholder_target">MÅL</string>
+    <string name="voice_commands_help_placeholder_units">ENHETER</string>
+    <string name="voice_commands_help_placeholder_unit">ENHET</string>
+    <string name="voice_commands_help_placeholder_who">NAVN</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NAVN MELDING</string>
+    <string name="voice_commands_help_placeholder_text">TEKST</string>
+    <string name="voice_commands_help_placeholder_app">APP</string>
+    <string name="voice_commands_help_placeholder_number">TALL</string>
+    <string name="voice_commands_help_placeholder_command">KOMMANDO</string>
+    <string name="voice_commands_help_placeholder_label">ELEMENT</string>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Ашулар</string>
     <string name="gesture_trainer_kind_rotate">Бұрулар</string>
     <string name="gesture_trainer_kind_scrub">Сүртулер</string>
+    <string name="gesture_trainer_try_gesture">Қимылды байқап көру</string>
 </resources>

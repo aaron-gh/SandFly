@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">መዘርጋቶች</string>
     <string name="gesture_trainer_kind_rotate">ማሽከርከሮች</string>
     <string name="gesture_trainer_kind_scrub">ማሻሸቶች</string>
+    <string name="gesture_trainer_try_gesture">የእጅ ምልክቱን ይሞክሩ</string>
 </resources>

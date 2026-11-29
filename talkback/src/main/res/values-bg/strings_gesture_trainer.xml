@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Разтваряния</string>
     <string name="gesture_trainer_kind_rotate">Завъртания</string>
     <string name="gesture_trainer_kind_scrub">Бързи движения напред-назад</string>
+    <string name="gesture_trainer_try_gesture">Изпробване на жеста</string>
 </resources>

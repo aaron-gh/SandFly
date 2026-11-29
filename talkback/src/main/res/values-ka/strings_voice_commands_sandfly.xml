@@ -281,4 +281,44 @@
         <item>ცხრამეტი</item>
         <item>ოცი</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">ყველა ფრაზა ჩამოთვლილია აქ: დახმარება და გამოხმაურება, მომხმარებლის სახელმძღვანელო, დანართი C: ხმოვანი ბრძანებები.</string>
+    <string name="voice_commands_help_text_field_title">ტექსტი ტექსტურ ველში</string>
+    <string name="voice_commands_help_text_field_description">კურსორის გადაადგილება და ტექსტის მონიშვნა, კოპირება, ამოჭრა ან წაშლა სიტყვების, წინადადებების და სხვა ერთეულების რაოდენობით</string>
+    <string name="voice_commands_help_text_field_units">ეს მოქმედებს ტექსტურ ველზე, რომელსაც შეყვანის ფოკუსი აქვს. ერთეულები არის რიცხვი, მაგალითად 3 ან ხუთი, და ერთ-ერთი შემდეგიდან: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. ერთეული არის ერთ-ერთი შემდეგიდან: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">კურსორს წინ გადააადგილებს ერთეულებით, მაგალითად „შემდეგი 3 სიტყვა“</string>
+    <string name="voice_commands_help_text_previous_description">კურსორს უკან გადააადგილებს ერთეულებით, მაგალითად „მარცხნივ ხუთი სიტყვა“</string>
+    <string name="voice_commands_help_text_start_description">კურსორს გადაიტანს ერთეულის ან ტექსტის დასაწყისში</string>
+    <string name="voice_commands_help_text_end_description">კურსორს გადაიტანს ერთეულის ან ტექსტის ბოლოში</string>
+    <string name="voice_commands_help_text_move_description">სამიზნე არის ზემოთ მოცემული ფრაზებიდან ერთ-ერთი, მაგალითად „გადაიტანე კურსორი მარცხნივ ხუთი სიტყვა“ ან „გადადი ხაზის ბოლოში“</string>
+    <string name="voice_commands_help_text_select_description">მონიშნავს ტექსტს კურსორიდან, მაგალითად „მონიშნე შემდეგი 2 სიტყვა“, ან ტექსტს ველში</string>
+    <string name="voice_commands_help_text_copy_description">დააკოპირებს ტექსტს კურსორიდან, მაგალითად „დააკოპირე წინა წინადადება“, ან ტექსტს ველში</string>
+    <string name="voice_commands_help_text_cut_description">ამოჭრის ტექსტს კურსორიდან, მაგალითად „ამოჭერი აბზაცის ბოლომდე“</string>
+    <string name="voice_commands_help_text_delete_description">წაშლის ტექსტს კურსორიდან, მაგალითად „წაშალე ბოლო 5 სიტყვა“</string>
+    <string name="voice_commands_help_type_description">აკრეფს ტექსტს</string>
+    <string name="voice_commands_help_new_line_description">აკრეფს ახალ ხაზს, ან შეასრულებს ერთხაზიანი ველის მოქმედებას</string>
+    <string name="voice_commands_help_more_title">აპები, ზარები, შეტყობინებები და სხვა</string>
+    <string name="voice_commands_help_more_description">აპების გახსნა, ბრძანებების გაშვება, დარეკვა, შეტყობინებების გაგზავნა, ეკრანის აღწერა და ბრძანებების გადაბმა</string>
+    <string name="voice_commands_help_open_description">ხსნის აპს</string>
+    <string name="voice_commands_help_run_description">უშვებს ამ სახელის მქონე ბრძანებას, მაკროს ან სკრიპტის ბრძანებას</string>
+    <string name="voice_commands_help_tap_description">ააქტიურებს ეკრანზე ამ სახელის მქონე ელემენტს</string>
+    <string name="voice_commands_help_call_description">რეკავს კონტაქტთან ან ტელეფონის ნომერზე</string>
+    <string name="voice_commands_help_message_description">წერს შეტყობინებას და ხმამაღლა კითხულობს; „კი“ მას აგზავნის</string>
+    <string name="voice_commands_help_describe_screen_description">აღწერს ეკრანს</string>
+    <string name="voice_commands_help_describe_image_description">აღწერს ფოკუსირებულ სურათს</string>
+    <string name="voice_commands_help_send_image_description">აღწერს ფოკუსირებულ სურათს და აღწერას შეტყობინებად აგზავნის</string>
+    <string name="voice_commands_help_send_screen_description">აღწერს ეკრანს და აღწერას შეტყობინებად აგზავნის</string>
+    <string name="voice_commands_help_send_previous_description">აგზავნის წინა ბრძანების შედეგს, მაგალითად აღწერას</string>
+    <string name="voice_commands_help_copy_result_description">აკოპირებს წინა ბრძანების შედეგს ან ბოლო წარმოთქმულ ფრაზას</string>
+    <string name="voice_commands_help_wait_description">ელოდება შემდეგ ბრძანებამდე</string>
+    <string name="voice_commands_help_chain">თქვით რამდენიმე ბრძანება ერთმანეთის მიყოლებით, დაკავშირებული ერთ-ერთით: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. მაგალითად: „გადადი მთავარ ეკრანზე და შემდეგ გახსენი შეტყობინებები“.</string>
+    <string name="voice_commands_help_placeholder_target">სამიზნე</string>
+    <string name="voice_commands_help_placeholder_units">ერთეულები</string>
+    <string name="voice_commands_help_placeholder_unit">ერთეული</string>
+    <string name="voice_commands_help_placeholder_who">სახელი</string>
+    <string name="voice_commands_help_placeholder_who_and_text">სახელი შეტყობინება</string>
+    <string name="voice_commands_help_placeholder_text">ტექსტი</string>
+    <string name="voice_commands_help_placeholder_app">აპი</string>
+    <string name="voice_commands_help_placeholder_number">რიცხვი</string>
+    <string name="voice_commands_help_placeholder_command">ბრძანება</string>
+    <string name="voice_commands_help_placeholder_label">ელემენტი</string>
 </resources>

@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry জেসচার ব্যবহার করবেন?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry জেসচার BlackBerry 10 স্ক্রিন রিডারের জেসচারের মতো। আপনি BlackBerry 10 ব্যবহার না করে থাকলে এগুলি সম্ভবত অপরিচিত লাগবে। আগের জেসচারে ফিরতে জেসচার > জেসচার লেআউট-এ SandFly জেসচার বেছে নিন।</string>
     <string name="blackberry_gestures_confirm_button">ব্যবহার করুন</string>
+    <string name="quick_tasks_not_included">দ্রুত কাজে নেই</string>
+    <string name="title_pref_reset_quick_tasks">দ্রুত কাজ রিসেট করুন</string>
+    <string name="quick_tasks_reset_confirm">দ্রুত কাজ ডিফল্ট কমান্ডে রিসেট করবেন?</string>
 </resources>

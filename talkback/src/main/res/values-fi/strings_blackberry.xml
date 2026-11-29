@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Käytetäänkö BlackBerry-eleitä?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-eleet muistuttavat BlackBerry 10:n näytönlukuohjelman eleitä. Ne ovat todennäköisesti vieraita, jos et ole käyttänyt BlackBerry 10:tä. Voit palata valitsemalla kohdassa Eleet > Eleasettelu vaihtoehdon SandFly-eleet.</string>
     <string name="blackberry_gestures_confirm_button">Käytä</string>
+    <string name="quick_tasks_not_included">Ei pikatehtävissä</string>
+    <string name="title_pref_reset_quick_tasks">Nollaa pikatehtävät</string>
+    <string name="quick_tasks_reset_confirm">Palautetaanko pikatehtävien oletuskomennot?</string>
 </resources>

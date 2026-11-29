@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Samo, ko je vklopljen letalski način</string>
     <string name="status_item_hidden_screen">Zatemnjen zaslon</string>
     <string name="status_item_hidden_screen_summary">Samo ko je zaslon zatemnjen</string>
+    <string name="template_status_week_number">Teden <xliff:g id="week" example="48">%1$d</xliff:g></string>
+    <string name="status_item_day_of_week">Dan v tednu</string>
+    <string name="status_item_date">Datum</string>
+    <string name="status_item_week_number">Številka tedna</string>
 </resources>

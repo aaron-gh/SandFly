@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry ಜೆಸ್ಚರ್‌ಗಳನ್ನು ಬಳಸಬೇಕೇ?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry ಜೆಸ್ಚರ್‌ಗಳು BlackBerry 10 ಸ್ಕ್ರೀನ್ ರೀಡರ್‌ನ ಜೆಸ್ಚರ್‌ಗಳನ್ನು ಹೋಲುತ್ತವೆ. ನೀವು BlackBerry 10 ಬಳಸಿಲ್ಲದಿದ್ದರೆ, ಇವು ನಿಮಗೆ ಪರಿಚಿತವಾಗಿಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಇದೆ. ಹಿಂದಿನದಕ್ಕೆ ಮರಳಲು, ಜೆಸ್ಚರ್‌ಗಳು > ಜೆಸ್ಚರ್ ಲೇಔಟ್ ಅನ್ನು “SandFly ಜೆಸ್ಚರ್‌ಗಳು” ಎಂದು ಹೊಂದಿಸಿ.</string>
     <string name="blackberry_gestures_confirm_button">ಬಳಸಿ</string>
+    <string name="quick_tasks_not_included">ತ್ವರಿತ ಕಾರ್ಯಗಳಲ್ಲಿ ಇಲ್ಲ</string>
+    <string name="title_pref_reset_quick_tasks">ತ್ವರಿತ ಕಾರ್ಯಗಳನ್ನು ಮರುಹೊಂದಿಸಿ</string>
+    <string name="quick_tasks_reset_confirm">ತ್ವರಿತ ಕಾರ್ಯಗಳನ್ನು ಡೀಫಾಲ್ಟ್ ಆಜ್ಞೆಗಳಿಗೆ ಮರುಹೊಂದಿಸಬೇಕೇ?</string>
 </resources>

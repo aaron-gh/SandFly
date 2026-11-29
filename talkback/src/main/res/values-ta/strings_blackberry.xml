@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry சைகைகளைப் பயன்படுத்தவா?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry சைகைகள் BlackBerry 10 ஸ்கிரீன் ரீடரின் சைகைகளைப் போன்றவை. நீங்கள் BlackBerry 10ஐப் பயன்படுத்தியதில்லை என்றால் இவை உங்களுக்குப் பரிச்சயமில்லாமல் இருக்கக்கூடும். பழையபடி மாற்ற, சைகைகள் > சைகை அமைப்பு என்பதை SandFly சைகைகள் என அமைக்கவும்.</string>
     <string name="blackberry_gestures_confirm_button">பயன்படுத்து</string>
+    <string name="quick_tasks_not_included">விரைவுப் பணிகளில் இல்லை</string>
+    <string name="title_pref_reset_quick_tasks">விரைவுப் பணிகளை மீட்டமை</string>
+    <string name="quick_tasks_reset_confirm">விரைவுப் பணிகளை இயல்பு கட்டளைகளுக்கு மீட்டமைக்கவா?</string>
 </resources>

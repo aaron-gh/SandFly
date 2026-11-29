@@ -317,4 +317,44 @@
         <item>neunzehn</item>
         <item>zwanzig</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Alle Formulierungen stehen unter Hilfe &amp; Feedback, Benutzerhandbuch, Anhang C: Sprachbefehle.</string>
+    <string name="voice_commands_help_text_field_title">Text in einem Textfeld</string>
+    <string name="voice_commands_help_text_field_description">Cursor bewegen und Text markieren, kopieren, ausschneiden oder löschen, um eine Anzahl von Wörtern, Sätzen und mehr</string>
+    <string name="voice_commands_help_text_field_units">Diese wirken auf das Textfeld mit dem Eingabefokus. EINHEITEN ist eine Zahl, etwa 3 oder fünf, und eines von: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. EINHEIT ist eines von: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Bewegt den Cursor um die Einheiten vorwärts, etwa „die nächsten 3 Wörter“</string>
+    <string name="voice_commands_help_text_previous_description">Bewegt den Cursor um die Einheiten zurück, etwa „nach links um fünf Wörter“</string>
+    <string name="voice_commands_help_text_start_description">Bewegt den Cursor an den Anfang der Einheit oder des Textes</string>
+    <string name="voice_commands_help_text_end_description">Bewegt den Cursor an das Ende der Einheit oder des Textes</string>
+    <string name="voice_commands_help_text_move_description">ZIEL ist eine der Formulierungen oben, etwa „bewege den Cursor nach links um fünf Wörter“ oder „gehe zum Ende der Zeile“</string>
+    <string name="voice_commands_help_text_select_description">Markiert den Text ab dem Cursor, etwa „wähle die nächsten 2 Wörter aus“, oder einen Text im Feld</string>
+    <string name="voice_commands_help_text_copy_description">Kopiert den Text ab dem Cursor, etwa „kopiere den vorherigen Satz“, oder einen Text im Feld</string>
+    <string name="voice_commands_help_text_cut_description">Schneidet den Text ab dem Cursor aus, etwa „schneide zum Ende des Absatzes aus“</string>
+    <string name="voice_commands_help_text_delete_description">Löscht den Text ab dem Cursor, etwa „lösche die letzten 5 Wörter“</string>
+    <string name="voice_commands_help_type_description">Gibt den Text ein</string>
+    <string name="voice_commands_help_new_line_description">Gibt eine neue Zeile ein oder führt die Aktion eines einzeiligen Felds aus</string>
+    <string name="voice_commands_help_more_title">Apps, Anrufe, Nachrichten und mehr</string>
+    <string name="voice_commands_help_more_description">Apps öffnen, Befehle ausführen, anrufen, Nachrichten senden, den Bildschirm beschreiben und Befehle verketten</string>
+    <string name="voice_commands_help_open_description">Öffnet die App</string>
+    <string name="voice_commands_help_run_description">Führt den Befehl, das Makro oder den Skriptbefehl mit diesem Namen aus</string>
+    <string name="voice_commands_help_tap_description">Aktiviert das Element mit diesem Namen auf dem Bildschirm</string>
+    <string name="voice_commands_help_call_description">Ruft einen Kontakt oder eine Telefonnummer an</string>
+    <string name="voice_commands_help_message_description">Schreibt eine Nachricht und liest sie vor; mit „Ja“ wird sie gesendet</string>
+    <string name="voice_commands_help_describe_screen_description">Beschreibt den Bildschirm</string>
+    <string name="voice_commands_help_describe_image_description">Beschreibt das fokussierte Bild</string>
+    <string name="voice_commands_help_send_image_description">Beschreibt das fokussierte Bild und sendet die Beschreibung als Nachricht</string>
+    <string name="voice_commands_help_send_screen_description">Beschreibt den Bildschirm und sendet die Beschreibung als Nachricht</string>
+    <string name="voice_commands_help_send_previous_description">Sendet das Ergebnis des vorherigen Befehls, etwa eine Beschreibung</string>
+    <string name="voice_commands_help_copy_result_description">Kopiert das Ergebnis des vorherigen Befehls oder den zuletzt gesprochenen Satz</string>
+    <string name="voice_commands_help_wait_description">Wartet vor dem nächsten Befehl</string>
+    <string name="voice_commands_help_chain">Sage mehrere Befehle nacheinander, verbunden durch eines von: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Beispiel: „Startseite und dann öffne Nachrichten“.</string>
+    <string name="voice_commands_help_placeholder_target">ZIEL</string>
+    <string name="voice_commands_help_placeholder_units">EINHEITEN</string>
+    <string name="voice_commands_help_placeholder_unit">EINHEIT</string>
+    <string name="voice_commands_help_placeholder_who">NAME</string>
+    <string name="voice_commands_help_placeholder_who_and_text">NAME NACHRICHT</string>
+    <string name="voice_commands_help_placeholder_text">TEXT</string>
+    <string name="voice_commands_help_placeholder_app">APP</string>
+    <string name="voice_commands_help_placeholder_number">ZAHL</string>
+    <string name="voice_commands_help_placeholder_command">BEFEHL</string>
+    <string name="voice_commands_help_placeholder_label">ELEMENT</string>
 </resources>

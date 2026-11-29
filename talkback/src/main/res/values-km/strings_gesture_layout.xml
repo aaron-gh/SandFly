@@ -12,4 +12,6 @@
     <string name="speak_position_row_column">ជួរដេក <xliff:g id="row">%1$d</xliff:g> នៃ <xliff:g id="row_count">%2$d</xliff:g> ជួរឈរ <xliff:g id="column">%3$d</xliff:g> នៃ <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">គ្មានទីតាំង</string>
     <string name="gesture_layout_blackberry">ចលនា BlackBerry</string>
+    <string name="gesture_layout_import_title">ជំនួសចលនាឬ?</string>
+    <string name="gesture_layout_import_message">ចលនានៅក្នុងឯកសារជំនួសចលនារបស់ <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>។ ចលនាដែលមិនមាននៅក្នុងឯកសារមិនផ្លាស់ប្ដូរទេ។</string>
 </resources>

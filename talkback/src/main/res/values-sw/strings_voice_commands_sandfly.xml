@@ -279,4 +279,44 @@
         <item>kumi na tisa</item>
         <item>ishirini</item>
     </string-array>
+    <string name="voice_commands_help_user_guide">Kila kauli imeorodheshwa katika Usaidizi na maoni, Mwongozo wa mtumiaji, Kiambatisho C: Amri za sauti.</string>
+    <string name="voice_commands_help_text_field_title">Maandishi katika sehemu ya maandishi</string>
+    <string name="voice_commands_help_text_field_description">Sogeza kiteuzi, na uchague, unakili, ukate au ufute maandishi kwa idadi ya maneno, sentensi na zaidi</string>
+    <string name="voice_commands_help_text_field_units">Hizi hufanya kazi kwenye sehemu ya maandishi yenye lengo la kuingiza. VIPIMO ni nambari, kama vile 3 au tano, na mojawapo ya: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. KIPIMO ni mojawapo ya: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Husogeza kiteuzi mbele kwa vipimo, kama vile “mbele maneno 3”</string>
+    <string name="voice_commands_help_text_previous_description">Husogeza kiteuzi nyuma kwa vipimo, kama vile “kushoto maneno tano”</string>
+    <string name="voice_commands_help_text_start_description">Husogeza kiteuzi hadi mwanzo wa kipimo, au wa maandishi</string>
+    <string name="voice_commands_help_text_end_description">Husogeza kiteuzi hadi mwisho wa kipimo, au wa maandishi</string>
+    <string name="voice_commands_help_text_move_description">LENGO ni mojawapo ya kauli zilizo hapo juu, kama vile “hamisha kushoto maneno tano” au “nenda hadi mwisho wa mstari”</string>
+    <string name="voice_commands_help_text_select_description">Huchagua maandishi kuanzia kiteuzi, kama vile “chagua mbele maneno 2”, au maandishi katika sehemu</string>
+    <string name="voice_commands_help_text_copy_description">Hunakili maandishi kuanzia kiteuzi, kama vile “nakili sentensi iliyotangulia”, au maandishi katika sehemu</string>
+    <string name="voice_commands_help_text_cut_description">Hukata maandishi kuanzia kiteuzi, kama vile “kata hadi mwisho wa aya”</string>
+    <string name="voice_commands_help_text_delete_description">Hufuta maandishi kuanzia kiteuzi, kama vile “futa nyuma maneno 5”</string>
+    <string name="voice_commands_help_type_description">Huandika maandishi</string>
+    <string name="voice_commands_help_new_line_description">Huandika mstari mpya, au hutekeleza kitendo cha sehemu ya mstari mmoja</string>
+    <string name="voice_commands_help_more_title">Programu, simu, ujumbe na zaidi</string>
+    <string name="voice_commands_help_more_description">Fungua programu, endesha amri, piga simu, tuma ujumbe, toa maelezo kuhusu skrini, na unganisha amri</string>
+    <string name="voice_commands_help_open_description">Hufungua programu</string>
+    <string name="voice_commands_help_run_description">Huendesha amri, makro au amri ya hati yenye jina hilo</string>
+    <string name="voice_commands_help_tap_description">Huwasha kipengee kilicho kwenye skrini chenye jina hilo</string>
+    <string name="voice_commands_help_call_description">Hupiga simu kwa mwasiliani au nambari ya simu</string>
+    <string name="voice_commands_help_message_description">Huandika ujumbe na kuusoma; ukisema ndiyo, unatumwa</string>
+    <string name="voice_commands_help_describe_screen_description">Hutoa maelezo kuhusu skrini</string>
+    <string name="voice_commands_help_describe_image_description">Hutoa maelezo kuhusu picha iliyolengwa</string>
+    <string name="voice_commands_help_send_image_description">Hutoa maelezo kuhusu picha iliyolengwa na kutuma maelezo hayo kama ujumbe</string>
+    <string name="voice_commands_help_send_screen_description">Hutoa maelezo kuhusu skrini na kutuma maelezo hayo kama ujumbe</string>
+    <string name="voice_commands_help_send_previous_description">Hutuma matokeo ya amri iliyotangulia, kama vile maelezo</string>
+    <string name="voice_commands_help_copy_result_description">Hunakili matokeo ya amri iliyotangulia, au kauli ya mwisho iliyotamkwa</string>
+    <string name="voice_commands_help_wait_description">Husubiri kabla ya amri inayofuata</string>
+    <string name="voice_commands_help_chain">Sema amri kadhaa moja baada ya nyingine, zikiunganishwa na mojawapo ya: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Kwa mfano: “nenda kwenye skrini ya kwanza kisha fungua Messages”.</string>
+    <string name="voice_commands_help_placeholder_target">LENGO</string>
+    <string name="voice_commands_help_placeholder_units">VIPIMO</string>
+    <string name="voice_commands_help_placeholder_unit">KIPIMO</string>
+    <string name="voice_commands_help_placeholder_who">JINA</string>
+    <string name="voice_commands_help_placeholder_who_and_text">JINA UJUMBE</string>
+    <string name="voice_commands_help_placeholder_text">MAANDISHI</string>
+    <string name="voice_commands_help_placeholder_app">PROGRAMU</string>
+    <string name="voice_commands_help_placeholder_number">NAMBARI</string>
+    <string name="voice_commands_help_placeholder_command">AMRI</string>
+    <string name="voice_commands_help_placeholder_label">KIPENGEE</string>
 </resources>

@@ -28,4 +28,8 @@
     <string name="status_item_airplane_mode_summary">Tikai tad, kad ir ieslēgts lidmašīnas režīms</string>
     <string name="status_item_hidden_screen">Paslēpts ekrāns</string>
     <string name="status_item_hidden_screen_summary">Tikai tad, kad ekrāns ir paslēpts</string>
+    <string name="template_status_week_number"><xliff:g id="week" example="48">%1$d</xliff:g>. nedēļa</string>
+    <string name="status_item_day_of_week">Nedēļas diena</string>
+    <string name="status_item_date">Datums</string>
+    <string name="status_item_week_number">Nedēļas numurs</string>
 </resources>

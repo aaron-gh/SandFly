@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry hareketleri kullanılsın mı?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry hareketleri, BlackBerry 10 ekran okuyucusunun hareketlerine benzer. BlackBerry 10 kullanmadıysanız bunlar size büyük olasılıkla yabancı gelecektir. Geri dönmek için Hareketler > Hareket düzeni ayarını SandFly hareketleri olarak belirleyin.</string>
     <string name="blackberry_gestures_confirm_button">Kullan</string>
+    <string name="quick_tasks_not_included">Hızlı Görevler\'de değil</string>
+    <string name="title_pref_reset_quick_tasks">Hızlı Görevler\'i sıfırla</string>
+    <string name="quick_tasks_reset_confirm">Hızlı Görevler varsayılan komutlara sıfırlansın mı?</string>
 </resources>

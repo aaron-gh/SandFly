@@ -2988,4 +2988,18 @@
     <string name="title_pref_edge_menu_bottom_switch">তলৰ কাষটো মেনু হিচাপে ব্যৱহাৰ কৰক</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ওপৰৰ কাষ</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, তলৰ কাষ</string>
+    <string name="summary_pref_play_installer_not_recorded">অন, কিন্তু SandFly এ Shizukuৰ জৰিয়তে নিজকে পুনৰ ইনষ্টল কৰোঁতে Android এ Google Play ক ইনষ্টলাৰ হিচাপে ৰেকৰ্ড কৰা নাছিল।</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">শেষত কোৱা বাক্যাংশ ক্লিপব’ৰ্ডত যোগ কৰক</string>
+    <string name="shortcut_copy_to_start_of_document">নথিৰ আৰম্ভণিলৈকে প্ৰতিলিপি কৰক</string>
+    <string name="shortcut_copy_to_end_of_document">নথিৰ শেষলৈকে প্ৰতিলিপি কৰক</string>
+    <string name="shortcut_delete_to_start_of_document">নথিৰ আৰম্ভণিলৈকে মচক</string>
+    <string name="shortcut_delete_to_end_of_document">নথিৰ শেষলৈকে মচক</string>
+    <string name="shortcut_previous_keyboard">পূৰ্বৰ কীব’ৰ্ড</string>
+    <string name="clipboard_history_settings">ছেটিং</string>
+    <string name="clipboard_history_max_entries">সৰ্বাধিক লিখনি, 1ৰ পৰা <xliff:g id="max" example="5000">%1$d</xliff:g>লৈ</string>
+    <string name="clipboard_history_days">ৰখা দিন</string>
+    <string name="clipboard_history_days_unlimited">অসীমিত</string>
+    <string name="title_pref_tap_hold_time">টিপি ধৰি ৰখাৰ সময়</string>
+    <string name="title_pref_android_gesture_navigation">Androidৰ নেভিগেশ্বনৰ নিৰ্দেশ ব্যৱহাৰ কৰক</string>
+    <string name="summary_pref_android_gesture_navigation">তলৰ, বাওঁ আৰু সোঁ কাষৰ পৰা কৰা ছোৱাইপ Androidলৈ পঠিয়ায়। কাষ আৰু চুকৰ নিৰ্দেশসমূহ অফ কৰে।</string>
 </resources>

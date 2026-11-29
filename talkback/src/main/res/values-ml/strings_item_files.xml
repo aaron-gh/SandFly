@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ഇഷ്‌ടാനുസൃത ബ്രെയ്‌ലി പ്രതീകം</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ഇഷ്‌ടാനുസൃത ബ്രെയ്‌ലി പ്രതീകങ്ങൾ</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">ആദ്യത്തേതിന് ശേഷമുള്ള ജെസ്‌ചർ പ്രൊഫൈലുകൾ</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ജെസ്‌ച്ചർ</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ജെസ്‌ച്ചറുകൾ</item>
+    </plurals>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">విస్తరణలు</string>
     <string name="gesture_trainer_kind_rotate">భ్రమణాలు</string>
     <string name="gesture_trainer_kind_scrub">స్క్రబ్‌లు</string>
+    <string name="gesture_trainer_try_gesture">సంజ్ఞను ప్రయత్నించండి</string>
 </resources>

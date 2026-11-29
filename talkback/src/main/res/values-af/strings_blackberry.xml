@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Gebruik BlackBerry-gebare?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry-gebare is soortgelyk aan dié van die BlackBerry 10-skermleser. Hulle is waarskynlik onbekend as jy nie BlackBerry 10 gebruik het nie. Om terug te gaan, stel Gebare > Gebaaruitleg op SandFly-gebare.</string>
     <string name="blackberry_gestures_confirm_button">Gebruik</string>
+    <string name="quick_tasks_not_included">Nie in Vinnige take nie</string>
+    <string name="title_pref_reset_quick_tasks">Stel Vinnige take terug</string>
+    <string name="quick_tasks_reset_confirm">Stel Vinnige take terug na die verstekopdragte?</string>
 </resources>

@@ -2992,4 +2992,18 @@
     <string name="title_pref_edge_menu_bottom_switch">Unteren Rand als Menü verwenden</string>
     <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, oberer Rand</string>
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, unterer Rand</string>
+    <string name="summary_pref_play_installer_not_recorded">Ein, aber Android hat Google Play nicht als Installationsquelle eingetragen, als SandFly sich über Shizuku neu installiert hat.</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Letzten gesprochenen Satz zur Zwischenablage hinzufügen</string>
+    <string name="shortcut_copy_to_start_of_document">Bis zum Dokumentanfang kopieren</string>
+    <string name="shortcut_copy_to_end_of_document">Bis zum Dokumentende kopieren</string>
+    <string name="shortcut_delete_to_start_of_document">Bis zum Dokumentanfang löschen</string>
+    <string name="shortcut_delete_to_end_of_document">Bis zum Dokumentende löschen</string>
+    <string name="shortcut_previous_keyboard">Vorherige Tastatur</string>
+    <string name="clipboard_history_settings">Einstellungen</string>
+    <string name="clipboard_history_max_entries">Maximale Anzahl Texte, 1 bis <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Aufbewahrungsdauer in Tagen</string>
+    <string name="clipboard_history_days_unlimited">Unbegrenzt</string>
+    <string name="title_pref_tap_hold_time">Haltezeit beim Tippen und Halten</string>
+    <string name="title_pref_android_gesture_navigation">Android-Navigationsgesten verwenden</string>
+    <string name="summary_pref_android_gesture_navigation">Gibt Wischgesten vom unteren, linken und rechten Rand an Android weiter. Deaktiviert Rand- und Eckgesten.</string>
 </resources>

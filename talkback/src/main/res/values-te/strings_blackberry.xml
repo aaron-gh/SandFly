@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">BlackBerry సంజ్ఞలను ఉపయోగించాలా?</string>
     <string name="blackberry_gestures_confirm_message">BlackBerry సంజ్ఞలు BlackBerry 10 స్క్రీన్ రీడర్ సంజ్ఞలను పోలి ఉంటాయి. మీరు BlackBerry 10ను ఉపయోగించకపోతే అవి మీకు తెలియనివిగా ఉండవచ్చు. వెనక్కి వెళ్లడానికి, సంజ్ఞలు > సంజ్ఞల లేఅవుట్‌ను SandFly సంజ్ఞలుగా సెట్ చేయండి.</string>
     <string name="blackberry_gestures_confirm_button">ఉపయోగించండి</string>
+    <string name="quick_tasks_not_included">త్వరిత టాస్క్‌లలో లేదు</string>
+    <string name="title_pref_reset_quick_tasks">త్వరిత టాస్క్‌లను రీసెట్ చేయండి</string>
+    <string name="quick_tasks_reset_confirm">త్వరిత టాస్క్‌లను డిఫాల్ట్ ఆదేశాలకు రీసెట్ చేయాలా?</string>
 </resources>

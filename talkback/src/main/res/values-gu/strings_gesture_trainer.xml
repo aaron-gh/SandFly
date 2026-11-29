@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">ફેલાવવું</string>
     <string name="gesture_trainer_kind_rotate">ફેરવવું</string>
     <string name="gesture_trainer_kind_scrub">સ્ક્રબ</string>
+    <string name="gesture_trainer_try_gesture">સંકેત અજમાવો</string>
 </resources>

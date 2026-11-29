@@ -61,4 +61,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> özel braille karakteri</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> özel braille karakteri</item>
     </plurals>
+    <string name="item_file_problem_other_profiles">İlkinden sonraki hareket profilleri</string>
+    <plurals name="item_file_count_gestures">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> hareket</item>
+        <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> hareket</item>
+    </plurals>
 </resources>

@@ -305,4 +305,5 @@
     <string name="gesture_trainer_kind_spread">Rentangan</string>
     <string name="gesture_trainer_kind_rotate">Putaran</string>
     <string name="gesture_trainer_kind_scrub">Gosokan</string>
+    <string name="gesture_trainer_try_gesture">Coba gerakan</string>
 </resources>

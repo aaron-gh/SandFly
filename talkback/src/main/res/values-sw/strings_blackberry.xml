@@ -15,4 +15,7 @@
     <string name="blackberry_gestures_confirm_title">Ungependa kutumia ishara za BlackBerry?</string>
     <string name="blackberry_gestures_confirm_message">Ishara za BlackBerry zinafanana na zile za kisoma skrini cha BlackBerry 10. Huenda hazitakuwa za kawaida kwako ikiwa hujatumia BlackBerry 10. Ili kurudi, weka Ishara > Mpangilio wa ishara kuwa Ishara za SandFly.</string>
     <string name="blackberry_gestures_confirm_button">Tumia</string>
+    <string name="quick_tasks_not_included">Haipo katika Kazi za haraka</string>
+    <string name="title_pref_reset_quick_tasks">Weka upya Kazi za haraka</string>
+    <string name="quick_tasks_reset_confirm">Ungependa kuweka upya Kazi za haraka kwenye amri chaguomsingi?</string>
 </resources>
