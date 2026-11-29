@@ -100,13 +100,14 @@ public class AudioPlaybackMonitor {
   }
 
   /** Checks the players again once SandFly's own playback of a usage no longer counts. */
-  private final Runnable ownPlaybackEnded =
-      () -> {
-        @Nullable AudioManager audioManagerNow = getAudioManager();
-        if (this.audioPlaybackCallback != null && audioManagerNow != null) {
-          onConfigs(audioManagerNow.getActivePlaybackConfigurations());
-        }
-      };
+  private final Runnable ownPlaybackEnded = this::checkPlayersAgain;
+
+  private void checkPlayersAgain() {
+    @Nullable AudioManager audioManagerNow = getAudioManager();
+    if (audioPlaybackCallback != null && audioManagerNow != null) {
+      onConfigs(audioManagerNow.getActivePlaybackConfigurations());
+    }
+  }
 
   private @Nullable AudioManager getAudioManager() {
     if ((audioManager == null) && (context != null)) {
