@@ -53,6 +53,12 @@ data class LocalModel(
    * plain sentences.
    */
   val writesJson: Boolean = false,
+  /**
+   * The languages that the model card lists, as ISO 639-1 codes, or null when the card lists none
+   * or the model handles many. Questions to a model without the device language are translated
+   * into English, and the answers back: see [ModelTranslation].
+   */
+  val languages: Set<String>? = null,
 ) {
   val localFileName: String
     get() = localName ?: "$id.litertlm"
@@ -65,6 +71,7 @@ data class LocalModel(
 
   companion object {
     private const val GIB = 1024L * 1024L * 1024L
+    private val ENGLISH_ONLY = setOf("en")
 
     val entries: List<LocalModel> = listOf(
     LocalModel(
@@ -121,6 +128,7 @@ data class LocalModel(
       minTotalRamGib = 3,
       note = "Tiny and fast. Short answers.",
       experimental = true,
+      languages = ENGLISH_ONLY,
     ),
     LocalModel(
       id = "smolvlm2-2b",
@@ -134,6 +142,7 @@ data class LocalModel(
       minTotalRamGib = 4,
       note = "Small and fast.",
       experimental = true,
+      languages = ENGLISH_ONLY,
     ),
     LocalModel(
       id = "lfm25-vl-450m",
@@ -148,6 +157,7 @@ data class LocalModel(
       note = "Tiny and fast.",
       license = "Custom licence",
       experimental = true,
+      languages = setOf("en", "ar", "zh", "fr", "de", "ja", "ko", "pt", "es"),
     ),
     LocalModel(
       id = "lfm25-vl-1.6b",
@@ -162,6 +172,7 @@ data class LocalModel(
       note = "Small and fast.",
       license = "Custom licence",
       experimental = true,
+      languages = setOf("en", "ar", "zh", "fr", "de", "ja", "ko", "es"),
     ),
     LocalModel(
       id = "lfm25-vl-3b",
@@ -176,6 +187,11 @@ data class LocalModel(
       note = "Medium size.",
       license = "Custom licence",
       experimental = true,
+      languages =
+        setOf(
+          "en", "ar", "zh", "fr", "de", "it", "ja", "ko", "pt", "es", "vi", "th", "id", "hi", "ru",
+          "pl",
+        ),
     ),
     LocalModel(
       id = "qwen35-vl-0.8b",

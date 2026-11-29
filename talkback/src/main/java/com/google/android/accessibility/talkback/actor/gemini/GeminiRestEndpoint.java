@@ -36,6 +36,7 @@ import com.google.android.accessibility.talkback.actor.gemini.GeminiCommand.Comm
 import com.google.android.accessibility.talkback.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback;
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModel;
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager;
+import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation;
 import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings;
 import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse;
 import com.google.android.accessibility.utils.NetworkUtils;
@@ -64,6 +65,9 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
   private final String safetyThresholdDangerousContent;
   private final String prefixPrompt;
   private final ScreenOverviewRequester screenOverviewRequester;
+  // Counts image requests and cancels, so that a translation that ends after its request was
+  // replaced or cancelled is dropped. Main thread only.
+  private int commonRequestGeneration;
 
   /**
    * @param builtInApiKey the key built into the app, used only while the user has not entered one
@@ -102,7 +106,11 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
               return kotlin.Unit.INSTANCE;
             },
             failure -> failure.userMessage(context),
-            packageName -> appName(context, packageName));
+            packageName -> appName(context, packageName),
+            done -> {
+              ModelTranslation.prepare(context, done);
+              return kotlin.Unit.INSTANCE;
+            });
     prefs = SharedPreferencesUtils.getSharedPreferences(context);
   }
 
@@ -180,6 +188,50 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
       return false;
     }
 
+    // Encode screenshot in base64
+    String encodedImage = Base64.encodeToString(imageByteArray, Base64.NO_WRAP);
+    if (TextUtils.isEmpty(encodedImage)) {
+      LogUtils.e(TAG, "Bitmap compression failed!");
+      geminiResponseListener.onError(ErrorReason.BITMAP_COMPRESSION_FAIL);
+      return false;
+    }
+
+    // Without translation, the request is sent before prepare returns.
+    int generation = ++commonRequestGeneration;
+    boolean[] sent = {true};
+    ModelTranslation.prepare(
+        context,
+        bridge -> {
+          if (bridge == null) {
+            sent[0] = sendCommonRequest(text, encodedImage, geminiResponseListener, null);
+          } else {
+            bridge.toEnglish(
+                text,
+                english -> {
+                  if (generation == commonRequestGeneration) {
+                    sendCommonRequest(english, encodedImage, geminiResponseListener, bridge);
+                  } else {
+                    LogUtils.d(TAG, "Request replaced or cancelled while it was translated");
+                  }
+                  return kotlin.Unit.INSTANCE;
+                });
+          }
+          return kotlin.Unit.INSTANCE;
+        });
+    return sent[0];
+  }
+
+  /**
+   * Sends {@code text} with the image. With {@code bridge}, the text is in English for an on-device
+   * model without the device language, and the answer is translated back before the listener gets
+   * it.
+   */
+  private boolean sendCommonRequest(
+      String text,
+      String encodedImage,
+      GeminiResponseListener geminiResponseListener,
+      ModelTranslation.@Nullable Bridge bridge) {
+    int generation = commonRequestGeneration;
     try {
       // Set safety settings
       JSONArray safetySettings =
@@ -188,14 +240,6 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
               safetyThresholdHateSpeech,
               safetyThresholdSexuallyExplicit,
               safetyThresholdDangerousContent);
-
-      // Encode screenshot in base64
-      String encodedImage = Base64.encodeToString(imageByteArray, Base64.NO_WRAP);
-      if (TextUtils.isEmpty(encodedImage)) {
-        LogUtils.e(TAG, "Bitmap compression failed!");
-        geminiResponseListener.onError(ErrorReason.BITMAP_COMPRESSION_FAIL);
-        return false;
-      }
 
       JSONObject postData =
           DataFieldUtils.createPostDataJson(prefixPrompt + text, encodedImage, safetySettings);
@@ -209,8 +253,21 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
             public void onResponse(GeminiResponse response) {
               if (response.finishReason() != null
                   && response.finishReason().equals(FINISH_REASON_STOP)) { // Positive acknowledge
-                geminiResponseListener.onResponse(FinishReason.STOP, response.text());
                 LogUtils.v(TAG, "Gemini succeeds");
+                if (bridge == null || TextUtils.isEmpty(response.text())) {
+                  geminiResponseListener.onResponse(FinishReason.STOP, response.text());
+                  return;
+                }
+                bridge.fromEnglish(
+                    response.text(),
+                    translated -> {
+                      if (generation == commonRequestGeneration) {
+                        geminiResponseListener.onResponse(FinishReason.STOP, translated);
+                      } else {
+                        LogUtils.d(TAG, "Answer replaced or cancelled while it was translated");
+                      }
+                      return kotlin.Unit.INSTANCE;
+                    });
               } else { // Redefine the hint of these kinds when the use cases are understood.
                 geminiResponseListener.onResponse(FinishReason.ERROR_BLOCKED, /* response= */ null);
                 LogUtils.e(
@@ -338,11 +395,15 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
 
   @Override
   public void cancelCommand() {
+    commonRequestGeneration++;
+    screenOverviewRequester.cancel();
     requestPerformer.cancelExistingRequestIfNeeded();
   }
 
   @Override
   public void cancelOnTimeout() {
+    commonRequestGeneration++;
+    screenOverviewRequester.cancel();
     requestPerformer.cancelOnTimeout();
   }
 
