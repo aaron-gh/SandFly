@@ -45,6 +45,7 @@ import com.google.android.accessibility.talkback.keyboard.KeyPresses;
 import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel;
 import com.google.android.accessibility.talkback.keyboard.SandFlyKey;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
+import com.google.android.accessibility.talkback.report.ReportNotes;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.ServiceKeyEventListener;
 import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
@@ -423,6 +424,58 @@ public class KeyboardShortcutDialogPreference extends Preference
   }
 
   private boolean onKeyEventInternal(KeyEvent event) {
+    boolean taken = takeKeyEvent(event);
+    noteKeyDown(event, taken);
+    return taken;
+  }
+
+  /**
+   * Notes each key pressed in the dialog for problem reports, with what it did and what the dialog
+   * shows after it.
+   */
+  private void noteKeyDown(KeyEvent event, boolean taken) {
+    if (event.getAction() != KeyEvent.ACTION_DOWN || event.getRepeatCount() > 0) {
+      return;
+    }
+    @Nullable CharSequence shown = keyAssignmentView == null ? null : keyAssignmentView.getText();
+    @Nullable TextView errorView =
+        setUpKeyComboDialog == null ? null : setUpKeyComboDialog.findViewById(R.id.error_message);
+    @Nullable CharSequence error =
+        errorView != null && errorView.getVisibility() == View.VISIBLE ? errorView.getText() : null;
+    ReportNotes.shortcutDialog.add(
+        ReportNotes.shortcutKeyNote(
+            KeyEvent.keyCodeToString(event.getKeyCode()),
+            event.getMetaState(),
+            keyEventSource == KEY_EVENT_SOURCE_ACCESSIBILITY_SERVICE,
+            taken,
+            shown,
+            error));
+  }
+
+  /** Notes the shortcut and keymap the dialog opens for, for problem reports. */
+  private void noteDialogShown() {
+    KeyComboModel model = keyComboManager.getKeyComboModel();
+    StringBuilder note = new StringBuilder("Opened for ").append(getKey()).append(", ");
+    if (model instanceof NewKeyComboModel newModel) {
+      note.append(newModel.getCustomKeymap() != null ? "custom keymap" : newModel.getKeymap().name())
+          .append(", SandFly key ")
+          .append(newModel.getSandFlyKey().name());
+      if (newModel.plainKeys()) {
+        note.append(", plain keys");
+      }
+      if (newModel.usesSequences()) {
+        note.append(", sequences");
+      }
+    } else {
+      note.append(model.getClass().getSimpleName());
+    }
+    if (recordListener != null) {
+      note.append(", app shortcut");
+    }
+    ReportNotes.shortcutDialog.add(note.toString());
+  }
+
+  private boolean takeKeyEvent(KeyEvent event) {
     if (recordsPresses()) {
       return recordPress(event);
     }
@@ -960,6 +1013,7 @@ public class KeyboardShortcutDialogPreference extends Preference
             clearButton.setFocusableInTouchMode(true);
           }
           registerDialogKeyEvent(setUpKeyComboDialog);
+          noteDialogShown();
         });
   }
 
@@ -997,6 +1051,7 @@ public class KeyboardShortcutDialogPreference extends Preference
   /** Processes when save button is clicked. */
   private void processSaveButtonClickListener() {
     if (!isValidKeyCombo(this.tempKeyCombo)) {
+      ReportNotes.shortcutDialog.add("Not saved: not a valid shortcut");
       instructionText.setTextColor(Color.RED);
       PreferencesActivityUtils.announceText(instructionText.getText().toString(), getContext());
       return;
@@ -1012,9 +1067,11 @@ public class KeyboardShortcutDialogPreference extends Preference
 
     String key = getKeyForKeyCombo(this.tempKeyCombo);
     if (key == null) {
+      ReportNotes.shortcutDialog.add("Saved");
       saveKeyCombo();
       notifyChanged();
     } else if (!key.equals(getKey())) {
+      ReportNotes.shortcutDialog.add("Key already in use by " + key);
       showOverrideKeyComboDialog(key);
       return;
     }
