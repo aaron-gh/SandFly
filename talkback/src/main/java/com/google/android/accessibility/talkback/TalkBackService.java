@@ -5957,6 +5957,10 @@ public class TalkBackService extends AccessibilityServiceCompat
    * [keyboard] ones changed.
    */
   public void onSettingsProfilesApplied(boolean keyboard) {
+    // The gestures skip the settings that profiles write, and are loaded here once instead.
+    if (gestureShortcutMapping != null) {
+      gestureShortcutMapping.onSettingsProfilesApplied();
+    }
     if (serviceState == ServiceStateListener.SERVICE_STATE_INACTIVE) {
       return;
     }
