@@ -3523,4 +3523,16 @@
     <string name="title_pref_popup_voice">弹出消息的语音</string>
     <string name="title_pref_popup_over_speech">在 SandFly 语音播放期间朗读弹出消息</string>
     <string name="title_pref_popup_queue">将弹出消息排队</string>
+    <string name="announce_caller_twice">两次</string>
+    <string name="announce_caller_three_times">三次</string>
+    <string name="announce_caller_four_times">四次</string>
+    <string name="announce_caller_five_times">五次</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>，语音配置</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>，手势配置</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>，盲文命令配置</string>
+    <string name="edge_menu_headings_list">标题列表</string>
+    <string name="edge_menu_landmarks_list">地标列表</string>
+    <string name="edge_menu_links_list">链接列表</string>
+    <string name="edge_menu_controls_list">控件列表</string>
+    <string name="edge_menu_tables_list">表格列表</string>
 </resources>

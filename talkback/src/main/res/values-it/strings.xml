@@ -2980,4 +2980,16 @@
     <string name="title_pref_popup_voice">Voce per i messaggi popup</string>
     <string name="title_pref_popup_over_speech">Leggi i messaggi popup durante il parlato di SandFly</string>
     <string name="title_pref_popup_queue">Metti in coda i messaggi popup</string>
+    <string name="announce_caller_twice">Due volte</string>
+    <string name="announce_caller_three_times">Tre volte</string>
+    <string name="announce_caller_four_times">Quattro volte</string>
+    <string name="announce_caller_five_times">Cinque volte</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, profilo vocale</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, profilo dei gesti</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, profilo dei comandi braille</string>
+    <string name="edge_menu_headings_list">Elenco intestazioni</string>
+    <string name="edge_menu_landmarks_list">Elenco punti di riferimento</string>
+    <string name="edge_menu_links_list">Elenco link</string>
+    <string name="edge_menu_controls_list">Elenco controlli</string>
+    <string name="edge_menu_tables_list">Elenco tabelle</string>
 </resources>

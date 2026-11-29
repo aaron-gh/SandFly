@@ -2962,4 +2962,16 @@
     <string name="title_pref_popup_voice">팝업 음성</string>
     <string name="title_pref_popup_over_speech">SandFly 음성과 동시에 팝업 읽기</string>
     <string name="title_pref_popup_queue">팝업을 대기열에 넣기</string>
+    <string name="announce_caller_twice">두 번</string>
+    <string name="announce_caller_three_times">세 번</string>
+    <string name="announce_caller_four_times">네 번</string>
+    <string name="announce_caller_five_times">다섯 번</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, 음성 프로필</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, 동작 프로필</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, 점자 명령 프로필</string>
+    <string name="edge_menu_headings_list">제목 목록</string>
+    <string name="edge_menu_landmarks_list">랜드마크 목록</string>
+    <string name="edge_menu_links_list">링크 목록</string>
+    <string name="edge_menu_controls_list">컨트롤 목록</string>
+    <string name="edge_menu_tables_list">표 목록</string>
 </resources>

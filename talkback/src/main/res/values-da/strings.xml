@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Stemme til pop op-beskeder</string>
     <string name="title_pref_popup_over_speech">Læs pop op-beskeder oven i SandFlys tale</string>
     <string name="title_pref_popup_queue">Sæt pop op-beskeder i kø</string>
+    <string name="announce_caller_twice">To gange</string>
+    <string name="announce_caller_three_times">Tre gange</string>
+    <string name="announce_caller_four_times">Fire gange</string>
+    <string name="announce_caller_five_times">Fem gange</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, stemmeprofil</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, bevægelsesprofil</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, braillekommandoprofil</string>
+    <string name="edge_menu_headings_list">Liste med overskrifter</string>
+    <string name="edge_menu_landmarks_list">Liste med områder</string>
+    <string name="edge_menu_links_list">Liste med links</string>
+    <string name="edge_menu_controls_list">Liste med styringselementer</string>
+    <string name="edge_menu_tables_list">Liste med tabeller</string>
 </resources>

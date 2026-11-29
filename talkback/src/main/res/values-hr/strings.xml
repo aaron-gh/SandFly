@@ -2982,4 +2982,16 @@
     <string name="title_pref_popup_voice">Glas za skočne poruke</string>
     <string name="title_pref_popup_over_speech">Čitaj skočne poruke preko govora SandFlya</string>
     <string name="title_pref_popup_queue">Stavi skočne poruke u red čekanja</string>
+    <string name="announce_caller_twice">Dva puta</string>
+    <string name="announce_caller_three_times">Tri puta</string>
+    <string name="announce_caller_four_times">Četiri puta</string>
+    <string name="announce_caller_five_times">Pet puta</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, glasovni profil</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, profil pokreta</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, profil brajičnih naredbi</string>
+    <string name="edge_menu_headings_list">Popis naslova</string>
+    <string name="edge_menu_landmarks_list">Popis orijentira</string>
+    <string name="edge_menu_links_list">Popis veza</string>
+    <string name="edge_menu_controls_list">Popis kontrola</string>
+    <string name="edge_menu_tables_list">Popis tablica</string>
 </resources>

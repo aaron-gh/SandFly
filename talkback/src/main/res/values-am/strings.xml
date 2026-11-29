@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">ለብቅ-ባዮች ድምፅ</string>
     <string name="title_pref_popup_over_speech">ብቅ-ባዮችን በSandFly ንግግር ላይ አንብብ</string>
     <string name="title_pref_popup_queue">ብቅ-ባዮችን ወረፋ አስይዝ</string>
+    <string name="announce_caller_twice">ሁለት ጊዜ</string>
+    <string name="announce_caller_three_times">ሦስት ጊዜ</string>
+    <string name="announce_caller_four_times">አራት ጊዜ</string>
+    <string name="announce_caller_five_times">አምስት ጊዜ</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>፣ የድምፅ መገለጫ</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>፣ የእጅ ምልክት መገለጫ</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>፣ የብሬይል ትዕዛዝ መገለጫ</string>
+    <string name="edge_menu_headings_list">የርዕሶች ዝርዝር</string>
+    <string name="edge_menu_landmarks_list">የሚታወቁ ቦታዎች ዝርዝር</string>
+    <string name="edge_menu_links_list">የአገናኞች ዝርዝር</string>
+    <string name="edge_menu_controls_list">የመቆጣጠሪያ ዝርዝር</string>
+    <string name="edge_menu_tables_list">የሠንጠረዦች ዝርዝር</string>
 </resources>

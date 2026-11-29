@@ -2962,4 +2962,16 @@
     <string name="title_pref_popup_voice">Suara untuk mesej timbul</string>
     <string name="title_pref_popup_over_speech">Baca mesej timbul serentak dengan pertuturan SandFly</string>
     <string name="title_pref_popup_queue">Letakkan mesej timbul dalam baris gilir</string>
+    <string name="announce_caller_twice">Dua kali</string>
+    <string name="announce_caller_three_times">Tiga kali</string>
+    <string name="announce_caller_four_times">Empat kali</string>
+    <string name="announce_caller_five_times">Lima kali</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, profil suara</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, profil gerak isyarat</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, profil perintah braille</string>
+    <string name="edge_menu_headings_list">Senarai tajuk</string>
+    <string name="edge_menu_landmarks_list">Senarai tanda tempat</string>
+    <string name="edge_menu_links_list">Senarai pautan</string>
+    <string name="edge_menu_controls_list">Senarai kawalan</string>
+    <string name="edge_menu_tables_list">Senarai jadual</string>
 </resources>

@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Zëri për mesazhet kërcyese</string>
     <string name="title_pref_popup_over_speech">Lexo mesazhet kërcyese mbi ligjërimin e SandFly</string>
     <string name="title_pref_popup_queue">Vendos mesazhet kërcyese në radhë</string>
+    <string name="announce_caller_twice">Dy herë</string>
+    <string name="announce_caller_three_times">Tri herë</string>
+    <string name="announce_caller_four_times">Katër herë</string>
+    <string name="announce_caller_five_times">Pesë herë</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, profili i zërit</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, profili i gjesteve</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, profili i komandave breil</string>
+    <string name="edge_menu_headings_list">Lista e titujve</string>
+    <string name="edge_menu_landmarks_list">Lista e pikave të referimit</string>
+    <string name="edge_menu_links_list">Lista e lidhjeve</string>
+    <string name="edge_menu_controls_list">Lista e kontrolleve</string>
+    <string name="edge_menu_tables_list">Lista e tabelave</string>
 </resources>

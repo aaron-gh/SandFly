@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">பாப்-அப்களுக்கான குரல்</string>
     <string name="title_pref_popup_over_speech">SandFly பேச்சின் மேல் பாப்-அப்களைப் படி</string>
     <string name="title_pref_popup_queue">பாப்-அப்களை வரிசையில் வை</string>
+    <string name="announce_caller_twice">இருமுறை</string>
+    <string name="announce_caller_three_times">மூன்று முறை</string>
+    <string name="announce_caller_four_times">நான்கு முறை</string>
+    <string name="announce_caller_five_times">ஐந்து முறை</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, குரல் சுயவிவரம்</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, சைகை சுயவிவரம்</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, பிரெய்லி கட்டளைச் சுயவிவரம்</string>
+    <string name="edge_menu_headings_list">தலைப்புகள் பட்டியல்</string>
+    <string name="edge_menu_landmarks_list">லேண்ட்மார்க்குகளின் பட்டியல்</string>
+    <string name="edge_menu_links_list">இணைப்புகளின் பட்டியல்</string>
+    <string name="edge_menu_controls_list">கட்டுப்பாடுகளின் பட்டியல்</string>
+    <string name="edge_menu_tables_list">அட்டவணைகளின் பட்டியல்</string>
 </resources>

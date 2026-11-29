@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Глас за скокачки пораки</string>
     <string name="title_pref_popup_over_speech">Читај ги скокачките пораки преку говорот на SandFly</string>
     <string name="title_pref_popup_queue">Стави ги скокачките пораки во редица</string>
+    <string name="announce_caller_twice">Двапати</string>
+    <string name="announce_caller_three_times">Трипати</string>
+    <string name="announce_caller_four_times">Четирипати</string>
+    <string name="announce_caller_five_times">Петпати</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, гласовен профил</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, профил на движења</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, профил на брајови наредби</string>
+    <string name="edge_menu_headings_list">Список со наслови</string>
+    <string name="edge_menu_landmarks_list">Список со атрибути</string>
+    <string name="edge_menu_links_list">Список со линкови</string>
+    <string name="edge_menu_controls_list">Список со контроли</string>
+    <string name="edge_menu_tables_list">Список со табели</string>
 </resources>

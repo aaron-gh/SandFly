@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Қалқымалы хабарларға арналған дауыс</string>
     <string name="title_pref_popup_over_speech">Қалқымалы хабарларды SandFly сөйлеуінің үстінен оқу</string>
     <string name="title_pref_popup_queue">Қалқымалы хабарларды кезекке қою</string>
+    <string name="announce_caller_twice">Екі рет</string>
+    <string name="announce_caller_three_times">Үш рет</string>
+    <string name="announce_caller_four_times">Төрт рет</string>
+    <string name="announce_caller_five_times">Бес рет</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, дауыс профилі</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, қимыл профилі</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, Брайль командаларының профилі</string>
+    <string name="edge_menu_headings_list">Тақырыптар тізімі</string>
+    <string name="edge_menu_landmarks_list">Көрнекті белгілер тізімі</string>
+    <string name="edge_menu_links_list">Сілтемелер тізімі</string>
+    <string name="edge_menu_controls_list">Басқару элементтерінің тізімі</string>
+    <string name="edge_menu_tables_list">Кестелер тізімі</string>
 </resources>

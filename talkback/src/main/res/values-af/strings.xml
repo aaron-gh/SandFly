@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Stem vir opspringboodskappe</string>
     <string name="title_pref_popup_over_speech">Lees opspringboodskappe oor SandFly se spraak</string>
     <string name="title_pref_popup_queue">Plaas opspringboodskappe in ’n tou</string>
+    <string name="announce_caller_twice">Twee keer</string>
+    <string name="announce_caller_three_times">Drie keer</string>
+    <string name="announce_caller_four_times">Vier keer</string>
+    <string name="announce_caller_five_times">Vyf keer</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, stemprofiel</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, gebaarprofiel</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, braille-opdragprofiel</string>
+    <string name="edge_menu_headings_list">Lys opskrifte</string>
+    <string name="edge_menu_landmarks_list">Lys bakens</string>
+    <string name="edge_menu_links_list">Lys skakels</string>
+    <string name="edge_menu_controls_list">Lys kontroles</string>
+    <string name="edge_menu_tables_list">Lys tabelle</string>
 </resources>

@@ -2984,4 +2984,16 @@
     <string name="title_pref_popup_voice">Голос для спливаючих повідомлень</string>
     <string name="title_pref_popup_over_speech">Читати спливаючі повідомлення поверх мовлення SandFly</string>
     <string name="title_pref_popup_queue">Ставити спливаючі повідомлення в чергу</string>
+    <string name="announce_caller_twice">Два рази</string>
+    <string name="announce_caller_three_times">Три рази</string>
+    <string name="announce_caller_four_times">Чотири рази</string>
+    <string name="announce_caller_five_times">П’ять разів</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, голосовий профіль</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, профіль жестів</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, профіль команд Брайля</string>
+    <string name="edge_menu_headings_list">Список заголовків</string>
+    <string name="edge_menu_landmarks_list">Список орієнтирів</string>
+    <string name="edge_menu_links_list">Список посилань</string>
+    <string name="edge_menu_controls_list">Список елементів керування</string>
+    <string name="edge_menu_tables_list">Список таблиць</string>
 </resources>

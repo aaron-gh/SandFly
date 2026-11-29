@@ -2980,4 +2980,16 @@
     <string name="voice_phrases_not_understood">Frases não entendidas</string>
     <string name="title_pref_voice_phrases_not_understood">Salvar frases não entendidas</string>
     <string name="voice_phrases_not_understood_listed">Adicionada a Frases não entendidas.</string>
+    <string name="announce_caller_twice">Duas vezes</string>
+    <string name="announce_caller_three_times">Três vezes</string>
+    <string name="announce_caller_four_times">Quatro vezes</string>
+    <string name="announce_caller_five_times">Cinco vezes</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, perfil de voz</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, perfil de gestos</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, perfil de comandos braille</string>
+    <string name="edge_menu_headings_list">Lista de cabeçalhos</string>
+    <string name="edge_menu_landmarks_list">Lista de pontos de referência</string>
+    <string name="edge_menu_links_list">Lista de links</string>
+    <string name="edge_menu_controls_list">Lista de controles</string>
+    <string name="edge_menu_tables_list">Lista de tabelas</string>
 </resources>

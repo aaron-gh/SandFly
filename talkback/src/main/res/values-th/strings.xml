@@ -2963,4 +2963,16 @@
     <string name="title_pref_popup_voice">เสียงสำหรับป๊อปอัป</string>
     <string name="title_pref_popup_over_speech">อ่านป๊อปอัปทับเสียงพูดของ SandFly</string>
     <string name="title_pref_popup_queue">จัดคิวป๊อปอัป</string>
+    <string name="announce_caller_twice">สองครั้ง</string>
+    <string name="announce_caller_three_times">สามครั้ง</string>
+    <string name="announce_caller_four_times">สี่ครั้ง</string>
+    <string name="announce_caller_five_times">ห้าครั้ง</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, โปรไฟล์เสียง</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, โปรไฟล์ท่าทางสัมผัส</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, โปรไฟล์คำสั่งอักษรเบรลล์</string>
+    <string name="edge_menu_headings_list">รายการส่วนหัว</string>
+    <string name="edge_menu_landmarks_list">รายการจุดสังเกต</string>
+    <string name="edge_menu_links_list">รายการลิงก์</string>
+    <string name="edge_menu_controls_list">รายการการควบคุม</string>
+    <string name="edge_menu_tables_list">รายการตาราง</string>
 </resources>

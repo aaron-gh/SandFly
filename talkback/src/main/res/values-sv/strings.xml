@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Röst för popup-meddelanden</string>
     <string name="title_pref_popup_over_speech">Läs upp popup-meddelanden över SandFlys tal</string>
     <string name="title_pref_popup_queue">Lägg popup-meddelanden i kö</string>
+    <string name="announce_caller_twice">Två gånger</string>
+    <string name="announce_caller_three_times">Tre gånger</string>
+    <string name="announce_caller_four_times">Fyra gånger</string>
+    <string name="announce_caller_five_times">Fem gånger</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, röstprofil</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, rörelseprofil</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, profil för punktskriftskommandon</string>
+    <string name="edge_menu_headings_list">Rubriklista</string>
+    <string name="edge_menu_landmarks_list">Landmärkeslista</string>
+    <string name="edge_menu_links_list">Länklista</string>
+    <string name="edge_menu_controls_list">Inställningslista</string>
+    <string name="edge_menu_tables_list">Tabellista</string>
 </resources>

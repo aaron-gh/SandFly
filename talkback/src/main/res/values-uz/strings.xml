@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Qalqib chiquvchi xabarlar uchun ovoz</string>
     <string name="title_pref_popup_over_speech">Qalqib chiquvchi xabarlarni SandFly nutqi ustidan oʻqish</string>
     <string name="title_pref_popup_queue">Qalqib chiquvchi xabarlarni navbatga qoʻyish</string>
+    <string name="announce_caller_twice">Ikki marta</string>
+    <string name="announce_caller_three_times">Uch marta</string>
+    <string name="announce_caller_four_times">Toʻrt marta</string>
+    <string name="announce_caller_five_times">Besh marta</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, ovozli profil</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, imo-ishora profili</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, Brayl buyruqlari profili</string>
+    <string name="edge_menu_headings_list">Sarlavhalar roʻyxati</string>
+    <string name="edge_menu_landmarks_list">Moʻljallar roʻyxati</string>
+    <string name="edge_menu_links_list">Havolalar roʻyxati</string>
+    <string name="edge_menu_controls_list">Tugmalar roʻyxati</string>
+    <string name="edge_menu_tables_list">Jadvallar roʻyxati</string>
 </resources>

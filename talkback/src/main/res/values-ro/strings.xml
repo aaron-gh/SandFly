@@ -2982,4 +2982,16 @@
     <string name="title_pref_popup_voice">Vocea pentru mesajele pop-up</string>
     <string name="title_pref_popup_over_speech">Citește mesajele pop-up peste vorbirea SandFly</string>
     <string name="title_pref_popup_queue">Pune mesajele pop-up în coadă</string>
+    <string name="announce_caller_twice">De două ori</string>
+    <string name="announce_caller_three_times">De trei ori</string>
+    <string name="announce_caller_four_times">De patru ori</string>
+    <string name="announce_caller_five_times">De cinci ori</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, profil vocal</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, profil de gesturi</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, profil de comenzi braille</string>
+    <string name="edge_menu_headings_list">Lista de titluri</string>
+    <string name="edge_menu_landmarks_list">Lista de repere</string>
+    <string name="edge_menu_links_list">Lista de linkuri</string>
+    <string name="edge_menu_controls_list">Lista de comenzi</string>
+    <string name="edge_menu_tables_list">Lista de tabele</string>
 </resources>

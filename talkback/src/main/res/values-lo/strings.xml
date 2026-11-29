@@ -2962,4 +2962,16 @@
     <string name="title_pref_popup_voice">ສຽງສຳລັບປັອບອັບ</string>
     <string name="title_pref_popup_over_speech">ອ່ານປັອບອັບທັບການເວົ້າຂອງ SandFly</string>
     <string name="title_pref_popup_queue">ຈັດປັອບອັບເຂົ້າຄິວ</string>
+    <string name="announce_caller_twice">ສອງເທື່ອ</string>
+    <string name="announce_caller_three_times">ສາມເທື່ອ</string>
+    <string name="announce_caller_four_times">ສີ່ເທື່ອ</string>
+    <string name="announce_caller_five_times">ຫ້າເທື່ອ</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, ໂປຣໄຟລ໌ສຽງ</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, ໂປຣໄຟລ໌ທ່າທາງ</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, ໂປຣໄຟລ໌ຄຳສັ່ງອັກສອນນູນ</string>
+    <string name="edge_menu_headings_list">ລາຍຊື່ຫົວຂໍ້</string>
+    <string name="edge_menu_landmarks_list">ລາຍຊື່ຈຸດສັງເກດ</string>
+    <string name="edge_menu_links_list">ລາຍຊື່ລິ້ງ</string>
+    <string name="edge_menu_controls_list">ລາຍຊື່ການຄວບຄຸມ</string>
+    <string name="edge_menu_tables_list">ລາຍຊື່ຕາຕະລາງ</string>
 </resources>

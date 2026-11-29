@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">උත්පතන සඳහා හඬ</string>
     <string name="title_pref_popup_over_speech">SandFly කථනයට ඉහළින් උත්පතන කියවන්න</string>
     <string name="title_pref_popup_queue">උත්පතන පෝලිමට එක් කරන්න</string>
+    <string name="announce_caller_twice">දෙවරක්</string>
+    <string name="announce_caller_three_times">තුන් වරක්</string>
+    <string name="announce_caller_four_times">හතර වරක්</string>
+    <string name="announce_caller_five_times">පස් වරක්</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, හඬ පැතිකඩ</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, ඉංගිත පැතිකඩ</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, බ්‍රේල් විධාන පැතිකඩ</string>
+    <string name="edge_menu_headings_list">ශීර්ෂ ලැයිස්තුව</string>
+    <string name="edge_menu_landmarks_list">බිම් සලකුණු ලැයිස්තුව</string>
+    <string name="edge_menu_links_list">සබැඳි ලැයිස්තුව</string>
+    <string name="edge_menu_controls_list">පාලන ලැයිස්තුව</string>
+    <string name="edge_menu_tables_list">වගු ලැයිස්තුව</string>
 </resources>

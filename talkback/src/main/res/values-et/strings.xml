@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Hääl hüpikteadete jaoks</string>
     <string name="title_pref_popup_over_speech">Loe hüpikteated ette SandFly kõne peale</string>
     <string name="title_pref_popup_queue">Pane hüpikteated järjekorda</string>
+    <string name="announce_caller_twice">Kaks korda</string>
+    <string name="announce_caller_three_times">Kolm korda</string>
+    <string name="announce_caller_four_times">Neli korda</string>
+    <string name="announce_caller_five_times">Viis korda</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, hääleprofiil</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, liigutuste profiil</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, punktkirja käskude profiil</string>
+    <string name="edge_menu_headings_list">Pealkirjade loend</string>
+    <string name="edge_menu_landmarks_list">Orientiiride loend</string>
+    <string name="edge_menu_links_list">Linkide loend</string>
+    <string name="edge_menu_controls_list">Juhtelementide loend</string>
+    <string name="edge_menu_tables_list">Tabelite loend</string>
 </resources>

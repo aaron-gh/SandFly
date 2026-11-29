@@ -2965,4 +2965,16 @@
     <string name="title_pref_popup_voice">Uznirstošo paziņojumu balss</string>
     <string name="title_pref_popup_over_speech">Lasīt uznirstošos paziņojumus vienlaikus ar SandFly runu</string>
     <string name="title_pref_popup_queue">Ievietot uznirstošos paziņojumus rindā</string>
+    <string name="announce_caller_twice">Divreiz</string>
+    <string name="announce_caller_three_times">Trīsreiz</string>
+    <string name="announce_caller_four_times">Četrreiz</string>
+    <string name="announce_caller_five_times">Piecreiz</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, balss profils</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, žestu profils</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, Braila komandu profils</string>
+    <string name="edge_menu_headings_list">Virsrakstu saraksts</string>
+    <string name="edge_menu_landmarks_list">Orientieru saraksts</string>
+    <string name="edge_menu_links_list">Saišu saraksts</string>
+    <string name="edge_menu_controls_list">Vadīklu saraksts</string>
+    <string name="edge_menu_tables_list">Tabulu saraksts</string>
 </resources>

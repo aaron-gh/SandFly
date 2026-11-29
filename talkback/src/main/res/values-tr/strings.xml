@@ -2971,4 +2971,16 @@
     <string name="title_pref_popup_voice">Açılır mesajlar için ses</string>
     <string name="title_pref_popup_over_speech">Açılır mesajları SandFly\'ın konuşmasının üzerine oku</string>
     <string name="title_pref_popup_queue">Açılır mesajları sıraya al</string>
+    <string name="announce_caller_twice">İki kez</string>
+    <string name="announce_caller_three_times">Üç kez</string>
+    <string name="announce_caller_four_times">Dört kez</string>
+    <string name="announce_caller_five_times">Beş kez</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, ses profili</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, hareket profili</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, Braille komut profili</string>
+    <string name="edge_menu_headings_list">Başlıklar listesi</string>
+    <string name="edge_menu_landmarks_list">Önemli nokta listesi</string>
+    <string name="edge_menu_links_list">Bağlantı listesi</string>
+    <string name="edge_menu_controls_list">Kontrol listesi</string>
+    <string name="edge_menu_tables_list">Tablo listesi</string>
 </resources>

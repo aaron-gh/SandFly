@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">پاپ اپ کے لیے آواز</string>
     <string name="title_pref_popup_over_speech">پاپ اپ SandFly کی اسپیچ کے دوران ہی پڑھیں</string>
     <string name="title_pref_popup_queue">پاپ اپ کو قطار میں رکھیں</string>
+    <string name="announce_caller_twice">دو بار</string>
+    <string name="announce_caller_three_times">تین بار</string>
+    <string name="announce_caller_four_times">چار بار</string>
+    <string name="announce_caller_five_times">پانچ بار</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>، صوتی پروفائل</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>، اشارہ پروفائل</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>، بریل کمانڈ پروفائل</string>
+    <string name="edge_menu_headings_list">سرخیوں کی فہرست</string>
+    <string name="edge_menu_landmarks_list">لینڈ مارکس کی فہرست</string>
+    <string name="edge_menu_links_list">لنکس کی فہرست</string>
+    <string name="edge_menu_controls_list">کنٹرولز کی فہرست</string>
+    <string name="edge_menu_tables_list">ٹیبلز کی فہرست</string>
 </resources>

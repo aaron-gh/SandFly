@@ -2970,4 +2970,16 @@
     <string name="title_pref_popup_voice">Hang a felugró üzenetekhez</string>
     <string name="title_pref_popup_over_speech">Felugró üzenetek felolvasása a SandFly beszéde közben</string>
     <string name="title_pref_popup_queue">Felugró üzenetek sorba állítása</string>
+    <string name="announce_caller_twice">Kétszer</string>
+    <string name="announce_caller_three_times">Háromszor</string>
+    <string name="announce_caller_four_times">Négyszer</string>
+    <string name="announce_caller_five_times">Ötször</string>
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, hangprofil</string>
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, kézmozdulat-profil</string>
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, Braille-parancsprofil</string>
+    <string name="edge_menu_headings_list">Fejléclista</string>
+    <string name="edge_menu_landmarks_list">Nevezetességlista</string>
+    <string name="edge_menu_links_list">Linklista</string>
+    <string name="edge_menu_controls_list">Vezérlőlista</string>
+    <string name="edge_menu_tables_list">Táblázatlista</string>
 </resources>
