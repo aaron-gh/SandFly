@@ -434,8 +434,9 @@ public class SearchScreenOverlay implements SearchObserver {
       DirectionNavigationActor directionNavigator) {
     boolean result = searchStrategy.searchAndFocus(startAtRoot, target, directionNavigator);
     if (result && selectorController != null) {
-      // Set search granularity in selector settings automatically if action performed.
-      selectorController.searchActionPerformed();
+      // Set search granularity in selector settings automatically if action performed. Focus is on
+      // the match already, so that is said first.
+      selectorController.searchFocused();
     }
     return result;
   }
