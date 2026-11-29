@@ -17,12 +17,15 @@
 package com.google.android.accessibility.talkback.permission;
 
 import android.Manifest.permission;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.fragment.app.FragmentActivity;
 import android.text.TextUtils;
 import androidx.core.app.ActivityCompat;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.utils.PackageManagerUtils;
+import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
 
 /** Activity for TalkBack to request the permission. */
@@ -63,9 +66,19 @@ public class PermissionRequestActivity extends FragmentActivity {
               .setMessage(R.string.message_request_phone_permission)
               .setPositiveButton(
                   R.string.continue_button,
-                  (dialog, buttonClicked) -> requestPermission(permission.READ_PHONE_STATE))
+                  (dialog, buttonClicked) -> {
+                    continued = true;
+                    requestPermission(permission.READ_PHONE_STATE);
+                  })
               .setNegativeButton(android.R.string.cancel, (dialog, buttonClicked) -> finish())
-              .setOnDismissListener(dialog -> finish())
+              .setOnDismissListener(
+                  dialog -> {
+                    if (!continued) {
+                      // Not asked again at each start until SandFly is updated.
+                      phonePermissionCancelled(this);
+                    }
+                    finish();
+                  })
               .create();
       alertDialog.setCanceledOnTouchOutside(true);
       alertDialog.show();
@@ -87,6 +100,28 @@ public class PermissionRequestActivity extends FragmentActivity {
     broadcastIntent.putExtra(PERMISSIONS, permissions);
     broadcastIntent.putExtra(GRANT_RESULTS, grantResults);
     sendBroadcast(broadcastIntent);
+  }
+
+  /** Whether Continue was chosen in the phone access dialog. */
+  private boolean continued;
+
+  /** The version of SandFly in which the phone access dialog was cancelled. */
+  private static final String PREF_PHONE_PERMISSION_CANCELLED_VERSION =
+      "phone_permission_cancelled_version";
+
+  private static void phonePermissionCancelled(Context context) {
+    SharedPreferencesUtils.getSharedPreferences(context)
+        .edit()
+        .putLong(
+            PREF_PHONE_PERMISSION_CANCELLED_VERSION, PackageManagerUtils.getVersionCode(context))
+        .apply();
+  }
+
+  /** Whether the phone access dialog was cancelled in this version of SandFly. */
+  public static boolean isPhonePermissionCancelled(Context context) {
+    return SharedPreferencesUtils.getSharedPreferences(context)
+            .getLong(PREF_PHONE_PERMISSION_CANCELLED_VERSION, -1)
+        == PackageManagerUtils.getVersionCode(context);
   }
 
   private void requestPermission(String permission) {

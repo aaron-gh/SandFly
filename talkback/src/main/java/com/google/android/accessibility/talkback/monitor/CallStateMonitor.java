@@ -34,6 +34,7 @@ import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import com.google.android.accessibility.talkback.TalkBackService;
+import com.google.android.accessibility.talkback.permission.PermissionRequestActivity;
 import com.google.android.accessibility.talkback.permission.PermissionUtils;
 import com.google.android.accessibility.talkback.training.OnboardingInitiator;
 import com.google.android.accessibility.utils.FeatureSupport;
@@ -181,6 +182,7 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
         && FeatureSupport.callStateRequiresPermission()
         && OnboardingInitiator.hasOnboardingForNewFeaturesBeenShown(prefs, service)
         && !isCallStatePermissionGranted()
+        && !PermissionRequestActivity.isPhonePermissionCancelled(service)
         && !ScreenMonitor.isDeviceLocked(service)) {
       startPhonePermissionRequestActivity();
     }
