@@ -105,6 +105,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.talkback.backup.SettingsProfiles;
 import com.google.android.accessibility.talkback.utils.TalkBackSharedPreferencesUtils;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.compositor.GestureShortcutProvider;
@@ -2966,6 +2967,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   // Whether the map was last loaded while the gesture navigation areas passed through to Android,
   // which leaves out edge and corner gestures.
   private boolean loadedForAndroidGestureNavigation;
+  // Set when the service stops; the gestures aren't loaded again after that.
+  private boolean unbound;
   private final List<HashMap<String, GestureCollector>> actionToGesture = new ArrayList<>();
   private final List<HashMap<Integer, String>> gestureIdToActionKey = new ArrayList<>();
   private HashMap<Integer, String> fingerprintGestureIdToActionKey = new HashMap<>();
@@ -2976,10 +2979,13 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   /**
    * Reloads preferences whenever their values change, except keyboard shortcuts: choosing a keymap
    * saves each of them, and reloading the gestures for each one held the main thread for seconds.
+   * Settings profiles also write many settings at once; they are loaded once afterwards, in {@link
+   * #onSettingsProfilesApplied}.
    */
   private final OnSharedPreferenceChangeListener sharedPreferenceChangeListener =
       (prefs, key) -> {
-        if (TalkBackSharedPreferencesUtils.isKeyComboPreference(key)) {
+        if (TalkBackSharedPreferencesUtils.isKeyComboPreference(key)
+            || SettingsProfiles.isWriting()) {
           return;
         }
         loadGestureIdToActionKeyMap();
@@ -3020,6 +3026,11 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     prefs.registerOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
     loadGestureIdToActionKeyMap();
     loadGestureKeys();
+    loadGestureSet();
+  }
+
+  /** Reads whether gesture sets are on and which one is used; the first while they are off. */
+  private void loadGestureSet() {
     gestureSetEnabled =
         isGestureSetEnabled(
             context,
@@ -3034,6 +3045,15 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
                 R.string.pref_gesture_set_key,
                 R.string.pref_gesture_set_value_default)
             : 0;
+  }
+
+  /** Loads the gestures again after settings profiles wrote settings, which the listener skips. */
+  public void onSettingsProfilesApplied() {
+    if (unbound) {
+      return;
+    }
+    loadGestureSet();
+    loadGestureIdToActionKeyMap();
   }
 
   public void onConfigurationChanged(Configuration newConfig) {
@@ -3052,6 +3072,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   }
 
   public void onUnbind() {
+    unbound = true;
     prefs.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
   }
 

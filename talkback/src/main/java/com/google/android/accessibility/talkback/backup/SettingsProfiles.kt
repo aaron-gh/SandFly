@@ -36,6 +36,7 @@ import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.function.Consumer
 
 /**
@@ -91,8 +92,11 @@ object SettingsProfiles {
 
   private val applyPending = AtomicBoolean(false)
 
-  /** Whether settings are being written for profiles, which the service reloads once afterwards. */
-  @Volatile private var writing = false
+  /**
+   * How many writes of settings for profiles haven't been reloaded yet. The service and the
+   * gestures reload once after each, and a write can start before the one before it is reloaded.
+   */
+  private val writesInProgress = AtomicInteger()
 
   /**
    * The store of profiles, in device-protected storage like the settings. The first call reads the
@@ -135,7 +139,7 @@ object SettingsProfiles {
   }
 
   /** Whether settings are being written for profiles. */
-  @JvmStatic fun isWriting(): Boolean = writing
+  @JvmStatic fun isWriting(): Boolean = writesInProgress.get() > 0
 
   /** Runs [work] in the background, then [then] with its result on the main thread. */
   @JvmStatic
@@ -416,14 +420,14 @@ object SettingsProfiles {
       }
       appliedIds = ids
       if (writes.isEmpty()) return
-      writing = true
+      writesInProgress.incrementAndGet()
       try {
         SettingsBackup.writeProfileValues(context, writes)
       } finally {
         // The preference listeners run on the main thread before this.
         val keyboard = writes.keys.any { it.contains("keycombo") || it.contains("keymap") }
         mainHandler.post {
-          writing = false
+          writesInProgress.decrementAndGet()
           TalkBackService.getInstance()?.onSettingsProfilesApplied(keyboard)
         }
       }
@@ -669,6 +673,8 @@ object SettingsProfiles {
     inEditing = false
     inReading = false
     keyboard = ""
+    // Tests don't run the main thread's posts that count a write as reloaded.
+    writesInProgress.set(0)
   }
 
   /** Sets where the user is, as the service would. */
