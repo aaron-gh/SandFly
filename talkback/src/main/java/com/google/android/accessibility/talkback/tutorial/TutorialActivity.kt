@@ -237,6 +237,7 @@ class TutorialActivity : AppCompatActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     keyboard = intent.getBooleanExtra(EXTRA_KEYBOARD, false)
+    prefs().edit { putBoolean(TalkBackService.PREF_TUTORIAL_OPENED, true) }
     setTitle(titleRes())
     mapping = GestureShortcutMapping(this)
 
