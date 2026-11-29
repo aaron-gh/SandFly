@@ -150,7 +150,7 @@ Each corner of the screen has five one-finger gestures, under **Corners**: tap, 
 A corner with no command assigned works as usual. In a corner with a command assigned, taps that SandFly doesn't use are ordinary taps: a double-tap still activates. A double-tap waits for a third tap only while the corner has a triple-tap command. A touch that moves, adds a finger, or rests without a hold gesture is an ordinary touch, so swipes and edge gestures from the corner still work. Corner gestures don't start on the keyboard.
 
 - **Corner size**: the size of the square at each corner, from 0.5 to 2 cm. The default is **Same as edge width**.
-- **Corner tap time limit**: how long a tap in a corner can stay down before it counts as a hold, from 0.15 to 0.5 seconds. The default is **System default**.
+- **Corner tap time limit**: how long a tap in a corner can stay down before it counts as a hold, from 0.15 to 0.5 seconds. The default is **System default**. A tap whose hold gesture has a command is that hold after **Tap and hold time** when that is shorter.
 
 Not on watches.
 
@@ -234,7 +234,7 @@ With **Handle two-finger swipes in SandFly** off, two-finger swipes go to the ap
 
 - **Time between one-finger taps**: how long SandFly waits for a further tap before it decides that a one-finger tap gesture is finished, from 0.1 to 2 seconds. The default is 0.25 seconds. A shorter time makes one-finger double-taps respond faster, but a slow double-tap can then count as two taps. With a longer time, two taps on an item within that time activate it, and corner taps and multi-finger single taps wait longer. With a time longer than 0.3 seconds, a single tap focuses the item under the finger 0.25 seconds after the finger lifts, and a second tap within the time still activates that item. Taps with two or more fingers always allow at least 0.25 seconds between taps.
 - **Hold time after a swipe**: how long the finger rests after a swipe for a swipe and hold gesture, from 0.1 to 0.5 seconds. The default is 0.25 seconds. See [](#gestures-swipe-and-hold).
-- **Tap and hold time**: how long the last tap of a tap and hold gesture, such as **Double-tap and hold with 2 fingers** or a double-tap and hold in a corner, stays down before the gesture runs, from 0.2 to 2 seconds. The default, **System default**, is Android's touch and hold delay. Holding 2 fingers for 5 seconds to turn SandFly off isn't changed.
+- **Tap and hold time**: how long the last tap of a tap and hold gesture, such as the one-finger double-tap and hold that touches and holds the focused item, **Double-tap and hold with 2 fingers** or a double-tap and hold in a corner, stays down before the gesture runs, from 0.2 to 2 seconds. The default, **System default**, is Android's touch and hold delay. Holds with 2, 3 or 4 fingers last at least 0.25, 0.35 or 0.45 seconds. Holding 2 fingers for 5 seconds to turn SandFly off isn't changed.
 - **Gesture start time**: how long a one-finger swipe can take to move its first centimeter, or 8.5 mm on watches, before the touch becomes touch exploration, from 0.15 to 2 seconds. The default is 0.15 seconds. Choose a longer time if slow swipes start touch exploration.
 - **Time between two-stroke swipes**: how long after a swipe the second swipe of a two-stroke swipe can start: **Off**, 0.25, 0.5, 1, 1.5 or 2 seconds. The default is **Off**, which turns two-stroke swipes off and hides their categories. See [](#gestures-two-stroke).
 
