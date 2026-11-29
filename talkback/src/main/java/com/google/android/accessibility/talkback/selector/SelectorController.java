@@ -1506,9 +1506,39 @@ public class SelectorController implements UserInputEventListener {
         /* showOverlay= */ false);
   }
 
+  /**
+   * Selects the Search reading control after a search moved focus to a match, as {@link
+   * #searchActionPerformed} does, but says it after the match instead of over it, and not at all
+   * when it is selected already.
+   */
+  public void searchFocused() {
+    applyPendingSwitch();
+    settingToRestore = GRANULARITY_SEARCH;
+    boolean selected = getCurrentSetting(context, prefs) == GRANULARITY_SEARCH;
+    setCurrentSetting(
+        EVENT_ID_UNTRACKED,
+        GRANULARITY_SEARCH,
+        selected ? AnnounceType.SILENCE : DESCRIPTION_AND_HINT,
+        /* showOverlay= */ false,
+        SpeechController.QUEUE_MODE_QUEUE);
+  }
+
   /** Sets the current Setting and announces depends on {@code announceType}. */
   private void setCurrentSetting(
       EventId eventId, Setting newSetting, AnnounceType announceType, boolean showOverlay) {
+    setCurrentSetting(
+        eventId, newSetting, announceType, showOverlay, SpeechController.QUEUE_MODE_INTERRUPT);
+  }
+
+  /**
+   * Sets the current Setting and announces depends on {@code announceType}, in {@code queueMode}.
+   */
+  private void setCurrentSetting(
+      EventId eventId,
+      Setting newSetting,
+      AnnounceType announceType,
+      boolean showOverlay,
+      int queueMode) {
     scriptControlKey = null;
     actionsSwitchedAutomatically = false;
     Setting previousSetting = getCurrentSetting(context, prefs);
@@ -1532,9 +1562,9 @@ public class SelectorController implements UserInputEventListener {
     if (announceType != AnnounceType.SILENCE || showOverlay) {
       String description = withValue(descriptionAndHint.description, settingValue(newSetting));
       if (announceType == AnnounceType.DESCRIPTION) {
-        announceSetting(eventId, description, null);
+        announceSetting(eventId, description, null, queueMode);
       } else if (announceType == AnnounceType.DESCRIPTION_AND_HINT) {
-        announceSetting(eventId, description, descriptionAndHint.hint);
+        announceSetting(eventId, description, descriptionAndHint.hint, queueMode);
       }
       if (showOverlay) {
         if (actorState.getDimScreen().isDimmingEnabled()
@@ -2678,6 +2708,14 @@ public class SelectorController implements UserInputEventListener {
   /** Announces the quick menu item or action, and the usage hint. */
   private void announceSetting(
       EventId eventId, @Nullable CharSequence announcement, @Nullable String hint) {
+    announceSetting(eventId, announcement, hint, SpeechController.QUEUE_MODE_INTERRUPT);
+  }
+
+  private void announceSetting(
+      EventId eventId,
+      @Nullable CharSequence announcement,
+      @Nullable String hint,
+      int queueMode) {
     if (!TextUtils.isEmpty(announcement)) {
       if (!TextUtils.isEmpty(hint)) {
         pipeline.returnFeedback(
@@ -2688,7 +2726,7 @@ public class SelectorController implements UserInputEventListener {
           Feedback.speech(
               announcement,
               SpeakOptions.create()
-                  .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
+                  .setQueueMode(queueMode)
                   .setFlags(
                       FeedbackItem.FLAG_NO_HISTORY
                           | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
