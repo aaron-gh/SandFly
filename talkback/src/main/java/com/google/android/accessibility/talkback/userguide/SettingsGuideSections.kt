@@ -88,6 +88,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.commands.AppGestureFragment" to "gestures-in-apps",
       "$TALKBACK.commands.GestureProfilesFragment" to "gestures-profiles",
       "$TALKBACK.commands.GestureProfileFragment" to "gestures-profiles",
+      "$TALKBACK.commands.QuickTasksFragment" to "gestures-quick-tasks",
       "$TALKBACK.commands.AppShortcutsFragment" to "gestures-app-shortcuts",
       "$TALKBACK.commands.EdgeMenuFragment" to "gestures-edge-menus",
       // Keyboard shortcuts.

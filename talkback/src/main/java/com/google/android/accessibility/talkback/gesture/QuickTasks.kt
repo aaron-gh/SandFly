@@ -17,25 +17,38 @@
 package com.google.android.accessibility.talkback.gesture
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.utils.SharedPreferencesUtils
+import org.json.JSONException
+import org.json.JSONObject
 
 /**
  * Quick Tasks, as in the BlackBerry 10 Screen Reader: for [TIMEOUT_MS] after the Quick Tasks
- * command, a few gestures change the speech or the screen instead of running their commands. One
- * finger up and down changes the speech volume, right and left the speech rate; two fingers up
- * repeat the last thing spoken, down spell it; a two-finger tap hides or shows the screen. Each of
- * them gives another [TIMEOUT_MS]. Any other gesture ends Quick Tasks and runs its own command;
- * running out of time ends them with a vibration.
+ * command, the gestures of Gestures > Quick Tasks run their commands there instead of their own. By
+ * default, one finger up and down changes the speech volume, right and left the speech rate; two
+ * fingers up repeat the last thing spoken, down spell it; a two-finger tap hides or shows the
+ * screen. Each of them gives another [TIMEOUT_MS]. Any other gesture ends Quick Tasks and runs its
+ * own command; running out of time ends them with a vibration.
  */
 object QuickTasks {
 
   const val TIMEOUT_MS = 3000L
 
-  private val TASKS =
+  /**
+   * The commands of the Quick Tasks gestures, a JSON object by gesture preference key without a
+   * gesture layout or set. Unset, Quick Tasks have [DEFAULTS].
+   */
+  const val KEY = "pref_quick_tasks"
+
+  /** Starts the key of a gesture's row on the Quick Tasks screen. */
+  private const val ROW_PREFIX = "quick_tasks_row:"
+
+  private val DEFAULTS =
     listOf(
       R.string.pref_shortcut_up_key to R.string.shortcut_value_increase_volume,
       R.string.pref_shortcut_down_key to R.string.shortcut_value_decrease_volume,
@@ -60,12 +73,69 @@ object QuickTasks {
     }
   }
 
+  /** The commands of the Quick Tasks gestures until they are changed, by gesture preference key. */
+  @JvmStatic
+  fun defaults(context: Context): Map<String, String> =
+    DEFAULTS.associate { (key, value) -> context.getString(key) to context.getString(value) }
+
+  /** The commands of the Quick Tasks gestures, by gesture preference key. */
+  @JvmStatic
+  fun read(context: Context, prefs: SharedPreferences): Map<String, String> {
+    val json = prefs.getString(KEY, null) ?: return defaults(context)
+    return try {
+      val tasks = JSONObject(json)
+      tasks.keys().asSequence().associateWith { tasks.optString(it) }.filterValues { it.isNotEmpty() }
+    } catch (e: JSONException) {
+      defaults(context)
+    }
+  }
+
+  private fun write(prefs: SharedPreferences, tasks: Map<String, String>) {
+    prefs.edit().putString(KEY, JSONObject(tasks.toSortedMap()).toString()).apply()
+  }
+
+  /** Gives Quick Tasks their default gestures again. */
+  @JvmStatic
+  fun reset(prefs: SharedPreferences) {
+    prefs.edit().remove(KEY).apply()
+  }
+
+  /** Returns the key of the row of the gesture of preference key [gestureKey] on the Quick Tasks screen. */
+  @JvmStatic fun rowKey(gestureKey: String): String = ROW_PREFIX + gestureKey
+
+  /** Returns whether [key] is the key of a gesture's row on the Quick Tasks screen. */
+  @JvmStatic fun isRowKey(key: String?): Boolean = key != null && key.startsWith(ROW_PREFIX)
+
+  private fun gestureKeyOf(key: String?): String? =
+    if (isRowKey(key)) key!!.removePrefix(ROW_PREFIX).ifEmpty { null } else null
+
+  /**
+   * Returns the command of the gesture of row [key] in Quick Tasks, [GestureProfiles.DEFAULT_VALUE]
+   * when it isn't one of them, or null when [key] isn't a row's key.
+   */
+  @JvmStatic
+  fun rowValue(context: Context, prefs: SharedPreferences, key: String?): String? {
+    val gestureKey = gestureKeyOf(key) ?: return null
+    return read(context, prefs)[gestureKey] ?: GestureProfiles.DEFAULT_VALUE
+  }
+
+  /**
+   * Makes the gesture of row [key] run [value] in Quick Tasks, or takes it out of them for
+   * [GestureProfiles.DEFAULT_VALUE]. Returns false when [key] isn't a row's key.
+   */
+  @JvmStatic
+  fun setRowValue(context: Context, prefs: SharedPreferences, key: String?, value: String): Boolean {
+    val gestureKey = gestureKeyOf(key) ?: return false
+    val all = read(context, prefs)
+    write(prefs, if (value == GestureProfiles.DEFAULT_VALUE) all - gestureKey else all + (gestureKey to value))
+    return true
+  }
+
   /** Starts Quick Tasks; [onTimeout] runs on the main thread if they end by running out of time. */
   @JvmStatic
   fun start(context: Context, onTimeout: Runnable) {
-    if (tasks.isEmpty()) {
-      tasks = TASKS.associate { (key, value) -> context.getString(key) to context.getString(value) }
-    }
+    // Read each time, as the Quick Tasks screen can change them.
+    tasks = read(context, SharedPreferencesUtils.getSharedPreferences(context))
     this.onTimeout = onTimeout
     extend(SystemClock.uptimeMillis())
   }
@@ -74,6 +144,14 @@ object QuickTasks {
   @VisibleForTesting internal fun isActive(): Boolean = isActive(SystemClock.uptimeMillis())
 
   private fun isActive(now: Long): Boolean = until != 0L && now < until
+
+  /**
+   * Whether Quick Tasks are on and the gesture with preference key [key] is one of them, so that it
+   * is recognized even when it runs no command of its own.
+   */
+  @JvmStatic
+  fun takesGesture(key: String?): Boolean =
+    key != null && isActive(SystemClock.uptimeMillis()) && key in tasks
 
   /**
    * Returns the command that the gesture with preference key [key] runs in Quick Tasks, which gives

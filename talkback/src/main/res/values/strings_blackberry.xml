@@ -10,6 +10,12 @@
     <string name="shortcut_toggle_blackberry_mode">Turn BlackBerry mode on or off</string>
     <!-- Name of the command that, for three seconds, has a few gestures change the speech volume and rate, repeat or spell the last thing spoken, or hide the screen, as Quick Tasks did in the BlackBerry 10 Screen Reader. Also spoken when it starts. -->
     <string name="shortcut_quick_tasks">Quick Tasks</string>
+    <!-- On the Gestures > Quick Tasks screen, what a gesture runs when it isn't one of the Quick Tasks gestures: it ends Quick Tasks and runs its own command. First item of its list of commands. "Quick Tasks" is the name of the command. -->
+    <string name="quick_tasks_not_included">Not in Quick Tasks</string>
+    <!-- Action at the top of the Gestures > Quick Tasks screen that gives Quick Tasks their default gestures again. -->
+    <string name="title_pref_reset_quick_tasks">Reset Quick Tasks</string>
+    <!-- Message of the dialog that Reset Quick Tasks opens. -->
+    <string name="quick_tasks_reset_confirm">Give Quick Tasks their default gestures?</string>
     <!-- Name of the keymap with keys similar to those of the BlackBerry 10 Screen Reader, for keyboard phones, in the keymap list. Keep "BlackBerry" untranslated. -->
     <string name="value_blackberry_keymap">BlackBerry keymap</string>
     <!-- Spoken when BlackBerry mode is turned on. -->

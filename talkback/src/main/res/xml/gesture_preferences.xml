@@ -79,6 +79,11 @@
       android:persistent="false"
       android:title="@string/title_pref_gesture_profiles" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.commands.QuickTasksFragment"
+      android:key="pref_quick_tasks_screen"
+      android:persistent="false"
+      android:title="@string/shortcut_quick_tasks" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:fragment="com.google.android.accessibility.talkback.commands.AppShortcutsFragment"
       android:key="pref_app_shortcuts_screen"
       android:persistent="false"
