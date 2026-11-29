@@ -20,6 +20,7 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
 import com.google.android.accessibility.utils.Performance.EventId;
@@ -50,6 +51,37 @@ public class PerformActionUtils {
    */
   public static long lastActionOutsideKeyboard() {
     return lastActionOutsideKeyboard;
+  }
+
+  /** How long after a move by character an app's cursor move counts as that move. */
+  private static final long CHARACTER_MOVE_MS = 1000;
+
+  // When SandFly last moved through text by character with the app's own movement, in uptime
+  // milliseconds, taken before the move.
+  private static volatile long lastCharacterMove = Long.MIN_VALUE / 2;
+
+  /**
+   * Whether a cursor move at {@code eventTime}, in uptime milliseconds, is SandFly's move by
+   * character through the text of a field, which the app reports as a cursor move.
+   */
+  public static boolean isCharacterMoveAt(long eventTime) {
+    long sinceMove = eventTime - lastCharacterMove;
+    return sinceMove >= 0 && sinceMove <= CHARACTER_MOVE_MS;
+  }
+
+  /** Whether {@code action} with {@code args} moves through text by character. */
+  @VisibleForTesting
+  static boolean isCharacterMove(int action, @Nullable Bundle args) {
+    return (action == AccessibilityNodeInfoCompat.ACTION_NEXT_AT_MOVEMENT_GRANULARITY
+            || action == AccessibilityNodeInfoCompat.ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY)
+        && args != null
+        && args.getInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_MOVEMENT_GRANULARITY_INT)
+            == AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_CHARACTER;
+  }
+
+  @VisibleForTesting
+  static void setLastCharacterMove(long uptimeMs) {
+    lastCharacterMove = uptimeMs;
   }
 
   /** Told of each action the screen reader performs on an item, such as a click. */
@@ -89,9 +121,13 @@ public class PerformActionUtils {
     for (ActionListener listener : actionListeners) {
       listener.onActionPerforming(node, action);
     }
+    long start = SystemClock.uptimeMillis();
     boolean result = node.performAction(action, args);
     if (result && changesTextOrCursor(action) && !AccessibilityNodeInfoUtils.isKeyboard(node)) {
       lastActionOutsideKeyboard = SystemClock.uptimeMillis();
+    }
+    if (result && isCharacterMove(action, args)) {
+      lastCharacterMove = start;
     }
     if (result) {
       for (ActionListener listener : actionListeners) {
