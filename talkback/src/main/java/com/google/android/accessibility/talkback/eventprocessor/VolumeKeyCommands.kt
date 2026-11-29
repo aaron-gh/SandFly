@@ -30,6 +30,7 @@ import android.view.ViewConfiguration
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.report.VolumeKeyLog
 import com.google.android.accessibility.talkback.shizuku.ScreenOffVolumeKeys
+import com.google.android.accessibility.utils.monitor.OwnPlayback
 import com.google.android.accessibility.utils.monitor.ScreenMonitor
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 
@@ -254,7 +255,7 @@ class VolumeKeyCommands(
   private fun isInCall(): Boolean {
     val audioManager = audioManager ?: return false
     return VolumeKeyPresses.isAppCall(
-      audioManager.activePlaybackConfigurations.map { it.audioAttributes.usage },
+      OwnPlayback.otherUsages(audioManager.activePlaybackConfigurations),
       FailoverTextToSpeech.speechUsage(context),
       audioManager.mode,
     )

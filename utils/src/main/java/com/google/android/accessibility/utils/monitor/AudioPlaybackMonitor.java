@@ -80,19 +80,33 @@ public class AudioPlaybackMonitor {
             @Override
             public void onPlaybackConfigChanged(List<AudioPlaybackConfiguration> configs) {
               super.onPlaybackConfigChanged(configs);
-              List<AudioPlaybackConfiguration> filteredConfigs =
-                  extractsAudioPlaybackSources(configs);
-              final boolean isPlaying = !filteredConfigs.isEmpty();
-              if (listener != null && !AudioPlaybackMonitor.this.isPlaying && isPlaying) {
-                listener.onAudioPlaybackActivated(filteredConfigs);
-              }
-              AudioPlaybackMonitor.this.isPlaying = isPlaying;
+              onConfigs(configs);
             }
           };
     } else {
       audioPlaybackCallback = null;
     }
   }
+
+  /** The players SandFly's own engine connections play are left out, as in {@link OwnPlayback}. */
+  private void onConfigs(List<AudioPlaybackConfiguration> configs) {
+    List<AudioPlaybackConfiguration> filteredConfigs =
+        extractsAudioPlaybackSources(OwnPlayback.others(configs));
+    final boolean isPlaying = !filteredConfigs.isEmpty();
+    if (listener != null && !this.isPlaying && isPlaying) {
+      listener.onAudioPlaybackActivated(filteredConfigs);
+    }
+    this.isPlaying = isPlaying;
+  }
+
+  /** Checks the players again once SandFly's own playback of a usage no longer counts. */
+  private final Runnable ownPlaybackEnded =
+      () -> {
+        @Nullable AudioManager audioManagerNow = getAudioManager();
+        if (this.audioPlaybackCallback != null && audioManagerNow != null) {
+          onConfigs(audioManagerNow.getActivePlaybackConfigurations());
+        }
+      };
 
   private @Nullable AudioManager getAudioManager() {
     if ((audioManager == null) && (context != null)) {
@@ -117,7 +131,8 @@ public class AudioPlaybackMonitor {
     if (audioManagerNow == null) {
       return false;
     }
-    List<AudioPlaybackConfiguration> configs = audioManagerNow.getActivePlaybackConfigurations();
+    List<AudioPlaybackConfiguration> configs =
+        OwnPlayback.others(audioManagerNow.getActivePlaybackConfigurations());
     for (AudioPlaybackConfiguration config : configs) {
       if (config.getAudioAttributes().getUsage() == source.getId()) {
         return true;
@@ -134,11 +149,13 @@ public class AudioPlaybackMonitor {
         return;
       }
       audioManagerNow.registerAudioPlaybackCallback(audioPlaybackCallback, null);
+      OwnPlayback.addListener(ownPlaybackEnded);
     }
   }
 
   public void onSuspendInfrastructure() {
     if (audioPlaybackCallback != null) {
+      OwnPlayback.removeListener(ownPlaybackEnded);
       @Nullable AudioManager audioManagerNow = getAudioManager();
       if (audioManagerNow == null) {
         return;
