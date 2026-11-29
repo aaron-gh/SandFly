@@ -166,6 +166,12 @@ public class FeedbackItem {
    */
   private float rateMultiple = 1f;
 
+  /**
+   * The text as it was given to speak, before the script speech filter, the dictionary and other
+   * speech processing, or null if it wasn't kept.
+   */
+  private @Nullable CharSequence textBeforeProcessing;
+
   private final @Nullable EventId mEventId;
 
   /**
@@ -199,9 +205,23 @@ public class FeedbackItem {
     mStartAction = item.getStartAction();
     mCompletedAction = item.getCompletedAction();
     mRangeStartCallback = item.getRangeStartCallback();
+    textBeforeProcessing = item.getTextBeforeProcessing();
     for (FeedbackFragment fragment : item.getFragments()) {
       mFragments.add(new FeedbackFragment(fragment));
     }
+  }
+
+  /**
+   * Returns the text as it was given to speak, before speech processing, or null if it wasn't
+   * kept.
+   */
+  public @Nullable CharSequence getTextBeforeProcessing() {
+    return textBeforeProcessing;
+  }
+
+  /** Sets the text as it was given to speak, before speech processing. */
+  public void setTextBeforeProcessing(@Nullable CharSequence text) {
+    textBeforeProcessing = text;
   }
 
   public @Nullable EventId getEventId() {
@@ -394,6 +414,15 @@ public class FeedbackItem {
    */
   public void addFlag(int flag) {
     mFlags |= flag;
+  }
+
+  /**
+   * Removes the given flag.
+   *
+   * @param flag The flag to remove
+   */
+  public void removeFlag(int flag) {
+    mFlags &= ~flag;
   }
 
   /** Returns the multiple of the speech rate this item is said at, 1 for the usual rate. */
