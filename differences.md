@@ -772,6 +772,8 @@ Neither is on watches. A window name that a key stopped isn't spoken later. Pres
 
 While another app records from the microphone without headphones, and during calls, TalkBack drops announcements that you request with a gesture or key. SandFly speaks them: the time and date, the battery, the status, the window title, phonetic letters, **Copy item details**, and turning scripts on or off.
 
+TalkBack stops speaking as soon as an app starts recording without headphones. SandFly stops only for voice input, such as dictation or a voice assistant, once it has recorded for half a second; a shorter recording, which some phones make after each touch, doesn't cut speech off.
+
 With **Speech** > **Stopping speech** > **Quiet while recording** on, SandFly is quiet while an app records without headphones, except for speech within 2 seconds of a touch, gesture, key or braille input, so that notifications and other speech that you didn't request aren't recorded. It's off by default.
 
 ### Speech history

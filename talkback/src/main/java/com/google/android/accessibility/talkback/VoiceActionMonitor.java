@@ -67,6 +67,17 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
 
   private boolean skipInterruption = true;
 
+  /**
+   * How long another app's voice recognition must go on before SandFly's speech stops for it. Some
+   * phones run a recognition of under 200 ms after each touch or utterance, which cut speech off
+   * after its first words (report 738). Dictation and voice assistants record far longer.
+   */
+  private static final long VOICE_INPUT_SETTLE_MS = 500;
+
+  private final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+  private final Runnable interruptForVoiceInput = this::interruptForVoiceInput;
+
   /** Defines voice action sources that would interrupt TalkBack audio. */
   @IntDef({
     SSB,
@@ -86,16 +97,29 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
           }
           // A recording usually starts because the user pressed record, so what Backtalk says about
           // that is left to finish.
-          if (isListeningForVoice()) {
-            interruptTalkBackAudio(MEDIA_RECORDER);
-            // A voice profile's engine reading a notification isn't SandFly's speech.
-            NotificationReader.onVoiceInputStarted();
+          if (speechStateMonitor.isListening()) {
+            interruptForVoiceInput();
+          } else if (mediaRecorderMonitor.isVoiceRecognitionActive()) {
+            mainHandler.removeCallbacks(interruptForVoiceInput);
+            mainHandler.postDelayed(interruptForVoiceInput, VOICE_INPUT_SETTLE_MS);
           }
         }
 
         @Override
-        public void onMicrophoneDeactivated() {}
+        public void onMicrophoneDeactivated() {
+          mainHandler.removeCallbacks(interruptForVoiceInput);
+        }
       };
+
+  /** Stops SandFly's speech for voice input that is still under way. */
+  private void interruptForVoiceInput() {
+    if (isHeadphoneOn() || !isListeningForVoice()) {
+      return;
+    }
+    interruptTalkBackAudio(MEDIA_RECORDER);
+    // A voice profile's engine reading a notification isn't SandFly's speech.
+    NotificationReader.onVoiceInputStarted();
+  }
 
   private final AudioPlaybackMonitor.AudioPlaybackStateChangedListener
       audioPlaybackStateChangedListener =
@@ -228,6 +252,7 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
   }
 
   public void onSuspendInfrastructure() {
+    mainHandler.removeCallbacks(interruptForVoiceInput);
     mediaRecorderMonitor.onSuspendInfrastructure();
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       audioPlaybackMonitor.onSuspendInfrastructure();
@@ -249,7 +274,7 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
   }
 
   private void interruptTalkBackAudio(@VoiceActionSource int source) {
-    LogUtils.v(
+    LogUtils.d(
         TAG, "Interrupt TalkBack audio. voice action source=%s", voiceActionSourceToString(source));
     service.interruptAllFeedback(false /* stopTtsSpeechCompletely */);
   }

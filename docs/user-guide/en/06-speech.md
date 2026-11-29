@@ -255,6 +255,8 @@ On a physical keyboard, every key except modifier keys, lock keys and the volume
 
 While another app records from the microphone and during calls, SandFly still speaks what you ask for with a gesture or key, such as the time, the battery level or the window title.
 
+Without headphones, SandFly stops speaking when an app has recorded voice input, such as dictation or a voice assistant, for half a second.
+
 ### Speech history {#speech-history}
 
 The **Speech history** command, in the **Reading** group of commands, opens a list of the last 100 texts SandFly spoke, newest first.
