@@ -4500,6 +4500,22 @@
     <string name="edge_menu_add_command">Add command</string>
     <!-- Option that replaces a command of an edge menu with another. [CHAR LIMIT=NONE]-->
     <string name="edge_menu_change_command">Change command</string>
+    <!-- Spoken when the finger reaches an edge menu command that changes to a voice profile. Keep the name first. %1$s is the profile's name, or SandFly default. [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, voice profile</string>
+    <!-- Spoken when the finger reaches an edge menu command that changes to a gesture profile. Keep the name first. %1$s is the profile's name, or Default. [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, gesture profile</string>
+    <!-- Spoken when the finger reaches an edge menu command that changes to a braille command profile. Keep the name first. %1$s is the profile's name, or Default. [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, braille command profile</string>
+    <!-- Spoken when the finger reaches the edge menu command that shows the list of headings on a web page. Short form of "Show headings list". [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_headings_list">Headings list</string>
+    <!-- Spoken when the finger reaches the edge menu command that shows the list of landmarks on a web page. Short form of "Show landmarks list". [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_landmarks_list">Landmarks list</string>
+    <!-- Spoken when the finger reaches the edge menu command that shows the list of links on a web page. Short form of "Show links list". [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_links_list">Links list</string>
+    <!-- Spoken when the finger reaches the edge menu command that shows the list of controls on a web page. Short form of "Show controls list". [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_controls_list">Controls list</string>
+    <!-- Spoken when the finger reaches the edge menu command that shows the list of tables on a web page. Short form of "Show tables list". [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_tables_list">Tables list</string>
     <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->
     <string name="value_distance_5mm">0.5 cm</string>
     <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->

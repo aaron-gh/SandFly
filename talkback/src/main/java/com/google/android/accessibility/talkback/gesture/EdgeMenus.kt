@@ -18,8 +18,13 @@ package com.google.android.accessibility.talkback.gesture
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.braillecommands.BrailleCommands
 import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
+import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut as Key
+import com.google.android.accessibility.talkback.speech.VoiceProfileNames
+import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
  * The settings of the menus along the left and right edges: a switch for each edge, a switch that
@@ -76,6 +81,38 @@ object EdgeMenus {
     }
 
   /**
+   * The name an edge menu says for the command [value] when it is shorter than the name in the
+   * command lists: profiles and apps name first, the web lists without "Show". Null for other
+   * commands, and for a profile that was deleted.
+   */
+  @JvmStatic
+  fun itemName(context: Context, value: String): String? {
+    OpenAppActions.name(context, value)?.let {
+      return it
+    }
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    VoiceProfileNames.commandProfileName(context, prefs, value)?.let {
+      return context.getString(R.string.edge_menu_voice_profile, it)
+    }
+    GestureProfiles.profileName(context, prefs, value)?.let {
+      return context.getString(R.string.edge_menu_gesture_profile, it)
+    }
+    BrailleCommands.profileName(context, prefs, value)?.let {
+      return context.getString(R.string.edge_menu_braille_command_profile, it)
+    }
+    val list =
+      when (Commands.keyboardActionOf(context, value)) {
+        Key.SHOW_HEADING_LIST -> R.string.edge_menu_headings_list
+        Key.SHOW_LANDMARK_LIST -> R.string.edge_menu_landmarks_list
+        Key.SHOW_LINK_LIST -> R.string.edge_menu_links_list
+        Key.SHOW_CONTROL_LIST -> R.string.edge_menu_controls_list
+        Key.SHOW_TABLE_LIST -> R.string.edge_menu_tables_list
+        else -> return null
+      }
+    return context.getString(list)
+  }
+
+  /**
    * The commands of a menu, with their names, which are all looked up when one is first needed, and
    * whether it goes across the screen.
    */
@@ -91,17 +128,25 @@ object EdgeMenus {
     /** The command at [index], or null when there is none. */
     fun command(index: Int): String? = if (sample) null else commands.getOrNull(index)
 
-    /** The name of the command at [index], as the command lists show it. */
+    /**
+     * The name of the command at [index]: its [itemName], or the name the command lists show for
+     * it.
+     */
     fun name(context: Context, index: Int): String {
       if (index !in commands.indices) {
         return ""
       }
-      val all =
-        names
-          ?: Commands.labels(context, commands)
-            .mapIndexed { i, label -> label ?: commands[i] }
-            .also { names = it }
+      val all = names ?: lookUpNames(context).also { names = it }
       return all[index]
+    }
+
+    private fun lookUpNames(context: Context): List<String> {
+      val short = commands.map { itemName(context, it) }
+      val rest = commands.filterIndexed { i, _ -> short[i] == null }
+      val labels = Commands.labels(context, rest).iterator()
+      return commands.mapIndexed { i, command ->
+        short[i] ?: labels.next() ?: command
+      }
     }
 
     companion object {

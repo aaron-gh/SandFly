@@ -115,7 +115,7 @@ The left and right edges can each be a menu of commands. To set up an edge menu:
 
 Each command has **Change command**, **Move up**, **Move down** and **Remove**.
 
-To use the menu, start at the very edge and slide up or down along it. The commands divide the length of the edge equally, from the top, so each command is always at the same place. SandFly speaks the name of each command with a tick when the finger reaches it, and lifting runs the command under the finger. Moving in from the edge more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back to the edge returns to the commands.
+To use the menu, start at the very edge and slide up or down along it. The commands divide the length of the edge equally, from the top, so each command is always at the same place. SandFly speaks the name of each command with a tick when the finger reaches it, and lifting runs the command under the finger. Commands that change a profile or open an app start with the name, such as "Spanish, voice profile" or "Gmail", and the web list commands leave out "Show", such as "Links list". Moving in from the edge more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back to the edge returns to the commands.
 
 While an edge is a menu, the gestures that slide along it and scrolling along it are not used. Slides in from that edge stay gestures, unless the menu goes across the screen, as described below. A slide that starts on the keyboard is not a menu, so the keys at the edge type as usual.
 

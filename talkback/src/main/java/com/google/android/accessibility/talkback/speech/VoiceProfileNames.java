@@ -85,6 +85,16 @@ public final class VoiceProfileNames {
    */
   public static @Nullable String commandLabel(
       Context context, SharedPreferences prefs, @Nullable String value) {
+    String name = commandProfileName(context, prefs, value);
+    return (name == null) ? null : context.getString(R.string.shortcut_use_voice_profile, name);
+  }
+
+  /**
+   * Returns the name of the profile that the command {@code value} changes to, or Backtalk
+   * default's, or null when it isn't one of these commands or its profile was deleted.
+   */
+  public static @Nullable String commandProfileName(
+      Context context, SharedPreferences prefs, @Nullable String value) {
     if (!isCommand(value)) {
       return null;
     }
@@ -92,7 +102,7 @@ public final class VoiceProfileNames {
     if (!id.isEmpty() && !VoiceProfiles.ids(prefs).contains(id)) {
       return null;
     }
-    return context.getString(R.string.shortcut_use_voice_profile, nameOf(context, prefs, id));
+    return nameOf(context, prefs, id);
   }
 
   /** Gives "Voice profile 1", "Voice profile 2" and so on. */
