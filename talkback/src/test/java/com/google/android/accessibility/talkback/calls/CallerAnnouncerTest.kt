@@ -90,7 +90,8 @@ class CallerAnnouncerTest {
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
   }
 
-  private fun ring(caller: String) {
+  /** Returns whether the call notification is announced. */
+  private fun ring(caller: String): Boolean {
     callState = CALL_STATE_RINGING
     announcer.onIncomingCall(
       Notification.Builder(context, "calls")
@@ -99,7 +100,7 @@ class CallerAnnouncerTest {
         .setContentText("Incoming call")
         .build()
     )
-    announcer.onIncomingCallAnnounced()
+    return announcer.onIncomingCallAnnounced()
   }
 
   @Test
@@ -128,6 +129,19 @@ class CallerAnnouncerTest {
     ring("Sam")
     idle(30_000)
     assertEquals(emptyList<String>(), spoken)
+  }
+
+  @Test
+  fun once_doesNotAnnounceAnUpdateOfTheCallNotificationAgain() {
+    assertTrue(ring("Sam"))
+    assertFalse(ring("Sam"))
+    // Another caller text, such as the name after the number, is announced.
+    assertTrue(ring("Alex"))
+    assertFalse(ring("Alex"))
+    // The next call is announced.
+    callState = CALL_STATE_IDLE
+    announcer.onCallStateChanged(CALL_STATE_RINGING, CALL_STATE_IDLE)
+    assertTrue(ring("Alex"))
   }
 
   @Test

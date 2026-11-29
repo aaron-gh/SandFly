@@ -341,23 +341,24 @@ public class EventFilter {
         LogUtils.d(TAG, "Do not announce call: announced the number of times chosen");
         return;
       }
-      if (isCall) {
+      if (isIncomingCall) {
         NotificationReader.noteCall(event, notification);
-      } else if (notification != null) {
+      } else if (!isCall && (notification != null)) {
         NotificationReader.playOwnNotificationSound(event, notification, dnd);
       }
       // Incoming calls are still announced, so that the user hears who is calling.
-      if ((notification != null) && !isCall && !globalVariables.getSpeakNotifications()) {
+      if ((notification != null) && !isIncomingCall && !globalVariables.getSpeakNotifications()) {
         LogUtils.d(TAG, "Do not announce notification: disabled in settings");
         NotificationReader.noteUnread(event, notification, Outcome.SPEECH_OFF);
         return;
       }
       // Notifications are read as the notification settings say, Do Not Disturb included, and
-      // those that arrive while the screen is touched are read after the touch.
+      // those that arrive while the screen is touched are read after the touch. Incoming calls
+      // are said during a touch too: they were counted and recorded above.
       if ((notification != null) && NotificationReader.handle(event, notification, touching, dnd)) {
         return;
       }
-      if ((notification != null) && (touching || (dnd && !isCall))) {
+      if ((notification != null) && ((touching && !isIncomingCall) || (dnd && !isCall))) {
         LogUtils.d(TAG, "Do not announce notification: DND is enabled or the screen is touched");
         return;
       }
@@ -584,10 +585,10 @@ public class EventFilter {
     // The speech is composed from the state that follows focus, so it is updated first, and the
     // app's event must then not update it a second time, whether or not the speech succeeds:
     // moving the collection state twice would lose "list, N items" or "in table".
-    globalVariables.updateStateFromFocusedNode(node);
-    globalVariables.updateCollectionStateFromFocusedNode(node, event);
     lastHoverEnteredNode = null;
     try {
+      globalVariables.updateStateFromFocusedNode(node);
+      globalVariables.updateCollectionStateFromFocusedNode(node, event);
       EventFeedback feedback;
       if (preparedFeedback != null) {
         feedback = preparedFeedback;
@@ -813,6 +814,9 @@ public class EventFilter {
 
   /** Works out and keeps what focusing {@code focusedNode} by a swipe would say. */
   private void prepareFocusSpeech(AccessibilityNodeInfoCompat focusedNode) {
+    if (globalVariables.hasSkipFocusProcessing()) {
+      return;
+    }
     // Read the node again from the app, as a swipe to it would, rather than prepare from a copy
     // that the saved reading order may have kept since before its text or state changed.
     @SuppressWarnings("deprecation") // obtain(): copy, so that the saved node is left as it was.
@@ -820,7 +824,7 @@ public class EventFilter {
     if (!node.refresh()) {
       return;
     }
-    if (globalVariables.hasSkipFocusProcessing() || !shouldSpeakFocusEarly(node)) {
+    if (!shouldSpeakFocusEarly(node)) {
       return;
     }
     AccessibilityEvent event = focusEventFor(node);
