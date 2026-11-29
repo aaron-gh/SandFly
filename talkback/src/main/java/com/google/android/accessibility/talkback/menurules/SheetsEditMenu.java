@@ -203,6 +203,12 @@ public class SheetsEditMenu implements NodeMenu {
     }
   }
 
+  /** Stops watching editing and cancels the pending field search or cell focus, on suspend. */
+  public static void stop() {
+    handler.removeCallbacksAndMessages(null);
+    stopWatching();
+  }
+
   private static void stopWatching() {
     returnAddress = null;
     editing = false;

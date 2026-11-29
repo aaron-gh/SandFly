@@ -343,7 +343,6 @@ public final class SheetsGrid {
       return false;
     }
     if (type != AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
-        && type != AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED
         && !(scrolling
             && !touching
             && (type == AccessibilityEvent.TYPE_VIEW_HOVER_ENTER

@@ -1453,6 +1453,12 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event) {
+    // Before anything that drops the event or reads the cached root.
+    if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
+        || event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+        || event.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+      setRootDirty(true);
+    }
     updatePasswordFocus(event);
     // Paused Backtalk drops events, except the end of a touch that started before the pause, so
     // that nothing still thinks a finger is down after resuming. Its feedback is dropped too.
