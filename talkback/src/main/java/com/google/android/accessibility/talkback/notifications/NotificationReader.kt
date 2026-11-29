@@ -745,11 +745,13 @@ object NotificationReader {
           if (last) endSummary()
           return@whenSandFlyIsQuiet
         }
+        // Queued: readSummary has stopped the earlier summary, and flushing the engine would also
+        // end a notification read in the same voice.
         voice.speak(
           text,
-          interrupt,
-          null,
-          if (last) summaryEndListener(end) else null,
+          flush = false,
+          locale = null,
+          listener = if (last) summaryEndListener(end) else null,
           usage = streamUsage(context, settings),
         )
       }
