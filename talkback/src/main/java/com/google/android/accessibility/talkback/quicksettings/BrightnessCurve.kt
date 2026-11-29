@@ -17,6 +17,8 @@
 package com.google.android.accessibility.talkback.quicksettings
 
 import android.content.res.Resources
+import android.os.Build
+import androidx.annotation.VisibleForTesting
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.roundToInt
@@ -54,7 +56,9 @@ class BrightnessCurve(val min: Int = MIN, val max: Int = MAX) {
 
     /**
      * The curve for this phone's brightness setting, whose range is in the framework's
-     * config_screenBrightnessSettingMinimum and Maximum.
+     * config_screenBrightnessSettingMinimum and Maximum. On Android 11+, DisplayPowerController
+     * maps float brightness onto 1..255 in Settings.System.SCREEN_BRIGHTNESS even when the legacy
+     * integer minimum resource stays above 1.
      */
     fun forDevice(): BrightnessCurve {
       val res = Resources.getSystem()
@@ -62,8 +66,26 @@ class BrightnessCurve(val min: Int = MIN, val max: Int = MAX) {
         val id = res.getIdentifier(name, "integer", "android")
         return if (id == 0) null else runCatching { res.getInteger(id) }.getOrNull()
       }
-      val min = config("config_screenBrightnessSettingMinimum") ?: MIN
-      val max = config("config_screenBrightnessSettingMaximum") ?: MAX
+      return forConfig(
+        config("config_screenBrightnessSettingMinimum"),
+        config("config_screenBrightnessSettingMaximum"),
+      )
+    }
+
+    @VisibleForTesting
+    internal fun forConfig(
+      configMin: Int?,
+      configMax: Int?,
+      sdkInt: Int = Build.VERSION.SDK_INT,
+    ): BrightnessCurve {
+      val max = configMax ?: MAX
+      val rawMin = configMin ?: MIN
+      val min =
+        if (sdkInt >= Build.VERSION_CODES.R && max == MAX && rawMin > MIN) {
+          MIN
+        } else {
+          rawMin
+        }
       return if (min in 0 until max) BrightnessCurve(min, max) else BrightnessCurve()
     }
   }
