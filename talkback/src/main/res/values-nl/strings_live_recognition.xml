@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Camera aan</string>
     <string name="live_recognition_connecting">Verbinden met Gemini…</string>
     <string name="live_recognition_cloud_title">Camerabeelden naar Gemini sturen?</string>
-    <string name="live_recognition_cloud_message">Scènes, Aanwijzen en voorlezen, Personen herkennen en Deuren herkennen sturen om de paar seconden een beeld van de camera naar de Gemini API van Google. Tekst wordt op deze telefoon herkend.\n\nMet een gratis API-sleutel kan Google bewaren wat het ontvangt, het gebruiken om zijn producten te verbeteren en het door mensen laten beoordelen. Generatieve AI is experimenteel en maakt dus fouten.</string>
+    <string name="live_recognition_cloud_message">Scènes, Aanwijzen en voorlezen, Personen herkennen, Deuren herkennen en Vragen sturen om de paar seconden een beeld van de camera naar de Gemini API van Google. Tekst wordt op deze telefoon herkend.\n\nMet een gratis API-sleutel kan Google bewaren wat het ontvangt, het gebruiken om zijn producten te verbeteren en het door mensen laten beoordelen. Generatieve AI is experimenteel en maakt dus fouten.</string>
     <string name="live_recognition_service_title">Camerabeelden naar <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> sturen?</string>
-    <string name="live_recognition_service_message">Scènes, Aanwijzen en voorlezen, Personen herkennen en Deuren herkennen sturen om de paar seconden een beeld van de camera naar <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Tekst wordt op deze telefoon herkend.\n\nDe voorwaarden en het privacybeleid van de dienst zijn van toepassing. Generatieve AI is experimenteel en maakt dus fouten.</string>
+    <string name="live_recognition_service_message">Scènes, Aanwijzen en voorlezen, Personen herkennen, Deuren herkennen en Vragen sturen om de paar seconden een beeld van de camera naar <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Tekst wordt op deze telefoon herkend.\n\nDe voorwaarden en het privacybeleid van de dienst zijn van toepassing. Generatieve AI is experimenteel en maakt dus fouten.</string>
     <string name="live_recognition_send">Beelden sturen</string>
     <string name="live_recognition_camera_permission">Geen cameratoestemming</string>
     <string name="live_recognition_camera_error">De camera kan niet worden geopend</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">bruin</string>
     <string name="live_recognition_color_dark_brown">donkerbruin</string>
     <string name="live_recognition_light_tone">Lichtniveautoon</string>
+    <string name="live_recognition_ask">Vragen</string>
+    <string name="live_recognition_ask_set">Vraag instellen</string>
+    <string name="live_recognition_ask_dictate">Vraag dicteren</string>
+    <string name="live_recognition_ask_stop">Dicteren stoppen</string>
+    <string name="live_recognition_ask_none">Geen vraag ingesteld</string>
+    <string name="live_recognition_ask_question">Vraag: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Geen microfoontoestemming</string>
 </resources>

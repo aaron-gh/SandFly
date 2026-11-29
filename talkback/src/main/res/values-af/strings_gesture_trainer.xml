@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Draaigebare</string>
     <string name="gesture_trainer_kind_scrub">Skropgebare</string>
     <string name="gesture_trainer_try_gesture">Probeer gebaar</string>
+    <string name="gesture_trainer_advice_tap_hold">Die vingers lig te gou by die laaste tik. ’n Korter <xliff:g id="setting">%1$s</xliff:g> laat ’n korter hou toe.</string>
 </resources>

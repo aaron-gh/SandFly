@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Xoay</string>
     <string name="gesture_trainer_kind_scrub">Chà</string>
     <string name="gesture_trainer_try_gesture">Thử cử chỉ</string>
+    <string name="gesture_trainer_advice_tap_hold">Ngón tay nhấc lên quá sớm ở lần nhấn cuối. <xliff:g id="setting">%1$s</xliff:g> ngắn hơn cho phép giữ ngắn hơn.</string>
 </resources>

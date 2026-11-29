@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Draaien</string>
     <string name="gesture_trainer_kind_scrub">Snel heen en weer vegen</string>
     <string name="gesture_trainer_try_gesture">Gebaar proberen</string>
+    <string name="gesture_trainer_advice_tap_hold">De vingers worden bij de laatste tik te snel opgetild. Een kortere <xliff:g id="setting">%1$s</xliff:g> staat korter vasthouden toe.</string>
 </resources>

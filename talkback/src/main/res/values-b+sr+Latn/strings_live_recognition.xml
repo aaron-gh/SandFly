@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kamera je uključena</string>
     <string name="live_recognition_connecting">Povezuje se sa Gemini-jem…</string>
     <string name="live_recognition_cloud_title">Želite da šaljete slike sa kamere Gemini-ju?</string>
-    <string name="live_recognition_cloud_message">Scene, Pokaži i pročitaj, Otkrivanje osoba i Otkrivanje vrata na svakih nekoliko sekundi šalju sliku sa kamere Google-ovom Gemini API-ju. Tekst se prepoznaje na ovom telefonu.\n\nSa besplatnim API ključem Google može da čuva ono što primi, da to koristi za poboljšanje svojih proizvoda i da to dâ ljudima na pregled. Generativna veštačka inteligencija je eksperimentalna, pa će praviti greške.</string>
+    <string name="live_recognition_cloud_message">Scene, Pokaži i pročitaj, Otkrivanje osoba, Otkrivanje vrata i Pitaj na svakih nekoliko sekundi šalju sliku sa kamere Google-ovom Gemini API-ju. Tekst se prepoznaje na ovom telefonu.\n\nSa besplatnim API ključem Google može da čuva ono što primi, da to koristi za poboljšanje svojih proizvoda i da to dâ ljudima na pregled. Generativna veštačka inteligencija je eksperimentalna, pa će praviti greške.</string>
     <string name="live_recognition_service_title">Želite da šaljete slike sa kamere na <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Scene, Pokaži i pročitaj, Otkrivanje osoba i Otkrivanje vrata na svakih nekoliko sekundi šalju sliku sa kamere na <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Tekst se prepoznaje na ovom telefonu.\n\nVaže uslovi i politika privatnosti te usluge. Generativna veštačka inteligencija je eksperimentalna, pa će praviti greške.</string>
+    <string name="live_recognition_service_message">Scene, Pokaži i pročitaj, Otkrivanje osoba, Otkrivanje vrata i Pitaj na svakih nekoliko sekundi šalju sliku sa kamere na <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Tekst se prepoznaje na ovom telefonu.\n\nVaže uslovi i politika privatnosti te usluge. Generativna veštačka inteligencija je eksperimentalna, pa će praviti greške.</string>
     <string name="live_recognition_send">Pošalji slike</string>
     <string name="live_recognition_camera_permission">Nema dozvole za kameru</string>
     <string name="live_recognition_camera_error">Otvaranje kamere nije uspelo</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">braon</string>
     <string name="live_recognition_color_dark_brown">tamnobraon</string>
     <string name="live_recognition_light_tone">Ton nivoa svetlosti</string>
+    <string name="live_recognition_ask">Pitaj</string>
+    <string name="live_recognition_ask_set">Postavi pitanje</string>
+    <string name="live_recognition_ask_dictate">Diktiraj pitanje</string>
+    <string name="live_recognition_ask_stop">Zaustavi diktiranje</string>
+    <string name="live_recognition_ask_none">Pitanje nije postavljeno</string>
+    <string name="live_recognition_ask_question">Pitanje: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Nema dozvole za mikrofon</string>
 </resources>

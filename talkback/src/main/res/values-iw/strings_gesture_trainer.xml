@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">סיבובים</string>
     <string name="gesture_trainer_kind_scrub">שפשופים</string>
     <string name="gesture_trainer_try_gesture">ניסיון התנועה</string>
+    <string name="gesture_trainer_advice_tap_hold">האצבעות מורמות מוקדם מדי בלחיצה האחרונה. ערך קצר יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> מאפשר החזקה קצרה יותר.</string>
 </resources>

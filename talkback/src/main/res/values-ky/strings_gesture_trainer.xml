@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Айлантуулар</string>
     <string name="gesture_trainer_kind_scrub">Сүртүүлөр</string>
     <string name="gesture_trainer_try_gesture">Жаңсоону сынап көрүү</string>
+    <string name="gesture_trainer_advice_tap_hold">Акыркы таптоодо манжалар өтө эрте көтөрүлөт. <xliff:g id="setting">%1$s</xliff:g> кыскараак болсо, кыскараак кармап турууга уруксат берет.</string>
 </resources>

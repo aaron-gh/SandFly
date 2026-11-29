@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Càmera activada</string>
     <string name="live_recognition_connecting">S\'està connectant amb Gemini…</string>
     <string name="live_recognition_cloud_title">Vols enviar imatges de la càmera a Gemini?</string>
-    <string name="live_recognition_cloud_message">Escenes, Assenyalar i llegir, Detecció de persones i Detecció de portes envien una imatge de la càmera a l\'API de Gemini de Google cada pocs segons. El text es reconeix en aquest telèfon.\n\nAmb una clau d\'API gratuïta, Google pot conservar el que rep, utilitzar-ho per millorar els seus productes i fer que ho revisin persones. La IA generativa és experimental, per tant, cometrà errors.</string>
+    <string name="live_recognition_cloud_message">Escenes, Assenyalar i llegir, Detecció de persones, Detecció de portes i Pregunta envien una imatge de la càmera a l\'API de Gemini de Google cada pocs segons. El text es reconeix en aquest telèfon.\n\nAmb una clau d\'API gratuïta, Google pot conservar el que rep, utilitzar-ho per millorar els seus productes i fer que ho revisin persones. La IA generativa és experimental, per tant, cometrà errors.</string>
     <string name="live_recognition_service_title">Vols enviar imatges de la càmera a <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Escenes, Assenyalar i llegir, Detecció de persones i Detecció de portes envien una imatge de la càmera a <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> cada pocs segons. El text es reconeix en aquest telèfon.\n\nS\'apliquen les condicions i la política de privadesa del servei. La IA generativa és experimental, per tant, cometrà errors.</string>
+    <string name="live_recognition_service_message">Escenes, Assenyalar i llegir, Detecció de persones, Detecció de portes i Pregunta envien una imatge de la càmera a <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> cada pocs segons. El text es reconeix en aquest telèfon.\n\nS\'apliquen les condicions i la política de privadesa del servei. La IA generativa és experimental, per tant, cometrà errors.</string>
     <string name="live_recognition_send">Envia les imatges</string>
     <string name="live_recognition_camera_permission">No hi ha permís de càmera</string>
     <string name="live_recognition_camera_error">No s\'ha pogut obrir la càmera</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">marró</string>
     <string name="live_recognition_color_dark_brown">marró fosc</string>
     <string name="live_recognition_light_tone">To del nivell de llum</string>
+    <string name="live_recognition_ask">Pregunta</string>
+    <string name="live_recognition_ask_set">Defineix la pregunta</string>
+    <string name="live_recognition_ask_dictate">Dicta la pregunta</string>
+    <string name="live_recognition_ask_stop">Atura el dictat</string>
+    <string name="live_recognition_ask_none">No s\'ha definit cap pregunta</string>
+    <string name="live_recognition_ask_question">Pregunta: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Sense permís per al micròfon</string>
 </resources>

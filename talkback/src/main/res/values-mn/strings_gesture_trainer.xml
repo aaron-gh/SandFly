@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Эргүүлэх</string>
     <string name="gesture_trainer_kind_scrub">Нааш цааш хурдан шудрах</string>
     <string name="gesture_trainer_try_gesture">Зангаа туршиж үзэх</string>
+    <string name="gesture_trainer_advice_tap_hold">Сүүлийн товшилтод хуруунууд хэт эрт өргөгдөж байна. <xliff:g id="setting">%1$s</xliff:g>-г богиносговол илүү богино барилтыг зөвшөөрнө.</string>
 </resources>

@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Ротирања</string>
     <string name="gesture_trainer_kind_scrub">Брзи движења напред-назад</string>
     <string name="gesture_trainer_try_gesture">Пробај движење</string>
+    <string name="gesture_trainer_advice_tap_hold">Прстите се подигаат прерано при последниот допир. Пократко <xliff:g id="setting">%1$s</xliff:g> дозволува пократко задржување.</string>
 </resources>

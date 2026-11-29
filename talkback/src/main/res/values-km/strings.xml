@@ -2997,4 +2997,14 @@
     <string name="title_pref_tap_hold_time">ពេលវេលាចុចហើយឱ្យជាប់</string>
     <string name="title_pref_android_gesture_navigation">ប្រើចលនារុករករបស់ Android</string>
     <string name="summary_pref_android_gesture_navigation">បញ្ជូនការអូសពីគែមខាងក្រោម ខាងឆ្វេង និងខាងស្ដាំទៅ Android។ បិទចលនាគែម និងជ្រុង។</string>
+    <string name="title_pref_speech_equalizer_output">ឧបករណ៍បញ្ចេញ</string>
+    <string name="speech_equalizer_output_all">ឧបករណ៍បញ្ចេញទាំងអស់</string>
+    <string name="speech_equalizer_output_speaker">ឧបករណ៍បំពងសម្លេងទូរស័ព្ទ</string>
+    <string name="speech_equalizer_output_wired">កាសស្តាប់ត្រចៀកមានខ្សែ</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">ឧបករណ៍ Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g> កំពុងប្រើ</string>
+    <string name="title_pref_speech_equalizer_output_separate">បែបផែនដាច់ដោយឡែកសម្រាប់ឧបករណ៍បញ្ចេញនេះ</string>
+    <string name="document_edge_edit_no_cursor">គ្មានទស្សន៍ទ្រនិចនៅក្នុងប្រអប់នេះទេ</string>
+    <string name="keycombo_record_dialog_keys">កត់ត្រា Enter, Backspace និង Esc</string>
 </resources>

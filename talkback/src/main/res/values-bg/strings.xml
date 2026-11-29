@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Време за докосване и задържане</string>
     <string name="title_pref_android_gesture_navigation">Използване на жестовете за навигация на Android</string>
     <string name="summary_pref_android_gesture_navigation">Предава на Android плъзванията от долния, левия и десния ръб. Изключва жестовете за ръбове и ъгли.</string>
+    <string name="title_pref_speech_equalizer_output">Изход</string>
+    <string name="speech_equalizer_output_all">Всички изходи</string>
+    <string name="speech_equalizer_output_speaker">Високоговорител на телефона</string>
+    <string name="speech_equalizer_output_wired">Кабелни слушалки</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth устройства</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, използва се</string>
+    <string name="title_pref_speech_equalizer_output_separate">Отделни ефекти за този изход</string>
+    <string name="document_edge_edit_no_cursor">Няма курсор в това поле</string>
+    <string name="keycombo_record_dialog_keys">Записване на Enter, Backspace и Esc</string>
 </resources>

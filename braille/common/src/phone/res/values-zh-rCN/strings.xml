@@ -169,4 +169,5 @@
     <string name="bk_gesture_next_braille_mode">下一个盲文模式</string>
     <string name="code_user_facing_name_indonesian">印度尼西亚语</string>
     <string name="code_user_facing_name_afrikaans">南非荷兰语</string>
+    <string name="bk_gesture_dictate">听写</string>
 </resources>

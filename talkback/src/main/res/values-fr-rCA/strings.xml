@@ -3016,4 +3016,14 @@
     <string name="title_pref_tap_hold_time">Délai du toucher prolongé</string>
     <string name="title_pref_android_gesture_navigation">Utiliser les gestes de navigation Android</string>
     <string name="summary_pref_android_gesture_navigation">Transmet à Android les balayages depuis les bords inférieur, gauche et droit. Désactive les gestes des bords et des coins.</string>
+    <string name="title_pref_speech_equalizer_output">Sortie</string>
+    <string name="speech_equalizer_output_all">Toutes les sorties</string>
+    <string name="speech_equalizer_output_speaker">Haut-parleur du téléphone</string>
+    <string name="speech_equalizer_output_wired">Écouteurs filaires</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Appareils Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, en cours d\'utilisation</string>
+    <string name="title_pref_speech_equalizer_output_separate">Effets distincts pour cette sortie</string>
+    <string name="document_edge_edit_no_cursor">Aucun curseur dans ce champ</string>
+    <string name="keycombo_record_dialog_keys">Enregistrer Entrée, Retour arrière et Échap</string>
 </resources>

@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kamera på</string>
     <string name="live_recognition_connecting">Ansluter till Gemini…</string>
     <string name="live_recognition_cloud_title">Vill du skicka kamerabilder till Gemini?</string>
-    <string name="live_recognition_cloud_message">Scener, Peka och läs, Personavkänning och Dörravkänning skickar en bild från kameran till Googles Gemini API med några sekunders mellanrum. Text känns igen på den här telefonen.\n\nMed en kostnadsfri API-nyckel kan Google spara det som tas emot, använda det för att förbättra sina produkter och låta människor granska det. Generativ AI är experimentell och gör därför fel.</string>
+    <string name="live_recognition_cloud_message">Scener, Peka och läs, Personavkänning, Dörravkänning och Fråga skickar en bild från kameran till Googles Gemini API med några sekunders mellanrum. Text känns igen på den här telefonen.\n\nMed en kostnadsfri API-nyckel kan Google spara det som tas emot, använda det för att förbättra sina produkter och låta människor granska det. Generativ AI är experimentell och gör därför fel.</string>
     <string name="live_recognition_service_title">Vill du skicka kamerabilder till <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Scener, Peka och läs, Personavkänning och Dörravkänning skickar en bild från kameran till <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> med några sekunders mellanrum. Text känns igen på den här telefonen.\n\nTjänstens egna villkor och integritetspolicy gäller. Generativ AI är experimentell och gör därför fel.</string>
+    <string name="live_recognition_service_message">Scener, Peka och läs, Personavkänning, Dörravkänning och Fråga skickar en bild från kameran till <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> med några sekunders mellanrum. Text känns igen på den här telefonen.\n\nTjänstens egna villkor och integritetspolicy gäller. Generativ AI är experimentell och gör därför fel.</string>
     <string name="live_recognition_send">Skicka bilder</string>
     <string name="live_recognition_camera_permission">Ingen kamerabehörighet</string>
     <string name="live_recognition_camera_error">Kameran kunde inte öppnas</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">brun</string>
     <string name="live_recognition_color_dark_brown">mörkbrun</string>
     <string name="live_recognition_light_tone">Ton för ljusnivå</string>
+    <string name="live_recognition_ask">Fråga</string>
+    <string name="live_recognition_ask_set">Ange fråga</string>
+    <string name="live_recognition_ask_dictate">Diktera fråga</string>
+    <string name="live_recognition_ask_stop">Stoppa diktering</string>
+    <string name="live_recognition_ask_none">Ingen fråga angiven</string>
+    <string name="live_recognition_ask_question">Fråga: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Ingen mikrofonbehörighet</string>
 </resources>

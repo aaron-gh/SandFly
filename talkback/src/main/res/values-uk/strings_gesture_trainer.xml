@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Повороти</string>
     <string name="gesture_trainer_kind_scrub">Потирання</string>
     <string name="gesture_trainer_try_gesture">Спробувати жест</string>
+    <string name="gesture_trainer_advice_tap_hold">Пальці піднімаються надто рано під час останнього дотику. Коротше значення параметра «<xliff:g id="setting">%1$s</xliff:g>» дозволяє коротше утримання.</string>
 </resources>

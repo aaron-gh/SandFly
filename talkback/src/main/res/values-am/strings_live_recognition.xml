@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">ካሜራ በርቷል</string>
     <string name="live_recognition_connecting">ከGemini ጋር በመገናኘት ላይ…</string>
     <string name="live_recognition_cloud_title">የካሜራ ምስሎች ወደ Gemini ይላኩ?</string>
-    <string name="live_recognition_cloud_message">ትዕይንቶች፣ ጠቁም እና አንብብ፣ ሰዎችን ማግኘት እና በሮችን ማግኘት በየጥቂት ሰከንዶቹ ከካሜራው አንድ ምስል ወደ Google Gemini API ይልካሉ። ጽሑፍ በዚህ ስልክ ላይ ይታወቃል።\n\nበነጻ የAPI ቁልፍ፣ Google የሚቀበለውን ሊያስቀምጥ፣ ምርቶቹን ለማሻሻል ሊጠቀምበት እና ሰዎች እንዲገመግሙት ሊያደርግ ይችላል። ሰው ሠራሽ አመንጪ AI የሙከራ ስለሆነ ስህተቶችን ይሠራል።</string>
+    <string name="live_recognition_cloud_message">ትዕይንቶች፣ ጠቁም እና አንብብ፣ ሰዎችን ማግኘት፣ በሮችን ማግኘት እና ጠይቅ በየጥቂት ሰከንዶቹ ከካሜራው አንድ ምስል ወደ Google Gemini API ይልካሉ። ጽሑፍ በዚህ ስልክ ላይ ይታወቃል።\n\nበነጻ የAPI ቁልፍ፣ Google የሚቀበለውን ሊያስቀምጥ፣ ምርቶቹን ለማሻሻል ሊጠቀምበት እና ሰዎች እንዲገመግሙት ሊያደርግ ይችላል። ሰው ሠራሽ አመንጪ AI የሙከራ ስለሆነ ስህተቶችን ይሠራል።</string>
     <string name="live_recognition_service_title">የካሜራ ምስሎች ወደ <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ይላኩ?</string>
-    <string name="live_recognition_service_message">ትዕይንቶች፣ ጠቁም እና አንብብ፣ ሰዎችን ማግኘት እና በሮችን ማግኘት በየጥቂት ሰከንዶቹ ከካሜራው አንድ ምስል ወደ <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ይልካሉ። ጽሑፍ በዚህ ስልክ ላይ ይታወቃል።\n\nየአገልግሎቱ የራሱ ውሎች እና የግላዊነት መመሪያ ተፈጻሚ ይሆናሉ። ሰው ሠራሽ አመንጪ AI የሙከራ ስለሆነ ስህተቶችን ይሠራል።</string>
+    <string name="live_recognition_service_message">ትዕይንቶች፣ ጠቁም እና አንብብ፣ ሰዎችን ማግኘት፣ በሮችን ማግኘት እና ጠይቅ በየጥቂት ሰከንዶቹ ከካሜራው አንድ ምስል ወደ <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ይልካሉ። ጽሑፍ በዚህ ስልክ ላይ ይታወቃል።\n\nየአገልግሎቱ የራሱ ውሎች እና የግላዊነት መመሪያ ተፈጻሚ ይሆናሉ። ሰው ሠራሽ አመንጪ AI የሙከራ ስለሆነ ስህተቶችን ይሠራል።</string>
     <string name="live_recognition_send">ምስሎችን ላክ</string>
     <string name="live_recognition_camera_permission">የካሜራ ፈቃድ የለም</string>
     <string name="live_recognition_camera_error">ካሜራውን መክፈት አልተቻለም</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">ቡናማ</string>
     <string name="live_recognition_color_dark_brown">ጥቁር ቡናማ</string>
     <string name="live_recognition_light_tone">የብርሃን ደረጃ ቃና</string>
+    <string name="live_recognition_ask">ጠይቅ</string>
+    <string name="live_recognition_ask_set">ጥያቄ አዘጋጅ</string>
+    <string name="live_recognition_ask_dictate">ጥያቄን በቃል አስጽፍ</string>
+    <string name="live_recognition_ask_stop">በቃል ማስጻፍን አቁም</string>
+    <string name="live_recognition_ask_none">ምንም ጥያቄ አልተዘጋጀም</string>
+    <string name="live_recognition_ask_question">ጥያቄ፦ <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">የማይክሮፎን ፈቃድ የለም</string>
 </resources>

@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">ඊළඟ බ්‍රේල් ප්‍රකාරය</string>
     <string name="code_user_facing_name_indonesian">ඉන්දුනීසියානු</string>
     <string name="code_user_facing_name_afrikaans">ඇෆ්‍රිකාන්ස්</string>
+    <string name="bk_gesture_dictate">කියමින් ලියවන්න</string>
 </resources>

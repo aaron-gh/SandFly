@@ -3006,4 +3006,14 @@
     <string name="title_pref_tap_hold_time">Toxunub saxlama vaxtı</string>
     <string name="title_pref_android_gesture_navigation">Android naviqasiya jestlərindən istifadə edin</string>
     <string name="summary_pref_android_gesture_navigation">Aşağı, sol və sağ kənarlardan sürüşdürmələri Android-ə ötürür. Kənar və künc jestlərini deaktiv edir.</string>
+    <string name="title_pref_speech_equalizer_output">Çıxış</string>
+    <string name="speech_equalizer_output_all">Bütün çıxışlar</string>
+    <string name="speech_equalizer_output_speaker">Telefon dinamiki</string>
+    <string name="speech_equalizer_output_wired">Naqilli qulaqlıq</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth cihazlar</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, istifadədədir</string>
+    <string name="title_pref_speech_equalizer_output_separate">Bu çıxış üçün ayrıca effektlər</string>
+    <string name="document_edge_edit_no_cursor">Bu sahədə kursor yoxdur</string>
+    <string name="keycombo_record_dialog_keys">Enter, Geri düyməsi və Esc düymələrini qeydə al</string>
 </resources>

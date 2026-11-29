@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">旋轉</string>
     <string name="gesture_trainer_kind_scrub">來回滑動</string>
     <string name="gesture_trainer_try_gesture">試試手勢</string>
+    <string name="gesture_trainer_advice_tap_hold">最後一次輕觸時手指太早放開。將「<xliff:g id="setting">%1$s</xliff:g>」設短一點可以允許較短的按住時間。</string>
 </resources>

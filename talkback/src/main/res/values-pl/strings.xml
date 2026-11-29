@@ -2857,4 +2857,14 @@
     <string name="clipboard_history_days">Dni przechowywania</string>
     <string name="clipboard_history_days_unlimited">Bez limitu</string>
     <string name="title_pref_tap_hold_time">Czas przytrzymania po naciśnięciu</string>
+    <string name="title_pref_speech_equalizer_output">Wyjście</string>
+    <string name="speech_equalizer_output_all">Wszystkie wyjścia</string>
+    <string name="speech_equalizer_output_speaker">Głośnik telefonu</string>
+    <string name="speech_equalizer_output_wired">Słuchawki przewodowe</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Urządzenia Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, w użyciu</string>
+    <string name="title_pref_speech_equalizer_output_separate">Osobne efekty dla tego wyjścia</string>
+    <string name="document_edge_edit_no_cursor">Brak kursora w tym polu</string>
+    <string name="keycombo_record_dialog_keys">Nagrywaj Enter, Backspace i Escape</string>
 </resources>

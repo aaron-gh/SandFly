@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">حالت بریل بعدی</string>
     <string name="code_user_facing_name_indonesian">اندونزیایی</string>
     <string name="code_user_facing_name_afrikaans">آفریکانس</string>
+    <string name="bk_gesture_dictate">دیکته کردن</string>
 </resources>

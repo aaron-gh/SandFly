@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Տեսախցիկը միացված է</string>
     <string name="live_recognition_connecting">Միացում Gemini-ին…</string>
     <string name="live_recognition_cloud_title">Ուղարկե՞լ տեսախցիկի պատկերները Gemini-ին</string>
-    <string name="live_recognition_cloud_message">«Տեսարաններ», «Ցույց տուր և կարդա», «Մարդկանց հայտնաբերում» և «Դռների հայտնաբերում» ռեժիմները մի քանի վայրկյանը մեկ տեսախցիկից պատկեր են ուղարկում Google-ի Gemini API-ին։ Տեքստը ճանաչվում է այս հեռախոսում։\n\nԱնվճար API բանալիով Google-ը կարող է պահել ստացածը, օգտագործել այն իր արտադրանքը բարելավելու համար և տալ մարդկանց՝ ստուգելու։ Գեներատիվ AI-ը փորձնական է, ուստի սխալներ կանի։</string>
+    <string name="live_recognition_cloud_message">«Տեսարաններ», «Ցույց տուր և կարդա», «Մարդկանց հայտնաբերում», «Դռների հայտնաբերում» և «Հարցնել» ռեժիմները մի քանի վայրկյանը մեկ տեսախցիկից պատկեր են ուղարկում Google-ի Gemini API-ին։ Տեքստը ճանաչվում է այս հեռախոսում։\n\nԱնվճար API բանալիով Google-ը կարող է պահել ստացածը, օգտագործել այն իր արտադրանքը բարելավելու համար և տալ մարդկանց՝ ստուգելու։ Գեներատիվ AI-ը փորձնական է, ուստի սխալներ կանի։</string>
     <string name="live_recognition_service_title">Ուղարկե՞լ տեսախցիկի պատկերները <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>-ին</string>
-    <string name="live_recognition_service_message">«Տեսարաններ», «Ցույց տուր և կարդա», «Մարդկանց հայտնաբերում» և «Դռների հայտնաբերում» ռեժիմները մի քանի վայրկյանը մեկ տեսախցիկից պատկեր են ուղարկում <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>-ին։ Տեքստը ճանաչվում է այս հեռախոսում։\n\nԳործում են ծառայության պայմաններն ու գաղտնիության քաղաքականությունը։ Գեներատիվ AI-ը փորձնական է, ուստի սխալներ կանի։</string>
+    <string name="live_recognition_service_message">«Տեսարաններ», «Ցույց տուր և կարդա», «Մարդկանց հայտնաբերում», «Դռների հայտնաբերում» և «Հարցնել» ռեժիմները մի քանի վայրկյանը մեկ տեսախցիկից պատկեր են ուղարկում <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>-ին։ Տեքստը ճանաչվում է այս հեռախոսում։\n\nԳործում են ծառայության պայմաններն ու գաղտնիության քաղաքականությունը։ Գեներատիվ AI-ը փորձնական է, ուստի սխալներ կանի։</string>
     <string name="live_recognition_send">Ուղարկել պատկերները</string>
     <string name="live_recognition_camera_permission">Տեսախցիկի թույլտվություն չկա</string>
     <string name="live_recognition_camera_error">Չհաջողվեց բացել տեսախցիկը</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">դարչնագույն</string>
     <string name="live_recognition_color_dark_brown">մուգ դարչնագույն</string>
     <string name="live_recognition_light_tone">Լուսավորության մակարդակի ձայն</string>
+    <string name="live_recognition_ask">Հարցնել</string>
+    <string name="live_recognition_ask_set">Սահմանել հարցը</string>
+    <string name="live_recognition_ask_dictate">Թելադրել հարցը</string>
+    <string name="live_recognition_ask_stop">Դադարեցնել թելադրությունը</string>
+    <string name="live_recognition_ask_none">Հարց սահմանված չէ</string>
+    <string name="live_recognition_ask_question">Հարց՝ <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Խոսափողի թույլտվություն չկա</string>
 </resources>

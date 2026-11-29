@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Камера қосулы</string>
     <string name="live_recognition_connecting">Gemini-ге қосылып жатыр…</string>
     <string name="live_recognition_cloud_title">Камера кескіндері Gemini-ге жіберілсін бе?</string>
-    <string name="live_recognition_cloud_message">«Көріністер», «Көрсет те оқы», «Адамдарды анықтау» және «Есіктерді анықтау» бірнеше секунд сайын камерадан кескінді Google-дың Gemini API-іне жібереді. Мәтін осы телефонда танылады.\n\nТегін API кілтімен Google алғанын сақтай алады, оны өнімдерін жақсарту үшін пайдалана алады және адамдарға тексертуі мүмкін. Генеративтік ЖИ эксперименттік, сондықтан ол қателеседі.</string>
+    <string name="live_recognition_cloud_message">«Көріністер», «Көрсет те оқы», «Адамдарды анықтау», «Есіктерді анықтау» және «Сұрау» бірнеше секунд сайын камерадан кескінді Google-дың Gemini API-іне жібереді. Мәтін осы телефонда танылады.\n\nТегін API кілтімен Google алғанын сақтай алады, оны өнімдерін жақсарту үшін пайдалана алады және адамдарға тексертуі мүмкін. Генеративтік ЖИ эксперименттік, сондықтан ол қателеседі.</string>
     <string name="live_recognition_service_title">Камера кескіндері <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> мекенжайына жіберілсін бе?</string>
-    <string name="live_recognition_service_message">«Көріністер», «Көрсет те оқы», «Адамдарды анықтау» және «Есіктерді анықтау» бірнеше секунд сайын камерадан кескінді <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> мекенжайына жібереді. Мәтін осы телефонда танылады.\n\nҚызметтің өз шарттары мен құпиялық саясаты қолданылады. Генеративтік ЖИ эксперименттік, сондықтан ол қателеседі.</string>
+    <string name="live_recognition_service_message">«Көріністер», «Көрсет те оқы», «Адамдарды анықтау», «Есіктерді анықтау» және «Сұрау» бірнеше секунд сайын камерадан кескінді <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> мекенжайына жібереді. Мәтін осы телефонда танылады.\n\nҚызметтің өз шарттары мен құпиялық саясаты қолданылады. Генеративтік ЖИ эксперименттік, сондықтан ол қателеседі.</string>
     <string name="live_recognition_send">Кескіндерді жіберу</string>
     <string name="live_recognition_camera_permission">Камера рұқсаты жоқ</string>
     <string name="live_recognition_camera_error">Камераны ашу мүмкін болмады</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">қоңыр</string>
     <string name="live_recognition_color_dark_brown">қою қоңыр</string>
     <string name="live_recognition_light_tone">Жарық деңгейінің дыбысы</string>
+    <string name="live_recognition_ask">Сұрау</string>
+    <string name="live_recognition_ask_set">Сұрақты орнату</string>
+    <string name="live_recognition_ask_dictate">Сұрақты ауызша айту</string>
+    <string name="live_recognition_ask_stop">Ауызша айтуды тоқтату</string>
+    <string name="live_recognition_ask_none">Сұрақ орнатылмаған</string>
+    <string name="live_recognition_ask_question">Сұрақ: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Микрофон рұқсаты жоқ</string>
 </resources>

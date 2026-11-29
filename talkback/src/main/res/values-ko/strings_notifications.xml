@@ -398,4 +398,17 @@
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g>퍼센트</item>
     </plurals>
     <string name="notification_over_other_voice_title">다른 음성으로 SandFly 음성과 동시에 읽기</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">알림 읽기에 사용할 볼륨</string>
+    <string name="notification_stream_speech">음성과 동일</string>
+    <string name="notification_stream_notification">알림 볼륨</string>
+    <string name="notification_stream_alarm">알람 볼륨</string>
 </resources>

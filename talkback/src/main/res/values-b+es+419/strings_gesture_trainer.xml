@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Giros</string>
     <string name="gesture_trainer_kind_scrub">Frotamientos</string>
     <string name="gesture_trainer_try_gesture">Probar el gesto</string>
+    <string name="gesture_trainer_advice_tap_hold">Los dedos se levantan demasiado pronto en el último toque. Un valor más corto de <xliff:g id="setting">%1$s</xliff:g> permite mantenerlos menos tiempo.</string>
 </resources>

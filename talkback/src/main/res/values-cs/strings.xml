@@ -2843,4 +2843,14 @@
     <string name="title_pref_tap_hold_time">Čas klepnutí a podržení</string>
     <string name="title_pref_android_gesture_navigation">Používat navigační gesta Androidu</string>
     <string name="summary_pref_android_gesture_navigation">Předává Androidu přejetí od dolního, levého a pravého okraje. Vypíná gesta okrajů a rohů.</string>
+    <string name="title_pref_speech_equalizer_output">Výstup</string>
+    <string name="speech_equalizer_output_all">Všechny výstupy</string>
+    <string name="speech_equalizer_output_speaker">Reproduktor telefonu</string>
+    <string name="speech_equalizer_output_wired">Kabelová sluchátka</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth zařízení</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, používá se</string>
+    <string name="title_pref_speech_equalizer_output_separate">Samostatné efekty pro tento výstup</string>
+    <string name="document_edge_edit_no_cursor">V tomto poli není kurzor</string>
+    <string name="keycombo_record_dialog_keys">Zaznamenávat klávesy Enter, Backspace a Esc</string>
 </resources>

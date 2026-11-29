@@ -404,4 +404,17 @@
     <string name="notification_clock_now_off">Laika paziņojumi izslēgti</string>
     <plurals name="notification_clock_battery"><item quantity="zero"><xliff:g id="percent" example="76">%d</xliff:g> procentu</item><item quantity="one"><xliff:g id="percent" example="76">%d</xliff:g> procents</item><item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> procenti</item></plurals>
     <string name="notification_over_other_voice_title">Lasīt citā balsī vienlaikus ar SandFly runu</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">Paziņojumu runas skaļuma vadīkla</string>
+    <string name="notification_stream_speech">Tāda pati kā runai</string>
+    <string name="notification_stream_notification">Paziņojumu skaļums</string>
+    <string name="notification_stream_alarm">Modinātāja skaļums</string>
 </resources>

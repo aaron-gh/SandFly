@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Rotazioni</string>
     <string name="gesture_trainer_kind_scrub">Strofinamenti</string>
     <string name="gesture_trainer_try_gesture">Prova il gesto</string>
+    <string name="gesture_trainer_advice_tap_hold">Le dita si sollevano troppo presto nell\'ultimo tocco. Un valore più breve di <xliff:g id="setting">%1$s</xliff:g> consente una pressione più breve.</string>
 </resources>

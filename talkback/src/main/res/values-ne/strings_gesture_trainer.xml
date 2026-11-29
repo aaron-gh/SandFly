@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">घुमाउने जेस्चरहरू</string>
     <string name="gesture_trainer_kind_scrub">स्क्रबहरू</string>
     <string name="gesture_trainer_try_gesture">जेस्चर प्रयास गर्नुहोस्</string>
+    <string name="gesture_trainer_advice_tap_hold">अन्तिम ट्यापमा औँलाहरू धेरै चाँडो उठ्छन्। छोटो <xliff:g id="setting">%1$s</xliff:g> ले छोटो थिचाइ अनुमति दिन्छ।</string>
 </resources>

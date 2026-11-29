@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">ಮುಂದಿನ ಬ್ರೈಲ್ ಮೋಡ್</string>
     <string name="code_user_facing_name_indonesian">ಇಂಡೋನೇಷ್ಯನ್</string>
     <string name="code_user_facing_name_afrikaans">ಆಫ್ರಿಕಾನ್ಸ್</string>
+    <string name="bk_gesture_dictate">ಹೇಳಿ ಬರೆಸಿ</string>
 </resources>

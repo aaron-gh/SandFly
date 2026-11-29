@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Drehen</string>
     <string name="gesture_trainer_kind_scrub">Hin und her wischen</string>
     <string name="gesture_trainer_try_gesture">Geste ausprobieren</string>
+    <string name="gesture_trainer_advice_tap_hold">Die Finger werden beim letzten Tippen zu früh angehoben. Ein kürzerer Wert für <xliff:g id="setting">%1$s</xliff:g> erlaubt ein kürzeres Halten.</string>
 </resources>

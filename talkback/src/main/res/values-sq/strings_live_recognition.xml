@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kamera aktive</string>
     <string name="live_recognition_connecting">Po lidhet me Gemini…</string>
     <string name="live_recognition_cloud_title">Të dërgohen imazhet e kamerës te Gemini?</string>
-    <string name="live_recognition_cloud_message">Skenat, Trego dhe lexo, Zbulimi i personave dhe Zbulimi i dyerve dërgojnë një imazh nga kamera te Gemini API i Google çdo disa sekonda. Teksti njihet në këtë telefon.\n\nMe një çelës API falas, Google mund të ruajë atë që merr, ta përdorë për të përmirësuar produktet e tij dhe ta japë për shqyrtim te njerëz. IA gjeneruese është eksperimentale, prandaj do të bëjë gabime.</string>
+    <string name="live_recognition_cloud_message">Skenat, Trego dhe lexo, Zbulimi i personave, Zbulimi i dyerve dhe Pyetja dërgojnë një imazh nga kamera te Gemini API i Google çdo disa sekonda. Teksti njihet në këtë telefon.\n\nMe një çelës API falas, Google mund të ruajë atë që merr, ta përdorë për të përmirësuar produktet e tij dhe ta japë për shqyrtim te njerëz. IA gjeneruese është eksperimentale, prandaj do të bëjë gabime.</string>
     <string name="live_recognition_service_title">Të dërgohen imazhet e kamerës te <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Skenat, Trego dhe lexo, Zbulimi i personave dhe Zbulimi i dyerve dërgojnë një imazh nga kamera te <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> çdo disa sekonda. Teksti njihet në këtë telefon.\n\nZbatohen kushtet dhe politika e privatësisë së shërbimit. IA gjeneruese është eksperimentale, prandaj do të bëjë gabime.</string>
+    <string name="live_recognition_service_message">Skenat, Trego dhe lexo, Zbulimi i personave, Zbulimi i dyerve dhe Pyetja dërgojnë një imazh nga kamera te <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> çdo disa sekonda. Teksti njihet në këtë telefon.\n\nZbatohen kushtet dhe politika e privatësisë së shërbimit. IA gjeneruese është eksperimentale, prandaj do të bëjë gabime.</string>
     <string name="live_recognition_send">Dërgo imazhet</string>
     <string name="live_recognition_camera_permission">Nuk ka leje për kamerën</string>
     <string name="live_recognition_camera_error">Kamera nuk mund të hapej</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">kafe</string>
     <string name="live_recognition_color_dark_brown">kafe e errët</string>
     <string name="live_recognition_light_tone">Toni i nivelit të dritës</string>
+    <string name="live_recognition_ask">Pyetja</string>
+    <string name="live_recognition_ask_set">Cakto pyetjen</string>
+    <string name="live_recognition_ask_dictate">Dikto pyetjen</string>
+    <string name="live_recognition_ask_stop">Ndalo diktimin</string>
+    <string name="live_recognition_ask_none">Nuk është caktuar asnjë pyetje</string>
+    <string name="live_recognition_ask_question">Pyetja: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Nuk ka leje për mikrofonin</string>
 </resources>

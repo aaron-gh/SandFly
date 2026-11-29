@@ -399,4 +399,17 @@
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> хувь</item>
     </plurals>
     <string name="notification_over_other_voice_title">SandFly-н ярианы үеэр өөр дуу хоолойгоор шууд унших</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">Мэдэгдлийн ярианы дууны түвшний удирдлага</string>
+    <string name="notification_stream_speech">Ярианыхтай адил</string>
+    <string name="notification_stream_notification">Мэдэгдлийн дууны түвшин</string>
+    <string name="notification_stream_alarm">Сэрүүлгийн дууны түвшин</string>
 </resources>

@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">التدوير</string>
     <string name="gesture_trainer_kind_scrub">الفرك</string>
     <string name="gesture_trainer_try_gesture">تجربة الإيماءة</string>
+    <string name="gesture_trainer_advice_tap_hold">تُرفع الأصابع بسرعة كبيرة في النقرة الأخيرة. تسمح قيمة أقصر لـ«<xliff:g id="setting">%1$s</xliff:g>» بضغط أقصر.</string>
 </resources>

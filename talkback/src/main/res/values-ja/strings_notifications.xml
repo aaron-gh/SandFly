@@ -398,4 +398,17 @@
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> パーセント</item>
     </plurals>
     <string name="notification_over_other_voice_title">SandFly の読み上げ中に別の音声で読み上げる</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">通知の読み上げに使う音量</string>
+    <string name="notification_stream_speech">読み上げと同じ</string>
+    <string name="notification_stream_notification">通知の音量</string>
+    <string name="notification_stream_alarm">アラーム音量</string>
 </resources>

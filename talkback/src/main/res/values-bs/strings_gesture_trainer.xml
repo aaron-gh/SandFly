@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Okretanja</string>
     <string name="gesture_trainer_kind_scrub">Trljanja</string>
     <string name="gesture_trainer_try_gesture">Isprobaj pokret</string>
+    <string name="gesture_trainer_advice_tap_hold">Prsti se podižu prerano pri posljednjem dodiru. Kraća vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> dozvoljava kraće zadržavanje.</string>
 </resources>

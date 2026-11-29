@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">လှည့်ခြင်းများ</string>
     <string name="gesture_trainer_kind_scrub">ပွတ်တိုက်ခြင်းများ</string>
     <string name="gesture_trainer_try_gesture">လက်ဟန်ကို စမ်းကြည့်ရန်</string>
+    <string name="gesture_trainer_advice_tap_hold">နောက်ဆုံးတို့ချက်တွင် လက်ချောင်းများ စောစွာ ကြွသည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုတိုစွာ သတ်မှတ်လျှင် ပိုတိုသော ဖိထားမှုကို ခွင့်ပြုသည်။</string>
 </resources>

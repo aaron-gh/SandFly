@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">ਅਗਲਾ ਬਰੇਲ ਮੋਡ</string>
     <string name="code_user_facing_name_indonesian">ਇੰਡੋਨੇਸ਼ੀਅਨ</string>
     <string name="code_user_facing_name_afrikaans">ਅਫ਼ਰੀਕਾਂਸ</string>
+    <string name="bk_gesture_dictate">ਬੋਲ ਕੇ ਲਿਖਣਾ</string>
 </resources>

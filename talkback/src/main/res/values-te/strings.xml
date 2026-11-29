@@ -2996,4 +2996,14 @@
     <string name="title_pref_tap_hold_time">నొక్కి పట్టుకునే సమయం</string>
     <string name="title_pref_android_gesture_navigation">Android నావిగేషన్ సంజ్ఞలను ఉపయోగించు</string>
     <string name="summary_pref_android_gesture_navigation">దిగువ, ఎడమ, కుడి అంచుల నుండి చేసే స్వైప్‌లను Androidకు పంపుతుంది. అంచు, మూల సంజ్ఞలను ఆఫ్ చేస్తుంది.</string>
+    <string name="title_pref_speech_equalizer_output">అవుట్‌పుట్</string>
+    <string name="speech_equalizer_output_all">అన్ని అవుట్‌పుట్‌లు</string>
+    <string name="speech_equalizer_output_speaker">ఫోన్ స్పీకర్</string>
+    <string name="speech_equalizer_output_wired">వైర్డు హెడ్‌ఫోన్‌లు</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth పరికరాలు</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, ఉపయోగంలో ఉంది</string>
+    <string name="title_pref_speech_equalizer_output_separate">ఈ అవుట్‌పుట్ కోసం వేరే ఎఫెక్ట్‌లు</string>
+    <string name="document_edge_edit_no_cursor">ఈ ఫీల్డ్‌లో కర్సర్ లేదు</string>
+    <string name="keycombo_record_dialog_keys">ఎంటర్, బ్యాక్‌స్పేస్, ఎస్కేప్‌లను రికార్డ్ చేయి</string>
 </resources>

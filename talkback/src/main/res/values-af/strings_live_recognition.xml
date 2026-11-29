@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kamera aan</string>
     <string name="live_recognition_connecting">Koppel tans aan Gemini…</string>
     <string name="live_recognition_cloud_title">Stuur kamerabeelde na Gemini?</string>
-    <string name="live_recognition_cloud_message">Tonele, Wys en lees, Mensbespeuring en Deurbespeuring stuur elke paar sekondes ’n beeld van die kamera na Google se Gemini API. Teks word op hierdie foon herken.\n\nMet ’n gratis API-sleutel kan Google hou wat dit ontvang, dit gebruik om sy produkte te verbeter en mense dit laat nagaan. Generatiewe KI is eksperimenteel en sal dus foute maak.</string>
+    <string name="live_recognition_cloud_message">Tonele, Wys en lees, Mensbespeuring, Deurbespeuring en Vra stuur elke paar sekondes ’n beeld van die kamera na Google se Gemini API. Teks word op hierdie foon herken.\n\nMet ’n gratis API-sleutel kan Google hou wat dit ontvang, dit gebruik om sy produkte te verbeter en mense dit laat nagaan. Generatiewe KI is eksperimenteel en sal dus foute maak.</string>
     <string name="live_recognition_service_title">Stuur kamerabeelde na <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Tonele, Wys en lees, Mensbespeuring en Deurbespeuring stuur elke paar sekondes ’n beeld van die kamera na <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Teks word op hierdie foon herken.\n\nDie diens se eie bepalings en privaatheidsbeleid geld. Generatiewe KI is eksperimenteel en sal dus foute maak.</string>
+    <string name="live_recognition_service_message">Tonele, Wys en lees, Mensbespeuring, Deurbespeuring en Vra stuur elke paar sekondes ’n beeld van die kamera na <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Teks word op hierdie foon herken.\n\nDie diens se eie bepalings en privaatheidsbeleid geld. Generatiewe KI is eksperimenteel en sal dus foute maak.</string>
     <string name="live_recognition_send">Stuur beelde</string>
     <string name="live_recognition_camera_permission">Geen kameratoestemming nie</string>
     <string name="live_recognition_camera_error">Die kamera kon nie oopgemaak word nie</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">bruin</string>
     <string name="live_recognition_color_dark_brown">donkerbruin</string>
     <string name="live_recognition_light_tone">Ligvlaktoon</string>
+    <string name="live_recognition_ask">Vra</string>
+    <string name="live_recognition_ask_set">Stel vraag</string>
+    <string name="live_recognition_ask_dictate">Dikteer vraag</string>
+    <string name="live_recognition_ask_stop">Stop diktering</string>
+    <string name="live_recognition_ask_none">Geen vraag gestel nie</string>
+    <string name="live_recognition_ask_question">Vraag: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Geen mikrofoontoestemming nie</string>
 </resources>

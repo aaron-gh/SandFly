@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">தட்டிப் பிடித்திருக்கும் நேரம்</string>
     <string name="title_pref_android_gesture_navigation">Android வழிசெலுத்தல் சைகைகளைப் பயன்படுத்து</string>
     <string name="summary_pref_android_gesture_navigation">கீழ், இடது, வலது விளிம்புகளிலிருந்து தொடங்கும் ஸ்வைப்களை Android க்கு அனுப்பும். விளிம்பு மற்றும் மூலைச் சைகைகளை முடக்கும்.</string>
+    <string name="title_pref_speech_equalizer_output">வெளியீடு</string>
+    <string name="speech_equalizer_output_all">எல்லா வெளியீடுகளும்</string>
+    <string name="speech_equalizer_output_speaker">ஃபோன் ஸ்பீக்கர்</string>
+    <string name="speech_equalizer_output_wired">வயர்டு ஹெட்ஃபோன்கள்</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth சாதனங்கள்</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, பயன்பாட்டில் உள்ளது</string>
+    <string name="title_pref_speech_equalizer_output_separate">இந்த வெளியீட்டுக்குத் தனி விளைவுகள்</string>
+    <string name="document_edge_edit_no_cursor">இந்தப் புலத்தில் கர்சர் இல்லை</string>
+    <string name="keycombo_record_dialog_keys">Enter, Backspace, Esc ஆகியவற்றைப் பதிவுசெய்</string>
 </resources>

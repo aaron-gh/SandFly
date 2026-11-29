@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">ໂໝດອັກສອນນູນຕໍ່ໄປ</string>
     <string name="code_user_facing_name_indonesian">ອິນໂດເນເຊຍ</string>
     <string name="code_user_facing_name_afrikaans">ອາຟຣິກາ</string>
+    <string name="bk_gesture_dictate">ພິມດ້ວຍສຽງ</string>
 </resources>

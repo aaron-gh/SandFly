@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">Hurrengo braille modua</string>
     <string name="code_user_facing_name_indonesian">Indonesiera</string>
     <string name="code_user_facing_name_afrikaans">Afrikaansa</string>
+    <string name="bk_gesture_dictate">Diktatu</string>
 </resources>

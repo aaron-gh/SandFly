@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">Следен брајов режим</string>
     <string name="code_user_facing_name_indonesian">Индонезиски</string>
     <string name="code_user_facing_name_afrikaans">африканс</string>
+    <string name="bk_gesture_dictate">Диктирај</string>
 </resources>

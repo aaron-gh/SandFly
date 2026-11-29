@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">چرخاندن</string>
     <string name="gesture_trainer_kind_scrub">مالش</string>
     <string name="gesture_trainer_try_gesture">امتحان کردن اشاره</string>
+    <string name="gesture_trainer_advice_tap_hold">انگشتان در آخرین تک‌ضرب خیلی زود بلند می‌شوند. <xliff:g id="setting">%1$s</xliff:g> کوتاه‌تر نگه داشتن کوتاه‌تری را مجاز می‌کند.</string>
 </resources>

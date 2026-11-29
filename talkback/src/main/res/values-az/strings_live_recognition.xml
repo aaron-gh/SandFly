@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kamera aktivdir</string>
     <string name="live_recognition_connecting">Gemini ilə əlaqə yaradılır…</string>
     <string name="live_recognition_cloud_title">Kamera şəkilləri Gemini-yə göndərilsin?</string>
-    <string name="live_recognition_cloud_message">Səhnələr, Göstər və oxu, İnsanların aşkarlanması və Qapıların aşkarlanması bir neçə saniyədən bir kameradan şəkli Google-un Gemini API-sinə göndərir. Mətn bu telefonda tanınır.\n\nPulsuz API açarı ilə Google aldığını saxlaya, məhsullarını təkmilləşdirmək üçün istifadə edə və insanlara nəzərdən keçirtdirə bilər. Generativ süni intellekt eksperimentaldır, ona görə də səhvlər edəcək.</string>
+    <string name="live_recognition_cloud_message">Səhnələr, Göstər və oxu, İnsanların aşkarlanması, Qapıların aşkarlanması və Soruş bir neçə saniyədən bir kameradan şəkli Google-un Gemini API-sinə göndərir. Mətn bu telefonda tanınır.\n\nPulsuz API açarı ilə Google aldığını saxlaya, məhsullarını təkmilləşdirmək üçün istifadə edə və insanlara nəzərdən keçirtdirə bilər. Generativ süni intellekt eksperimentaldır, ona görə də səhvlər edəcək.</string>
     <string name="live_recognition_service_title">Kamera şəkilləri <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ünvanına göndərilsin?</string>
-    <string name="live_recognition_service_message">Səhnələr, Göstər və oxu, İnsanların aşkarlanması və Qapıların aşkarlanması bir neçə saniyədən bir kameradan şəkli <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ünvanına göndərir. Mətn bu telefonda tanınır.\n\nXidmətin öz şərtləri və məxfilik siyasəti tətbiq olunur. Generativ süni intellekt eksperimentaldır, ona görə də səhvlər edəcək.</string>
+    <string name="live_recognition_service_message">Səhnələr, Göstər və oxu, İnsanların aşkarlanması, Qapıların aşkarlanması və Soruş bir neçə saniyədən bir kameradan şəkli <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ünvanına göndərir. Mətn bu telefonda tanınır.\n\nXidmətin öz şərtləri və məxfilik siyasəti tətbiq olunur. Generativ süni intellekt eksperimentaldır, ona görə də səhvlər edəcək.</string>
     <string name="live_recognition_send">Şəkilləri göndər</string>
     <string name="live_recognition_camera_permission">Kamera icazəsi yoxdur</string>
     <string name="live_recognition_camera_error">Kamera açılmadı</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">qəhvəyi</string>
     <string name="live_recognition_color_dark_brown">tünd qəhvəyi</string>
     <string name="live_recognition_light_tone">İşıq səviyyəsi tonu</string>
+    <string name="live_recognition_ask">Soruş</string>
+    <string name="live_recognition_ask_set">Sualı təyin et</string>
+    <string name="live_recognition_ask_dictate">Sualı diktə et</string>
+    <string name="live_recognition_ask_stop">Diktəni dayandır</string>
+    <string name="live_recognition_ask_none">Sual təyin edilməyib</string>
+    <string name="live_recognition_ask_question">Sual: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Mikrofon icazəsi yoxdur</string>
 </resources>

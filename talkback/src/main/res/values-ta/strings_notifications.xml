@@ -399,4 +399,17 @@
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> சதவீதம்</item>
     </plurals>
     <string name="notification_over_other_voice_title">SandFly பேச்சின் மேல் வேறு குரலில் படி</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">அறிவிப்புப் பேச்சுக்கான ஒலியளவுக் கட்டுப்பாடு</string>
+    <string name="notification_stream_speech">பேச்சைப் போலவே</string>
+    <string name="notification_stream_notification">அறிவிப்பு ஒலியளவு</string>
+    <string name="notification_stream_alarm">அலாரம் ஒலியளவு</string>
 </resources>

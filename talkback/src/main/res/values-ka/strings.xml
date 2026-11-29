@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">შეხებისა და დაყოვნების დრო</string>
     <string name="title_pref_android_gesture_navigation">Android-ის ნავიგაციის ჟესტების გამოყენება</string>
     <string name="summary_pref_android_gesture_navigation">ქვედა, მარცხენა და მარჯვენა კიდიდან გადაფურცვლას Android-ს გადასცემს. გამორთავს კიდეებისა და კუთხეების ჟესტებს.</string>
+    <string name="title_pref_speech_equalizer_output">გამოსავალი</string>
+    <string name="speech_equalizer_output_all">ყველა გამოსავალი</string>
+    <string name="speech_equalizer_output_speaker">ტელეფონის სპიკერი</string>
+    <string name="speech_equalizer_output_wired">სადენიანი ყურსასმენები</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth მოწყობილობები</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, გამოიყენება</string>
+    <string name="title_pref_speech_equalizer_output_separate">ცალკე ეფექტები ამ გამოსავლისთვის</string>
+    <string name="document_edge_edit_no_cursor">ამ ველში კურსორი არ არის</string>
+    <string name="keycombo_record_dialog_keys">Enter-ის, Backspace-ისა და Esc-ის ჩაწერა</string>
 </resources>

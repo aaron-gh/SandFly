@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Камера күйүк</string>
     <string name="live_recognition_connecting">Gemini\'ге туташууда…</string>
     <string name="live_recognition_cloud_title">Камеранын сүрөттөрү Gemini\'ге жөнөтүлсүнбү?</string>
-    <string name="live_recognition_cloud_message">«Көрүнүштөр», «Көрсөт жана оку», «Адамдарды аныктоо» жана «Эшиктерди аныктоо» бир нече секунд сайын камерадан сүрөттү Google\'дун Gemini API\'сине жөнөтөт. Текст ушул телефондо таанылат.\n\nАкысыз API ачкычы менен Google алганын сактап, аны өз продукцияларын жакшыртуу үчүн колдонуп, адамдарга текшертиши мүмкүн. Генеративдик ЖИ сыноо иретинде, ошондуктан ал каталарды кетирет.</string>
+    <string name="live_recognition_cloud_message">«Көрүнүштөр», «Көрсөт жана оку», «Адамдарды аныктоо», «Эшиктерди аныктоо» жана «Суроо берүү» бир нече секунд сайын камерадан сүрөттү Google\'дун Gemini API\'сине жөнөтөт. Текст ушул телефондо таанылат.\n\nАкысыз API ачкычы менен Google алганын сактап, аны өз продукцияларын жакшыртуу үчүн колдонуп, адамдарга текшертиши мүмкүн. Генеративдик ЖИ сыноо иретинде, ошондуктан ал каталарды кетирет.</string>
     <string name="live_recognition_service_title">Камеранын сүрөттөрү <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> дарегине жөнөтүлсүнбү?</string>
-    <string name="live_recognition_service_message">«Көрүнүштөр», «Көрсөт жана оку», «Адамдарды аныктоо» жана «Эшиктерди аныктоо» бир нече секунд сайын камерадан сүрөттү <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> дарегине жөнөтөт. Текст ушул телефондо таанылат.\n\nКызматтын өз шарттары жана купуялык саясаты колдонулат. Генеративдик ЖИ сыноо иретинде, ошондуктан ал каталарды кетирет.</string>
+    <string name="live_recognition_service_message">«Көрүнүштөр», «Көрсөт жана оку», «Адамдарды аныктоо», «Эшиктерди аныктоо» жана «Суроо берүү» бир нече секунд сайын камерадан сүрөттү <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> дарегине жөнөтөт. Текст ушул телефондо таанылат.\n\nКызматтын өз шарттары жана купуялык саясаты колдонулат. Генеративдик ЖИ сыноо иретинде, ошондуктан ал каталарды кетирет.</string>
     <string name="live_recognition_send">Сүрөттөрдү жөнөтүү</string>
     <string name="live_recognition_camera_permission">Камерага уруксат жок</string>
     <string name="live_recognition_camera_error">Камера ачылган жок</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">күрөң</string>
     <string name="live_recognition_color_dark_brown">кочкул күрөң</string>
     <string name="live_recognition_light_tone">Жарыктык деңгээлинин тону</string>
+    <string name="live_recognition_ask">Суроо берүү</string>
+    <string name="live_recognition_ask_set">Суроону коюу</string>
+    <string name="live_recognition_ask_dictate">Суроону айтып жаздыруу</string>
+    <string name="live_recognition_ask_stop">Айтып жаздырууну токтотуу</string>
+    <string name="live_recognition_ask_none">Суроо коюлган жок</string>
+    <string name="live_recognition_ask_question">Суроо: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Микрофонго уруксат жок</string>
 </resources>

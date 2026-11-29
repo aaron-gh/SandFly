@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">කරකැවීම්</string>
     <string name="gesture_trainer_kind_scrub">ස්ක්‍රබ්</string>
     <string name="gesture_trainer_try_gesture">ඉංගිතය උත්සාහ කරන්න</string>
+    <string name="gesture_trainer_advice_tap_hold">අවසන් තට්ටුවේදී ඇඟිලි ඉතා ඉක්මනින් ඔසවයි. කෙටි <xliff:g id="setting">%1$s</xliff:g> කෙටි අල්ලා සිටීමකට ඉඩ දෙයි.</string>
 </resources>

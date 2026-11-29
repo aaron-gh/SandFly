@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Бұрулар</string>
     <string name="gesture_trainer_kind_scrub">Сүртулер</string>
     <string name="gesture_trainer_try_gesture">Қимылды байқап көру</string>
+    <string name="gesture_trainer_advice_tap_hold">Соңғы түртуде саусақтар тым ерте көтеріледі. Қысқарақ <xliff:g id="setting">%1$s</xliff:g> қысқарақ ұстауға мүмкіндік береді.</string>
 </resources>

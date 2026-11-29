@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">Επόμενη λειτουργία μπράιγ</string>
     <string name="code_user_facing_name_indonesian">Ινδονησιακά</string>
     <string name="code_user_facing_name_afrikaans">Αφρικάανς</string>
+    <string name="bk_gesture_dictate">Υπαγόρευση</string>
 </resources>

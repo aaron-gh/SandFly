@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Камер асаалттай</string>
     <string name="live_recognition_connecting">Gemini-д холбогдож байна…</string>
     <string name="live_recognition_cloud_title">Камерын зургийг Gemini руу илгээх үү?</string>
-    <string name="live_recognition_cloud_message">«Дүр зураг», «Зааж унших», «Хүн илрүүлэх», «Хаалга илрүүлэх» нь хэдэн секунд тутам камерын зургийг Google-н Gemini API руу илгээдэг. Текстийг энэ утсан дээр танина.\n\nҮнэгүй API түлхүүртэй үед Google хүлээн авсан зүйлээ хадгалж, бүтээгдэхүүнээ сайжруулахад ашиглаж, хүмүүсээр хянуулж болно. Үүсгэгч хиймэл оюун туршилтын шатанд байгаа тул алдаа гаргана.</string>
+    <string name="live_recognition_cloud_message">«Дүр зураг», «Зааж унших», «Хүн илрүүлэх», «Хаалга илрүүлэх», «Асуух» нь хэдэн секунд тутам камерын зургийг Google-н Gemini API руу илгээдэг. Текстийг энэ утсан дээр танина.\n\nҮнэгүй API түлхүүртэй үед Google хүлээн авсан зүйлээ хадгалж, бүтээгдэхүүнээ сайжруулахад ашиглаж, хүмүүсээр хянуулж болно. Үүсгэгч хиймэл оюун туршилтын шатанд байгаа тул алдаа гаргана.</string>
     <string name="live_recognition_service_title">Камерын зургийг <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> руу илгээх үү?</string>
-    <string name="live_recognition_service_message">«Дүр зураг», «Зааж унших», «Хүн илрүүлэх», «Хаалга илрүүлэх» нь хэдэн секунд тутам камерын зургийг <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> руу илгээдэг. Текстийг энэ утсан дээр танина.\n\nҮйлчилгээний өөрийн нөхцөл болон нууцлалын бодлого үйлчилнэ. Үүсгэгч хиймэл оюун туршилтын шатанд байгаа тул алдаа гаргана.</string>
+    <string name="live_recognition_service_message">«Дүр зураг», «Зааж унших», «Хүн илрүүлэх», «Хаалга илрүүлэх», «Асуух» нь хэдэн секунд тутам камерын зургийг <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> руу илгээдэг. Текстийг энэ утсан дээр танина.\n\nҮйлчилгээний өөрийн нөхцөл болон нууцлалын бодлого үйлчилнэ. Үүсгэгч хиймэл оюун туршилтын шатанд байгаа тул алдаа гаргана.</string>
     <string name="live_recognition_send">Зураг илгээх</string>
     <string name="live_recognition_camera_permission">Камерын зөвшөөрөл байхгүй</string>
     <string name="live_recognition_camera_error">Камерыг нээж чадсангүй</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">бор</string>
     <string name="live_recognition_color_dark_brown">бараан бор</string>
     <string name="live_recognition_light_tone">Гэрлийн түвшний аяс</string>
+    <string name="live_recognition_ask">Асуух</string>
+    <string name="live_recognition_ask_set">Асуулт тохируулах</string>
+    <string name="live_recognition_ask_dictate">Асуултыг хэлж бичүүлэх</string>
+    <string name="live_recognition_ask_stop">Хэлж бичүүлэхийг зогсоох</string>
+    <string name="live_recognition_ask_none">Асуулт тохируулаагүй</string>
+    <string name="live_recognition_ask_question">Асуулт: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Микрофоны зөвшөөрөл алга</string>
 </resources>

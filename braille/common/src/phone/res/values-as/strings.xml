@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">পৰৱৰ্তী ব্ৰেইল ম’ড</string>
     <string name="code_user_facing_name_indonesian">ইণ্ডোনেচিয়ান</string>
     <string name="code_user_facing_name_afrikaans">আফ্ৰিকান</string>
+    <string name="bk_gesture_dictate">শ্ৰুতিলিখন</string>
 </resources>

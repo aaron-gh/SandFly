@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Камеру ввімкнено</string>
     <string name="live_recognition_connecting">Підключення до Gemini…</string>
     <string name="live_recognition_cloud_title">Надсилати зображення з камери в Gemini?</string>
-    <string name="live_recognition_cloud_message">«Сцени», «Покажи й прочитай», «Виявлення людей» і «Виявлення дверей» кожні кілька секунд надсилають зображення з камери в Gemini API від Google. Текст розпізнається на цьому телефоні.\n\nЗ безкоштовним ключем API Google може зберігати отримане, використовувати це для вдосконалення своїх продуктів і передавати на перевірку людям. Генеративний ШІ експериментальний, тому він робитиме помилки.</string>
+    <string name="live_recognition_cloud_message">«Сцени», «Покажи й прочитай», «Виявлення людей», «Виявлення дверей» і «Запитання» кожні кілька секунд надсилають зображення з камери в Gemini API від Google. Текст розпізнається на цьому телефоні.\n\nЗ безкоштовним ключем API Google може зберігати отримане, використовувати це для вдосконалення своїх продуктів і передавати на перевірку людям. Генеративний ШІ експериментальний, тому він робитиме помилки.</string>
     <string name="live_recognition_service_title">Надсилати зображення з камери на <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">«Сцени», «Покажи й прочитай», «Виявлення людей» і «Виявлення дверей» кожні кілька секунд надсилають зображення з камери на <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Текст розпізнається на цьому телефоні.\n\nДіють умови й політика конфіденційності сервісу. Генеративний ШІ експериментальний, тому він робитиме помилки.</string>
+    <string name="live_recognition_service_message">«Сцени», «Покажи й прочитай», «Виявлення людей», «Виявлення дверей» і «Запитання» кожні кілька секунд надсилають зображення з камери на <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Текст розпізнається на цьому телефоні.\n\nДіють умови й політика конфіденційності сервісу. Генеративний ШІ експериментальний, тому він робитиме помилки.</string>
     <string name="live_recognition_send">Надіслати зображення</string>
     <string name="live_recognition_camera_permission">Немає дозволу на камеру</string>
     <string name="live_recognition_camera_error">Не вдалося відкрити камеру</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">коричневий</string>
     <string name="live_recognition_color_dark_brown">темно-коричневий</string>
     <string name="live_recognition_light_tone">Тон рівня освітлення</string>
+    <string name="live_recognition_ask">Запитання</string>
+    <string name="live_recognition_ask_set">Задати запитання</string>
+    <string name="live_recognition_ask_dictate">Продиктувати запитання</string>
+    <string name="live_recognition_ask_stop">Зупинити диктування</string>
+    <string name="live_recognition_ask_none">Запитання не задано</string>
+    <string name="live_recognition_ask_question">Запитання: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Немає дозволу на мікрофон</string>
 </resources>

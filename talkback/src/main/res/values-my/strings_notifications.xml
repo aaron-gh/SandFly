@@ -398,4 +398,17 @@
         <item quantity="other">ရာခိုင်နှုန်း <xliff:g id="percent" example="1">%d</xliff:g></item>
     </plurals>
     <string name="notification_over_other_voice_title">SandFly ၏ စကားပြောနေစဉ် အခြားအသံဖြင့် ဖတ်ရန်</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">သတိပေးချက်များကို အသံထွက်ဖတ်ခြင်းအတွက် အသံအတိုးအကျယ် ထိန်းချုပ်မှု</string>
+    <string name="notification_stream_speech">စကားပြောနှင့် တူညီ</string>
+    <string name="notification_stream_notification">အကြောင်းကြားချက် အသံအတိုးအကျယ်</string>
+    <string name="notification_stream_alarm">နှိုးစက်အသံအတိုးအကျယ်</string>
 </resources>

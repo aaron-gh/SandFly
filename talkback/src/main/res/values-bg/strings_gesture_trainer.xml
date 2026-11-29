@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Завъртания</string>
     <string name="gesture_trainer_kind_scrub">Бързи движения напред-назад</string>
     <string name="gesture_trainer_try_gesture">Изпробване на жеста</string>
+    <string name="gesture_trainer_advice_tap_hold">Пръстите се вдигат твърде рано при последното докосване. По-малка стойност за „<xliff:g id="setting">%1$s</xliff:g>“ позволява по-кратко задържане.</string>
 </resources>

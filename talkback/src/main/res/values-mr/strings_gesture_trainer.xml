@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">फिरवणे</string>
     <string name="gesture_trainer_kind_scrub">घासणे</string>
     <string name="gesture_trainer_try_gesture">जेश्चर करून पहा</string>
+    <string name="gesture_trainer_advice_tap_hold">शेवटच्या टॅपवर बोटे खूप लवकर उचलली जातात. <xliff:g id="setting">%1$s</xliff:g> कमी केल्यास कमी वेळ धरणे स्वीकारले जाते.</string>
 </resources>

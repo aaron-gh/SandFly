@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">Բրայլի հաջորդ ռեժիմը</string>
     <string name="code_user_facing_name_indonesian">Ինդոնեզերեն</string>
     <string name="code_user_facing_name_afrikaans">աֆրիկաանս</string>
+    <string name="bk_gesture_dictate">Թելադրել</string>
 </resources>

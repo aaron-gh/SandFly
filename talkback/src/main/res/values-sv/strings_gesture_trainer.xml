@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Vridningar</string>
     <string name="gesture_trainer_kind_scrub">Snabba svepningar fram och tillbaka</string>
     <string name="gesture_trainer_try_gesture">Prova rörelsen</string>
+    <string name="gesture_trainer_advice_tap_hold">Fingrarna lyfts för tidigt vid det sista trycket. En kortare <xliff:g id="setting">%1$s</xliff:g> tillåter en kortare hållning.</string>
 </resources>

@@ -3000,4 +3000,14 @@
     <string name="title_pref_tap_hold_time">Pieskāriena un turēšanas laiks</string>
     <string name="title_pref_android_gesture_navigation">Izmantot Android navigācijas žestus</string>
     <string name="summary_pref_android_gesture_navigation">Nodod Android vilkšanas no apakšējās, kreisās un labās malas. Izslēdz malu un stūru žestus.</string>
+    <string name="title_pref_speech_equalizer_output">Izvade</string>
+    <string name="speech_equalizer_output_all">Visas izvades</string>
+    <string name="speech_equalizer_output_speaker">Tālruņa skaļrunis</string>
+    <string name="speech_equalizer_output_wired">Vadu austiņas</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth ierīces</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, tiek izmantots</string>
+    <string name="title_pref_speech_equalizer_output_separate">Atsevišķi efekti šai izvadei</string>
+    <string name="document_edge_edit_no_cursor">Šajā laukā nav kursora</string>
+    <string name="keycombo_record_dialog_keys">Ierakstīt ievadīšanas, atkāpšanās un Esc taustiņu</string>
 </resources>

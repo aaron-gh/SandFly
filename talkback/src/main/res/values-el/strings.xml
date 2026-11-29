@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Χρόνος παρατεταμένου πατήματος</string>
     <string name="title_pref_android_gesture_navigation">Χρήση κινήσεων πλοήγησης Android</string>
     <string name="summary_pref_android_gesture_navigation">Μεταβιβάζει στο Android τα συρσίματα από την κάτω, την αριστερή και τη δεξιά άκρη. Απενεργοποιεί τις κινήσεις άκρων και γωνιών.</string>
+    <string name="title_pref_speech_equalizer_output">Έξοδος</string>
+    <string name="speech_equalizer_output_all">Όλες οι έξοδοι</string>
+    <string name="speech_equalizer_output_speaker">Ηχείο τηλεφώνου</string>
+    <string name="speech_equalizer_output_wired">Ενσύρματα ακουστικά</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Συσκευές Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, σε χρήση</string>
+    <string name="title_pref_speech_equalizer_output_separate">Ξεχωριστά εφέ για αυτήν την έξοδο</string>
+    <string name="document_edge_edit_no_cursor">Δεν υπάρχει δρομέας σε αυτό το πεδίο</string>
+    <string name="keycombo_record_dialog_keys">Καταγραφή των Enter, Backspace και Esc</string>
 </resources>

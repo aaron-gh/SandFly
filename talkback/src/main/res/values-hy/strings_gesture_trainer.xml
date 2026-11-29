@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Պտտումներ</string>
     <string name="gesture_trainer_kind_scrub">Արագ սահեցումներ այս ու այն կողմ</string>
     <string name="gesture_trainer_try_gesture">Փորձել ժեստը</string>
+    <string name="gesture_trainer_advice_tap_hold">Վերջին հպման ժամանակ մատները չափազանց շուտ են բարձրանում։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի կարճ արժեքը թույլ է տալիս ավելի կարճ պահում։</string>
 </resources>

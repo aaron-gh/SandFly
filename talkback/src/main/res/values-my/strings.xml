@@ -2997,4 +2997,14 @@
     <string name="title_pref_tap_hold_time">တို့ပြီး ဖိထားချိန်</string>
     <string name="title_pref_android_gesture_navigation">Android လမ်းညွှန် လက်ဟန်များ သုံးရန်</string>
     <string name="summary_pref_android_gesture_navigation">အောက်ခြေ၊ ဘယ်နှင့် ညာ အနားများမှ ပွတ်ဆွဲမှုများကို Android သို့ ပေးပို့သည်။ အနားနှင့် ထောင့် လက်ဟန်များကို ပိတ်သည်။</string>
+    <string name="title_pref_speech_equalizer_output">အထွက်</string>
+    <string name="speech_equalizer_output_all">အထွက်အားလုံး</string>
+    <string name="speech_equalizer_output_speaker">ဖုန်းစပီကာ</string>
+    <string name="speech_equalizer_output_wired">ကြိုးတပ်နားကြပ်များ</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth စက်များ</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g> အသုံးပြုနေပါသည်</string>
+    <string name="title_pref_speech_equalizer_output_separate">ဤအထွက်အတွက် သီးခြား အကျိုးသက်ရောက်မှုများ</string>
+    <string name="document_edge_edit_no_cursor">ဤအကွက်တွင် ကာဆာ မရှိပါ</string>
+    <string name="keycombo_record_dialog_keys">Enter၊ နောက်ပြန်ခလုတ်နှင့် Escape ကို မှတ်တမ်းတင်ရန်</string>
 </resources>

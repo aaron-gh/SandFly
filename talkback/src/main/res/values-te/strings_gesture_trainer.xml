@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">భ్రమణాలు</string>
     <string name="gesture_trainer_kind_scrub">స్క్రబ్‌లు</string>
     <string name="gesture_trainer_try_gesture">సంజ్ఞను ప్రయత్నించండి</string>
+    <string name="gesture_trainer_advice_tap_hold">చివరి ట్యాప్‌లో వేళ్లు చాలా త్వరగా ఎత్తబడుతున్నాయి. తక్కువ <xliff:g id="setting">%1$s</xliff:g> తక్కువ హోల్డ్‌ను అనుమతిస్తుంది.</string>
 </resources>

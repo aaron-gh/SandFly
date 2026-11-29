@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Rotations</string>
     <string name="gesture_trainer_kind_scrub">Frottements</string>
     <string name="gesture_trainer_try_gesture">Essayer le geste</string>
+    <string name="gesture_trainer_advice_tap_hold">Les doigts se relèvent trop tôt au dernier toucher. Une valeur plus courte pour <xliff:g id="setting">%1$s</xliff:g> permet un maintien plus court.</string>
 </resources>

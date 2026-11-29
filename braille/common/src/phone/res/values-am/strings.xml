@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">ቀጣይ የብሬይል ሁነታ</string>
     <string name="code_user_facing_name_indonesian">ኢንዶኔዥያኛ</string>
     <string name="code_user_facing_name_afrikaans">አፍሪካንስ</string>
+    <string name="bk_gesture_dictate">በቃል አስጽፍ</string>
 </resources>

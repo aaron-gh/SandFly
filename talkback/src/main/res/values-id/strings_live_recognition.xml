@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kamera aktif</string>
     <string name="live_recognition_connecting">Menghubungkan ke Gemini…</string>
     <string name="live_recognition_cloud_title">Kirim gambar kamera ke Gemini?</string>
-    <string name="live_recognition_cloud_message">Pemandangan, Tunjuk dan Baca, Deteksi orang, dan Deteksi pintu mengirim gambar dari kamera ke Gemini API Google setiap beberapa detik. Teks dikenali di ponsel ini.\n\nDengan kunci API gratis, Google dapat menyimpan apa yang diterimanya, menggunakannya untuk meningkatkan produknya, dan meminta orang meninjaunya. AI generatif masih eksperimental, jadi akan membuat kesalahan.</string>
+    <string name="live_recognition_cloud_message">Pemandangan, Tunjuk dan Baca, Deteksi orang, Deteksi pintu, dan Tanyakan mengirim gambar dari kamera ke Gemini API Google setiap beberapa detik. Teks dikenali di ponsel ini.\n\nDengan kunci API gratis, Google dapat menyimpan apa yang diterimanya, menggunakannya untuk meningkatkan produknya, dan meminta orang meninjaunya. AI generatif masih eksperimental, jadi akan membuat kesalahan.</string>
     <string name="live_recognition_service_title">Kirim gambar kamera ke <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Pemandangan, Tunjuk dan Baca, Deteksi orang, dan Deteksi pintu mengirim gambar dari kamera ke <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> setiap beberapa detik. Teks dikenali di ponsel ini.\n\nPersyaratan dan kebijakan privasi layanan tersebut berlaku. AI generatif masih eksperimental, jadi akan membuat kesalahan.</string>
+    <string name="live_recognition_service_message">Pemandangan, Tunjuk dan Baca, Deteksi orang, Deteksi pintu, dan Tanyakan mengirim gambar dari kamera ke <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> setiap beberapa detik. Teks dikenali di ponsel ini.\n\nPersyaratan dan kebijakan privasi layanan tersebut berlaku. AI generatif masih eksperimental, jadi akan membuat kesalahan.</string>
     <string name="live_recognition_send">Kirim gambar</string>
     <string name="live_recognition_camera_permission">Tidak ada izin kamera</string>
     <string name="live_recognition_camera_error">Kamera tidak dapat dibuka</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">cokelat</string>
     <string name="live_recognition_color_dark_brown">cokelat tua</string>
     <string name="live_recognition_light_tone">Nada tingkat cahaya</string>
+    <string name="live_recognition_ask">Tanyakan</string>
+    <string name="live_recognition_ask_set">Tetapkan pertanyaan</string>
+    <string name="live_recognition_ask_dictate">Diktekan pertanyaan</string>
+    <string name="live_recognition_ask_stop">Hentikan dikte</string>
+    <string name="live_recognition_ask_none">Belum ada pertanyaan</string>
+    <string name="live_recognition_ask_question">Pertanyaan: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Tidak ada izin mikrofon</string>
 </resources>

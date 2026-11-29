@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Girs</string>
     <string name="gesture_trainer_kind_scrub">Fregaments</string>
     <string name="gesture_trainer_try_gesture">Prova el gest</string>
+    <string name="gesture_trainer_advice_tap_hold">Els dits s\'aixequen massa aviat en l\'últim toc. Un valor més curt de <xliff:g id="setting">%1$s</xliff:g> permet mantenir premut menys estona.</string>
 </resources>

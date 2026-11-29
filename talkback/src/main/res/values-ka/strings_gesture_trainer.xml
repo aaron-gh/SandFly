@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">დატრიალებები</string>
     <string name="gesture_trainer_kind_scrub">წინ-უკან გასმები</string>
     <string name="gesture_trainer_try_gesture">ჟესტის ცდა</string>
+    <string name="gesture_trainer_advice_tap_hold">ბოლო შეხებისას თითები ზედმეტად ადრე აიწევა. უფრო მოკლე „<xliff:g id="setting">%1$s</xliff:g>“ უფრო მოკლე დაჭერას უშვებს.</string>
 </resources>

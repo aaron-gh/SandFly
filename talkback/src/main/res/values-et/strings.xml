@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Puudutamise ja hoidmise aeg</string>
     <string name="title_pref_android_gesture_navigation">Kasuta Androidi navigeerimisliigutusi</string>
     <string name="summary_pref_android_gesture_navigation">Edastab alumisest, vasakust ja paremast servast pühkimised Androidile. Lülitab serva- ja nurgaliigutused välja.</string>
+    <string name="title_pref_speech_equalizer_output">Väljund</string>
+    <string name="speech_equalizer_output_all">Kõik väljundid</string>
+    <string name="speech_equalizer_output_speaker">Telefoni kõlar</string>
+    <string name="speech_equalizer_output_wired">Juhtmega kõrvaklapid</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth-seadmed</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, kasutusel</string>
+    <string name="title_pref_speech_equalizer_output_separate">Selle väljundi eraldi efektid</string>
+    <string name="document_edge_edit_no_cursor">Selles väljas pole kursorit</string>
+    <string name="keycombo_record_dialog_keys">Salvesta Enter, Tagasilüke ja Esc</string>
 </resources>

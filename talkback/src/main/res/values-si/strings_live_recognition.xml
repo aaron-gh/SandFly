@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">කැමරාව ක්‍රියාත්මකයි</string>
     <string name="live_recognition_connecting">Gemini වෙත සම්බන්ධ වෙමින්…</string>
     <string name="live_recognition_cloud_title">කැමරා රූප Gemini වෙත යවන්නද?</string>
-    <string name="live_recognition_cloud_message">දර්ශන, පෙන්වා කියවන්න, පුද්ගලයන් අනාවරණය සහ දොරවල් අනාවරණය තත්පර කිහිපයකට වරක් කැමරාවෙන් රූපයක් Google හි Gemini API වෙත යවයි. පෙළ මෙම දුරකථනයේම හඳුනා ගනී.\n\nනොමිලේ API යතුරක් සමඟ, Google හට ලැබෙන දේ තබා ගැනීමට, එහි නිෂ්පාදන වැඩිදියුණු කිරීමට භාවිත කිරීමට සහ පුද්ගලයන් ලවා සමාලෝචනය කරවීමට හැක. උත්පාදක AI පර්යේෂණාත්මක බැවින් එය වැරදි කරනු ඇත.</string>
+    <string name="live_recognition_cloud_message">දර්ශන, පෙන්වා කියවන්න, පුද්ගලයන් අනාවරණය, දොරවල් අනාවරණය සහ අසන්න තත්පර කිහිපයකට වරක් කැමරාවෙන් රූපයක් Google හි Gemini API වෙත යවයි. පෙළ මෙම දුරකථනයේම හඳුනා ගනී.\n\nනොමිලේ API යතුරක් සමඟ, Google හට ලැබෙන දේ තබා ගැනීමට, එහි නිෂ්පාදන වැඩිදියුණු කිරීමට භාවිත කිරීමට සහ පුද්ගලයන් ලවා සමාලෝචනය කරවීමට හැක. උත්පාදක AI පර්යේෂණාත්මක බැවින් එය වැරදි කරනු ඇත.</string>
     <string name="live_recognition_service_title">කැමරා රූප <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> වෙත යවන්නද?</string>
-    <string name="live_recognition_service_message">දර්ශන, පෙන්වා කියවන්න, පුද්ගලයන් අනාවරණය සහ දොරවල් අනාවරණය තත්පර කිහිපයකට වරක් කැමරාවෙන් රූපයක් <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> වෙත යවයි. පෙළ මෙම දුරකථනයේම හඳුනා ගනී.\n\nසේවාවේම නියම සහ රහස්‍යතා ප්‍රතිපත්තිය අදාළ වේ. උත්පාදක AI පර්යේෂණාත්මක බැවින් එය වැරදි කරනු ඇත.</string>
+    <string name="live_recognition_service_message">දර්ශන, පෙන්වා කියවන්න, පුද්ගලයන් අනාවරණය, දොරවල් අනාවරණය සහ අසන්න තත්පර කිහිපයකට වරක් කැමරාවෙන් රූපයක් <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> වෙත යවයි. පෙළ මෙම දුරකථනයේම හඳුනා ගනී.\n\nසේවාවේම නියම සහ රහස්‍යතා ප්‍රතිපත්තිය අදාළ වේ. උත්පාදක AI පර්යේෂණාත්මක බැවින් එය වැරදි කරනු ඇත.</string>
     <string name="live_recognition_send">රූප යවන්න</string>
     <string name="live_recognition_camera_permission">කැමරා අවසරයක් නැත</string>
     <string name="live_recognition_camera_error">කැමරාව විවෘත කළ නොහැකි විය</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">දුඹුරු</string>
     <string name="live_recognition_color_dark_brown">තද දුඹුරු</string>
     <string name="live_recognition_light_tone">ආලෝක මට්ටම් ස්වරය</string>
+    <string name="live_recognition_ask">අසන්න</string>
+    <string name="live_recognition_ask_set">ප්‍රශ්නය සකසන්න</string>
+    <string name="live_recognition_ask_dictate">ප්‍රශ්නය කියමින් ලියවන්න</string>
+    <string name="live_recognition_ask_stop">කියවා ලිවීම නවත්වන්න</string>
+    <string name="live_recognition_ask_none">ප්‍රශ්නයක් සකසා නැත</string>
+    <string name="live_recognition_ask_question">ප්‍රශ්නය: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">මයික්‍රොෆෝන අවසරයක් නැත</string>
 </resources>

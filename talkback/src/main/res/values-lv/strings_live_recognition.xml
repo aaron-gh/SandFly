@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kamera ieslēgta</string>
     <string name="live_recognition_connecting">Notiek savienojuma izveide ar Gemini…</string>
     <string name="live_recognition_cloud_title">Vai sūtīt kameras attēlus uz Gemini?</string>
-    <string name="live_recognition_cloud_message">Ainas, Norādīt un lasīt, Cilvēku noteikšana un Durvju noteikšana ik pēc dažām sekundēm nosūta attēlu no kameras uz Google Gemini API. Teksts tiek atpazīts šajā tālrunī.\n\nIzmantojot bezmaksas API atslēgu, Google var saglabāt saņemto, izmantot to savu produktu uzlabošanai un ļaut cilvēkiem to pārskatīt. Ģeneratīvais AI ir eksperimentāls, tāpēc tas pieļaus kļūdas.</string>
+    <string name="live_recognition_cloud_message">Ainas, Norādīt un lasīt, Cilvēku noteikšana, Durvju noteikšana un Jautāt ik pēc dažām sekundēm nosūta attēlu no kameras uz Google Gemini API. Teksts tiek atpazīts šajā tālrunī.\n\nIzmantojot bezmaksas API atslēgu, Google var saglabāt saņemto, izmantot to savu produktu uzlabošanai un ļaut cilvēkiem to pārskatīt. Ģeneratīvais AI ir eksperimentāls, tāpēc tas pieļaus kļūdas.</string>
     <string name="live_recognition_service_title">Vai sūtīt kameras attēlus uz <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Ainas, Norādīt un lasīt, Cilvēku noteikšana un Durvju noteikšana ik pēc dažām sekundēm nosūta attēlu no kameras uz <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Teksts tiek atpazīts šajā tālrunī.\n\nAttiecas pakalpojuma noteikumi un konfidencialitātes politika. Ģeneratīvais AI ir eksperimentāls, tāpēc tas pieļaus kļūdas.</string>
+    <string name="live_recognition_service_message">Ainas, Norādīt un lasīt, Cilvēku noteikšana, Durvju noteikšana un Jautāt ik pēc dažām sekundēm nosūta attēlu no kameras uz <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Teksts tiek atpazīts šajā tālrunī.\n\nAttiecas pakalpojuma noteikumi un konfidencialitātes politika. Ģeneratīvais AI ir eksperimentāls, tāpēc tas pieļaus kļūdas.</string>
     <string name="live_recognition_send">Sūtīt attēlus</string>
     <string name="live_recognition_camera_permission">Nav kameras atļaujas</string>
     <string name="live_recognition_camera_error">Kameru nevarēja atvērt</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">brūna</string>
     <string name="live_recognition_color_dark_brown">tumši brūna</string>
     <string name="live_recognition_light_tone">Apgaismojuma līmeņa signāls</string>
+    <string name="live_recognition_ask">Jautāt</string>
+    <string name="live_recognition_ask_set">Iestatīt jautājumu</string>
+    <string name="live_recognition_ask_dictate">Diktēt jautājumu</string>
+    <string name="live_recognition_ask_stop">Apturēt diktēšanu</string>
+    <string name="live_recognition_ask_none">Jautājums nav iestatīts</string>
+    <string name="live_recognition_ask_question">Jautājums: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Nav atļaujas izmantot mikrofonu</string>
 </resources>

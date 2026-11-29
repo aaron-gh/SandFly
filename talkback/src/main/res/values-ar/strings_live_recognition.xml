@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">الكاميرا مفعّلة</string>
     <string name="live_recognition_connecting">جارٍ الاتصال بـ Gemini…</string>
     <string name="live_recognition_cloud_title">هل تريد إرسال صور الكاميرا إلى Gemini؟</string>
-    <string name="live_recognition_cloud_message">ترسل أوضاع \"المشاهد\" و\"الإشارة والقراءة\" و\"رصد الأشخاص\" و\"رصد الأبواب\" صورة من الكاميرا إلى Gemini API من Google كل بضع ثوانٍ. يتم التعرّف على النص على هذا الهاتف.\n\nمع مفتاح API مجاني، قد تحتفظ Google بما تتلقّاه وتستخدمه لتحسين منتجاتها وتجعل أشخاصًا يراجعونه. الذكاء الاصطناعي التوليدي تجريبي، لذا سيرتكب أخطاء.</string>
+    <string name="live_recognition_cloud_message">ترسل أوضاع \"المشاهد\" و\"الإشارة والقراءة\" و\"رصد الأشخاص\" و\"رصد الأبواب\" و\"السؤال\" صورة من الكاميرا إلى Gemini API من Google كل بضع ثوانٍ. يتم التعرّف على النص على هذا الهاتف.\n\nمع مفتاح API مجاني، قد تحتفظ Google بما تتلقّاه وتستخدمه لتحسين منتجاتها وتجعل أشخاصًا يراجعونه. الذكاء الاصطناعي التوليدي تجريبي، لذا سيرتكب أخطاء.</string>
     <string name="live_recognition_service_title">هل تريد إرسال صور الكاميرا إلى <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>؟</string>
-    <string name="live_recognition_service_message">ترسل أوضاع \"المشاهد\" و\"الإشارة والقراءة\" و\"رصد الأشخاص\" و\"رصد الأبواب\" صورة من الكاميرا إلى <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> كل بضع ثوانٍ. يتم التعرّف على النص على هذا الهاتف.\n\nتنطبق بنود الخدمة وسياسة الخصوصية الخاصة بها. الذكاء الاصطناعي التوليدي تجريبي، لذا سيرتكب أخطاء.</string>
+    <string name="live_recognition_service_message">ترسل أوضاع \"المشاهد\" و\"الإشارة والقراءة\" و\"رصد الأشخاص\" و\"رصد الأبواب\" و\"السؤال\" صورة من الكاميرا إلى <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> كل بضع ثوانٍ. يتم التعرّف على النص على هذا الهاتف.\n\nتنطبق بنود الخدمة وسياسة الخصوصية الخاصة بها. الذكاء الاصطناعي التوليدي تجريبي، لذا سيرتكب أخطاء.</string>
     <string name="live_recognition_send">إرسال الصور</string>
     <string name="live_recognition_camera_permission">لا يوجد إذن بالوصول إلى الكاميرا</string>
     <string name="live_recognition_camera_error">تعذّر فتح الكاميرا</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">بني</string>
     <string name="live_recognition_color_dark_brown">بني داكن</string>
     <string name="live_recognition_light_tone">نغمة مستوى الإضاءة</string>
+    <string name="live_recognition_ask">السؤال</string>
+    <string name="live_recognition_ask_set">ضبط السؤال</string>
+    <string name="live_recognition_ask_dictate">إملاء السؤال</string>
+    <string name="live_recognition_ask_stop">إيقاف الإملاء الصوتي</string>
+    <string name="live_recognition_ask_none">لم يتم ضبط أي سؤال</string>
+    <string name="live_recognition_ask_question">السؤال: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">لا يوجد إذن بالوصول إلى الميكروفون</string>
 </resources>

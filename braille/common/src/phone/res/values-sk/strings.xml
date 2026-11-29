@@ -166,4 +166,5 @@
     <string name="bk_gesture_next_braille_mode">Ďalší braillovský režim</string>
     <string name="code_user_facing_name_indonesian">indonézčina</string>
     <string name="code_user_facing_name_afrikaans">afrikánčina</string>
+    <string name="bk_gesture_dictate">Diktovať</string>
 </resources>

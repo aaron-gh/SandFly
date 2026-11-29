@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Rotering</string>
     <string name="gesture_trainer_kind_scrub">Rask sveip frem og tilbake</string>
     <string name="gesture_trainer_try_gesture">Prøv bevegelsen</string>
+    <string name="gesture_trainer_advice_tap_hold">Fingrene løftes for tidlig ved siste trykk. En kortere <xliff:g id="setting">%1$s</xliff:g> tillater et kortere hold.</string>
 </resources>

@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">Imodi ye-braille elandelayo</string>
     <string name="code_user_facing_name_indonesian">Isi-Indonesian</string>
     <string name="code_user_facing_name_afrikaans">Isi-Afrikaans</string>
+    <string name="bk_gesture_dictate">Bhala ngezwi</string>
 </resources>

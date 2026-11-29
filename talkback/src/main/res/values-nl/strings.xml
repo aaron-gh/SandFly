@@ -3006,4 +3006,14 @@
     <string name="title_pref_tap_hold_time">Vasthoudtijd bij tikken en vasthouden</string>
     <string name="title_pref_android_gesture_navigation">Android-navigatiegebaren gebruiken</string>
     <string name="summary_pref_android_gesture_navigation">Geeft swipes vanaf de onder-, linker- en rechterrand door aan Android. Zet rand- en hoekgebaren uit.</string>
+    <string name="title_pref_speech_equalizer_output">Uitvoer</string>
+    <string name="speech_equalizer_output_all">Alle uitvoerapparaten</string>
+    <string name="speech_equalizer_output_speaker">Telefoonluidspreker</string>
+    <string name="speech_equalizer_output_wired">Bedrade hoofdtelefoon</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth-apparaten</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, in gebruik</string>
+    <string name="title_pref_speech_equalizer_output_separate">Aparte effecten voor dit uitvoerapparaat</string>
+    <string name="document_edge_edit_no_cursor">Geen cursor in dit veld</string>
+    <string name="keycombo_record_dialog_keys">Enter, Backspace en Escape opnemen</string>
 </resources>

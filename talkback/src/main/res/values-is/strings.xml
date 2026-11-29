@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Tími til að ýta og halda</string>
     <string name="title_pref_android_gesture_navigation">Nota leiðsagnarbendingar Android</string>
     <string name="summary_pref_android_gesture_navigation">Sendir strok frá neðri, vinstri og hægri brún til Android. Slekkur á bendingum á brúnum og hornum.</string>
+    <string name="title_pref_speech_equalizer_output">Úttak</string>
+    <string name="speech_equalizer_output_all">Öll úttök</string>
+    <string name="speech_equalizer_output_speaker">Símahátalari</string>
+    <string name="speech_equalizer_output_wired">Heyrnartól með snúru</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth-tæki</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, í notkun</string>
+    <string name="title_pref_speech_equalizer_output_separate">Sérstök áhrif fyrir þetta úttak</string>
+    <string name="document_edge_edit_no_cursor">Enginn bendill í þessum reit</string>
+    <string name="keycombo_record_dialog_keys">Skrá Enter, Bakklykil og Esc</string>
 </resources>

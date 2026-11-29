@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Fotoaparát zapnutý</string>
     <string name="live_recognition_connecting">Pripája sa ku Gemini…</string>
     <string name="live_recognition_cloud_title">Odosielať snímky z fotoaparátu do Gemini?</string>
-    <string name="live_recognition_cloud_message">Scény, Ukázať a čítať, Detekcia osôb a Detekcia dverí každých niekoľko sekúnd odosielajú snímku z fotoaparátu do rozhrania Gemini API od Googlu. Text sa rozpoznáva v tomto telefóne.\n\nS bezplatným kľúčom API môže Google uchovávať, čo dostane, používať to na zlepšovanie svojich produktov a nechať to kontrolovať ľuďmi. Generatívna AI je experimentálna, takže bude robiť chyby.</string>
+    <string name="live_recognition_cloud_message">Scény, Ukázať a čítať, Detekcia osôb, Detekcia dverí a Opýtať sa každých niekoľko sekúnd odosielajú snímku z fotoaparátu do rozhrania Gemini API od Googlu. Text sa rozpoznáva v tomto telefóne.\n\nS bezplatným kľúčom API môže Google uchovávať, čo dostane, používať to na zlepšovanie svojich produktov a nechať to kontrolovať ľuďmi. Generatívna AI je experimentálna, takže bude robiť chyby.</string>
     <string name="live_recognition_service_title">Odosielať snímky z fotoaparátu do <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Scény, Ukázať a čítať, Detekcia osôb a Detekcia dverí každých niekoľko sekúnd odosielajú snímku z fotoaparátu do <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Text sa rozpoznáva v tomto telefóne.\n\nPlatia zmluvné podmienky a pravidlá ochrany súkromia služby. Generatívna AI je experimentálna, takže bude robiť chyby.</string>
+    <string name="live_recognition_service_message">Scény, Ukázať a čítať, Detekcia osôb, Detekcia dverí a Opýtať sa každých niekoľko sekúnd odosielajú snímku z fotoaparátu do <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Text sa rozpoznáva v tomto telefóne.\n\nPlatia zmluvné podmienky a pravidlá ochrany súkromia služby. Generatívna AI je experimentálna, takže bude robiť chyby.</string>
     <string name="live_recognition_send">Odoslať snímky</string>
     <string name="live_recognition_camera_permission">Chýba povolenie pre fotoaparát</string>
     <string name="live_recognition_camera_error">Fotoaparát sa nepodarilo otvoriť</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">hnedá</string>
     <string name="live_recognition_color_dark_brown">tmavohnedá</string>
     <string name="live_recognition_light_tone">Tón úrovne svetla</string>
+    <string name="live_recognition_ask">Opýtať sa</string>
+    <string name="live_recognition_ask_set">Nastaviť otázku</string>
+    <string name="live_recognition_ask_dictate">Nadiktovať otázku</string>
+    <string name="live_recognition_ask_stop">Zastaviť diktovanie</string>
+    <string name="live_recognition_ask_none">Nie je nastavená žiadna otázka</string>
+    <string name="live_recognition_ask_question">Otázka: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Chýba povolenie na mikrofón</string>
 </resources>

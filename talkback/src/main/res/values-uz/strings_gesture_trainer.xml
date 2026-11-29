@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Aylantirishlar</string>
     <string name="gesture_trainer_kind_scrub">Ishqalashlar</string>
     <string name="gesture_trainer_try_gesture">Imo-ishorani sinash</string>
+    <string name="gesture_trainer_advice_tap_hold">Oxirgi teginishda barmoqlar juda erta koʻtariladi. <xliff:g id="setting">%1$s</xliff:g> qisqaroq boʻlsa, qisqaroq ushlab turishga ruxsat beriladi.</string>
 </resources>

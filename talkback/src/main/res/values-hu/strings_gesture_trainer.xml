@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Forgatások</string>
     <string name="gesture_trainer_kind_scrub">Dörzsölések</string>
     <string name="gesture_trainer_try_gesture">Kézmozdulat kipróbálása</string>
+    <string name="gesture_trainer_advice_tap_hold">Az ujjak túl korán emelkednek fel az utolsó koppintásnál. A(z) <xliff:g id="setting">%1$s</xliff:g> rövidebb értéke rövidebb nyomva tartást tesz lehetővé.</string>
 </resources>

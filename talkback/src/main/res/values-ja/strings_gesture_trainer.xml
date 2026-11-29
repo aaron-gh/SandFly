@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">回転</string>
     <string name="gesture_trainer_kind_scrub">こする</string>
     <string name="gesture_trainer_try_gesture">ジェスチャーを試す</string>
+    <string name="gesture_trainer_advice_tap_hold">最後のタップで指を離すのが早すぎます。<xliff:g id="setting">%1$s</xliff:g>を短くすると、短い長押しでも認識されます。</string>
 </resources>

@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Döndürmeler</string>
     <string name="gesture_trainer_kind_scrub">Hızlı ileri geri kaydırmalar</string>
     <string name="gesture_trainer_try_gesture">Hareketi dene</string>
+    <string name="gesture_trainer_advice_tap_hold">Parmaklar son dokunuşta çok erken kalkıyor. Daha kısa bir <xliff:g id="setting">%1$s</xliff:g> değeri daha kısa basılı tutmaya izin verir.</string>
 </resources>

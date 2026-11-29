@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">โหมดอักษรเบรลล์ถัดไป</string>
     <string name="code_user_facing_name_indonesian">อินโดนีเซีย</string>
     <string name="code_user_facing_name_afrikaans">แอฟริกานส์</string>
+    <string name="bk_gesture_dictate">พิมพ์ตามเสียงพูด</string>
 </resources>

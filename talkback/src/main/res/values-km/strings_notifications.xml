@@ -398,4 +398,17 @@
         <item quantity="other"><xliff:g id="percent" example="1">%d</xliff:g> ភាគរយ</item>
     </plurals>
     <string name="notification_over_other_voice_title">អានពីលើការនិយាយរបស់ SandFly ដោយសំឡេងផ្សេង</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">ការគ្រប់គ្រងកម្រិតសំឡេងសម្រាប់ការអានការជូនដំណឹង</string>
+    <string name="notification_stream_speech">ដូចការនិយាយ</string>
+    <string name="notification_stream_notification">កម្រិតសំឡេងជូនដំណឹង</string>
+    <string name="notification_stream_alarm">កម្រិតសំឡេងម៉ោងរោទ៍</string>
 </resources>

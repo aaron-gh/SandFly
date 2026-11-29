@@ -3006,4 +3006,14 @@
     <string name="title_pref_tap_hold_time">ಟ್ಯಾಪ್ ಮಾಡಿ ಹಿಡಿಯುವ ಸಮಯ</string>
     <string name="title_pref_android_gesture_navigation">Android ನ್ಯಾವಿಗೇಶನ್ ಜೆಸ್ಚರ್‌ಗಳನ್ನು ಬಳಸಿ</string>
     <string name="summary_pref_android_gesture_navigation">ಕೆಳಗಿನ, ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳಿಂದ ಮಾಡಿದ ಸ್ವೈಪ್‌ಗಳನ್ನು Android ಗೆ ರವಾನಿಸುತ್ತದೆ. ಅಂಚು ಮತ್ತು ಮೂಲೆಯ ಜೆಸ್ಚರ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ.</string>
+    <string name="title_pref_speech_equalizer_output">ಔಟ್‌ಪುಟ್</string>
+    <string name="speech_equalizer_output_all">ಎಲ್ಲಾ ಔಟ್‌ಪುಟ್‌ಗಳು</string>
+    <string name="speech_equalizer_output_speaker">ಫೋನ್ ಸ್ಪೀಕರ್</string>
+    <string name="speech_equalizer_output_wired">ವೈರ್ಡ್ ಹೆಡ್‌ಫೋನ್‌ಗಳು</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth ಸಾಧನಗಳು</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, ಬಳಕೆಯಲ್ಲಿದೆ</string>
+    <string name="title_pref_speech_equalizer_output_separate">ಈ ಔಟ್‌ಪುಟ್‌ಗೆ ಪ್ರತ್ಯೇಕ ಪರಿಣಾಮಗಳು</string>
+    <string name="document_edge_edit_no_cursor">ಈ ಫೀಲ್ಡ್‌ನಲ್ಲಿ ಕರ್ಸರ್ ಇಲ್ಲ</string>
+    <string name="keycombo_record_dialog_keys">ಎಂಟರ್, ಬ್ಯಾಕ್‍ಸ್ಪೇಸ್ ಮತ್ತು ಎಸ್ಕೇಪ್ ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
 </resources>

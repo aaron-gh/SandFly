@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Kuzungusha</string>
     <string name="gesture_trainer_kind_scrub">Kusugua</string>
     <string name="gesture_trainer_try_gesture">Jaribu ishara</string>
+    <string name="gesture_trainer_advice_tap_hold">Vidole vinainuliwa mapema mno kwenye mguso wa mwisho. Thamani fupi zaidi ya <xliff:g id="setting">%1$s</xliff:g> inaruhusu kushikilia kwa muda mfupi zaidi.</string>
 </resources>

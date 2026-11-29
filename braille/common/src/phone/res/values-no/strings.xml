@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">Neste punktskriftmodus</string>
     <string name="code_user_facing_name_indonesian">Indonesisk</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
+    <string name="bk_gesture_dictate">Diktér</string>
 </resources>

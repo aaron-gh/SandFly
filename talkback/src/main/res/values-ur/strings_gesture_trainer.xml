@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">گھمانا</string>
     <string name="gesture_trainer_kind_scrub">رگڑنا</string>
     <string name="gesture_trainer_try_gesture">اشارہ آزمائیں</string>
+    <string name="gesture_trainer_advice_tap_hold">آخری تھپتھپاہٹ پر انگلیاں بہت جلد اٹھ جاتی ہیں۔ چھوٹا <xliff:g id="setting">%1$s</xliff:g> کم دیر دبائے رکھنے کی اجازت دیتا ہے۔</string>
 </resources>

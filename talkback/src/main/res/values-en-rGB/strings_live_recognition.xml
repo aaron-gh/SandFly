@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Camera on</string>
     <string name="live_recognition_connecting">Connecting to Gemini…</string>
     <string name="live_recognition_cloud_title">Send camera images to Gemini?</string>
-    <string name="live_recognition_cloud_message">Scenes, Point and Speak, People detection and Door detection send an image from the camera to Google\'s Gemini API every few seconds. Text is recognised on this phone.\n\nWith a free API key, Google may keep what it receives, use it to improve its products, and have people review it. Generative AI is experimental, so it will make mistakes.</string>
+    <string name="live_recognition_cloud_message">Scenes, Point and Speak, People detection, Door detection and Ask send an image from the camera to Google\'s Gemini API every few seconds. Text is recognised on this phone.\n\nWith a free API key, Google may keep what it receives, use it to improve its products, and have people review it. Generative AI is experimental, so it will make mistakes.</string>
     <string name="live_recognition_service_title">Send camera images to <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Scenes, Point and Speak, People detection and Door detection send an image from the camera to <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> every few seconds. Text is recognised on this phone.\n\nThe service\'s own terms and privacy policy apply. Generative AI is experimental, so it will make mistakes.</string>
+    <string name="live_recognition_service_message">Scenes, Point and Speak, People detection, Door detection and Ask send an image from the camera to <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> every few seconds. Text is recognised on this phone.\n\nThe service\'s own terms and privacy policy apply. Generative AI is experimental, so it will make mistakes.</string>
     <string name="live_recognition_send">Send images</string>
     <string name="live_recognition_camera_permission">No camera permission</string>
     <string name="live_recognition_camera_error">The camera could not be opened</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">brown</string>
     <string name="live_recognition_color_dark_brown">dark brown</string>
     <string name="live_recognition_light_tone">Light level tone</string>
+    <string name="live_recognition_ask">Ask</string>
+    <string name="live_recognition_ask_set">Set question</string>
+    <string name="live_recognition_ask_dictate">Dictate question</string>
+    <string name="live_recognition_ask_stop">Stop dictation</string>
+    <string name="live_recognition_ask_none">No question set</string>
+    <string name="live_recognition_ask_question">Question: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">No microphone permission</string>
 </resources>

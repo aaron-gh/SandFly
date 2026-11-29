@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">சுழற்றுதல்கள்</string>
     <string name="gesture_trainer_kind_scrub">தேய்த்தல்கள்</string>
     <string name="gesture_trainer_try_gesture">சைகையை முயற்சி செய்</string>
+    <string name="gesture_trainer_advice_tap_hold">கடைசித் தட்டலில் விரல்கள் மிக விரைவில் எடுக்கப்படுகின்றன. குறுகிய <xliff:g id="setting">%1$s</xliff:g> குறுகிய பிடிப்பை அனுமதிக்கும்.</string>
 </resources>

@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Fotoaparát zapnutý</string>
     <string name="live_recognition_connecting">Připojování ke Gemini…</string>
     <string name="live_recognition_cloud_title">Odesílat snímky z fotoaparátu do Gemini?</string>
-    <string name="live_recognition_cloud_message">Scény, Ukázat a číst, Detekce osob a Detekce dveří každých několik sekund odesílají snímek z fotoaparátu do rozhraní Gemini API od Googlu. Text se rozpoznává v tomto telefonu.\n\nS bezplatným klíčem API může Google uchovávat, co obdrží, používat to ke zlepšování svých produktů a nechat to kontrolovat lidmi. Generativní AI je experimentální, takže bude dělat chyby.</string>
+    <string name="live_recognition_cloud_message">Scény, Ukázat a číst, Detekce osob, Detekce dveří a Zeptat se každých několik sekund odesílají snímek z fotoaparátu do rozhraní Gemini API od Googlu. Text se rozpoznává v tomto telefonu.\n\nS bezplatným klíčem API může Google uchovávat, co obdrží, používat to ke zlepšování svých produktů a nechat to kontrolovat lidmi. Generativní AI je experimentální, takže bude dělat chyby.</string>
     <string name="live_recognition_service_title">Odesílat snímky z fotoaparátu do <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Scény, Ukázat a číst, Detekce osob a Detekce dveří každých několik sekund odesílají snímek z fotoaparátu do <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Text se rozpoznává v tomto telefonu.\n\nPlatí smluvní podmínky a zásady ochrany soukromí služby. Generativní AI je experimentální, takže bude dělat chyby.</string>
+    <string name="live_recognition_service_message">Scény, Ukázat a číst, Detekce osob, Detekce dveří a Zeptat se každých několik sekund odesílají snímek z fotoaparátu do <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Text se rozpoznává v tomto telefonu.\n\nPlatí smluvní podmínky a zásady ochrany soukromí služby. Generativní AI je experimentální, takže bude dělat chyby.</string>
     <string name="live_recognition_send">Odeslat snímky</string>
     <string name="live_recognition_camera_permission">Chybí oprávnění k fotoaparátu</string>
     <string name="live_recognition_camera_error">Fotoaparát se nepodařilo otevřít</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">hnědá</string>
     <string name="live_recognition_color_dark_brown">tmavě hnědá</string>
     <string name="live_recognition_light_tone">Tón úrovně osvětlení</string>
+    <string name="live_recognition_ask">Zeptat se</string>
+    <string name="live_recognition_ask_set">Nastavit otázku</string>
+    <string name="live_recognition_ask_dictate">Diktovat otázku</string>
+    <string name="live_recognition_ask_stop">Zastavit diktování</string>
+    <string name="live_recognition_ask_none">Není nastavena žádná otázka</string>
+    <string name="live_recognition_ask_question">Otázka: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Chybí oprávnění k mikrofonu</string>
 </resources>

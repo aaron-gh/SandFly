@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Камера включена</string>
     <string name="live_recognition_connecting">Подключение к Gemini…</string>
     <string name="live_recognition_cloud_title">Отправлять изображения с камеры в Gemini?</string>
-    <string name="live_recognition_cloud_message">«Сцены», «Укажи и прочитай», «Обнаружение людей» и «Обнаружение дверей» каждые несколько секунд отправляют изображение с камеры в Gemini API от Google. Текст распознаётся на этом телефоне.\n\nПри использовании бесплатного ключа API Google может сохранять полученное, использовать это для улучшения своих продуктов и передавать на проверку людям. Генеративный ИИ экспериментален, поэтому он будет ошибаться.</string>
+    <string name="live_recognition_cloud_message">«Сцены», «Укажи и прочитай», «Обнаружение людей», «Обнаружение дверей» и «Задать вопрос» каждые несколько секунд отправляют изображение с камеры в Gemini API от Google. Текст распознаётся на этом телефоне.\n\nПри использовании бесплатного ключа API Google может сохранять полученное, использовать это для улучшения своих продуктов и передавать на проверку людям. Генеративный ИИ экспериментален, поэтому он будет ошибаться.</string>
     <string name="live_recognition_service_title">Отправлять изображения с камеры на <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">«Сцены», «Укажи и прочитай», «Обнаружение людей» и «Обнаружение дверей» каждые несколько секунд отправляют изображение с камеры на <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Текст распознаётся на этом телефоне.\n\nДействуют условия и политика конфиденциальности сервиса. Генеративный ИИ экспериментален, поэтому он будет ошибаться.</string>
+    <string name="live_recognition_service_message">«Сцены», «Укажи и прочитай», «Обнаружение людей», «Обнаружение дверей» и «Задать вопрос» каждые несколько секунд отправляют изображение с камеры на <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Текст распознаётся на этом телефоне.\n\nДействуют условия и политика конфиденциальности сервиса. Генеративный ИИ экспериментален, поэтому он будет ошибаться.</string>
     <string name="live_recognition_send">Отправить изображения</string>
     <string name="live_recognition_camera_permission">Нет разрешения на доступ к камере</string>
     <string name="live_recognition_camera_error">Не удалось открыть камеру</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">коричневый</string>
     <string name="live_recognition_color_dark_brown">тёмно-коричневый</string>
     <string name="live_recognition_light_tone">Тон уровня освещённости</string>
+    <string name="live_recognition_ask">Задать вопрос</string>
+    <string name="live_recognition_ask_set">Установить вопрос</string>
+    <string name="live_recognition_ask_dictate">Продиктовать вопрос</string>
+    <string name="live_recognition_ask_stop">Остановить диктовку</string>
+    <string name="live_recognition_ask_none">Вопрос не задан</string>
+    <string name="live_recognition_ask_question">Вопрос: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Нет доступа к микрофону</string>
 </resources>

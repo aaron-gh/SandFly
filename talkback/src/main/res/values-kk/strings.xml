@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Түртіп, ұстап тұру уақыты</string>
     <string name="title_pref_android_gesture_navigation">Android навигация қимылдарын пайдалану</string>
     <string name="summary_pref_android_gesture_navigation">Төменгі, сол және оң жиектен сырғытуларды Android-ке береді. Жиек және бұрыш қимылдарын өшіреді.</string>
+    <string name="title_pref_speech_equalizer_output">Шығыс</string>
+    <string name="speech_equalizer_output_all">Барлық шығыстар</string>
+    <string name="speech_equalizer_output_speaker">Телефон динамигі</string>
+    <string name="speech_equalizer_output_wired">Сымды құлаққаптар</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth құрылғылары</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, пайдалануда</string>
+    <string name="title_pref_speech_equalizer_output_separate">Осы шығысқа арналған жеке әсерлер</string>
+    <string name="document_edge_edit_no_cursor">Бұл өрісте курсор жоқ</string>
+    <string name="keycombo_record_dialog_keys">Enter, Backspace және Esc пернелерін жазу</string>
 </resources>

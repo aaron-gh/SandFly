@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Caméra activée</string>
     <string name="live_recognition_connecting">Connexion à Gemini…</string>
     <string name="live_recognition_cloud_title">Envoyer des images de la caméra à Gemini ?</string>
-    <string name="live_recognition_cloud_message">Scènes, Pointer et lire, Détection de personnes et Détection de portes envoient une image de la caméra à l\'API Gemini de Google toutes les quelques secondes. Le texte est reconnu sur ce téléphone.\n\nAvec une clé API gratuite, Google peut conserver ce qu\'il reçoit, l\'utiliser pour améliorer ses produits et le faire examiner par des personnes. L\'IA générative est expérimentale et fera donc des erreurs.</string>
+    <string name="live_recognition_cloud_message">Scènes, Pointer et lire, Détection de personnes, Détection de portes et Demander envoient une image de la caméra à l\'API Gemini de Google toutes les quelques secondes. Le texte est reconnu sur ce téléphone.\n\nAvec une clé API gratuite, Google peut conserver ce qu\'il reçoit, l\'utiliser pour améliorer ses produits et le faire examiner par des personnes. L\'IA générative est expérimentale et fera donc des erreurs.</string>
     <string name="live_recognition_service_title">Envoyer des images de la caméra à <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ?</string>
-    <string name="live_recognition_service_message">Scènes, Pointer et lire, Détection de personnes et Détection de portes envoient une image de la caméra à <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> toutes les quelques secondes. Le texte est reconnu sur ce téléphone.\n\nLes conditions d\'utilisation et la politique de confidentialité du service s\'appliquent. L\'IA générative est expérimentale et fera donc des erreurs.</string>
+    <string name="live_recognition_service_message">Scènes, Pointer et lire, Détection de personnes, Détection de portes et Demander envoient une image de la caméra à <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> toutes les quelques secondes. Le texte est reconnu sur ce téléphone.\n\nLes conditions d\'utilisation et la politique de confidentialité du service s\'appliquent. L\'IA générative est expérimentale et fera donc des erreurs.</string>
     <string name="live_recognition_send">Envoyer les images</string>
     <string name="live_recognition_camera_permission">Aucune autorisation d\'accès à la caméra</string>
     <string name="live_recognition_camera_error">Impossible d\'ouvrir la caméra</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">marron</string>
     <string name="live_recognition_color_dark_brown">marron foncé</string>
     <string name="live_recognition_light_tone">Tonalité du niveau de luminosité</string>
+    <string name="live_recognition_ask">Demander</string>
+    <string name="live_recognition_ask_set">Définir la question</string>
+    <string name="live_recognition_ask_dictate">Dicter la question</string>
+    <string name="live_recognition_ask_stop">Arrêter la dictée</string>
+    <string name="live_recognition_ask_none">Aucune question définie</string>
+    <string name="live_recognition_ask_question">Question : <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Pas d\'autorisation d\'accès au micro</string>
 </resources>

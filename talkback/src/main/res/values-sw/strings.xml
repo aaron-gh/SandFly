@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Muda wa kugusa na kushikilia</string>
     <string name="title_pref_android_gesture_navigation">Tumia ishara za usogezaji za Android</string>
     <string name="summary_pref_android_gesture_navigation">Hupitisha utelezeshaji kutoka kingo za chini, kushoto na kulia kwa Android. Huzima ishara za kingo na pembe.</string>
+    <string name="title_pref_speech_equalizer_output">Kifaa cha kutoa sauti</string>
+    <string name="speech_equalizer_output_all">Vifaa vyote vya kutoa sauti</string>
+    <string name="speech_equalizer_output_speaker">Spika ya simu</string>
+    <string name="speech_equalizer_output_wired">Vipokea sauti vyenye waya</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Vifaa vya Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, inatumika</string>
+    <string name="title_pref_speech_equalizer_output_separate">Madoido tofauti kwa kifaa hiki</string>
+    <string name="document_edge_edit_no_cursor">Hakuna kiteuzi katika sehemu hii</string>
+    <string name="keycombo_record_dialog_keys">Rekodi Enter, Backspace na Esc</string>
 </resources>

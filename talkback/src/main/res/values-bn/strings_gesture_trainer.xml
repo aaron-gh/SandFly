@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">ঘোরানো</string>
     <string name="gesture_trainer_kind_scrub">স্ক্রাব</string>
     <string name="gesture_trainer_try_gesture">জেসচার চেষ্টা করুন</string>
+    <string name="gesture_trainer_advice_tap_hold">শেষ ট্যাপে আঙুল খুব তাড়াতাড়ি উঠে যায়। <xliff:g id="setting">%1$s</xliff:g> কমালে কম সময় ধরে রাখা অনুমোদিত হয়।</string>
 </resources>

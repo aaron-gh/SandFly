@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Ikhamera ivuliwe</string>
     <string name="live_recognition_connecting">Ixhuma ku-Gemini…</string>
     <string name="live_recognition_cloud_title">Thumela izithombe zekhamera ku-Gemini?</string>
-    <string name="live_recognition_cloud_message">Izigcawu, Khomba ufunde, Ukutholwa kwabantu kanye Nokutholwa kweminyango kuthumela isithombe sekhamera ku-Gemini API ka-Google njalo emizuzwaneni embalwa. Umbhalo ubonwa kule foni.\n\nNgokhiye we-API wamahhala, u-Google angagcina lokho akutholayo, akusebenzisele ukuthuthukisa imikhiqizo yakhe, futhi akunikeze abantu ukuthi bakubuyekeze. I-AI ekhiqizayo isesesigabeni sokuhlolwa, ngakho-ke izokwenza amaphutha.</string>
+    <string name="live_recognition_cloud_message">Izigcawu, Khomba ufunde, Ukutholwa kwabantu, Ukutholwa kweminyango kanye no-Buza kuthumela isithombe sekhamera ku-Gemini API ka-Google njalo emizuzwaneni embalwa. Umbhalo ubonwa kule foni.\n\nNgokhiye we-API wamahhala, u-Google angagcina lokho akutholayo, akusebenzisele ukuthuthukisa imikhiqizo yakhe, futhi akunikeze abantu ukuthi bakubuyekeze. I-AI ekhiqizayo isesesigabeni sokuhlolwa, ngakho-ke izokwenza amaphutha.</string>
     <string name="live_recognition_service_title">Thumela izithombe zekhamera ku-<xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Izigcawu, Khomba ufunde, Ukutholwa kwabantu kanye Nokutholwa kweminyango kuthumela isithombe sekhamera ku-<xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> njalo emizuzwaneni embalwa. Umbhalo ubonwa kule foni.\n\nKusebenza imigomo nenqubomgomo yobumfihlo yesevisi uqobo. I-AI ekhiqizayo isesesigabeni sokuhlolwa, ngakho-ke izokwenza amaphutha.</string>
+    <string name="live_recognition_service_message">Izigcawu, Khomba ufunde, Ukutholwa kwabantu, Ukutholwa kweminyango kanye no-Buza kuthumela isithombe sekhamera ku-<xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> njalo emizuzwaneni embalwa. Umbhalo ubonwa kule foni.\n\nKusebenza imigomo nenqubomgomo yobumfihlo yesevisi uqobo. I-AI ekhiqizayo isesesigabeni sokuhlolwa, ngakho-ke izokwenza amaphutha.</string>
     <string name="live_recognition_send">Thumela izithombe</string>
     <string name="live_recognition_camera_permission">Ayikho imvume yekhamera</string>
     <string name="live_recognition_camera_error">Ikhamera ayikwazanga ukuvulwa</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">nsundu</string>
     <string name="live_recognition_color_dark_brown">nsundu omnyama</string>
     <string name="live_recognition_light_tone">Ithoni yezinga lokukhanya</string>
+    <string name="live_recognition_ask">Buza</string>
+    <string name="live_recognition_ask_set">Setha umbuzo</string>
+    <string name="live_recognition_ask_dictate">Bhala umbuzo ngezwi</string>
+    <string name="live_recognition_ask_stop">Misa ukubhala ngezwi</string>
+    <string name="live_recognition_ask_none">Awukho umbuzo osethiwe</string>
+    <string name="live_recognition_ask_question">Umbuzo: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Ayikho imvume yemakrofoni</string>
 </resources>

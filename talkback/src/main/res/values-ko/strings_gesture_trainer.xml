@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">회전</string>
     <string name="gesture_trainer_kind_scrub">문지르기</string>
     <string name="gesture_trainer_try_gesture">동작 해 보기</string>
+    <string name="gesture_trainer_advice_tap_hold">마지막 탭에서 손가락을 너무 빨리 뗍니다. ‘<xliff:g id="setting">%1$s</xliff:g>’ 값을 짧게 하면 더 짧게 유지해도 됩니다.</string>
 </resources>

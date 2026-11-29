@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">തിരിക്കലുകൾ</string>
     <string name="gesture_trainer_kind_scrub">സ്‌ക്രബുകൾ</string>
     <string name="gesture_trainer_try_gesture">ജെസ്‌ച്ചർ പരീക്ഷിക്കുക</string>
+    <string name="gesture_trainer_advice_tap_hold">അവസാന ടാപ്പിൽ വിരലുകൾ വളരെ നേരത്തെ ഉയരുന്നു. “<xliff:g id="setting">%1$s</xliff:g>” കുറച്ചാൽ കുറഞ്ഞ സമയത്തെ പിടുത്തം അനുവദിക്കും.</string>
 </resources>

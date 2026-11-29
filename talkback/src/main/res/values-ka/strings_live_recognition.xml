@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">კამერა ჩართულია</string>
     <string name="live_recognition_connecting">მიმდინარეობს Gemini-სთან დაკავშირება…</string>
     <string name="live_recognition_cloud_title">გაეგზავნოს კამერის სურათები Gemini-ს?</string>
-    <string name="live_recognition_cloud_message">„სცენები“, „მიუთითე და წაიკითხე“, „ადამიანების აღმოჩენა“ და „კარების აღმოჩენა“ ყოველ რამდენიმე წამში კამერიდან სურათს უგზავნიან Google-ის Gemini API-ს. ტექსტი ამოიცნობა ამ ტელეფონზე.\n\nუფასო API გასაღებით Google-ს შეუძლია შეინახოს მიღებული, გამოიყენოს ის თავისი პროდუქტების გასაუმჯობესებლად და მისცეს ადამიანებს გადასახედად. გენერაციული AI ექსპერიმენტულია, ამიტომ ის შეცდომებს დაუშვებს.</string>
+    <string name="live_recognition_cloud_message">„სცენები“, „მიუთითე და წაიკითხე“, „ადამიანების აღმოჩენა“, „კარების აღმოჩენა“ და „შეკითხვა“ ყოველ რამდენიმე წამში კამერიდან სურათს უგზავნიან Google-ის Gemini API-ს. ტექსტი ამოიცნობა ამ ტელეფონზე.\n\nუფასო API გასაღებით Google-ს შეუძლია შეინახოს მიღებული, გამოიყენოს ის თავისი პროდუქტების გასაუმჯობესებლად და მისცეს ადამიანებს გადასახედად. გენერაციული AI ექსპერიმენტულია, ამიტომ ის შეცდომებს დაუშვებს.</string>
     <string name="live_recognition_service_title">გაეგზავნოს კამერის სურათები <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>-ს?</string>
-    <string name="live_recognition_service_message">„სცენები“, „მიუთითე და წაიკითხე“, „ადამიანების აღმოჩენა“ და „კარების აღმოჩენა“ ყოველ რამდენიმე წამში კამერიდან სურათს უგზავნიან <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>-ს. ტექსტი ამოიცნობა ამ ტელეფონზე.\n\nმოქმედებს სერვისის პირობები და კონფიდენციალურობის პოლიტიკა. გენერაციული AI ექსპერიმენტულია, ამიტომ ის შეცდომებს დაუშვებს.</string>
+    <string name="live_recognition_service_message">„სცენები“, „მიუთითე და წაიკითხე“, „ადამიანების აღმოჩენა“, „კარების აღმოჩენა“ და „შეკითხვა“ ყოველ რამდენიმე წამში კამერიდან სურათს უგზავნიან <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>-ს. ტექსტი ამოიცნობა ამ ტელეფონზე.\n\nმოქმედებს სერვისის პირობები და კონფიდენციალურობის პოლიტიკა. გენერაციული AI ექსპერიმენტულია, ამიტომ ის შეცდომებს დაუშვებს.</string>
     <string name="live_recognition_send">სურათების გაგზავნა</string>
     <string name="live_recognition_camera_permission">კამერის ნებართვა არ არის</string>
     <string name="live_recognition_camera_error">კამერის გახსნა ვერ მოხერხდა</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">ყავისფერი</string>
     <string name="live_recognition_color_dark_brown">მუქი ყავისფერი</string>
     <string name="live_recognition_light_tone">განათების დონის ტონი</string>
+    <string name="live_recognition_ask">შეკითხვა</string>
+    <string name="live_recognition_ask_set">შეკითხვის დაყენება</string>
+    <string name="live_recognition_ask_dictate">შეკითხვის კარნახი</string>
+    <string name="live_recognition_ask_stop">კარნახის შეწყვეტა</string>
+    <string name="live_recognition_ask_none">შეკითხვა არ არის დაყენებული</string>
+    <string name="live_recognition_ask_question">შეკითხვა: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">მიკროფონის ნებართვა არ არის</string>
 </resources>

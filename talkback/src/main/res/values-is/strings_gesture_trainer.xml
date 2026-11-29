@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Snúningar</string>
     <string name="gesture_trainer_kind_scrub">Hraðstrok</string>
     <string name="gesture_trainer_try_gesture">Prófa bendingu</string>
+    <string name="gesture_trainer_advice_tap_hold">Fingrunum er lyft of fljótt við síðasta bankið. Lægra gildi í <xliff:g id="setting">%1$s</xliff:g> leyfir styttra hald.</string>
 </resources>

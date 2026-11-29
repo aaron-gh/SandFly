@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Pööramised</string>
     <string name="gesture_trainer_kind_scrub">Hõõrumised</string>
     <string name="gesture_trainer_try_gesture">Proovi liigutust</string>
+    <string name="gesture_trainer_advice_tap_hold">Sõrmed tõstetakse viimasel puudutusel liiga vara. Seade <xliff:g id="setting">%1$s</xliff:g> lühem väärtus lubab lühemat hoidmist.</string>
 </resources>

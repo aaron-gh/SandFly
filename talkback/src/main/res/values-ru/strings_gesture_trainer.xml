@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Вращения</string>
     <string name="gesture_trainer_kind_scrub">Потирания</string>
     <string name="gesture_trainer_try_gesture">Попробовать жест</string>
+    <string name="gesture_trainer_advice_tap_hold">Пальцы отрываются слишком рано при последнем касании. Меньшее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» допускает более короткое удержание.</string>
 </resources>

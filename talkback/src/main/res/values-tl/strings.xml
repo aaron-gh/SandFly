@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Tagal ng pag-tap at pag-hold</string>
     <string name="title_pref_android_gesture_navigation">Gamitin ang mga galaw sa navigation ng Android</string>
     <string name="summary_pref_android_gesture_navigation">Ipinapasa sa Android ang mga swipe mula sa ibaba, kaliwa at kanang gilid. Ino-off ang mga galaw sa gilid at sulok.</string>
+    <string name="title_pref_speech_equalizer_output">Output</string>
+    <string name="speech_equalizer_output_all">Lahat ng output</string>
+    <string name="speech_equalizer_output_speaker">Speaker ng telepono</string>
+    <string name="speech_equalizer_output_wired">Wired na headphones</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Mga Bluetooth device</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, ginagamit</string>
+    <string name="title_pref_speech_equalizer_output_separate">Hiwalay na epekto para sa output na ito</string>
+    <string name="document_edge_edit_no_cursor">Walang cursor sa field na ito</string>
+    <string name="keycombo_record_dialog_keys">I-record ang Enter, Backspace at Escape</string>
 </resources>

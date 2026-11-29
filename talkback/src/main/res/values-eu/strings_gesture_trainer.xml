@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Biraketak</string>
     <string name="gesture_trainer_kind_scrub">Igurtziak</string>
     <string name="gesture_trainer_try_gesture">Probatu keinua</string>
+    <string name="gesture_trainer_advice_tap_hold">Hatzak goizegi altxatzen dira azken sakatzean. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio laburrago batek eusteko denbora laburragoa onartzen du.</string>
 </resources>

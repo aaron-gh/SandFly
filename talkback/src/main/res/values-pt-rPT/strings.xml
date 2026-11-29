@@ -3015,4 +3015,14 @@
     <string name="title_pref_tap_hold_time">Tempo de toque sem soltar</string>
     <string name="title_pref_android_gesture_navigation">Usar gestos de navegação do Android</string>
     <string name="summary_pref_android_gesture_navigation">Passa ao Android os deslizes a partir das bordas inferior, esquerda e direita. Desativa os gestos de bordas e cantos.</string>
+    <string name="title_pref_speech_equalizer_output">Saída</string>
+    <string name="speech_equalizer_output_all">Todas as saídas</string>
+    <string name="speech_equalizer_output_speaker">Altifalante do telemóvel</string>
+    <string name="speech_equalizer_output_wired">Auscultadores com fios</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Dispositivos Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, em uso</string>
+    <string name="title_pref_speech_equalizer_output_separate">Efeitos separados para esta saída</string>
+    <string name="document_edge_edit_no_cursor">Sem cursor neste campo</string>
+    <string name="keycombo_record_dialog_keys">Gravar Enter, Retrocesso e Esc</string>
 </resources>

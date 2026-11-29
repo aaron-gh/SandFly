@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Товшоод удаан дарах хугацаа</string>
     <string name="title_pref_android_gesture_navigation">Android-н навигацын зангаа ашиглах</string>
     <string name="summary_pref_android_gesture_navigation">Доод, зүүн, баруун ирмэгээс эхэлсэн шудралтыг Android руу дамжуулна. Ирмэг, булангийн зангааг унтраана.</string>
+    <string name="title_pref_speech_equalizer_output">Гаралт</string>
+    <string name="speech_equalizer_output_all">Бүх гаралт</string>
+    <string name="speech_equalizer_output_speaker">Утасны чанга яригч</string>
+    <string name="speech_equalizer_output_wired">Утастай чихэвч</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth төхөөрөмжүүд</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, ашиглаж байна</string>
+    <string name="title_pref_speech_equalizer_output_separate">Энэ гаралтад тусдаа эффект</string>
+    <string name="document_edge_edit_no_cursor">Энэ талбарт курсор алга</string>
+    <string name="keycombo_record_dialog_keys">Enter, Ухраах, Esc-г бичих</string>
 </resources>

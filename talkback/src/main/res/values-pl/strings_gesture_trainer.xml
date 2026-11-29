@@ -319,4 +319,5 @@
     <string name="gesture_trainer_kind_rotate">Obroty</string>
     <string name="gesture_trainer_kind_scrub">Wycieranie</string>
     <string name="gesture_trainer_try_gesture">Wypróbuj gest</string>
+    <string name="gesture_trainer_advice_tap_hold">Palce podnoszą się za wcześnie przy ostatnim stuknięciu. Krótsza wartość opcji <xliff:g id="setting">%1$s</xliff:g> pozwala na krótsze przytrzymanie.</string>
 </resources>

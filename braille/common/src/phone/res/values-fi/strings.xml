@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">Seuraava pistekirjoitustila</string>
     <string name="code_user_facing_name_indonesian">indonesia</string>
     <string name="code_user_facing_name_afrikaans">afrikaans</string>
+    <string name="bk_gesture_dictate">Sanele</string>
 </resources>

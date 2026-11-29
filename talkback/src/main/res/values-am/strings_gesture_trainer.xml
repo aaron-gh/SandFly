@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">ማሽከርከሮች</string>
     <string name="gesture_trainer_kind_scrub">ማሻሸቶች</string>
     <string name="gesture_trainer_try_gesture">የእጅ ምልክቱን ይሞክሩ</string>
+    <string name="gesture_trainer_advice_tap_hold">ጣቶቹ በመጨረሻው መታ ማድረግ ላይ በጣም ቀድመው ይነሳሉ። አጠር ያለ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ አጠር ያለ መያዝን ይፈቅዳል።</string>
 </resources>

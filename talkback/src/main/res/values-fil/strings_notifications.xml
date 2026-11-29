@@ -399,4 +399,17 @@
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> porsyento</item>
     </plurals>
     <string name="notification_over_other_voice_title">Basahin habang nagsasalita ang SandFly, gamit ang ibang boses</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">Kontrol ng volume para sa binibigkas na notification</string>
+    <string name="notification_stream_speech">Katulad ng pagsasalita</string>
+    <string name="notification_stream_notification">Volume ng notification</string>
+    <string name="notification_stream_alarm">Volume ng alarm</string>
 </resources>

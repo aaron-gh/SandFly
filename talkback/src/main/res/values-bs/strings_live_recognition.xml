@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kamera je uključena</string>
     <string name="live_recognition_connecting">Povezivanje s Geminijem…</string>
     <string name="live_recognition_cloud_title">Slati slike s kamere Geminiju?</string>
-    <string name="live_recognition_cloud_message">Scene, Pokaži i pročitaj, Otkrivanje osoba i Otkrivanje vrata svakih nekoliko sekundi šalju sliku s kamere Googleovom Gemini API-ju. Tekst se prepoznaje na ovom telefonu.\n\nS besplatnim API ključem Google može zadržati ono što primi, koristiti to za poboljšanje svojih proizvoda i dati to ljudima na pregled. Generativna umjetna inteligencija je eksperimentalna, pa će griješiti.</string>
+    <string name="live_recognition_cloud_message">Scene, Pokaži i pročitaj, Otkrivanje osoba, Otkrivanje vrata i Pitanje svakih nekoliko sekundi šalju sliku s kamere Googleovom Gemini API-ju. Tekst se prepoznaje na ovom telefonu.\n\nS besplatnim API ključem Google može zadržati ono što primi, koristiti to za poboljšanje svojih proizvoda i dati to ljudima na pregled. Generativna umjetna inteligencija je eksperimentalna, pa će griješiti.</string>
     <string name="live_recognition_service_title">Slati slike s kamere na <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Scene, Pokaži i pročitaj, Otkrivanje osoba i Otkrivanje vrata svakih nekoliko sekundi šalju sliku s kamere na <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Tekst se prepoznaje na ovom telefonu.\n\nPrimjenjuju se uslovi i pravila privatnosti te usluge. Generativna umjetna inteligencija je eksperimentalna, pa će griješiti.</string>
+    <string name="live_recognition_service_message">Scene, Pokaži i pročitaj, Otkrivanje osoba, Otkrivanje vrata i Pitanje svakih nekoliko sekundi šalju sliku s kamere na <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Tekst se prepoznaje na ovom telefonu.\n\nPrimjenjuju se uslovi i pravila privatnosti te usluge. Generativna umjetna inteligencija je eksperimentalna, pa će griješiti.</string>
     <string name="live_recognition_send">Pošalji slike</string>
     <string name="live_recognition_camera_permission">Nema odobrenja za kameru</string>
     <string name="live_recognition_camera_error">Kamera se ne može otvoriti</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">smeđa</string>
     <string name="live_recognition_color_dark_brown">tamnosmeđa</string>
     <string name="live_recognition_light_tone">Ton nivoa svjetlosti</string>
+    <string name="live_recognition_ask">Pitanje</string>
+    <string name="live_recognition_ask_set">Postavi kao pitanje</string>
+    <string name="live_recognition_ask_dictate">Diktiraj pitanje</string>
+    <string name="live_recognition_ask_stop">Zaustavi diktiranje</string>
+    <string name="live_recognition_ask_none">Pitanje nije zadano</string>
+    <string name="live_recognition_ask_question">Pitanje: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Nema dozvole za mikrofon</string>
 </resources>

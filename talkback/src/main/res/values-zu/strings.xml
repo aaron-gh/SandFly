@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Isikhathi sokuthepha nokubamba</string>
     <string name="title_pref_android_gesture_navigation">Sebenzisa ukunyakaza kokuzulazula kwe-Android</string>
     <string name="summary_pref_android_gesture_navigation">Idlulisela ku-Android ukuswayipha kusuka emaphethelweni angezansi, akwesokunxele nakwesokudla. Ivala ukunyakaza kwemiphetho namakhona.</string>
+    <string name="title_pref_speech_equalizer_output">Okukhiphayo</string>
+    <string name="speech_equalizer_output_all">Konke okukhiphayo</string>
+    <string name="speech_equalizer_output_speaker">Isipikha sefoni</string>
+    <string name="speech_equalizer_output_wired">Ama-headphone anentambo</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Amadivayisi e-Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, iyasetshenziswa</string>
+    <string name="title_pref_speech_equalizer_output_separate">Imiphumela ehlukile yalokhu okukhiphayo</string>
+    <string name="document_edge_edit_no_cursor">Ayikho ikhesa kule nkambu</string>
+    <string name="keycombo_record_dialog_keys">Rekhoda i-Enter, i-Backspace ne-Esc</string>
 </resources>

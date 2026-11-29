@@ -3006,4 +3006,14 @@
     <string name="title_pref_tap_hold_time">ट्याप गरी थिचिराख्ने समय</string>
     <string name="title_pref_android_gesture_navigation">Android नेभिगेसन जेस्चरहरू प्रयोग गर्नुहोस्</string>
     <string name="summary_pref_android_gesture_navigation">तल्लो, बायाँ र दायाँ किनारबाट गरिएका स्वाइपहरू Android मा पठाउँछ। किनार र कुनाका जेस्चरहरू अफ गर्छ।</string>
+    <string name="title_pref_speech_equalizer_output">आउटपुट</string>
+    <string name="speech_equalizer_output_all">सबै आउटपुट</string>
+    <string name="speech_equalizer_output_speaker">फोन स्पिकर</string>
+    <string name="speech_equalizer_output_wired">तारयुक्त हेडफोन</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth यन्त्रहरू</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, प्रयोगमा छ</string>
+    <string name="title_pref_speech_equalizer_output_separate">यो आउटपुटका लागि छुट्टै प्रभावहरू</string>
+    <string name="document_edge_edit_no_cursor">यो क्षेत्रमा कर्सर छैन</string>
+    <string name="keycombo_record_dialog_keys">Enter, Backspace र Escape रेकर्ड गर्नुहोस्</string>
 </resources>

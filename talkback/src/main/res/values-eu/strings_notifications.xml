@@ -399,4 +399,17 @@
         <item quantity="other">% <xliff:g id="percent" example="1">%d</xliff:g></item>
     </plurals>
     <string name="notification_over_other_voice_title">Irakurri SandFly-en hizketaren gainean beste ahots batekin</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">Jakinarazpenen hizketaren bolumen-kontrola</string>
+    <string name="notification_stream_speech">Hizketaren berbera</string>
+    <string name="notification_stream_notification">Jakinarazpenen bolumena</string>
+    <string name="notification_stream_alarm">Alarma bolumena</string>
 </resources>

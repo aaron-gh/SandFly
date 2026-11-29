@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">తదుపరి బ్రెయిలీ మోడ్</string>
     <string name="code_user_facing_name_indonesian">ఇండోనేషియన్</string>
     <string name="code_user_facing_name_afrikaans">ఆఫ్రికాన్స్</string>
+    <string name="bk_gesture_dictate">మాట్లాడి టైప్ చేయడానికి</string>
 </resources>

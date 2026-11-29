@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">旋轉</string>
     <string name="gesture_trainer_kind_scrub">來回滑動</string>
     <string name="gesture_trainer_try_gesture">試試手勢</string>
+    <string name="gesture_trainer_advice_tap_hold">最後一下輕按時手指提起得太早。較短的<xliff:g id="setting">%1$s</xliff:g>容許較短的按住時間。</string>
 </resources>

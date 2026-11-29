@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kveikt á myndavél</string>
     <string name="live_recognition_connecting">Tengist Gemini…</string>
     <string name="live_recognition_cloud_title">Senda myndir úr myndavélinni til Gemini?</string>
-    <string name="live_recognition_cloud_message">Umhverfi, Benda og lesa, Greining fólks og Greining hurða senda mynd úr myndavélinni til Gemini API frá Google á nokkurra sekúndna fresti. Texti er greindur í þessum síma.\n\nMeð ókeypis API-lykli getur Google geymt það sem berst, notað það til að bæta vörur sínar og látið fólk fara yfir það. Gervigreind sem býr til efni er á tilraunastigi og gerir því mistök.</string>
+    <string name="live_recognition_cloud_message">Umhverfi, Benda og lesa, Greining fólks, Greining hurða og Spurning senda mynd úr myndavélinni til Gemini API frá Google á nokkurra sekúndna fresti. Texti er greindur í þessum síma.\n\nMeð ókeypis API-lykli getur Google geymt það sem berst, notað það til að bæta vörur sínar og látið fólk fara yfir það. Gervigreind sem býr til efni er á tilraunastigi og gerir því mistök.</string>
     <string name="live_recognition_service_title">Senda myndir úr myndavélinni til <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Umhverfi, Benda og lesa, Greining fólks og Greining hurða senda mynd úr myndavélinni til <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> á nokkurra sekúndna fresti. Texti er greindur í þessum síma.\n\nSkilmálar og persónuverndarstefna þjónustunnar gilda. Gervigreind sem býr til efni er á tilraunastigi og gerir því mistök.</string>
+    <string name="live_recognition_service_message">Umhverfi, Benda og lesa, Greining fólks, Greining hurða og Spurning senda mynd úr myndavélinni til <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> á nokkurra sekúndna fresti. Texti er greindur í þessum síma.\n\nSkilmálar og persónuverndarstefna þjónustunnar gilda. Gervigreind sem býr til efni er á tilraunastigi og gerir því mistök.</string>
     <string name="live_recognition_send">Senda myndir</string>
     <string name="live_recognition_camera_permission">Engin heimild fyrir myndavél</string>
     <string name="live_recognition_camera_error">Ekki tókst að opna myndavélina</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">brúnt</string>
     <string name="live_recognition_color_dark_brown">dökkbrúnt</string>
     <string name="live_recognition_light_tone">Tónn fyrir birtustig</string>
+    <string name="live_recognition_ask">Spurning</string>
+    <string name="live_recognition_ask_set">Setja spurningu</string>
+    <string name="live_recognition_ask_dictate">Lesa spurningu fyrir</string>
+    <string name="live_recognition_ask_stop">Stöðva talinnslátt</string>
+    <string name="live_recognition_ask_none">Engin spurning tilgreind</string>
+    <string name="live_recognition_ask_question">Spurning: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Engin heimild fyrir hljóðnema</string>
 </resources>

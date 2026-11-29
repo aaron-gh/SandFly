@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">เปิดกล้องอยู่</string>
     <string name="live_recognition_connecting">กำลังเชื่อมต่อกับ Gemini…</string>
     <string name="live_recognition_cloud_title">ส่งภาพจากกล้องไปยัง Gemini ไหม</string>
-    <string name="live_recognition_cloud_message">ฉาก ชี้และอ่าน การตรวจจับบุคคล และการตรวจจับประตู จะส่งภาพจากกล้องไปยัง Gemini API ของ Google ทุกๆ ไม่กี่วินาที ข้อความจะได้รับการจดจำในโทรศัพท์เครื่องนี้\n\nเมื่อใช้คีย์ API แบบไม่มีค่าใช้จ่าย Google อาจเก็บสิ่งที่ได้รับไว้ ใช้เพื่อปรับปรุงผลิตภัณฑ์ และให้บุคคลตรวจสอบ Generative AI ยังอยู่ในขั้นทดลอง จึงจะมีข้อผิดพลาด</string>
+    <string name="live_recognition_cloud_message">ฉาก ชี้และอ่าน การตรวจจับบุคคล การตรวจจับประตู และถาม จะส่งภาพจากกล้องไปยัง Gemini API ของ Google ทุกๆ ไม่กี่วินาที ข้อความจะได้รับการจดจำในโทรศัพท์เครื่องนี้\n\nเมื่อใช้คีย์ API แบบไม่มีค่าใช้จ่าย Google อาจเก็บสิ่งที่ได้รับไว้ ใช้เพื่อปรับปรุงผลิตภัณฑ์ และให้บุคคลตรวจสอบ Generative AI ยังอยู่ในขั้นทดลอง จึงจะมีข้อผิดพลาด</string>
     <string name="live_recognition_service_title">ส่งภาพจากกล้องไปยัง <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ไหม</string>
-    <string name="live_recognition_service_message">ฉาก ชี้และอ่าน การตรวจจับบุคคล และการตรวจจับประตู จะส่งภาพจากกล้องไปยัง <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ทุกๆ ไม่กี่วินาที ข้อความจะได้รับการจดจำในโทรศัพท์เครื่องนี้\n\nข้อกำหนดและนโยบายความเป็นส่วนตัวของบริการนั้นมีผลบังคับใช้ Generative AI ยังอยู่ในขั้นทดลอง จึงจะมีข้อผิดพลาด</string>
+    <string name="live_recognition_service_message">ฉาก ชี้และอ่าน การตรวจจับบุคคล การตรวจจับประตู และถาม จะส่งภาพจากกล้องไปยัง <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ทุกๆ ไม่กี่วินาที ข้อความจะได้รับการจดจำในโทรศัพท์เครื่องนี้\n\nข้อกำหนดและนโยบายความเป็นส่วนตัวของบริการนั้นมีผลบังคับใช้ Generative AI ยังอยู่ในขั้นทดลอง จึงจะมีข้อผิดพลาด</string>
     <string name="live_recognition_send">ส่งภาพ</string>
     <string name="live_recognition_camera_permission">ไม่มีสิทธิ์เข้าถึงกล้อง</string>
     <string name="live_recognition_camera_error">เปิดกล้องไม่ได้</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">น้ำตาล</string>
     <string name="live_recognition_color_dark_brown">น้ำตาลเข้ม</string>
     <string name="live_recognition_light_tone">เสียงระดับแสง</string>
+    <string name="live_recognition_ask">ถาม</string>
+    <string name="live_recognition_ask_set">ตั้งคำถาม</string>
+    <string name="live_recognition_ask_dictate">พิมพ์คำถามตามเสียงพูด</string>
+    <string name="live_recognition_ask_stop">หยุดพิมพ์ตามเสียงพูด</string>
+    <string name="live_recognition_ask_none">ไม่ได้ตั้งคำถาม</string>
+    <string name="live_recognition_ask_question">คำถาม: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">ไม่มีสิทธิ์เข้าถึงไมโครโฟน</string>
 </resources>

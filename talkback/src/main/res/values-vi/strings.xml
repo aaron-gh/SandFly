@@ -2993,4 +2993,14 @@
     <string name="title_pref_tap_hold_time">Thời gian nhấn và giữ</string>
     <string name="title_pref_android_gesture_navigation">Dùng cử chỉ điều hướng của Android</string>
     <string name="summary_pref_android_gesture_navigation">Chuyển các thao tác vuốt từ cạnh dưới, cạnh trái và cạnh phải cho Android. Tắt cử chỉ cạnh và góc.</string>
+    <string name="title_pref_speech_equalizer_output">Đầu ra</string>
+    <string name="speech_equalizer_output_all">Tất cả đầu ra</string>
+    <string name="speech_equalizer_output_speaker">Loa điện thoại</string>
+    <string name="speech_equalizer_output_wired">Tai nghe có dây</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Thiết bị Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, đang dùng</string>
+    <string name="title_pref_speech_equalizer_output_separate">Hiệu ứng riêng cho đầu ra này</string>
+    <string name="document_edge_edit_no_cursor">Không có con trỏ trong trường này</string>
+    <string name="keycombo_record_dialog_keys">Ghi phím Enter, Backspace và Esc</string>
 </resources>

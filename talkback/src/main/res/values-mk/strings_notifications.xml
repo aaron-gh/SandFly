@@ -399,4 +399,17 @@
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> проценти</item>
     </plurals>
     <string name="notification_over_other_voice_title">Читај преку говорот на SandFly со друг глас</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">Контрола на јачината за читањето известувања</string>
+    <string name="notification_stream_speech">Исто како говорот</string>
+    <string name="notification_stream_notification">Јачина на звук на известување</string>
+    <string name="notification_stream_alarm">Јачина на аларм</string>
 </resources>

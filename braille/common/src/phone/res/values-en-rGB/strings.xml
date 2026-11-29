@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">Next braille mode</string>
     <string name="code_user_facing_name_indonesian">Indonesian</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
+    <string name="bk_gesture_dictate">Dictate</string>
 </resources>

@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Pitkän kosketuksen pitoaika</string>
     <string name="title_pref_android_gesture_navigation">Käytä Androidin navigointieleitä</string>
     <string name="summary_pref_android_gesture_navigation">Välittää pyyhkäisyt ala-, vasemmasta ja oikeasta reunasta Androidille. Poistaa reuna- ja kulmaeleet käytöstä.</string>
+    <string name="title_pref_speech_equalizer_output">Ulostulo</string>
+    <string name="speech_equalizer_output_all">Kaikki ulostulot</string>
+    <string name="speech_equalizer_output_speaker">Puhelimen kaiutin</string>
+    <string name="speech_equalizer_output_wired">Johdolliset kuulokkeet</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth-laitteet</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, käytössä</string>
+    <string name="title_pref_speech_equalizer_output_separate">Erilliset tehosteet tälle ulostulolle</string>
+    <string name="document_edge_edit_no_cursor">Tässä kentässä ei ole kohdistinta</string>
+    <string name="keycombo_record_dialog_keys">Nauhoita Enter, Askelpalautin ja Esc</string>
 </resources>

@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Tap and hold time</string>
     <string name="title_pref_android_gesture_navigation">Use Android navigation gestures</string>
     <string name="summary_pref_android_gesture_navigation">Passes swipes from the bottom, left and right edges to Android. Turns off edge and corner gestures.</string>
+    <string name="title_pref_speech_equalizer_output">Output</string>
+    <string name="speech_equalizer_output_all">All outputs</string>
+    <string name="speech_equalizer_output_speaker">Phone speaker</string>
+    <string name="speech_equalizer_output_wired">Wired headphones</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth devices</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, in use</string>
+    <string name="title_pref_speech_equalizer_output_separate">Separate effects for this output</string>
+    <string name="document_edge_edit_no_cursor">No cursor in this field</string>
+    <string name="keycombo_record_dialog_keys">Record Enter, Backspace and Escape</string>
 </resources>

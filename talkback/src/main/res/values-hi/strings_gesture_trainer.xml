@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">घुमाना</string>
     <string name="gesture_trainer_kind_scrub">रगड़ना</string>
     <string name="gesture_trainer_try_gesture">जेस्चर आज़माएं</string>
+    <string name="gesture_trainer_advice_tap_hold">आखिरी टैप पर उंगलियां बहुत जल्दी उठ जाती हैं. <xliff:g id="setting">%1$s</xliff:g> कम होने पर कम समय तक दबाकर रखने की अनुमति मिलती है.</string>
 </resources>

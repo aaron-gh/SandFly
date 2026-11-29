@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">ការបង្វិល</string>
     <string name="gesture_trainer_kind_scrub">ការជូត</string>
     <string name="gesture_trainer_try_gesture">សាកល្បងចលនា</string>
+    <string name="gesture_trainer_advice_tap_hold">ម្រាមដៃលើកលឿនពេកនៅពេលចុចចុងក្រោយ។ <xliff:g id="setting">%1$s</xliff:g> ដែលខ្លីជាងអនុញ្ញាតឱ្យសង្កត់ខ្លីជាង។</string>
 </resources>

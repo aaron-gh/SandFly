@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Fotocamera attiva</string>
     <string name="live_recognition_connecting">Connessione a Gemini…</string>
     <string name="live_recognition_cloud_title">Inviare immagini della fotocamera a Gemini?</string>
-    <string name="live_recognition_cloud_message">Scene, Indica e leggi, Rilevamento persone e Rilevamento porte inviano un\'immagine della fotocamera all\'API Gemini di Google ogni pochi secondi. Il testo viene riconosciuto su questo telefono.\n\nCon una chiave API gratuita, Google può conservare ciò che riceve, usarlo per migliorare i suoi prodotti e farlo esaminare da persone. L\'IA generativa è sperimentale, quindi commetterà errori.</string>
+    <string name="live_recognition_cloud_message">Scene, Indica e leggi, Rilevamento persone, Rilevamento porte e Chiedi inviano un\'immagine della fotocamera all\'API Gemini di Google ogni pochi secondi. Il testo viene riconosciuto su questo telefono.\n\nCon una chiave API gratuita, Google può conservare ciò che riceve, usarlo per migliorare i suoi prodotti e farlo esaminare da persone. L\'IA generativa è sperimentale, quindi commetterà errori.</string>
     <string name="live_recognition_service_title">Inviare immagini della fotocamera a <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Scene, Indica e leggi, Rilevamento persone e Rilevamento porte inviano un\'immagine della fotocamera a <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ogni pochi secondi. Il testo viene riconosciuto su questo telefono.\n\nSi applicano i termini e le norme sulla privacy del servizio. L\'IA generativa è sperimentale, quindi commetterà errori.</string>
+    <string name="live_recognition_service_message">Scene, Indica e leggi, Rilevamento persone, Rilevamento porte e Chiedi inviano un\'immagine della fotocamera a <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ogni pochi secondi. Il testo viene riconosciuto su questo telefono.\n\nSi applicano i termini e le norme sulla privacy del servizio. L\'IA generativa è sperimentale, quindi commetterà errori.</string>
     <string name="live_recognition_send">Invia immagini</string>
     <string name="live_recognition_camera_permission">Nessuna autorizzazione per la fotocamera</string>
     <string name="live_recognition_camera_error">Impossibile aprire la fotocamera</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">marrone</string>
     <string name="live_recognition_color_dark_brown">marrone scuro</string>
     <string name="live_recognition_light_tone">Tono del livello di luce</string>
+    <string name="live_recognition_ask">Chiedi</string>
+    <string name="live_recognition_ask_set">Imposta domanda</string>
+    <string name="live_recognition_ask_dictate">Detta domanda</string>
+    <string name="live_recognition_ask_stop">Interrompi dettatura</string>
+    <string name="live_recognition_ask_none">Nessuna domanda impostata</string>
+    <string name="live_recognition_ask_question">Domanda: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Nessuna autorizzazione per il microfono</string>
 </resources>

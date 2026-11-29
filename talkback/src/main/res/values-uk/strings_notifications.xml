@@ -412,4 +412,17 @@
     <string name="notification_clock_now_off">Оголошення часу вимкнено</string>
     <plurals name="notification_clock_battery"><item quantity="one"><xliff:g id="percent" example="76">%d</xliff:g> відсоток</item><item quantity="few"><xliff:g id="percent" example="76">%d</xliff:g> відсотки</item><item quantity="many"><xliff:g id="percent" example="76">%d</xliff:g> відсотків</item><item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> відсотка</item></plurals>
     <string name="notification_over_other_voice_title">Читати поверх мовлення SandFly іншим голосом</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">Регулятор гучності читання сповіщень</string>
+    <string name="notification_stream_speech">Як для мовлення</string>
+    <string name="notification_stream_notification">Гучність сповіщень</string>
+    <string name="notification_stream_alarm">Гучність будильника</string>
 </resources>

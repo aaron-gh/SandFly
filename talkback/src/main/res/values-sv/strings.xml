@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Tid för tryck och håll kvar</string>
     <string name="title_pref_android_gesture_navigation">Använd Androids navigeringsrörelser</string>
     <string name="summary_pref_android_gesture_navigation">Skickar svep från nedre, vänstra och högra kanten till Android. Stänger av kant- och hörnrörelser.</string>
+    <string name="title_pref_speech_equalizer_output">Utgång</string>
+    <string name="speech_equalizer_output_all">Alla utgångar</string>
+    <string name="speech_equalizer_output_speaker">Telefonens högtalare</string>
+    <string name="speech_equalizer_output_wired">Trådbundna hörlurar</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth-enheter</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, används</string>
+    <string name="title_pref_speech_equalizer_output_separate">Separata effekter för den här utgången</string>
+    <string name="document_edge_edit_no_cursor">Ingen markör i det här fältet</string>
+    <string name="keycombo_record_dialog_keys">Spela in Retur, Backsteg och Esc</string>
 </resources>

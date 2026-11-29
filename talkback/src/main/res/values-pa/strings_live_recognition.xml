@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">ਕੈਮਰਾ ਚਾਲੂ ਹੈ</string>
     <string name="live_recognition_connecting">Gemini ਨਾਲ ਕਨੈਕਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
     <string name="live_recognition_cloud_title">ਕੀ ਕੈਮਰੇ ਦੇ ਚਿੱਤਰ Gemini ਨੂੰ ਭੇਜਣੇ ਹਨ?</string>
-    <string name="live_recognition_cloud_message">ਦ੍ਰਿਸ਼, ਇਸ਼ਾਰਾ ਕਰੋ ਅਤੇ ਪੜ੍ਹੋ, ਲੋਕਾਂ ਦੀ ਪਛਾਣ ਅਤੇ ਦਰਵਾਜ਼ਿਆਂ ਦੀ ਪਛਾਣ ਹਰ ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਕੈਮਰੇ ਤੋਂ ਇੱਕ ਚਿੱਤਰ Google ਦੇ Gemini API ਨੂੰ ਭੇਜਦੇ ਹਨ। ਲਿਖਤ ਦੀ ਪਛਾਣ ਇਸੇ ਫ਼ੋਨ \'ਤੇ ਹੁੰਦੀ ਹੈ।\n\nਮੁਫ਼ਤ API ਕੁੰਜੀ ਨਾਲ, Google ਜੋ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ ਉਸਨੂੰ ਰੱਖ ਸਕਦਾ ਹੈ, ਆਪਣੇ ਉਤਪਾਦਾਂ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਲਈ ਵਰਤ ਸਕਦਾ ਹੈ ਅਤੇ ਲੋਕਾਂ ਤੋਂ ਉਸਦੀ ਸਮੀਖਿਆ ਕਰਵਾ ਸਕਦਾ ਹੈ। ਜਨਰੇਟਿਵ AI ਪ੍ਰਯੋਗਾਤਮਕ ਹੈ, ਇਸ ਲਈ ਇਹ ਗਲਤੀਆਂ ਕਰੇਗਾ।</string>
+    <string name="live_recognition_cloud_message">ਦ੍ਰਿਸ਼, ਇਸ਼ਾਰਾ ਕਰੋ ਅਤੇ ਪੜ੍ਹੋ, ਲੋਕਾਂ ਦੀ ਪਛਾਣ, ਦਰਵਾਜ਼ਿਆਂ ਦੀ ਪਛਾਣ ਅਤੇ ਪੁੱਛੋ ਹਰ ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਕੈਮਰੇ ਤੋਂ ਇੱਕ ਚਿੱਤਰ Google ਦੇ Gemini API ਨੂੰ ਭੇਜਦੇ ਹਨ। ਲਿਖਤ ਦੀ ਪਛਾਣ ਇਸੇ ਫ਼ੋਨ \'ਤੇ ਹੁੰਦੀ ਹੈ।\n\nਮੁਫ਼ਤ API ਕੁੰਜੀ ਨਾਲ, Google ਜੋ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ ਉਸਨੂੰ ਰੱਖ ਸਕਦਾ ਹੈ, ਆਪਣੇ ਉਤਪਾਦਾਂ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਲਈ ਵਰਤ ਸਕਦਾ ਹੈ ਅਤੇ ਲੋਕਾਂ ਤੋਂ ਉਸਦੀ ਸਮੀਖਿਆ ਕਰਵਾ ਸਕਦਾ ਹੈ। ਜਨਰੇਟਿਵ AI ਪ੍ਰਯੋਗਾਤਮਕ ਹੈ, ਇਸ ਲਈ ਇਹ ਗਲਤੀਆਂ ਕਰੇਗਾ।</string>
     <string name="live_recognition_service_title">ਕੀ ਕੈਮਰੇ ਦੇ ਚਿੱਤਰ <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ਨੂੰ ਭੇਜਣੇ ਹਨ?</string>
-    <string name="live_recognition_service_message">ਦ੍ਰਿਸ਼, ਇਸ਼ਾਰਾ ਕਰੋ ਅਤੇ ਪੜ੍ਹੋ, ਲੋਕਾਂ ਦੀ ਪਛਾਣ ਅਤੇ ਦਰਵਾਜ਼ਿਆਂ ਦੀ ਪਛਾਣ ਹਰ ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਕੈਮਰੇ ਤੋਂ ਇੱਕ ਚਿੱਤਰ <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ਨੂੰ ਭੇਜਦੇ ਹਨ। ਲਿਖਤ ਦੀ ਪਛਾਣ ਇਸੇ ਫ਼ੋਨ \'ਤੇ ਹੁੰਦੀ ਹੈ।\n\nਸੇਵਾ ਦੀਆਂ ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਪਰਦੇਦਾਰੀ ਨੀਤੀ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ। ਜਨਰੇਟਿਵ AI ਪ੍ਰਯੋਗਾਤਮਕ ਹੈ, ਇਸ ਲਈ ਇਹ ਗਲਤੀਆਂ ਕਰੇਗਾ।</string>
+    <string name="live_recognition_service_message">ਦ੍ਰਿਸ਼, ਇਸ਼ਾਰਾ ਕਰੋ ਅਤੇ ਪੜ੍ਹੋ, ਲੋਕਾਂ ਦੀ ਪਛਾਣ, ਦਰਵਾਜ਼ਿਆਂ ਦੀ ਪਛਾਣ ਅਤੇ ਪੁੱਛੋ ਹਰ ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਕੈਮਰੇ ਤੋਂ ਇੱਕ ਚਿੱਤਰ <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> ਨੂੰ ਭੇਜਦੇ ਹਨ। ਲਿਖਤ ਦੀ ਪਛਾਣ ਇਸੇ ਫ਼ੋਨ \'ਤੇ ਹੁੰਦੀ ਹੈ।\n\nਸੇਵਾ ਦੀਆਂ ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਪਰਦੇਦਾਰੀ ਨੀਤੀ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ। ਜਨਰੇਟਿਵ AI ਪ੍ਰਯੋਗਾਤਮਕ ਹੈ, ਇਸ ਲਈ ਇਹ ਗਲਤੀਆਂ ਕਰੇਗਾ।</string>
     <string name="live_recognition_send">ਚਿੱਤਰ ਭੇਜੋ</string>
     <string name="live_recognition_camera_permission">ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ</string>
     <string name="live_recognition_camera_error">ਕੈਮਰਾ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">ਭੂਰਾ</string>
     <string name="live_recognition_color_dark_brown">ਗੂੜ੍ਹਾ ਭੂਰਾ</string>
     <string name="live_recognition_light_tone">ਰੌਸ਼ਨੀ ਦੇ ਪੱਧਰ ਦੀ ਟੋਨ</string>
+    <string name="live_recognition_ask">ਪੁੱਛੋ</string>
+    <string name="live_recognition_ask_set">ਸਵਾਲ ਸੈੱਟ ਕਰੋ</string>
+    <string name="live_recognition_ask_dictate">ਸਵਾਲ ਬੋਲ ਕੇ ਲਿਖੋ</string>
+    <string name="live_recognition_ask_stop">ਬੋਲ ਕੇ ਲਿਖਣਾ ਬੰਦ ਕਰੋ</string>
+    <string name="live_recognition_ask_none">ਕੋਈ ਸਵਾਲ ਸੈੱਟ ਨਹੀਂ</string>
+    <string name="live_recognition_ask_question">ਸਵਾਲ: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ</string>
 </resources>

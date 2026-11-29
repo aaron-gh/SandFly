@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">ടാപ്പ് ചെയ്‌ത് പിടിക്കുന്ന സമയം</string>
     <string name="title_pref_android_gesture_navigation">Android നാവിഗേഷൻ ജെസ്‌ച്ചറുകൾ ഉപയോഗിക്കുക</string>
     <string name="summary_pref_android_gesture_navigation">താഴെ, ഇടത്, വലത് അരികുകളിൽ നിന്നുള്ള സ്വൈപ്പുകൾ Android-ലേക്ക് കൈമാറുന്നു. അരിക്, കോർണർ ജെസ്‌ച്ചറുകൾ ഓഫാക്കുന്നു.</string>
+    <string name="title_pref_speech_equalizer_output">ഔട്ട്പുട്ട്</string>
+    <string name="speech_equalizer_output_all">എല്ലാ ഔട്ട്പുട്ടുകളും</string>
+    <string name="speech_equalizer_output_speaker">ഫോൺ സ്പീക്കർ</string>
+    <string name="speech_equalizer_output_wired">വയർഡ് ഹെഡ്‌ഫോണുകൾ</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth ഉപകരണങ്ങൾ</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, ഉപയോഗത്തിലാണ്</string>
+    <string name="title_pref_speech_equalizer_output_separate">ഈ ഔട്ട്പുട്ടിന് പ്രത്യേക ഇഫക്റ്റുകൾ</string>
+    <string name="document_edge_edit_no_cursor">ഈ ഫീൽഡിൽ കഴ്‌സർ ഇല്ല</string>
+    <string name="keycombo_record_dialog_keys">എന്റർ, Backspace, എസ്കേപ്പ് എന്നിവ റെക്കോർഡ് ചെയ്യുക</string>
 </resources>

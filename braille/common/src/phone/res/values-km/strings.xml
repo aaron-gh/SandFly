@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">មុខងារអក្សរស្ទាបបន្ទាប់</string>
     <string name="code_user_facing_name_indonesian">ឥណ្ឌូនេស៊ី</string>
     <string name="code_user_facing_name_afrikaans">អាហ្វ្រិកាន</string>
+    <string name="bk_gesture_dictate">សរសេរតាមការប្រាប់</string>
 </resources>

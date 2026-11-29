@@ -3558,4 +3558,14 @@
     <string name="title_pref_tap_hold_time">点按并长按的时间</string>
     <string name="title_pref_android_gesture_navigation">使用 Android 导航手势</string>
     <string name="summary_pref_android_gesture_navigation">将从底部、左侧和右侧边缘开始的滑动传给 Android。关闭边缘和角落手势。</string>
+    <string name="title_pref_speech_equalizer_output">输出</string>
+    <string name="speech_equalizer_output_all">所有输出</string>
+    <string name="speech_equalizer_output_speaker">手机扬声器</string>
+    <string name="speech_equalizer_output_wired">有线耳机</string>
+    <string name="speech_equalizer_output_bluetooth">蓝牙</string>
+    <string name="speech_equalizer_output_bluetooth_devices">蓝牙设备</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>，正在使用</string>
+    <string name="title_pref_speech_equalizer_output_separate">为此输出单独设置效果</string>
+    <string name="document_edge_edit_no_cursor">此字段中没有光标</string>
+    <string name="keycombo_record_dialog_keys">录制 Enter 键、退格键和 Esc 键</string>
 </resources>

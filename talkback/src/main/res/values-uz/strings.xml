@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Bosib ushlab turish vaqti</string>
     <string name="title_pref_android_gesture_navigation">Android navigatsiya imo-ishoralaridan foydalanish</string>
     <string name="summary_pref_android_gesture_navigation">Pastki, chap va oʻng chetlardan surishlarni Android’ga uzatadi. Chet va burchak imo-ishoralarini oʻchiradi.</string>
+    <string name="title_pref_speech_equalizer_output">Chiqish</string>
+    <string name="speech_equalizer_output_all">Barcha chiqishlar</string>
+    <string name="speech_equalizer_output_speaker">Telefon karnayi</string>
+    <string name="speech_equalizer_output_wired">Simli quloqchinlar</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth qurilmalar</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, foydalanilmoqda</string>
+    <string name="title_pref_speech_equalizer_output_separate">Bu chiqish uchun alohida effektlar</string>
+    <string name="document_edge_edit_no_cursor">Bu maydonda kursor yoʻq</string>
+    <string name="keycombo_record_dialog_keys">Enter, Backspace va Esc tugmalarini yozib olish</string>
 </resources>

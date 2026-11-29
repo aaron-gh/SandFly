@@ -3054,4 +3054,14 @@
     <string name="title_pref_tap_hold_time">مدة النقر مع الاستمرار</string>
     <string name="title_pref_android_gesture_navigation">استخدام إيماءات التنقّل في Android</string>
     <string name="summary_pref_android_gesture_navigation">يمرّر التمرير من الحواف السفلية واليسرى واليمنى إلى Android. يوقف إيماءات الحواف والزوايا.</string>
+    <string name="title_pref_speech_equalizer_output">الإخراج</string>
+    <string name="speech_equalizer_output_all">جميع المخرجات</string>
+    <string name="speech_equalizer_output_speaker">مكبّر صوت الهاتف</string>
+    <string name="speech_equalizer_output_wired">سمّاعات رأس سلكية</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">أجهزة Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>، قيد الاستخدام</string>
+    <string name="title_pref_speech_equalizer_output_separate">تأثيرات منفصلة لهذا الإخراج</string>
+    <string name="document_edge_edit_no_cursor">لا يوجد مؤشر في هذا الحقل</string>
+    <string name="keycombo_record_dialog_keys">تسجيل Enter وBackspace وEscape</string>
 </resources>

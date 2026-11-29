@@ -3019,4 +3019,14 @@
     <string name="title_pref_tap_hold_time">Час дотику й утримування</string>
     <string name="title_pref_android_gesture_navigation">Використовувати жести навігації Android</string>
     <string name="summary_pref_android_gesture_navigation">Передає Android проведення пальцем від нижнього, лівого й правого країв. Вимикає жести від країв і кутів.</string>
+    <string name="title_pref_speech_equalizer_output">Вихід</string>
+    <string name="speech_equalizer_output_all">Усі виходи</string>
+    <string name="speech_equalizer_output_speaker">Динамік телефону</string>
+    <string name="speech_equalizer_output_wired">Дротові навушники</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Пристрої Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, використовується</string>
+    <string name="title_pref_speech_equalizer_output_separate">Окремі ефекти для цього виходу</string>
+    <string name="document_edge_edit_no_cursor">У цьому полі немає курсора</string>
+    <string name="keycombo_record_dialog_keys">Записувати Enter, Backspace і Esc</string>
 </resources>

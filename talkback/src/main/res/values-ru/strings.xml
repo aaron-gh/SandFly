@@ -3031,4 +3031,14 @@
     <string name="title_pref_tap_hold_time">Время удержания после нажатия</string>
     <string name="title_pref_android_gesture_navigation">Использовать жесты навигации Android</string>
     <string name="summary_pref_android_gesture_navigation">Передаёт Android свайпы от нижнего, левого и правого краёв. Отключает жесты краёв и углов.</string>
+    <string name="title_pref_speech_equalizer_output">Устройство вывода</string>
+    <string name="speech_equalizer_output_all">Все устройства вывода</string>
+    <string name="speech_equalizer_output_speaker">Динамик телефона</string>
+    <string name="speech_equalizer_output_wired">Проводные наушники</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Устройства Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, используется</string>
+    <string name="title_pref_speech_equalizer_output_separate">Отдельные эффекты для этого устройства вывода</string>
+    <string name="document_edge_edit_no_cursor">В этом поле нет курсора</string>
+    <string name="keycombo_record_dialog_keys">Записывать Enter, Backspace и Escape</string>
 </resources>

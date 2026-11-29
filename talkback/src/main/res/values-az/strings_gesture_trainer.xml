@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Fırlatmalar</string>
     <string name="gesture_trainer_kind_scrub">Silmələr</string>
     <string name="gesture_trainer_try_gesture">Jesti sınayın</string>
+    <string name="gesture_trainer_advice_tap_hold">Barmaqlar son toxunuşda çox tez qalxır. Daha qısa <xliff:g id="setting">%1$s</xliff:g> daha qısa saxlamaya imkan verir.</string>
 </resources>

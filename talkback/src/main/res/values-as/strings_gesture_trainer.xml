@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">ঘূৰোৱা</string>
     <string name="gesture_trainer_kind_scrub">ঘঁহা</string>
     <string name="gesture_trainer_try_gesture">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ চেষ্টা কৰক</string>
+    <string name="gesture_trainer_advice_tap_hold">শেষ টিপাত আঙুলিবোৰ বহুত সোনকালে উঠে। চুটি <xliff:g id="setting">%1$s</xliff:g>এ চুটি ধৰি ৰখাৰ অনুমতি দিয়ে।</string>
 </resources>

@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Kaamera sees</string>
     <string name="live_recognition_connecting">Geminiga ühendamine…</string>
     <string name="live_recognition_cloud_title">Kas saata kaamerapildid Geminile?</string>
-    <string name="live_recognition_cloud_message">Stseenid, Osuta ja loe, Inimeste tuvastamine ja Uste tuvastamine saadavad iga paari sekundi järel kaamerast pildi Google\'i Gemini API-le. Tekst tuvastatakse selles telefonis.\n\nTasuta API-võtmega võib Google saadud andmed säilitada, kasutada neid oma toodete täiustamiseks ja lasta inimestel need üle vaadata. Generatiivne AI on katseline, seega teeb see vigu.</string>
+    <string name="live_recognition_cloud_message">Stseenid, Osuta ja loe, Inimeste tuvastamine, Uste tuvastamine ja Küsimine saadavad iga paari sekundi järel kaamerast pildi Google\'i Gemini API-le. Tekst tuvastatakse selles telefonis.\n\nTasuta API-võtmega võib Google saadud andmed säilitada, kasutada neid oma toodete täiustamiseks ja lasta inimestel need üle vaadata. Generatiivne AI on katseline, seega teeb see vigu.</string>
     <string name="live_recognition_service_title">Kas saata kaamerapildid teenusele <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">Stseenid, Osuta ja loe, Inimeste tuvastamine ja Uste tuvastamine saadavad iga paari sekundi järel kaamerast pildi teenusele <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Tekst tuvastatakse selles telefonis.\n\nKehtivad teenuse enda tingimused ja privaatsuseeskirjad. Generatiivne AI on katseline, seega teeb see vigu.</string>
+    <string name="live_recognition_service_message">Stseenid, Osuta ja loe, Inimeste tuvastamine, Uste tuvastamine ja Küsimine saadavad iga paari sekundi järel kaamerast pildi teenusele <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Tekst tuvastatakse selles telefonis.\n\nKehtivad teenuse enda tingimused ja privaatsuseeskirjad. Generatiivne AI on katseline, seega teeb see vigu.</string>
     <string name="live_recognition_send">Saada pildid</string>
     <string name="live_recognition_camera_permission">Kaamera luba puudub</string>
     <string name="live_recognition_camera_error">Kaamerat ei saanud avada</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">pruun</string>
     <string name="live_recognition_color_dark_brown">tumepruun</string>
     <string name="live_recognition_light_tone">Valgustaseme toon</string>
+    <string name="live_recognition_ask">Küsimine</string>
+    <string name="live_recognition_ask_set">Määra küsimus</string>
+    <string name="live_recognition_ask_dictate">Dikteeri küsimus</string>
+    <string name="live_recognition_ask_stop">Peata dikteerimine</string>
+    <string name="live_recognition_ask_none">Küsimust pole määratud</string>
+    <string name="live_recognition_ask_question">Küsimus: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Mikrofoni luba puudub</string>
 </resources>

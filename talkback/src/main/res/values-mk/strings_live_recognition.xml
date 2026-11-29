@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Камерата е вклучена</string>
     <string name="live_recognition_connecting">Се поврзува со Gemini…</string>
     <string name="live_recognition_cloud_title">Да се испраќаат слики од камерата до Gemini?</string>
-    <string name="live_recognition_cloud_message">„Сцени“, „Покажи и прочитај“, „Откривање луѓе“ и „Откривање врати“ испраќаат слика од камерата до Gemini API на Google на секои неколку секунди. Текстот се препознава на овој телефон.\n\nСо бесплатен API-клуч, Google може да го зачува она што го прима, да го користи за подобрување на своите производи и да го дава на преглед на луѓе. Генеративната вештачка интелигенција е експериментална, па ќе прави грешки.</string>
+    <string name="live_recognition_cloud_message">„Сцени“, „Покажи и прочитај“, „Откривање луѓе“, „Откривање врати“ и „Прашај“ испраќаат слика од камерата до Gemini API на Google на секои неколку секунди. Текстот се препознава на овој телефон.\n\nСо бесплатен API-клуч, Google може да го зачува она што го прима, да го користи за подобрување на своите производи и да го дава на преглед на луѓе. Генеративната вештачка интелигенција е експериментална, па ќе прави грешки.</string>
     <string name="live_recognition_service_title">Да се испраќаат слики од камерата до <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">„Сцени“, „Покажи и прочитај“, „Откривање луѓе“ и „Откривање врати“ испраќаат слика од камерата до <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> на секои неколку секунди. Текстот се препознава на овој телефон.\n\nВажат условите и политиката за приватност на услугата. Генеративната вештачка интелигенција е експериментална, па ќе прави грешки.</string>
+    <string name="live_recognition_service_message">„Сцени“, „Покажи и прочитај“, „Откривање луѓе“, „Откривање врати“ и „Прашај“ испраќаат слика од камерата до <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> на секои неколку секунди. Текстот се препознава на овој телефон.\n\nВажат условите и политиката за приватност на услугата. Генеративната вештачка интелигенција е експериментална, па ќе прави грешки.</string>
     <string name="live_recognition_send">Испрати слики</string>
     <string name="live_recognition_camera_permission">Нема дозвола за камерата</string>
     <string name="live_recognition_camera_error">Камерата не можеше да се отвори</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">кафеава</string>
     <string name="live_recognition_color_dark_brown">темнокафеава</string>
     <string name="live_recognition_light_tone">Тон за нивото на светлина</string>
+    <string name="live_recognition_ask">Прашај</string>
+    <string name="live_recognition_ask_set">Постави прашање</string>
+    <string name="live_recognition_ask_dictate">Диктирај прашање</string>
+    <string name="live_recognition_ask_stop">Запри диктирање</string>
+    <string name="live_recognition_ask_none">Нема поставено прашање</string>
+    <string name="live_recognition_ask_question">Прашање: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Нема дозвола за микрофонот</string>
 </resources>

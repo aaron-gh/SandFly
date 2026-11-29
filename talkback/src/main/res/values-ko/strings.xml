@@ -2997,4 +2997,14 @@
     <string name="title_pref_tap_hold_time">탭한 후 길게 누르는 시간</string>
     <string name="title_pref_android_gesture_navigation">Android 탐색 동작 사용</string>
     <string name="summary_pref_android_gesture_navigation">화면 아래쪽, 왼쪽, 오른쪽 가장자리에서 시작하는 스와이프를 Android에 전달합니다. 가장자리 및 모서리 동작이 사용 중지됩니다.</string>
+    <string name="title_pref_speech_equalizer_output">출력</string>
+    <string name="speech_equalizer_output_all">모든 출력</string>
+    <string name="speech_equalizer_output_speaker">휴대전화 스피커</string>
+    <string name="speech_equalizer_output_wired">유선 헤드폰</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth 장치</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, 사용 중</string>
+    <string name="title_pref_speech_equalizer_output_separate">이 출력에 별도 효과 사용</string>
+    <string name="document_edge_edit_no_cursor">이 필드에 커서 없음</string>
+    <string name="keycombo_record_dialog_keys">Enter, 백스페이스, Esc 기록</string>
 </resources>

@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Sakatuta edukitzeko denbora</string>
     <string name="title_pref_android_gesture_navigation">Erabili Android-en nabigazio-keinuak</string>
     <string name="summary_pref_android_gesture_navigation">Beheko, ezkerreko eta eskuineko ertzetatik pasatzeak Android-i pasatzen dizkio. Ertzetako eta izkinetako keinuak desaktibatzen ditu.</string>
+    <string name="title_pref_speech_equalizer_output">Irteera</string>
+    <string name="speech_equalizer_output_all">Irteera guztiak</string>
+    <string name="speech_equalizer_output_speaker">Telefonoaren bozgorailua</string>
+    <string name="speech_equalizer_output_wired">Kable bidezko aurikularrak</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth gailuak</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, erabiltzen ari da</string>
+    <string name="title_pref_speech_equalizer_output_separate">Efektu bereiziak irteera honetarako</string>
+    <string name="document_edge_edit_no_cursor">Ez dago kurtsorerik eremu honetan</string>
+    <string name="keycombo_record_dialog_keys">Grabatu Sartu, Atzera eta Ihes</string>
 </resources>

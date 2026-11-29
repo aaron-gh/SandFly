@@ -3006,4 +3006,14 @@
     <string name="title_pref_tap_hold_time">Haltezeit beim Tippen und Halten</string>
     <string name="title_pref_android_gesture_navigation">Android-Navigationsgesten verwenden</string>
     <string name="summary_pref_android_gesture_navigation">Gibt Wischgesten vom unteren, linken und rechten Rand an Android weiter. Deaktiviert Rand- und Eckgesten.</string>
+    <string name="title_pref_speech_equalizer_output">Ausgabe</string>
+    <string name="speech_equalizer_output_all">Alle Ausgaben</string>
+    <string name="speech_equalizer_output_speaker">Smartphone-Lautsprecher</string>
+    <string name="speech_equalizer_output_wired">Kabelgebundene Kopfhörer</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth-Geräte</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, wird verwendet</string>
+    <string name="title_pref_speech_equalizer_output_separate">Eigene Effekte für diese Ausgabe</string>
+    <string name="document_edge_edit_no_cursor">Kein Cursor in diesem Feld</string>
+    <string name="keycombo_record_dialog_keys">Eingabe, Rücktaste und Esc aufnehmen</string>
 </resources>

@@ -3017,4 +3017,14 @@
     <string name="title_pref_tap_hold_time">Време задржавања после додира</string>
     <string name="title_pref_android_gesture_navigation">Користи Android покрете за навигацију</string>
     <string name="summary_pref_android_gesture_navigation">Прослеђује Android-у превлачења од доње, леве и десне ивице. Искључује покрете ивица и углова.</string>
+    <string name="title_pref_speech_equalizer_output">Излаз</string>
+    <string name="speech_equalizer_output_all">Сви излази</string>
+    <string name="speech_equalizer_output_speaker">Телефонски звучник</string>
+    <string name="speech_equalizer_output_wired">Жичане слушалице</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth уређаји</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, у употреби</string>
+    <string name="title_pref_speech_equalizer_output_separate">Засебни ефекти за овај излаз</string>
+    <string name="document_edge_edit_no_cursor">Нема курсора у овом пољу</string>
+    <string name="keycombo_record_dialog_keys">Сними Enter, Backspace и Esc</string>
 </resources>

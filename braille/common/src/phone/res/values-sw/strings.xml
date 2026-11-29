@@ -164,4 +164,5 @@
     <string name="bk_gesture_next_braille_mode">Hali inayofuata ya nukta nundu</string>
     <string name="code_user_facing_name_indonesian">Kiindonesia</string>
     <string name="code_user_facing_name_afrikaans">Kiafrikana</string>
+    <string name="bk_gesture_dictate">Toa imla</string>
 </resources>

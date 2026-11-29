@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">การหมุน</string>
     <string name="gesture_trainer_kind_scrub">การขัด</string>
     <string name="gesture_trainer_try_gesture">ลองท่าทางสัมผัส</string>
+    <string name="gesture_trainer_advice_tap_hold">นิ้วยกขึ้นเร็วเกินไปในการแตะครั้งสุดท้าย <xliff:g id="setting">%1$s</xliff:g> ที่สั้นลงจะยอมให้ค้างสั้นลงได้</string>
 </resources>

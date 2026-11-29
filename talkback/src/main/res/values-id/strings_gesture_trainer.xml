@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Putaran</string>
     <string name="gesture_trainer_kind_scrub">Gosokan</string>
     <string name="gesture_trainer_try_gesture">Coba gerakan</string>
+    <string name="gesture_trainer_advice_tap_hold">Jari terangkat terlalu cepat pada ketukan terakhir. <xliff:g id="setting">%1$s</xliff:g> yang lebih pendek memungkinkan waktu tahan yang lebih singkat.</string>
 </resources>

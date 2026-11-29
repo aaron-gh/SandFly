@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">Басып, коё бербей туруу убактысы</string>
     <string name="title_pref_android_gesture_navigation">Android чабыттоо жаңсоолорун колдонуу</string>
     <string name="summary_pref_android_gesture_navigation">Төмөнкү, сол жана оң четтерден сүрүүлөрдү Android\'ге өткөрөт. Чет жана бурч жаңсоолорун өчүрөт.</string>
+    <string name="title_pref_speech_equalizer_output">Чыгаруу</string>
+    <string name="speech_equalizer_output_all">Бардык чыгаруулар</string>
+    <string name="speech_equalizer_output_speaker">Телефон динамиги</string>
+    <string name="speech_equalizer_output_wired">Зымдуу кулакчындар</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth түзмөктөр</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, колдонууда</string>
+    <string name="title_pref_speech_equalizer_output_separate">Бул чыгаруу үчүн өзүнчө эффекттер</string>
+    <string name="document_edge_edit_no_cursor">Бул талаада курсор жок</string>
+    <string name="keycombo_record_dialog_keys">Enter, Backspace жана Esc баскычтарын жаздыруу</string>
 </resources>

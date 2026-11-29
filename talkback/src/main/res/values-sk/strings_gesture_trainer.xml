@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Otočenia</string>
     <string name="gesture_trainer_kind_scrub">Rýchle prejdenia tam a späť</string>
     <string name="gesture_trainer_try_gesture">Vyskúšať gesto</string>
+    <string name="gesture_trainer_advice_tap_hold">Prsty sa pri poslednom klepnutí zdvíhajú príliš skoro. Kratšia hodnota <xliff:g id="setting">%1$s</xliff:g> umožní kratšie pridržanie.</string>
 </resources>

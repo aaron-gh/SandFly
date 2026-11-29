@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Ukuzungezisa</string>
     <string name="gesture_trainer_kind_scrub">Ukukhuhla</string>
     <string name="gesture_trainer_try_gesture">Zama ukunyakaza</string>
+    <string name="gesture_trainer_advice_tap_hold">Iminwe iphakanyiswa ngokushesha kakhulu ekuthepheni kokugcina. I-<xliff:g id="setting">%1$s</xliff:g> emfushane ivumela ukubamba okufushane.</string>
 </resources>

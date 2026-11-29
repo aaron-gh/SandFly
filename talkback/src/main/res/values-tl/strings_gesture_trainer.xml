@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Mga pag-ikot</string>
     <string name="gesture_trainer_kind_scrub">Mga scrub</string>
     <string name="gesture_trainer_try_gesture">Subukan ang galaw</string>
+    <string name="gesture_trainer_advice_tap_hold">Masyadong maagang naiaangat ang mga daliri sa huling tap. Pinapayagan ng mas maikling <xliff:g id="setting">%1$s</xliff:g> ang mas maikling pagpindot.</string>
 </resources>

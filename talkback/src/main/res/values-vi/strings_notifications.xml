@@ -398,4 +398,17 @@
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> phần trăm</item>
     </plurals>
     <string name="notification_over_other_voice_title">Đọc chồng lên lời nói của SandFly bằng giọng khác</string>
+    <string-array name="notification_stream_entries">
+        <item>@string/notification_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/notification_stream_notification</item>
+        <item>@string/speech_stream_ring</item>
+        <item>@string/notification_stream_alarm</item>
+        <item>@string/speech_stream_call</item>
+    </string-array>
+    <string name="notification_stream_title">Điều khiển âm lượng cho việc đọc thông báo</string>
+    <string name="notification_stream_speech">Giống lời nói</string>
+    <string name="notification_stream_notification">Âm lượng thông báo</string>
+    <string name="notification_stream_alarm">Âm lượng chuông báo</string>
 </resources>

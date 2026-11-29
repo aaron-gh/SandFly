@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">ફેરવવું</string>
     <string name="gesture_trainer_kind_scrub">સ્ક્રબ</string>
     <string name="gesture_trainer_try_gesture">સંકેત અજમાવો</string>
+    <string name="gesture_trainer_advice_tap_hold">છેલ્લા ટૅપ પર આંગળીઓ બહુ વહેલી ઉઠે છે. <xliff:g id="setting">%1$s</xliff:g> ઘટાડવાથી ઓછો સમય પકડી રાખવું માન્ય થાય છે.</string>
 </resources>

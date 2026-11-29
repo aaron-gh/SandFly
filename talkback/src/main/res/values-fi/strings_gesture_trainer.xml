@@ -306,4 +306,5 @@
     <string name="gesture_trainer_kind_rotate">Kierrot</string>
     <string name="gesture_trainer_kind_scrub">Nopeat edestakaiset pyyhkäisyt</string>
     <string name="gesture_trainer_try_gesture">Kokeile elettä</string>
+    <string name="gesture_trainer_advice_tap_hold">Sormet nousevat liian pian viimeisellä napautuksella. Lyhyempi <xliff:g id="setting">%1$s</xliff:g> sallii lyhyemmän pidon.</string>
 </resources>

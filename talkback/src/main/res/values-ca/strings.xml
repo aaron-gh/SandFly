@@ -3015,4 +3015,14 @@
     <string name="title_pref_tap_hold_time">Temps de toc i mantén premut</string>
     <string name="title_pref_android_gesture_navigation">Utilitza els gestos de navegació d\'Android</string>
     <string name="summary_pref_android_gesture_navigation">Passa a Android els lliscaments des de les vores inferior, esquerra i dreta. Desactiva els gestos de vores i cantonades.</string>
+    <string name="title_pref_speech_equalizer_output">Sortida</string>
+    <string name="speech_equalizer_output_all">Totes les sortides</string>
+    <string name="speech_equalizer_output_speaker">Altaveu del telèfon</string>
+    <string name="speech_equalizer_output_wired">Auriculars amb cable</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Dispositius Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, en ús</string>
+    <string name="title_pref_speech_equalizer_output_separate">Efectes propis per a aquesta sortida</string>
+    <string name="document_edge_edit_no_cursor">No hi ha cursor en aquest camp</string>
+    <string name="keycombo_record_dialog_keys">Enregistra Retorn, Retrocés i Esc</string>
 </resources>

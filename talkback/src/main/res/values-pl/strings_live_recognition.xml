@@ -13,9 +13,9 @@
     <string name="live_recognition_camera_on">Aparat włączony</string>
     <string name="live_recognition_connecting">Łączenie z Gemini…</string>
     <string name="live_recognition_cloud_title">Wysyłać obrazy z aparatu do Gemini?</string>
-    <string name="live_recognition_cloud_message">W trybach „Sceny”, „Wskaż i czytaj”, „Wykrywanie osób” i „Wykrywanie drzwi” obraz z aparatu jest co kilka sekund wysyłany do interfejsu Gemini API firmy Google. Rozpoznawanie tekstu odbywa się na telefonie.\n\nJeśli używasz bezpłatnego klucza API, Google może przechowywać otrzymane dane, wykorzystywać je do ulepszania swoich produktów i przekazywać je ludziom do przeglądu. Generatywna AI jest eksperymentalna i będzie popełniać błędy.</string>
+    <string name="live_recognition_cloud_message">W trybach „Sceny”, „Wskaż i czytaj”, „Wykrywanie osób”, „Wykrywanie drzwi” i „Pytanie” obraz z aparatu jest co kilka sekund wysyłany do interfejsu Gemini API firmy Google. Rozpoznawanie tekstu odbywa się na telefonie.\n\nJeśli używasz bezpłatnego klucza API, Google może przechowywać otrzymane dane, wykorzystywać je do ulepszania swoich produktów i przekazywać je ludziom do przeglądu. Generatywna AI jest eksperymentalna i będzie popełniać błędy.</string>
     <string name="live_recognition_service_title">Wysyłać obrazy z aparatu do <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
-    <string name="live_recognition_service_message">W trybach „Sceny”, „Wskaż i czytaj”, „Wykrywanie osób” i „Wykrywanie drzwi” obraz z aparatu jest co kilka sekund wysyłany do usługi <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Rozpoznawanie tekstu odbywa się na telefonie.\n\nObowiązują warunki korzystania i polityka prywatności tej usługi. Generatywna AI jest eksperymentalna i będzie popełniać błędy.</string>
+    <string name="live_recognition_service_message">W trybach „Sceny”, „Wskaż i czytaj”, „Wykrywanie osób”, „Wykrywanie drzwi” i „Pytanie” obraz z aparatu jest co kilka sekund wysyłany do usługi <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>. Rozpoznawanie tekstu odbywa się na telefonie.\n\nObowiązują warunki korzystania i polityka prywatności tej usługi. Generatywna AI jest eksperymentalna i będzie popełniać błędy.</string>
     <string name="live_recognition_send">Wysyłaj obrazy</string>
     <string name="live_recognition_camera_permission">Brak uprawnień do aparatu</string>
     <string name="live_recognition_camera_error">Nie udało się otworzyć aparatu</string>
@@ -71,4 +71,11 @@
     <string name="live_recognition_color_brown">brązowy</string>
     <string name="live_recognition_color_dark_brown">ciemnobrązowy</string>
     <string name="live_recognition_light_tone">Sygnalizuj poziom światła dźwiękiem</string>
+    <string name="live_recognition_ask">Pytanie</string>
+    <string name="live_recognition_ask_set">Ustaw pytanie</string>
+    <string name="live_recognition_ask_dictate">Dyktuj pytanie</string>
+    <string name="live_recognition_ask_stop">Zatrzymaj dyktowanie</string>
+    <string name="live_recognition_ask_none">Nie ustawiono pytania</string>
+    <string name="live_recognition_ask_question">Pytanie: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Brak uprawnienia do mikrofonu</string>
 </resources>

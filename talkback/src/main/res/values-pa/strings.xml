@@ -3005,4 +3005,14 @@
     <string name="title_pref_tap_hold_time">ਟੈਪ ਕਰਕੇ ਦਬਾਈ ਰੱਖਣ ਦਾ ਸਮਾਂ</string>
     <string name="title_pref_android_gesture_navigation">Android ਨੈਵੀਗੇਸ਼ਨ ਇਸ਼ਾਰੇ ਵਰਤੋ</string>
     <string name="summary_pref_android_gesture_navigation">ਹੇਠਲੇ, ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਕਿਨਾਰਿਆਂ ਤੋਂ ਸਵਾਈਪ Android ਨੂੰ ਭੇਜਦਾ ਹੈ। ਕਿਨਾਰੇ ਅਤੇ ਕੋਨੇ ਦੇ ਇਸ਼ਾਰੇ ਬੰਦ ਕਰਦਾ ਹੈ।</string>
+    <string name="title_pref_speech_equalizer_output">ਆਉਟਪੁੱਟ</string>
+    <string name="speech_equalizer_output_all">ਸਾਰੇ ਆਉਟਪੁੱਟ</string>
+    <string name="speech_equalizer_output_speaker">ਫ਼ੋਨ ਸਪੀਕਰ</string>
+    <string name="speech_equalizer_output_wired">ਵਾਇਰਡ ਹੈੱਡਫੋਨ</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Bluetooth ਡਿਵਾਈਸਾਂ</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, ਵਰਤੋਂ ਵਿੱਚ ਹੈ</string>
+    <string name="title_pref_speech_equalizer_output_separate">ਇਸ ਆਉਟਪੁੱਟ ਲਈ ਵੱਖਰੇ ਪ੍ਰਭਾਵ</string>
+    <string name="document_edge_edit_no_cursor">ਇਸ ਖੇਤਰ ਵਿੱਚ ਕੋਈ ਕਰਸਰ ਨਹੀਂ</string>
+    <string name="keycombo_record_dialog_keys">Enter, ਬੈਕਸਪੇਸ ਅਤੇ Escape ਰਿਕਾਰਡ ਕਰੋ</string>
 </resources>

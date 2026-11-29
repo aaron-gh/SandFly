@@ -3029,4 +3029,14 @@
     <string name="title_pref_tap_hold_time">Čas pridržanja po dotiku</string>
     <string name="title_pref_android_gesture_navigation">Uporabi navigacijske poteze sistema Android</string>
     <string name="summary_pref_android_gesture_navigation">Vlečenja s spodnjega, levega in desnega roba preda sistemu Android. Izklopi poteze robov in kotov.</string>
+    <string name="title_pref_speech_equalizer_output">Izhod</string>
+    <string name="speech_equalizer_output_all">Vsi izhodi</string>
+    <string name="speech_equalizer_output_speaker">Telefonski zvočnik</string>
+    <string name="speech_equalizer_output_wired">Žične slušalke</string>
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <string name="speech_equalizer_output_bluetooth_devices">Naprave Bluetooth</string>
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, v uporabi</string>
+    <string name="title_pref_speech_equalizer_output_separate">Ločeni učinki za ta izhod</string>
+    <string name="document_edge_edit_no_cursor">V tem polju ni kazalca</string>
+    <string name="keycombo_record_dialog_keys">Snemaj Vnašalko, Vračalko in Esc</string>
 </resources>
