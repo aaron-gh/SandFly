@@ -2059,6 +2059,10 @@ class ScriptRulePickFragment : NotificationCodeFragment(R.string.script_builder_
     } catch (e: IOException) {
       Toast.makeText(context, getString(R.string.script_builder_save_failed, e.message), Toast.LENGTH_LONG).show()
       return
+    } catch (e: ManifestException) {
+      // The script stays as it was: an onDemand script can't have rules.
+      Toast.makeText(context, getString(R.string.script_builder_save_failed, e.message), Toast.LENGTH_LONG).show()
+      return
     }
     val index = draft.getJSONArray("rules").length() - 1
     onPreferenceTreeClick(
