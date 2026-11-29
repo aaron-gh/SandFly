@@ -95,6 +95,13 @@ object SystemOverviewRedirect {
 
   /** The launcher's events are dropped until then. */
   private var dropUntil = 0L
+
+  /**
+   * When SandFly's overview last came on screen. The launcher's events from before then can still
+   * be waiting to be handled, such as focus on its first task, which would be spoken before the
+   * first item of SandFly's overview.
+   */
+  private var shownAt = 0L
   private var openedFromHome = false
   private var titles: Set<String> = emptySet()
   private var titlesLocale: Locale? = null
@@ -129,6 +136,7 @@ object SystemOverviewRedirect {
   fun onOverviewShown() {
     openingUntil = 0
     dropUntil = 0
+    shownAt = SystemClock.uptimeMillis()
   }
 
   /** Whether SandFly's overview was opened from the home screen rather than from an app. */
@@ -151,6 +159,9 @@ object SystemOverviewRedirect {
     val packageName = event.packageName?.toString()
     val isFromRecents = packageName == recents.packageName
     val now = SystemClock.uptimeMillis()
+    if (isFromRecents && event.eventTime <= shownAt && now - shownAt < OPEN_WAIT_MS) {
+      return true
+    }
     val dropped = now < dropUntil && isFromRecents
     val windowEvent =
       when (event.eventType) {
