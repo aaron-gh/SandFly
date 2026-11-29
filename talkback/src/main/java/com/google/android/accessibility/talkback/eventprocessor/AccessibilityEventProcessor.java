@@ -62,6 +62,7 @@ import com.google.android.accessibility.utils.TelegramShareButton;
 import com.google.android.accessibility.utils.WeakReferenceHandler;
 import com.google.android.accessibility.utils.monitor.DisplayMonitor;
 import com.google.android.accessibility.utils.monitor.DisplayMonitor.DisplayStateChangedListener;
+import com.google.android.accessibility.utils.monitor.RecentUserInput;
 import com.google.android.accessibility.utils.monitor.ScreenMonitor;
 import com.google.android.accessibility.utils.output.Utterance;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
@@ -142,17 +143,22 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
   private static final long LOCK_SCREEN_SPEECH_MS = 3000;
 
   private RingerModeAndScreenMonitor ringerModeAndScreenMonitor;
-  // When the user last touched the screen.
-  private long lastTouchUptime = -1;
   private final DelayedEventHandler handler;
 
   private static Method getSourceNodeIdMethod;
+
+  /** The source node id of an event without a source, or null when it can't be read. */
+  private static @Nullable Long noSourceNodeId;
 
   private long lastClearedSourceId = -1;
   private int lastClearedWindowId = -1;
   private long lastClearA11yFocus = System.currentTimeMillis();
   private long lastPronouncedSourceId = -1;
   private int lastPronouncedWindowId = -1;
+  // The pronounced source before the current event, restored when its focus event is dropped
+  // because focus didn't move.
+  private long previousPronouncedSourceId = -1;
+  private int previousPronouncedWindowId = -1;
 
   // If the same node is cleared and set inside this time we ignore the events
   private static final long CLEAR_SET_A11Y_FOCUS_WINDOW = 1000;
@@ -164,6 +170,14 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     } catch (NoSuchMethodException e) {
       LogUtils.d(TAG, "Error setting up fields: " + e.toString());
       e.printStackTrace();
+    }
+    if (getSourceNodeIdMethod != null) {
+      try {
+        noSourceNodeId = (Long) getSourceNodeIdMethod.invoke(AccessibilityEvent.obtain());
+      } catch (Throwable e) {
+        // Repeated selected events are then not recognised.
+        noSourceNodeId = null;
+      }
     }
   }
 
@@ -177,7 +191,7 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
   private long lastWindowStateChanged;
   private AccessibilityEvent lastFocusedEvent;
   private @Nullable String lastSelectedSignature;
-  private @Nullable AccessibilityNodeInfo lastSelectedSource;
+  private @Nullable Long lastSelectedSourceId;
   private long lastSelectedTime;
 
   private boolean speakWhenScreenOff = false;
@@ -230,6 +244,8 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
 
   public void onSuspendInfrastructure() {
     displayMonitor.removeDisplayStateChangedListener(this);
+    handler.removeMessages(DelayedEventHandler.MESSAGE_WHAT_PROCESS_EVENT);
+    SheetsEditMenu.stop();
   }
 
   public void setActorState(ActorState actorState) {
@@ -247,12 +263,12 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
 
   /**
    * Whether an event is the lock screen speaking by itself just after the screen turned on, before
-   * the user touched the screen.
+   * the user did anything: a touch, a gesture, a key, braille input or a voice command.
    */
   @VisibleForTesting
   static boolean isLockScreenSpeechAfterScreenOn(
-      int eventType, @Nullable CharSequence packageName, long sinceScreenOn, boolean touched) {
-    return !touched
+      int eventType, @Nullable CharSequence packageName, long sinceScreenOn, boolean userActed) {
+    return !userActed
         && sinceScreenOn >= 0
         && sinceScreenOn < LOCK_SCREEN_SPEECH_MS
         && (eventType == AccessibilityEvent.TYPE_ANNOUNCEMENT
@@ -300,12 +316,6 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
 
     if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
       lastWindowStateChanged = SystemClock.uptimeMillis();
-    }
-
-    if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
-        || event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
-        || event.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
-      service.setRootDirty(true);
     }
 
     // We need to save the last focused event so that we can filter out related selected events.
@@ -365,6 +375,8 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
    * @return {@code true} if the event should be dropped.
    */
   private boolean shouldDropRefocusEvent(AccessibilityEvent event) {
+    previousPronouncedSourceId = lastPronouncedSourceId;
+    previousPronouncedWindowId = lastPronouncedWindowId;
     int eventType = event.getEventType();
     if (eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED) {
       if (getSourceNodeIdMethod != null) {
@@ -424,13 +436,13 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     if (event == null) {
       return true;
     }
-    SheetsEditMenu.onEvent(event);
-    if (SheetsGrid.shouldDropFocusEvent(event)) {
+    // Always drop events if the service is suspended.
+    if (!TalkBackService.isServiceActive()) {
       return true;
     }
 
-    // Always drop events if the service is suspended.
-    if (!TalkBackService.isServiceActive()) {
+    SheetsEditMenu.onEvent(event);
+    if (SheetsGrid.shouldDropFocusEvent(event)) {
       return true;
     }
 
@@ -447,10 +459,12 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
       AccessibilityNodeInfoCompat source = AccessibilityEventUtils.sourceCompat(event);
       if (source != null && TelegramReplyQuote.isReplyQuote(source)) {
         LogUtils.v(TAG, "Drop focus event of a Telegram reply quote");
+        restorePronouncedSource();
         return true;
       }
       if (source != null && TelegramShareButton.isShareButton(source)) {
         LogUtils.v(TAG, "Drop focus event of a Telegram share button");
+        restorePronouncedSource();
         return true;
       }
     }
@@ -505,10 +519,6 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
       return true;
     }
 
-    if (event.getEventType() == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
-      lastTouchUptime = SystemClock.uptimeMillis();
-    }
-
     boolean isPhoneRinging =
         voiceActionMonitor != null
             && voiceActionMonitor.getCurrentCallState() == TelephonyManager.CALL_STATE_RINGING;
@@ -518,14 +528,15 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     isPhoneRinging |= isDialerEvent(event);
 
     // The screen-on announcement speaks what is chosen in Verbosity. What the lock screen posts by
-    // itself, and the first item focused on it, would add to that.
+    // itself, and the first item focused on it, would add to that. A key that wakes the screen comes
+    // before screen-on, so it doesn't count.
     if (!isPhoneRinging && ringerModeAndScreenMonitor != null) {
       long screenOn = ringerModeAndScreenMonitor.getScreenOnUptime();
       if (isLockScreenSpeechAfterScreenOn(
               event.getEventType(),
               event.getPackageName(),
               SystemClock.uptimeMillis() - screenOn,
-              lastTouchUptime >= screenOn)
+              RecentUserInput.lastInputUptimeMs() >= screenOn)
           && ScreenMonitor.isDeviceLocked(service)) {
         LogUtils.v(TAG, "Drop lock screen event after the screen turned on");
         return true;
@@ -573,6 +584,14 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     return (touchscreenState == Configuration.TOUCHSCREEN_NOTOUCH) && isTouchInteractionStateChange;
   }
 
+  /**
+   * Undoes what {@link #shouldDropRefocusEvent} recorded for a focus event where focus didn't move.
+   */
+  private void restorePronouncedSource() {
+    lastPronouncedSourceId = previousPronouncedSourceId;
+    lastPronouncedWindowId = previousPronouncedWindowId;
+  }
+
   /** Helper method for checking if the pip window is both open and focused. */
   @VisibleForTesting
   boolean isPipFocused() {
@@ -605,32 +624,37 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
   }
 
   /**
-   * Helper method for {@link #shouldDropEvent} that filters out selected events that occur in close
-   * proximity to focused events.
-   *
-   * <p>A selected event should be kept if: - The most recent focused event occurred over {@link
-   * #DELAY_SELECTED_AFTER_FOCUS} ms ago. - The most recent focused event occurred on a different
-   * branch of the accessibility node tree, i.e., not in an ancestor or descendant of the selected
-   * event. - The most recent focused event occurred on a collection (list or grid).
-   *
-   * @param event The view-selected event to consider retaining.
-   * @return Whether to retain the event.
-   */
-  /**
    * Returns whether a selected event says nothing new: the same item, with the same text and
-   * position, within {@link #REPEATED_SELECTED_MS} of the last selected event.
+   * position, within {@link #REPEATED_SELECTED_MS} of the last selected event. The item is compared
+   * by source node id and window id, as {@link AccessibilityNodeInfo#equals} does, without fetching
+   * the node; the window id is part of the signature.
    */
   private boolean isRepeatedSelectedEvent(AccessibilityEvent event) {
     String signature = selectedSignature(event);
     long time = event.getEventTime();
+    @Nullable Long sourceId = sourceNodeId(event);
     boolean sameAsLast =
-        signature.equals(lastSelectedSignature) && time - lastSelectedTime < REPEATED_SELECTED_MS;
-    @Nullable AccessibilityNodeInfo source = event.getSource();
-    sameAsLast = sameAsLast && source != null && source.equals(lastSelectedSource);
+        sourceId != null
+            && sourceId.equals(lastSelectedSourceId)
+            && signature.equals(lastSelectedSignature)
+            && time - lastSelectedTime < REPEATED_SELECTED_MS;
     lastSelectedSignature = signature;
-    lastSelectedSource = source;
+    lastSelectedSourceId = sourceId;
     lastSelectedTime = time;
     return sameAsLast;
+  }
+
+  /** Returns the source node id of an event, or null when it has none or it can't be read. */
+  private static @Nullable Long sourceNodeId(AccessibilityEvent event) {
+    if (getSourceNodeIdMethod == null || noSourceNodeId == null) {
+      return null;
+    }
+    try {
+      long id = (long) getSourceNodeIdMethod.invoke(event);
+      return id == noSourceNodeId.longValue() ? null : id;
+    } catch (Throwable e) {
+      return null;
+    }
   }
 
   private static String selectedSignature(AccessibilityEvent event) {
@@ -655,6 +679,18 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
         + event.isChecked();
   }
 
+  /**
+   * Helper method for {@link #shouldDropEvent} that filters out selected events that occur in close
+   * proximity to focused events.
+   *
+   * <p>A selected event should be kept if: - The most recent focused event occurred over {@link
+   * #DELAY_SELECTED_AFTER_FOCUS} ms ago. - The most recent focused event occurred on a different
+   * branch of the accessibility node tree, i.e., not in an ancestor or descendant of the selected
+   * event. - The most recent focused event occurred on a collection (list or grid).
+   *
+   * @param event The view-selected event to consider retaining.
+   * @return Whether to retain the event.
+   */
   private boolean shouldKeepViewSelectedEvent(final AccessibilityEvent event) {
     if (lastFocusedEvent == null) {
       return true;
@@ -793,7 +829,7 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     public void handleMessage(Message message, AccessibilityEventProcessor parent) {
       switch (message.what) {
         case MESSAGE_WHAT_PROCESS_EVENT -> {
-          if (message.obj == null) {
+          if (message.obj == null || !TalkBackService.isServiceActive()) {
             return;
           }
           @SuppressWarnings("unchecked")
