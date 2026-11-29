@@ -56,6 +56,13 @@ interface SandflyAiFeatures {
      * [scriptId]. The result opens in the script builder for review.
      */
     fun buildScript(context: Context, scriptId: String?) {}
+
+    /** The title of Settings sync's screen in Back up and restore, or null without one. */
+    fun syncTitle(context: Context): String? = null
+
+    /** The class name of the fragment of Settings sync's screen, or null without one. */
+    val syncFragment: String?
+        get() = null
 }
 
 object SandflyAi {

@@ -21,6 +21,7 @@ import android.content.Context
 import com.google.android.accessibility.talkback.Pipeline
 import java.io.IOException
 import org.json.JSONException
+import org.json.JSONObject
 
 object ScriptHostFactory {
   @JvmStatic
@@ -78,6 +79,16 @@ object ScriptHostFactory {
     val store = ScriptStore.get(context)
     for ((id, files) in scripts) store.restoreCode(id, files)
   }
+
+  /** The scripts for Settings sync, by key. */
+  @JvmStatic
+  @Throws(IOException::class)
+  fun syncValues(context: Context): Map<String, JSONObject> = ScriptStore.get(context).syncValues()
+
+  /** Sets the script values of [changes] from Settings sync, and removes those that are null. */
+  @JvmStatic
+  @Throws(IOException::class)
+  fun applySync(context: Context, changes: Map<String, JSONObject?>) = ScriptStore.get(context).applySync(changes)
 
   /** Reads the list of scripts again, after Import settings replaced it. */
   @JvmStatic fun reloadScripts(context: Context) = ScriptStore.get(context).reload()

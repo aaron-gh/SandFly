@@ -351,6 +351,36 @@ object ItemFiles {
     return newFile().put(Kind.SETTINGS_PROFILES.key, array).toString(2)
   }
 
+  /** Every settings profile for Settings sync, as in a file, by its name in lowercase. */
+  @WorkerThread
+  fun syncSettingsProfiles(context: Context): Map<String, JSONObject> {
+    val array = JSONObject(exportSettingsProfiles(context)).getJSONArray(Kind.SETTINGS_PROFILES.key)
+    val values = LinkedHashMap<String, JSONObject>()
+    for (i in 0 until array.length()) {
+      val profile = array.getJSONObject(i)
+      values[profile.getString("name").trim().lowercase(Locale.ROOT)] = profile
+    }
+    return values
+  }
+
+  /**
+   * Adds or replaces the settings profiles of [changes], keyed as [syncSettingsProfiles] keys them,
+   * and deletes those that are null.
+   */
+  @WorkerThread
+  fun applySyncSettingsProfiles(context: Context, changes: Map<String, JSONObject?>) {
+    val removed = changes.filterValues { it == null }.keys
+    if (removed.isNotEmpty()) {
+      for (profile in SettingsProfiles.ready(context).profiles()) {
+        if (profile.name.trim().lowercase(Locale.ROOT) in removed) SettingsProfiles.delete(context, profile.id)
+      }
+    }
+    val added = changes.values.filterNotNull()
+    if (added.isNotEmpty()) {
+      import(context, newFile().put(Kind.SETTINGS_PROFILES.key, JSONArray(added)).toString())
+    }
+  }
+
   /** A setting's value in a file: JSON's own types, a list for a set, and null for unset. */
   private fun jsonOf(value: Any?): Any =
     when (value) {

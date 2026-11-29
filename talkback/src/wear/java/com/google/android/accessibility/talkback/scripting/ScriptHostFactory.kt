@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.scripting
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import com.google.android.accessibility.talkback.Pipeline
+import org.json.JSONObject
 
 object ScriptHostFactory {
   @JvmStatic
@@ -47,4 +48,12 @@ object ScriptHostFactory {
   fun restoreScripts(context: Context, scripts: Map<String, Map<String, ByteArray>>) {}
 
   @JvmStatic @Suppress("UNUSED_PARAMETER") fun reloadScripts(context: Context) {}
+
+  @JvmStatic
+  @Suppress("UNUSED_PARAMETER")
+  fun syncValues(context: Context): Map<String, JSONObject> = emptyMap()
+
+  @JvmStatic
+  @Suppress("UNUSED_PARAMETER")
+  fun applySync(context: Context, changes: Map<String, JSONObject?>) {}
 }
