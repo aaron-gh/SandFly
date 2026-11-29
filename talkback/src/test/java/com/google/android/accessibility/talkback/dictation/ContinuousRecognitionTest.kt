@@ -77,6 +77,47 @@ class ContinuousRecognitionTest {
     assertEquals("first part second part", done)
   }
 
+  @Test
+  fun continuous_partsThatRepeatTheEarlierTextReplaceIt() {
+    val recognition = recognition(once = false)
+    recognition.onSegmentResults(results("My name is Tom."))
+    recognition.onSegmentResults(results("My name is Tom. I am 20 years old."))
+    recognition.onSegmentResults(results("My name is Tom, I am 20 years old. I have two sisters."))
+    recognition.stop()
+    recognition.onEndOfSegmentedSession()
+    assertEquals("My name is Tom, I am 20 years old. I have two sisters.", done)
+  }
+
+  @Test
+  fun continuous_restartedPartsThatRepeatTheEarlierTextReplaceIt() {
+    val recognition = recognition(once = false)
+    recognition.onResults(results("first part"))
+    recognition.stop()
+    recognition.onResults(results("First part, second part"))
+    assertEquals("First part, second part", done)
+  }
+
+  @Test
+  fun addPart_keepsAPartSaidAgain() {
+    val parts = mutableListOf("Yes.")
+    ContinuousRecognition.addPart(parts, "yes")
+    assertEquals(listOf("Yes.", "yes"), parts)
+  }
+
+  @Test
+  fun addPart_comparesWholeWords() {
+    val parts = mutableListOf("Tom")
+    ContinuousRecognition.addPart(parts, "Tomorrow is fine")
+    assertEquals(listOf("Tom", "Tomorrow is fine"), parts)
+  }
+
+  @Test
+  fun addPart_keepsAPartThatRepeatsOnlyTheLastPart() {
+    val parts = mutableListOf("Hello there.", "Thank you")
+    ContinuousRecognition.addPart(parts, "Thank you very much")
+    assertEquals(listOf("Hello there.", "Thank you", "Thank you very much"), parts)
+  }
+
   /** Recognition with the own-sound filter on, counting the times speech is reported. */
   private fun filteredRecognition() =
     ContinuousRecognition(

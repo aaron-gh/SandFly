@@ -174,7 +174,7 @@ internal class ContinuousRecognition(
     partial = ""
     errors = 0
     if (text.isNotEmpty()) {
-      parts.add(text)
+      addPart(parts, text)
       onSpeech()
     }
     if (stopping || once) finish() else listen(newPart = true)
@@ -187,14 +187,14 @@ internal class ContinuousRecognition(
     partial = ""
     errors = 0
     if (text.isNotEmpty()) {
-      parts.add(text)
+      addPart(parts, text)
       onSpeech()
     }
   }
 
   override fun onEndOfSegmentedSession() {
     if (finished) return
-    if (partial.isNotBlank()) parts.add(partial.trim())
+    if (partial.isNotBlank()) addPart(parts, partial.trim())
     partial = ""
     if (stopping || once) finish() else listen(newPart = true)
   }
@@ -214,7 +214,7 @@ internal class ContinuousRecognition(
       // Silence: wait for more speech, unless the user has stopped.
       SpeechRecognizer.ERROR_NO_MATCH,
       SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
-        if (partial.isNotBlank()) parts.add(partial.trim())
+        if (partial.isNotBlank()) addPart(parts, partial.trim())
         partial = ""
         if (stopping || once) finish() else listen(newPart = true)
       }
@@ -227,7 +227,7 @@ internal class ContinuousRecognition(
         }
       else -> {
         LogUtils.w(TAG, "Speech recognition error %d", error)
-        if (partial.isNotBlank()) parts.add(partial.trim())
+        if (partial.isNotBlank()) addPart(parts, partial.trim())
         partial = ""
         if (parts.isNotEmpty()) finish() else fail(error)
       }
@@ -262,21 +262,60 @@ internal class ContinuousRecognition(
 
   override fun onEvent(eventType: Int, params: Bundle?) {}
 
-  private companion object {
-    const val TAG = "ContinuousRecognition"
-    const val PAUSE_MS = 10_000L
+  internal companion object {
+    private const val TAG = "ContinuousRecognition"
+
+    /**
+     * Adds [text], the text of a part, to [parts]. Some recognizers give each part with the text of
+     * all the parts before it; such a part replaces them, so that the earlier text isn't typed again.
+     * Words are compared without case and punctuation, as the recognizer can punctuate the earlier
+     * text differently the second time. A part that only repeats the earlier text is kept, as the
+     * user may have said it again.
+     */
+    @JvmStatic
+    fun addPart(parts: MutableList<String>, text: String) {
+      if (parts.isNotEmpty()) {
+        val before = words(parts.joinToString(" "))
+        val now = words(text)
+        if (before.isNotEmpty() && now.size > before.size && now.subList(0, before.size) == before) {
+          LogUtils.i(TAG, "Part repeats the %d parts before it; replacing them", parts.size)
+          parts.clear()
+        }
+      }
+      parts.add(text)
+    }
+
+    /** The words of [text]: its runs of letters and digits, in lower case. */
+    private fun words(text: String): List<String> {
+      val words = ArrayList<String>()
+      val word = StringBuilder()
+      var i = 0
+      while (i <= text.length) {
+        val cp = if (i < text.length) text.codePointAt(i) else ' '.code
+        if (Character.isLetterOrDigit(cp)) {
+          word.appendCodePoint(Character.toLowerCase(cp))
+        } else if (word.isNotEmpty()) {
+          words += word.toString()
+          word.setLength(0)
+        }
+        i += if (i < text.length) Character.charCount(cp) else 1
+      }
+      return words
+    }
+
+    private const val PAUSE_MS = 10_000L
     /** The pause that ends recognition [once], as for the other ways of recognizing. */
-    const val ONCE_PAUSE_MS = AiDictation.LISTEN_PAUSE_MS
+    private const val ONCE_PAUSE_MS = AiDictation.LISTEN_PAUSE_MS
     // Longer than AudioCapture records, so that only stop() ends the session.
-    const val SESSION_MS = 60 * 60 * 1000L
-    const val STOP_WAIT_MS = 5_000L
-    const val RETRY_DELAY_MS = 300L
-    const val MAX_ERRORS = 5
+    private const val SESSION_MS = 60 * 60 * 1000L
+    private const val STOP_WAIT_MS = 5_000L
+    private const val RETRY_DELAY_MS = 300L
+    private const val MAX_ERRORS = 5
     /**
      * A start or end of speech reported this soon after a part is restarted is the recognizer's own
      * start sound rather than the user's voice: Google's recognizer reports that as speech, and it
      * would restart the caller's silence timeout forever.
      */
-    const val OWN_SOUND_MS = 1_000L
+    private const val OWN_SOUND_MS = 1_000L
   }
 }
