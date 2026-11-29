@@ -11,6 +11,7 @@ Each screen of items has Export to file and Import from file. Export to file on 
 | Items | Screen |
 | --- | --- |
 | Macros | Settings > Macros |
+| Gestures | Settings > Gestures (exports the gesture layout in use as a gesture profile) |
 | Gesture profiles | Settings > Gestures > Gesture profiles |
 | Gestures in apps | Settings > Gestures > Gestures in apps |
 | Keyboard shortcuts in apps | Settings > Keyboard shortcuts > Keyboard shortcuts in apps |
@@ -144,6 +145,8 @@ A condition is a list of tests. Tests are joined with "and"; a test with `"or": 
 ```
 
 A gesture left out of `gestures` runs what it runs without the profile. `swipesBeforeLift` is optional: Recognize swipes before lifting in this profile. The name Default is taken.
+
+Export to file on the Gestures screen writes the gesture layout in use as one gesture profile, named after the layout, with every gesture. Import from file on the Gestures screen gives the gestures of the file's first gesture profile to the gesture layout in use, instead of adding a profile; gestures left out keep their commands, and `swipesBeforeLift` and the other profiles are not read.
 
 ## Keymaps
 

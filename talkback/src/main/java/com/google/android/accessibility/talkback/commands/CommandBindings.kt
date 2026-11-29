@@ -124,26 +124,30 @@ object CommandBindings {
       }
       .filter { it.gestures.isNotEmpty() || it.subcategories.isNotEmpty() }
 
+  /** Returns the gesture set in use, 0 while there is only one. */
+  @JvmStatic
+  fun gestureSet(context: Context, prefs: SharedPreferences): Int =
+    if (
+      GestureShortcutMapping.isGestureSetEnabled(
+        context,
+        prefs,
+        R.string.pref_multiple_gesture_set_key,
+        R.bool.pref_multiple_gesture_set_default,
+      )
+    ) {
+      SharedPreferencesUtils.getIntFromStringPref(
+        prefs,
+        context.resources,
+        R.string.pref_gesture_set_key,
+        R.string.pref_gesture_set_value_default,
+      )
+    } else {
+      0
+    }
+
   private fun slots(context: Context, preferences: List<GestureListPreference>): List<GestureSlot> {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-    val gestureSet =
-      if (
-        GestureShortcutMapping.isGestureSetEnabled(
-          context,
-          prefs,
-          R.string.pref_multiple_gesture_set_key,
-          R.bool.pref_multiple_gesture_set_default,
-        )
-      ) {
-        SharedPreferencesUtils.getIntFromStringPref(
-          prefs,
-          context.resources,
-          R.string.pref_gesture_set_key,
-          R.string.pref_gesture_set_value_default,
-        )
-      } else {
-        0
-      }
+    val gestureSet = gestureSet(context, prefs)
     // Two-finger swipes scroll on their own while multi-finger gestures work, unless SandFly
     // handles them.
     val reserved =

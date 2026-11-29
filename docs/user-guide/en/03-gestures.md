@@ -187,6 +187,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 - **Search**: finds a gesture by its name or by the command it runs, and opens its list of commands.
 - **Practice gestures**: opens a page where SandFly says what each gesture you make does. See [](#gestures-practice).
 - **Reset gesture settings**: see [](#gestures-reset).
+- **Export to file** and **Import from file**: see [](#gestures-files).
 - **Gesture layout** and **Handle two-finger swipes in SandFly**: see [](#gestures-layout) and [](#gestures-two-finger-swipes).
 - The timing settings: see [](#gestures-timing).
 - **Recognize swipes before lifting**: see [](#gestures-swipes-before-lift).
@@ -263,6 +264,12 @@ You can also give a command a gesture from the **Commands** screen; see [](#comm
 ### Reset gestures {#gestures-reset}
 
 **Gestures** > **Reset gesture settings** sets every gesture of the gesture layout in use back to its default command, after the **Reset gestures?** dialog. Choose **Reset** to confirm. Gestures in apps, gesture profiles and the other settings on the screen don't change.
+
+### Export and import gestures {#gestures-files}
+
+**Gestures** > **Export to file** saves every gesture of the gesture layout in use to an item file, as a gesture profile named after the layout, such as **SandFly gestures**. Every gesture in the file has its command, so the file can be shared, or imported on **Gestures** > **Gesture profiles** as a profile.
+
+**Gestures** > **Import from file** opens the **Replace gestures?** dialog. Choose **Import from file**, then choose the file. The gestures of the first gesture profile in the file replace those of the gesture layout in use. Gestures that the file leaves out, or sets to **Default**, don't change. Other gesture profiles in the file aren't imported; other items, such as macros, are. See [](#profiles-item-files).
 
 ### Gestures in apps {#gestures-in-apps}
 

@@ -35,10 +35,17 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Export to file and Import from file on a screen of items: writes a file that [ItemFiles] made,
- * and imports one, then calls [onImported] on the main thread. Make it while [fragment] is created,
- * as its file pickers are registered then.
+ * and imports one, then calls [onImported] on the main thread. With [intoGestureLayout], a file's
+ * gesture profile goes to the Gestures screen, as [ItemFiles.import] says. Make it while [fragment]
+ * is created, as its file pickers are registered then.
  */
-class ItemFileLauncher(private val fragment: Fragment, private val onImported: () -> Unit) {
+class ItemFileLauncher
+@JvmOverloads
+constructor(
+  private val fragment: Fragment,
+  private val intoGestureLayout: Boolean = false,
+  private val onImported: () -> Unit,
+) {
 
   private val create =
     fragment.registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -72,7 +79,7 @@ class ItemFileLauncher(private val fragment: Fragment, private val onImported: (
     executor.execute {
       val result =
         try {
-          readText(context, uri, ItemFiles.MAX_BYTES)?.let { ItemFiles.import(context, it) }
+          readText(context, uri, ItemFiles.MAX_BYTES)?.let { ItemFiles.import(context, it, intoGestureLayout) }
             ?: ItemFiles.Result.NotRead
         } catch (e: Throwable) {
           ItemFiles.Result.NotRead

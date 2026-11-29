@@ -10,6 +10,10 @@
     <string name="gesture_layout_blackberry">BlackBerry gestures</string>
     <!-- Title of the dialog shown the first time SandFly starts, which chooses the gesture layout. -->
     <string name="gesture_layout_dialog_title">Choose gestures</string>
+    <!-- Title of the dialog that Import from file on the Gestures screen opens before the file is chosen. The gestures of the file replace those of the gesture layout in use. -->
+    <string name="gesture_layout_import_title">Replace gestures?</string>
+    <!-- Message of the dialog that Import from file on the Gestures screen opens. %1$s is the gesture layout in use, such as SandFly gestures. -->
+    <string name="gesture_layout_import_message">Gestures in the file replace those of <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Gestures that the file leaves out don\'t change.</string>
     <!-- Title of the switch on the Gestures screen. On, two-finger swipes run the commands assigned to them; off, they scroll in the app. -->
     <string name="title_pref_handle_two_finger_swipes">Handle two-finger swipes in SandFly</string>
     <!-- Label for the preference that assigns an action to a four-finger tap on the top half of the screen. -->

@@ -23,6 +23,7 @@ import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacte
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.actor.voicecommands.CustomVoiceCommands
 import com.google.android.accessibility.talkback.gesture.AppGestures
+import com.google.android.accessibility.talkback.gesture.GestureLayout
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
 import com.google.android.accessibility.talkback.keyboard.CustomKeymaps
 import com.google.android.accessibility.talkback.keyboard.KeyCombo
@@ -293,6 +294,49 @@ class ItemFilesTest {
     assertTrue("| `pref_shortcut_up` |" in reference)
     assertTrue("| `READ_FROM_TOP` |" in reference)
     assertTrue("| `pref_vibration` |" in reference)
+  }
+
+  @Test
+  fun exportedGestureLayoutSetsEveryGestureAndImportsAsAProfile() {
+    prefs.edit().putString("pref_shortcut_up", "READ_FROM_TOP").commit()
+    val file = JSONObject(ItemFiles.exportGestureLayout(context))
+    val item = file.getJSONArray("gestureProfiles").getJSONObject(0)
+    assertEquals(context.getString(R.string.gesture_layout_sandfly), item.getString("name"))
+    val gestures = item.getJSONObject("gestures")
+    assertEquals(ItemFiles.gestures(context).size, gestures.length())
+    assertEquals("READ_FROM_TOP", gestures.getString("pref_shortcut_up"))
+    assertEquals(context.getString(R.string.pref_shortcut_down_default), gestures.getString("pref_shortcut_down"))
+
+    prefs.edit().clear().commit()
+    imported(file.toString())
+    val profile = GestureProfiles.read(prefs).single()
+    assertEquals("READ_FROM_TOP", profile.gestures["pref_shortcut_up"])
+    assertEquals(context.getString(R.string.pref_shortcut_down_default), profile.gestures["pref_shortcut_down"])
+  }
+
+  @Test
+  fun importIntoGestureLayoutChangesTheLayoutInUse() {
+    GestureLayout.select(prefs, GestureLayout.VOICEOVER)
+    prefs.edit().putString("pref_shortcut_left_voiceover", "READ_FROM_TOP").putString("pref_shortcut_right_voiceover", "READ_FROM_TOP").commit()
+    val next = context.getString(R.string.shortcut_value_next)
+    val result =
+      ItemFiles.import(
+        context,
+        """{"gestureProfiles":[
+             {"name":"Mine","gestures":{"pref_shortcut_up":"READ_FROM_TOP","pref_shortcut_right":"$next"}},
+             {"name":"Other","gestures":{}}]}""",
+        intoGestureLayout = true,
+      ) as ItemFiles.Result.Imported
+    assertEquals(2, result.gestures)
+    assertTrue(context.getString(R.string.item_file_problem_other_profiles) in result.problems)
+    assertTrue(GestureProfiles.read(prefs).isEmpty())
+    assertEquals("READ_FROM_TOP", prefs.getString("pref_shortcut_up_voiceover", null))
+    // Back to the layout's own command, which is the default.
+    assertFalse(prefs.contains("pref_shortcut_right_voiceover"))
+    // Left out of the file.
+    assertEquals("READ_FROM_TOP", prefs.getString("pref_shortcut_left_voiceover", null))
+    assertFalse(prefs.contains("pref_shortcut_up"))
+    assertTrue(ItemFiles.describe(context, result).startsWith(context.getString(R.string.item_file_imported, "2 gestures")))
   }
 
   @Test
