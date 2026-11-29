@@ -716,6 +716,30 @@ class JumpToNextRowTest {
     assertEquals(other, FocusProcessorForLogicalNavigation.itemParentOf(other, node()))
   }
 
+  @Test
+  fun restoredFirstVisibleRowMayStartBelowTheViewportTop() {
+    val list = node()
+    val viewport = Rect(0, 0, 100, 100)
+    val first = node(list)
+    first.unwrap().setBoundsInScreen(Rect(0, 16, 100, 64))
+    node(list).unwrap().setBoundsInScreen(Rect(0, 64, 100, 100))
+
+    assertTrue(FocusProcessorForLogicalNavigation.isFirstVisibleChild(list, first, viewport, 16))
+  }
+
+  @Test
+  fun partlyVisibleRowAboveRestoredRowKeepsItFromBeingTheFirstRow() {
+    val list = node()
+    val viewport = Rect(0, 0, 100, 100)
+    node(list).unwrap().setBoundsInScreen(Rect(0, 0, 100, 16))
+    val restored = node(list)
+    restored.unwrap().setBoundsInScreen(Rect(0, 16, 100, 64))
+
+    assertFalse(
+      FocusProcessorForLogicalNavigation.isFirstVisibleChild(list, restored, viewport, 16)
+    )
+  }
+
   private fun node(parent: AccessibilityNodeInfoCompat? = null): AccessibilityNodeInfoCompat {
     val raw = AccessibilityNodeInfo.obtain()
     // Distinct sources keep the nodes unequal.
