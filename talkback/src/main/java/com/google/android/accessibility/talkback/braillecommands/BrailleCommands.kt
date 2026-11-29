@@ -260,13 +260,21 @@ object BrailleCommands {
    * profile was deleted.
    */
   @JvmStatic
-  fun label(context: Context, prefs: SharedPreferences, value: String?): String? {
+  fun label(context: Context, prefs: SharedPreferences, value: String?): String? =
+    profileName(context, prefs, value)?.let {
+      context.getString(R.string.shortcut_use_braille_command_profile, it)
+    }
+
+  /**
+   * Returns the name of the profile that the command [value] changes to, or Default, or null when
+   * it isn't one of these commands or its profile was deleted.
+   */
+  @JvmStatic
+  fun profileName(context: Context, prefs: SharedPreferences, value: String?): String? {
     if (!isAction(value)) return null
     val id = idOf(value!!)
-    val name =
-      if (id.isEmpty()) context.getString(R.string.gesture_profile_default)
-      else read(prefs).profiles.firstOrNull { it.id == id }?.name ?: return null
-    return context.getString(R.string.shortcut_use_braille_command_profile, name)
+    return if (id.isEmpty()) context.getString(R.string.gesture_profile_default)
+    else read(prefs).profiles.firstOrNull { it.id == id }?.name
   }
 
   /** Returns a new profile's ID. */

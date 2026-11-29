@@ -88,9 +88,14 @@ object OpenAppActions {
 
   /** Returns "Open" and the app's name, or null when [value] isn't one of these actions. */
   @JvmStatic
-  fun label(context: Context, value: String?): String? {
+  fun label(context: Context, value: String?): String? =
+    name(context, value)?.let { context.getString(R.string.shortcut_open_app, it) }
+
+  /** Returns the name of the app [value] opens, or null when [value] isn't one of these actions. */
+  @JvmStatic
+  fun name(context: Context, value: String?): String? {
     val component = component(value) ?: return null
-    return context.getString(R.string.shortcut_open_app, appName(context.packageManager, component))
+    return appName(context.packageManager, component).toString()
   }
 
   private fun appName(packageManager: PackageManager, component: ComponentName): CharSequence =
