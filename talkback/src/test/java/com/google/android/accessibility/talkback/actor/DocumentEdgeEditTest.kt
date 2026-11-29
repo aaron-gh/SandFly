@@ -18,6 +18,8 @@ package com.google.android.accessibility.talkback.actor
 
 import com.google.android.accessibility.talkback.actor.voicecommands.VoiceTextRanges.Plan
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
@@ -57,6 +59,14 @@ class DocumentEdgeEditTest {
     assertEquals(Plan.AtEdge(end = true), DocumentEdgeEdit.plan(text, 25, 25, copy = true, end = true))
     assertEquals(Plan.AtEdge(end = false), DocumentEdgeEdit.plan(text, 0, 0, copy = false, end = false))
     assertEquals(Plan.AtEdge(end = true), DocumentEdgeEdit.plan("", 0, 0, copy = false, end = true))
+  }
+
+  @Test
+  fun deleteNeedsAFocusedFieldWithACursor() {
+    assertTrue(DocumentEdgeEdit.hasKnownCursor(true, 3, 3))
+    assertFalse(DocumentEdgeEdit.hasKnownCursor(true, -1, -1))
+    assertFalse(DocumentEdgeEdit.hasKnownCursor(true, 0, -1))
+    assertFalse(DocumentEdgeEdit.hasKnownCursor(false, 0, 0))
   }
 
   @Test

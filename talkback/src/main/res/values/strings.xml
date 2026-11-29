@@ -3143,6 +3143,8 @@
     <string name="shortcut_delete_to_start_of_document">Delete to start of document</string>
     <!-- Label for the command that deletes the text from the cursor to the end of the text in the focused edit box. [CHAR_LIMIT=NONE] -->
     <string name="shortcut_delete_to_end_of_document">Delete to end of document</string>
+    <!-- Spoken when Delete to start of document or Delete to end of document isn't run because the edit box isn't being typed in or reports no cursor position. [CHAR_LIMIT=NONE] -->
+    <string name="document_edge_edit_no_cursor">No cursor in this field</string>
     <!-- Label for the command that says how many characters and words the text in the focused edit box has. [CHAR LIMIT=NONE] -->
     <string name="shortcut_character_count">Character count</string>
     <!-- Spoken by the Character count command: the length of the text in the focused edit box. %1$s is the number of characters, such as "12 characters", %2$s the number of words, such as "3 words". [CHAR LIMIT=NONE] -->
