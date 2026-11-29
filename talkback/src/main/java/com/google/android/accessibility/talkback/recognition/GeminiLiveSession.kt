@@ -52,6 +52,8 @@ internal class GeminiLiveSession(
   @Volatile private var pending = false
   /** Whether any of the answer to the frame in [pending] came. */
   private var answerStarted = false
+  /** Whether the answer to the frame in [pending] is dropped, as it was for an old question. */
+  private var dropAnswer = false
   @Volatile private var lastRequest = -REQUEST_INTERVAL_MS
   private val timeout = Runnable {
     LogUtils.w(TAG, "No answer in time (ready=%s)", ready)
@@ -95,20 +97,31 @@ internal class GeminiLiveSession(
   override fun canRequest(): Boolean = ready && !closed && !pending &&
     SystemClock.elapsedRealtime() - lastRequest >= REQUEST_INTERVAL_MS
 
-  override fun describe(jpeg: String, modes: Set<RecognitionMode>, pointAbove: Boolean) {
+  override fun describe(jpeg: String, modes: Set<RecognitionMode>, pointAbove: Boolean, question: String) {
     if (!canRequest() || modes.none { it.usesAi }) return
     pending = true
     answerStarted = false
+    dropAnswer = false
     response.clear()
     lastRequest = SystemClock.elapsedRealtime()
     handler.postDelayed(timeout, RESPONSE_TIMEOUT_MS)
     LogUtils.d(TAG, "Sending a frame, %d bytes, for %s", jpeg.length, modes)
     if (socket.queueSize() > MAX_QUEUED_BYTES ||
         !socket.send(GeminiLiveProtocol.video(jpeg)) ||
-        !socket.send(GeminiLiveProtocol.request(modes, pointAbove))) {
+        !socket.send(GeminiLiveProtocol.request(modes, pointAbove, question))) {
       LogUtils.w(TAG, "Frame not sent, %d bytes queued", socket.queueSize())
       fail(R.string.live_recognition_connection_error)
     }
+  }
+
+  /**
+   * The answer that is on its way is dropped, and the next frame goes as soon as it is complete:
+   * a frame sent before then would mix the two answers.
+   */
+  override fun restart() {
+    if (closed) return
+    if (pending) dropAnswer = true
+    lastRequest = -REQUEST_INTERVAL_MS
   }
 
   private fun receive(message: String) {
@@ -173,7 +186,7 @@ internal class GeminiLiveSession(
     val age = SystemClock.elapsedRealtime() - lastRequest
     LogUtils.d(TAG, "Answer, %d characters, %d ms after its frame", result.length, age)
     // A slow answer must not describe an old frame as the current surroundings.
-    if (age <= MAX_RESULT_AGE_MS) {
+    if (age <= MAX_RESULT_AGE_MS && !dropAnswer) {
       AiResponseReport.record(result)
       onResult(result)
     }

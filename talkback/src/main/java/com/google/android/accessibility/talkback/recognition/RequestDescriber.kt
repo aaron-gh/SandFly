@@ -23,7 +23,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * Describes one frame at a time with a request that answers in text: to the on-device model, or
  * to the AI service in use. A new frame is taken once the answer to the last one is in.
  *
- * @param prompt the prompt for the modes and the side of the fingertip
+ * @param prompt the prompt for the modes, the side of the fingertip and the question of Ask
  * @param ask sends the prompt and the base64 JPEG, and calls back on the main thread with the
  *   answer, or a failure that is null when the request was cancelled
  * @param cancel stops the request that is running
@@ -33,7 +33,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  *   or [MAX_FAILURES] requests in a row failed
  */
 internal class RequestDescriber(
-  private val prompt: (Set<RecognitionMode>, Boolean) -> String,
+  private val prompt: (Set<RecognitionMode>, Boolean, String) -> String,
   private val ask: (String, String, (String?, GeminiFailure?) -> Unit) -> Unit,
   private val cancel: () -> Unit,
   private val minIntervalMs: Long,
@@ -50,14 +50,14 @@ internal class RequestDescriber(
   override fun canRequest(): Boolean =
     !closed && !pending && SystemClock.elapsedRealtime() - lastRequest >= minIntervalMs
 
-  override fun describe(jpeg: String, modes: Set<RecognitionMode>, pointAbove: Boolean) {
+  override fun describe(jpeg: String, modes: Set<RecognitionMode>, pointAbove: Boolean, question: String) {
     if (!canRequest() || modes.none { it.usesAi }) return
     pending = true
     val sentAt = SystemClock.elapsedRealtime()
     lastRequest = sentAt
     val id = ++request
     LogUtils.d(TAG, "Asking about a frame, %d bytes, for %s", jpeg.length, modes)
-    ask(prompt(modes, pointAbove), jpeg) { answer, failure ->
+    ask(prompt(modes, pointAbove, question), jpeg) { answer, failure ->
       if (!closed && id == request) answered(answer, failure, SystemClock.elapsedRealtime() - sentAt)
     }
   }
@@ -83,6 +83,17 @@ internal class RequestDescriber(
       close()
       onFailure(failure)
     }
+  }
+
+  override fun restart() {
+    if (closed) return
+    if (pending) {
+      // The answer of the cancelled request is dropped by its id.
+      request++
+      pending = false
+      cancel()
+    }
+    lastRequest = Long.MIN_VALUE / 2
   }
 
   override fun close() {

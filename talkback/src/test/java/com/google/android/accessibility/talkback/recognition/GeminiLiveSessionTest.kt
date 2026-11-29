@@ -188,6 +188,24 @@ class GeminiLiveSessionTest {
     session.close()
   }
 
+  @Test fun aNewQuestionDropsTheAnswerOnItsWayAndTheNextFrameGoesWhenItEnds() {
+    val session = connect()
+    receive("""{"setupComplete":{}}""")
+    session.describe("jpeg", setOf(RecognitionMode.ASK), true, "Is the light on?")
+    assertTrue(socket.sent.last().contains("Is the light on?"))
+    session.restart()
+    assertFalse(session.canRequest())
+    receive("""{"serverContent":{"outputTranscription":{"text":"Yes"},"generationComplete":true}}""")
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+    assertTrue(results.isEmpty())
+    assertTrue(session.canRequest())
+    session.describe("second", setOf(RecognitionMode.ASK), true, "Is the door open?")
+    receive("""{"serverContent":{"outputTranscription":{"text":"No"},"generationComplete":true}}""")
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+    assertEquals(listOf("No"), results)
+    session.close()
+  }
+
   @Test fun expiredSessionStopsWithExplicitRetryFeedback() {
     connect()
     receive("""{"goAway":{"timeLeft":"10s"}}""")

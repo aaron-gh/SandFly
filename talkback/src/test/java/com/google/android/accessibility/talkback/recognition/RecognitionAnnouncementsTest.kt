@@ -53,6 +53,22 @@ class RecognitionAnnouncementsTest {
     assertTrue(results.shouldSpeak("text", "New label", 5000))
   }
 
+  @Test fun askIsRequestedOnlyWithAQuestion() {
+    val enabled = setOf(RecognitionMode.TEXT, RecognitionMode.SCENES, RecognitionMode.ASK)
+    assertEquals(setOf(RecognitionMode.SCENES), RecognitionMode.aiRequests(enabled, " "))
+    assertEquals(setOf(RecognitionMode.SCENES, RecognitionMode.ASK), RecognitionMode.aiRequests(enabled, "Is it red?"))
+    assertTrue(RecognitionMode.aiRequests(setOf(RecognitionMode.ASK, RecognitionMode.COLORS), "").isEmpty())
+  }
+
+  @Test fun forgettingASourceLetsItsNextResultBeSpokenAtOnce() {
+    val results = RecognitionAnnouncements()
+    assertTrue(results.shouldSpeak("ai", "Yes", 1000))
+    assertTrue(results.shouldSpeak("text", "Exit", 1000))
+    results.forget("ai")
+    assertTrue(results.shouldSpeak("ai", "Yes", 2000))
+    assertFalse(results.shouldSpeak("text", "Exit", 2000))
+  }
+
   @Test fun restartingAllowsTheSameResultAgain() {
     val results = RecognitionAnnouncements()
     results.shouldSpeak("gemini", "A door", 1000)

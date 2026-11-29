@@ -63,6 +63,31 @@ class GeminiLiveProtocolTest {
       "Answer in one short sentence, in en-GB.", prompt)
   }
 
+  @Test fun askSendsTheQuestion() {
+    val prompt = JSONObject(GeminiLiveProtocol.request(setOf(RecognitionMode.ASK), true, " Is the light on? "))
+      .getJSONObject("realtimeInput").getString("text")
+    assertTrue(prompt.contains("Ask:"))
+    assertTrue(prompt.contains("\"Is the light on?\""))
+    assertFalse(prompt.contains("Scenes:"))
+  }
+
+  @Test fun askWithoutAQuestionIsLeftOutOfOtherModes() {
+    val prompt = GeminiLiveProtocol.imagePrompt(setOf(RecognitionMode.SCENES, RecognitionMode.ASK), true, "en", "")
+    assertTrue(prompt.contains("Scenes:"))
+    assertFalse(prompt.contains("Ask:"))
+  }
+
+  @Test(expected = IllegalArgumentException::class) fun askAloneWithoutAQuestionNeverCreatesARequest() {
+    GeminiLiveProtocol.request(setOf(RecognitionMode.ASK), true, " ")
+  }
+
+  @Test fun plainPromptEndsTheQuestionAsASentence() {
+    assertEquals("Find the exit sign. Answer in one short sentence, in en.",
+      GeminiLiveProtocol.plainPrompt(setOf(RecognitionMode.ASK), true, "en", "Find the exit sign"))
+    assertEquals("Is the light on? Answer in one short sentence, in en.",
+      GeminiLiveProtocol.plainPrompt(setOf(RecognitionMode.ASK), true, "en", "Is the light on?"))
+  }
+
   @Test(expected = IllegalArgumentException::class) fun textAloneNeverCreatesCloudRequest() {
     GeminiLiveProtocol.request(setOf(RecognitionMode.TEXT), true)
   }
