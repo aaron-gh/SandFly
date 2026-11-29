@@ -328,6 +328,7 @@ import com.google.android.accessibility.talkback.trainingcommon.PageConfig;
 import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
 import com.google.android.accessibility.talkback.trainingcommon.TutorialShortcuts;
 import com.google.android.accessibility.talkback.tutorial.TutorialHooks;
+import com.google.android.accessibility.talkback.report.PreferenceChangeLog;
 import com.google.android.accessibility.talkback.report.ProblemReportSender;
 import com.google.android.accessibility.talkback.report.ReportInbox;
 import com.google.android.accessibility.talkback.report.StallLog;
@@ -4539,6 +4540,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
 
     prefs.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
+    preferenceReload.cancel();
     prefs.unregisterOnSharedPreferenceChangeListener(analytics);
     // Profiles used in apps and contexts don't apply while SandFly is off.
     SettingsProfiles.onServiceStopped(this);
@@ -5938,10 +5940,33 @@ public class TalkBackService extends AccessibilityServiceCompat
     return getResources().getBoolean(R.bool.skip_tutorial_in_launching);
   }
 
+  /**
+   * Reloads the settings for preference changes: at once for a lone change, and once for all the
+   * changes that follow it before the main thread gets to the next one.
+   */
+  private final Handler preferenceReloadHandler = new Handler(Looper.getMainLooper());
+
+  private final CoalescedReload preferenceReload =
+      new CoalescedReload(
+          runnable -> {
+            preferenceReloadHandler.post(runnable);
+            return Unit.INSTANCE;
+          },
+          runnable -> {
+            preferenceReloadHandler.removeCallbacks(runnable);
+            return Unit.INSTANCE;
+          },
+          keys -> {
+            reloadPreferences(
+                CoalescedReload.keyFor(keys, getString(R.string.pref_cache_keyboard_keys)));
+            return Unit.INSTANCE;
+          });
+
   /** Reloads preferences whenever their values change. */
   private final OnSharedPreferenceChangeListener sharedPreferenceChangeListener =
       (prefs, key) -> {
         LogUtils.d(TAG, "A shared preference changed: %s", key);
+        PreferenceChangeLog.onChanged(key);
         // The prepared announcements may have been worked out with the setting as it was, such as
         // a verbosity setting changed from the reading controls.
         PreparedFocusSpeech.clear("setting changed");
@@ -5959,7 +5984,7 @@ public class TalkBackService extends AccessibilityServiceCompat
         if (SettingsProfiles.isWriting()) {
           return;
         }
-        reloadPreferences(key);
+        preferenceReload.onChanged(key);
       };
 
   /**
