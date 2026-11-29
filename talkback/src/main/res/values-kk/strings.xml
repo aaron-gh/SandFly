@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Түсінілмеген фразалар</string>
     <string name="title_pref_voice_phrases_not_understood">Түсінілмеген фразаларды сақтау</string>
     <string name="voice_phrases_not_understood_listed">Түсінілмеген фразаларға қосылды.</string>
+    <string name="title_pref_popup_voice">Қалқымалы хабарларға арналған дауыс</string>
+    <string name="title_pref_popup_over_speech">Қалқымалы хабарларды SandFly сөйлеуінің үстінен оқу</string>
+    <string name="title_pref_popup_queue">Қалқымалы хабарларды кезекке қою</string>
 </resources>

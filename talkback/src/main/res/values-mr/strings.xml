@@ -2970,4 +2970,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="voice_phrases_not_understood">न समजलेले वाक्यांश</string>
     <string name="title_pref_voice_phrases_not_understood">न समजलेले वाक्यांश सेव्ह करा</string>
     <string name="voice_phrases_not_understood_listed">“न समजलेले वाक्यांश” मध्ये जोडले.</string>
+    <string name="title_pref_popup_voice">पॉपअपसाठी व्हॉइस</string>
+    <string name="title_pref_popup_over_speech">SandFly च्या स्पीचवर पॉपअप वाचा</string>
+    <string name="title_pref_popup_queue">पॉपअप रांगेत ठेवा</string>
 </resources>

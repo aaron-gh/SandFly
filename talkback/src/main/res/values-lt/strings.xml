@@ -2991,4 +2991,7 @@
     <string name="voice_phrases_not_understood">Nesuprastos frazės</string>
     <string name="title_pref_voice_phrases_not_understood">Išsaugoti nesuprastas frazes</string>
     <string name="voice_phrases_not_understood_listed">Pridėta prie „Nesuprastos frazės“.</string>
+    <string name="title_pref_popup_voice">Iššokančiųjų pranešimų balsas</string>
+    <string name="title_pref_popup_over_speech">Skaityti iššokančiuosius pranešimus kartu su SandFly kalba</string>
+    <string name="title_pref_popup_queue">Įtraukti iššokančiuosius pranešimus į eilę</string>
 </resources>

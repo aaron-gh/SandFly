@@ -2968,4 +2968,7 @@
     <string name="voice_phrases_not_understood">Anlaşılmayan ifadələr</string>
     <string name="title_pref_voice_phrases_not_understood">Anlaşılmayan ifadələri yadda saxlayın</string>
     <string name="voice_phrases_not_understood_listed">Anlaşılmayan ifadələrə əlavə edildi.</string>
+    <string name="title_pref_popup_voice">Açılan mesajlar üçün səs</string>
+    <string name="title_pref_popup_over_speech">Açılan mesajları SandFly nitqinin üzərindən oxuyun</string>
+    <string name="title_pref_popup_queue">Açılan mesajları növbəyə qoyun</string>
 </resources>

@@ -2991,4 +2991,7 @@
     <string name="voice_phrases_not_understood">Nerazumljene fraze</string>
     <string name="title_pref_voice_phrases_not_understood">Shranjevanje nerazumljenih fraz</string>
     <string name="voice_phrases_not_understood_listed">Dodano med Nerazumljene fraze.</string>
+    <string name="title_pref_popup_voice">Glas za pojavna sporočila</string>
+    <string name="title_pref_popup_over_speech">Branje pojavnih sporočil čez govor SandFly</string>
+    <string name="title_pref_popup_queue">Postavljanje pojavnih sporočil v čakalno vrsto</string>
 </resources>

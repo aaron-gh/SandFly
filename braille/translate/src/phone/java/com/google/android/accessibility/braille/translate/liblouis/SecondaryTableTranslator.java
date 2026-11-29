@@ -24,6 +24,7 @@ import com.google.android.accessibility.braille.translate.TranslationResult;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.lang.Character.UnicodeScript;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -49,7 +50,10 @@ public class SecondaryTableTranslator implements BrailleTranslator {
 
   /** The characters that a table defines. */
   interface CharacterDefinitions {
-    /** Whether the table defines each UTF-16 unit of [text], or null if that isn't known. */
+    /**
+     * Whether the table defines each UTF-16 unit of [text], or null if that isn't known. Both units
+     * of a surrogate pair, such as an emoji, get the answer for the whole character.
+     */
     @Nullable
     boolean[] defined(String text);
 
@@ -66,11 +70,11 @@ public class SecondaryTableTranslator implements BrailleTranslator {
   /** Null until the secondary table's tables are checked. */
   @Nullable private volatile Boolean secondaryUsable;
 
-  /** Whether the main table defines each character, as last checked. */
-  private final Map<Character, Boolean> cache =
+  /** Whether the main table defines each character, by code point, as last checked. */
+  private final Map<Integer, Boolean> cache =
       new LinkedHashMap<>(16, 0.75f, /* accessOrder= */ true) {
         @Override
-        protected boolean removeEldestEntry(Map.Entry<Character, Boolean> eldest) {
+        protected boolean removeEldestEntry(Map.Entry<Integer, Boolean> eldest) {
           return size() > MAX_CACHED_CHARACTERS;
         }
       };
@@ -239,50 +243,68 @@ public class SecondaryTableTranslator implements BrailleTranslator {
     return true;
   }
 
-  /** Whether the main table defines each character of [text], or null if unknown. */
+  /**
+   * Whether the main table defines each UTF-16 unit of [text], or null if unknown. Characters are
+   * checked and kept by code point, so that both units of a surrogate pair, such as an emoji, get
+   * the answer for the whole character, and two emoji that share a first unit don't share it.
+   */
   @Nullable
   private boolean[] mainDefined(String text) {
     boolean[] defined = new boolean[text.length()];
-    Set<Character> unknown = new LinkedHashSet<>();
+    Set<Integer> unknown = new LinkedHashSet<>();
     synchronized (cache) {
       int generation = mainDefinitions.generation();
       if (generation != cacheGeneration) {
         cache.clear();
         cacheGeneration = generation;
       }
-      for (int i = 0; i < text.length(); i++) {
-        Boolean known = cache.get(text.charAt(i));
+      for (int i = 0; i < text.length(); ) {
+        int codePoint = text.codePointAt(i);
+        int end = i + Character.charCount(codePoint);
+        Boolean known = cache.get(codePoint);
         if (known == null) {
-          unknown.add(text.charAt(i));
+          unknown.add(codePoint);
         } else {
-          defined[i] = known;
+          Arrays.fill(defined, i, end, known);
         }
+        i = end;
       }
     }
     if (unknown.isEmpty()) {
       return defined;
     }
     StringBuilder chars = new StringBuilder(unknown.size());
-    for (char c : unknown) {
-      chars.append(c);
+    int[] starts = new int[unknown.size()];
+    int index = 0;
+    for (int codePoint : unknown) {
+      // A lone high surrogate before a lone low one would be checked as one character.
+      if (chars.length() > 0 && Character.isHighSurrogate(chars.charAt(chars.length() - 1))) {
+        chars.append(' ');
+      }
+      starts[index++] = chars.length();
+      chars.appendCodePoint(codePoint);
     }
     // Checked outside the cache's lock, since liblouis's lock is held while tables are written.
     boolean[] checked = mainDefinitions.defined(chars.toString());
     if (checked == null || checked.length != chars.length()) {
       return null;
     }
-    Map<Character, Boolean> found = new LinkedHashMap<>();
-    for (int i = 0; i < chars.length(); i++) {
-      found.put(chars.charAt(i), checked[i]);
+    Map<Integer, Boolean> found = new LinkedHashMap<>();
+    index = 0;
+    for (int codePoint : unknown) {
+      found.put(codePoint, checked[starts[index++]]);
     }
     synchronized (cache) {
       cache.putAll(found);
     }
-    for (int i = 0; i < text.length(); i++) {
-      Boolean known = found.get(text.charAt(i));
+    for (int i = 0; i < text.length(); ) {
+      int codePoint = text.codePointAt(i);
+      int end = i + Character.charCount(codePoint);
+      Boolean known = found.get(codePoint);
       if (known != null) {
-        defined[i] = known;
+        Arrays.fill(defined, i, end, known);
       }
+      i = end;
     }
     return defined;
   }

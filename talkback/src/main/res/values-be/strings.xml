@@ -2989,4 +2989,7 @@
     <string name="voice_phrases_not_understood">Незразумелыя фразы</string>
     <string name="title_pref_voice_phrases_not_understood">Захоўваць незразумелыя фразы</string>
     <string name="voice_phrases_not_understood_listed">Дададзена ў «Незразумелыя фразы».</string>
+    <string name="title_pref_popup_voice">Голас для ўсплывальных паведамленняў</string>
+    <string name="title_pref_popup_over_speech">Чытаць усплывальныя паведамленні паверх маўлення SandFly</string>
+    <string name="title_pref_popup_queue">Ставіць усплывальныя паведамленні ў чаргу</string>
 </resources>

@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Mõistmata fraasid</string>
     <string name="title_pref_voice_phrases_not_understood">Salvesta mõistmata fraasid</string>
     <string name="voice_phrases_not_understood_listed">Lisatud loendisse Mõistmata fraasid.</string>
+    <string name="title_pref_popup_voice">Hääl hüpikteadete jaoks</string>
+    <string name="title_pref_popup_over_speech">Loe hüpikteated ette SandFly kõne peale</string>
+    <string name="title_pref_popup_queue">Pane hüpikteated järjekorda</string>
 </resources>

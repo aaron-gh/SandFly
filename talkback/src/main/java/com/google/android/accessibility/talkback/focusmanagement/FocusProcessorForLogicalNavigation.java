@@ -5569,7 +5569,11 @@ public class FocusProcessorForLogicalNavigation {
       AccessibilityNodeInfoCompat item = itemAtRow(list, restoring ? jump.original() : jump.wanted());
       if (item != null && item.refresh()) {
         AccessibilityNodeInfoCompat target = wholeRowFocus(list, item, jump, restoring);
-        if (target != null && (!restoring || matchesRestoredPivot(target, callback.pivot))) {
+        boolean revealClippedRow =
+            target == null && !restoring && !callback.requestedPreviousRowReveal
+                && canRevealClippedPreviousRow(list, item, jump);
+        if ((target != null && (!restoring || matchesRestoredPivot(target, callback.pivot)))
+            || revealClippedRow) {
           AccessibilityNodeInfoCompat focus =
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
           if (focus != null && !focus.equals(callback.pivot)
@@ -5578,34 +5582,49 @@ public class FocusProcessorForLogicalNavigation {
             resetScrollRecord(eventId);
             return;
           }
-          scrollCallback = null;
-          if (!restoring) {
-            if (setAccessibilityFocusInternal(target, callback.sourceAction, eventId)) {
+          if (target == null) {
+            callback.requestedPreviousRowReveal = true;
+            if (showOnScreen(item, eventId)) {
+              // The indexed scroll found the right row, but the list clipped it at the bottom.
+              // Let the app reveal the missing part and verify the row before focusing it.
+              LogUtils.d(TAG, "Revealing clipped previous row %d.", jump.wanted());
+              retries = PREVIOUS_ROW_CHECKS;
+            }
+          } else {
+            scrollCallback = null;
+            if (!restoring) {
+              if (!setAccessibilityFocusInternal(target, callback.sourceAction, eventId)) {
+                restoreBeforePaging(callback, listInfo, eventId);
+              }
               return;
             }
-            restoreBeforePaging(callback, listInfo, eventId);
+            resetScrollRecord(eventId);
+            swipePivotRow = rowOf(target);
+            if (!autoScroll(
+                    listInfo, target,
+                    NavigationAction.Builder.copy(callback.sourceAction)
+                        .setAutoScrollAttempt(1).build(),
+                    eventId)
+                && !target.equals(focus)
+                && !setAccessibilityFocusInternal(target, callback.sourceAction, eventId)) {
+              finishFailedPreviousRowJump(jump, eventId);
+            }
             return;
           }
-          resetScrollRecord(eventId);
-          autoScroll(
-              listInfo, target,
-              NavigationAction.Builder.copy(callback.sourceAction).setAutoScrollAttempt(1).build(),
-              eventId);
-          return;
         }
       }
     }
     if (retries > 0) {
+      int remaining = retries - 1;
       earlyScrollCheckHandler.postDelayed(
-          () -> checkPreviousRowJump(callback, listInfo, eventId, retries - 1, restoring),
+          () -> checkPreviousRowJump(callback, listInfo, eventId, remaining, restoring),
           EARLY_SCROLL_RETRY_MS);
       return;
     }
     if (!restoring) {
       restoreBeforePaging(callback, listInfo, eventId);
     } else {
-      scrollCallback = null;
-      resetScrollRecord(eventId);
+      finishFailedPreviousRowJump(jump, eventId);
     }
   }
 
@@ -5613,10 +5632,7 @@ public class FocusProcessorForLogicalNavigation {
   private @Nullable AccessibilityNodeInfoCompat wholeRowFocus(
       AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat item,
       PreviousRowJump jump, boolean restoring) {
-    CollectionItemInfoCompat info = item.getCollectionItemInfo();
-    if (info == null || info.getRowSpan() != 1 || info.getColumnIndex() != 0
-        || info.getRowIndex() != (restoring ? jump.original() : jump.wanted())
-        || !item.isVisibleToUser() || item.isScrollable() || hasExplicitRowOrder(item)) {
+    if (!isSimpleIndexedRow(item, restoring ? jump.original() : jump.wanted())) {
       return null;
     }
     Rect viewport = new Rect();
@@ -5628,9 +5644,9 @@ public class FocusProcessorForLogicalNavigation {
     if (!viewport.equals(jump.viewport()) || size.isEmpty()
         || !isShownWhole(size, shown, viewport) || size.height() != shown.height()
         || size.width() != shown.width() || size.height() >= viewport.height()
-        // The app can resize the original row while the list is moving. Its index and alignment
-        // still anchor the previous viewport, and the caller verifies the focus target.
-        || (restoring && shown.top != viewport.top)) {
+        // A list can bring back its first row with an inset, for example when it reaches its end.
+        || (restoring && shown.top != viewport.top
+            && !isFirstVisibleChild(list, item, viewport, shown.top))) {
       return null;
     }
     TraversalStrategy strategy =
@@ -5641,6 +5657,59 @@ public class FocusProcessorForLogicalNavigation {
             NavigationTarget.TARGET_DEFAULT, strategy.getSpeakingNodesCache()));
     return target == null || hasExplicitRowOrder(target) || hasPartsTakingFocus(item, target)
         ? null : target;
+  }
+
+  @SuppressWarnings("deprecation") // Compares the visible strip with the full row.
+  private static boolean canRevealClippedPreviousRow(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat item, PreviousRowJump jump) {
+    if (!isSimpleIndexedRow(item, jump.wanted())
+        || !AccessibilityNodeInfoUtils.supportsAction(
+            item, AccessibilityActionCompat.ACTION_SHOW_ON_SCREEN.getId())) {
+      return false;
+    }
+    Rect viewport = new Rect();
+    list.getBoundsInScreen(viewport);
+    if (!viewport.equals(jump.viewport())) {
+      return false;
+    }
+    Rect visible = new Rect();
+    Rect full = new Rect();
+    item.getBoundsInScreen(visible);
+    item.getBoundsInParent(full);
+    return clippedFocusedRowDelta(viewport, visible, full) > 0;
+  }
+
+  private static boolean isSimpleIndexedRow(AccessibilityNodeInfoCompat item, int row) {
+    CollectionItemInfoCompat info = item.getCollectionItemInfo();
+    return info != null && info.getRowSpan() == 1 && info.getColumnIndex() == 0
+        && info.getRowIndex() == row && item.isVisibleToUser() && !item.isScrollable()
+        && !hasExplicitRowOrder(item);
+  }
+
+  @VisibleForTesting
+  static boolean isFirstVisibleChild(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat item, Rect viewport, int top) {
+    int count = list.getChildCount();
+    if (count > MAX_LIST_CHILDREN_CHECKED) {
+      return false;
+    }
+    Rect bounds = new Rect();
+    boolean found = false;
+    for (int index = 0; index < count; index++) {
+      AccessibilityNodeInfoCompat child = list.getChild(index);
+      if (child == null) {
+        return false;
+      }
+      if (child.equals(item)) {
+        found = true;
+      } else if (child.isVisibleToUser()) {
+        child.getBoundsInScreen(bounds);
+        if (!bounds.isEmpty() && bounds.top <= top && Rect.intersects(viewport, bounds)) {
+          return false;
+        }
+      }
+    }
+    return found;
   }
 
   private static boolean hasExplicitRowOrder(AccessibilityNodeInfoCompat node) {
@@ -5669,8 +5738,24 @@ public class FocusProcessorForLogicalNavigation {
       earlyScrollCheckHandler.post(
           () -> checkPreviousRowJump(restore, listInfo, eventId, PREVIOUS_ROW_CHECKS, true));
     } else {
-      scrollCallback = null;
-      resetScrollRecord(eventId);
+      finishFailedPreviousRowJump(jump, eventId);
+    }
+  }
+
+  private void finishFailedPreviousRowJump(PreviousRowJump jump, EventId eventId) {
+    scrollCallback = null;
+    resetScrollRecord(eventId);
+    if (deferredNavigations.isEmpty()) {
+      return;
+    }
+    AccessibilityNodeInfoCompat focus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    ListRow row = focus != null && focus.isVisibleToUser() ? rowOf(focus) : null;
+    if (row == null || !row.list().equals(jump.list())) {
+      // The waiting swipes belonged to this list. A container or window is not their starting row.
+      LogUtils.d(TAG, "Dropping %d waiting swipes after a failed row restore.",
+          deferredNavigations.size());
+      deferredNavigations.clear();
     }
   }
 
@@ -9827,6 +9912,7 @@ public class FocusProcessorForLogicalNavigation {
     private boolean isJump;
     private boolean verifyingTextRow;
     private @Nullable PreviousRowJump previousRowJump;
+    private boolean requestedPreviousRowReveal;
 
     AutoScrollCallback(
         FocusProcessorForLogicalNavigation parent,

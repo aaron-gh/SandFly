@@ -312,6 +312,7 @@ data class ScriptManifest(
             speak = it.speak?.let(text),
             state = it.state?.let(text),
             hint = it.hint?.let(text),
+            read = it.read.map { part -> part.copy(before = part.before?.let(text)) },
             actions =
               it.actions.map { action ->
                 action.copy(title = text(action.title), text = action.text?.let(text))

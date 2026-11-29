@@ -3016,4 +3016,7 @@
     <string name="voice_phrases_not_understood">العبارات غير المفهومة</string>
     <string name="title_pref_voice_phrases_not_understood">حفظ العبارات غير المفهومة</string>
     <string name="voice_phrases_not_understood_listed">تمت الإضافة إلى العبارات غير المفهومة.</string>
+    <string name="title_pref_popup_voice">الصوت للرسائل المنبثقة</string>
+    <string name="title_pref_popup_over_speech">قراءة الرسائل المنبثقة فوق كلام SandFly</string>
+    <string name="title_pref_popup_queue">وضع الرسائل المنبثقة في قائمة انتظار</string>
 </resources>

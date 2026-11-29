@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Mga pariralang hindi naintindihan</string>
     <string name="title_pref_voice_phrases_not_understood">I-save ang mga pariralang hindi naintindihan</string>
     <string name="voice_phrases_not_understood_listed">Idinagdag sa Mga pariralang hindi naintindihan.</string>
+    <string name="title_pref_popup_voice">Boses para sa mga popup</string>
+    <string name="title_pref_popup_over_speech">Basahin ang mga popup habang nagsasalita ang SandFly</string>
+    <string name="title_pref_popup_queue">I-queue ang mga popup</string>
 </resources>

@@ -2960,4 +2960,7 @@
     <string name="voice_phrases_not_understood">วลีที่ไม่เข้าใจ</string>
     <string name="title_pref_voice_phrases_not_understood">บันทึกวลีที่ไม่เข้าใจ</string>
     <string name="voice_phrases_not_understood_listed">เพิ่มลงในวลีที่ไม่เข้าใจแล้ว</string>
+    <string name="title_pref_popup_voice">เสียงสำหรับป๊อปอัป</string>
+    <string name="title_pref_popup_over_speech">อ่านป๊อปอัปทับเสียงพูดของ SandFly</string>
+    <string name="title_pref_popup_queue">จัดคิวป๊อปอัป</string>
 </resources>

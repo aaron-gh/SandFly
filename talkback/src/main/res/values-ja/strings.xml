@@ -2957,4 +2957,7 @@
     <string name="voice_phrases_not_understood">認識できなかったフレーズ</string>
     <string name="title_pref_voice_phrases_not_understood">認識できなかったフレーズを保存</string>
     <string name="voice_phrases_not_understood_listed">「認識できなかったフレーズ」に追加しました。</string>
+    <string name="title_pref_popup_voice">ポップアップの音声</string>
+    <string name="title_pref_popup_over_speech">SandFly の読み上げ中にポップアップを読み上げる</string>
+    <string name="title_pref_popup_queue">ポップアップをキューに入れる</string>
 </resources>

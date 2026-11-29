@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Φράσεις που δεν έγιναν κατανοητές</string>
     <string name="title_pref_voice_phrases_not_understood">Αποθήκευση φράσεων που δεν έγιναν κατανοητές</string>
     <string name="voice_phrases_not_understood_listed">Προστέθηκε στις Φράσεις που δεν έγιναν κατανοητές.</string>
+    <string name="title_pref_popup_voice">Φωνή για τα αναδυόμενα μηνύματα</string>
+    <string name="title_pref_popup_over_speech">Εκφώνηση αναδυόμενων μηνυμάτων πάνω από την ομιλία του SandFly</string>
+    <string name="title_pref_popup_queue">Τοποθέτηση αναδυόμενων μηνυμάτων σε ουρά</string>
 </resources>

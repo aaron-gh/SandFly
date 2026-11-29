@@ -2968,4 +2968,7 @@
     <string name="voice_phrases_not_understood">Nicht verstandene Sätze</string>
     <string name="title_pref_voice_phrases_not_understood">Nicht verstandene Sätze speichern</string>
     <string name="voice_phrases_not_understood_listed">Zu „Nicht verstandene Sätze“ hinzugefügt.</string>
+    <string name="title_pref_popup_voice">Stimme für Pop-ups</string>
+    <string name="title_pref_popup_over_speech">Pop-ups über die Sprachausgabe von SandFly vorlesen</string>
+    <string name="title_pref_popup_queue">Pop-ups in die Warteschlange stellen</string>
 </resources>

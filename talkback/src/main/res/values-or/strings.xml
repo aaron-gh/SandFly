@@ -2966,4 +2966,7 @@
     <string name="voice_phrases_not_understood">ବୁଝାଯାଇନଥିବା ବାକ୍ୟାଂଶ</string>
     <string name="title_pref_voice_phrases_not_understood">ବୁଝାଯାଇନଥିବା ବାକ୍ୟାଂଶ ସେଭ କରନ୍ତୁ</string>
     <string name="voice_phrases_not_understood_listed">ବୁଝାଯାଇନଥିବା ବାକ୍ୟାଂଶରେ ଯୋଡ଼ାଗଲା।</string>
+    <string name="title_pref_popup_voice">ପପଅପ ପାଇଁ ସ୍ୱର</string>
+    <string name="title_pref_popup_over_speech">SandFlyର ସ୍ପିଚ ସମୟରେ ପପଅପ ପଢ଼ନ୍ତୁ</string>
+    <string name="title_pref_popup_queue">ପପଅପକୁ ଧାଡ଼ିରେ ରଖନ୍ତୁ</string>
 </resources>

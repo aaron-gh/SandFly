@@ -1204,6 +1204,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     SpeechControl.detach();
     if (speechController != null) {
       speechController.setCommandVoice(null);
+      speechController.setPopupVoice(null);
     }
     NotificationReader.detach();
     if (callerAnnouncer != null) {
@@ -5961,6 +5962,10 @@ public class TalkBackService extends AccessibilityServiceCompat
    * [keyboard] ones changed.
    */
   public void onSettingsProfilesApplied(boolean keyboard) {
+    // The gestures skip the settings that profiles write, and are loaded here once instead.
+    if (gestureShortcutMapping != null) {
+      gestureShortcutMapping.onSettingsProfilesApplied();
+    }
     if (serviceState == ServiceStateListener.SERVICE_STATE_INACTIVE) {
       return;
     }
@@ -6059,6 +6064,7 @@ public class TalkBackService extends AccessibilityServiceCompat
           () -> isTouchInteracting);
       // The result of commands can be said in a voice profile, which the notification reader sets up.
       speechController.setCommandVoice(NotificationReader.commandVoice);
+      speechController.setPopupVoice(NotificationReader.popupVoice);
       NotificationListService.onSandFlyStarted(this);
     }
     if (scriptHost != null || pipeline == null || !UserManagerCompat.isUserUnlocked(this)) {

@@ -2968,4 +2968,7 @@
     <string name="voice_phrases_not_understood">नबुझिएका वाक्यांशहरू</string>
     <string name="title_pref_voice_phrases_not_understood">नबुझिएका वाक्यांशहरू सेभ गर्नुहोस्</string>
     <string name="voice_phrases_not_understood_listed">नबुझिएका वाक्यांशहरूमा थपियो।</string>
+    <string name="title_pref_popup_voice">पपअपका लागि आवाज</string>
+    <string name="title_pref_popup_over_speech">पपअपहरू SandFly को स्पिचमाथि पढ्नुहोस्</string>
+    <string name="title_pref_popup_queue">पपअपहरू लाइनमा राख्नुहोस्</string>
 </resources>

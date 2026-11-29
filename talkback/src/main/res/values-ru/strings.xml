@@ -2993,4 +2993,7 @@
     <string name="voice_phrases_not_understood">Нераспознанные фразы</string>
     <string name="title_pref_voice_phrases_not_understood">Сохранять нераспознанные фразы</string>
     <string name="voice_phrases_not_understood_listed">Добавлено в «Нераспознанные фразы».</string>
+    <string name="title_pref_popup_voice">Голос для всплывающих сообщений</string>
+    <string name="title_pref_popup_over_speech">Озвучивать всплывающие сообщения поверх речи SandFly</string>
+    <string name="title_pref_popup_queue">Ставить всплывающие сообщения в очередь</string>
 </resources>

@@ -2964,4 +2964,7 @@
     <string name="voice_phrases_not_understood">বুজি নোপোৱা বাক্যাংশ</string>
     <string name="title_pref_voice_phrases_not_understood">বুজি নোপোৱা বাক্যাংশ ছেভ কৰক</string>
     <string name="voice_phrases_not_understood_listed">বুজি নোপোৱা বাক্যাংশত যোগ কৰা হ’ল।</string>
+    <string name="title_pref_popup_voice">পপআপৰ বাবে কণ্ঠ</string>
+    <string name="title_pref_popup_over_speech">SandFlyৰ কথনৰ ওপৰত পপআপ পঢ়ক</string>
+    <string name="title_pref_popup_queue">পপআপসমূহ শাৰীত ৰাখক</string>
 </resources>

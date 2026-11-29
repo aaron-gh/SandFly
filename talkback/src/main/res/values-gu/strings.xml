@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">ન સમજાયેલા શબ્દસમૂહો</string>
     <string name="title_pref_voice_phrases_not_understood">ન સમજાયેલા શબ્દસમૂહો સાચવો</string>
     <string name="voice_phrases_not_understood_listed">ન સમજાયેલા શબ્દસમૂહોમાં ઉમેર્યું.</string>
+    <string name="title_pref_popup_voice">પૉપઅપ માટેનો અવાજ</string>
+    <string name="title_pref_popup_over_speech">SandFlyની સ્પીચ દરમિયાન પૉપઅપ વાંચો</string>
+    <string name="title_pref_popup_queue">પૉપઅપને કતારમાં રાખો</string>
 </resources>

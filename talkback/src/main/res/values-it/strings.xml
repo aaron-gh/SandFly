@@ -2977,4 +2977,7 @@
     <string name="voice_phrases_not_understood">Frasi non comprese</string>
     <string name="title_pref_voice_phrases_not_understood">Salva le frasi non comprese</string>
     <string name="voice_phrases_not_understood_listed">Aggiunta a Frasi non comprese.</string>
+    <string name="title_pref_popup_voice">Voce per i messaggi popup</string>
+    <string name="title_pref_popup_over_speech">Leggi i messaggi popup durante il parlato di SandFly</string>
+    <string name="title_pref_popup_queue">Metti in coda i messaggi popup</string>
 </resources>

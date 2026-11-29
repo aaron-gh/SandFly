@@ -116,7 +116,8 @@ public class LibLouisTranslator implements BrailleTranslator {
 
   /**
    * Whether the table, with its custom characters, defines each UTF-16 unit of [text], or null if
-   * the tables aren't extracted or don't compile.
+   * the tables aren't extracted or don't compile. Both units of a surrogate pair get the answer for
+   * the whole character.
    */
   @Nullable
   boolean[] definedCharacters(String text) {

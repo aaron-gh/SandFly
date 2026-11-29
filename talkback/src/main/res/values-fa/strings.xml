@@ -2968,4 +2968,7 @@
     <string name="voice_phrases_not_understood">عبارت‌های نامفهوم</string>
     <string name="title_pref_voice_phrases_not_understood">ذخیره عبارت‌های نامفهوم</string>
     <string name="voice_phrases_not_understood_listed">به عبارت‌های نامفهوم اضافه شد.</string>
+    <string name="title_pref_popup_voice">صدا برای پیام‌های بازشو</string>
+    <string name="title_pref_popup_over_speech">خواندن پیام‌های بازشو روی گفتار SandFly</string>
+    <string name="title_pref_popup_queue">قرار دادن پیام‌های بازشو در صف</string>
 </resources>

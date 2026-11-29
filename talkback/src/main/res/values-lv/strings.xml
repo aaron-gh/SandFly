@@ -2962,4 +2962,7 @@
     <string name="voice_phrases_not_understood">Nesaprastās frāzes</string>
     <string name="title_pref_voice_phrases_not_understood">Saglabāt nesaprastās frāzes</string>
     <string name="voice_phrases_not_understood_listed">Pievienota sarakstam “Nesaprastās frāzes”.</string>
+    <string name="title_pref_popup_voice">Uznirstošo paziņojumu balss</string>
+    <string name="title_pref_popup_over_speech">Lasīt uznirstošos paziņojumus vienlaikus ar SandFly runu</string>
+    <string name="title_pref_popup_queue">Ievietot uznirstošos paziņojumus rindā</string>
 </resources>

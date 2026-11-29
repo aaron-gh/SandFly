@@ -2958,4 +2958,7 @@
     <string name="voice_phrases_not_understood">未能理解的語句</string>
     <string name="title_pref_voice_phrases_not_understood">儲存未能理解的語句</string>
     <string name="voice_phrases_not_understood_listed">已加入「未能理解的語句」。</string>
+    <string name="title_pref_popup_voice">彈出訊息的語音</string>
+    <string name="title_pref_popup_over_speech">在 SandFly 語音期間同時朗讀彈出訊息</string>
+    <string name="title_pref_popup_queue">將彈出訊息排隊</string>
 </resources>

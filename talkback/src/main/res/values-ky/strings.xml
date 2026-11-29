@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Түшүнүлбөгөн фразалар</string>
     <string name="title_pref_voice_phrases_not_understood">Түшүнүлбөгөн фразаларды сактоо</string>
     <string name="voice_phrases_not_understood_listed">«Түшүнүлбөгөн фразалар» тизмесине кошулду.</string>
+    <string name="title_pref_popup_voice">Калкып чыкма билдирүүлөр үчүн үн</string>
+    <string name="title_pref_popup_over_speech">Калкып чыкма билдирүүлөрдү SandFly кебинин үстүнөн окуу</string>
+    <string name="title_pref_popup_queue">Калкып чыкма билдирүүлөрдү кезекке коюу</string>
 </resources>

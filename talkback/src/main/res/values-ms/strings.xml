@@ -2959,4 +2959,7 @@
     <string name="voice_phrases_not_understood">Frasa tidak difahami</string>
     <string name="title_pref_voice_phrases_not_understood">Simpan frasa tidak difahami</string>
     <string name="voice_phrases_not_understood_listed">Ditambahkan pada Frasa tidak difahami.</string>
+    <string name="title_pref_popup_voice">Suara untuk mesej timbul</string>
+    <string name="title_pref_popup_over_speech">Baca mesej timbul serentak dengan pertuturan SandFly</string>
+    <string name="title_pref_popup_queue">Letakkan mesej timbul dalam baris gilir</string>
 </resources>

@@ -2959,4 +2959,7 @@
     <string name="voice_phrases_not_understood">인식하지 못한 문구</string>
     <string name="title_pref_voice_phrases_not_understood">인식하지 못한 문구 저장</string>
     <string name="voice_phrases_not_understood_listed">인식하지 못한 문구에 추가되었습니다.</string>
+    <string name="title_pref_popup_voice">팝업 음성</string>
+    <string name="title_pref_popup_over_speech">SandFly 음성과 동시에 팝업 읽기</string>
+    <string name="title_pref_popup_queue">팝업을 대기열에 넣기</string>
 </resources>

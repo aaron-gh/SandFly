@@ -2981,4 +2981,7 @@
     <string name="voice_phrases_not_understood">Нерозпізнані фрази</string>
     <string name="title_pref_voice_phrases_not_understood">Зберігати нерозпізнані фрази</string>
     <string name="voice_phrases_not_understood_listed">Додано до списку «Нерозпізнані фрази».</string>
+    <string name="title_pref_popup_voice">Голос для спливаючих повідомлень</string>
+    <string name="title_pref_popup_over_speech">Читати спливаючі повідомлення поверх мовлення SandFly</string>
+    <string name="title_pref_popup_queue">Ставити спливаючі повідомлення в чергу</string>
 </resources>

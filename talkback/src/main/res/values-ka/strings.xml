@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">გაუგებარი ფრაზები</string>
     <string name="title_pref_voice_phrases_not_understood">გაუგებარი ფრაზების შენახვა</string>
     <string name="voice_phrases_not_understood_listed">დაემატა გაუგებარ ფრაზებს.</string>
+    <string name="title_pref_popup_voice">ხმა ამომხტარი შეტყობინებებისთვის</string>
+    <string name="title_pref_popup_over_speech">ამომხტარი შეტყობინებების წაკითხვა SandFly-ის მეტყველების პარალელურად</string>
+    <string name="title_pref_popup_queue">ამომხტარი შეტყობინებების რიგში ჩაყენება</string>
 </resources>

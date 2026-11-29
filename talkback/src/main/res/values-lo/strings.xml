@@ -2959,4 +2959,7 @@
     <string name="voice_phrases_not_understood">ປະໂຫຍກທີ່ບໍ່ເຂົ້າໃຈ</string>
     <string name="title_pref_voice_phrases_not_understood">ບັນທຶກປະໂຫຍກທີ່ບໍ່ເຂົ້າໃຈ</string>
     <string name="voice_phrases_not_understood_listed">ເພີ່ມໃສ່ ປະໂຫຍກທີ່ບໍ່ເຂົ້າໃຈ ແລ້ວ.</string>
+    <string name="title_pref_popup_voice">ສຽງສຳລັບປັອບອັບ</string>
+    <string name="title_pref_popup_over_speech">ອ່ານປັອບອັບທັບການເວົ້າຂອງ SandFly</string>
+    <string name="title_pref_popup_queue">ຈັດປັອບອັບເຂົ້າຄິວ</string>
 </resources>

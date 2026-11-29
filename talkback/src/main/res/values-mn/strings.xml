@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Ойлгогдоогүй хэллэг</string>
     <string name="title_pref_voice_phrases_not_understood">Ойлгогдоогүй хэллэгийг хадгалах</string>
     <string name="voice_phrases_not_understood_listed">«Ойлгогдоогүй хэллэг»-т нэмсэн.</string>
+    <string name="title_pref_popup_voice">Гарч ирэх мессежийн дуу хоолой</string>
+    <string name="title_pref_popup_over_speech">Гарч ирэх мессежийг SandFly-н ярианы дээгүүр унших</string>
+    <string name="title_pref_popup_queue">Гарч ирэх мессежийг дараалалд оруулах</string>
 </resources>

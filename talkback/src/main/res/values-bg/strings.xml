@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Неразбрани фрази</string>
     <string name="title_pref_voice_phrases_not_understood">Запазване на неразбраните фрази</string>
     <string name="voice_phrases_not_understood_listed">Добавено към „Неразбрани фрази“.</string>
+    <string name="title_pref_popup_voice">Глас за изскачащите съобщения</string>
+    <string name="title_pref_popup_over_speech">Четене на изскачащите съобщения едновременно с говора на SandFly</string>
+    <string name="title_pref_popup_queue">Поставяне на изскачащите съобщения на опашка</string>
 </resources>

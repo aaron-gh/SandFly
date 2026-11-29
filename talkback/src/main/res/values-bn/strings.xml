@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">যে বাক্যাংশ বোঝা যায়নি</string>
     <string name="title_pref_voice_phrases_not_understood">বোঝা যায়নি এমন বাক্যাংশ সেভ করুন</string>
     <string name="voice_phrases_not_understood_listed">“যে বাক্যাংশ বোঝা যায়নি”-তে যোগ করা হয়েছে।</string>
+    <string name="title_pref_popup_voice">পপআপের জন্য ভয়েস</string>
+    <string name="title_pref_popup_over_speech">SandFly-এর স্পিচের উপর পপআপ পড়ুন</string>
+    <string name="title_pref_popup_queue">পপআপ সারিতে রাখুন</string>
 </resources>

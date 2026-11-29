@@ -2959,4 +2959,7 @@
     <string name="voice_phrases_not_understood">Frasa yang tidak dipahami</string>
     <string name="title_pref_voice_phrases_not_understood">Simpan frasa yang tidak dipahami</string>
     <string name="voice_phrases_not_understood_listed">Ditambahkan ke Frasa yang tidak dipahami.</string>
+    <string name="title_pref_popup_voice">Suara untuk pop-up</string>
+    <string name="title_pref_popup_over_speech">Bacakan pop-up bersamaan dengan ucapan SandFly</string>
+    <string name="title_pref_popup_queue">Antrekan pop-up</string>
 </resources>

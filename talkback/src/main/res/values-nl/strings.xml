@@ -2968,4 +2968,7 @@
     <string name="voice_phrases_not_understood">Niet begrepen zinnen</string>
     <string name="title_pref_voice_phrases_not_understood">Niet begrepen zinnen opslaan</string>
     <string name="voice_phrases_not_understood_listed">Toegevoegd aan Niet begrepen zinnen.</string>
+    <string name="title_pref_popup_voice">Stem voor pop-ups</string>
+    <string name="title_pref_popup_over_speech">Pop-ups over de spraak van SandFly voorlezen</string>
+    <string name="title_pref_popup_queue">Pop-ups in de wachtrij zetten</string>
 </resources>

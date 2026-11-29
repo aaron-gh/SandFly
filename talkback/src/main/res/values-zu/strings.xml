@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Imisho engaqondakalanga</string>
     <string name="title_pref_voice_phrases_not_understood">Londoloza imisho engaqondakalanga</string>
     <string name="voice_phrases_not_understood_listed">Kungezwe ku-Imisho engaqondakalanga.</string>
+    <string name="title_pref_popup_voice">Izwi lemilayezo eqhamukayo</string>
+    <string name="title_pref_popup_over_speech">Funda imilayezo eqhamukayo phezu kwenkulumo ye-SandFly</string>
+    <string name="title_pref_popup_queue">Faka imilayezo eqhamukayo kulayini</string>
 </resources>

@@ -2979,4 +2979,7 @@
     <string name="voice_phrases_not_understood">Expresii neînțelese</string>
     <string name="title_pref_voice_phrases_not_understood">Salvează expresiile neînțelese</string>
     <string name="voice_phrases_not_understood_listed">Adăugată la Expresii neînțelese.</string>
+    <string name="title_pref_popup_voice">Vocea pentru mesajele pop-up</string>
+    <string name="title_pref_popup_over_speech">Citește mesajele pop-up peste vorbirea SandFly</string>
+    <string name="title_pref_popup_queue">Pune mesajele pop-up în coadă</string>
 </resources>

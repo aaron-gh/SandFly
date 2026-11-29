@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">سمجھ میں نہ آنے والے فقرے</string>
     <string name="title_pref_voice_phrases_not_understood">سمجھ میں نہ آنے والے فقرے محفوظ کریں</string>
     <string name="voice_phrases_not_understood_listed">سمجھ میں نہ آنے والے فقروں میں شامل کیا گیا۔</string>
+    <string name="title_pref_popup_voice">پاپ اپ کے لیے آواز</string>
+    <string name="title_pref_popup_over_speech">پاپ اپ SandFly کی اسپیچ کے دوران ہی پڑھیں</string>
+    <string name="title_pref_popup_queue">پاپ اپ کو قطار میں رکھیں</string>
 </resources>

@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Frases non entendidas</string>
     <string name="title_pref_voice_phrases_not_understood">Gardar as frases non entendidas</string>
     <string name="voice_phrases_not_understood_listed">Engadida a Frases non entendidas.</string>
+    <string name="title_pref_popup_voice">Voz para as mensaxes emerxentes</string>
+    <string name="title_pref_popup_over_speech">Ler as mensaxes emerxentes por riba da voz de SandFly</string>
+    <string name="title_pref_popup_queue">Poñer en cola as mensaxes emerxentes</string>
 </resources>

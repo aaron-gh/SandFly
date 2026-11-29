@@ -2805,4 +2805,7 @@
     <string name="voice_phrases_not_understood">Nerozpoznané fráze</string>
     <string name="title_pref_voice_phrases_not_understood">Ukládat nerozpoznané fráze</string>
     <string name="voice_phrases_not_understood_listed">Přidáno do seznamu Nerozpoznané fráze.</string>
+    <string name="title_pref_popup_voice">Hlas pro vyskakovací zprávy</string>
+    <string name="title_pref_popup_over_speech">Číst vyskakovací zprávy přes řeč SandFly</string>
+    <string name="title_pref_popup_queue">Řadit vyskakovací zprávy do fronty</string>
 </resources>

@@ -20,13 +20,16 @@ import android.content.Context
 import android.graphics.Rect
 import android.text.TextUtils
 import androidx.annotation.RawRes
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.Role
 import com.google.android.accessibility.utils.traversal.ReorderedChildrenIterator
 import com.google.android.libraries.accessibility.utils.device.ScreenUtils
+import java.util.Locale
 
 /**
  * Control sounds, as in the Unspoken add-on for NVDA: each kind of control has its own sound,
@@ -178,8 +181,31 @@ object ControlSounds {
       className(node).contains("TabView") ||
       Role.getRole(parent) == Role.ROLE_TAB_BAR ||
       (parent?.let { className(it) } ?: "").contains("TabLayout") ||
-      // Compose describes its tabs only by this role description.
-      node.roleDescription?.toString().equals("tab", ignoreCase = true)
+      isTabDescription(node.roleDescription, TalkBackService.getInstance())
+
+  /**
+   * Whether [description] is the role description of a tab. Compose, and apps such as Instagram,
+   * describe their tabs only by it, in the language of the phone: "Tab" in English, "Karta" in
+   * Slovak. Android has no other way to tell. The word of the phone's language is SandFly's own
+   * name of the item type, from [context], which matches the apps' where the translations agree.
+   */
+  @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+  fun isTabDescription(description: CharSequence?, context: Context?): Boolean {
+    if (description.isNullOrEmpty()) return false
+    if (description.toString().equals("tab", ignoreCase = true)) return true
+    return context != null && description.toString().equals(tabWord(context), ignoreCase = true)
+  }
+
+  /** SandFly's word for a tab and the language it is in, kept until the language changes. */
+  @Volatile private var tabWord: Pair<Locale, String>? = null
+
+  private fun tabWord(context: Context): String {
+    val locale = context.resources.configuration.locales[0]
+    tabWord?.let { (kept, word) -> if (kept == locale) return word }
+    val word = context.getString(R.string.item_type_tab)
+    tabWord = locale to word
+    return word
+  }
 
   private fun chromeRole(node: AccessibilityNodeInfoCompat): String? =
     AccessibilityNodeInfoUtils.getChromeRole(node)?.toString()

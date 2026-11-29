@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">न समझे गए वाक्यांश</string>
     <string name="title_pref_voice_phrases_not_understood">न समझे गए वाक्यांश सेव करें</string>
     <string name="voice_phrases_not_understood_listed">न समझे गए वाक्यांश में जोड़ा गया.</string>
+    <string name="title_pref_popup_voice">पॉप-अप के लिए आवाज़</string>
+    <string name="title_pref_popup_over_speech">पॉप-अप SandFly की बोली के साथ-साथ पढ़ें</string>
+    <string name="title_pref_popup_queue">पॉप-अप को कतार में रखें</string>
 </resources>

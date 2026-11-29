@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Fraser som ikke ble forstått</string>
     <string name="title_pref_voice_phrases_not_understood">Lagre fraser som ikke ble forstått</string>
     <string name="voice_phrases_not_understood_listed">Lagt til i Fraser som ikke ble forstått.</string>
+    <string name="title_pref_popup_voice">Stemme for oppsprettmeldinger</string>
+    <string name="title_pref_popup_over_speech">Les oppsprettmeldinger over SandFlys tale</string>
+    <string name="title_pref_popup_queue">Sett oppsprettmeldinger i kø</string>
 </resources>

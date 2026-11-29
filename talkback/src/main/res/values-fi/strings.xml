@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Ymmärtämättömät fraasit</string>
     <string name="title_pref_voice_phrases_not_understood">Tallenna ymmärtämättömät fraasit</string>
     <string name="voice_phrases_not_understood_listed">Lisätty kohtaan Ymmärtämättömät fraasit.</string>
+    <string name="title_pref_popup_voice">Ponnahdusviestien ääni</string>
+    <string name="title_pref_popup_over_speech">Lue ponnahdusviestit SandFlyn puheen päälle</string>
+    <string name="title_pref_popup_queue">Aseta ponnahdusviestit jonoon</string>
 </resources>
