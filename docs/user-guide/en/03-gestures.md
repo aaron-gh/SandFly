@@ -193,7 +193,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 - The timing settings: see [](#gestures-timing).
 - **Recognize swipes before lifting**: see [](#gestures-swipes-before-lift).
 - **Use Android navigation gestures**: see [](#gestures-android-navigation).
-- **Gestures in apps**, **Gesture profiles** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-profiles) and [](#gestures-app-shortcuts).
+- **Gestures in apps**, **Gesture profiles**, **Quick Tasks** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-profiles), [](#gestures-quick-tasks) and [](#gestures-app-shortcuts).
 - The gesture categories: **1 finger**, **1 finger back-and-forth**, **1 finger angle**, **Edges**, **Corners**, **2 fingers**, **2 finger angle**, **3 fingers**, **4 fingers**, **Tap, then swipe** (with **2 fingers**, **3 fingers**, **4 fingers** and **2-finger tap, 1-finger swipe** inside it), **Fingerprint gestures**, **Back tap**, **Shake**, **Three-part swipes**, **Two-stroke swipes**, **Two-stroke swipes ending with back-and-forth or angle** and a **Two-stroke swipes starting with** category for each back-and-forth and angle swipe.
 
 The categories are collapsed. Activate a category to expand it. Each gesture in a category shows the command it runs.
@@ -212,7 +212,7 @@ The first time SandFly starts, it opens the **Choose gestures** dialog, where yo
 
 #### Quick Tasks {#gestures-quick-tasks}
 
-**Quick Tasks** is similar to Quick Tasks mode of the BlackBerry 10 Screen Reader. SandFly says "Quick Tasks", and for 3 seconds these gestures run these commands:
+**Quick Tasks** is similar to Quick Tasks mode of the BlackBerry 10 Screen Reader. SandFly says "Quick Tasks", and for 3 seconds the gestures of **Gestures** > **Quick Tasks** run the commands set there. By default, these gestures run these commands:
 
 | Gesture | Command |
 | --- | --- |
@@ -223,6 +223,8 @@ The first time SandFly starts, it opens the **Choose gestures** dialog, where yo
 | Two-finger tap | Hide or show screen |
 
 Each of these gestures gives another 3 seconds. Any other gesture ends Quick Tasks and runs its own command. When the time runs out, the phone vibrates. In the BlackBerry layout, Quick Tasks is swipe down then right. In other layouts, assign it on the **Gestures** screen; it's under **SandFly** on the **Commands** screen.
+
+**Gestures** > **Quick Tasks** lists the gestures in the categories of the **Gestures** screen, except back taps, shake and fingerprint gestures. Activate a gesture to choose its command in Quick Tasks. **Not in Quick Tasks**, at the top of the list, takes the gesture out of Quick Tasks. **Unassigned** makes it do nothing while Quick Tasks are on. **Reset Quick Tasks** sets the default gestures back. Two-finger swipes need **Handle two-finger swipes in SandFly**; see [](#gestures-two-finger-swipes).
 
 #### Handle two-finger swipes in SandFly {#gestures-two-finger-swipes}
 

@@ -39,6 +39,7 @@ import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
+import com.google.android.accessibility.talkback.gesture.QuickTasks;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.StringBuilderUtils;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
@@ -165,11 +166,12 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
 
   /**
    * Makes the gesture of preference key {@code key} run the command {@code value}, in its gesture
-   * profile for a row of a profile's screen.
+   * profile for a row of a profile's screen, and in Quick Tasks for a row of the Quick Tasks screen.
    */
   public static void save(Context context, String key, String value) {
     SharedPreferences sharedPreferences = SharedPreferencesUtils.getSharedPreferences(context);
-    if (!GestureProfiles.setRowValue(sharedPreferences, key, value)) {
+    if (!GestureProfiles.setRowValue(sharedPreferences, key, value)
+        && !QuickTasks.setRowValue(context, sharedPreferences, key, value)) {
       sharedPreferences.edit().putString(key, value).apply();
     }
   }
@@ -188,6 +190,10 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     @Nullable String profileValue = GestureProfiles.rowValue(prefs, getKey());
     if (profileValue != null) {
       return profileValue;
+    }
+    @Nullable String quickTaskValue = QuickTasks.rowValue(getContext(), prefs, getKey());
+    if (quickTaskValue != null) {
+      return quickTaskValue;
     }
     String targetValue = prefs.getString(getKey(), initialValue);
 
@@ -247,9 +253,15 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     notifyChanged();
   }
 
-  /** Returns Default, with the command that the gesture runs without the profile. */
+  /**
+   * Returns Default, with the command that the gesture runs without the profile, or Not in Quick
+   * Tasks on the Quick Tasks screen.
+   */
   private String defaultText() {
     Context context = getContext();
+    if (QuickTasks.isRowKey(getKey())) {
+      return context.getString(R.string.quick_tasks_not_included);
+    }
     if (commandWithoutProfile == null) {
       return context.getString(R.string.gesture_profile_default);
     }
@@ -281,11 +293,13 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
 
   /**
    * Returns the text of the Default row, or null when the preference isn't a row of a gesture
-   * profile and the list has no Default row.
+   * profile or of the Quick Tasks screen and the list has no Default row.
    */
   @Nullable
   String getDefaultRowText() {
-    return GestureProfiles.isRowKey(getKey()) ? defaultText() : null;
+    return GestureProfiles.isRowKey(getKey()) || QuickTasks.isRowKey(getKey())
+        ? defaultText()
+        : null;
   }
 
   private void populateActionItems() {

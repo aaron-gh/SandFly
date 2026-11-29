@@ -124,6 +124,7 @@ import com.google.android.accessibility.talkback.gesture.HoverlessWindows;
 import com.google.android.accessibility.talkback.gesture.KeyboardExploration;
 import com.google.android.accessibility.talkback.gesture.KeyboardHover;
 import com.google.android.accessibility.talkback.gesture.PinchTracker;
+import com.google.android.accessibility.talkback.gesture.QuickTasks;
 import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift;
 import com.google.android.accessibility.talkback.gesture.SyntheticTouches;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
@@ -2537,10 +2538,15 @@ public class TouchInteractionMonitor
     return assigned;
   }
 
-  /** Returns whether the gesture runs a command, or a running script binds it. */
+  /**
+   * Returns whether the gesture runs a command, is a gesture of Quick Tasks while they are on, or a
+   * running script binds it.
+   */
   private boolean isGestureAssigned(int gestureId) {
     GestureShortcutMapping mapping = service.getGestureShortcutMapping();
-    return (mapping != null && mapping.isAssigned(gestureId))
+    return (mapping != null
+            && (mapping.isAssigned(gestureId)
+                || QuickTasks.takesGesture(mapping.getGestureKey(gestureId))))
         || Scripts.bindsGesture(gestureId)
         || GestureTrainerHooks.isPractised(gestureId);
   }
