@@ -195,6 +195,10 @@ The setting needs gesture recognition by SandFly. See [Gestures recognized by Sa
 
 In TalkBack, a one-finger swipe has to move 1 cm within 0.15 seconds; a slower start becomes touch exploration. **Gestures** > **Gesture start time** sets this time from 0.15 to 2 seconds, 0.15 seconds by default. It needs gesture recognition by SandFly, and isn't on watches.
 
+### Tap and hold time
+
+In TalkBack, tap and hold gestures run after Android's touch and hold delay. **Gestures** > **Tap and hold time** sets this time for the one-finger double-tap and hold, multi-finger tap and hold gestures and corner holds, from 0.2 to 2 seconds, **System default** by default. Holds with 2, 3 or 4 fingers last at least 0.25, 0.35 or 0.45 seconds. Holding 2 fingers for 5 seconds to turn SandFly off isn't changed. It needs gesture recognition by SandFly, and isn't on watches.
+
 ## Gestures
 
 For every gesture and its settings, see the user guide chapter [Gestures](docs/user-guide/en/03-gestures.md).
@@ -288,7 +292,7 @@ Under **Gestures** > **Corners**, each corner of the screen has five one-finger 
 A corner with no command works as usual. In a corner with a command, taps that SandFly doesn't use are ordinary taps: a tap still waits for a second tap and then explores, and a double tap still activates. A double tap waits for a third tap only while the corner has a triple-tap command. A touch that moves, adds a finger or rests without a hold gesture is an ordinary touch, so that swipes and edge gestures from the corner still work. Corner gestures don't start on the keyboard.
 
 - **Corner size**: the size of the square at each corner, from 0.5 to 2 cm. The default is **Same as edge width**.
-- **Corner tap time limit**: how long a tap in a corner can stay down before it counts as a hold, from 0.15 to 0.5 seconds. The default is **System default**.
+- **Corner tap time limit**: how long a tap in a corner can stay down before it counts as a hold, from 0.15 to 0.5 seconds. The default is **System default**. A tap whose hold gesture has a command is that hold after **Tap and hold time** when that is shorter.
 
 Not on watches.
 

@@ -246,6 +246,69 @@ class AttemptAnalyzerTest {
   }
 
   @Test
+  fun longFirstTapOfATwoFingerDoubleTap_isHeldLongAtTheTapTimeout() {
+    // The multi-finger tap matcher allows 2 x 100 ms, whatever the tap and hold time.
+    val exercise =
+      Exercise(AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP, Shape.Taps(2, 2, hold = false))
+    val first = touch(tap(0, 400f, 1000f, 300), tap(0, 500f, 1000f, 300).withId(1))
+    val second = touch(tap(400, 400f, 1000f, 60), tap(400, 500f, 1000f, 60).withId(1))
+    val report = analyzer.analyze(exercise, listOf(first, second), emptyList())
+    val finding = report.problems.single { it.kind == FindingKind.TAP_HELD_LONG }
+    assertEquals(300f, finding.value)
+    assertEquals(200f, finding.limit)
+  }
+
+  @Test
+  fun longFirstTapOfADoubleTap_isHeldLongAtTheTapTimeout() {
+    val exercise =
+      Exercise(AccessibilityService.GESTURE_DOUBLE_TAP, Shape.Taps(1, 2, hold = false))
+    val taps = listOf(touch(tap(0, 500f, 500f, 150)), touch(tap(250, 505f, 500f, 60)))
+    val report = analyzer.analyze(exercise, taps, emptyList())
+    val finding = report.problems.single { it.kind == FindingKind.TAP_HELD_LONG }
+    assertEquals(100f, finding.limit)
+  }
+
+  @Test
+  fun shortTapAndHoldTime_threeFingerHoldWaitsPastTheTapTimeout() {
+    val shortHold =
+      TrainerLimits(
+        pxPerCm = 100f,
+        touchSlopPx = 20f,
+        doubleTapSlopPx = 100f,
+        tapTimeoutMs = 100,
+        longPressMs = 200,
+        multiTapGapMs = 250,
+        multiFingerTapGapMs = 300,
+        swipeStartMs = 150,
+        swipeContinueMs = 350,
+        edgeZonePx = 50f,
+        edgeFirstStagePx = 100f,
+        edgeSecondStagePx = 400f,
+        cornerSizePx = 50f,
+        cornerTapMs = 100,
+        screenWidth = 1000,
+        screenHeight = 2000,
+      )
+    val shape = Shape.Taps(3, 2, hold = true)
+    assertEquals(350L, shortHold.holdMs(shape))
+    assertEquals(500L, limits.holdMs(shape))
+    assertEquals(5000L, limits.holdMs(Shape.Taps(2, 1, hold = true)))
+    val exercise = Exercise(AccessibilityService.GESTURE_3_FINGER_DOUBLE_TAP_AND_HOLD, shape)
+    val first = touch(*(0..2).map { tap(0, 300f + it * 150f, 1000f, 60).withId(it) }.toTypedArray())
+    // Held 300 ms from the last landing to the first lifting.
+    val held =
+      touch(
+        tap(150, 300f, 1000f, 320),
+        tap(160, 450f, 1000f, 320).withId(1),
+        tap(170, 600f, 1000f, 300).withId(2),
+      )
+    val report = AttemptAnalyzer(shortHold).analyze(exercise, listOf(first, held), emptyList())
+    val finding = report.problems.single { it.kind == FindingKind.HOLD_TOO_SHORT }
+    assertEquals(300f, finding.value)
+    assertEquals(350f, finding.limit)
+  }
+
+  @Test
   fun cornerDoubleTapAndHold_checksTheHoldNotTheTapTime() {
     val exercise =
       Exercise(

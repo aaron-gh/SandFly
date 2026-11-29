@@ -97,9 +97,15 @@ public final class GestureConfiguration {
   }
 
   /** The shortest and longest tap and hold times the setting offers. */
-  private static final int MIN_TAP_HOLD_TIME_MS = 100;
+  private static final int MIN_TAP_HOLD_TIME_MS = 200;
 
-  private static final int MAX_TAP_HOLD_TIME_MS = 5000;
+  private static final int MAX_TAP_HOLD_TIME_MS = 2000;
+
+  /**
+   * How much longer than its tap timeout a multi-finger tap and hold waits, so that a tap the
+   * multi-finger tap matcher still accepts lifts before the hold completes.
+   */
+  public static final int MULTI_FINGER_HOLD_MARGIN_MS = 50;
 
   // 0 while tap and hold gestures use Android's touch and hold delay.
   private static volatile int tapHoldTimeMs = 0;
@@ -120,6 +126,24 @@ public final class GestureConfiguration {
   public static void setTapHoldTimeMs(int timeMs) {
     tapHoldTimeMs =
         timeMs >= MIN_TAP_HOLD_TIME_MS && timeMs <= MAX_TAP_HOLD_TIME_MS ? timeMs : 0;
+  }
+
+  /**
+   * Returns how long the fingers of a {@code fingerCount}-finger tap may stay down, from the last
+   * landing, for the multi-finger tap matcher to accept the tap.
+   */
+  public static int multiFingerTapLiftTimeoutMs(int fingerCount) {
+    return fingerCount * ViewConfiguration.getTapTimeout();
+  }
+
+  /**
+   * Returns how long the last tap of a {@code fingerCount}-finger tap and hold is held, from the
+   * last landing, before the gesture completes: the tap and hold time, but at least a little longer
+   * than {@link #multiFingerTapLiftTimeoutMs}, so that a tap isn't taken for a hold.
+   */
+  public static int multiFingerTapHoldTimeMs(int fingerCount) {
+    return Math.max(
+        getTapHoldTimeMs(), multiFingerTapLiftTimeoutMs(fingerCount) + MULTI_FINGER_HOLD_MARGIN_MS);
   }
 
   /**

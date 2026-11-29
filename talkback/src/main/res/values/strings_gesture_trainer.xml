@@ -277,6 +277,8 @@
   <string name="gesture_trainer_tip_back_tap_moving">Hold the phone still for a moment before tapping, and hold it loosely so that your hand doesn\'t move it.</string>
   <string name="gesture_trainer_tip_back_tap_screen_touched">Keep your fingers off the screen while you tap the back: hold the phone by its sides.</string>
   <string name="gesture_trainer_tip_back_taps_too_slow">Tap faster, one tap right after another.</string>
+  <!-- Settings advice in the gesture trainer results, above a button that opens the setting. %1$s is the title of the Tap and hold time setting. -->
+  <string name="gesture_trainer_advice_tap_hold">The fingers lift too soon on the last tap. A shorter <xliff:g id="setting">%1$s</xliff:g> allows a shorter hold.</string>
   <string name="gesture_trainer_advice_swipe_hold">The finger lifts too soon after the swipe. A shorter <xliff:g id="setting">%1$s</xliff:g> allows a shorter hold.</string>
   <string name="gesture_trainer_advice_back_tap_sensitivity">Back taps are light. A higher <xliff:g id="setting">%1$s</xliff:g> detects lighter taps, and may detect bumps as taps.</string>
   <string name="gesture_trainer_finding_turned_in_pinch">The fingers turned <xliff:g id="degrees">%1$.0f</xliff:g> degrees, and from <xliff:g id="limit">%2$.0f</xliff:g> degrees the movement is a rotation.</string>
