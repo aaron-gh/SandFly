@@ -396,6 +396,96 @@ public class VoiceProfilesTest {
     assertFalse(prefs.values.containsKey(SpeechEqualizer.onKey(id)));
   }
 
+  @Test
+  public void outputsUseTheEffectsOfAllOutputsUntilSeparate() {
+    SpeechEqualizer.Output speaker = SpeechEqualizer.Output.SPEAKER;
+    SpeechEqualizer.save(prefs, "", SpeechEqualizer.Preset.DEEP_BASS.equalizerValues());
+    assertEquals(
+        SpeechEqualizer.Preset.DEEP_BASS.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", speaker));
+
+    SpeechEqualizer.setSeparate(prefs, "", speaker, true);
+    // Separate effects start as those of all outputs.
+    assertEquals(
+        SpeechEqualizer.Preset.DEEP_BASS.equalizerValues(),
+        SpeechEqualizer.readValues(prefs, "", speaker));
+    SpeechEqualizer.save(prefs, "", SpeechEqualizer.Preset.SMALL_SPEAKER.equalizerValues(), speaker);
+
+    assertEquals(
+        SpeechEqualizer.Preset.SMALL_SPEAKER.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", speaker));
+    assertEquals(
+        SpeechEqualizer.Preset.DEEP_BASS.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", SpeechEqualizer.Output.BLUETOOTH));
+    assertEquals(
+        SpeechEqualizer.Preset.DEEP_BASS.equalizerValues(), SpeechEqualizer.readValues(prefs, ""));
+
+    // Off keeps the output's own effects for later.
+    SpeechEqualizer.setSeparate(prefs, "", speaker, false);
+    assertEquals(
+        SpeechEqualizer.Preset.DEEP_BASS.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", speaker));
+    SpeechEqualizer.setSeparate(prefs, "", speaker, true);
+    assertEquals(
+        SpeechEqualizer.Preset.SMALL_SPEAKER.equalizerValues(),
+        SpeechEqualizer.inUse(prefs, "", speaker));
+
+    // Use voice effects turns every output's effects off.
+    SpeechEqualizer.setOn(prefs, "", false);
+    assertNull(SpeechEqualizer.inUse(prefs, "", speaker));
+  }
+
+  @Test
+  public void outputEffectsAreKeysOfTheirVoice() {
+    String id = create("Reading", "com.example.eloquence");
+    for (SpeechEqualizer.Output output : SpeechEqualizer.Output.values()) {
+      assertTrue(SpeechEqualizer.isKey(SpeechEqualizer.key("", output)));
+      assertTrue(SpeechEqualizer.isKey(SpeechEqualizer.key(id, output)));
+      assertTrue(VoiceProfiles.isProfileKey(SpeechEqualizer.key(id, output)));
+      if (output != SpeechEqualizer.Output.ALL) {
+        assertTrue(SpeechEqualizer.isKey(SpeechEqualizer.separateKey("", output)));
+        assertTrue(SpeechEqualizer.isKey(SpeechEqualizer.separateKey(id, output)));
+        assertTrue(VoiceProfiles.isProfileKey(SpeechEqualizer.separateKey(id, output)));
+      }
+    }
+    assertFalse(SpeechEqualizer.isKey(SpeechEqualizer.PREF_PRESETS));
+    assertFalse(SpeechEqualizer.isKey("pref_speech_equalizer_screen"));
+  }
+
+  @Test
+  public void newProfilesGetAndDeletedProfilesLoseOutputEffects() {
+    SpeechEqualizer.Output wired = SpeechEqualizer.Output.WIRED;
+    SpeechEqualizer.setSeparate(prefs, "", wired, true);
+    SpeechEqualizer.save(prefs, "", SpeechEqualizer.Preset.WARM.equalizerValues(), wired);
+    String id = create("Reading", "com.example.eloquence");
+
+    SpeechEqualizer.copyOutputs(prefs, "", id);
+
+    assertTrue(SpeechEqualizer.isSeparate(prefs, id, wired));
+    assertEquals(
+        SpeechEqualizer.Preset.WARM.equalizerValues(), SpeechEqualizer.inUse(prefs, id, wired));
+
+    VoiceProfiles.delete(prefs, id);
+
+    for (String key : prefs.values.keySet()) {
+      assertFalse(key, key.startsWith(VoiceProfiles.PREF_PREFIX + "_" + id + "_"));
+    }
+  }
+
+  @Test
+  public void bandStepsChangeTheChosenOutput() {
+    SpeechEqualizer.Output bluetooth = SpeechEqualizer.Output.BLUETOOTH;
+    SpeechEqualizer.setSeparate(prefs, "", bluetooth, true);
+    SpeechEqualizer.changeGain(prefs, "", 0, 3, bluetooth);
+    assertEquals(3, SpeechEqualizer.read(prefs, "", bluetooth)[0]);
+    assertEquals(0, SpeechEqualizer.read(prefs, "")[0]);
+    assertEquals(
+        bluetooth, SpeechEqualizer.effectsOutput(prefs, "", bluetooth));
+    assertEquals(
+        SpeechEqualizer.Output.ALL,
+        SpeechEqualizer.effectsOutput(prefs, "", SpeechEqualizer.Output.SPEAKER));
+  }
+
   private String create(String name, String engine) {
     return VoiceProfiles.create(prefs, name, engine, "80", "1.5", "0.9", true, "", true);
   }

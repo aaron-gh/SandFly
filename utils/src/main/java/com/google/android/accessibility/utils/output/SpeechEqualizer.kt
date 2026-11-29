@@ -40,6 +40,9 @@ import org.json.JSONObject
  * semicolon and the level of every effect, separated by commas. A missing or damaged setting is
  * flat with no effects. Presets that the user saves are shared by SandFly default and every voice
  * profile, in [PREF_PRESETS].
+ *
+ * Each [Output] other than [Output.ALL] can have effects of its own, used while speech plays on it
+ * (see [SpeechOutput]) and its separate switch is on. Without them, it uses [Output.ALL]'s.
  */
 object SpeechEqualizer {
 
@@ -152,10 +155,101 @@ object SpeechEqualizer {
       get() = name.lowercase()
   }
 
-  /** The setting that holds the equalizer of profile [profileId], or of SandFly default if empty. */
+  /** The kinds of output that can have effects of their own. */
+  enum class Output(internal val field: String) {
+    /** Every output, and the effects of each output without effects of its own. */
+    ALL(""),
+    /** The phone's speaker and earpiece. */
+    SPEAKER("speaker"),
+    /** Wired and USB headphones and headsets. */
+    WIRED("wired"),
+    /** Bluetooth headphones, speakers and hearing aids. */
+    BLUETOOTH("bluetooth"),
+  }
+
+  private const val SEPARATE = "separate"
+
+  /**
+   * The setting that holds the equalizer of profile [profileId], or of SandFly default if empty,
+   * for [output].
+   */
   @JvmStatic
-  fun key(profileId: String): String =
-    if (profileId.isEmpty()) PREF_DEFAULT else VoiceProfiles.key(profileId, VoiceProfiles.EQUALIZER)
+  @JvmOverloads
+  fun key(profileId: String, output: Output = Output.ALL): String =
+    if (profileId.isEmpty()) {
+      if (output == Output.ALL) PREF_DEFAULT else PREF_DEFAULT + "_" + output.field
+    } else {
+      VoiceProfiles.key(profileId, VoiceProfiles.EQUALIZER + output.field)
+    }
+
+  /**
+   * The setting that says whether [output] has effects of its own, for profile [profileId], or for
+   * SandFly default if empty. [output] is not [Output.ALL].
+   */
+  @JvmStatic
+  fun separateKey(profileId: String, output: Output): String {
+    require(output != Output.ALL)
+    return if (profileId.isEmpty()) PREF_DEFAULT + "_" + output.field + "_" + SEPARATE
+    else VoiceProfiles.key(profileId, VoiceProfiles.EQUALIZER + output.field + SEPARATE)
+  }
+
+  /** The fields of a voice profile that hold the effects of each output, and their switches. */
+  @JvmStatic
+  fun outputProfileFields(): List<String> =
+    Output.entries
+      .filter { it != Output.ALL }
+      .flatMap {
+        listOf(VoiceProfiles.EQUALIZER + it.field, VoiceProfiles.EQUALIZER + it.field + SEPARATE)
+      }
+
+  private val PROFILE_FIELDS: Set<String> =
+    setOf(VoiceProfiles.EQUALIZER, VoiceProfiles.EQUALIZER_ON) + outputProfileFields()
+
+  private val DEFAULT_KEYS: Set<String> =
+    setOf(PREF_DEFAULT, PREF_DEFAULT_ON) +
+      Output.entries.filter { it != Output.ALL }.flatMap { listOf(key("", it), separateKey("", it)) }
+
+  /** Whether [output] has effects of its own for profile [profileId], or for SandFly default. */
+  @JvmStatic
+  fun isSeparate(prefs: SharedPreferences, profileId: String, output: Output): Boolean =
+    output != Output.ALL &&
+      try {
+        prefs.getBoolean(separateKey(profileId, output), false)
+      } catch (e: ClassCastException) {
+        false
+      }
+
+  /**
+   * Gives [output] effects of its own for profile [profileId], or for SandFly default if empty, or
+   * makes it use [Output.ALL]'s again, keeping its own. Effects it never had start as [Output.ALL]'s.
+   */
+  @JvmStatic
+  fun setSeparate(prefs: SharedPreferences, profileId: String, output: Output, separate: Boolean) {
+    prefs.edit {
+      if (separate && stored(prefs, profileId, output) == null) {
+        putString(key(profileId, output), format(readValues(prefs, profileId)))
+      }
+      putBoolean(separateKey(profileId, output), separate)
+    }
+  }
+
+  /** Gives profile [to] the effects of each output, and their switches, of profile [from]. */
+  @JvmStatic
+  fun copyOutputs(prefs: SharedPreferences, from: String, to: String) {
+    prefs.edit {
+      for (output in Output.entries) {
+        if (output == Output.ALL) continue
+        val values = stored(prefs, from, output)
+        if (values == null) remove(key(to, output)) else putString(key(to, output), values)
+        putBoolean(separateKey(to, output), isSeparate(prefs, from, output))
+      }
+    }
+  }
+
+  /** [output] if it has effects of its own for profile [profileId], or else [Output.ALL]. */
+  @JvmStatic
+  fun effectsOutput(prefs: SharedPreferences, profileId: String, output: Output): Output =
+    if (isSeparate(prefs, profileId, output)) output else Output.ALL
 
   /** The setting that says whether the equalizer of [profileId], or SandFly default's, is on. */
   @JvmStatic
@@ -163,15 +257,16 @@ object SpeechEqualizer {
     if (profileId.isEmpty()) PREF_DEFAULT_ON
     else VoiceProfiles.key(profileId, VoiceProfiles.EQUALIZER_ON)
 
-  /** Whether [key] is an equalizer's gains or switch, of SandFly default or of a profile. */
+  /**
+   * Whether [key] is an equalizer's gains or switch, or an output's gains or separate switch, of
+   * SandFly default or of a profile.
+   */
   @JvmStatic
   fun isKey(key: String?): Boolean =
     key != null &&
-      (key == PREF_DEFAULT ||
-        key == PREF_DEFAULT_ON ||
+      (key in DEFAULT_KEYS ||
         (key.startsWith(VoiceProfiles.PREF_PREFIX + "_") &&
-          (key.endsWith("_" + VoiceProfiles.EQUALIZER) ||
-            key.endsWith("_" + VoiceProfiles.EQUALIZER_ON)) &&
+          key.substringAfterLast('_') in PROFILE_FIELDS &&
           VoiceProfiles.isProfileKey(key)))
 
   /** Whether the equalizer of [profileId], or SandFly default's if empty, is on. */
@@ -190,71 +285,121 @@ object SpeechEqualizer {
   }
 
   /**
-   * Changes band [band] of the equalizer of [profileId], or SandFly default's if empty, by [step] dB
-   * within [MAX_GAIN_DB], and returns its new gain.
+   * Changes band [band] of the equalizer of [profileId], or SandFly default's if empty, for
+   * [output], by [step] dB within [MAX_GAIN_DB], and returns its new gain.
    */
   @JvmStatic
-  fun changeGain(prefs: SharedPreferences, profileId: String, band: Int, step: Int): Int {
-    val gains = read(prefs, profileId)
+  @JvmOverloads
+  fun changeGain(
+    prefs: SharedPreferences,
+    profileId: String,
+    band: Int,
+    step: Int,
+    output: Output = Output.ALL,
+  ): Int {
+    val gains = read(prefs, profileId, output)
     gains[band] = (gains[band] + step).coerceIn(-MAX_GAIN_DB, MAX_GAIN_DB)
-    save(prefs, profileId, gains)
+    save(prefs, profileId, gains, output)
     return gains[band]
   }
 
-  /** The gains of profile [profileId], or of SandFly default if empty. */
+  /** The gains of profile [profileId], or of SandFly default if empty, for [output]. */
   @JvmStatic
-  fun read(prefs: SharedPreferences, profileId: String): IntArray = parse(stored(prefs, profileId))
+  @JvmOverloads
+  fun read(prefs: SharedPreferences, profileId: String, output: Output = Output.ALL): IntArray =
+    parse(stored(prefs, profileId, output))
 
-  /** The effect levels of profile [profileId], or of SandFly default if empty. */
+  /** The effect levels of profile [profileId], or of SandFly default if empty, for [output]. */
   @JvmStatic
-  fun readEffects(prefs: SharedPreferences, profileId: String): IntArray =
-    parseEffects(stored(prefs, profileId))
+  @JvmOverloads
+  fun readEffects(
+    prefs: SharedPreferences,
+    profileId: String,
+    output: Output = Output.ALL,
+  ): IntArray = parseEffects(stored(prefs, profileId, output))
 
-  /** The gains and effect levels of profile [profileId], or of SandFly default if empty. */
+  /**
+   * The gains and effect levels of profile [profileId], or of SandFly default if empty, for
+   * [output]. An output that never had effects of its own has [Output.ALL]'s.
+   */
   @JvmStatic
-  fun readValues(prefs: SharedPreferences, profileId: String): Values =
-    parseValues(stored(prefs, profileId))
+  @JvmOverloads
+  fun readValues(prefs: SharedPreferences, profileId: String, output: Output = Output.ALL): Values =
+    parseValues(stored(prefs, profileId, output) ?: stored(prefs, profileId, Output.ALL))
 
-  private fun stored(prefs: SharedPreferences, profileId: String): String? =
+  private fun stored(prefs: SharedPreferences, profileId: String, output: Output): String? =
     try {
-      prefs.getString(key(profileId), null)
+      prefs.getString(key(profileId, output), null)
     } catch (e: ClassCastException) {
       null
     }
 
-  /** Saves [gains] for profile [profileId], or for SandFly default if empty, keeping its effects. */
+  /**
+   * Saves [gains] for profile [profileId], or for SandFly default if empty, for [output], keeping
+   * its effects.
+   */
   @JvmStatic
-  fun save(prefs: SharedPreferences, profileId: String, gains: IntArray) {
-    save(prefs, profileId, Values(gains, readEffects(prefs, profileId)))
-  }
-
-  /** Saves [effects] for profile [profileId], or for SandFly default if empty, keeping its gains. */
-  @JvmStatic
-  fun saveEffects(prefs: SharedPreferences, profileId: String, effects: IntArray) {
-    save(prefs, profileId, Values(read(prefs, profileId), effects))
-  }
-
-  /** Saves [values] for profile [profileId], or for SandFly default if empty. */
-  @JvmStatic
-  fun save(prefs: SharedPreferences, profileId: String, values: Values) {
-    prefs.edit { putString(key(profileId), format(values)) }
+  @JvmOverloads
+  fun save(
+    prefs: SharedPreferences,
+    profileId: String,
+    gains: IntArray,
+    output: Output = Output.ALL,
+  ) {
+    save(prefs, profileId, Values(gains, readEffects(prefs, profileId, output)), output)
   }
 
   /**
-   * The values of the voice in use, the active profile's or SandFly default's, or null if its
-   * equalizer is off, or flat with no effects, and speech needs no filtering.
+   * Saves [effects] for profile [profileId], or for SandFly default if empty, for [output], keeping
+   * its gains.
+   */
+  @JvmStatic
+  @JvmOverloads
+  fun saveEffects(
+    prefs: SharedPreferences,
+    profileId: String,
+    effects: IntArray,
+    output: Output = Output.ALL,
+  ) {
+    save(prefs, profileId, Values(read(prefs, profileId, output), effects), output)
+  }
+
+  /** Saves [values] for profile [profileId], or for SandFly default if empty, for [output]. */
+  @JvmStatic
+  @JvmOverloads
+  fun save(
+    prefs: SharedPreferences,
+    profileId: String,
+    values: Values,
+    output: Output = Output.ALL,
+  ) {
+    prefs.edit { putString(key(profileId, output), format(values)) }
+  }
+
+  /**
+   * The values of the voice in use, the active profile's or SandFly default's, for the output
+   * speech plays on, or null if its equalizer is off, or flat with no effects, and speech needs no
+   * filtering.
    */
   @JvmStatic
   fun inUse(prefs: SharedPreferences): Values? = inUse(prefs, VoiceProfiles.activeId(prefs))
 
   /**
-   * The values of profile [profileId], or of SandFly default if empty, or null if its equalizer is
-   * off, or flat with no effects.
+   * The values of profile [profileId], or of SandFly default if empty, for the output speech plays
+   * on, or null if its equalizer is off, or flat with no effects.
    */
   @JvmStatic
-  fun inUse(prefs: SharedPreferences, profileId: String): Values? {
+  fun inUse(prefs: SharedPreferences, profileId: String): Values? =
+    inUse(prefs, profileId, SpeechOutput.current())
+
+  /**
+   * The values of profile [profileId], or of SandFly default if empty, while speech plays on
+   * [output], or null if its equalizer is off, or flat with no effects.
+   */
+  @JvmStatic
+  fun inUse(prefs: SharedPreferences, profileId: String, output: Output): Values? {
     if (!isOn(prefs, profileId)) return null
-    val values = readValues(prefs, profileId)
+    val values = readValues(prefs, profileId, effectsOutput(prefs, profileId, output))
     return if (values.isNeutral()) null else values
   }
 

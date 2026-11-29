@@ -411,6 +411,9 @@ public final class VoiceProfiles {
         }) {
       editor.remove(key(id, field));
     }
+    for (String field : SpeechEqualizer.outputProfileFields()) {
+      editor.remove(key(id, field));
+    }
     if (id.equals(getString(prefs, PREF_ACTIVE, ""))) {
       editor.putString(PREF_ACTIVE, "");
     }

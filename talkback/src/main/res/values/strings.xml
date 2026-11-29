@@ -184,6 +184,20 @@
     <string name="title_pref_speech_equalizer_preset">Preset</string>
     <!-- Switch on the Voice effects screen that turns the equalizer and effects on or off. Off keeps their settings. [CHAR LIMIT=40] -->
     <string name="title_pref_speech_equalizer_on">Use voice effects</string>
+    <!-- List on the Voice effects screen that chooses the output whose voice effects the screen shows: all outputs, or one kind of output, which can have voice effects of its own. [CHAR LIMIT=40] -->
+    <string name="title_pref_speech_equalizer_output">Output</string>
+    <!-- Choice of Output on the Voice effects screen: the voice effects of every output without effects of its own. [CHAR LIMIT=40] -->
+    <string name="speech_equalizer_output_all">All outputs</string>
+    <!-- Choice of Output on the Voice effects screen: the phone's built-in speaker and earpiece. [CHAR LIMIT=40] -->
+    <string name="speech_equalizer_output_speaker">Phone speaker</string>
+    <!-- Choice of Output on the Voice effects screen: wired and USB headphones and headsets. [CHAR LIMIT=40] -->
+    <string name="speech_equalizer_output_wired">Wired headphones</string>
+    <!-- Choice of Output on the Voice effects screen: Bluetooth headphones, speakers and hearing aids. [CHAR LIMIT=40] -->
+    <string name="speech_equalizer_output_bluetooth">Bluetooth</string>
+    <!-- Choice of Output on the Voice effects screen for the kind of output speech plays on now. [CHAR LIMIT=60] -->
+    <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, in use</string>
+    <!-- Switch on the Voice effects screen, shown when Output is one kind of output. On: that output uses its own voice effects, set below. Off: it uses those of All outputs. [CHAR LIMIT=60] -->
+    <string name="title_pref_speech_equalizer_output_separate">Separate effects for this output</string>
     <!-- Summary of Voice effects while Use voice effects is off, and the Off level of a voice effect. [CHAR LIMIT=20] -->
     <string name="speech_equalizer_off">Off</string>
     <!-- Spoken when the Voice effects reading control turns the voice effects on. [CHAR LIMIT=NONE] -->

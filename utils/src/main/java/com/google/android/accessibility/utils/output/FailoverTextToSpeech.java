@@ -602,6 +602,9 @@ public class FailoverTextToSpeech {
 
   /** Whether Android could not make {@link #sessionEqualizer}. */
   private boolean sessionEqualizerFailed;
+
+  /** Finds the output speech plays on, for the voice effects of each output. */
+  private final SpeechOutput.Watcher speechOutput;
   public static final String PREF_SWITCH_LANGUAGES_KEY = "pref_switch_languages";
   public static final String PREF_SWITCH_DIALECTS_KEY = "pref_switch_dialects";
   private static final boolean SWITCH_LANGUAGES_DEFAULT = true;
@@ -899,6 +902,9 @@ public class FailoverTextToSpeech {
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
     readEqualizer(prefs);
     prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
+    speechOutput =
+        new SpeechOutput.Watcher(
+            context, () -> speechUsage(context), mHandler, this::readOutputEffects);
     CapturePolicy.applyToProcess(context, prefs);
     PowerManager power = context.getSystemService(PowerManager.class);
     screenOn = power == null || power.isInteractive();
@@ -1643,6 +1649,7 @@ public class FailoverTextToSpeech {
     // The player outlives this engine, so speech it holds or waits for must not block the next.
     releaseLowLatencyAudio();
     releaseSessionEqualizer();
+    speechOutput.stop();
     emojiVoice.shutdown();
     for (ProfileVoice voice : languageVoices.values()) {
       voice.shutdown();
@@ -1894,6 +1901,7 @@ public class FailoverTextToSpeech {
       locale = getUsedLocale();
     }
 
+    speechOutput.speechStarted();
     return speakWithCacheOrTts(utteranceId, text, queueMode, locale, bundle);
   }
 
@@ -1928,6 +1936,14 @@ public class FailoverTextToSpeech {
       sessionEqualizer.release();
       sessionEqualizer = null;
     }
+  }
+
+  /** Reads the voice effects of every voice again, for the output speech plays on now. */
+  private void readOutputEffects() {
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    emojiVoice.read(prefs);
+    readLanguageVoices(prefs);
+    readEqualizer(prefs);
   }
 
   /** Reads the equalizer in use, and frees its effect if there is none. */

@@ -140,6 +140,7 @@ import com.google.android.accessibility.utils.output.SessionEqualizer;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
 import com.google.android.accessibility.utils.output.SpeechEqualizer;
+import com.google.android.accessibility.utils.output.SpeechOutput;
 import com.google.android.accessibility.utils.output.VoiceProfiles;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import com.google.common.base.Ascii;
@@ -1477,8 +1478,9 @@ public class SelectorController implements UserInputEventListener {
           EQUALIZER_6K,
           EQUALIZER_8K,
           EQUALIZER_16K -> {
+        String id = VoiceProfiles.activeId(prefs);
         return equalizerGainText(
-            SpeechEqualizer.read(prefs, VoiceProfiles.activeId(prefs))[
+            SpeechEqualizer.read(prefs, id, equalizerOutput(id))[
                 EQUALIZER_BANDS.indexOf(setting)]);
       }
       default -> {
@@ -3547,12 +3549,21 @@ public class SelectorController implements UserInputEventListener {
   }
 
   /**
-   * Changes band {@code band} of the equalizer of the voice in use by 1 dB, and says its gain,
-   * which is spoken with the new gain.
+   * The output whose effects the Equalizer reading controls change for profile {@code id}: the
+   * output speech plays on if it has effects of its own, or else every output.
+   */
+  private SpeechEqualizer.Output equalizerOutput(String id) {
+    return SpeechEqualizer.effectsOutput(prefs, id, SpeechOutput.current());
+  }
+
+  /**
+   * Changes band {@code band} of the equalizer of the voice in use, for the output speech plays on,
+   * by 1 dB, and says its gain, which is spoken with the new gain.
    */
   private void changeEqualizerGain(EventId eventId, int band, boolean increase) {
     String id = VoiceProfiles.activeId(prefs);
-    int gain = SpeechEqualizer.changeGain(prefs, id, band, increase ? 1 : -1);
+    int gain =
+        SpeechEqualizer.changeGain(prefs, id, band, increase ? 1 : -1, equalizerOutput(id));
     String displayText = equalizerGainText(gain);
     String announcement =
         SpeechEqualizer.isOn(prefs, id)
