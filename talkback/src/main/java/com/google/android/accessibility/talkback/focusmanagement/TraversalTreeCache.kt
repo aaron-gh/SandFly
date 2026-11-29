@@ -116,6 +116,15 @@ object TraversalTreeCache {
   /** Whether a text or state in the window of [localTree] has changed since it was read. */
   private var localTreeChanged = false
 
+  /**
+   * The pivot from which a swipe prediction's [LocalTraversalOrder] last went over its time or
+   * node limit, and the search direction, or 0 when that was in finding the pivot in the order.
+   * Kept until a structural event in the pivot's window or the next navigation; see
+   * [takeLocalOverLimit].
+   */
+  private var overLimitPivot: AccessibilityNodeInfoCompat? = null
+  private var overLimitDirection = 0
+
   /** Where the last navigation started, so a removed node does not send the user to the top. */
   private var lastPivotTop = Int.MIN_VALUE
   private var lastPivotWindowId = NO_WINDOW_ID
@@ -471,6 +480,7 @@ object TraversalTreeCache {
     this.strategy = strategy
     firstIgnoredChangeTime = 0L
     localTree = null
+    overLimitPivot = null
     localRoot = if (strategy.movesOnlyAmongSiblings()) root else null
   }
 
@@ -494,6 +504,26 @@ object TraversalTreeCache {
       localTreeWindowId = tree.root.windowId
       localTreeChanged = false
     }
+  }
+
+  /** Keeps where a swipe prediction's local order went over its limit; see [overLimitPivot]. */
+  @JvmStatic
+  fun rememberLocalOverLimit(pivot: AccessibilityNodeInfoCompat, direction: Int) {
+    overLimitPivot = pivot
+    overLimitDirection = direction
+  }
+
+  /**
+   * Whether a swipe prediction's local order went over its time or node limit from [pivot] in
+   * [direction], with no structural change in the window since, so that a local order from there
+   * would read the same nodes again. Forgets it.
+   */
+  @JvmStatic
+  fun takeLocalOverLimit(pivot: AccessibilityNodeInfoCompat, direction: Int): Boolean {
+    val overLimit =
+      overLimitPivot == pivot && (overLimitDirection == 0 || overLimitDirection == direction)
+    overLimitPivot = null
+    return overLimit
   }
 
   /** The nodes kept by [putLocal] for the window of [root], if nothing there has changed since. */
@@ -520,6 +550,7 @@ object TraversalTreeCache {
   fun clear(reason: String) {
     rereadWindowId = NO_WINDOW_ID
     localTree = null
+    overLimitPivot = null
     if (strategy == null) {
       return
     }
@@ -565,6 +596,11 @@ object TraversalTreeCache {
           (event.windowId == NO_WINDOW_ID || event.windowId == it.windowId)
       ) {
         localRoot = null
+      }
+    }
+    overLimitPivot?.let {
+      if (affectsWindow(event, it.windowId) && !isNonStructural(event)) {
+        overLimitPivot = null
       }
     }
     if (localTree != null && affectsWindow(event, localTreeWindowId)) {

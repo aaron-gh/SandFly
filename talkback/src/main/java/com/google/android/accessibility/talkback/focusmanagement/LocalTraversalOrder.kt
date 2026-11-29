@@ -23,6 +23,7 @@ import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.WebInterfaceUtils
 import com.google.android.accessibility.utils.traversal.NodeCachedBoundsCalculator
@@ -30,6 +31,7 @@ import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
 import com.google.android.accessibility.utils.traversal.ReorderedChildrenIterator
 import com.google.android.accessibility.utils.traversal.TraversalStrategy
 import com.google.android.libraries.accessibility.utils.log.LogUtils
+import java.util.function.LongSupplier
 import java.util.function.Supplier
 
 /**
@@ -55,7 +57,8 @@ import java.util.function.Supplier
  * - the search reaches the start or end of the window, where the whole order decides about other
  *   windows and wrapping around;
  * - a node is listed by two parents, or none of a node's children can be read;
- * - a parent has more than [MAX_CHILDREN] children, or it has read [MAX_NODES] nodes.
+ * - a parent has more than [MAX_CHILDREN] children, it has read [MAX_NODES] nodes, or its reading
+ *   has taken more than [MAX_READ_MS] ms.
  *
  * The nodes read are kept in a [Tree] for later navigation in the window until an event changes
  * it, as the saved whole order is.
@@ -71,6 +74,7 @@ class LocalTraversalOrder
 private constructor(
   private val tree: Tree,
   private val buildFull: Supplier<OrderedTraversalStrategy>?,
+  private val pivot: AccessibilityNodeInfoCompat,
 ) : OrderedTraversalStrategy() {
 
   /**
@@ -119,8 +123,8 @@ private constructor(
   /** How many nodes [tree] had read before this navigation. */
   private val readsAtStart = tree.reads()
 
-  /** Why the order could not be worked out here. */
-  private class Unsure(val reason: String) :
+  /** Why the order could not be worked out here, and whether that was the time or node limit. */
+  private class Unsure(val reason: String, val overLimit: Boolean = false) :
     RuntimeException(reason, null, /* enableSuppression= */ false, /* writableStackTrace= */ false)
 
   /**
@@ -143,8 +147,19 @@ private constructor(
 
   private var full: OrderedTraversalStrategy? = null
   private var unsureReason: String? = null
+
+  /** Whether reading stopped at [MAX_READ_MS] or [MAX_NODES], in [overLimitDirection]. */
+  private var overLimit = false
+
+  /** The direction of the search that went over a limit, or 0 when that was in [start]. */
+  private var overLimitDirection = 0
   private var steps = 0
   private var localNanos = 0L
+
+  /** Reading time of this order by [clock], before the reading under way since [readingSince]. */
+  private var readMs = 0L
+  private var readingSince = 0L
+  private val timeCheck = Runnable { checkTime() }
   private var fullMs = 0L
   private var finished = false
   private var mismatched = false
@@ -157,28 +172,56 @@ private constructor(
       return it.findFocus(startNode, direction)
     }
     if (unsureReason == null) {
-      val start = System.nanoTime()
       try {
-        val result =
+        val result = reading {
           when (direction) {
             TraversalStrategy.SEARCH_FOCUS_FORWARD -> next(startNode)
             TraversalStrategy.SEARCH_FOCUS_BACKWARD -> previous(startNode)
             else -> throw Unsure("not forward or back")
           }
+        }
         steps++
         answers.add(Answer(startNode, direction, result))
         return result
       } catch (e: Unsure) {
-        unsureReason = e.reason
-        tree.broken = true
+        giveUp(e, direction)
       } catch (e: NodeCachedBoundsCalculator.TooManyNodesException) {
-        unsureReason = "more than $MAX_NODES nodes"
-        tree.broken = true
-      } finally {
-        localNanos += System.nanoTime() - start
+        giveUp(Unsure("more than $MAX_NODES nodes", overLimit = true), direction)
       }
     }
     return fullOrder()?.findFocus(startNode, direction)
+  }
+
+  private fun giveUp(unsure: Unsure, direction: Int) {
+    unsureReason = unsure.reason
+    overLimit = unsure.overLimit
+    overLimitDirection = direction
+    tree.broken = true
+  }
+
+  /**
+   * Runs [block], which reads nodes, with the time it takes counted toward [MAX_READ_MS], also
+   * while the bounds and speaking checks read children.
+   */
+  private inline fun <T> reading(block: () -> T): T {
+    val startNanos = System.nanoTime()
+    readingSince = clock.asLong
+    bounds.setBeforeNodeRead(timeCheck)
+    val outerCheck = AccessibilityNodeInfoUtils.setChildReadCheck(timeCheck)
+    try {
+      return block()
+    } finally {
+      AccessibilityNodeInfoUtils.setChildReadCheck(outerCheck)
+      bounds.setBeforeNodeRead(NO_CHECK)
+      readMs += clock.asLong - readingSince
+      localNanos += System.nanoTime() - startNanos
+    }
+  }
+
+  private fun checkTime() {
+    if (readMs + clock.asLong - readingSince > MAX_READ_MS) {
+      throw Unsure("reading took more than $MAX_READ_MS ms", overLimit = true)
+    }
   }
 
   override fun focusFirst(
@@ -384,11 +427,11 @@ private constructor(
     checkWidth(parent)
     val left = MAX_NODES - (tree.reads() - readsAtStart)
     if (parent.childCount > left) {
-      throw Unsure("more than $MAX_NODES nodes")
+      throw Unsure("more than $MAX_NODES nodes", overLimit = true)
     }
     bounds.setMaxNodes(bounds.nodeCount() + left)
     prefetchChildren(parent)
-    val iterator = ReorderedChildrenIterator.createAscendingIterator(parent, bounds)!!
+    val iterator = ReorderedChildrenIterator.createAscendingIterator(parent, bounds, timeCheck)
     if (iterator.missedAllChildren()) {
       throw Unsure("children could not be read")
     }
@@ -489,8 +532,9 @@ private constructor(
 
   private fun read() {
     if (tree.reads() - readsAtStart >= MAX_NODES) {
-      throw Unsure("more than $MAX_NODES nodes")
+      throw Unsure("more than $MAX_NODES nodes", overLimit = true)
     }
+    checkTime()
     tree.ownReads++
   }
 
@@ -507,6 +551,9 @@ private constructor(
       return
     }
     val prediction = buildFull == null
+    if (prediction && overLimit) {
+      TraversalTreeCache.rememberLocalOverLimit(pivot, overLimitDirection)
+    }
     if (!prediction) {
       if (unsureReason == null) answered++ else fellBack++
     }
@@ -533,14 +580,32 @@ private constructor(
   companion object {
     private const val TAG = "BacktalkLocalOrder"
 
-    /** Reads a child with its siblings and some of its descendants, on Android 13 and later. */
+    /**
+     * Reads a child with its siblings and some of its descendants, on Android 13 and later. Android
+     * drops the extra nodes of an ordinary request when the next request has already been sent,
+     * which here it always has, so they are asked to be sent with the answer, as in
+     * [WindowNodePrefetcher].
+     */
     @SuppressLint("InlinedApi")
     private const val PREFETCH_CHILDREN =
       AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS or
-        AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID
+        AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID or
+        AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE
 
     /** Most nodes read before the whole order is built instead. */
     @VisibleForTesting const val MAX_NODES = 150
+
+    /**
+     * Most time spent reading, in milliseconds, before the whole order is built instead. In TikTok
+     * Shop, the whole order, with the window read in parallel first, took 32 to 77 ms, and reading
+     * [MAX_NODES] nodes here one by one up to 2.2 seconds (#301).
+     */
+    @VisibleForTesting const val MAX_READ_MS = 100L
+
+    /** The clock of [MAX_READ_MS]. */
+    @VisibleForTesting internal var clock = LongSupplier { SystemClock.uptimeMillis() }
+
+    private val NO_CHECK = Runnable {}
 
     /**
      * Most children of a parent read here. A scroll view that keeps all of its content can have
@@ -566,17 +631,15 @@ private constructor(
       buildFull: Supplier<OrderedTraversalStrategy>?,
     ): LocalTraversalOrder? {
       val tree = TraversalTreeCache.localTreeFor(root) ?: Tree(root)
-      val order = LocalTraversalOrder(tree, buildFull)
-      val start = System.nanoTime()
+      val order = LocalTraversalOrder(tree, buildFull, pivot)
       try {
-        order.checkInOrder(pivot)
+        order.reading { order.checkInOrder(pivot) }
         TraversalTreeCache.putLocal(tree)
         return order
       } catch (e: Unsure) {
-        order.unsureReason = e.reason
-        tree.broken = true
-      } finally {
-        order.localNanos += System.nanoTime() - start
+        order.giveUp(e, direction = 0)
+      } catch (e: NodeCachedBoundsCalculator.TooManyNodesException) {
+        order.giveUp(Unsure("more than $MAX_NODES nodes", overLimit = true), direction = 0)
       }
       order.finish()
       return null

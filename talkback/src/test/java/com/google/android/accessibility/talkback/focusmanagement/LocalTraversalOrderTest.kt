@@ -17,12 +17,14 @@
 package com.google.android.accessibility.talkback.focusmanagement
 
 import android.graphics.Rect
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.utils.WebInterfaceUtils
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
 import com.google.android.accessibility.utils.traversal.TraversalStrategy
 import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils
+import java.util.function.LongSupplier
 import java.util.function.Supplier
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
@@ -31,6 +33,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -68,7 +71,11 @@ class LocalTraversalOrderTest {
 
     override fun getChildCount(): Int = kids.size
 
-    override fun getChild(index: Int): AccessibilityNodeInfoCompat? = kids[index]
+    override fun getChild(index: Int): AccessibilityNodeInfoCompat? {
+      childReads++
+      now += msPerRead
+      return kids[index]
+    }
 
     override fun getParent(): AccessibilityNodeInfoCompat? = up
 
@@ -105,10 +112,22 @@ class LocalTraversalOrderTest {
 
   private var builds = 0
 
+  /** The time of [LocalTraversalOrder.clock], which each child read moves on by [msPerRead]. */
+  private var now = 0L
+  private var msPerRead = 0L
+  private var childReads = 0
+  private val realClock = LocalTraversalOrder.clock
+
   @Before
   fun setUp() {
     TraversalTreeCache.clear("test")
     builds = 0
+    LocalTraversalOrder.clock = LongSupplier { now }
+  }
+
+  @After
+  fun tearDown() {
+    LocalTraversalOrder.clock = realClock
   }
 
   private fun all(root: Node): List<Node> = listOf(root) + root.kids.flatMap { all(it) }
@@ -492,6 +511,109 @@ class LocalTraversalOrderTest {
     assertNotNull(local)
     assertNull(search(local!!, button, TraversalStrategy.SEARCH_FOCUS_FORWARD))
     assertFalse(local.containsNode(button))
+  }
+
+  @Test
+  fun aSlowAppGetsTheWholeOrderAfterTheTimeLimit() {
+    val root = settingsScreen(rows = 10)
+    val row = root.kids[1].kids[4]
+    val forward = TraversalStrategy.SEARCH_FOCUS_FORWARD
+    // An app that answers in 1 ms a node is answered here, as before.
+    msPerRead = 1
+    assertEquals("row5", search(localOrder(row, root, fresh = true)!!, row, forward).toString())
+    assertEquals(0, builds)
+    // At 30 ms a node, reading the list's children goes past the limit, far below 150 nodes.
+    msPerRead = 0
+    val local = localOrder(row, root, fresh = true)!!
+    msPerRead = 30
+    assertEquals("row5", search(local, row, forward).toString())
+    assertEquals(1, builds)
+    local.finish()
+  }
+
+  @Test
+  fun theTimeLimitStopsTheSpeakingCheckInsideASubtree() {
+    // A row without text whose content is 40 nested containers without text: working out whether
+    // the row speaks reads all of them.
+    val root = Node("root", rect(0, 0, 1000, 2000))
+    val list = Node("list", rect(0, 100, 1000, 1900))
+    val first = Node("first", rect(0, 100, 1000, 200), text = "First", clickable = true)
+    val empty = Node("empty", rect(0, 200, 1000, 300), clickable = true)
+    var inner = empty
+    repeat(40) {
+      val child = Node("inner$it", rect(0, 200, 1000, 300))
+      inner.add(child)
+      inner = child
+    }
+    list.add(first, empty)
+    root.add(
+      Node("title", rect(0, 0, 1000, 100), text = "Title"),
+      list,
+      Node("button", rect(0, 1900, 1000, 2000), text = "OK", clickable = true),
+    )
+    val forward = TraversalStrategy.SEARCH_FOCUS_FORWARD
+    val expected = search(wholeOrder(root), first, forward)
+    var readsAtBuild = -1
+    val local =
+      LocalTraversalOrder.start(
+        first,
+        root,
+        Supplier {
+          readsAtBuild = childReads
+          builds++
+          wholeOrder(root)
+        },
+      )!!
+    msPerRead = 30
+    val readsBefore = childReads
+    assertEquals(expected, search(local, first, forward))
+    assertEquals(1, builds)
+    assertTrue("${readsAtBuild - readsBefore} reads", readsAtBuild - readsBefore < 10)
+  }
+
+  @Test
+  fun aPredictionOverTheTimeLimitIsNotSearchedAgainUntilTheWindowChanges() {
+    val root = settingsScreen(rows = 10)
+    val row = root.kids[1].kids[4]
+    val forward = TraversalStrategy.SEARCH_FOCUS_FORWARD
+    val backward = TraversalStrategy.SEARCH_FOCUS_BACKWARD
+
+    fun predict(): Boolean {
+      msPerRead = 0
+      TraversalTreeCache.clear("test")
+      val prediction = LocalTraversalOrder.start(row, root, /* buildFull= */ null)!!
+      msPerRead = 30
+      val found = search(prediction, row, forward)
+      prediction.finish()
+      return found != null
+    }
+
+    assertFalse(predict())
+    assertFalse(TraversalTreeCache.takeLocalOverLimit(row, backward))
+    assertFalse(predict())
+    assertFalse(TraversalTreeCache.takeLocalOverLimit(root.kids[1].kids[5], forward))
+    assertFalse(predict())
+    assertTrue(TraversalTreeCache.takeLocalOverLimit(row, forward))
+    // Taken once.
+    assertFalse(TraversalTreeCache.takeLocalOverLimit(row, forward))
+
+    assertFalse(predict())
+    TraversalTreeCache.onAccessibilityEvent(
+      AccessibilityEvent.obtain(AccessibilityEvent.TYPE_WINDOWS_CHANGED)
+    )
+    assertFalse(TraversalTreeCache.takeLocalOverLimit(row, forward))
+
+    // A fast app, and a prediction that stops at the end of the window, are searched again.
+    msPerRead = 0
+    val fast = LocalTraversalOrder.start(row, root, /* buildFull= */ null)!!
+    assertEquals("row5", search(fast, row, forward).toString())
+    fast.finish()
+    assertFalse(TraversalTreeCache.takeLocalOverLimit(row, forward))
+    val button = root.kids.last()
+    val atEnd = LocalTraversalOrder.start(button, root, /* buildFull= */ null)!!
+    assertNull(search(atEnd, button, forward))
+    atEnd.finish()
+    assertFalse(TraversalTreeCache.takeLocalOverLimit(button, forward))
   }
 
   @Test

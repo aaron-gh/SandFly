@@ -119,6 +119,9 @@ public class AccessibilityNodeInfoUtils {
 
   private static final String TAG = "AccessibilityNodeInfoUtils";
 
+  /** Run before each child read by {@link #isSpeakingNode}; see {@link #setChildReadCheck}. */
+  private static final ThreadLocal<Runnable> childReadCheck = new ThreadLocal<>();
+
   /**
    * Class for Samsung's TouchWiz implementation of AdapterView. May be {@code null} on non-Samsung
    * devices.
@@ -1414,6 +1417,7 @@ public class AccessibilityNodeInfoUtils {
     AccessibilityNodeInfoCompat child;
 
     for (int i = 0; i < childCount; i++) {
+      beforeChildRead();
       child = node.getChild(i);
 
       if (child == null) {
@@ -1457,6 +1461,28 @@ public class AccessibilityNodeInfoUtils {
     return hasInvisibleNonActionableSpeakingChildren(node, childCount);
   }
 
+  /**
+   * Has {@code check} run on this thread before each child that {@link #isSpeakingNode} reads,
+   * which can be a whole subtree, for a caller that stops reading by throwing from it; null for
+   * none. Returns the check it replaces, to be set back.
+   */
+  public static @Nullable Runnable setChildReadCheck(@Nullable Runnable check) {
+    Runnable previous = childReadCheck.get();
+    if (check == null) {
+      childReadCheck.remove();
+    } else {
+      childReadCheck.set(check);
+    }
+    return previous;
+  }
+
+  private static void beforeChildRead() {
+    Runnable check = childReadCheck.get();
+    if (check != null) {
+      check.run();
+    }
+  }
+
   private static boolean hasInvisibleNonActionableSpeakingChildren(
       AccessibilityNodeInfoCompat node, int childCount) {
     // We don't want the presence of invisible children to lead to focus being set on a scrollable
@@ -1471,6 +1497,7 @@ public class AccessibilityNodeInfoUtils {
     // a container are offscreen.
     AccessibilityNodeInfoCompat child;
     for (int i = 0; i < childCount; i++) {
+      beforeChildRead();
       child = node.getChild(i);
 
       if (child == null) {

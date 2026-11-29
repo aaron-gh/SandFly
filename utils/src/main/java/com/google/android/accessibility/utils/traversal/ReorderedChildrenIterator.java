@@ -65,7 +65,12 @@ public class ReorderedChildrenIterator implements Iterator<AccessibilityNodeInfo
     return new ReorderedChildrenIterator(parent, /* isAscending= */ false, boundsCalculator);
   }
 
-  static ReorderedChildrenIterator createAscendingIterator(
+  /**
+   * Same as {@link #createAscendingIterator(AccessibilityNodeInfoCompat,
+   * NodeCachedBoundsCalculator)}, with {@code check} run before each child of {@code parent} is
+   * read.
+   */
+  public static ReorderedChildrenIterator createAscendingIterator(
       AccessibilityNodeInfoCompat parent, NodeCachedBoundsCalculator calculator, Runnable check) {
     return new ReorderedChildrenIterator(parent, true, calculator, check);
   }
