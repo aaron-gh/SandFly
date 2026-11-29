@@ -44,7 +44,9 @@ import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
 import com.google.android.accessibility.talkback.keyboard.KeyPresses;
 import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel;
 import com.google.android.accessibility.talkback.keyboard.SandFlyKey;
+import com.google.android.accessibility.talkback.keyboard.ShortcutDialogKeys;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
+import com.google.android.accessibility.talkback.report.ReportNotes;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.ServiceKeyEventListener;
 import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
@@ -92,6 +94,9 @@ public class KeyboardShortcutDialogPreference extends Preference
   // The down time of the Enter press that saved, so only that press's key up is consumed too. The
   // key up may go elsewhere once the dialog closes or the "Key already in use" dialog opens.
   private long savingEnterDownTime = NO_SAVING_ENTER;
+  // Whether Enter, Backspace and Escape are recorded instead of saving, clearing and cancelling.
+  // Off each time the dialog opens.
+  private boolean recordDialogKeys;
   // When the SandFly key alone was last pressed in the dialog, to record it pressed twice.
   private long sandFlyKeyDownTime;
   private String summary;
@@ -423,6 +428,71 @@ public class KeyboardShortcutDialogPreference extends Preference
   }
 
   private boolean onKeyEventInternal(KeyEvent event) {
+    boolean taken = takeKeyEvent(event);
+    noteKeyDown(event, taken);
+    return taken;
+  }
+
+  /**
+   * Notes each key pressed in the dialog for problem reports, with what it did and what the dialog
+   * shows after it.
+   */
+  private void noteKeyDown(KeyEvent event, boolean taken) {
+    if (event.getAction() != KeyEvent.ACTION_DOWN || event.getRepeatCount() > 0) {
+      return;
+    }
+    @Nullable CharSequence shown = keyAssignmentView == null ? null : keyAssignmentView.getText();
+    @Nullable TextView errorView =
+        setUpKeyComboDialog == null ? null : setUpKeyComboDialog.findViewById(R.id.error_message);
+    @Nullable CharSequence error =
+        errorView != null && errorView.getVisibility() == View.VISIBLE ? errorView.getText() : null;
+    ReportNotes.shortcutDialog.add(
+        ReportNotes.shortcutKeyNote(
+            KeyEvent.keyCodeToString(event.getKeyCode()),
+            event.getMetaState(),
+            keyEventSource == KEY_EVENT_SOURCE_ACCESSIBILITY_SERVICE,
+            taken,
+            shown,
+            error));
+  }
+
+  /** Notes the shortcut and keymap the dialog opens for, for problem reports. */
+  private void noteDialogShown() {
+    KeyComboModel model = keyComboManager.getKeyComboModel();
+    StringBuilder note = new StringBuilder("Opened for ").append(getKey()).append(", ");
+    if (model instanceof NewKeyComboModel newModel) {
+      note.append(newModel.getCustomKeymap() != null ? "custom keymap" : newModel.getKeymap().name())
+          .append(", SandFly key ")
+          .append(newModel.getSandFlyKey().name());
+      if (newModel.plainKeys()) {
+        note.append(", plain keys");
+      }
+      if (newModel.usesSequences()) {
+        note.append(", sequences");
+      }
+    } else {
+      note.append(model.getClass().getSimpleName());
+    }
+    if (recordListener != null) {
+      note.append(", app shortcut");
+    }
+    ReportNotes.shortcutDialog.add(note.toString());
+  }
+
+  /**
+   * What the key of {@code event} does when the dialog keeps it, or null when the dialog records
+   * it.
+   */
+  @Nullable
+  private ShortcutDialogKeys.Role dialogKeyRole(KeyEvent event) {
+    return ShortcutDialogKeys.roleOf(
+        event.getKeyCode(),
+        keyComboManager.modifiersOf(event),
+        /* resets= */ supportedSequenceKeyInfra,
+        recordDialogKeys);
+  }
+
+  private boolean takeKeyEvent(KeyEvent event) {
     if (recordsPresses()) {
       return recordPress(event);
     }
@@ -458,7 +528,8 @@ public class KeyboardShortcutDialogPreference extends Preference
       sandFlyKeyDownTime = 0;
     }
 
-    if (event.getKeyCode() == KeyEvent.KEYCODE_DEL && hasNoModifiers(event)) {
+    @Nullable ShortcutDialogKeys.Role role = dialogKeyRole(event);
+    if (role == ShortcutDialogKeys.Role.CLEAR) {
       clearTemporaryKeyCombo();
       if (supportedSequenceKeyInfra) {
         currentSequenceKeyState = STATE_PREFIX_KEY_NOT_PRESSED;
@@ -467,9 +538,7 @@ public class KeyboardShortcutDialogPreference extends Preference
       return true;
     }
 
-    if (supportedSequenceKeyInfra
-        && keyComboManager.modifiersOf(event) == KeyEvent.META_CTRL_ON
-        && event.getKeyCode() == KeyEvent.KEYCODE_DEL) {
+    if (role == ShortcutDialogKeys.Role.RESET) {
       this.tempKeyCombo = keyComboManager.getKeyComboModel().getDefaultKeyCombo(getKey());
       // The default may work only while editing, or everywhere.
       if (whileEditingBox != null) {
@@ -613,7 +682,16 @@ public class KeyboardShortcutDialogPreference extends Preference
     // view is accessibility focused and the event action is ACTION_DOWN.
     // Enter that saves is consumed, down and up, so it doesn't also press the focused button,
     // such as Clear shortcut under the "Key already in use" dialog.
-    if (hasNoModifiers(event) && event.getKeyCode() == KeyEvent.KEYCODE_ENTER) {
+    // With Record Enter, Backspace and Escape on, their key ups go nowhere, so that they don't
+    // press a button or close the dialog.
+    if (recordDialogKeys
+        && ShortcutDialogKeys.isDialogKey(event.getKeyCode())
+        && event.getAction() == KeyEvent.ACTION_UP) {
+      consumeKeyEvent = true;
+      return false;
+    }
+    @Nullable ShortcutDialogKeys.Role role = dialogKeyRole(event);
+    if (role == ShortcutDialogKeys.Role.SAVE) {
       if (event.getAction() == KeyEvent.ACTION_UP) {
         consumeKeyEvent = event.getDownTime() == savingEnterDownTime;
         if (consumeKeyEvent) {
@@ -641,10 +719,7 @@ public class KeyboardShortcutDialogPreference extends Preference
     // Enter and Esc are used to accept/dismiss dialogs. However, the default shortcuts
     // involve Enter and Esc (with modifiers), so we should only trap Enter and Esc without
     // modifiers.
-    boolean isDialogNavigation =
-        event.getKeyCode() == KeyEvent.KEYCODE_ENTER
-            || event.getKeyCode() == KeyEvent.KEYCODE_ESCAPE;
-    if (isDialogNavigation && hasNoModifiers(event)) {
+    if (role == ShortcutDialogKeys.Role.SAVE || role == ShortcutDialogKeys.Role.CANCEL) {
       return false;
     }
 
@@ -681,8 +756,17 @@ public class KeyboardShortcutDialogPreference extends Preference
     if (event.getAction() == KeyEvent.ACTION_MULTIPLE || event.getRepeatCount() > 0) {
       return true;
     }
-    boolean alone = pressKeysDown.isEmpty() && hasNoModifiers(event);
-    if (keyCode == KeyEvent.KEYCODE_ENTER && alone) {
+    // Escape is recorded here in any case, and Ctrl + Backspace doesn't reset.
+    @Nullable
+    ShortcutDialogKeys.Role role =
+        pressKeysDown.isEmpty()
+            ? ShortcutDialogKeys.roleOf(
+                keyCode,
+                keyComboManager.modifiersOf(event),
+                /* resets= */ false,
+                recordDialogKeys)
+            : null;
+    if (role == ShortcutDialogKeys.Role.SAVE) {
       if (!down) {
         return true;
       }
@@ -710,7 +794,7 @@ public class KeyboardShortcutDialogPreference extends Preference
       }
       return true;
     }
-    if (keyCode == KeyEvent.KEYCODE_DEL && alone) {
+    if (role == ShortcutDialogKeys.Role.CLEAR) {
       if (down) {
         clearTemporaryKeyCombo();
         lastRecorded = null;
@@ -914,9 +998,13 @@ public class KeyboardShortcutDialogPreference extends Preference
       setUpKeyComboDialog = wrapper.getDialog();
       setUpDialogListeners(wrapper);
     } else {
+      // Save and Cancel, for touch, and for Record Enter, Backspace and Escape, which leaves Enter
+      // to the keys recorded.
       setUpKeyComboDialog =
           MaterialComponentUtils.alertDialogBuilder(getContext())
               .setView(getSetUpKeyComboDialogView())
+              .setPositiveButton(R.string.save_button_in_keycombo_assign_dialog, null)
+              .setNegativeButton(android.R.string.cancel, null)
               .create();
       setUpDialogListeners(/* wrapper= */ null);
     }
@@ -960,6 +1048,7 @@ public class KeyboardShortcutDialogPreference extends Preference
             clearButton.setFocusableInTouchMode(true);
           }
           registerDialogKeyEvent(setUpKeyComboDialog);
+          noteDialogShown();
         });
   }
 
@@ -997,6 +1086,7 @@ public class KeyboardShortcutDialogPreference extends Preference
   /** Processes when save button is clicked. */
   private void processSaveButtonClickListener() {
     if (!isValidKeyCombo(this.tempKeyCombo)) {
+      ReportNotes.shortcutDialog.add("Not saved: not a valid shortcut");
       instructionText.setTextColor(Color.RED);
       PreferencesActivityUtils.announceText(instructionText.getText().toString(), getContext());
       return;
@@ -1012,9 +1102,11 @@ public class KeyboardShortcutDialogPreference extends Preference
 
     String key = getKeyForKeyCombo(this.tempKeyCombo);
     if (key == null) {
+      ReportNotes.shortcutDialog.add("Saved");
       saveKeyCombo();
       notifyChanged();
     } else if (!key.equals(getKey())) {
+      ReportNotes.shortcutDialog.add("Key already in use by " + key);
       showOverrideKeyComboDialog(key);
       return;
     }
@@ -1082,53 +1174,73 @@ public class KeyboardShortcutDialogPreference extends Preference
 
     whileEditingBox = null;
     inBrowseModeBox = null;
-    if (recordListener != null) {
-      return dialogView;
-    }
-    // Shortcuts of the keymap can work only while a text field is being edited, taking their keys
-    // from it.
-    whileEditingBox = new CheckBox(getContext());
-    whileEditingBox.setText(R.string.keycombo_only_while_editing);
-    whileEditingBox.setChecked(whileEditing);
-    whileEditingBox.setOnCheckedChangeListener(
-        (box, checked) -> {
-          whileEditing = checked;
-          if (checked && inBrowseModeBox != null) {
-            inBrowseModeBox.setChecked(false);
-          }
-          applyWhileEditing();
-          keyAssignmentView.setText(
-              keyComboManager.getKeyComboStringRepresentation(this.tempKeyCombo));
-        });
+    recordDialogKeys = false;
     LinearLayout layout = new LinearLayout(getContext());
     layout.setOrientation(LinearLayout.VERTICAL);
     layout.addView(dialogView);
     int padding = (int) (24 * getContext().getResources().getDisplayMetrics().density);
-    whileEditingBox.setPadding(padding / 4, 0, padding, 0);
     LinearLayout.LayoutParams params =
         new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
     params.setMarginStart(padding);
-    layout.addView(whileEditingBox, params);
-    // In the keyboard phone keymaps, single keys can have a shortcut in browse mode as well.
-    if (keyComboManager.getKeyComboModel() instanceof NewKeyComboModel model && model.plainKeys()) {
-      inBrowseModeBox = new CheckBox(getContext());
-      inBrowseModeBox.setText(R.string.keycombo_only_in_browse_mode);
-      inBrowseModeBox.setChecked(inBrowseMode);
-      inBrowseModeBox.setOnCheckedChangeListener(
+    if (recordListener == null) {
+      // Shortcuts of the keymap can work only while a text field is being edited, taking their
+      // keys from it.
+      whileEditingBox = new CheckBox(getContext());
+      whileEditingBox.setText(R.string.keycombo_only_while_editing);
+      whileEditingBox.setChecked(whileEditing);
+      whileEditingBox.setOnCheckedChangeListener(
           (box, checked) -> {
-            inBrowseMode = checked;
-            if (checked && whileEditingBox != null) {
-              whileEditingBox.setChecked(false);
+            whileEditing = checked;
+            if (checked && inBrowseModeBox != null) {
+              inBrowseModeBox.setChecked(false);
             }
             applyWhileEditing();
             keyAssignmentView.setText(
                 keyComboManager.getKeyComboStringRepresentation(this.tempKeyCombo));
           });
-      inBrowseModeBox.setPadding(padding / 4, 0, padding, 0);
-      LinearLayout.LayoutParams browseModeParams = new LinearLayout.LayoutParams(params);
-      layout.addView(inBrowseModeBox, browseModeParams);
+      whileEditingBox.setPadding(padding / 4, 0, padding, 0);
+      layout.addView(whileEditingBox, params);
+      // In the keyboard phone keymaps, single keys can have a shortcut in browse mode as well.
+      if (keyComboManager.getKeyComboModel() instanceof NewKeyComboModel model
+          && model.plainKeys()) {
+        inBrowseModeBox = new CheckBox(getContext());
+        inBrowseModeBox.setText(R.string.keycombo_only_in_browse_mode);
+        inBrowseModeBox.setChecked(inBrowseMode);
+        inBrowseModeBox.setOnCheckedChangeListener(
+            (box, checked) -> {
+              inBrowseMode = checked;
+              if (checked && whileEditingBox != null) {
+                whileEditingBox.setChecked(false);
+              }
+              applyWhileEditing();
+              keyAssignmentView.setText(
+                  keyComboManager.getKeyComboStringRepresentation(this.tempKeyCombo));
+            });
+        inBrowseModeBox.setPadding(padding / 4, 0, padding, 0);
+        layout.addView(inBrowseModeBox, new LinearLayout.LayoutParams(params));
+      }
     }
+    // Enter, Backspace and Escape alone save, clear and cancel. While this is on, they are
+    // recorded instead, with or without other keys, and Save, Clear, Cancel and Back do those
+    // jobs. Any keymap takes shortcuts without the SandFly key while editing, so it is in every
+    // keymap's dialog.
+    CheckBox recordDialogKeysBox = new CheckBox(getContext());
+    recordDialogKeysBox.setText(R.string.keycombo_record_dialog_keys);
+    recordDialogKeysBox.setChecked(false);
+    recordDialogKeysBox.setOnCheckedChangeListener(
+        (box, checked) -> {
+          recordDialogKeys = checked;
+          // An Enter press waiting to save no longer saves.
+          if (pendingEnterSave != null) {
+            pressHandler.removeCallbacks(pendingEnterSave);
+            pendingEnterSave = null;
+          }
+          ReportNotes.shortcutDialog.add(
+              "Record Enter, Backspace and Escape " + (checked ? "on" : "off"));
+        });
+    recordDialogKeysBox.setPadding(padding / 4, 0, padding, 0);
+    layout.addView(recordDialogKeysBox, new LinearLayout.LayoutParams(params));
     return layout;
   }
 

@@ -135,4 +135,34 @@ class ReportNotesTest {
       ReportNotes.speechSource(EventId(0, Performance.EVENT_TYPE_KEY, 24)),
     )
   }
+
+  @Test
+  fun shortcutKeyNote_namesKeySourceResultAndShortcut() {
+    assertEquals(
+      "KEYCODE_DPAD_LEFT, meta 0x3002, from SandFly, taken, shows \"Alt + Ctrl + Left arrow\"",
+      ReportNotes.shortcutKeyNote(
+        "KEYCODE_DPAD_LEFT",
+        0x3002,
+        fromService = true,
+        taken = true,
+        "Alt + Ctrl + Left arrow",
+        error = null,
+      ),
+    )
+  }
+
+  @Test
+  fun shortcutKeyNote_addsTheError() {
+    assertEquals(
+      "KEYCODE_ENTER, meta 0x0, from the dialog, passed on, shows \"\", error \"Invalid shortcut\"",
+      ReportNotes.shortcutKeyNote(
+        "KEYCODE_ENTER",
+        0,
+        fromService = false,
+        taken = false,
+        shown = null,
+        "Invalid shortcut",
+      ),
+    )
+  }
 }

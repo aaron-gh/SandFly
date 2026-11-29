@@ -4913,6 +4913,8 @@
     <string name="keycombo_keys_while_editing"><xliff:g id="keys" example="Alt+Space">%1$s</xliff:g> while editing</string>
     <!-- Keyboard shortcut dialog, keyboard phone keymaps: check box that makes the shortcut work only in browse mode, before the same keys' shortcut outside browse mode. -->
     <string name="keycombo_only_in_browse_mode">Only in browse mode</string>
+    <!-- Keyboard shortcut dialog: check box, off each time the dialog opens. While it is on, pressing Enter, Backspace or Escape records that key as part of the shortcut, instead of saving, clearing or closing the dialog. -->
+    <string name="keycombo_record_dialog_keys">Record Enter, Backspace and Escape</string>
     <!-- A keyboard shortcut that works only in browse mode, such as "B in browse mode". -->
     <string name="keycombo_keys_in_browse_mode"><xliff:g id="keys" example="B">%1$s</xliff:g> in browse mode</string>
     <!-- Title of the switch that makes a double tap on the text field being edited move the cursor to the start of its text, or to the end when the cursor is at the start, instead of activating the field. [CHAR_LIMIT=NONE] -->

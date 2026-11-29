@@ -194,5 +194,39 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
             ?: "event type ${eventId.eventType}"
       }
     }
+
+    /**
+     * The keymap each keyboard shortcut dialog opens for, and each key pressed in it, with what it
+     * did and what the dialog shows after it. Keys that Android or another app takes don't reach
+     * the dialog and are missing.
+     */
+    @JvmField val shortcutDialog = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's
+     * accessibility service or the dialog's window, whether the dialog [taken] it, and the shortcut
+     * [shown] and the [error] shown after it.
+     */
+    @JvmStatic
+    fun shortcutKeyNote(
+      keyName: String,
+      metaState: Int,
+      fromService: Boolean,
+      taken: Boolean,
+      shown: CharSequence?,
+      error: CharSequence?,
+    ): String {
+      val note =
+        StringBuilder(keyName)
+          .append(", meta 0x")
+          .append(Integer.toHexString(metaState))
+          .append(if (fromService) ", from SandFly" else ", from the dialog")
+          .append(if (taken) ", taken" else ", passed on")
+          .append(", shows \"")
+          .append(shown ?: "")
+          .append('"')
+      if (!error.isNullOrEmpty()) note.append(", error \"").append(error).append('"')
+      return note.toString()
+    }
   }
 }
