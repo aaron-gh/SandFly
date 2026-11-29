@@ -64,4 +64,54 @@ class VerticalNavigationTest {
     val shortRow = listOf(Rect(0, 600, 300, 800), Rect(390, 600, 690, 800))
     assertEquals(1, VerticalNavigation.columnItem(shortRow, Rect(780, 380, 1080, 580)))
   }
+
+  @Test
+  fun aListHasStoppedWhenTheSameItemIsWhereItWas() {
+    val motion = ListMotion()
+    val item = Any()
+    assertFalse(motion.look(item, Rect(0, 600, 800, 800)))
+    assertTrue(motion.look(item, Rect(0, 600, 800, 800)))
+  }
+
+  @Test
+  fun aListThatMovedOrShowsAnotherItemHasNotStopped() {
+    val motion = ListMotion()
+    val item = Any()
+    motion.look(item, Rect(0, 600, 800, 800))
+    assertFalse(motion.look(item, Rect(0, 560, 800, 760)))
+    assertFalse(motion.look(Any(), Rect(0, 560, 800, 760)))
+  }
+
+  @Test
+  fun aListWithNoItemToLookAtHasNotStopped() {
+    val motion = ListMotion()
+    assertFalse(motion.look(null, Rect()))
+    assertFalse(motion.look(null, Rect()))
+    val item = Any()
+    motion.look(item, Rect(0, 600, 800, 800))
+    assertFalse(motion.look(null, Rect(0, 600, 800, 800)))
+  }
+
+  @Test
+  fun aListHasScrolledWhenTheFocusedItemMovedLeftOrChanged() {
+    val before = Rect(0, 1800, 800, 2000)
+    assertFalse(VerticalNavigation.hasScrolled(shown = true, sameContent = true, before, Rect(before)))
+    assertTrue(
+      VerticalNavigation.hasScrolled(shown = true, sameContent = true, before, Rect(0, 1000, 800, 1200))
+    )
+    assertTrue(VerticalNavigation.hasScrolled(shown = false, sameContent = false, before, null))
+    // A list reuses the item's view for another item.
+    assertTrue(VerticalNavigation.hasScrolled(shown = true, sameContent = false, before, Rect(before)))
+  }
+
+  @Test
+  fun aMoveFindsItsTargetOnlyOnceTheListScrolledStoppedAndItsNodesWereClearedSinceTheLastLook() {
+    assertTrue(VerticalNavigation.isScrollDone(scrolled = true, stopped = true, cleared = true))
+    // The scroll hasn't started yet.
+    assertFalse(VerticalNavigation.isScrollDone(scrolled = false, stopped = true, cleared = true))
+    // Still moving.
+    assertFalse(VerticalNavigation.isScrollDone(scrolled = true, stopped = false, cleared = true))
+    // No event since the last look: the node cache can still have where the items were.
+    assertFalse(VerticalNavigation.isScrollDone(scrolled = true, stopped = true, cleared = false))
+  }
 }

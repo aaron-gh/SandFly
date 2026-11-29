@@ -152,7 +152,6 @@ object WindowNodePrefetcher {
    * Whether an event of [eventType] with [contentChangeTypes] makes Android clear the nodes below its
    * source from its node cache.
    */
-  @VisibleForTesting
   @JvmStatic
   fun clearsCachedNodes(eventType: Int, contentChangeTypes: Int): Boolean =
     when (eventType) {

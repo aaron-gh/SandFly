@@ -69,6 +69,7 @@ import android.os.LocaleList;
 import android.os.Looper;
 import android.text.TextUtils;
 import android.view.Menu;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.IdRes;
 import androidx.annotation.IntDef;
@@ -3468,6 +3469,11 @@ public class SelectorController implements UserInputEventListener {
    */
   public void moveVertically(EventId eventId, boolean isNext) {
     verticalNavigator.move(eventId, isNext);
+  }
+
+  /** Lets a vertical move waiting for its list to scroll see the events that clear its nodes. */
+  public void onAccessibilityEvent(AccessibilityEvent event) {
+    verticalNavigator.onAccessibilityEvent(event);
   }
 
   /** Changes the volume speech and sounds play at to the next or previous of the four. */
