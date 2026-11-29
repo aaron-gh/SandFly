@@ -49,7 +49,9 @@ object ReadingControlLetters {
     )
 
   /** Kept as text: a letter, or empty for none. Absent means the default. */
-  fun prefKey(setting: Setting): String = "pref_reading_control_letter_${setting.name}"
+  const val PREF_PREFIX = "pref_reading_control_letter_"
+
+  fun prefKey(setting: Setting): String = PREF_PREFIX + setting.name
 
   /** The letter of [setting], in upper case, or null when it has none. */
   @JvmStatic
