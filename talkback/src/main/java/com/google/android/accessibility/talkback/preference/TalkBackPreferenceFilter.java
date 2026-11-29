@@ -33,7 +33,6 @@ import com.google.android.accessibility.utils.BuildConfig;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.SettingsUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.monitor.InputDeviceMonitor;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -723,16 +722,6 @@ public class TalkBackPreferenceFilter {
 
     if (hasFlag(pref.get(), SHOW_IF_SERVICE_GESTURE_DETECTION)
         && !FeatureSupport.supportGestureDetection()) {
-      return true;
-    }
-
-    if (pref.get() == TalkBackPreference.SWIPE_START_TIME
-        && FormFactorUtils.isAndroidWear()
-        && !SharedPreferencesUtils.getBooleanPref(
-            SharedPreferencesUtils.getSharedPreferences(context),
-            context.getResources(),
-            R.string.pref_talkback_gesture_detection_key,
-            R.bool.pref_talkback_gesture_detection_default)) {
       return true;
     }
 
