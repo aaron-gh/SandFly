@@ -201,4 +201,28 @@ class ScreenOnKeeperTest {
 
     assertFalse(keeper.isShown)
   }
+
+  @Test
+  fun describe_namesOwnersWhileShown() {
+    assertEquals("not kept on", keeper.describe())
+
+    keeper.request(KeepScreenOn.SPEECH, 60_000)
+    keeper.request(KeepScreenOn.READING, 60_000)
+
+    assertEquals("kept on for reading, speech", keeper.describe())
+  }
+
+  @Test
+  fun describe_givesTimeUntilAndSinceRemoval() {
+    keeper.request(KeepScreenOn.SPEECH, 60_000)
+    keeper.release(KeepScreenOn.SPEECH)
+    advanceTo(now + 500)
+
+    assertEquals("kept on, removed in 1.5 s", keeper.describe())
+
+    advanceTo(now + 1_500)
+    advanceTo(now + 31_000)
+
+    assertEquals("not kept on, removed 31.0 s before", keeper.describe())
+  }
 }

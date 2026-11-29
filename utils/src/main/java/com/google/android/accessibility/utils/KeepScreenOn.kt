@@ -21,7 +21,7 @@ import android.os.Looper
 import android.os.SystemClock
 
 /**
- * Keeps the screen on while SandFly speaks an item or reads continuously, through a window with
+ * Keeps the screen on while SandFly speaks or reads continuously, through a window with
  * FLAG_KEEP_SCREEN_ON that the service shows. Screen wake locks don't keep the screen on on some
  * Samsung phones.
  *
@@ -29,7 +29,7 @@ import android.os.SystemClock
  * Nothing happens while no window is attached.
  */
 object KeepScreenOn {
-  /** Speech of an item, such as the focused item. */
+  /** Speech; see [com.google.android.accessibility.utils.output.SpeechScreenHold]. */
   const val SPEECH = "speech"
 
   /** Continuous reading. */
@@ -42,6 +42,14 @@ object KeepScreenOn {
 
   @Volatile private var keeper: ScreenOnKeeper? = null
   private var timer: HandlerTimer? = null
+  @Volatile private var screenOn = true
+  @Volatile private var screenOffCount = 0
+
+  /** Whether the screen is on, as the service last told. True while no service told. */
+  @JvmStatic fun isScreenOn(): Boolean = screenOn
+
+  /** How many times the screen turned off since SandFly started. */
+  @JvmStatic fun screenOffCount(): Int = screenOffCount
 
   /**
    * Starts keeping the screen on with [window] when asked, while the screen is [screenOn]. Called
@@ -54,6 +62,7 @@ object KeepScreenOn {
     val newKeeper = ScreenOnKeeper(window, newTimer) { SystemClock.uptimeMillis() }
     newTimer.onTimer = Runnable { if (keeper === newKeeper) newKeeper.onTimer() }
     newKeeper.setScreenOn(screenOn)
+    noteScreenOn(screenOn)
     timer = newTimer
     keeper = newKeeper
   }
@@ -81,10 +90,22 @@ object KeepScreenOn {
     post { it.release(owner) }
   }
 
+  /** Whether the screen is kept on now; see [ScreenOnKeeper.describe]. Called on the main thread. */
+  @JvmStatic
+  fun describe(): String = keeper?.describe() ?: "not attached"
+
   /** Takes the screen state. Called on the main thread. */
   @JvmStatic
   fun setScreenOn(on: Boolean) {
+    noteScreenOn(on)
     keeper?.setScreenOn(on)
+  }
+
+  private fun noteScreenOn(on: Boolean) {
+    if (!on) {
+      screenOffCount++
+    }
+    screenOn = on
   }
 
   /** Takes whether SandFly is paused. Called on the main thread. */
