@@ -26,7 +26,7 @@ Dotknij klawiatury i przesuwaj palec po klawiszach. SandFly odczytuje każdy kla
    - **Przytrzymaj palec, aby wybrać przycisk z literą, a następnie podnieś palec. Pozostałe przyciski wymagają dwukrotnego kliknięcia.** Unieś palec, aby wpisać literę. Pozostałe klawisze, np. Usuń lub Enter, aktywujesz dwukrotnym stuknięciem. To ustawienie domyślne.
    - **Przytrzymaj palec, aby wybrać przycisk klawiatury, a następnie podnieś palec**. Uniesienie palca wpisuje dowolny klawisz. Ta metoda ma najmniejsze opóźnienie.
    - **Przytrzymaj palec, aby wybrać przycisk klawiatury, a następnie podnieś palec. Przyciski Enter, Gotowe lub Wyślij wymagają dwukrotnego kliknięcia.** Uniesienie palca wpisuje każdy klawisz poza klawiszem zatwierdzającym, takim jak Enter, Gotowe, Wyślij, Szukaj lub Przejdź. Ten klawisz wymaga dwóch stuknięć. SandFly rozpoznaje go na Gboardzie. W innych klawiaturach uniesienie palca wpisuje każdy klawisz.
-   - **Dotknij przycisku klawiatury, aby wpisać znak. Możesz też przytrzymać palec na ekranie, wybrać przycisk i podnieść palec.**. Szybkie stuknięcie od razu wpisuje znak, a dwa szybkie stuknięcia wpisują go dwa razy. Przytrzymanie palca pozwala czytać klawisze pod palcem. Uniesienie wpisuje bieżący klawisz. Metoda jest dostępna od Androida 13.
+   - **Dotknij przycisku klawiatury, aby wpisać znak. Możesz też przytrzymać palec na ekranie, wybrać przycisk i podnieść palec.** Szybkie stuknięcie od razu wpisuje znak, a dwa szybkie stuknięcia wpisują go dwa razy. Przytrzymanie palca pozwala czytać klawisze pod palcem. Uniesienie wpisuje bieżący klawisz. Metoda jest dostępna od Androida 13.
 
 W każdej metodzie możesz też przytrzymać klawisz jednym palcem i stuknąć ekran drugim, aby go wpisać.
 
