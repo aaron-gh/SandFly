@@ -47,7 +47,7 @@ public final class VoiceProfiles {
   public static final String PREF_IDS = "pref_voice_profile_ids";
 
   /** The ID the next new profile gets, so that a removed profile's ID is never reused. */
-  private static final String PREF_NEXT_ID = "pref_voice_profile_next_id";
+  public static final String PREF_NEXT_ID = "pref_voice_profile_next_id";
 
   /** Starts the name of every voice profile preference. */
   public static final String PREF_PREFIX = "pref_voice_profile";

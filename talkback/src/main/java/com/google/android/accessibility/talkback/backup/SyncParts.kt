@@ -1,0 +1,452 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package com.google.android.accessibility.talkback.backup
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.os.Handler
+import android.os.Looper
+import androidx.annotation.VisibleForTesting
+import androidx.annotation.WorkerThread
+import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.commands.RemovedCommands
+import com.google.android.accessibility.talkback.gesture.GestureProfiles
+import com.google.android.accessibility.talkback.labeling.LabelBackup
+import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
+import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
+import com.google.android.accessibility.talkback.soundthemes.SoundThemes
+import com.google.android.accessibility.talkback.wallpaper.SandFlyWallpaperService
+import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.accessibility.utils.output.VoiceProfiles
+import java.io.File
+import java.io.IOException
+import java.io.OutputStream
+import java.security.MessageDigest
+import org.json.JSONException
+import org.json.JSONObject
+
+/**
+ * What Settings sync in SandFly Pro sends to the person's other devices and takes from them, in
+ * parts that are synced or not each. Settings sync itself, which decides what changed where, is in
+ * the SandFly Pro module.
+ *
+ * A values part is one JSON file of values by key, such as a setting by its storage, file and key,
+ * which sync merges key by key: [values], [content], [parse] and [applyValues]. A files part has a
+ * file for each item, such as a sound theme, which sync replaces whole: [files], [writeFile] and
+ * [applyFile].
+ *
+ * Settings leave out what [SettingsBackup] leaves out of settings profiles (the state of this
+ * phone, API keys, the updater's state), the gesture and voice profiles, which are parts of their
+ * own, which of them is in use, and preference files that hold content or state rather than
+ * settings.
+ */
+object SyncParts {
+  enum class Part(val id: String, val files: Boolean = false) {
+    SETTINGS("settings"),
+    GESTURE_PROFILES("gesture_profiles"),
+    VOICE_PROFILES("voice_profiles"),
+    SETTINGS_PROFILES("settings_profiles"),
+    LABELS("labels"),
+    SCRIPTS("scripts"),
+    SOUND_THEMES("sound_themes", files = true),
+    WALLPAPER("wallpaper", files = true),
+  }
+
+  /** The item of a values part. */
+  const val VALUES_ITEM = "values"
+
+  /** The item of the wallpaper part. */
+  const val WALLPAPER_ITEM = "image"
+
+  private const val FORMAT = "sandfly-sync"
+  private const val VERSION = 1
+
+  /** The most values a synced file may hold. */
+  private const val MAX_VALUES = 100_000
+
+  /**
+   * Preference files that hold content or state rather than settings: clipboard history, hidden
+   * screen brightness, which settings categories are collapsed, scripts (their own part), script
+   * updates and sound theme drafts.
+   */
+  private val SKIPPED_FILES = setOf("clipboard_history", "hidden_screen_brightness", "collapsible_categories")
+  private val SKIPPED_FILE_PREFIXES = listOf("backtalk_script", "theme_editor_")
+
+  /**
+   * Settings that change with use or describe this phone, besides those settings profiles leave
+   * out: timestamps and counters, what was last used, first-run and tutorial state, downloaded
+   * models, braille keyboard calibration and braille display connections.
+   */
+  private val SKIPPED_KEYS =
+    setOf(
+      // Written each time the sound theme or its sounds change, which sync itself does.
+      SoundThemes.PREF_CHANGED,
+      GestureProfiles.ACTIVE_KEY,
+      VoiceProfiles.PREF_ACTIVE,
+      "pref_a11y_volume_control_hint_times",
+      "pref_gemini_repeat_opt_in_pop_key",
+      "phone_permission_cancelled_version",
+      "play_installer_reinstalled_build",
+      "real_installer",
+      "pref_current_selector_setting_key",
+      "pref_audio_route_forced",
+      "pref_talkback_prefer_locale",
+      "item_inspector_last_query",
+      "item_inspector_last_app",
+      "item_inspector_last_text",
+      "item_inspector_last_sample",
+      "pref_granular_editing_granularity",
+      "pref_live_recognition_question",
+      "pref_macro_values",
+      "script_ai_review",
+      "sandfly_tutorial_opened",
+      "pref_sandfly_tutorial_lesson",
+      "pref_sandfly_keyboard_tutorial_lesson",
+      "has_training_page_switched",
+      "pref_gesture_layout_chosen",
+      "pref_gesture_layout_ask_pending",
+      "shizuku_asked_at_start",
+      "shizuku_addon_asked_at_start",
+      "status_location_permission_requested",
+      "pref_voice_commands_call_permission_asked",
+      "pref_brailleime_auto_launch_tutorial",
+      "pref_on_device_ai_model",
+      "pref_on_device_ai_processor",
+      "pref_dictation_whisper_model",
+      "pref_dictation_whisper_gpu",
+      "pref_whisper_custom_model_name",
+      "pref_external_displays_allowed",
+      "pref_external_displays_denied",
+      "pref_external_displays_signers",
+      "connection_enabled_by_user",
+      "auto_connect",
+    )
+
+  private val SKIPPED_KEY_PREFIXES =
+    listOf("pref_sandfly_keyboard_recent_", "pref_brailleime_calibration_points_")
+
+  // ---------------------------------------------------------------------------------------------
+  // Values parts
+
+  /** The values of the values part [part] on this phone, by key. */
+  @WorkerThread
+  @Throws(IOException::class)
+  fun values(context: Context, part: Part): Map<String, JSONObject> =
+    when (part) {
+      Part.SETTINGS, Part.GESTURE_PROFILES, Part.VOICE_PROFILES -> settingValues(context, part)
+      Part.SETTINGS_PROFILES -> ItemFiles.syncSettingsProfiles(context)
+      Part.LABELS -> LabelBackup.syncValues(context)
+      Part.SCRIPTS -> ScriptHostFactory.syncValues(context)
+      Part.SOUND_THEMES, Part.WALLPAPER -> throw IllegalArgumentException("${part.id} has files")
+    }
+
+  /** The synced file of [values]: the same values always give the same bytes. */
+  @JvmStatic
+  fun content(values: Map<String, JSONObject>): ByteArray {
+    val sorted = JSONObject()
+    for (key in values.keys.sorted()) sorted.put(key, values[key])
+    return JSONObject()
+      .put("format", FORMAT)
+      .put("version", VERSION)
+      .put("values", sorted)
+      .toString()
+      .toByteArray(Charsets.UTF_8)
+  }
+
+  /** The values of the synced file [bytes], or null when it isn't one this version reads. */
+  @JvmStatic
+  fun parse(bytes: ByteArray): Map<String, JSONObject>? =
+    try {
+      val root = JSONObject(bytes.decodeToString())
+      if (root.optString("format") != FORMAT || root.optInt("version", 0) !in 1..VERSION) {
+        null
+      } else {
+        val values = root.getJSONObject("values")
+        if (values.length() > MAX_VALUES) {
+          null
+        } else {
+          val map = LinkedHashMap<String, JSONObject>()
+          for (key in values.keys()) map[key] = values.optJSONObject(key) ?: return null
+          map
+        }
+      }
+    } catch (e: JSONException) {
+      null
+    }
+
+  /**
+   * Sets each of [changes] in the values part [part], and removes those that are null. Values that
+   * this phone can't take, such as a setting of another type, are left as they are.
+   */
+  @WorkerThread
+  @Throws(IOException::class)
+  fun applyValues(context: Context, part: Part, changes: Map<String, JSONObject?>) {
+    if (changes.isEmpty()) return
+    when (part) {
+      Part.SETTINGS, Part.GESTURE_PROFILES, Part.VOICE_PROFILES ->
+        writeSettingValues(context, part, changes)
+      Part.SETTINGS_PROFILES -> ItemFiles.applySyncSettingsProfiles(context, changes)
+      Part.LABELS -> LabelBackup.applySync(context, changes)
+      Part.SCRIPTS -> ScriptHostFactory.applySync(context, changes)
+      Part.SOUND_THEMES, Part.WALLPAPER -> throw IllegalArgumentException("${part.id} has files")
+    }
+  }
+
+  /** The key of a setting: its storage, the exported name of its file, and its key. */
+  @VisibleForTesting
+  fun settingKey(storage: String, file: String, key: String): String = "$storage/$file/$key"
+
+  /** The storage, file and key of [settingKey], or null when it isn't one. */
+  @VisibleForTesting
+  fun splitSettingKey(settingKey: String): Triple<String, String, String>? {
+    val first = settingKey.indexOf('/')
+    val second = if (first < 0) -1 else settingKey.indexOf('/', first + 1)
+    if (first <= 0 || second <= first + 1 || second == settingKey.length - 1) return null
+    return Triple(
+      settingKey.substring(0, first),
+      settingKey.substring(first + 1, second),
+      settingKey.substring(second + 1),
+    )
+  }
+
+  private fun settingValues(context: Context, part: Part): Map<String, JSONObject> {
+    // Settings that profiles replace are synced as they are without the profiles.
+    val base = SettingsProfiles.baseValues(context)
+    val values = LinkedHashMap<String, JSONObject>()
+    for ((storage, storageContext) in SettingsBackup.storages(context)) {
+      if (part != Part.SETTINGS && storage != SettingsBackup.DEVICE) continue
+      for (name in SettingsBackup.prefsNames(context, storageContext)) {
+        if (!isSyncedFile(context, part, name)) continue
+        val exported = SettingsBackup.exportedName(context, name)
+        val all = storageContext.getSharedPreferences(name, Context.MODE_PRIVATE).all
+        val replaced = if (storage == SettingsBackup.DEVICE) base else emptyMap()
+        val keys = LinkedHashSet(all.keys)
+        for (profileKey in replaced.keys) {
+          val (file, key) = SettingsBackup.splitProfileKey(profileKey) ?: continue
+          if (file == exported) keys += key
+        }
+        for (key in keys) {
+          if (!isSyncedSetting(context, part, name, key)) continue
+          val profileKey = SettingsBackup.profileKey(exported, key)
+          val value = if (profileKey in replaced) replaced[profileKey] else all[key]
+          SettingsBackup.encode(value)?.let { values[settingKey(storage, exported, key)] = it }
+        }
+      }
+    }
+    return values
+  }
+
+  private fun isSyncedFile(context: Context, part: Part, name: String): Boolean =
+    if (part == Part.SETTINGS) {
+      name !in SKIPPED_FILES && SKIPPED_FILE_PREFIXES.none { name.startsWith(it) }
+    } else {
+      name == SettingsBackup.defaultName(context)
+    }
+
+  private fun isVoiceProfileKey(key: String) =
+    key != VoiceProfiles.PREF_ACTIVE &&
+      (VoiceProfiles.isProfileKey(key) || key == VoiceProfiles.PREF_NEXT_ID)
+
+  /** Whether the setting [key] of the preference file [name] is in [part]. */
+  private fun isSyncedSetting(context: Context, part: Part, name: String, key: String): Boolean {
+    if (!isSyncedFile(context, part, name)) return false
+    if (SettingsBackup.isLeftOut(context, name, key, forProfile = true)) return false
+    val isDefault = name == SettingsBackup.defaultName(context)
+    return when (part) {
+      Part.GESTURE_PROFILES -> key == GestureProfiles.KEY
+      Part.VOICE_PROFILES -> isVoiceProfileKey(key)
+      else ->
+        key !in SKIPPED_KEYS &&
+          SKIPPED_KEY_PREFIXES.none { key.startsWith(it) } &&
+          (!isDefault || (key != GestureProfiles.KEY && !isVoiceProfileKey(key)))
+    }
+  }
+
+  private class Edit(val prefs: SharedPreferences, val key: String, val value: Any?)
+
+  private fun writeSettingValues(context: Context, part: Part, changes: Map<String, JSONObject?>) {
+    val storages = SettingsBackup.storages(context).toMap()
+    val edits = mutableListOf<Edit>()
+    for ((settingKey, json) in changes) {
+      val (storage, file, key) = splitSettingKey(settingKey) ?: continue
+      if (part != Part.SETTINGS && storage != SettingsBackup.DEVICE) continue
+      val storageContext = storages[storage] ?: continue
+      val name = SettingsBackup.importedName(context, file) ?: continue
+      if (!isSyncedSetting(context, part, name, key)) continue
+      val prefs = storageContext.getSharedPreferences(name, Context.MODE_PRIVATE)
+      if (json == null) {
+        edits += Edit(prefs, key, null)
+        continue
+      }
+      val value = SettingsBackup.decode(json) ?: continue
+      if (SettingsBackup.fits(context, prefs, key, value)) edits += Edit(prefs, key, value)
+    }
+    if (edits.isEmpty()) return
+    val write = {
+      for ((prefs, group) in edits.groupBy { it.prefs }) {
+        val editor = prefs.edit()
+        for (edit in group) {
+          @Suppress("UNCHECKED_CAST")
+          when (val value = edit.value) {
+            null -> editor.remove(edit.key)
+            is Boolean -> editor.putBoolean(edit.key, value)
+            is Int -> editor.putInt(edit.key, value)
+            is Long -> editor.putLong(edit.key, value)
+            is Float -> editor.putFloat(edit.key, value)
+            is String -> editor.putString(edit.key, value)
+            is Set<*> -> editor.putStringSet(edit.key, value as Set<String>)
+          }
+        }
+        editor.commit()
+      }
+    }
+    val base = SettingsProfiles.baseValues(context)
+    if (base.isEmpty()) {
+      write()
+    } else {
+      // The settings that profiles replace get their own values back first, so that what is
+      // written is the settings without profiles, which are then applied to them again.
+      SettingsProfiles.replacingSettings(context) {
+        SettingsBackup.writeProfileValues(context, base)
+        write()
+        true
+      }
+    }
+    if (part == Part.SETTINGS) {
+      // Settings from an earlier version can hold bindings of removed commands.
+      val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+      RemovedCommands.migrate(prefs, force = true)
+      ScreenAnnouncementSettings.migrateBattery(prefs)
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Files parts
+
+  /** The items of the files part [part] on this phone, each with the SHA-256 of its files. */
+  @WorkerThread
+  @Throws(IOException::class)
+  fun files(context: Context, part: Part): Map<String, String> =
+    when (part) {
+      Part.SOUND_THEMES ->
+        SoundThemes.backedUp(context).associate { it.id to fingerprint(it.directory) }
+      Part.WALLPAPER ->
+        SandFlyWallpaperService.imageFile(context)
+          .takeIf { it.isFile }
+          ?.let { mapOf(WALLPAPER_ITEM to fingerprint(it)) }
+          .orEmpty()
+      else -> throw IllegalArgumentException("${part.id} has values")
+    }
+
+  /** Whether [item] can be an item of the files part [part]. */
+  @JvmStatic
+  fun isFileItem(part: Part, item: String): Boolean =
+    when (part) {
+      Part.SOUND_THEMES -> SoundThemes.isThemeId(item)
+      Part.WALLPAPER -> item == WALLPAPER_ITEM
+      else -> false
+    }
+
+  /** Writes the item [item] of [part] to [output]. */
+  @WorkerThread
+  @Throws(IOException::class)
+  fun writeFile(context: Context, part: Part, item: String, output: OutputStream) {
+    when (part) {
+      Part.SOUND_THEMES ->
+        SoundThemes.export(context, SharedPreferencesUtils.getSharedPreferences(context), item, output)
+      Part.WALLPAPER -> SandFlyWallpaperService.imageFile(context).inputStream().use { it.copyTo(output) }
+      else -> throw IllegalArgumentException("${part.id} has values")
+    }
+  }
+
+  /**
+   * Makes [file] the item [item] of [part], replacing the item on this phone, or deletes the item
+   * when [file] is null. A file that isn't an item of the part changes nothing.
+   */
+  @WorkerThread
+  @Throws(IOException::class)
+  fun applyFile(context: Context, part: Part, item: String, file: File?) {
+    if (!isFileItem(part, item)) throw IOException("Bad item $item")
+    when (part) {
+      Part.SOUND_THEMES -> {
+        val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+        if (file == null) {
+          SoundThemes.delete(context, prefs, item)
+          return
+        }
+        val staged =
+          try {
+            SoundThemes.stage(context, file, item)
+          } catch (e: SoundThemes.NotAThemeException) {
+            throw IOException("Not a sound theme", e)
+          }
+        try {
+          SoundThemes.restore(context, staged, item)
+        } finally {
+          SoundThemes.discard(staged)
+        }
+      }
+      Part.WALLPAPER -> {
+        if (file == null) {
+          SandFlyWallpaperService.imageFile(context).delete()
+          Handler(Looper.getMainLooper()).post { SandFlyWallpaperService.redraw() }
+        } else {
+          SettingsBackup.restoreWallpaper(context, file)
+        }
+      }
+      else -> throw IllegalArgumentException("${part.id} has values")
+    }
+  }
+
+  /** Has SandFly read again what [parts] changed: themes, scripts and keyboard shortcuts. */
+  @WorkerThread
+  fun afterChanges(context: Context, parts: Set<Part>) {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    if (Part.SOUND_THEMES in parts || Part.SETTINGS in parts) SoundThemes.reload(prefs)
+    if (Part.SETTINGS in parts) {
+      // The keyboard shortcuts are read once, when the key combo model is built.
+      Handler(Looper.getMainLooper()).post {
+        TalkBackService.getInstance()?.keyComboManager?.refreshKeyComboModel()
+      }
+    }
+  }
+
+  /** SHA-256 of the paths, sizes and contents of the files in [root], or of [root] itself. */
+  @Throws(IOException::class)
+  private fun fingerprint(root: File): String {
+    val digest = MessageDigest.getInstance("SHA-256")
+    val files =
+      if (root.isFile) listOf(root)
+      else root.walkTopDown().filter { it.isFile }.sortedBy { it.relativeTo(root).invariantSeparatorsPath }.toList()
+    val buffer = ByteArray(64 * 1024)
+    for (file in files) {
+      val path = if (file == root) "" else file.relativeTo(root).invariantSeparatorsPath
+      digest.update(path.toByteArray(Charsets.UTF_8))
+      digest.update(0)
+      digest.update(file.length().toString().toByteArray(Charsets.US_ASCII))
+      digest.update(0)
+      file.inputStream().use { input ->
+        while (true) {
+          val count = input.read(buffer)
+          if (count < 0) break
+          digest.update(buffer, 0, count)
+        }
+      }
+    }
+    return digest.digest().joinToString("") { "%02x".format(it) }
+  }
+}

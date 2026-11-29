@@ -20,7 +20,9 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
+import android.util.Base64
 import androidx.core.content.edit
+import com.google.android.accessibility.talkback.backup.SettingsBackup
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
@@ -200,6 +202,107 @@ class ScriptStore private constructor(private val context: Context) {
   @Synchronized
   @Throws(IOException::class)
   fun restoreCode(id: String, files: Map<String, ByteArray>) = placeCode(id, files)
+
+  /**
+   * The scripts for Settings sync, by key: "index/<key>" for the list of scripts, "data/<id>/<key>"
+   * for a script's settings and bindings, and "code/<id>/<path>" for its files. What a script keeps
+   * in its storage stays on the phone.
+   */
+  @Synchronized
+  @Throws(IOException::class)
+  fun syncValues(): Map<String, JSONObject> {
+    val values = LinkedHashMap<String, JSONObject>()
+    for ((key, value) in index.all.toSortedMap()) {
+      SettingsBackup.encode(value)?.let { values[SYNC_INDEX + key] = it }
+    }
+    for (script in scripts) {
+      for ((key, value) in dataPrefs(script.id).all.toSortedMap()) {
+        if (key.startsWith(STORAGE)) continue
+        SettingsBackup.encode(value)?.let { values["$SYNC_DATA${script.id}/$key"] = it }
+      }
+      for ((path, bytes) in codeFilesOf(script.id).toSortedMap()) {
+        values["$SYNC_CODE${script.id}/$path"] =
+          JSONObject().put("type", SYNC_FILE).put("value", Base64.encodeToString(bytes, Base64.NO_WRAP))
+      }
+    }
+    return values
+  }
+
+  /**
+   * Sets each of [changes], keyed as [syncValues] keys them, and removes those that are null.
+   * Scripts that are no longer listed lose their code and settings, as when removed.
+   */
+  @Throws(IOException::class)
+  fun applySync(changes: Map<String, JSONObject?>) {
+    synchronized(this) {
+      val before = scripts.map { it.id }.toSet()
+      val indexChanges = LinkedHashMap<String, Any?>()
+      val dataChanges = LinkedHashMap<String, MutableMap<String, Any?>>()
+      val codeChanges = LinkedHashMap<String, MutableMap<String, ByteArray?>>()
+      for ((key, json) in changes) {
+        if (key.startsWith(SYNC_INDEX)) {
+          val value = if (json == null) null else SettingsBackup.decode(json) ?: continue
+          indexChanges[key.removePrefix(SYNC_INDEX)] = value
+          continue
+        }
+        val isData = key.startsWith(SYNC_DATA)
+        if (!isData && !key.startsWith(SYNC_CODE)) continue
+        val rest = key.substringAfter('/')
+        val id = rest.substringBefore('/')
+        val sub = rest.substringAfter('/', "")
+        if (!SYNC_ID.matches(id) || sub.isEmpty()) continue
+        if (isData) {
+          if (sub.startsWith(STORAGE)) continue
+          val value = if (json == null) null else SettingsBackup.decode(json) ?: continue
+          dataChanges.getOrPut(id) { LinkedHashMap() }[sub] = value
+        } else {
+          val bytes =
+            if (json == null) {
+              null
+            } else {
+              if (json.optString("type") != SYNC_FILE) continue
+              try {
+                Base64.decode(json.optString("value"), Base64.NO_WRAP)
+              } catch (e: IllegalArgumentException) {
+                continue
+              }
+            }
+          codeChanges.getOrPut(id) { LinkedHashMap() }[sub] = bytes
+        }
+      }
+      // The code goes first, so that the list never names a script without it.
+      for ((id, files) in codeChanges) {
+        val code = codeFilesOf(id).toMutableMap()
+        for ((path, bytes) in files) if (bytes == null) code.remove(path) else code[path] = bytes
+        if (code.isEmpty()) codeDir(id).deleteRecursively()
+        else if (ScriptHostFactory.isScript(id, code)) placeCode(id, code)
+      }
+      for ((id, values) in dataChanges) dataPrefs(id).edit(commit = true) { putAll(values) }
+      if (indexChanges.isNotEmpty()) index.edit(commit = true) { putAll(indexChanges) }
+      scripts = load()
+      translated = null
+      for (id in before - scripts.map { it.id }.toSet()) {
+        codeDir(id).deleteRecursively()
+        context.deleteSharedPreferences(dataPrefsName(id))
+      }
+    }
+    notify { it.onScriptsChanged() }
+  }
+
+  private fun SharedPreferences.Editor.putAll(values: Map<String, Any?>) {
+    for ((key, value) in values) {
+      @Suppress("UNCHECKED_CAST")
+      when (value) {
+        null -> remove(key)
+        is Boolean -> putBoolean(key, value)
+        is Int -> putInt(key, value)
+        is Long -> putLong(key, value)
+        is Float -> putFloat(key, value)
+        is String -> putString(key, value)
+        is Set<*> -> putStringSet(key, value as Set<String>)
+      }
+    }
+  }
 
   /** Reads the list of scripts again, after Import settings replaced it. */
   fun reload() {
@@ -473,6 +576,12 @@ class ScriptStore private constructor(private val context: Context) {
           }
       }
     private const val INDEX_PREFS = "backtalk_scripts"
+    private const val SYNC_INDEX = "index/"
+    private const val SYNC_DATA = "data/"
+    private const val SYNC_CODE = "code/"
+    private const val SYNC_FILE = "file"
+    // A script ID, as manifests allow them.
+    private val SYNC_ID = Regex("^[a-z0-9][a-z0-9._-]{0,63}$")
     private const val KEY_INDEX = "index"
     private const val KEY_ALL_OFF = "all_off"
     const val EXAMPLE_ID = "example-plugin"

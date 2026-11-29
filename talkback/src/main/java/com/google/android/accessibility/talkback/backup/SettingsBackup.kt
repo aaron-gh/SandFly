@@ -28,6 +28,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.voicecommands.NotUnderstoodPhrases
@@ -37,6 +38,7 @@ import com.google.android.accessibility.talkback.labeling.LabelBackup
 import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
 import com.google.android.accessibility.talkback.migration.MigrationFiles
 import com.google.android.accessibility.talkback.quicksettings.SystemTiles
+import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
 import com.google.android.accessibility.talkback.soundthemes.StagedTheme
@@ -85,8 +87,8 @@ object SettingsBackup {
 
   /** The default preference file, whose name holds the app ID, so a file from another ID fits. */
   const val DEFAULT_PREFS = "default"
-  private const val DEVICE = "device"
-  private const val CREDENTIAL = "credential"
+  internal const val DEVICE = "device"
+  internal const val CREDENTIAL = "credential"
 
   /**
    * API keys stay on the phone, since the file can be shared or synced anywhere. Each has "api_key"
@@ -228,7 +230,23 @@ object SettingsBackup {
       true
     }
     setUpReference(fragment)
+    setUpSync(fragment)
   }
+
+  /** Adds Settings sync of SandFly Pro, when the build has SandFly Pro. */
+  private fun setUpSync(fragment: PreferenceFragmentCompat) {
+    val features = SandflyAi.features ?: return
+    val target = features.syncFragment ?: return
+    val context = fragment.requireContext()
+    val row = AccessibilitySuitePreference(context)
+    row.key = SYNC_KEY
+    row.isPersistent = false
+    row.title = features.syncTitle(context)
+    row.fragment = target
+    fragment.preferenceScreen.addPreference(row)
+  }
+
+  private const val SYNC_KEY = "pref_sandfly_sync_screen"
 
   /** Sets up Export file format reference, which describes item files with this phone's lists. */
   private fun setUpReference(fragment: PreferenceFragmentCompat) {
@@ -404,7 +422,7 @@ object SettingsBackup {
     }
 
   @Throws(IOException::class)
-  private fun restoreWallpaper(context: Context, image: File) {
+  internal fun restoreWallpaper(context: Context, image: File) {
     val target = SandFlyWallpaperService.imageFile(context)
     val temporary = File(target.parentFile, target.name + ".new")
     image.copyTo(temporary, overwrite = true)
@@ -809,7 +827,7 @@ object SettingsBackup {
    * a value of another type, or text where a number is stored as text, would throw when read. The
    * type comes from the setting's current value, or else from its default resource.
    */
-  private fun fits(context: Context?, prefs: SharedPreferences, key: String, value: Any): Boolean {
+  internal fun fits(context: Context?, prefs: SharedPreferences, key: String, value: Any): Boolean {
     val expected = prefs.all[key] ?: context?.let { defaultValue(it, key) } ?: return true
     if (expected is Set<*>) return value is Set<*>
     if (expected.javaClass != value.javaClass) return false
@@ -832,7 +850,7 @@ object SettingsBackup {
     return null
   }
 
-  private fun storages(context: Context): List<Pair<String, Context>> =
+  internal fun storages(context: Context): List<Pair<String, Context>> =
     listOf(DEVICE to context.createDeviceProtectedStorageContext(), CREDENTIAL to context)
 
   private fun isProfileFile(context: Context, name: String) =
@@ -842,10 +860,10 @@ object SettingsBackup {
    * Whether [key] of the preference file [name], or of any file for null, is left out of the file
    * or profile, and kept as it is when one is imported or applied.
    */
-  private fun isLeftOut(context: Context, name: String?, key: String, forProfile: Boolean) =
+  internal fun isLeftOut(context: Context, name: String?, key: String, forProfile: Boolean) =
     isSecret(key) || isSkipped(context, name, key) || (forProfile && isKeptOutOfProfiles(key))
 
-  private fun prefsNames(context: Context, storageContext: Context): List<String> {
+  internal fun prefsNames(context: Context, storageContext: Context): List<String> {
     val directory = File(storageContext.dataDir, MigrationFiles.PREFS_DIR)
     return directory
       .listFiles()
@@ -861,12 +879,12 @@ object SettingsBackup {
   private fun isOtherFile(name: String) =
     name in SKIPPED_FILES || LIBRARY_PREFIXES.any { name.startsWith(it) }
 
-  private fun defaultName(context: Context) = context.packageName + "_preferences"
+  internal fun defaultName(context: Context) = context.packageName + "_preferences"
 
-  private fun exportedName(context: Context, name: String) =
+  internal fun exportedName(context: Context, name: String) =
     if (name == defaultName(context)) DEFAULT_PREFS else name
 
-  private fun importedName(context: Context, name: String): String? =
+  internal fun importedName(context: Context, name: String): String? =
     when {
       name == DEFAULT_PREFS -> defaultName(context)
       !MigrationFiles.isSafeName(name) || isOtherFile(name) -> null

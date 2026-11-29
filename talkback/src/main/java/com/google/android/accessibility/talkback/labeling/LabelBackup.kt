@@ -23,6 +23,7 @@ import com.google.android.accessibility.utils.labeling.Label
 import com.google.android.accessibility.utils.labeling.LabelProviderClient
 import java.io.IOException
 import org.json.JSONException
+import org.json.JSONObject
 
 /**
  * Custom labels in Export settings and Import settings, in the format of the labels file that
@@ -77,6 +78,81 @@ object LabelBackup {
       Intent(CustomLabelManager.ACTION_REFRESH_LABEL_CACHE).setPackage(context.packageName)
     )
     return true
+  }
+
+  /**
+   * Every custom label for Settings sync, by its package, view and locale: "<package>/<view>/<locale>".
+   * A view name can hold "/", a package name and a locale can't.
+   */
+  @WorkerThread
+  @Throws(IOException::class)
+  fun syncValues(context: Context): Map<String, JSONObject> {
+    val client = client(context)
+    try {
+      if (!client.isInitialized) throw IOException("The label database can't be opened")
+      val labels = client.currentLabels ?: throw IOException("The labels can't be read")
+      val values = LinkedHashMap<String, JSONObject>()
+      for (label in labels.sortedBy { it.id }) {
+        if (label.packageName.isNullOrEmpty() || label.viewName.isNullOrEmpty() || label.text.isNullOrEmpty()) continue
+        values[syncKey(label.packageName, label.viewName, label.locale.orEmpty())] =
+          JSONObject()
+            .put("signature", label.packageSignature.orEmpty())
+            .put("text", label.text)
+            .put("version", label.packageVersion)
+            .put("timestamp", label.timestamp)
+      }
+      return values
+    } finally {
+      client.shutdown()
+    }
+  }
+
+  private fun syncKey(packageName: String, viewName: String, locale: String) = "$packageName/$viewName/$locale"
+
+  /**
+   * Adds or replaces the labels of [changes], keyed as [syncValues] keys them, and deletes those
+   * that are null.
+   */
+  @WorkerThread
+  @Throws(IOException::class)
+  fun applySync(context: Context, changes: Map<String, JSONObject?>) {
+    val added = mutableListOf<Label>()
+    val removed = mutableSetOf<String>()
+    for ((key, json) in changes) {
+      val first = key.indexOf('/')
+      val last = key.lastIndexOf('/')
+      if (first <= 0 || last <= first + 1) continue
+      val packageName = key.substring(0, first)
+      val viewName = key.substring(first + 1, last)
+      val locale = key.substring(last + 1)
+      if (json == null) {
+        removed += key
+        continue
+      }
+      val text = json.optString("text")
+      if (text.isEmpty()) continue
+      added +=
+        Label(packageName, json.optString("signature"), viewName, text, locale, json.optInt("version"), "", json.optLong("timestamp"))
+    }
+    if (added.size > MAX_LABELS) throw IOException("More than $MAX_LABELS labels")
+    if (removed.isNotEmpty()) {
+      val client = client(context)
+      try {
+        if (!client.isInitialized) throw IOException("The label database can't be opened")
+        val labels = client.currentLabels ?: throw IOException("The labels can't be read")
+        for (label in labels) {
+          if (syncKey(label.packageName.orEmpty(), label.viewName.orEmpty(), label.locale.orEmpty()) in removed) {
+            client.deleteLabel(label.id)
+          }
+        }
+      } finally {
+        client.shutdown()
+      }
+    }
+    if (!import(context, added)) throw IOException("The label database can't be opened")
+    if (added.isEmpty()) {
+      context.sendBroadcast(Intent(CustomLabelManager.ACTION_REFRESH_LABEL_CACHE).setPackage(context.packageName))
+    }
   }
 
   private fun client(context: Context) = LabelProviderClient(context, CustomLabelManager.AUTHORITY)
