@@ -337,8 +337,9 @@ public class EventFilter {
         LogUtils.d(TAG, "Do not announce call: Announce caller is off");
         return;
       }
-      if (isIncomingCall) {
-        callerAnnouncer.onIncomingCallAnnounced();
+      if (isIncomingCall && !callerAnnouncer.onIncomingCallAnnounced()) {
+        LogUtils.d(TAG, "Do not announce call: announced the number of times chosen");
+        return;
       }
       if (isCall) {
         NotificationReader.noteCall(event, notification);
