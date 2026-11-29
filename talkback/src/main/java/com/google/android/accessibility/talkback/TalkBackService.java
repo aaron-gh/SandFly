@@ -359,6 +359,7 @@ import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.KeepScreenOn;
 import com.google.android.accessibility.utils.KeyboardUtils;
 import com.google.android.accessibility.utils.Logger;
+import com.google.android.accessibility.utils.LynxCards;
 import com.google.android.accessibility.utils.PackageManagerUtils;
 import com.google.android.accessibility.utils.Performance;
 import com.google.android.accessibility.utils.Performance.EventId;
@@ -1576,6 +1577,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       clearCache();
     }
     TraversalTreeCache.onAccessibilityEvent(event);
+    if ((event.getEventType() & TraversalTreeCache.IGNORED_EVENT_TYPES) == 0) {
+      LynxCards.clear();
+    }
     WindowNodePrefetcher.onAccessibilityEvent(event);
     PreparedFocusSpeech.onAccessibilityEvent(event);
     if (directTouchController != null) {
@@ -4622,6 +4626,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     // The saved reading order holds nodes, which would outlive the service and could be reused,
     // stale, when Backtalk is turned on again.
     TraversalTreeCache.clear("shutdown");
+    LynxCards.clear();
     if (selectorController != null) {
       selectorController.shutdown();
     }
