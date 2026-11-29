@@ -23,6 +23,7 @@ import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.WebInterfaceUtils
 import com.google.android.accessibility.utils.traversal.NodeCachedBoundsCalculator
@@ -30,6 +31,7 @@ import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
 import com.google.android.accessibility.utils.traversal.ReorderedChildrenIterator
 import com.google.android.accessibility.utils.traversal.TraversalStrategy
 import com.google.android.libraries.accessibility.utils.log.LogUtils
+import java.util.function.LongSupplier
 import java.util.function.Supplier
 
 /**
@@ -55,7 +57,8 @@ import java.util.function.Supplier
  * - the search reaches the start or end of the window, where the whole order decides about other
  *   windows and wrapping around;
  * - a node is listed by two parents, or none of a node's children can be read;
- * - a parent has more than [MAX_CHILDREN] children, or it has read [MAX_NODES] nodes.
+ * - a parent has more than [MAX_CHILDREN] children, it has read [MAX_NODES] nodes, or its reading
+ *   has taken more than [MAX_READ_MS] ms.
  *
  * The nodes read are kept in a [Tree] for later navigation in the window until an event changes
  * it, as the saved whole order is.
@@ -145,6 +148,11 @@ private constructor(
   private var unsureReason: String? = null
   private var steps = 0
   private var localNanos = 0L
+
+  /** Reading time of this order by [clock], before the reading under way since [readingSince]. */
+  private var readMs = 0L
+  private var readingSince = 0L
+  private val timeCheck = Runnable { checkTime() }
   private var fullMs = 0L
   private var finished = false
   private var mismatched = false
@@ -157,28 +165,54 @@ private constructor(
       return it.findFocus(startNode, direction)
     }
     if (unsureReason == null) {
-      val start = System.nanoTime()
       try {
-        val result =
+        val result = reading {
           when (direction) {
             TraversalStrategy.SEARCH_FOCUS_FORWARD -> next(startNode)
             TraversalStrategy.SEARCH_FOCUS_BACKWARD -> previous(startNode)
             else -> throw Unsure("not forward or back")
           }
+        }
         steps++
         answers.add(Answer(startNode, direction, result))
         return result
       } catch (e: Unsure) {
-        unsureReason = e.reason
-        tree.broken = true
+        giveUp(e.reason)
       } catch (e: NodeCachedBoundsCalculator.TooManyNodesException) {
-        unsureReason = "more than $MAX_NODES nodes"
-        tree.broken = true
-      } finally {
-        localNanos += System.nanoTime() - start
+        giveUp("more than $MAX_NODES nodes")
       }
     }
     return fullOrder()?.findFocus(startNode, direction)
+  }
+
+  private fun giveUp(reason: String) {
+    unsureReason = reason
+    tree.broken = true
+  }
+
+  /**
+   * Runs [block], which reads nodes, with the time it takes counted toward [MAX_READ_MS], also
+   * while the bounds and speaking checks read children.
+   */
+  private inline fun <T> reading(block: () -> T): T {
+    val startNanos = System.nanoTime()
+    readingSince = clock.asLong
+    bounds.setBeforeNodeRead(timeCheck)
+    val outerCheck = AccessibilityNodeInfoUtils.setChildReadCheck(timeCheck)
+    try {
+      return block()
+    } finally {
+      AccessibilityNodeInfoUtils.setChildReadCheck(outerCheck)
+      bounds.setBeforeNodeRead(NO_CHECK)
+      readMs += clock.asLong - readingSince
+      localNanos += System.nanoTime() - startNanos
+    }
+  }
+
+  private fun checkTime() {
+    if (readMs + clock.asLong - readingSince > MAX_READ_MS) {
+      throw Unsure("reading took more than $MAX_READ_MS ms")
+    }
   }
 
   override fun focusFirst(
@@ -388,7 +422,7 @@ private constructor(
     }
     bounds.setMaxNodes(bounds.nodeCount() + left)
     prefetchChildren(parent)
-    val iterator = ReorderedChildrenIterator.createAscendingIterator(parent, bounds)!!
+    val iterator = ReorderedChildrenIterator.createAscendingIterator(parent, bounds, timeCheck)
     if (iterator.missedAllChildren()) {
       throw Unsure("children could not be read")
     }
@@ -491,6 +525,7 @@ private constructor(
     if (tree.reads() - readsAtStart >= MAX_NODES) {
       throw Unsure("more than $MAX_NODES nodes")
     }
+    checkTime()
     tree.ownReads++
   }
 
@@ -549,6 +584,18 @@ private constructor(
     @VisibleForTesting const val MAX_NODES = 150
 
     /**
+     * Most time spent reading, in milliseconds, before the whole order is built instead. In TikTok
+     * Shop, the whole order, with the window read in parallel first, took 32 to 77 ms, and reading
+     * [MAX_NODES] nodes here one by one up to 2.2 seconds (#301).
+     */
+    @VisibleForTesting const val MAX_READ_MS = 100L
+
+    /** The clock of [MAX_READ_MS]. */
+    @VisibleForTesting internal var clock = LongSupplier { SystemClock.uptimeMillis() }
+
+    private val NO_CHECK = Runnable {}
+
+    /**
      * Most children of a parent read here. A scroll view that keeps all of its content can have
      * hundreds, which Android often no longer has after a scroll, and reading them one by one took
      * longer than building the whole order, which reads the window in parallel.
@@ -573,16 +620,14 @@ private constructor(
     ): LocalTraversalOrder? {
       val tree = TraversalTreeCache.localTreeFor(root) ?: Tree(root)
       val order = LocalTraversalOrder(tree, buildFull)
-      val start = System.nanoTime()
       try {
-        order.checkInOrder(pivot)
+        order.reading { order.checkInOrder(pivot) }
         TraversalTreeCache.putLocal(tree)
         return order
       } catch (e: Unsure) {
-        order.unsureReason = e.reason
-        tree.broken = true
-      } finally {
-        order.localNanos += System.nanoTime() - start
+        order.giveUp(e.reason)
+      } catch (e: NodeCachedBoundsCalculator.TooManyNodesException) {
+        order.giveUp("more than $MAX_NODES nodes")
       }
       order.finish()
       return null

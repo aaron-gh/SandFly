@@ -44,7 +44,13 @@ public class NodeCachedBoundsCalculator {
   private int maxNodes = Integer.MAX_VALUE;
   private Runnable beforeNodeRead = () -> {};
 
-  void setBeforeNodeRead(Runnable check) { beforeNodeRead = check; }
+  /**
+   * Runs {@code check} before each node read here, for a caller that stops reading by throwing from
+   * it.
+   */
+  public void setBeforeNodeRead(Runnable check) {
+    beforeNodeRead = check;
+  }
 
   /** Thrown when the bounds of more nodes are needed than {@link #setMaxNodes} allows. */
   public static final class TooManyNodesException extends RuntimeException {
