@@ -183,6 +183,9 @@ public class TalkBackPreferenceFilter {
     SWIPE_HOLD_TIME(
         R.string.pref_swipe_hold_time_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    TAP_HOLD_TIME(
+        R.string.pref_tap_hold_time_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
     SWIPE_START_TIME(
         R.string.pref_swipe_start_time_key, HIDDEN_ON_TV | SHOW_IF_SERVICE_GESTURE_DETECTION),
     SWIPES_BEFORE_LIFT(

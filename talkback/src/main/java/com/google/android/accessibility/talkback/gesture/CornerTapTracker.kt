@@ -53,7 +53,8 @@ class CornerTapTracker(
   private val touchSlop: Float,
   private val doubleTapSlop: Float,
   private var tapTimeoutMs: Long,
-  private val holdTimeoutMs: Long,
+  // How long the last tap is held for a tap and hold, from its landing.
+  private val holdTimeoutMs: () -> Long,
   // The longest time between a tap's lift and the next tap's landing.
   private val multiTapTimeoutMs: () -> Long,
   // Whether the gesture of the corner has an action.
@@ -222,13 +223,13 @@ class CornerTapTracker(
       return Result.Gesture(current, hold)
     }
     if (hold != null && assigned(current, hold)) {
-      if (now >= downTime + holdTimeoutMs) {
+      if (now >= downTime + holdTimeoutMs()) {
         // The tap timeout is as long as the hold timeout or longer.
         reset()
         return Result.Gesture(current, hold)
       }
       holding = true
-      deadline = downTime + holdTimeoutMs
+      deadline = downTime + holdTimeoutMs()
       return Result.Kept
     }
     return release()

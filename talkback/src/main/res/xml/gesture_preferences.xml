@@ -55,6 +55,14 @@
       android:summary="%s"
       android:title="@string/title_pref_swipe_hold_time" />
   <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_tap_hold_time_default"
+      android:dialogTitle="@string/title_pref_tap_hold_time"
+      android:entries="@array/pref_tap_hold_time_entries"
+      android:entryValues="@array/pref_tap_hold_time_values"
+      android:key="@string/pref_tap_hold_time_key"
+      android:summary="%s"
+      android:title="@string/title_pref_tap_hold_time" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="@string/pref_swipe_start_time_default"
       android:dialogTitle="@string/title_pref_swipe_start_time"
       android:entries="@array/pref_swipe_start_time_entries"

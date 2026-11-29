@@ -37,13 +37,14 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class CornerTapTrackerTest {
   private var inUse = setOf<Pair<Corner, Kind>>()
+  private var holdMs = 400L
   private val tracker =
     CornerTapTracker(
       cornerSizePx = 30f,
       touchSlop = 8f,
       doubleTapSlop = 100f,
       tapTimeoutMs = 100,
-      holdTimeoutMs = 400,
+      holdTimeoutMs = { holdMs },
       multiTapTimeoutMs = { 250L },
       assigned = { corner, kind -> (corner to kind) in inUse },
     )
@@ -133,6 +134,16 @@ class CornerTapTrackerTest {
     assertEquals(Result.Kept, tracker.onTimeout(250))
     assertEquals(550L, tracker.deadline)
     assertEquals(Result.Gesture(Corner.TOP_LEFT, Kind.DOUBLE_TAP_AND_HOLD), tracker.onTimeout(550))
+  }
+
+  @Test
+  fun heldSecondTapWaitsForTheTapAndHoldTime() {
+    holdMs = 1000
+    inUse = setOf(Corner.TOP_LEFT to Kind.DOUBLE_TAP_AND_HOLD)
+    taps(0)
+    assertEquals(Result.Kept, send(MotionEvent.ACTION_DOWN, 150))
+    assertEquals(Result.Kept, tracker.onTimeout(250))
+    assertEquals(1150L, tracker.deadline)
   }
 
   @Test
