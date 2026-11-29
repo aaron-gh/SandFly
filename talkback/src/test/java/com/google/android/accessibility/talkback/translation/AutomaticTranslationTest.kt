@@ -17,11 +17,13 @@
 package com.google.android.accessibility.talkback.translation
 
 import android.os.Looper
+import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.LocaleSpan
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.SpeechController
 import java.time.Duration
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -152,6 +154,51 @@ class AutomaticTranslationTest {
   fun shortText_isNeverHeld() {
     assertFalse(say("OK"))
     assertTrue(spoken.isEmpty())
+  }
+
+  @Test
+  fun keyMarkedInTheTargetLanguage_isNotIdentified() {
+    // Gboard marks the key with its language, and the phonetic word is marked with its own.
+    engine.languages["o, oscar"] = "it"
+    engine.translations["o, oscar"] = "Oscar"
+    val key =
+      SpannableStringBuilder()
+        .append("o", LocaleSpan(Locale.UK), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        .append(", ")
+        .append("oscar", LocaleSpan(Locale.UK), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    assertFalse(auto.hold(key, SpeechController.QUEUE_MODE_INTERRUPT, 0) { spoken += it?.toString() })
+    // An unmarked letter with a marked phonetic word is left too.
+    val unmarkedKey =
+      SpannableStringBuilder("o, ")
+        .append("oscar", LocaleSpan(Locale.UK), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    assertFalse(auto.hold(unmarkedKey, SpeechController.QUEUE_MODE_INTERRUPT, 0) { spoken += it?.toString() })
+    assertTrue(spoken.isEmpty())
+    assertEquals(0, engine.translated)
+  }
+
+  @Test
+  fun markedText_waitsBehindAHeldUtterance() {
+    engine.slow = true
+    say("Guten Morgen")
+    val key =
+      SpannableStringBuilder()
+        .append("o, oscar", LocaleSpan(Locale.UK), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    assertTrue(auto.hold(key, SpeechController.QUEUE_MODE_QUEUE, 0) { spoken += it?.toString() })
+    engine.answer("Guten Morgen")
+    assertEquals(listOf("Good morning", "o, oscar"), spoken)
+  }
+
+  @Test
+  fun textMarkedInATranslatedLanguage_orMostlyUnmarked_isStillTranslated() {
+    val german =
+      SpannableStringBuilder()
+        .append("Guten Morgen", LocaleSpan(Locale.GERMANY), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    assertTrue(auto.hold(german, SpeechController.QUEUE_MODE_QUEUE, 0) { spoken += it?.toString() })
+    val mostlyUnmarked =
+      SpannableStringBuilder("Guten ")
+        .append("Morgen", LocaleSpan(Locale.UK), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    assertTrue(auto.hold(mostlyUnmarked, SpeechController.QUEUE_MODE_QUEUE, 0) { spoken += it?.toString() })
+    assertEquals(listOf("Good morning", "Good morning"), spoken)
   }
 
   @Test
