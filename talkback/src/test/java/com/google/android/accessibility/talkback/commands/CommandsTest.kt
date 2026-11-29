@@ -92,6 +92,7 @@ class CommandsTest {
         R.string.shortcut_value_new_line,
         R.string.shortcut_value_switch_keyboard,
         R.string.shortcut_value_previous_keyboard,
+        R.string.shortcut_value_add_last_spoken_phrase_to_clipboard,
         R.string.shortcut_value_app_gestures_for_app,
         R.string.shortcut_value_continuous_copy,
         R.string.shortcut_value_next_reading_control_list,

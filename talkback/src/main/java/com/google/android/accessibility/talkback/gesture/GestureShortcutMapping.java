@@ -2806,6 +2806,9 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     CHARACTER_COUNT(R.string.shortcut_value_character_count, R.string.shortcut_character_count),
     COPY_LAST_SPOKEN_UTTERANCE(
         R.string.shortcut_value_copy_last_spoken_phrase, R.string.title_copy_last_spoken_phrase),
+    ADD_LAST_SPOKEN_PHRASE_TO_CLIPBOARD(
+        R.string.shortcut_value_add_last_spoken_phrase_to_clipboard,
+        R.string.title_add_last_spoken_phrase_to_clipboard),
     SELECT_LAST_SPOKEN_PHRASE_WORD_BY_WORD(
         R.string.shortcut_value_select_last_spoken_phrase_word_by_word,
         R.string.title_select_last_spoken_phrase_word_by_word),

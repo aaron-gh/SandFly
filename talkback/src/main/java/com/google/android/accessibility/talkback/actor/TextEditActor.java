@@ -545,6 +545,30 @@ public class TextEditActor {
   }
 
   /**
+   * Adds {@code added}, such as the last spoken phrase, to the end of the clipboard's text, on a new
+   * line, and says what was added. Returns false when there is no text.
+   */
+  public boolean appendText(@Nullable CharSequence added, EventId eventId) {
+    if (TextUtils.isEmpty(added)) {
+      return false;
+    }
+    ClipboardHistory.append(service, added);
+    speakAdded(added, eventId);
+    return true;
+  }
+
+  private void speakAdded(CharSequence added, EventId eventId) {
+    pipeline.returnFeedback(
+        eventId,
+        Feedback.speech(
+            SpannableUtils.getSpannedFormattedString(
+                service.getString(R.string.template_text_added_to_clipboard),
+                SpeechCleanupUtils.shortenLongTextFeedback(
+                    service, CompositorUtils.refineInputText(service, added))),
+            SPEAK_OPTIONS));
+  }
+
+  /**
    * Adds the text Copy would copy from {@code node} to the end of the clipboard's text, on a new
    * line, and says what was added.
    */
@@ -580,14 +604,7 @@ public class TextEditActor {
     } else if (node != null) {
       turnOffSelectionMode(node, eventId, /* clearSelection= */ true);
     }
-    pipeline.returnFeedback(
-        eventId,
-        Feedback.speech(
-            SpannableUtils.getSpannedFormattedString(
-                service.getString(R.string.template_text_added_to_clipboard),
-                SpeechCleanupUtils.shortenLongTextFeedback(
-                    service, CompositorUtils.refineInputText(service, added))),
-            SPEAK_OPTIONS));
+    speakAdded(added, eventId);
     return true;
   }
 

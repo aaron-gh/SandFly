@@ -171,6 +171,7 @@ To paste without opening the history, add the **Clipboard history** reading cont
 These commands are in the **Text editing** group of **Commands**:
 
 - **Copy last spoken phrase**: copies the last text that SandFly read. By default, a three-finger triple-tap runs it.
+- **Add last spoken phrase to clipboard**: adds the last text that SandFly read to the end of the text on the clipboard, on a new line, as **Add to clipboard** does.
 - **Select last spoken phrase word by word**: opens a list of the words of the last phrase, to check the words to copy.
 - **Copy text from screen**: opens a list of the text on the screen, split into addresses and numbers, characters, words or paragraphs, to check the parts to copy. See [](#reading-copy-text).
 - **Continuous copy**: moves focus from the focused item through every item after it, without speech, scrolling lists and pages on the way, and collects the text of each item. Touch the screen, press a key or run another command to stop. At the end, the texts are shown with a check box each; check the ones to copy and choose **Save**. Continuous copy stops after 2,000 items or 10 minutes.

@@ -880,16 +880,25 @@ public class SpeechControllerImpl implements SpeechController {
     return copyUtteranceToClipboard(getLastUtterance(), eventId);
   }
 
+  /**
+   * The text of the last phrase spoken as Copy last spoken phrase copies it, or null when there is
+   * none.
+   */
+  public @Nullable CharSequence getLastUtteranceCopyableText() {
+    return copyableText(getLastUtterance());
+  }
+
+  /** The text of {@code item} as it was on screen, such as emoji, not the words speech used. */
+  private static @Nullable CharSequence copyableText(@Nullable FeedbackItem item) {
+    if (item == null) {
+      return null;
+    }
+    return EmojiSpeech.restoreOriginalText(SpannableUtils.getCopyableText(item.getAggregateText()));
+  }
+
   /** Copies a phrase spoken by TalkBack to clipboard */
   public boolean copyUtteranceToClipboard(FeedbackItem item, EventId eventId) {
-    if (item == null) {
-      return false;
-    }
-
-    // Copy what was on screen, such as emoji, not the words speech used for it.
-    CharSequence copyableText =
-        EmojiSpeech.restoreOriginalText(
-            SpannableUtils.getCopyableText(item.getAggregateText()));
+    CharSequence copyableText = copyableText(item);
 
     if (TextUtils.isEmpty(copyableText)) {
       return false;

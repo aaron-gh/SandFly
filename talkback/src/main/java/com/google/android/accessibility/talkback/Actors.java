@@ -377,6 +377,8 @@ class Actors {
         case SAVE_LAST -> speaker.saveLastUtterance();
         case COPY_SAVED -> speaker.copySavedUtteranceToClipboard(eventId);
         case COPY_LAST -> speaker.copyLastUtteranceToClipboard(eventId);
+        case APPEND_LAST ->
+            unused = editor.appendText(speaker.getLastUtteranceCopyableText(), eventId);
         case REPEAT_SAVED -> speaker.repeatSavedUtterance();
         case REPEAT_LAST -> unused = speaker.repeatLastUtterance();
         case REPEAT_LAST_SLOWER ->

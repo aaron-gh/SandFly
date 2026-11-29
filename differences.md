@@ -1149,6 +1149,7 @@ These commands are in the **Text editing** category:
 - **Previous keyboard** goes the other way: to the keyboard before the current one, from the first to the last.
 - Both skip input methods that only record speech or are only auxiliary, such as Google voice typing.
 - **Add to clipboard** adds the selected text, or the text of the focused item, to the end of the text on the clipboard, on a new line.
+- **Add last spoken phrase to clipboard** adds the last phrase that SandFly spoke to the end of the text on the clipboard, on a new line.
 - **Editing menu** opens a menu of **Clipboard history**, **Copy**, **Add to clipboard**, **Cut**, **Paste**, **Clear text**, **Select all** and **Start or end selection mode**.
 - **Paste**, **Cut**, **Clear text**, **Move cursor to beginning** and **Move cursor to end** also work while focus is on a key of the on-screen keyboard, on the text field that the keyboard types into. TalkBack announces "Not editable" unless the text field has focus.
 
