@@ -16,6 +16,8 @@
 
 package com.google.android.accessibility.utils.output
 
+import java.util.concurrent.ConcurrentHashMap
+
 /**
  * The letters each language is written with, in lower case, from the standard exemplar sets of
  * Unicode CLDR as Android 13's ICU has them, for the languages of every script written by more
@@ -45,6 +47,14 @@ internal object ExemplarLetters {
     val entry = byTag[language] ?: return null
     return if (entry.first == script) entry.second else null
   }
+
+  private val byScript = ConcurrentHashMap<String, List<Pair<String, Set<Int>>>>()
+
+  /** The languages written in [script] whose letters are known, as tags with their letters. */
+  fun languagesWritten(script: String): List<Pair<String, Set<Int>>> =
+    byScript.getOrPut(script) {
+      byTag.entries.filter { it.value.first == script }.map { it.key to it.value.second }
+    }
 
   private const val DATA =
     """

@@ -31,7 +31,8 @@ import java.util.concurrent.ConcurrentHashMap
  * 2. if several are, the one whose letters it uses where the others don't, such as і for Ukrainian;
  * 3. else the one [LanguageGuesser] finds from its words, if that is on and the piece is long;
  * 4. else the language set for the script, or the voice's, or the first added;
- * 5. if none is, the language most often written in the script, such as Greek for Greek letters.
+ * 5. if none is, the language of the script whose letters only it has, such as Ukrainian for є or ї,
+ *    else the language most often written in the script, such as Greek for Greek letters.
  *
  * Spaces, punctuation and Western digits go with the piece before them, or at the start of the text
  * with the piece after. Digits of a script go with it. Kana make Chinese characters around them
@@ -181,7 +182,10 @@ object LanguageDetector {
     val candidates = known.values.filter { piece.script in scriptsOf(it) }
     val set = state.scriptLanguages[piece.script]
     if (candidates.isEmpty()) {
-      return set ?: likelyLanguage(piece.script)?.let { known[it] ?: Locale.forLanguageTag(it) }
+      if (set != null) return set
+      val likely = likelyLanguage(piece.script) ?: return null
+      val language = byScriptLetters(text, piece, likely) ?: likely
+      return known[language] ?: Locale.forLanguageTag(language)
     }
     if (candidates.size == 1) return candidates[0]
     val base =
@@ -235,6 +239,47 @@ object LanguageDetector {
       return candidates.first { it.language == best.key }
     }
     return if (forBase > 0) base else null
+  }
+
+  /**
+   * For a piece in a script that none of the known languages is written in: the language of the
+   * script whose letters fit the piece better than those of [likely], its most common language,
+   * such as Ukrainian for є, ї, ґ or і in Cyrillic; else null. Only languages that have every
+   * letter the piece uses outside [likely]'s are considered; the one missing the fewest of the
+   * piece's letters wins, if it misses fewer than [likely]. Ties go to a language usually written
+   * in the script, then to the one with the fewest letters.
+   */
+  private fun byScriptLetters(text: CharSequence, piece: Piece, likely: String): String? {
+    val likelyLetters = ExemplarLetters.of(likely, piece.script) ?: return null
+    val used = HashSet<Int>()
+    for (word in piece.words) used += letters(text, word)
+    val extra = used.filter { it !in likelyLetters }
+    if (extra.isEmpty()) return null
+    var best: String? = null
+    var bestMissing = Int.MAX_VALUE
+    var bestUsual = false
+    var bestSize = Int.MAX_VALUE
+    for ((tag, known) in ExemplarLetters.languagesWritten(piece.script)) {
+      if (!extra.all { it in known }) continue
+      val missing = used.count { it !in known }
+      // [likely] misses all of [extra].
+      if (missing >= extra.size) continue
+      val language = Locale.forLanguageTag(tag).language
+      val usual = piece.script in scriptsOf(Locale.forLanguageTag(language))
+      val better =
+        when {
+          missing != bestMissing -> missing < bestMissing
+          usual != bestUsual -> usual
+          else -> known.size < bestSize
+        }
+      if (better) {
+        best = language
+        bestMissing = missing
+        bestUsual = usual
+        bestSize = known.size
+      }
+    }
+    return best
   }
 
   /** The lower-case letters of [word], composed, without marks. */
