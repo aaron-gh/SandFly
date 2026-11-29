@@ -38,6 +38,7 @@ import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.PackageManagerUtils;
+import com.google.android.accessibility.utils.PerformActionUtils;
 import com.google.android.accessibility.utils.SpannableUtils;
 import com.google.android.accessibility.utils.StringBuilderUtils;
 import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
@@ -93,7 +94,8 @@ public final class InputTextSelectionFeedbackRules {
     eventFeedbackRules.put(
         EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_NO_SELECTION,
         eventOptions ->
-            inputSelectionMoveCursorNoSelection(eventOptions, context, globalVariables));
+            inputSelectionMoveCursorNoSelection(
+                eventOptions, context, globalVariables, processorPhoneticLetters));
     eventFeedbackRules.put(
         EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_WITH_SELECTION,
         eventOptions ->
@@ -113,17 +115,35 @@ public final class InputTextSelectionFeedbackRules {
   }
 
   private static EventFeedback inputSelectionMoveCursorNoSelection(
-      HandleEventOptions eventOptions, Context context, GlobalVariables globalVariables) {
+      HandleEventOptions eventOptions,
+      Context context,
+      GlobalVariables globalVariables,
+      ProcessorPhoneticLetters processorPhoneticLetters) {
+    CharSequence traversedText =
+        AccessibilityInterpretationFeedbackUtils.getEventTraversedText(
+            eventOptions.eventInterpretation, globalVariables.getUserPreferredLocale());
     CharSequence eventTraversedText =
-        refineInputText(
-            context,
-            AccessibilityInterpretationFeedbackUtils.getEventTraversedText(
-                eventOptions.eventInterpretation, globalVariables.getUserPreferredLocale()),
-            globalVariables.getCountRepeatedSymbols());
-    CharSequence textTraversedState =
-        globalVariables.getGlobalSayCapital()
-            ? CompositorUtils.prependCapital(eventTraversedText, context)
-            : eventTraversedText;
+        refineInputText(context, traversedText, globalVariables.getCountRepeatedSymbols());
+    // A move by character through a field reaches Backtalk as this cursor move, and the traversal
+    // event after it is dropped, so the phonetic word chosen with or in place of the letter goes in
+    // here, as for inputSelectionTextTraversal.
+    AccessibilityEvent event = eventOptions.eventObject;
+    Optional<CharSequence> phoneticInPlaceOfLetter =
+        (event != null && PerformActionUtils.isCharacterMoveAt(event.getEventTime()))
+            ? processorPhoneticLetters.getPhoneticInPlaceOfLetter(
+                PackageManagerUtils.isTalkBackPackage(event.getPackageName()),
+                traversedText,
+                /* typing= */ false)
+            : Optional.empty();
+    CharSequence textTraversedState;
+    if (phoneticInPlaceOfLetter.isPresent()) {
+      textTraversedState = phoneticInPlaceOfLetter.get();
+    } else {
+      textTraversedState =
+          globalVariables.getGlobalSayCapital()
+              ? CompositorUtils.prependCapital(eventTraversedText, context)
+              : eventTraversedText;
+    }
     String notificationTypeEdgeOfFieldState = "";
     if (eventOptions.eventObject.getToIndex() == 0) {
       notificationTypeEdgeOfFieldState =
