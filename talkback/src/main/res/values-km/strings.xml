@@ -2959,4 +2959,7 @@
     <string name="voice_phrases_not_understood">ឃ្លាដែលមិនយល់</string>
     <string name="title_pref_voice_phrases_not_understood">រក្សាទុកឃ្លាដែលមិនយល់</string>
     <string name="voice_phrases_not_understood_listed">បានបញ្ចូលទៅក្នុងឃ្លាដែលមិនយល់។</string>
+    <string name="title_pref_popup_voice">សំឡេងសម្រាប់សារលេចឡើង</string>
+    <string name="title_pref_popup_over_speech">អានសារលេចឡើងពីលើការនិយាយរបស់ SandFly</string>
+    <string name="title_pref_popup_queue">ដាក់សារលេចឡើងក្នុងជួរ</string>
 </resources>

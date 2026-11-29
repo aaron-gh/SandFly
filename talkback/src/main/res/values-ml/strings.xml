@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">മനസ്സിലാകാത്ത വാക്യങ്ങൾ</string>
     <string name="title_pref_voice_phrases_not_understood">മനസ്സിലാകാത്ത വാക്യങ്ങൾ സംരക്ഷിക്കുക</string>
     <string name="voice_phrases_not_understood_listed">“മനസ്സിലാകാത്ത വാക്യങ്ങൾ” എന്നതിലേക്ക് ചേർത്തു.</string>
+    <string name="title_pref_popup_voice">പോപ്പ്അപ്പുകൾക്കുള്ള ശബ്ദം</string>
+    <string name="title_pref_popup_over_speech">SandFly-യുടെ സംസാരത്തിന് മുകളിൽ പോപ്പ്അപ്പുകൾ വായിക്കുക</string>
+    <string name="title_pref_popup_queue">പോപ്പ്അപ്പുകൾ ക്യൂവിൽ ചേർക്കുക</string>
 </resources>

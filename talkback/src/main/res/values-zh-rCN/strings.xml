@@ -3520,4 +3520,7 @@
     <string name="voice_phrases_not_understood">未理解的短语</string>
     <string name="title_pref_voice_phrases_not_understood">保存未理解的短语</string>
     <string name="voice_phrases_not_understood_listed">已添加到“未理解的短语”。</string>
+    <string name="title_pref_popup_voice">弹出消息的语音</string>
+    <string name="title_pref_popup_over_speech">在 SandFly 语音播放期间朗读弹出消息</string>
+    <string name="title_pref_popup_queue">将弹出消息排队</string>
 </resources>

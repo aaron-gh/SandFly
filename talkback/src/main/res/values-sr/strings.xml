@@ -2979,4 +2979,7 @@
     <string name="voice_phrases_not_understood">Неразумљене фразе</string>
     <string name="title_pref_voice_phrases_not_understood">Чувај неразумљене фразе</string>
     <string name="voice_phrases_not_understood_listed">Додато у Неразумљене фразе.</string>
+    <string name="title_pref_popup_voice">Глас за искачуће поруке</string>
+    <string name="title_pref_popup_over_speech">Читај искачуће поруке преко говора SandFly-а</string>
+    <string name="title_pref_popup_queue">Стављај искачуће поруке у ред чекања</string>
 </resources>

@@ -2968,4 +2968,7 @@
     <string name="voice_phrases_not_understood">ಅರ್ಥವಾಗದ ಪದಗುಚ್ಛಗಳು</string>
     <string name="title_pref_voice_phrases_not_understood">ಅರ್ಥವಾಗದ ಪದಗುಚ್ಛಗಳನ್ನು ಉಳಿಸಿ</string>
     <string name="voice_phrases_not_understood_listed">ಅರ್ಥವಾಗದ ಪದಗುಚ್ಛಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ.</string>
+    <string name="title_pref_popup_voice">ಪಾಪ್‌ಅಪ್‌ಗಳಿಗಾಗಿ ಧ್ವನಿ</string>
+    <string name="title_pref_popup_over_speech">SandFly ನ ಮಾತಿನ ಮೇಲೆ ಪಾಪ್‌ಅಪ್‌ಗಳನ್ನು ಓದಿ</string>
+    <string name="title_pref_popup_queue">ಪಾಪ್‌ಅಪ್‌ಗಳನ್ನು ಸರದಿಯಲ್ಲಿ ಇರಿಸಿ</string>
 </resources>

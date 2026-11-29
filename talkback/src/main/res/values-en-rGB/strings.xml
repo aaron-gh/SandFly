@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Phrases not understood</string>
     <string name="title_pref_voice_phrases_not_understood">Save phrases not understood</string>
     <string name="voice_phrases_not_understood_listed">Added to Phrases not understood.</string>
+    <string name="title_pref_popup_voice">Voice for popups</string>
+    <string name="title_pref_popup_over_speech">Read popups over SandFly\'s speech</string>
+    <string name="title_pref_popup_queue">Queue popups</string>
 </resources>

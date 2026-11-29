@@ -2978,4 +2978,7 @@
     <string name="voice_phrases_not_understood">Phrases non comprises</string>
     <string name="title_pref_voice_phrases_not_understood">Enregistrer les phrases non comprises</string>
     <string name="voice_phrases_not_understood_listed">Ajoutée à « Phrases non comprises ».</string>
+    <string name="title_pref_popup_voice">Voix pour les messages contextuels</string>
+    <string name="title_pref_popup_over_speech">Lire les messages contextuels par-dessus la voix de SandFly</string>
+    <string name="title_pref_popup_queue">Mettre les messages contextuels en file d\'attente</string>
 </resources>

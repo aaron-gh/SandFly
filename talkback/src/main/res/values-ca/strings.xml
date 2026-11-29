@@ -2977,4 +2977,7 @@
     <string name="voice_phrases_not_understood">Frases no enteses</string>
     <string name="title_pref_voice_phrases_not_understood">Desa les frases no enteses</string>
     <string name="voice_phrases_not_understood_listed">S\'ha afegit a Frases no enteses.</string>
+    <string name="title_pref_popup_voice">Veu dels missatges emergents</string>
+    <string name="title_pref_popup_over_speech">Llegeix els missatges emergents per sobre de la veu de SandFly</string>
+    <string name="title_pref_popup_queue">Posa en cua els missatges emergents</string>
 </resources>

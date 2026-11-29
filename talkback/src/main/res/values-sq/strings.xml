@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Fraza të pakuptuara</string>
     <string name="title_pref_voice_phrases_not_understood">Ruaj frazat e pakuptuara</string>
     <string name="voice_phrases_not_understood_listed">U shtua te Fraza të pakuptuara.</string>
+    <string name="title_pref_popup_voice">Zëri për mesazhet kërcyese</string>
+    <string name="title_pref_popup_over_speech">Lexo mesazhet kërcyese mbi ligjërimin e SandFly</string>
+    <string name="title_pref_popup_queue">Vendos mesazhet kërcyese në radhë</string>
 </resources>

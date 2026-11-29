@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Ulertu gabeko esaldiak</string>
     <string name="title_pref_voice_phrases_not_understood">Gorde ulertu gabeko esaldiak</string>
     <string name="voice_phrases_not_understood_listed">Ulertu gabeko esaldiak zerrendara gehitu da.</string>
+    <string name="title_pref_popup_voice">Mezu gainerakorren ahotsa</string>
+    <string name="title_pref_popup_over_speech">Irakurri mezu gainerakorrak SandFly-ren hizketaren gainetik</string>
+    <string name="title_pref_popup_queue">Jarri mezu gainerakorrak ilaran</string>
 </resources>

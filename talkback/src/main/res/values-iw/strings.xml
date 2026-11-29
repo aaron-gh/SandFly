@@ -2979,4 +2979,7 @@
     <string name="voice_phrases_not_understood">ביטויים שלא הובנו</string>
     <string name="title_pref_voice_phrases_not_understood">שמירת ביטויים שלא הובנו</string>
     <string name="voice_phrases_not_understood_listed">נוסף לביטויים שלא הובנו.</string>
+    <string name="title_pref_popup_voice">קול להודעות קופצות</string>
+    <string name="title_pref_popup_over_speech">הקראת הודעות קופצות מעל הדיבור של SandFly</string>
+    <string name="title_pref_popup_queue">הוספת הודעות קופצות לתור</string>
 </resources>

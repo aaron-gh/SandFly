@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Frases nie verstaan nie</string>
     <string name="title_pref_voice_phrases_not_understood">Stoor frases nie verstaan nie</string>
     <string name="voice_phrases_not_understood_listed">By Frases nie verstaan nie gevoeg.</string>
+    <string name="title_pref_popup_voice">Stem vir opspringboodskappe</string>
+    <string name="title_pref_popup_over_speech">Lees opspringboodskappe oor SandFly se spraak</string>
+    <string name="title_pref_popup_queue">Plaas opspringboodskappe in ’n tou</string>
 </resources>

@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">ਨਾ ਸਮਝੇ ਗਏ ਵਾਕਾਂਸ਼</string>
     <string name="title_pref_voice_phrases_not_understood">ਨਾ ਸਮਝੇ ਗਏ ਵਾਕਾਂਸ਼ ਰੱਖਿਅਤ ਕਰੋ</string>
     <string name="voice_phrases_not_understood_listed">ਨਾ ਸਮਝੇ ਗਏ ਵਾਕਾਂਸ਼ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ।</string>
+    <string name="title_pref_popup_voice">ਪੌਪ-ਅੱਪ ਲਈ ਅਵਾਜ਼</string>
+    <string name="title_pref_popup_over_speech">SandFly ਦੀ ਬੋਲੀ ਦੇ ਦੌਰਾਨ ਪੌਪ-ਅੱਪ ਪੜ੍ਹੋ</string>
+    <string name="title_pref_popup_queue">ਪੌਪ-ਅੱਪ ਨੂੰ ਕਤਾਰ ਵਿੱਚ ਰੱਖੋ</string>
 </resources>

@@ -2819,4 +2819,7 @@
     <string name="voice_phrases_not_understood">Niezrozumiane frazy</string>
     <string name="title_pref_voice_phrases_not_understood">Zapisuj niezrozumiane frazy</string>
     <string name="voice_phrases_not_understood_listed">Dodano do „Niezrozumiane frazy”.</string>
+    <string name="title_pref_popup_voice">Głos wyskakujących komunikatów</string>
+    <string name="title_pref_popup_over_speech">Czytaj wyskakujące komunikaty podczas mowy SandFly</string>
+    <string name="title_pref_popup_queue">Kolejkuj wyskakujące komunikaty</string>
 </resources>

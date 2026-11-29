@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Չհասկացված արտահայտություններ</string>
     <string name="title_pref_voice_phrases_not_understood">Պահել չհասկացված արտահայտությունները</string>
     <string name="voice_phrases_not_understood_listed">Ավելացվեց «Չհասկացված արտահայտություններ» ցանկին։</string>
+    <string name="title_pref_popup_voice">Ձայն ելնող հաղորդագրությունների համար</string>
+    <string name="title_pref_popup_over_speech">Կարդալ ելնող հաղորդագրությունները SandFly-ի խոսքի վրայով</string>
+    <string name="title_pref_popup_queue">Ելնող հաղորդագրությունները դնել հերթի մեջ</string>
 </resources>

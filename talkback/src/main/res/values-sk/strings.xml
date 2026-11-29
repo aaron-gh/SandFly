@@ -2991,4 +2991,7 @@
     <string name="voice_phrases_not_understood">Nepochopené frázy</string>
     <string name="title_pref_voice_phrases_not_understood">Ukladať nepochopené frázy</string>
     <string name="voice_phrases_not_understood_listed">Pridané do zoznamu Nepochopené frázy.</string>
+    <string name="title_pref_popup_voice">Hlas pre vyskakovacie správy</string>
+    <string name="title_pref_popup_over_speech">Čítať vyskakovacie správy cez reč SandFly</string>
+    <string name="title_pref_popup_queue">Radiť vyskakovacie správy do frontu</string>
 </resources>

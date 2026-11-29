@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Setningar sem skildust ekki</string>
     <string name="title_pref_voice_phrases_not_understood">Vista setningar sem skildust ekki</string>
     <string name="voice_phrases_not_understood_listed">Bætt við Setningar sem skildust ekki.</string>
+    <string name="title_pref_popup_voice">Rödd fyrir sprettiskilaboð</string>
+    <string name="title_pref_popup_over_speech">Lesa sprettiskilaboð yfir tal SandFly</string>
+    <string name="title_pref_popup_queue">Setja sprettiskilaboð í biðröð</string>
 </resources>

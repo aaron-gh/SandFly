@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Ikke forståede sætninger</string>
     <string name="title_pref_voice_phrases_not_understood">Gem ikke forståede sætninger</string>
     <string name="voice_phrases_not_understood_listed">Føjet til Ikke forståede sætninger.</string>
+    <string name="title_pref_popup_voice">Stemme til pop op-beskeder</string>
+    <string name="title_pref_popup_over_speech">Læs pop op-beskeder oven i SandFlys tale</string>
+    <string name="title_pref_popup_queue">Sæt pop op-beskeder i kø</string>
 </resources>

@@ -2955,4 +2955,7 @@
     <string name="voice_phrases_not_understood">Cụm từ không hiểu được</string>
     <string name="title_pref_voice_phrases_not_understood">Lưu cụm từ không hiểu được</string>
     <string name="voice_phrases_not_understood_listed">Đã thêm vào Cụm từ không hiểu được.</string>
+    <string name="title_pref_popup_voice">Giọng cho cửa sổ bật lên</string>
+    <string name="title_pref_popup_over_speech">Đọc cửa sổ bật lên chồng lên lời nói của SandFly</string>
+    <string name="title_pref_popup_queue">Đưa cửa sổ bật lên vào hàng đợi</string>
 </resources>

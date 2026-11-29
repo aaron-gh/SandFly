@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Nem értelmezett kifejezések</string>
     <string name="title_pref_voice_phrases_not_understood">Nem értelmezett kifejezések mentése</string>
     <string name="voice_phrases_not_understood_listed">Hozzáadva a Nem értelmezett kifejezésekhez.</string>
+    <string name="title_pref_popup_voice">Hang a felugró üzenetekhez</string>
+    <string name="title_pref_popup_over_speech">Felugró üzenetek felolvasása a SandFly beszéde közben</string>
+    <string name="title_pref_popup_queue">Felugró üzenetek sorba állítása</string>
 </resources>

@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">ያልተረዱ ሐረጎች</string>
     <string name="title_pref_voice_phrases_not_understood">ያልተረዱ ሐረጎችን አስቀምጥ</string>
     <string name="voice_phrases_not_understood_listed">ወደ ያልተረዱ ሐረጎች ታክሏል።</string>
+    <string name="title_pref_popup_voice">ለብቅ-ባዮች ድምፅ</string>
+    <string name="title_pref_popup_over_speech">ብቅ-ባዮችን በSandFly ንግግር ላይ አንብብ</string>
+    <string name="title_pref_popup_queue">ብቅ-ባዮችን ወረፋ አስይዝ</string>
 </resources>

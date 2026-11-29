@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Неразбрани фрази</string>
     <string name="title_pref_voice_phrases_not_understood">Зачувувај неразбрани фрази</string>
     <string name="voice_phrases_not_understood_listed">Додадено во „Неразбрани фрази“.</string>
+    <string name="title_pref_popup_voice">Глас за скокачки пораки</string>
+    <string name="title_pref_popup_over_speech">Читај ги скокачките пораки преку говорот на SandFly</string>
+    <string name="title_pref_popup_queue">Стави ги скокачките пораки во редица</string>
 </resources>

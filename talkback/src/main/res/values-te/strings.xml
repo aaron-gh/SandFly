@@ -2958,4 +2958,7 @@
     <string name="voice_phrases_not_understood">అర్థం కాని పదబంధాలు</string>
     <string name="title_pref_voice_phrases_not_understood">అర్థం కాని పదబంధాలను సేవ్ చేయి</string>
     <string name="voice_phrases_not_understood_listed">అర్థం కాని పదబంధాలకు జోడించబడింది.</string>
+    <string name="title_pref_popup_voice">పాప్-అప్‌ల కోసం వాయిస్</string>
+    <string name="title_pref_popup_over_speech">SandFly స్పీచ్‌పై పాప్-అప్‌లను చదువు</string>
+    <string name="title_pref_popup_queue">పాప్-అప్‌లను క్యూలో ఉంచు</string>
 </resources>

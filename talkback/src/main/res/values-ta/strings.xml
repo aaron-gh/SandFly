@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">புரியாத சொற்றொடர்கள்</string>
     <string name="title_pref_voice_phrases_not_understood">புரியாத சொற்றொடர்களைச் சேமி</string>
     <string name="voice_phrases_not_understood_listed">புரியாத சொற்றொடர்களில் சேர்க்கப்பட்டது.</string>
+    <string name="title_pref_popup_voice">பாப்-அப்களுக்கான குரல்</string>
+    <string name="title_pref_popup_over_speech">SandFly பேச்சின் மேல் பாப்-அப்களைப் படி</string>
+    <string name="title_pref_popup_queue">பாப்-அப்களை வரிசையில் வை</string>
 </resources>

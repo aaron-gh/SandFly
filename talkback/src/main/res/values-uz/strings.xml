@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Tushunilmagan iboralar</string>
     <string name="title_pref_voice_phrases_not_understood">Tushunilmagan iboralarni saqlash</string>
     <string name="voice_phrases_not_understood_listed">Tushunilmagan iboralarga qoʻshildi.</string>
+    <string name="title_pref_popup_voice">Qalqib chiquvchi xabarlar uchun ovoz</string>
+    <string name="title_pref_popup_over_speech">Qalqib chiquvchi xabarlarni SandFly nutqi ustidan oʻqish</string>
+    <string name="title_pref_popup_queue">Qalqib chiquvchi xabarlarni navbatga qoʻyish</string>
 </resources>

@@ -2959,4 +2959,7 @@
     <string name="voice_phrases_not_understood">နားမလည်သော စကားစုများ</string>
     <string name="title_pref_voice_phrases_not_understood">နားမလည်သော စကားစုများကို သိမ်းရန်</string>
     <string name="voice_phrases_not_understood_listed">“နားမလည်သော စကားစုများ” သို့ ထည့်ပြီးပါပြီ။</string>
+    <string name="title_pref_popup_voice">ပေါ့ပ်အပ်များအတွက် အသံ</string>
+    <string name="title_pref_popup_over_speech">ပေါ့ပ်အပ်များကို SandFly ၏ စကားပြောနှင့် တပြိုင်နက် ဖတ်ရန်</string>
+    <string name="title_pref_popup_queue">ပေါ့ပ်အပ်များကို တန်းစီရန်</string>
 </resources>

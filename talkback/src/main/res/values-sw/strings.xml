@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">Vifungu visivyoeleweka</string>
     <string name="title_pref_voice_phrases_not_understood">Hifadhi vifungu visivyoeleweka</string>
     <string name="voice_phrases_not_understood_listed">Kimeongezwa kwenye Vifungu visivyoeleweka.</string>
+    <string name="title_pref_popup_voice">Sauti ya ujumbe ibukizi</string>
+    <string name="title_pref_popup_over_speech">Soma ujumbe ibukizi juu ya matamshi ya SandFly</string>
+    <string name="title_pref_popup_queue">Panga ujumbe ibukizi kwenye foleni</string>
 </resources>

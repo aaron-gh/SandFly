@@ -2967,4 +2967,7 @@
     <string name="voice_phrases_not_understood">නොතේරුණු වාක්‍ය ඛණ්ඩ</string>
     <string name="title_pref_voice_phrases_not_understood">නොතේරුණු වාක්‍ය ඛණ්ඩ සුරකින්න</string>
     <string name="voice_phrases_not_understood_listed">නොතේරුණු වාක්‍ය ඛණ්ඩ වෙත එක් කරන ලදී.</string>
+    <string name="title_pref_popup_voice">උත්පතන සඳහා හඬ</string>
+    <string name="title_pref_popup_over_speech">SandFly කථනයට ඉහළින් උත්පතන කියවන්න</string>
+    <string name="title_pref_popup_queue">උත්පතන පෝලිමට එක් කරන්න</string>
 </resources>
