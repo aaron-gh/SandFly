@@ -95,7 +95,9 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
       new MicrophoneStateChangedListener() {
         @Override
         public void onMicrophoneActivated() {
-          boolean touchPassedToApp = TouchInteractionMonitor.isTouchPassedToApp();
+          boolean touchPassedToApp =
+              Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                  && TouchInteractionMonitor.isTouchPassedToApp();
           heldRecording.onRecordingStarted(touchPassedToApp);
           if (touchPassedToApp) {
             ReportNotes.audio.add(
