@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.keyboard
 
 import com.google.android.accessibility.talkback.keyboard.NextKeyboard.nextIndex
+import com.google.android.accessibility.talkback.keyboard.NextKeyboard.previousIndex
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -51,5 +52,28 @@ class NextKeyboardTest {
   @Test
   fun noneEnabled_hasNoNext() {
     assertEquals(-1, nextIndex(emptyList<String>(), "gboard"))
+  }
+
+  @Test
+  fun previous_goesToTheOneBefore() {
+    assertEquals(0, previousIndex(enabled, "braille"))
+    assertEquals(1, previousIndex(enabled, "samsung"))
+  }
+
+  @Test
+  fun previousFromTheFirst_goesRoundToTheLast() {
+    assertEquals(2, previousIndex(enabled, "gboard"))
+  }
+
+  @Test
+  fun previousWithCurrentNotEnabled_goesToTheLast() {
+    assertEquals(2, previousIndex(enabled, "other"))
+    assertEquals(2, previousIndex(enabled, null))
+  }
+
+  @Test
+  fun previousWithOnlyTheCurrentOrNone_hasNone() {
+    assertEquals(-1, previousIndex(listOf("gboard"), "gboard"))
+    assertEquals(-1, previousIndex(emptyList<String>(), "gboard"))
   }
 }

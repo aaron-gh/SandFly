@@ -987,6 +987,11 @@ object Commands {
           R.string.shortcut_switch_keyboard,
           available = FeatureSupport.supportSwitchToInputMethod(),
         )
+        gesture(
+          R.string.shortcut_value_previous_keyboard,
+          R.string.shortcut_previous_keyboard,
+          available = FeatureSupport.supportSwitchToInputMethod(),
+        )
       }
 
     private fun device() =

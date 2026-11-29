@@ -25,8 +25,8 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.KeyboardUtils
 
 /**
- * Switch keyboard: switches to the enabled input method after the current one, with the soft
- * keyboard controller of Android 11 and later. Android shows its input method picker only to the
+ * Switch keyboard and Previous keyboard: switch to the enabled input method after or before the
+ * current one, with the soft keyboard controller of Android 11 and later. Android shows its input method picker only to the
  * app in focus and the current input method, so there is no fallback for earlier versions.
  */
 object NextKeyboard {
@@ -40,12 +40,28 @@ object NextKeyboard {
    * Returns whether the input method changed.
    */
   @JvmStatic
-  fun switchKeyboard(service: AccessibilityService, announcer: Announcer): Boolean {
+  fun switchKeyboard(service: AccessibilityService, announcer: Announcer): Boolean =
+    switchKeyboard(service, announcer, forward = true)
+
+  /**
+   * Switches to the enabled input method before the current one and announces its name, or
+   * announces why it didn't. Returns whether the input method changed.
+   */
+  @JvmStatic
+  fun previousKeyboard(service: AccessibilityService, announcer: Announcer): Boolean =
+    switchKeyboard(service, announcer, forward = false)
+
+  private fun switchKeyboard(
+    service: AccessibilityService,
+    announcer: Announcer,
+    forward: Boolean,
+  ): Boolean {
     val enabled =
       service.getSystemService(InputMethodManager::class.java)?.enabledInputMethodList.orEmpty()
     val current =
       KeyboardUtils.getCurrentInputMethod(service)?.let { ComponentName.unflattenFromString(it) }
-    val index = nextIndex(enabled.map { it.component }, current)
+    val components = enabled.map { it.component }
+    val index = if (forward) nextIndex(components, current) else previousIndex(components, current)
     if (index < 0) {
       announcer.announce(service.getString(R.string.switch_keyboard_none))
       return false
@@ -75,6 +91,22 @@ object NextKeyboard {
       at < 0 -> 0
       enabled.size == 1 -> -1
       else -> (at + 1) % enabled.size
+    }
+  }
+
+  /**
+   * The index in [enabled] of the input method before [current], going round to the last, or the
+   * last when [current] isn't in it. -1 when there is no other input method.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun <T> previousIndex(enabled: List<T>, current: T?): Int {
+    val at = enabled.indexOf(current)
+    return when {
+      enabled.isEmpty() -> -1
+      at < 0 -> enabled.size - 1
+      enabled.size == 1 -> -1
+      else -> (at - 1 + enabled.size) % enabled.size
     }
   }
 }

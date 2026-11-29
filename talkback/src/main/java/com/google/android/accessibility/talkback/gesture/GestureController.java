@@ -1305,6 +1305,8 @@ public class GestureController {
       result = VoiceEditing.toggle(dictationTarget());
     } else if (action.equals(service.getString(R.string.shortcut_value_switch_keyboard))) {
       result = NextKeyboard.switchKeyboard(service, said -> speak(said.toString()));
+    } else if (action.equals(service.getString(R.string.shortcut_value_previous_keyboard))) {
+      result = NextKeyboard.previousKeyboard(service, said -> speak(said.toString()));
     } else if (action.equals(service.getString(R.string.shortcut_value_clear_selection))) {
       // The field the keyboard types into when focus is on the keyboard.
       AccessibilityNodeInfoCompat node = getSelectTextFocus(/* speakIfNone= */ false);
