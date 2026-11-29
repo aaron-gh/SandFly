@@ -23,6 +23,8 @@ import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.Gem
 import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason
 import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModel
+import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation
+import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslationTest
 import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse
 import com.google.protobuf.ByteString
 import org.json.JSONArray
@@ -168,5 +170,76 @@ class ScreenOverviewRequesterTest {
     val json = LocalModel.entries.filter { it.writesJson }.map { it.id }
     assertEquals(listOf("e2b", "e4b", "gemma4-12b", "e2b-tensor-g5", "e2b-tensor-g6"), json)
     assertTrue(LocalModel.entries.filter { it.id.startsWith("fastvlm") }.none { it.writesJson })
+  }
+
+  /** A plain-style requester whose answers are translated, and what it sent and gave. */
+  private class Translated(private val answerText: String) {
+    var request: JSONObject? = null
+    var result: OverviewResponse? = null
+    var answerCallback: GeminiRestRequestPerformer.GeminiRestResponseCallback? = null
+    val bridge =
+      ModelTranslation.Bridge("ru", ModelTranslationTest.FakeTranslation(setOf("ru")))
+    val requester =
+      ScreenOverviewRequester(
+        style = { PromptStyle.ON_DEVICE_PLAIN },
+        performRequest = { postData, callback ->
+          request = postData
+          answerCallback = callback
+        },
+        translation = { it(bridge) },
+      )
+    fun answer() =
+      answerCallback!!.onResponse(
+        GeminiResponse.builder()
+          .setText(answerText)
+          .setFinishReason(DataFieldUtils.FINISH_REASON_STOP)
+          .build()
+      )
+
+    val listener =
+      object : GeminiResponseCallback<OverviewResponse> {
+        override fun onResponse(finishReason: FinishReason, response: OverviewResponse) {
+          result = response
+        }
+
+        override fun onError(errorReason: ErrorReason) {}
+      }
+  }
+
+  private fun query(translated: Translated, query: String) =
+    translated.requester.requestQuery(
+      GeminiCommand.ScreenQuery(
+        screenshot = byteArrayOf(1),
+        a11yTree = tree,
+        query = query,
+        chatHistory = null,
+        listener = translated.listener,
+      ),
+      JSONArray(),
+    )
+
+  @Test
+  fun aModelWithoutTheLanguageGetsTheQuestionInEnglishAndTheAnswerIsTranslatedBack() {
+    val translated = Translated("Two devices.")
+    query(translated, "Какие устройства?")
+    translated.answer()
+
+    val prompt = prompt(translated.request!!)
+    assertTrue(prompt.contains("Write all text in English."))
+    assertTrue(prompt.endsWith("Question: [ru>en] Какие устройства?"))
+    assertEquals(
+      "[en>ru] Two devices.",
+      (translated.result as OverviewResponse.QueryAnswer).answer.answer,
+    )
+  }
+
+  @Test
+  fun aCancelledRequestGivesNoTranslatedAnswer() {
+    val translated = Translated("Two devices.")
+    query(translated, "Какие устройства?")
+    translated.requester.cancel()
+    translated.answer()
+
+    assertEquals(null, translated.result)
   }
 }

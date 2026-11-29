@@ -69,7 +69,7 @@ internal class RecognitionAnnouncements {
 
   fun shouldSpeak(source: String, text: String, now: Long): Boolean {
     val normalized = text.trim().replace(Regex("\\s+"), " ").lowercase(java.util.Locale.ROOT)
-    if (normalized.isEmpty() || normalized.trimEnd('.', '!', '?') == "none") return false
+    if (normalized.isEmpty() || isNone(normalized)) return false
     val previous = last[source]
     if (previous != null && (now - previous.second < MIN_INTERVAL_MS ||
         (normalized == previous.first && now - previous.second < REPEAT_INTERVAL_MS))) return false
@@ -79,8 +79,11 @@ internal class RecognitionAnnouncements {
 
   fun clear() = last.clear()
 
-  private companion object {
-    const val MIN_INTERVAL_MS = 4_000L
-    const val REPEAT_INTERVAL_MS = 30_000L
+  companion object {
+    private const val MIN_INTERVAL_MS = 4_000L
+    private const val REPEAT_INTERVAL_MS = 30_000L
+
+    /** Whether [text] is the answer that the prompts ask for when nothing relevant is visible. */
+    fun isNone(text: String): Boolean = text.trim().trimEnd('.', '!', '?').equals("none", true)
   }
 }

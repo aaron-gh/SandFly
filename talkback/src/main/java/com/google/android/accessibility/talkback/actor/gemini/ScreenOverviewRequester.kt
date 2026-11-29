@@ -29,6 +29,7 @@ import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.Gem
 import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason
 import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason
 import com.google.android.accessibility.talkback.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
+import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation
 import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse
 import com.google.android.accessibility.talkback.actor.gemini.screenqa.ScreenTree
 import java.util.Locale
@@ -71,12 +72,47 @@ internal class ScreenOverviewRequester(
   private val describeFailure: (GeminiFailure) -> String? = { null },
   /** The name of the app with the package name given, or null when it is not known. */
   private val appName: (CharSequence) -> String? = { null },
+  /**
+   * Gives the translation for an on-device model without the device language, or null: see
+   * [ModelTranslation.prepare]. Used only for [PromptStyle.ON_DEVICE_PLAIN], the style of every
+   * model with a language list.
+   */
+  private val translation: ((ModelTranslation.Bridge?) -> Unit) -> Unit = { it(null) },
 ) {
   private val parser = Parser()
+  // Counts requests and cancels, so that a translation that ends after its request was replaced
+  // or cancelled is dropped. Main thread only.
+  private var generation = 0
+
+  /** Drops a request whose question or answer is being translated. */
+  fun cancel() {
+    generation++
+  }
+
+  /** Gives [done] the translation for [style], or null. */
+  private fun translationFor(style: PromptStyle, done: (ModelTranslation.Bridge?) -> Unit) {
+    if (style == PromptStyle.ON_DEVICE_PLAIN) translation(done) else done(null)
+  }
 
   fun requestOverview(command: GeminiCommand.ScreenOverview, safetySettings: JSONArray) {
     val style = style()
+    val request = ++generation
+    // Read before any wait for the translation, while the nodes are as the screenshot shows them.
     val tree = ScreenTree.fromNode(command.focusedNode)
+    val app = command.focusedNode.packageName?.let(appName)
+    translationFor(style) { bridge ->
+      if (request == generation) requestOverview(command, safetySettings, style, bridge, tree, app)
+    }
+  }
+
+  private fun requestOverview(
+    command: GeminiCommand.ScreenOverview,
+    safetySettings: JSONArray,
+    style: PromptStyle,
+    bridge: ModelTranslation.Bridge?,
+    tree: ScreenTree,
+    app: String?,
+  ) {
     val instructions =
       when (style) {
         PromptStyle.CLOUD -> OVERVIEW_INSTRUCTIONS
@@ -86,19 +122,20 @@ internal class ScreenOverviewRequester(
       }
     val prompt =
       if (instructions == null) {
-        val app = command.focusedNode.packageName?.let(appName)
         val appLine = if (app.isNullOrBlank()) "" else "The app is $app.\n\n"
         val textLine =
           if (tree.texts.isEmpty()) ""
           else "\n$PLAIN_OVERVIEW_TEXTS ${tree.texts.joinToString("; ")}"
-        "$PLAIN_OVERVIEW_START\n\n$appLine$PLAIN_OVERVIEW_INSTRUCTIONS\n${languageInstruction()}" +
+        "$PLAIN_OVERVIEW_START\n\n$appLine$PLAIN_OVERVIEW_INSTRUCTIONS\n" +
+          languageInstruction(bridge) +
           textLine
       } else {
-        "$instructions\n${languageInstruction()}\n\nNodes:\n${nodes(tree, style)}"
+        "$instructions\n${languageInstruction(bridge)}\n\nNodes:\n${nodes(tree, style)}"
       }
     send(
       prompt,
       style,
+      bridge,
       command.screenshot,
       safetySettings,
       command.listener,
@@ -120,10 +157,36 @@ internal class ScreenOverviewRequester(
 
   fun requestQuery(command: GeminiCommand.ScreenQuery, safetySettings: JSONArray) {
     val style = style()
+    val request = ++generation
+    val items = command.chatHistory.orEmpty()
+    translationFor(style) { bridge ->
+      if (request != generation) return@translationFor
+      if (bridge == null) {
+        requestQuery(command, safetySettings, style, null, items.map { it.message }, command.query)
+        return@translationFor
+      }
+      // The conversation and the question go to the model in English, in one go.
+      bridge.toEnglish(items.map { it.message } + command.query) { english ->
+        if (request == generation) {
+          requestQuery(command, safetySettings, style, bridge, english.dropLast(1), english.last())
+        }
+      }
+    }
+  }
+
+  /** Sends [query], with [messages], the text of each item of the conversation so far. */
+  private fun requestQuery(
+    command: GeminiCommand.ScreenQuery,
+    safetySettings: JSONArray,
+    style: PromptStyle,
+    bridge: ModelTranslation.Bridge?,
+    messages: List<String>,
+    query: String,
+  ) {
     val history =
-      command.chatHistory.orEmpty().joinToString(separator = "\n") {
-        val speaker = if (it.messageType == MessageType.USER) "USER" else "MODEL"
-        "$speaker: ${it.message}"
+      command.chatHistory.orEmpty().zip(messages).joinToString(separator = "\n") { (item, message) ->
+        val speaker = if (item.messageType == MessageType.USER) "USER" else "MODEL"
+        "$speaker: $message"
       }
     val instructions =
       when (style) {
@@ -133,11 +196,13 @@ internal class ScreenOverviewRequester(
         PromptStyle.ON_DEVICE_PLAIN -> PLAIN_QUERY_INSTRUCTIONS
       }
     val prompt =
-      "$instructions\n${languageInstruction()}\n\nNodes:\n${nodeList(command.a11yTree, style)}" +
-        "\n\nConversation so far:\n$history\n\nQuestion: ${command.query}"
+      "$instructions\n${languageInstruction(bridge)}\n\n" +
+        "Nodes:\n${nodeList(command.a11yTree, style)}" +
+        "\n\nConversation so far:\n$history\n\nQuestion: $query"
     send(
       prompt,
       style,
+      bridge,
       command.screenshot,
       safetySettings,
       command.listener,
@@ -168,6 +233,8 @@ internal class ScreenOverviewRequester(
   private fun send(
     prompt: String,
     style: PromptStyle,
+    /** Translates the answer back for an on-device model without the device language, or null. */
+    bridge: ModelTranslation.Bridge?,
     screenshot: ByteArray,
     safetySettings: JSONArray,
     listener: GeminiResponseCallback<OverviewResponse>,
@@ -190,6 +257,7 @@ internal class ScreenOverviewRequester(
     if (style != PromptStyle.ON_DEVICE_PLAIN) {
       postData.getJSONObject("generationConfig").put("responseMimeType", "application/json")
     }
+    val request = generation
     performRequest(
       postData,
       object : GeminiRestResponseCallback {
@@ -213,8 +281,12 @@ internal class ScreenOverviewRequester(
                 FinishReason.ERROR_PARSING_RESULT,
                 error(FinishReason.ERROR_PARSING_RESULT),
               )
-            } else {
+            } else if (bridge == null) {
               listener.onResponse(FinishReason.STOP, plain(text.trim()))
+            } else {
+              bridge.fromEnglish(text.trim()) { translated ->
+                if (request == generation) listener.onResponse(FinishReason.STOP, plain(translated))
+              }
             }
             return
           }
@@ -278,9 +350,12 @@ internal class ScreenOverviewRequester(
   private fun nodeList(tree: AccessibilityTree, style: PromptStyle): String =
     (tree as? ScreenTree)?.let { nodes(it, style) }.orEmpty()
 
-  private fun languageInstruction(): String =
-    "Write all text in ${Locale.getDefault().getDisplayLanguage(Locale.ENGLISH)}. " +
-      "Do not use markdown."
+  /** Asks for English when [bridge] translates the answer, otherwise for the device language. */
+  private fun languageInstruction(bridge: ModelTranslation.Bridge?): String {
+    val language =
+      if (bridge != null) "English" else Locale.getDefault().getDisplayLanguage(Locale.ENGLISH)
+    return "Write all text in $language. Do not use markdown."
+  }
 
   companion object {
     private const val TAG = "ScreenOverviewRequester"

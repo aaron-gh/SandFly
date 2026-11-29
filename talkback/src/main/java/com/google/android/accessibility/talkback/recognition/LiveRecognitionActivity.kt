@@ -65,6 +65,7 @@ import com.google.android.accessibility.talkback.actor.gemini.AiService
 import com.google.android.accessibility.talkback.actor.gemini.GeminiApiKey
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
 import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage
+import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation
 import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings
 import com.google.android.accessibility.talkback.actor.gemini.progress.DefaultProgressToneProvider
 import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressTonePlayer
@@ -405,17 +406,27 @@ class LiveRecognitionActivity : ComponentActivity() {
         val tones = recognitionTones(onDevice)
         val stageListener = Consumer<ModelStage> { tones.onStage(it) }
         questions.setStageListener(stageListener)
+        // An on-device model without the device language answers in English, translated back.
+        var bridge: ModelTranslation.Bridge? = null
+        if (onDevice) ModelTranslation.prepare(this) { if (generation == token) bridge = it }
         val requests =
           RequestDescriber(
             prompt = { modes, above ->
-              if (plain) GeminiLiveProtocol.plainPrompt(modes, above, language)
-              else GeminiLiveProtocol.imagePrompt(modes, above, language)
+              val answerLanguage = if (bridge != null) ModelTranslation.ENGLISH else language
+              if (plain) GeminiLiveProtocol.plainPrompt(modes, above, answerLanguage)
+              else GeminiLiveProtocol.imagePrompt(modes, above, answerLanguage)
             },
             ask = { prompt, jpeg, done ->
+              // The prompt was just made with this bridge, or without one.
+              val translation = bridge
               tones.onRequest()
               questions.ask(prompt, jpeg) { answer, failure ->
                 tones.onRequestEnd(answer != null)
-                done(answer, failure)
+                if (answer == null || translation == null || RecognitionAnnouncements.isNone(answer)) {
+                  done(answer, failure)
+                } else {
+                  translation.fromEnglish(answer) { done(it, null) }
+                }
               }
             },
             cancel = questions::cancel,

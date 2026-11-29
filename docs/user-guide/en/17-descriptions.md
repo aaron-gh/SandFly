@@ -173,6 +173,8 @@ While **Use on-device AI** is on, **Describe image**, **Describe screen**, quest
 
 **Gemma 4 E2B** is the recommended model, and the default on phones with enough memory for it. On other phones the default is the largest model that fits. Experimental models may not work well.
 
+Some models support only some languages. For example, the **SmolVLM2** models support only English, and **LFM2.5-VL 450M** doesn't support Russian. When the phone language isn't supported by the model and the language is downloaded in **Translation** > **On-device languages**, SandFly translates questions into English on the phone and the answers back into the phone language, for **Describe image**, **Describe screen**, questions and Live recognition. Without the downloaded language, questions and answers go to the model untranslated. See [](#translation-on-device).
+
 While the model downloads, the item shows how far it is and the time left, and SandFly announces each quarter of the download and "Model downloaded" at the end. A notification shows the progress. Tap the item to stop; the download continues where it stopped when you start it again. SandFly checks the downloaded file and deletes it if it doesn't match the model.
 
 To use a file that you downloaded yourself, choose **Use a model file from storage** and pick a Gemma 4 `.litertlm` file. SandFly says "Model installed" or that the file isn't a supported model.
