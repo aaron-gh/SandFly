@@ -2705,6 +2705,7 @@
         <item>@string/granular_editing_title</item>
         <item>@string/shortcut_dictate</item>
         <item>@string/shortcut_switch_keyboard</item>
+        <item>@string/shortcut_previous_keyboard</item>
         <item>@string/shortcut_character_count</item>
     </string-array>
 
@@ -2728,6 +2729,7 @@
         <item>@string/shortcut_value_granular_editing</item>
         <item>@string/shortcut_value_dictate</item>
         <item>@string/shortcut_value_switch_keyboard</item>
+        <item>@string/shortcut_value_previous_keyboard</item>
         <item>@string/shortcut_value_character_count</item>
     </string-array>
 
@@ -2907,6 +2909,7 @@
   <string name="shortcut_value_new_line" translatable="false">NEW_LINE</string>
   <string name="shortcut_value_clear_text" translatable="false">CLEAR_TEXT</string>
   <string name="shortcut_value_switch_keyboard" translatable="false">SWITCH_KEYBOARD</string>
+  <string name="shortcut_value_previous_keyboard" translatable="false">PREVIOUS_KEYBOARD</string>
   <string name="shortcut_value_character_count" translatable="false">CHARACTER_COUNT</string>
   <string name="shortcut_value_read_text_field" translatable="false">READ_TEXT_FIELD</string>
   <string name="shortcut_value_pause_or_resume_feedback">PAUSE_FEEDBACK</string>

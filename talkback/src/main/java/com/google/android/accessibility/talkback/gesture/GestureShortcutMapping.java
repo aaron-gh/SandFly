@@ -2798,6 +2798,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     DICTATE(R.string.shortcut_value_dictate, R.string.shortcut_dictate),
     VOICE_EDITING(R.string.shortcut_value_voice_editing, R.string.shortcut_voice_editing),
     SWITCH_KEYBOARD(R.string.shortcut_value_switch_keyboard, R.string.shortcut_switch_keyboard),
+    PREVIOUS_KEYBOARD(
+        R.string.shortcut_value_previous_keyboard, R.string.shortcut_previous_keyboard),
     PASTE(R.string.shortcut_value_paste, android.R.string.paste),
     SUBMIT_TEXT(R.string.shortcut_value_submit_text, R.string.shortcut_submit_text),
     CLEAR_TEXT(R.string.shortcut_value_clear_text, R.string.shortcut_clear_text),
