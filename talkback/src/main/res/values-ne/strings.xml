@@ -2986,4 +2986,10 @@
     <string name="title_pref_edge_submenu_other_edge">अर्को किनारामा खोल्नुहोस्</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, बायाँ किनारा</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, दायाँ किनारा</string>
+    <string name="title_pref_edge_menu_top">माथिल्लो किनाराको मेनु</string>
+    <string name="title_pref_edge_menu_bottom">तल्लो किनाराको मेनु</string>
+    <string name="title_pref_edge_menu_top_switch">माथिल्लो किनारालाई मेनुका रूपमा प्रयोग गर्नुहोस्</string>
+    <string name="title_pref_edge_menu_bottom_switch">तल्लो किनारालाई मेनुका रूपमा प्रयोग गर्नुहोस्</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, माथिल्लो किनारा</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, तल्लो किनारा</string>
 </resources>

@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Hape në buzën tjetër</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, buza e majtë</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, buza e djathtë</string>
+    <string name="title_pref_edge_menu_top">Menyja e buzës së sipërme</string>
+    <string name="title_pref_edge_menu_bottom">Menyja e buzës së poshtme</string>
+    <string name="title_pref_edge_menu_top_switch">Përdor buzën e sipërme si meny</string>
+    <string name="title_pref_edge_menu_bottom_switch">Përdor buzën e poshtme si meny</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, buza e sipërme</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, buza e poshtme</string>
 </resources>

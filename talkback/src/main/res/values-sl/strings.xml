@@ -3009,4 +3009,10 @@
     <string name="title_pref_edge_submenu_other_edge">Odpri na drugem robu</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, levi rob</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, desni rob</string>
+    <string name="title_pref_edge_menu_top">Meni zgornjega roba</string>
+    <string name="title_pref_edge_menu_bottom">Meni spodnjega roba</string>
+    <string name="title_pref_edge_menu_top_switch">Uporaba zgornjega roba kot menija</string>
+    <string name="title_pref_edge_menu_bottom_switch">Uporaba spodnjega roba kot menija</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, zgornji rob</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, spodnji rob</string>
 </resources>

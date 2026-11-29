@@ -3011,4 +3011,10 @@
     <string name="title_pref_edge_submenu_other_edge">Открывать на другом краю</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, левый край</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, правый край</string>
+    <string name="title_pref_edge_menu_top">Меню верхнего края</string>
+    <string name="title_pref_edge_menu_bottom">Меню нижнего края</string>
+    <string name="title_pref_edge_menu_top_switch">Использовать верхний край как меню</string>
+    <string name="title_pref_edge_menu_bottom_switch">Использовать нижний край как меню</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, верхний край</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, нижний край</string>
 </resources>

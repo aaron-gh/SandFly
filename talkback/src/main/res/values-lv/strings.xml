@@ -2980,4 +2980,10 @@
     <string name="title_pref_edge_submenu_other_edge">Atvērt otrā malā</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, kreisā mala</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, labā mala</string>
+    <string name="title_pref_edge_menu_top">Augšējās malas izvēlne</string>
+    <string name="title_pref_edge_menu_bottom">Apakšējās malas izvēlne</string>
+    <string name="title_pref_edge_menu_top_switch">Izmantot augšējo malu kā izvēlni</string>
+    <string name="title_pref_edge_menu_bottom_switch">Izmantot apakšējo malu kā izvēlni</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, augšējā mala</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, apakšējā mala</string>
 </resources>

@@ -2975,4 +2975,10 @@
     <string name="title_pref_edge_submenu_other_edge">反対側の端で開く</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>、左端</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>、右端</string>
+    <string name="title_pref_edge_menu_top">上端メニュー</string>
+    <string name="title_pref_edge_menu_bottom">下端メニュー</string>
+    <string name="title_pref_edge_menu_top_switch">上端をメニューとして使用</string>
+    <string name="title_pref_edge_menu_bottom_switch">下端をメニューとして使用</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>、上端</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>、下端</string>
 </resources>

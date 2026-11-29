@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Buksan sa kabilang gilid</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, kaliwang gilid</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, kanang gilid</string>
+    <string name="title_pref_edge_menu_top">Menu sa itaas na gilid</string>
+    <string name="title_pref_edge_menu_bottom">Menu sa ibabang gilid</string>
+    <string name="title_pref_edge_menu_top_switch">Gamitin ang itaas na gilid bilang menu</string>
+    <string name="title_pref_edge_menu_bottom_switch">Gamitin ang ibabang gilid bilang menu</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, itaas na gilid</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ibabang gilid</string>
 </resources>

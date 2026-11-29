@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Fungua kwenye ukingo mwingine</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ukingo wa kushoto</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ukingo wa kulia</string>
+    <string name="title_pref_edge_menu_top">Menyu ya ukingo wa juu</string>
+    <string name="title_pref_edge_menu_bottom">Menyu ya ukingo wa chini</string>
+    <string name="title_pref_edge_menu_top_switch">Tumia ukingo wa juu kama menyu</string>
+    <string name="title_pref_edge_menu_bottom_switch">Tumia ukingo wa chini kama menyu</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ukingo wa juu</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ukingo wa chini</string>
 </resources>

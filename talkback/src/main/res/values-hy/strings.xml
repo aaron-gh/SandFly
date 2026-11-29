@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Բացել մյուս եզրին</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ձախ եզր</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, աջ եզր</string>
+    <string name="title_pref_edge_menu_top">Վերին եզրի ընտրացանկ</string>
+    <string name="title_pref_edge_menu_bottom">Ստորին եզրի ընտրացանկ</string>
+    <string name="title_pref_edge_menu_top_switch">Վերին եզրն օգտագործել որպես ընտրացանկ</string>
+    <string name="title_pref_edge_menu_bottom_switch">Ստորին եզրն օգտագործել որպես ընտրացանկ</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, վերին եզր</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ստորին եզր</string>
 </resources>

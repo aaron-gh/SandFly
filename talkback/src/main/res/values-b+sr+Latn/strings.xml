@@ -2997,4 +2997,10 @@
     <string name="title_pref_edge_submenu_other_edge">Otvori na drugoj ivici</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, leva ivica</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, desna ivica</string>
+    <string name="title_pref_edge_menu_top">Meni gornje ivice</string>
+    <string name="title_pref_edge_menu_bottom">Meni donje ivice</string>
+    <string name="title_pref_edge_menu_top_switch">Koristi gornju ivicu kao meni</string>
+    <string name="title_pref_edge_menu_bottom_switch">Koristi donju ivicu kao meni</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, gornja ivica</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, donja ivica</string>
 </resources>

@@ -2977,4 +2977,10 @@
     <string name="title_pref_edge_submenu_other_edge">បើកនៅគែមម្ខាងទៀត</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, គែមខាងឆ្វេង</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, គែមខាងស្ដាំ</string>
+    <string name="title_pref_edge_menu_top">ម៉ឺនុយគែមខាងលើ</string>
+    <string name="title_pref_edge_menu_bottom">ម៉ឺនុយគែមខាងក្រោម</string>
+    <string name="title_pref_edge_menu_top_switch">ប្រើគែមខាងលើជាម៉ឺនុយ</string>
+    <string name="title_pref_edge_menu_bottom_switch">ប្រើគែមខាងក្រោមជាម៉ឺនុយ</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, គែមខាងលើ</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, គែមខាងក្រោម</string>
 </resources>

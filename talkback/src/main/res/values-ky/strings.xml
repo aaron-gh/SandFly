@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Башка четте ачуу</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, сол чет</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, оң чет</string>
+    <string name="title_pref_edge_menu_top">Үстүңкү чет менюсу</string>
+    <string name="title_pref_edge_menu_bottom">Ылдыйкы чет менюсу</string>
+    <string name="title_pref_edge_menu_top_switch">Үстүңкү четти меню катары колдонуу</string>
+    <string name="title_pref_edge_menu_bottom_switch">Ылдыйкы четти меню катары колдонуу</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, үстүңкү чет</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ылдыйкы чет</string>
 </resources>

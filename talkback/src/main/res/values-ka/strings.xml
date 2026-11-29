@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">გახსნა მეორე კიდეზე</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, მარცხენა კიდე</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, მარჯვენა კიდე</string>
+    <string name="title_pref_edge_menu_top">ზედა კიდის მენიუ</string>
+    <string name="title_pref_edge_menu_bottom">ქვედა კიდის მენიუ</string>
+    <string name="title_pref_edge_menu_top_switch">ზედა კიდის მენიუდ გამოყენება</string>
+    <string name="title_pref_edge_menu_bottom_switch">ქვედა კიდის მენიუდ გამოყენება</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ზედა კიდე</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ქვედა კიდე</string>
 </resources>

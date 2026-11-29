@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Opna á hinni brúninni</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, vinstri brún</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, hægri brún</string>
+    <string name="title_pref_edge_menu_top">Valmynd efri brúnar</string>
+    <string name="title_pref_edge_menu_bottom">Valmynd neðri brúnar</string>
+    <string name="title_pref_edge_menu_top_switch">Nota efri brún sem valmynd</string>
+    <string name="title_pref_edge_menu_bottom_switch">Nota neðri brún sem valmynd</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, efri brún</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, neðri brún</string>
 </resources>

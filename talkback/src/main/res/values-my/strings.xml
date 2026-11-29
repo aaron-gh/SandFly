@@ -2977,4 +2977,10 @@
     <string name="title_pref_edge_submenu_other_edge">အခြားအစွန်းတွင် ဖွင့်ရန်</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>၊ ဘယ်ဘက်အစွန်း</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>၊ ညာဘက်အစွန်း</string>
+    <string name="title_pref_edge_menu_top">အပေါ်အစွန်း မီနူး</string>
+    <string name="title_pref_edge_menu_bottom">အောက်အစွန်း မီနူး</string>
+    <string name="title_pref_edge_menu_top_switch">အပေါ်အစွန်းကို မီနူးအဖြစ် သုံးရန်</string>
+    <string name="title_pref_edge_menu_bottom_switch">အောက်အစွန်းကို မီနူးအဖြစ် သုံးရန်</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>၊ အပေါ်အစွန်း</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>၊ အောက်အစွန်း</string>
 </resources>

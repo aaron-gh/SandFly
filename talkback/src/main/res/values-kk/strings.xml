@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Басқа жиекте ашу</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, сол жақ жиек</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, оң жақ жиек</string>
+    <string name="title_pref_edge_menu_top">Жоғарғы жиек мәзірі</string>
+    <string name="title_pref_edge_menu_bottom">Төменгі жиек мәзірі</string>
+    <string name="title_pref_edge_menu_top_switch">Жоғарғы жиекті мәзір ретінде пайдалану</string>
+    <string name="title_pref_edge_menu_bottom_switch">Төменгі жиекті мәзір ретінде пайдалану</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, жоғарғы жиек</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, төменгі жиек</string>
 </resources>

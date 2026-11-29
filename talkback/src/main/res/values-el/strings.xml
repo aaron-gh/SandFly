@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Άνοιγμα στην άλλη άκρη</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, αριστερή άκρη</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, δεξιά άκρη</string>
+    <string name="title_pref_edge_menu_top">Μενού επάνω άκρης</string>
+    <string name="title_pref_edge_menu_bottom">Μενού κάτω άκρης</string>
+    <string name="title_pref_edge_menu_top_switch">Χρήση της επάνω άκρης ως μενού</string>
+    <string name="title_pref_edge_menu_bottom_switch">Χρήση της κάτω άκρης ως μενού</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, επάνω άκρη</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, κάτω άκρη</string>
 </resources>

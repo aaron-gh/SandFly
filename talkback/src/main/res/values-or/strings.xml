@@ -2984,4 +2984,10 @@
     <string name="title_pref_edge_submenu_other_edge">ଅନ୍ୟ ଧାରରେ ଖୋଲନ୍ତୁ</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ବାମ ଧାର</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ଡାହାଣ ଧାର</string>
+    <string name="title_pref_edge_menu_top">ଉପର ଧାରର ମେନୁ</string>
+    <string name="title_pref_edge_menu_bottom">ତଳ ଧାରର ମେନୁ</string>
+    <string name="title_pref_edge_menu_top_switch">ଉପର ଧାରକୁ ମେନୁ ଭାବେ ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="title_pref_edge_menu_bottom_switch">ତଳ ଧାରକୁ ମେନୁ ଭାବେ ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ଉପର ଧାର</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ତଳ ଧାର</string>
 </resources>

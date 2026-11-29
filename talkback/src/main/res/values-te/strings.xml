@@ -2976,4 +2976,10 @@
     <string name="title_pref_edge_submenu_other_edge">మరో అంచులో తెరవండి</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ఎడమ అంచు</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, కుడి అంచు</string>
+    <string name="title_pref_edge_menu_top">పై అంచు మెనూ</string>
+    <string name="title_pref_edge_menu_bottom">కింది అంచు మెనూ</string>
+    <string name="title_pref_edge_menu_top_switch">పై అంచును మెనూగా ఉపయోగించు</string>
+    <string name="title_pref_edge_menu_bottom_switch">కింది అంచును మెనూగా ఉపయోగించు</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, పై అంచు</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, కింది అంచు</string>
 </resources>

@@ -2986,4 +2986,10 @@
     <string name="title_pref_edge_submenu_other_edge">ಇನ್ನೊಂದು ಅಂಚಿನಲ್ಲಿ ತೆರೆಯಿರಿ</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ಎಡ ಅಂಚು</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ಬಲ ಅಂಚು</string>
+    <string name="title_pref_edge_menu_top">ಮೇಲಿನ ಅಂಚಿನ ಮೆನು</string>
+    <string name="title_pref_edge_menu_bottom">ಕೆಳಗಿನ ಅಂಚಿನ ಮೆನು</string>
+    <string name="title_pref_edge_menu_top_switch">ಮೇಲಿನ ಅಂಚನ್ನು ಮೆನುವಾಗಿ ಬಳಸಿ</string>
+    <string name="title_pref_edge_menu_bottom_switch">ಕೆಳಗಿನ ಅಂಚನ್ನು ಮೆನುವಾಗಿ ಬಳಸಿ</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ಮೇಲಿನ ಅಂಚು</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ಕೆಳಗಿನ ಅಂಚು</string>
 </resources>

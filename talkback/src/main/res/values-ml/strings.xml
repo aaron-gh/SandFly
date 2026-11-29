@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">മറ്റേ അരികിൽ തുറക്കുക</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ഇടത് അരിക്</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, വലത് അരിക്</string>
+    <string name="title_pref_edge_menu_top">മുകളിലെ അരികിലെ മെനു</string>
+    <string name="title_pref_edge_menu_bottom">താഴത്തെ അരികിലെ മെനു</string>
+    <string name="title_pref_edge_menu_top_switch">മുകളിലെ അരിക് മെനുവായി ഉപയോഗിക്കുക</string>
+    <string name="title_pref_edge_menu_bottom_switch">താഴത്തെ അരിക് മെനുവായി ഉപയോഗിക്കുക</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, മുകളിലെ അരിക്</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, താഴത്തെ അരിക്</string>
 </resources>

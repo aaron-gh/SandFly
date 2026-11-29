@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Boshqa chetda ochish</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, chap chet</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, oʻng chet</string>
+    <string name="title_pref_edge_menu_top">Yuqori chet menyusi</string>
+    <string name="title_pref_edge_menu_bottom">Pastki chet menyusi</string>
+    <string name="title_pref_edge_menu_top_switch">Yuqori chetdan menyu sifatida foydalanish</string>
+    <string name="title_pref_edge_menu_bottom_switch">Pastki chetdan menyu sifatida foydalanish</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, yuqori chet</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, pastki chet</string>
 </resources>

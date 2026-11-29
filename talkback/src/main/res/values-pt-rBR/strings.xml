@@ -2995,4 +2995,10 @@
     <string name="title_pref_edge_submenu_other_edge">Abrir na outra borda</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, borda esquerda</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, borda direita</string>
+    <string name="title_pref_edge_menu_top">Menu da borda superior</string>
+    <string name="title_pref_edge_menu_bottom">Menu da borda inferior</string>
+    <string name="title_pref_edge_menu_top_switch">Usar a borda superior como menu</string>
+    <string name="title_pref_edge_menu_bottom_switch">Usar a borda inferior como menu</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, borda superior</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, borda inferior</string>
 </resources>

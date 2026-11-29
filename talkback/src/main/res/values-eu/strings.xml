@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Ireki beste ertzean</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ezkerreko ertza</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, eskuineko ertza</string>
+    <string name="title_pref_edge_menu_top">Goiko ertzeko menua</string>
+    <string name="title_pref_edge_menu_bottom">Beheko ertzeko menua</string>
+    <string name="title_pref_edge_menu_top_switch">Erabili goiko ertza menu gisa</string>
+    <string name="title_pref_edge_menu_bottom_switch">Erabili beheko ertza menu gisa</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, goiko ertza</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, beheko ertza</string>
 </resources>

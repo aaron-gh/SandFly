@@ -3009,4 +3009,10 @@
     <string name="title_pref_edge_submenu_other_edge">Atidaryti kitame krašte</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, kairysis kraštas</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, dešinysis kraštas</string>
+    <string name="title_pref_edge_menu_top">Viršutinio krašto meniu</string>
+    <string name="title_pref_edge_menu_bottom">Apatinio krašto meniu</string>
+    <string name="title_pref_edge_menu_top_switch">Naudoti viršutinį kraštą kaip meniu</string>
+    <string name="title_pref_edge_menu_bottom_switch">Naudoti apatinį kraštą kaip meniu</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, viršutinis kraštas</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, apatinis kraštas</string>
 </resources>

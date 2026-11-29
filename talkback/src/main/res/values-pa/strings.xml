@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">ਦੂਜੇ ਕਿਨਾਰੇ ਉੱਤੇ ਖੋਲ੍ਹੋ</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ਖੱਬਾ ਕਿਨਾਰਾ</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ਸੱਜਾ ਕਿਨਾਰਾ</string>
+    <string name="title_pref_edge_menu_top">ਉੱਪਰਲੇ ਕਿਨਾਰੇ ਦਾ ਮੀਨੂ</string>
+    <string name="title_pref_edge_menu_bottom">ਹੇਠਲੇ ਕਿਨਾਰੇ ਦਾ ਮੀਨੂ</string>
+    <string name="title_pref_edge_menu_top_switch">ਉੱਪਰਲੇ ਕਿਨਾਰੇ ਨੂੰ ਮੀਨੂ ਵਜੋਂ ਵਰਤੋ</string>
+    <string name="title_pref_edge_menu_bottom_switch">ਹੇਠਲੇ ਕਿਨਾਰੇ ਨੂੰ ਮੀਨੂ ਵਜੋਂ ਵਰਤੋ</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ਉੱਪਰਲਾ ਕਿਨਾਰਾ</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ਹੇਠਲਾ ਕਿਨਾਰਾ</string>
 </resources>

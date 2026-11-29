@@ -2995,4 +2995,10 @@
     <string name="title_pref_edge_submenu_other_edge">Obre a l\'altra vora</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, vora esquerra</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, vora dreta</string>
+    <string name="title_pref_edge_menu_top">Menú de la vora superior</string>
+    <string name="title_pref_edge_menu_bottom">Menú de la vora inferior</string>
+    <string name="title_pref_edge_menu_top_switch">Utilitza la vora superior com a menú</string>
+    <string name="title_pref_edge_menu_bottom_switch">Utilitza la vora inferior com a menú</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, vora superior</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, vora inferior</string>
 </resources>

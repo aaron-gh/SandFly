@@ -2978,4 +2978,10 @@
     <string name="title_pref_edge_submenu_other_edge">เปิดที่ขอบอีกด้าน</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ขอบซ้าย</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ขอบขวา</string>
+    <string name="title_pref_edge_menu_top">เมนูขอบบน</string>
+    <string name="title_pref_edge_menu_bottom">เมนูขอบล่าง</string>
+    <string name="title_pref_edge_menu_top_switch">ใช้ขอบบนเป็นเมนู</string>
+    <string name="title_pref_edge_menu_bottom_switch">ใช้ขอบล่างเป็นเมนู</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ขอบบน</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, ขอบล่าง</string>
 </resources>

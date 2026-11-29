@@ -2839,4 +2839,10 @@
     <string name="title_pref_edge_submenu_other_edge">Otwieraj na drugiej krawędzi</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, lewa krawędź</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, prawa krawędź</string>
+    <string name="title_pref_edge_menu_top">Menu górnej krawędzi</string>
+    <string name="title_pref_edge_menu_bottom">Menu dolnej krawędzi</string>
+    <string name="title_pref_edge_menu_top_switch">Używaj górnej krawędzi jako menu</string>
+    <string name="title_pref_edge_menu_bottom_switch">Używaj dolnej krawędzi jako menu</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, górna krawędź</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, dolna krawędź</string>
 </resources>

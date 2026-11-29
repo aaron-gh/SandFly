@@ -2985,4 +2985,10 @@
     <string name="title_pref_edge_submenu_other_edge">Avaa toisessa reunassa</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, vasen reuna</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, oikea reuna</string>
+    <string name="title_pref_edge_menu_top">Yläreunan valikko</string>
+    <string name="title_pref_edge_menu_bottom">Alareunan valikko</string>
+    <string name="title_pref_edge_menu_top_switch">Käytä yläreunaa valikkona</string>
+    <string name="title_pref_edge_menu_bottom_switch">Käytä alareunaa valikkona</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, yläreuna</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, alareuna</string>
 </resources>

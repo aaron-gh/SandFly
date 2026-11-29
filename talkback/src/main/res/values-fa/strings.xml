@@ -2986,4 +2986,10 @@
     <string name="title_pref_edge_submenu_other_edge">باز کردن در لبه دیگر</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، لبه چپ</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، لبه راست</string>
+    <string name="title_pref_edge_menu_top">منوی لبه بالا</string>
+    <string name="title_pref_edge_menu_bottom">منوی لبه پایین</string>
+    <string name="title_pref_edge_menu_top_switch">استفاده از لبه بالا به‌عنوان منو</string>
+    <string name="title_pref_edge_menu_bottom_switch">استفاده از لبه پایین به‌عنوان منو</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، لبه بالا</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>، لبه پایین</string>
 </resources>

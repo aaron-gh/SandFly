@@ -2977,4 +2977,10 @@
     <string name="title_pref_edge_submenu_other_edge">Buka di tepi yang satu lagi</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, tepi kiri</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, tepi kanan</string>
+    <string name="title_pref_edge_menu_top">Menu tepi atas</string>
+    <string name="title_pref_edge_menu_bottom">Menu tepi bawah</string>
+    <string name="title_pref_edge_menu_top_switch">Gunakan tepi atas sebagai menu</string>
+    <string name="title_pref_edge_menu_bottom_switch">Gunakan tepi bawah sebagai menu</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, tepi atas</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, tepi bawah</string>
 </resources>

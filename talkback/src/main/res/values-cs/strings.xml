@@ -2823,4 +2823,10 @@
     <string name="title_pref_edge_submenu_other_edge">Otevřít na druhém okraji</string>
     <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, levý okraj</string>
     <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, pravý okraj</string>
+    <string name="title_pref_edge_menu_top">Nabídka horního okraje</string>
+    <string name="title_pref_edge_menu_bottom">Nabídka dolního okraje</string>
+    <string name="title_pref_edge_menu_top_switch">Používat horní okraj jako nabídku</string>
+    <string name="title_pref_edge_menu_bottom_switch">Používat dolní okraj jako nabídku</string>
+    <string name="edge_submenu_on_top_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, horní okraj</string>
+    <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, dolní okraj</string>
 </resources>
