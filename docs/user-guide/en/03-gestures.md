@@ -121,6 +121,17 @@ While an edge is a menu, the gestures that slide along it and scrolling along it
 
 To slide across the screen instead, turn on **Slide in from the edge** on the same screen; it can be changed while the edge is a menu. Each edge has its own switch, off by default. Start at the very edge and slide in toward the middle of the screen. The menu starts at the distance to the first click, and the commands divide the rest of the width, from the distance to the first click to the other edge of the screen, equally, so each command is always at the same place. Sliding back toward the edge goes back through the commands. Moving up or down more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back returns to the commands. The menu then replaces the slides in from that edge, including from its corners, and the gestures and scripts that use them. From the top and bottom corners, scrolling along the top and bottom edges and the slides in from the top and bottom edges still take the touch. The gestures that slide along the edge and scrolling along it work again. With scrolling along that edge on, a slide in that drifts up or down early on scrolls instead.
 
+#### Edge submenus {#gestures-edge-submenus}
+
+An edge menu can hold submenus, and a submenu can hold commands and more submenus. Choose **Add submenu** on the menu's screen and type a name. A submenu holds up to 20 items and is one of the 20 items of the menu that holds it. Each submenu has **Open**, **Move up**, **Move down**, **Rename** and **Delete**. A submenu's screen has **Open on the other edge**, off by default, **Add command**, **Add submenu**, **Rename** and **Delete**.
+
+SandFly speaks a submenu with "menu" after its name, such as "Media menu". Lifting on it opens it:
+
+- With **Open on the other edge** off, the submenu's items replace the items on the same edge.
+- With **Open on the other edge** on, the submenu's items go on the opposite edge, also when that edge is not a menu. The edge the submenu was chosen on keeps its items.
+
+SandFly then speaks the submenu and its edge, such as "Media menu, right edge". The items divide the edge as the menu's own commands do, and go along the edge or across the screen as the menu the submenu was opened from does. Lifting on a command runs it, and both edges return to their own menus. Lifting where SandFly says "Cancel" returns that edge to the menu before and speaks its name. Any other touch, such as a swipe or touch exploration, closes all open submenus. A submenu without commands is left out of the menu.
+
 #### Edge settings {#gestures-edge-settings}
 
 Under **Edges** on the **Gestures** screen:

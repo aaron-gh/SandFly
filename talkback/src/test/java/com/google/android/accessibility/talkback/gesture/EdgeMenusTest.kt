@@ -26,6 +26,7 @@ import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut as Key
 import com.google.android.accessibility.talkback.speech.VoiceProfileNames
+import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.VoiceProfiles
 import org.junit.Assert.assertEquals
@@ -81,7 +82,64 @@ class EdgeMenusTest {
     assertFalse(EdgeMenus.read(prefs, MenuEdge.RIGHT, "UNASSIGNED").horizontal)
   }
 
-  private val context = RuntimeEnvironment.getApplication()
+  @Test
+  fun submenuIsReadWithItsCommandsAndDeletedWithTheSubmenusInIt() {
+    prefs.edit().clear().commit()
+    prefs.edit().putBoolean(EdgeMenus.switchKey(MenuEdge.LEFT), true).commit()
+    val left = EdgeMenus.listName(MenuEdge.LEFT)
+    EdgeMenus.setItems(prefs, left, listOf("COMMAND_1"))
+    val outer = EdgeMenus.addSubmenu(prefs, left, "Outer", "UNASSIGNED")!!
+    EdgeMenus.setItems(prefs, EdgeMenus.submenuList(outer), listOf("COMMAND_2"))
+    val inner = EdgeMenus.addSubmenu(prefs, EdgeMenus.submenuList(outer), "Inner", "UNASSIGNED")!!
+    EdgeMenus.setItems(prefs, EdgeMenus.submenuList(inner), listOf("COMMAND_3"))
+    prefs.edit().putBoolean(EdgeMenus.otherEdgeKey(inner), true).commit()
+
+    val menu = EdgeMenus.read(prefs, MenuEdge.LEFT, "UNASSIGNED")
+    assertEquals(2, menu.size)
+    assertEquals("COMMAND_1", menu.command(0))
+    assertNull(menu.command(1))
+    val outerMenu = menu.submenu(1)!!
+    assertEquals("Outer", outerMenu.name)
+    assertFalse(outerMenu.otherEdge)
+    val innerMenu = outerMenu.menu.submenu(1)!!
+    assertTrue(innerMenu.otherEdge)
+    assertEquals("COMMAND_3", innerMenu.menu.command(0))
+
+    EdgeMenus.setItems(prefs, left, listOf("COMMAND_1"))
+    EdgeMenus.deleteUnusedSubmenus(prefs, "UNASSIGNED")
+    assertTrue(prefs.all.keys.none { it.contains(outer) || it.contains(inner) })
+  }
+
+  @Test
+  fun submenuInsideItselfIsLeftOut() {
+    prefs.edit().clear().commit()
+    prefs.edit().putBoolean(EdgeMenus.switchKey(MenuEdge.RIGHT), true).commit()
+    val right = EdgeMenus.listName(MenuEdge.RIGHT)
+    val id = EdgeMenus.addSubmenu(prefs, right, "Loop", "UNASSIGNED")!!
+    EdgeMenus.setItems(prefs, EdgeMenus.submenuList(id), listOf("COMMAND_1", EdgeMenus.submenuValue(id)))
+    val loop = EdgeMenus.read(prefs, MenuEdge.RIGHT, "UNASSIGNED").submenu(0)!!
+    assertEquals(1, loop.menu.size)
+  }
+
+  @Test
+  fun openSubmenusGoBackOneLevelOnTheirEdge() {
+    val own = EdgeMenus.Menu(listOf("OWN"))
+    val first = EdgeMenus.Submenu("First", otherEdge = false, EdgeMenus.Menu(listOf("A")))
+    val second = EdgeMenus.Submenu("Second", otherEdge = true, EdgeMenus.Menu(listOf("B")))
+    val open = EdgeMenus.OpenSubmenus()
+    assertEquals(MenuEdge.LEFT, open.open(MenuEdge.LEFT, first))
+    assertEquals(MenuEdge.RIGHT, open.open(MenuEdge.LEFT, second))
+    assertEquals(second.menu, open.menu(MenuEdge.RIGHT, own))
+    assertEquals(first.menu, open.menu(MenuEdge.LEFT, own))
+    // Going back on the left closes the submenu opened from it on the right too.
+    assertTrue(open.back(MenuEdge.LEFT))
+    assertTrue(open.isEmpty)
+    open.open(MenuEdge.LEFT, first)
+    assertFalse(open.back(MenuEdge.RIGHT))
+    assertTrue(open.isEmpty)
+  }
+
+  private val context = RuntimeEnvironment.getApplication().also { FormFactorUtils.initialize(it) }
   private val shared = SharedPreferencesUtils.getSharedPreferences(context)
 
   @Test

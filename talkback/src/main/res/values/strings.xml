@@ -4516,6 +4516,12 @@
     <string name="edge_menu_controls_list">Controls list</string>
     <!-- Spoken when the finger reaches the edge menu command that shows the list of tables on a web page. Short form of "Show tables list". [CHAR LIMIT=NONE]-->
     <string name="edge_menu_tables_list">Tables list</string>
+    <!-- Title of the switch, on the screen of a submenu of an edge menu, that shows the submenu's commands on the opposite side edge of the screen instead of on the edge it was chosen on. [CHAR LIMIT=NONE]-->
+    <string name="title_pref_edge_submenu_other_edge">Open on the other edge</string>
+    <!-- Spoken when a submenu of an edge menu opens on the left edge of the screen. %1$s is the submenu's name followed by "menu", such as "Media menu". [CHAR LIMIT=NONE]-->
+    <string name="edge_submenu_on_left_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, left edge</string>
+    <!-- Spoken when a submenu of an edge menu opens on the right edge of the screen. %1$s is the submenu's name followed by "menu", such as "Media menu". [CHAR LIMIT=NONE]-->
+    <string name="edge_submenu_on_right_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, right edge</string>
     <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->
     <string name="value_distance_5mm">0.5 cm</string>
     <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->
