@@ -349,6 +349,15 @@ public class FocusActor implements UserInputEventListener {
     focusManagerInternal.renewEnsureFocus();
   }
 
+  /**
+   * Gives {@code node} input focus. The input focus event that follows is not taken as the app
+   * moving focus, nor is an event for another node that comes first, such as the window's first
+   * item focused as the window leaves touch mode.
+   */
+  public void setInputFocus(@NonNull AccessibilityNodeInfoCompat node, EventId eventId) {
+    focusManagerInternal.setFocus(eventId, node);
+  }
+
   /** Passes through to FocusManagerInternal.setAccessibilityFocus() */
   public boolean setAccessibilityFocus(
       @NonNull AccessibilityNodeInfoCompat node,

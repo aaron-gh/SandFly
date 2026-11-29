@@ -261,6 +261,7 @@ import com.google.android.accessibility.talkback.ipc.IpcService.ServerOnDestroyL
 import com.google.android.accessibility.talkback.keyboard.ArrowKeyNav;
 import com.google.android.accessibility.talkback.keyboard.FastSearch;
 import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
+import com.google.android.accessibility.talkback.keyboard.KeyFocusSync;
 import com.google.android.accessibility.talkback.keyboard.SandFlyKeyboardHost;
 import com.google.android.accessibility.talkback.keyboard.SandFlyKey;
 import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings;
@@ -2120,6 +2121,9 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     if (keyAction == KeyEvent.ACTION_DOWN) {
       textEventInterpreter.setLastKeyDown(keyCode, keyEvent.getModifiers());
+      if (isServiceActive() && isFromPhysicalKeyboard(keyEvent)) {
+        KeyFocusSync.beforeKeyToApp(keyEvent, accessibilityFocusMonitor, focuser, eventId);
+      }
     }
 
     return keepCtrlFromApps(keyEvent);
