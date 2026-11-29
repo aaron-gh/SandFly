@@ -1437,11 +1437,29 @@ object NotificationReader {
   /**
    * The key in [voices] of the voice summaries and announcements in the notification voice are said
    * with, or empty for SandFly's speech. Unlike notifications, they are said in the voice profile
-   * SandFly speaks with too, when it is the notification voice.
+   * SandFly speaks with too, when it is the notification voice, unless notifications are read at
+   * another volume: then [SANDFLY_VOICE] says both, in one queue.
    */
   private fun announcingVoiceKey(context: Context, settings: NotificationSettings): String =
-    settings.voiceProfile.takeIf { voiceFor(it) != null }
-      ?: readingVoice(context, settings.voiceProfile, settings).first
+    announcingKey(
+      settings.voiceProfile,
+      voiceFor(settings.voiceProfile) != null,
+      readingVoice(context, settings.voiceProfile, settings).first,
+    )
+
+  /**
+   * The key of the voice announcements in the notification voice are said with, from the
+   * notification voice profile [profile], whether it has a voice, [hasVoice], and the key of the
+   * voice notifications are read with, [readingKey].
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun announcingKey(profile: String, hasVoice: Boolean, readingKey: String): String =
+    when {
+      readingKey == SANDFLY_VOICE -> SANDFLY_VOICE
+      hasVoice -> profile
+      else -> readingKey
+    }
 
   /** Whether [key] is one of the settings of SandFly's voice that [SANDFLY_VOICE] follows. */
   private fun isSandFlyVoiceKey(key: String?): Boolean {

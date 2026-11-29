@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.notifications
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -38,5 +39,23 @@ class NotificationVoiceChoiceTest {
   @Test
   fun sandFlysOwnVoiceAlwaysWaitsForSandFlysSpeech() {
     assertFalse(NotificationReader.readsOverSpeech(sandFly, overOtherVoice = true, limited = false))
+  }
+
+  @Test
+  fun announcementsShareTheConnectionThatReadsNotificationsInSandFlysVoice() {
+    // The notification voice is the profile SandFly speaks with, at another volume.
+    assertEquals(sandFly, NotificationReader.announcingKey("3", hasVoice = true, readingKey = sandFly))
+    // SandFly's own voice at another volume.
+    assertEquals(sandFly, NotificationReader.announcingKey("", hasVoice = false, readingKey = sandFly))
+  }
+
+  @Test
+  fun announcementsUseTheNotificationProfileOtherwise() {
+    // Another profile reads notifications.
+    assertEquals("3", NotificationReader.announcingKey("3", hasVoice = true, readingKey = "3"))
+    // The profile SandFly speaks with, at the speech volume: notifications in SandFly's speech.
+    assertEquals("3", NotificationReader.announcingKey("3", hasVoice = true, readingKey = ""))
+    // SandFly's voice at the speech volume.
+    assertEquals("", NotificationReader.announcingKey("", hasVoice = false, readingKey = ""))
   }
 }
