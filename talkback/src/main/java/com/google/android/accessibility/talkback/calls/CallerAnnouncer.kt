@@ -185,7 +185,6 @@ constructor(
   @MainThread
   fun onIncomingCallAnnounced(): Boolean {
     val mode = mode(context)
-    if (mode.announcements <= 1) return true
     if (
       repeatsStartedAt == null &&
         countReached &&
@@ -194,6 +193,12 @@ constructor(
     ) {
       LogUtils.d(TAG, "Caller announced %d times already", mode.announcements)
       return false
+    }
+    if (mode.announcements <= 1) {
+      // Once: an update of the same call notification is not announced again.
+      markCountReached()
+      stopRepeats()
+      return true
     }
     countReached = false
     handler.removeCallbacks(repeat)
