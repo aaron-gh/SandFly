@@ -72,4 +72,4 @@ On a watch, the SandFly menu item is named **Turn off**.
 
 In some cases after SandFly turns on, such as when the pages about new features are closed before the last page, SandFly shows a banner at the top of the screen: "SandFly on. Hold 2 fingers on screen for 5 seconds to turn off." While the banner is shown, touch and hold the screen with two fingers for 5 seconds to turn SandFly off.
 
-The banner goes away when you open the SandFly settings or open the SandFly menu, and SandFly then stops showing it. To stop showing it yourself, turn off **Pause and turn off** > **Show instructions for turning off SandFly**. The setting is on by default. It isn't shown on watches and TVs, which don't show the banner.
+The banner goes away when you open the SandFly settings or open the SandFly menu, and SandFly then stops showing it, unless you have changed **Show instructions for turning off SandFly** yourself. To stop showing it yourself, turn off **Pause and turn off** > **Show instructions for turning off SandFly**. The setting is on by default. It isn't shown on watches and TVs, which don't show the banner.
