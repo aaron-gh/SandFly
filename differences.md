@@ -1058,7 +1058,7 @@ For these settings, see the user guide chapter [Display, overview and quick sett
 
 ### Hide screen
 
-For 3 minutes after you hide the screen, while the instructions for showing it again are displayed, TalkBack sets the screen to full brightness. SandFly keeps your brightness during that time. With the **Modify system settings** permission, SandFly then sets the screen brightness to its minimum while the screen is hidden, and sets it back when the screen is shown; the first time you hide the screen without the permission, SandFly opens the Android screen to allow it. The screen also turns fully black, including around the camera cutout and over the navigation bar. On some Pixel phones with Android 17, the curtain of TalkBack only dims the screen.
+For 3 minutes after you hide the screen, while the instructions for showing it again are displayed, TalkBack sets the screen to full brightness. SandFly keeps your brightness during that time. With the **Modify system settings** permission, SandFly then sets the screen brightness to its minimum while the screen is hidden, and sets it back when the screen is shown; the first time you hide the screen without the permission, SandFly opens the Android screen to allow it. The screen also turns fully black, including around the camera cutout, over the navigation bar, and the bottom row of pixels, which TalkBack leaves uncovered. On some Pixel phones with Android 17, the curtain of TalkBack only dims the screen.
 
 If you turn off **Always show this warning** in the **Hide screen?** dialog, SandFly announces only "Screen hidden", without the instructions for showing the screen. When SandFly starts with the screen hidden, it announces "Screen hidden" after "SandFly on".
 

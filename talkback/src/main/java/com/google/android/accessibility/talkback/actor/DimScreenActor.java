@@ -268,7 +268,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
       viewParams.flags |= LayoutParams.FLAG_LAYOUT_NO_LIMITS;
       viewParams.flags |= LayoutParams.FLAG_LAYOUT_IN_SCREEN;
       // Without a gravity the curtain is centred in a frame that leaves out the navigation bar, so
-      // half the bar's height stayed uncovered at the bottom. The 1-pixel gap is at the bottom edge.
+      // half the bar's height stayed uncovered at the bottom.
       viewParams.gravity = Gravity.TOP | Gravity.START;
       viewParams.x = 0;
       viewParams.y = 0;
@@ -285,9 +285,8 @@ public class DimScreenActor implements OnConfigurationChangedListener {
       viewParams.flags &= ~LayoutParams.FLAG_TURN_SCREEN_ON;
       viewParams.flags &= ~LayoutParams.FLAG_KEEP_SCREEN_ON;
       // Not OPAQUE: the window manager ignores FLAG_KEEP_SCREEN_ON on windows behind an opaque
-      // window that fills the display. Before Android 15 the size it compares against excludes the
-      // navigation bar and cutout, so the gap below doesn't stop an opaque curtain from filling it,
-      // and a video under the curtain no longer kept the screen on. The view still draws black.
+      // window that fills the display, so a video under the curtain would no longer keep the screen
+      // on. A translucent window is never counted as filling it. The view still draws black.
       viewParams.format = PixelFormat.TRANSLUCENT;
 
       view = new DimmingOverlayView(service);
@@ -322,9 +321,10 @@ public class DimScreenActor implements OnConfigurationChangedListener {
       height = point.y;
     }
 
-    // b/404312072: Hiding the entire screen disables the wake lock. TB avoids this by leaving a
-    // small portion uncovered.
-    height -= 1;
+    // b/404312072: an opaque window that fills the display stops windows behind it from keeping
+    // the screen on. TalkBack left the bottom row of pixels uncovered for this, which showed as a
+    // lit line at the bottom of the hidden screen. The curtain is translucent, so the window
+    // manager never counts it as covering the display, and it fills the whole display.
 
     viewParams.width = width;
     viewParams.height = height;
