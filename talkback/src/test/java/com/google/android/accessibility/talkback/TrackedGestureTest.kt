@@ -679,6 +679,76 @@ class TrackedGestureTest {
     assertEquals(listOf(service.getString(R.string.shortcut_value_home)), service.commands)
   }
 
+  /** Makes [edge] a menu of [commands], going in from the edge while [slidesIn] is true. */
+  private fun edgeMenu(edge: MenuEdge, vararg commands: Int, slidesIn: Boolean = false) {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(service)
+    EdgeMenus.setItems(prefs, edge, commands.map { service.getString(it) })
+    prefs
+      .edit()
+      .putBoolean(EdgeMenus.switchKey(edge), true)
+      .putBoolean(EdgeMenus.horizontalKey(edge), slidesIn)
+      .commit()
+  }
+
+  @Test
+  fun slidingAlongTheBottomMenuEdgeRunsTheItemTheFingerLiftsOn() {
+    // Home is the left half of the edge and Back the right half.
+    edgeMenu(MenuEdge.BOTTOM, R.string.shortcut_value_home, R.string.shortcut_value_back)
+    slideSideways(465f, 100f, 300f)
+    slideSideways(465f, 200f, 40f)
+    assertEquals(
+      listOf(service.getString(R.string.shortcut_value_back), service.getString(R.string.shortcut_value_home)),
+      service.commands,
+    )
+    assertEquals(listOf<Int>(), service.gestures)
+  }
+
+  @Test
+  fun slidingAlongTheTopMenuEdgeStartsFromACorner() {
+    edgeMenu(MenuEdge.TOP, R.string.shortcut_value_home, R.string.shortcut_value_back)
+    slideSideways(5f, 5f, 300f)
+    assertEquals(listOf(service.getString(R.string.shortcut_value_back)), service.commands)
+  }
+
+  @Test
+  fun slidingDownFromATopMenuThatGoesInRunsTheItemTheFingerLiftsOn() {
+    // Home is the upper half of the height beyond the first click and Back the lower half.
+    edgeMenu(MenuEdge.TOP, R.string.shortcut_value_home, R.string.shortcut_value_back, slidesIn = true)
+    slide(160f, 5f, 420f)
+    slide(160f, 5f, 120f)
+    assertEquals(
+      listOf(service.getString(R.string.shortcut_value_back), service.getString(R.string.shortcut_value_home)),
+      service.commands,
+    )
+    assertEquals(listOf<Int>(), service.gestures)
+  }
+
+  @Test
+  fun bottomMenuThatGoesInReplacesTheSwipeUpFromTheBottom() {
+    edgeMenu(MenuEdge.BOTTOM, R.string.shortcut_value_back, slidesIn = true)
+    slide(160f, 465f, 380f)
+    assertEquals(listOf(service.getString(R.string.shortcut_value_back)), service.commands)
+    assertEquals(listOf<Int>(), service.gestures)
+  }
+
+  @Test
+  fun bottomSubmenuOpensOnTheTopEdge() {
+    edgeMenu(MenuEdge.BOTTOM, R.string.shortcut_value_home)
+    val prefs = SharedPreferencesUtils.getSharedPreferences(service)
+    val unassigned = service.getString(R.string.shortcut_value_unassigned)
+    val id = EdgeMenus.addSubmenu(prefs, EdgeMenus.listName(MenuEdge.BOTTOM), "Navigation", unassigned)!!
+    EdgeMenus.setItems(
+      prefs,
+      EdgeMenus.submenuList(id),
+      listOf(service.getString(R.string.shortcut_value_back), service.getString(R.string.shortcut_value_overview)),
+    )
+    prefs.edit().putBoolean(EdgeMenus.otherEdgeKey(id), true).commit()
+    // The submenu is the right half of the bottom edge; on the top edge, Overview is the right half.
+    slideSideways(465f, 100f, 300f)
+    slideSideways(5f, 100f, 300f)
+    assertEquals(listOf(service.getString(R.string.shortcut_value_overview)), service.commands)
+  }
+
   @Test
   fun leavingAMenuEdgeAndLiftingRunsNothing() {
     leftEdgeMenu(R.string.shortcut_value_home)

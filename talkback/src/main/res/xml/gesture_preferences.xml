@@ -450,6 +450,20 @@
         android:title="@string/title_pref_edge_menu_right">
       <extra android:name="edge" android:value="RIGHT" />
     </com.google.android.accessibility.material.preference.AccessibilitySuitePreference>
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:fragment="com.google.android.accessibility.talkback.commands.EdgeMenuFragment"
+        android:key="@string/pref_screen_edge_menu_top_key"
+        android:persistent="false"
+        android:title="@string/title_pref_edge_menu_top">
+      <extra android:name="edge" android:value="TOP" />
+    </com.google.android.accessibility.material.preference.AccessibilitySuitePreference>
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:fragment="com.google.android.accessibility.talkback.commands.EdgeMenuFragment"
+        android:key="@string/pref_screen_edge_menu_bottom_key"
+        android:persistent="false"
+        android:title="@string/title_pref_edge_menu_bottom">
+      <extra android:name="edge" android:value="BOTTOM" />
+    </com.google.android.accessibility.material.preference.AccessibilitySuitePreference>
   </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
 
   <!-- Corner gestures -->

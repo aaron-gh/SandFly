@@ -661,21 +661,26 @@ object TrainerExercises {
     }
     take(ScreenSide.LEFT, isMenu(MenuEdge.LEFT), R.string.pref_edge_scroll_left_key)
     take(ScreenSide.RIGHT, isMenu(MenuEdge.RIGHT), R.string.pref_edge_scroll_right_key)
-    take(ScreenSide.TOP, false, R.string.pref_edge_scroll_top_key)
-    take(ScreenSide.BOTTOM, false, R.string.pref_edge_scroll_bottom_key)
+    take(ScreenSide.TOP, isMenu(MenuEdge.TOP), R.string.pref_edge_scroll_top_key)
+    take(ScreenSide.BOTTOM, isMenu(MenuEdge.BOTTOM), R.string.pref_edge_scroll_bottom_key)
     return taken
   }
 
   /**
-   * The side edges whose menu goes across the screen, so that a slide in from them opens the menu
-   * instead of running a gesture.
+   * The edges whose menu goes in from the edge, so that a slide in from them opens the menu instead
+   * of running a gesture.
    */
   private fun acrossMenuEdges(
     context: Context,
     prefs: android.content.SharedPreferences,
   ): List<ScreenSide> {
     val unassigned = context.getString(R.string.shortcut_value_unassigned)
-    return listOf(MenuEdge.LEFT to ScreenSide.LEFT, MenuEdge.RIGHT to ScreenSide.RIGHT)
+    return listOf(
+        MenuEdge.LEFT to ScreenSide.LEFT,
+        MenuEdge.RIGHT to ScreenSide.RIGHT,
+        MenuEdge.TOP to ScreenSide.TOP,
+        MenuEdge.BOTTOM to ScreenSide.BOTTOM,
+      )
       .filter { (edge, _) -> EdgeMenus.read(prefs, edge, unassigned).let { it.size > 0 && it.horizontal } }
       .map { (_, side) -> side }
   }

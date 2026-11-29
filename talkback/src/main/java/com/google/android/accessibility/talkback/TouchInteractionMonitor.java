@@ -160,6 +160,7 @@ import com.google.common.collect.EvictingQueue;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -303,11 +304,9 @@ public class TouchInteractionMonitor
   private boolean rightEdgeScrolls;
   private boolean topEdgeScrolls;
   private boolean bottomEdgeScrolls;
-  // The menus along the left and right edges, NONE while an edge is no menu, and the one the current
-  // touch landed on.
-  private EdgeMenus.Menu leftEdgeMenu = EdgeMenus.Menu.NONE;
-  private EdgeMenus.Menu rightEdgeMenu = EdgeMenus.Menu.NONE;
-  private EdgeMenus.Menu touchEdgeMenu = EdgeMenus.Menu.NONE;
+  // The menus of the edges, none for an edge that is no menu, and those the current touch landed on.
+  private final EnumMap<MenuEdge, EdgeMenus.Menu> edgeMenus = new EnumMap<>(MenuEdge.class);
+  private final EnumMap<MenuEdge, EdgeMenus.Menu> touchEdgeMenus = new EnumMap<>(MenuEdge.class);
   // The submenus opened from the edge menus, shown in place of the edges' own menus.
   private final EdgeMenus.OpenSubmenus openEdgeSubmenus = new EdgeMenus.OpenSubmenus();
   // Whether the current touch has not ended an edge menu slide. A touch that ends without one closes
@@ -646,7 +645,7 @@ public class TouchInteractionMonitor
             this::edgeScrolls,
             edgeSwipeListener,
             this::edgeMenuItemCount,
-            this::edgeMenuHorizontal);
+            this::edgeMenuSlidesIn);
     systemTapTimeoutMs =
         ViewConfiguration.getTapTimeout()
             + context
@@ -874,8 +873,9 @@ public class TouchInteractionMonitor
   /** Reads the menus along the left and right edges, and closes the submenus opened from them. */
   private void readEdgeMenus(SharedPreferences prefs) {
     String unassigned = context.getString(R.string.shortcut_value_unassigned);
-    leftEdgeMenu = EdgeMenus.read(prefs, MenuEdge.LEFT, unassigned);
-    rightEdgeMenu = EdgeMenus.read(prefs, MenuEdge.RIGHT, unassigned);
+    for (MenuEdge edge : MenuEdge.values()) {
+      edgeMenus.put(edge, EdgeMenus.read(prefs, edge, unassigned));
+    }
     openEdgeSubmenus.clear();
   }
 
@@ -890,13 +890,24 @@ public class TouchInteractionMonitor
     touchWithoutEdgeMenu = false;
   }
 
+  /** Returns the own menu of {@code edge}, without submenus opened on it. */
+  private EdgeMenus.Menu ownEdgeMenu(MenuEdge edge) {
+    EdgeMenus.Menu menu = edgeMenus.get(edge);
+    return menu != null ? menu : EdgeMenus.Menu.NONE;
+  }
+
+  /** Returns the menu of {@code edge} that the current touch goes through. */
+  private EdgeMenus.Menu touchEdgeMenu(MenuEdge edge) {
+    EdgeMenus.Menu menu = touchEdgeMenus.get(edge);
+    return menu != null ? menu : EdgeMenus.Menu.NONE;
+  }
+
   /**
-   * Returns how many items the menu along {@code edge} has for the touch that just landed there: none
+   * Returns how many items the menu of {@code edge} has for the touch that just landed there: none
    * when it lands on the keyboard, so that typing on the keys at the edge works as usual.
    */
   private int edgeMenuItemCount(MenuEdge edge) {
-    EdgeMenus.Menu menu =
-        openEdgeSubmenus.menu(edge, edge == MenuEdge.LEFT ? leftEdgeMenu : rightEdgeMenu);
+    EdgeMenus.Menu menu = openEdgeSubmenus.menu(edge, ownEdgeMenu(edge));
     if (menu.getSize() == 0) {
       List<String> practiceItems = GestureTrainerHooks.practiceMenuItems(edge);
       if (practiceItems != null) {
@@ -904,19 +915,19 @@ public class TouchInteractionMonitor
       }
     }
     if (edgeGesturesOff() || menu.getSize() == 0 || isOnKeyboard(lastFingerX, lastFingerY)) {
-      touchEdgeMenu = EdgeMenus.Menu.NONE;
+      touchEdgeMenus.remove(edge);
       return 0;
     }
-    touchEdgeMenu = menu;
+    touchEdgeMenus.put(edge, menu);
     return menu.getSize();
   }
 
   /**
-   * Returns whether the menu that {@link #edgeMenuItemCount} has just given for the touch goes across
-   * the screen instead of along the edge. The trainer's sample menu goes along it.
+   * Returns whether the menu that {@link #edgeMenuItemCount} has just given for the touch goes in
+   * from the edge instead of along it. The trainer's sample menu goes along it.
    */
-  private boolean edgeMenuHorizontal(MenuEdge edge) {
-    return touchEdgeMenu.getHorizontal();
+  private boolean edgeMenuSlidesIn(MenuEdge edge) {
+    return touchEdgeMenu(edge).getHorizontal();
   }
 
   /**
@@ -2616,7 +2627,7 @@ public class TouchInteractionMonitor
           boolean onItem = item != EdgeSwipeTracker.NO_ITEM;
           CharSequence text =
               onItem
-                  ? touchEdgeMenu.name(context, item)
+                  ? touchEdgeMenu(edge).name(context, item)
                   : context.getString(R.string.radial_menu_cancel);
           feedback.returnFeedback(
               Performance.EVENT_ID_UNTRACKED,
@@ -2634,10 +2645,10 @@ public class TouchInteractionMonitor
         @Override
         public void onEdgeMenuEnded(MenuEdge edge, int item) {
           touchWithoutEdgeMenu = false;
-          EdgeMenus.Menu menu = touchEdgeMenu;
+          EdgeMenus.Menu menu = touchEdgeMenu(edge);
           @Nullable String command = menu.command(item);
           EdgeMenus.@Nullable Submenu submenu = menu.submenu(item);
-          touchEdgeMenu = EdgeMenus.Menu.NONE;
+          touchEdgeMenus.clear();
           if (GestureTrainerHooks.isWaitingForAttempts()) {
             mainHandler.post(() -> GestureTrainerHooks.onEdgeMenuChoice(edge, item));
             return;
@@ -2692,16 +2703,10 @@ public class TouchInteractionMonitor
     if (submenu != null) {
       text =
           context.getString(
-              edge == MenuEdge.LEFT
-                  ? R.string.edge_submenu_on_left_edge
-                  : R.string.edge_submenu_on_right_edge,
+              EdgeMenus.submenuOnEdgeText(edge),
               context.getString(R.string.template_radial_menu_submenu, submenu.getName()));
-    } else if ((edge == MenuEdge.LEFT ? leftEdgeMenu : rightEdgeMenu).getSize() > 0) {
-      text =
-          context.getString(
-              edge == MenuEdge.LEFT
-                  ? R.string.title_pref_edge_menu_left
-                  : R.string.title_pref_edge_menu_right);
+    } else if (ownEdgeMenu(edge).getSize() > 0) {
+      text = context.getString(EdgeMenus.title(edge));
     } else {
       return;
     }

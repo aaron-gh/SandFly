@@ -107,19 +107,21 @@ While an edge scrolls, the gestures that slide along it are not used. Slides in 
 
 #### Edge menus {#gestures-edge-menus}
 
-The left and right edges can each be a menu of commands. To set up an edge menu:
+The left, right, top and bottom edges can each be a menu of commands. To set up an edge menu:
 
-1. Go to **Gestures** > **Edges** > **Left edge menu** or **Right edge menu**.
-2. Turn on **Use the left edge as a menu** or **Use the right edge as a menu**.
+1. Go to **Gestures** > **Edges** > **Left edge menu**, **Right edge menu**, **Top edge menu** or **Bottom edge menu**.
+2. Turn on **Use the left edge as a menu**, or the switch of that edge.
 3. Choose **Add command**, and choose a command from the same list as for gestures. A menu has up to 20 commands.
 
 Each command has **Change command**, **Move up**, **Move down** and **Remove**.
 
-To use the menu, start at the very edge and slide up or down along it. The commands divide the length of the edge equally, from the top, so each command is always at the same place. SandFly speaks the name of each command with a tick when the finger reaches it, and lifting runs the command under the finger. Commands that change a profile or open an app start with the name, such as "Spanish, voice profile" or "Gmail", and the web list commands leave out "Show", such as "Links list". Moving in from the edge more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back to the edge returns to the commands.
+To use the menu, start at the very edge and slide along it: up or down the left and right edges, left or right along the top and bottom edges. The commands divide the length of the edge equally, from the top or from the left, so each command is always at the same place. SandFly speaks the name of each command with a tick when the finger reaches it, and lifting runs the command under the finger. Commands that change a profile or open an app start with the name, such as "Spanish, voice profile" or "Gmail", and the web list commands leave out "Show", such as "Links list". Moving in from the edge more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back to the edge returns to the commands.
 
-While an edge is a menu, the gestures that slide along it and scrolling along it are not used. Slides in from that edge stay gestures, unless the menu goes across the screen, as described below. A slide that starts on the keyboard is not a menu, so the keys at the edge type as usual.
+The menus of the left and right edges start away from the corners, which belong to the top and bottom edges. The menus of the top and bottom edges start anywhere along them, including the corners.
 
-To slide across the screen instead, turn on **Slide in from the edge** on the same screen; it can be changed while the edge is a menu. Each edge has its own switch, off by default. Start at the very edge and slide in toward the middle of the screen. The menu starts at the distance to the first click, and the commands divide the rest of the width, from the distance to the first click to the other edge of the screen, equally, so each command is always at the same place. Sliding back toward the edge goes back through the commands. Moving up or down more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back returns to the commands. The menu then replaces the slides in from that edge, including from its corners, and the gestures and scripts that use them. From the top and bottom corners, scrolling along the top and bottom edges and the slides in from the top and bottom edges still take the touch. The gestures that slide along the edge and scrolling along it work again. With scrolling along that edge on, a slide in that drifts up or down early on scrolls instead.
+While an edge is a menu, the gestures that slide along it and scrolling along it are not used. Slides in from that edge stay gestures, unless the menu goes in from the edge, as described below. A slide that starts on the keyboard is not a menu, so the keys at the edge type as usual, also for a bottom edge menu.
+
+To slide in from the edge instead, turn on **Slide in from the edge** on the same screen; it can be changed while the edge is a menu. Each edge has its own switch, off by default. Start at the very edge and slide in toward the middle of the screen. The menu starts at the distance to the first click, and the commands divide the rest of the width, or of the height for the top and bottom edges, equally, from the distance to the first click to the other edge of the screen, so each command is always at the same place. Sliding back toward the edge goes back through the commands. Moving across the slide more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back returns to the commands. The menu then replaces the slides in from that edge, including from its corners, and the gestures and scripts that use them, such as Home and Overview from the bottom edge or the notification shade from the top edge. In a corner, a slide in from the side edge with a gesture comes before a menu along the top or bottom edge. The gestures that slide along the edge and scrolling along it work again. With scrolling along that edge on, a slide in that drifts along the edge early on scrolls instead.
 
 #### Edge submenus {#gestures-edge-submenus}
 
@@ -128,9 +130,9 @@ An edge menu can hold submenus, and a submenu can hold commands and more submenu
 SandFly speaks a submenu with "menu" after its name, such as "Media menu". Lifting on it opens it:
 
 - With **Open on the other edge** off, the submenu's items replace the items on the same edge.
-- With **Open on the other edge** on, the submenu's items go on the opposite edge, also when that edge is not a menu. The edge the submenu was chosen on keeps its items.
+- With **Open on the other edge** on, the submenu's items go on the opposite edge: right for left, bottom for top, and the other way round. That edge shows them also when it is not a menu. The edge the submenu was chosen on keeps its items.
 
-SandFly then speaks the submenu and its edge, such as "Media menu, right edge". The items divide the edge as the menu's own commands do, and go along the edge or across the screen as the menu the submenu was opened from does. Lifting on a command runs it, and both edges return to their own menus. Lifting where SandFly says "Cancel" returns that edge to the menu before and speaks its name. Any other touch, such as a swipe or touch exploration, closes all open submenus. A submenu without commands is left out of the menu.
+SandFly then speaks the submenu and its edge, such as "Media menu, right edge". The items divide the edge as the menu's own commands do, and go along the edge or in from it as the menu the submenu was opened from does. Lifting on a command runs it, and both edges return to their own menus. Lifting where SandFly says "Cancel" returns that edge to the menu before and speaks its name. Any other touch, such as a swipe or touch exploration, closes all open submenus. A submenu without commands is left out of the menu.
 
 #### Edge settings {#gestures-edge-settings}
 
@@ -329,4 +331,4 @@ While the tries are taken, each touch is a try, and gestures run no commands. Af
 
 **Statistics**, on the results and the list of groups, lists the tries made since the trainer opened, by kind of gesture and number of fingers: the number of tries and recognized tries, and the shortest, median and longest time from the first finger landing to the last lifting. For gestures of several touches, such as a double tap, it also gives the time of each touch. The statistics are cleared when the trainer closes.
 
-A group leaves out gestures that your settings turn off, and says which setting. An edge without an edge menu is practised with sample items, which run no commands. An edge menu with **Slide in from the edge** on is practised by sliding in from the edge, and **Swipes from the edges** leaves out the swipes in from that edge.
+A group leaves out gestures that your settings turn off, and says which setting. The **Edge menus** group practises the left and right edge menus. An edge without an edge menu is practised with sample items, which run no commands. An edge menu with **Slide in from the edge** on is practised by sliding in from the edge, and **Swipes from the edges** leaves out the swipes in from that edge.
