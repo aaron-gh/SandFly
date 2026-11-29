@@ -37,12 +37,13 @@ import java.util.Locale
  *
  * While the screen is on, a thread of its own posts to the main thread every few seconds. If the
  * post has not run after [StallDetector.STAGES_MS], it saves the stack of the main thread and of
- * the threads running SandFly's code, and the end of the log.
+ * the threads running SandFly's code, and the end of the log. The first stage is at 5 s, when
+ * Android shows Not responding for a touch or key that the main thread hasn't taken, so the stack
+ * is saved even when the user closes SandFly from that message at once.
  */
 object StallLog {
   private const val TAG = "StallLog"
   private const val DIR_NAME = "stalls"
-  private const val CHECK_MS = 5_000L
   private const val LOG_LINES = 200
   private const val MAX_RECORD_CHARS = 30_000
   private const val MAX_STACK_FRAMES = 40
@@ -87,7 +88,7 @@ object StallLog {
           } catch (t: Throwable) {
             LogUtils.w(TAG, "Cannot check the main thread: %s", t)
           }
-          handler.postDelayed(this, CHECK_MS)
+          handler.postDelayed(this, StallDetector.checkInterval(power?.isInteractive != false))
         }
       }
     )
@@ -241,7 +242,23 @@ internal class StallDetector {
   companion object {
     const val PING = -1L
     const val NOTHING = -2L
-    /** How long the main thread has not responded for at each record of its stacks. */
-    val STAGES_MS = longArrayOf(10_000, 30_000, 60_000)
+    /**
+     * How long the main thread has not responded for at each record of its stacks. The first is
+     * Android's timeout for input, after which it shows Not responding.
+     */
+    val STAGES_MS = longArrayOf(5_000, 10_000, 30_000, 60_000)
+
+    /**
+     * How often to check while the screen is on: half the first stage, so a stall of 5 s is seen
+     * within 7.5 s of its start. With the screen off, the main thread isn't pinged, and a stall
+     * already seen goes on being checked at the slower rate.
+     */
+    private const val CHECK_SCREEN_ON_MS = 2_500L
+    private const val CHECK_SCREEN_OFF_MS = 5_000L
+
+    /** The time until the next check, with the screen [interactive] or off. */
+    @JvmStatic
+    fun checkInterval(interactive: Boolean): Long =
+      if (interactive) CHECK_SCREEN_ON_MS else CHECK_SCREEN_OFF_MS
   }
 }

@@ -31,7 +31,9 @@ class StallLogTest {
   @Test
   fun recordsEachStageOnceAndReportsTheStallWhenAnswered() {
     detector.tick(0, true)
-    assertEquals(StallDetector.NOTHING, detector.tick(9_000, true))
+    assertEquals(StallDetector.NOTHING, detector.tick(2_500, true))
+    assertEquals(5_000L, detector.tick(5_000, true))
+    assertEquals(StallDetector.NOTHING, detector.tick(7_500, true))
     assertEquals(10_000L, detector.tick(10_000, true))
     assertEquals(StallDetector.NOTHING, detector.tick(15_000, true))
     assertEquals(30_000L, detector.tick(30_000, true))
@@ -44,7 +46,21 @@ class StallLogTest {
   @Test
   fun aStallGoesOnBeingRecordedAfterTheScreenTurnsOff() {
     detector.tick(0, true)
+    assertEquals(5_000L, detector.tick(5_000, false))
     assertEquals(10_000L, detector.tick(10_000, false))
+  }
+
+  @Test
+  fun aStallShorterThanAndroidsInputTimeout_isNotRecorded() {
+    detector.tick(0, true)
+    assertEquals(StallDetector.NOTHING, detector.tick(4_999, true))
+    assertNull(detector.answered(4_999))
+  }
+
+  @Test
+  fun checksTwiceAsOftenOnlyWhileTheScreenIsOn() {
+    assertEquals(2_500L, StallDetector.checkInterval(true))
+    assertEquals(5_000L, StallDetector.checkInterval(false))
   }
 
   @Test
