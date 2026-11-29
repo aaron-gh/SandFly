@@ -32,6 +32,8 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.text.SimpleDateFormat;
 import java.time.Clock;
+import java.time.Instant;
+import java.time.temporal.WeekFields;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
@@ -91,6 +93,34 @@ public final class DateTimeUtils {
             | DateUtils.FORMAT_CAP_NOON_MIDNIGHT;
 
     return formatCurrentDateTime(context, timeFlags, getTimeFeedbackFormat(context));
+  }
+
+  /** Returns the name of the current day of the week, such as "Sunday". */
+  public static String getCurrentDayOfWeek(Context context) {
+    return DateUtils.formatDateTime(context, clock.millis(), DateUtils.FORMAT_SHOW_WEEKDAY);
+  }
+
+  /** Returns the current date with the year, in the local format. */
+  public static String getCurrentDate(Context context) {
+    return DateUtils.formatDateTime(
+        context, clock.millis(), DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR);
+  }
+
+  /**
+   * Returns the current week of the year by the week rules of the device locale, such as ISO weeks
+   * in most of Europe and weeks starting on Sunday in the United States.
+   */
+  public static int getCurrentWeekNumber() {
+    return weekNumber(clock.millis(), Locale.getDefault(), TimeZone.getDefault());
+  }
+
+  /** Returns the week of the year at {@code millis} by the week rules of {@code locale}. */
+  @VisibleForTesting
+  static int weekNumber(long millis, Locale locale, TimeZone zone) {
+    return Instant.ofEpochMilli(millis)
+        .atZone(zone.toZoneId())
+        .toLocalDate()
+        .get(WeekFields.of(locale).weekOfWeekBasedYear());
   }
 
   /** Returns the time format chosen in advanced settings. */

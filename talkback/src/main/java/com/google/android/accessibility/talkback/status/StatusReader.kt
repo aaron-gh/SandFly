@@ -40,9 +40,15 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.function.BooleanSupplier
 
-/** A part of the status readout. The names are saved in preferences, so do not rename them. */
-enum class StatusItem(@StringRes val title: Int, @StringRes val summary: Int) {
+/**
+ * A part of the status readout. The names are saved in preferences, so do not rename them. A
+ * [summary] of 0 means the item has none.
+ */
+enum class StatusItem(@StringRes val title: Int, @StringRes val summary: Int = 0) {
   TIME(R.string.status_item_time, R.string.status_item_time_summary),
+  DAY_OF_WEEK(R.string.status_item_day_of_week),
+  DATE(R.string.status_item_date),
+  WEEK_NUMBER(R.string.status_item_week_number),
   BATTERY(R.string.status_item_battery, R.string.status_item_battery_summary),
   WIFI(R.string.status_item_wifi, R.string.status_item_wifi_summary),
   MOBILE(R.string.status_item_mobile, R.string.status_item_mobile_summary),
@@ -167,6 +173,10 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
   private fun describe(item: StatusItem, askForLocation: Boolean): String? =
     when (item) {
       StatusItem.TIME -> DateTimeUtils.getCurrentTime(context)
+      StatusItem.DAY_OF_WEEK -> DateTimeUtils.getCurrentDayOfWeek(context)
+      StatusItem.DATE -> DateTimeUtils.getCurrentDate(context)
+      StatusItem.WEEK_NUMBER ->
+        context.getString(R.string.template_status_week_number, DateTimeUtils.getCurrentWeekNumber())
       StatusItem.BATTERY -> batteryMonitor.batteryStateDescription.trim()
       StatusItem.WIFI -> describeWifi(askForLocation)
       StatusItem.MOBILE -> describeMobile()
@@ -382,6 +392,9 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
     val DEFAULT_ITEMS =
       listOf(
         StatusItem.TIME,
+        StatusItem.DAY_OF_WEEK,
+        StatusItem.DATE,
+        StatusItem.WEEK_NUMBER,
         StatusItem.BATTERY,
         StatusItem.WIFI,
         StatusItem.MOBILE,
