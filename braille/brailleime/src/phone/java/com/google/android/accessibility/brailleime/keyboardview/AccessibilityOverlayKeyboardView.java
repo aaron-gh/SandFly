@@ -26,6 +26,8 @@ import android.view.View;
 import android.view.WindowManager;
 import android.view.WindowManager.LayoutParams;
 import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Set;
 import com.google.android.accessibility.braille.common.lib.ScreenOnOffReceiver;
 import com.google.android.accessibility.brailleime.BrailleImeLog;
 import com.google.android.accessibility.brailleime.CloseSystemDialogReceiver;
@@ -43,21 +45,40 @@ public class AccessibilityOverlayKeyboardView extends KeyboardView {
   /** The keyboard whose window is on screen, for {@link #setTouchesPassThrough}. */
   private static AccessibilityOverlayKeyboardView shownKeyboard;
 
-  private static boolean touchesPassThrough;
+  /** Who lets touches through the keyboard now. Touches pass while any of them does. */
+  private static final Set<Object> touchPassers = new HashSet<>();
 
   /**
-   * Lets touches through the braille keyboard to the window under it, or takes them again. A
-   * script's tap then reaches a button under the keyboard, such as the Wispr Flow bubble, without
-   * typing a dot. Called on the main thread.
+   * Lets touches through the braille keyboard to the window under it while [passer] asks, or stops
+   * that. A script's tap then reaches a button under the keyboard, such as the Wispr Flow bubble,
+   * without typing a dot. Each passer only ends its own request. Called on the main thread.
    */
-  public static void setTouchesPassThrough(boolean passThrough) {
-    if (touchesPassThrough == passThrough) {
+  public static void setTouchesPassThrough(Object passer, boolean passThrough) {
+    boolean before = touchesPassThrough();
+    if (passThrough) {
+      touchPassers.add(passer);
+    } else {
+      touchPassers.remove(passer);
+    }
+    if (touchesPassThrough() != before && shownKeyboard != null) {
+      shownKeyboard.updateViewContainerInternal();
+    }
+  }
+
+  /** Takes touches again for everyone, as when SandFly stops. Called on the main thread. */
+  public static void stopAllTouchesPassingThrough() {
+    if (touchPassers.isEmpty()) {
       return;
     }
-    touchesPassThrough = passThrough;
+    touchPassers.clear();
     if (shownKeyboard != null) {
       shownKeyboard.updateViewContainerInternal();
     }
+  }
+
+  /** Whether touches pass through the braille keyboard now. Called on the main thread. */
+  public static boolean touchesPassThrough() {
+    return !touchPassers.isEmpty();
   }
   protected static final float SCREEN_HIDE_ALPHA = 0.001f;
   protected static final float SCREEN_SHOW_ALPHA = 1;
@@ -107,26 +128,53 @@ public class AccessibilityOverlayKeyboardView extends KeyboardView {
   @Override
   protected View createImeInputViewInternal() {
     if (imeInputView == null) {
+      // The keyboard is drawn in the accessibility overlay. This empty view only gives the IME window
+      // the height of a usual keyboard, so that apps that look at the keyboard's window, such as
+      // Wispr Flow showing its dictation bubble, know a keyboard is open. It must be non-zero for
+      // the framework to include the inputView in the info sent to TalkBack.
       if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P) {
-        View fullScreenView = new View(context);
+        View fullScreenView = new UsualKeyboardHeightView(context);
         LayoutParams layoutParams =
             new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
         fullScreenView.setLayoutParams(layoutParams);
         imeInputView = fullScreenView;
       } else {
-        imeInputView = new FrameLayout(context);
+        imeInputView = new UsualKeyboardHeightFrame(context);
       }
-      // The keyboard is drawn in the accessibility overlay. This empty view only gives the IME window
-      // the height of a usual keyboard, so that apps that look at the keyboard's window, such as
-      // Wispr Flow showing its dictation bubble, know a keyboard is open. It must be non-zero for
-      // the framework to include the inputView in the info sent to TalkBack.
-      imeInputView.setMinimumHeight(heightOfUsualKeyboard());
     }
     return imeInputView;
   }
 
-  private int heightOfUsualKeyboard() {
-    return context.getResources().getDisplayMetrics().heightPixels / 3;
+  /**
+   * A third of the screen's current height, measured again after a turn of the phone or an
+   * unfolded Fold, as the input view is kept while the keyboard is used.
+   */
+  private static int usualKeyboardHeight(View view) {
+    return view.getResources().getDisplayMetrics().heightPixels / 3;
+  }
+
+  private static class UsualKeyboardHeightView extends View {
+    UsualKeyboardHeightView(Context context) {
+      super(context);
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+      super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+      setMeasuredDimension(getMeasuredWidth(), usualKeyboardHeight(this));
+    }
+  }
+
+  private static class UsualKeyboardHeightFrame extends FrameLayout {
+    UsualKeyboardHeightFrame(Context context) {
+      super(context);
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+      super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+      setMeasuredDimension(getMeasuredWidth(), usualKeyboardHeight(this));
+    }
   }
 
   @Override
@@ -193,7 +241,7 @@ public class AccessibilityOverlayKeyboardView extends KeyboardView {
     if (Build.VERSION.SDK_INT == VERSION_CODES.TIRAMISU) {
       params.flags |= WindowManager.LayoutParams.FLAG_SPLIT_TOUCH;
     }
-    if (touchesPassThrough) {
+    if (touchesPassThrough()) {
       params.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
     }
     params.type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY;

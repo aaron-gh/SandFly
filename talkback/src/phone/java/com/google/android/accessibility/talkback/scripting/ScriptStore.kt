@@ -83,13 +83,7 @@ class ScriptStore private constructor(private val context: Context) {
   @Synchronized fun anyKeptWithScreenOff(): Boolean = scripts.any(ScriptLoading::keptWithScreenOff)
 
   /** Whether the enabled script command saved as [value] has `overKeyboard`. */
-  fun runsOverKeyboard(value: String): Boolean =
-    all().any { script ->
-      script.enabled &&
-        script.manifest.commands.any {
-          it.overKeyboard && ScriptCommands.valueOf(script.id, it.id) == value
-        }
-    }
+  fun runsOverKeyboard(value: String): Boolean = runsOverKeyboard(all(), value)
 
   /** Returns the turned on onDemand script with the command saved as [value], or null. */
   fun onDemandScriptOf(value: String): InstalledScript? =
@@ -469,6 +463,15 @@ class ScriptStore private constructor(private val context: Context) {
 
   companion object {
     private const val TAG = "ScriptStore"
+
+    /** Whether a turned on script of [scripts] has the command saved as [value], with `overKeyboard`. */
+    fun runsOverKeyboard(scripts: List<InstalledScript>, value: String): Boolean =
+      scripts.any { script ->
+        script.enabled &&
+          script.manifest.commands.any {
+            it.overKeyboard && ScriptCommands.valueOf(script.id, it.id) == value
+          }
+      }
     private const val INDEX_PREFS = "backtalk_scripts"
     private const val KEY_INDEX = "index"
     private const val KEY_ALL_OFF = "all_off"

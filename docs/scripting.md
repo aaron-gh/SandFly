@@ -524,7 +524,7 @@ commands = {
 | `keys` | Keys, or a list of them. See [Keys](#keys). |
 | `menu` | `true` adds the command to the SandFly menu. |
 | `control` | `true` adds it to the reading controls. Swiping up or down with the control selected runs the command with `direction` set to `'previous'` or `'next'`. |
-| `overKeyboard` | `true` lets the command run while the on-screen braille keyboard, braille screen input or handwriting is shown. Without it SandFly only plays a sound there, because a window opened over the keyboard would hide it. Use it only for commands that open no dialog, such as pressing a button. |
+| `overKeyboard` | *Version 7.* `true` lets the command run from an assignment in **Commands** while the on-screen braille keyboard is shown, and lets its touches reach the app under the keyboard. See [Over the braille keyboard](#over-the-braille-keyboard). |
 
 A command with `gesture`, `keys`, `menu` or `control` needs the `input` permission. *Version 6:* a command with only `id` and `title` needs no permission; before, every command needed `input`. A script that does a task when its command runs, such as turning on the flashlight, lists only the permissions of the task. A manifest can have up to 50 commands.
 
@@ -550,6 +550,12 @@ While a script runs, its gestures and keys come before those of SandFly, except 
 *Version 4.* Every command of a script that is on is listed in **Commands** > **Scripts**, as the name of the script and the title of the command, such as **Hello: Say hello**. From there the user assigns it to a gesture, a keyboard shortcut, the SandFly menu, a custom menu, a custom reading control or the gestures of an app, as with the commands of SandFly; `event.via` is then `'command'`. These assignments aren't shown on the page of the script.
 
 If a command runs while its script is off, in an app the script doesn't run in, or on a SandFly screen, SandFly says "Script not running on this screen".
+
+### Over the braille keyboard
+
+*Version 7.* While the on-screen braille keyboard, braille screen input or handwriting is shown, a command assigned in **Commands** doesn't run, and SandFly only plays a sound, because a window opened over the keyboard would hide it. With `overKeyboard = true`, the command runs over the on-screen braille keyboard; over braille screen input and handwriting it still doesn't. Use it only for commands that open no dialog, such as pressing a button. The `gesture` and `keys` of the manifest aren't held back this way, with or without `overKeyboard`.
+
+A touch of an `overKeyboard` command, from `sf.touch` or `item:tap()`, passes through the braille keyboard to the app under it, instead of typing a dot, until the touch ends. Only touches made by the command's own handler pass, also after it [waits](#waiting); touches of hooks, rules, timers and `sf.run` tasks it starts type dots, as do touches of other commands.
 
 ### Keys
 
@@ -692,7 +698,7 @@ end
 
 ### Touch the screen
 
-Touching the screen needs Android 11 or later. Points are in screen pixels, 0 or more. While a touch of a script is under way, touches on the screen pass through to apps, so that SandFly doesn't take the touches of the script as gestures.
+Touching the screen needs Android 11 or later. Points are in screen pixels, 0 or more. While a touch of a script is under way, touches on the screen pass through to apps, so that SandFly doesn't take the touches of the script as gestures. A touch of a command with `overKeyboard` also passes through the on-screen braille keyboard; see [Over the braille keyboard](#over-the-braille-keyboard).
 
 *   `sf.touch.tap(x, y)` taps a point.
 *   `sf.touch.doubleTap(x, y)` taps a point twice.

@@ -402,7 +402,7 @@ public class GestureController {
   }
 
   public void performAction(String action, EventId eventId) {
-    if (isInputOverlayShown() && !runsOverInputOverlay(action)) {
+    if (isInputOverlayShown() && !runsOverInputOverlay(action) && !runsOverBrailleKeyboard(action)) {
       // A window would open over the braille keyboard, braille input or handwriting.
       LogUtils.d(LOG_TAG, "Not run over an input overlay: [%s]", action);
       pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
@@ -438,8 +438,21 @@ public class GestureController {
         || ReadingControlCommands.settingOf(action) != null
         || GestureProfiles.isAction(action)
         || VoiceProfileNames.isCommand(action)
-        || BrailleCommands.isAction(action)
-        || (ScriptCommands.isCommand(action) && Scripts.runsOverKeyboard(action));
+        || BrailleCommands.isAction(action);
+  }
+
+  /**
+   * Whether {@code action} is a script command with {@code overKeyboard} and the on-screen braille
+   * keyboard is the only input overlay shown. The command's touches pass through that keyboard
+   * only: over braille screen input or handwriting they would type or draw.
+   */
+  private boolean runsOverBrailleKeyboard(String action) {
+    return service.isOnScreenBrailleKeyboardShown()
+        && !brailleScreenInput.isShowing()
+        && !handwritingCommand.isShowing()
+        && !handwritingAppLauncher.isShowing()
+        && ScriptCommands.isCommand(action)
+        && Scripts.runsOverKeyboard(action);
   }
 
   /** Commands that open no window, so they run over the braille keyboard and handwriting. */

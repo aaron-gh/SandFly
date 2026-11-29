@@ -345,9 +345,16 @@ end
 
 local WAIT = setmetatable({}, { __metatable = false })
 local waiting = {}
+-- The task running now, and the command each task was started for, so that SandFly lets only the
+-- touches of an overKeyboard command's own task through the braille keyboard.
+local running_task
+local command_of_task = setmetatable({}, { __mode = 'k' })
 
 local function raw_resume_checked(co, ...)
+  local outer = running_task
+  running_task = co
   local r = pack(co_resume(co, ...))
+  running_task = outer
   if not r[1] and is_kill(r[2]) then
     error(r[2], 0)
   end
@@ -385,6 +392,12 @@ end
 
 local function spawn(where, fn, ...)
   return step(guard(co_create(fn)), where, ...)
+end
+
+local function spawn_command(id, fn, ...)
+  local co = guard(co_create(fn))
+  command_of_task[co] = id
+  return step(co, 'command ' .. id, ...)
 end
 
 local function wake(key, ...)
@@ -916,7 +929,7 @@ local function run_command(data)
     return { fallback = true }
   end
   local event = { id = data.id, via = data.via, direction = data.direction, node = node(data.node) }
-  local ok, results = spawn('command ' .. data.id, fn, event)
+  local ok, results = spawn_command(data.id, fn, event)
   if ok and results and results[2] == false then
     return { fallback = true }
   end
@@ -1503,7 +1516,7 @@ local function point(x, y)
 end
 
 local function gesture(strokes)
-  return await(call('touch.gesture', { strokes = strokes }), true)
+  return await(call('touch.gesture', { strokes = strokes, command = command_of_task[running_task] }), true)
 end
 
 touch = {
