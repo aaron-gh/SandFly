@@ -197,16 +197,16 @@ Building a script uses much more of the monthly usage limit than an agent task. 
 
 ### Remote control {#pro-remote}
 
-Remote control lets this phone control another phone that runs SandFly. Only the controlling phone needs SandFly Pro. Both phones need Android 11 or later and an internet connection. The phones connect through the SandFly Pro server, which passes on data that is encrypted end to end: the server can't read it. Time with both phones connected counts toward the controlling phone's usage limit, by the minute; a session ends when the limit is reached.
+Remote control lets this phone control another phone that runs SandFly. Only the controlling phone needs SandFly Pro. Both phones need Android 11 or later and an internet connection. The **Remote control** settings are in the main SandFly settings, after **SandFly Pro**. **Remote control settings**, in the SandFly menu, opens them too. The phones connect through the SandFly Pro server, which passes on data that is encrypted end to end: the server can't read it. Time with both phones connected counts toward the controlling phone's usage limit, by the minute; a session ends when the limit is reached.
 
 On the phone to be controlled:
 
-1. Go to **SandFly Pro** > **Remote control** and choose **Allow remote control**, or run the command **Allow remote control**. SandFly says a 12-character code, and a notification shows it.
+1. Go to **Remote control** and choose **Allow remote control**, or run the command **Allow remote control**. SandFly says a 12-character code, and a notification shows it.
 2. Give the code to the person who controls the phone. **Copy code** copies it. The code expires after 10 minutes if nobody connects.
 
 On the controlling phone:
 
-1. Go to **SandFly Pro** > **Remote control** and choose **Control another phone**, or run the command **Remote control**.
+1. Go to **Remote control** and choose **Control another phone**, or run the command **Remote control**.
 2. Type the code and choose **Connect**. The remote control screen opens.
 
 While the remote control screen is in front, input goes to the other phone. The session starts in the mode chosen in **Mode when connecting**. To open the remote control menu, hold volume down, or run the command **Remote control**. The menu switches between the modes, turns the microphone on and off, closes the remote control screen and disconnects. The commands **Remote control screen mode**, **Remote control commands mode** and **Remote control touch mode** switch modes directly; without a session, they choose the mode the next session starts in. The connection stays when the screen is closed; the notification opens it again.
@@ -219,7 +219,7 @@ While the remote control screen is in front, input goes to the other phone. The 
 
 To end the session on the controlled phone, hold volume down for a second and a half, or choose **Stop remote control** in the notification. On the controlling phone, choose **Disconnect** in the remote control menu or the notification. The command **End remote control** ends it from either phone. A dropped connection reconnects for up to 2 minutes.
 
-Settings for the controlling phone, in **SandFly Pro** > **Remote control**:
+Settings for the controlling phone, in **Remote control** > **Controlling another phone**:
 
 - **Mode when connecting**: the mode each session starts in.
 - **Move focus on the other phone**: in screen mode, the other phone's SandFly focus follows yours.
