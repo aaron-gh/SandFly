@@ -436,6 +436,14 @@ object SoundThemes {
     if (id == BACKTALK) return
     if (activeId(prefs) == id) activate(context, prefs, BACKTALK, saveCurrent = false)
     File(themesDirectory(context), id).deleteRecursively()
+    SoundThemeOrigins.remove(context, id)
+  }
+
+  /** Sets the version in the theme.json of the installed theme [id]. */
+  @Throws(IOException::class)
+  fun setVersion(context: Context, id: String, version: String?) {
+    val theme = theme(context, id)?.takeIf { !it.isBuiltIn } ?: throw IOException("No theme $id")
+    write(theme.copy(manifest = theme.manifest.copy(version = version?.trim()?.ifEmpty { null })))
   }
 
   // ---------------------------------------------------------------------------------------------

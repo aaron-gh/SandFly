@@ -31,6 +31,8 @@ data class SoundThemeManifest(
   val description: String? = null,
   val license: String? = null,
   val website: String? = null,
+  /** The theme's version, such as "1.2", compared number by number to find updates. */
+  val version: String? = null,
   /** Whether control sounds are on with this theme. */
   val controlSounds: Boolean? = null,
   /** When control sounds play in 3D: one of [AUDIO_3D_VALUES]. */
@@ -55,6 +57,7 @@ data class SoundThemeManifest(
     val json = JSONObject()
     json.put(FORMAT, FORMAT_VERSION)
     json.put(NAME, name)
+    version?.let { json.put(VERSION, it) }
     author?.let { json.put(AUTHOR, it) }
     description?.let { json.put(DESCRIPTION, it) }
     license?.let { json.put(LICENSE, it) }
@@ -88,6 +91,7 @@ data class SoundThemeManifest(
 
     private const val FORMAT = "format"
     private const val NAME = "name"
+    private const val VERSION = "version"
     private const val AUTHOR = "author"
     private const val DESCRIPTION = "description"
     private const val LICENSE = "license"
@@ -103,6 +107,7 @@ data class SoundThemeManifest(
     private const val EFFECTS = "effects"
 
     internal const val MAX_NAME_LENGTH = 100
+    const val MAX_VERSION_LENGTH = 40
     internal const val MAX_TEXT_LENGTH = 2000
     private const val MAX_STEPS = 64
     private const val MAX_MS = 5000
@@ -198,6 +203,7 @@ data class SoundThemeManifest(
       return SoundThemeManifest(
         name = name,
         author = text(json, AUTHOR, MAX_NAME_LENGTH),
+        version = text(json, VERSION, MAX_VERSION_LENGTH),
         description = text(json, DESCRIPTION, MAX_TEXT_LENGTH),
         license = text(json, LICENSE, MAX_NAME_LENGTH),
         website = text(json, WEBSITE, MAX_TEXT_LENGTH),

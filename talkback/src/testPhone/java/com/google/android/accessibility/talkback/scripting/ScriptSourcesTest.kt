@@ -222,7 +222,7 @@ class ScriptSourcesTest {
         ],"next":"$base/HEAD/?page=2"}""",
       )
 
-    assertEquals(listOf(SourceScript("x.lua", "$base/abc/s/x.lua")), page.scripts)
+    assertEquals(listOf(SourceScript("x.lua", "$base/abc/s/x.lua", tag = "size:10")), page.scripts)
     assertEquals("$base/HEAD/?page=2", page.next)
 
     val elsewhere =

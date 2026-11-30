@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- The SandFly directory, where SandFly users upload scripts and sound themes. Title of its screens and entries in Scripts and Sound themes. [CHAR LIMIT=NONE] -->
+    <string name="sandfly_directory">SandFly directory</string>
+    <!-- Where a script to install comes from, in the question before installing. [CHAR LIMIT=NONE] -->
+    <string name="script_from_directory">From the SandFly directory.</string>
+    <!-- Action on a script or sound theme that uploads it to the SandFly directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_upload">Upload to the SandFly directory</string>
+    <!-- Shown while an upload runs. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploading">Uploading</string>
+    <!-- Shown after an upload, with its name and version. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploaded">Uploaded <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <!-- Added after uploading a script. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploaded_script">Installed copies update to this version automatically only after SandFly signs it.</string>
+    <!-- Message before uploading a sound theme whose theme.json has no version. [CHAR LIMIT=NONE] -->
+    <string name="directory_theme_needs_version">Uploads to the SandFly directory need a version.</string>
+    <!-- Label of the field for a sound theme's version, such as 1.2. [CHAR LIMIT=NONE] -->
+    <string name="sound_theme_version">Version</string>
+    <!-- Action on an installed sound theme that sets its version. [CHAR LIMIT=NONE] -->
+    <string name="sound_theme_set_version">Set version</string>
+    <!-- Line in a sound theme's description. [CHAR LIMIT=NONE] -->
+    <string name="sound_theme_version_value">Version <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <!-- Title of the sign-in dialogs and the action that opens them. [CHAR LIMIT=NONE] -->
+    <string name="directory_sign_in">Sign in to the SandFly directory</string>
+    <!-- Message of the dialog that asks for an email address. [CHAR LIMIT=NONE] -->
+    <string name="directory_sign_in_message">A code is sent to this address. The address is not shown to others.</string>
+    <!-- Label of the email address field. [CHAR LIMIT=NONE] -->
+    <string name="directory_email">Email address</string>
+    <!-- Label of the field for the code sent by email. [CHAR LIMIT=NONE] -->
+    <string name="directory_code">Code</string>
+    <!-- Message of the dialog that asks for the code sent by email. [CHAR LIMIT=NONE] -->
+    <string name="directory_code_message">Enter the code sent to <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <!-- Label and title for the name the SandFly directory shows with the account's uploads. [CHAR LIMIT=NONE] -->
+    <string name="directory_name">Name shown on uploads</string>
+    <!-- Message of the dialog that asks for the name shown on uploads. [CHAR LIMIT=NONE] -->
+    <string name="directory_name_message">2 to 40 characters.</string>
+    <!-- Shown when a request to the SandFly directory failed, with why. [CHAR LIMIT=NONE] -->
+    <string name="directory_failed">Failed: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <!-- The account was banned from the SandFly directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_banned">This account can\'t use the SandFly directory.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_error_rate">Too many requests. Try again later.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_error_email">Not a valid email address.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_error_code">Wrong or expired code.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_error_name">The name must be 2 to 40 characters.</string>
+    <!-- The server can't send sign-in emails. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_unavailable">Sign-in emails can\'t be sent now. Try again later.</string>
+    <!-- The sign-in on this phone is no longer valid. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_token">Signed out. Sign in again.</string>
+    <!-- Another account owns the script ID or theme name. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_taken">Another account uploaded a script with this ID or a theme with this name.</string>
+    <!-- SandFly's developer removed the item from the directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_removed">SandFly removed this item from the directory.</string>
+    <!-- The uploaded version is not newer than the one in the directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_version">The version must be higher than <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <!-- The upload is the same as an item already in the directory, with its name. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_duplicate">The same as <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> in the directory.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_error_large">The file is too large.</string>
+    <!-- The upload isn't a valid script or theme, with why. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_invalid">Can\'t be uploaded: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <!-- Action that searches the directory, and the search field's label. [CHAR LIMIT=NONE] -->
+    <string name="directory_search">Search</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_empty">Nothing uploaded yet</string>
+    <!-- No item matches the search. [CHAR LIMIT=NONE] -->
+    <string name="directory_none_found">Nothing found</string>
+    <!-- Loads the next page of the list. [CHAR LIMIT=NONE] -->
+    <string name="directory_more">Show more</string>
+    <!-- Category with the account and its uploads. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploads_category">Uploads</string>
+    <!-- Screen with the account's uploads. [CHAR LIMIT=NONE] -->
+    <string name="directory_your_uploads">Your uploads</string>
+    <!-- The name and email address of the account signed in. [CHAR LIMIT=NONE] -->
+    <string name="directory_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_sign_out">Sign out</string>
+    <!-- An item in the directory: its name and version. [CHAR LIMIT=NONE] -->
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <!-- Who uploaded an item. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploaded_by">Uploaded by <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_install">Install</string>
+    <!-- Reports an item to SandFly's developer. [CHAR LIMIT=NONE] -->
+    <string name="directory_report">Report</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_report_title">Report <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_report_message">Sent to SandFly\'s developer.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_report_reason">Reason</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_reported">Report sent</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_no_uploads">No uploads</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_script">Script</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_theme">Sound theme</string>
+    <!-- An upload SandFly's developer removed from the directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_removed_by_sandfly">Removed by SandFly</string>
+    <!-- How many times an upload was downloaded. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> download</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> downloads</item>
+    </plurals>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_delete_title">Delete <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_delete_message">It is removed from the SandFly directory. Installed copies stay.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_delete">Delete</string>
+    <!-- Category in Sound themes with the update settings and the updates that wait. [CHAR LIMIT=NONE] -->
+    <string name="sound_themes_updates_category">Updates</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="sound_themes_auto_update">Update sound themes automatically</string>
+    <!-- Shown after checking for updates when themes were updated, with their names. [CHAR LIMIT=NONE] -->
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> sound theme updated: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> sound themes updated: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="sound_themes_up_to_date">All sound themes are up to date</string>
+</resources>

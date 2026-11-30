@@ -26,9 +26,15 @@ import org.json.JSONObject
 
 /**
  * A script file in a source. [file] is its file name, [name] what the list shows: the file name
- * without its extension, unless that is empty or names two files.
+ * without its extension, unless that is empty or names two files. [tag] changes when the file
+ * does: its Git blob ID, or its size where the service lists no ID.
  */
-data class SourceScript(val file: String, val url: String, val name: String = file)
+data class SourceScript(
+  val file: String,
+  val url: String,
+  val name: String = file,
+  val tag: String? = null,
+)
 
 /** One page of a source's files. [count] is how many entries the page held. */
 data class SourcePage(val scripts: List<SourceScript>, val count: Int, val next: String?)
@@ -181,7 +187,14 @@ object ScriptSources {
   private fun gitScript(host: SourceHost, kind: SourceKind, entry: JSONObject): SourceScript? {
     if (entry.optString("type") != "file") return null
     val file = entry.optString("name")
-    return scriptOf(host, kind, file, entry.optString("download_url"), entry.optLong("size"))
+    return scriptOf(
+      host,
+      kind,
+      file,
+      entry.optString("download_url"),
+      entry.optLong("size"),
+      entry.optString("sha").ifEmpty { null },
+    )
   }
 
   // GitLab lists no sizes or addresses of files, so a file's address is made, and its size is
@@ -200,7 +213,7 @@ object ScriptSources {
         ScriptSource.encode(path) +
         "/raw" +
         ref
-    return scriptOf(source.host, kind, file, url, 0)
+    return scriptOf(source.host, kind, file, url, 0, entry.optString("id").ifEmpty { null })
   }
 
   private fun bitbucketScript(
@@ -211,7 +224,8 @@ object ScriptSources {
     if (entry.optString("type") != "commit_file") return null
     val file = entry.optString("path").substringAfterLast('/')
     val url = entry.optJSONObject("links")?.optJSONObject("self")?.optString("href").orEmpty()
-    return scriptOf(host, kind, file, url, entry.optLong("size"))
+    val size = entry.optLong("size")
+    return scriptOf(host, kind, file, url, size, "size:$size")
   }
 
   private fun scriptOf(
@@ -220,11 +234,12 @@ object ScriptSources {
     file: String,
     url: String,
     size: Long,
+    tag: String?,
   ): SourceScript? {
     if (!kind.lists(file)) return null
     // Only from where the service serves its files, and no more than a file of its kind can be.
     if (!url.startsWith(host.filesPrefix) || size > kind.maxBytesOf(file)) return null
-    return SourceScript(file, url)
+    return SourceScript(file, url, tag = tag)
   }
 
   /** Sorts [scripts], keeps the first 200, and gives each its name for the list. */

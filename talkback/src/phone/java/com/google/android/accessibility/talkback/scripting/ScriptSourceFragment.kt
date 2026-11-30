@@ -28,7 +28,7 @@ import java.util.concurrent.Executors
  */
 open class ScriptSourceFragment : ScriptInstallFragment() {
   protected open val kind = SourceKind.SCRIPTS
-  private val source: ScriptSource? by lazy { ScriptSource.parse(scriptId) }
+  protected val source: ScriptSource? by lazy { ScriptSource.parse(scriptId) }
   private var scripts: List<SourceScript>? = null
   private var error: String? = null
 

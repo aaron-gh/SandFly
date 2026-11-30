@@ -24,6 +24,7 @@ The **Scripts** screen also has:
 - **New script from code**: installs a script that you enter as code. See [](#scripts-code).
 - **Build a script with SandFly Pro**: SandFly Pro writes a script from your description. See [](#scripts-builder-pro).
 - **Import script**: installs a script file. See [](#scripts-install).
+- **SandFly directory**: scripts that SandFly users uploaded. See [](#scripts-directory).
 - **Script sources**: lists the places to find scripts. See [](#scripts-sources).
 - **Update scripts automatically** and **Check for updates**. See [](#scripts-updates).
 - **Add the example script**: installs a script that says the name of each app you switch to, as a script to start from. It is shown until you install it.
@@ -54,12 +55,33 @@ To add a source:
 
 Select a source to list its scripts. Select a script to download it and open the install dialog. If the list can't be loaded, select **Try again**. **Remove source** removes the source from the list; scripts installed from it stay installed.
 
+#### SandFly directory {#scripts-directory}
+
+The SandFly directory holds scripts and sound themes that SandFly users upload. **Scripts** > **SandFly directory** lists its scripts by name, with their version, whether SandFly signed them, who uploaded them and their description. **Search** finds scripts by name, author, uploader or description; **Show more** loads the next 50.
+
+Select a script, then:
+
+- **Install**: downloads the script and opens the install dialog.
+- **Report**: sends a reason to SandFly's developer, such as malware or content that doesn't belong in the directory.
+
+To upload a script, open its page under **Scripts** and select **Upload to the SandFly directory**. The first upload asks you to sign in:
+
+1. Enter your email address. SandFly's server sends a code to it. The address isn't shown to others.
+2. Enter the code.
+3. For a new account, enter the name shown on your uploads, of 2 to 40 characters.
+
+A script is identified by the `id` in its manifest. The first account to upload an `id` owns it; only that account can upload newer versions. Each upload needs a higher `version` than the versions before it. Uploads that are the same as a script already in the directory are refused, even with another `id` or name.
+
+Under **Uploads**, **Your uploads** lists what you uploaded, with its downloads; select one to delete it from the directory. Installed copies stay installed. **Name shown on uploads** changes the name, and **Sign out** signs out on this phone.
+
+SandFly's developer can sign scripts in the directory, remove uploads and block accounts from uploading. A new version of a script is not signed until SandFly's developer signs it. See [](#scripts-updates).
+
 #### Review a script before installing {#scripts-install-dialog}
 
 Before SandFly installs a script, the install dialog shows:
 
-- Where the script came from: a file, a link, a script source, or **Included with SandFly.**
-- Whether SandFly signed the script. SandFly signs the scripts in its own repository. A signed script shows **Signed by SandFly.** wherever it came from. Other scripts show **Not signed by SandFly.** A signed script that was changed after signing shows that the signature doesn't match. The author named in a script is whatever its writer put there; only the signature shows that a script comes from SandFly.
+- Where the script came from: a file, a link, a script source, the SandFly directory, or **Included with SandFly.**
+- Whether SandFly signed the script. SandFly signs the scripts in its own repository, and the scripts in the SandFly directory that SandFly's developer checked. A signed script shows **Signed by SandFly.** wherever it came from. Other scripts show **Not signed by SandFly.** A signed script that was changed after signing shows that the signature doesn't match. The author named in a script is whatever its writer put there; only the signature shows that a script comes from SandFly.
 - **It can:** the permissions that the script needs. Permissions marked "Allow only for trusted scripts" give the script access to sensitive data or to all of SandFly. See [](#scripts-permissions).
 - **It adds:** the commands the script adds, with their gestures, keys, SandFly menu items and reading controls.
 
@@ -71,7 +93,7 @@ Importing a script that is already installed updates it, and keeps its data and 
 
 SandFly checks the installed scripts for newer versions in their sources once a day. To check now, go to **Scripts** > **Check for updates**.
 
-With **Update scripts automatically** on, SandFly installs a newer version without asking when it has the same author, needs no new permissions, is made for this version of SandFly, and comes from the source of the script. A newer version from the SandFly repository installs without asking only if SandFly signed it. **Update scripts automatically** is on by default.
+With **Update scripts automatically** on, SandFly installs a newer version without asking when it has the same author, needs no new permissions, is made for this version of SandFly, and comes from the source of the script. A newer version from the SandFly repository or the SandFly directory installs without asking only if SandFly signed it. **Update scripts automatically** is on by default.
 
 Other newer versions are listed under **Updates** on the **Scripts** screen. Select one to open the install dialog.
 

@@ -38,6 +38,7 @@ class SoundThemeSourceFragment : ScriptSourceFragment() {
   override val removeMessage = R.string.sound_theme_source_remove_message
 
   override fun install(script: SourceScript) {
-    startActivity(SoundThemeInstallActivity.linkIntent(requireContext(), script.url))
+    val origin = source?.let { ScriptUpdater.originOf(it, script.file) }
+    startActivity(SoundThemeInstallActivity.linkIntent(requireContext(), script.url, origin, script.tag))
   }
 }
