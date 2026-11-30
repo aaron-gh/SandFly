@@ -127,7 +127,7 @@ object SandflyDirectory {
       try {
         open("POST", "$SERVER/directory/upload?kind=${kind.api}", token, file) { readJson(it) }
       } catch (e: AccountException) {
-        if (e.code == "token") SandflyAccount.forget(context)
+        if (e.code == "token" || e.code == "account_banned") SandflyAccount.forget(context)
         throw e
       }
     return item(answer.getJSONObject("item")) ?: throw IOException("The answer could not be read")
@@ -138,7 +138,7 @@ object SandflyDirectory {
     return try {
       open(method, SERVER + path, token, body) { readJson(it) }
     } catch (e: AccountException) {
-      if (e.code == "token") SandflyAccount.forget(context)
+      if (e.code == "token" || e.code == "account_banned") SandflyAccount.forget(context)
       throw e
     }
   }

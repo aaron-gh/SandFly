@@ -166,6 +166,7 @@ object AccountDialogs {
       "name" -> context.getString(R.string.account_error_name)
       "unavailable" -> context.getString(R.string.account_error_unavailable)
       "token" -> context.getString(R.string.account_error_token)
+      "account_banned" -> context.getString(R.string.account_error_banned)
       else -> context.getString(R.string.account_failed, "HTTP ${error.status} ${error.code}")
     }
   }
