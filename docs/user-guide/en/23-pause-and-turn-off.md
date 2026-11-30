@@ -41,7 +41,7 @@ Pause SandFly isn't available on watches and TVs.
 To resume SandFly, do one of the following:
 
 - Tap the notification **SandFly is paused**. It is in the silent section of the notification shade.
-- Press volume down three times quickly.
+- Press volume down three times quickly. **Volume key press to resume** chooses another press.
 - Press the **Pause or resume SandFly** keyboard shortcut, if one is assigned.
 - Lock and wake the phone, or turn the screen off and on, depending on the **Resume SandFly** setting.
 
@@ -51,7 +51,9 @@ SandFly says "SandFly resumed".
 
 - **When the lock screen shows**: SandFly resumes when the screen turns on and the lock screen shows. This is the default.
 - **When the screen turns on**: SandFly resumes each time the screen turns on, also without the lock screen.
-- **Only from the notification or a shortcut**: SandFly resumes only from the notification, three presses of volume down, or the keyboard shortcut.
+- **Only from the notification or a shortcut**: SandFly resumes only from the notification, the volume key press, or the keyboard shortcut.
+
+**Pause and turn off** > **Volume key press to resume** chooses the volume key press that resumes SandFly: a double press, triple press or long press of volume up or volume down, or **None**. The default is **Volume down triple press**. A long press lasts as long as **Volume keys** > **Volume key long press duration** sets. While SandFly is paused, the presses also change the volume.
 
 The **Pause SandFly?** dialog names the ways to resume that this setting allows. **Resume SandFly** isn't shown on watches and TVs.
 

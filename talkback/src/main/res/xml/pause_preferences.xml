@@ -8,6 +8,14 @@
       android:key="@string/pref_resume_backtalk_key"
       android:summary="%s"
       android:title="@string/title_pref_resume_backtalk"/>
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_resume_volume_key_default"
+      android:dialogTitle="@string/title_pref_resume_volume_key"
+      android:entries="@array/pref_resume_volume_key_entries"
+      android:entryValues="@array/pref_resume_volume_key_values"
+      android:key="@string/pref_resume_volume_key_key"
+      android:summary="%s"
+      android:title="@string/title_pref_resume_volume_key"/>
   <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_show_exit_watermark_default"
       android:key="@string/pref_show_exit_watermark_key"

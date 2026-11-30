@@ -26,6 +26,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.view.KeyEvent
+import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
@@ -35,6 +36,7 @@ import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyCommands
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
 import com.google.android.accessibility.talkback.keyboard.KeyCombo
 import com.google.android.accessibility.talkback.keyboard.KeyComboManager
@@ -54,8 +56,9 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * so the screen works as if no screen reader is on, and Backtalk drops accessibility events,
  * gestures and all its feedback. The service stays bound, so resuming is instant.
  *
- * Backtalk resumes from the ongoing notification, the pause keyboard shortcut, three quick presses
- * of volume down, or, depending on a setting, when the screen turns on or the lock screen shows.
+ * Backtalk resumes from the ongoing notification, the pause keyboard shortcut, the volume key press
+ * chosen in Volume key press to resume (three quick presses of volume down by default), or,
+ * depending on a setting, when the screen turns on or the lock screen shows.
  *
  * The pause lives only in memory. If the service restarts while paused, Backtalk starts unpaused,
  * because a screen reader stuck paused after a crash would leave the user with no way back.
@@ -84,7 +87,7 @@ class PauseController(
   private val prefs = SharedPreferencesUtils.getSharedPreferences(service)
   private val notificationManager = service.getSystemService(NotificationManager::class.java)
   private val keyguardManager = service.getSystemService(KeyguardManager::class.java)
-  private val volumeDownPresses = TriplePressDetector()
+  private val volumePresses = MultiPressDetector()
   private var dialog: PauseDialog? = null
   private var receiverRegistered = false
 
@@ -148,7 +151,7 @@ class PauseController(
     keyUpsForKeyCombos.clear()
     keyUpsForKeyCombos.addAll(heldKeys)
     keyUpsToPass.clear()
-    volumeDownPresses.reset()
+    volumePresses.reset()
     host.onPausedChanged(true)
     registerReceiver()
     showNotification()
@@ -185,8 +188,8 @@ class PauseController(
    * Sees every key event before the rest of Backtalk. Returns true to consume the event, false to
    * pass it to the app, or null to let Backtalk handle it as usual.
    *
-   * While paused, keys pass to the app, so volume keys still change the volume. Three quick
-   * presses of volume down, or the pause keyboard shortcut, resume Backtalk.
+   * While paused, keys pass to the app, so volume keys still change the volume. The volume key
+   * press chosen in Volume key press to resume, or the pause keyboard shortcut, resume Backtalk.
    */
   fun onKeyEvent(event: KeyEvent): Boolean? {
     // While paused, keys don't reach the key combo manager, which knows whether Insert is held.
@@ -219,13 +222,23 @@ class PauseController(
     if (!pausedNow) {
       return null
     }
+    val resumeKey = resumeKey()
+    if (
+      event.action == KeyEvent.ACTION_UP &&
+        resumeKey.isLongPress &&
+        keyCode == resumeKey.keyCode &&
+        !event.isCanceled &&
+        event.eventTime - event.downTime >= longPressMs()
+    ) {
+      resume()
+      return false
+    }
     if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
-      if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN && volumeDownPresses.onPress(event.eventTime)) {
+      if (keyCode != resumeKey.keyCode || resumeKey.isLongPress) {
+        volumePresses.reset()
+      } else if (volumePresses.onPress(event.eventTime, resumeKey.presses)) {
         resume()
         return false
-      }
-      if (keyCode != KeyEvent.KEYCODE_VOLUME_DOWN) {
-        volumeDownPresses.reset()
       }
       if (isPauseKeyCombo(event)) {
         keyUpToConsume = keyCode
@@ -275,6 +288,16 @@ class PauseController(
       R.string.pref_resume_backtalk_default,
     ) ?: service.getString(R.string.resume_screen_keyguard)
 
+  private fun resumeKey(): ResumeKey =
+    ResumeKey.from(prefs.getString(service.getString(R.string.pref_resume_volume_key_key), null))
+
+  /** How long a volume key is held for a long press, as set in Volume keys. */
+  private fun longPressMs(): Long =
+    VolumeKeyCommands.longPressDuration(
+      prefs.getString(service.getString(R.string.pref_volume_key_long_press_duration_key), null),
+      ViewConfiguration.getLongPressTimeout().toLong(),
+    )
+
   private fun shouldResumeOnScreenOn(): Boolean =
     when (resumeMode()) {
       service.getString(R.string.resume_screen_on) -> true
@@ -283,14 +306,37 @@ class PauseController(
     }
 
   private fun howToResume(): String {
+    val mode = resumeMode()
+    val screenOn = mode == service.getString(R.string.resume_screen_on)
+    val manual = mode == service.getString(R.string.resume_screen_manual)
     val message =
-      service.getString(
-        when (resumeMode()) {
-          service.getString(R.string.resume_screen_on) -> R.string.message_resume_screen_on
-          service.getString(R.string.resume_screen_manual) -> R.string.message_resume_manual
-          else -> R.string.message_resume_keyguard
-        }
-      )
+      when (val key = resumeKey()) {
+        ResumeKey.VOLUME_DOWN_TRIPLE ->
+          service.getString(
+            when {
+              screenOn -> R.string.message_resume_screen_on
+              manual -> R.string.message_resume_manual
+              else -> R.string.message_resume_keyguard
+            }
+          )
+        ResumeKey.NONE ->
+          service.getString(
+            when {
+              screenOn -> R.string.message_resume_screen_on_no_key
+              manual -> R.string.message_resume_manual_no_key
+              else -> R.string.message_resume_keyguard_no_key
+            }
+          )
+        else ->
+          service.getString(
+            when {
+              screenOn -> R.string.message_resume_screen_on_key
+              manual -> R.string.message_resume_manual_key
+              else -> R.string.message_resume_keyguard_key
+            },
+            service.getString(pressText(key)),
+          )
+      }
     val keyCombo = pauseKeyCombo() ?: return message
     return message +
       " " +
@@ -299,6 +345,17 @@ class PauseController(
         keyComboManager.getKeyComboStringRepresentation(keyCombo),
       )
   }
+
+  @StringRes
+  private fun pressText(key: ResumeKey): Int =
+    when (key) {
+      ResumeKey.VOLUME_DOWN_DOUBLE -> R.string.resume_press_volume_down_double
+      ResumeKey.VOLUME_DOWN_LONG -> R.string.resume_press_volume_down_long
+      ResumeKey.VOLUME_UP_TRIPLE -> R.string.resume_press_volume_up_triple
+      ResumeKey.VOLUME_UP_DOUBLE -> R.string.resume_press_volume_up_double
+      ResumeKey.VOLUME_UP_LONG -> R.string.resume_press_volume_up_long
+      else -> R.string.resume_press_volume_down_triple
+    }
 
   private fun announce(@RawRes sound: Int, @StringRes text: Int) {
     val options =

@@ -267,6 +267,7 @@ public class TalkBackPreferenceFilter {
         R.string.pref_reset_accessibility_audio_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Pausing is turned off on watches, so there is nothing to resume.
     RESUME_BACKTALK(R.string.pref_resume_backtalk_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
+    RESUME_VOLUME_KEY(R.string.pref_resume_volume_key_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Pausing is turned off on TVs too: the volume keys often go to the TV or a soundbar, and there
     // is no notification shade to resume from.
     CUSTOM_MENUS(R.string.pref_custom_menus_key, HIDDEN_ON_WATCH),

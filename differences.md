@@ -1857,7 +1857,7 @@ Pausing turns off SandFly speech, sounds, vibration, gestures and explore by tou
 
 To pause, choose **Pause SandFly** in the SandFly menu, where it is by default, assign the **Pause SandFly** command to a gesture, or assign a key to the **Pause or resume SandFly** keyboard shortcut. The first time, the **Pause SandFly?** dialog shows how to resume.
 
-To resume, tap the **SandFly is paused** notification, press volume down three times quickly, or press the keyboard shortcut again. **Pause and turn off** > **Resume SandFly** sets when SandFly also resumes by itself: **When the lock screen shows**, the default, **When the screen turns on**, or **Only from the notification or a shortcut**.
+To resume, tap the **SandFly is paused** notification, press volume down three times quickly, or press the keyboard shortcut again. **Pause and turn off** > **Volume key press to resume** chooses another volume key press: a double, triple or long press of volume up or volume down, or **None**. **Pause and turn off** > **Resume SandFly** sets when SandFly also resumes by itself: **When the lock screen shows**, the default, **When the screen turns on**, or **Only from the notification or a shortcut**.
 
 The volume keys still change the volume while SandFly is paused, and the keys of a physical keyboard go to the app. If SandFly restarts while it's paused, it starts unpaused. Pause SandFly isn't available on watches and TVs.
 
