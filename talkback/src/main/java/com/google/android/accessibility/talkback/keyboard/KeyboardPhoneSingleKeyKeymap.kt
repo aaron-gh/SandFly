@@ -220,6 +220,9 @@ object KeyboardPhoneSingleKeyKeymap : KeymapDefaults() {
       R.string.shortcut_value_choose_symbol to editing(ALT, KeyEvent.KEYCODE_SPACE),
     )
 
+  // Where Alt is the SandFly key, as in the keyboard phone keymap.
+  override val typingCommandDefaults: Map<Int, KeyCombo> = KeyboardPhoneKeymap.typingCommandDefaults
+
   // Alt pressed twice plays or pauses media; where Alt is the SandFly key, browse mode turns on and
   // off with SandFly key + Q instead.
   override val fallbackDefaults: Map<Int, KeyCombo> =

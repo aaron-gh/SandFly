@@ -38,6 +38,13 @@ abstract class KeymapDefaults {
    */
   protected open val fallbackDefaults: Map<Int, KeyCombo> = emptyMap()
 
+  /**
+   * Default shortcuts used instead of those in [commandDefaults], by the string resource of the
+   * command's value, where the chosen SandFly key types with letters in text fields being edited
+   * ([SandFlyKey.typesWithLetters]), for commands that work in text fields.
+   */
+  protected open val typingCommandDefaults: Map<Int, KeyCombo> = emptyMap()
+
   /** The keys under which the commands with default shortcuts in [commandDefaults] are saved. */
   fun commandKeys(context: Context): List<String> =
     commandDefaults.keys.map { Commands.shortcutKey(context.getString(it)) }
@@ -62,6 +69,13 @@ abstract class KeymapDefaults {
    * of [native], or its fallback default where another default becomes the same keys.
    */
   fun defaultKeyCombo(context: Context, key: String, native: SandFlyKey, chosen: SandFlyKey): KeyCombo {
+    if (chosen.typesWithLetters) {
+      typingCommandDefaults.entries
+        .firstOrNull { Commands.shortcutKey(context.getString(it.key)) == key }
+        ?.let {
+          return SandFlyKey.adapt(it.value, native, chosen)
+        }
+    }
     val combo = SandFlyKey.adapt(defaultKeyCombo(context, key), native, chosen)
     val fallback =
       fallbackDefaults.entries.firstOrNull { context.getString(it.key) == key }?.value ?: return combo

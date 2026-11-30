@@ -222,6 +222,9 @@ object KeyboardPhoneOneHandedKeymap : KeymapDefaults() {
       R.string.shortcut_value_choose_symbol to editing(ALT, KeyEvent.KEYCODE_SPACE),
     )
 
+  // Where Alt is the SandFly key, as in the keyboard phone keymap.
+  override val typingCommandDefaults: Map<Int, KeyCombo> = KeyboardPhoneKeymap.typingCommandDefaults
+
   // Where Alt is the SandFly key, Alt pressed twice stays Play or pause, and Space held moves to the
   // previous item.
   override val fallbackDefaults: Map<Int, KeyCombo> =

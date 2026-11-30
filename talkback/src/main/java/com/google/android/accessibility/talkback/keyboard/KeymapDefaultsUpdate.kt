@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.keyboard
 import android.content.Context
 import android.view.KeyEvent
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
@@ -27,7 +28,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
  */
 object KeymapDefaultsUpdate {
   /** The version of the defaults of the VoiceOver, NVDA, JAWS, Orca and keyboard phone keymaps. */
-  private const val VERSION = 8
+  private const val VERSION = 9
 
   private const val NONE = KeyComboModel.NO_MODIFIER
   private const val SHIFT = KeyEvent.META_SHIFT_ON
@@ -315,6 +316,31 @@ object KeymapDefaultsUpdate {
     )
   }
 
+  /**
+   * The version 8 defaults, by the string resource of the command's value, of the commands without
+   * a keyboard action of their own whose defaults changed in version 9, when Alt as the SandFly key
+   * of the keyboard phone keymaps got SandFly key + Shift + Space for Spell the password field and
+   * SandFly key + Shift + Enter for Turn editing mode on or off, since Alt with a letter types in
+   * text fields. Pressed with another SandFly key, the defaults stay the same.
+   */
+  private val COMMANDS_VERSION_8: Map<Keymap, Map<Int, KeyCombo>> by lazy {
+    val letterKeys =
+      mapOf(
+        R.string.shortcut_value_spell_password_field to old(NONE, KeyEvent.KEYCODE_Y, sandFly = true),
+        R.string.shortcut_value_toggle_editing_mode to old(NONE, KeyEvent.KEYCODE_C, sandFly = true),
+      )
+    mapOf(
+      Keymap.KEYBOARD_PHONE to letterKeys,
+      Keymap.KEYBOARD_PHONE_SINGLE_KEYS to letterKeys,
+      Keymap.KEYBOARD_PHONE_ONE_HANDED to letterKeys,
+    )
+  }
+
+  /** Each version's earlier defaults of the commands without a keyboard action that it changed. */
+  private val COMMAND_CHANGES: List<Pair<Int, Map<Keymap, Map<Int, KeyCombo>>>> by lazy {
+    listOf(9 to COMMANDS_VERSION_8)
+  }
+
   /** Each version's earlier defaults of the commands it changed. */
   private val CHANGES: List<Pair<Int, Map<Keymap, Map<Int, KeyCombo>>>> by lazy {
     listOf(
@@ -335,10 +361,14 @@ object KeymapDefaultsUpdate {
     val saved = prefs.getInt(versionKey, 1)
     if (saved >= VERSION) return
     val persister = KeyComboPersister(context, persisterPrefix)
-    for ((version, earlier) in CHANGES) {
+    val changes =
+      CHANGES.map { (version, earlier) -> Triple(version, earlier, false) } +
+        COMMAND_CHANGES.map { (version, earlier) -> Triple(version, earlier, true) }
+    for ((version, earlier, commands) in changes) {
       if (saved >= version) continue
-      earlier[keymap]?.forEach { (keyRes, oldDefault) ->
-        val key = context.getString(keyRes)
+      earlier[keymap]?.forEach { (res, oldDefault) ->
+        val key =
+          if (commands) Commands.shortcutKey(context.getString(res)) else context.getString(res)
         if (!persister.contains(key)) return@forEach
         val keyCombo = persister.getKeyCombo(key)
         // A default unassigned because another took its keys is forgotten too.

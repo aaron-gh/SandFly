@@ -640,17 +640,56 @@ class KeymapTest {
   @Test
   fun keyboardPhoneKeymapsSpellThePasswordFieldWithSandFlyKeyY() {
     val key = Commands.shortcutKey(context.getString(R.string.shortcut_value_spell_password_field))
-    for (keymap in listOf(Keymap.KEYBOARD_PHONE, Keymap.KEYBOARD_PHONE_SINGLE_KEYS)) {
+    val editing = Commands.shortcutKey(context.getString(R.string.shortcut_value_toggle_editing_mode))
+    val keymaps =
+      listOf(Keymap.KEYBOARD_PHONE, Keymap.KEYBOARD_PHONE_SINGLE_KEYS, Keymap.KEYBOARD_PHONE_ONE_HANDED)
+    for (keymap in keymaps) {
       for (sandFlyKey in keymap.sandFlyKeys) {
+        val defaults = defaults(keymap, sandFlyKey)
+        // Alt with a letter types in text fields, so Alt takes Shift + Space and Shift + Enter.
+        val alt = sandFlyKey == SandFlyKey.ALT
         assertEquals(
           "$keymap with $sandFlyKey",
-          KeyCombo(0, 0, KeyEvent.KEYCODE_Y, true),
-          defaults(keymap, sandFlyKey)[key],
+          if (alt) KeyCombo(KeyEvent.META_SHIFT_ON, 0, KeyEvent.KEYCODE_SPACE, true)
+          else KeyCombo(0, 0, KeyEvent.KEYCODE_Y, true),
+          defaults[key],
+        )
+        assertEquals(
+          "$keymap with $sandFlyKey",
+          if (alt) KeyCombo(KeyEvent.META_SHIFT_ON, 0, KeyEvent.KEYCODE_ENTER, true)
+          else KeyCombo(0, 0, KeyEvent.KEYCODE_C, true),
+          defaults[editing],
         )
       }
     }
     // Other keymaps have no default.
     assertEquals(null, defaults(Keymap.SANDFLY, Keymap.SANDFLY.nativeKey)[key])
+  }
+
+  @Test
+  fun altSandFlyKeyGetsTheNewTextFieldDefaultsInPlaceOfSavedLetterDefaults() {
+    choose(Keymap.KEYBOARD_PHONE, SandFlyKey.ALT)
+    val prefix = Keymap.KEYBOARD_PHONE.persisterPrefix(SandFlyKey.ALT)
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    prefs.edit().putInt(prefix + "_defaults_version", 8).commit()
+    val persister = KeyComboPersister(context, prefix)
+    val spell = Commands.shortcutKey(context.getString(R.string.shortcut_value_spell_password_field))
+    val editing = Commands.shortcutKey(context.getString(R.string.shortcut_value_toggle_editing_mode))
+    val emoji = Commands.shortcutKey(context.getString(R.string.shortcut_value_search_emoji))
+    // Version 8 saved SandFly key + Y and + C; the user changed Search emoji to SandFly key + E.
+    persister.saveKeyCombo(spell, KeyCombo(0, 0, KeyEvent.KEYCODE_Y, true))
+    persister.saveKeyCombo(editing, KeyCombo(0, 0, KeyEvent.KEYCODE_C, true))
+    persister.saveKeyCombo(emoji, KeyCombo(0, 0, KeyEvent.KEYCODE_E, true))
+    val model = NewKeyComboModel(context, Keymap.KEYBOARD_PHONE)
+    assertEquals(
+      KeyCombo(KeyEvent.META_SHIFT_ON, 0, KeyEvent.KEYCODE_SPACE, true),
+      model.getKeyComboForKey(spell),
+    )
+    assertEquals(
+      KeyCombo(KeyEvent.META_SHIFT_ON, 0, KeyEvent.KEYCODE_ENTER, true),
+      model.getKeyComboForKey(editing),
+    )
+    assertEquals(KeyCombo(0, 0, KeyEvent.KEYCODE_E, true), model.getKeyComboForKey(emoji))
   }
 
   /** The keyboard help key of each computer screen reader keymap, with its SandFly key. */

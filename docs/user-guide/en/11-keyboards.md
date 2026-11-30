@@ -355,7 +355,7 @@ In all four keymaps:
 - Shortcuts with Sym, Fn or Ctrl work in text fields too.
 - SandFly key + L locks or unlocks touch in the keyboard phone and BlackBerry keymaps, Shift + Z in the keyboard phone single-key keymap, and Z held in the keyboard phone one-handed keymap. See [](#touch).
 - SandFly key + V, and V in the keyboard phone one-handed keymap, holds a touch on the focused item, such as the voice message button of a messaging app. See [](#keyboards-touch-hold).
-- SandFly key + Y spells the password field being edited. See [](#keyboards-passwords).
+- SandFly key + Y spells the password field being edited, and SandFly key + C turns editing mode on or off. With Alt as the SandFly key, these are SandFly key + Shift + Space and SandFly key + Shift + Enter. See [](#keyboards-passwords) and [](#keyboards-editing-mode).
 
 For the full list of shortcuts, see [](#appendix-keyboard-shortcuts).
 
@@ -458,7 +458,7 @@ In the keyboard phone keymaps, **Search emoji** is SandFly key + O, and **Choose
 - Delete keys delete.
 - Enter, Escape or Back turns editing mode off.
 
-Other keys that type do nothing in editing mode. In a password field, R says "Not read in password fields", and C copies without saying the text. Editing mode needs the SandFly keyboard. In the keyboard phone keymaps, its shortcut is SandFly key + C.
+Other keys that type do nothing in editing mode. In a password field, R says "Not read in password fields", and C copies without saying the text. Editing mode needs the SandFly keyboard. In the keyboard phone keymaps, its shortcut is SandFly key + C, or SandFly key + Shift + Enter with Alt as the SandFly key.
 
 #### Auto-correct and word suggestions {#keyboards-word-suggestions}
 
@@ -502,7 +502,7 @@ Android gives screen readers only bullets for the text of a password field, so S
 
 Text pasted or filled in, a cleared field, a selection and moves over more than one character are spoken as before, with bullets.
 
-**Spell the password field**, in the **Text editing** category of commands, spells the whole text of the password field being edited, each character with its position, such as "1 capital P, 2 a, 3 at, 4 1". Capital letters are always said as "capital". It works whether **Speak password characters** is on or off. In a text field that isn't a password field, it says "Not a password field"; without the SandFly keyboard in a text field, "Needs the SandFly keyboard in a text field". In the keyboard phone keymaps, its shortcut is SandFly key + Y. In other keymaps, assign it in **Keyboard shortcuts**. You can also assign it to a gesture or add it to the SandFly menu.
+**Spell the password field**, in the **Text editing** category of commands, spells the whole text of the password field being edited, each character with its position, such as "1 capital P, 2 a, 3 at, 4 1". Capital letters are always said as "capital". It works whether **Speak password characters** is on or off. In a text field that isn't a password field, it says "Not a password field"; without the SandFly keyboard in a text field, "Needs the SandFly keyboard in a text field". In the keyboard phone keymaps, its shortcut is SandFly key + Y, or SandFly key + Shift + Space with Alt as the SandFly key. In other keymaps, assign it in **Keyboard shortcuts**. You can also assign it to a gesture or add it to the SandFly menu.
 
 Password characters are spoken only in these two ways. They aren't kept for **Repeat last spoken phrase**, **Spell last spoken phrase**, **Copy last spoken phrase** or **Speech history**, and SandFly logs only how many characters a field has.
 

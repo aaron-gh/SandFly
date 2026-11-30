@@ -345,7 +345,7 @@ Pada ketiga peta tombol:
 - Pintasan dengan Sym, Fn, atau Ctrl juga berfungsi di dalam kolom teks.
 - Tombol SandFly + L mengunci atau membuka kunci sentuhan pada Peta tombol ponsel berkeyboard dan Peta tombol BlackBerry, dan Shift + Z pada Peta tombol satu tombol ponsel berkeyboard. Lihat [](#touch).
 - Tombol SandFly + V menahan sentuhan pada item yang difokuskan, seperti tombol pesan suara di aplikasi perpesanan. Lihat [](#keyboards-touch-hold).
-- Tombol SandFly + Y mengeja kolom sandi yang sedang diedit. Lihat [](#keyboards-passwords).
+- Tombol SandFly + Y mengeja kolom sandi yang sedang diedit, dan Tombol SandFly + C mengaktifkan atau menonaktifkan mode pengeditan. Jika Alt adalah Tombol SandFly, pintasannya adalah Tombol SandFly + Shift + Spasi dan Tombol SandFly + Shift + Enter. Lihat [](#keyboards-passwords) dan [](#keyboards-editing-mode).
 
 Untuk daftar lengkap pintasan, lihat [](#appendix-keyboard-shortcuts).
 
@@ -448,7 +448,7 @@ Pada peta tombol ponsel berkeyboard, **Telusuri emoji** adalah Tombol SandFly + 
 - Tombol Delete menghapus.
 - Enter, Escape, atau Kembali menonaktifkan mode pengeditan.
 
-Tombol ketik lainnya tidak melakukan apa pun dalam mode pengeditan. Di kolom sandi, R mengucapkan "Tidak dibacakan di kolom sandi", dan C menyalin tanpa mengucapkan teksnya. Mode pengeditan memerlukan Keyboard SandFly. Pada peta tombol ponsel berkeyboard, pintasannya adalah Tombol SandFly + C.
+Tombol ketik lainnya tidak melakukan apa pun dalam mode pengeditan. Di kolom sandi, R mengucapkan "Tidak dibacakan di kolom sandi", dan C menyalin tanpa mengucapkan teksnya. Mode pengeditan memerlukan Keyboard SandFly. Pada peta tombol ponsel berkeyboard, pintasannya adalah Tombol SandFly + C, atau Tombol SandFly + Shift + Enter jika Alt adalah Tombol SandFly.
 
 #### Koreksi otomatis dan saran kata {#keyboards-word-suggestions}
 
@@ -492,7 +492,7 @@ Untuk teks di kolom sandi, Android hanya memberikan butir kepada pembaca layar, 
 
 Teks yang ditempel atau diisi otomatis, kolom yang dikosongkan, pilihan, dan perpindahan melewati lebih dari satu karakter diucapkan seperti sebelumnya, dengan butir.
 
-**Eja kolom sandi**, di kategori perintah **Pengeditan teks**, mengeja seluruh teks kolom sandi yang sedang diedit, setiap karakter beserta posisinya, seperti "1 huruf kapital P, 2 a, 3 di, 4 1". Huruf kapital selalu diucapkan sebagai "huruf kapital". Perintah ini bekerja baik **Ucapkan karakter sandi** aktif maupun nonaktif. Di kolom teks yang bukan kolom sandi, perintah ini mengucapkan "Bukan kolom sandi". Jika Keyboard SandFly tidak digunakan di kolom teks, perintah ini mengucapkan "Memerlukan keyboard SandFly di kolom teks". Pada peta tombol ponsel berkeyboard, pintasannya adalah Tombol SandFly + Y. Di peta tombol lain, tetapkan di **Pintasan keyboard**. Anda juga dapat menetapkannya ke gerakan atau menambahkannya ke menu SandFly.
+**Eja kolom sandi**, di kategori perintah **Pengeditan teks**, mengeja seluruh teks kolom sandi yang sedang diedit, setiap karakter beserta posisinya, seperti "1 huruf kapital P, 2 a, 3 di, 4 1". Huruf kapital selalu diucapkan sebagai "huruf kapital". Perintah ini bekerja baik **Ucapkan karakter sandi** aktif maupun nonaktif. Di kolom teks yang bukan kolom sandi, perintah ini mengucapkan "Bukan kolom sandi". Jika Keyboard SandFly tidak digunakan di kolom teks, perintah ini mengucapkan "Memerlukan keyboard SandFly di kolom teks". Pada peta tombol ponsel berkeyboard, pintasannya adalah Tombol SandFly + Y, atau Tombol SandFly + Shift + Spasi jika Alt adalah Tombol SandFly. Di peta tombol lain, tetapkan di **Pintasan keyboard**. Anda juga dapat menetapkannya ke gerakan atau menambahkannya ke menu SandFly.
 
 Karakter sandi hanya diucapkan dengan dua cara ini. Karakter tersebut tidak disimpan untuk **Ulangi frasa yang terakhir diucapkan**, **Eja frasa yang terakhir diucapkan**, **Salin frasa yang terakhir diucapkan**, atau **Histori ucapan**, dan log SandFly hanya mencatat jumlah karakter di dalam kolom.
 

@@ -345,7 +345,7 @@ In alle drie keymaps:
 - Sneltoetsen met Sym, Fn of Ctrl werken ook in tekstvelden.
 - SandFly-toets + L vergrendelt of ontgrendelt aanraking in de toetsenbordtelefoon-keymap en de BlackBerry-keymap, en Shift + Z in de enkeltoets-keymap voor toetsenbordtelefoons. Zie [](#touch).
 - SandFly-toets + V houdt een aanraking vast op het gefocuste item, zoals de knop voor spraakberichten in een berichten-app. Zie [](#keyboards-touch-hold).
-- SandFly-toets + Y spelt het wachtwoordveld dat wordt bewerkt. Zie [](#keyboards-passwords).
+- SandFly-toets + Y spelt het wachtwoordveld dat wordt bewerkt, en SandFly-toets + C zet de bewerkingsmodus aan of uit. Als Alt de SandFly-toets is, zijn dit SandFly-toets + Shift + spatie en SandFly-toets + Shift + Enter. Zie [](#keyboards-passwords) en [](#keyboards-editing-mode).
 
 Zie [](#appendix-keyboard-shortcuts) voor de volledige lijst met sneltoetsen.
 
@@ -448,7 +448,7 @@ In de toetsenbordtelefoon-keymaps is **Emoji zoeken** SandFly-toets + O, en is *
 - Verwijdertoetsen verwijderen.
 - Enter, Escape of Terug zet de bewerkingsmodus uit.
 
-Andere toetsen die typen doen niets in de bewerkingsmodus. In een wachtwoordveld zegt R "Wordt niet voorgelezen in wachtwoordvelden", en kopieert C zonder de tekst uit te spreken. De bewerkingsmodus vereist het SandFly-toetsenbord. In de toetsenbordtelefoon-keymaps is de sneltoets SandFly-toets + C.
+Andere toetsen die typen doen niets in de bewerkingsmodus. In een wachtwoordveld zegt R "Wordt niet voorgelezen in wachtwoordvelden", en kopieert C zonder de tekst uit te spreken. De bewerkingsmodus vereist het SandFly-toetsenbord. In de toetsenbordtelefoon-keymaps is de sneltoets SandFly-toets + C, of SandFly-toets + Shift + Enter als Alt de SandFly-toets is.
 
 #### Autocorrectie en woordsuggesties {#keyboards-word-suggestions}
 
@@ -492,7 +492,7 @@ Android geeft schermlezers voor de tekst van een wachtwoordveld alleen opsomming
 
 Geplakte of ingevulde tekst, een gewist veld, een selectie en bewegingen over meer dan één teken worden zoals eerder uitgesproken, met opsommingstekens.
 
-**Wachtwoordveld spellen**, in de categorie **Tekstverwerking** van de opdrachten, spelt de hele tekst van het wachtwoordveld dat wordt bewerkt, elk teken met de positie, zoals "1 hoofdletter P, 2 a, 3 apenstaartje, 4 1". Hoofdletters worden altijd uitgesproken als "hoofdletter". Dit werkt of **Wachtwoordtekens uitspreken** nu aan of uit staat. In een tekstveld dat geen wachtwoordveld is, zegt SandFly "Geen wachtwoordveld"; zonder het SandFly-toetsenbord in een tekstveld "Vereist het SandFly-toetsenbord in een tekstveld". In de toetsenbordtelefoon-keymaps is de sneltoets SandFly-toets + Y. In andere keymaps wijs je de opdracht toe in **Sneltoetsen**. Je kunt de opdracht ook aan een gebaar toewijzen of aan het SandFly-menu toevoegen.
+**Wachtwoordveld spellen**, in de categorie **Tekstverwerking** van de opdrachten, spelt de hele tekst van het wachtwoordveld dat wordt bewerkt, elk teken met de positie, zoals "1 hoofdletter P, 2 a, 3 apenstaartje, 4 1". Hoofdletters worden altijd uitgesproken als "hoofdletter". Dit werkt of **Wachtwoordtekens uitspreken** nu aan of uit staat. In een tekstveld dat geen wachtwoordveld is, zegt SandFly "Geen wachtwoordveld"; zonder het SandFly-toetsenbord in een tekstveld "Vereist het SandFly-toetsenbord in een tekstveld". In de toetsenbordtelefoon-keymaps is de sneltoets SandFly-toets + Y, of SandFly-toets + Shift + spatie als Alt de SandFly-toets is. In andere keymaps wijs je de opdracht toe in **Sneltoetsen**. Je kunt de opdracht ook aan een gebaar toewijzen of aan het SandFly-menu toevoegen.
 
 Wachtwoordtekens worden alleen op deze twee manieren uitgesproken. Ze worden niet bewaard voor **Laatst uitgesproken woordgroep herhalen**, **Laatst uitgesproken woordgroep spellen**, **Laatst uitgesproken woordgroep kopiëren** of **Spraakgeschiedenis**, en SandFly logt alleen hoeveel tekens een veld heeft.
 
