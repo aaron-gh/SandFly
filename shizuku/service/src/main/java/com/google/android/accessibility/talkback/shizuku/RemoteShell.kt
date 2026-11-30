@@ -377,7 +377,42 @@ internal class RemoteShell(private val context: () -> Context?) {
     }
   }
 
+  // Touches.
+
+  private var touchscreen: VirtualTouchscreen? = null
+  private var touchscreenFailed = false
+
+  /**
+   * Plays a touch from the other phone on a touch screen of its own, so that the screen reader's
+   * touch exploration sees it. Returns false when there is no such touch screen, for the caller to
+   * inject the event instead.
+   */
+  @Synchronized
+  fun touch(event: android.view.MotionEvent): Boolean {
+    if (touchscreenFailed) return false
+    val screen = touchscreen?.takeUnless { it.idle } ?: run {
+      touchscreen?.close()
+      VirtualTouchscreen.create(context()).also {
+        touchscreen = it
+        if (it == null) touchscreenFailed = true
+      }
+    } ?: return false
+    return try {
+      screen.send(event)
+      true
+    } catch (e: IOException) {
+      Log.w(TAG, "Touch screen failed: $e")
+      screen.close()
+      touchscreen = null
+      false
+    }
+  }
+
   fun release() {
+    synchronized(this) {
+      touchscreen?.close()
+      touchscreen = null
+    }
     watchVibrations(null)
     stopAudioCapture()
     injectMicrophone(null)
