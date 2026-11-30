@@ -28,6 +28,7 @@ The first time you run **Describe screen**, SandFly shows the **Screen descripti
 - **Automatic descriptions for text in images**: SandFly reads the text in an image when focus moves to it. Choose **All images**, **Unlabelled images only** (the default) or **Don't describe images**. Text is recognized on the phone.
 - **Cyrillic text recognition**: downloads and deletes the text recognition models for languages written in Cyrillic, such as Russian, Ukrainian and Serbian. See [](#descriptions-cyrillic-text). Not on watches.
 - **Live recognition**: opens the Live recognition screen. See [](#descriptions-live-recognition). Only on devices with a camera.
+- **Take picture and describe** > **Framing guidance** (off by default) and **Turn on the torch when dark** (off by default): see [](#descriptions-take-picture-framing). Only on devices with a camera.
 
 ### Cyrillic text recognition {#descriptions-cyrillic-text}
 
@@ -113,6 +114,20 @@ Double-tap runs the action that the reading control announced until focus moves.
 3. To take another, choose **Take another picture**.
 
 SandFly asks for the camera permission the first time.
+
+#### Framing guidance {#descriptions-take-picture-framing}
+
+With **Framing guidance** on, in **Image and screen descriptions** > **Take picture and describe**, SandFly finds the text in the camera view before it takes the picture and says how to move the phone:
+
+1. Run **Take picture and describe**. SandFly says "Point the camera at the text".
+2. Follow the instructions: "Move left", "Move right", "Move up", "Move down", "Move closer", "Move farther" or "Hold still". Up and down are towards the top and bottom of the screen. An instruction is spoken when it changes, at most every 1.5 seconds.
+3. When the text is framed and the phone has been still for about a second, SandFly plays a sound and takes the picture.
+
+**Take picture** takes the picture at any time. When no text is found within 5 seconds, SandFly says "No text found" once; the picture is then taken only with **Take picture**, or once text is found and framed.
+
+The guidance uses the text that text recognition finds on the phone, a few frames each second; nothing is sent until the picture is described. It can't see the edges of a page, or text that is entirely out of view. When text recognition isn't available, SandFly says "Hold the phone steady" and takes the picture as without guidance.
+
+**Turn on the torch when dark** works with **Framing guidance** on: when the light sensor reads less than 10 lux, SandFly turns on the torch. The torch turns off when the picture is taken or the screen is left.
 
 ### AI services {#descriptions-ai-services}
 

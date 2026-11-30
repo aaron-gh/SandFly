@@ -1714,7 +1714,7 @@ With Gemini, SandFly requests as little thinking as the model allows, and reques
 
 ### Take a picture and describe it
 
-**Take picture and describe**, in **Image and screen descriptions**, takes one picture with the rear camera and describes it as **Describe image** does, with the same window for questions. **Take another picture** takes another.
+**Take picture and describe**, in **Image and screen descriptions**, takes one picture with the rear camera and describes it as **Describe image** does, with the same window for questions. **Take another picture** takes another. With **Image and screen descriptions** > **Take picture and describe** > **Framing guidance** on, text recognition on the phone finds the text in the camera view first and SandFly says "Move left", "Move closer", "Hold still" and so on, then takes the picture once the text is framed and the phone is still; **Turn on the torch when dark** turns on the torch in the dark while the screen is open.
 
 ### AI actions reading control
 
