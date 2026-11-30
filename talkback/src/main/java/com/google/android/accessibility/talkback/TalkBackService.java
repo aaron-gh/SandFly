@@ -306,6 +306,7 @@ import com.google.android.accessibility.talkback.scripting.ScriptServices;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.talkback.selector.SelectorController.SelectorEventNotifier;
+import com.google.android.accessibility.talkback.sandflyai.ProHooks;
 import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
 import com.google.android.accessibility.talkback.screenelements.ScreenElements;
 import com.google.android.accessibility.talkback.distribution.Distribution;
@@ -1453,6 +1454,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event) {
+    ProHooks.onAccessibilityEvent(event);
     // Before anything that drops the event or reads the cached root.
     if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
         || event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
@@ -1958,6 +1960,9 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** Handles a key event and returns whether it should be considered consumed. */
   protected boolean onKeyEventInternal(KeyEvent keyEvent) {
+    if (ProHooks.interceptKey(keyEvent)) {
+      return true;
+    }
     if (volumeKeyCommands != null) {
       volumeKeyCommands.onKeyEventSeen(keyEvent);
     }

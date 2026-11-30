@@ -18,7 +18,10 @@ package com.google.android.accessibility.talkback.shizuku;
 
 import android.app.PendingIntent;
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
 import com.google.android.accessibility.talkback.shizuku.IClipboardWatcher;
+import com.google.android.accessibility.talkback.shizuku.IVibrationWatcher;
 import com.google.android.accessibility.talkback.shizuku.IVolumeKeyCommandListener;
 
 /**
@@ -122,4 +125,35 @@ interface IShizukuGrants {
      * root. Android then refuses the calls made with the shell's package, such as the shortcuts.
      */
     boolean runsAsRoot() = 16;
+
+    /**
+     * Injects a touch screen event from another device under remote control, as if the screen had
+     * been touched. Returns null if it worked, or what went wrong.
+     */
+    String injectMotion(in MotionEvent event) = 17;
+
+    /** Injects a key event from another device under remote control. Returns null if it worked. */
+    String injectKey(in KeyEvent event) = 18;
+
+    /**
+     * Tells [watcher] each time a vibrator of the device starts or stops. Null stops telling the
+     * watcher told before. Returns null if it worked, or what went wrong.
+     */
+    String watchVibrations(IVibrationWatcher watcher) = 19;
+
+    /**
+     * Starts recording everything the device plays, other than the audio of the app [excludeUid],
+     * while it still plays: 48 kHz 16-bit stereo PCM in the returned pipe, until the pipe is closed
+     * or [stopAudioCapture]. Null if it can't start.
+     */
+    ParcelFileDescriptor captureAudio(int excludeUid) = 20;
+
+    /** Stops the recording started by [captureAudio]. */
+    void stopAudioCapture() = 21;
+
+    /**
+     * Gives apps that record the microphone the audio read from [pcm] in its place: 48 kHz 16-bit
+     * mono PCM, until the pipe ends. Null stops. Returns null if it worked, or what went wrong.
+     */
+    String injectMicrophone(in ParcelFileDescriptor pcm) = 22;
 }

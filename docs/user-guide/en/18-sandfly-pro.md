@@ -6,6 +6,7 @@ SandFly Pro is a paid add-on that adds AI features to SandFly:
 - Screen recognition: finds the buttons and other elements that an app draws without making them accessible, and adds them as items that you can read, touch and activate. See [](#pro-screen-recognition).
 - The script agent: writes a SandFly script from a description of what it should do, for you to review in the script builder. See [](#pro-scripts).
 - SandFly Pro as an AI service: image and screen descriptions, questions, Live recognition and translation without an API key of your own. See [](#pro-ai-service).
+- Remote control: controls another phone that runs SandFly, which doesn't need SandFly Pro. See [](#pro-remote).
 
 SandFly Pro needs an internet connection. The AI agent, screen recognition and the script agent need Android 11 or later. Each code has a monthly usage limit. See [](#pro-usage).
 
@@ -193,3 +194,31 @@ While the script is built, the notification **SandFly Pro is building a script**
 To change a built script, choose **Change with SandFly Pro** on its page or in the script builder.
 
 Building a script uses much more of the monthly usage limit than an agent task. One script can use a large part of it. Each script has a spending limit of its own: when it is reached, the agent saves what works and finishes, and the summary lists what isn't done. For scripts and the script builder, see [](#scripts).
+
+### Remote control {#pro-remote}
+
+Remote control lets this phone control another phone that runs SandFly. Only the controlling phone needs SandFly Pro. Both phones need Android 11 or later and an internet connection. The phones connect through the SandFly Pro server, which passes on data that is encrypted end to end: the server can't read it. Remote control doesn't count toward the usage limit.
+
+On the phone to be controlled:
+
+1. Go to **SandFly Pro** > **Remote control** and choose **Allow remote control**, or run the command **Allow remote control**. SandFly says a 12-character code, and a notification shows it.
+2. Give the code to the person who controls the phone. **Copy code** copies it. The code expires after 10 minutes if nobody connects.
+
+On the controlling phone:
+
+1. Go to **SandFly Pro** > **Remote control** and choose **Control another phone**, or run the command **Remote control**.
+2. Type the code and choose **Connect**. The remote control screen opens.
+
+While the remote control screen is in front, input goes to the other phone. The command **Remote control** opens the remote control menu, which switches between the modes, turns the microphone on and off, closes the remote control screen and disconnects. The connection stays when the screen is closed; the notification opens it again.
+
+- **Screen mode:** the remote control screen shows the windows of the other phone. Read and navigate them with your own gestures, keys and commands. Activating, scrolling, expanding and other actions happen on the other phone, and the screen updates as the other phone changes. **Back**, **Home**, **Overview**, **Notifications** and the other system commands run on the other phone. Activating a text field also opens **Type on the other phone**, which sets the field's text. With **Move focus on the other phone** on, the other phone's SandFly focus follows yours.
+- **Commands mode:** every SandFly command, from a gesture, key or braille display, runs on the other phone as its SandFly runs it. What the other phone speaks, its sounds and vibrations, and what its braille display shows play on this phone, in this phone's voice and on this phone's braille display. Pausing and turning off SandFly stay on this phone.
+- **Touch mode:** every touch and key goes to the other phone as it is made, and its SandFly reads it as its own gestures, with its own gesture settings. All audio of the other phone and its vibrations play on this phone. With **Turn on microphone** in the menu, apps on the other phone record this phone's microphone. Hold volume down to leave touch mode. Touch mode needs Shizuku or root on the other phone, with SandFly allowed.
+
+**Stop remote control**, in the notification of the controlled phone, ends the session. **Disconnect**, in the notification of the controlling phone, ends it too. A dropped connection reconnects for up to 2 minutes.
+
+Settings for the controlling phone, in **SandFly Pro** > **Remote control**:
+
+- **Move focus on the other phone**: in screen mode, the other phone's SandFly focus follows yours.
+- **Compressed audio**: audio in touch mode is compressed, which uses less data. Off sends uncompressed audio.
+- **Audio buffer**: how much audio is held against network delays. **Automatic** follows the network.

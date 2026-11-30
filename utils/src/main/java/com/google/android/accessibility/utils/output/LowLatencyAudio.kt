@@ -899,6 +899,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         return false
       }
     if (count != buffer.size) return false
+    OutputMirror.audio(this, buffer, sampleRate)
     lastWrite = SystemClock.uptimeMillis()
     waking = false
     try {

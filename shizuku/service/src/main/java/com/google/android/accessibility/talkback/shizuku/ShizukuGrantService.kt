@@ -72,8 +72,56 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
   }
 
   override fun destroy() {
+    remote.release()
     exitProcess(0)
   }
+
+  /** A context that names the shell's package, for services that check it against the user ID. */
+  @android.annotation.SuppressLint("NewApi")
+  private fun shellNamedContext(): Context? {
+    val base = context ?: return null
+    return object : ContextWrapper(base) {
+      override fun getPackageName(): String = SHELL_PACKAGE
+
+      override fun getOpPackageName(): String = SHELL_PACKAGE
+
+      override fun getAttributionSource(): android.content.AttributionSource =
+        android.content.AttributionSource.Builder(android.os.Process.myUid())
+          .setPackageName(SHELL_PACKAGE)
+          .build()
+    }
+  }
+
+  private val remote = RemoteShell { shellNamedContext() }
+
+  override fun injectMotion(event: MotionEvent?): String? {
+    if (event == null) return "No event"
+    event.source = InputDevice.SOURCE_TOUCHSCREEN
+    return inject(event)
+  }
+
+  override fun injectKey(event: android.view.KeyEvent?): String? {
+    if (event == null) return "No event"
+    return inject(event)
+  }
+
+  private fun inject(event: InputEvent): String? =
+    try {
+      val injected = inputManager().let { (manager, inject) -> inject.invoke(manager, event, INJECT_ASYNC) }
+      if (injected == false) "Not injected" else null
+    } catch (e: InvocationTargetException) {
+      e.targetException.toString()
+    } catch (e: Throwable) {
+      e.toString()
+    }
+
+  override fun watchVibrations(watcher: IVibrationWatcher?): String? = remote.watchVibrations(watcher)
+
+  override fun captureAudio(excludeUid: Int): ParcelFileDescriptor? = remote.captureAudio(excludeUid)
+
+  override fun stopAudioCapture() = remote.stopAudioCapture()
+
+  override fun injectMicrophone(pcm: ParcelFileDescriptor?): String? = remote.injectMicrophone(pcm)
 
   private var screenOffVolumeKeys: ScreenOffVolumeKeyCapture? = null
 

@@ -170,6 +170,7 @@ import com.google.android.accessibility.talkback.applauncher.BrailleScreenInputH
 import com.google.android.accessibility.talkback.braillecommands.BrailleCommands;
 import com.google.android.accessibility.talkback.handwriting.HandwritingAppLauncher;
 import com.google.android.accessibility.talkback.handwriting.HandwritingCommand;
+import com.google.android.accessibility.talkback.sandflyai.ProHooks;
 import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
 import com.google.android.accessibility.talkback.speech.LanguageSwitchCommands;
 import com.google.android.accessibility.talkback.selector.ReadingControlLists;
@@ -408,6 +409,9 @@ public class GestureController {
   }
 
   public void performAction(String action, EventId eventId) {
+    if (ProHooks.interceptCommand(action)) {
+      return;
+    }
     if (isInputOverlayShown() && !runsOverInputOverlay(action) && !runsOverBrailleKeyboard(action)) {
       // A window would open over the braille keyboard, braille input or handwriting.
       LogUtils.d(LOG_TAG, "Not run over an input overlay: [%s]", action);

@@ -67,6 +67,7 @@ import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.talkback.trainingcommon.TrainingActivity;
 import com.google.android.accessibility.talkback.tutorial.TutorialHooks;
+import com.google.android.accessibility.talkback.sandflyai.ProHooks;
 import com.google.android.accessibility.utils.AccessibilityEventListener;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.Performance;
@@ -1317,6 +1318,9 @@ public class KeyComboManager
    * one, otherwise as a gesture would run it.
    */
   private void performCommandFromKeyboard(String command, @Nullable EventId eventId) {
+    if (ProHooks.interceptCommand(command)) {
+      return;
+    }
     @Nullable
     TalkBackPhysicalKeyboardShortcut action = Commands.keyboardActionFor(context, command);
     if (action != null) {
