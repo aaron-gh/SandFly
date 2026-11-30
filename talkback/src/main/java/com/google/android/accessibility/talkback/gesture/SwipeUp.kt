@@ -30,8 +30,8 @@ import com.google.android.accessibility.utils.monitor.ScreenMonitor
  * SandFly's own swipe up, sent to what is in front as it is; see [SyntheticTouches]. On the lock
  * screen, two fingers unlock it or show the PIN, pattern or password, for the Home gesture of the
  * VoiceOver layout, as Home does on an iPhone. On the home screen, one finger opens the apps list,
- * as a two-finger swipe passed to the launcher does, for when SandFly takes two-finger swipes; a
- * swipe down there opens the notification shade where the launcher does that.
+ * as a two-finger swipe passed to the launcher does, for the gesture of a scroll up; a swipe down
+ * there opens the notification shade where the launcher does that.
  */
 class SwipeUp(private val service: AccessibilityService) {
   private val handler = Handler(Looper.getMainLooper())
