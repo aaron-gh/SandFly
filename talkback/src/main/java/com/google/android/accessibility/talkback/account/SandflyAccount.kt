@@ -131,7 +131,7 @@ object SandflyAccount {
     return try {
       request(method, path, token, body)
     } catch (e: AccountException) {
-      if (e.code == "token") forget(context)
+      if (e.code == "token" || e.code == "account_banned") forget(context)
       throw e
     }
   }
