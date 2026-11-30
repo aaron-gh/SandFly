@@ -209,6 +209,7 @@ internal class RemoteShell(private val context: () -> Context?) {
         policy.javaClass.getMethod("createAudioRecordSink", mix.javaClass).invoke(policy, mix)
           as AudioRecord
       record.startRecording()
+      Log.i(TAG, "Recording what other apps play, state ${record.recordingState}")
       capturePolicy = policy
       val (read, write) = ParcelFileDescriptor.createPipe()
       captureThread =
