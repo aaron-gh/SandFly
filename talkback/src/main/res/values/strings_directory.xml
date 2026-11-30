@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- The SandFly directory, where SandFly users upload scripts and sound themes. Title of its screens and entries in Scripts and Sound themes. [CHAR LIMIT=NONE] -->
+    <!-- The SandFly directory, where SandFly users upload scripts, sound themes, macros, gesture profiles, keymaps and the gestures of apps. Title of its screens and entries on those screens. [CHAR LIMIT=NONE] -->
     <string name="sandfly_directory">SandFly directory</string>
     <!-- Where a script to install comes from, in the question before installing. [CHAR LIMIT=NONE] -->
     <string name="script_from_directory">From the SandFly directory.</string>
-    <!-- Action on a script or sound theme that uploads it to the SandFly directory. [CHAR LIMIT=NONE] -->
+    <!-- Action on a script, sound theme, macro, gesture profile, keymap or app that uploads it to the SandFly directory. [CHAR LIMIT=NONE] -->
     <string name="directory_upload">Upload to the SandFly directory</string>
     <!-- Shown while an upload runs. [CHAR LIMIT=NONE] -->
     <string name="directory_uploading">Uploading</string>
@@ -92,4 +92,32 @@
     </plurals>
     <!-- [CHAR LIMIT=NONE] -->
     <string name="sound_themes_up_to_date">All sound themes are up to date</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_macro">Macro</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_gesture_profile">Gesture profile</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_keymap">Keymap</string>
+    <!-- An upload with the gestures and keyboard shortcuts that run other commands in one app. [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_app">Gestures and keyboard shortcuts in an app</string>
+    <!-- Title of the dialog before uploading a macro, gesture profile, keymap or app's gestures, with its name. [CHAR LIMIT=NONE] -->
+    <string name="directory_upload_title">Upload <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <!-- Label of the field for an upload's description. [CHAR LIMIT=NONE] -->
+    <string name="directory_description">Description</string>
+    <!-- Shown after uploading a macro, gesture profile, keymap or app's gestures, with its name and version number. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploaded_item">Uploaded <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, version <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <!-- The upload is the same as the account's last upload of it. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_unchanged">The same as the version in the directory.</string>
+    <!-- Before installing from the directory: the macros, gesture profiles, keymaps or apps on the phone with the same names that it replaces. [CHAR LIMIT=NONE] -->
+    <string name="directory_replaces">Replaces on this phone: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <!-- Button that installs from the directory and replaces items with the same names. [CHAR LIMIT=NONE] -->
+    <string name="directory_replace">Replace</string>
+    <!-- Category with newer versions of items installed or uploaded on this phone. [CHAR LIMIT=NONE] -->
+    <string name="directory_updates_category">Updates</string>
+    <!-- A directory item's version. [CHAR LIMIT=NONE] -->
+    <string name="directory_version">Version <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <!-- A directory item installed or uploaded on this phone, at the version in the directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_installed_version">Version <xliff:g id="version" example="2">%1$s</xliff:g>, installed</string>
+    <!-- A newer version of a directory item installed or uploaded on this phone. [CHAR LIMIT=NONE] -->
+    <string name="directory_update_available">Version <xliff:g id="version" example="3">%1$s</xliff:g> available, version <xliff:g id="installed" example="2">%2$s</xliff:g> installed</string>
 </resources>

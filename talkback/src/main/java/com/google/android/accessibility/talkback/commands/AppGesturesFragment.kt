@@ -22,6 +22,8 @@ import android.os.Bundle
 import androidx.preference.PreferenceGroup
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.backup.ItemDirectory
+import com.google.android.accessibility.talkback.backup.ItemDirectoryFragment
 import com.google.android.accessibility.talkback.backup.ItemFileLauncher
 import com.google.android.accessibility.talkback.backup.ItemFiles
 import com.google.android.accessibility.talkback.gesture.AppGestures
@@ -33,6 +35,7 @@ import com.google.android.accessibility.talkback.preference.base.KeyboardShortcu
 import com.google.android.accessibility.utils.SettingsUtils
 import com.google.android.accessibility.utils.monitor.ScreenMonitor
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity
+import com.google.android.accessibility.talkback.scripting.DirectoryKind
 
 /**
  * Gestures > Gestures in apps, and Keyboard shortcuts > Keyboard shortcuts in apps: the apps in
@@ -60,6 +63,9 @@ class AppGesturesFragment : NotificationCodeFragment(R.string.title_pref_app_ges
         screen.action(getString(R.string.item_file_export)) {
           files.export(getTitle().toString()) { ItemFiles.exportApps(it) }
         }
+      }
+      screen.link(getString(R.string.sandfly_directory), null, ItemDirectoryFragment::class.java) {
+        putString(ItemDirectoryFragment.ARG_KIND, DirectoryKind.APP.api)
       }
     }
     apps.entries
@@ -142,6 +148,18 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
     if (ItemFileLauncher.isAvailable && app != null) {
       screen.action(getString(R.string.item_file_export)) {
         files.export(getTitle().toString()) { ItemFiles.exportApps(it, setOf(packageName)) }
+      }
+      screen.action(getString(R.string.directory_upload)) {
+        ItemDirectory.upload(this, DirectoryKind.APP, packageName, getTitle().toString(), null) {
+          ItemFiles.exportApps(it, setOf(packageName))
+        }
+      }
+    }
+    if (ItemFileLauncher.isAvailable) {
+      // Others' gestures and keyboard shortcuts for this app.
+      screen.link(getString(R.string.sandfly_directory), null, ItemDirectoryFragment::class.java) {
+        putString(ItemDirectoryFragment.ARG_KIND, DirectoryKind.APP.api)
+        putString(ItemDirectoryFragment.ARG_QUERY, packageName)
       }
     }
     // Gestures for this app opens the screen of an app that has no gestures of its own yet.

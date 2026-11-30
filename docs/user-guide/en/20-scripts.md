@@ -57,7 +57,7 @@ Select a source to list its scripts. Select a script to download it and open the
 
 #### SandFly directory {#scripts-directory}
 
-The SandFly directory holds scripts and sound themes that SandFly users upload. **Scripts** > **SandFly directory** lists its scripts by name, with their version, whether SandFly signed them, who uploaded them and their description. **Search** finds scripts by name, author, uploader or description; **Show more** loads the next 50.
+The SandFly directory holds scripts, sound themes and SandFly items such as macros that SandFly users upload; for items, see [](#profiles-item-directory). **Scripts** > **SandFly directory** lists its scripts by name, with their version, whether SandFly signed them, who uploaded them and their description. **Search** finds scripts by name, author, uploader or description; **Show more** loads the next 50.
 
 Select a script, then:
 

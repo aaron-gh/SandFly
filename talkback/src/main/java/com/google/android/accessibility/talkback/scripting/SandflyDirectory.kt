@@ -17,8 +17,11 @@
 package com.google.android.accessibility.talkback.scripting
 
 import android.content.Context
+import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.account.AccountDialogs
 import com.google.android.accessibility.talkback.account.AccountException
 import com.google.android.accessibility.talkback.account.SandflyAccount
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -29,13 +32,17 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
-/** What the SandFly directory lists. */
-enum class DirectoryKind(val api: String) {
-  SCRIPT("script"),
-  THEME("theme"),
+/** What the SandFly directory lists, and the name of each kind of upload. */
+enum class DirectoryKind(val api: String, val title: Int) {
+  SCRIPT("script", R.string.directory_kind_script),
+  THEME("theme", R.string.directory_kind_theme),
+  MACRO("macro", R.string.directory_kind_macro),
+  GESTURE_PROFILE("gesture_profile", R.string.directory_kind_gesture_profile),
+  KEYMAP("keymap", R.string.directory_kind_keymap),
+  APP("app", R.string.directory_kind_app),
 }
 
-/** A script or sound theme in the SandFly directory, at its current version. */
+/** An item in the SandFly directory, at its current version. */
 data class DirectoryItem(
   val id: String,
   val kind: DirectoryKind,
@@ -56,8 +63,9 @@ data class DirectoryItem(
 data class DirectoryPage(val items: List<DirectoryItem>, val more: Boolean)
 
 /**
- * The SandFly directory: scripts and sound themes that SandFly users upload, on SandFly's server.
- * Browsing and downloading need no account; uploading needs a SandFly account.
+ * The SandFly directory: scripts, sound themes and SandFly items such as macros that SandFly users
+ * upload, on SandFly's server. Browsing and downloading need no account; uploading needs a SandFly
+ * account.
  */
 object SandflyDirectory {
   private const val SERVER = SandflyAccount.SERVER
@@ -68,6 +76,23 @@ object SandflyDirectory {
   private const val READ_TIMEOUT_MS = 60_000
   private const val MAX_ANSWER_BYTES = 4 * 1024 * 1024
   private const val MAX_IDS = 200
+
+  /** Compares two versions number by number; missing numbers count as 0. */
+  fun compareVersions(a: String, b: String): Int {
+    val x = numbers(a)
+    val y = numbers(b)
+    for (i in 0 until maxOf(x.size, y.size)) {
+      val c = (x.getOrNull(i) ?: 0L).compareTo(y.getOrNull(i) ?: 0L)
+      if (c != 0) return c
+    }
+    return 0
+  }
+
+  private fun numbers(version: String): List<Long> =
+    NUMBER.findAll(version).take(MAX_PARTS).mapNotNull { it.value.take(18).toLongOrNull() }.toList()
+
+  private val NUMBER = Regex("\\d+")
+  private const val MAX_PARTS = 8
 
   /** The origin kept with a script or theme installed from the directory item [id]. */
   fun originOf(id: String): String = ORIGIN + SEPARATOR + id
@@ -124,7 +149,7 @@ object SandflyDirectory {
     authorized(context, "DELETE", "/directory/item?id=" + encode(id), null)
   }
 
-  /** Uploads the script or theme in [file] as [kind]. */
+  /** Uploads the item of [kind] in [file]. */
   @Throws(IOException::class)
   fun upload(context: Context, kind: DirectoryKind, file: File): DirectoryItem {
     val token = SandflyAccount.token(context) ?: throw AccountException("token", 401, JSONObject())
@@ -136,6 +161,23 @@ object SandflyDirectory {
         throw e
       }
     return item(answer.getJSONObject("item")) ?: throw IOException("The answer could not be read")
+  }
+
+  /** What a failed directory request means, for the person. */
+  fun messageOf(context: Context, error: Throwable): String {
+    if (error !is AccountException) return AccountDialogs.messageOf(context, error)
+    val details = error.details
+    return when (error.code) {
+      "banned" -> context.getString(R.string.directory_error_banned)
+      "taken" -> context.getString(R.string.directory_error_taken)
+      "removed" -> context.getString(R.string.directory_error_removed)
+      "version" -> context.getString(R.string.directory_error_version, details.optString("current"))
+      "unchanged" -> context.getString(R.string.directory_error_unchanged)
+      "duplicate" -> context.getString(R.string.directory_error_duplicate, details.optString("of"))
+      "large" -> context.getString(R.string.directory_error_large)
+      "invalid" -> context.getString(R.string.directory_error_invalid, details.optString("message"))
+      else -> AccountDialogs.messageOf(context, error)
+    }
   }
 
   private fun authorized(context: Context, method: String, path: String, body: JSONObject?): JSONObject {
@@ -236,4 +278,16 @@ object SandflyDirectory {
   private fun JSONObject.text(key: String): String? = if (isNull(key)) null else optString(key).ifEmpty { null }
 
   private fun encode(text: String): String = URLEncoder.encode(text, "UTF-8").replace("+", "%20")
+}
+
+/** Reads at most [limit] bytes. */
+fun InputStream.readAtMost(limit: Int): ByteArray {
+  val out = ByteArrayOutputStream()
+  val buffer = ByteArray(16 * 1024)
+  while (out.size() < limit) {
+    val read = read(buffer, 0, minOf(buffer.size, limit - out.size()))
+    if (read < 0) break
+    out.write(buffer, 0, read)
+  }
+  return out.toByteArray()
 }
