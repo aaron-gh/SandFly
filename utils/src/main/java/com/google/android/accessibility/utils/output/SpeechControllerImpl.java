@@ -376,8 +376,24 @@ public class SpeechControllerImpl implements SpeechController {
     popupVoice = voice;
   }
 
+  /** The voice the caller of an incoming call is said with, or null for the speech engine. */
+  private volatile @Nullable CommandVoice callerVoice;
+
+  /** Sets the voice profile that items flagged {@link FeedbackItem#FLAG_CALLER_FEEDBACK} use. */
+  public void setCallerVoice(@Nullable CommandVoice voice) {
+    callerVoice = voice;
+  }
+
   /** The voice profile that {@code item} is said with, or null for the speech engine. */
   private @Nullable CommandVoice profileVoiceFor(FeedbackItem item) {
+    if (item.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)) {
+      // The caller has its own voice. Without one, Say caller, which is also command feedback, is
+      // said in the command feedback voice, and the rest in SandFly's.
+      final CommandVoice caller = callerVoice;
+      if (caller != null && caller.isActive()) {
+        return caller;
+      }
+    }
     if (item.hasFlag(FeedbackItem.FLAG_COMMAND_FEEDBACK)) {
       return commandVoice;
     }
@@ -1742,7 +1758,8 @@ public class SpeechControllerImpl implements SpeechController {
         // Always flush if current item interrupted.
         item.setFlushGlobalTtsQueue(true);
         if (currentFeedbackItem.hasFlag(FeedbackItem.FLAG_COMMAND_FEEDBACK)
-            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_POPUP_FEEDBACK)) {
+            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_POPUP_FEEDBACK)
+            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)) {
           stopCommandVoice(/* includingOverSpeech= */ false);
         }
         notifyItemInterrupted(currentFeedbackItem);
@@ -2477,9 +2494,25 @@ public class SpeechControllerImpl implements SpeechController {
     final float volume = speechVolume * parseFloatParam(params, SpeechParam.VOLUME, 1);
 
     // Utterance ID, stream, and volume override item params.
-    final int stream = FailoverTextToSpeech.getSpeechAudioStream(mContext);
+    // The caller of a call can have a volume of its own, in SandFly's voice and in its fallback.
+    final @Nullable String callerStream =
+        feedbackItem.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)
+            ? FailoverTextToSpeech.callerStream(mContext)
+            : null;
+    final int stream =
+        callerStream == null
+            ? FailoverTextToSpeech.getSpeechAudioStream(mContext)
+            : FailoverTextToSpeech.audioStreamOf(callerStream);
+    // The volume of the caller goes with the text to whichever voice says it.
+    final @Nullable Integer callerUsage =
+        callerStream == null ? null : FailoverTextToSpeech.usageForStream(callerStream);
     params.put(Engine.KEY_PARAM_UTTERANCE_ID, feedbackItem.getUtteranceId());
     params.put(Engine.KEY_PARAM_STREAM, String.valueOf(stream));
+    if (callerStream != null) {
+      params.put(
+          FailoverTextToSpeech.SPEECH_PARAM_USAGE,
+          String.valueOf(FailoverTextToSpeech.usageForStream(callerStream)));
+    }
     params.put(Engine.KEY_PARAM_VOLUME, String.valueOf(volume));
     HashMap<String, Integer> customFlags = new HashMap<>();
 
@@ -2593,6 +2626,7 @@ public class SpeechControllerImpl implements SpeechController {
               && feedbackItem.hasFlag(
                   FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP),
           preventDeviceSleep,
+          callerUsage,
           () ->
               failoverTts.speak(
                   commandText,
@@ -2651,6 +2685,8 @@ public class SpeechControllerImpl implements SpeechController {
    * @param replacesEarlier whether the item is a popup that replaces the popup before it
    * @param holdScreen whether the screen is kept on while the voice says it, as SandFly's voice
    *     would; not for speech said over SandFly's speech, which ends at once in the queue
+   * @param usage the audio usage the voice plays the fragment with, such as the volume of the
+   *     caller of a call, or null for the one of SandFly's speech
    * @param fallback says the fragment in SandFly's voice, when the command voice can't
    * @return false if there is no command voice, so the speech engine says the fragment
    */
@@ -2661,6 +2697,7 @@ public class SpeechControllerImpl implements SpeechController {
       boolean flush,
       boolean replacesEarlier,
       boolean holdScreen,
+      @Nullable Integer usage,
       Runnable fallback) {
     if (voice == null || !voice.isActive()) {
       return false;
@@ -2684,6 +2721,7 @@ public class SpeechControllerImpl implements SpeechController {
     }
     voice.say(
         text,
+        usage,
         new CommandVoice.Callback() {
           @Override
           public void onStart() {
@@ -2746,6 +2784,10 @@ public class SpeechControllerImpl implements SpeechController {
     final CommandVoice popup = popupVoice;
     if (popup != null) {
       popup.stop(includingOverSpeech);
+    }
+    final CommandVoice caller = callerVoice;
+    if (caller != null) {
+      caller.stop(includingOverSpeech);
     }
   }
 

@@ -47,8 +47,12 @@ public interface CommandVoice {
    */
   boolean isOverSpeech();
 
-  /** Says {@code text}. {@code callback} is told how it ended. */
-  void say(CharSequence text, @Nullable Callback callback);
+  /**
+   * Says {@code text}. {@code usage} is the audio usage to play it with, such as the volume of the
+   * caller of a call, or null for the one of SandFly's speech. {@code callback} is told how it
+   * ended.
+   */
+  void say(CharSequence text, @Nullable Integer usage, @Nullable Callback callback);
 
   /**
    * Stops what the voice is saying, and nothing else that the voice profile says, such as
