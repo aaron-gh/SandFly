@@ -37,13 +37,16 @@ import java.nio.ByteOrder
  *
  * A HID multi-touch digitizer of [MAX_CONTACTS] contacts, positions 0 to [MAX_POSITION] across the
  * display in its natural orientation. The kernel's hid-multitouch driver turns its reports into
- * multi-touch events. The device goes once it has had no touches for [IDLE_MS].
+ * multi-touch events. The device goes when touch mode ends, with the audio recording, or after [IDLE_MS] without touches.
  */
 internal class VirtualTouchscreen private constructor(
   private val context: Context?,
-  private val output: FileOutputStream,
-  private val input: FileInputStream,
+  // Kept for the device's life: once collected, it closes the descriptor that the streams share,
+  // and the kernel removes the touch screen.
+  private val file: java.io.RandomAccessFile,
 ) {
+  private val output = FileOutputStream(file.fd)
+  private val input = FileInputStream(file.fd)
   @Volatile private var closed = false
   @Volatile private var lastUse = SystemClock.uptimeMillis()
   private val reader = Thread({ readLoop() }, "VirtualTouchscreen").apply { isDaemon = true }
@@ -142,8 +145,7 @@ internal class VirtualTouchscreen private constructor(
     } catch (e: IOException) {}
     closed = true
     try {
-      output.close()
-      input.close()
+      file.close()
     } catch (e: IOException) {}
   }
 
@@ -151,7 +153,7 @@ internal class VirtualTouchscreen private constructor(
     private const val TAG = "VirtualTouchscreen"
     const val MAX_CONTACTS = 10
     private const val MAX_POSITION = 32767
-    const val IDLE_MS = 60_000L
+    const val IDLE_MS = 30 * 60_000L
     private const val UHID_DESTROY = 1
     private const val UHID_GET_REPORT = 9
     private const val UHID_GET_REPORT_REPLY = 10
@@ -210,7 +212,7 @@ internal class VirtualTouchscreen private constructor(
       try {
         // One descriptor, read and written: the device belongs to the descriptor that made it.
         val file = java.io.RandomAccessFile("/dev/uhid", "rw")
-        val screen = VirtualTouchscreen(context, FileOutputStream(file.fd), FileInputStream(file.fd))
+        val screen = VirtualTouchscreen(context, file)
         val rd = descriptor()
         val create = event(UHID_CREATE2)
         create.put(fixed("SandFly remote control touch screen", 128))
