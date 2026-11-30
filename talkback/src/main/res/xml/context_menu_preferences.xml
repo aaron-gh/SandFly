@@ -94,6 +94,12 @@
             android:key="@string/pref_show_context_menu_screen_recognition_app_setting_key"
             android:order="29"
             app:singleLineTitle="false"/>
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:layout="@layout/listitem_2texts"
+            android:defaultValue="@bool/pref_show_context_menu_remote_control_default"
+            android:key="@string/pref_show_context_menu_remote_control_setting_key"
+            android:order="30"
+            app:singleLineTitle="false"/>
     </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
         android:key="@string/pref_show_context_menu_navigation_category_key"

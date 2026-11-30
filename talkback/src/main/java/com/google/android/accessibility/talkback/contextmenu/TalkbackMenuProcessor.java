@@ -921,6 +921,11 @@ public class TalkbackMenuProcessor {
         R.id.screen_recognition_app_menu,
         R.string.pref_show_context_menu_screen_recognition_app_setting_key,
         SandflyAi.COMMAND_SCREEN_RECOGNITION_IN_APP);
+    addSandflyProItem(
+        menu,
+        R.id.remote_control_menu,
+        R.string.pref_show_context_menu_remote_control_setting_key,
+        SandflyAi.COMMAND_REMOTE_CONTROL_SETTINGS);
   }
 
   private void addSandflyProItem(

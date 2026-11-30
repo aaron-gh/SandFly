@@ -64,6 +64,13 @@ interface SandflyAiFeatures {
     val syncFragment: String?
         get() = null
 
+    /** The title of the Remote control screen in the main settings, or null without one. */
+    fun remoteTitle(context: Context): String? = null
+
+    /** The class name of the fragment of the Remote control screen, or null without one. */
+    val remoteFragment: String?
+        get() = null
+
     /** The ID of the user guide heading about the module's screen [className], or null. */
     fun guideSection(className: String): String? = null
 }
@@ -74,6 +81,9 @@ object SandflyAi {
     /** SandFly Pro's commands that have SandFly menu items. */
     const val COMMAND_RECOGNIZE_SCREEN = "SFPRO_RECOGNIZE_SCREEN"
     const val COMMAND_SCREEN_RECOGNITION_IN_APP = "SFPRO_SCREEN_RECOGNITION_IN_APP"
+
+    /** Opens the Remote control screen. */
+    const val COMMAND_REMOTE_CONTROL_SETTINGS = "SFPRO_REMOTE_SETTINGS"
 
     /** Opens the text field for an agent task. */
     const val COMMAND_TYPE_AGENT_TASK = "SFPRO_TYPE_AI_AGENT_TASK"

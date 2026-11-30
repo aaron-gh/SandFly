@@ -341,6 +341,8 @@ object SettingsIndex {
     if (visited.add(fragment)) {
       xmlOf(fragment)?.let { queue += Screen(fragment, it, listOf(title), Bundle()) }
     }
+    val remoteTitle = features.remoteTitle(context) ?: return
+    entries += Entry(remoteTitle, null, emptyList(), root, Bundle(), "pref_sandfly_remote_screen")
   }
 
   /**
@@ -539,6 +541,10 @@ object SettingsIndex {
     hideIf(
       SandflyAi.COMMAND_SCREEN_RECOGNITION_IN_APP !in proCommands,
       R.string.pref_show_context_menu_screen_recognition_app_setting_key,
+    )
+    hideIf(
+      SandflyAi.COMMAND_REMOTE_CONTROL_SETTINGS !in proCommands,
+      R.string.pref_show_context_menu_remote_control_setting_key,
     )
 
     // DeveloperPrefFragment. The version is shown there, or as the screen's subtitle.

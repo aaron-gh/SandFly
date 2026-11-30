@@ -166,6 +166,26 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     ai.setFragment(features.getSettingsFragment());
     ai.setOrder(order);
     screen.addPreference(ai);
+    // Remote control, which the controlled phone uses without SandFly Pro, has a screen of its own.
+    String remoteFragment = features.getRemoteFragment();
+    String remoteTitle = features.remoteTitle(context);
+    if (remoteFragment == null || remoteTitle == null) {
+      return;
+    }
+    int remoteOrder = order == Preference.DEFAULT_ORDER ? order : order + 1;
+    for (int i = 0; i < screen.getPreferenceCount(); i++) {
+      Preference preference = screen.getPreference(i);
+      if (preference != ai && remoteOrder != Preference.DEFAULT_ORDER && preference.getOrder() >= remoteOrder) {
+        preference.setOrder(preference.getOrder() + 1);
+      }
+    }
+    AccessibilitySuitePreference remote = new AccessibilitySuitePreference(context);
+    remote.setKey("pref_sandfly_remote_screen");
+    remote.setPersistent(false);
+    remote.setTitle(remoteTitle);
+    remote.setFragment(remoteFragment);
+    remote.setOrder(remoteOrder);
+    screen.addPreference(remote);
   }
 
   @Override
