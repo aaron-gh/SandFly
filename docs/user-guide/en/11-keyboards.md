@@ -437,9 +437,9 @@ Double presses don't apply in password fields.
 3. Press the arrow keys, or Tab and Shift + Tab, to move through the matches. SandFly reads each match with its position, such as "1 of 5".
 4. Press Enter to type the character.
 
-Backspace deletes the last letter typed, and closes the list when nothing is typed. Back or Escape closes the list. If the SandFly keyboard isn't in use in a text field, the commands say "Needs the SandFly keyboard in a text field".
+Alt + Space switches between emoji search and the symbol list. Backspace deletes the last letter typed, and closes the list when nothing is typed. Back or Escape closes the list. If the SandFly keyboard isn't in use in a text field, the commands say "Needs the SandFly keyboard in a text field".
 
-In the keyboard phone keymaps, **Search emoji** is SandFly key + O, and **Choose a symbol** is Alt + Space while editing. On the Zinwa Q25, Alt + Space opens the symbol list too. In other keymaps, you can assign them in **Keyboard shortcuts**, in the **Text editing** category.
+In the keyboard phone keymaps, **Search emoji** is SandFly key + O, and **Choose a symbol** is Alt + Space while editing. On the Zinwa Q25, Alt + Space opens the symbol list too. Where the SandFly key is Alt, SandFly key + O types a character in a text field; press Alt + Space, then Alt + Space again for emoji search. In other keymaps, you can assign them in **Keyboard shortcuts**, in the **Text editing** category.
 
 #### Editing mode {#keyboards-editing-mode}
 

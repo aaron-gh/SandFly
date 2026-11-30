@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.keyboard
 
+import android.view.KeyEvent
 import com.google.android.accessibility.talkback.keyboard.CharacterChooser.Item
 import com.google.android.accessibility.talkback.keyboard.CharacterChooser.Kind
 import org.junit.Assert.assertEquals
@@ -82,5 +83,18 @@ class CharacterChooserTest {
   @Test
   fun deleteWithNothingTypedClosesNothing() {
     assertFalse(CharacterChooser(Kind.SYMBOL, items, recent = emptyList()).deleteLast())
+  }
+
+  @Test
+  fun altSpaceSwitchesBetweenTheLists() {
+    assertEquals(Kind.SYMBOL, Kind.EMOJI.other)
+    assertEquals(Kind.EMOJI, Kind.SYMBOL.other)
+    val space = KeyEvent.KEYCODE_SPACE
+    assertTrue(CharacterChooser.isSwitchKey(space, KeyEvent.META_ALT_ON or KeyEvent.META_ALT_LEFT_ON, ' '.code))
+    assertTrue(CharacterChooser.isSwitchKey(space, KeyEvent.META_ALT_ON or KeyEvent.META_ALT_RIGHT_ON, 0))
+    assertTrue(CharacterChooser.isSwitchKey(space, 0, CharacterChooser.Q25_SYMBOL_CHARACTER))
+    assertFalse(CharacterChooser.isSwitchKey(space, 0, ' '.code))
+    assertFalse(CharacterChooser.isSwitchKey(space, KeyEvent.META_SHIFT_ON, ' '.code))
+    assertFalse(CharacterChooser.isSwitchKey(KeyEvent.KEYCODE_O, KeyEvent.META_ALT_ON, '&'.code))
   }
 }
