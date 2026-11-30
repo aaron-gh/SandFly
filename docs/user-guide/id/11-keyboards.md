@@ -427,9 +427,9 @@ Penekanan dua kali tidak berlaku di kolom sandi.
 3. Tekan tombol panah, atau Tab dan Shift + Tab, untuk berpindah melalui hasil yang cocok. SandFly membacakan setiap hasil beserta posisinya, seperti "1 dari 5".
 4. Tekan Enter untuk mengetikkan karakter tersebut.
 
-Backspace menghapus huruf terakhir yang diketik, dan menutup daftar jika belum ada yang diketik. Kembali atau Escape menutup daftar. Jika Keyboard SandFly tidak sedang digunakan di kolom teks, perintah ini mengucapkan "Memerlukan Keyboard SandFly di kolom teks".
+Alt + Spasi beralih antara penelusuran emoji dan daftar simbol. Backspace menghapus huruf terakhir yang diketik, dan menutup daftar jika belum ada yang diketik. Kembali atau Escape menutup daftar. Jika Keyboard SandFly tidak sedang digunakan di kolom teks, perintah ini mengucapkan "Memerlukan Keyboard SandFly di kolom teks".
 
-Pada peta tombol ponsel berkeyboard, **Telusuri emoji** adalah Tombol SandFly + O, dan **Pilih simbol** adalah Alt + Spasi saat mengedit. Pada Zinwa Q25, Alt + Spasi juga membuka daftar simbol. Di peta tombol lain, Anda dapat menetapkannya di **Pintasan keyboard**, pada kategori **Pengeditan teks**.
+Pada peta tombol ponsel berkeyboard, **Telusuri emoji** adalah Tombol SandFly + O, dan **Pilih simbol** adalah Alt + Spasi saat mengedit. Pada Zinwa Q25, Alt + Spasi juga membuka daftar simbol. Jika Tombol SandFly adalah Alt, Tombol SandFly + O mengetik karakter di kolom teks; tekan Alt + Spasi, lalu Alt + Spasi lagi untuk penelusuran emoji. Di peta tombol lain, Anda dapat menetapkannya di **Pintasan keyboard**, pada kategori **Pengeditan teks**.
 
 #### Mode pengeditan {#keyboards-editing-mode}
 

@@ -40,7 +40,8 @@ import java.util.Locale
  *   instead of repeating.
  * - Emoji search and the symbol chooser, which SandFly's commands open: typed words list the
  *   characters whose names they start, the arrow keys or the trackpad move through them, Enter
- *   types the one spoken, and Back or Escape closes the list. Closing it clears the text field's
+ *   types the one spoken, Alt + Space switches between the two lists, and Back or Escape closes
+ *   the list. Closing it clears the text field's
  *   meta key states of the modifiers held with it ([ChooserMetaKeys]).
  * - Editing mode, which a SandFly command turns on: single keys move the cursor and select, copy,
  *   cut and paste ([EditingMode]).
@@ -312,7 +313,7 @@ class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
       return true
     }
     // Alt + Space on the Zinwa Q25 types this private character for the symbol list.
-    if (event.unicodeChar == Q25_SYMBOL_CHARACTER) {
+    if (event.unicodeChar == CharacterChooser.Q25_SYMBOL_CHARACTER) {
       takenKeys += keyCode
       openChooser(CharacterChooser.Kind.SYMBOL)
       return true
@@ -541,6 +542,11 @@ class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
 
   /** Handles a key while [open] is open. Returns false for keys it leaves, such as Shift. */
   private fun onChooserKey(open: CharacterChooser, keyCode: Int, event: KeyEvent): Boolean {
+    if (CharacterChooser.isSwitchKey(keyCode, event.metaState, event.unicodeChar)) {
+      // Holding the keys switches once.
+      if (event.repeatCount == 0) openChooser(open.kind.other)
+      return true
+    }
     when (keyCode) {
       KeyEvent.KEYCODE_BACK,
       KeyEvent.KEYCODE_ESCAPE -> {
@@ -701,9 +707,6 @@ class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
     const val HELD_ALT = "alt"
     const val HELD_CAPITAL = "capital"
     const val HELD_REPEAT = "repeat"
-
-    /** What Alt + Space types on the Zinwa Q25, for its keyboard's symbol list. */
-    const val Q25_SYMBOL_CHARACTER = 0xEF01
 
     private const val TYPING_MODIFIERS =
       KeyEvent.META_CTRL_MASK or

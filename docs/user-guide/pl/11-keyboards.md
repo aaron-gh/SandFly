@@ -417,9 +417,9 @@ Polecenia **Wyszukaj emoji** i **Wybierz symbol** otwierają listę w edytowanym
 3. Przechodź po wynikach strzałkami albo klawiszami Tab i Shift + Tab. SandFly podaje wynik i pozycję, np. „1 z 5”.
 4. Naciśnij Enter, aby wpisać znak.
 
-Backspace usuwa ostatnią literę zapytania. Przy pustym zapytaniu zamyka listę. Wstecz lub Escape również zamyka listę. Jeśli w polu tekstowym nie działa klawiatura SandFly, usłyszysz „Wymaga klawiatury SandFly w polu tekstowym”.
+Alt + spacja przełącza między wyszukiwaniem emoji a listą symboli. Backspace usuwa ostatnią literę zapytania. Przy pustym zapytaniu zamyka listę. Wstecz lub Escape również zamyka listę. Jeśli w polu tekstowym nie działa klawiatura SandFly, usłyszysz „Wymaga klawiatury SandFly w polu tekstowym”.
 
-W mapach telefonu z klawiaturą skrót **Wyszukaj emoji** to klawisz SandFly + O, a skrót **Wybierz symbol** to Alt + spacja podczas edycji. W Zinwa Q25 Alt + spacja też otwiera listę symboli. W innych mapach przypiszesz je na ekranie **Skróty klawiszowe** w grupie **Edytowanie tekstu**.
+W mapach telefonu z klawiaturą skrót **Wyszukaj emoji** to klawisz SandFly + O, a skrót **Wybierz symbol** to Alt + spacja podczas edycji. W Zinwa Q25 Alt + spacja też otwiera listę symboli. Jeśli klawiszem SandFly jest Alt, klawisz SandFly + O wpisuje znak w polu tekstowym; naciśnij Alt + spacja, a potem jeszcze raz Alt + spacja, aby wyszukać emoji. W innych mapach przypiszesz je na ekranie **Skróty klawiszowe** w grupie **Edytowanie tekstu**.
 
 #### Tryb edycji {#keyboards-editing-mode}
 

@@ -16,6 +16,7 @@
 package com.google.android.accessibility.talkback.keyboard
 
 import android.icu.lang.UCharacter
+import android.view.KeyEvent
 import java.util.Locale
 
 /**
@@ -33,7 +34,11 @@ class CharacterChooser(
   /** What is chosen. */
   enum class Kind {
     EMOJI,
-    SYMBOL,
+    SYMBOL;
+
+    /** The other list, which Alt + Space switches to. */
+    val other: Kind
+      get() = if (this == EMOJI) SYMBOL else EMOJI
   }
 
   /** A character, or a sequence shown as one, and its name. */
@@ -112,6 +117,18 @@ class CharacterChooser(
       val nameWords = name.lowercase(Locale.ROOT).split(' ', '-')
       return words.all { word -> nameWords.any { it.startsWith(word) } }
     }
+
+    /**
+     * Whether a key pressed in a chooser switches to the other list: Space with Alt held, or the
+     * [characterTyped] of Alt + Space on the Zinwa Q25, [Q25_SYMBOL_CHARACTER].
+     */
+    @JvmStatic
+    fun isSwitchKey(keyCode: Int, metaState: Int, characterTyped: Int): Boolean =
+      characterTyped == Q25_SYMBOL_CHARACTER ||
+        (keyCode == KeyEvent.KEYCODE_SPACE && metaState and KeyEvent.META_ALT_MASK != 0)
+
+    /** What Alt + Space types on the Zinwa Q25, for its keyboard's symbol list. */
+    const val Q25_SYMBOL_CHARACTER = 0xEF01
 
     /** The symbols, with their Unicode names. */
     @JvmStatic
