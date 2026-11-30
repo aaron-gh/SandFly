@@ -376,8 +376,24 @@ public class SpeechControllerImpl implements SpeechController {
     popupVoice = voice;
   }
 
+  /** The voice the caller of an incoming call is said with, or null for the speech engine. */
+  private volatile @Nullable CommandVoice callerVoice;
+
+  /** Sets the voice profile that items flagged {@link FeedbackItem#FLAG_CALLER_FEEDBACK} use. */
+  public void setCallerVoice(@Nullable CommandVoice voice) {
+    callerVoice = voice;
+  }
+
   /** The voice profile that {@code item} is said with, or null for the speech engine. */
   private @Nullable CommandVoice profileVoiceFor(FeedbackItem item) {
+    if (item.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)) {
+      // The caller has its own voice. Without one, Say caller, which is also command feedback, is
+      // said in the command feedback voice, and the rest in SandFly's.
+      final CommandVoice caller = callerVoice;
+      if (caller != null && caller.isActive()) {
+        return caller;
+      }
+    }
     if (item.hasFlag(FeedbackItem.FLAG_COMMAND_FEEDBACK)) {
       return commandVoice;
     }
@@ -1742,7 +1758,8 @@ public class SpeechControllerImpl implements SpeechController {
         // Always flush if current item interrupted.
         item.setFlushGlobalTtsQueue(true);
         if (currentFeedbackItem.hasFlag(FeedbackItem.FLAG_COMMAND_FEEDBACK)
-            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_POPUP_FEEDBACK)) {
+            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_POPUP_FEEDBACK)
+            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)) {
           stopCommandVoice(/* includingOverSpeech= */ false);
         }
         notifyItemInterrupted(currentFeedbackItem);
@@ -2477,9 +2494,25 @@ public class SpeechControllerImpl implements SpeechController {
     final float volume = speechVolume * parseFloatParam(params, SpeechParam.VOLUME, 1);
 
     // Utterance ID, stream, and volume override item params.
-    final int stream = FailoverTextToSpeech.getSpeechAudioStream(mContext);
+    // The caller of a call can have a volume of its own, in SandFly's voice and in its fallback.
+    final @Nullable String callerStream =
+        feedbackItem.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)
+            ? FailoverTextToSpeech.callerStream(mContext)
+            : null;
+    final int stream =
+        callerStream == null
+            ? FailoverTextToSpeech.getSpeechAudioStream(mContext)
+            : FailoverTextToSpeech.audioStreamOf(callerStream);
+    // The volume of the caller goes with the text to whichever voice says it.
+    final @Nullable Integer callerUsage =
+        callerStream == null ? null : FailoverTextToSpeech.usageForStream(callerStream);
     params.put(Engine.KEY_PARAM_UTTERANCE_ID, feedbackItem.getUtteranceId());
     params.put(Engine.KEY_PARAM_STREAM, String.valueOf(stream));
+    if (callerStream != null) {
+      params.put(
+          FailoverTextToSpeech.SPEECH_PARAM_USAGE,
+          String.valueOf(FailoverTextToSpeech.usageForStream(callerStream)));
+    }
     params.put(Engine.KEY_PARAM_VOLUME, String.valueOf(volume));
     HashMap<String, Integer> customFlags = new HashMap<>();
 
@@ -2587,12 +2620,15 @@ public class SpeechControllerImpl implements SpeechController {
           feedbackItem.getUtteranceId(),
           commandText,
           feedbackItem.shouldFlushGlobalTtsQueue(),
-          // Only popups: pasted and cut text interrupt their own group too, but must not stop a
-          // command's result that the voice says over SandFly's speech.
-          feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_POPUPS
-              && feedbackItem.hasFlag(
-                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP),
+          // Only the result of a command or a popup, each in its own group: pasted and cut text
+          // interrupt their own group too, but must not stop what the voice says of another.
+          replacesEarlierText(
+              feedbackItem.getUtteranceGroup(),
+              feedbackItem.hasFlag(
+                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP)),
+          feedbackItem.getUtteranceGroup(),
           preventDeviceSleep,
+          callerUsage,
           () ->
               failoverTts.speak(
                   commandText,
@@ -2642,15 +2678,34 @@ public class SpeechControllerImpl implements SpeechController {
   }
 
   /**
+   * Whether an item of {@code utteranceGroup} that interrupts its group replaces the texts that a
+   * voice profile is saying of the same group, said over SandFly's speech: the result of a command
+   * and a popup do. Pasted and cut text interrupt their own group too, but must not stop what the
+   * voice says of another group.
+   */
+  @VisibleForTesting
+  static boolean replacesEarlierText(int utteranceGroup, boolean interruptsItsGroup) {
+    return interruptsItsGroup
+        && (utteranceGroup == UTTERANCE_GROUP_POPUPS
+            || utteranceGroup == UTTERANCE_GROUP_COMMAND_FEEDBACK);
+  }
+
+  /**
    * Says a fragment in the command voice, if there is one, and tells the controller when it ends,
    * as the speech engine would. Speech that is said over SandFly's speech ends at once, so that it
    * doesn't hold back the speech after it.
    *
    * @param flush whether the item interrupts what SandFly is saying, as it does when the speech
    *     engine says it
-   * @param replacesEarlier whether the item is a popup that replaces the popup before it
+   * @param replacesEarlier whether the item replaces the one before it of its utterance group (a
+   *     popup or the result of a command). Said over SandFly's speech, the one before it has
+   *     ended in the speech queue already, so the voice stops what it says of that group
+   * @param group the utterance group of the item, so that the voice stops only the texts of that
+   *     group
    * @param holdScreen whether the screen is kept on while the voice says it, as SandFly's voice
    *     would; not for speech said over SandFly's speech, which ends at once in the queue
+   * @param usage the audio usage the voice plays the fragment with, such as the volume of the
+   *     caller of a call, or null for the one of SandFly's speech
    * @param fallback says the fragment in SandFly's voice, when the command voice can't
    * @return false if there is no command voice, so the speech engine says the fragment
    */
@@ -2660,7 +2715,9 @@ public class SpeechControllerImpl implements SpeechController {
       CharSequence text,
       boolean flush,
       boolean replacesEarlier,
+      int group,
       boolean holdScreen,
+      @Nullable Integer usage,
       Runnable fallback) {
     if (voice == null || !voice.isActive()) {
       return false;
@@ -2672,7 +2729,7 @@ public class SpeechControllerImpl implements SpeechController {
       // there is nothing there for the group to interrupt: the voice stops what it says of it.
       // Once per item: its later fragments must not stop its earlier ones.
       replacedEarlierUtteranceId = utteranceId;
-      voice.stop(/* includingOverSpeech= */ true);
+      voice.stopGroup(group, /* includingOverSpeech= */ true);
     }
     if (flush) {
       // The speech engine would have stopped what SandFly is saying, and its emoji and language
@@ -2684,6 +2741,8 @@ public class SpeechControllerImpl implements SpeechController {
     }
     voice.say(
         text,
+        group,
+        usage,
         new CommandVoice.Callback() {
           @Override
           public void onStart() {
@@ -2734,7 +2793,7 @@ public class SpeechControllerImpl implements SpeechController {
     return true;
   }
 
-  /** The utterance ID of the last popup that stopped the popups before it in the command voice. */
+  /** The utterance ID of the last popup or command result that stopped the ones before it. */
   private @Nullable String replacedEarlierUtteranceId;
 
   /** Stops the command voice, if it is saying something. */
@@ -2746,6 +2805,10 @@ public class SpeechControllerImpl implements SpeechController {
     final CommandVoice popup = popupVoice;
     if (popup != null) {
       popup.stop(includingOverSpeech);
+    }
+    final CommandVoice caller = callerVoice;
+    if (caller != null) {
+      caller.stop(includingOverSpeech);
     }
   }
 
