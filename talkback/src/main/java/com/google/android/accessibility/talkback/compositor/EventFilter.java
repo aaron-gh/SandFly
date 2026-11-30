@@ -301,10 +301,16 @@ public class EventFilter {
       Notification notification = AccessibilityEventUtils.extractNotification(event);
       // While the device is locked, a private notification's event has only its public version,
       // or none, and the notification listener reads the whole notification instead.
-      if (notification == null
-          && Notification.class.getName().contentEquals(String.valueOf(event.getClassName()))
-          && NotificationReader.readsFromListener()) {
-        LogUtils.d(TAG, "Notification without content while locked: read from the listener");
+      if (NotificationReader.readsFromListener()
+          && ((notification == null
+                  && Notification.class
+                      .getName()
+                      .contentEquals(String.valueOf(event.getClassName())))
+              || (notification != null
+                  && !context
+                      .getPackageName()
+                      .contentEquals(String.valueOf(event.getPackageName()))))) {
+        LogUtils.d(TAG, "Leaving a notification of %s to the listener", event.getPackageName());
         return;
       }
       boolean isCall =

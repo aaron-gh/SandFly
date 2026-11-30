@@ -30,6 +30,7 @@ import android.service.notification.StatusBarNotification
 import android.util.Log
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.calls.CallerAnnouncer
 import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
 import com.google.android.accessibility.talkback.notifications.NotificationInfo
 import com.google.android.accessibility.talkback.notifications.NotificationReader
@@ -51,6 +52,7 @@ class NotificationListService : NotificationListenerService() {
         key == NotificationSettings.Companion.Keys.APP_CANCEL ||
         key == NotificationSettings.Companion.Keys.DND ||
         key == NotificationSettings.Companion.Keys.ENABLED ||
+        key == getString(R.string.pref_announce_caller_key) ||
         key in ScreenAnnouncementSettings.NOTIFICATION_COUNT_KEYS) {
         if (!isNeeded(this)) {
           unbind()
@@ -168,10 +170,23 @@ class NotificationListService : NotificationListenerService() {
         flags and (Notification.FLAG_ONLY_ALERT_ONCE or Notification.FLAG_ONGOING_EVENT) == 0
     if (before?.text != posted.text || alertsAgain) {
       while (postedTexts.size > MAX_POSTED_KEYS) postedTexts.remove(postedTexts.keys.first())
-      val importance =
-        Ranking().takeIf { ranking?.getRanking(notification.key, it) == true }?.importance
-          ?: NotificationManager.IMPORTANCE_DEFAULT
-      NotificationReader.onListenerPosted(notification.packageName, notification.notification, importance)
+      if (notification.notification.category == Notification.CATEGORY_CALL) {
+        if (notification.packageName != packageName && NotificationReader.readsFromListener()) {
+          val dndAllowed =
+            Ranking().takeIf { ranking?.getRanking(notification.key, it) == true }?.matchesInterruptionFilter()
+              ?: (matchesInterruptionFilter(notification.packageName, notification.notification) == true)
+          TalkBackService.getInstance()?.onCallNotificationFromListener(
+            notification.packageName,
+            notification.notification,
+            dndAllowed,
+          )
+        }
+      } else {
+        val importance =
+          Ranking().takeIf { ranking?.getRanking(notification.key, it) == true }?.importance
+            ?: NotificationManager.IMPORTANCE_DEFAULT
+        NotificationReader.onListenerPosted(notification.packageName, notification.notification, importance)
+      }
     }
   }
 
@@ -252,7 +267,8 @@ class NotificationListService : NotificationListenerService() {
             // accessibility event for, such as those on silent channels.
             NotificationSettings.read(it).let { s -> s.needsListener || s.enabled } ||
               it.getBoolean(SpokenSchedules.KEY_SUMMARY_DAILY, false) ||
-              ScreenAnnouncementSettings.anyNotificationCount(it)
+              ScreenAnnouncementSettings.anyNotificationCount(it) ||
+              CallerAnnouncer.mode(context) != CallerAnnouncer.Mode.OFF
           })
 
     /**

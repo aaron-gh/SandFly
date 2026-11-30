@@ -284,7 +284,13 @@ object NotificationReader {
       }
       // Turned back on, by any of its switches: the listener may have been released while it was
       // off.
-      if (key == NotificationSettings.Companion.Keys.ENABLED && prefs.getBoolean(key, true)) {
+      if (
+        (key == NotificationSettings.Companion.Keys.ENABLED && prefs.getBoolean(key, true)) ||
+          (key == context?.getString(R.string.pref_announce_caller_key) &&
+            com.google.android.accessibility.talkback.calls.CallerAnnouncer.parse(
+              prefs.getString(key, null)
+            ) != com.google.android.accessibility.talkback.calls.CallerAnnouncer.Mode.OFF)
+      ) {
         context?.let { NotificationListService.onSandFlyStarted(it) }
       }
     }
@@ -580,13 +586,32 @@ object NotificationReader {
   @JvmStatic
   @MainThread
   fun callAllowedDuringDnd(event: AccessibilityEvent, notification: Notification): Boolean {
-    val context = context ?: return false
     val packageName = event.packageName?.toString() ?: return false
+    return callAllowedDuringDnd(packageName, notification)
+  }
+
+  /** Whether a call of [packageName] is announced while Do Not Disturb is on. */
+  @JvmStatic
+  @MainThread
+  fun callAllowedDuringDnd(packageName: String, notification: Notification): Boolean {
+    val context = context ?: return false
     return when (settings(context).dnd) {
       DndMode.ALL -> true
       DndMode.NONE -> false
       DndMode.ALLOWED ->
         NotificationListService.instance?.matchesInterruptionFilter(packageName, notification) == true
+    }
+  }
+
+  /** Whether a call is announced while Do Not Disturb is on, using a known listener check. */
+  @JvmStatic
+  @MainThread
+  fun callAllowedDuringDnd(allowedByFilter: Boolean): Boolean {
+    val context = context ?: return false
+    return when (settings(context).dnd) {
+      DndMode.ALL -> true
+      DndMode.NONE -> false
+      DndMode.ALLOWED -> allowedByFilter
     }
   }
 
@@ -739,9 +764,16 @@ object NotificationReader {
   @JvmStatic
   @MainThread
   fun noteCall(event: AccessibilityEvent, notification: Notification) {
+    val packageName = event.packageName?.toString() ?: return
+    noteCall(packageName, notification)
+  }
+
+  /** Records in the history an incoming call of [packageName]. */
+  @JvmStatic
+  @MainThread
+  fun noteCall(packageName: String, notification: Notification) {
     val context = context ?: return
     if (!settings(context).history) return
-    val packageName = event.packageName?.toString() ?: return
     val info = NotificationInfo.from(packageName, appName(context, packageName), notification)
     NotificationHistory.add(
       NotificationHistory.Entry(info, System.currentTimeMillis(), Outcome.CALL, info.content, emptyList())
