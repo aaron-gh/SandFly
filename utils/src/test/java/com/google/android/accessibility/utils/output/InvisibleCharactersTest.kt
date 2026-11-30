@@ -37,7 +37,7 @@ class InvisibleCharactersTest {
     assertEquals(
       "Aby korzystać ze śledzenia przesyłki, włącz inteligentne funkcje.",
       InvisibleCharacters.strip(
-          "Aby ko­rzy­stać ze śle­dze­nia prze­sył­ki, włącz in⁠te﻿li­gent­ne funk­cje."
+          "Aby ko\u00ADrzy\u00ADstać ze śle\u00ADdze\u00ADnia prze\u00ADsył\u00ADki, włącz in\u2060te\uFEFFli\u00ADgent\u00ADne funk\u00ADcje."
         )
         .toString(),
     )
@@ -50,12 +50,12 @@ class InvisibleCharactersTest {
 
   @Test
   fun aSoftHyphenOnItsOwnKeepsItsName() {
-    assertNull(InvisibleCharacters.strip("­"))
+    assertNull(InvisibleCharacters.strip("\u00AD"))
   }
 
   @Test
   fun spansKeepTheirPlace() {
-    val text = SpannableString("włącz in­te­li­gent­ne funk­cje")
+    val text = SpannableString("włącz in\u00ADte\u00ADli\u00ADgent\u00ADne funk\u00ADcje")
     text.setSpan(URLSpan("https://example.com"), 6, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     val stripped = InvisibleCharacters.strip(text) as Spanned
     assertEquals("włącz inteligentne funkcje", stripped.toString())
