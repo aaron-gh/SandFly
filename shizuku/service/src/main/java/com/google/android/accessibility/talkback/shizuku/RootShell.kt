@@ -61,6 +61,16 @@ object RootShell {
   @Volatile private var shellUserWorks: Boolean? = null
 
   /**
+   * Whether su can give the shell user the supplementary groups that adb gives it, such as uhid
+   * for remote control's touch screen: Magisk's su takes -g and -G. Null until a start tells.
+   */
+  @Volatile private var shellGroupsWork: Boolean? = null
+
+  /** The groups adb gives the shell user, as `id` lists them in an adb shell. */
+  private val SHELL_GROUPS =
+    listOf("1004", "1007", "1011", "1015", "1028", "1078", "1079", "3001", "3002", "3003", "3006", "3009", "3011", "3012")
+
+  /**
    * Checks whether su gives SandFly root, which may show the root manager's request. [onResult]
    * gets the answer on the main thread. Checks that overlap share one su.
    */
@@ -147,22 +157,25 @@ object RootShell {
     /** The su of the current attempt, touched by its own thread too. */
     @Volatile private var process: java.lang.Process? = null
 
-    /** Starts su, as [user] if given, and otherwise as root. */
-    fun start(user: String?) {
+    /**
+     * Starts su, as [user] if given, and otherwise as root; with the shell user's adb groups when
+     * [groups].
+     */
+    fun start(user: String?, groups: Boolean = user != null && shellGroupsWork != false) {
       val token = ByteArray(16).also { random.nextBytes(it) }.joinToString("") { "%02x".format(it) }
-      listen(token, user)
+      listen(token, user, groups)
       Thread({
           try {
-            runSu(token, user)
+            runSu(token, user, groups)
           } catch (e: Throwable) {
             Log.w(TAG, "su failed: $e")
-            mainHandler.post { ended(user) }
+            mainHandler.post { ended(user, groups) }
           }
         }, "$TAG-$tag")
         .start()
     }
 
-    private fun listen(token: String, user: String?) {
+    private fun listen(token: String, user: String?, groups: Boolean) {
       unregister()
       val received =
         object : BroadcastReceiver() {
@@ -172,6 +185,7 @@ object RootShell {
             unregister()
             if (stopped) return
             if (shellUserWorks == null) shellUserWorks = user != null
+            if (groups) shellGroupsWork = true
             onConnected(binder)
           }
         }
@@ -214,16 +228,19 @@ object RootShell {
     }
 
     /** Runs on the attempt's own thread. */
-    private fun runSu(token: String, user: String?) {
+    private fun runSu(token: String, user: String?, groups: Boolean) {
       val su =
         try {
           // The user before -c: Magisk's su takes everything after -c as the command, so a user
-          // after it would be an argument of the command, and the process would run as root.
-          val command = listOf("su") + listOfNotNull(user) + listOf("-c", launchCommand())
+          // after it would be an argument of the command, and the process would run as root. The
+          // group options come before the user, which would otherwise pass them to the shell.
+          val groupOptions =
+            if (groups && user != null) listOf("-g", user) + SHELL_GROUPS.flatMap { listOf("-G", it) } else emptyList()
+          val command = listOf("su") + groupOptions + listOfNotNull(user) + listOf("-c", launchCommand())
           ProcessBuilder(command).redirectErrorStream(true).start()
         } catch (e: Exception) {
           Log.w(TAG, "Cannot run su: $e")
-          mainHandler.post { ended(user) }
+          mainHandler.post { ended(user, groups) }
           return
         }
       process = su
@@ -246,7 +263,7 @@ object RootShell {
       } catch (e: InterruptedException) {
         // Ends anyway.
       }
-      mainHandler.post { ended(user) }
+      mainHandler.post { ended(user, groups) }
     }
 
     private fun launchCommand(): String {
@@ -258,13 +275,19 @@ object RootShell {
     }
 
     /** su's process ended: before connecting, it couldn't start. */
-    private fun ended(user: String?) {
+    private fun ended(user: String?, groups: Boolean) {
       if (stopped) return
       if (connected) {
         disconnected()
         return
       }
       unregister()
+      if (groups && shellGroupsWork != true) {
+        Log.i(TAG, "su can't give the shell user its groups; running $tag without them")
+        shellGroupsWork = false
+        start(user, groups = false)
+        return
+      }
       if (user != null && shellUserWorks != true) {
         Log.i(TAG, "su can't run $tag as the shell user; running it as root")
         shellUserWorks = false
