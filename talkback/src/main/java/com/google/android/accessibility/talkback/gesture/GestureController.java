@@ -132,6 +132,7 @@ import com.google.android.accessibility.talkback.dialog.WordSelectionDialog;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import com.google.android.accessibility.talkback.focusmanagement.FocusFeedbackMapper;
 import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages;
 import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget;
 import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor;
@@ -1845,6 +1846,7 @@ public class GestureController {
     // Quick Tasks take a few gestures for the three seconds after the Quick Tasks command.
     String quickTask = QuickTasks.action(gestureShortcutMapping.getGestureKey(gestureId));
     if (quickTask != null) {
+      stopSpeechForGesture(quickTask, eventId);
       performGestureAction(quickTask, eventId, gestureId);
       return;
     }
@@ -1870,6 +1872,7 @@ public class GestureController {
         gestureId,
         GestureShortcutMapping.getGestureString(service, gestureId),
         action);
+    stopSpeechForGesture(action, eventId);
     if (swipeForVerticalScroll(action, gestureId)) {
       return;
     }
@@ -2021,6 +2024,20 @@ public class GestureController {
         ? LabelDialogManager.addLabel(
             service, node.getViewIdResourceName(), /* needToRestoreFocus= */ true, pipeline)
         : LabelDialogManager.editLabel(service, labelId, /* needToRestoreFocus= */ true, pipeline);
+  }
+
+  /**
+   * Stops speech before the command [action] of a recognised gesture runs, with Stop speech when
+   * touching the screen off; see {@link FocusFeedbackMapper#gestureStopsSpeech}.
+   */
+  private void stopSpeechForGesture(@Nullable String action, EventId eventId) {
+    boolean runsCommand =
+        !TextUtils.isEmpty(action)
+            && !TextUtils.equals(action, service.getString(R.string.shortcut_value_unassigned));
+    if (FocusFeedbackMapper.gestureStopsSpeech(
+        runsCommand, actorState.getSpeechState().isSpeaking())) {
+      pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
+    }
   }
 
   /** Performs [action] of the gesture [gestureId], noting the gesture. */

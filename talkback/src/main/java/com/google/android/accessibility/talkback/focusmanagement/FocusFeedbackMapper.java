@@ -115,6 +115,17 @@ public class FocusFeedbackMapper {
     return touchStopsSpeech;
   }
 
+  /**
+   * Whether a recognised gesture that runs a command ({@code runsCommand}) stops speech that is
+   * playing ({@code speaking}) before the command runs. With Stop speech when touching the screen
+   * on, the start of the touch has already stopped it. With the setting off, nothing else stops
+   * window names, notifications, announcements and other speech that new speech can't interrupt,
+   * and the gesture's speech would wait for them.
+   */
+  public static boolean gestureStopsSpeech(boolean runsCommand, boolean speaking) {
+    return runsCommand && speaking && !touchStopsSpeech;
+  }
+
   /** Maps touch-events to focus actions. */
   public static @Nullable Feedback mapTouchToFocusAction(
       EventId eventId, Variables variables, int depth) {
