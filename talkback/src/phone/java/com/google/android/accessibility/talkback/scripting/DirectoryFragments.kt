@@ -21,6 +21,8 @@ import android.text.InputType
 import android.view.View
 import androidx.preference.PreferenceScreen
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.account.AccountDialogs
+import com.google.android.accessibility.talkback.account.SandflyAccount
 import com.google.android.accessibility.talkback.soundthemes.SoundThemeInstallActivity
 import java.util.concurrent.Executors
 
@@ -44,7 +46,7 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
   }
 
   override fun state(): Any? =
-    listOf(items, more, loading, error, query, SandflyDirectory.account(requireContext()))
+    listOf(items, more, loading, error, query, SandflyAccount.get(requireContext()))
 
   override fun build(screen: PreferenceScreen) {
     val context = requireContext()
@@ -65,28 +67,12 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
         if (!loading) load(reset = false)
       }
     }
-    val account = SandflyDirectory.account(context)
     val uploads = screen.category(getString(R.string.directory_uploads_category))
-    if (account == null) {
-      uploads.action(getString(R.string.directory_sign_in)) {
-        DirectoryUpload.signIn(this) { rebuild() }
-      }
-    } else {
+    uploads.action(getString(R.string.account_title), AccountDialogs.summary(context)) {
+      AccountDialogs.manage(this) { rebuild() }
+    }
+    if (SandflyAccount.get(context) != null) {
       uploads.link(getString(R.string.directory_your_uploads), null, DirectoryUploadsFragment::class.java, "")
-      uploads.action(
-        getString(R.string.directory_name),
-        getString(R.string.directory_signed_in_as, account.name, account.email),
-      ) {
-        DirectoryUpload.askName(this, account.name) { name ->
-          DirectoryUpload.background(this, { SandflyDirectory.rename(context.applicationContext, name) }) { result ->
-            result.exceptionOrNull()?.let { DirectoryUpload.show(this, DirectoryUpload.messageOf(context, it)) }
-            rebuild()
-          }
-        }
-      }
-      uploads.action(getString(R.string.directory_sign_out)) {
-        DirectoryUpload.background(this, { SandflyDirectory.signOut(context.applicationContext) }) { rebuild() }
-      }
     }
   }
 
@@ -116,7 +102,7 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
 
   private fun askReport(item: DirectoryItem) {
     val context = requireContext().applicationContext
-    DirectoryUpload.askText(
+    AccountDialogs.askText(
       this,
       getString(R.string.directory_report_title, item.name),
       getString(R.string.directory_report_message),
@@ -127,17 +113,17 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
       multiLine = true,
     ) { reason ->
       if (reason.isBlank()) return@askText
-      DirectoryUpload.background(this, { SandflyDirectory.report(item.id, reason) }) { result ->
+      AccountDialogs.background(this, { SandflyDirectory.report(item.id, reason) }) { result ->
         result.fold(
           { toast(R.string.directory_reported) },
-          { DirectoryUpload.show(this, DirectoryUpload.messageOf(context, it)) },
+          { AccountDialogs.show(this, DirectoryUpload.messageOf(context, it)) },
         )
       }
     }
   }
 
   private fun askQuery() {
-    DirectoryUpload.askText(
+    AccountDialogs.askText(
       this,
       getString(R.string.directory_search),
       null,
@@ -248,8 +234,8 @@ class DirectoryUploadsFragment : ScriptScreenFragment() {
 
   private fun delete(item: DirectoryItem) {
     val context = requireContext().applicationContext
-    DirectoryUpload.background(this, { SandflyDirectory.delete(context, item.id) }) { result ->
-      result.exceptionOrNull()?.let { DirectoryUpload.show(this, DirectoryUpload.messageOf(context, it)) }
+    AccountDialogs.background(this, { SandflyDirectory.delete(context, item.id) }) { result ->
+      result.exceptionOrNull()?.let { AccountDialogs.show(this, DirectoryUpload.messageOf(context, it)) }
       load()
     }
   }
@@ -259,7 +245,7 @@ class DirectoryUploadsFragment : ScriptScreenFragment() {
     error = null
     rebuild()
     val context = requireContext().applicationContext
-    DirectoryUpload.background(this, { SandflyDirectory.mine(context) }) { result ->
+    AccountDialogs.background(this, { SandflyDirectory.mine(context) }) { result ->
       result.fold({ items = it }, { error = DirectoryUpload.messageOf(context, it) })
       rebuild()
     }

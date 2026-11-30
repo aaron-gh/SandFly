@@ -40,6 +40,7 @@ import com.google.android.accessibility.talkback.migration.MigrationFiles
 import com.google.android.accessibility.talkback.quicksettings.SystemTiles
 import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
+import com.google.android.accessibility.talkback.account.SandflyAccount
 import com.google.android.accessibility.talkback.soundthemes.SoundThemeOrigins
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
 import com.google.android.accessibility.talkback.soundthemes.StagedTheme
@@ -109,13 +110,10 @@ object SettingsBackup {
       PRO_PREFS,
       AppShortcutActions.LISTED_PREFS,
       NotUnderstoodPhrases.PREFS,
-      // The SandFly directory sign-in, and where this phone's sound themes came from.
-      DIRECTORY_PREFS,
+      // The SandFly account sign-in, and where this phone's sound themes came from.
+      SandflyAccount.PREFS,
       SoundThemeOrigins.PREFS,
     )
-
-  /** SandflyDirectory.PREFS, which is in the phone build only. */
-  private const val DIRECTORY_PREFS = "sandfly_directory"
 
   /** Files of libraries, such as Google Play services and WebView, which hold their own state. */
   private val LIBRARY_PREFIXES = listOf("com.google.", "androidx.", "WebView", "Firebase")

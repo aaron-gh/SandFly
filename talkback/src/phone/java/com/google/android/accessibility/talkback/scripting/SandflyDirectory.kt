@@ -17,7 +17,8 @@
 package com.google.android.accessibility.talkback.scripting
 
 import android.content.Context
-import androidx.core.content.edit
+import com.google.android.accessibility.talkback.account.AccountException
+import com.google.android.accessibility.talkback.account.SandflyAccount
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -54,27 +55,15 @@ data class DirectoryItem(
 
 data class DirectoryPage(val items: List<DirectoryItem>, val more: Boolean)
 
-/** The directory account on this phone. */
-data class DirectoryAccount(val token: String, val name: String, val email: String)
-
-/** A request the directory refused, with its error [code] and anything it added, as DIRECTORY.md lists. */
-class DirectoryException(val code: String, val status: Int, val details: JSONObject) :
-  IOException("$code ($status)")
-
 /**
  * The SandFly directory: scripts and sound themes that SandFly users upload, on SandFly's server.
- * Browsing and downloading need no account; uploading needs one, made with an email address.
+ * Browsing and downloading need no account; uploading needs a SandFly account.
  */
 object SandflyDirectory {
-  private const val SERVER = "https://sandfly-ai.aaron-graham-hewitt.workers.dev"
+  private const val SERVER = SandflyAccount.SERVER
   /** What a script's or theme's origin starts with when it came from the directory. */
   const val ORIGIN = "sandfly-directory"
   private const val SEPARATOR = "\n"
-  /** Not in settings files or sync: the token is this phone's sign-in. */
-  const val PREFS = "sandfly_directory"
-  private const val KEY_TOKEN = "token"
-  private const val KEY_NAME = "name"
-  private const val KEY_EMAIL = "email"
   private const val CONNECT_TIMEOUT_MS = 15_000
   private const val READ_TIMEOUT_MS = 60_000
   private const val MAX_ANSWER_BYTES = 4 * 1024 * 1024
@@ -119,56 +108,7 @@ object SandflyDirectory {
   }
 
   // ---------------------------------------------------------------------------------------------
-  // Account
-
-  fun account(context: Context): DirectoryAccount? {
-    val prefs = prefs(context)
-    val token = prefs.getString(KEY_TOKEN, null) ?: return null
-    return DirectoryAccount(token, prefs.getString(KEY_NAME, "").orEmpty(), prefs.getString(KEY_EMAIL, "").orEmpty())
-  }
-
-  /** Has the directory email a sign-in code to [email]. */
-  @Throws(IOException::class)
-  fun startSignIn(email: String) {
-    request("POST", "/directory/account/start", JSONObject().put("email", email.trim()))
-  }
-
-  /**
-   * Signs in with the [code] sent to [email]. A new account needs [name]: without it, this throws
-   * a [DirectoryException] with the code "name".
-   */
-  @Throws(IOException::class)
-  fun signIn(context: Context, email: String, code: String, name: String?): DirectoryAccount {
-    val body = JSONObject().put("email", email.trim()).put("code", code.trim())
-    name?.let { body.put("name", it.trim()) }
-    val answer = request("POST", "/directory/account/verify", body)
-    val account =
-      DirectoryAccount(answer.getString("token"), answer.optString("name"), answer.optString("email"))
-    prefs(context).edit {
-      putString(KEY_TOKEN, account.token)
-      putString(KEY_NAME, account.name)
-      putString(KEY_EMAIL, account.email)
-    }
-    return account
-  }
-
-  @Throws(IOException::class)
-  fun rename(context: Context, name: String) {
-    val answer = authorized(context, "POST", "/directory/account/name", JSONObject().put("name", name.trim()))
-    prefs(context).edit { putString(KEY_NAME, answer.optString("name")) }
-  }
-
-  /** Signs out on this phone. The server forgets the token if it can be reached. */
-  fun signOut(context: Context) {
-    try {
-      authorized(context, "POST", "/directory/account/signout", JSONObject())
-    } catch (e: IOException) {
-      // Signed out here all the same.
-    }
-    forget(context)
-  }
-
-  private fun forget(context: Context) = prefs(context).edit { clear() }
+  // Uploads, with the SandFly account
 
   @Throws(IOException::class)
   fun mine(context: Context): List<DirectoryItem> =
@@ -182,29 +122,26 @@ object SandflyDirectory {
   /** Uploads the script or theme in [file] as [kind]. */
   @Throws(IOException::class)
   fun upload(context: Context, kind: DirectoryKind, file: File): DirectoryItem {
-    val account = account(context) ?: throw DirectoryException("token", 401, JSONObject())
+    val token = SandflyAccount.token(context) ?: throw AccountException("token", 401, JSONObject())
     val answer =
       try {
-        open("POST", "$SERVER/directory/upload?kind=${kind.api}", account.token, file) { readJson(it) }
-      } catch (e: DirectoryException) {
-        if (e.code == "token" || e.code == "banned") forget(context)
+        open("POST", "$SERVER/directory/upload?kind=${kind.api}", token, file) { readJson(it) }
+      } catch (e: AccountException) {
+        if (e.code == "token") SandflyAccount.forget(context)
         throw e
       }
     return item(answer.getJSONObject("item")) ?: throw IOException("The answer could not be read")
   }
 
   private fun authorized(context: Context, method: String, path: String, body: JSONObject?): JSONObject {
-    val account = account(context) ?: throw DirectoryException("token", 401, JSONObject())
+    val token = SandflyAccount.token(context) ?: throw AccountException("token", 401, JSONObject())
     return try {
-      open(method, SERVER + path, account.token, body) { readJson(it) }
-    } catch (e: DirectoryException) {
-      if (e.code == "token" || e.code == "banned") forget(context)
+      open(method, SERVER + path, token, body) { readJson(it) }
+    } catch (e: AccountException) {
+      if (e.code == "token") SandflyAccount.forget(context)
       throw e
     }
   }
-
-  private fun prefs(context: Context) =
-    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
   // ---------------------------------------------------------------------------------------------
   // Requests
@@ -261,7 +198,7 @@ object SandflyDirectory {
           } catch (e: JSONException) {
             null
           } ?: JSONObject()
-        throw DirectoryException(details.optString("error").ifEmpty { "http" }, status, details)
+        throw AccountException(details.optString("error").ifEmpty { "http" }, status, details)
       }
       return connection.inputStream.use(read)
     } finally {

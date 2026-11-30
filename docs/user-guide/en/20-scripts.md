@@ -64,17 +64,13 @@ Select a script, then:
 - **Install**: downloads the script and opens the install dialog.
 - **Report**: sends a reason to SandFly's developer, such as malware or content that doesn't belong in the directory.
 
-To upload a script, open its page under **Scripts** and select **Upload to the SandFly directory**. The first upload asks you to sign in:
-
-1. Enter your email address. SandFly's server sends a code to it. The address isn't shown to others.
-2. Enter the code.
-3. For a new account, enter the name shown on your uploads, of 2 to 40 characters.
+To upload a script, open its page under **Scripts** and select **Upload to the SandFly directory**. Uploads need a SandFly account; without one signed in, SandFly asks you to sign in first. See [](#sandfly-account).
 
 A script is identified by the `id` in its manifest. The first account to upload an `id` owns it; only that account can upload newer versions. Each upload needs a higher `version` than the versions before it. Uploads that are the same as a script already in the directory are refused, even with another `id` or name.
 
-Under **Uploads**, **Your uploads** lists what you uploaded, with its downloads; select one to delete it from the directory. Installed copies stay installed. **Name shown on uploads** changes the name, and **Sign out** signs out on this phone.
+Under **Uploads**, **SandFly account** signs in, changes the name shown on uploads or signs out. **Your uploads** lists what you uploaded, with its downloads; select one to delete it from the directory. Installed copies stay installed.
 
-SandFly's developer can sign scripts in the directory, remove uploads and block accounts from uploading. A new version of a script is not signed until SandFly's developer signs it. See [](#scripts-updates).
+SandFly's developer can sign scripts in the directory, remove uploads and ban accounts from uploading. A banned account still works for Settings sync. A new version of a script is not signed until SandFly's developer signs it. See [](#scripts-updates).
 
 #### Review a script before installing {#scripts-install-dialog}
 
