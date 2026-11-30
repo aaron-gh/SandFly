@@ -1461,6 +1461,12 @@ public class SpeechControllerImpl implements SpeechController {
     text = replaceSpanByContentDescription(text);
     text = replaceBrailleSymbolByDescription(mContext, text);
     text = EmojiSpeech.process(mContext, text);
+    if (!TextUtils.isEmpty(text)) {
+      @Nullable CharSequence visible = InvisibleCharacters.strip(text);
+      if (visible != null) {
+        text = visible;
+      }
+    }
     // Before the text is split into utterances at its line breaks.
     if (lineBreaksAsSpaces && !TextUtils.isEmpty(text)) {
       @Nullable CharSequence spaced = LineBreaks.toSpaces(text);
