@@ -238,8 +238,12 @@ internal class RemoteShell(private val context: () -> Context?) {
     }
   }
 
+  /** Touch mode ended on SandFly's side, which stops the recording: the touch screen goes too. */
   @Synchronized
   fun stopAudioCapture() {
+    touchscreen?.close()
+    touchscreen = null
+    touchscreenFailed = false
     captureThread?.interrupt()
     captureThread = null
     capturePolicy?.let { unregister(it) }
@@ -430,21 +434,32 @@ internal class RemoteShell(private val context: () -> Context?) {
       Log.i(TAG, "First touch from the other phone, action ${event.actionMasked}")
     }
     if (touchscreenFailed) return false
-    val screen = touchscreen?.takeUnless { it.idle } ?: run {
+    if (touchscreen?.idle == true) {
       touchscreen?.close()
-      VirtualTouchscreen.create(context()).also {
-        touchscreen = it
-        if (it == null) touchscreenFailed = true
-      }
-    } ?: return false
+      touchscreen = null
+    }
+    val screen = touchscreen ?: VirtualTouchscreen.create(context()).also { touchscreen = it }
+    if (screen == null) {
+      // No touch screen at all: injection from now on, for whole touches.
+      touchscreenFailed = true
+      return false
+    }
     return try {
       screen.send(event)
       true
     } catch (e: IOException) {
-      Log.w(TAG, "Touch screen failed: $e")
+      Log.w(TAG, "Touch screen failed, making it again: $e")
       screen.close()
-      touchscreen = null
-      false
+      // Once the touch screen has worked, touches stay on one: an injected event here would start
+      // or end a touch on another device, which leaves a finger down.
+      val again = VirtualTouchscreen.create(context())
+      touchscreen = again
+      try {
+        again?.send(event)
+      } catch (e2: IOException) {
+        Log.w(TAG, "Touch screen failed again: $e2")
+      }
+      true
     }
   }
 
