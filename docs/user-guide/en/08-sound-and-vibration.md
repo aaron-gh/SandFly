@@ -120,7 +120,8 @@ A sound theme is a set of sounds and vibrations that replace the built-in ones. 
 - **Create new theme**: makes a new theme. See [](#sound-themes-create).
 - **Installed themes**: each installed theme. The theme in use shows "In use" in its summary.
 - **Settings of** and the name of the theme in use: the control sound settings and the sound list of the theme. See [](#sound-control-sounds) and [](#sound-themes-replace).
-- **Install a theme**: **From a file**, **From a link** and **From a source**. See [](#sound-themes-install).
+- **Install a theme**: **From a file**, **From a link**, **SandFly directory** and **From a source**. See [](#sound-themes-install).
+- **Updates**: **Update sound themes automatically**, **Check for updates**, and the updates that wait. See [](#sound-themes-updates).
 
 #### Install a sound theme {#sound-themes-install}
 
@@ -128,12 +129,13 @@ A theme file is a ZIP file. To install one, use one of these:
 
 - **From a file**: choose a theme file with the system file picker.
 - **From a link**: enter or paste a link to a theme file, or to a GitHub repository with a theme in it, and choose **Install**. Links must start with `https`.
+- **SandFly directory**: themes that SandFly users uploaded. Select a theme, then **Install**, or **Report** to send a reason to SandFly's developer. **Search** finds themes by name, author, uploader or description. Signing in, uploads and **Your uploads** work as for scripts; see [](#scripts-directory).
 - **From a source**: a list of repositories on GitHub, GitLab, Codeberg, Gitea or Bitbucket. Choose **Add source** and enter the address of a repository, such as `github.com/owner/repository`. Choose a source to list its theme files, and choose a theme file to install it. The list starts with the SandFly themes repository. **Remove source** removes a source from the list; themes installed from it stay installed.
 - Open a theme file with SandFly from a file manager or the downloads of a browser, or share a theme file or a link with SandFly from another app, and choose **Install sound theme**.
 
 Before installing, SandFly shows the author, the description, the number of sounds and vibrations, the license and any files it left out. Choose **Install and use** to install the theme and use it, or **Install** to install it and keep the theme in use. A theme with the same name as an installed theme replaces it.
 
-Note: Watches have no file picker. On a watch, install themes from a link. **From a source** is available on phones only.
+Note: Watches have no file picker. On a watch, install themes from a link. **SandFly directory**, **From a source** and updates are available on phones only.
 
 #### Choose and manage themes {#sound-themes-manage}
 
@@ -143,7 +145,15 @@ Note: Watches have no file picker. On a watch, install themes from a link. **Fro
    - **Use this theme**: switches to the theme, with its own control sound settings.
    - **About this theme**: shows the author, the description, the number of sounds and vibrations, the license and the website.
    - **Save as a theme file**: saves the theme as a ZIP file that you can share.
+   - **Set version**: sets the version in the theme's `theme.json`, such as `1.2`.
+   - **Upload to the SandFly directory**: uploads the theme. A theme without a version asks for one first. A theme is identified by its name: the first account to upload a name owns it, and each upload needs a higher version. A theme with the same sounds as a theme already in the directory is refused, even with another name.
    - **Remove**: removes the theme. Not available for the **SandFly** theme.
+
+#### Update sound themes {#sound-themes-updates}
+
+SandFly checks themes installed from the SandFly directory or from a source for newer versions once a day. A theme is newer when the `version` in its `theme.json` is higher. To check now, go to **Sound themes** > **Check for updates**.
+
+With **Update sound themes automatically** on, SandFly installs newer versions without asking. A theme in use stays in use, with the settings of the new version. With it off, newer versions are listed under **Updates**; select one to open the install dialog. Themes installed from a file or a link aren't updated.
 
 #### Replace single sounds {#sound-themes-replace}
 
@@ -180,7 +190,7 @@ If the folder is removed or SandFly can no longer read it, the folder picker ope
 
 1. Go to **Sound and vibration** > **Sound themes**.
 2. Choose **Create new theme**.
-3. Enter a **Name**. A name must be different from the names of installed themes. **Description**, **Author** and **Website** are optional.
+3. Enter a **Name**. A name must be different from the names of installed themes. **Description**, **Author**, **Version** and **Website** are optional.
 4. Choose **OK**. The theme opens in a list of its sounds.
 5. Set **Control sounds and vibrations**, **3D audio** and **Still say the kind of control**, and choose a sound file for each sound you want to replace.
 6. Choose **Save** to save the theme and use it, or **Save as a theme file** to save it as a ZIP file without using it.

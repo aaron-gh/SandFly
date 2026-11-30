@@ -29,6 +29,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import android.text.InputFilter
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity
 import androidx.activity.result.ActivityResultLauncher
@@ -161,6 +162,16 @@ class SoundThemesFragment : TalkbackBaseFragment() {
         askForLink()
       }
     )
+    SoundThemeSourcesScreen.directory?.let { directory ->
+      install.addPreference(
+        AccessibilitySuitePreference(context).apply {
+          title = getString(R.string.sandfly_directory)
+          fragment = directory.name
+          isPersistent = false
+          isIconSpaceReserved = false
+        }
+      )
+    }
     SoundThemeSourcesScreen.screen?.let { sources ->
       install.addPreference(
         AccessibilitySuitePreference(context).apply {
@@ -172,6 +183,61 @@ class SoundThemesFragment : TalkbackBaseFragment() {
         }
       )
     }
+    if (SoundThemeSourcesScreen.UPDATES) addUpdates(context, screen)
+  }
+
+  private var checking = false
+
+  /** Automatic updates, Check for updates, and the updates that wait for the user. */
+  private fun addUpdates(context: Context, screen: PreferenceScreen) {
+    val updates = category(context, getString(R.string.sound_themes_updates_category))
+    screen.addPreference(updates)
+    updates.addPreference(
+      AccessibilitySuiteSwitchPreference(context).apply {
+        title = getString(R.string.sound_themes_auto_update)
+        isPersistent = false
+        isIconSpaceReserved = false
+        isChecked = SoundThemeOrigins.isAutomatic(context)
+        setOnPreferenceChangeListener { _, value ->
+          SoundThemeOrigins.setAutomatic(context, value as Boolean)
+          true
+        }
+      }
+    )
+    updates.addPreference(
+      action(
+        context,
+        getString(if (checking) R.string.scripts_checking_updates else R.string.scripts_check_updates),
+        null,
+      ) {
+        checkForUpdates()
+      }
+    )
+    for (update in SoundThemeSourcesScreen.available(context)) {
+      updates.addPreference(
+        action(context, getString(R.string.script_update_available, update.name, update.version), null) {
+          startActivity(SoundThemeInstallActivity.linkIntent(context, update.url, update.origin, update.tag))
+        }
+      )
+    }
+  }
+
+  private fun checkForUpdates() {
+    if (checking) return
+    val context = requireContext()
+    checking = true
+    val started =
+      SoundThemeSourcesScreen.check(context) { message ->
+        checking = false
+        if (!isAdded) return@check
+        rebuild()
+        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+      }
+    if (!started) {
+      checking = false
+      Toast.makeText(context, R.string.scripts_checking_updates, Toast.LENGTH_LONG).show()
+    }
+    rebuild()
   }
 
   private fun createTheme() {
@@ -181,6 +247,7 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     val description =
       form.field(R.string.theme_create_description, SoundThemeManifest.MAX_TEXT_LENGTH, true)
     val author = form.field(R.string.theme_create_author, SoundThemeManifest.MAX_NAME_LENGTH)
+    val version = form.field(R.string.sound_theme_version, SoundThemeManifest.MAX_VERSION_LENGTH)
     val website = form.field(R.string.theme_create_website, SoundThemeManifest.MAX_TEXT_LENGTH).apply {
       inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
     }
@@ -204,6 +271,7 @@ class SoundThemesFragment : TalkbackBaseFragment() {
           name = title,
           description = description.text.toString().trim().ifEmpty { null },
           author = author.text.toString().trim().ifEmpty { null },
+          version = version.text.toString().trim().ifEmpty { null },
           website = website.text.toString().trim().ifEmpty { null },
         )
         val app = context.applicationContext
@@ -315,6 +383,10 @@ class SoundThemesFragment : TalkbackBaseFragment() {
           launch { exportFile.launch("${nameOf(context, theme)}.zip") }
         }
     if (!theme.isBuiltIn) {
+      choices += R.string.sound_theme_set_version to { askVersion(theme) }
+      if (SoundThemeSourcesScreen.UPDATES) {
+        choices += R.string.directory_upload to { SoundThemeSourcesScreen.upload(this, theme.id) }
+      }
       choices += R.string.sound_theme_remove to { confirmRemove(theme) }
     }
     AlertDialog.Builder(context)
@@ -324,6 +396,29 @@ class SoundThemesFragment : TalkbackBaseFragment() {
       }
       .setNegativeButton(android.R.string.cancel, null)
       .show()
+  }
+
+  private fun askVersion(theme: SoundTheme) {
+    val context = requireContext()
+    val form = ThemeForm(context)
+    val input =
+      form.field(R.string.sound_theme_version, SoundThemeManifest.MAX_VERSION_LENGTH).apply {
+        setText(theme.manifest.version)
+      }
+    AlertDialog.Builder(context)
+      .setTitle(R.string.sound_theme_set_version)
+      .setView(form.view)
+      .setPositiveButton(android.R.string.ok) { _, _ ->
+        try {
+          SoundThemes.setVersion(context, theme.id, input.text.toString())
+        } catch (e: IOException) {
+          showMessage(getString(R.string.theme_create_save_failed))
+        }
+        rebuild()
+      }
+      .setNegativeButton(android.R.string.cancel, null)
+      .show()
+    input.requestFocus()
   }
 
   private fun showAbout(theme: SoundTheme) {
@@ -452,6 +547,7 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     fun describe(context: Context, manifest: SoundThemeManifest, soundCount: Int): String {
       val lines = ArrayList<String>()
       manifest.author?.let { lines += context.getString(R.string.sound_theme_by, it) }
+      manifest.version?.let { lines += context.getString(R.string.sound_theme_version_value, it) }
       manifest.description?.let { lines += it }
       val vibrations = manifest.vibrations.size
       lines +=

@@ -92,4 +92,36 @@ class ScriptSignatureTest {
     val added = pkg.files + ("more.lua" to "x = 1".toByteArray())
     assertEquals(Status.CHANGED, ScriptSignature.check(added))
   }
+
+  /** Signed by the SandFly directory's server (src/directory.js signScript) with its key. */
+  private val directoryLua =
+    "bG9jYWwgbWFuaWZlc3QgPSB7CiAgaWQgPSAiZGlyZWN0b3J5LmZpeHR1cmUiLAogIG5hbWUgPSAiRGlyZWN0b3J5IGZpeHR1" +
+      "cmUiLAogIHZlcnNpb24gPSAiMSIsCiAgbWluQXBpVmVyc2lvbiA9IDEsCiAgdGVzdGVkQXBpVmVyc2lvbiA9IDEsCiAgYXV0" +
+      "aG9yID0gIlNhbmRGbHkiLAp9CnByaW50KCJoaSIpCi0tIFNhbmRGbHkgc2lnbmF0dXJlOiBNRVFDSVFDSEVObG11Y25aU3hK" +
+      "bWNKY2tLcGxML1JkSGxsYXZPdGRBa1FPT2M2TlZBZ0lmYmRnUGV3eXBlUlJhYUd3bXh0M3pPT2pVSTlERzdTT2IvenBSdVBP" +
+      "Nmh3PT0K"
+
+  /** The same server's ZIP file: main.lua and lib/util.lua, signed. */
+  private val directoryZip =
+    "UEsDBBQAAAgAAAAAIVwSOrJzCgAAAAoAAAAMAAAAbGliL3V0aWwubHVhcmV0dXJuIHt9ClBLAwQUAAAICAAAACFc8PnDfN8A" +
+      "AAAmAQAACAAAAG1haW4ubHVhZY1RS8MwFIXf+ytCn5Q6y6xMJuwhdlU7kFGq0+4tpul6WXsbk2w0Ff+7jagIvh2+795zmo6z" +
+      "hrQMoRLakAV59wiBcgx+CUpw0yl7XkFvDkr4Z6ND1gpnlz+W/LVHoTR06A6mX6AFpBI2v3jqoBmnRPmfs4OpO+Wec4blbWPH" +
+      "ig9PKkBz4tfgn3qTCflWRMMOmRu+Jg/JU5wmYUW3DPYx6qvL8DUdsrUeVsgvApvRJe2Getbniq96nVJIqJQ0u38Ett7GDRZB" +
+      "v5uHwV2b6sjmkaz3OHs7vtjniN8UxcL7BFBLAQIUABQAAAgAAAAAIVwSOrJzCgAAAAoAAAAMAAAAAAAAAAAAAAAAAAAAAABs" +
+      "aWIvdXRpbC5sdWFQSwECFAAUAAAICAAAACFc8PnDfN8AAAAmAQAACAAAAAAAAAAAAAAAAAA0AAAAbWFpbi5sdWFQSwUGAAAA" +
+      "AAIAAgBwAAAAOQEAAAAA"
+
+  private fun decoded(base64: String) = Base64.getDecoder().decode(base64)
+
+  @Test
+  fun scriptsSignedByTheDirectoryAreSigned() {
+    assertEquals(Status.SIGNED, ScriptPackage.read(decoded(directoryLua)).signature)
+    assertEquals(Status.SIGNED, ScriptPackage.read(decoded(directoryZip)).signature)
+  }
+
+  @Test
+  fun aChangedDirectoryScriptIsChanged() {
+    val changed = String(decoded(directoryLua)).replace("print(\"hi\")", "print(\"ho\")")
+    assertEquals(Status.CHANGED, statusOf(changed))
+  }
 }

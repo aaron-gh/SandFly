@@ -103,6 +103,7 @@ class ScriptInstallQuestion(
           ScriptFrom.File -> context.getString(R.string.script_from_file)
           is ScriptFrom.Link -> context.getString(R.string.script_from_link, from.url)
           is ScriptFrom.Source -> context.getString(R.string.script_from_source, from.title)
+          ScriptFrom.Directory -> context.getString(R.string.script_from_directory)
           ScriptFrom.Code -> context.getString(R.string.script_from_code)
           ScriptFrom.BuiltIn -> return context.getString(R.string.script_from_sandfly)
         }

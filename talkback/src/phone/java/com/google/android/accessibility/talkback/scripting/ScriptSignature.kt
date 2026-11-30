@@ -27,7 +27,9 @@ import java.util.Base64
 /**
  * Checks whether SandFly signed a script. The signature is the last line of main.lua, a comment
  * that covers every file of the script as SandFly reads it, with main.lua up to that line.
- * tools/sign_script.py writes it, with the private key that belongs to [PUBLIC_KEY].
+ * tools/sign_script.py writes it, with the private key that belongs to [PUBLIC_KEY], and the
+ * SandFly directory's server writes it for the scripts SandFly's developer signs there, with the
+ * key of [DIRECTORY_KEY].
  */
 object ScriptSignature {
   enum class Status {
@@ -49,15 +51,23 @@ object ScriptSignature {
     "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEX/hmvPKIkIBBtQvSevroddRdNGt5gr9hkcmjZubISke34ICwp6GkWzuZ" +
       "DotkGseH3oKZ7NnShYMsRz1agg67AA=="
 
-  private val key: PublicKey by lazy {
-    KeyFactory.getInstance("EC")
-      .generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(PUBLIC_KEY)))
+  /** The SandFly directory's signing key (EC P-256, X.509), DIRECTORY_SIGNING_KEY of its server. */
+  private const val DIRECTORY_KEY =
+    "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEaid5WLgGrAzCKIlQZPSKN0n04OJet48C4QELAjUO2nLKjt260hh3XUEn" +
+      "GtZ1kaJm1Xrdo/4uuc4K5zINxWlp6g=="
+
+  private val keys: List<PublicKey> by lazy {
+    listOf(PUBLIC_KEY, DIRECTORY_KEY).map {
+      KeyFactory.getInstance("EC").generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(it)))
+    }
   }
 
   /** Whether SandFly signed [files], a script's files by name, with main.lua among them. */
-  fun check(files: Map<String, ByteArray>): Status = check(files, key)
+  fun check(files: Map<String, ByteArray>): Status = check(files, keys)
 
-  internal fun check(files: Map<String, ByteArray>, key: PublicKey): Status {
+  internal fun check(files: Map<String, ByteArray>, key: PublicKey): Status = check(files, listOf(key))
+
+  internal fun check(files: Map<String, ByteArray>, keys: List<PublicKey>): Status {
     val main = files[ScriptPackage.MAIN] ?: return Status.UNSIGNED
     val (body, signature) = split(main) ?: return Status.UNSIGNED
     val bytes =
@@ -67,14 +77,18 @@ object ScriptSignature {
         return Status.CHANGED
       }
     val signed = signedBytes(files + (ScriptPackage.MAIN to body))
-    return try {
-      val verifier = Signature.getInstance(ALGORITHM)
-      verifier.initVerify(key)
-      verifier.update(signed)
-      if (verifier.verify(bytes)) Status.SIGNED else Status.CHANGED
-    } catch (e: GeneralSecurityException) {
-      Status.CHANGED
-    }
+    val matches =
+      keys.any { key ->
+        try {
+          val verifier = Signature.getInstance(ALGORITHM)
+          verifier.initVerify(key)
+          verifier.update(signed)
+          verifier.verify(bytes)
+        } catch (e: GeneralSecurityException) {
+          false
+        }
+      }
+    return if (matches) Status.SIGNED else Status.CHANGED
   }
 
   /**

@@ -85,11 +85,12 @@ If the same activation is found on two devices, for example after the settings o
 
 ### Settings sync {#pro-sync}
 
-Settings sync keeps settings the same on the devices that use the same code and sync group. It is off until you turn it on, on each device.
+Settings sync keeps settings the same on the devices signed in to the same SandFly account, in the same sync group. Each device needs an active SandFly Pro code; the devices don't need the same code, so one account can sync more devices than a code allows. Sync is off until you turn it on, on each device.
 
 1. Go to **Back up and restore** > **Settings sync**.
-2. Choose the sync group under **Sync group**. See [](#pro-sync-groups).
-3. Turn on **Sync this device**. When other devices in the group have synced data, choose **Replace this device's data** to take it, or **Replace synced data** to send this device's.
+2. Choose **SandFly account** and sign in, if no account is signed in on this device. See [](#sandfly-account).
+3. Choose the sync group under **Sync group**. See [](#pro-sync-groups).
+4. Turn on **Sync this device**. When other devices in the group have synced data, choose **Replace this device's data** to take it, or **Replace synced data** to send this device's.
 
 SandFly syncs after it starts, a minute after a setting changes, every 30 minutes, and when you choose **Sync now**. Under **What to sync**, turn off the parts that this device doesn't sync. API keys, the SandFly Pro license and clipboard history are never synced.
 
@@ -101,12 +102,25 @@ Devices sync only with the devices in the same sync group. Each group's data is 
 
 To change the group:
 
-1. Choose **Sync group**. The list has the code's groups and **New sync group**.
+1. Choose **Sync group**. The list has the account's groups and **New sync group**.
 2. Choose a group, then **Use on this device**. Or choose **New sync group**, enter a name and choose **OK**.
 
 When sync is on and the group has synced data, choose **Replace this device's data** or **Replace synced data**. A new group receives this device's data.
 
-To delete the data of another group, choose it under **Sync group**, then **Delete synced data**. A code can have 20 sync groups.
+To delete the data of another group, choose it under **Sync group**, then **Delete synced data**. An account can have 20 sync groups.
+
+Data synced before SandFly accounts belongs to its code. The first account that syncs on a device with that code takes it over.
+
+#### SandFly account {#sandfly-account}
+
+A SandFly account is an email address and a name. Settings sync and uploads to the SandFly directory use it. To sign in:
+
+1. Choose **SandFly account**, on the **Settings sync** screen or on the **SandFly directory** screen.
+2. Enter your email address. SandFly's server sends a code to it. The address isn't shown to others.
+3. Enter the code. Every sign-in needs a new code.
+4. For a new account, enter the name shown on your uploads, of 2 to 40 characters.
+
+When an account is signed in, **SandFly account** shows its name and address. Choose it, then **Name shown on uploads** to change the name, or **Sign out** to sign out on this device.
 
 ### SandFly Pro as the AI service {#pro-ai-service}
 

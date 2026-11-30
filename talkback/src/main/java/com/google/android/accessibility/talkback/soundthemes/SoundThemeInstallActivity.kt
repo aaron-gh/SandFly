@@ -134,6 +134,14 @@ class SoundThemeInstallActivity : AppCompatActivity() {
     val prefs = SharedPreferencesUtils.getSharedPreferences(this)
     try {
       SoundThemes.install(this, prefs, theme, use)
+      // Kept for updates only when SandFly's own screens named where the theme came from.
+      val fromSandFly = intent.component?.className == LINK_ALIAS
+      SoundThemeOrigins.set(
+        this,
+        theme.id,
+        if (fromSandFly) intent.getStringExtra(EXTRA_ORIGIN) else null,
+        if (fromSandFly) intent.getStringExtra(EXTRA_TAG) else null,
+      )
       val done = if (use) R.string.sound_theme_installed_in_use else R.string.sound_theme_installed
       Toast.makeText(applicationContext, getString(done, theme.manifest.name), Toast.LENGTH_LONG)
         .show()
@@ -219,6 +227,8 @@ class SoundThemeInstallActivity : AppCompatActivity() {
   companion object {
     private const val TAG = "SoundThemeInstall"
     private const val EXTRA_LINK = "sound_theme_link"
+    private const val EXTRA_ORIGIN = "sound_theme_origin"
+    private const val EXTRA_TAG = "sound_theme_tag"
 
     /** The activity alias, not exported, that starts a download of a link. */
     private const val LINK_ALIAS =
@@ -231,8 +241,17 @@ class SoundThemeInstallActivity : AppCompatActivity() {
         .setData(uri)
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
+    /**
+     * Installs the theme at [link]. [origin] and [tag] are kept with the installed theme for
+     * updates, as [SoundThemeOrigins] describes.
+     */
     @JvmStatic
-    fun linkIntent(context: Context, link: String): Intent =
-      Intent().setClassName(context, LINK_ALIAS).putExtra(EXTRA_LINK, link)
+    @JvmOverloads
+    fun linkIntent(context: Context, link: String, origin: String? = null, tag: String? = null): Intent =
+      Intent()
+        .setClassName(context, LINK_ALIAS)
+        .putExtra(EXTRA_LINK, link)
+        .putExtra(EXTRA_ORIGIN, origin)
+        .putExtra(EXTRA_TAG, tag)
   }
 }

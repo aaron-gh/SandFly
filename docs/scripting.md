@@ -1145,7 +1145,9 @@ SandFly turns a script off after 5 errors in a minute, or after it runs out of t
 
 ## Publish a script
 
-To share a script, put the `.lua` or `.zip` file in a public repository on GitHub, GitLab, Codeberg, Gitea (gitea.com) or Bitbucket. Users add the repository, or a branch or folder in it, as a script source in **Scripts** > **Script sources** > **Add source**:
+To share a script, upload it to the SandFly directory: open its page in **Scripts** and select **Upload to the SandFly directory**. The first account to upload a manifest `id` owns it, each upload needs a higher `version`, and a copy of a script already in the directory is refused. Any `-- SandFly signature:` line is removed on upload; SandFly's developer signs scripts in the directory after checking them, and only signed versions update installed copies automatically.
+
+You can also put the `.lua` or `.zip` file in a public repository on GitHub, GitLab, Codeberg, Gitea (gitea.com) or Bitbucket. Users add the repository, or a branch or folder in it, as a script source in **Scripts** > **Script sources** > **Add source**:
 
 *   `github.com/owner/repository` or `github.com/owner/repository/tree/main/scripts`
 *   `gitlab.com/group/repository` or `gitlab.com/group/subgroup/repository/-/tree/main/scripts`

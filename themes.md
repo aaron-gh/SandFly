@@ -102,6 +102,7 @@ A ZIP file of sounds alone, without a `theme.json`, also installs, named after t
 {
   "format": 1,
   "name": "Soft",
+  "version": "1.0",
   "author": "Your name",
   "description": "Quiet, rounded sounds for every action.",
   "license": "CC-BY-4.0",
@@ -128,6 +129,7 @@ Every field is optional.
 | --- | --- |
 | `format` | The version of this format, 1. A theme for a newer SandFly still installs, with a warning. |
 | `name` | The theme's name. Without one, the theme is named after its file. A theme with the same name as an installed one replaces it. |
+| `version` | The theme's version, such as `1.2`. SandFly updates a theme installed from the SandFly directory or a source when a newer file has a higher version, compared number by number. Needed to upload to the SandFly directory. |
 | `author` | Who made it. |
 | `description` | A sentence or two about it. |
 | `license` | The license of the sounds, such as `GPL-2.0` or `CC0-1.0`. Include its text in the theme too. |

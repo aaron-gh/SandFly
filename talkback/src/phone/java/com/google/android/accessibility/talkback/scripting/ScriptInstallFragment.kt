@@ -28,6 +28,8 @@ sealed class ScriptFrom {
 
   data class Source(val title: String) : ScriptFrom()
 
+  object Directory : ScriptFrom()
+
   /** The example script that comes with SandFly. */
   object BuiltIn : ScriptFrom()
 

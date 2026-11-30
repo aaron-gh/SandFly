@@ -58,6 +58,7 @@ class LazyScriptHost(
         manager?.setScreenOn(screenOn)
         update()
         if (screenOn && store.all().isNotEmpty()) ScriptUpdater.checkIfDue(service)
+        if (screenOn) ThemeUpdater.checkIfDue(service)
       }
     }
 
@@ -77,6 +78,7 @@ class LazyScriptHost(
     )
     update()
     if (store.all().isNotEmpty()) ScriptUpdater.checkIfDue(service)
+    ThemeUpdater.checkIfDue(service)
   }
 
   override fun onScriptsChanged() = update()

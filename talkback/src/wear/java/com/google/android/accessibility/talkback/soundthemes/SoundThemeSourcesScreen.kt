@@ -16,9 +16,23 @@
 
 package com.google.android.accessibility.talkback.soundthemes
 
+import android.content.Context
 import androidx.fragment.app.Fragment
 
-/** Watches have no script sources, so no sound theme sources either. */
+/**
+ * Watches have no script sources, so no sound theme sources, SandFly directory or theme updates
+ * either.
+ */
 object SoundThemeSourcesScreen {
   @JvmField val screen: Class<out Fragment>? = null
+
+  @JvmField val directory: Class<out Fragment>? = null
+
+  const val UPDATES = false
+
+  fun upload(fragment: Fragment, id: String) {}
+
+  fun available(context: Context): List<SoundThemeOrigins.Available> = emptyList()
+
+  fun check(context: Context, done: (String) -> Unit): Boolean = false
 }

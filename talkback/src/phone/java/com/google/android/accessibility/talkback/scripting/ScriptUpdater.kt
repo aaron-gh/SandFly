@@ -31,8 +31,9 @@ import org.json.JSONException
  * Keeps installed scripts up to date from the sources they came from. A newer version is
  * installed on its own only when nothing the user agreed to changes: the same author, no new
  * permissions, made for this SandFly, and from the script's own source. Scripts installed before
- * SandFly kept their source are updated that way only from SandFly's own scripts. Any other newer
- * version is listed in Scripts, to be installed after the usual question.
+ * SandFly kept their source are updated that way only from SandFly's own scripts. Scripts from
+ * SandFly's own source and from the SandFly directory also have to be signed by SandFly. Any other
+ * newer version is listed in Scripts, to be installed after the usual question.
  */
 object ScriptUpdater {
   /** A newer version that waits for the user. */
@@ -141,9 +142,72 @@ object ScriptUpdater {
     // Scripts this check couldn't reach keep the updates an earlier check found.
     val unchecked = mutableSetOf<String>()
     var downloads = 0
+    // Installs a newer version when nothing the user agreed to changes, or lists it.
+    fun offer(script: InstalledScript, pkg: ScriptPackage, origin: String, signedOnly: Boolean, ownSource: Boolean) {
+      val manifest = pkg.manifest
+      val safe =
+        ownSource &&
+          (!signedOnly || pkg.signature == ScriptSignature.Status.SIGNED) &&
+          pkg.signature != ScriptSignature.Status.CHANGED &&
+          manifest.author == script.manifest.author &&
+          (manifest.permissions - script.manifest.permissions).isEmpty() &&
+          manifest.compatibility == ApiCompatibility.COMPATIBLE
+      if (install && safe) {
+        try {
+          // Not when the script was removed during the check.
+          if (store.update(pkg, origin)) {
+            ScriptLog.add(script.id, ScriptLog.Level.INFO, "Updated to ${manifest.version}")
+            updated += manifest.name
+          }
+        } catch (e: IOException) {
+          failed++
+        }
+      } else {
+        available += Available(script.id, manifest.name, manifest.version, origin)
+      }
+    }
+    // The current versions of the scripts from the SandFly directory, in one request.
+    val fromDirectory = installed.mapNotNull { SandflyDirectory.itemOf(it.origin) }
+    val directory: Map<String, DirectoryItem>? =
+      if (fromDirectory.isEmpty()) {
+        emptyMap()
+      } else {
+        try {
+          SandflyDirectory.versions(fromDirectory)
+        } catch (e: IOException) {
+          LogUtils.w(TAG, "Could not check the SandFly directory: %s", e.message)
+          failed++
+          null
+        }
+      }
     for (script in installed) {
       if (downloads >= MAX_DOWNLOADS) {
         unchecked += script.id
+        continue
+      }
+      val itemId = SandflyDirectory.itemOf(script.origin)
+      if (itemId != null) {
+        if (directory == null) {
+          unchecked += script.id
+          continue
+        }
+        // Deleted from the directory: nothing to update to.
+        val item = directory[itemId] ?: continue
+        if (compareVersions(item.version, script.manifest.version) <= 0) continue
+        downloads++
+        val pkg =
+          try {
+            ScriptPackage.read(SandflyDirectory.download(itemId, ScriptPackage.MAX_BYTES))
+          } catch (e: IOException) {
+            failed++
+            unchecked += script.id
+            continue
+          } catch (e: IllegalArgumentException) {
+            continue
+          }
+        if (pkg.manifest.id != script.id) continue
+        if (compareVersions(pkg.manifest.version, script.manifest.version) <= 0) continue
+        offer(script, pkg, script.origin, signedOnly = true, ownSource = true)
         continue
       }
       val failedBefore = failed
@@ -183,26 +247,7 @@ object ScriptUpdater {
         val ownSource = script.origin == origin || (script.origin.isEmpty() && source.address == official)
         // SandFly's own scripts update on their own only when SandFly signed the new version, so
         // that someone who can change that repository can't change the installed scripts.
-        val safe =
-          ownSource &&
-            (source.address != official || pkg.signature == ScriptSignature.Status.SIGNED) &&
-            pkg.signature != ScriptSignature.Status.CHANGED &&
-            manifest.author == script.manifest.author &&
-            (manifest.permissions - script.manifest.permissions).isEmpty() &&
-            manifest.compatibility == ApiCompatibility.COMPATIBLE
-        if (install && safe) {
-          try {
-            // Not when the script was removed during the check.
-            if (store.update(pkg, origin)) {
-              ScriptLog.add(script.id, ScriptLog.Level.INFO, "Updated to ${manifest.version}")
-              updated += manifest.name
-            }
-          } catch (e: IOException) {
-            failed++
-          }
-        } else {
-          available += Available(script.id, manifest.name, manifest.version, origin)
-        }
+        offer(script, pkg, origin, signedOnly = source.address == official, ownSource = ownSource)
         break
       }
       if (failed > failedBefore) unchecked += script.id
@@ -262,6 +307,9 @@ object ScriptUpdater {
 
   /** The name of the source [available] comes from. */
   fun sourceTitle(context: Context, available: Available): String {
+    if (SandflyDirectory.itemOf(available.origin) != null) {
+      return context.getString(com.google.android.accessibility.talkback.R.string.sandfly_directory)
+    }
     val address = available.origin.substringBefore(SEPARATOR)
     return (ScriptSources.all(context).firstOrNull { it.address == address }
         ?: ScriptSource.parse(address))
@@ -271,6 +319,9 @@ object ScriptUpdater {
   /** Downloads the version in [available], to be installed after the usual question. */
   @Throws(IOException::class)
   fun download(context: Context, available: Available): ByteArray {
+    SandflyDirectory.itemOf(available.origin)?.let {
+      return SandflyDirectory.download(it, ScriptPackage.MAX_BYTES)
+    }
     val address = available.origin.substringBefore(SEPARATOR)
     val file = available.origin.substringAfter(SEPARATOR)
     val source =
