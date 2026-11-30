@@ -2620,11 +2620,13 @@ public class SpeechControllerImpl implements SpeechController {
           feedbackItem.getUtteranceId(),
           commandText,
           feedbackItem.shouldFlushGlobalTtsQueue(),
-          // Only popups: pasted and cut text interrupt their own group too, but must not stop a
-          // command's result that the voice says over SandFly's speech.
-          feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_POPUPS
-              && feedbackItem.hasFlag(
-                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP),
+          // Only the result of a command or a popup, each in its own group: pasted and cut text
+          // interrupt their own group too, but must not stop what the voice says of another.
+          replacesEarlierText(
+              feedbackItem.getUtteranceGroup(),
+              feedbackItem.hasFlag(
+                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP)),
+          feedbackItem.getUtteranceGroup(),
           preventDeviceSleep,
           callerUsage,
           () ->
@@ -2676,13 +2678,30 @@ public class SpeechControllerImpl implements SpeechController {
   }
 
   /**
+   * Whether an item of {@code utteranceGroup} that interrupts its group replaces the texts that a
+   * voice profile is saying of the same group, said over SandFly's speech: the result of a command
+   * and a popup do. Pasted and cut text interrupt their own group too, but must not stop what the
+   * voice says of another group.
+   */
+  @VisibleForTesting
+  static boolean replacesEarlierText(int utteranceGroup, boolean interruptsItsGroup) {
+    return interruptsItsGroup
+        && (utteranceGroup == UTTERANCE_GROUP_POPUPS
+            || utteranceGroup == UTTERANCE_GROUP_COMMAND_FEEDBACK);
+  }
+
+  /**
    * Says a fragment in the command voice, if there is one, and tells the controller when it ends,
    * as the speech engine would. Speech that is said over SandFly's speech ends at once, so that it
    * doesn't hold back the speech after it.
    *
    * @param flush whether the item interrupts what SandFly is saying, as it does when the speech
    *     engine says it
-   * @param replacesEarlier whether the item is a popup that replaces the popup before it
+   * @param replacesEarlier whether the item replaces the one before it of its utterance group (a
+   *     popup or the result of a command). Said over SandFly's speech, the one before it has
+   *     ended in the speech queue already, so the voice stops what it says of that group
+   * @param group the utterance group of the item, so that the voice stops only the texts of that
+   *     group
    * @param holdScreen whether the screen is kept on while the voice says it, as SandFly's voice
    *     would; not for speech said over SandFly's speech, which ends at once in the queue
    * @param usage the audio usage the voice plays the fragment with, such as the volume of the
@@ -2696,6 +2715,7 @@ public class SpeechControllerImpl implements SpeechController {
       CharSequence text,
       boolean flush,
       boolean replacesEarlier,
+      int group,
       boolean holdScreen,
       @Nullable Integer usage,
       Runnable fallback) {
@@ -2709,7 +2729,7 @@ public class SpeechControllerImpl implements SpeechController {
       // there is nothing there for the group to interrupt: the voice stops what it says of it.
       // Once per item: its later fragments must not stop its earlier ones.
       replacedEarlierUtteranceId = utteranceId;
-      voice.stop(/* includingOverSpeech= */ true);
+      voice.stopGroup(group, /* includingOverSpeech= */ true);
     }
     if (flush) {
       // The speech engine would have stopped what SandFly is saying, and its emoji and language
@@ -2721,6 +2741,7 @@ public class SpeechControllerImpl implements SpeechController {
     }
     voice.say(
         text,
+        group,
         usage,
         new CommandVoice.Callback() {
           @Override
@@ -2772,7 +2793,7 @@ public class SpeechControllerImpl implements SpeechController {
     return true;
   }
 
-  /** The utterance ID of the last popup that stopped the popups before it in the command voice. */
+  /** The utterance ID of the last popup or command result that stopped the ones before it. */
   private @Nullable String replacedEarlierUtteranceId;
 
   /** Stops the command voice, if it is saying something. */

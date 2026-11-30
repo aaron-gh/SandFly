@@ -89,6 +89,8 @@ object NotificationReader {
   const val KEY_POPUP_OVER_SPEECH = "pref_popup_over_speech"
   /** Whether a popup waits for the one before it, or replaces it. On by default. */
   const val KEY_POPUP_QUEUE = "pref_popup_queue"
+  /** Whether the result of a command waits for the one before it, or interrupts it. On by default. */
+  const val KEY_COMMAND_QUEUE = "pref_command_feedback_queue"
   private const val LANGUAGE_WAIT_MS = 600L
   private const val MAX_REPEATING = 10
   private const val VOLUME_KEY_PAIR_MS = 400L
@@ -1266,6 +1268,8 @@ object NotificationReader {
     val owner: CommandVoice,
     val voice: NotificationVoice,
     val over: Boolean,
+    /** The utterance group of the item, so that the texts of one group can be stopped alone. */
+    val group: Int,
     val callback: CommandVoice.Callback?,
   ) : NotificationVoice.Listener {
     var started = false
@@ -1332,13 +1336,13 @@ object NotificationReader {
       return SharedPreferencesUtils.getSharedPreferences(context).getBoolean(overSpeechKey, false)
     }
 
-    override fun say(text: CharSequence, usage: Int?, callback: CommandVoice.Callback?) {
+    override fun say(text: CharSequence, group: Int, usage: Int?, callback: CommandVoice.Callback?) {
       val voice = chosenVoice()
       if (voice == null) {
         callback?.onUnavailable()
         return
       }
-      val request = FeedbackSaid(this, voice, isOverSpeech(), callback)
+      val request = FeedbackSaid(this, voice, isOverSpeech(), group, callback)
       feedbackSaid += request
       // A text whose voice hasn't started in time is said in SandFly's voice, in the queue, rather
       // than after the speech that followed it. Said over SandFly's speech, it is dropped. It is
@@ -1364,6 +1368,14 @@ object NotificationReader {
     override fun stop(includingOverSpeech: Boolean) {
       for (request in feedbackSaid.toList()) {
         if (request.owner !== this) continue
+        if (request.over && !includingOverSpeech) continue
+        request.voice.stop(request)
+      }
+    }
+
+    override fun stopGroup(group: Int, includingOverSpeech: Boolean) {
+      for (request in feedbackSaid.toList()) {
+        if (request.owner !== this || request.group != group) continue
         if (request.over && !includingOverSpeech) continue
         request.voice.stop(request)
       }

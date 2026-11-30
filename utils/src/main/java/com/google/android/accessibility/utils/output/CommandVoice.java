@@ -48,11 +48,12 @@ public interface CommandVoice {
   boolean isOverSpeech();
 
   /**
-   * Says {@code text}. {@code usage} is the audio usage to play it with, such as the volume of the
-   * caller of a call, or null for the one of SandFly's speech. {@code callback} is told how it
-   * ended.
+   * Says {@code text}, an item of utterance group {@code group}. {@code usage} is the audio usage
+   * to play it with, such as the volume of the caller of a call, or null for the one of SandFly's
+   * speech. {@code callback} is told how it ended.
    */
-  void say(CharSequence text, @Nullable Integer usage, @Nullable Callback callback);
+  void say(
+      CharSequence text, int group, @Nullable Integer usage, @Nullable Callback callback);
 
   /**
    * Stops what the voice is saying, and nothing else that the voice profile says, such as
@@ -60,4 +61,11 @@ public interface CommandVoice {
    * speech goes on.
    */
   void stop(boolean includingOverSpeech);
+
+  /**
+   * Stops only the texts of utterance group {@code group} that the voice is saying, such as the
+   * result of an earlier command, and not the others, such as pasted text. With {@code
+   * includingOverSpeech} false, the speech that is said over SandFly's speech goes on.
+   */
+  void stopGroup(int group, boolean includingOverSpeech);
 }
