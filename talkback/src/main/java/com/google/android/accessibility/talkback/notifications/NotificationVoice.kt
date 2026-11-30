@@ -16,6 +16,8 @@
 
 package com.google.android.accessibility.talkback.notifications
 
+import com.google.android.accessibility.utils.output.SpeechController
+import com.google.android.accessibility.utils.output.OutputMirror
 import android.content.Context
 import android.media.AudioAttributes
 import android.os.Bundle
@@ -437,6 +439,8 @@ class NotificationVoice(private val context: Context) {
     usage: Int? = null,
   ) {
     handler.removeCallbacks(release)
+    // Its own engine connection bypasses SandFly's speech, which copies the rest.
+    OutputMirror.speech(text, if (flush) SpeechController.QUEUE_MODE_INTERRUPT else SpeechController.QUEUE_MODE_QUEUE, 0)
     val request = Request("notification_${nextId++}", text, flush, locale, listener, usage)
     if (ready) {
       speakNow(request)

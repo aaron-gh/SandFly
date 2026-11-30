@@ -197,7 +197,7 @@ Building a script uses much more of the monthly usage limit than an agent task. 
 
 ### Remote control {#pro-remote}
 
-Remote control lets this phone control another phone that runs SandFly. Only the controlling phone needs SandFly Pro. Both phones need Android 11 or later and an internet connection. The phones connect through the SandFly Pro server, which passes on data that is encrypted end to end: the server can't read it. Remote control doesn't count toward the usage limit.
+Remote control lets this phone control another phone that runs SandFly. Only the controlling phone needs SandFly Pro. Both phones need Android 11 or later and an internet connection. The phones connect through the SandFly Pro server, which passes on data that is encrypted end to end: the server can't read it. Time with both phones connected counts toward the controlling phone's usage limit, by the minute; a session ends when the limit is reached.
 
 On the phone to be controlled:
 
@@ -209,16 +209,21 @@ On the controlling phone:
 1. Go to **SandFly Pro** > **Remote control** and choose **Control another phone**, or run the command **Remote control**.
 2. Type the code and choose **Connect**. The remote control screen opens.
 
-While the remote control screen is in front, input goes to the other phone. The command **Remote control** opens the remote control menu, which switches between the modes, turns the microphone on and off, closes the remote control screen and disconnects. The connection stays when the screen is closed; the notification opens it again.
+While the remote control screen is in front, input goes to the other phone. The session starts in the mode chosen in **Mode when connecting**. To open the remote control menu, hold volume down, or run the command **Remote control**. The menu switches between the modes, turns the microphone on and off, closes the remote control screen and disconnects. The commands **Remote control screen mode**, **Remote control commands mode** and **Remote control touch mode** switch modes directly; without a session, they choose the mode the next session starts in. The connection stays when the screen is closed; the notification opens it again.
 
-- **Screen mode:** the remote control screen shows the windows of the other phone. Read and navigate them with your own gestures, keys and commands. Activating, scrolling, expanding and other actions happen on the other phone, and the screen updates as the other phone changes. **Back**, **Home**, **Overview**, **Notifications** and the other system commands run on the other phone. Activating a text field also opens **Type on the other phone**, which sets the field's text. With **Move focus on the other phone** on, the other phone's SandFly focus follows yours.
-- **Commands mode:** every SandFly command, from a gesture, key or braille display, runs on the other phone as its SandFly runs it. What the other phone speaks, its sounds and vibrations, and what its braille display shows play on this phone, in this phone's voice and on this phone's braille display. Pausing and turning off SandFly stay on this phone.
-- **Touch mode:** every touch and key goes to the other phone as it is made, and its SandFly reads it as its own gestures, with its own gesture settings. All audio of the other phone and its vibrations play on this phone. With **Turn on microphone** in the menu, apps on the other phone record this phone's microphone. Hold volume down to leave touch mode. Touch mode needs Shizuku or root on the other phone, with SandFly allowed.
+- **Screen mode:** the remote control screen shows the windows of the other phone. Read and navigate them with your own gestures, keys and commands. Activating, scrolling, expanding and other actions happen on the other phone, and the screen updates as the other phone changes. **Back**, **Home**, **Overview**, **Notifications** and the other system commands run on the other phone. Activating a text field also opens **Type on the other phone**: what you type there appears in the field as you type. Links in text work as on this phone. Keys that aren't SandFly commands, such as letters, Delete and Enter, type into the other phone's field with input focus. With **Move focus on the other phone** on, the other phone's SandFly focus follows yours.
+- **Commands mode:** every SandFly command, from a gesture, key or braille display, runs on the other phone as its SandFly runs it. What the other phone speaks, its sounds and vibrations, and what its braille display shows play on this phone, in this phone's voice and on this phone's braille display. Keys that aren't SandFly commands type into the other phone's field with input focus. Pausing and turning off SandFly stay on this phone.
+- **Touch mode:** every touch and key goes to the other phone as it is made, and its SandFly reads it as its own gestures, with its own gesture settings. All audio of the other phone and its vibrations play on this phone. With **Turn on microphone** in the menu, apps on the other phone record this phone's microphone.
+  - With Shizuku or root on the other phone, with SandFly allowed, touches reach the other phone as touches of its screen, so the keyboard and other apps' gestures work too, and all of its audio, vibrations and the microphone come through.
+  - Without them, the other phone recognises SandFly's gestures in your touches, and a finger held still explores the screen. Its SandFly's speech, sounds and vibrations come through, and the audio of media and games once the person with the phone allows it in the dialog that opens there. The microphone isn't available.
 
-**Stop remote control**, in the notification of the controlled phone, ends the session. **Disconnect**, in the notification of the controlling phone, ends it too. A dropped connection reconnects for up to 2 minutes.
+To end the session on the controlled phone, hold volume down for a second and a half, or choose **Stop remote control** in the notification. On the controlling phone, choose **Disconnect** in the remote control menu or the notification. The command **End remote control** ends it from either phone. A dropped connection reconnects for up to 2 minutes.
 
 Settings for the controlling phone, in **SandFly Pro** > **Remote control**:
 
+- **Mode when connecting**: the mode each session starts in.
 - **Move focus on the other phone**: in screen mode, the other phone's SandFly focus follows yours.
 - **Compressed audio**: audio in touch mode is compressed, which uses less data. Off sends uncompressed audio.
+
+Where the SandFly Pro server offers it, audio in touch mode goes over UDP, so that a lost packet doesn't delay the audio after it, and otherwise over the same connection as everything else.
 - **Audio buffer**: how much audio is held against network delays. **Automatic** follows the network.

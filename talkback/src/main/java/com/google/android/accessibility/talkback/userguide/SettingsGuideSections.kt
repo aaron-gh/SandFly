@@ -227,7 +227,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
     return when (className) {
       SandflyAi.features?.settingsFragment -> PRO_SETTINGS
       SandflyAi.features?.syncFragment -> PRO_SYNC
-      else -> null
+      else -> SandflyAi.features?.guideSection(className)
     }
   }
 

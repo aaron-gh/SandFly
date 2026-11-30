@@ -2438,6 +2438,11 @@ public class KeyComboManager
         }
         TalkBackPhysicalKeyboardShortcut action =
             TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.getResources(), key);
+        // SandFly Pro's remote control takes keymap actions as the commands they run.
+        if (ProHooks.interceptCommand(Commands.valueOfKeyboardAction(context, action))) {
+          performedCombo = true;
+          return true;
+        }
         EventId eventId =
             Performance.getInstance().onKeyComboEventReceived(action.getKeyboardShortcutOrdinal());
 
