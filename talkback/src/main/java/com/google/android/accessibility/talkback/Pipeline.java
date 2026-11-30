@@ -42,6 +42,7 @@ import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.Performance.EventIdAnd;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.WeakReferenceHandler;
+import com.google.android.accessibility.utils.output.OutputMute;
 import com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
@@ -238,6 +239,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
   private final Interpreters interpreters;
   private final Mappers mappers;
   private final Actors actors;
+  private final SpeechController speechController;
   private final SpeechObserver speechObserver;
   private final UserInterface userInterface;
   private final DiagnosticOverlayControllerImpl diagnosticOverlayController;
@@ -277,6 +279,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
     this.interpreters = interpreters;
     this.mappers = mappers;
     this.actors = actors;
+    this.speechController = speechController;
     this.diagnosticOverlayController = diagnosticOverlayController;
     this.compositor = compositor;
     this.userInterface = userInterface;
@@ -594,6 +597,12 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
         Compositor.EVENT_SPOKEN_FEEDBACK_DISABLED,
         Performance.EVENT_ID_UNTRACKED,
         disableTalkBackCompleteAction);
+    if (PauseController.isPaused() || speechController.isMute() || OutputMute.isSpeechMuted()) {
+      // The last speech is dropped while SandFly is paused, voice feedback is off or a script
+      // mutes speech, so nothing would complete it, and the service would wait for it until its
+      // time limit.
+      disableTalkBackCompleteAction.run(SpeechController.STATUS_NOT_SPOKEN);
+    }
     // Mute and should not generate any speech after it.
     actors.onUnbind();
   }
