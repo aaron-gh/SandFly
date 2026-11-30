@@ -82,6 +82,31 @@ Without access to the old device, send feedback under **Help & feedback** > **Se
 
 If the same activation is found on two devices, for example after the settings of one phone were copied to another, SandFly turns SandFly Pro off on this device and says so. Enter the code again in **SandFly Pro**.
 
+### Settings sync {#pro-sync}
+
+Settings sync keeps settings the same on the devices that use the same code and sync group. It is off until you turn it on, on each device.
+
+1. Go to **Back up and restore** > **Settings sync**.
+2. Choose the sync group under **Sync group**. See [](#pro-sync-groups).
+3. Turn on **Sync this device**. When other devices in the group have synced data, choose **Replace this device's data** to take it, or **Replace synced data** to send this device's.
+
+SandFly syncs after it starts, a minute after a setting changes, every 30 minutes, and when you choose **Sync now**. Under **What to sync**, turn off the parts that this device doesn't sync. API keys, the SandFly Pro license and clipboard history are never synced.
+
+**Delete synced data** deletes the data of this device's sync group from the server and turns sync off on this device.
+
+#### Sync groups {#pro-sync-groups}
+
+Devices sync only with the devices in the same sync group. Each group's data is stored separately. A device that has no group chosen is in **Default**. For example, a Fold and a Nothing Phone in **Default** keep the same settings, and a Q25 in a group named Q25 keeps its own.
+
+To change the group:
+
+1. Choose **Sync group**. The list has the code's groups and **New sync group**.
+2. Choose a group, then **Use on this device**. Or choose **New sync group**, enter a name and choose **OK**.
+
+When sync is on and the group has synced data, choose **Replace this device's data** or **Replace synced data**. A new group receives this device's data.
+
+To delete the data of another group, choose it under **Sync group**, then **Delete synced data**. A code can have 20 sync groups.
+
 ### SandFly Pro as the AI service {#pro-ai-service}
 
 With SandFly Pro active, you can choose **SandFly Pro** in **AI services** > **AI service**. SandFly Pro then describes images and screens, answers questions about them, describes the camera view in Live recognition and translates with the **AI service** option, without an API key. When you activate a code and no other service is in use, SandFly uses SandFly Pro. For the AI services, see [](#descriptions-ai-services).
