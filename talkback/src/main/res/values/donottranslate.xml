@@ -4436,6 +4436,27 @@
     <item>@string/resume_screen_on</item>
     <item>@string/resume_screen_manual</item>
   </string-array>
+  <string name="pref_resume_volume_key_key" translatable="false">pref_resume_volume_key</string>
+  <string name="pref_resume_volume_key_default" translatable="false">VOLUME_DOWN_TRIPLE</string>
+  <!-- Values match ResumeKey. -->
+  <string-array name="pref_resume_volume_key_entries">
+    <item>@string/title_pref_volume_down_triple_press</item>
+    <item>@string/title_pref_volume_down_double_press</item>
+    <item>@string/title_pref_volume_down_long_press</item>
+    <item>@string/title_pref_volume_up_triple_press</item>
+    <item>@string/title_pref_volume_up_double_press</item>
+    <item>@string/title_pref_volume_up_long_press</item>
+    <item>@string/value_resume_volume_key_none</item>
+  </string-array>
+  <string-array name="pref_resume_volume_key_values">
+    <item>VOLUME_DOWN_TRIPLE</item>
+    <item>VOLUME_DOWN_DOUBLE</item>
+    <item>VOLUME_DOWN_LONG</item>
+    <item>VOLUME_UP_TRIPLE</item>
+    <item>VOLUME_UP_DOUBLE</item>
+    <item>VOLUME_UP_LONG</item>
+    <item>NONE</item>
+  </string-array>
   <item type="id" name="pause_backtalk" />
   <item type="id" name="notification_backtalk_paused" />
   <string name="pref_show_context_menu_inspect_item_setting_key" translatable="false">pref_inspect_item_menu_setting_key</string>
