@@ -152,6 +152,15 @@ object KeyboardPhoneKeymap : KeymapDefaults() {
       R.string.shortcut_value_choose_symbol to editing(ALT, KeyEvent.KEYCODE_SPACE),
     )
 
+  // Where Alt is the SandFly key, Alt with a letter types in text fields, so the SandFly key with
+  // Shift and Space spells the password field and with Shift and Enter turns editing mode on or off.
+  // Space and Enter don't type with Alt. Emoji search opens from the symbol list with Alt + Space.
+  public override val typingCommandDefaults: Map<Int, KeyCombo> =
+    mapOf(
+      R.string.shortcut_value_spell_password_field to sandFly(SHIFT, KeyEvent.KEYCODE_SPACE),
+      R.string.shortcut_value_toggle_editing_mode to sandFly(SHIFT, KeyEvent.KEYCODE_ENTER),
+    )
+
   /** Puts SandFly key + [keyCode] for [next] and with Shift for [previous]. */
   private fun MutableMap<Int, KeyCombo>.sandFlyPair(next: Int, previous: Int, keyCode: Int) {
     put(next, sandFly(NONE, keyCode))

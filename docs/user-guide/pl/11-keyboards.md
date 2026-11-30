@@ -337,7 +337,7 @@ Poniższe zasady dotyczą wszystkich trzech map.
 - Skróty z Sym, Fn lub Ctrl działają także w polach tekstowych.
 - Klawisz SandFly + L blokuje lub odblokowuje dotyk w mapie telefonu z klawiaturą i mapie BlackBerry, a Shift + Z w mapie pojedynczych klawiszy telefonu. Zobacz [](#touch).
 - Klawisz SandFly + V przytrzymuje dotyk na elemencie z fokusem, np. na przycisku wiadomości głosowej w komunikatorze. Zobacz [](#keyboards-touch-hold).
-- Klawisz SandFly + Y literuje edytowane pole hasła. Zobacz [](#keyboards-passwords).
+- Klawisz SandFly + Y literuje edytowane pole hasła, a klawisz SandFly + C włącza lub wyłącza tryb edycji. Jeśli klawiszem SandFly jest Alt, te skróty to klawisz SandFly + Shift + spacja i klawisz SandFly + Shift + Enter. Zobacz [](#keyboards-passwords) i [](#keyboards-editing-mode).
 
 Pełna lista skrótów jest w [](#appendix-keyboard-shortcuts).
 
@@ -438,7 +438,7 @@ Polecenie **Włącz lub wyłącz tryb edycji** włącza tryb edycji w bieżącym
 - Klawisze usuwania kasują tekst.
 - Enter, Escape lub Wstecz wyłącza tryb edycji.
 
-Pozostałe klawisze wpisujące znaki są w tym trybie nieaktywne. W polu hasła R odczytuje „Nie jest odczytywane w polach haseł”, a C kopiuje bez odczytywania tekstu. Tryb wymaga klawiatury SandFly. W mapach telefonu z klawiaturą jego skrót to klawisz SandFly + C.
+Pozostałe klawisze wpisujące znaki są w tym trybie nieaktywne. W polu hasła R odczytuje „Nie jest odczytywane w polach haseł”, a C kopiuje bez odczytywania tekstu. Tryb wymaga klawiatury SandFly. W mapach telefonu z klawiaturą jego skrót to klawisz SandFly + C, a jeśli klawiszem SandFly jest Alt, klawisz SandFly + Shift + Enter.
 
 #### Autokorekta i podpowiedzi słów {#keyboards-word-suggestions}
 
@@ -482,7 +482,7 @@ Android przekazuje czytnikom ekranu zamiast tekstu pola hasła tylko punktory, w
 
 Wklejony lub wypełniony tekst, wyczyszczone pole, zaznaczenie i przejścia o więcej niż jeden znak są odczytywane jak wcześniej, jako punktory.
 
-Polecenie **Przeliteruj zawartość pola hasła** z grupy **Edytowanie tekstu** literuje cały tekst edytowanego pola hasła, każdy znak z jego pozycją, np. „1 wielka litera P, 2 a, 3 małpa, 4 1”. Wielkie litery są zawsze odczytywane jako „wielka litera”. Polecenie działa niezależnie od ustawienia **Odczytuj znaki hasła**. W polu tekstowym, które nie jest polem hasła, SandFly odczytuje „To nie jest pole hasła”, a bez klawiatury SandFly w polu tekstowym „Wymaga klawiatury SandFly w polu tekstowym”. W mapach telefonu z klawiaturą skrót polecenia to klawisz SandFly + Y. W innych mapach przypisz go na ekranie **Skróty klawiszowe**. Możesz też przypisać polecenie do gestu lub dodać je do menu SandFly.
+Polecenie **Przeliteruj zawartość pola hasła** z grupy **Edytowanie tekstu** literuje cały tekst edytowanego pola hasła, każdy znak z jego pozycją, np. „1 wielka litera P, 2 a, 3 małpa, 4 1”. Wielkie litery są zawsze odczytywane jako „wielka litera”. Polecenie działa niezależnie od ustawienia **Odczytuj znaki hasła**. W polu tekstowym, które nie jest polem hasła, SandFly odczytuje „To nie jest pole hasła”, a bez klawiatury SandFly w polu tekstowym „Wymaga klawiatury SandFly w polu tekstowym”. W mapach telefonu z klawiaturą skrót polecenia to klawisz SandFly + Y, a jeśli klawiszem SandFly jest Alt, klawisz SandFly + Shift + spacja. W innych mapach przypisz go na ekranie **Skróty klawiszowe**. Możesz też przypisać polecenie do gestu lub dodać je do menu SandFly.
 
 Znaki hasła są odczytywane tylko na te dwa sposoby. Nie są zachowywane dla poleceń **Powtórz ostatnią wypowiedź**, **Przeliteruj ostatnią wypowiedź**, **Skopiuj ostatnią wypowiedź** ani **Historia mowy**, a SandFly zapisuje w dzienniku tylko liczbę znaków w polu.
 
