@@ -133,6 +133,11 @@ public class AutomaticDescriptionsFragment extends TalkbackBaseFragment {
       if (liveRecognition != null) {
         liveRecognition.setVisible(false);
       }
+      // Take picture and describe needs the rear camera too.
+      Preference takePicture = findPreference("pref_take_picture_and_describe_category");
+      if (takePicture != null) {
+        takePicture.setVisible(false);
+      }
     }
 
     // Watch builds have no Tesseract, which reads Cyrillic text.
