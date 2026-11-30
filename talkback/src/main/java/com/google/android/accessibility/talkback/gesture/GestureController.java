@@ -796,9 +796,12 @@ public class GestureController {
       // At the top of a list, scrolling back pulls it down to refresh, as two fingers do.
       result =
           pullToRefresh.pullIfAtTop(eventId)
-              || pipeline.returnFeedback(eventId, Feedback.focusDirection(PREVIOUS_PAGE));
+              || pipeline.returnFeedback(eventId, Feedback.focusDirection(PREVIOUS_PAGE))
+              || swipeSidewaysForPageScroll(action);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_forward))) {
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE));
+      result =
+          pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE))
+              || swipeSidewaysForPageScroll(action);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_up))) {
       // Scroll up moves the content up, toward the end of the list.
       result = pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_UP));
@@ -1863,7 +1866,7 @@ public class GestureController {
         gestureId,
         GestureShortcutMapping.getGestureString(service, gestureId),
         action);
-    if (swipeForVerticalScroll(action)) {
+    if (swipeForVerticalScroll(action, gestureId)) {
       return;
     }
     GestureSpeechTiming.onGesture(action);
@@ -1885,24 +1888,48 @@ public class GestureController {
   }
 
   /**
-   * While SandFly takes two-finger swipes, the lock screen and the launcher never see one, so the
-   * gesture for Scroll up, Two-finger swipe up by default, sends SandFly's own swipe up there
-   * instead of scrolling: two fingers on the lock screen to unlock it or show the PIN, pattern or
-   * password, one finger on the launcher to open its apps list. Scroll down, Two-finger swipe down
-   * by default, sends a one-finger swipe down on the launcher, which opens the notification shade
-   * where the launcher does that. A gesture with another command, Two-finger swipe up included,
-   * runs that command. Returns whether the swipe was sent.
+   * The direction of the swipe the scroll command [action], run by the gesture [gestureId], sends to
+   * the lock screen or the home screen: see {@link ScrollSwipeDirection#forCommand}. {@link
+   * ScrollSwipeDirection#NONE} for other commands.
    */
-  private boolean swipeForVerticalScroll(@Nullable String action) {
+  private int homeScreenSwipeDirection(@Nullable String action, int gestureId) {
     if (action == null) {
+      return ScrollSwipeDirection.NONE;
+    }
+    int named;
+    if (action.equals(service.getString(R.string.shortcut_value_scroll_up))) {
+      named = ScrollSwipeDirection.UP;
+    } else if (action.equals(service.getString(R.string.shortcut_value_scroll_down))) {
+      named = ScrollSwipeDirection.DOWN;
+    } else if (action.equals(service.getString(R.string.shortcut_value_scroll_left))) {
+      named = ScrollSwipeDirection.LEFT;
+    } else if (action.equals(service.getString(R.string.shortcut_value_scroll_right))) {
+      named = ScrollSwipeDirection.RIGHT;
+    } else if (action.equals(service.getString(R.string.shortcut_value_scroll_forward))
+        || action.equals(service.getString(R.string.shortcut_value_scroll_back))) {
+      named = ScrollSwipeDirection.NONE;
+    } else {
+      return ScrollSwipeDirection.NONE;
+    }
+    return ScrollSwipeDirection.forCommand(named, gestureId);
+  }
+
+  /**
+   * The lock screen and the launcher never see the gesture that runs a scroll command, so a gesture
+   * whose scroll goes up or down sends SandFly's own swipe there instead of scrolling, whatever its
+   * gesture: Scroll up, and Scroll forward or Scroll back on a swipe up, such as Two-finger swipe up
+   * or VoiceOver's Three-finger swipe up, send two fingers up on the lock screen to unlock it or
+   * show the PIN, pattern or password, and one finger up on the launcher to open its apps list.
+   * Scroll down, and the two on a swipe down, send one finger down on the launcher, which opens the
+   * notification shade where the launcher does that. A swipe up or down with another command runs
+   * that command. Returns whether the swipe was sent.
+   */
+  private boolean swipeForVerticalScroll(@Nullable String action, int gestureId) {
+    int direction = homeScreenSwipeDirection(action, gestureId);
+    if (direction != ScrollSwipeDirection.UP && direction != ScrollSwipeDirection.DOWN) {
       return false;
     }
-    boolean up = action.equals(service.getString(R.string.shortcut_value_scroll_up));
-    if ((!up && !action.equals(service.getString(R.string.shortcut_value_scroll_down)))
-        || !GestureLayout.handlesTwoFingerSwipes(
-            SharedPreferencesUtils.getSharedPreferences(service))) {
-      return false;
-    }
+    boolean up = direction == ScrollSwipeDirection.UP;
     boolean sent;
     if (up && swipeUp.isLockScreenShown()) {
       sent = swipeUp.swipeUp(/* fingers= */ 2);
@@ -1924,16 +1951,23 @@ public class GestureController {
   }
 
   /**
-   * While SandFly takes two-finger swipes, Scroll left or Scroll right on the home screen that
-   * scrolled nothing, as Scroll right does on the first page, sends a one-finger swipe across the
-   * screen, as a two-finger swipe passed to the launcher does: One UI Home shows Samsung Free or
-   * Google Discover to the left of the first page. Returns whether the swipe was sent.
+   * Scroll forward or Scroll back that scrolled nothing, run by a swipe left or right, sends a
+   * swipe across the home screen in the direction of that swipe; see {@link
+   * #swipeSidewaysOnHomeScreen}.
+   */
+  private boolean swipeSidewaysForPageScroll(String action) {
+    int direction = homeScreenSwipeDirection(action, performingGestureId);
+    return (direction == ScrollSwipeDirection.LEFT || direction == ScrollSwipeDirection.RIGHT)
+        && swipeSidewaysOnHomeScreen(action, direction == ScrollSwipeDirection.LEFT);
+  }
+
+  /**
+   * Scroll left or Scroll right on the home screen that scrolled nothing, as Scroll right does on
+   * the first page, sends a one-finger swipe across the screen, as a two-finger swipe passed to the
+   * launcher does, whatever gesture or key ran it: One UI Home shows Samsung Free or Google
+   * Discover to the left of the first page. Returns whether the swipe was sent.
    */
   private boolean swipeSidewaysOnHomeScreen(String action, boolean left) {
-    if (!GestureLayout.handlesTwoFingerSwipes(
-        SharedPreferencesUtils.getSharedPreferences(service))) {
-      return false;
-    }
     if (!swipeUp.isHomeScreenShown()) {
       logNoHomeScreenSwipe(action);
       return false;
