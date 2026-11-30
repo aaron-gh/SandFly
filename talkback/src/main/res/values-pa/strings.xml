@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 ਉਂਗਲਾਂ ਨਾਲ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਕੋਣ ਇਸ਼ਾਰੇ</string>
     <string name="value_keyboard_phone_keymap">ਕੀ-ਬੋਰਡ ਫ਼ੋਨ ਕੀਮੈਪ</string>
     <string name="value_keyboard_phone_single_key_keymap">ਕੀ-ਬੋਰਡ ਫ਼ੋਨ ਇੱਕ-ਕੁੰਜੀ ਕੀਮੈਪ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">ਕੀ-ਬੋਰਡ ਫ਼ੋਨ ਇੱਕ-ਹੱਥ ਕੀਮੈਪ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">ਸੱਜਾ Alt</string>

@@ -2260,6 +2260,7 @@
     <string name="two_finger_angle_gestures_title">ಎರಡು ಬೆರಳಿನ ಕೋನ</string>
     <string name="value_keyboard_phone_keymap">ಕೀಬೋರ್ಡ್ ಫೋನ್ ಕೀಮ್ಯಾಪ್</string>
     <string name="value_keyboard_phone_single_key_keymap">ಕೀಬೋರ್ಡ್ ಫೋನ್ ಏಕ-ಕೀ ಕೀಮ್ಯಾಪ್</string>
+    <string name="value_keyboard_phone_one_handed_keymap">ಕೀಬೋರ್ಡ್ ಫೋನ್ ಒಂದು-ಕೈ ಕೀಮ್ಯಾಪ್</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">ಬಲ Alt</string>

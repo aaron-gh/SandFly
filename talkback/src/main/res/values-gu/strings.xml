@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 આંગળી વડે કરવાના કોણીય સંકેતો</string>
     <string name="value_keyboard_phone_keymap">કીબોર્ડ ફોન કીમૅપ</string>
     <string name="value_keyboard_phone_single_key_keymap">કીબોર્ડ ફોન સિંગલ-કી કીમૅપ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">કીબોર્ડ ફોન એક-હાથ કીમૅપ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">કીબોર્ડ શૉર્ટકટ સેટિંગ ખોલો</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">જમણી Alt</string>

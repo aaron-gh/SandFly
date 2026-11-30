@@ -2264,6 +2264,7 @@
     <string name="two_finger_angle_gestures_title">2 dedos en ángulo</string>
     <string name="value_keyboard_phone_keymap">Teléfono con teclado</string>
     <string name="value_keyboard_phone_single_key_keymap">Teléfono con teclado, teclas únicas</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Teléfono con teclado, una mano</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Abrir la configuración de combinaciones de teclas</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt derecha</string>

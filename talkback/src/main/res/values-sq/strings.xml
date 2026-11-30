@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 gishta në kënd</string>
     <string name="value_keyboard_phone_keymap">Harta e tasteve për telefon me tastierë</string>
     <string name="value_keyboard_phone_single_key_keymap">Harta me taste të vetme për telefon me tastierë</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Harta për një dorë për telefon me tastierë</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Hap cilësimet e shkurtoreve të tastierës</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt djathtas</string>

@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">Kétujjas, szöget bezáró mozdulat</string>
     <string name="value_keyboard_phone_keymap">Billentyűzetes telefon kiosztása</string>
     <string name="value_keyboard_phone_single_key_keymap">Billentyűzetes telefon egybillentyűs kiosztása</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Billentyűzetes telefon egykezes kiosztása</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Billentyűparancs-beállítások megnyitása</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Jobb Alt</string>

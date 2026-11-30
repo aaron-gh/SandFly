@@ -1520,6 +1520,8 @@
     <string name="value_keyboard_phone_keymap">Keyboard phone keymap</string>
     <!-- Keymap for keyboard phones whose shortcuts are mostly single keys, which work outside text fields. [CHAR LIMIT=40] -->
     <string name="value_keyboard_phone_single_key_keymap">Keyboard phone single-key keymap</string>
+    <!-- Keymap for keyboard phones used with one hand: every shortcut is one key, pressed, pressed twice or held down, never two keys together. [CHAR LIMIT=40] -->
+    <string name="value_keyboard_phone_one_handed_keymap">Keyboard phone one-handed keymap</string>
     <!-- Name of the keymap that keeps an older version's Default keymap, with the user's shortcuts. [CHAR LIMIT=40] -->
     <string name="keycombo_custom_keymap_default_name">Custom</string>
     <!-- Setting that makes a keymap of the user's own, as a copy of the keymap in use. [CHAR LIMIT=40] -->

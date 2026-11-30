@@ -2257,6 +2257,7 @@
     <string name="two_finger_angle_gestures_title">လက် ၂ ချောင်းသုံး ထောင့်ချိုး</string>
     <string name="value_keyboard_phone_keymap">ကီးဘုတ်ဖုန်း ကီးမြေပုံ</string>
     <string name="value_keyboard_phone_single_key_keymap">ကီးဘုတ်ဖုန်း ကီးတစ်ခုတည်း ကီးမြေပုံ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">ကီးဘုတ်ဖုန်း လက်တစ်ဖက်သုံး ကီးမြေပုံ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">လက်ကွက်ဖြတ်လမ်း ဆက်တင်များ ဖွင့်ရန်</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">ညာ Alt</string>

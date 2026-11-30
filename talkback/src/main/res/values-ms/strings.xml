@@ -2257,6 +2257,7 @@
     <string name="two_finger_angle_gestures_title">Sudut 2 jari</string>
     <string name="value_keyboard_phone_keymap">Peta kekunci telefon papan kekunci</string>
     <string name="value_keyboard_phone_single_key_keymap">Peta kekunci tunggal telefon papan kekunci</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Peta kekunci satu tangan telefon papan kekunci</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Buka tetapan pintasan papan kekunci</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt kanan</string>

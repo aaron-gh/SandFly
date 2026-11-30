@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 انگلیوں کا زاویہ</string>
     <string name="value_keyboard_phone_keymap">کی بورڈ فون کلیدی نقشہ</string>
     <string name="value_keyboard_phone_single_key_keymap">کی بورڈ فون واحد کلید کلیدی نقشہ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">کی بورڈ فون ایک ہاتھ کلیدی نقشہ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">کی بورڈ شارٹ کٹس کی ترتیبات کھولیں</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">دایاں Alt</string>

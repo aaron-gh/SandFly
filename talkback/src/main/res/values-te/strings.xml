@@ -2250,6 +2250,7 @@
     <string name="two_finger_angle_gestures_title">2 వేళ్ల కోణీయ సంజ్ఞలు</string>
     <string name="value_keyboard_phone_keymap">కీబోర్డ్ ఫోన్ కీమ్యాప్</string>
     <string name="value_keyboard_phone_single_key_keymap">కీబోర్డ్ ఫోన్ సింగిల్-కీ కీమ్యాప్</string>
+    <string name="value_keyboard_phone_one_handed_keymap">కీబోర్డ్ ఫోన్ ఒక-చేయి కీమ్యాప్</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">కీబోర్డ్ షార్ట్‌కట్‌ల సెట్టింగ్‌లను తెరవండి</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">కుడి Alt</string>

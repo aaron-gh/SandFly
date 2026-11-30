@@ -45,10 +45,10 @@ class KeyPresses(private val host: Host) {
     fun perform(combo: KeyCombo)
 
     /**
-     * Whether a key held down can be a shortcut now: not while the user types into a text field,
+     * Whether [keyCode] held down can be a shortcut now: not while the user types into a text field,
      * where holding a letter is the keyboard's.
      */
-    fun canHoldKeys(): Boolean
+    fun canHoldKeys(keyCode: Int): Boolean
   }
 
   private val handler = Handler(Looper.getMainLooper())
@@ -178,7 +178,7 @@ class KeyPresses(private val host: Host) {
     // sooner, it runs its own shortcut, if it has one, instead of going to the app.
     if (heldKey == null &&
       host.isAssigned(combo.withPressType(KeyCombo.HELD_DOWN)) &&
-      host.canHoldKeys()
+      host.canHoldKeys(keyCode)
     ) {
       heldKey = combo
       heldKeyCode = keyCode

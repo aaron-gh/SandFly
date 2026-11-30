@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 fingre vinklet</string>
     <string name="value_keyboard_phone_keymap">Tastaturoversigt til tastaturtelefon</string>
     <string name="value_keyboard_phone_single_key_keymap">Enkelttaster til tastaturtelefon</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Enhåndstaster til tastaturtelefon</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Åbn indstillinger for tastaturgenveje</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Højre Alt</string>

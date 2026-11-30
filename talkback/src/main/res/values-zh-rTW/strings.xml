@@ -2258,6 +2258,7 @@
     <string name="two_finger_angle_gestures_title">雙指特定角度</string>
     <string name="value_keyboard_phone_keymap">鍵盤手機按鍵對應配置</string>
     <string name="value_keyboard_phone_single_key_keymap">鍵盤手機單鍵按鍵對應配置</string>
+    <string name="value_keyboard_phone_one_handed_keymap">鍵盤手機單手按鍵對應配置</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">開啟鍵盤快速鍵設定</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">右 Alt</string>

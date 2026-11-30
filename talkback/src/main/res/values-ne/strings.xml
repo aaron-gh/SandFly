@@ -2260,6 +2260,7 @@
     <string name="two_finger_angle_gestures_title">२ वटा औँलाले कोण बनाउँदा</string>
     <string name="value_keyboard_phone_keymap">किबोर्ड फोन की म्याप</string>
     <string name="value_keyboard_phone_single_key_keymap">किबोर्ड फोन एकल-की की म्याप</string>
+    <string name="value_keyboard_phone_one_handed_keymap">किबोर्ड फोन एक-हात की म्याप</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">किबोर्ड सर्टकट सेटिङ खोल्नुहोस्</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">दायाँ Alt</string>

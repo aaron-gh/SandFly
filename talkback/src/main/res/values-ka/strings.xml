@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2-თითიანი კუთხე</string>
     <string name="value_keyboard_phone_keymap">კლავიატურიანი ტელეფონის განლაგება</string>
     <string name="value_keyboard_phone_single_key_keymap">ტელეფონის ერთკლავიშიანი განლაგება</string>
+    <string name="value_keyboard_phone_one_handed_keymap">ტელეფონის ცალი ხელის განლაგება</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">კლავიატურის მალსახმობების პარამეტრების გახსნა</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">მარჯვენა Alt</string>

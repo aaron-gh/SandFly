@@ -2818,6 +2818,7 @@
     <string name="two_finger_angle_gestures_title">双指折角</string>
     <string name="value_keyboard_phone_keymap">键盘手机按键映射</string>
     <string name="value_keyboard_phone_single_key_keymap">键盘手机单键按键映射</string>
+    <string name="value_keyboard_phone_one_handed_keymap">键盘手机单手按键映射</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">打开键盘快捷键设置</string>
     <string name="keycombo_key_modifier_sym">Sym 键</string>
     <string name="keycombo_key_modifier_right_alt">右 Alt 键</string>

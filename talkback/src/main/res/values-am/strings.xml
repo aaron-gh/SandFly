@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 ጣት አንግል</string>
     <string name="value_keyboard_phone_keymap">የቁልፍ ሰሌዳ ስልክ የቁልፍ ካርታ</string>
     <string name="value_keyboard_phone_single_key_keymap">የቁልፍ ሰሌዳ ስልክ ነጠላ ቁልፍ ካርታ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">የቁልፍ ሰሌዳ ስልክ የአንድ እጅ ቁልፍ ካርታ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">የቁልፍ ሰሌዳ አቋራጮች ቅንብሮችን ክፈት</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">የቀኝ Alt</string>

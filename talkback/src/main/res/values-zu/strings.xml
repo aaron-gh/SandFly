@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">i-engeli yeminwe emi-2</string>
     <string name="value_keyboard_phone_keymap">Imephu yokhiye yefoni enekhibhodi</string>
     <string name="value_keyboard_phone_single_key_keymap">Imephu yokhiye abalodwa yefoni enekhibhodi</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Imephu yokhiye yesandla esisodwa yefoni enekhibhodi</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Vula amasethingi ezinqamuleli zekhibhodi</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt kwesokudla</string>

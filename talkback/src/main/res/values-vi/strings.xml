@@ -2253,6 +2253,7 @@
     <string name="two_finger_angle_gestures_title">Cử chỉ tạo góc bằng 2 ngón tay</string>
     <string name="value_keyboard_phone_keymap">Sơ đồ điện thoại có bàn phím</string>
     <string name="value_keyboard_phone_single_key_keymap">Sơ đồ phím đơn cho điện thoại bàn phím</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Sơ đồ phím một tay cho điện thoại bàn phím</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Mở cài đặt phím tắt</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt phải</string>

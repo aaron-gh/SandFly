@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 манжа менен бурчтук жаңсоолор</string>
     <string name="value_keyboard_phone_keymap">Баскычтоптуу телефондун баскыч картасы</string>
     <string name="value_keyboard_phone_single_key_keymap">Баскычтоптуу телефондун бир баскычтуу картасы</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Баскычтоптуу телефондун бир кол картасы</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Ыкчам баскычтардын параметрлерин ачуу</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Оң Alt</string>

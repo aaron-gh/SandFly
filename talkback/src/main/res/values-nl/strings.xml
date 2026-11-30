@@ -2260,6 +2260,7 @@
     <string name="two_finger_angle_gestures_title">Hoekgebaar met 2 vingers</string>
     <string name="value_keyboard_phone_keymap">Keymap voor toetsenbordtelefoons</string>
     <string name="value_keyboard_phone_single_key_keymap">Enkeltoets-keymap voor toetsenbordtelefoons</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Eenhandige keymap voor toetsenbordtelefoons</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Instellingen voor sneltoetsen openen</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Rechter Alt</string>

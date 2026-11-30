@@ -1375,13 +1375,14 @@ public class NewKeyComboModel implements KeyComboModel {
           && keyCombo.getPrefixKeyCode() == NO_PREFIX_KEY_CODE;
     }
 
-    // Shortcuts in browse mode are keys without the SandFly key, pressed once, in the keyboard phone
-    // keymaps.
+    // Shortcuts in browse mode are keys without the SandFly key, pressed once or held down, in the
+    // keyboard phone keymaps.
     if (keyCombo.isInBrowseMode()) {
       return plainKeys()
           && !keyCombo.isTriggerModifierUsed()
           && !keyCombo.isWhileEditing()
-          && (keyCombo.getModifiers() & KeyCombo.PRESS_TYPES) == 0
+          && !keyCombo.isPressedTwice()
+          && !keyCombo.isModifierKeys()
           && keyCombo.getPrefixKeyCode() == NO_PREFIX_KEY_CODE;
     }
 

@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">Angle gamit ang 2 daliri</string>
     <string name="value_keyboard_phone_keymap">Keymap ng keyboard phone</string>
     <string name="value_keyboard_phone_single_key_keymap">Single-key na keymap ng keyboard phone</string>
+    <string name="value_keyboard_phone_one_handed_keymap">One-handed na keymap ng keyboard phone</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Buksan ang mga setting ng keyboard shortcut</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Kanang Alt</string>

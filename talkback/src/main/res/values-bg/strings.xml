@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">Жестове с 2 пръста, очертаващи ъгъл</string>
     <string name="value_keyboard_phone_keymap">Клавишна карта за телефон с клавиатура</string>
     <string name="value_keyboard_phone_single_key_keymap">Телефон с клавиатура: единични клавиши</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Телефон с клавиатура: с една ръка</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Отваряне на настройките за клавишни комбинации</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Десен Alt</string>

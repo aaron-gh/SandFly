@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 விரல்களால் கோணம் அமைப்பது</string>
     <string name="value_keyboard_phone_keymap">கீபோர்டு ஃபோன் கீ-மேப்</string>
     <string name="value_keyboard_phone_single_key_keymap">கீபோர்டு ஃபோன் ஒற்றை விசை கீ-மேப்</string>
+    <string name="value_keyboard_phone_one_handed_keymap">கீபோர்டு ஃபோன் ஒரு கை கீ-மேப்</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">கீபோர்டு ஷார்ட்கட்கள் அமைப்புகளைத் திற</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Right Alt</string>

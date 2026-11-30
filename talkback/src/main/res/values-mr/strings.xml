@@ -2262,6 +2262,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="two_finger_angle_gestures_title">दोन बोटांनी केलेला अ‍ॅंगल</string>
     <string name="value_keyboard_phone_keymap">कीबोर्ड फोन कीमॅप</string>
     <string name="value_keyboard_phone_single_key_keymap">कीबोर्ड फोन एक-की कीमॅप</string>
+    <string name="value_keyboard_phone_one_handed_keymap">कीबोर्ड फोन एक-हात कीमॅप</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">कीबोर्ड शॉर्टकट सेटिंग्ज उघडा</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">उजवी Alt</string>

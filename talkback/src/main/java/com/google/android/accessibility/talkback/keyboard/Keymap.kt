@@ -135,6 +135,17 @@ enum class Keymap(
     arrowsNavigate = true,
     plainKeys = true,
   ),
+  KEYBOARD_PHONE_ONE_HANDED(
+    R.string.keyboard_phone_one_handed_keymap_entry_value,
+    R.string.value_keyboard_phone_one_handed_keymap,
+    "keyboard_phone_one_handed_key_combo_model",
+    "pref_keyboard_phone_one_handed_keymap_trigger_modifier",
+    KEYBOARD_PHONE_SANDFLY_KEYS,
+    KeyboardPhoneOneHandedKeymap,
+    usesSequences = false,
+    arrowsNavigate = true,
+    plainKeys = true,
+  ),
   BLACKBERRY(
     R.string.blackberry_keymap_entry_value,
     R.string.value_blackberry_keymap,

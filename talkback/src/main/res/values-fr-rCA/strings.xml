@@ -2264,6 +2264,7 @@
     <string name="two_finger_angle_gestures_title">Deux doigts en angle</string>
     <string name="value_keyboard_phone_keymap">Mappage du clavier pour téléphone à clavier</string>
     <string name="value_keyboard_phone_single_key_keymap">Mappage à touches uniques pour téléphone à clavier</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Mappage à une main pour téléphone à clavier</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Ouvrir les paramètres des raccourcis clavier</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt droite</string>

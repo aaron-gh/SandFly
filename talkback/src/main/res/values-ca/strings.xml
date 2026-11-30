@@ -2263,6 +2263,7 @@
     <string name="two_finger_angle_gestures_title">2 dits en angle</string>
     <string name="value_keyboard_phone_keymap">Mapa de teclat per a telèfons amb teclat</string>
     <string name="value_keyboard_phone_single_key_keymap">Mapa de tecles úniques per a telèfons amb teclat</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Mapa de tecles a una mà per a telèfons amb teclat</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Obre la configuració de les tecles de drecera</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt dreta</string>

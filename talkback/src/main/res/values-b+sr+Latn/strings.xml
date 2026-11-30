@@ -2265,6 +2265,7 @@
     <string name="two_finger_angle_gestures_title">Pod uglom sa 2 prsta</string>
     <string name="value_keyboard_phone_keymap">Raspored tastera za telefon s tastaturom</string>
     <string name="value_keyboard_phone_single_key_keymap">Telefon s tastaturom, pojedinačni tasteri</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Telefon s tastaturom, jedna ruka</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Otvori podešavanja tasterskih prečica</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Desni Alt</string>
