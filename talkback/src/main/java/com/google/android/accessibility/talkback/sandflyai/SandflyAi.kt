@@ -63,6 +63,9 @@ interface SandflyAiFeatures {
     /** The class name of the fragment of Settings sync's screen, or null without one. */
     val syncFragment: String?
         get() = null
+
+    /** The ID of the user guide heading about the module's screen [className], or null. */
+    fun guideSection(className: String): String? = null
 }
 
 object SandflyAi {

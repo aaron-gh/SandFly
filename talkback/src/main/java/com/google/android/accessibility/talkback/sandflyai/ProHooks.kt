@@ -35,7 +35,7 @@ object ProHooks {
 
   @JvmStatic
   fun interceptCommand(value: String?): Boolean =
-    value != null && commandInterceptor?.invoke(value) == true
+    !value.isNullOrEmpty() && commandInterceptor?.invoke(value) == true
 
   @JvmStatic fun interceptKey(event: KeyEvent): Boolean = keyInterceptor?.invoke(event) == true
 
