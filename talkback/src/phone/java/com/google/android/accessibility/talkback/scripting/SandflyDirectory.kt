@@ -87,6 +87,11 @@ object SandflyDirectory {
     return DirectoryPage(items(answer.optJSONArray("items")), answer.optBoolean("more"))
   }
 
+  /** The item of [kind] whose key is [key], such as a script's ID, or null when there is none. */
+  @Throws(IOException::class)
+  fun find(kind: DirectoryKind, key: String): DirectoryItem? =
+    list(kind, key, 0).items.firstOrNull { it.key == key }
+
   /** The current versions of the items [ids], by ID. Deleted items are left out. */
   @Throws(IOException::class)
   fun versions(ids: Collection<String>): Map<String, DirectoryItem> =

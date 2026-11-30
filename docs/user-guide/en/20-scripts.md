@@ -89,7 +89,9 @@ Importing a script that is already installed updates it, and keeps its data and 
 
 SandFly checks the installed scripts for newer versions in their sources once a day. To check now, go to **Scripts** > **Check for updates**.
 
-With **Update scripts automatically** on, SandFly installs a newer version without asking when it has the same author, needs no new permissions, is made for this version of SandFly, and comes from the source of the script. A newer version from the SandFly repository or the SandFly directory installs without asking only if SandFly signed it. **Update scripts automatically** is on by default.
+With **Update scripts automatically** on, SandFly installs a newer version without asking when it has the same author, needs no new permissions, is made for this version of SandFly, and comes from the source of the script. A newer version from the SandFly repository or the SandFly directory installs without asking only if SandFly signed it, and then may have another author.
+
+Scripts installed from the SandFly repository update from the SandFly directory once it has a script with the same ID that SandFly signed. The scripts SandFly published are maintained there by other people. **Update scripts automatically** is on by default.
 
 Other newer versions are listed under **Updates** on the **Scripts** screen. Select one to open the install dialog.
 
