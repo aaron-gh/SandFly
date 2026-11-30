@@ -96,6 +96,8 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
 
   override fun injectMotion(event: MotionEvent?): String? {
     if (event == null) return "No event"
+    // Through a touch screen of its own when it can, which touch exploration sees.
+    if (remote.touch(event)) return null
     event.source = InputDevice.SOURCE_TOUCHSCREEN
     return inject(event)
   }
