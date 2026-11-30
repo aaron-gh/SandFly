@@ -338,6 +338,31 @@ class VoiceGrammarTest {
   }
 
   @Test
+  fun indonesianHelpExamplesAreTextEdits() {
+    // The examples of the Indonesian voice command help.
+    val indonesian = VoiceGrammar(indonesianPhrases(), resolver, Locale("in"))
+    for (said in
+      listOf(
+        "3 kata berikutnya",
+        "lima kata ke kiri",
+        "pindahkan kursor lima kata ke kiri",
+        "pindah ke akhir baris",
+        "pilih 2 kata berikutnya",
+        "salin kalimat sebelumnya",
+        "potong ke akhir paragraf",
+        "hapus 5 kata terakhir",
+      )) {
+      val result = indonesian.parse(said)
+      assertTrue("Not understood: $said (${result.unparsed})", result.complete)
+      assertTrue("Not a text edit: $said: ${result.steps}", result.steps.single() is VoiceStep.TextEdit)
+    }
+    assertEquals(
+      TextTarget.Units(TextUnit.WORD, 5, forward = false),
+      (indonesian.parse("pindahkan kursor lima kata ke kiri").steps.single() as VoiceStep.TextEdit).target,
+    )
+  }
+
+  @Test
   fun textEditsInChains() {
     assertEquals(
       listOf(
@@ -378,9 +403,15 @@ class VoiceGrammarTest {
   companion object {
     private fun englishArray(name: String): List<String> = englishArrays.getValue("voice_commands_$name")
 
-    private val englishArrays: Map<String, List<String>> by lazy {
+    private val englishArrays: Map<String, List<String>> by lazy { arrays("values") }
+
+    private val indonesianArrays: Map<String, List<String>> by lazy { arrays("values-in") }
+
+    private fun indonesianArray(name: String): List<String> = indonesianArrays.getValue("voice_commands_$name")
+
+    private fun arrays(folder: String): Map<String, List<String>> {
       val file =
-        listOf("src/main/res/values/strings_voice_commands_sandfly.xml", "talkback/src/main/res/values/strings_voice_commands_sandfly.xml")
+        listOf("src/main/res/$folder/strings_voice_commands_sandfly.xml", "talkback/src/main/res/$folder/strings_voice_commands_sandfly.xml")
           .map(::File)
           .first { it.exists() }
       val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
@@ -392,11 +423,14 @@ class VoiceGrammarTest {
         arrays[array.getAttribute("name")] =
           (0 until items.length).map { items.item(it).textContent.replace("\\'", "'") }
       }
-      arrays
+      return arrays
     }
 
-    private fun englishPhrases(): VoiceGrammar.Phrases {
-      fun array(name: String) = englishArray(name)
+    private fun englishPhrases(): VoiceGrammar.Phrases = phrases(::englishArray)
+
+    private fun indonesianPhrases(): VoiceGrammar.Phrases = phrases(::indonesianArray)
+
+    private fun phrases(array: (String) -> List<String>): VoiceGrammar.Phrases {
       return VoiceGrammar.Phrases(
         chain = array("chain_words"),
         and = array("and_words"),
@@ -416,7 +450,7 @@ class VoiceGrammarTest {
         run = array("run"),
         open = array("open"),
         tap = array("tap"),
-        text = textPhrasesForTests(::englishArray),
+        text = textPhrasesForTests(array),
       )
     }
   }
