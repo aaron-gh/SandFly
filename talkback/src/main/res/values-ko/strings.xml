@@ -2257,6 +2257,7 @@
     <string name="two_finger_angle_gestures_title">두 손가락 연속 동작</string>
     <string name="value_keyboard_phone_keymap">키보드 휴대전화 키맵</string>
     <string name="value_keyboard_phone_single_key_keymap">키보드 휴대전화 단일 키 키맵</string>
+    <string name="value_keyboard_phone_one_handed_keymap">키보드 휴대전화 한 손 키맵</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">단축키 설정 열기</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">오른쪽 Alt</string>

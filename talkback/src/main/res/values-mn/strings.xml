@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 хурууны өнцөг</string>
     <string name="value_keyboard_phone_keymap">Гартай утасны гарны зураглал</string>
     <string name="value_keyboard_phone_single_key_keymap">Гартай утасны нэг товчны гарны зураглал</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Гартай утасны нэг гарын товчны зураглал</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Гарын товчлолын тохиргоог нээх</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Баруун Alt</string>

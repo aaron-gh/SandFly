@@ -2284,6 +2284,7 @@
     <string name="two_finger_angle_gestures_title">إيماءات على شكل زاوية وبإصبعين</string>
     <string name="value_keyboard_phone_keymap">خريطة مفاتيح هاتف بلوحة مفاتيح</string>
     <string name="value_keyboard_phone_single_key_keymap">خريطة مفاتيح فردية لهاتف بلوحة مفاتيح</string>
+    <string name="value_keyboard_phone_one_handed_keymap">خريطة مفاتيح بيد واحدة لهاتف بلوحة مفاتيح</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">فتح إعدادات اختصارات لوحة المفاتيح</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt الأيمن</string>

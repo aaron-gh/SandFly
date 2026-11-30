@@ -170,8 +170,8 @@ object KeyText {
     }
     if (trimmed.lowercase(Locale.ROOT).endsWith(IN_BROWSE_MODE)) {
       val keys = parse(trimmed.dropLast(IN_BROWSE_MODE.length)) ?: return null
-      // Only keys without the SandFly key, pressed once, work in browse mode.
-      if (keys.isTriggerModifierUsed || keys.modifiers and KeyCombo.PRESS_TYPES != 0 || keys.isWhileEditing) {
+      // Only keys without the SandFly key, pressed once or held down, work in browse mode.
+      if (keys.isTriggerModifierUsed || keys.isPressedTwice || keys.isModifierKeys || keys.isWhileEditing) {
         return null
       }
       return keys.withInBrowseMode(true)

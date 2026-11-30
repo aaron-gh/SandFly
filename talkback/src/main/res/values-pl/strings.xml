@@ -2102,6 +2102,7 @@
     <string name="two_finger_angle_gestures_title">Gesty kątowe 2 palcami</string>
     <string name="value_keyboard_phone_keymap">Klawiatura telefonu</string>
     <string name="value_keyboard_phone_single_key_keymap">Klawiatura telefonu: pojedyncze klawisze</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Klawiatura telefonu: jedna ręka</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Otwórz ustawienia skrótów klawiszowych</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Prawy Alt</string>

@@ -2261,6 +2261,7 @@
     <string name="two_finger_angle_gestures_title">Кутові жести двома пальцями</string>
     <string name="value_keyboard_phone_keymap">Прив’язка для телефона з клавіатурою</string>
     <string name="value_keyboard_phone_single_key_keymap">Окремі клавіші: телефон із клавіатурою</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Одна рука: телефон із клавіатурою</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Відкрити налаштування комбінацій клавіш</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Правий Alt</string>

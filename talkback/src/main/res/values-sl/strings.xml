@@ -2271,6 +2271,7 @@
     <string name="two_finger_angle_gestures_title">Pravokotna poteza z 2 prstoma</string>
     <string name="value_keyboard_phone_keymap">Razporeditev za telefon s tipkovnico</string>
     <string name="value_keyboard_phone_single_key_keymap">Posamezne tipke za telefon s tipkovnico</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Ena roka za telefon s tipkovnico</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Odpiranje nastavitev bližnjičnih tipk</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Desna tipka Alt</string>

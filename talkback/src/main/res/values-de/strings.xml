@@ -2260,6 +2260,7 @@
     <string name="two_finger_angle_gestures_title">Winkelbewegungen mit 2 Fingern</string>
     <string name="value_keyboard_phone_keymap">Belegung für Tastaturhandys</string>
     <string name="value_keyboard_phone_single_key_keymap">Einzeltasten-Belegung für Tastaturhandys</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Einhand-Belegung für Tastaturhandys</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Einstellungen für Tastenkombinationen öffnen</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt rechts</string>

@@ -2265,6 +2265,7 @@
     <string name="two_finger_angle_gestures_title">Unghiulare cu două degete</string>
     <string name="value_keyboard_phone_keymap">Aranjarea tastelor pentru telefon cu tastatură</string>
     <string name="value_keyboard_phone_single_key_keymap">Aranjarea cu taste unice pentru telefon cu tastatură</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Aranjarea pentru o mână pentru telefon cu tastatură</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Deschide setările pentru comenzile rapide de la tastatură</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt dreapta</string>

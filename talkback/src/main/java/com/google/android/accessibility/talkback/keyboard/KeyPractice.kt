@@ -309,7 +309,7 @@ class KeyPractice(
       plainKeys() &&
         manager.isBrowseModeEnabled &&
         !keys.isTriggerModifierUsed &&
-        keys.modifiers and KeyCombo.PRESS_TYPES == 0
+        !keys.isPressedTwice
     ) {
       find(keys.withInBrowseMode(true))?.let {
         return it

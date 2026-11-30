@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">Ishara za pembe za vidole viwili</string>
     <string name="value_keyboard_phone_keymap">Ramani ya vitufe ya simu ya kibodi</string>
     <string name="value_keyboard_phone_single_key_keymap">Ramani ya vitufe moja ya simu ya kibodi</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Ramani ya vitufe ya mkono mmoja ya simu ya kibodi</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Fungua mipangilio ya mikato ya kibodi</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt ya kulia</string>

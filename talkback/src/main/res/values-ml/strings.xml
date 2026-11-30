@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 വിരൽ ഉപയോഗിച്ചുള്ള ആംഗിൾ</string>
     <string name="value_keyboard_phone_keymap">കീബോർഡ് ഫോൺ കീമാപ്പ്</string>
     <string name="value_keyboard_phone_single_key_keymap">കീബോർഡ് ഫോൺ ഒറ്റ-കീ കീമാപ്പ്</string>
+    <string name="value_keyboard_phone_one_handed_keymap">കീബോർഡ് ഫോൺ ഒറ്റക്കൈ കീമാപ്പ്</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">കീബോർഡ് കുറുക്കുവഴി ക്രമീകരണം തുറക്കുക</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">വലത് ആൾട്ട്</string>

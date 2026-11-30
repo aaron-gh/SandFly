@@ -2271,6 +2271,7 @@
     <string name="two_finger_angle_gestures_title">Du pirštai kampu</string>
     <string name="value_keyboard_phone_keymap">Klaviatūrinio telefono klavišų schema</string>
     <string name="value_keyboard_phone_single_key_keymap">Klaviatūrinio telefono vieno klavišo schema</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Klaviatūrinio telefono vienos rankos schema</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Atidaryti sparčiųjų klavišų nustatymus</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Dešinysis Alt</string>

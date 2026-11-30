@@ -2264,6 +2264,7 @@
     <string name="two_finger_angle_gestures_title">2 dita, angolo retto</string>
     <string name="value_keyboard_phone_keymap">Mappa dei tasti per telefoni con tastiera</string>
     <string name="value_keyboard_phone_single_key_keymap">Mappa a tasto singolo per telefoni con tastiera</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Mappa a una mano per telefoni con tastiera</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Apri le impostazioni delle scorciatoie da tastiera</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt destro</string>

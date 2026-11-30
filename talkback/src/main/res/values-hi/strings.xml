@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">दो उंगलियों से कोण वाले जेस्चर</string>
     <string name="value_keyboard_phone_keymap">कीबोर्ड फ़ोन कीमैप</string>
     <string name="value_keyboard_phone_single_key_keymap">कीबोर्ड फ़ोन सिंगल-की कीमैप</string>
+    <string name="value_keyboard_phone_one_handed_keymap">कीबोर्ड फ़ोन एक-हाथ कीमैप</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">कीबोर्ड शॉर्टकट की सेटिंग खोलें</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">दायां Alt</string>

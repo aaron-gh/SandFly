@@ -2238,6 +2238,7 @@
     <string name="two_finger_angle_gestures_title">Gerakan berbentuk sudut dengan 2 jari</string>
     <string name="value_keyboard_phone_keymap">Peta tombol ponsel berkeyboard</string>
     <string name="value_keyboard_phone_single_key_keymap">Peta tombol tunggal ponsel berkeyboard</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Peta tombol satu tangan ponsel berkeyboard</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Buka setelan pintasan keyboard</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt Kanan</string>

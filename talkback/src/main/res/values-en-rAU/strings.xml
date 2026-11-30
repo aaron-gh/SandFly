@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 finger angle</string>
     <string name="value_keyboard_phone_keymap">Keyboard phone keymap</string>
     <string name="value_keyboard_phone_single_key_keymap">Keyboard phone single-key keymap</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Keyboard phone one-handed keymap</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Open keyboard shortcuts settings</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Right Alt</string>

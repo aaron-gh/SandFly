@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 sõrmega nurk</string>
     <string name="value_keyboard_phone_keymap">Klaviatuuriga telefoni klahvikaart</string>
     <string name="value_keyboard_phone_single_key_keymap">Klaviatuuriga telefoni üksikklahvide kaart</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Klaviatuuriga telefoni ühe käe klahvikaart</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Ava klaviatuuri otseteede seaded</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Parem Alt</string>

@@ -2273,6 +2273,7 @@
     <string name="two_finger_angle_gestures_title">Угловые жесты двумя пальцами</string>
     <string name="value_keyboard_phone_keymap">Раскладка для телефонов с клавиатурой</string>
     <string name="value_keyboard_phone_single_key_keymap">Одноклавишная раскладка для телефонов с клавиатурой</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Раскладка для одной руки для телефонов с клавиатурой</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Открыть настройки быстрых клавиш</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Правый Alt</string>

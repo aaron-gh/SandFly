@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 прста аголно</string>
     <string name="value_keyboard_phone_keymap">Распоред за телефони со тастатура</string>
     <string name="value_keyboard_phone_single_key_keymap">Распоред со единечни копчиња за телефони со тастатура</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Распоред за една рака за телефони со тастатура</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Отвори ги поставките за кратенки од тастатурата</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Десен Alt</string>

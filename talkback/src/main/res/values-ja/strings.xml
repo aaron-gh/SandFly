@@ -2255,6 +2255,7 @@
     <string name="two_finger_angle_gestures_title">2 本の指の直角ジェスチャー</string>
     <string name="value_keyboard_phone_keymap">キーボード付きスマートフォンのキーマップ</string>
     <string name="value_keyboard_phone_single_key_keymap">キーボード付きスマートフォンの単一キー キーマップ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">キーボード付きスマートフォンの片手操作キーマップ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">キーボード ショートカットの設定を開く</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">右 Alt</string>

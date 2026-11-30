@@ -32,7 +32,7 @@ A keymap is a set of keyboard shortcuts. SandFly has these keymaps:
 - **NVDA keymap**: the laptop layout of NVDA, which needs no number pad, with the SandFly key as the NVDA key. Its SandFly key is Insert, Numpad Insert or Meta, Insert by default.
 - **JAWS keymap**: the desktop keystrokes of JAWS, with its laptop keys for clicks and cursors, with the SandFly key as the JAWS key. Its SandFly key is Insert, Numpad Insert or Meta, Insert by default.
 - **Orca keymap**: the laptop layout of Orca, with the SandFly key as the Orca modifier. Its SandFly key is Insert, Numpad Insert, Meta or Alt, Insert by default.
-- **Keyboard phone keymap** and **Keyboard phone single-key keymap**: for phones with a built-in keyboard that has no Ctrl, Meta or arrow keys. See [](#keyboards-phones).
+- **Keyboard phone keymap**, **Keyboard phone single-key keymap** and **Keyboard phone one-handed keymap**: for phones with a built-in keyboard that has no Ctrl, Meta or arrow keys. See [](#keyboards-phones).
 - **BlackBerry keymap**: keys similar to those of the BlackBerry 10 Screen Reader, for keyboard phones. BlackBerry mode chooses it on keyboard phones. See [](#keyboards-phones) and [](#profiles-blackberry-mode).
 - Keymaps that you make. See [](#keyboards-custom-keymaps).
 
@@ -132,7 +132,7 @@ Select **Only while editing** in the shortcut dialog for a shortcut that works o
 
 #### Shortcuts that work only in browse mode {#keyboards-in-browse-mode}
 
-In the keyboard phone keymaps, select **Only in browse mode** in the shortcut dialog for a shortcut that works only in browse mode. Such a shortcut is pressed without the SandFly key. In browse mode, it comes before a shortcut of the same keys without **Only in browse mode**, which the SandFly key with the keys then runs. Outside browse mode, the keys work as they would without the shortcut. The shortcut is shown with "in browse mode" after its keys, such as "B in browse mode".
+In the keyboard phone keymaps, select **Only in browse mode** in the shortcut dialog for a shortcut that works only in browse mode. Such a shortcut is a key pressed without the SandFly key, once or held down. In browse mode, it comes before a shortcut of the same keys without **Only in browse mode**, which the SandFly key with the keys then runs. Outside browse mode, the keys work as they would without the shortcut. The shortcut is shown with "in browse mode" after its keys, such as "B in browse mode" or "B held in browse mode".
 
 #### Presses in keyboard phone keymaps {#keyboards-presses}
 
@@ -160,7 +160,7 @@ The same screen has the gestures of each app. For gestures in apps, see [](#gest
 
 ### Find a keyboard shortcut {#keyboards-shortcut-list}
 
-**Show keyboard shortcuts list** opens a list of every command and its shortcut, which you can search. Its default shortcut is SandFly key + Shift + / in the SandFly, VoiceOver, NVDA, JAWS and Orca keymaps, SandFly key + Q in the keyboard phone and BlackBerry keymaps, and Q in the keyboard phone single-key keymap.
+**Show keyboard shortcuts list** opens a list of every command and its shortcut, which you can search. Its default shortcut is SandFly key + Shift + / in the SandFly, VoiceOver, NVDA, JAWS and Orca keymaps, SandFly key + Q in the keyboard phone and BlackBerry keymaps, and Q in the keyboard phone single-key and one-handed keymaps.
 
 **Keyboard shortcuts** > **Search** finds a command by its name or keys in settings. For the default shortcuts of every keymap, see [](#appendix-keyboard-shortcuts).
 
@@ -196,10 +196,11 @@ The default shortcut of **Turn browse mode on or off** is:
 | JAWS keymap | SandFly key + Z |
 | Orca keymap | SandFly key + A |
 | Keyboard phone single-key keymap | SandFly key pressed twice; SandFly key + Q with Alt as the SandFly key |
+| Keyboard phone one-handed keymap | SandFly key held |
 
 SandFly plays a sound or says "Browse mode on" or "Browse mode off".
 
-In the keyboard phone keymaps, the commands that need browse mode in other keymaps work without it. In the keyboard phone single-key keymap, browse mode changes what letters do: B, C, D, I, K, L, R, T, U, V, X and the number keys 1 to 6 move as in browse mode of the SandFly keymap, and H, F, E and G move by heading, control, edit field and graphic in and outside browse mode. The SandFly key with one of these letters runs its shortcut outside browse mode, such as SandFly key + B for the bottom of the screen and SandFly key + K to move by the reading control. K and Shift + K in browse mode are **Navigate to next link, second key** and **Navigate to previous link, second key** in **Keyboard shortcuts**. See [](#keyboards-phones).
+In the keyboard phone keymaps, the commands that need browse mode in other keymaps work without it. In the keyboard phone single-key keymap, browse mode changes what letters do: B, C, D, I, K, L, R, T, U, V, X and the number keys 1 to 6 move as in browse mode of the SandFly keymap, and H, F, E and G move by heading, control, edit field and graphic in and outside browse mode. The SandFly key with one of these letters runs its shortcut outside browse mode, such as SandFly key + B for the bottom of the screen and SandFly key + K to move by the reading control. K and Shift + K in browse mode are **Navigate to next link, second key** and **Navigate to previous link, second key** in **Keyboard shortcuts**. The keyboard phone one-handed keymap has the same letters, held down instead of Shift + the letter to move back, such as B held for the previous button; to run a letter's shortcut outside browse mode, turn browse mode off. See [](#keyboards-phones).
 
 Two settings in **Navigation** change when browse mode is on:
 
@@ -317,6 +318,7 @@ The default shortcuts are:
 | Orca keymap | SandFly key + Backspace | SandFly key + Shift + A | SandFly key + Shift + ; |
 | Keyboard phone keymap | SandFly key + P | SandFly key + Shift + Q | SandFly key + Shift + P |
 | Keyboard phone single-key keymap | SandFly key + P | Shift + Q | SandFly key + Shift + P |
+| Keyboard phone one-handed keymap | P | Q held | SandFly key + P |
 
 These commands are in the **Activation** category. A script can also have SandFly pass every key to its app; turning SandFly keyboard input on again ends that. See [](#scripts).
 
@@ -327,27 +329,28 @@ These commands are in the **Activation** category. A script can also have SandFl
 - Hold the keys down: the touch goes down and stays down while you hold them. Releasing the last key of the shortcut, such as V, lifts it; the SandFly key can be released first. SandFly says nothing.
 - Press and release the keys within half a second: the touch stays down without the keys. SandFly says "Touch held". To lift it, press the shortcut again, Back or Escape. SandFly says "Touch lifted".
 
-The default shortcut is SandFly key + V in the keyboard phone keymaps; other keymaps have none. While a touch is held, other keys work as usual, and touch is passed through to the app over the whole screen. The touch lifts after 10 minutes, when the item is no longer on the screen, and when SandFly is suspended. Another touch sent to the screen, such as **Activate with a tap**, cancels it.
+The default shortcut is SandFly key + V in the keyboard phone, single-key and BlackBerry keymaps, and V in the keyboard phone one-handed keymap; other keymaps have none. While a touch is held, other keys work as usual, and touch is passed through to the app over the whole screen. The touch lifts after 10 minutes, when the item is no longer on the screen, and when SandFly is suspended. Another touch sent to the screen, such as **Activate with a tap**, cancels it.
 
 The command is in the **Activation** category, so you can also assign it to a gesture or add it to the SandFly menu; run that way, the touch stays down until you run the command again or press Back or Escape. It needs Android 11 or later; before that, and when the item isn't on the screen, SandFly says "Not available". When no item has focus, SandFly says "No item has focus".
 
 ### Keyboard phones {#keyboards-phones}
 
-Keyboard phones are phones with a built-in keyboard that has letters, Shift, Alt and often Sym, but no Ctrl, Meta or arrow keys: the Unihertz Titan phones, the BlackBerry KEYone, KEY2 and KEY2 LE, and Zinwa phones such as the Q25. SandFly recognizes these phones and uses the **Keyboard phone keymap** on them. You can choose either keymap for keyboard phones on any phone.
+Keyboard phones are phones with a built-in keyboard that has letters, Shift, Alt and often Sym, but no Ctrl, Meta or arrow keys: the Unihertz Titan phones, the BlackBerry KEYone, KEY2 and KEY2 LE, and Zinwa phones such as the Q25. SandFly recognizes these phones and uses the **Keyboard phone keymap** on them. You can choose any keymap for keyboard phones on any phone.
 
 - **Keyboard phone keymap**: the most used shortcuts are presses of keys that typing doesn't use, and work anywhere, text fields too. The SandFly key pressed alone moves to the next item, and Shift + the SandFly key to the previous item. Enter activates the item that SandFly focus moved to. Alt pressed twice plays or pauses media and answers calls. Alt + Shift held selects the next reading control. The other shortcuts are the SandFly key with a letter, such as SandFly key + J, I and K for reading controls, and T and B for the top and bottom of the screen.
 - **BlackBerry keymap**: the keyboard phone keymap with keys similar to those of the BlackBerry 10 Screen Reader for an external keyboard, with the SandFly key in place of Ctrl. SandFly key + A reads from the top, and SandFly key + Shift + A from the focused item. SandFly key + Enter speaks the focused item. SandFly key + S pauses speech, and SandFly key + Shift + S hides or shows the screen. SandFly key + . says the title of the screen. SandFly key + Shift + T starts Quick Tasks; see [](#gestures-quick-tasks). The arrow keys, such as those of the Zinwa Q25 trackpad, move by the navigation setting with Right and Left, and choose the next and previous navigation setting with Up and Down. Shortcuts of the keyboard phone keymap on those keys move: long press to SandFly key + Shift + Enter, **Search on screen** to SandFly key + Shift + Space, **Open SandFly settings** to SandFly key + Shift + O, and **Describe image** to SandFly key + Z.
 - **Keyboard phone single-key keymap**: single keys run commands, such as Space for the next item and Shift + Space for the previous item, H for the next heading, and J, L, I and K for reading controls. Single keys work outside text fields being edited. The SandFly key with any of these keys does the same anywhere, text fields too, so SandFly key + Space moves out of a text field. Shift + Z locks or unlocks touch. The SandFly key pressed twice turns browse mode on or off. In browse mode, letters move by element as in the SandFly keymap, such as B to the next button and K to the next link, and the SandFly key with a letter runs its shortcut outside browse mode, such as SandFly key + T for the top of the screen. See [](#keyboards-browse-mode).
+- **Keyboard phone one-handed keymap**: for using the phone with one hand. Every shortcut is one key: pressed, pressed twice or held down for half a second, never two keys together. The keys are those of the keyboard phone single-key keymap, and a key held down does what Shift with the key does there, such as H for the next heading and H held for the previous heading, Del for Back and Del held for Home, and Enter held for a long press. Space moves to the next item. The SandFly key pressed twice moves to the previous item anywhere, text fields too, so it moves out of a text field. With Alt as the SandFly key, Space held moves to the previous item instead. The SandFly key held turns browse mode on or off. Z held locks or unlocks touch. Only **Turn SandFly keyboard input on or off**, SandFly key + P, and the SandFly keyboard commands in text fields need two keys. Single keys and keys held work outside text fields being edited.
 
-In all three keymaps:
+In all four keymaps:
 
 - Enter, pressed after SandFly focus moved to an item, activates that item. After you type, Enter goes to the app, so that it sends a message. Where SandFly focus is on the text field being edited, Enter goes to the app. On a text field that SandFly focus moved to, Enter activates the field, even where it has input focus.
 - The commands that need browse mode in other keymaps work without it.
 - Arrow key navigation is on by default. A press of a trackpad that sends Enter, such as on the Zinwa Q25, activates the item.
 - With Alt as the SandFly key, Alt with a letter types its digit or symbol in a text field being edited.
 - Shortcuts with Sym, Fn or Ctrl work in text fields too.
-- SandFly key + L locks or unlocks touch in the keyboard phone and BlackBerry keymaps, and Shift + Z in the keyboard phone single-key keymap. See [](#touch).
-- SandFly key + V holds a touch on the focused item, such as the voice message button of a messaging app. See [](#keyboards-touch-hold).
+- SandFly key + L locks or unlocks touch in the keyboard phone and BlackBerry keymaps, Shift + Z in the keyboard phone single-key keymap, and Z held in the keyboard phone one-handed keymap. See [](#touch).
+- SandFly key + V, and V in the keyboard phone one-handed keymap, holds a touch on the focused item, such as the voice message button of a messaging app. See [](#keyboards-touch-hold).
 - SandFly key + Y spells the password field being edited. See [](#keyboards-passwords).
 
 For the full list of shortcuts, see [](#appendix-keyboard-shortcuts).

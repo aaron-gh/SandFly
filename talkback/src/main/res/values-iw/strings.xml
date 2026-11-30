@@ -2265,6 +2265,7 @@
     <string name="two_finger_angle_gestures_title">שתי אצבעות בזווית</string>
     <string name="value_keyboard_phone_keymap">מפת מקשים לטלפון עם מקלדת</string>
     <string name="value_keyboard_phone_single_key_keymap">מפת מקשים בודדים לטלפון עם מקלדת</string>
+    <string name="value_keyboard_phone_one_handed_keymap">מפת מקשים ליד אחת לטלפון עם מקלדת</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">פתיחת ההגדרות של מקשי הקיצור</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt ימני</string>

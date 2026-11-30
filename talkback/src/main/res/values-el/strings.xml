@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 δάχτυλα σε γωνία</string>
     <string name="value_keyboard_phone_keymap">Διάταξη πληκτρολογίου για τηλέφωνα με πληκτρολόγιο</string>
     <string name="value_keyboard_phone_single_key_keymap">Διάταξη μονών πλήκτρων για τηλέφωνα με πληκτρολόγιο</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Διάταξη ενός χεριού για τηλέφωνα με πληκτρολόγιο</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Άνοιγμα ρυθμίσεων συντομεύσεων πληκτρολογίου</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Δεξί Alt</string>

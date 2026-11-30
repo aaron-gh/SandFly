@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">Երկու մատով անկյունային ժեստեր</string>
     <string name="value_keyboard_phone_keymap">Ստեղնաշարով հեռախոսի դասավորություն</string>
     <string name="value_keyboard_phone_single_key_keymap">Ստեղնաշարով հեռախոսի մեկ ստեղնի դասավորություն</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Ստեղնաշարով հեռախոսի մեկ ձեռքի դասավորություն</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Բացել ստեղնային դյուրանցումների կարգավորումները</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Աջ Alt</string>

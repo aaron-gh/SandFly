@@ -2256,6 +2256,7 @@
     <string name="two_finger_angle_gestures_title">২ টা আঙুলিৰে কোণ সৃষ্টি কৰি কৰা নিৰ্দেশ</string>
     <string name="value_keyboard_phone_keymap">কীব’ৰ্ড ফ’নৰ কীমেপ</string>
     <string name="value_keyboard_phone_single_key_keymap">কীব’ৰ্ড ফ’নৰ একক-কী কীমেপ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">কীব’ৰ্ড ফ’নৰ এখন হাতৰ কীমেপ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">কীব’ৰ্ডৰ শ্বৰ্টকাটৰ ছেটিং খোলক</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">সোঁফালৰ Alt</string>

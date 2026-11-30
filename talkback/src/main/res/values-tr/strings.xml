@@ -2260,6 +2260,7 @@
     <string name="two_finger_angle_gestures_title">2 parmakla yapılan açılı hareketler</string>
     <string name="value_keyboard_phone_keymap">Klavyeli telefon tuş eşlemesi</string>
     <string name="value_keyboard_phone_single_key_keymap">Klavyeli telefon tek tuş eşlemesi</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Klavyeli telefon tek el eşlemesi</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Klavye kısayolları ayarlarını aç</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Sağ Alt</string>

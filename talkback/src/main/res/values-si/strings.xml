@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">ඇඟිලි 2ක් ඇදට</string>
     <string name="value_keyboard_phone_keymap">යතුරු පුවරු දුරකථන යතුරු සිතියම</string>
     <string name="value_keyboard_phone_single_key_keymap">යතුරු පුවරු දුරකථන තනි-යතුරු සිතියම</string>
+    <string name="value_keyboard_phone_one_handed_keymap">යතුරු පුවරු දුරකථන එක් අත යතුරු සිතියම</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">යතුරු පුවරු කෙටිමං සැකසීම් විවෘත කරන්න</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">දකුණු Alt</string>

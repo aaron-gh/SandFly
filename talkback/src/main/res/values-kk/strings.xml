@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 саусақпен бұрыш сызу</string>
     <string name="value_keyboard_phone_keymap">Пернетақталы телефон перне картасы</string>
     <string name="value_keyboard_phone_single_key_keymap">Пернетақталы телефон, бір пернелі карта</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Пернетақталы телефон, бір қол картасы</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Перне тіркесімдері параметрлерін ашу</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Оң жақ Alt</string>

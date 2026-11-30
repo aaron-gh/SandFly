@@ -2087,6 +2087,7 @@
     <string name="two_finger_angle_gestures_title">2 prsty pod úhlem</string>
     <string name="value_keyboard_phone_keymap">Mapování kláves pro telefon s klávesnicí</string>
     <string name="value_keyboard_phone_single_key_keymap">Jednoklávesové mapování pro telefon</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Mapování pro telefon pro jednu ruku</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Otevřít nastavení klávesových zkratek</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Pravý Alt</string>

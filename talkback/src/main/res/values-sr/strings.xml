@@ -2265,6 +2265,7 @@
     <string name="two_finger_angle_gestures_title">Под углом са 2 прста</string>
     <string name="value_keyboard_phone_keymap">Распоред тастера за телефон с тастатуром</string>
     <string name="value_keyboard_phone_single_key_keymap">Телефон с тастатуром, појединачни тастери</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Телефон с тастатуром, једна рука</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Отвори подешавања тастерских пречица</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Десни Alt</string>

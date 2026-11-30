@@ -2269,6 +2269,7 @@
     <string name="two_finger_angle_gestures_title">Вуглавыя жэсты двума пальцамі</string>
     <string name="value_keyboard_phone_keymap">Раскладка для тэлефона з клавіятурай</string>
     <string name="value_keyboard_phone_single_key_keymap">Раскладка адзінкавых клавіш для тэлефона з клавіятурай</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Раскладка для адной рукі для тэлефона з клавіятурай</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Адкрыць налады спалучэнняў клавіш</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Правы Alt</string>

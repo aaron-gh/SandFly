@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">2 fingrar i vinkel</string>
     <string name="value_keyboard_phone_keymap">Layout för tangentbordstelefon</string>
     <string name="value_keyboard_phone_single_key_keymap">Layout för tangentbordstelefon, enkla tangenter</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Layout för tangentbordstelefon, en hand</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Öppna inställningarna för kortkommandon</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Höger Alt</string>

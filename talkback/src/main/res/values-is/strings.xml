@@ -2259,6 +2259,7 @@
     <string name="two_finger_angle_gestures_title">Hornbending með 2 fingrum</string>
     <string name="value_keyboard_phone_keymap">Lyklaskipan fyrir lyklaborðssíma</string>
     <string name="value_keyboard_phone_single_key_keymap">Einslykla lyklaskipan fyrir lyklaborðssíma</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Einhendis lyklaskipan fyrir lyklaborðssíma</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Opna stillingar flýtilykla</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Hægri Alt</string>

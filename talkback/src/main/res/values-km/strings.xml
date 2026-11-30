@@ -2257,6 +2257,7 @@
     <string name="two_finger_angle_gestures_title">ចលនាមុំដោយប្រើម្រាមដៃ 2</string>
     <string name="value_keyboard_phone_keymap">ផែនទីគ្រាប់ចុចទូរសព្ទមានក្ដារចុច</string>
     <string name="value_keyboard_phone_single_key_keymap">ផែនទីគ្រាប់ចុចទោល ទូរសព្ទមានក្ដារចុច</string>
+    <string name="value_keyboard_phone_one_handed_keymap">ផែនទីគ្រាប់ចុចដៃម្ខាង ទូរសព្ទមានក្ដារចុច</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">បើកការកំណត់ផ្លូវកាត់ក្ដារចុច</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt ស្ដាំ</string>
