@@ -74,6 +74,28 @@ class FocusFeedbackMapperTouchTest {
     assertNotNull(focus.focus())
   }
 
+  @Test
+  fun touchStopsSpeech_gestureLeavesItToTheTouch() {
+    FocusFeedbackMapper.setTouchStopsSpeech(true)
+    assertFalse(
+      FocusFeedbackMapper.gestureStopsSpeech(/* runsCommand= */ true, /* speaking= */ true)
+    )
+  }
+
+  @Test
+  fun touchDoesNotStopSpeech_gestureThatRunsACommandStopsIt() {
+    FocusFeedbackMapper.setTouchStopsSpeech(false)
+    assertTrue(
+      FocusFeedbackMapper.gestureStopsSpeech(/* runsCommand= */ true, /* speaking= */ true)
+    )
+    assertFalse(
+      FocusFeedbackMapper.gestureStopsSpeech(/* runsCommand= */ false, /* speaking= */ true)
+    )
+    assertFalse(
+      FocusFeedbackMapper.gestureStopsSpeech(/* runsCommand= */ true, /* speaking= */ false)
+    )
+  }
+
   private fun part(action: Action, node: AccessibilityNodeInfoCompat?): Feedback.Part? {
     val variables =
       Mappers.Variables(
