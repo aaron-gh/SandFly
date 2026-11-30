@@ -186,16 +186,13 @@ internal class RemoteShell(private val context: () -> Context?) {
         addRule.invoke(builder, AudioAttributes.Builder().setUsage(usage).build(), RULE_MATCH_USAGE)
       }
       if (excludeUid >= 0) {
+        // An exclusion goes through excludeMixRule: addMixRule refuses exclusion values.
         rules
-          .getMethod("addMixRule", Int::class.javaPrimitiveType, Any::class.java)
-          .invoke(builder, RULE_EXCLUDE_UID, excludeUid)
+          .getMethod("excludeMixRule", Int::class.javaPrimitiveType, Any::class.java)
+          .invoke(builder, RULE_MATCH_UID, excludeUid)
       }
-      // Usages such as accessibility and calls need the shell's CAPTURE_AUDIO_OUTPUT.
-      try {
-        rules.getMethod("allowPrivilegedPlaybackCapture", Boolean::class.javaPrimitiveType).invoke(builder, true)
-      } catch (e: NoSuchMethodException) {
-        // Android 10 has no privileged capture: media and games only.
-      }
+      // No privileged capture: Android limits it to 16 kHz. Apps that refuse capture, and call
+      // audio, are left out.
       val rule = rules.getMethod("build").invoke(builder)
       val format =
         AudioFormat.Builder()
@@ -205,9 +202,7 @@ internal class RemoteShell(private val context: () -> Context?) {
           .build()
       val mix = mix(rule, format, ROUTE_FLAG_LOOP_BACK_RENDER)
       val policy = register(context, mix) ?: return null
-      val record =
-        policy.javaClass.getMethod("createAudioRecordSink", mix.javaClass).invoke(policy, mix)
-          as AudioRecord
+      val record = recordSink(context, mix, format) ?: policy.javaClass.getMethod("createAudioRecordSink", mix.javaClass).invoke(policy, mix) as AudioRecord
       record.startRecording()
       Log.i(TAG, "Recording what other apps play, state ${record.recordingState}")
       capturePolicy = policy
@@ -238,7 +233,7 @@ internal class RemoteShell(private val context: () -> Context?) {
           .also { it.start() }
       read
     } catch (e: Throwable) {
-      Log.w(TAG, "Audio capture failed: $e")
+      Log.w(TAG, "Audio capture failed", (e as? java.lang.reflect.InvocationTargetException)?.targetException ?: e)
       null
     }
   }
@@ -294,9 +289,7 @@ internal class RemoteShell(private val context: () -> Context?) {
           .build()
       val mix = mix(rule, format, ROUTE_FLAG_LOOP_BACK)
       val policy = register(context, mix) ?: return "Audio policy refused".also { pcm.close() }
-      val track =
-        policy.javaClass.getMethod("createAudioTrackSource", mix.javaClass).invoke(policy, mix)
-          as AudioTrack
+      val track = trackSource(context, mix) ?: policy.javaClass.getMethod("createAudioTrackSource", mix.javaClass).invoke(policy, mix) as AudioTrack
       track.play()
       micPolicy = policy
       micThread =
@@ -333,6 +326,47 @@ internal class RemoteShell(private val context: () -> Context?) {
       pcm.close()
       e.toString()
     }
+  }
+
+  /**
+   * The recorder of [mix], made as AudioPolicy.createAudioRecordSink makes it, but attributed to
+   * [context]: the policy's own names this process's package, which Android refuses for the shell's
+   * user ID. Android 12 and later; null before.
+   */
+  // The shell user holds RECORD_AUDIO and CAPTURE_AUDIO_OUTPUT.
+  @android.annotation.SuppressLint("MissingPermission")
+  private fun recordSink(context: Context, mix: Any, format: AudioFormat): AudioRecord? {
+    if (android.os.Build.VERSION.SDK_INT < 31) return null
+    val attributes = AudioAttributes.Builder()
+    AudioAttributes.Builder::class.java.getMethod("setInternalCapturePreset", Int::class.javaPrimitiveType).invoke(attributes, SOURCE_REMOTE_SUBMIX)
+    val addTag = AudioAttributes.Builder::class.java.getMethod("addTag", String::class.java)
+    addTag.invoke(attributes, "addr=" + mix.javaClass.getMethod("getRegistration").invoke(mix))
+    addTag.invoke(attributes, "fixedVolume")
+    val builder = AudioRecord.Builder()
+    AudioRecord.Builder::class.java.getMethod("setAudioAttributes", AudioAttributes::class.java).invoke(builder, attributes.build())
+    return builder.setAudioFormat(format).setContext(context).setBufferSizeInBytes(SAMPLE_RATE * 4 / 10).build()
+  }
+
+  /** The track that feeds [mix]'s recordings, attributed to [context], as [recordSink]. */
+  private fun trackSource(context: Context, mix: Any): AudioTrack? {
+    if (android.os.Build.VERSION.SDK_INT < 31) return null
+    val attributes = AudioAttributes.Builder()
+    AudioAttributes.Builder::class.java.getMethod("setUsage", Int::class.javaPrimitiveType).invoke(attributes, USAGE_VIRTUAL_SOURCE)
+    AudioAttributes.Builder::class.java.getMethod("addTag", String::class.java)
+      .invoke(attributes, "addr=" + mix.javaClass.getMethod("getRegistration").invoke(mix))
+    val format =
+      AudioFormat.Builder()
+        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+        .setSampleRate(SAMPLE_RATE)
+        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+        .build()
+    val builder = AudioTrack.Builder().setAudioAttributes(attributes.build()).setAudioFormat(format).setBufferSizeInBytes(SAMPLE_RATE / 5)
+    try {
+      AudioTrack.Builder::class.java.getMethod("setContext", Context::class.java).invoke(builder, context)
+    } catch (e: NoSuchMethodException) {
+      // Before Android 14 the track takes the context's attribution another way.
+    }
+    return builder.build()
   }
 
   private fun mix(rule: Any, format: AudioFormat, routeFlags: Int): Any {
@@ -387,8 +421,14 @@ internal class RemoteShell(private val context: () -> Context?) {
    * touch exploration sees it. Returns false when there is no such touch screen, for the caller to
    * inject the event instead.
    */
+  private var touchLogged = false
+
   @Synchronized
   fun touch(event: android.view.MotionEvent): Boolean {
+    if (!touchLogged) {
+      touchLogged = true
+      Log.i(TAG, "First touch from the other phone, action ${event.actionMasked}")
+    }
     if (touchscreenFailed) return false
     val screen = touchscreen?.takeUnless { it.idle } ?: run {
       touchscreen?.close()
@@ -426,7 +466,9 @@ internal class RemoteShell(private val context: () -> Context?) {
     // AudioMixingRule and AudioMix constants, which are system APIs.
     const val RULE_MATCH_USAGE = 1
     const val RULE_MATCH_CAPTURE_PRESET = 2
-    const val RULE_EXCLUDE_UID = 0x8000 or 4
+    const val RULE_MATCH_UID = 4
+    const val SOURCE_REMOTE_SUBMIX = 8
+    const val USAGE_VIRTUAL_SOURCE = 15
     const val ROUTE_FLAG_LOOP_BACK = 2
     const val ROUTE_FLAG_LOOP_BACK_RENDER = 3
     val CAPTURED_USAGES =
