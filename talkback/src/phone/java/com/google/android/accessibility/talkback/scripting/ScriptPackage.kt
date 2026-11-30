@@ -16,7 +16,6 @@
 
 package com.google.android.accessibility.talkback.scripting
 
-import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.util.zip.ZipInputStream
 import org.json.JSONException
@@ -107,15 +106,4 @@ class ScriptPackage(
       return entries.mapKeys { it.key.removePrefix("$folder/") }
     }
   }
-}
-
-fun InputStream.readAtMost(limit: Int): ByteArray {
-  val out = ByteArrayOutputStream()
-  val buffer = ByteArray(16 * 1024)
-  while (out.size() < limit) {
-    val read = read(buffer, 0, minOf(buffer.size, limit - out.size()))
-    if (read < 0) break
-    out.write(buffer, 0, read)
-  }
-  return out.toByteArray()
 }

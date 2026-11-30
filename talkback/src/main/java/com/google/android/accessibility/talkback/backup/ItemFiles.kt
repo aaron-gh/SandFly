@@ -462,6 +462,38 @@ object ItemFiles {
     return Importer(context, root, intoGestureLayout).run()
   }
 
+  /**
+   * The names of the macros, gesture profiles, keymaps and apps on this phone that importing [text]
+   * would replace, as [import] matches them: by name, and apps by package.
+   */
+  fun replaced(context: Context, text: String): List<String> {
+    val start = text.indexOf('{')
+    val end = text.lastIndexOf('}')
+    if (start < 0 || end <= start) return emptyList()
+    val root =
+      try {
+        JSONObject(text.substring(start, end + 1))
+      } catch (e: JSONException) {
+        return emptyList()
+      }
+    fun listed(kind: Kind, field: String = "name"): List<String> {
+      val array = root.optJSONArray(kind.key) ?: return emptyList()
+      return (0 until minOf(array.length(), MAX_ITEMS)).mapNotNull { array.optJSONObject(it)?.optString(field)?.trim()?.take(MAX_NAME) }
+        .filter { it.isNotEmpty() }
+    }
+    val prefs = prefs(context)
+    val names = LinkedHashSet<String>()
+    val macros = Macros.read(prefs).associateBy { it.name.lowercase() }
+    listed(Kind.MACROS).forEach { name -> macros[name.lowercase()]?.let { names += it.name } }
+    val profiles = GestureProfiles.read(prefs).associateBy { it.name.lowercase() }
+    listed(Kind.GESTURE_PROFILES).forEach { name -> profiles[name.lowercase()]?.let { names += it.name } }
+    val keymaps = CustomKeymaps.all(context).associateBy { it.name.lowercase() }
+    listed(Kind.KEYMAPS).forEach { name -> keymaps[name.lowercase()]?.let { names += it.name } }
+    val apps = AppGestures.read(prefs)
+    listed(Kind.APPS, field = "package").forEach { name -> apps[name]?.let { names += it.name } }
+    return names.toList()
+  }
+
   /** The gestures that can be assigned, by preference key, with their names, from the Gestures screen. */
   fun gestures(context: Context): Map<String, String> =
     gestureRows(context).associateTo(LinkedHashMap()) { (key, title, _) -> key to title }

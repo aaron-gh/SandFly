@@ -36,8 +36,11 @@ import com.google.android.accessibility.material.preference.AccessibilitySuiteSw
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService.TalkbackServiceStateNotifier.TalkBackServiceStateChangeListener;
 import com.google.android.accessibility.talkback.TalkBackService;
+import com.google.android.accessibility.talkback.backup.ItemDirectory;
+import com.google.android.accessibility.talkback.backup.ItemDirectoryFragment;
 import com.google.android.accessibility.talkback.backup.ItemFileLauncher;
 import com.google.android.accessibility.talkback.backup.ItemFiles;
+import com.google.android.accessibility.talkback.scripting.DirectoryKind;
 import com.google.android.accessibility.talkback.commands.CommandBindings;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.gesture.AppShortcutActions;
@@ -634,7 +637,10 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
     category.addPreference(delete);
   }
 
-  /** Adds Export to file, which saves the keymap in use, and Import from file. */
+  /**
+   * Adds Export to file and Upload to the SandFly directory, which save the keymap in use, SandFly
+   * directory, and Import from file.
+   */
   private void addKeymapFileActions(PreferenceCategory category, Context context) {
     if (!ItemFileLauncher.isAvailable()) {
       return;
@@ -656,6 +662,30 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
           return true;
         });
     category.addPreference(export);
+    Preference upload = new Preference(context);
+    upload.setKey("pref_upload_keymap");
+    upload.setTitle(R.string.directory_upload);
+    upload.setIconSpaceReserved(false);
+    upload.setOnPreferenceClickListener(
+        preference -> {
+          KeyComboManager manager = getKeyComboManager();
+          if (!(manager.getKeyComboModel() instanceof NewKeyComboModel model)) {
+            return true;
+          }
+          String name = getKeymapName(keymap);
+          // Read now, while the keymap is the one shown.
+          String text = ItemFiles.INSTANCE.exportKeymap(context, model, name, manager.getSandFlyKey());
+          ItemDirectory.upload(this, DirectoryKind.KEYMAP, name, name, null, unused -> text);
+          return true;
+        });
+    category.addPreference(upload);
+    Preference directory = new Preference(context);
+    directory.setKey("pref_keymap_directory");
+    directory.setTitle(R.string.sandfly_directory);
+    directory.setIconSpaceReserved(false);
+    directory.setFragment(ItemDirectoryFragment.class.getName());
+    directory.getExtras().putString(ItemDirectoryFragment.ARG_KIND, DirectoryKind.KEYMAP.getApi());
+    category.addPreference(directory);
     Preference imported = new Preference(context);
     imported.setKey("pref_import_keymap");
     imported.setTitle(R.string.item_file_import);

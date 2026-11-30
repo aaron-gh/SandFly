@@ -27,6 +27,8 @@ import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceViewHolder
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.backup.ItemDirectory
+import com.google.android.accessibility.talkback.backup.ItemDirectoryFragment
 import com.google.android.accessibility.talkback.backup.ItemFileLauncher
 import com.google.android.accessibility.talkback.backup.ItemFiles
 import com.google.android.accessibility.talkback.commands.CommandFragment
@@ -38,6 +40,7 @@ import com.google.android.accessibility.talkback.preference.base.announce
 import com.google.android.accessibility.talkback.preference.base.focusAfterLayout
 import com.google.android.accessibility.talkback.preference.base.positionText
 import com.google.android.accessibility.talkback.preference.base.setMoveActions
+import com.google.android.accessibility.talkback.scripting.DirectoryKind
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
@@ -64,7 +67,12 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     val all = Macros.read(prefs)
     val macros = all.filter { it.app == app }
     if (ItemFileLauncher.isAvailable) {
-      if (app == null) screen.action(getString(R.string.item_file_import)) { files.importFile() }
+      if (app == null) {
+        screen.action(getString(R.string.item_file_import)) { files.importFile() }
+        screen.link(getString(R.string.sandfly_directory), null, ItemDirectoryFragment::class.java) {
+          putString(ItemDirectoryFragment.ARG_KIND, DirectoryKind.MACRO.api)
+        }
+      }
       val exported = if (app == null) all else macros
       if (exported.isNotEmpty()) {
         val ids = if (app == null) null else macros.map { it.id }.toSet()
@@ -499,6 +507,11 @@ class MacroFragment : MacroEditorFragment() {
     if (ItemFileLauncher.isAvailable && !external) {
       screen.action(getString(R.string.item_file_export)) {
         files.export(macro.name) { ItemFiles.exportMacros(it, setOf(macro.id)) }
+      }
+      screen.action(getString(R.string.directory_upload)) {
+        ItemDirectory.upload(this, DirectoryKind.MACRO, macro.name, macro.name, macro.id) {
+          ItemFiles.exportMacros(it, setOf(macro.id))
+        }
       }
     }
     screen.action(getString(if (external) R.string.menu_delete else R.string.macro_delete)) { confirmDelete() }

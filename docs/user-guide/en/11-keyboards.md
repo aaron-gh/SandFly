@@ -78,8 +78,10 @@ While a keymap that you made is in use, **Keyboard shortcuts** also has:
 
 - **Export to file**: saves the keymap in use, with its shortcuts and SandFly key, to a file that you choose.
 - **Import from file**: adds a keymap from a file.
+- **Upload to the SandFly directory**: uploads the keymap in use, with the macros its shortcuts run.
+- **SandFly directory**: keymaps that SandFly users uploaded.
 
-These aren't available on watches. For the file format, see [](#api-item-files).
+These aren't available on watches. For uploads and installs, see [](#profiles-item-directory). For the file format, see [](#api-item-files).
 
 #### Reset a keymap {#keyboards-reset-keymap}
 
@@ -90,7 +92,7 @@ These aren't available on watches. For the file format, see [](#api-item-files).
 **Keyboard shortcuts** in SandFly settings has:
 
 - **Search**: finds a command or an arrow key by its name or its keys, and opens its shortcut.
-- **Keymap**: **Choose a keymap**, **Choose SandFly key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
+- **Keymap**: **Choose a keymap**, **Choose SandFly key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Upload to the SandFly directory**, **SandFly directory**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
 - **Keyboard shortcuts in apps**: shortcuts that run other commands in one app. See [](#keyboards-app-shortcuts).
 - **Keyboard practice**: turns keyboard practice on. See [](#keyboards-practice).
 - **Arrow key navigation**: in keymaps that have it. See [](#keyboards-arrow-keys).
@@ -157,6 +159,8 @@ To record these, press the keys the same way in the shortcut dialog. In these ke
 **Add keyboard shortcut** is available only while SandFly is on. Select a shortcut for **Choose command** or **Remove**. **Remove app** removes the gestures and shortcuts of the app.
 
 The same screen has the gestures of each app. For gestures in apps, see [](#gestures).
+
+**Upload to the SandFly directory** on the screen of an app uploads its gestures and keyboard shortcuts, with the macros they run, and **SandFly directory** lists those that SandFly users uploaded. See [](#profiles-item-directory).
 
 ### Find a keyboard shortcut {#keyboards-shortcut-list}
 

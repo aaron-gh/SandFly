@@ -292,7 +292,7 @@ Each gesture on the screen of the app shows its command in the app. Activate it 
 
 The **Gestures for this app** command opens the screen of the app in front, so you can add a gesture while you use the app.
 
-**Export to file** and **Import from file** save the gestures of apps to a file and read them back; see [](#api-item-files). A gesture profile comes before gestures in apps; see [](#gestures-profiles).
+**Export to file** and **Import from file** save the gestures of apps to a file and read them back; see [](#api-item-files). **SandFly directory** lists the gestures and keyboard shortcuts of apps that SandFly users uploaded; on the screen of an app, those for that app. **Upload to the SandFly directory** on the screen of an app uploads its gestures and keyboard shortcuts, with the macros they run. See [](#profiles-item-directory). A gesture profile comes before gestures in apps; see [](#gestures-profiles).
 
 ### Gesture profiles {#gestures-profiles}
 
@@ -306,7 +306,7 @@ To add a gesture profile:
 
 Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps** or in a script. A gesture set to a command runs that command, before gestures in apps and scripts. The list of commands has **Default** first.
 
-The screen of a profile also has **Rename**, **Move up**, **Move down**, **Export to file** and **Delete gesture profile**, and its own **Recognize swipes before lifting** switch, which follows the **Gestures** screen until you change it.
+The **Gesture profiles** screen also has **SandFly directory**, with gesture profiles that SandFly users uploaded. The screen of a profile also has **Rename**, **Move up**, **Move down**, **Export to file**, **Upload to the SandFly directory** and **Delete gesture profile**, and its own **Recognize swipes before lifting** switch, which follows the **Gestures** screen until you change it.
 
 To change the profile in use:
 

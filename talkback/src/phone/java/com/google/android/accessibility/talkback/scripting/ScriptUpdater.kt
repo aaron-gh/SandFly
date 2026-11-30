@@ -289,21 +289,7 @@ object ScriptUpdater {
    * Compares versions such as "3.10" and "3.9" by their numbers, part by part. Versions with no
    * numbers count as equal.
    */
-  fun compareVersions(a: String, b: String): Int {
-    val x = numbers(a)
-    val y = numbers(b)
-    for (i in 0 until maxOf(x.size, y.size)) {
-      val c = (x.getOrNull(i) ?: 0L).compareTo(y.getOrNull(i) ?: 0L)
-      if (c != 0) return c
-    }
-    return 0
-  }
-
-  private fun numbers(version: String): List<Long> =
-    NUMBER.findAll(version).take(MAX_PARTS).mapNotNull { it.value.take(18).toLongOrNull() }.toList()
-
-  private val NUMBER = Regex("\\d+")
-  private const val MAX_PARTS = 8
+  fun compareVersions(a: String, b: String): Int = SandflyDirectory.compareVersions(a, b)
 
   private fun readAvailable(context: Context): List<Available> =
     try {

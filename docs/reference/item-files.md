@@ -31,7 +31,7 @@ Back up and restore > Export file format reference writes this document followed
 
 ## The file
 
-An item file is a JSON object. `format` is `"sandfly-items"` and `version` is `1`. Each kind of item is a list under its own name. A file can hold any of the lists, in any order.
+An item file is a JSON object. `format` is `"sandfly-items"` and `version` is `1`. Each kind of item is a list under its own name. A file can hold any of the lists, in any order. A file uploaded to the SandFly directory can also have a `description` text, which the directory shows; importing ignores it.
 
 ```json
 {

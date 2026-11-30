@@ -125,18 +125,5 @@ object DirectoryUpload {
   }
 
   /** What a failed directory request means, for the person. */
-  fun messageOf(context: Context, error: Throwable): String {
-    if (error !is AccountException) return AccountDialogs.messageOf(context, error)
-    val details = error.details
-    return when (error.code) {
-      "banned" -> context.getString(R.string.directory_error_banned)
-      "taken" -> context.getString(R.string.directory_error_taken)
-      "removed" -> context.getString(R.string.directory_error_removed)
-      "version" -> context.getString(R.string.directory_error_version, details.optString("current"))
-      "duplicate" -> context.getString(R.string.directory_error_duplicate, details.optString("of"))
-      "large" -> context.getString(R.string.directory_error_large)
-      "invalid" -> context.getString(R.string.directory_error_invalid, details.optString("message"))
-      else -> AccountDialogs.messageOf(context, error)
-    }
-  }
+  fun messageOf(context: Context, error: Throwable): String = SandflyDirectory.messageOf(context, error)
 }

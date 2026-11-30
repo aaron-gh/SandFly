@@ -22,6 +22,7 @@ The **Macros** screen has:
 - **Add macro**: makes a macro for all apps.
 - **Add app**: chooses an app and opens the list of its macros, where **Add macro** makes a macro that runs only in that app.
 - **Import from file** and **Export to file**: read macros from a file, or save all macros to one. On the list of an app, **Export to file** saves the macros of that app. See [](#api-item-files).
+- **SandFly directory**: macros that SandFly users uploaded. See [](#profiles-item-directory).
 - **All apps**: the macros that run in every app.
 - **Apps**: each app that has macros, with the number of its macros. Choose an app to open its list.
 
@@ -41,7 +42,7 @@ The screen of a macro has:
 - **Steps**: the steps in order. Steps inside an **If** or a repeat are indented.
 - **Gestures and keyboard shortcut**: the gestures, arrow keys, braille cells and keyboard shortcut that run the macro.
 - **Add to home screen**: adds a home screen shortcut that runs the macro on the screen that you open it from. Renaming the macro renames the shortcut; deleting the macro disables it. Not every launcher supports shortcuts.
-- **Rename**, **Export to file** and **Delete macro**.
+- **Rename**, **Export to file**, **Upload to the SandFly directory** and **Delete macro**. An upload includes the macros that the macro runs. See [](#profiles-item-directory).
 
 Choose a step for these actions, which are also accessibility actions on the step: **Edit**, **Add step after**, **Move up**, **Move down** and **Delete**. Deleting an **If** or a repeat also deletes its **Else if**, **Else** and end steps, and keeps the steps inside it. A macro has at most 200 steps.
 
