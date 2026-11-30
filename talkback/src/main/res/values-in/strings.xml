@@ -1648,7 +1648,7 @@
     <string name="title_pref_shortcut_edge_right_bottom_long_left">Geser panjang ke kiri dari tepi kanan, separuh bawah</string>
     <string name="value_type_confirmation_lift_to_type_except_action_key">Tahan jari untuk memilih tombol mana saja, lalu angkat. Ketuk dua kali untuk Enter, Selesai, atau Kirim.</string>
     <string name="value_type_confirmation_tap_to_type">Ketuk tombol apa saja untuk mengetiknya, atau tahan jari untuk memilih tombol apa saja, lalu angkat</string>
-    <string name="value_type_confirmation_keyboard_without_gestures">Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa gestur di keyboard</string>
+    <string name="value_type_confirmation_keyboard_without_gestures">Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa gerakan di keyboard</string>
     <string name="value_type_confirmation_keyboard_direct_touch">Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa eksplorasi sentuhan di keyboard</string>
     <string name="title_pref_multi_tap_timeout">Waktu antara ketukan satu jari</string>
     <string name="value_multi_tap_timeout_100ms">0,1 detik</string>
@@ -2858,8 +2858,8 @@
     <string name="title_pref_announce_caller">Umumkan penelepon</string>
     <string name="announce_caller_once">Sekali</string>
     <string name="announce_caller_repeat">Ulangi selama berdering</string>
-    <string name="title_pref_command_feedback_voice">Suara untuk masukan perintah dan pengeditan teks</string>
-    <string name="title_pref_command_feedback_over_speech">Bacakan masukan perintah bersamaan dengan ucapan SandFly</string>
+    <string name="title_pref_command_feedback_voice">Suara untuk respons perintah dan pengeditan teks</string>
+    <string name="title_pref_command_feedback_over_speech">Bacakan respons perintah bersamaan dengan ucapan SandFly</string>
     <string name="title_pref_item_types_spoken">Jenis elemen yang diucapkan</string>
     <string name="item_type_link">Tautan</string>
     <string name="item_type_tab">Tab</string>
@@ -2952,7 +2952,7 @@
     <string name="title_pref_slider_step">Langkah penggeser</string>
     <string name="value_slider_step_app">Sesuai setelan aplikasi</string>
     <string name="value_slider_step_percent">1%</string>
-    <string name="value_slider_step_smallest">Langkah terkecil rentang</string>
+    <string name="value_slider_step_smallest">Langkah terkecil dari rentang</string>
     <string name="title_pref_slider_skip_unchanged">Lewati langkah yang tidak mengubah nilai</string>
     <string name="title_slider_enter_value">Masukkan nilai</string>
     <string name="slider_value_range">Dari <xliff:g id="min" example="0">%1$s</xliff:g> sampai <xliff:g id="max" example="100">%2$s</xliff:g></string>
@@ -2994,9 +2994,9 @@
     <string name="clipboard_history_max_entries">Jumlah teks maksimum, 1 sampai <xliff:g id="max" example="5000">%1$d</xliff:g></string>
     <string name="clipboard_history_days">Lama disimpan (hari)</string>
     <string name="clipboard_history_days_unlimited">Tanpa batas</string>
-    <string name="title_pref_tap_hold_time">Waktu ketuk lalu tahan</string>
+    <string name="title_pref_tap_hold_time">Waktu sentuh lama</string>
     <string name="title_pref_android_gesture_navigation">Gunakan gerakan navigasi Android</string>
-    <string name="summary_pref_android_gesture_navigation">Meneruskan geser dari tepi bawah, kiri, dan kanan ke Android. Menonaktifkan gerakan tepi dan sudut.</string>
+    <string name="summary_pref_android_gesture_navigation">Meneruskan geseran dari tepi bawah, kiri, dan kanan ke Android. Menonaktifkan gerakan tepi dan sudut.</string>
     <string name="title_pref_speech_equalizer_output">Output</string>
     <string name="speech_equalizer_output_all">Semua output</string>
     <string name="speech_equalizer_output_speaker">Speaker ponsel</string>

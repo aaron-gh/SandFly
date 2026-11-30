@@ -196,6 +196,7 @@
     <string name="voice_commands_text_password">Tidak tersedia di kolom sandi</string>
     <string-array name="voice_commands_text_move">
         <item>pindahkan [kursor] ke {target}</item>
+        <item>pindahkan [kursor] {target}</item>
         <item>pindah ke {target}</item>
         <item>ke {target}</item>
         <item>{target}</item>
