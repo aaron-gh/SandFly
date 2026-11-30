@@ -47,6 +47,7 @@ import com.google.auto.value.AutoValue;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Iterables;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import com.google.android.accessibility.utils.output.OutputMirror;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -162,6 +163,7 @@ public class CellsContentManager implements CellsContentConsumer {
     Preconditions.checkNotNull(content, "content can't be null");
     Preconditions.checkNotNull(content.getText(), "content text is null");
     content.setText(BrailleTextFilter.apply(content.getText()));
+    OutputMirror.braille(content.getText());
     commonDisplayInfoWrapper.renewDisplayInfo(
         content.getText(), content.getPanStrategy(), content.isSplitParagraphs());
     BrailleDisplayAnalytics.getInstance(context)
@@ -221,6 +223,7 @@ public class CellsContentManager implements CellsContentConsumer {
     Preconditions.checkNotNull(content, "content can't be null");
     Preconditions.checkNotNull(content.getText(), "content text is null");
     content.setText(BrailleTextFilter.apply(content.getText()));
+    OutputMirror.braille(content.getText());
     // Replace end indicator with new coming caption.
     if (isStartOrEndIndicatorShowing()) {
       timedMessagePopupWrapper.clear();

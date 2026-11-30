@@ -22,6 +22,7 @@ import static com.google.android.accessibility.braille.brltty.BrailleInputEvent.
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
 import android.content.SharedPreferences;
+import com.google.android.accessibility.utils.output.OutputMirror;
 import android.database.ContentObserver;
 import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
@@ -110,6 +111,15 @@ public class BdController implements Controller {
             new ImeStatusProvider(),
             translatorManager,
             new CellsContentManagerDotDisplayer());
+    // Text from another device under remote control, shown as SandFly shows a node's text.
+    OutputMirror.setBrailleSink(
+        text -> {
+          if (!destroyed && cellsContentManager != null) {
+            cellsContentManager.setContent(
+                new CellsContent(text), CellsContentConsumer.Reason.NAVIGATE_TO_NEW_NODE);
+          }
+          return kotlin.Unit.INSTANCE;
+        });
 
     BehaviorNodeText behaviorNodeText = new BehaviorNodeText();
     BehaviorScreenReader behaviorScreenReaderAction = new BehaviorScreenReader();
@@ -323,6 +333,7 @@ public class BdController implements Controller {
 
   @Override
   public void onDestroy() {
+    OutputMirror.setBrailleSink(null);
     onStop();
     translatorManager = null;
     destroyed = true;

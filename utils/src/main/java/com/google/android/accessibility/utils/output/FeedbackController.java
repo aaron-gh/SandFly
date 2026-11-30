@@ -302,6 +302,7 @@ public class FeedbackController {
     if (!mHapticEnabled || patternArray.length == 0 || OutputMute.isVibrationMuted()) {
       return false;
     }
+    OutputMirror.vibration(patternArray);
     final VibrationEffect effect;
     try {
       effect = parser.parse(patternArray);
@@ -498,6 +499,7 @@ public class FeedbackController {
       if (mSpatialSoundPlayer == null) {
         mSpatialSoundPlayer = new SpatialSoundPlayer(mContext);
       }
+      OutputMirror.sound(resourceName(resId));
       mSpatialSoundPlayer.play(resId, customSoundPath(resId), x, y, adjustedVolume);
     } else if (mSpatialMode == SPATIAL_3D_WITH_HEADPHONES_CENTRED) {
       playFromPool(resId, rate, adjustedVolume, adjustedVolume);
@@ -513,6 +515,9 @@ public class FeedbackController {
   }
 
   private void playFromPool(int resId, float rate, float leftVolume, float rightVolume) {
+    if (OutputMirror.getListener() != null) {
+      OutputMirror.sound(resourceName(resId));
+    }
     // A NaN rate or volume makes noise in SoundPool, and filled the low-latency output with it.
     if (!Float.isFinite(rate) || !Float.isFinite(leftVolume) || !Float.isFinite(rightVolume)) {
       LogUtils.w(
