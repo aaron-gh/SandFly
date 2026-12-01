@@ -23,7 +23,19 @@ import androidx.annotation.StringRes;
 public enum TouchDots {
   AUTO_DETECT(R.string.auto_detect, R.string.auto_detect),
   SCREEN_AWAY(R.string.screen_away, R.string.screen_away_detail),
-  TABLETOP(R.string.tabletop, R.string.tabletop_detail);
+  TABLETOP(R.string.tabletop, R.string.tabletop_detail),
+  /**
+   * The device upright facing the user, with the dots of a cell in two columns: 4 5 6 down the left
+   * side and 1 2 3 down the right, as a cell is written with a slate and stylus.
+   */
+  SLATE_AND_STYLUS(R.string.slate_and_stylus, R.string.slate_and_stylus_detail),
+  /** As {@link #SLATE_AND_STYLUS}, with 1 2 3 on the left and 4 5 6 on the right. */
+  REVERSE_SLATE_AND_STYLUS(R.string.reverse_slate_and_stylus, R.string.reverse_slate_and_stylus_detail);
+
+  /** Whether the dots are in two upright columns, as with a slate and stylus. */
+  public boolean isSlate() {
+    return this == SLATE_AND_STYLUS || this == REVERSE_SLATE_AND_STYLUS;
+  }
 
   final int layoutNameStringId;
   final int layoutDescriptionStringId;

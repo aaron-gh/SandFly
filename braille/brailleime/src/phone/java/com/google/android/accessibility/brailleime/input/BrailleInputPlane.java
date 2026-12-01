@@ -44,6 +44,7 @@ import com.google.android.accessibility.braille.common.Constants.BrailleType;
 import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
 import com.google.android.accessibility.brailleime.BrailleImeLog;
 import com.google.android.accessibility.brailleime.BrailleInputOptions;
+import com.google.android.accessibility.brailleime.BrailleInputOptions.SlateLayout;
 import com.google.android.accessibility.brailleime.R;
 import com.google.android.accessibility.brailleime.Utils;
 import com.google.android.accessibility.brailleime.input.MultitouchHandler.HoldRecognizer;
@@ -304,8 +305,63 @@ public abstract class BrailleInputPlane {
     return dotTargets;
   }
 
+  /**
+   * Whether the dots are in two upright columns, as with a slate and stylus: a fixed layout on the
+   * screen as displayed, without calibration, dot tracking or turning to face the user.
+   */
+  boolean isSlate() {
+    return options.slateLayout() != SlateLayout.NONE && !options.tutorialMode();
+  }
+
+  /**
+   * The dots of a slate layout: two columns down the screen, dots 1 2 3 (and 7) in one and 4 5 6
+   * (and 8) in the other, from top to bottom. With {@link SlateLayout#SLATE}, 4 5 6 are on the
+   * left, as a slate and stylus writes; with {@link SlateLayout#REVERSE}, 1 2 3 are.
+   */
+  @VisibleForTesting
+  List<DotTarget> buildSlateDotTargets(Size screenSize) {
+    int dotCount = options.brailleType().getDotCount();
+    int rowCount = dotCount / NUMBER_OF_COLUMNS_SCREEN_AWAY;
+    int width = screenSize.getWidth();
+    int height = screenSize.getHeight();
+    int dotDiameter = 2 * dotRadius;
+    float rowSpacer = ((float) height - rowCount * dotDiameter) / (rowCount + 1);
+    float columnSpacer = ((float) width - NUMBER_OF_COLUMNS_SCREEN_AWAY * dotDiameter) / 3;
+    float leftX = columnSpacer + dotRadius;
+    float rightX = width - columnSpacer - dotRadius;
+    int[][] columns =
+        DotNumberOrder.slateColumns(dotCount, options.slateLayout() == SlateLayout.REVERSE);
+    int[] left = columns[0];
+    int[] right = columns[1];
+    List<DotTarget> dotTargets = new ArrayList<>();
+    for (int row = 0; row < rowCount; row++) {
+      float centerY = rowSpacer + dotRadius + row * (dotDiameter + rowSpacer);
+      dotTargets.add(new DotTarget(left[row], leftX, centerY));
+      dotTargets.add(new DotTarget(right[row], rightX, centerY));
+    }
+    // Sorted by dot number, as the other layouts are.
+    dotTargets.sort((a, b) -> Integer.compare(a.dotNumber, b.dotNumber));
+    return dotTargets;
+  }
+
+  /** A swipe on a slate layout, which faces the user as the screen is displayed. */
+  BrailleInputPlaneResult createSlateSwipe(Swipe swipe) {
+    return BrailleInputPlaneResult.createSwipe(new Swipe(swipe));
+  }
+
+  /** A dot hold and swipe on a slate layout. */
+  BrailleInputPlaneResult createSlateDotHoldAndSwipe(
+      Swipe swipe, BrailleCharacter heldBrailleCharacter) {
+    return BrailleInputPlaneResult.createDotHoldAndDotSwipe(new Swipe(swipe), heldBrailleCharacter);
+  }
+
   @VisibleForTesting
   List<DotTarget> buildDotTargets(Size screenSize) {
+    if (isSlate()) {
+      List<DotTarget> slateTargets = buildSlateDotTargets(screenSize);
+      updateDotPosition(slateTargets);
+      return slateTargets;
+    }
     List<PointF> dotCenters = new ArrayList<>();
     if (!options.tutorialMode()) {
       dotCenters = readLayoutPoints(screenSize);
@@ -436,6 +492,10 @@ public abstract class BrailleInputPlane {
         return true;
       }
     }
+    if (isSlate() && touchResult.type == MultitouchResult.TYPE_CALIBRATION_HOLD) {
+      // The slate layout has fixed dots.
+      return true;
+    }
     switch (touchResult.type) {
       case MultitouchResult.TYPE_TAP -> {
         followFingers(touchResult.releasedPoints);
@@ -529,6 +589,9 @@ public abstract class BrailleInputPlane {
 
   /** Calibrates dots positions by two steps. */
   void calibrateByTwoSteps() {
+    if (isSlate()) {
+      return;
+    }
     discardTrackedPoints();
     twoStepCalibrationState = STEP1;
     calibrationFailCount = 0;
@@ -665,6 +728,7 @@ public abstract class BrailleInputPlane {
   private void followFingers(Collection<PointF> points) {
     if (points == null
         || options.tutorialMode()
+        || isSlate()
         || twoStepCalibrationState != NONE
         || !customOnGestureListener.isDotTrackingEnabled()) {
       return;
@@ -768,6 +832,10 @@ public abstract class BrailleInputPlane {
 
   /** Stores points positions in the SharedPreference. */
   void storeLayoutPoints() {
+    if (isSlate()) {
+      // The fixed slate dots aren't saved over those of screen-away mode.
+      return;
+    }
     List<PointF> centerPoints = new ArrayList<>();
     for (DotTarget dotTarget : dotTargets) {
       centerPoints.add(dotTarget.center);

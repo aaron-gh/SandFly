@@ -53,6 +53,10 @@
         android:title="@string/title_pref_accumulate_presses" />
 
     <SwitchPreferenceCompat
+        android:key="@string/pref_brailleime_one_dot_at_a_time"
+        android:title="@string/title_pref_one_dot_at_a_time" />
+
+    <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_quick_calibration"
         android:title="@string/title_pref_quick_calibration" />
 

@@ -136,18 +136,27 @@ public class BrailleInputPlanePhone extends BrailleInputPlane {
 
   @Override
   BrailleInputPlaneResult createSwipe(Swipe swipe) {
+    if (isSlate()) {
+      return createSlateSwipe(swipe);
+    }
     return BrailleInputPlaneResult.createSwipe(getReorientedSwipe(swipe));
   }
 
   @Override
   BrailleInputPlaneResult createDotHoldAndSwipe(
       Swipe swipe, BrailleCharacter heldBrailleCharacter) {
+    if (isSlate()) {
+      return createSlateDotHoldAndSwipe(swipe, heldBrailleCharacter);
+    }
     return BrailleInputPlaneResult.createDotHoldAndDotSwipe(
         getReorientedSwipe(swipe), heldBrailleCharacter);
   }
 
   @Override
   int getRotateDegree() {
+    if (isSlate()) {
+      return 0;
+    }
     if (orientation == Configuration.ORIENTATION_PORTRAIT) {
       return 270;
     } else {
@@ -157,6 +166,9 @@ public class BrailleInputPlanePhone extends BrailleInputPlane {
 
   @Override
   PointF getCaptionCenterPoint(Size screenSize) {
+    if (isSlate()) {
+      return new PointF(screenSize.getWidth() / 2.0f, screenSize.getHeight() / 2.0f);
+    }
     PointF pointF = new PointF();
     if (orientation == Configuration.ORIENTATION_PORTRAIT) {
       pointF.x = isTableTopMode ? screenSize.getWidth() / 3.0f : screenSize.getWidth() / 2.0f;
@@ -170,6 +182,9 @@ public class BrailleInputPlanePhone extends BrailleInputPlane {
 
   @Override
   int[] getInputViewCaptionTranslate(Size screenSize) {
+    if (isSlate()) {
+      return new int[2];
+    }
     int[] dxy = new int[2];
     if (orientation == Configuration.ORIENTATION_PORTRAIT) {
       dxy[0] = -screenSize.getWidth();
@@ -180,6 +195,9 @@ public class BrailleInputPlanePhone extends BrailleInputPlane {
 
   @Override
   Size getInputViewCaptionScreenSize(Size screenSize) {
+    if (isSlate()) {
+      return screenSize;
+    }
     if (orientation == Configuration.ORIENTATION_PORTRAIT) {
       return new Size(/* width= */ screenSize.getHeight(), /* height= */ screenSize.getWidth());
     }

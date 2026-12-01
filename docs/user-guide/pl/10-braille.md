@@ -35,6 +35,10 @@ Otwórz **Brajl** > **Klawiatura brajlowska** > **Układ**.
 - **Dostosuj do swojego sposobu trzymania urządzenia** wybiera tryb zależnie od ułożenia. Unieś urządzenie ekranem od siebie albo połóż na stole. To ustawienie domyślne na telefonach.
 - W **Tryb Ekran odsunięty** trzymaj ekran od siebie. Pisz palcami obu dłoni przy krawędziach z tyłu.
 - W **Tryb na stole** połóż urządzenie płasko przed sobą. Ten układ jest domyślny na tabletach.
+- W **Slate and stylus mode** trzymaj urządzenie pionowo ekranem do siebie albo połóż je płasko. Punkty są w dwóch kolumnach na ekranie: 4, 5 i 6 po lewej, a 1, 2 i 3 po prawej, od góry do dołu, tak jak pisze się komórkę tabliczką i rylcem. W brajlu ośmiopunktowym punkt 8 jest pod punktem 6, a punkt 7 pod punktem 3.
+- **Reverse slate and stylus mode** działa tak samo, ale 1, 2 i 3 są po lewej, a 4, 5 i 6 po prawej, tak jak czyta się komórkę.
+
+W obu trybach tabliczki punkty zostają tam, gdzie są narysowane na wyświetlanym ekranie: nie obracają się z urządzeniem, kalibracja i śledzenie punktów ich nie przesuwają, a przesunięcia działają w kierunku widocznym na ekranie.
 
 Punkty mogą obracać się razem z urządzeniem nawet przy wyłączonym obrocie ekranu. Zobacz [ułożenie punktów](#braille-keyboard-orientation).
 
@@ -43,6 +47,8 @@ Punkty mogą obracać się razem z urządzeniem nawet przy wyłączonym obrocie 
 Dotknij jednocześnie punktów znaku i unieś palce. SandFly wpisze znak i odczyta go zgodnie z ustawieniem **Pisanie** > **Echo klawiatury** > **Klawiatura brajlowska**.
 
 W ustawieniach **Brajl** > **Klawiatura brajlowska** opcja **Uwzględniaj wszystkie naciśnięte punkty** jest domyślnie włączona. Do wpisywanej komórki wlicza się wtedy każdy dotknięty punkt, nawet jeśli uniesiesz z niego palec przed dotknięciem pozostałych.
+
+Gdy w **Brajl** > **Klawiatura brajlowska** włączona jest opcja **Build cells one dot at a time**, dotknięcie dodaje swoje punkty do komórki zamiast ją wpisywać, a SandFly wypowiada punkty, np. „dots 1 4”. Ponowne dotknięcie punktu usuwa go. Przesuń w prawo, domyślny gest spacji, aby wpisać komórkę; bez punktów wpisuje on spację. Przesuń w lewo, domyślny gest usuwania, aby wyczyścić komórkę; SandFly mówi „No dots”. Każdy inny gest najpierw wpisuje komórkę. Domyślnie opcja jest wyłączona.
 
 | Gest | Działanie domyślne |
 | --- | --- |

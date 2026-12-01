@@ -242,6 +242,16 @@
   <string name="tabletop_detail">Place device flat on a table (tabletop mode)</string>
   <!-- Auto detect. [CHAR_LIMIT=50] -->
   <string name="auto_detect">Adapt to how you hold the device</string>
+  <!-- Slate and stylus layout: the device held upright facing the user, dots 4 5 6 down the left side and 1 2 3 down the right, as a cell is written with a slate and stylus. [CHAR_LIMIT=45] -->
+  <string name="slate_and_stylus">Slate and stylus mode</string>
+  <!-- Slate and stylus description. [CHAR_LIMIT=110] -->
+  <string name="slate_and_stylus_detail">Hold device upright facing you, dots 4 5 6 on the left and 1 2 3 on the right (slate and stylus mode)</string>
+  <!-- Reverse slate and stylus layout: as slate and stylus, with dots 1 2 3 down the left side and 4 5 6 down the right, as a cell is read. [CHAR_LIMIT=45] -->
+  <string name="reverse_slate_and_stylus">Reverse slate and stylus mode</string>
+  <!-- Reverse slate and stylus description. [CHAR_LIMIT=110] -->
+  <string name="reverse_slate_and_stylus_detail">Hold device upright facing you, dots 1 2 3 on the left and 4 5 6 on the right (reverse slate and stylus mode)</string>
+  <!-- Building a cell one dot at a time: spoken when the cell has no dots left, or the delete gesture clears it. -->
+  <string name="braille_cell_no_dots">No dots</string>
 
   <!-- Braille languages activity title. [CHAR_LIMIT=50] -->
   <string name="braille_languages_title">Languages</string>

@@ -54,6 +54,18 @@ object DotNumberOrder {
     return order
   }
 
+  /**
+   * The dot numbers of the left and right columns of a slate layout, from top to bottom: 4 5 6 (8)
+   * on the left and 1 2 3 (7) on the right as a slate and stylus writes, or the other way round
+   * with [reverse], as a cell is read.
+   */
+  @JvmStatic
+  fun slateColumns(dotCount: Int, reverse: Boolean): Array<IntArray> {
+    val first = if (dotCount == 8) intArrayOf(1, 2, 3, 7) else intArrayOf(1, 2, 3)
+    val second = if (dotCount == 8) intArrayOf(4, 5, 6, 8) else intArrayOf(4, 5, 6)
+    return if (reverse) arrayOf(first, second) else arrayOf(second, first)
+  }
+
   /** Swaps the hands, so that dot 1 trades places with dot 4. */
   private fun reverse(order: IntArray, tabletop: Boolean): IntArray {
     val half = order.size / 2

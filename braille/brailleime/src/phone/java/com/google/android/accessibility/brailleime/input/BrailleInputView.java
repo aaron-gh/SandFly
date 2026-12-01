@@ -265,7 +265,9 @@ public class BrailleInputView extends View
         new HoldRecognizer() {
           @Override
           public boolean isCalibrationHoldRecognized(int pointersHeldCount) {
-            return callback.isCalibrationHoldRecognized(
+            // The slate layout has fixed dots.
+            return !inputPlane.isSlate()
+                && callback.isCalibrationHoldRecognized(
                 inputPlane.inTwoStepCalibration(), pointersHeldCount);
           }
 
@@ -279,6 +281,7 @@ public class BrailleInputView extends View
             // With all pressed dots included, a cell is often typed one hand and then the other.
             return !inputPlane.inTwoStepCalibration()
                     && !inputPlane.isAccumulationMode()
+                    && !inputPlane.isSlate()
                     && callback.isQuickCalibrationEnabled()
                 ? options.brailleType().getDotCount()
                 : 0;
@@ -332,6 +335,8 @@ public class BrailleInputView extends View
   public void setOptions(BrailleInputOptions options) {
     this.options = options;
     inputPlane.setOptions(options);
+    // A slate layout faces the screen as displayed.
+    updateTurnedAround();
     invalidate();
     requestLayout();
   }
@@ -453,7 +458,9 @@ public class BrailleInputView extends View
     // Decide at the start of each gesture, so a gesture is never turned partway through.
     if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
       updateTurnedAround();
-      if (isPhone() && tabletopMode) {
+      if (inputPlane.isSlate()) {
+        // Neither tabletop nor screen-away mode: where the charging port is doesn't matter.
+      } else if (isPhone() && tabletopMode) {
         phoneTabletop.onTabletopTouch();
       } else if (isPhone()) {
         Boolean typedBefore = phoneTabletop.getTypedPortOnRight();
@@ -490,6 +497,10 @@ public class BrailleInputView extends View
    * #updateQuarterTurns}.
    */
   private void updateTurnedAround() {
+    if (inputPlane.isSlate() && isPhone()) {
+      turnedAround = false;
+      return;
+    }
     if (!isPhone()) {
       turnedAround = false;
       updateQuarterTurns();
@@ -745,7 +756,8 @@ public class BrailleInputView extends View
       int held = HeldOrientationTracker.getLastHeldRotation();
       wanted = held >= 0 ? held : displayRotation();
     }
-    int turns = DotsOrientation.quarterTurns(wanted, displayRotation());
+    // A slate layout faces the screen as displayed.
+    int turns = inputPlane.isSlate() ? 0 : DotsOrientation.quarterTurns(wanted, displayRotation());
     if (turns == quarterTurns) {
       return;
     }
@@ -768,6 +780,9 @@ public class BrailleInputView extends View
   /** Maps the layout of the dots onto the screen, turning it to face the user. */
   private Matrix layoutToScreen() {
     Matrix matrix = new Matrix();
+    if (inputPlane.isSlate()) {
+      return matrix;
+    }
     matrix.setValues(
         DotsOrientation.layoutToScreen(turnedAround ? 2 : quarterTurns, getWidth(), getHeight()));
     return matrix;
@@ -796,6 +811,10 @@ public class BrailleInputView extends View
 
   /** Calibrates dots positions. */
   public void calibrateByTwoSteps() {
+    if (inputPlane.isSlate()) {
+      // The slate layout has fixed dots.
+      return;
+    }
     inputPlane.calibrateByTwoSteps();
     calibrationType = CalibrationTriggeredType.MANUAL;
     callback.onCalibration(CalibrationTriggeredType.MANUAL, FingersPattern.NO_FINGERS);

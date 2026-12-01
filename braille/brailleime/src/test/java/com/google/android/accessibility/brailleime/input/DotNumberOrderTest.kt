@@ -98,4 +98,17 @@ class DotNumberOrderTest {
       order[i] to Pair(m[0] * x + m[1] * y + m[2], m[3] * x + m[4] * y + m[5])
     }
   }
+
+  @Test
+  fun slateColumns_slateWritesFourFiveSixOnTheLeft() {
+    val slate = DotNumberOrder.slateColumns(6, reverse = false)
+    assertArrayEquals(intArrayOf(4, 5, 6), slate[0])
+    assertArrayEquals(intArrayOf(1, 2, 3), slate[1])
+    val reverse = DotNumberOrder.slateColumns(6, reverse = true)
+    assertArrayEquals(intArrayOf(1, 2, 3), reverse[0])
+    assertArrayEquals(intArrayOf(4, 5, 6), reverse[1])
+    val eightDot = DotNumberOrder.slateColumns(8, reverse = false)
+    assertArrayEquals(intArrayOf(4, 5, 6, 8), eightDot[0])
+    assertArrayEquals(intArrayOf(1, 2, 3, 7), eightDot[1])
+  }
 }

@@ -485,6 +485,8 @@ public abstract class KeyboardView {
         .setReverseDots(BrailleUserPreferences.readReverseDotsMode(context))
         .setFlipDotsVertically(BrailleUserPreferences.readFlipDotsVertically(context))
         .setBrailleType(BrailleUserPreferences.getCurrentTypingLanguageType(context))
+        .setSlateLayout(
+            BrailleInputOptions.SlateLayout.of(BrailleUserPreferences.readLayoutMode(context)))
         .setTutorialMode(false)
         .build();
   }

@@ -290,6 +290,19 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       }
 
       {
+        // Build cells one dot at a time preference.
+        SwitchPreferenceCompat oneDotPref =
+            findPreference(getString(R.string.pref_brailleime_one_dot_at_a_time));
+        oneDotPref.setChecked(BrailleUserPreferences.readOneDotAtATime(getContext()));
+        oneDotPref.setOnPreferenceClickListener(
+            preference -> {
+              BrailleUserPreferences.writeOneDotAtATime(
+                  getContext(), ((SwitchPreferenceCompat) preference).isChecked());
+              return true;
+            });
+      }
+
+      {
         // Say "Submitting text" preference.
         SwitchPreferenceCompat speakSubmittingPref =
             findPreference(getString(R.string.pref_brailleime_speak_submitting));

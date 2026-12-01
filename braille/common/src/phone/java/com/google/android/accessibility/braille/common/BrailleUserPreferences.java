@@ -487,6 +487,20 @@ public class BrailleUserPreferences {
             context.getString(R.string.pref_brailleime_dot_tracking), DOT_TRACKING_DEFAULT);
   }
 
+  /** Reads whether the braille keyboard builds each cell from dots typed one at a time. */
+  public static boolean readOneDotAtATime(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_brailleime_one_dot_at_a_time), false);
+  }
+
+  /** Writes whether the braille keyboard builds each cell from dots typed one at a time. */
+  public static void writeOneDotAtATime(Context context, boolean oneDotAtATime) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putBoolean(context.getString(R.string.pref_brailleime_one_dot_at_a_time), oneDotAtATime)
+        .apply();
+  }
+
   /** Writes whether the braille keyboard dots move toward where the fingers land while typing. */
   public static void writeDotTracking(Context context, boolean dotTracking) {
     getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
