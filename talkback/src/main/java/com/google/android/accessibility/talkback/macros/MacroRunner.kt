@@ -815,7 +815,8 @@ object MacroRunner {
 
     /** Moves accessibility focus to [node] through the pipeline, which speaks it, and goes on. */
     private fun focus(index: Int, step: Macros.Step, node: AccessibilityNodeInfoCompat) {
-      val info = FocusActionInfo.builder().setSourceAction(FocusActionInfo.UNKNOWN).build()
+      // Spoken as focus the user moved, with Speak only focus moved by the user on.
+      val info = FocusActionInfo.builder().setSourceAction(FocusActionInfo.COMMAND).build()
       val moved =
         service.feedbackReturner?.returnFeedback(
           EVENT_ID_UNTRACKED,
