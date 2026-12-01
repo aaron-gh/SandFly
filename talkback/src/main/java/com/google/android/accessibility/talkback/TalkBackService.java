@@ -1106,12 +1106,15 @@ public class TalkBackService extends AccessibilityServiceCompat
     // First, while Android may still be connected to SandFly.
     boolean touchHandlingReleased = releaseTouchHandling();
     TurnOffLog.record(this, lastWindowPackage, touchHandlingReleased);
-    final long turningOffTime = System.currentTimeMillis();
+    final long turningOffTime = SystemClock.uptimeMillis();
     cancelContinuousCopy();
     interruptAllFeedback(/* stopTtsSpeechCompletely= */ false);
     storeTalkBackUserUsage();
     if (pipeline != null) {
       pipeline.onUnbind(calculateFinalAnnouncementVolume(), disableTalkBackCompleteAction);
+    } else {
+      // Nothing can say the last speech before the pipeline exists.
+      disableTalkBackCompleteAction.run(SpeechController.STATUS_NOT_SPOKEN);
     }
     if (gestureShortcutMapping != null) {
       gestureShortcutMapping.onUnbind();
@@ -1120,16 +1123,15 @@ public class TalkBackService extends AccessibilityServiceCompat
       ringerModeAndScreenMonitor.stopMonitoring(this);
       ringerModeAndScreenMonitor.clearListeners();
     }
-    while (true) {
-      synchronized (disableTalkBackCompleteAction) {
+    synchronized (disableTalkBackCompleteAction) {
+      // Checked before waiting: the last speech can end before this, as it does at once while
+      // SandFly is paused, and waiting would then miss its notification.
+      while (!disableTalkBackCompleteAction.isDone
+          && SystemClock.uptimeMillis() - turningOffTime <= TURN_OFF_TIMEOUT_MS) {
         try {
           disableTalkBackCompleteAction.wait(TURN_OFF_WAIT_PERIOD_MS);
         } catch (InterruptedException e) {
           // Do nothing
-        }
-        if (System.currentTimeMillis() - turningOffTime > TURN_OFF_TIMEOUT_MS
-            || disableTalkBackCompleteAction.isDone) {
-          break;
         }
       }
     }
