@@ -34,6 +34,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.activity.ComponentActivity
@@ -48,6 +49,7 @@ import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
@@ -64,7 +66,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  *
  * With Framing guidance on, text is recognized in camera frames before the picture is taken, and
  * the screen says which way to move the phone until the text is framed; see [PictureFraming]. The
- * picture is taken once the text is framed and the phone is still, or with the button.
+ * picture is taken once the text is framed and the phone is still, or with the button. The
+ * Framing guidance check box turns guidance on or off, also for the picture being taken.
  */
 class PictureDescriptionActivity : ComponentActivity() {
   private val handler = Handler(Looper.getMainLooper())
@@ -76,6 +79,7 @@ class PictureDescriptionActivity : ComponentActivity() {
   private var recognizerUsed = false
   private lateinit var picture: ImageView
   private lateinit var retake: Button
+  private lateinit var framing: CheckBox
   private var cameraProvider: ProcessCameraProvider? = null
   private var capture: ImageCapture? = null
   private var taken = false
@@ -86,6 +90,8 @@ class PictureDescriptionActivity : ComponentActivity() {
   private var shot = false
   /** Whether the camera permission was refused, so that resuming does not ask for it again. */
   private var cameraRefused = false
+  /** Counts [start] calls, so that the camera opened for an earlier one isn't bound. */
+  private var starts = 0
 
   // Framing guidance, on the main thread unless said otherwise.
   private var analysis: ImageAnalysis? = null
@@ -137,18 +143,43 @@ class PictureDescriptionActivity : ComponentActivity() {
           if (!capturing) startOrAsk() else if (guided) capture?.let { captureNow(it) }
         }
       }
+    framing =
+      CheckBox(this).apply {
+        setText(R.string.title_pref_picture_framing_guidance)
+        isChecked = PictureFraming.isOn(prefs)
+        setOnCheckedChangeListener { _, checked -> setFraming(checked) }
+      }
     setContentView(
       LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         fitsSystemWindows = true
         addView(picture, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         addView(retake)
+        addView(framing)
       }
     )
   }
 
+  /**
+   * Turns Framing guidance on or off. A picture not taken yet is taken again from the start, with
+   * or without guidance.
+   */
+  private fun setFraming(on: Boolean) {
+    if (PictureFraming.isOn(prefs) == on) return
+    prefs.edit { putBoolean(PictureFraming.GUIDANCE_PREF, on) }
+    if (!capturing || shot) return
+    // Delayed pictures and guidance steps of the camera opened before.
+    handler.removeCallbacksAndMessages(null)
+    capturing = false
+    release()
+    // The check box state is said first.
+    start(interrupt = false)
+  }
+
   override fun onResume() {
     super.onResume()
+    // The setting can change in Settings while the screen is in the background.
+    framing.isChecked = PictureFraming.isOn(prefs)
     if (taken || capturing || (cameraRefused && !hasCameraPermission())) return
     startOrAsk()
   }
@@ -181,23 +212,26 @@ class PictureDescriptionActivity : ComponentActivity() {
     }
   }
 
-  private fun start() {
+  private fun start(interrupt: Boolean = true) {
     if (capturing) return
+    val token = ++starts
     capturing = true
     taken = false
     guided = false
     shot = false
     retake.isEnabled = false
     val guide = PictureFraming.isOn(prefs)
-    if (guide) retake.setText(R.string.picture_description_take)
+    retake.setText(
+      if (guide) R.string.picture_description_take else R.string.picture_description_retake
+    )
     LiveRecognition.speak(
       getString(if (guide) R.string.picture_framing_point else R.string.picture_description_hold_steady),
-      true,
+      interrupt,
     )
     val future = ProcessCameraProvider.getInstance(this)
     future.addListener(
       {
-        if (!capturing) return@addListener
+        if (!capturing || token != starts) return@addListener
         try {
           val provider = future.get()
           cameraProvider = provider
@@ -446,6 +480,8 @@ class PictureDescriptionActivity : ComponentActivity() {
   }
 
   private fun takePicture(use: ImageCapture) {
+    // Changing Framing guidance no longer starts again.
+    shot = true
     shutter.play(MediaActionSound.SHUTTER_CLICK)
     use.takePicture(
       worker,

@@ -125,6 +125,8 @@ With **Framing guidance** on, in **Image and screen descriptions** > **Take pict
 
 **Take picture** takes the picture at any time. When no text is found within 5 seconds, SandFly says "No text found" once; the picture is then taken only with **Take picture**, or once text is found and framed.
 
+The **Framing guidance** check box, under the button on the Take picture and describe screen, turns the setting on or off. When it changes before the picture is taken, the camera starts again with or without guidance, and SandFly says "Point the camera at the text" or "Hold the phone steady".
+
 The guidance uses the text that text recognition finds on the phone, a few frames each second; nothing is sent until the picture is described. It can't see the edges of a page, or text that is entirely out of view. When text recognition isn't available, SandFly says "Hold the phone steady" and takes the picture as without guidance.
 
 **Turn on the torch when dark** works with **Framing guidance** on: when the light sensor reads less than 10 lux, SandFly turns on the torch. The torch turns off when the picture is taken or the screen is left.
