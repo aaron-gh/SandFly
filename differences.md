@@ -250,7 +250,7 @@ The first time SandFly starts, the **Choose gestures** dialog offers **SandFly g
 
 ### Two-finger swipes handled by SandFly
 
-In TalkBack, two-finger swipes go to the app, which scrolls with them. With **Gestures** > **Handle two-finger swipes in SandFly** on, two-finger swipes run the commands assigned to them, by default **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right**, and the **2 finger angle** gestures are available. Where nothing on the screen scrolls sideways, **Scroll left** and **Scroll right** send a one-finger swipe to the pager around the focused item, such as the folder tabs in Solid Explorer. Choosing a gesture layout turns the setting on for **VoiceOver gestures** and **BlackBerry gestures** and off for **SandFly gestures**. It needs Android 11 or later.
+In TalkBack, two-finger swipes go to the app, which scrolls with them. With **Gestures** > **Handle two-finger swipes in SandFly** on, two-finger swipes run the commands assigned to them, by default **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right**, and the **2 finger angle** gestures are available. TalkBack's Scroll up and Scroll down can change a slider that doesn't have focus when no list on the screen scrolls; SandFly changes sliders, number pickers, date pickers and time pickers only when these have focus. Where nothing on the screen scrolls sideways, **Scroll left** and **Scroll right** send a one-finger swipe to the pager around the focused item, such as the folder tabs in Solid Explorer. Choosing a gesture layout turns the setting on for **VoiceOver gestures** and **BlackBerry gestures** and off for **SandFly gestures**. It needs Android 11 or later.
 
 ### Rotor
 
