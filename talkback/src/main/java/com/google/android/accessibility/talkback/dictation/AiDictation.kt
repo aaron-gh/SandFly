@@ -57,11 +57,11 @@ import java.util.concurrent.Executors
 /**
  * Dictate: types what the user says into the focused text field. The gesture starts recording and
  * the same gesture stops it; nothing stops it in between. The speech is then recognized as
- * Dictation settings say: by Google on-device speech recognition, Rambler (Gemini API), Whisper on
- * the phone, or Android's speech recognition. When Correct dictation with AI is on, the AI service chosen for dictation
- * cleans up the text as Gboard's Rambler does before it is typed: filler words, false starts and
- * self-corrections removed, punctuation and numbers formatted. Rambler (Gemini API) text arrives
- * cleaned up already.
+ * Dictation settings say: by Google on-device speech recognition, Rambler (Gemini API), GigaAM or
+ * Whisper on the phone, or Android's speech recognition. When Correct dictation with AI is on, the
+ * AI service chosen for dictation cleans up the text as Gboard's Rambler does before it is typed:
+ * filler words, false starts and self-corrections removed, punctuation and numbers formatted.
+ * Rambler (Gemini API) text arrives cleaned up already.
  */
 class AiDictation(
   private val service: TalkBackService,
@@ -473,10 +473,11 @@ class AiDictation(
   }
 
   /**
-   * Recognizes the speech in [pcm] with [used], or with Whisper when Rambler fails. Returns the
-   * text and whether it is already cleaned up, or null when it couldn't be recognized. Whisper
-   * isn't run when [spoken] is false, and is given only the audio around [speech]: it makes up text
-   * for silence. Whisper is told the speech is in [locale]'s language.
+   * Recognizes the speech in [pcm] with [used], or on the phone when Rambler fails: with GigaAM for
+   * Russian when a GigaAM model is downloaded, else with Whisper. Returns the text and whether it
+   * is already cleaned up, or null when it couldn't be recognized. Neither runs when [spoken] is
+   * false, and each is given only the audio around [speech]: Whisper makes up text for silence.
+   * Whisper is told the speech is in [locale]'s language.
    */
   private fun transcribe(
     used: Recognition,
@@ -494,23 +495,33 @@ class AiDictation(
       }
     }
     if (!spoken) {
-      LogUtils.i(TAG, "No speech recorded, so Whisper isn't run")
+      LogUtils.i(TAG, "No speech recorded, so it isn't transcribed on the phone")
       return "" to false
     }
-    val model = WhisperModels.get(service).activeWhisper() ?: return null
-    val whisper =
-      WhisperEngines.transcriber(
-        service,
-        model.file,
-        DictationSettings.whisperOnGpu(prefs),
-        installKey(),
-        model.shortContext,
-        ModelRetention.keepLoadedMs(prefs),
-      ) ?: return null
-    transcriber = whisper
+    val models = WhisperModels.get(service)
+    val gigaam =
+      if (used == Recognition.WHISPER) null else DictationSettings.gigaamModel(service, locale)
+    val keepMs = ModelRetention.keepLoadedMs(prefs)
+    val engine =
+      (if (gigaam != null) {
+        WhisperEngines.gigaamTranscriber(service, models.file(gigaam), keepMs)
+      } else {
+        val whisper = models.activeWhisper() ?: return null
+        WhisperEngines.transcriber(
+          service,
+          whisper.file,
+          DictationSettings.whisperOnGpu(prefs),
+          installKey(),
+          whisper.shortContext,
+          keepMs,
+        )
+      }) ?: return null
+    transcriber = engine
     try {
       val audio = AudioCapture.trim(pcm, speech, WHISPER_LEAD_MS, WHISPER_TAIL_MS)
-      return whisper.transcribe(AudioCapture.toFloats(audio), whisperLanguage(locale))?.let { it to false }
+      return engine.transcribe(AudioCapture.toFloats(audio), whisperLanguage(locale))?.let {
+        it to false
+      }
     } finally {
       transcriber = null
     }
@@ -810,7 +821,7 @@ class AiDictation(
     const val LISTEN_NOTHING_SAID_MS = 8_000L
     /** Sound this soon after recording starts is the start chime, not speech. */
     private const val CHIME_MS = 600L
-    /** Tenths of a second of speech a recording needs before Whisper transcribes it. */
+    /** Tenths of a second of speech a recording needs before it is transcribed on the phone. */
     private const val MIN_SPEECH_TENTHS = 2
     /**
      * Audio kept before the first and after the last sound like speech for Whisper, for the quiet

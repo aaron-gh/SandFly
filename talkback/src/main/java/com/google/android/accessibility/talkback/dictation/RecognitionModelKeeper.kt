@@ -29,8 +29,9 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Keep recognition models loaded, Until SandFly stops: loads the on-device model a minute after
- * SandFly starts, and when that value is chosen. Releases Whisper and the on-device model when
- * SandFly stops, and when another value is chosen.
+ * SandFly starts, and when that value is chosen. Releases Whisper or GigaAM and the on-device model
+ * when SandFly stops, and when another value is chosen. Releases Whisper or GigaAM when the speech
+ * recognition or a dictation model is chosen.
  *
  * Loading and releasing run in order on one background thread, so that a release always comes
  * after a load that was under way.
@@ -57,6 +58,11 @@ class RecognitionModelKeeper(context: Context) {
   private val listener =
     SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
       if (stopped) return@OnSharedPreferenceChangeListener
+      if (key in DICTATION_CHOICE_KEYS) {
+        // The kept model may no longer be the one dictation uses.
+        executor.execute { releaseDictation() }
+        return@OnSharedPreferenceChangeListener
+      }
       if (key in MODEL_CHOICE_KEYS) {
         // A kept model that on-device AI no longer uses is never unloaded on idle, so it is
         // released now, and the one in use, if any, loaded instead.
@@ -125,8 +131,25 @@ class RecognitionModelKeeper(context: Context) {
     }
   }
 
+  private fun releaseDictation() {
+    try {
+      WhisperEngines.releaseKept()
+    } catch (e: Throwable) {
+      LogUtils.w(TAG, "Could not release the dictation model: %s", e)
+    }
+  }
+
   private companion object {
     const val TAG = "RecognitionModelKeeper"
+
+    /** Settings that change which model dictation uses on the phone. */
+    val DICTATION_CHOICE_KEYS =
+      setOf(
+        DictationSettings.PREF_RECOGNITION,
+        DictationSettings.PREF_WHISPER_MODEL,
+        DictationSettings.PREF_WHISPER_GPU,
+        DictationSettings.PREF_GIGAAM_MODEL,
+      )
 
     /** After SandFly starts, so that loading does not slow down the start. */
     const val PRELOAD_DELAY_MS = 60_000L

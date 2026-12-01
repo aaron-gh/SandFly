@@ -38,6 +38,7 @@ object DictationSettings {
   const val PREF_AI_SERVICE = "pref_dictation_ai_service"
   const val PREF_WHISPER_MODEL = "pref_dictation_whisper_model"
   const val PREF_WHISPER_GPU = "pref_dictation_whisper_gpu"
+  const val PREF_GIGAAM_MODEL = "pref_dictation_gigaam_model"
   const val PREF_RAMBLER_LIVE = "pref_dictation_rambler_live"
   const val PREF_AUTO_STOP_MS = "pref_dictation_auto_stop_ms"
   const val PREF_SPEAK_TEXT = "pref_dictation_speak_text"
@@ -62,6 +63,8 @@ object DictationSettings {
     RAMBLER("rambler"),
     /** Whisper on the phone, with a model downloaded in Dictation settings. */
     WHISPER("whisper"),
+    /** GigaAM on the phone, for Russian only, with a model downloaded in Dictation settings. */
+    GIGAAM("gigaam"),
     /** The speech recognition service chosen in Android's settings. */
     ANDROID("android");
 
@@ -170,9 +173,9 @@ object DictationSettings {
 
   /**
    * The way speech is recognized now: the chosen one when it can be used, otherwise the first of
-   * Google on-device, Rambler, Whisper and Android speech recognition that can recognize [language],
-   * other than [skip]: one that failed, such as Google on-device without a language pack for it, or
-   * Rambler for a password.
+   * Google on-device, Rambler, GigaAM, Whisper and Android speech recognition that can recognize
+   * [language], other than [skip]: one that failed, such as Google on-device without a language
+   * pack for it, or Rambler for a password.
    */
   fun effectiveRecognition(
     context: Context,
@@ -187,6 +190,7 @@ object DictationSettings {
             googleInstalled(context) && GoogleSpeechLanguages.hasLanguage(language) != false
           Recognition.RAMBLER -> ramblerKey(prefs).isNotEmpty()
           Recognition.WHISPER -> WhisperModels.get(context).activeWhisper() != null
+          Recognition.GIGAAM -> gigaamModel(context, language) != null
           Recognition.ANDROID -> true
           Recognition.AUTOMATIC -> false
         }
@@ -196,10 +200,18 @@ object DictationSettings {
     return when {
       usable(Recognition.GOOGLE) -> Recognition.GOOGLE
       usable(Recognition.RAMBLER) && ramblerSupports(language) -> Recognition.RAMBLER
+      usable(Recognition.GIGAAM) -> Recognition.GIGAAM
       usable(Recognition.WHISPER) -> Recognition.WHISPER
       else -> Recognition.ANDROID
     }
   }
+
+  /** The GigaAM model that recognizes [language], when it is Russian and a model is downloaded. */
+  fun gigaamModel(context: Context, language: Locale): WhisperModels.Model? =
+    if (language.language == GIGAAM_LANGUAGE) WhisperModels.get(context).activeGigaam() else null
+
+  /** The language of GigaAM's models. */
+  private const val GIGAAM_LANGUAGE = "ru"
 
   /** Whether Whisper runs on the GPU: chosen, on a phone whose GPU it can use. */
   fun whisperOnGpu(prefs: SharedPreferences): Boolean =

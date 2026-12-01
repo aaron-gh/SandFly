@@ -19,7 +19,7 @@ package com.google.android.accessibility.talkback.dictation
 import android.content.Context
 import java.io.File
 
-/** Watches have no Whisper. */
+/** Watches have no Whisper or GigaAM. */
 object WhisperEngines {
   @JvmStatic fun isAvailable(): Boolean = false
 
@@ -34,7 +34,9 @@ object WhisperEngines {
     keepLoadedMs: Long,
   ): SpeechTranscriber? = null
 
-  fun releaseKept() {}
+  fun gigaamTranscriber(context: Context, file: File, keepLoadedMs: Long): SpeechTranscriber? = null
+
+  fun releaseKept(file: File? = null) {}
 
   fun setServiceRunning(running: Boolean) {}
 }

@@ -42,8 +42,8 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.util.Locale
 
 /**
- * Dictation settings: how speech is recognized, the Whisper models for recognition on the phone,
- * and the AI service that corrects dictation.
+ * Dictation settings: how speech is recognized, the Whisper and GigaAM models for recognition on
+ * the phone, and the AI service that corrects dictation.
  */
 class DictationFragment : TalkbackBaseFragment(R.xml.dictation_preferences) {
   private lateinit var prefs: SharedPreferences
@@ -84,6 +84,13 @@ class DictationFragment : TalkbackBaseFragment(R.xml.dictation_preferences) {
         setTitle(R.string.title_pref_whisper_models)
       }
     preferenceScreen.addPreference(category)
+    val gigaamCategory =
+      AccessibilitySuitePreferenceCategory(context).apply {
+        key = "pref_dictation_gigaam_models"
+        order = 3
+        setTitle(R.string.title_pref_gigaam_models)
+      }
+    preferenceScreen.addPreference(gigaamCategory)
     for (model in Model.entries) {
       val row =
         AccessibilitySuitePreference(context).apply {
@@ -95,7 +102,8 @@ class DictationFragment : TalkbackBaseFragment(R.xml.dictation_preferences) {
             true
           }
         }
-      category.addPreference(row)
+      (if (model.engine == WhisperModels.Engine.GIGAAM) gigaamCategory else category)
+        .addPreference(row)
       modelPrefs[model] = row
     }
     customModelPref =
@@ -271,7 +279,6 @@ class DictationFragment : TalkbackBaseFragment(R.xml.dictation_preferences) {
       Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
         DictationSettings.googleInstalled(context) &&
         GoogleSpeechLanguages.hasPhoneLanguage() == false
-    val active = models.activeModel()
     val state = models.state
     for ((model, row) in modelPrefs) {
       row.summary =
@@ -279,7 +286,7 @@ class DictationFragment : TalkbackBaseFragment(R.xml.dictation_preferences) {
           state is State.Downloading && state.model == model ->
             getString(R.string.pref_on_device_ai_downloading, models.percent(state))
           state is State.Failed && state.model == model -> getString(errorText(state.failure))
-          model == active -> getString(R.string.ai_provider_in_use)
+          models.isActive(model) -> getString(R.string.ai_provider_in_use)
           models.isInstalled(model) ->
             "${size(model)}, ${getString(R.string.on_device_ai_tag_downloaded)}"
           else -> size(model)
@@ -308,6 +315,13 @@ class DictationFragment : TalkbackBaseFragment(R.xml.dictation_preferences) {
       chosen == Recognition.AUTOMATIC ->
         getString(R.string.dictation_recognition_automatic_using, recognitionLabel(effective))
       chosen == effective -> recognitionLabel(chosen)
+      // Only Russian uses it, which may not be the phone's language.
+      chosen == Recognition.GIGAAM ->
+        if (models.activeGigaam() != null) {
+          recognitionLabel(chosen)
+        } else {
+          getString(R.string.dictation_gigaam_needs_model)
+        }
       chosen == Recognition.GOOGLE -> getString(R.string.dictation_google_unavailable)
       chosen == Recognition.RAMBLER -> getString(R.string.dictation_rambler_needs_key)
       else -> getString(R.string.dictation_whisper_needs_model)
@@ -321,12 +335,14 @@ class DictationFragment : TalkbackBaseFragment(R.xml.dictation_preferences) {
         Recognition.GOOGLE -> R.string.dictation_recognition_google
         Recognition.RAMBLER -> R.string.dictation_recognition_rambler
         Recognition.WHISPER -> R.string.dictation_recognition_whisper
+        Recognition.GIGAAM -> R.string.dictation_recognition_gigaam
         Recognition.ANDROID -> R.string.dictation_recognition_android
       }
     )
 
   private fun chooseRecognition() {
-    val choices = Recognition.entries.filter { it != Recognition.WHISPER || WhisperEngines.isAvailable() }
+    val onPhone = setOf(Recognition.WHISPER, Recognition.GIGAAM)
+    val choices = Recognition.entries.filter { it !in onPhone || WhisperEngines.isAvailable() }
     AlertDialog.Builder(requireContext())
       .setTitle(R.string.title_pref_dictation_recognition)
       .setSingleChoiceItems(
@@ -404,7 +420,7 @@ class DictationFragment : TalkbackBaseFragment(R.xml.dictation_preferences) {
   private fun modelActions(model: Model) {
     val use = getString(R.string.dictation_whisper_use)
     val delete = getString(R.string.manage_models_delete)
-    val actions = if (models.activeModel() == model) arrayOf(delete) else arrayOf(use, delete)
+    val actions = if (models.isActive(model)) arrayOf(delete) else arrayOf(use, delete)
     AlertDialog.Builder(requireContext())
       .setTitle(model.label)
       .setItems(actions) { _, which ->

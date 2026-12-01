@@ -23,15 +23,17 @@ import android.os.SystemClock
 import android.system.ErrnoException
 import android.system.Os
 import com.google.android.accessibility.talkback.acceleration.Accelerators
+import com.google.android.accessibility.whisper.GigaamModel
 import com.google.android.accessibility.whisper.WhisperModel
 import com.google.android.libraries.accessibility.utils.log.LogUtils
+import java.io.Closeable
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
-/** Whisper through whisper.cpp. */
+/** Whisper through whisper.cpp, and GigaAM on the same ggml. */
 object WhisperEngines {
   private const val TAG = "WhisperEngines"
   private const val MAX_THREADS = 4
@@ -68,7 +70,7 @@ object WhisperEngines {
         val onGpu = gpu && gpuAvailable()
         val loaded =
           try {
-            LoadedModel.take(file, onGpu) ?: load(file, onGpu, build)
+            LoadedModel.take<WhisperModel>(file, onGpu) ?: load(file, onGpu, build)
           } catch (e: IOException) {
             LogUtils.e(TAG, "Could not load %s: %s", file.name, e)
             return null
@@ -102,9 +104,60 @@ object WhisperEngines {
       }
     }
 
-  /** Closes the model kept loaded after a transcription, if any. */
-  fun releaseKept() {
-    LoadedModel.closeNow()
+  /**
+   * Transcribes Russian with the GigaAM model in [file], on the CPU, in parts of at most 20
+   * seconds. The model stays loaded as [transcriber] says.
+   */
+  fun gigaamTranscriber(context: Context, file: File, keepLoadedMs: Long): SpeechTranscriber? =
+    object : SpeechTranscriber {
+      @Volatile private var model: GigaamModel? = null
+      @Volatile private var cancelled = false
+
+      override fun transcribe(samples: FloatArray, language: String): String? {
+        if (cancelled) return null
+        val loadStart = SystemClock.elapsedRealtime()
+        val loaded =
+          try {
+            LoadedModel.take<GigaamModel>(file, gpu = false) ?: GigaamModel.load(file)
+          } catch (e: IOException) {
+            LogUtils.e(TAG, "Could not load %s: %s", file.name, e)
+            return null
+          } catch (e: LinkageError) {
+            LogUtils.e(TAG, "No GigaAM in the native library: %s", e)
+            return null
+          }
+        model = loaded
+        try {
+          if (cancelled) return null
+          val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, MAX_THREADS)
+          val parts = SpeechParts.split(samples)
+          val transcribeStart = SystemClock.elapsedRealtime()
+          val text = loaded.transcribe(samples, parts, threads)
+          LogUtils.i(
+            TAG,
+            "%s: loaded in %d ms, %d ms of audio in %d parts transcribed in %d ms",
+            file.name,
+            transcribeStart - loadStart,
+            samples.size * 1000L / SAMPLE_RATE,
+            parts.size,
+            SystemClock.elapsedRealtime() - transcribeStart,
+          )
+          return text
+        } finally {
+          model = null
+          LoadedModel.keep(context, file, gpu = false, loaded, keepLoadedMs)
+        }
+      }
+
+      override fun cancel() {
+        cancelled = true
+        model?.cancel()
+      }
+    }
+
+  /** Closes the model kept loaded after a transcription, if any, or only the one of [file]. */
+  fun releaseKept(file: File? = null) {
+    LoadedModel.closeNow(file)
   }
 
   // Whether SandFly runs. A model kept until SandFly stops is closed instead when a transcription
@@ -117,8 +170,8 @@ object WhisperEngines {
   }
 
   /**
-   * The model kept in memory after a transcription, until it is used, replaced, times out or is
-   * released, or memory runs low.
+   * The model, Whisper's or GigaAM's, kept in memory after a transcription, until it is used,
+   * replaced, times out or is released, or memory runs low.
    */
   private object LoadedModel {
     private val closer =
@@ -128,34 +181,43 @@ object WhisperEngines {
           allowCoreThreadTimeOut(true)
           removeOnCancelPolicy = true
         }
-    private var model: WhisperModel? = null
+    private var model: Closeable? = null
     private var path: String? = null
     private var modified = 0L
     private var onGpu = false
     private var closing: ScheduledFuture<*>? = null
     private var listening = false
 
-    /** The model loaded for [file], which then belongs to the caller, or null. */
-    @Synchronized
-    fun take(file: File, gpu: Boolean): WhisperModel? {
-      if (model == null || path != file.path || modified != file.lastModified() || onGpu != gpu) {
-        return null
+    /** The model of type [T] loaded for [file], which then belongs to the caller, or null. */
+    inline fun <reified T : Closeable> take(file: File, gpu: Boolean): T? =
+      synchronized(this) {
+        val kept = model
+        if (
+          kept !is T || path != file.path || modified != file.lastModified() || onGpu != gpu
+        ) {
+          return null
+        }
+        closing?.cancel(false)
+        closing = null
+        model = null
+        kept
       }
-      closing?.cancel(false)
-      closing = null
-      return model.also { model = null }
-    }
 
     /**
      * Keeps [loaded] for [keepMs], until released for [ModelRetention.UNTIL_STOPPED], or closes it
      * for 0.
      */
-    fun keep(context: Context, file: File, gpu: Boolean, loaded: WhisperModel, keepMs: Long) {
-      if (keepMs <= 0 || (keepMs == ModelRetention.UNTIL_STOPPED && !serviceRunning)) {
+    fun keep(context: Context, file: File, gpu: Boolean, loaded: Closeable, keepMs: Long) {
+      // A deleted file is never taken again, and a GigaAM model holds its space while mapped.
+      if (
+        keepMs <= 0 ||
+          (keepMs == ModelRetention.UNTIL_STOPPED && !serviceRunning) ||
+          !file.isFile
+      ) {
         loaded.close()
         return
       }
-      val previous: WhisperModel?
+      val previous: Closeable?
       synchronized(this) {
         previous = model
         closing?.cancel(false)
@@ -194,9 +256,11 @@ object WhisperEngines {
       previous?.close()
     }
 
-    fun closeNow() {
-      val kept: WhisperModel?
+    /** Closes the kept model, or only the one of [file] when given. */
+    fun closeNow(file: File? = null) {
+      val kept: Closeable?
       synchronized(this) {
+        if (file != null && path != file.path) return
         kept = model
         model = null
         closing?.cancel(false)

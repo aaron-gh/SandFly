@@ -16,12 +16,16 @@ set(GGML_LLAMAFILE OFF CACHE BOOL "" FORCE)
 add_compile_options(-O3)
 add_subdirectory(${WHISPER_DIR}/ggml ggml)
 
+# GigaAM, for Russian, is built into the same library, so that it shares ggml with Whisper.
 add_library(sandfly_whisper SHARED
     ${WHISPER_DIR}/src/whisper.cpp
     ${WHISPER_DIR}/src/aneforge/whisper-aneforge.cpp
-    whisper_jni.cpp)
+    whisper_jni.cpp
+    gigaam/gigaam.cpp
+    gigaam_jni.cpp)
 target_include_directories(sandfly_whisper PRIVATE
     ${WHISPER_DIR}/include
+    gigaam
     ${WHISPER_DIR}/src
     ${WHISPER_DIR}/ggml/include)
 target_compile_definitions(sandfly_whisper PRIVATE WHISPER_VERSION="1.9.5")
