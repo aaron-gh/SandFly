@@ -488,7 +488,7 @@ object SettingsIndex {
       SpellingSettings.checker(context, spellPrefs) == SpellingSettings.Checker.DICTIONARY &&
         spellLanguage != null
     val dictionaryDownloaded =
-      dictionaryChosen && SpellDictionaries.isDownloaded(context, spellLanguage!!)
+      dictionaryChosen && SpellDictionaries.isComplete(context, spellLanguage!!)
     hideIf(
       !physicalKeyboard || wear || tv || !dictionaryChosen || dictionaryDownloaded,
       R.string.pref_sandfly_keyboard_download_dictionary_key,

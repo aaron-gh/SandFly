@@ -172,7 +172,7 @@ public class TypingFragment extends TalkBackLatencyReductionPreferenceFragment {
     SpellingSettings.Checker checker = SpellingSettings.checker(context, prefs);
     WordLanguage language = SpellingSettings.language(context, prefs);
     boolean dictionary = checker == SpellingSettings.Checker.DICTIONARY && language != null;
-    boolean downloaded = dictionary && SpellDictionaries.isDownloaded(context, language);
+    boolean downloaded = dictionary && SpellDictionaries.isComplete(context, language);
     boolean downloading = dictionary && SpellDictionaries.isDownloading(language);
     Preference spellLanguage =
         findPreferenceByResId(R.string.pref_sandfly_keyboard_spell_language_key);
