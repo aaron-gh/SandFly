@@ -418,7 +418,7 @@ Gdy **Pisanie** > **Klawiatura fizyczna** > **Braille input** jest włączone, s
 
 **Braille keys** określa, które klawisze są punktami:
 
-- **Both hands: F D S J K L**, domyślnie: F, D i S to punkty 1, 2 i 3, a J, K i L to punkty 4, 5 i 6, jak na maszynie brajlowskiej Perkins. A i średnik to punkty 7 i 8.
+- **Perkins layout: F D S J K L**, domyślnie: F, D i S to punkty 1, 2 i 3, a J, K i L to punkty 4, 5 i 6, jak na maszynie brajlowskiej Perkins. A i średnik to punkty 7 i 8. Z ustawieniem **One key at a time** tymi klawiszami można pisać także jedną ręką.
 - **Left hand: Q W E A S D**: Q, W i E to punkty 1, 2 i 3, a A, S i D to punkty 4, 5 i 6.
 - **Right hand: Y U I H J K**: Y, U i I to punkty 1, 2 i 3, a H, J i K to punkty 4, 5 i 6.
 

@@ -23,7 +23,7 @@ import android.view.KeyEvent
  * which dot, and the cells that presses of them make. Keys are the positions of a US keyboard, as
  * Android's key codes are, whatever the layout types on them.
  *
- * - [Layout.BOTH_HANDS]: F D S for dots 1 2 3 and J K L for dots 4 5 6, as on a Perkins brailler,
+ * - [Layout.PERKINS]: F D S for dots 1 2 3 and J K L for dots 4 5 6, as on a Perkins brailler,
  *   with A and semicolon for dots 7 and 8.
  * - [Layout.LEFT_HAND]: Q W E for dots 1 2 3 and A S D for dots 4 5 6, the cell turned on its side:
  *   the top row is its left column.
@@ -33,7 +33,7 @@ import android.view.KeyEvent
  * at a time, each press adds its dot to the cell being built, or takes it away when the dot is
  * already in it, and Space types the cell.
  */
-class BrailleKeys(var layout: Layout = Layout.BOTH_HANDS, var oneAtATime: Boolean = false) {
+class BrailleKeys(var layout: Layout = Layout.PERKINS, var oneAtATime: Boolean = false) {
 
   enum class Layout(
     /** The setting value. */
@@ -41,7 +41,8 @@ class BrailleKeys(var layout: Layout = Layout.BOTH_HANDS, var oneAtATime: Boolea
     /** The key code of each dot, from dot 1. */
     val keys: IntArray,
   ) {
-    BOTH_HANDS(
+    PERKINS(
+      // The value it was saved with before it was named after the Perkins brailler.
       "both_hands",
       intArrayOf(
         KeyEvent.KEYCODE_F,
@@ -84,7 +85,7 @@ class BrailleKeys(var layout: Layout = Layout.BOTH_HANDS, var oneAtATime: Boolea
     }
 
     companion object {
-      fun of(value: String?): Layout = entries.firstOrNull { it.value == value } ?: BOTH_HANDS
+      fun of(value: String?): Layout = entries.firstOrNull { it.value == value } ?: PERKINS
     }
   }
 
