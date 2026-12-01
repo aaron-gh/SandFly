@@ -152,6 +152,10 @@ The **Text editing** group of **Commands** also has:
 
 None of these commands has a gesture by default. To give one a gesture, see [](#commands).
 
+#### Commands with focus outside a text field {#typing-editing-no-field}
+
+When focus isn't on a text field, **Paste**, **Cut**, **Clear text**, **New line**, **Move cursor to beginning**, **Move cursor to end**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order. Focus doesn't move. With no text field on the screen, SandFly says "Not editable".
+
 ### Clipboard history {#typing-clipboard-history}
 
 SandFly keeps a history of the texts copied, newest first: up to 50 texts, unless **Settings** in the history is set otherwise. Each text is kept up to 200,000 characters, and the history up to 1,000,000 characters in all: older texts past that are removed. **Add to clipboard** also stops at 200,000 characters. The history holds the texts that SandFly copies, and the texts that other apps copy while a window of SandFly has focus. Android doesn't let apps read the clipboard in the background, so with Shizuku or root, the switch **Add copies from other apps** in **Settings** of the history adds every text that other apps copy. The history is kept apart from the settings and isn't included in a settings backup.

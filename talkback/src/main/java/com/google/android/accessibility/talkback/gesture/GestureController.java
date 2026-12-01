@@ -132,6 +132,7 @@ import com.google.android.accessibility.talkback.dialog.WordSelectionDialog;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import com.google.android.accessibility.talkback.focusmanagement.EditCommandField;
 import com.google.android.accessibility.talkback.focusmanagement.FocusFeedbackMapper;
 import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages;
 import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget;
@@ -1438,6 +1439,12 @@ public class GestureController {
               accessibilityFocusMonitor.getInputFocus(),
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
       if (field == null) {
+        field =
+            EditCommandField.find(
+                /* inputFocus= */ null,
+                () -> AccessibilityServiceCompatUtils.getRootInActiveWindow(service));
+      }
+      if (field == null) {
         speak(service.getString(R.string.not_editable));
       } else {
         // The text goes into the speech history, to repeat or copy, unless it is a password.
@@ -2365,11 +2372,12 @@ public class GestureController {
 
   /**
    * Returns the focused text field, or the text field that the keyboard in focus types into, or
-   * says that there is none and returns null.
+   * else the text field with input focus or the first one on screen, or says that there is none
+   * and returns null.
    */
   private @Nullable AccessibilityNodeInfoCompat getEditTextFocus() {
     @Nullable AccessibilityNodeInfoCompat node =
-        accessibilityFocusMonitor.getNodeForEditingActions(
+        accessibilityFocusMonitor.getTextFieldForEditingCommands(
             accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true));
     if (node != null) {
       return node;
