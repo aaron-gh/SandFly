@@ -47,20 +47,21 @@ object SpellDictionaries {
   private const val TAG = "SandFlyKeyboardSpelling"
   private const val DIRECTORY = "spelling"
 
-  private const val WOOORM =
-    "https://raw.githubusercontent.com/wooorm/dictionaries/" +
-      "8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries"
-  private const val LIBREOFFICE =
-    "https://raw.githubusercontent.com/LibreOffice/dictionaries/" +
-      "79195b017e6d70151337856c59e7d13d311d6630"
+  /**
+   * The dictionaries, each in a directory of its language code with its LICENSE: SandFly's R2
+   * bucket sandfly-language-data, on Cloudflare's CDN. They are the files of wooorm/dictionaries
+   * at 8cfea406b505e4d7df52d5a19bce525df98c54ab and of LibreOffice's dictionaries at
+   * 79195b017e6d70151337856c59e7d13d311d6630 (ar/ar.aff and ar/ar.dic), unchanged.
+   */
+  private const val DICTIONARIES = "https://data.sandfly.dev/dictionaries/1"
 
   private class Part(val url: String, val size: Long, val sha256: String)
 
   private class Dictionary(val aff: Part, val dic: Part)
 
   /**
-   * The context models: SandFly's R2 bucket sandfly-language-data, on Cloudflare's CDN. A new
-   * model goes under a new directory, so that files once published never change.
+   * The context models, in the same bucket. A new version of a dictionary or model goes under a
+   * new directory, so that files once published never change.
    */
   private const val LANGUAGE_DATA = "https://data.sandfly.dev/context/1"
 
@@ -70,38 +71,38 @@ object SpellDictionaries {
       WordLanguage.fromCode(code)!! to Part("$LANGUAGE_DATA/$code.sfcm.gz", size, sha256)
     }
 
-  private fun wooorm(
-    name: String,
+  private fun dictionary(
+    code: String,
     affSize: Long,
     affSha256: String,
     dicSize: Long,
     dicSha256: String,
   ) =
     Dictionary(
-      Part("$WOOORM/$name/index.aff", affSize, affSha256),
-      Part("$WOOORM/$name/index.dic", dicSize, dicSha256),
+      Part("$DICTIONARIES/$code/index.aff", affSize, affSha256),
+      Part("$DICTIONARIES/$code/index.dic", dicSize, dicSha256),
     )
 
   private val dictionaries: Map<WordLanguage, Dictionary> =
     mapOf(
       WordLanguage.EN_US to
-        wooorm(
-          "en",
+        dictionary(
+          "en_us",
           3086,
           "8ae1f19d4840d957728ad90555d5a8dff6cc5c046279c95ff0c00fc0a0136c7b",
           551762,
           "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647",
         ),
       WordLanguage.EN_GB to
-        wooorm(
-          "en-GB",
+        dictionary(
+          "en_gb",
           3086,
           "8ae1f19d4840d957728ad90555d5a8dff6cc5c046279c95ff0c00fc0a0136c7b",
           552106,
           "869fe17ba4ee4b5401c60a666ee2d6a3dcc237f460b7294435df1cc6a799aa57",
         ),
       WordLanguage.DE to
-        wooorm(
+        dictionary(
           "de",
           19199,
           "57fdd1b16aac2131003c91e0cf2a488becb970382a402a9ce089307301cb3ef0",
@@ -109,7 +110,7 @@ object SpellDictionaries {
           "b5c781a0cf6f285fb6b9b8ab02fbea104b987104a1efdda8a835837e89e3ec77",
         ),
       WordLanguage.ES to
-        wooorm(
+        dictionary(
           "es",
           167135,
           "892039d59db11d747061b81c3a92a52d48ba0e055b5835af1943cbd3c2fba85b",
@@ -117,7 +118,7 @@ object SpellDictionaries {
           "907f786a8ceb3456722b20ad91dd4dbe99c5c16e45015ea63155e36f26b06d2c",
         ),
       WordLanguage.FR to
-        wooorm(
+        dictionary(
           "fr",
           199870,
           "05a735d34c912e4e381ff08ee7c747923ccf5cf9dca81d8467982fa1ca51c2b7",
@@ -125,23 +126,23 @@ object SpellDictionaries {
           "984e933237bc1224a48f42828233be9b03228260ef67aa8e2bdddcd03a26230d",
         ),
       WordLanguage.PT_BR to
-        wooorm(
-          "pt",
+        dictionary(
+          "pt_br",
           979789,
           "a9f3621b94eb4d6838474bf9982027758e77dcb248815f49409b1a4a477dbd27",
           4477692,
           "32e2edd83541d58613bcc83ef731a79aadf85ed57e977a16c6b5f711a7a36cee",
         ),
       WordLanguage.PT_PT to
-        wooorm(
-          "pt-PT",
+        dictionary(
+          "pt_pt",
           95089,
           "975a209fcc892cb382fa5f34a28c391a39668661ce373ae071287809c5fcae24",
           1475328,
           "fcac21564163586df74ba88cde362bb75560548b35bcaa780558c8f97f43de04",
         ),
       WordLanguage.HU to
-        wooorm(
+        dictionary(
           "hu",
           807888,
           "da5cecde3c1afb67990030f1ffe8fb9859983c9305fc207abeb5475f8f002237",
@@ -149,7 +150,7 @@ object SpellDictionaries {
           "3ac7aa0a100cabadddb4ace6c72ea3dcd6a5535aef63c8bf94f14073a71decd5",
         ),
       WordLanguage.TR to
-        wooorm(
+        dictionary(
           "tr",
           240814,
           "6a390c79b054ad427cf9a6bf6de43463953cc1918e7f727e9dd4ebd4f9702f42",
@@ -157,7 +158,7 @@ object SpellDictionaries {
           "dc1d8f7724f4aefd117274678de431e4ea1765f2e02e6983b6ca48cbf5a7fc7c",
         ),
       WordLanguage.RU to
-        wooorm(
+        dictionary(
           "ru",
           71236,
           "38ce7d4af78e211e9bafe4bf7e3d6a2c420591136cb738ec6648f8fdf6524cd7",
@@ -165,7 +166,7 @@ object SpellDictionaries {
           "f6047416a0204adbecf3a451b874ec8a97ee37e2cbc714466ef04d8dbcc0d6fc",
         ),
       WordLanguage.UK to
-        wooorm(
+        dictionary(
           "uk",
           203292,
           "4243327a3aa19c6db5a4fb2e0c4e3eba6ad26e7ccb8a3f4e634c28d9a2d18956",
@@ -173,17 +174,12 @@ object SpellDictionaries {
           "48cbe32567a2c3c98f83d437bcd84ad3c11310e9df4d6c15d888b1e67654be31",
         ),
       WordLanguage.AR to
-        Dictionary(
-          Part(
-            "$LIBREOFFICE/ar/ar.aff",
-            86949,
-            "cec30b8621001e49618feb05aec1984c5fcfbf7d2ec309901d5cbf66585217a3",
-          ),
-          Part(
-            "$LIBREOFFICE/ar/ar.dic",
-            7217161,
-            "2a3e5367f61c1583734db9d66734f5603e6be5c2d227cf5c5cd7e4ca586e34fe",
-          ),
+        dictionary(
+          "ar",
+          86949,
+          "cec30b8621001e49618feb05aec1984c5fcfbf7d2ec309901d5cbf66585217a3",
+          7217161,
+          "2a3e5367f61c1583734db9d66734f5603e6be5c2d227cf5c5cd7e4ca586e34fe",
         ),
     )
 
