@@ -20,12 +20,16 @@ import android.os.Handler
 import android.os.Looper
 import android.util.AtomicFile
 import androidx.core.os.UserManagerCompat
+import com.google.android.accessibility.talkback.keyboard.words.ContextModel
 import com.google.android.accessibility.talkback.keyboard.words.LearnedWords
 import com.google.android.accessibility.talkback.keyboard.words.WordLanguage
 import com.google.android.accessibility.talkback.keyboard.words.WordList
 import com.google.android.accessibility.talkback.keyboard.words.WordSuggester
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.File
+import java.security.DigestInputStream
+import java.util.zip.GZIPInputStream
+import java.security.MessageDigest
 import java.util.concurrent.Executors
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
@@ -56,6 +60,12 @@ internal object WordData {
   private var spell: KeyboardSpellCheck? = null
 
   private var loaded: WordSuggester? = null
+
+  /** The SHA-256 of the word list of [loaded], which its context model must match. Main thread. */
+  private var listSha256: ByteArray? = null
+
+  /** When the context model file read for [loaded] was changed, or 0 without one. Main thread. */
+  private var contextModified = 0L
   private var loading: WordLanguage? = null
 
   /**
@@ -66,6 +76,7 @@ internal object WordData {
     loaded?.let {
       if (it.language == language) {
         it.spellCheck = spellCheck(context.applicationContext, spelling)
+        readContextIfNew(context.applicationContext, it)
         return it
       }
     }
@@ -74,14 +85,21 @@ internal object WordData {
     val app = context.applicationContext
     Thread(
         {
+          var readSha256: ByteArray? = null
+          var readModified = 0L
           val suggester =
             try {
               val start = System.currentTimeMillis()
+              val digest = MessageDigest.getInstance("SHA-256")
               val list =
-                app.assets.open("$LIST_DIRECTORY/${language.fileName}").bufferedReader().use {
-                  WordList.read(it, language)
-                }
+                DigestInputStream(app.assets.open("$LIST_DIRECTORY/${language.fileName}"), digest)
+                  .bufferedReader()
+                  .use { WordList.read(it, language) }
               val result = WordSuggester(language, list, readLearned(app, language))
+              val sha256 = digest.digest()
+              readSha256 = sha256
+              readModified = SpellDictionaries.contextFile(app, language).lastModified()
+              result.context = readContext(app, language, sha256)
               LogUtils.i(
                 TAG,
                 "Word list %s read: %d nodes in %d ms",
@@ -101,6 +119,8 @@ internal object WordData {
               if (suggester != null) {
                 suggester.spellCheck = spellCheck(app, spelling)
                 loaded = suggester
+                listSha256 = readSha256
+                contextModified = readModified
                 SandFlyKeyboardHost.learnedWordsDeleter = ::deleteLearned
               }
             }
@@ -200,6 +220,50 @@ internal object WordData {
 
   private fun learnedFile(context: Context, language: WordLanguage) =
     File(context.filesDir, "$LEARNED_PREFIX${language.code}.txt")
+
+  /**
+   * Reads the context model of [suggester] on a thread of its own where its file has appeared or
+   * changed since the list was read, as after Download dictionary. Main thread.
+   */
+  private fun readContextIfNew(app: Context, suggester: WordSuggester) {
+    val language = suggester.language
+    val file = SpellDictionaries.contextFile(app, language)
+    val modified = file.lastModified()
+    if (modified == contextModified) return
+    contextModified = modified
+    val sha256 = listSha256 ?: return
+    spellingThread.execute {
+      val model = readContext(app, language, sha256)
+      main.post { if (loaded === suggester) suggester.context = model }
+    }
+  }
+
+  /**
+   * The downloaded context model of [language], if it was made for the word list whose SHA-256 is
+   * [listSha256], or null.
+   */
+  private fun readContext(
+    context: Context,
+    language: WordLanguage,
+    listSha256: ByteArray,
+  ): ContextModel? {
+    val file = SpellDictionaries.contextFile(context, language)
+    if (!file.isFile) return null
+    return try {
+      val model = GZIPInputStream(file.inputStream().buffered()).use { ContextModel.read(it) }
+      if (model.listSha256.contentEquals(listSha256)) {
+        LogUtils.i(TAG, "Context model %s read: %d pairs", language.code, model.pairCount)
+        model
+      } else {
+        LogUtils.w(TAG, "Context model %s is for another word list", language.code)
+        null
+      }
+    } catch (e: Throwable) {
+      // A damaged file or an out of memory leaves the word list to rank alone.
+      LogUtils.e(TAG, "Can't read context model %s: %s", language.code, e)
+      null
+    }
+  }
 
   private fun readLearned(context: Context, language: WordLanguage): LearnedWords {
     if (!UserManagerCompat.isUserUnlocked(context)) return LearnedWords()

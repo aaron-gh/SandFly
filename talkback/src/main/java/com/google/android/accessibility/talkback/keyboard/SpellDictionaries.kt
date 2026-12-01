@@ -39,6 +39,10 @@ import java.util.concurrent.TimeUnit
  * English, German, Spanish, French, Portuguese, Hungarian, Turkish, Russian and Ukrainian come from
  * wooorm/dictionaries (https://github.com/wooorm/dictionaries), Arabic (Ayaspell) from
  * LibreOffice's dictionaries (https://github.com/LibreOffice/dictionaries).
+ *
+ * With each dictionary comes the language's context model (a [ContextModel], gzipped), made by
+ * tools/context_model.py from the Leipzig Corpora Collection and published with SandFly's
+ * language data.
  */
 object SpellDictionaries {
   private const val TAG = "SandFlyKeyboardSpelling"
@@ -54,6 +58,16 @@ object SpellDictionaries {
   private class Part(val url: String, val size: Long, val sha256: String)
 
   private class Dictionary(val aff: Part, val dic: Part)
+
+  /** The release of SandFly's language data that the context models come from. */
+  private const val LANGUAGE_DATA =
+    "https://github.com/aaron-gh/SandFly/releases/download/language-data-1"
+
+  /** The context model of each language: its size and SHA-256, gzipped. */
+  private val contextModels: Map<WordLanguage, Part> =
+    CONTEXT_MODELS.associate { (code, size, sha256) ->
+      WordLanguage.fromCode(code)!! to Part("$LANGUAGE_DATA/$code.sfcm.gz", size, sha256)
+    }
 
   private fun wooorm(
     name: String,
@@ -201,6 +215,20 @@ object SpellDictionaries {
   fun dicFile(context: Context, language: WordLanguage) =
     File(directory(context, language), "index.dic")
 
+  /** The context model ([ContextModel]) of [language]. */
+  @JvmStatic
+  fun contextFile(context: Context, language: WordLanguage) =
+    File(directory(context, language), "context.sfcm.gz")
+
+  /**
+   * Whether all the language data of [language] is in the app's files: the dictionary and, where
+   * there is one, the context model, which older downloads lack.
+   */
+  @JvmStatic
+  fun isComplete(context: Context, language: WordLanguage): Boolean =
+    isDownloaded(context, language) &&
+      (language !in contextModels || contextFile(context, language).isFile)
+
   /** Whether the dictionary of [language] is in the app's files. */
   @JvmStatic
   fun isDownloaded(context: Context, language: WordLanguage): Boolean =
@@ -212,7 +240,8 @@ object SpellDictionaries {
   /** The download size of the dictionary of [language] in bytes, or 0 without one. */
   @JvmStatic
   fun sizeBytes(language: WordLanguage): Long =
-    dictionaries[language]?.let { it.aff.size + it.dic.size } ?: 0L
+    (dictionaries[language]?.let { it.aff.size + it.dic.size } ?: 0L) +
+      (contextModels[language]?.size ?: 0L)
 
   @JvmStatic
   fun addListener(listener: (WordLanguage, Boolean) -> Unit) {
@@ -252,9 +281,10 @@ object SpellDictionaries {
   private fun download(context: Context, language: WordLanguage, dictionary: Dictionary): Boolean {
     val start = SystemClock.elapsedRealtime()
     val parts =
-      listOf(
+      listOfNotNull(
         dictionary.aff to affFile(context, language),
         dictionary.dic to dicFile(context, language),
+        contextModels[language]?.let { it to contextFile(context, language) },
       )
     for ((part, target) in parts) {
       if (target.isFile) continue
@@ -289,3 +319,20 @@ object SpellDictionaries {
     directory(context, language).listFiles()?.forEach { it.delete() }
   }
 }
+
+/** The context models of SandFly's language data: language code, gzipped size and SHA-256. */
+private val CONTEXT_MODELS: List<Triple<String, Long, String>> =
+  listOf(
+    Triple("en_us", 1998952L, "e8fbc071eb92ce3a9ee186a2d833ed0b30d2f66f3730fed1ba2250936e134515"),
+    Triple("en_gb", 2000818L, "041c4976646229cd3e8cf15e4b010d3fbfa5be1baa738a3c6239a6b7425ea440"),
+    Triple("de", 1292326L, "5940c13455f82f9363757ddebc327710e8c293ac23808ce9fd6bbc0f7530781f"),
+    Triple("es", 1506168L, "d5918a8a3c210bed8bd9b3574a3931ecfdca3702fb30f5c0bee483a9c1c7897d"),
+    Triple("fr", 1286794L, "fd386d40619ceeaff1d14227f34008409dbe3eefc23353d3d35216c66b45a8ba"),
+    Triple("pt_br", 1570758L, "41b61ab1e2763fbe2366a72b276b698b5d2e294a764b2c897b31a5a58bba5b73"),
+    Triple("pt_pt", 1488301L, "fdf476cd0377c14bdfd840a42e4c7df45f29248c80b5a4d500a3d72819b1dcdd"),
+    Triple("hu", 1311013L, "ed061eb9c277e07137040e6f48706b2899dbb5df08af181c4edd33df1c9ae36d"),
+    Triple("tr", 1362399L, "66aac5789753bc310cda92afc34fe72f44e84c2b2856989b977a8f169ef1b676"),
+    Triple("ru", 1371051L, "447caad670b6f1796bd57a20a9a1df778fee8a3e54232c92fdafa78d5d18bd13"),
+    Triple("uk", 1077702L, "f6d6a4a1061598ac5517835e86d81f8cec46a0851396186e2752472c0913985c"),
+    Triple("ar", 2004441L, "31dd469e4f4a521d0f4e461f005c7cde3fb4c5d3fe6e3cd3d112373166d79297"),
+  )

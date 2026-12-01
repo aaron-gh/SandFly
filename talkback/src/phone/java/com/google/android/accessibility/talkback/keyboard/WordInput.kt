@@ -112,7 +112,13 @@ internal class WordInput(
   }
 
   /** The word before the cursor: its text, where it starts, and whether it starts a sentence. */
-  private class Word(val text: String, val start: Int, val sentenceStart: Boolean)
+  /** A word typed, where it starts, and the word before it in its sentence, if any. */
+  private class Word(
+    val text: String,
+    val start: Int,
+    val sentenceStart: Boolean,
+    val previous: String? = null,
+  )
 
   /** The last correction, which Delete undoes while the cursor is at its end. */
   private var correction: Correction? = null
@@ -328,7 +334,7 @@ internal class WordInput(
     if (ending != null && wordActive && selStart == selEnd) {
       val word = currentWord(connection) ?: return false
       if (autoCorrectOn()) {
-        val corrected = suggester.correction(word.text, word.sentenceStart)
+        val corrected = suggester.correction(word.text, word.sentenceStart, word.previous)
         if (corrected != null && corrected != word.text) {
           correct(word, corrected, ending, connection, suggester)
           return true
@@ -418,7 +424,7 @@ internal class WordInput(
       val offer = validOffer()?.takeIf { it.typed == word?.text }
       offered = null
       val words =
-        offer?.let { listOf(it.word) } ?: word?.let { suggester.suggestions(it.text) }.orEmpty()
+        offer?.let { listOf(it.word) } ?: word?.let { suggestionsFor(it, suggester) }.orEmpty()
       if (word == null || words.isEmpty()) {
         SandFlyKeyboardHost.speak(context.getString(R.string.sandfly_keyboard_no_suggestions))
         return true
@@ -470,7 +476,7 @@ internal class WordInput(
     val suggester = suggester() ?: return
     val word = currentWord(connection) ?: return
     if (autoCorrectOn()) {
-      val corrected = suggester.correction(word.text, word.sentenceStart)
+      val corrected = suggester.correction(word.text, word.sentenceStart, word.previous)
       if (corrected != null && corrected != word.text) {
         offered = Offer(corrected, word.text, selStart)
         announce(
@@ -481,7 +487,7 @@ internal class WordInput(
       }
     }
     if (suggestionsOn()) {
-      suggester.suggestions(word.text, max = 1).firstOrNull()?.let {
+      suggestionsFor(word, suggester, max = 1).firstOrNull()?.let {
         offered = Offer(it, word.text, selStart)
         announce(it, announceImmediately)
       }
@@ -501,7 +507,7 @@ internal class WordInput(
   ): String {
     handler.removeCallbacks(pauseAnnouncement)
     val said: String
-    var words = suggester.suggestions(word.text)
+    var words = suggestionsFor(word, suggester)
     val saidFirst = offer?.takeIf { it.typed == word.text }
     if (saidFirst != null) words = listOf(saidFirst.word) + words.filter { it != saidFirst.word }
     if (words.isEmpty()) {
@@ -646,8 +652,27 @@ internal class WordInput(
       before.substring(0, start).trimEnd { it == ' ' || it == '\t' || it in OPENING }.let {
         if (it.isEmpty()) before.length < MAX_BEFORE else it.last() in SENTENCE_ENDS
       }
-    return Word(text, cursor - text.length, sentenceStart)
+    return Word(text, cursor - text.length, sentenceStart, previousWord(before.substring(0, start)))
   }
+
+  /**
+   * The word that [before] ends with after spaces, or null where something else, such as
+   * punctuation, comes between.
+   */
+  private fun previousWord(before: String): String? {
+    val trimmed = before.trimEnd { it == ' ' }
+    if (trimmed.length == before.length || trimmed.isEmpty()) return null
+    var start = trimmed.length
+    while (start > 0 && WordList.isWordCharacter(normal(trimmed[start - 1]))) start--
+    while (start < trimmed.length && !trimmed[start].isLetter()) start++
+    return if (start < trimmed.length) trimmed.substring(start) else null
+  }
+
+  private fun suggestionsFor(
+    word: Word,
+    suggester: WordSuggester,
+    max: Int = WordSuggester.MAX_SUGGESTIONS,
+  ): List<String> = suggester.suggestions(word.text, max, word.previous, word.sentenceStart)
 
   /** Where the cursor is, from the selection updates or else the field's extracted text. */
   private fun cursorPosition(connection: InputConnection): Int? {

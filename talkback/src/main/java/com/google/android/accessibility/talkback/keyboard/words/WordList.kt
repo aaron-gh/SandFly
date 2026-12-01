@@ -30,6 +30,7 @@ class WordList private constructor() {
   private var firstChild = IntArray(INITIAL_NODES) { NONE }
   private var nextSibling = IntArray(INITIAL_NODES) { NONE }
   private var counts = LongArray(INITIAL_NODES)
+  private var ids = IntArray(INITIAL_NODES) { NONE }
   private var size = 1
   private val capitals = HashMap<Int, String>()
 
@@ -79,6 +80,15 @@ class WordList private constructor() {
 
   operator fun contains(word: String): Boolean = count(word) > 0
 
+  /**
+   * The line of the list file that [word] was read from, which a [ContextModel] knows it by, or
+   * [NONE] for words not read from the file, such as those the user added.
+   */
+  fun idOf(word: String): Int {
+    val node = find(word)
+    return if (node == NONE || counts[node] <= 0) NONE else ids[node]
+  }
+
   /** The form with capitals that [word] is listed in, such as "London", or null. */
   fun capitalForm(word: String): String? {
     val node = find(word)
@@ -112,6 +122,7 @@ class WordList private constructor() {
     firstChild[added] = NONE
     nextSibling[added] = firstChild[node]
     counts[added] = 0
+    ids[added] = NONE
     firstChild[node] = added
     return added
   }
@@ -122,6 +133,7 @@ class WordList private constructor() {
     firstChild = firstChild.copyOf(capacity)
     nextSibling = nextSibling.copyOf(capacity)
     counts = counts.copyOf(capacity)
+    ids = ids.copyOf(capacity)
   }
 
   /** Frees most of the room left at the end of the arrays when loading is done. */
@@ -132,6 +144,7 @@ class WordList private constructor() {
     firstChild = firstChild.copyOf(capacity)
     nextSibling = nextSibling.copyOf(capacity)
     counts = counts.copyOf(capacity)
+    ids = ids.copyOf(capacity)
   }
 
   companion object {
@@ -156,8 +169,10 @@ class WordList private constructor() {
     fun read(reader: BufferedReader, language: WordLanguage): WordList {
       val list = WordList()
       var words = 0
+      var lineNumber = -1
       while (words < MAX_WORDS) {
         val line = reader.readLine() ?: break
+        lineNumber++
         val tab = line.indexOf('\t')
         if (tab <= 0 || tab > MAX_WORD_LENGTH) continue
         val original = line.substring(0, tab).trim()
@@ -167,7 +182,9 @@ class WordList private constructor() {
         if (word.length > MAX_WORD_LENGTH) continue
         if (word in list) continue
         list.put(word, count)
-        if (original != word) list.capitals[list.find(word)] = original
+        val node = list.find(word)
+        list.ids[node] = lineNumber
+        if (original != word) list.capitals[node] = original
         words++
         if (words == COMMON_RANK) list.commonCount = count
       }

@@ -19,6 +19,7 @@ import java.util.PriorityQueue
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 
 /**
  * Suggestions and corrections for a word typed on a physical keyboard, from a [WordList] and the
@@ -45,6 +46,12 @@ class WordSuggester(
    */
   var spellCheck: SpellCheck? = null
 
+  /**
+   * How likely words are after the word before them, which ranks corrections and suggestions;
+   * without it, the list's counts alone do.
+   */
+  var context: ContextModel? = null
+
   /** A word found for a typed word: its edit cost, the letters it adds, and its rank. */
   class Candidate(val word: String, val cost: Float, val added: Int, val count: Long) {
     val score: Double =
@@ -63,12 +70,19 @@ class WordSuggester(
    * Up to [max] words for [typed], corrections and completions, best first, with the capitals
    * [typed] has, and without [typed] itself.
    */
-  fun suggestions(typed: String, max: Int = MAX_SUGGESTIONS): List<String> {
+  fun suggestions(
+    typed: String,
+    max: Int = MAX_SUGGESTIONS,
+    previous: String? = null,
+    sentenceStart: Boolean = false,
+  ): List<String> {
     if (!isTypedWord(typed)) return emptyList()
     val lower = language.lowercase(normalized(typed))
+    val before = contextOf(previous, sentenceStart)
     val best = HashMap<String, Candidate>()
-    fun offer(candidate: Candidate) {
-      if (candidate.word == lower) return
+    fun offer(found: Candidate) {
+      if (found.word == lower) return
+      val candidate = inContext(found, before)
       val previous = best[candidate.word]
       if (previous == null || candidate.score > previous.score) best[candidate.word] = candidate
     }
@@ -87,9 +101,10 @@ class WordSuggester(
 
   /**
    * The word [typed] should be replaced with when it ends, or null to leave it. [sentenceStart] is
-   * whether it starts a sentence, where a capital doesn't make it a name.
+   * whether it starts a sentence, where a capital doesn't make it a name; [previous] is the word
+   * before it in the sentence, if any.
    */
-  fun correction(typed: String, sentenceStart: Boolean): String? {
+  fun correction(typed: String, sentenceStart: Boolean, previous: String? = null): String? {
     if (!isTypedWord(typed)) return null
     val lower = language.lowercase(normalized(typed))
     // Words always written with a capital, such as English I and I'm.
@@ -103,42 +118,83 @@ class WordSuggester(
     if (typed[0].isUpperCase() && !sentenceStart) return null
     // The list's counts decide, not the user's uses, so that a word left as typed once is left
     // every time.
-    val listCount = words.count(lower)
-    val candidates = corrections(lower).filter { it.word != lower }
+    val before = contextOf(previous, sentenceStart)
+    val listCount = contextCount(lower, before)
+    val candidates = corrections(lower).filter { it.word != lower }.map { inContext(it, before) }
     if (candidates.isEmpty()) return null
     // A missing apostrophe, as in dont and im, where the word with it is more common. A word
     // spelled right, such as cant, only gains one.
     val bare = lower.replace("'", "")
     val spelledRight = isSpelledRight(typed, lower)
     val apostrophes = lower.count { it == '\'' }
+    // For a word spelled right, such as its, the counts alone decide: the context makes it's
+    // likelier at the start of a sentence, where its is as meant too.
+    val apostropheContext = if (spelledRight == true) null else before
     val withApostrophe =
       candidates
         .filter { it.word.replace("'", "") == bare && isOffered(it.word) }
         .filter { spelledRight != true || it.word.count { c -> c == '\'' } > apostrophes }
-        .maxByOrNull { words.count(it.word) }
+        .maxByOrNull { contextCount(it.word, apostropheContext) }
     if (withApostrophe != null) {
-      if (words.count(withApostrophe.word) >= listCount * APOSTROPHE_RATIO) {
+      val apostropheCount = contextCount(withApostrophe.word, apostropheContext)
+      if (apostropheCount >= contextCount(lower, apostropheContext) * APOSTROPHE_RATIO) {
         return format(withApostrophe.word, typed)
       }
     }
     if (lower.length < MIN_CORRECTED_LENGTH) return null
-    // A word spelled right is as meant, however common a word close to it is.
-    if (spelledRight == true) return null
-    if (listCount >= words.commonCount) return null
     val offered = candidates.filter { isOffered(it.word) }
+    // A word spelled right is as meant, however likely a word close to it is: replacing words
+    // spelled right after the word before them, as in "a letter form John", changed more words
+    // typed right than it fixed (WordCorrectionEval).
+    if (spelledRight == true) return null
+    if (words.count(lower) >= words.commonCount) return null
     if (offered.isEmpty()) return null
     if (listCount > 0) {
       // A word of the list, where the spelling check doesn't accept it, is corrected for one
       // mistake to a word much more common in the list.
       val best =
         offered.filter { mistakes(lower, it.word) <= 1f }.maxByOrNull { it.score } ?: return null
-      if (words.count(best.word) < listCount * CORRECTION_RATIO) return null
+      if (contextCount(best.word, before) < listCount * CORRECTION_RATIO) return null
       return format(best.word, typed)
     }
     val best = offered.maxBy { it.score }
     // A word not in the list, such as a name, is corrected only for one mistake.
     if (best.cost > maxUnlistedCost(lower.length)) return null
     return format(best.word, typed)
+  }
+
+  /**
+   * The context of a word for the [context] model: the id of [previous], the model's start of a
+   * sentence at [sentenceStart], [WordList.NONE] for a word the list lacks, or null without a model
+   * or a known previous word.
+   */
+  private fun contextOf(previous: String?, sentenceStart: Boolean): Int? {
+    val model = context ?: return null
+    if (sentenceStart) return model.sentenceStart
+    if (previous == null || !isTypedWord(previous)) return null
+    return words.idOf(language.lowercase(normalized(previous)))
+  }
+
+  /** How many times more likely [word] is after [before] than in general, within limits. */
+  private fun contextFactor(word: String, before: Int?): Double {
+    val model = context ?: return 1.0
+    if (before == null) return 1.0
+    val id = words.idOf(word)
+    if (id < 0) return 1.0
+    val inContext = model.logProbability(before, id) ?: return 1.0
+    val alone = model.logProbability(id) ?: return 1.0
+    return 10.0.pow((inContext - alone).coerceIn(-MAX_CONTEXT_LOG, MAX_CONTEXT_LOG))
+  }
+
+  /** The list count of [word] times its [contextFactor]. */
+  private fun contextCount(word: String, before: Int?): Double =
+    words.count(word) * contextFactor(word, before)
+
+  /** [candidate] ranked by its count in the context [before]. */
+  private fun inContext(candidate: Candidate, before: Int?): Candidate {
+    if (before == null) return candidate
+    val count = (candidate.count * contextFactor(candidate.word, before)).toLong()
+    return Candidate(candidate.word, candidate.cost, candidate.added, max(count, 1L))
   }
 
   /**
@@ -354,6 +410,9 @@ class WordSuggester(
 
     /** The most trie nodes one search visits, so that a search ends quickly on any list. */
     private const val MAX_VISITED = 400_000
+
+    /** The context changes a word's count by at most this power of 10 either way. */
+    private const val MAX_CONTEXT_LOG = 2.0
 
     private const val DEFAULT_COMMON_COUNT = 1_000L
     private const val NO_CHAR = '\u0000'
