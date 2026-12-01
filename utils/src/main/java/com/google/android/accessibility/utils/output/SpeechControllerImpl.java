@@ -1103,6 +1103,11 @@ public class SpeechControllerImpl implements SpeechController {
       return false;
     }
 
+    // Each capital letter is marked and said apart, so that only it has the pitch or sound for
+    // capital letters, not all the spelled text after a capital letter at its start.
+    final boolean markCapitals =
+        capLetterFeedback == CAPITAL_LETTERS_TYPE_PITCH
+            || capLetterFeedback == CAPITAL_LETTERS_TYPE_SOUND_FEEDBACK;
     final SpannableStringBuilder builder = new SpannableStringBuilder();
     for (int i = 0; i < text.length(); i++) {
       // An emoji, which may be many characters, is spelled as one, by its name.
@@ -1125,14 +1130,21 @@ public class SpeechControllerImpl implements SpeechController {
       @Nullable CharSequence spelledLetter =
           (letterSpeller == null) ? null : letterSpeller.apply(character);
 
-      StringBuilderUtils.appendWithSeparator(
-          builder, (spelledLetter == null) ? cleanedChar : spelledLetter);
+      CharSequence spelled = (spelledLetter == null) ? cleanedChar : spelledLetter;
+      if (markCapitals && Character.isUpperCase(codePoint) && !CapitalLetterSpan.covers(spelled)) {
+        SpannableString marked = new SpannableString(spelled);
+        marked.setSpan(
+            new CapitalLetterSpan(), 0, marked.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        spelled = marked;
+      }
+      StringBuilderUtils.appendWithSeparator(builder, spelled);
     }
     SpeakOptions options = SpeakOptions.create();
     options.mQueueMode = QUEUE_MODE_BIT_INTERRUPT | QUEUE_MODE_BIT_UNINTERRUPTIBLE_BY_NEW_SPEECH;
     options.mFlags =
         FeedbackItem.FLAG_NO_HISTORY
-            | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL;
+            | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
+            | FeedbackItem.FLAG_CAPITAL_LETTERS_APART;
     options.mUtteranceGroup = UTTERANCE_GROUP_DEFAULT;
     speak(builder, /* eventId= */ null, options);
     return true;
