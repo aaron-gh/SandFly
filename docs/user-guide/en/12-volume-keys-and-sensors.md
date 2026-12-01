@@ -34,9 +34,11 @@ A key with no command for any press changes the volume at once, as usual. When a
 The presses don't run commands, and the keys change the volume as usual, in these cases:
 
 - While the screen is off, unless the lock screen shows on an always-on display, or **Volume key shortcuts with the screen off** is on. See [](#buttons-screen-off).
-- During a phone call, or while an app plays call audio.
+- During a phone call, or while an app plays call audio, unless **Volume key commands during calls** is on.
 - While a finger is on the screen, or during continuous reading.
 - While the Shortcut Menu app is shown.
+
+**Volume key commands during calls**: during a phone call, or while an app such as WhatsApp or Telegram plays call audio, double, triple and long presses run their commands. Single presses, and a press that makes up no command, change the call volume, 0.3 seconds after you release the key when it has a double or triple press command. **Volume up press** and **Volume down press** don't run during calls. A key with no double, triple or long press command changes the call volume at once. Off by default. While the screen is off during a call, such as with the phone at your ear, the keys change the volume as usual.
 
 While a phone call rings, only a volume key with the **Answer call**, **End call** or **Say caller** command assigned to one of its presses runs commands.
 

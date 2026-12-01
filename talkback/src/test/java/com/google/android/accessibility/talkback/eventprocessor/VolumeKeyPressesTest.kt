@@ -780,4 +780,66 @@ class VolumeKeyPressesTest {
     assign(down = KeyCommands(null, null, null, single = "ANSWER_CALL"))
     assertTrue(presses.hasCommand(KEYCODE_VOLUME_DOWN, "ANSWER_CALL"))
   }
+
+  @Test
+  fun call_singlePressCommandDoesNotRun_pressChangesVolume() {
+    others = OtherPresses.CALL
+    assign(up = KeyCommands(double = "A", triple = null, long = null, single = "S"))
+    assertTrue(press(KEYCODE_VOLUME_UP))
+    advance(300)
+    assertEquals(listOf("up"), log)
+  }
+
+  @Test
+  fun call_doubleAndLongPressCommandsRun() {
+    others = OtherPresses.CALL
+    assign(up = KeyCommands(double = "A", triple = null, long = "L", single = "S"))
+    assertTrue(press(KEYCODE_VOLUME_UP))
+    advance(100)
+    assertTrue(press(KEYCODE_VOLUME_UP))
+    assertEquals(listOf("run A"), log)
+    advance(1000)
+    assertTrue(down(KEYCODE_VOLUME_UP))
+    advance(400)
+    assertTrue(up(KEYCODE_VOLUME_UP))
+    assertEquals(listOf("run A", "run L"), log)
+  }
+
+  @Test
+  fun call_keyWithOnlySingleCommandPasses() {
+    others = OtherPresses.CALL
+    assign(up = KeyCommands(null, null, null, single = "S"))
+    assertFalse(press(KEYCODE_VOLUME_UP))
+    advance(1000)
+    assertTrue(log.isEmpty())
+    assertEquals(null, task)
+  }
+
+  @Test
+  fun call_unassignedKeyPasses() {
+    others = OtherPresses.CALL
+    assign(up = KeyCommands("A", null, null))
+    assertFalse(press(KEYCODE_VOLUME_DOWN))
+    assertTrue(log.isEmpty())
+    assertTrue(passes.isEmpty())
+  }
+
+  @Test
+  fun call_heldKeyWithoutLongCommandChangesVolumeRepeatedly() {
+    others = OtherPresses.CALL
+    assign(up = KeyCommands(double = "A", triple = null, long = null, single = "S"))
+    assertTrue(down(KEYCODE_VOLUME_UP))
+    advance(400 + 50)
+    assertEquals(listOf("up", "up repeated"), log)
+    assertTrue(up(KEYCODE_VOLUME_UP))
+  }
+
+  @Test
+  fun call_notUsable_keyPasses() {
+    others = OtherPresses.CALL
+    canUse = false
+    assign(up = KeyCommands("A", null, null))
+    assertFalse(press(KEYCODE_VOLUME_UP))
+    assertTrue(log.isEmpty())
+  }
 }

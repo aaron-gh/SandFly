@@ -48,6 +48,8 @@ class VolumeKeyCommands(
   private val suggestedStream: () -> Int,
   /** What the kept presses that run no command do instead of changing the volume, if anything. */
   private val volumeChangeReplacement: VolumeChangeReplacement? = null,
+  /** Whether a phone call is going on, not only ringing. */
+  private val phoneCall: () -> Boolean = { false },
 ) {
   /**
    * Something that the presses of a volume key with a command do in place of changing the volume
@@ -73,6 +75,12 @@ class VolumeKeyCommands(
   /** Volume keys > Hide volume panel. */
   private var hidesVolumePanel = false
 
+  /** Volume keys > Volume key commands during calls. */
+  private var commandsDuringCalls = false
+
+  /** Whether the presses being counted started during a call, so they change the call volume. */
+  private var callPresses = false
+
   private val presses =
     VolumeKeyPresses(
       object : VolumeKeyPresses.Timer {
@@ -96,6 +104,12 @@ class VolumeKeyCommands(
         }
 
         override fun adjustVolume(keyCode: Int, repeated: Boolean) {
+          if (callPresses) {
+            // As Android changes it during a call, whatever Hide volume panel and the cursor do.
+            volume.adjust(keyCode, repeated, AudioManager.STREAM_VOICE_CALL, showUi = true)
+            onVolumeAdjusted()
+            return
+          }
           val replacement = volumeChangeReplacement
           if (replacement != null && replacement.replaces(keyCode)) {
             replacement.replace(keyCode)
@@ -120,6 +134,11 @@ class VolumeKeyCommands(
       prefs.getBoolean(
         context.getString(R.string.pref_volume_keys_hide_panel_key),
         context.resources.getBoolean(R.bool.pref_volume_keys_hide_panel_default),
+      )
+    commandsDuringCalls =
+      prefs.getBoolean(
+        context.getString(R.string.pref_volume_keys_during_calls_key),
+        context.resources.getBoolean(R.bool.pref_volume_keys_during_calls_default),
       )
     val unassigned = context.getString(R.string.shortcut_value_unassigned)
     fun command(keyRes: Int): String? =
@@ -181,8 +200,10 @@ class VolumeKeyCommands(
    * Handles a volume key event and returns whether it is kept from Android. [offReason] says why
    * presses may not be counted now, or gives null when they may, and is asked only when a volume
    * key with a command is pressed, or any volume key while one of the switches keeps every press.
+   * It is given whether the press is counted during a call, with Volume key commands during calls
+   * on, when a phone call doesn't stop the presses.
    */
-  fun onKeyEvent(event: KeyEvent, offReason: () -> String?): Boolean {
+  fun onKeyEvent(event: KeyEvent, offReason: (Boolean) -> String?): Boolean {
     if (
       (!presses.isUsed && !takesAllPresses && !hidesVolumePanel) ||
         !VolumeKeyPresses.isVolumeKey(event.keyCode)
@@ -192,23 +213,34 @@ class VolumeKeyCommands(
     // Asked again when the key is held, after the event may have been recycled.
     val keyCode = event.keyCode
     return when (event.action) {
-      KeyEvent.ACTION_DOWN ->
-        presses.onKeyDown(
-          keyCode,
-          event.repeatCount > 0,
-          otherPresses(
-            takesAllPresses,
-            hidesVolumePanel,
-            powerManager?.isInteractive == true,
-            volumeChangeReplacement?.replaces(keyCode) == true,
-          ),
-        ) {
-          val reason = offReason() ?: if (isInCall()) "app call audio playing" else null
+      KeyEvent.ACTION_DOWN -> {
+        val repeated = event.repeatCount > 0
+        // Repeats go where the press went, and a later press of the same key goes with the first.
+        val call = commandsDuringCalls && !repeated && (phoneCall() || isInCall())
+        val others =
+          if (call) {
+            VolumeKeyPresses.OtherPresses.CALL
+          } else {
+            otherPresses(
+              takesAllPresses,
+              hidesVolumePanel,
+              powerManager?.isInteractive == true,
+              volumeChangeReplacement?.replaces(keyCode) == true,
+            )
+          }
+        if (!repeated) {
+          // Set before the press, which may change the volume at once or end earlier presses.
+          callPresses = call
+        }
+        presses.onKeyDown(keyCode, repeated, others) {
+          val reason =
+            offReason(call) ?: if (!call && isInCall()) "app call audio playing" else null
           if (reason != null) {
             logOff(keyCode, reason)
           }
           reason == null
         }
+      }
       KeyEvent.ACTION_UP -> presses.onKeyUp(keyCode)
       else -> false
     }
@@ -248,9 +280,10 @@ class VolumeKeyCommands(
   }
 
   /**
-   * Whether an app call is going on, which the volume keys are left to. Phone calls are left to
-   * them by the [canUse] of [onKeyEvent]. A call audio mode that stays after a call, as on some
-   * phones, or that an app keeps with no call, doesn't count.
+   * Whether an app call is going on, which the volume keys are left to unless Volume key commands
+   * during calls is on. Phone calls are left to them by the [canUse] of [onKeyEvent]. A call audio
+   * mode that stays after a call, as on some phones, or that an app keeps with no call, doesn't
+   * count.
    */
   private fun isInCall(): Boolean {
     val audioManager = audioManager ?: return false
