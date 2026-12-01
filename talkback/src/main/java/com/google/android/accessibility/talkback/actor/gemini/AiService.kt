@@ -34,25 +34,34 @@ object AiService {
   private const val FINISH_LENGTH = "length"
   const val FINISH_EMPTY = "EMPTY"
 
-  /** The address of the service in use, which is empty for Gemini. */
-  fun address(prefs: SharedPreferences): String = AiProvider.active(prefs).addressOf(prefs)
+  /** The address of the service for [use], which is empty for Gemini. */
+  @JvmOverloads
+  fun address(prefs: SharedPreferences, use: AiUse = AiUse.GENERAL): String =
+    use.provider(prefs).addressOf(prefs)
 
-  fun model(prefs: SharedPreferences): String = AiProvider.active(prefs).model(prefs)
+  @JvmOverloads
+  fun model(prefs: SharedPreferences, use: AiUse = AiUse.GENERAL): String = use.model(prefs)
 
-  fun apiKey(prefs: SharedPreferences): String = AiProvider.active(prefs).apiKey(prefs)
+  @JvmOverloads
+  fun apiKey(prefs: SharedPreferences, use: AiUse = AiUse.GENERAL): String =
+    use.provider(prefs).apiKey(prefs)
 
-  /** The host of the service's address, to name it to the user. */
-  fun host(prefs: SharedPreferences): String =
-    try {
-      URI(address(prefs)).host ?: address(prefs)
+  /** The host of the address of the service for [use], to name it to the user. */
+  @JvmOverloads
+  fun host(prefs: SharedPreferences, use: AiUse = AiUse.GENERAL): String {
+    val address = address(prefs, use)
+    return try {
+      URI(address).host ?: address
     } catch (e: URISyntaxException) {
-      address(prefs)
+      address
     }
+  }
 
-  /** Whether requests go to a service other than Gemini: one is chosen and set up. */
+  /** Whether requests for [use] go to a service other than Gemini: one is chosen and set up. */
   @JvmStatic
-  fun isSetUp(prefs: SharedPreferences): Boolean =
-    AiProvider.active(prefs).let {
+  @JvmOverloads
+  fun isSetUp(prefs: SharedPreferences, use: AiUse = AiUse.GENERAL): Boolean =
+    use.provider(prefs).let {
       it != AiProvider.GEMINI && it != AiProvider.NONE && it.isReady(prefs)
     }
 

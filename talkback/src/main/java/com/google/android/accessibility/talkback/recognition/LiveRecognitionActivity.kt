@@ -68,6 +68,7 @@ import com.google.android.accessibility.talkback.BuildConfig
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.gemini.AiService
+import com.google.android.accessibility.talkback.actor.gemini.AiUse
 import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration
 import com.google.android.accessibility.talkback.actor.gemini.GeminiApiKey
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
@@ -407,7 +408,8 @@ class LiveRecognitionActivity : ComponentActivity() {
     }
     // Nothing leaves the phone with on-device AI.
     if (backend == AiBackend.ON_DEVICE) return true
-    val host = if (backend == AiBackend.SERVICE) AiService.host(prefs) else null
+    val host =
+      if (backend == AiBackend.SERVICE) AiService.host(prefs, AiUse.DESCRIPTIONS) else null
     val consent = if (host == null) CLOUD_CONSENT_PREF else SERVICE_CONSENT_PREF + host
     if (prefs.getBoolean(consent, false)) return true
     dialogOpen = true

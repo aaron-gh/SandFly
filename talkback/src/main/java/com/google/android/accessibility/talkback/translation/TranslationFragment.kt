@@ -35,6 +35,8 @@ import com.google.android.accessibility.material.preference.AccessibilitySuiteSw
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.actor.gemini.AiService
 import com.google.android.accessibility.talkback.actor.gemini.AiTextRequests
+import com.google.android.accessibility.talkback.actor.gemini.AiUse
+import com.google.android.accessibility.talkback.actor.gemini.AiUsePreference
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
@@ -60,6 +62,12 @@ class TranslationFragment : TalkbackBaseFragment(R.xml.translation_preferences) 
     onClick("pref_translation_target_choice") { chooseTarget() }
     onClick(KEY_SECOND_TARGET) { chooseSecondTarget() }
     onClick(KEY_SWAP) { swap() }
+    AiUsePreference.setUp(
+      this,
+      find(KEY_AI_SERVICE),
+      AiUse.TRANSLATION,
+      R.string.title_pref_ai_translation_service,
+    )
     onClick("pref_translation_auto_service_choice") { chooseAutoService() }
     onClick("pref_translation_untranslated_choice") { chooseUntranslated() }
     for (key in listOf(TranslationSettings.PREF_AUTO, TranslationSettings.PREF_NOTIFICATIONS)) {
@@ -106,6 +114,11 @@ class TranslationFragment : TalkbackBaseFragment(R.xml.translation_preferences) 
     val service = service()
     val source = TranslationSettings.source(prefs)
     find("pref_translation_service_choice").summary = serviceSummary(service)
+    // Automatic translation never uses the AI service.
+    find(KEY_AI_SERVICE).apply {
+      isVisible = service == TranslationService.AI
+      AiUsePreference.refresh(this, AiUse.TRANSLATION)
+    }
     find("pref_translation_source_choice").summary = source?.let { TranslationLanguages.name(it) } ?: getString(R.string.translation_detect)
     find("pref_translation_target_choice").summary = targetLabel()
     find(KEY_SECOND_TARGET).apply {
@@ -279,7 +292,7 @@ class TranslationFragment : TalkbackBaseFragment(R.xml.translation_preferences) 
     val ready =
       when (service) {
         TranslationService.ON_DEVICE -> true
-        TranslationService.AI -> AiTextRequests.isSetUp(requireContext())
+        TranslationService.AI -> AiTextRequests.isSetUp(requireContext(), AiUse.TRANSLATION)
         else -> TranslationSettings.missing(prefs, service) == null
       }
     return if (ready) label else getString(R.string.translation_service_not_set_up, label)
@@ -567,6 +580,7 @@ class TranslationFragment : TalkbackBaseFragment(R.xml.translation_preferences) 
   companion object {
     /** Second language, shown while the source language is detected. */
     const val KEY_SECOND_TARGET = "pref_translation_second_target_choice"
+    const val KEY_AI_SERVICE = "pref_translation_ai_service_choice"
     /** Swap languages, shown while a source language is chosen. */
     const val KEY_SWAP = "pref_translation_swap_action"
     /** After Automatic translation and before Speech. */

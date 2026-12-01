@@ -52,6 +52,8 @@ import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.actor.ImageCaptioner;
 import com.google.android.accessibility.talkback.actor.gemini.AiCoreEndpoint;
 import com.google.android.accessibility.talkback.actor.gemini.AiCoreEndpoint.AiFeatureDownloadCallback;
+import com.google.android.accessibility.talkback.actor.gemini.AiUse;
+import com.google.android.accessibility.talkback.actor.gemini.AiUsePreference;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.ImageCaptionLogKeys;
@@ -104,6 +106,9 @@ public class AutomaticDescriptionsFragment extends TalkbackBaseFragment {
   @Nullable private AiCoreEndpoint aiCoreEndpoint;
   @Nullable private ListenableFuture<Boolean> hasAiCoreFuture;
   private Optional<Boolean> useAiCore = Optional.empty();
+
+  /** AI service for descriptions. */
+  private static final String KEY_AI_SERVICE = "pref_ai_descriptions_service_choice";
 
   /** The link to Cyrillic text recognition, which has the Tesseract models. */
   public static final String KEY_CYRILLIC_TEXT_RECOGNITION = "pref_cyrillic_text_recognition_screen";
@@ -173,6 +178,11 @@ public class AutomaticDescriptionsFragment extends TalkbackBaseFragment {
               ImageCaptionLogKeys.ALL,
               UninstallDialogResources.ALL));
     }
+    Preference aiService = findPreference(KEY_AI_SERVICE);
+    if (aiService != null) {
+      AiUsePreference.setUp(
+          this, aiService, AiUse.DESCRIPTIONS, R.string.title_pref_ai_descriptions_service);
+    }
     setupIconDetectionPreference();
     setupImageDescriptionPreference();
     setupTextRecognitionPreference();
@@ -184,6 +194,11 @@ public class AutomaticDescriptionsFragment extends TalkbackBaseFragment {
   public void onResume() {
     super.onResume();
     updateGeminiSettingsSummary();
+    Preference aiService = findPreference(KEY_AI_SERVICE);
+    if (aiService != null) {
+      // A service may have been set up or removed in AI services.
+      AiUsePreference.refresh(aiService, AiUse.DESCRIPTIONS);
+    }
 
     // Cancels the download completion notification because users may be led to the settings page by
     // the notification.

@@ -11,6 +11,10 @@
       android:key="@string/pref_detailed_image_description_key"
       android:title="@string/title_pref_detailed_image_description" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="pref_ai_descriptions_service_choice"
+      android:persistent="false"
+      android:title="@string/title_pref_ai_descriptions_service" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_image_description_key"
       android:title="@string/title_pref_image_description" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference

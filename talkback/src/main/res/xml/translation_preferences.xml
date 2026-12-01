@@ -6,6 +6,10 @@
       android:persistent="false"
       android:title="@string/title_pref_translation_service" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="pref_translation_ai_service_choice"
+      android:persistent="false"
+      android:title="@string/title_pref_ai_translation_service" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:key="pref_translation_source_choice"
       android:persistent="false"
       android:title="@string/title_pref_translation_source" />

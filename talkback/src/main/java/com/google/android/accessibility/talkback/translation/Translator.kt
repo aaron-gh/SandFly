@@ -22,6 +22,7 @@ import android.os.Handler
 import android.os.Looper
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.gemini.AiTextRequests
+import com.google.android.accessibility.talkback.actor.gemini.AiUse
 import com.google.android.accessibility.talkback.actor.gemini.GeminiFailure
 import com.google.android.accessibility.talkback.translation.TranslationFailure.Kind
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
@@ -71,7 +72,7 @@ class Translator(context: Context) {
   fun isSetUp(service: TranslationService): Boolean =
     when (service) {
       TranslationService.ON_DEVICE -> OnDeviceTranslations.get() != null
-      TranslationService.AI -> AiTextRequests.isSetUp(appContext)
+      TranslationService.AI -> AiTextRequests.isSetUp(appContext, AiUse.TRANSLATION)
       else -> TranslationSettings.missing(prefs, service) == null
     }
 
@@ -324,7 +325,7 @@ class Translator(context: Context) {
     private var ai: AiTextRequests? = null
 
     fun ai(context: Context): AiTextRequests =
-      ai ?: AiTextRequests(context) { speak(it) }.also { ai = it }
+      ai ?: AiTextRequests(context, use = AiUse.TRANSLATION) { speak(it) }.also { ai = it }
 
     /** An AI translation of [owner]'s, waiting for the AI service or being answered. */
     private class Ask(

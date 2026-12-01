@@ -131,8 +131,9 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
    * a key entered in settings works at once.
    */
   private String apiKey() {
-    // Gemini is asked only while it is the service in use; with none, nothing goes to the cloud.
-    if (AiProvider.active(prefs) == AiProvider.NONE) {
+    // Gemini is asked only while it is the service for descriptions; with none, nothing goes to
+    // the cloud.
+    if (AiUse.DESCRIPTIONS.provider(prefs) == AiProvider.NONE) {
       return "";
     }
     return GeminiApiKey.effectiveKey(prefs, builtInApiKey);
@@ -141,7 +142,7 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
   /** The address of each model to ask, in order, read each time like the key. */
   private List<String> urls() {
     List<String> urls = new ArrayList<>();
-    for (String model : GeminiModel.chain(prefs)) {
+    for (String model : AiUse.DESCRIPTIONS.geminiChain(prefs)) {
       urls.add(GEMINI_URL + model + GEMINI_URL_NO_PARAM);
     }
     return urls;
@@ -168,7 +169,7 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
 
   @Override
   public boolean createRequestGeminiCommand(GeminiCommand command) {
-    LogUtils.v(TAG, "createRequestGeminiCommand - %s", GeminiModel.chain(prefs));
+    LogUtils.v(TAG, "createRequestGeminiCommand - %s", AiUse.DESCRIPTIONS.geminiChain(prefs));
     String text;
     byte[] imageByteArray;
     GeminiResponseListener geminiResponseListener;

@@ -33,13 +33,14 @@ import java.util.concurrent.atomic.AtomicLong
 import org.json.JSONException
 import org.json.JSONObject
 
-/** Sends Gemini requests to the [AiService] the user set up, as chat requests. */
+/** Sends Gemini requests to the [AiService] the user set up for [use], as chat requests. */
 internal class AiServiceRequestPerformer
 @JvmOverloads
 constructor(
   context: Context,
   private val retryWhenBusy: Boolean = true,
   queueOverride: RequestQueue? = null,
+  private val use: AiUse = AiUse.GENERAL,
 ) {
   private val appContext = context.applicationContext
   private val requestQueue: RequestQueue by lazy {
@@ -77,8 +78,8 @@ constructor(
       failLater(callback, GeminiFailure.other("The AI service address must start with https"), gen)
       return
     }
-    val sandflyPro =
-      AiProvider.active(SharedPreferencesUtils.getSharedPreferences(appContext)) == AiProvider.SANDFLY_PRO
+    val prefs = SharedPreferencesUtils.getSharedPreferences(appContext)
+    val sandflyPro = use.provider(prefs) == AiProvider.SANDFLY_PRO
     if (sandflyPro) {
       SandflyAi.features?.aiServiceUnavailable(appContext)?.let {
         failLater(callback, GeminiFailure.spoken(it), gen)
