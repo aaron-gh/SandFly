@@ -70,6 +70,35 @@ class BrailleImeGestureActionTest {
   }
 
   @Test
+  fun fieldSuggestionsAreHoldingDots56Or23AndSwiping() {
+    val expected =
+      mapOf(
+        BrailleImeAction.PREVIOUS_FIELD_SUGGESTION to Swipe.Direction.UP,
+        BrailleImeAction.NEXT_FIELD_SUGGESTION to Swipe.Direction.DOWN,
+        BrailleImeAction.CHOOSE_FIELD_SUGGESTION to Swipe.Direction.RIGHT,
+      )
+    for ((action, direction) in expected) {
+      val swipe = Swipe(direction, /* touchCount= */ 1)
+      val gestures =
+        listOf<Gesture>(
+          DotHoldSwipe(swipe, BrailleCharacter("56")),
+          DotHoldSwipe(swipe, BrailleCharacter("23")),
+        )
+      assertEquals(gestures, BrailleImeGestureAction.getDefaultGesture(action))
+      for (gesture in gestures) {
+        assertTrue(BrailleImeGestureAction.isValid(gesture))
+        assertEquals(listOf(action), BrailleImeGestureAction.getDefaultAction(gesture))
+      }
+      val command =
+        SupportedCommand.getSupportedCommands(RuntimeEnvironment.getApplication()).single {
+          it.brailleImeAction == action
+        }
+      assertEquals(SupportedCommand.Category.BASIC, command.category)
+      assertTrue(command.isEditable)
+    }
+  }
+
+  @Test
   fun noTwoActionsHaveTheSameDefaultGesture() {
     val owners = mutableMapOf<Gesture, BrailleImeAction>()
     for (action in BrailleImeAction.values().filter { it == it.rootAction }) {

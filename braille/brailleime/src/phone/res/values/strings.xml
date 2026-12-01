@@ -186,6 +186,8 @@
   <string name="title_pref_speak_submitting">Say \"Submitting text\"</string>
   <!-- Title of the option that keeps the braille keyboard open after Submit text presses the send button next to a text field, as in chat apps, so that the next message can be typed. When off, the braille keyboard hides after every Submit text. [CHAR_LIMIT=60]-->
   <string name="title_pref_keep_open_after_sending">Keep the keyboard open after sending</string>
+  <!-- Title of the option that announces how many autocomplete suggestions an app shows for the text field, such as contacts filtered by the name typed, when that number changes while typing with the braille keyboard. [CHAR_LIMIT=60]-->
+  <string name="title_pref_announce_field_suggestions">Announce autocomplete suggestions</string>
   <!-- Title of the option that changes back to the keyboard used before the braille keyboard when the braille keyboard is hidden or its text field is left. [CHAR_LIMIT=60]-->
   <string name="title_pref_return_to_previous_keyboard">Return to the previous keyboard</string>
   <!-- Title of the option that changes the first letter typed at the start of a sentence to a capital letter. [CHAR_LIMIT=60]-->
@@ -514,6 +516,15 @@
   <string name="braille_keyboard_strip_touch_screen_button">Switch to braille touchscreen</string>
   <!-- Braille display strip button: switch to next keyboard. [CHAR_LIMIT=100] -->
   <string name="braille_keyboard_strip_next_keyboard_button">Switch to next input method</string>
+
+  <!-- Autocomplete suggestions of the app -->
+  <!-- Audial announcement when the braille keyboard gesture for the next, previous or chosen autocomplete suggestion finds none in the app. [CHAR_LIMIT=100] -->
+  <string name="no_field_suggestions_announcement">No autocomplete suggestions</string>
+  <!-- Audial announcement of how many autocomplete suggestions the app shows for the text field, such as contacts filtered by the name typed, when that number changes. [CHAR_LIMIT=100] -->
+  <plurals name="field_suggestions_announcement">
+    <item quantity="one">%d autocomplete suggestion</item>
+    <item quantity="other">%d autocomplete suggestions</item>
+  </plurals>
 
   <!-- Spell check -->
   <!-- Announced when no spell suggestion available. [CHAR_LIMIT=100] -->

@@ -490,6 +490,9 @@ public class BrailleIme extends InputMethodService {
   @Override
   public void onStartInput(EditorInfo attribute, boolean restarting) {
     super.onStartInput(attribute, restarting);
+    if (brailleImeActor != null && !restarting) {
+      brailleImeActor.resetFieldSuggestion();
+    }
     // The same field again: its app recreated the window rather than the field being left.
     if (attribute != null
         && attribute.inputType != InputType.TYPE_NULL
@@ -1442,6 +1445,23 @@ public class BrailleIme extends InputMethodService {
         @Override
         public boolean commitText(CharSequence text) {
           return isInputViewShown() && insertText(text);
+        }
+
+        @Override
+        public boolean announcesFieldSuggestions() {
+          return BrailleUserPreferences.readAnnounceFieldSuggestions(BrailleIme.this);
+        }
+
+        @Override
+        public void onFieldSuggestionsChanged(int count) {
+          if (!isInputViewShown() || brailleDisplayConnectedAndNotSuspended) {
+            return;
+          }
+          BrailleCommonTalkBackSpeaker.getInstance()
+              .speak(
+                  getResources()
+                      .getQuantityString(R.plurals.field_suggestions_announcement, count, count),
+                  TalkBackSpeaker.AnnounceType.ENQUEUE);
         }
       };
 

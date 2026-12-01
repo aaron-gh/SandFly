@@ -328,6 +328,12 @@
   <string name="bk_gesture_next_braille_mode">Next braille mode</string>
   <!-- Braille keyboard gesture that starts dictation, which records speech and types it into the text field being edited, or stops it when it is recording. [CHAR_LIMIT=50] -->
   <string name="bk_gesture_dictate">Dictate</string>
+  <!-- Braille keyboard gesture that moves to the previous of the autocomplete suggestions that the app shows for the text field, such as contacts filtered by the name typed, and reads it. [CHAR_LIMIT=50] -->
+  <string name="bk_gesture_previous_field_suggestion">Previous autocomplete suggestion</string>
+  <!-- Braille keyboard gesture that moves to the next of the autocomplete suggestions that the app shows for the text field, such as contacts filtered by the name typed, and reads it. [CHAR_LIMIT=50] -->
+  <string name="bk_gesture_next_field_suggestion">Next autocomplete suggestion</string>
+  <!-- Braille keyboard gesture that clicks the autocomplete suggestion moved to with bk_gesture_next_field_suggestion, or the first one. [CHAR_LIMIT=50] -->
+  <string name="bk_gesture_choose_field_suggestion">Choose autocomplete suggestion</string>
   <!-- Spell check -->
   <!-- Spell check gesture of previous misspelled word. [CHAR_LIMIT=NONE] -->
   <string name="bk_gesture_previous_misspelled_word">Move to previous typo</string>

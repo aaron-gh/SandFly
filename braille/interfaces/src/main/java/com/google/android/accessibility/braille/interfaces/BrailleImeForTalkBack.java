@@ -62,4 +62,18 @@ public interface BrailleImeForTalkBack {
   default boolean commitText(CharSequence text) {
     return false;
   }
+
+  /**
+   * Returns whether the screen reader looks for autocomplete suggestions that appear while the user
+   * types, to call {@link #onFieldSuggestionsChanged}.
+   */
+  default boolean announcesFieldSuggestions() {
+    return false;
+  }
+
+  /**
+   * Called when the number of autocomplete suggestions that the app shows for the field changed
+   * after the text or the windows changed, with the new number, which is above zero.
+   */
+  default void onFieldSuggestionsChanged(int count) {}
 }

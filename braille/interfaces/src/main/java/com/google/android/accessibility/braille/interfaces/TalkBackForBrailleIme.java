@@ -135,4 +135,17 @@ public interface TalkBackForBrailleIme {
    * stops it while it records.
    */
   void toggleDictation();
+
+  /**
+   * Returns the labels of the autocomplete suggestions that the app shows for the field being
+   * edited, such as a dropdown list or a list of contacts filtered by the text, in order. Empty
+   * when it shows none.
+   */
+  List<String> getFieldSuggestions();
+
+  /**
+   * Clicks the autocomplete suggestion at {@code index} of {@link #getFieldSuggestions}, or the
+   * first one with {@code label} if the list changed. Returns whether a suggestion took the click.
+   */
+  boolean chooseFieldSuggestion(int index, String label);
 }

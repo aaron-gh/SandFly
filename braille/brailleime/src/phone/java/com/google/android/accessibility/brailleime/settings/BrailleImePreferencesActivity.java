@@ -313,6 +313,19 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       }
 
       {
+        SwitchPreferenceCompat announceFieldSuggestionsPref =
+            findPreference(getString(R.string.pref_brailleime_announce_field_suggestions));
+        announceFieldSuggestionsPref.setChecked(
+            BrailleUserPreferences.readAnnounceFieldSuggestions(getContext()));
+        announceFieldSuggestionsPref.setOnPreferenceClickListener(
+            preference -> {
+              BrailleUserPreferences.writeAnnounceFieldSuggestions(
+                  getContext(), ((SwitchPreferenceCompat) preference).isChecked());
+              return true;
+            });
+      }
+
+      {
         SwitchPreferenceCompat returnToPreviousKeyboardPref =
             findPreference(getString(R.string.pref_brailleime_return_to_previous_keyboard));
         returnToPreviousKeyboardPref.setChecked(

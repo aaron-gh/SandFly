@@ -19,6 +19,7 @@ package com.google.android.accessibility.brailleime;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.ADD_NEWLINE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.BEGINNING_OF_PAGE;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.CHOOSE_FIELD_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.COPY;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.CUT;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM;
@@ -33,11 +34,13 @@ import static com.google.android.accessibility.braille.common.BrailleImeAction.M
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_BRAILLE_MODE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_BRAILLE_TABLE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_CHARACTER;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_FIELD_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_GRANULARITY;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_LINE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_WORD;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PASTE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_CHARACTER;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_FIELD_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_GRANULARITY;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_LINE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_WORD;
@@ -194,6 +197,18 @@ public final class BrailleImeGestureAction {
               DICTATE,
               new DotHoldSwipe(
                   new Swipe(Direction.RIGHT, /* touchCount= */ 1), new BrailleCharacter(4)))
+          .put(
+              PREVIOUS_FIELD_SUGGESTION,
+              new DotHoldSwipe(
+                  new Swipe(Direction.UP, /* touchCount= */ 1), new BrailleCharacter(5, 6)))
+          .put(
+              NEXT_FIELD_SUGGESTION,
+              new DotHoldSwipe(
+                  new Swipe(Direction.DOWN, /* touchCount= */ 1), new BrailleCharacter(5, 6)))
+          .put(
+              CHOOSE_FIELD_SUGGESTION,
+              new DotHoldSwipe(
+                  new Swipe(Direction.RIGHT, /* touchCount= */ 1), new BrailleCharacter(5, 6)))
           .buildOrThrow();
 
   private static final ImmutableMap<BrailleImeAction, ImmutableList<Gesture>>
