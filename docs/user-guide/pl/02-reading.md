@@ -16,7 +16,7 @@ Elementem może być przycisk, wiersz tekstu, pozycja listy, obraz lub dowolna i
 
 Przyłóż palec do ekranu i przesuń go. SandFly przenosi fokus na element pod palcem i go odczytuje. Gdy trafisz na puste miejsce, usłyszysz dźwięk.
 
-Po dotknięciu ekranu SandFly chwilę czeka, żeby odróżnić dotyk od początku gestu. Domyślnie trwa to 0,15 sekundy. Czas ustawisz w **Dotyk** > **Opóźnienie zaznaczenia**. Zobacz [](#touch).
+Po dotknięciu ekranu SandFly chwilę czeka, żeby odróżnić dotyk od początku gestu. Domyślnie trwa to 0,15 sekundy. Czas ustawisz w **Dotyk** > **Opóźnienie fokusu**. Zobacz [](#touch).
 
 - Między ikonami na ekranie głównym SandFly nie czyta numeru strony, na przykład „Ekran główny 1 z 2”. Do tego komunikatu możesz dojść przesunięciem palca w lewo lub w prawo.
 - Pływające okno, na przykład film odtwarzany nad ekranem głównym, jest jednym elementem. SandFly odczytuje nazwę aplikacji i informację, że to obraz w obrazie. Przyciski okna znajdziesz w czynnościach elementu. Możesz również dotknąć każdego z nich osobno.
@@ -118,7 +118,7 @@ Do wyboru są między innymi nagłówki, także określonego poziomu, linki, lin
 SandFly może odczytywać kolejne elementy i w razie potrzeby przewijać listę. Wybierz polecenie z kategorii **Czytanie**.
 
 - **Czytaj od góry** zaczyna od pierwszego elementu na ekranie.
-- **Czytaj od zaznaczonego elementu** zaczyna od elementu, na którym jest fokus. Domyślnie znajdziesz to polecenie w menu SandFly.
+- **Czytaj od bieżącego elementu** zaczyna od elementu, na którym jest fokus. Domyślnie znajdziesz to polecenie w menu SandFly.
 - **Czytaj od bieżącego elementu według opcji czytania** zaczyna od elementu, na którym jest fokus. Potem czyta elementy wybranego rodzaju, na przykład wszystkie nagłówki albo wszystkie linki. Jeśli wybrana opcja sterowania czytaniem nie ogranicza nawigacji do jednego rodzaju elementów, SandFly odczyta je wszystkie.
 
 Menu SandFly otworzysz stuknięciem trzema palcami. Polecenia czytania ciągłego domyślnie nie mają własnych gestów. Możesz [przypisać je do gestu lub skrótu](#commands).

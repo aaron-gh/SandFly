@@ -81,7 +81,7 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> własnych znaków brajlowskich</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> własnego znaku brajlowskiego</item>
     </plurals>
-    <string name="item_file_problem_other_profiles">Profile gestów po pierwszym</string>
+    <string name="item_file_problem_other_profiles">Pominięto profile gestów poza pierwszym</string>
     <plurals name="item_file_count_gestures">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gest</item>
         <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> gesty</item>

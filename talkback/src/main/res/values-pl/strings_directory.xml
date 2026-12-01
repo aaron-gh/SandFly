@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="sandfly_directory">Katalog SandFly</string>
+    <string name="script_from_directory">Źródło: katalog SandFly.</string>
+    <string name="directory_upload">Opublikuj w katalogu SandFly</string>
+    <string name="directory_uploading">Publikowanie pliku</string>
+    <string name="directory_uploaded">Opublikowano <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> w wersji <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Zainstalowane kopie będą mogły zaktualizować się automatycznie do tej wersji dopiero po podpisaniu jej przez SandFly.</string>
+    <string name="directory_theme_needs_version">Aby opublikować temat w katalogu SandFly, podaj jego wersję.</string>
+    <string name="sound_theme_version">Wersja</string>
+    <string name="sound_theme_set_version">Ustaw wersję</string>
+    <string name="sound_theme_version_value">Wersja <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">To konto nie może publikować w katalogu SandFly.</string>
+    <string name="directory_error_taken">Z innego konta opublikowano już skrypt o tym identyfikatorze lub temat o tej nazwie.</string>
+    <string name="directory_error_removed">SandFly usunął tę pozycję z katalogu.</string>
+    <string name="directory_error_version">Numer wersji musi być wyższy niż <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">W katalogu jest już taka sama pozycja pod nazwą „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”.</string>
+    <string name="directory_error_large">Plik jest za duży.</string>
+    <string name="directory_error_invalid">Nie można opublikować pliku. <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Szukaj</string>
+    <string name="directory_empty">W katalogu niczego jeszcze nie opublikowano</string>
+    <string name="directory_none_found">Brak wyników wyszukiwania</string>
+    <string name="directory_more">Pokaż więcej</string>
+    <string name="directory_uploads_category">Publikacje</string>
+    <string name="directory_your_uploads">Twoje publikacje</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>, wersja <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Opublikowano z konta „<xliff:g id="name" example="Alex">%1$s</xliff:g>”</string>
+    <string name="directory_install">Zainstaluj</string>
+    <string name="directory_report">Zgłoś</string>
+    <string name="directory_report_title">Zgłoś pozycję „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_report_message">Zgłoszenie trafi do autora SandFly.</string>
+    <string name="directory_report_reason">Powód zgłoszenia</string>
+    <string name="directory_reported">Wysłano zgłoszenie</string>
+    <string name="directory_no_uploads">Nie masz jeszcze żadnych publikacji</string>
+    <string name="directory_kind_script">Skrypt</string>
+    <string name="directory_kind_theme">Temat dźwiękowy</string>
+    <string name="directory_removed_by_sandfly">Usunięte przez SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> pobranie</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> pobrania</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> pobrań</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> pobrania</item>
+    </plurals>
+    <string name="directory_delete_title">Usunąć pozycję „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”?</string>
+    <string name="directory_delete_message">Pozycja zniknie z katalogu SandFly. Zainstalowane kopie pozostaną na urządzeniach.</string>
+    <string name="directory_delete">Usuń</string>
+    <string name="sound_themes_updates_category">Aktualizacje</string>
+    <string name="sound_themes_auto_update">Aktualizuj tematy dźwiękowe automatycznie</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">Zaktualizowano <xliff:g id="count" example="1">%1$d</xliff:g> temat dźwiękowy. <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="few">Zaktualizowano <xliff:g id="count" example="2">%1$d</xliff:g> tematy dźwiękowe. <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="many">Zaktualizowano <xliff:g id="count" example="2">%1$d</xliff:g> tematów dźwiękowych. <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="other">Zaktualizowane tematy dźwiękowe (<xliff:g id="count" example="2">%1$d</xliff:g>). <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Wszystkie tematy dźwiękowe są aktualne</string>
+</resources>

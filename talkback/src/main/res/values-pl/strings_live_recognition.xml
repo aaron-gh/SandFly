@@ -78,4 +78,16 @@
     <string name="live_recognition_ask_none">Nie ustawiono pytania</string>
     <string name="live_recognition_ask_question">Pytanie: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
     <string name="live_recognition_microphone_permission">Brak uprawnienia do mikrofonu</string>
+    <string name="title_pref_picture_framing_guidance">Wskazówki przy kadrowaniu</string>
+    <string name="title_pref_picture_framing_torch">Włączaj latarkę przy słabym oświetleniu</string>
+    <string name="picture_description_take">Zrób zdjęcie</string>
+    <string name="picture_framing_point">Skieruj aparat na tekst</string>
+    <string name="picture_framing_move_left">Przesuń telefon w lewo</string>
+    <string name="picture_framing_move_right">Przesuń telefon w prawo</string>
+    <string name="picture_framing_move_up">Przesuń telefon w górę</string>
+    <string name="picture_framing_move_down">Przesuń telefon w dół</string>
+    <string name="picture_framing_move_closer">Zbliż telefon</string>
+    <string name="picture_framing_move_farther">Odsuń telefon</string>
+    <string name="picture_framing_hold_still">Trzymaj telefon nieruchomo</string>
+    <string name="picture_framing_no_text">Nie wykryto tekstu</string>
 </resources>

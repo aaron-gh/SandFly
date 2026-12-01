@@ -8,7 +8,7 @@ Przechodzenie między elementami, sterowanie czytaniem i czytanie ciągłe opisu
 
 - Przesuń palec w prawo lub w lewo, aby przejść do następnego lub poprzedniego elementu strony. Gdy przesuniesz palec za ostatnim elementem strony, SandFly przejdzie dalej do elementów poza treścią internetową, np. do paska narzędzi przeglądarki.
 - Dotknij ekranu, aby usłyszeć element pod palcem.
-- Aby przeczytać całą stronę, użyj polecenia **Czytaj od góry** lub **Czytaj od zaznaczonego elementu**. Zobacz [](#reading-continuous).
+- Aby przeczytać całą stronę, użyj polecenia **Czytaj od góry** lub **Czytaj od bieżącego elementu**. Zobacz [](#reading-continuous).
 
 SandFly przechodzi od jednego elementu do drugiego zgodnie z kolejnością na stronie. Gdy trzeba, prosi stronę o kolejny element. Dzięki temu elementy właśnie otwartej strony nie są pomijane.
 

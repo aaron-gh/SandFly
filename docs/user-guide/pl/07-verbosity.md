@@ -16,12 +16,12 @@ W grupie **Elementy** wybierzesz, jakie informacje SandFly podaje o każdym elem
 - **Odczytuj „Dostępne czynności”** odczytuje „Dostępne czynności” przy elemencie z czynnościami aplikacji, np. z odpowiedzią na wiadomość. Działa niezależnie od ustawienia **Odczytuj wskazówki użytkowania**. Jeśli wskazówki są włączone, podają tylko gest otwierający czynności, np. stuknięcie dwoma palcami. Domyślnie opcja jest wyłączona. O obsługiwanych elementach i dźwięku **Dostępne czynności** przeczytasz w [](#sound-actions-available).
 - **Odczytywanie informacji o listach** podaje pozycję na liście i szczegóły listy. Domyślnie opcja jest włączona.
 - **Odczytywanie informacji o siatkach i tabelach** podaje wiersze i kolumny w siatkach, tabelach i widokach stron ułożonych w wierszach i kolumnach, np. w folderze na ekranie głównym. Domyślnie opcja jest włączona. Tylko wtedy działają ustawienia z grupy **Tabele**. Zobacz [](#verbosity-tables).
-- **Kolejność szczegółów pozycji** ustawia kolejność odczytywania nazwy, typu i stanu elementu. Zobacz [](#verbosity-item-order).
+- **Kolejność odczytywania informacji o elemencie** ustawia kolejność odczytywania nazwy, typu i stanu elementu. Zobacz [](#verbosity-item-order).
 - **Odczytuj identyfikatory elementów** podaje identyfikatory przycisków bez etykiet. Domyślnie opcja jest wyłączona.
 
-#### Zmień kolejność szczegółów pozycji {#verbosity-item-order}
+#### Zmień kolejność odczytywania informacji o elemencie {#verbosity-item-order}
 
-Ekran **Szczegółowość** > **Kolejność szczegółów pozycji** pokazuje **Stan**, **Nazwa** i **Typ** w kolejności odczytu. Domyślny porządek to **Stan, nazwa, typ**.
+Ekran **Szczegółowość** > **Kolejność odczytywania informacji o elemencie** pokazuje **Stan**, **Nazwa** i **Typ** w kolejności odczytu. Domyślny porządek to **Stan, nazwa, typ**.
 
 Kolejność możesz zmienić na dwa sposoby.
 

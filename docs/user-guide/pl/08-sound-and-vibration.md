@@ -41,7 +41,7 @@ Poniższe nazwy znajdziesz w ustawieniach **Poszczególne dźwięki i wibracje**
 | Dźwięk | Kiedy go słychać |
 | --- | --- |
 | **Zaznaczenie elementu** | Fokus przechodzi na element. |
-| **Fokus na elemencie z dostępną czynnością** | Fokus przechodzi na element, który możesz aktywować. |
+| **Fokus na elemencie interaktywnym** | Fokus przechodzi na element, który możesz aktywować. |
 | **Dostępne czynności** | Fokus przechodzi na element z czynnościami aplikacji, np. z odpowiedzią na wiadomość. Zobacz [](#sound-actions-available). |
 | **Dotknięcie pustego obszaru** | Dotykasz miejsca bez elementu. |
 | **Kliknięcie** | Aktywujesz element. |
@@ -51,7 +51,7 @@ Poniższe nazwy znajdziesz w ustawieniach **Poszczególne dźwięki i wibracje**
 | **Zakończenie działania lub osiągnięcie końca** | Czynność się kończy lub fokus dociera do końca listy. |
 | **Zmiana okna** | Otwiera się nowe okno lub ekran. |
 | **Następny element sterowania czytaniem** i **Poprzedni element sterowania czytaniem** | Wybierasz inną pozycję sterowania czytaniem. |
-| **Gest krawędziowy: dotknięcie krawędzi**, **Gest krawędziowy: pierwszy próg** i **Gest krawędziowy: drugi próg** | Kolejne etapy gestu krawędziowego. Niedostępne na zegarkach. |
+| **Gest krawędziowy: początek**, **Gest krawędziowy: pierwsze kliknięcie** i **Gest krawędziowy: drugie kliknięcie** | Kolejne etapy gestu krawędziowego. Niedostępne na zegarkach. |
 | **Przesunięcie kursora tekstowego** | Nawigacja po znakach, słowach, wierszach lub akapitach przesuwa kursor w edytowanym polu. |
 | **Przejście do następnego wiersza** i **Przejście do poprzedniego wiersza** | Przesunięcie palca przenosi fokus do wiersza niżej lub wyżej. |
 | **Rozpoczęcie zadania agenta**, **Ukończenie zadania agenta**, **Pytanie agenta**, **Zatrzymanie agenta przed wrażliwym działaniem** i **Niepowodzenie zadania agenta** | Zdarzenia agenta w kompilacjach z SandFly Pro. Zobacz [](#pro). |
@@ -64,7 +64,7 @@ Poniższe nazwy znajdziesz w ustawieniach **Poszczególne dźwięki i wibracje**
 | **Wczytywanie** | Trwa wczytywanie opisu lub innego wyniku. |
 | **Ładowanie modelu AI na urządzeniu** | Trwa wczytywanie lokalnego modelu AI. |
 | **Tryb przeglądania włączony** i **Tryb przeglądania wyłączony** | Włączasz lub wyłączasz tryb przeglądania. Zobacz [](#web). |
-| **Klawiatura otwarta** i **Klawiatura zamknięta** | Klawiatura ekranowa się otwiera lub zamyka. |
+| **Wyświetlenie klawiatury** i **Ukrycie klawiatury** | Klawiatura ekranowa się otwiera lub zamyka. |
 | **Powiadomienie SandFly** | SandFly publikuje powiadomienie w kategorii bez przypisanego dźwięku. |
 | **Pełne naładowanie** | Bateria jest w pełni naładowana i włączono **Informuj o pełnym naładowaniu**. Zobacz [](#verbosity-announcements). |
 | **Menu kołowe** | Wybierasz jedną z pozycji menu kołowego, sygnalizowanych ośmioma dźwiękami. |
@@ -73,10 +73,10 @@ Poniższe nazwy znajdziesz w ustawieniach **Poszczególne dźwięki i wibracje**
 
 #### Dźwięki nawigacji {#sound-navigation-sounds}
 
-SandFly nie odtwarza dźwięku przy rozpoczęciu ani zakończeniu gestu. W trakcie nawigacji możesz natomiast usłyszeć następujące sygnały.
+Sygnały nawigacji usłyszysz w trakcie wykonywania gestów i przechodzenia między elementami.
 
 - **Następny element sterowania czytaniem** i **Poprzedni element sterowania czytaniem** słychać po zmianie pozycji gestem, w menu kołowym, skrótem klawiszowym albo klawiaturą brajlowską.
-- Dźwięk gestu krawędziowego słychać po dotknięciu miejsca, od którego zaczyna się gest (**Gest krawędziowy: dotknięcie krawędzi**, niski dźwięk), po osiągnięciu pierwszego etapu (**Gest krawędziowy: pierwszy próg**) oraz po osiągnięciu drugiego (**Gest krawędziowy: drugi próg**). Cofnięcie palca odtwarza dźwięk etapu, do którego wracasz. Po uniesieniu palca nic nie słychać. Zobacz [](#gestures).
+- Przy dotknięciu strefy przy krawędzi usłyszysz niski dźwięk **Gest krawędziowy: początek**. Przesuwając palec dalej od krawędzi, usłyszysz **Gest krawędziowy: pierwsze kliknięcie**, a przy dłuższym ruchu **Gest krawędziowy: drugie kliknięcie**, jeśli przypisano długi gest. Przy cofnięciu palca SandFly odtworzy dźwięk miejsca, do którego wrócisz, i użyje wibracji **Gest krawędziowy: cofnięcie palca**. Uniesienie palca nie ma osobnego dźwięku gestu. Zobacz [](#gestures).
 - **Przejście do następnego wiersza** słychać, gdy przesunięcie do następnego elementu przenosi fokus do niższego wiersza. **Przejście do poprzedniego wiersza** słychać, gdy przesunięcie wstecz przenosi go wyżej. Każda pozycja listy stanowi osobny wiersz. Elementy ułożone obok siebie, np. ikony ekranu głównego lub komórki tabeli, są w jednym wierszu. Sygnał gra razem z dźwiękiem fokusu, a jego wibracja zastępuje wibrację fokusu. Sygnał jest pomijany przy przejściu do innego okna.
 
 #### Dźwięk „Dostępne czynności” {#sound-actions-available}
@@ -109,7 +109,7 @@ Aby odtworzyć sygnał przed zmianą ustawienia, wykonaj te kroki.
 
 Zmiana ustawienia przełącznika nie odtwarza sygnału.
 
-Na liście **Wibracje** znajdziesz też przełączniki wibracji bez dźwięku, np. **Komunikat**, **Gest krawędziowy: cofnięcie do poprzedniego progu** oraz wibracje klawiatury brajlowskiej, takie jak **Klawiatura brajlowska: wpisywanie znaku** i **Klawiatura brajlowska: brak tekstu do usunięcia**. Wyłączenie wibracji wyłącza również wibrację podstawioną w jej miejsce przez temat.
+Na liście **Wibracje** znajdziesz też przełączniki wibracji bez dźwięku, np. **Komunikat**, **Gest krawędziowy: cofnięcie palca** oraz wibracje klawiatury brajlowskiej, takie jak **Klawiatura brajlowska: wpisywanie znaku** i **Klawiatura brajlowska: brak tekstu do usunięcia**. Wyłączenie wibracji wyłącza również wibrację podstawioną w jej miejsce przez temat.
 
 ### Tematy dźwiękowe {#sound-themes}
 

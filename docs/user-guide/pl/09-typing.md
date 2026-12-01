@@ -10,7 +10,7 @@ W ustawieniach SandFly otwórz ekran **Pisanie**. Znajdziesz tam poniższe opcje
 
 - **Echo klawiatury** określa odczyt podczas pisania na poszczególnych klawiaturach. Zobacz [](#typing-keyboard-echo).
 - **Dwukrotne kliknięcie przenosi kursor na początek lub koniec** zmienia działanie stuknięcia w edytowanym polu. Zobacz [](#typing-double-tap-cursor).
-- W grupie **Klawiatura ekranowa** znajdziesz **Metoda pisania**, **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania**, **Utrzymuj wciśnięcie klawisza po upływie opóźnienia dotknięcia i przytrzymania**, **Opóźnienie zaznaczenia podczas pisania** i **Szybciej odczytuj przyciski klawiatury ekranowej**. Zobacz [](#typing-on-screen-keyboard).
+- W grupie **Klawiatura ekranowa** znajdziesz **Metoda pisania**, **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania**, **Utrzymuj wciśnięcie klawisza po upływie opóźnienia dotknięcia i przytrzymania**, **Opóźnienie fokusu podczas pisania** i **Szybciej odczytuj przyciski klawiatury ekranowej**. Zobacz [](#typing-on-screen-keyboard).
 - **Klawiatura fizyczna** pojawia się po podłączeniu klawiatury. Zobacz [](#typing-physical-keyboard).
 - W grupie **Inne sposoby pisania** znajdziesz **Dyktowanie**, **Klawiatura pisma ręcznego** oraz **Oczekiwanie po napisaniu**. Zobacz [](#typing-dictation) i [](#typing-handwriting).
 
@@ -30,7 +30,7 @@ Dotknij klawiatury i przesuwaj palec po klawiszach. SandFly odczytuje każdy kla
 
 W każdej metodzie możesz też przytrzymać klawisz jednym palcem i stuknąć ekran drugim, aby go wpisać.
 
-Na Androidzie 13 i nowszym wybranie jednej z trzech ostatnich metod ustawia **Opóźnienie zaznaczenia podczas pisania** na 0,15 sekundy. Zobacz [](#typing-focus-delay).
+Na Androidzie 13 i nowszym wybranie jednej z trzech ostatnich metod ustawia **Opóźnienie fokusu podczas pisania** na 0,15 sekundy. Zobacz [](#typing-focus-delay).
 
 #### Naciśnij i przytrzymaj klawisz {#typing-touch-and-hold}
 
@@ -50,11 +50,11 @@ Gboard 18.8 i nowszy odtwarza sygnały zgodnie z jego własnymi ustawieniami, np
 
 Starsze wersje Gboarda i Pixelboarda odtwarzają sygnały tylko wtedy, gdy klawisz otrzymuje zdarzenia przesuwania palca nad klawiszami. Nie powstają one, gdy SandFly samodzielnie eksploruje klawiaturę. Jeśli skonfigurujesz Shizuku lub dostęp root, SandFly przekaże te zdarzenia, a klawiatura odtworzy własne sygnały. Bez tych uprawnień starsze wersje nie odtwarzają sygnałów w trakcie eksploracji przez SandFly. Działanie jest automatyczne i nie ma osobnego przełącznika. Zobacz [](#updates).
 
-#### Zmień opóźnienie zaznaczenia podczas pisania {#typing-focus-delay}
+#### Zmień opóźnienie fokusu podczas pisania {#typing-focus-delay}
 
-W menu **Pisanie** > **Opóźnienie zaznaczenia podczas pisania** wybierzesz, po jakim czasie od dotknięcia klawiatury SandFly odczytuje klawisz. Możesz ustawić 0,15, 0,2, 0,25 lub 0,3 sekundy. Domyślnie ustawiono 0,3 sekundy. Krótszy czas przyspiesza odczyt. Opcja działa od Androida 13.
+W menu **Pisanie** > **Opóźnienie fokusu podczas pisania** wybierzesz, po jakim czasie od dotknięcia klawiatury SandFly odczytuje klawisz. Możesz ustawić 0,15, 0,2, 0,25 lub 0,3 sekundy. Domyślnie ustawiono 0,3 sekundy. Krótszy czas przyspiesza odczyt. Opcja działa od Androida 13.
 
-Opóźnienie możesz zmieniać także w trakcie pisania. Dodaj **Opóźnienie zaznaczenia podczas pisania** z grupy **Dotyk** na ekranie **Sterowanie czytaniem**. Zobacz [](#commands).
+Opóźnienie możesz zmieniać także w trakcie pisania. Dodaj **Opóźnienie fokusu podczas pisania** z grupy **Dotyk** na ekranie **Sterowanie czytaniem**. Zobacz [](#commands).
 
 #### Przyspiesz odczyt klawiszy {#typing-faster-keys}
 

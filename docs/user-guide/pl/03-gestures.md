@@ -118,9 +118,9 @@ Te gesty zaczynasz przy samym brzegu ekranu, na przykład na pasku stanu lub na 
 
 Pierwsze i drugie kliknięcie sygnalizują, że po uniesieniu palca SandFly wykona przypisane polecenie. Gdy do krótkiego gestu nic nie przypiszesz, SandFly traktuje ruch jak zwykłe przesunięcie aż do drugiego kliknięcia. Gdy pominiesz przypisanie do długiego gestu, drugiego kliknięcia nie usłyszysz. Zwykłe przesunięcie wykonasz także wtedy, gdy uniesiesz palec przed miejscem pierwszego kliknięcia.
 
-Jeśli miniesz drugie kliknięcie, możesz wrócić palcem do miejsca pierwszego. Usłyszysz wtedy jedno krótkie stuknięcie. Jeśli cofniesz palec aż do krawędzi, usłyszysz dwa. Unieś tam palec, żeby anulować gest.
+Gdy cofniesz palec z miejsca drugiego kliknięcia do miejsca pierwszego, usłyszysz ponownie dźwięk pierwszego kliknięcia i poczujesz jedną krótką wibrację. Gdy cofniesz palec aż do krawędzi, usłyszysz dźwięk początku gestu i poczujesz dwie krótkie wibracje. Unieś palec przy krawędzi, aby anulować gest.
 
-SandFly odtwarza coraz wyższe dźwięki przy dotknięciu krawędzi, przy pierwszym kliknięciu i przy drugim. Dźwięki i towarzyszące im wibracje możesz wyłączyć w **Dźwięk i wibracje** > **Poszczególne dźwięki i wibracje**. Więcej informacji znajdziesz w [rozdziale o dźwiękach i wibracjach](#sound).
+SandFly odtwarza coraz wyższe dźwięki przy dotknięciu krawędzi, przy pierwszym kliknięciu i przy drugim. Dźwięki i towarzyszące im wibracje możesz wyłączyć w **Dźwięk i wibracje** > **Poszczególne dźwięki i wibracje**. Więcej informacji znajdziesz w [rozdziale o dźwiękach i wibracjach](#sound).
 
 Zacznij przy krawędzi i przesuń palec do miejsca pierwszego kliknięcia w ciągu około pół sekundy. Jeśli zaczniesz za daleko od brzegu albo wykonasz ruch zbyt wolno, SandFly rozpozna zwykłe przesunięcie lub rozpocznie czytanie dotykiem. Czytanie dotykiem zaczyna się też wtedy, gdy przytrzymasz palec nieruchomo przy krawędzi przez 0,2 sekundy.
 

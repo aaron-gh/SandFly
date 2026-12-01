@@ -426,8 +426,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Regulacja głośności czytania powiadomień</string>
-    <string name="notification_stream_speech">Jak dla mowy</string>
+    <string name="notification_stream_title">Głośność odczytywania powiadomień</string>
+    <string name="notification_stream_speech">Taka sama jak głośność mowy</string>
     <string name="notification_stream_notification">Głośność powiadomień</string>
     <string name="notification_stream_alarm">Głośność alarmu</string>
 </resources>

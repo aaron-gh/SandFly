@@ -6,11 +6,11 @@ Na ekranie **Dotyk** możesz zdecydować, kiedy SandFly ustawia fokus i aktywuje
 
 Domyślnie, gdy dotkniesz elementu, SandFly ustawia na nim fokus i go odczytuje. Stuknij potem dwa razy w dowolnym miejscu, żeby aktywować ten element. Możesz zmienić sposób aktywacji w ustawieniach **Dotyk**.
 
-#### Opóźnienie zaznaczenia {#touch-focus-delay}
+#### Opóźnienie fokusu {#touch-focus-delay}
 
-Wybierz **Dotyk** > **Opóźnienie zaznaczenia**, aby ustawić, jak długo SandFly czeka po dotknięciu, zanim przeniesie fokus i odczyta element. Do wyboru masz od 0,15 do 2 sekund. Domyślnie SandFly czeka 0,15 sekundy. Krótszy czas oznacza szybszą reakcję na dotyk. Opcja wymaga Androida 13 lub nowszego.
+Wybierz **Dotyk** > **Opóźnienie fokusu**, aby ustawić, jak długo SandFly czeka po dotknięciu, zanim przeniesie fokus i odczyta element. Do wyboru masz od 0,15 do 2 sekund. Domyślnie SandFly czeka 0,15 sekundy. Krótszy czas oznacza szybszą reakcję na dotyk. Opcja wymaga Androida 13 lub nowszego.
 
-Możesz dodać **Opóźnienie zaznaczenia** do [sterowania czytaniem](#commands). Domyślnie tej opcji nie ma na liście.
+Możesz dodać **Opóźnienie fokusu** do [sterowania czytaniem](#commands). Domyślnie tej opcji nie ma na liście.
 
 #### Aktywowanie jednym stuknięciem {#touch-single-tap}
 
@@ -134,8 +134,8 @@ Wybierz **Dotyk** > **Zresetuj wszystkie ustawienia opóźnienia**. Potwierdź w
 
 SandFly przywróci wartości domyślne tych opcji.
 
-- Na ekranie **Dotyk** przywróci **Kliknij raz, aby uaktywnić** i **Opóźnienie zaznaczenia**.
+- Na ekranie **Dotyk** przywróci **Kliknij raz, aby uaktywnić** i **Opóźnienie fokusu**.
 - Na ekranie **Wyświetlanie** przywróci **Wyłącz animacje**.
-- Na ekranie **Pisanie** przywróci **Metoda pisania**, **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania**, **Opóźnienie zaznaczenia podczas pisania** oraz **Szybciej odczytuj przyciski klawiatury ekranowej**. Zobacz [ustawienia pisania](#typing).
+- Na ekranie **Pisanie** przywróci **Metoda pisania**, **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania**, **Opóźnienie fokusu podczas pisania** oraz **Szybciej odczytuj przyciski klawiatury ekranowej**. Zobacz [ustawienia pisania](#typing).
 - Na ekranie **Nawigacja** przywróci **Odczytuj elementy, zanim przewinięcie pokaże je na ekranie**.
-- Przywróci też domyślną widoczność opcji sterowania czytaniem **Opóźnienie zaznaczenia** i **Opóźnienie zaznaczenia podczas pisania**.
+- Przywróci też domyślną widoczność opcji sterowania czytaniem **Opóźnienie fokusu** i **Opóźnienie fokusu podczas pisania**.
