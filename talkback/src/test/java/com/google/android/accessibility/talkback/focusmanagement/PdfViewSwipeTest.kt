@@ -41,6 +41,7 @@ import org.robolectric.util.ReflectionHelpers
 @Config(sdk = [35])
 class PdfViewSwipeTest {
   private var nextId = 1L
+  private var lookups = 0
   private val screen = Rect(0, 0, 1080, 2340)
 
   private inner class Node(className: String, bounds: Rect, viewId: String? = null) :
@@ -53,6 +54,16 @@ class PdfViewSwipeTest {
     override fun getChildCount(): Int = children.size
 
     override fun getChild(index: Int): AccessibilityNodeInfoCompat? = children[index]
+
+    /** As Android finds nodes by view ID: in this node and its descendants. */
+    override fun findAccessibilityNodeInfosByViewId(
+      viewId: String
+    ): List<AccessibilityNodeInfoCompat> {
+      lookups++
+      return descendants().filter { it.viewIdResourceName == viewId }
+    }
+
+    private fun descendants(): List<Node> = listOf(this) + children.flatMap { it.descendants() }
 
     fun add(vararg nodes: Node): Node {
       nodes.forEach {
@@ -68,6 +79,7 @@ class PdfViewSwipeTest {
     AccessibilityNodeInfo.obtain().apply {
       ReflectionHelpers.setField(this, "mSourceNodeId", nextId++)
       this.className = className
+      packageName = PACKAGE
       viewIdResourceName = viewId
       isVisibleToUser = true
       setBoundsInParent(bounds)
@@ -75,7 +87,7 @@ class PdfViewSwipeTest {
     }
 
   /**
-   * A PDF as androidx.pdf shows it: PdfView reports the class name of a view group and
+   * A PDF in Drive as androidx.pdf shows it: PdfView reports the class name of a view group and
    * has the view ID of the fragment's layout, and its pages are virtual views under it.
    */
   private class Pdf(val root: Node, val pdfView: Node, val page: Node, val toolbar: Node)
@@ -83,7 +95,7 @@ class PdfViewSwipeTest {
   private fun drive(): Pdf {
     val page = Node("android.view.View", Rect(0, 300, 1080, 1700))
     val pdfView =
-      Node("android.view.ViewGroup", Rect(0, 200, 1080, 2340), "com.example:id/pdfView").add(page)
+      Node("android.view.ViewGroup", Rect(0, 200, 1080, 2340), "$PACKAGE:id/pdfView").add(page)
     val toolbar = Node("android.widget.Button", Rect(0, 0, 200, 200))
     val content = Node("android.widget.FrameLayout", Rect(0, 200, 1080, 2340)).add(pdfView)
     val root = Node("android.widget.FrameLayout", screen).add(toolbar, content)
@@ -106,9 +118,21 @@ class PdfViewSwipeTest {
   }
 
   @Test
-  fun focusOutsideThePdfViewFindsTheOneInItsWindow() {
+  fun aPageNeedsNoLookupOfTheWindow() {
+    PdfViewSwipe.pdfViewAround(drive().page)
+    assertEquals(0, lookups)
+  }
+
+  @Test
+  fun focusOutsideThePdfViewFindsTheOneInItsWindowInOneLookup() {
     val pdf = drive()
     assertSame(pdf.pdfView, PdfViewSwipe.pdfViewAround(pdf.toolbar))
+    assertEquals(1, lookups)
+  }
+
+  @Test
+  fun theLookupUsesTheAppsPackage() {
+    assertEquals("$PACKAGE:id/pdfView", PdfViewSwipe.pdfViewId(PACKAGE))
   }
 
   @Test
@@ -117,6 +141,7 @@ class PdfViewSwipeTest {
     Node("android.widget.FrameLayout", screen)
       .add(Node("androidx.recyclerview.widget.RecyclerView", Rect(0, 200, 1080, 2340)).add(item))
     assertNull(PdfViewSwipe.pdfViewAround(item))
+    assertEquals(1, lookups)
   }
 
   @Test
@@ -164,5 +189,9 @@ class PdfViewSwipeTest {
     assertEquals(PdfViewSwipe.LEFT, direction(NavigationAction.SCROLL_LEFT))
     assertEquals(PdfViewSwipe.RIGHT, direction(NavigationAction.SCROLL_RIGHT))
     assertEquals(-1, direction(NavigationAction.DIRECTIONAL_NAVIGATION))
+  }
+
+  private companion object {
+    const val PACKAGE = "com.google.android.apps.docs"
   }
 }

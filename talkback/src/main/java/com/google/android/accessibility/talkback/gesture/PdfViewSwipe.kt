@@ -49,7 +49,7 @@ object PdfViewSwipe {
 
   /**
    * Class names of PDF views. Views that don't report their own class name, as androidx.pdf's
-   * PdfView doesn't, are found by [VIEW_ID_SUFFIXES].
+   * PdfView doesn't, are found by [PDF_VIEW_ID].
    */
   private val CLASS_NAMES =
     setOf(
@@ -58,8 +58,8 @@ object PdfViewSwipe {
       "androidx.pdf.widget.ZoomView",
     )
 
-  /** Ends of the view IDs of PDF views: the PdfView in the layout of androidx.pdf's fragment. */
-  private val VIEW_ID_SUFFIXES = listOf(":id/pdfView")
+  /** The end of the view ID of the PdfView in the layout of androidx.pdf's fragment. */
+  private const val PDF_VIEW_ID = ":id/pdfView"
 
   private val handler = Handler(Looper.getMainLooper())
   private var pending: Runnable? = null
@@ -68,14 +68,14 @@ object PdfViewSwipe {
   @JvmStatic
   fun isPdfView(className: CharSequence?, viewId: String?): Boolean =
     (className != null && className.toString() in CLASS_NAMES) ||
-      (viewId != null && VIEW_ID_SUFFIXES.any { viewId.endsWith(it) })
+      (viewId != null && viewId.endsWith(PDF_VIEW_ID))
 
   private fun isPdfView(node: AccessibilityNodeInfoCompat): Boolean =
     isPdfView(node.className, node.viewIdResourceName)
 
   /**
-   * The PDF view that holds [pivot] or is [pivot], else one in [pivot]'s window, looked for in
-   * at most [MAX_NODES] nodes; null when there is none.
+   * The PDF view that holds [pivot] or is [pivot], else the androidx.pdf PdfView in [pivot]'s
+   * window, found by its view ID in one lookup; null when there is none.
    */
   @JvmStatic
   fun pdfViewAround(pivot: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
@@ -88,19 +88,15 @@ object PdfViewSwipe {
       node = node.parent
       depth++
     }
-    val queue = ArrayDeque<AccessibilityNodeInfoCompat>()
-    queue.addLast(root)
-    var seen = 0
-    while (queue.isNotEmpty() && seen < MAX_NODES) {
-      val next = queue.removeFirst()
-      seen++
-      if (isPdfView(next)) return next
-      for (i in 0 until next.childCount) {
-        next.getChild(i)?.let { queue.addLast(it) }
-      }
-    }
-    return null
+    val packageName = root.packageName ?: return null
+    // The library's view ID resolves in the app's package.
+    return root.findAccessibilityNodeInfosByViewId(pdfViewId(packageName)).firstOrNull()
   }
+
+  /** The full view ID of androidx.pdf's PdfView in the app [packageName]. */
+  @VisibleForTesting
+  @JvmStatic
+  fun pdfViewId(packageName: CharSequence): String = "$packageName$PDF_VIEW_ID"
 
   /**
    * The swipe over [viewBounds] on [screen], kept away from the screen edges, where system
@@ -193,9 +189,6 @@ object PdfViewSwipe {
 
   /** How many levels above the pivot a PDF view is looked for. */
   private const val MAX_DEPTH = 30
-
-  /** How many nodes of the window are looked at for a PDF view. */
-  @VisibleForTesting internal const val MAX_NODES = 300
 
   /** The part of the screen on each side the swipe stays out of, for system gestures. */
   private const val EDGE_FRACTION = 0.08f
