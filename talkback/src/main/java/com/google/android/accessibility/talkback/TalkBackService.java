@@ -1959,14 +1959,15 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** Handles a key event and returns whether it should be considered consumed. */
   protected boolean onKeyEventInternal(KeyEvent keyEvent) {
-    if (ProHooks.interceptKey(keyEvent)) {
-      return true;
-    }
     if (volumeKeyCommands != null) {
       volumeKeyCommands.onKeyEventSeen(keyEvent);
     }
-    // Both volume keys unlock touch, whatever else is going on.
+    // Both volume keys unlock touch, whatever else is going on, SandFly Pro's remote control too.
     if (TouchLock.onKeyEvent(keyEvent)) {
+      ProHooks.onKeyTakenBefore(keyEvent);
+      return true;
+    }
+    if (ProHooks.interceptKey(keyEvent)) {
       return true;
     }
     if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
@@ -6208,15 +6209,20 @@ public class TalkBackService extends AccessibilityServiceCompat
     return true;
   }
 
+  /** Runs the command saved as {@code value} for a script or macro. */
+  public boolean performAutomatedCommand(String value) {
+    if (gestureController == null) {
+      return false;
+    }
+    gestureController.performAutomatedAction(value, EVENT_ID_UNTRACKED);
+    return true;
+  }
+
   /** What scripts reach in SandFly beyond feedback. */
   private class ScriptServicesImpl implements ScriptServices {
     @Override
     public boolean runCommand(String value) {
-      if (gestureController == null) {
-        return false;
-      }
-      gestureController.performAction(value, EVENT_ID_UNTRACKED);
-      return true;
+      return performAutomatedCommand(value);
     }
 
     @Override

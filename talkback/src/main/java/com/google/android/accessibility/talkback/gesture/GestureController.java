@@ -410,7 +410,18 @@ public class GestureController {
   }
 
   public void performAction(String action, EventId eventId) {
-    if (ProHooks.interceptCommand(action)) {
+    performAction(action, eventId, /* automated= */ false);
+  }
+
+  /** Runs {@code action} for a script or macro, which SandFly Pro's module tells apart. */
+  public void performAutomatedAction(String action, EventId eventId) {
+    performAction(action, eventId, /* automated= */ true);
+  }
+
+  private void performAction(String action, EventId eventId, boolean automated) {
+    if (automated
+        ? ProHooks.interceptAutomatedCommand(action)
+        : ProHooks.interceptCommand(action)) {
       return;
     }
     if (isInputOverlayShown() && !runsOverInputOverlay(action) && !runsOverBrailleKeyboard(action)) {

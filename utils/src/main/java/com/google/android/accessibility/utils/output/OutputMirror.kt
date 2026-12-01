@@ -23,10 +23,13 @@ package com.google.android.accessibility.utils.output
  */
 object OutputMirror {
   interface Listener {
-    /** Text queued for speech, with the queue mode and flags of SpeechController. */
+    /**
+     * Text queued for speech, with the queue mode and flags of SpeechController. [text] is a copy,
+     * without spans.
+     */
     fun onSpeech(text: CharSequence, queueMode: Int, flags: Int) {}
 
-    /** Speech was stopped. */
+    /** Speech was stopped, on SpeechController's handler thread. */
     fun onSpeechInterrupted() {}
 
     /** A sound played, by its resource entry name. */
@@ -35,7 +38,7 @@ object OutputMirror {
     /** A vibration played, as a pattern in the format of HapticPatternParser. */
     fun onVibration(pattern: IntArray) {}
 
-    /** The braille display was given this text. */
+    /** The braille display was given this text, as a copy without spans. */
     fun onBraille(text: CharSequence) {}
   }
 
@@ -52,13 +55,17 @@ object OutputMirror {
 
   @JvmStatic @Volatile var audioListener: AudioListener? = null
 
-  /** Shows text on this phone's braille display. Set while a braille display is running. */
+  /**
+   * Shows text on this phone's braille display. Set while a braille display is connected and
+   * running, null otherwise. Call it on the main thread.
+   */
   @JvmStatic @Volatile var brailleSink: ((CharSequence) -> Unit)? = null
 
   @JvmStatic
   fun speech(text: CharSequence?, queueMode: Int, flags: Int) {
     if (text.isNullOrEmpty()) return
-    listener?.onSpeech(text, queueMode, flags)
+    // A copy: the caller may change its text afterwards.
+    listener?.onSpeech(text.toString(), queueMode, flags)
   }
 
   @JvmStatic
@@ -78,7 +85,7 @@ object OutputMirror {
 
   @JvmStatic
   fun braille(text: CharSequence?) {
-    if (!text.isNullOrEmpty()) listener?.onBraille(text)
+    if (!text.isNullOrEmpty()) listener?.onBraille(text.toString())
   }
 
   @JvmStatic
