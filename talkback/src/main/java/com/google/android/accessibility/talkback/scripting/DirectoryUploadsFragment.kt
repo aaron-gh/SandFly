@@ -23,7 +23,7 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.account.AccountDialogs
 import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
 
-/** What the account signed in uploaded. Choosing an upload offers to delete it. */
+/** What the account signed in uploaded. Choosing an upload offers its reviews, or to delete it. */
 class DirectoryUploadsFragment : NotificationCodeFragment(R.string.directory_your_uploads) {
   private var items: List<DirectoryItem>? = null
   private var error: String? = null
@@ -49,12 +49,20 @@ class DirectoryUploadsFragment : NotificationCodeFragment(R.string.directory_you
       }
       if (item.deleted) lines += getString(R.string.directory_removed_by_sandfly)
       lines += resources.getQuantityString(R.plurals.directory_downloads, item.downloads.toInt(), item.downloads.toInt())
-      screen.action(getString(R.string.directory_item_title, item.name, item.version), lines.joinToString("\n")) {
-        confirm(
-          getString(R.string.directory_delete_title, item.name) + "\n\n" + getString(R.string.directory_delete_message),
-          R.string.directory_delete,
-        ) {
-          delete(item)
+      lines += DirectoryReviews.ratingSummary(requireContext(), item.rating, item.ratings)
+      val title = getString(R.string.directory_item_title, item.name, item.version)
+      screen.action(title, lines.joinToString("\n")) {
+        choose(title, listOf(getString(R.string.directory_reviews), getString(R.string.directory_delete))) { which ->
+          if (which == 0) {
+            openReviews(item.id, item.name)
+          } else {
+            confirm(
+              getString(R.string.directory_delete_title, item.name) + "\n\n" + getString(R.string.directory_delete_message),
+              R.string.directory_delete,
+            ) {
+              delete(item)
+            }
+          }
         }
       }
     }

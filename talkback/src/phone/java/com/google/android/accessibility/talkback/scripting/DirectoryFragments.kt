@@ -73,6 +73,7 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
     }
     if (SandflyAccount.get(context) != null) {
       uploads.link(getString(R.string.directory_your_uploads), null, DirectoryUploadsFragment::class.java, "")
+      uploads.link(getString(R.string.directory_notifications), null, DirectoryNotificationsFragment::class.java, "")
     }
   }
 
@@ -84,13 +85,21 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
       lines += getString(if (item.signed) R.string.script_signed else R.string.script_unsigned)
     }
     item.uploader?.let { lines += getString(R.string.directory_uploaded_by, it) }
+    lines += DirectoryReviews.ratingSummary(requireContext(), item.rating, item.ratings)
     item.description?.let { lines += it }
     return lines.joinToString("\n")
   }
 
   private fun choose(item: DirectoryItem) {
-    val actions = listOf(getString(R.string.directory_install), getString(R.string.directory_report))
-    choose(titleOf(item), actions) { which -> if (which == 0) install(item) else askReport(item) }
+    val actions =
+      listOf(getString(R.string.directory_install), getString(R.string.directory_reviews), getString(R.string.directory_report))
+    choose(titleOf(item), actions) { which ->
+      when (which) {
+        0 -> install(item)
+        1 -> openReviews(item.id, item.name)
+        else -> askReport(item)
+      }
+    }
   }
 
   protected open fun install(item: DirectoryItem) {

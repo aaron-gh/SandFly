@@ -28,8 +28,11 @@ import com.google.android.accessibility.talkback.account.SandflyAccount
 import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
 import com.google.android.accessibility.talkback.scripting.DirectoryItem
 import com.google.android.accessibility.talkback.scripting.DirectoryKind
+import com.google.android.accessibility.talkback.scripting.DirectoryNotificationsFragment
+import com.google.android.accessibility.talkback.scripting.DirectoryReviews
 import com.google.android.accessibility.talkback.scripting.DirectoryUploadsFragment
 import com.google.android.accessibility.talkback.scripting.SandflyDirectory
+import com.google.android.accessibility.talkback.scripting.openReviews
 import java.util.concurrent.Executors
 
 /**
@@ -95,6 +98,7 @@ class ItemDirectoryFragment : NotificationCodeFragment(R.string.sandfly_director
     }
     if (SandflyAccount.get(context) != null) {
       uploads.link(getString(R.string.directory_your_uploads), null, DirectoryUploadsFragment::class.java) {}
+      uploads.link(getString(R.string.directory_notifications), null, DirectoryNotificationsFragment::class.java) {}
     }
   }
 
@@ -109,13 +113,21 @@ class ItemDirectoryFragment : NotificationCodeFragment(R.string.sandfly_director
         else -> getString(R.string.directory_installed_version, installed)
       }
     item.uploader?.let { lines += getString(R.string.directory_uploaded_by, it) }
+    lines += DirectoryReviews.ratingSummary(requireContext(), item.rating, item.ratings)
     item.description?.let { lines += it }
     return lines.joinToString("\n")
   }
 
   private fun choose(item: DirectoryItem) {
-    val actions = listOf(getString(R.string.directory_install), getString(R.string.directory_report))
-    choose(item.name, actions) { which -> if (which == 0) install(item) else askReport(item) }
+    val actions =
+      listOf(getString(R.string.directory_install), getString(R.string.directory_reviews), getString(R.string.directory_report))
+    choose(item.name, actions) { which ->
+      when (which) {
+        0 -> install(item)
+        1 -> openReviews(item.id, item.name)
+        else -> askReport(item)
+      }
+    }
   }
 
   private fun install(item: DirectoryItem) {
