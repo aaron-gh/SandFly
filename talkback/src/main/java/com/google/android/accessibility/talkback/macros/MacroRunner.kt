@@ -470,7 +470,7 @@ object MacroRunner {
               fail(index, step, "macro run from a macro")
               return
             }
-            if (!service.performCommand(step.value)) {
+            if (!service.performAutomatedCommand(step.value)) {
               fail(index, step, "command not run")
               return
             }
