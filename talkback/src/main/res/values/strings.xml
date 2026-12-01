@@ -6925,4 +6925,8 @@
   <string name="list_gestures_none">No gestures</string>
   <!-- Spoken by List gestures in this app when the app in front has no gestures of its own. [CHAR LIMIT=NONE] -->
   <string name="list_app_gestures_none">No gestures in this app</string>
+  <!-- Gesture trainer: why a try was not recognized, when Android cancelled the touch, as it does for a palm. [CHAR LIMIT=NONE] -->
+  <string name="gesture_trainer_finding_touch_cancelled">Android cancelled the touch before it lifted, as it does for a touch it takes for a palm.</string>
+  <!-- Gesture trainer: tip for a touch that Android cancelled. [CHAR LIMIT=NONE] -->
+  <string name="gesture_trainer_tip_touch_cancelled">Android cancels touches with a large or uneven contact area. Touch with a smaller area of contact.</string>
 </resources>

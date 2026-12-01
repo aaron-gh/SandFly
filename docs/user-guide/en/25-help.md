@@ -60,7 +60,7 @@ A report always includes the fields you filled in and the version and build numb
 **Include SandFly log** adds the recent log of SandFly, which helps the developer find the cause of a problem. The log can include text from the screen. It includes:
 
 - The log of SandFly from the time you opened **Send feedback**, so that the problem you want to report is still in it. In split screen, the log is read when you choose **Send**, so that you can make the problem happen in the other app first.
-- The last gestures that SandFly recognized.
+- The last gestures that SandFly recognized, and the last tries in the gesture trainer, with where each finger landed and lifted, its time on the screen and its largest contact area.
 - The last crash and the last time SandFly turned off, and times that SandFly stopped responding for a moment.
 - The accessibility services that are on, and the last volume key and Enter key presses.
 - The last announcements, notifications, toasts and window names that apps sent, with the app that sent each and the start of its text.

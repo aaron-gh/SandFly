@@ -344,7 +344,7 @@ The shortcut is added to the list, where you can rename or delete it. See [](#co
 2. Read the description of the gesture, and choose **Start**.
 3. Make the gesture 3 times. The result of each try is spoken.
 
-While the tries are taken, each touch is a try, and gestures run no commands. After the last try, the screen lists the measurements of each try, what to change, and the settings that change the limits, with a button for each. **Repeat** takes the tries again, **Next exercise** goes to the next gesture, and **Contents** lists the exercises of the group.
+While the tries are taken, each touch is a try, and gestures run no commands. A touch that Android cancels before it lifts, as Android does for a touch it takes for a palm, is no gesture, and the result of the try says so. After the last try, the screen lists the measurements of each try, what to change, and the settings that change the limits, with a button for each. **Repeat** takes the tries again, **Next exercise** goes to the next gesture, and **Contents** lists the exercises of the group.
 
 **Statistics**, on the results and the list of groups, lists the tries made since the trainer opened, by kind of gesture and number of fingers: the number of tries and recognized tries, and the shortest, median and longest time from the first finger landing to the last lifting. For gestures of several touches, such as a double tap, it also gives the time of each touch. The statistics are cleared when the trainer closes.
 

@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.trainer
 
+import android.os.Build
 import android.view.MotionEvent
 import kotlin.math.hypot
 
@@ -30,6 +31,9 @@ class FingerPath(val pointerId: Int) {
 
   /** When the finger lifted, or -1 while it is down. */
   var upMs = -1L
+
+  /** The largest touch major of the finger's contact, in pixels, as the touch screen reports it. */
+  var largestContactPx = 0f
 
   val start: TouchPoint
     get() = points.first()
@@ -65,6 +69,12 @@ class Touch {
 
   /** The most fingers that were on the screen at once. */
   var mostFingersAtOnce = 0
+
+  /**
+   * Whether Android cancelled the touch or one of its fingers before it lifted, as it does for a
+   * touch it takes for a palm. The gesture matchers drop a cancelled touch.
+   */
+  var cancelled = false
 
   val downMs: Long
     get() = fingers.first().downMs
@@ -111,9 +121,15 @@ class TouchRecorder {
       }
       MotionEvent.ACTION_POINTER_DOWN -> land(event, event.actionIndex)
       MotionEvent.ACTION_MOVE -> move(event)
-      MotionEvent.ACTION_POINTER_UP -> lift(event, event.actionIndex)
+      MotionEvent.ACTION_POINTER_UP -> {
+        if (isCancelledLift(event)) current?.cancelled = true
+        lift(event, event.actionIndex)
+      }
       MotionEvent.ACTION_UP,
       MotionEvent.ACTION_CANCEL -> {
+        if (event.actionMasked == MotionEvent.ACTION_CANCEL || isCancelledLift(event)) {
+          current?.cancelled = true
+        }
         for (index in 0 until event.pointerCount) lift(event, index)
         current = null
         down.clear()
@@ -139,6 +155,7 @@ class TouchRecorder {
     val touch = current ?: return
     val path = FingerPath(event.getPointerId(index))
     path.add(TouchPoint(event.eventTime, event.getX(index), event.getY(index)))
+    path.largestContactPx = event.getTouchMajor(index)
     touch.fingers += path
     down[path.pointerId] = path
   }
@@ -154,10 +171,18 @@ class TouchRecorder {
             event.getHistoricalY(index, h),
           )
         )
+        path.largestContactPx =
+          maxOf(path.largestContactPx, event.getHistoricalTouchMajor(index, h))
       }
       path.add(TouchPoint(event.eventTime, event.getX(index), event.getY(index)))
+      path.largestContactPx = maxOf(path.largestContactPx, event.getTouchMajor(index))
     }
   }
+
+  /** Whether [event] lifts a finger that Android cancelled, from Android 13. */
+  private fun isCancelledLift(event: MotionEvent): Boolean =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+      (event.flags and MotionEvent.FLAG_CANCELED) != 0
 
   private fun lift(event: MotionEvent, index: Int) {
     val path = down.remove(event.getPointerId(index)) ?: return

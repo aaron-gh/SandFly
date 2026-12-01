@@ -142,6 +142,17 @@ class AttemptAnalyzerTest {
   }
 
   @Test
+  fun doubleTapWithACancelledTouch_saysAndroidCancelledIt() {
+    val exercise =
+      Exercise(AccessibilityService.GESTURE_DOUBLE_TAP, Shape.Taps(1, 2, hold = false))
+    val second = touch(tap(170, 505f, 500f, 60)).apply { cancelled = true }
+    val taps = listOf(touch(tap(0, 500f, 500f, 60)), second)
+    val report = analyzer.analyze(exercise, taps, emptyList())
+    assertFalse(report.success)
+    assertEquals(FindingKind.TOUCH_CANCELLED, report.problems.single().kind)
+  }
+
+  @Test
   fun tapOutsideTheCorner_isAMiss() {
     val exercise =
       Exercise(GestureManifold.GESTURE_CORNER_TOP_LEFT_TAP, Shape.CornerTaps(Corner.TOP_LEFT, 1))
