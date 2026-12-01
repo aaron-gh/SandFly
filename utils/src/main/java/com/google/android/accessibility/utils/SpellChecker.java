@@ -166,6 +166,81 @@ public class SpellChecker {
     SpellChecker.enabled = enabled;
   }
 
+  /** A misspelled word that a {@link LocalChecker} found, and its corrections, best first. */
+  public static final class Misspelling {
+    final int start;
+    final int end;
+    final String[] suggestions;
+
+    public Misspelling(int start, int end, String[] suggestions) {
+      this.start = start;
+      this.end = end;
+      this.suggestions = suggestions;
+    }
+  }
+
+  /**
+   * A spell checker that answers at once on the main thread, such as the SandFly keyboard's
+   * downloaded dictionary, used in place of Android's spell checker while it answers.
+   */
+  public interface LocalChecker {
+    /**
+     * The misspelled words of {@code text} in order, or null to ask Android's spell checker
+     * instead.
+     */
+    @Nullable List<Misspelling> check(CharSequence text);
+  }
+
+  private static @Nullable LocalChecker localChecker;
+
+  /** Sets the spell checker used in place of Android's, or null for none. */
+  public static void setLocalChecker(@Nullable LocalChecker checker) {
+    localChecker = checker;
+  }
+
+  /**
+   * {@code text} with the misspelled words that {@link #localChecker} finds, and those the app
+   * marked, wrapped in {@link SuggestionSpan}s; null where it doesn't answer or not on the main
+   * thread.
+   */
+  private static @Nullable CharSequence checkLocally(Context context, CharSequence text) {
+    LocalChecker checker = localChecker;
+    if (checker == null || Looper.myLooper() != Looper.getMainLooper()) {
+      return null;
+    }
+    @Nullable List<Misspelling> found;
+    try {
+      found = checker.check(text);
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "Local spell check failed: %s", e);
+      return null;
+    }
+    if (found == null) {
+      return null;
+    }
+    Spanned spanned = (text instanceof Spannable) ? (Spanned) text : new SpannableString(text);
+    List<SpellingSuggestion> local = new ArrayList<>();
+    for (Misspelling misspelling : found) {
+      if (misspelling.start < 0
+          || misspelling.end <= misspelling.start
+          || misspelling.end > spanned.length()) {
+        continue;
+      }
+      local.add(
+          SpellingSuggestion.create(
+              misspelling.start,
+              misspelling.end,
+              spanned.subSequence(misspelling.start, misspelling.end),
+              new SuggestionSpan(context, misspelling.suggestions, FLAG_MISSPELLED)));
+    }
+    SuggestionSpan[] appSpans = spanned.getSpans(0, spanned.length(), SuggestionSpan.class);
+    List<SpellingSuggestion> fromApp = new ArrayList<>();
+    for (SuggestionSpan span : appSpans) {
+      fromApp.add(createSpellingSuggestion(spanned, span));
+    }
+    return wrapSuggestionSpans(text, mergeSuggestions(fromApp, local));
+  }
+
   /**
    * Returns {@link AccessibilityNodeInfoCompat}'s text whose misspelled words are wrapped around
    * {@link SuggestionSpan}s. Misspelled words and suggestions found out by the spell checker.
@@ -218,6 +293,11 @@ public class SpellChecker {
     if (TextUtils.isEmpty(text)) {
       LogUtils.v(TAG, "Text is empty.");
       return new SpannableString("");
+    }
+
+    @Nullable CharSequence checkedLocally = checkLocally(context, text);
+    if (checkedLocally != null) {
+      return checkedLocally;
     }
 
     @Nullable Locale locale = keyboardLocale(context);
@@ -280,6 +360,12 @@ public class SpellChecker {
    */
   public static void checkInBackground(Context context, CharSequence text, Runnable onChecked) {
     if (!enabled || TextUtils.isEmpty(text)) {
+      onChecked.run();
+      return;
+    }
+    // A local check answers at once; getTextWithSuggestionSpans checks again.
+    if (localChecker != null && checkLocally(context, text) != null) {
+      cancelBackgroundCheck();
       onChecked.run();
       return;
     }

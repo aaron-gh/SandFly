@@ -156,6 +156,9 @@ internal class WordInput(
   /** The language of the word list: the setting's, else the system's, or null if none has one. */
   private fun language(): WordLanguage? = SpellingSettings.wordListLanguage(context, prefs)
 
+  private fun dictionaryChosen(): Boolean =
+    SpellingSettings.checker(context, prefs) == SpellingSettings.Checker.DICTIONARY
+
   /** The spell checker the settings choose. */
   private fun spellChoice(): SpellChoice {
     val checker = SpellingSettings.checker(context, prefs)
@@ -190,8 +193,9 @@ internal class WordInput(
     }
     // Starts reading the word list, so that it is there for the first word.
     suggester()
-    // The dictionary takes up to tens of megabytes; it goes when both switches are off.
-    if (!autoCorrectOn() && !suggestionsOn()) WordData.closeSpellCheck()
+    // The dictionary takes up to tens of megabytes; it goes when both switches are off, unless
+    // proofreading and the handwriting keyboard use it.
+    if (!autoCorrectOn() && !suggestionsOn() && !dictionaryChosen()) WordData.closeSpellCheck()
   }
 
   fun onFinishInput() {
@@ -691,7 +695,7 @@ internal class WordInput(
     suggester.layout = layoutOf(event.keyCharacterMap) ?: suggester.language.defaultLayout
   }
 
-  private companion object {
+  internal companion object {
     const val TAG = "SandFlyKeyboard"
 
     /** The setting value, and [pauseMs], of saying the suggestion right after the echo. */

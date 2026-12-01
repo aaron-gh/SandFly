@@ -43,6 +43,10 @@ internal class KeyboardSpellCheck(val choice: SpellChoice) : SpellCheck, Closeab
   @Volatile var isClosed = false
     private set
 
+  /** Whether the downloaded dictionary is open. */
+  val hasDictionary: Boolean
+    get() = hunspell != null
+
   override fun isCorrect(word: String, typed: Boolean): Boolean? {
     hunspell?.let {
       return it.spell(word)

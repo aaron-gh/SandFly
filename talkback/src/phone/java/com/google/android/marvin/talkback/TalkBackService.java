@@ -17,4 +17,19 @@
 package com.google.android.marvin.talkback;
 
 /** An {@link AccessibilityService} that provides spoken, haptic, and audible feedback. */
-public class TalkBackService extends com.google.android.accessibility.talkback.TalkBackService {}
+public class TalkBackService extends com.google.android.accessibility.talkback.TalkBackService {
+
+  @Override
+  public void onCreate() {
+    super.onCreate();
+    // Proofreading and the braille keyboard use the SandFly keyboard's downloaded dictionary.
+    com.google.android.accessibility.utils.SpellChecker.setLocalChecker(
+        new com.google.android.accessibility.talkback.keyboard.SandFlySpelling.Proofreading(this));
+  }
+
+  @Override
+  public void onDestroy() {
+    com.google.android.accessibility.utils.SpellChecker.setLocalChecker(null);
+    super.onDestroy();
+  }
+}
