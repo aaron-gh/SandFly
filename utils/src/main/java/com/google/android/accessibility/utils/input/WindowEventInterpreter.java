@@ -410,9 +410,15 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
 
   /**
    * Returns the keyboard window's title without the title of a pane in it, such as Gboard's
-   * "Available alternatives" popup, so that the popup isn't announced as another keyboard.
+   * "Available alternatives" popup, so that the popup isn't announced as another keyboard. No
+   * keyboard window has no title: the text of a window state change without a window, which a
+   * launcher or the system can send as an app opens, would otherwise change the title of the
+   * keyboard that isn't there, and "keyboard hidden" would be spoken without a keyboard.
    */
   private @Nullable CharSequence getKeyboardWindowTitle(int windowId) {
+    if (windowId == WINDOW_ID_NONE) {
+      return null;
+    }
     @Nullable Window window = windowIdToData.get(windowId);
     if (window == null || !window.hasAccessibilityPane()) {
       return getWindowTitleInternal(windowId);
