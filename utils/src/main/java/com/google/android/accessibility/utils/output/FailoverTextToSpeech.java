@@ -35,12 +35,14 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.database.ContentObserver;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.HandlerThread;
+import android.os.LocaleList;
 import android.os.Looper;
 import android.os.Message;
 import android.os.ParcelFileDescriptor;
@@ -60,6 +62,9 @@ import android.text.style.LocaleSpan;
 import android.text.style.TtsSpan;
 import android.util.Log;
 import android.util.Pair;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 import androidx.core.content.ContextCompat;
@@ -85,20 +90,23 @@ import com.google.auto.value.AutoValue;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CancellationException;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedDeque;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -108,6 +116,7 @@ import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BooleanSupplier;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -450,6 +459,32 @@ public class FailoverTextToSpeech {
             thread.setDaemon(true);
             return thread;
           });
+
+  /**
+   * Looks up the speech parameters of languages for {@link #localeParams}. Each instance runs at
+   * most one lookup for an engine at a time.
+   */
+  private static final ThreadPoolExecutor LOCALE_LOOKUP =
+      new ThreadPoolExecutor(
+          /* corePoolSize= */ 0,
+          /* maximumPoolSize= */ 2,
+          /* keepAliveTime= */ 10,
+          TimeUnit.SECONDS,
+          new SynchronousQueue<>(),
+          runnable -> {
+            Thread thread = new Thread(runnable, "TtsLocaleLookup");
+            thread.setDaemon(true);
+            return thread;
+          });
+
+  /** How long a lookup of languages waits for its connection to the engine. */
+  private static final long LOCALE_CONNECT_TIMEOUT_MS = 10_000;
+
+  /**
+   * The speech parameters of each language text is marked with, sent with its utterances instead
+   * of setting the language on the engine on the main thread.
+   */
+  private final LocaleSpeechParams localeParams;
 
   /**
    * How long speech plays the usual way after the audio mode changes, such as when a call starts or
@@ -882,6 +917,13 @@ public class FailoverTextToSpeech {
    */
   public FailoverTextToSpeech(Context context, boolean enableSpeechCache) {
     this.context = context;
+    localeParams =
+        new LocaleSpeechParams(
+            this::connectForLocales,
+            LOCALE_LOOKUP,
+            SystemClock::uptimeMillis,
+            SavedLocaleSpeechParams.of(context),
+            this::likelyLocales);
     ContextCompat.registerReceiver(
         context, mediaStateMonitor, mediaStateMonitor.getFilter(), RECEIVER_EXPORTED);
     if (enableSpeechCache) {
@@ -1796,6 +1838,7 @@ public class FailoverTextToSpeech {
     context.unregisterReceiver(screenReceiver);
     unregisterGoogleTtsFixCallbacks();
     endVoiceListings();
+    localeParams.shutdown();
     mHandler.removeCallbacksAndMessages(null);
 
     resolver.unregisterContentObserver(mSynthObserver);
@@ -1907,20 +1950,25 @@ public class FailoverTextToSpeech {
       boolean changeLocale = false;
       int queueMode = flushGlobalTtsQueue ? SPEECH_FLUSH_ALL : QUEUE_ADD;
       SpeechCacheManager speechCacheManager = usableSpeechCache();
+      LocaleSpeechParams.@Nullable Params languageParams = null;
       if (isLocaleAttached
           && speechCacheManager != null
           && speechCacheManager.hasCache(
               utteranceId, text, locale, queueMode, effectivePitch, effectiveRate)) {
         LogUtils.d(TAG, "cached speech available, don't need to change locale");
-      } else if (isLocaleAttached && !locale.equals(mLastUtteranceLocale)) {
-        localeInUse = attemptSetLanguage(locale);
-        if (localeInUse != null) {
-          mLastUtteranceLocale = locale;
+      } else if (isLocaleAttached) {
+        // The engine's language is left as it is. The utterance carries the language's parameters
+        // instead, once they are known; until then, or if the engine has no voice for it, it is
+        // spoken in the engine's language, as when setting the language failed.
+        if (locale.equals(previousLocale)) {
+          localeInUse = locale;
+        } else {
+          languageParams = ttsEngine == null ? null : localeParams.lookup(ttsEngine, locale);
+          localeInUse = languageParams != null ? locale : null;
+          if (languageParams == null) {
+            LogUtils.d(TAG, "Speaking %s without the parameters of %s", utteranceId, locale);
+          }
         }
-        changeLocale = true;
-      } else if (!isLocaleAttached && (mLastUtteranceLocale != null)) {
-        localeInUse = ensureSupportedLocale();
-        mLastUtteranceLocale = null;
         changeLocale = true;
       }
       int changeLocaleAction = Performance.CHANGE_LOCALE_NONE;
@@ -1954,6 +2002,7 @@ public class FailoverTextToSpeech {
           speak(
               text,
               locale,
+              languageParams,
               params,
               utteranceId,
               effectivePitch,
@@ -1990,6 +2039,7 @@ public class FailoverTextToSpeech {
   private int speak(
       CharSequence text,
       Locale locale,
+      LocaleSpeechParams.@Nullable Params languageParams,
       Map<String, String> params,
       String utteranceId,
       float pitch,
@@ -2004,6 +2054,10 @@ public class FailoverTextToSpeech {
       for (String key : params.keySet()) {
         bundle.putString(key, params.get(key));
       }
+    }
+    if (languageParams != null) {
+      // Overrides the language the engine is set to, for this utterance only.
+      languageParams.putInto(bundle);
     }
 
     bundle.putInt(SpeechParam.PITCH, (int) (pitch * 100));
@@ -2384,7 +2438,6 @@ public class FailoverTextToSpeech {
       synchronized (ttsLock) {
         cachedTtsLocale = null;
         unsupportedLocales.clear();
-        mLastUtteranceLocale = null;
         missingVoice = null;
         if (profile == null) {
           // Backtalk default sets only a language, which can fail, so start from the engine's own
@@ -2427,7 +2480,6 @@ public class FailoverTextToSpeech {
       return null;
     }
     synchronized (ttsLock) {
-      mLastUtteranceLocale = null;
       cachedTtsLocale = null;
       unsupportedLocales.clear();
       try {
@@ -2526,6 +2578,17 @@ public class FailoverTextToSpeech {
   private static boolean isEngineBusy(String engine) {
     synchronized (BUSY_ENGINES) {
       return BUSY_ENGINES.containsKey(engine);
+    }
+  }
+
+  /** Marks {@code engine} busy and returns true, or returns false if it is busy already. */
+  private static boolean markEngineBusyIfFree(String engine) {
+    synchronized (BUSY_ENGINES) {
+      if (BUSY_ENGINES.containsKey(engine)) {
+        return false;
+      }
+      BUSY_ENGINES.put(engine, 1);
+      return true;
     }
   }
 
@@ -2747,6 +2810,13 @@ public class FailoverTextToSpeech {
         partialVoices = null;
         // A language the engine refused may be one it has since installed and now lists.
         unsupportedLocales.clear();
+        Set<String> voiceNames = new HashSet<>();
+        for (Voice voice : voices) {
+          if (voice != null) {
+            voiceNames.add(voice.getName());
+          }
+        }
+        localeParams.onVoicesListed(voiceNames);
         // A missing voice is looked for again only if it has been installed since.
         if (missingVoice != null && findVoice(voices, missingVoice) != null) {
           missingVoice = null;
@@ -2866,7 +2936,8 @@ public class FailoverTextToSpeech {
    */
   private void speakSuspended(SpeakRequest request) {
     if (isReady()) {
-      attemptSetLanguage(request.locale);
+      // The bundle carries the parameters of a language the engine isn't set to, so the engine's
+      // language isn't set here, on the main thread.
       if (ttsSpeak(request.text, request.queueMode, request.bundle, request.utteranceId)
           == TextToSpeech.SUCCESS) {
         return;
@@ -4301,8 +4372,6 @@ public class FailoverTextToSpeech {
       oldVoices = engineVoices;
       cachedTtsLocale = null;
       unsupportedLocales.clear();
-      // An engine kept started may have another language set.
-      mLastUtteranceLocale = null;
       engineVoices = voices;
       if (voices != null) {
         // Voices kept with a started engine are listed again by the first menu a minute later, so
@@ -4347,6 +4416,10 @@ public class FailoverTextToSpeech {
     }
 
     updateDefaultLocale();
+    if (ttsEngine != null && !forVoiceProfile) {
+      // A voice profile's engine speaks no text marked with a language.
+      localeParams.prepare(ttsEngine);
+    }
 
     applyAudioAttributes();
 
@@ -4791,11 +4864,6 @@ public class FailoverTextToSpeech {
    */
   private @Nullable Locale mDefaultLocale = null;
 
-  /**
-   * The locale specified by the last utterance with {@link #speak(CharSequence, Locale, float,
-   * float, HashMap, int, float, boolean, boolean)}.
-   */
-  private @Nullable Locale mLastUtteranceLocale = null;
 
   // TODO: Replace it with cachedTtsLocale.
   /**
@@ -4917,20 +4985,134 @@ public class FailoverTextToSpeech {
       return false;
     }
     synchronized (ttsLock) {
-      if (textLocale != null) {
-        Locale actualLocale = attemptSetLanguage(textLocale);
-        if (actualLocale == null) {
+      Bundle synthesisParams = params;
+      if (textLocale != null && !textLocale.equals(getUsedLocale())) {
+        // As for speech: the engine's language is left as it is, so that this thread doesn't hold
+        // ttsLock while the engine answers. Speech isn't kept in another language than its own,
+        // so it is made only once the language's parameters are known.
+        LocaleSpeechParams.@Nullable Params languageParams =
+            ttsEngine == null ? null : localeParams.lookup(ttsEngine, textLocale);
+        if (languageParams == null) {
           return false;
         }
-        mLastUtteranceLocale = actualLocale;
+        synthesisParams = new Bundle(params);
+        languageParams.putInto(synthesisParams);
       }
       // Use getter to override it in testing.
       engineRequests.incrementAndGet();
-      if (getEngineInstance().synthesizeToFile(text, params, file, utteranceId)
+      if (getEngineInstance().synthesizeToFile(text, synthesisParams, file, utteranceId)
           == TextToSpeech.SUCCESS) {
         return true;
       }
       return false;
+    }
+  }
+
+  /**
+   * Connects to {@code engine} for {@link #localeParams}, on its lookup thread, or returns null
+   * while the engine in use doesn't answer or another connection to the engine is open, as
+   * Android sets up an app's engine connections in turn. The engine stays busy until the
+   * connection is closed.
+   */
+  private LocaleSpeechParams.@Nullable Connection connectForLocales(String engine)
+      throws Exception {
+    long quietSince = engineQuietSince;
+    if ((quietSince != 0 && SystemClock.uptimeMillis() - quietSince > ENGINE_QUIET_FOR_LISTING_MS)
+        || !markEngineBusyIfFree(engine)) {
+      return null;
+    }
+    TextToSpeech connection = null;
+    try {
+      CountDownLatch connected = new CountDownLatch(1);
+      AtomicInteger initStatus = new AtomicInteger(TextToSpeech.ERROR);
+      connection =
+          new TextToSpeech(
+              context,
+              status -> {
+                initStatus.set(status);
+                connected.countDown();
+              },
+              engine);
+      if (!connected.await(LOCALE_CONNECT_TIMEOUT_MS, TimeUnit.MILLISECONDS)
+          || initStatus.get() != TextToSpeech.SUCCESS) {
+        throw new IllegalStateException("not connected, status " + initStatus.get());
+      }
+      // A connection falls back to another engine when it can't reach the one asked for.
+      String reached = TextToSpeechCompatUtils.getCurrentEngine(connection);
+      if (reached != null && !engine.equals(reached)) {
+        throw new IllegalStateException("connected to " + reached);
+      }
+    } catch (Throwable t) {
+      closeLocaleConnection(engine, connection);
+      throw t;
+    }
+    TextToSpeech open = connection;
+    return new LocaleSpeechParams.Connection() {
+      @Override
+      public LocaleSpeechParams.@Nullable Params resolve(Locale locale) {
+        // The same calls as setLanguage on the engine in use, on this connection's own settings.
+        if (isNotAvailableStatus(open.setLanguage(locale))) {
+          return null;
+        }
+        return LocaleSpeechParams.Params.of(open.getVoice());
+      }
+
+      @Override
+      public void close() {
+        closeLocaleConnection(engine, open);
+      }
+    };
+  }
+
+  /**
+   * The languages text is likely to be marked with, for {@link #localeParams} to look up when an
+   * engine connects: those in Voices by language, the device's languages and the languages of the
+   * enabled keyboards, each also without its country. Called on its lookup thread.
+   */
+  private Collection<Locale> likelyLocales() {
+    Set<Locale> locales = new LinkedHashSet<>();
+    List<Locale> found = new ArrayList<>();
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    for (String tag : LanguageVoices.languages(prefs)) {
+      found.add(Locale.forLanguageTag(tag));
+    }
+    LocaleList system = Resources.getSystem().getConfiguration().getLocales();
+    for (int i = 0; i < system.size(); i++) {
+      found.add(system.get(i));
+    }
+    InputMethodManager keyboards = context.getSystemService(InputMethodManager.class);
+    if (keyboards != null) {
+      for (InputMethodInfo keyboard : keyboards.getEnabledInputMethodList()) {
+        for (InputMethodSubtype subtype :
+            keyboards.getEnabledInputMethodSubtypeList(
+                keyboard, /* allowsImplicitlyEnabledSubtypes= */ true)) {
+          String tag = subtype.getLanguageTag();
+          if (!TextUtils.isEmpty(tag)) {
+            found.add(Locale.forLanguageTag(tag));
+          }
+        }
+      }
+    }
+    for (Locale locale : found) {
+      if (locale == null || TextUtils.isEmpty(locale.getLanguage())) {
+        continue;
+      }
+      locales.add(locale);
+      locales.add(new Locale(locale.getLanguage()));
+    }
+    return locales;
+  }
+
+  /** Closes a connection of {@link #connectForLocales}, and marks its engine not busy. */
+  private static void closeLocaleConnection(String engine, @Nullable TextToSpeech connection) {
+    try {
+      if (connection != null) {
+        connection.shutdown();
+      }
+    } catch (Throwable t) {
+      // Closing anyway.
+    } finally {
+      onEngineBusy(engine, /* busy= */ false);
     }
   }
 
@@ -4962,7 +5144,6 @@ public class FailoverTextToSpeech {
     dumpLogger.log(" cachedTtsLocale=%s", getUsedLocale());
     dumpLogger.log(" mDefaultLocale=%s", toLanguageTag(mDefaultLocale));
     dumpLogger.log(" mSystemLocale=%s", toLanguageTag(mSystemLocale));
-    dumpLogger.log(" mLastUtteranceLocale=%s", toLanguageTag(mLastUtteranceLocale));
     dumpLogger.log(" getVoice=%s", getTtsVoice());
     if (speechCacheManager != null) {
       speechCacheManager.dumpCachedSpeechInfo(dumpLogger);
@@ -5022,7 +5203,6 @@ public class FailoverTextToSpeech {
     if (tts == null) {
       return null;
     }
-    mLastUtteranceLocale = null;
     final Locale preferredLocale = (mDefaultLocale != null ? mDefaultLocale : mSystemLocale);
     try {
       final int status = setTtsLocale(preferredLocale);
