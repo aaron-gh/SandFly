@@ -2867,7 +2867,7 @@ public class FailoverTextToSpeech {
       utteranceTexts.put(utteranceId, text);
     }
     SpeechCacheManager speechCacheManager = usableSpeechCache();
-    if (speechCacheManager == null || usageOf(bundle) != null) {
+    if (speechCacheManager == null) {
       return speakInChunks(text, queueMode, bundle, utteranceId, locale);
     }
 
@@ -2877,33 +2877,28 @@ public class FailoverTextToSpeech {
         SpeakRequest speakRequest = new SpeakRequest(locale, text, queueMode, bundle, utteranceId);
         suspendQueue.add(speakRequest);
         return TextToSpeech.SUCCESS;
-      } else {
-        LogUtils.d(
-            TAG,
-            "speaking cache, speak %s now and clean queue size %s: ",
-            utteranceId,
-            suspendQueue.size());
-        notifyInterruptedForSuspendQueue();
-        // speak next speech immediately
-        if (speechCacheManager.speakWithSpeechCachePlayer(
-            utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
-          engineRequests.incrementAndGet();
-          tts.speak("", SPEECH_FLUSH_ALL, null);
-          return TextToSpeech.SUCCESS;
-        }
-        LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
-        return speakInChunks(text, queueMode, bundle, utteranceId, locale);
       }
-    } else {
-      if (speechCacheManager.speakWithSpeechCachePlayer(
-          utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
-        engineRequests.incrementAndGet();
-        tts.speak("", SPEECH_FLUSH_ALL, null);
-        return TextToSpeech.SUCCESS;
-      }
-      LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
-      return speakInChunks(text, queueMode, bundle, utteranceId, locale);
+      LogUtils.d(
+          TAG,
+          "speaking cache, speak %s now and clean queue size %s: ",
+          utteranceId,
+          suspendQueue.size());
+      notifyInterruptedForSuspendQueue();
     }
+    if (usageOf(bundle) != null) {
+      // Text with an audio usage of its own, such as the caller of a call, isn't played from the
+      // cache, whose player has the usage of SandFly's speech. It still stops the cached speech.
+      if (queueMode != TextToSpeech.QUEUE_ADD) {
+        speechCacheManager.stopSpeaking();
+      }
+    } else if (speechCacheManager.speakWithSpeechCachePlayer(
+        utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
+      engineRequests.incrementAndGet();
+      tts.speak("", SPEECH_FLUSH_ALL, null);
+      return TextToSpeech.SUCCESS;
+    }
+    LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
+    return speakInChunks(text, queueMode, bundle, utteranceId, locale);
   }
 
   /** Marks the utterance ID of one piece of a split utterance. */
