@@ -18,6 +18,8 @@ package com.google.android.accessibility.talkback.keyboard
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.graphics.Rect
+import android.os.Handler
+import android.os.Looper
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -62,6 +64,9 @@ class MessageEnterKeys(private val context: Context) {
     // one a messaging app shows for a voice message being recorded.
     if (!typingNow && keyCode != KeyEvent.KEYCODE_CALL) {
       return false
+    }
+    if (typingNow && sendsAfterBrailleWord(keyCode, inputFocus)) {
+      return true
     }
     val sent =
       try {
@@ -122,6 +127,41 @@ class MessageEnterKeys(private val context: Context) {
     takenKeys.clear()
   }
 
+  /**
+   * In a messaging app, puts the word typed with the SandFly keyboard's braille input and still
+   * held, as in contracted braille, in the field, and sends the message once it is there. Returns
+   * false where no such word is held, and the key is handled as usual.
+   */
+  private fun sendsAfterBrailleWord(
+    keyCode: Int,
+    inputFocus: Supplier<AccessibilityNodeInfoCompat?>,
+  ): Boolean {
+    val field =
+      try {
+        inputFocus.get()
+      } catch (e: RuntimeException) {
+        null
+      } ?: return false
+    val packageName = field.packageName?.toString() ?: return false
+    if (!isMessagingApp(packageName) || !SandFlyKeyboardHost.finishBrailleWord()) return false
+    takenKeys.add(keyCode)
+    handler.postDelayed(
+      {
+        val sent =
+          try {
+            inputFocus.get()?.let { it.refresh(); send(it) } == true
+          } catch (e: RuntimeException) {
+            false
+          }
+        if (!sent) LogUtils.w(TAG, "Message not sent after the braille word")
+      },
+      BRAILLE_WORD_MS,
+    )
+    return true
+  }
+
+  private val handler = Handler(Looper.getMainLooper())
+
   private fun send(field: AccessibilityNodeInfoCompat): Boolean {
     if (!field.isEditable || !field.isFocused || field.isPassword || field.isShowingHintText) {
       return false
@@ -161,6 +201,9 @@ class MessageEnterKeys(private val context: Context) {
 
   companion object {
     private const val TAG = "MessageEnterKeys"
+
+    /** How long after the braille word goes in the message is sent, for the field to have it. */
+    private const val BRAILLE_WORD_MS = 200L
     private const val MAX_NODES = 400
 
     /** Messaging apps, whose message fields have a Send button. */

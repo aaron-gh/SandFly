@@ -313,6 +313,15 @@ public class TalkBackPreferenceFilter {
     SANDFLY_KEYBOARD_DOUBLE_SPACE_PERIOD(
         R.string.pref_sandfly_keyboard_double_space_period_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_BRAILLE_INPUT(
+        R.string.pref_sandfly_keyboard_braille_input_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_BRAILLE_PRESSES(
+        R.string.pref_sandfly_keyboard_braille_presses_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_BRAILLE_KEYS(
+        R.string.pref_sandfly_keyboard_braille_keys_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     SANDFLY_KEYBOARD_UEB_CONTRACTIONS(
         R.string.pref_sandfly_keyboard_ueb_contractions_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),

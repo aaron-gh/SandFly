@@ -4833,6 +4833,29 @@
     <string name="title_pref_sandfly_keyboard_double_press">Double-press characters</string>
     <!-- Typing > Physical keyboard: with the SandFly keyboard, Space pressed twice after a word types a period and a space. -->
     <string name="title_pref_sandfly_keyboard_double_space_period">Double space types a period</string>
+    <!-- Typing > Physical keyboard: with the SandFly keyboard, keys of the physical keyboard are the six braille keys and type braille cells, translated with the braille keyboard's braille table. -->
+    <string name="title_pref_sandfly_keyboard_braille_input">Braille input</string>
+    <!-- Typing > Physical keyboard: whether braille input types a cell when the braille keys pressed together are released, or builds a cell from keys pressed one at a time, which Space types. -->
+    <string name="title_pref_sandfly_keyboard_braille_presses">Braille key presses</string>
+    <!-- Choices of Braille key presses. -->
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Keys together</item>
+        <item>One key at a time</item>
+    </string-array>
+    <!-- Typing > Physical keyboard: which keys of the physical keyboard are the braille keys of braille input. -->
+    <string name="title_pref_sandfly_keyboard_braille_keys">Braille keys</string>
+    <!-- Choices of Braille keys: the keys for dots 1 to 6, in that order. The letters are the keys of a US keyboard and aren't translated. -->
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Both hands: F D S J K L</item>
+        <item>Left hand: Q W E A S D</item>
+        <item>Right hand: Y U I H J K</item>
+    </string-array>
+    <!-- Spoken by Turn braille input on or off. -->
+    <string name="braille_input_on">Braille input on</string>
+    <!-- Spoken by Turn braille input on or off. -->
+    <string name="braille_input_off">Braille input off</string>
+    <!-- Braille input with one key at a time: spoken when the cell being built has no dots left, or Backspace clears it. -->
+    <string name="braille_input_no_dots">No dots</string>
     <!-- Typing > Physical keyboard: with the SandFly keyboard, Space or Enter after the letters of a Unified English Braille (UEB) contraction, such as b or td, types the word it stands for, such as "but" or "today". -->
     <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB contractions</string>
     <!-- Typing > Physical keyboard: screen listing abbreviations that the user adds, each with the text that Space or Enter after it types in its place with the SandFly keyboard. -->
@@ -4937,6 +4960,8 @@
     <string name="shortcut_toggle_editing_mode">Turn editing mode on or off</string>
     <!-- Command: with the SandFly keyboard, spells the whole text of the password field being edited, one character at a time with its position. -->
     <string name="shortcut_spell_password_field">Spell the password field</string>
+    <!-- Command: turns Typing > Physical keyboard > Braille input on or off, where braille keys of the physical keyboard type braille with the SandFly keyboard. -->
+    <string name="shortcut_toggle_braille_input">Turn braille input on or off</string>
     <!-- Command: with the SandFly keyboard, while a word is typed, says the next suggestion for it, a correction or a longer word. -->
     <string name="shortcut_next_word_suggestion">Next word suggestion</string>
     <!-- Command: with the SandFly keyboard, while a word is typed, says the previous suggestion for it. -->

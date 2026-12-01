@@ -24,6 +24,8 @@ import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.VisibleForTesting
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
+import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech.SpeechParam
 import com.google.android.accessibility.utils.output.FeedbackItem
@@ -87,6 +89,12 @@ object SandFlyKeyboardHost {
      * field being edited.
      */
     fun typeSuggestion(): Boolean = false
+
+    /**
+     * Puts the word typed with braille input and still held, and the cell being built, in the
+     * field. Returns whether there was one.
+     */
+    fun finishBrailleWord(): Boolean = false
   }
 
   @JvmStatic @Volatile var keyboard: Keyboard? = null
@@ -192,6 +200,46 @@ object SandFlyKeyboardHost {
 
   /** How long after the keyboard's own edit its text change is waited for. */
   private const val EDIT_EVENT_MS = 1_000L
+
+  /** Puts the word held by the SandFly keyboard's braille input in the field; see [Keyboard]. */
+  @JvmStatic fun finishBrailleWord(): Boolean = keyboard?.finishBrailleWord() == true
+
+  /** When braille input last edited the field, saying what it typed or deleted, or 0. */
+  @Volatile private var brailleEditTime = 0L
+
+  /** Tells SandFly that braille input edits the field and says the edit itself. */
+  fun markBrailleEdit() {
+    brailleEditTime = SystemClock.uptimeMillis()
+  }
+
+  /** Whether the text change at [eventTime] comes from braille input, which said it. */
+  @JvmStatic
+  fun isBrailleEdit(eventTime: Long): Boolean {
+    val edit = brailleEditTime
+    return edit != 0L && eventTime >= edit - BRAILLE_EDIT_EARLY_MS && eventTime - edit <= EDIT_EVENT_MS
+  }
+
+  /** How much earlier than the mark a text change of the braille edit may be dated. */
+  private const val BRAILLE_EDIT_EARLY_MS = 50L
+
+  /**
+   * Turns Typing > Physical keyboard > Braille input on or off, and says which. Turning it off
+   * finishes the word typed in braille.
+   */
+  @JvmStatic
+  fun toggleBrailleInput(context: Context): Boolean {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val key = context.getString(R.string.pref_sandfly_keyboard_braille_input_key)
+    val on =
+      !prefs.getBoolean(
+        key,
+        context.resources.getBoolean(R.bool.pref_sandfly_keyboard_braille_input_default),
+      )
+    if (!on) keyboard?.finishBrailleWord()
+    prefs.edit().putBoolean(key, on).apply()
+    speak(context.getString(if (on) R.string.braille_input_on else R.string.braille_input_off))
+    return true
+  }
 
   /**
    * Speaks characters of a password field at once, at [pitch] relative to the speech pitch, in
@@ -313,6 +361,14 @@ object SandFlyKeyboardHost {
 
   /** The pitch of corrections and suggestions said while typing, relative to speech's. */
   private const val SUGGESTION_PITCH = 0.8f
+
+  /** Speaks [text] after [delayMs] with [options], for braille input. */
+  fun speak(text: CharSequence, delayMs: Int, options: SpeakOptions) {
+    feedback?.returnFeedback(
+      EVENT_ID_UNTRACKED,
+      Feedback.speech(text, options).setDelayMs(delayMs),
+    )
+  }
 
   /** Speaks [text] at once, as SandFly's own feedback. */
   @JvmStatic

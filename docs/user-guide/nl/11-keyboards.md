@@ -370,6 +370,7 @@ Met Sym als SandFly-toets is de symboollaag van het toetsenbord niet beschikbaar
 - **Invoer bij ingedrukte toets**: wat een vastgehouden toets typt met het SandFly-toetsenbord.
 - **Tekens bij twee keer drukken**: wat een twee keer ingedrukte toets typt met het SandFly-toetsenbord. Zie [](#keyboards-double-press).
 - **Twee keer spatie typt een punt**: met het SandFly-toetsenbord typt spatie die twee keer na een woord wordt ingedrukt een punt en een spatie. Standaard uit.
+- **Braille input**, **Braille key presses** en **Braille keys**: met het SandFly-toetsenbord typen zes toetsen braillecellen. **Braille input** staat standaard uit. Zie [](#keyboards-braille-input).
 - **UEB contractions** en **Abbreviations**: met het SandFly-toetsenbord typt spatie of Enter na een afkorting de tekst waarvoor die staat, zoals today voor td. **UEB contractions** staat standaard uit. Zie [](#keyboards-abbreviations).
 - **Autocorrectie**, **Woordsuggesties**, **Suggestie uitspreken**, **Enter typt de uitgesproken suggestie**, **Taal van de woordenlijst** en **Geleerde woorden verwijderen**: correcties en suggesties voor het woord dat met het SandFly-toetsenbord wordt getypt. **Autocorrectie** en **Woordsuggesties** staan standaard uit. Zie [](#keyboards-word-suggestions).
 - **Wachtwoordtekens uitspreken**: met het SandFly-toetsenbord zegt SandFly in wachtwoordvelden elk getypt, verwijderd of gepasseerd teken in plaats van "opsommingsteken". Standaard uit. Zie [](#keyboards-passwords).
@@ -384,6 +385,7 @@ Het SandFly-toetsenbord is een invoermethode voor fysieke toetsenborden. Het too
 - Shift die voor een toets wordt ingedrukt en losgelaten, wat die toets met Shift typt, zoals op BlackBerry-toetsenborden. Shift opnieuw indrukken en loslaten voor de toets annuleert dit.
 - Twee keer indrukken dat andere tekens typt, zoals G G voor ğ, en een punt voor spatie die twee keer wordt ingedrukt.
 - Afkortingen, waaronder de contracties van Unified English Braille, zoals td voor today.
+- Braille-invoer met zes toetsen van het toetsenbord.
 - Emoji zoeken en een symbolenlijst.
 - Bewerkingsmodus, waarin losse toetsen de cursor bewegen en selecteren, kopiëren, knippen en plakken.
 - Autocorrectie en woordsuggesties.
@@ -419,6 +421,29 @@ De eerste druk typt het teken van de toets. Een tweede druk op dezelfde toets bi
 Met **Twee keer spatie typt een punt** aan zet spatie die twee keer wordt ingedrukt na een letter of cijfer een punt en een spatie in de plaats van de eerste spatie.
 
 Twee keer indrukken werkt niet in wachtwoordvelden.
+
+#### Braille-invoer {#keyboards-braille-input}
+
+Met **Typen** > **Fysiek toetsenbord** > **Braille input** aan zijn zes toetsen van het fysieke toetsenbord brailletoetsen, en typt het SandFly-toetsenbord er braille mee. De cellen gaan door de brailletabel en het braillegraad van het brailletoetsenbord, dus kortschrift werkt zoals op het scherm. Zie [](#braille-keyboard-languages). Braille-invoer staat standaard uit.
+
+**Braille keys** bepaalt welke toetsen de punten zijn:
+
+- **Both hands: F D S J K L**, de standaard: F, D en S zijn punt 1, 2 en 3, en J, K en L zijn punt 4, 5 en 6, zoals op een Perkins-brailleschrijfmachine. A en puntkomma zijn punt 7 en 8.
+- **Left hand: Q W E A S D**: Q, W en E zijn punt 1, 2 en 3, en A, S en D zijn punt 4, 5 en 6.
+- **Right hand: Y U I H J K**: Y, U en I zijn punt 1, 2 en 3, en H, J en K zijn punt 4, 5 en 6.
+
+Het zijn de toetsen van een Amerikaans toetsenbord, welke indeling het toetsenbord ook typt.
+
+**Braille key presses** bepaalt hoe een cel wordt getypt:
+
+- **Keys together**, de standaard: druk de toetsen van een cel tegelijk in. De cel wordt getypt als de laatste ervan wordt losgelaten.
+- **One key at a time**: elke brailletoets voegt zijn punt aan de cel toe, en SandFly zegt de punten, zoals "dots 1 4". Een toets die opnieuw wordt ingedrukt haalt zijn punt weg. Spatie typt de cel; spatie zonder punten typt een spatie. Backspace maakt de cel leeg, en SandFly zegt "No dots". Toetsenborden die niet meerdere toetsen tegelijk registreren, zoals op sommige toetsenbordtelefoons, typen braille op deze manier.
+
+Spatie typt een spatie, en Backspace en Delete verwijderen. Enter en andere toetsen ronden het in braille getypte woord af en doen daarna wat ze doen, dus Enter verstuurt nog steeds een bericht of begint een nieuwe regel. Lettertoetsen die geen brailletoets zijn typen hun letter. Toetsen met Shift, Alt, Ctrl of een andere modificatietoets gaan naar de app en SandFly zoals zonder braille-invoer.
+
+**Turn braille input on or off**, in de categorie **Tekstverwerking** van de opdrachten, zet de instelling aan of uit, en SandFly zegt "Braille input on" of "Braille input off". Er is geen standaardsneltoets; wijs er een toe in **Sneltoetsen**.
+
+Cellen en woorden worden uitgesproken zoals **Echo van brailletoetsenbord** aangeeft. Zie [](#typing-keyboard-echo). Braille-invoer werkt in tekstvelden, niet in nummer-, telefoon- en datumvelden.
 
 #### Afkortingen {#keyboards-abbreviations}
 

@@ -997,6 +997,11 @@ object Commands {
           available = !FormFactorUtils.isAndroidWear(),
         )
         gesture(
+          R.string.shortcut_value_toggle_braille_input,
+          R.string.shortcut_toggle_braille_input,
+          available = !FormFactorUtils.isAndroidWear(),
+        )
+        gesture(
           R.string.shortcut_value_next_word_suggestion,
           R.string.shortcut_next_word_suggestion,
           available = !FormFactorUtils.isAndroidWear(),
