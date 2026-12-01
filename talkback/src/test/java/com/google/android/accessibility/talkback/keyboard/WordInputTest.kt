@@ -100,7 +100,7 @@ class WordInputTest {
     val deadline = System.currentTimeMillis() + 20_000
     while (System.currentTimeMillis() < deadline) {
       ShadowLooper.idleMainLooper()
-      if (WordData.suggester(context, WordLanguage.EN_US) != null) return
+      if (WordData.suggester(context, WordLanguage.EN_US, NO_SPELL_CHECK) != null) return
       Thread.sleep(20)
     }
     throw AssertionError("Word list not read")
@@ -383,7 +383,7 @@ class WordInputTest {
     assertTrue(input.onKeyDown(KeyEvent.KEYCODE_DPAD_DOWN, down(1_068), field))
     assertTrue(input.onKeyDown(KeyEvent.KEYCODE_ENTER, event(KeyEvent.KEYCODE_ENTER), field))
     // The first suggestion, not the second.
-    val first = WordData.suggester(context, WordLanguage.EN_US)!!.suggestions("keyb").first()
+    val first = WordData.suggester(context, WordLanguage.EN_US, NO_SPELL_CHECK)!!.suggestions("keyb").first()
     assertEquals("$first ", field.text.toString())
   }
 
@@ -407,5 +407,9 @@ class WordInputTest {
     assertFalse(input.takesKey(KeyEvent.KEYCODE_DPAD_DOWN))
     type(" ")
     assertEquals("teh keyb ", field.text.toString())
+  }
+
+  private companion object {
+    val NO_SPELL_CHECK = SpellChoice(SpellingSettings.Checker.OFF, null, false)
   }
 }

@@ -333,6 +333,18 @@ public class TalkBackPreferenceFilter {
     SANDFLY_KEYBOARD_DELETE_LEARNED_WORDS(
         R.string.pref_sandfly_keyboard_delete_learned_words_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_SPELL_CHECKER(
+        R.string.pref_sandfly_keyboard_spell_checker_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_SPELL_LANGUAGE(
+        R.string.pref_sandfly_keyboard_spell_language_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_DOWNLOAD_DICTIONARY(
+        R.string.pref_sandfly_keyboard_download_dictionary_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_DELETE_DICTIONARY(
+        R.string.pref_sandfly_keyboard_delete_dictionary_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     BRAILLE_DISPLAY(
         R.string.pref_brailledisplay_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDE_NO_BRAILLE_DISPLAY | HIDDEN_ON_XR),

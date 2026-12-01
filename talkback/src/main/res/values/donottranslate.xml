@@ -285,6 +285,54 @@
     <string name="pref_sandfly_keyboard_enter_types_suggestion_key" translatable="false">pref_sandfly_keyboard_enter_types_suggestion</string>
     <bool name="pref_sandfly_keyboard_enter_types_suggestion_default">false</bool>
     <string name="pref_sandfly_keyboard_delete_learned_words_key" translatable="false">pref_sandfly_keyboard_delete_learned_words</string>
+    <!-- Must match SpellingSettings.Checker's values. -->
+    <string name="pref_sandfly_keyboard_spell_checker_key" translatable="false">pref_sandfly_keyboard_spell_checker</string>
+    <string name="pref_sandfly_keyboard_spell_checker_default" translatable="false">system</string>
+    <string-array name="pref_sandfly_keyboard_spell_checker_values" translatable="false">
+        <item>system</item>
+        <item>dictionary</item>
+        <item>off</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_spell_checker_entries" translatable="false">
+        <item>@string/value_spell_checker_android</item>
+        <item>@string/value_spell_checker_dictionary</item>
+        <item>@string/value_spell_checker_off</item>
+    </string-array>
+    <!-- "word_list" is the word list language; the others are WordLanguage's codes. -->
+    <string name="pref_sandfly_keyboard_spell_language_key" translatable="false">pref_sandfly_keyboard_spell_language</string>
+    <string name="pref_sandfly_keyboard_spell_language_default" translatable="false">word_list</string>
+    <string-array name="pref_sandfly_keyboard_spell_language_values" translatable="false">
+        <item>word_list</item>
+        <item>en_us</item>
+        <item>en_gb</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>pt_br</item>
+        <item>pt_pt</item>
+        <item>hu</item>
+        <item>tr</item>
+        <item>ru</item>
+        <item>uk</item>
+        <item>ar</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_spell_language_entries" translatable="false">
+        <item>@string/value_spell_language_word_list</item>
+        <item>@string/word_language_en_us</item>
+        <item>@string/word_language_en_gb</item>
+        <item>@string/word_language_de</item>
+        <item>@string/word_language_es</item>
+        <item>@string/word_language_fr</item>
+        <item>@string/word_language_pt_br</item>
+        <item>@string/word_language_pt_pt</item>
+        <item>@string/word_language_hu</item>
+        <item>@string/word_language_tr</item>
+        <item>@string/word_language_ru</item>
+        <item>@string/word_language_uk</item>
+        <item>@string/word_language_ar</item>
+    </string-array>
+    <string name="pref_sandfly_keyboard_download_dictionary_key" translatable="false">pref_sandfly_keyboard_download_dictionary</string>
+    <string name="pref_sandfly_keyboard_delete_dictionary_key" translatable="false">pref_sandfly_keyboard_delete_dictionary</string>
     <!-- Must match WordLanguage's codes; "system" is the system language. -->
     <string-array name="pref_sandfly_keyboard_word_language_values" translatable="false">
         <item>system</item>

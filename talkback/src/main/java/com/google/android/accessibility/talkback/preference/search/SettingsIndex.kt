@@ -40,8 +40,8 @@ import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.ImageCaptioner
 import com.google.android.accessibility.talkback.actor.gemini.AiProviderPreferences
 import com.google.android.accessibility.talkback.commands.CommandFragment
-import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.commands.CommandMenuFragment
+import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.commands.CommandsFragment
 import com.google.android.accessibility.talkback.distribution.Distribution
 import com.google.android.accessibility.talkback.eventprocessor.OneUiVolumeKeys
@@ -51,6 +51,8 @@ import com.google.android.accessibility.talkback.gesture.GestureLayout
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
 import com.google.android.accessibility.talkback.keyboard.KeypadKeys
 import com.google.android.accessibility.talkback.keyboard.MuteKey
+import com.google.android.accessibility.talkback.keyboard.SpellDictionaries
+import com.google.android.accessibility.talkback.keyboard.SpellingSettings
 import com.google.android.accessibility.talkback.notificationlist.NotificationList
 import com.google.android.accessibility.talkback.notifications.NotificationXmlFragment
 import com.google.android.accessibility.talkback.notifications.SpokenSchedules
@@ -74,8 +76,8 @@ import com.google.android.accessibility.utils.PreferenceSettingsUtils
 import com.google.android.accessibility.utils.SettingsUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.monitor.InputDeviceMonitor
-import com.google.android.accessibility.utils.output.CapturePolicy
 import com.google.android.accessibility.utils.ocr.TesseractRecognizer
+import com.google.android.accessibility.utils.output.CapturePolicy
 import com.google.android.accessibility.utils.output.HapticPatternParser
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.concurrent.ExecutionException
@@ -475,6 +477,25 @@ object SettingsIndex {
     hideIf(
       !physicalKeyboard || wear || tv,
       R.string.pref_sandfly_keyboard_delete_learned_words_key,
+    )
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_spell_checker_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_spell_language_key)
+    // As TypingFragment shows them: with the downloaded dictionary chosen, Download dictionary
+    // until it is downloaded, then Delete dictionary.
+    val spellPrefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val spellLanguage = SpellingSettings.language(context, spellPrefs)
+    val dictionaryChosen =
+      SpellingSettings.checker(context, spellPrefs) == SpellingSettings.Checker.DICTIONARY &&
+        spellLanguage != null
+    val dictionaryDownloaded =
+      dictionaryChosen && SpellDictionaries.isDownloaded(context, spellLanguage!!)
+    hideIf(
+      !physicalKeyboard || wear || tv || !dictionaryChosen || dictionaryDownloaded,
+      R.string.pref_sandfly_keyboard_download_dictionary_key,
+    )
+    hideIf(
+      !physicalKeyboard || wear || tv || !dictionaryDownloaded,
+      R.string.pref_sandfly_keyboard_delete_dictionary_key,
     )
     hideIf(!physicalKeyboard || !KeypadKeys.isAvailable(), R.string.pref_keypad_letter_keys_key)
 
