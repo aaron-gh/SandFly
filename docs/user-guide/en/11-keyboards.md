@@ -380,6 +380,7 @@ With Sym as the SandFly key, the symbol layer of the keyboard isn't available fr
 - **Held keys type**: what a key held down types with the SandFly keyboard.
 - **Double-press characters**: what a key pressed twice types with the SandFly keyboard. See [](#keyboards-double-press).
 - **Double space types a period**: with the SandFly keyboard, Space pressed twice after a word types a period and a space. Off by default.
+- **UEB contractions** and **Abbreviations**: with the SandFly keyboard, Space or Enter after an abbreviation types the text it stands for, such as today for td. **UEB contractions** is off by default. See [](#keyboards-abbreviations).
 - **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language** and **Delete learned words**: corrections and suggestions for the word being typed with the SandFly keyboard. **Auto-correct** and **Word suggestions** are off by default. See [](#keyboards-word-suggestions).
 - **Speak password characters**: with the SandFly keyboard, in password fields, SandFly says each character typed, deleted or passed over instead of "bullet". Off by default. See [](#keyboards-passwords).
 - **Android physical keyboard settings**: opens the physical keyboard settings of Android, such as the keyboard layout.
@@ -392,6 +393,7 @@ The SandFly keyboard is an input method for physical keyboards. It shows no keys
 - Held keys that type the Alt character of the key or its capital letter.
 - Shift pressed and released before a key, which types that key with Shift, as on BlackBerry keyboards. Shift pressed and released again before the key cancels it.
 - Double presses that type other characters, such as G G for ğ, and a period for Space pressed twice.
+- Abbreviations, including the Unified English Braille contractions, such as td for today.
 - Emoji search and a symbol list.
 - Editing mode, in which single keys move the cursor and select, copy, cut and paste.
 - Auto-correct and word suggestions.
@@ -427,6 +429,19 @@ The first press types the character of the key. A second press of the same key w
 With **Double space types a period** on, Space pressed twice after a letter or digit puts a period and a space in place of the first space.
 
 Double presses don't apply in password fields.
+
+#### Abbreviations {#keyboards-abbreviations}
+
+With the SandFly keyboard, Space or Enter after an abbreviation puts the text it stands for in its place, and SandFly says the text. Punctuation can come between: td. followed by Space types "today. ".
+
+- **Typing** > **Physical keyboard** > **UEB contractions**, off by default: the Unified English Braille contractions, typed with the letters of their cells. These are the alphabetic wordsigns, such as b for but, c for can and x for it; ch for child, sh for shall, th for this, wh for which, ou for out, st for still and en for enough; and the shortforms, such as td for today, abv for above and brl for braille. A contraction cell within a shortform is typed as its letters: sch for such, shd for should, themvs for themselves. Contractions with cells that aren't letters, such as dots 5-6 + n for -ation, can't be typed. The shortforms bet, ben and alt are left out, as they are words of their own.
+- **Typing** > **Physical keyboard** > **Abbreviations** lists abbreviations you add. **Add an abbreviation** adds one: enter 1 to 32 letters in **Abbreviation**, and up to 500 characters on one line in **Text**. Select one for **Edit** or **Remove**. Your abbreviations come before the UEB contractions. To keep a contraction from expanding, add it with itself as its text, such as st for st.
+
+An abbreviation typed in lowercase expands as it is. One typed with a capital first letter expands only at the start of a sentence, with a capital: B for But. Abbreviations typed in capitals, such as TD, stay as typed. An abbreviation expands only after a space, an opening quote or bracket, or at the start of the text, so e.g. and 4th stay as typed. Wordsigns and shortforms take 's, 'd, 'll, 're and 've: y'll for you'll, x's for it's.
+
+To undo an expansion, press Backspace straight after it. The abbreviation comes back as typed, with the space, and SandFly says "td, expansion undone".
+
+With **Speak suggestion** on, the keyboard says the text of an abbreviation while you type it. **Auto-correct** leaves abbreviations as typed. Abbreviations aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions.
 
 #### Search emoji and choose symbols {#keyboards-emoji}
 

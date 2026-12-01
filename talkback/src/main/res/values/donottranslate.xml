@@ -249,6 +249,9 @@
     <string name="pref_sandfly_keyboard_double_press_key" translatable="false">pref_sandfly_keyboard_double_press_screen</string>
     <string name="pref_sandfly_keyboard_double_space_period_key" translatable="false">pref_sandfly_keyboard_double_space_period</string>
     <bool name="pref_sandfly_keyboard_double_space_period_default">false</bool>
+    <string name="pref_sandfly_keyboard_ueb_contractions_key" translatable="false">pref_sandfly_keyboard_ueb_contractions</string>
+    <bool name="pref_sandfly_keyboard_ueb_contractions_default">false</bool>
+    <string name="pref_sandfly_keyboard_abbreviations_key" translatable="false">pref_sandfly_keyboard_abbreviations_screen</string>
     <string name="pref_speak_password_characters_key" translatable="false">pref_speak_password_characters</string>
     <bool name="pref_speak_password_characters_default">false</bool>
     <string name="pref_sandfly_keyboard_autocorrect_key" translatable="false">pref_sandfly_keyboard_autocorrect</string>

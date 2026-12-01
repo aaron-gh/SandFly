@@ -140,11 +140,82 @@ class WordInputTest {
           ' ' -> KeyEvent.KEYCODE_SPACE
           '.' -> KeyEvent.KEYCODE_PERIOD
           ',' -> KeyEvent.KEYCODE_COMMA
+          '\'' -> KeyEvent.KEYCODE_APOSTROPHE
           in 'a'..'z' -> KeyEvent.KEYCODE_A + (c - 'a')
+          in 'A'..'Z' -> KeyEvent.KEYCODE_A + (c - 'A')
           else -> throw IllegalArgumentException("$c")
         }
-      press(keyCode)
+      press(keyCode, if (c in 'A'..'Z') KeyEvent.META_SHIFT_ON else 0)
     }
+  }
+
+  private fun uebOn() {
+    prefs.edit {
+      putBoolean(context.getString(R.string.pref_sandfly_keyboard_ueb_contractions_key), true)
+    }
+  }
+
+  @Test
+  fun uebContractionsExpandOnSpace() {
+    uebOn()
+    type("see y td ")
+    assertEquals("see you today ", field.text.toString())
+  }
+
+  @Test
+  fun contractionBeforePunctuationExpandsOnSpace() {
+    uebOn()
+    type("see y,")
+    assertEquals("see y,", field.text.toString())
+    type(" thanks td. ")
+    assertEquals("see you, thanks today. ", field.text.toString())
+  }
+
+  @Test
+  fun deleteGivesBackTheAbbreviation() {
+    uebOn()
+    type("see td ")
+    assertTrue(press(KeyEvent.KEYCODE_DEL))
+    assertEquals("see td ", field.text.toString())
+    type("x")
+    assertEquals("see td x", field.text.toString())
+  }
+
+  @Test
+  fun capitalContractionOnlyAtSentenceStartAndAcronymsStay() {
+    uebOn()
+    type("B plan B TD ")
+    assertEquals("But plan B TD ", field.text.toString())
+  }
+
+  @Test
+  fun abbreviationsWithAutoCorrectAndSuggestionsOff() {
+    prefs.edit {
+      remove(context.getString(R.string.pref_sandfly_keyboard_autocorrect_key))
+      remove(context.getString(R.string.pref_sandfly_keyboard_suggestions_key))
+    }
+    Abbreviations.write(prefs, listOf(Abbreviations.Entry("omw", "on my way")))
+    type("omw y'll e.g. ")
+    assertEquals("on my way y'll e.g. ", field.text.toString())
+    uebOn()
+    type("y'll ")
+    assertEquals("on my way y'll e.g. you'll ", field.text.toString())
+  }
+
+  @Test
+  fun noAbbreviationsInPasswordFields() {
+    uebOn()
+    start(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
+    type("td ")
+    assertEquals("td ", field.text.toString())
+  }
+
+  @Test
+  fun pauseSaysTheTextOfAnAbbreviation() {
+    uebOn()
+    type("tgr")
+    ShadowLooper.idleMainLooper(1_000, TimeUnit.MILLISECONDS)
+    assertEquals(listOf("together"), said)
   }
 
   @Test

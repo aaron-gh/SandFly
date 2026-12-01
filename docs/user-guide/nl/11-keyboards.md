@@ -370,6 +370,7 @@ Met Sym als SandFly-toets is de symboollaag van het toetsenbord niet beschikbaar
 - **Invoer bij ingedrukte toets**: wat een vastgehouden toets typt met het SandFly-toetsenbord.
 - **Tekens bij twee keer drukken**: wat een twee keer ingedrukte toets typt met het SandFly-toetsenbord. Zie [](#keyboards-double-press).
 - **Twee keer spatie typt een punt**: met het SandFly-toetsenbord typt spatie die twee keer na een woord wordt ingedrukt een punt en een spatie. Standaard uit.
+- **UEB contractions** en **Abbreviations**: met het SandFly-toetsenbord typt spatie of Enter na een afkorting de tekst waarvoor die staat, zoals today voor td. **UEB contractions** staat standaard uit. Zie [](#keyboards-abbreviations).
 - **Autocorrectie**, **Woordsuggesties**, **Suggestie uitspreken**, **Enter typt de uitgesproken suggestie**, **Taal van de woordenlijst** en **Geleerde woorden verwijderen**: correcties en suggesties voor het woord dat met het SandFly-toetsenbord wordt getypt. **Autocorrectie** en **Woordsuggesties** staan standaard uit. Zie [](#keyboards-word-suggestions).
 - **Wachtwoordtekens uitspreken**: met het SandFly-toetsenbord zegt SandFly in wachtwoordvelden elk getypt, verwijderd of gepasseerd teken in plaats van "opsommingsteken". Standaard uit. Zie [](#keyboards-passwords).
 - **Android-instellingen voor fysiek toetsenbord**: opent de instellingen voor het fysieke toetsenbord van Android, zoals de toetsenbordindeling.
@@ -382,6 +383,7 @@ Het SandFly-toetsenbord is een invoermethode voor fysieke toetsenborden. Het too
 - Vastgehouden toetsen die het Alt-teken van de toets typen, of de hoofdletter ervan.
 - Shift die voor een toets wordt ingedrukt en losgelaten, wat die toets met Shift typt, zoals op BlackBerry-toetsenborden. Shift opnieuw indrukken en loslaten voor de toets annuleert dit.
 - Twee keer indrukken dat andere tekens typt, zoals G G voor ğ, en een punt voor spatie die twee keer wordt ingedrukt.
+- Afkortingen, waaronder de contracties van Unified English Braille, zoals td voor today.
 - Emoji zoeken en een symbolenlijst.
 - Bewerkingsmodus, waarin losse toetsen de cursor bewegen en selecteren, kopiëren, knippen en plakken.
 - Autocorrectie en woordsuggesties.
@@ -417,6 +419,19 @@ De eerste druk typt het teken van de toets. Een tweede druk op dezelfde toets bi
 Met **Twee keer spatie typt een punt** aan zet spatie die twee keer wordt ingedrukt na een letter of cijfer een punt en een spatie in de plaats van de eerste spatie.
 
 Twee keer indrukken werkt niet in wachtwoordvelden.
+
+#### Afkortingen {#keyboards-abbreviations}
+
+Met het SandFly-toetsenbord zet spatie of Enter na een afkorting de tekst waarvoor die staat ervoor in de plaats, en SandFly spreekt die tekst uit. Er mag leesteken tussen staan: td. gevolgd door spatie typt "today. ".
+
+- **Typen** > **Fysiek toetsenbord** > **UEB contractions**, standaard uit: de contracties van Unified English Braille, getypt met de letters van hun cellen. Dit zijn de alfabetische woordtekens, zoals b voor but, c voor can en x voor it; ch voor child, sh voor shall, th voor this, wh voor which, ou voor out, st voor still en en voor enough; en de shortforms, zoals td voor today, abv voor above en brl voor braille. Een contractiecel in een shortform wordt als zijn letters getypt: sch voor such, shd voor should, themvs voor themselves. Contracties met cellen die geen letters zijn, zoals punten 5-6 + n voor -ation, kunnen niet worden getypt. De shortforms bet, ben en alt zijn weggelaten, omdat het eigen woorden zijn.
+- **Typen** > **Fysiek toetsenbord** > **Abbreviations** toont de afkortingen die je toevoegt. **Add an abbreviation** voegt er een toe: voer 1 tot 32 letters in bij **Abbreviation**, en maximaal 500 tekens op één regel bij **Text**. Selecteer een afkorting voor **Bewerken** of **Verwijderen**. Je eigen afkortingen gaan voor de UEB contractions. Voeg een contractie toe met zichzelf als tekst, zoals st voor st, om te voorkomen dat die wordt uitgeschreven.
+
+Een afkorting in kleine letters wordt uitgeschreven zoals die is. Een afkorting met een hoofdletter vooraan wordt alleen aan het begin van een zin uitgeschreven, met een hoofdletter: B voor But. Afkortingen in hoofdletters, zoals TD, blijven zoals getypt. Een afkorting wordt alleen uitgeschreven na een spatie, een openend aanhalingsteken of haakje, of aan het begin van de tekst, dus e.g. en 4th blijven zoals getypt. Woordtekens en shortforms nemen 's, 'd, 'll, 're en 've aan: y'll voor you'll, x's voor it's.
+
+Druk direct na het uitschrijven op Backspace om het ongedaan te maken. De afkorting komt terug zoals getypt, met de spatie, en SandFly zegt "td, expansion undone".
+
+Met **Suggestie uitspreken** aan spreekt het toetsenbord de tekst van een afkorting uit terwijl je die typt. **Autocorrectie** laat afkortingen zoals getypt. Afkortingen worden niet gebruikt in wachtwoord-, e-mailadres-, webadres- en nummervelden, en ook niet in velden die zijn gemarkeerd voor geen suggesties.
 
 #### Emoji zoeken en symbolen kiezen {#keyboards-emoji}
 

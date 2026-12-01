@@ -4833,6 +4833,10 @@
     <string name="title_pref_sandfly_keyboard_double_press">Double-press characters</string>
     <!-- Typing > Physical keyboard: with the SandFly keyboard, Space pressed twice after a word types a period and a space. -->
     <string name="title_pref_sandfly_keyboard_double_space_period">Double space types a period</string>
+    <!-- Typing > Physical keyboard: with the SandFly keyboard, Space or Enter after the letters of a Unified English Braille (UEB) contraction, such as b or td, types the word it stands for, such as "but" or "today". -->
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB contractions</string>
+    <!-- Typing > Physical keyboard: screen listing abbreviations that the user adds, each with the text that Space or Enter after it types in its place with the SandFly keyboard. -->
+    <string name="title_pref_sandfly_keyboard_abbreviations">Abbreviations</string>
     <!-- Typing > Physical keyboard: with the SandFly keyboard, in a password field, SandFly speaks each character typed, deleted or passed over by the cursor, instead of "bullet". -->
     <string name="title_pref_speak_password_characters">Speak password characters</string>
     <!-- Typing > Physical keyboard: with the SandFly keyboard, a misspelled word is replaced with its correction when Space, punctuation or Enter is typed after it. -->
@@ -4899,6 +4903,20 @@
     <string name="double_press_enter_key">Enter one character</string>
     <!-- Double-press characters, Add a key dialog: error when the field for what the double press types is empty or longer than 16 characters. -->
     <string name="double_press_enter_characters">Enter 1 to 16 characters</string>
+    <!-- Abbreviations: button that adds an abbreviation with the text it stands for. -->
+    <string name="abbreviation_add">Add an abbreviation</string>
+    <!-- Abbreviations: an abbreviation and the text it stands for, such as "omw: on my way". -->
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <!-- Abbreviations, Add an abbreviation dialog: label of the field for the abbreviation. -->
+    <string name="abbreviation_abbreviation">Abbreviation</string>
+    <!-- Abbreviations, Add an abbreviation dialog: label of the field for the text the abbreviation stands for. -->
+    <string name="abbreviation_text">Text</string>
+    <!-- Abbreviations, Add an abbreviation dialog: error when the abbreviation field doesn't hold 1 to 32 letters. Apostrophes may follow the first letter. -->
+    <string name="abbreviation_enter_abbreviation">Enter 1 to 32 letters</string>
+    <!-- Abbreviations, Add an abbreviation dialog: error when the text field is empty, longer than 500 characters or has a line break. -->
+    <string name="abbreviation_enter_text">Enter 1 to 500 characters on one line</string>
+    <!-- Spoken when Backspace right after an abbreviation was expanded puts back the abbreviation as typed, such as "td, expansion undone". -->
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, expansion undone</string>
     <!-- Command: in a text field, opens a list of emoji found by typing words of their names. -->
     <string name="shortcut_search_emoji">Search emoji</string>
     <!-- Command: in a text field, opens a list of symbols to type, found by typing words of their names. -->

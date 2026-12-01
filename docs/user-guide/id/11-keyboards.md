@@ -370,6 +370,7 @@ Jika Sym menjadi tombol SandFly, lapisan simbol keyboard tidak tersedia dari Sym
 - **Ketikan tombol yang ditahan**: karakter yang diketik saat tombol ditahan dengan Keyboard SandFly.
 - **Karakter saat tombol ditekan dua kali**: karakter yang diketik saat tombol ditekan dua kali dengan Keyboard SandFly. Lihat [](#keyboards-double-press).
 - **Spasi dua kali mengetikkan titik**: dengan Keyboard SandFly, Spasi yang ditekan dua kali setelah sebuah kata mengetikkan titik dan spasi. Nonaktif secara default.
+- **UEB contractions** dan **Abbreviations**: dengan Keyboard SandFly, Spasi atau Enter setelah singkatan mengetikkan teks yang diwakilinya, seperti today untuk td. **UEB contractions** nonaktif secara default. Lihat [](#keyboards-abbreviations).
 - **Koreksi otomatis**, **Saran kata**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, dan **Hapus kata yang dipelajari**: koreksi dan saran untuk kata yang sedang diketik dengan Keyboard SandFly. **Koreksi otomatis** dan **Saran kata** nonaktif secara default. Lihat [](#keyboards-word-suggestions).
 - **Ucapkan karakter sandi**: dengan Keyboard SandFly, di kolom sandi, SandFly mengucapkan setiap karakter yang diketik, dihapus, atau dilewati, alih-alih "butir". Nonaktif secara default. Lihat [](#keyboards-passwords).
 - **Setelan keyboard fisik Android**: membuka setelan keyboard fisik Android, seperti tata letak keyboard.
@@ -382,6 +383,7 @@ Keyboard SandFly adalah metode input untuk keyboard fisik. Keyboard ini tidak me
 - Tombol yang ditahan untuk mengetikkan karakter Alt tombol tersebut atau huruf kapitalnya.
 - Shift yang ditekan lalu dilepas sebelum sebuah tombol, sehingga tombol itu diketik dengan Shift, seperti di keyboard BlackBerry. Menekan dan melepas Shift sekali lagi sebelum tombol itu membatalkannya.
 - Penekanan dua kali untuk mengetikkan karakter lain, seperti G G untuk ğ, dan titik untuk Spasi yang ditekan dua kali.
+- Singkatan, termasuk kontraksi Unified English Braille, seperti td untuk today.
 - Pencarian emoji dan daftar simbol.
 - Mode pengeditan, tempat tombol tunggal memindahkan kursor serta memilih, menyalin, memotong, dan menempel.
 - Koreksi otomatis dan saran kata.
@@ -417,6 +419,19 @@ Tekanan pertama mengetikkan karakter tombol tersebut. Jika Anda menekan tombol y
 Saat **Spasi dua kali mengetikkan titik** aktif, Spasi yang ditekan dua kali setelah huruf atau angka mengganti spasi pertama dengan titik dan spasi.
 
 Penekanan dua kali tidak berlaku di kolom sandi.
+
+#### Singkatan {#keyboards-abbreviations}
+
+Dengan Keyboard SandFly, Spasi atau Enter setelah singkatan menggantinya dengan teks yang diwakilinya, dan SandFly mengucapkan teks itu. Tanda baca boleh ada di antaranya: td. lalu Spasi mengetikkan "today. ".
+
+- **Mengetik** > **Keyboard fisik** > **UEB contractions**, nonaktif secara default: kontraksi Unified English Braille, diketik dengan huruf sel-selnya. Ini mencakup wordsign alfabet, seperti b untuk but, c untuk can, dan x untuk it; ch untuk child, sh untuk shall, th untuk this, wh untuk which, ou untuk out, st untuk still, dan en untuk enough; serta shortform, seperti td untuk today, abv untuk above, dan brl untuk braille. Sel kontraksi di dalam shortform diketik sebagai hurufnya: sch untuk such, shd untuk should, themvs untuk themselves. Kontraksi dengan sel yang bukan huruf, seperti titik 5-6 + n untuk -ation, tidak dapat diketik. Shortform bet, ben, dan alt tidak disertakan karena merupakan kata tersendiri.
+- **Mengetik** > **Keyboard fisik** > **Abbreviations** mencantumkan singkatan yang Anda tambahkan. **Add an abbreviation** menambahkan satu: masukkan 1 hingga 32 huruf di **Abbreviation**, dan hingga 500 karakter dalam satu baris di **Text**. Pilih singkatan untuk **Edit** atau **Hapus**. Singkatan Anda didahulukan dari UEB contractions. Agar sebuah kontraksi tidak diperluas, tambahkan kontraksi itu dengan dirinya sendiri sebagai teks, seperti st untuk st.
+
+Singkatan yang diketik dengan huruf kecil diperluas apa adanya. Singkatan yang diketik dengan huruf kapital di awal hanya diperluas di awal kalimat, dengan huruf kapital: B untuk But. Singkatan yang diketik dengan huruf kapital semua, seperti TD, tetap seperti yang diketik. Singkatan hanya diperluas setelah spasi, tanda kutip atau kurung buka, atau di awal teks, sehingga e.g. dan 4th tetap seperti yang diketik. Wordsign dan shortform dapat diikuti 's, 'd, 'll, 're, dan 've: y'll untuk you'll, x's untuk it's.
+
+Untuk membatalkan perluasan, tekan Backspace tepat setelahnya. Singkatan kembali seperti yang diketik, dengan spasinya, dan SandFly mengucapkan "td, expansion undone".
+
+Dengan **Ucapkan saran** aktif, keyboard mengucapkan teks singkatan saat Anda mengetiknya. **Koreksi otomatis** membiarkan singkatan seperti yang diketik. Singkatan tidak digunakan di kolom sandi, alamat email, alamat web, dan angka, maupun di kolom yang ditandai tanpa saran.
 
 #### Menelusuri emoji dan memilih simbol {#keyboards-emoji}
 
