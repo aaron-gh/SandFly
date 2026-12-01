@@ -64,7 +64,7 @@ public final class VoiceProfileSample {
     ContentResolver resolver = context.getContentResolver();
     float rateFactor = Secure.getInt(resolver, Secure.TTS_DEFAULT_RATE, 100) / 100f;
     float pitchFactor = Secure.getInt(resolver, Secure.TTS_DEFAULT_PITCH, 100) / 100f;
-    voice.speak(UTTERANCE_ID, text, rateFactor, pitchFactor, onFailed);
+    voice.speak(UTTERANCE_ID, text, rateFactor, pitchFactor, /* usage= */ null, onFailed);
   }
 
   /** Stops the sample being said. */

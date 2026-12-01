@@ -1101,20 +1101,47 @@ public class FailoverTextToSpeech {
   /**
    * The volume the caller of a call is said at, the accessibility, media or ring one, or null for
    * the speech volume. The call volume is left out: it plays on the earpiece when no headset is
-   * connected.
+   * connected. During a call, the caller is said at the speech volume.
    */
   public static @Nullable String callerStream(Context context) {
     String chosen =
         SharedPreferencesUtils.getSharedPreferences(context)
             .getString(PREF_CALLER_STREAM_KEY, null);
-    return chosen != null && STREAM_VALUES.contains(chosen) && !STREAM_VALUE_CALL.equals(chosen)
+    if (chosen == null) {
+      return null;
+    }
+    AudioManager audioManager = context.getSystemService(AudioManager.class);
+    int mode = audioManager == null ? AudioManager.MODE_NORMAL : AudioModes.current(audioManager);
+    return callerStreamFor(chosen, mode);
+  }
+
+  /**
+   * The volume the caller is said at with Caller volume set to {@code chosen} in audio mode {@code
+   * audioMode}, or null for the speech volume: only while no call has the audio mode, as while the
+   * call rings.
+   */
+  @VisibleForTesting
+  static @Nullable String callerStreamFor(@Nullable String chosen, int audioMode) {
+    if (chosen == null || !STREAM_VALUES.contains(chosen) || STREAM_VALUE_CALL.equals(chosen)) {
+      return null;
+    }
+    return audioMode == AudioManager.MODE_NORMAL || audioMode == AudioManager.MODE_RINGTONE
         ? chosen
         : null;
   }
 
   /** The audio usage a text is said with, if it has one of its own. */
   private static @Nullable Integer usageOf(@Nullable Bundle bundle) {
-    String usage = bundle == null ? null : bundle.getString(SPEECH_PARAM_USAGE);
+    return parseUsage(bundle == null ? null : bundle.getString(SPEECH_PARAM_USAGE));
+  }
+
+  /** The audio usage a text is said with, if it has one of its own, from the speech params. */
+  @VisibleForTesting
+  static @Nullable Integer usageOf(@Nullable Map<String, String> params) {
+    return parseUsage(params == null ? null : params.get(SPEECH_PARAM_USAGE));
+  }
+
+  private static @Nullable Integer parseUsage(@Nullable String usage) {
     if (usage == null) {
       return null;
     }
@@ -1416,6 +1443,7 @@ public class FailoverTextToSpeech {
         text,
         EmojiSpeech.rate() * defaultRate,
         defaultPitch,
+        usageOf(params),
         () ->
             speakNow(
                 text,
@@ -1489,6 +1517,7 @@ public class FailoverTextToSpeech {
         text,
         rateFactor * defaultRate,
         pitchFactor * defaultPitch,
+        usageOf(params),
         () ->
             speakNow(
                 text,
@@ -2877,18 +2906,7 @@ public class FailoverTextToSpeech {
             suspendQueue.clear();
             for (SpeakRequest speakRequest : suspendQueueCopy) {
               LogUtils.d(TAG, "consume suspend queue speakRequest= %s: ", speakRequest);
-              mHandler.post(
-                  () -> {
-                    if (isReady()) {
-                      // The bundle carries the parameters of a language the engine isn't set to,
-                      // so the engine's language isn't set here, on the main thread.
-                      ttsSpeak(
-                          speakRequest.text,
-                          speakRequest.queueMode,
-                          speakRequest.bundle,
-                          utteranceId);
-                    }
-                  });
+              mHandler.post(() -> speakSuspended(speakRequest));
             }
             mHandler.onUtteranceCompleted(utteranceId, /* success= */ true);
           } else if (state == SpeechCachePlayer.STATE_STOPPED) {
@@ -2898,6 +2916,22 @@ public class FailoverTextToSpeech {
       };
 
   private final List<SpeakRequest> suspendQueue = Collections.synchronizedList(new ArrayList<>());
+
+  /**
+   * Speaks a request that waited for cached speech, under its own utterance ID, so that its own
+   * start and end are reported. One the engine can't take is reported interrupted.
+   */
+  private void speakSuspended(SpeakRequest request) {
+    if (isReady()) {
+      // The bundle carries the parameters of a language the engine isn't set to, so the engine's
+      // language isn't set here, on the main thread.
+      if (ttsSpeak(request.text, request.queueMode, request.bundle, request.utteranceId)
+          == TextToSpeech.SUCCESS) {
+        return;
+      }
+    }
+    utteranceProgressCallback.onStop(request.utteranceId, true);
+  }
 
   /**
    * Speaks the text with cache if possible, otherwiase fallback to {@link
@@ -2925,7 +2959,7 @@ public class FailoverTextToSpeech {
       utteranceTexts.put(utteranceId, text);
     }
     SpeechCacheManager speechCacheManager = usableSpeechCache();
-    if (speechCacheManager == null || usageOf(bundle) != null) {
+    if (speechCacheManager == null) {
       return speakInChunks(text, queueMode, bundle, utteranceId, locale);
     }
 
@@ -2935,33 +2969,28 @@ public class FailoverTextToSpeech {
         SpeakRequest speakRequest = new SpeakRequest(locale, text, queueMode, bundle, utteranceId);
         suspendQueue.add(speakRequest);
         return TextToSpeech.SUCCESS;
-      } else {
-        LogUtils.d(
-            TAG,
-            "speaking cache, speak %s now and clean queue size %s: ",
-            utteranceId,
-            suspendQueue.size());
-        notifyInterruptedForSuspendQueue();
-        // speak next speech immediately
-        if (speechCacheManager.speakWithSpeechCachePlayer(
-            utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
-          engineRequests.incrementAndGet();
-          tts.speak("", SPEECH_FLUSH_ALL, null);
-          return TextToSpeech.SUCCESS;
-        }
-        LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
-        return speakInChunks(text, queueMode, bundle, utteranceId, locale);
       }
-    } else {
-      if (speechCacheManager.speakWithSpeechCachePlayer(
-          utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
-        engineRequests.incrementAndGet();
-        tts.speak("", SPEECH_FLUSH_ALL, null);
-        return TextToSpeech.SUCCESS;
-      }
-      LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
-      return speakInChunks(text, queueMode, bundle, utteranceId, locale);
+      LogUtils.d(
+          TAG,
+          "speaking cache, speak %s now and clean queue size %s: ",
+          utteranceId,
+          suspendQueue.size());
+      notifyInterruptedForSuspendQueue();
     }
+    if (usageOf(bundle) != null) {
+      // Text with an audio usage of its own, such as the caller of a call, isn't played from the
+      // cache, whose player has the usage of SandFly's speech. It still stops the cached speech.
+      if (queueMode != TextToSpeech.QUEUE_ADD) {
+        speechCacheManager.stopSpeaking();
+      }
+    } else if (speechCacheManager.speakWithSpeechCachePlayer(
+        utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
+      engineRequests.incrementAndGet();
+      tts.speak("", SPEECH_FLUSH_ALL, null);
+      return TextToSpeech.SUCCESS;
+    }
+    LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
+    return speakInChunks(text, queueMode, bundle, utteranceId, locale);
   }
 
   /** Marks the utterance ID of one piece of a split utterance. */

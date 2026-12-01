@@ -89,7 +89,9 @@ object NotificationReader {
   const val KEY_POPUP_OVER_SPEECH = "pref_popup_over_speech"
   /** Whether a popup waits for the one before it, or replaces it. On by default. */
   const val KEY_POPUP_QUEUE = "pref_popup_queue"
-  /** Whether the result of a command waits for the one before it, or interrupts it. On by default. */
+  /**
+   * Whether the result of a command waits for the one before it, or interrupts it. On by default.
+   */
   const val KEY_COMMAND_QUEUE = "pref_command_feedback_queue"
   private const val LANGUAGE_WAIT_MS = 600L
   private const val MAX_REPEATING = 10
@@ -1312,7 +1314,10 @@ object NotificationReader {
    * popups. The speech controller does the muting, the filters, the history and the queue; this
    * says the text of an item in the profile's voice, and stops only what it said itself.
    */
-  private class FeedbackVoice(private val voiceKey: String, private val overSpeechKey: String?) : CommandVoice {
+  private class FeedbackVoice(
+    private val voiceKey: String,
+    private val overSpeechKey: String?,
+  ) : CommandVoice {
     private fun chosenVoice(): NotificationVoice? {
       val context = context ?: return null
       val id = SharedPreferencesUtils.getSharedPreferences(context).getString(voiceKey, null).orEmpty()
@@ -1336,7 +1341,12 @@ object NotificationReader {
       return SharedPreferencesUtils.getSharedPreferences(context).getBoolean(overSpeechKey, false)
     }
 
-    override fun say(text: CharSequence, group: Int, usage: Int?, callback: CommandVoice.Callback?) {
+    override fun say(
+      text: CharSequence,
+      group: Int,
+      usage: Int?,
+      callback: CommandVoice.Callback?,
+    ) {
       val voice = chosenVoice()
       if (voice == null) {
         callback?.onUnavailable()
@@ -1388,7 +1398,10 @@ object NotificationReader {
   /** The voice profile chosen for popups, for [SpeechControllerImpl]. */
   @JvmField val popupVoice: CommandVoice = FeedbackVoice(KEY_POPUP_VOICE, KEY_POPUP_OVER_SPEECH)
 
-  /** The voice profile chosen for the caller of an incoming call, for [SpeechControllerImpl]. It waits in the queue. */
+  /**
+   * The voice profile chosen for the caller of an incoming call, for [SpeechControllerImpl]. It
+   * waits in the queue.
+   */
   @JvmField val callerVoice: CommandVoice = FeedbackVoice(KEY_CALLER_VOICE, null)
 
   /**

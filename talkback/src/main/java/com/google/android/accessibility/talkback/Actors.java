@@ -334,7 +334,7 @@ class Actors {
             .getBoolean(NotificationReader.KEY_COMMAND_QUEUE, true)) {
       return options;
     }
-    // A copy: options such as TextEditActor.SPEAK_OPTIONS are shared instances.
+    // A copy: the caller may reuse its options, as a constant shared by several commands.
     return options
         .copy()
         .setUtteranceGroup(SpeechControllerImpl.UTTERANCE_GROUP_COMMAND_FEEDBACK)
