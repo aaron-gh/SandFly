@@ -1298,6 +1298,8 @@ object Commands {
           R.string.shortcut_previous_gesture_profile,
         )
         gesture(R.string.shortcut_value_app_gestures_for_app, R.string.shortcut_app_gestures_for_app)
+        gesture(R.string.shortcut_value_list_gestures, R.string.shortcut_list_gestures)
+        gesture(R.string.shortcut_value_list_app_gestures, R.string.shortcut_list_app_gestures)
         gesture(R.string.shortcut_value_settings_profiles, R.string.shortcut_settings_profiles)
         gesture(
           R.string.shortcut_value_next_settings_profile,

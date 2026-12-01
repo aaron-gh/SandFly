@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.commands
 
+import android.app.Activity
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -230,10 +231,7 @@ class CommandFragment : TalkbackBaseFragment() {
    * app is in front.
    */
   private fun runCommand(command: Commands.Command) {
-    val value = command.value
-    requireActivity().moveTaskToBack(true)
-    Handler(Looper.getMainLooper())
-      .postDelayed({ TalkBackService.getInstance()?.performCommand(value) }, RUN_DELAY_MS)
+    runInAppBehind(requireActivity(), command.value)
   }
 
   /** Adds Add to SandFly menu, or Remove from SandFly menu while [command] is in it. */
@@ -513,8 +511,18 @@ class CommandFragment : TalkbackBaseFragment() {
     const val ARG_COMMAND = "command"
 
     private const val GESTURES = "gestures"
-
-    /** How long Run command waits for the app shown before to come to the front. */
-    private const val RUN_DELAY_MS = 1000L
   }
+}
+
+/** How long Run command waits for the app shown before to come to the front. */
+private const val RUN_DELAY_MS = 1000L
+
+/**
+ * Leaves SandFly settings, which [activity] shows, bringing back the app shown before, and runs the
+ * command [value] there once that app is in front.
+ */
+internal fun runInAppBehind(activity: Activity, value: String) {
+  activity.moveTaskToBack(true)
+  Handler(Looper.getMainLooper())
+    .postDelayed({ TalkBackService.getInstance()?.performCommand(value) }, RUN_DELAY_MS)
 }

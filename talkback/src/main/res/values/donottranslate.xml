@@ -4502,6 +4502,8 @@
   <item type="id" name="group_braille_command_profile" />
   <item type="id" name="gesture_profile_menu" />
   <string name="shortcut_value_app_gestures_for_app" translatable="false">APP_GESTURES_FOR_APP</string>
+  <string name="shortcut_value_list_gestures" translatable="false">LIST_GESTURES</string>
+  <string name="shortcut_value_list_app_gestures" translatable="false">LIST_APP_GESTURES</string>
   <string name="pref_show_context_menu_app_gestures_setting_key" translatable="false">pref_app_gestures_menu_setting_key</string>
   <bool name="pref_show_context_menu_app_gestures_default">true</bool>
   <item type="id" name="app_gestures_menu" />

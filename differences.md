@@ -362,6 +362,8 @@ Under **Gestures** > **Shake**, **Shake** runs a command when you shake the phon
 
 **Gestures** > **Gestures in apps** gives a gesture or keyboard shortcut a different command while one app is in front. In the notification shade, quick settings and the lock screen, the gestures of the System UI app apply. **Unassigned** makes the gesture do nothing in the app. The **Gestures for this app** command, in the SandFly menu by default, opens the screen of the app in front.
 
+The **List gestures** command, in the **SandFly** category, lists the gestures that run a command in the gesture profile in use, by the categories of the **Gestures** screen, each with its command. **List gestures in this app** lists the gestures that **Gestures in apps** gives the app in front. Activating a gesture in either list runs its command in the app.
+
 ### Gesture profiles
 
 A gesture profile is a set of gestures that run other commands while the profile is in use. To add one, go to **Gestures** > **Gesture profiles** and choose **Add gesture profile**. Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, or in a script. A gesture set to a command runs that command, before gestures in apps and scripts. While the reading control is **Rows and columns**, swipe left and swipe right still move by column. Profiles also have **Rename**, **Move up**, **Move down**, **Export to file** and **Delete gesture profile**, and a **Recognize swipes before lifting** switch of their own.

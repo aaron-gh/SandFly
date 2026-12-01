@@ -115,6 +115,7 @@ import com.google.android.accessibility.talkback.Feedback.TriggerIntent.Action;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.commands.AppGestureFragment;
+import com.google.android.accessibility.talkback.commands.GestureListFragment;
 import com.google.android.accessibility.talkback.commands.ButtonCommands;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.TalkBackService;
@@ -1128,6 +1129,15 @@ public class GestureController {
       selectorController.changeReadingControlList(eventId, /* isNext= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_app_gestures_for_app))) {
       result = AppGestureFragment.open(service, AppGestures.appShown());
+    } else if (action.equals(service.getString(R.string.shortcut_value_list_gestures))) {
+      result = GestureListFragment.open(service, /* packageName= */ null);
+    } else if (action.equals(service.getString(R.string.shortcut_value_list_app_gestures))) {
+      String app = AppGestures.appShown();
+      if (GestureListFragment.hasAppGestures(service, app)) {
+        result = GestureListFragment.open(service, app);
+      } else {
+        speak(service.getString(R.string.list_app_gestures_none));
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_settings_profiles))) {
       result = menuManager.showMenu(SETTINGS_PROFILE, eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_previous_settings_profile))) {
