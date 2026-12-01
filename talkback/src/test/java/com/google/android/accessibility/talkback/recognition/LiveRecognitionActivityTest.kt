@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.recognition
 
 import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -27,6 +28,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
@@ -62,6 +64,35 @@ class LiveRecognitionActivityTest {
     assertFalse(controller.get().isEnabled(RecognitionMode.TEXT))
     controller.pause().stop().destroy()
   }
+
+  @Test fun torchCheckBoxIsDisabledWhileTheCameraIsOff() {
+    shadowOf(RuntimeEnvironment.getApplication().packageManager)
+      .setSystemFeature(PackageManager.FEATURE_CAMERA_FLASH, true)
+    val controller = Robolectric.buildActivity(LiveRecognitionActivity::class.java).setup()
+    val activity = controller.get()
+    val torch = checkBox(activity, R.string.live_recognition_torch)
+    assertNotNull(torch)
+    assertFalse(torch!!.isEnabled)
+    assertFalse(torch.isChecked)
+    val auto = checkBox(activity, R.string.title_pref_picture_framing_torch)
+    assertNotNull(auto)
+    assertFalse(auto!!.isChecked)
+    controller.pause().stop().destroy()
+  }
+
+  @Test fun noTorchControlsWithoutAFlash() {
+    shadowOf(RuntimeEnvironment.getApplication().packageManager)
+      .setSystemFeature(PackageManager.FEATURE_CAMERA_FLASH, false)
+    val controller = Robolectric.buildActivity(LiveRecognitionActivity::class.java).setup()
+    val activity = controller.get()
+    assertNull(checkBox(activity, R.string.live_recognition_torch))
+    assertNull(checkBox(activity, R.string.title_pref_picture_framing_torch))
+    controller.pause().stop().destroy()
+  }
+
+  private fun checkBox(activity: LiveRecognitionActivity, text: Int): CheckBox? =
+    descendants(activity.window.decorView).filterIsInstance<CheckBox>()
+      .firstOrNull { it.text == activity.getString(text) }
 
   private fun descendants(view: View): Sequence<View> = sequence {
     yield(view)

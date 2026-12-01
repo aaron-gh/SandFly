@@ -238,6 +238,8 @@ Each mode turns on and off by itself, with a check box on the screen:
 
 The status line says **Camera on** or **Camera off**. SandFly asks for the camera permission the first time a mode needs it.
 
+On devices with a camera flash, two check boxes follow the modes. See [](#descriptions-live-recognition-torch).
+
 Descriptions can be wrong. Don't rely on them to move around safely. People and doors are described from the image only, without distances.
 
 #### Use Live recognition {#descriptions-live-recognition-use}
@@ -252,6 +254,15 @@ While the screen is open:
 - Two-finger scrub: turns off every mode and closes the screen.
 
 Results are read with the SandFly voice, also while other audio plays. The microphone is used only by **Dictate question**. Leaving the screen, locking the phone, pausing SandFly or turning off every mode turns off the camera.
+
+#### Torch {#descriptions-live-recognition-torch}
+
+The Live recognition screen has two check boxes for the torch of the rear camera. They are only on devices with a camera flash.
+
+- **Torch**: turns the torch on or off while the camera is on. It can't be checked while the camera is off. The torch stays as set until the camera turns off, or until **Light level** or **Light level tone** is turned on.
+- **Turn on the torch when dark** (off by default): while the camera is on, SandFly turns on the torch when the light sensor reads less than 10 lux, and turns it off when the reading reaches 50 lux. SandFly says "Torch, on" or "Torch, off" when it does. Choosing **Torch** by hand stops this until the camera turns off. The torch doesn't turn on by itself while **Light level** or **Light level tone** is on, as the light of the torch changes what they measure, and turning on one of them turns the torch off.
+
+The torch turns off with the camera: when the screen is left, the phone is locked, SandFly is paused or stops, or every mode that uses the camera is turned off.
 
 #### Ask {#descriptions-live-recognition-ask}
 
