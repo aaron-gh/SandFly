@@ -18,15 +18,20 @@ package com.google.android.accessibility.talkback.backup
 
 import android.content.Context
 import com.google.android.accessibility.talkback.backup.SyncParts.Part
+import com.google.android.accessibility.talkback.commands.RemovedCommands
+import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
 import com.google.android.accessibility.talkback.gesture.AppGestures
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
 import com.google.android.accessibility.talkback.macros.Macros
+import com.google.android.accessibility.talkback.soundthemes.SoundThemeManifest
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.VoiceProfiles
+import java.io.File
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -40,6 +45,10 @@ import org.robolectric.annotation.Config
 class SyncPartsTest {
   private val context: Context = RuntimeEnvironment.getApplication()
   private val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+
+  private companion object {
+    const val APP = "org.telegram.messenger"
+  }
 
   private fun keys(part: Part) = SyncParts.values(context, part).keys.map { SyncParts.splitSettingKey(it)!!.third }.toSet()
 
@@ -168,6 +177,130 @@ class SyncPartsTest {
     assertEquals("[]", prefs.getString(GestureProfiles.KEY, null))
     assertFalse(prefs.contains("a_string"))
   }
+
+  private fun deviceKey(key: String) =
+    SyncParts.settingKey(SettingsBackup.DEVICE, SettingsBackup.DEFAULT_PREFS, key)
+
+  private fun profileInUse(settings: Map<String, Any?>): SettingsProfileStore.Profile {
+    val store = SettingsProfiles.ready(context)
+    val profile = store.add("Messaging", settings)!!
+    store.setTriggers(profile.id, SettingsProfileStore.Triggers(apps = setOf(APP)))
+    SettingsProfiles.setContext(APP)
+    SettingsProfiles.applyNow(context)
+    return store.profile(profile.id)!!
+  }
+
+  @Test
+  fun syncedSettingsAreTheSettingsWithoutProfiles() {
+    SettingsProfiles.reset()
+    try {
+      prefs.edit().clear().putInt("rate", 1).commit()
+      val profile = profileInUse(mapOf("default/rate" to 80))
+      assertEquals(80, prefs.getInt("rate", 0))
+      assertEquals(SettingsBackup.encode(1).toString(), synced("rate"))
+
+      SyncParts.applyValues(
+        context,
+        Part.SETTINGS,
+        mapOf(
+          deviceKey("rate") to SettingsBackup.encode(5)!!,
+          deviceKey("other") to SettingsBackup.encode(true)!!,
+        ),
+      )
+      // The profile stays in use, and its setting changed since it was applied is kept for it.
+      assertEquals(80, prefs.getInt("rate", 0))
+      assertTrue(prefs.getBoolean("other", false))
+      assertEquals(SettingsBackup.encode(5).toString(), synced("rate"))
+      prefs.edit().putInt("rate", 70).commit()
+      SettingsProfiles.applyNow(context, force = true)
+      assertEquals(70, SettingsProfiles.store(context).settings(profile.id)!!["default/rate"])
+
+      SettingsProfiles.setContext(context.packageName)
+      SettingsProfiles.applyNow(context)
+      assertEquals(5, prefs.getInt("rate", 0))
+    } finally {
+      SettingsProfiles.reset()
+    }
+  }
+
+  @Test
+  fun syncedSettingsDontEndOrGoIntoAProfileBeingChanged() {
+    SettingsProfiles.reset()
+    try {
+      prefs.edit().clear().putInt("rate", 1).putInt("pitch", 1).commit()
+      // As when SandFly starts.
+      RemovedCommands.migrate(prefs)
+      val profile = profileInUse(mapOf("default/rate" to 80))
+      SettingsProfiles.setContext(context.packageName)
+      SettingsProfiles.startEditingNow(context, profile.id)
+      prefs.edit().putInt("pitch", 3).commit()
+      // Changed for the profile: synced as it was before.
+      assertEquals(SettingsBackup.encode(1).toString(), synced("pitch"))
+
+      SyncParts.applyValues(
+        context,
+        Part.SETTINGS,
+        mapOf(
+          deviceKey("pitch") to SettingsBackup.encode(2)!!,
+          deviceKey("other") to SettingsBackup.encode(true)!!,
+        ),
+      )
+      assertEquals(profile.id, SettingsProfiles.store(context).editing()?.first)
+      assertEquals(3, prefs.getInt("pitch", 0))
+      assertTrue(prefs.getBoolean("other", false))
+
+      SettingsProfiles.finishEditingNow(context)
+      assertEquals(
+        mapOf("default/rate" to 80, "default/pitch" to 3),
+        SettingsProfiles.store(context).settings(profile.id),
+      )
+      assertEquals(2, prefs.getInt("pitch", 0))
+      assertTrue(prefs.getBoolean("other", false))
+    } finally {
+      SettingsProfiles.reset()
+    }
+  }
+
+  @Test
+  fun bindingsOfRemovedCommandsAreMovedInTheirOwnParts() {
+    SyncParts.applyValues(
+      context,
+      Part.APP_GESTURES,
+      mapOf(deviceKey(AppGestures.KEY) to SettingsBackup.encode("{\"a\":\"VOICE_INPUT\"}")!!),
+    )
+    assertEquals("{\"a\":\"DICTATE\"}", prefs.getString(AppGestures.KEY, null))
+  }
+
+  @Test
+  fun aChangedBacktalkThemeIsResetWhenDeletedElsewhere() {
+    val backtalk = SoundThemes.theme(context, SoundThemes.BACKTALK)!!.directory
+    backtalk.mkdirs()
+    File(backtalk, SoundThemes.fileName("focus", "wav", 1)).writeBytes(byteArrayOf(1, 2, 3))
+    assertTrue(SoundThemes.BACKTALK in SyncParts.files(context, Part.SOUND_THEMES))
+
+    SyncParts.applyFile(context, Part.SOUND_THEMES, SoundThemes.BACKTALK, null)
+
+    assertFalse(SoundThemes.BACKTALK in SyncParts.files(context, Part.SOUND_THEMES))
+  }
+
+  @Test
+  fun aChangeToTheSettingsOfTheThemeInUseChangesTheTheme() {
+    val draft = SoundThemes.createDraft(context, SoundThemeManifest("Synced theme"))
+    val theme = SoundThemes.saveDraft(context, draft.id)
+    SoundThemes.activate(context, prefs, theme.id)
+    val before = SyncParts.files(context, Part.SOUND_THEMES).getValue(theme.id)
+    assertEquals(before, SyncParts.files(context, Part.SOUND_THEMES).getValue(theme.id))
+
+    prefs.edit().putString(ControlSoundsSettings.PREF_3D, ControlSoundsSettings.VALUE_3D_NEVER)
+      .commit()
+
+    assertNotEquals(before, SyncParts.files(context, Part.SOUND_THEMES).getValue(theme.id))
+    SoundThemes.activate(context, prefs, SoundThemes.BACKTALK, saveCurrent = false)
+    SoundThemes.delete(context, prefs, theme.id)
+  }
+
+  private fun synced(key: String): String? =
+    SyncParts.values(context, Part.SETTINGS)[deviceKey(key)]?.toString()
 
   @Test
   fun settingKeysSplitAtTheFirstTwoSlashes() {

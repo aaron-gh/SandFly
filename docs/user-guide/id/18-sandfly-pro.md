@@ -82,6 +82,45 @@ Jika Anda tidak memiliki akses ke perangkat lama, kirim masukan melalui **Bantua
 
 Jika aktivasi yang sama terdeteksi di dua perangkat, misalnya setelah setelan satu ponsel disalin ke ponsel lain, SandFly menonaktifkan SandFly Pro di perangkat ini dan memberi tahu Anda. Masukkan kembali kode di **SandFly Pro**.
 
+### Sinkronisasi setelan {#pro-sync}
+
+**Settings sync** menjaga setelan tetap sama di perangkat yang masuk ke akun SandFly yang sama, dalam grup sinkronisasi yang sama. Setiap perangkat memerlukan kode SandFly Pro yang aktif; perangkat tidak perlu memakai kode yang sama, sehingga satu akun dapat menyinkronkan lebih banyak perangkat daripada yang diizinkan satu kode. Sinkronisasi nonaktif sampai Anda mengaktifkannya, di setiap perangkat.
+
+1. Buka **Cadangkan dan pulihkan** > **Settings sync**.
+2. Pilih **SandFly account** dan masuk, jika belum ada akun yang masuk di perangkat ini. Lihat [](#sandfly-account).
+3. Pilih grup sinkronisasi di **Sync group**. Lihat [](#pro-sync-groups).
+4. Aktifkan **Sync this device**. Jika perangkat lain dalam grup sudah memiliki data yang disinkronkan, pilih **Replace this device's data** untuk mengambilnya, atau **Replace synced data** untuk mengirim data perangkat ini.
+
+SandFly menyinkronkan setelah dimulai, satu menit setelah setelan berubah, setiap 30 menit, dan saat Anda memilih **Sync now**. Di **What to sync**, nonaktifkan bagian yang tidak disinkronkan perangkat ini. Kunci API, lisensi SandFly Pro, dan riwayat papan klip tidak pernah disinkronkan.
+
+**Delete synced data** menghapus data grup sinkronisasi perangkat ini dari server dan menonaktifkan sinkronisasi di perangkat ini.
+
+#### Grup sinkronisasi {#pro-sync-groups}
+
+Perangkat hanya menyinkronkan dengan perangkat dalam grup sinkronisasi yang sama. Data setiap grup disimpan secara terpisah. Perangkat yang belum memilih grup berada di **Default**. Misalnya, Fold dan Nothing Phone di **Default** memiliki setelan yang sama, dan Q25 dalam grup bernama Q25 memiliki setelannya sendiri.
+
+Untuk mengubah grup:
+
+1. Pilih **Sync group**. Daftar berisi grup akun dan **New sync group**.
+2. Pilih grup, lalu **Use on this device**. Atau pilih **New sync group**, masukkan nama, lalu pilih **OK**.
+
+Saat sinkronisasi aktif dan grup memiliki data yang disinkronkan, pilih **Replace this device's data** atau **Replace synced data**. Grup baru menerima data perangkat ini.
+
+Untuk menghapus data grup lain, pilih grup tersebut di **Sync group**, lalu **Delete synced data**. Satu akun dapat memiliki 20 grup sinkronisasi.
+
+Data yang disinkronkan sebelum adanya akun SandFly adalah milik kodenya. Akun pertama yang menyinkronkan di perangkat dengan kode tersebut mengambil alih data itu.
+
+#### Akun SandFly {#sandfly-account}
+
+Akun SandFly adalah alamat email dan nama. **Settings sync** dan unggahan ke direktori SandFly menggunakannya. Untuk masuk:
+
+1. Pilih **SandFly account**, di layar **Settings sync** atau di layar **SandFly directory**.
+2. Masukkan alamat email Anda. Server SandFly mengirim kode ke alamat tersebut. Alamat tidak ditampilkan kepada orang lain.
+3. Masukkan kode. Setiap kali masuk memerlukan kode baru.
+4. Untuk akun baru, masukkan nama yang ditampilkan pada unggahan Anda, 2 sampai 40 karakter.
+
+Saat akun sudah masuk, **SandFly account** menampilkan nama dan alamatnya. Pilih, lalu **Name shown on uploads** untuk mengubah nama, atau **Sign out** untuk keluar di perangkat ini.
+
 ### SandFly Pro sebagai layanan AI {#pro-ai-service}
 
 Saat SandFly Pro aktif, Anda dapat memilih **SandFly Pro** di **Layanan AI** > **Layanan AI**. SandFly Pro kemudian mendeskripsikan gambar dan layar, menjawab pertanyaan tentangnya, mendeskripsikan tampilan kamera di Pengenalan langsung, serta menerjemahkan dengan opsi **Layanan AI**, tanpa kunci API. Saat Anda mengaktifkan kode dan belum ada layanan lain yang digunakan, SandFly langsung memakai SandFly Pro. Untuk layanan AI, lihat [](#descriptions-ai-services).

@@ -440,6 +440,71 @@ object SettingsProfiles {
     synchronized(lock) { store(context).applied().base }
 
   /**
+   * Runs [read] with the settings without profiles of the settings that profiles replace, by
+   * profile key, null for one that isn't set, while profiles can't change the settings: Settings
+   * sync syncs the settings without profiles. While a profile's settings are being changed, a
+   * setting changed since then is as it was before.
+   */
+  @WorkerThread
+  fun <T> readingBase(context: Context, read: (Map<String, Any?>) -> T): T =
+    synchronized(lock) {
+      val store = ready(context)
+      val applied = store.applied()
+      val editing = store.editing()
+      if (editing == null) {
+        read(applied.base)
+      } else {
+        val start = editing.second
+        val current = SettingsBackup.profileValues(context)
+        val base = applied.base.toMutableMap()
+        for (key in start.keys + current.keys) {
+          if (key !in applied.written && start[key] != current[key]) base[key] = start[key]
+        }
+        read(base)
+      }
+    }
+
+  /**
+   * Sets [values], settings without profiles by profile key, null to remove one, and runs [write],
+   * which sets settings that profiles can't hold: for Settings sync. A setting that a profile in
+   * use replaces, or that was changed for a profile being changed, keeps its value, and gets the
+   * value from [values] as its value without profiles. The profiles in use and a profile being
+   * changed stay so.
+   */
+  @WorkerThread
+  fun writeBase(context: Context, values: Map<String, Any?>, write: () -> Unit) {
+    synchronized(lock) {
+      val store = ready(context)
+      val applied = store.applied()
+      val editing = store.editing()
+      val replaced = values.filterKeys { it in applied.written }
+      val edited =
+        if (editing == null) {
+          emptySet()
+        } else {
+          val current = SettingsBackup.profileValues(context)
+          values.keys.filter { it !in replaced && editing.second[it] != current[it] }.toSet()
+        }
+      SettingsBackup.writeProfileValues(context, values - replaced.keys - edited)
+      write()
+      if (replaced.isNotEmpty() &&
+        !store.saveApplied(applied.copy(base = applied.base + replaced))) {
+        LogUtils.e(TAG, "Cannot save the settings without profiles")
+      }
+      if (editing != null) {
+        // What was written isn't a change to the profile being changed.
+        val start = editing.second.toMutableMap()
+        for ((key, value) in values - replaced.keys) {
+          if (value == null) start.remove(key) else start[key] = value
+        }
+        if (!store.saveEditing(editing.first, start)) {
+          LogUtils.e(TAG, "Cannot save the settings without the profile being changed")
+        }
+      }
+    }
+  }
+
+  /**
    * Runs [work], which replaces the settings, such as importing a settings file. Its settings are
    * the settings without profiles, which are applied to them again.
    */

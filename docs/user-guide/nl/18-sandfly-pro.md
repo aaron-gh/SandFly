@@ -82,6 +82,45 @@ Zonder toegang tot het oude apparaat, stuur feedback onder **Hulp en feedback** 
 
 Als dezelfde activering op twee apparaten wordt gevonden, bijvoorbeeld nadat de instellingen van de ene telefoon naar de andere zijn gekopieerd, zet SandFly Pro zichzelf op dit apparaat uit en zegt dat. Voer de code opnieuw in bij **SandFly Pro**.
 
+### Instellingen synchroniseren {#pro-sync}
+
+**Settings sync** houdt de instellingen gelijk op de apparaten die zijn aangemeld bij hetzelfde SandFly-account, in dezelfde synchronisatiegroep. Elk apparaat heeft een actieve SandFly Pro-code nodig; de apparaten hoeven niet dezelfde code te hebben, dus één account kan meer apparaten synchroniseren dan een code toestaat. Synchroniseren staat uit tot je het aanzet, op elk apparaat.
+
+1. Ga naar **Back-up en herstel** > **Settings sync**.
+2. Kies **SandFly account** en meld je aan, als op dit apparaat geen account is aangemeld. Zie [](#sandfly-account).
+3. Kies de synchronisatiegroep onder **Sync group**. Zie [](#pro-sync-groups).
+4. Zet **Sync this device** aan. Als andere apparaten in de groep al gesynchroniseerde gegevens hebben, kies je **Replace this device's data** om die over te nemen, of **Replace synced data** om de gegevens van dit apparaat te versturen.
+
+SandFly synchroniseert nadat het start, een minuut nadat een instelling verandert, elke 30 minuten en wanneer je **Sync now** kiest. Zet onder **What to sync** de delen uit die dit apparaat niet synchroniseert. API-sleutels, de SandFly Pro-licentie en de klembordgeschiedenis worden nooit gesynchroniseerd.
+
+**Delete synced data** verwijdert de gegevens van de synchronisatiegroep van dit apparaat van de server en zet synchroniseren op dit apparaat uit.
+
+#### Synchronisatiegroepen {#pro-sync-groups}
+
+Apparaten synchroniseren alleen met de apparaten in dezelfde synchronisatiegroep. De gegevens van elke groep worden apart opgeslagen. Een apparaat zonder gekozen groep zit in **Default**. Een Fold en een Nothing Phone in **Default** houden bijvoorbeeld dezelfde instellingen, en een Q25 in een groep met de naam Q25 houdt zijn eigen instellingen.
+
+Om de groep te wijzigen:
+
+1. Kies **Sync group**. De lijst bevat de groepen van het account en **New sync group**.
+2. Kies een groep en daarna **Use on this device**. Of kies **New sync group**, voer een naam in en kies **OK**.
+
+Als synchroniseren aan staat en de groep gesynchroniseerde gegevens heeft, kies je **Replace this device's data** of **Replace synced data**. Een nieuwe groep krijgt de gegevens van dit apparaat.
+
+Om de gegevens van een andere groep te verwijderen, kies je die onder **Sync group** en daarna **Delete synced data**. Een account kan 20 synchronisatiegroepen hebben.
+
+Gegevens die vóór SandFly-accounts zijn gesynchroniseerd, horen bij hun code. Het eerste account dat synchroniseert op een apparaat met die code, neemt ze over.
+
+#### SandFly-account {#sandfly-account}
+
+Een SandFly-account is een e-mailadres en een naam. **Settings sync** en uploads naar de SandFly-directory gebruiken het. Om je aan te melden:
+
+1. Kies **SandFly account**, op het scherm **Settings sync** of op het scherm **SandFly directory**.
+2. Voer je e-mailadres in. De server van SandFly stuurt er een code naartoe. Het adres wordt niet aan anderen getoond.
+3. Voer de code in. Elke aanmelding heeft een nieuwe code nodig.
+4. Voer voor een nieuw account de naam in die bij je uploads wordt getoond, van 2 tot 40 tekens.
+
+Als een account is aangemeld, toont **SandFly account** de naam en het adres. Kies het en daarna **Name shown on uploads** om de naam te wijzigen, of **Sign out** om je op dit apparaat af te melden.
+
 ### SandFly Pro als de AI-service {#pro-ai-service}
 
 Terwijl SandFly Pro actief is, kun je **SandFly Pro** kiezen bij **AI-diensten** > **AI-service**. SandFly Pro beschrijft dan afbeeldingen en schermen, beantwoordt vragen daarover, beschrijft het camerabeeld in Live herkenning en vertaalt met de optie **AI-service**, zonder API-sleutel. Als je een code activeert en geen andere service in gebruik is, gebruikt SandFly SandFly Pro. Voor de AI-diensten, zie [](#descriptions-ai-services).

@@ -372,7 +372,9 @@ object ItemFiles {
     val removed = changes.filterValues { it == null }.keys
     if (removed.isNotEmpty()) {
       for (profile in SettingsProfiles.ready(context).profiles()) {
-        if (profile.name.trim().lowercase(Locale.ROOT) in removed) SettingsProfiles.delete(context, profile.id)
+        if (profile.name.trim().lowercase(Locale.ROOT) in removed) {
+          SettingsProfiles.delete(context, profile.id)
+        }
       }
     }
     val added = changes.values.filterNotNull()

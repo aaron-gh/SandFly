@@ -64,6 +64,14 @@ class SettingsBackupTest {
   }
 
   @Test
+  fun aSetIsWrittenInTheSameOrderWhateverItsOrder() {
+    val one = SettingsBackup.encode(linkedSetOf("b", "c", "a"))!!
+    val other = SettingsBackup.encode(linkedSetOf("a", "c", "b"))!!
+    assertEquals(other.toString(), one.toString())
+    assertEquals(setOf("a", "b", "c"), SettingsBackup.decode(one))
+  }
+
+  @Test
   fun apiKeysAndTheUpdaterStateStayOnThePhone() {
     prefs
       .edit()
