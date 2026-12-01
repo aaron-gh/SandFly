@@ -2849,17 +2849,7 @@ public class FailoverTextToSpeech {
             suspendQueue.clear();
             for (SpeakRequest speakRequest : suspendQueueCopy) {
               LogUtils.d(TAG, "consume suspend queue speakRequest= %s: ", speakRequest);
-              mHandler.post(
-                  () -> {
-                    if (isReady()) {
-                      attemptSetLanguage(speakRequest.locale);
-                      ttsSpeak(
-                          speakRequest.text,
-                          speakRequest.queueMode,
-                          speakRequest.bundle,
-                          utteranceId);
-                    }
-                  });
+              mHandler.post(() -> speakSuspended(speakRequest));
             }
             mHandler.onUtteranceCompleted(utteranceId, /* success= */ true);
           } else if (state == SpeechCachePlayer.STATE_STOPPED) {
@@ -2869,6 +2859,21 @@ public class FailoverTextToSpeech {
       };
 
   private final List<SpeakRequest> suspendQueue = Collections.synchronizedList(new ArrayList<>());
+
+  /**
+   * Speaks a request that waited for cached speech, under its own utterance ID, so that its own
+   * start and end are reported. One the engine can't take is reported interrupted.
+   */
+  private void speakSuspended(SpeakRequest request) {
+    if (isReady()) {
+      attemptSetLanguage(request.locale);
+      if (ttsSpeak(request.text, request.queueMode, request.bundle, request.utteranceId)
+          == TextToSpeech.SUCCESS) {
+        return;
+      }
+    }
+    utteranceProgressCallback.onStop(request.utteranceId, true);
+  }
 
   /**
    * Speaks the text with cache if possible, otherwiase fallback to {@link
