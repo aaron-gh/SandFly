@@ -106,7 +106,7 @@
     <string name="picture_description_hold_steady">Hold the phone steady</string>
     <!-- Button on the Take picture and describe screen while Framing guidance runs: takes the picture at once. [CHAR_LIMIT=NONE] -->
     <string name="picture_description_take">Take picture</string>
-    <!-- Title of the switch in Image and screen descriptions settings, under Take picture and describe: before the picture is taken, says which way to move the phone until the text in the camera view is framed, then takes the picture once the phone is still. [CHAR_LIMIT=NONE] -->
+    <!-- Title of the switch in Image and screen descriptions settings, under Take picture and describe, and of a check box on the Take picture and describe screen: before the picture is taken, says which way to move the phone until the text in the camera view is framed, then takes the picture once the phone is still. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_picture_framing_guidance">Framing guidance</string>
     <!-- Title of the switch under Take picture and describe in Image and screen descriptions settings, and of a check box on the Live recognition screen: turns on the camera torch (flashlight) while the camera runs and it is dark. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_picture_framing_torch">Turn on the torch when dark</string>
