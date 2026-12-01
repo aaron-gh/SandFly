@@ -350,6 +350,7 @@ public class GestureController {
     pullToRefresh.cancel();
     swipeUp.cancel();
     SidewaysSwipe.cancel();
+    PdfViewSwipe.cancel();
     handwritingCommand.shutdown();
     handwritingAppLauncher.shutdown();
     brailleScreenInput.shutdown();
@@ -369,6 +370,7 @@ public class GestureController {
     pullToRefresh.cancel();
     swipeUp.cancel();
     SidewaysSwipe.cancel();
+    PdfViewSwipe.cancel();
     selectorController.cancelPageScroll();
   }
 

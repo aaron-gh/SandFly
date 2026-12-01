@@ -88,6 +88,7 @@ import com.google.android.accessibility.talkback.eventprocessor.ProcessorAccessi
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget.TargetType;
 import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction;
+import com.google.android.accessibility.talkback.gesture.PdfViewSwipe;
 import com.google.android.accessibility.talkback.gesture.SidewaysSwipe;
 import com.google.android.accessibility.talkback.screenelements.ScreenElements;
 import com.google.android.accessibility.talkback.selector.VerticalNavigation;
@@ -1795,14 +1796,16 @@ public class FocusProcessorForLogicalNavigation {
         scrollableNode = AccessibilityNodeInfoUtils.searchFromBfs(rootNode, nodeFilter);
       }
     }
-    return (scrollableNode != null)
-        && performScrollActionInternal(
-            ScrollActionRecord.ACTION_SCROLL_COMMAND,
-            scrollableNode,
-            pivot,
-            scrollAction,
-            navigationAction,
-            eventId);
+    if (scrollableNode == null) {
+      return swipePdfView(pivot, navigationAction);
+    }
+    return performScrollActionInternal(
+        ScrollActionRecord.ACTION_SCROLL_COMMAND,
+        scrollableNode,
+        pivot,
+        scrollAction,
+        navigationAction,
+        eventId);
   }
 
   /**
@@ -1848,7 +1851,51 @@ public class FocusProcessorForLogicalNavigation {
       return performPageOrScrollAction(navigationAction, nodeFromBfs, eventId);
     }
 
-    return swipeSideways(pivot, navigationAction);
+    return swipePdfView(pivot, navigationAction) || swipeSideways(pivot, navigationAction);
+  }
+
+  /**
+   * Swipes over the PDF view around {@code pivot} or in its window, for a scroll command that no
+   * node takes, as PDF views that move only for touches need. Returns whether it did.
+   */
+  private boolean swipePdfView(
+      AccessibilityNodeInfoCompat pivot, NavigationAction navigationAction) {
+    int direction = pdfSwipeDirection(navigationAction.actionType);
+    if (direction < 0) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat pdfView = PdfViewSwipe.pdfViewAround(pivot);
+    if (pdfView == null) {
+      return false;
+    }
+    Rect bounds = new Rect();
+    pdfView.getBoundsInScreen(bounds);
+    DisplayMetrics metrics = service.getResources().getDisplayMetrics();
+    float[] line =
+        PdfViewSwipe.swipeLine(
+            bounds, new Rect(0, 0, metrics.widthPixels, metrics.heightPixels), direction);
+    if (line == null || !PdfViewSwipe.send(service, line)) {
+      LogUtils.d(TAG, "No swipe over the PDF view %s for %s", bounds, navigationAction);
+      return false;
+    }
+    LogUtils.d(TAG, "Nothing to scroll for %s, swiping the PDF view %s.", navigationAction, bounds);
+    return true;
+  }
+
+  /**
+   * The way the finger moves over a PDF view for the scroll command {@code actionType}, as a
+   * {@link PdfViewSwipe} direction: Scroll forward and Scroll up move the document up, toward its
+   * end. -1 for other actions.
+   */
+  @VisibleForTesting
+  static int pdfSwipeDirection(int actionType) {
+    return switch (actionType) {
+      case NavigationAction.SCROLL_FORWARD, NavigationAction.SCROLL_UP -> PdfViewSwipe.UP;
+      case NavigationAction.SCROLL_BACKWARD, NavigationAction.SCROLL_DOWN -> PdfViewSwipe.DOWN;
+      case NavigationAction.SCROLL_LEFT -> PdfViewSwipe.LEFT;
+      case NavigationAction.SCROLL_RIGHT -> PdfViewSwipe.RIGHT;
+      default -> -1;
+    };
   }
 
   /**
