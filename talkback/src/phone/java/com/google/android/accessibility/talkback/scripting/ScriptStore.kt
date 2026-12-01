@@ -183,7 +183,9 @@ class ScriptStore private constructor(private val context: Context) {
   @Synchronized
   @Throws(IOException::class)
   fun codeFiles(): Map<String, Map<String, ByteArray>> =
-    scripts.associate { script -> script.id to codeFilesOf(script.id) }.filterValues { it.isNotEmpty() }
+    scripts
+      .associate { script -> script.id to codeFilesOf(script.id) }
+      .filterValues { it.isNotEmpty() }
 
   /** The files of the script [id] by path, or none when it has no code. */
   @Synchronized
@@ -222,7 +224,9 @@ class ScriptStore private constructor(private val context: Context) {
       }
       for ((path, bytes) in codeFilesOf(script.id).toSortedMap()) {
         values["$SYNC_CODE${script.id}/$path"] =
-          JSONObject().put("type", SYNC_FILE).put("value", Base64.encodeToString(bytes, Base64.NO_WRAP))
+          JSONObject()
+            .put("type", SYNC_FILE)
+            .put("value", Base64.encodeToString(bytes, Base64.NO_WRAP))
       }
     }
     return values
@@ -270,14 +274,22 @@ class ScriptStore private constructor(private val context: Context) {
           codeChanges.getOrPut(id) { LinkedHashMap() }[sub] = bytes
         }
       }
-      // The code goes first, so that the list never names a script without it.
+      // The code goes first, so that the list never names a script without it. Code that this
+      // version can't take, or none, leaves the script as it was: its code is kept, and it is
+      // listed as before or not at all.
+      val kept = mutableSetOf<String>()
       for ((id, files) in codeChanges) {
         val code = codeFilesOf(id).toMutableMap()
         for ((path, bytes) in files) if (bytes == null) code.remove(path) else code[path] = bytes
-        if (code.isEmpty()) codeDir(id).deleteRecursively()
-        else if (ScriptHostFactory.isScript(id, code)) placeCode(id, code)
+        if (code.isNotEmpty() && ScriptHostFactory.isScript(id, code)) placeCode(id, code)
+        else kept += id
       }
-      for ((id, values) in dataChanges) dataPrefs(id).edit(commit = true) { putAll(values) }
+      for ((id, values) in dataChanges) {
+        if (id !in kept && hasCode(id)) dataPrefs(id).edit(commit = true) { putAll(values) }
+      }
+      (indexChanges[KEY_INDEX] as? String)?.let { list ->
+        indexChanges[KEY_INDEX] = listWithCode(list, index.getString(KEY_INDEX, null), kept)
+      }
       if (indexChanges.isNotEmpty()) index.edit(commit = true) { putAll(indexChanges) }
       scripts = load()
       translated = null
@@ -288,6 +300,47 @@ class ScriptStore private constructor(private val context: Context) {
     }
     notify { it.onScriptsChanged() }
   }
+
+  private fun hasCode(id: String) = File(codeDir(id), ScriptPackage.MAIN).isFile
+
+  /**
+   * The list of scripts [list] from Settings sync, with each script that has no code here, or
+   * whose code is in [kept], as in [old], the list before, or left out.
+   */
+  private fun listWithCode(list: String, old: String?, kept: Set<String>): String {
+    val entries =
+      try {
+        JSONArray(list)
+      } catch (e: JSONException) {
+        return list
+      }
+    val before =
+      try {
+        JSONArray(old ?: "[]").items().filterIsInstance<JSONObject>().associateBy(::entryId)
+      } catch (e: JSONException) {
+        emptyMap()
+      }
+    val result = JSONArray()
+    for (entry in entries.items()) {
+      val id = (entry as? JSONObject)?.let(::entryId)
+      when {
+        id == null -> result.put(entry)
+        id !in kept && hasCode(id) -> result.put(entry)
+        hasCode(id) -> before[id]?.let { result.put(it) }
+      }
+    }
+    return result.toString()
+  }
+
+  /** The script ID of an entry of the list of scripts, or null when its manifest can't be read. */
+  private fun entryId(entry: JSONObject): String? =
+    try {
+      ScriptManifest.parse(entry.getString("manifest"), strict = false).id
+    } catch (e: ManifestException) {
+      null
+    } catch (e: JSONException) {
+      null
+    }
 
   private fun SharedPreferences.Editor.putAll(values: Map<String, Any?>) {
     for ((key, value) in values) {

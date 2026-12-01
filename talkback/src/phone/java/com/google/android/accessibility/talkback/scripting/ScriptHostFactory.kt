@@ -88,7 +88,8 @@ object ScriptHostFactory {
   /** Sets the script values of [changes] from Settings sync, and removes those that are null. */
   @JvmStatic
   @Throws(IOException::class)
-  fun applySync(context: Context, changes: Map<String, JSONObject?>) = ScriptStore.get(context).applySync(changes)
+  fun applySync(context: Context, changes: Map<String, JSONObject?>) =
+    ScriptStore.get(context).applySync(changes)
 
   /** Reads the list of scripts again, after Import settings replaced it. */
   @JvmStatic fun reloadScripts(context: Context) = ScriptStore.get(context).reload()
