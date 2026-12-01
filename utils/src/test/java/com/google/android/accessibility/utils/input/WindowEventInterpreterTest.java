@@ -352,6 +352,24 @@ public class WindowEventInterpreterTest {
   }
 
   @Test
+  public void stateChangeWithoutAWindowIsNotReportedAsAKeyboard() {
+    openSettings();
+
+    // A launcher or the system reports an app opening with no window of its own, while no
+    // keyboard is on screen.
+    interpret(stateChanged(WINDOW_ID_NONE, "Opening Calculator", "com.example.launcher"));
+    waitMs(600);
+    interpret(windowsChanged(SETTINGS, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+
+    assertFalse(transcript.isEmpty());
+    for (String line : transcript) {
+      assertFalse(line, line.contains("imeChanged"));
+      assertFalse(line, line.contains("announceIme"));
+    }
+  }
+
+  @Test
   public void pictureInPictureWindowIsReported() {
     openSettings();
 
