@@ -41,18 +41,54 @@ class ResumeKeyTest {
   }
 
   @Test
-  fun quickPressesCountUpToTheChosenNumber() {
-    val detector = MultiPressDetector(maxGapMs = 600)
+  fun noneNeverMatches_notEvenKeyCodeZero() {
+    assertFalse(ResumeKey.NONE.matches(KeyEvent.KEYCODE_UNKNOWN))
+    assertFalse(ResumeKey.NONE.matches(KeyEvent.KEYCODE_VOLUME_DOWN))
+    assertTrue(ResumeKey.VOLUME_DOWN_TRIPLE.matches(KeyEvent.KEYCODE_VOLUME_DOWN))
+    assertFalse(ResumeKey.VOLUME_DOWN_TRIPLE.matches(KeyEvent.KEYCODE_VOLUME_UP))
+  }
+
+  @Test
+  fun onlyVolumeKeysAreVolumeKeys() {
+    assertTrue(ResumeKey.isVolumeKey(KeyEvent.KEYCODE_VOLUME_UP))
+    assertTrue(ResumeKey.isVolumeKey(KeyEvent.KEYCODE_VOLUME_DOWN))
+    assertFalse(ResumeKey.isVolumeKey(KeyEvent.KEYCODE_UNKNOWN))
+    assertFalse(ResumeKey.isVolumeKey(KeyEvent.KEYCODE_VOLUME_MUTE))
+  }
+
+  @Test
+  fun quickPressesReachTheChosenNumber() {
+    val detector = MultiPressDetector(maxGapMs = 300)
     assertFalse(detector.onPress(1000, 2))
-    assertTrue(detector.onPress(1400, 2))
-    assertFalse(detector.onPress(1500, 3))
-    assertFalse(detector.onPress(1900, 3))
-    assertTrue(detector.onPress(2300, 3))
+    assertTrue(detector.onPress(1200, 2))
+    detector.reset()
+    assertFalse(detector.onPress(2000, 3))
+    assertFalse(detector.onPress(2250, 3))
+    assertTrue(detector.onPress(2500, 3))
+  }
+
+  @Test
+  fun morePressesInTheSeriesDontCount() {
+    val detector = MultiPressDetector(maxGapMs = 300)
+    assertFalse(detector.onPress(1000, 2))
+    assertTrue(detector.onPress(1200, 2))
+    assertFalse(detector.onPress(1400, 2))
+    assertFalse(detector.onPress(1600, 2))
+    // After a gap, a new series counts.
+    assertFalse(detector.onPress(2500, 2))
+    assertTrue(detector.onPress(2700, 2))
+  }
+
+  @Test
+  fun noPressesNeverCount() {
+    val detector = MultiPressDetector(maxGapMs = 300)
+    assertFalse(detector.onPress(1000, 0))
+    assertFalse(detector.onPress(1100, 0))
   }
 
   @Test
   fun aSlowPressStartsAgain() {
-    val detector = MultiPressDetector(maxGapMs = 600)
+    val detector = MultiPressDetector(maxGapMs = 300)
     assertFalse(detector.onPress(1000, 2))
     assertFalse(detector.onPress(2000, 2))
     assertTrue(detector.onPress(2300, 2))
@@ -60,7 +96,7 @@ class ResumeKeyTest {
 
   @Test
   fun resetStartsAgain() {
-    val detector = MultiPressDetector(maxGapMs = 600)
+    val detector = MultiPressDetector(maxGapMs = 300)
     assertFalse(detector.onPress(1000, 2))
     detector.reset()
     assertFalse(detector.onPress(1100, 2))

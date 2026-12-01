@@ -53,7 +53,7 @@ SandFly says "SandFly resumed".
 - **When the screen turns on**: SandFly resumes each time the screen turns on, also without the lock screen.
 - **Only from the notification or a shortcut**: SandFly resumes only from the notification, the volume key press, or the keyboard shortcut.
 
-**Pause and turn off** > **Volume key press to resume** chooses the volume key press that resumes SandFly: a double press, triple press or long press of volume up or volume down, or **None**. The default is **Volume down triple press**. A long press lasts as long as **Volume keys** > **Volume key long press duration** sets. While SandFly is paused, the presses also change the volume.
+**Pause and turn off** > **Volume key press to resume** chooses the volume key press that resumes SandFly: a double press, triple press or long press of volume up or volume down, or **None**. The default is **Volume down triple press**. A long press lasts as long as **Volume keys** > **Volume key long press duration** sets. While SandFly is paused, double and triple presses also change the volume, and SandFly resumes only when no further press follows. Holding the key for a long press doesn't change the volume, and SandFly resumes as soon as the key has been held long enough; a shorter press changes the volume once.
 
 The **Pause SandFly?** dialog names the ways to resume that this setting allows. **Resume SandFly** isn't shown on watches and TVs.
 
