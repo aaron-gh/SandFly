@@ -30,6 +30,7 @@ import android.view.ViewConfiguration
 import androidx.annotation.ChecksSdkIntAtLeast
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
+import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.libraries.accessibility.utils.device.ScreenUtils
@@ -39,7 +40,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * Touches dispatched to the app as a finger's would be, with touch passed through to the app over
  * the whole screen while they run: a dispatched gesture otherwise goes through touch exploration,
  * which takes it as a touch of its own. Used by macro touches, touch-and-hold rules, Activate
- * with a tap and Hold a touch on the focused item. Called on the main thread.
+ * with a tap, Hold a touch on the focused item, Zoom in and Zoom out. Called on the main thread.
  *
  * Touches running at the same time share the pass-through lock, which is released when the last of
  * them ends. A lock held by another feature, such as the braille keyboard, is left alone and no
@@ -113,6 +114,70 @@ object PassThroughTouch {
       )
     return perform(service, listOf(tap), stopped = { false }) { performed ->
       if (!performed) LogUtils.w(TAG, "Tap not performed at %s", centre)
+    }
+  }
+
+  /**
+   * Performs [gesture], such as a pinch with two fingers, then calls [done] with whether it was
+   * performed. Returns false, without calling [done], when it can't start, as [perform] does.
+   */
+  internal fun performGesture(
+    service: TalkBackService,
+    gesture: GestureDescription,
+    done: (Boolean) -> Unit,
+  ): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || isLockedElsewhere(service)) return false
+    val pipeline = service.feedbackReturner ?: return false
+    acquire(service, pipeline)
+    var ended = false
+    val end = { performed: Boolean ->
+      if (!ended) {
+        ended = true
+        release(pipeline)
+        if (!performed) LogUtils.w(TAG, "Gesture not performed")
+        done(performed)
+      }
+    }
+    val callback =
+      object : AccessibilityService.GestureResultCallback() {
+        override fun onCompleted(description: GestureDescription) = end(true)
+
+        override fun onCancelled(description: GestureDescription) = end(false)
+      }
+    // Android applies the pass-through region a moment later.
+    main.postDelayed(
+      {
+        val dispatched =
+          try {
+            service.dispatchGesture(gesture, callback, main)
+          } catch (e: RuntimeException) {
+            LogUtils.w(TAG, "Cannot touch: %s", e)
+            false
+          }
+        if (!dispatched) end(false)
+      },
+      PASS_THROUGH_WAIT_MS,
+    )
+    return true
+  }
+
+  /** Takes the pass-through lock over the whole screen for a touch, or shares it. */
+  private fun acquire(service: TalkBackService, pipeline: Pipeline.FeedbackReturner) {
+    if (holds == 0) {
+      val size = ScreenUtils.getRealScreenSize(service)
+      pipeline.returnFeedback(
+        EVENT_ID_UNTRACKED,
+        Feedback.passThroughMode(LOCK_PASS_THROUGH, Region(0, 0, size.x, size.y)),
+      )
+    }
+    holds++
+  }
+
+  /** Gives up the share of the pass-through lock that [acquire] took. */
+  private fun release(pipeline: Pipeline.FeedbackReturner) {
+    holds--
+    if (holds == 0) {
+      pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.passThroughMode(LOCK_PASS_THROUGH, null))
     }
   }
 
@@ -207,13 +272,7 @@ object PassThroughTouch {
     val pipeline = service.feedbackReturner ?: return false
     val size = ScreenUtils.getRealScreenSize(service)
     val maxX = (size.x - 1).toFloat()
-    if (holds == 0) {
-      pipeline.returnFeedback(
-        EVENT_ID_UNTRACKED,
-        Feedback.passThroughMode(LOCK_PASS_THROUGH, Region(0, 0, size.x, size.y)),
-      )
-    }
-    holds++
+    acquire(service, pipeline)
     var ended = false
     // When the touch went down, in uptime, or 0 before it did.
     var downTime = 0L
@@ -222,10 +281,7 @@ object PassThroughTouch {
     val end = { ending: Ending ->
       if (!ended) {
         ended = true
-        holds--
-        if (holds == 0) {
-          pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.passThroughMode(LOCK_PASS_THROUGH, null))
-        }
+        release(pipeline)
         LogUtils.w(
           TAG,
           "Touch ended: %s, after %d parts, %d ms after it went down",

@@ -2803,6 +2803,8 @@
   <string name="shortcut_value_scroll_to_top">SCROLL_TO_TOP</string>
   <string name="shortcut_value_scroll_to_bottom">SCROLL_TO_BOTTOM</string>
   <string name="shortcut_value_refresh" translatable="false">REFRESH</string>
+  <string name="shortcut_value_zoom_in" translatable="false">ZOOM_IN</string>
+  <string name="shortcut_value_zoom_out" translatable="false">ZOOM_OUT</string>
   <string name="shortcut_value_toggle_browse_mode" translatable="false">TOGGLE_BROWSE_MODE</string>
   <string name="shortcut_value_toggle_arrow_key_nav" translatable="false">TOGGLE_ARROW_KEY_NAV</string>
   <string name="shortcut_value_toggle_touch_lock" translatable="false">TOGGLE_TOUCH_LOCK</string>

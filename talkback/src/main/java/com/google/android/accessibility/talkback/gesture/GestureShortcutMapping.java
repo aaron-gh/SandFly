@@ -2659,6 +2659,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     BRAILLE_APP_NAME(R.string.shortcut_value_braille_app_name, R.string.shortcut_braille_app_name),
     SCROLL_TO_BOTTOM(R.string.shortcut_value_scroll_to_bottom, R.string.shortcut_scroll_to_bottom),
     REFRESH(R.string.shortcut_value_refresh, R.string.shortcut_refresh),
+    ZOOM_IN(R.string.shortcut_value_zoom_in, R.string.shortcut_zoom_in),
+    ZOOM_OUT(R.string.shortcut_value_zoom_out, R.string.shortcut_zoom_out),
     TOGGLE_BROWSE_MODE(
         R.string.shortcut_value_toggle_browse_mode, R.string.keycombo_menu_other_toggle_browse_mode),
     TOGGLE_ARROW_KEY_NAV(R.string.shortcut_value_toggle_arrow_key_nav, R.string.arrow_key_nav_toggle),

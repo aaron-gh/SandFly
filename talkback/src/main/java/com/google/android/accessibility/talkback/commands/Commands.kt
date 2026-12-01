@@ -30,6 +30,7 @@ import com.google.android.accessibility.talkback.gesture.AppShortcutActions
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
 import com.google.android.accessibility.talkback.gesture.NavigationGestureActions
 import com.google.android.accessibility.talkback.gesture.OpenAppActions
+import com.google.android.accessibility.talkback.gesture.Zoom
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut as Key
 import com.google.android.accessibility.talkback.macros.Macros
@@ -610,6 +611,16 @@ object Commands {
           R.string.shortcut_refresh,
           Key.REFRESH,
           available = FeatureSupport.supportPassthrough(),
+        )
+        gesture(
+          R.string.shortcut_value_zoom_in,
+          R.string.shortcut_zoom_in,
+          available = Zoom.isSupported(),
+        )
+        gesture(
+          R.string.shortcut_value_zoom_out,
+          R.string.shortcut_zoom_out,
+          available = Zoom.isSupported(),
         )
       }
 
