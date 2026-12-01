@@ -23,6 +23,14 @@ public class MirroredGestureDialog extends CommonDialog {
   private Gesture gesture;
   private BrailleImeAction action;
 
+  /** Whether the dialog is about the one-handed gestures. */
+  private boolean oneHanded;
+
+  /** Sets whether the dialog is about the one-handed gestures. */
+  public void setOneHanded(boolean oneHanded) {
+    this.oneHanded = oneHanded;
+  }
+
   public MirroredGestureDialog(Context context, ButtonClickListener callback) {
     this.context = context;
     this.callback = callback;
@@ -61,7 +69,7 @@ public class MirroredGestureDialog extends CommonDialog {
         context.getString(R.string.mirrored_gesture_dialog_message, actionStr, mirroredGestureStr);
     if (hasConflict()) {
       Optional<BrailleImeAction> optionalBrailleImeAction =
-          BrailleImeGestureAction.getAction(context, gesture.mirrorDots()).stream()
+          BrailleImeGestureAction.getAction(context, gesture.mirrorDots(), oneHanded).stream()
               .filter(brailleImeAction -> !action.equals(brailleImeAction))
               .findFirst();
       String oldAction =
@@ -80,6 +88,6 @@ public class MirroredGestureDialog extends CommonDialog {
 
   private boolean hasConflict() {
     return !gesture.equals(gesture.mirrorDots())
-        && !BrailleImeGestureAction.getAction(context, gesture.mirrorDots()).isEmpty();
+        && !BrailleImeGestureAction.getAction(context, gesture.mirrorDots(), oneHanded).isEmpty();
   }
 }

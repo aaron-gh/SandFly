@@ -207,6 +207,8 @@
   <string name="title_pref_dot_tracking">Update dot positions while typing</string>
   <!-- Braille keyboard setting: each tap adds its dots to a cell, a second tap of a dot takes it away, and the space gesture types the cell. -->
   <string name="title_pref_one_dot_at_a_time">Build cells one dot at a time</string>
+  <!-- Braille keyboard setting: the gestures used with the slate and stylus layouts and with Build cells one dot at a time, where one hand is on the screen; also the title of their screen. -->
+  <string name="one_handed_gestures_title">One-handed gestures</string>
 
   <!-- Preferred braille grade summary while the contracted braille. [CHAR_LIMIT=45] -->
   <string name="bd_preference_braille_contracted">Contracted braille</string>

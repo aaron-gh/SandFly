@@ -83,6 +83,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import androidx.annotation.StringRes;
 import com.google.android.accessibility.braille.common.BrailleImeAction;
+import com.google.android.accessibility.braille.common.BrailleUserPreferences;
 import com.google.android.accessibility.braille.interfaces.ImeAction;
 import com.google.android.accessibility.brailleime.input.Gesture;
 import com.google.common.collect.ImmutableList;
@@ -268,6 +269,11 @@ public class SupportedCommand {
     return BrailleImeGestureAction.getGesture(context, getBrailleImeAction());
   }
 
+  /** Gets the {@link Gesture} for the action among the one-handed gestures with oneHanded. */
+  public List<Gesture> getBrailleImeGesture(Context context, boolean oneHanded) {
+    return BrailleImeGestureAction.getGesture(context, getBrailleImeAction(), oneHanded);
+  }
+
   /** Gets the category of the action. */
   public Category getCategory() {
     return category;
@@ -285,7 +291,12 @@ public class SupportedCommand {
 
   /** Gets the description of the gesture. */
   public String getGestureDescription(Context context) {
-    List<Gesture> gestures = getBrailleImeGesture(context);
+    return getGestureDescription(context, BrailleUserPreferences.readOneHandedGestures(context));
+  }
+
+  /** Gets the description of the gesture, among the one-handed gestures with oneHanded. */
+  public String getGestureDescription(Context context, boolean oneHanded) {
+    List<Gesture> gestures = getBrailleImeGesture(context, oneHanded);
     if (gestures.isEmpty()) {
       return context.getResources().getString(R.string.bk_gesture_unassigned);
     }

@@ -12,6 +12,10 @@
         android:title="@string/review_all_gestures_title" />
 
     <Preference
+        android:key="@string/pref_brailleime_one_handed_gestures"
+        android:title="@string/one_handed_gestures_title" />
+
+    <Preference
         android:key="@string/pref_brailleime_translator_codes_preferred"
         android:summary="%s"
         android:title="@string/preferred_languages_title" />

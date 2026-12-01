@@ -220,6 +220,12 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
         Preference seeAllActionPref =
             findPreference(getString(R.string.pref_brailleime_review_all_gestures));
         seeAllActionPref.setIntent(new Intent(getContext(), BrailleImeGestureActivity.class));
+        // The gestures of the slate layouts and of cells built one dot at a time.
+        Preference oneHandedPref =
+            findPreference(getString(R.string.pref_brailleime_one_handed_gestures));
+        oneHandedPref.setIntent(
+            new Intent(getContext(), BrailleImeGestureActivity.class)
+                .putExtra(BrailleImeGestureActivity.ONE_HANDED, true));
       }
 
       {

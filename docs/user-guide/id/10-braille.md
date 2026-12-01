@@ -37,7 +37,7 @@ Anda dapat mengetik dengan lima cara, yang diatur di **Braille** > **Keyboard br
 - **Slate and stylus mode**: pegang perangkat tegak dengan layar menghadap Anda, atau letakkan rata. Titik-titik berada dalam dua kolom di layar: 4, 5, dan 6 di kiri serta 1, 2, dan 3 di kanan, dari atas ke bawah, seperti sel ditulis dengan reglet dan stilus. Dengan braille delapan titik, titik 8 berada di bawah titik 6 dan titik 7 di bawah titik 3.
 - **Reverse slate and stylus mode**: seperti slate and stylus mode, dengan 1, 2, dan 3 di kiri serta 4, 5, dan 6 di kanan, seperti sel dibaca.
 
-Dalam kedua mode slate and stylus, titik tetap di tempat yang digambar pada layar sebagaimana ditampilkan: titik tidak berputar mengikuti perangkat, kalibrasi dan pelacakan titik tidak memindahkannya, dan usapan mengikuti arah yang terlihat di layar.
+Dalam kedua mode slate and stylus, titik tetap di tempat yang digambar pada layar sebagaimana ditampilkan: titik tidak berputar mengikuti perangkat, kalibrasi dan pelacakan titik tidak memindahkannya, dan usapan mengikuti arah yang terlihat di layar. Sel dibangun satu titik demi satu titik, dan keyboard menggunakan gestur satu tangan; lihat [](#braille-keyboard-type).
 
 SandFly menjaga titik tetap berada di bawah jari Anda bagaimanapun Anda memegang perangkat, baik putar otomatis aktif maupun nonaktif. Lihat [](#braille-keyboard-orientation).
 
@@ -47,7 +47,9 @@ Sentuh titik-titik dari sebuah sel secara bersamaan, lalu angkat jari Anda. Sand
 
 Saat **Braille** > **Keyboard braille** > **Sertakan semua titik yang ditekan** aktif, setiap titik yang Anda sentuh menjadi bagian dari sel, meskipun Anda mengangkatnya sebelum menyentuh titik lainnya. Setelan ini aktif secara default.
 
-Saat **Braille** > **Keyboard braille** > **Build cells one dot at a time** aktif, sentuhan menambahkan titiknya ke sel alih-alih mengetiknya, dan SandFly mengucapkan titik-titiknya, seperti "dots 1 4". Menyentuh titik lagi akan menghapusnya. Usap ke kanan, gestur spasi default, untuk mengetik sel; tanpa titik, gestur ini mengetik spasi. Usap ke kiri, gestur hapus default, untuk mengosongkan sel; SandFly mengucapkan "No dots". Gestur lain mengetik sel terlebih dahulu sebelum menjalankan tindakannya. Setelan ini nonaktif secara default.
+Saat **Braille** > **Keyboard braille** > **Build cells one dot at a time** aktif, sentuhan menambahkan titiknya ke sel alih-alih mengetiknya, dan SandFly mengucapkan titik-titiknya, seperti "dots 1 4". Menyentuh titik lagi akan menghapusnya. Usap ke kanan, gestur spasi default, untuk mengetik sel; tanpa titik, gestur ini mengetik spasi. Usap ke kiri, gestur hapus default, untuk mengosongkan sel; SandFly mengucapkan "No dots". Gestur lain mengetik sel terlebih dahulu sebelum menjalankan tindakannya. Setelan ini nonaktif secara default. Dengan mode slate and stylus, sel selalu dibangun dengan cara ini.
+
+Dengan mode slate and stylus, atau **Build cells one dot at a time** aktif, keyboard menggunakan **Braille** > **Keyboard braille** > **One-handed gestures** sebagai pengganti gestur lainnya, karena hanya satu tangan yang berada di layar. Gestur ini dimulai dari usapan default satu, dua, dan tiga jari. Usapan empat jari ke atas, bawah, kanan, dan kiri beralih ke tabel braille berikutnya, beralih ke mode braille berikutnya, memulai atau menghentikan dikte, dan menelusuri emoji. Tindakan lain dari gestur dengan titik yang ditahan, seperti berpindah per kata atau baris, memilih, memotong, menyalin, dan menempel, tidak ditetapkan: tetapkan di layar **One-handed gestures**, yang menerima usapan hingga empat jari.
 
 Keyboard braille memiliki gerakannya sendiri. Yang paling umum, dengan gerakan default:
 

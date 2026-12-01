@@ -37,7 +37,7 @@ Je kunt op vijf manieren typen, ingesteld bij **Braille** > **Brailletoetsenbord
 - **Slate and stylus mode**: houd het apparaat rechtop met het scherm naar je toe, of leg het plat. De punten staan in twee kolommen op het scherm: 4, 5 en 6 links en 1, 2 en 3 rechts, van boven naar beneden, zoals een cel met een brailleschrijfplaatje en priem wordt geschreven. Bij achtpuntsbraille staat punt 8 onder punt 6 en punt 7 onder punt 3.
 - **Reverse slate and stylus mode**: zoals slate and stylus mode, met 1, 2 en 3 links en 4, 5 en 6 rechts, zoals een cel wordt gelezen.
 
-In de slate and stylus-modi blijven de punten staan waar ze op het scherm worden getekend: ze draaien niet mee met het apparaat, kalibratie en het volgen van punten verplaatsen ze niet, en vegen gaan zoals ze er op het scherm uitzien.
+In de slate and stylus-modi blijven de punten staan waar ze op het scherm worden getekend: ze draaien niet mee met het apparaat, kalibratie en het volgen van punten verplaatsen ze niet, en vegen gaan zoals ze er op het scherm uitzien. Cellen worden punt voor punt opgebouwd, en het toetsenbord gebruikt de gebaren voor één hand; zie [](#braille-keyboard-type).
 
 SandFly houdt de punten onder je vingers, hoe je het apparaat ook vasthoudt, met automatisch draaien aan of uit. Zie [](#braille-keyboard-orientation).
 
@@ -47,7 +47,9 @@ Raak de punten van een cel tegelijk aan, til dan je vingers op. SandFly typt het
 
 Met **Braille** > **Brailletoetsenbord** > **Alle ingedrukte punten opnemen** aan, hoort elk punt dat je aanraakt bij de cel, ook als je hem optilt voordat je de andere punten aanraakt. Standaard aan.
 
-Met **Braille** > **Brailletoetsenbord** > **Build cells one dot at a time** aan voegt een aanraking zijn punten aan de cel toe in plaats van hem te typen, en zegt SandFly de punten, zoals "dots 1 4". Een punt opnieuw aanraken haalt hem weg. Veeg naar rechts, het standaardgebaar voor een spatie, om de cel te typen; zonder punten typt het een spatie. Veeg naar links, het standaardgebaar voor verwijderen, om de cel leeg te maken; SandFly zegt "No dots". Elk ander gebaar typt eerst de cel. Standaard uit.
+Met **Braille** > **Brailletoetsenbord** > **Build cells one dot at a time** aan voegt een aanraking zijn punten aan de cel toe in plaats van hem te typen, en zegt SandFly de punten, zoals "dots 1 4". Een punt opnieuw aanraken haalt hem weg. Veeg naar rechts, het standaardgebaar voor een spatie, om de cel te typen; zonder punten typt het een spatie. Veeg naar links, het standaardgebaar voor verwijderen, om de cel leeg te maken; SandFly zegt "No dots". Elk ander gebaar typt eerst de cel. Standaard uit. In de slate and stylus-modi worden cellen altijd zo opgebouwd.
+
+In een slate and stylus-modus, of met **Build cells one dot at a time** aan, gebruikt het toetsenbord **Braille** > **Brailletoetsenbord** > **One-handed gestures** in plaats van zijn andere gebaren, omdat er maar één hand op het scherm is. Ze beginnen als de standaardveeggebaren met één, twee en drie vingers. Vegen met vier vingers omhoog, omlaag, naar rechts en naar links schakelt naar de volgende brailletabel, schakelt naar de volgende braillemodus, start of stopt dicteren en zoekt emoji. De andere acties van gebaren met vastgehouden punten, zoals per woord of regel verplaatsen, selecteren, knippen, kopiëren en plakken, zijn niet toegewezen: wijs ze toe op het scherm **One-handed gestures**, dat veeggebaren met maximaal vier vingers aanneemt.
 
 Het brailletoetsenbord heeft eigen gebaren. De meest gebruikte, met de standaardgebaren:
 

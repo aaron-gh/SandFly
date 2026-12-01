@@ -42,6 +42,12 @@ import com.google.android.material.snackbar.Snackbar;
 public class BrailleImeGestureActivity extends PreferencesActivity {
   public static final String CATEGORY = "category";
 
+  /**
+   * Intent extra: the screens edit the one-handed gestures, for the slate layouts and cells built
+   * one dot at a time.
+   */
+  public static final String ONE_HANDED = "one_handed";
+
   @Override
   protected PreferenceFragmentCompat createPreferenceFragment() {
     return new BrailleImeGestureFragment();
@@ -49,11 +55,17 @@ public class BrailleImeGestureActivity extends PreferencesActivity {
 
   /** Fragment that holds the braille keyboard gesture preference. */
     public static class BrailleImeGestureFragment extends PreferenceFragmentCompat {
+    /** Whether the screen edits the one-handed gestures. */
+    private boolean oneHanded;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
       getPreferenceManager().setSharedPreferencesName(BRAILLE_SHARED_PREFS_FILENAME);
       PreferenceSettingsUtils.addPreferencesFromResource(this, R.xml.brailleime_gesture_category);
+      oneHanded = getActivity().getIntent().getBooleanExtra(ONE_HANDED, false);
+      if (oneHanded) {
+        getActivity().setTitle(R.string.one_handed_gestures_title);
+      }
       setIntentForClickEvent(R.string.pref_key_brailleime_basic_controls, BASIC);
       setIntentForClickEvent(R.string.pref_key_brailleime_cursor_movement, CURSOR_MOVEMENT);
       setIntentForClickEvent(
@@ -69,7 +81,7 @@ public class BrailleImeGestureActivity extends PreferencesActivity {
                     getContext(),
                     () -> {
                       BrailleUserPreferences.resetAllGestureActionMap(
-                          BrailleImeGestureFragment.this.getContext());
+                          BrailleImeGestureFragment.this.getContext(), oneHanded);
                       showSnackBar(
                           R.string.braille_keyboard_snackbar_reset_all, Snackbar.LENGTH_LONG);
                     });
@@ -82,6 +94,7 @@ public class BrailleImeGestureActivity extends PreferencesActivity {
       Preference preference = findPreference(getString(prefKeyId));
       Intent intent = new Intent(getContext(), BrailleImeGestureCommandActivity.class);
       intent.putExtra(CATEGORY, category);
+      intent.putExtra(ONE_HANDED, oneHanded);
       preference.setIntent(intent);
     }
 

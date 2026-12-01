@@ -76,7 +76,7 @@ public class BrailleImeGestureController {
   }
 
   public String performTyping(BrailleCharacter brailleChar) {
-    if (BrailleUserPreferences.readOneDotAtATime(context)) {
+    if (BrailleUserPreferences.readBuildsCells(context)) {
       pendingCell = new BrailleCharacter((byte) (pendingCell.toByte() ^ brailleChar.toByte()));
       BrailleImeVibrator.getInstance(context).vibrate(VibrationType.BRAILLE_COMMISSION);
       String dots =
@@ -103,8 +103,12 @@ public class BrailleImeGestureController {
   }
 
   private boolean performAction(Gesture gesture) {
-    List<BrailleImeAction> currentActions = BrailleImeGestureAction.getAction(context, gesture);
-    List<BrailleImeAction> defaultActions = BrailleImeGestureAction.getDefaultAction(gesture);
+    // With a slate layout or cells built one dot at a time, one hand is on the screen.
+    boolean oneHanded = BrailleUserPreferences.readOneHandedGestures(context);
+    List<BrailleImeAction> currentActions =
+        BrailleImeGestureAction.getAction(context, gesture, oneHanded);
+    List<BrailleImeAction> defaultActions =
+        BrailleImeGestureAction.getDefaultAction(gesture, oneHanded);
     // Use the root one.
     Optional<BrailleImeAction> optionalBrailleImeAction =
         currentActions.stream().filter(action -> action.equals(action.getRootAction())).findFirst();

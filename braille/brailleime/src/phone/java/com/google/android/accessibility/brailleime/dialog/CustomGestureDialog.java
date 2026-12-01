@@ -33,6 +33,14 @@ public class CustomGestureDialog extends CommonDialog {
   private final ButtonClickListener callback;
   private BrailleImeAction action;
 
+  /** Whether the dialog is about the one-handed gestures. */
+  private boolean oneHanded;
+
+  /** Sets whether the dialog is about the one-handed gestures. */
+  public void setOneHanded(boolean oneHanded) {
+    this.oneHanded = oneHanded;
+  }
+
   public CustomGestureDialog(Context context, ButtonClickListener callback) {
     this.context = context;
     this.callback = callback;
@@ -50,7 +58,7 @@ public class CustomGestureDialog extends CommonDialog {
     TextView assignedAction = dialogView.findViewById(R.id.assigned_action);
     assignedAction.setText(
         getCombinedGestureDescription(
-            context, BrailleImeGestureAction.getGesture(context, action)));
+            context, BrailleImeGestureAction.getGesture(context, action, oneHanded)));
     TextView shareText = dialogView.findViewById(R.id.share_text);
     List<BrailleImeAction> sameAction = getActionWithSameRoot(action);
     if (!sameAction.isEmpty()) {

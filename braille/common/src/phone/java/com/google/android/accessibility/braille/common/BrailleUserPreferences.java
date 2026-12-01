@@ -1346,7 +1346,16 @@ public class BrailleUserPreferences {
    */
   public static void writeGestureAction(
       Context context, Pair<BrailleImeAction, List<String>> actionGesturPair) {
-    Map<BrailleImeAction, List<String>> actionGestureMap = readGestureActionMap(context);
+    writeGestureAction(context, actionGesturPair, /* oneHanded= */ false);
+  }
+
+  /**
+   * Writes gesture action mappings of the gestures in use, or with {@code oneHanded} of the
+   * one-handed gestures. If the list is empty, the action is removed from preferences.
+   */
+  public static void writeGestureAction(
+      Context context, Pair<BrailleImeAction, List<String>> actionGesturPair, boolean oneHanded) {
+    Map<BrailleImeAction, List<String>> actionGestureMap = readGestureActionMap(context, oneHanded);
     if (actionGesturPair.second.isEmpty()) {
       actionGestureMap.remove(actionGesturPair.first);
     } else {
@@ -1354,40 +1363,77 @@ public class BrailleUserPreferences {
     }
     getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .edit()
-        .putString(
-            context.getString(R.string.pref_bd_gesture_action_key),
-            new Gson().toJson(actionGestureMap))
+        .putString(gestureActionKey(context, oneHanded), new Gson().toJson(actionGestureMap))
         .apply();
   }
 
   /** Resets gesture action mapping. */
   public static void resetGestureAction(Context context, BrailleImeAction action) {
-    Map<BrailleImeAction, List<String>> actionGestureMap = readGestureActionMap(context);
+    resetGestureAction(context, action, /* oneHanded= */ false);
+  }
+
+  /** Resets gesture action mapping, of the one-handed gestures with {@code oneHanded}. */
+  public static void resetGestureAction(
+      Context context, BrailleImeAction action, boolean oneHanded) {
+    Map<BrailleImeAction, List<String>> actionGestureMap = readGestureActionMap(context, oneHanded);
     actionGestureMap.remove(action);
     getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .edit()
-        .putString(
-            context.getString(R.string.pref_bd_gesture_action_key),
-            new Gson().toJson(actionGestureMap))
+        .putString(gestureActionKey(context, oneHanded), new Gson().toJson(actionGestureMap))
         .apply();
   }
 
   /** Resets all gesture action map. */
   public static void resetAllGestureActionMap(Context context) {
+    resetAllGestureActionMap(context, /* oneHanded= */ false);
+  }
+
+  /** Resets all gesture action map, of the one-handed gestures with {@code oneHanded}. */
+  public static void resetAllGestureActionMap(Context context, boolean oneHanded) {
     getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .edit()
-        .remove(context.getString(R.string.pref_bd_gesture_action_key))
+        .remove(gestureActionKey(context, oneHanded))
         .apply();
   }
 
   /** Reads gesture action map. */
   public static Map<BrailleImeAction, List<String>> readGestureActionMap(Context context) {
+    return readGestureActionMap(context, /* oneHanded= */ false);
+  }
+
+  /**
+   * Reads gesture action map, of the one-handed gestures with {@code oneHanded}, which the slate
+   * layouts and building cells one dot at a time use.
+   */
+  public static Map<BrailleImeAction, List<String>> readGestureActionMap(
+      Context context, boolean oneHanded) {
     String raw =
         getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
-            .getString(context.getString(R.string.pref_bd_gesture_action_key), "");
+            .getString(gestureActionKey(context, oneHanded), "");
     Type type = new TypeToken<HashMap<BrailleImeAction, List<String>>>() {}.getType();
     Map<BrailleImeAction, List<String>> map = new Gson().fromJson(raw, type);
     return map == null ? new HashMap<>() : map;
+  }
+
+  private static String gestureActionKey(Context context, boolean oneHanded) {
+    String key = context.getString(R.string.pref_bd_gesture_action_key);
+    return oneHanded ? key + "_one_handed" : key;
+  }
+
+  /**
+   * Whether the braille keyboard uses the one-handed gestures: with a slate layout, or with cells
+   * built one dot at a time.
+   */
+  public static boolean readOneHandedGestures(Context context) {
+    return readBuildsCells(context);
+  }
+
+  /**
+   * Whether the braille keyboard builds each cell from dots typed one at a time: with the setting
+   * on, and always with a slate layout.
+   */
+  public static boolean readBuildsCells(Context context) {
+    return readOneDotAtATime(context) || readLayoutMode(context).isSlate();
   }
 
   /** Writes whether to show change gesture intro again. */
