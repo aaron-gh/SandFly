@@ -81,8 +81,8 @@ object LabelBackup {
   }
 
   /**
-   * Every custom label for Settings sync, by its package, view and locale: "<package>/<view>/<locale>".
-   * A view name can hold "/", a package name and a locale can't.
+   * Every custom label for Settings sync, by its package, view and locale:
+   * "<package>/<view>/<locale>". A view name can hold "/", a package name and a locale can't.
    */
   @WorkerThread
   @Throws(IOException::class)
@@ -93,8 +93,12 @@ object LabelBackup {
       val labels = client.currentLabels ?: throw IOException("The labels can't be read")
       val values = LinkedHashMap<String, JSONObject>()
       for (label in labels.sortedBy { it.id }) {
-        if (label.packageName.isNullOrEmpty() || label.viewName.isNullOrEmpty() || label.text.isNullOrEmpty()) continue
-        values[syncKey(label.packageName, label.viewName, label.locale.orEmpty())] =
+        if (label.packageName.isNullOrEmpty() ||
+          label.viewName.isNullOrEmpty() ||
+          label.text.isNullOrEmpty()) {
+          continue
+        }
+        values[syncKey(label)] =
           JSONObject()
             .put("signature", label.packageSignature.orEmpty())
             .put("text", label.text)
@@ -107,7 +111,8 @@ object LabelBackup {
     }
   }
 
-  private fun syncKey(packageName: String, viewName: String, locale: String) = "$packageName/$viewName/$locale"
+  private fun syncKey(label: Label) =
+    "${label.packageName.orEmpty()}/${label.viewName.orEmpty()}/${label.locale.orEmpty()}"
 
   /**
    * Adds or replaces the labels of [changes], keyed as [syncValues] keys them, and deletes those
@@ -117,7 +122,7 @@ object LabelBackup {
   @Throws(IOException::class)
   fun applySync(context: Context, changes: Map<String, JSONObject?>) {
     val added = mutableListOf<Label>()
-    val removed = mutableSetOf<String>()
+    val replaced = mutableSetOf<String>()
     for ((key, json) in changes) {
       val first = key.indexOf('/')
       val last = key.lastIndexOf('/')
@@ -126,24 +131,34 @@ object LabelBackup {
       val viewName = key.substring(first + 1, last)
       val locale = key.substring(last + 1)
       if (json == null) {
-        removed += key
+        replaced += key
         continue
       }
       val text = json.optString("text")
       if (text.isEmpty()) continue
+      replaced += key
       added +=
-        Label(packageName, json.optString("signature"), viewName, text, locale, json.optInt("version"), "", json.optLong("timestamp"))
+        Label(
+          packageName,
+          json.optString("signature"),
+          viewName,
+          text,
+          locale,
+          json.optInt("version"),
+          "",
+          json.optLong("timestamp"),
+        )
     }
     if (added.size > MAX_LABELS) throw IOException("More than $MAX_LABELS labels")
-    if (removed.isNotEmpty()) {
+    if (replaced.isNotEmpty()) {
+      // Labels of the same item from another version of the app, or signed by another key, are
+      // separate labels to the import, so a changed label is removed first.
       val client = client(context)
       try {
         if (!client.isInitialized) throw IOException("The label database can't be opened")
         val labels = client.currentLabels ?: throw IOException("The labels can't be read")
         for (label in labels) {
-          if (syncKey(label.packageName.orEmpty(), label.viewName.orEmpty(), label.locale.orEmpty()) in removed) {
-            client.deleteLabel(label.id)
-          }
+          if (syncKey(label) in replaced) client.deleteLabel(label.id)
         }
       } finally {
         client.shutdown()
@@ -151,7 +166,9 @@ object LabelBackup {
     }
     if (!import(context, added)) throw IOException("The label database can't be opened")
     if (added.isEmpty()) {
-      context.sendBroadcast(Intent(CustomLabelManager.ACTION_REFRESH_LABEL_CACHE).setPackage(context.packageName))
+      context.sendBroadcast(
+        Intent(CustomLabelManager.ACTION_REFRESH_LABEL_CACHE).setPackage(context.packageName)
+      )
     }
   }
 
