@@ -247,7 +247,7 @@ On a physical keyboard, pressing Ctrl alone pauses speech. See [](#keyboards).
 
 The **Stopping speech** group sets what stops speech:
 
-- **Stop speech when touching the screen**: on by default.
+- **Stop speech when touching the screen**: on by default. When off, a gesture that runs a command stops speech, except commands that adjust speech or audio.
 - **Interrupt speech when typing**: when a character typed on a physical keyboard stops speech. **Always**, the default, **In edit fields**, or **On keyboard echo**, only when the keyboard echo speaks the character or the word it ends. Not on watches.
 - **Interrupt speech on Enter**: Enter on a physical keyboard stops speech. On by default. Not on watches.
 - **Cover proximity sensor to stop speech**: covering the proximity sensor stops speech. Off by default. Not shown on TVs or on devices without a proximity sensor.

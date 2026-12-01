@@ -728,6 +728,11 @@ public class SpeechControllerImpl implements SpeechController {
       return SpeechControllerImpl.this.isSpeaking();
     }
 
+    /** Whether speech is playing or waiting in the queue. */
+    public boolean isSpeakingOrQueued() {
+      return SpeechControllerImpl.this.isSpeakingOrSpeechQueued();
+    }
+
     /**
      * In addition to check any feedback items are queued or spoken by {@link
      * #isSpeakingOrSpeechQueued()}, this method excludes the feedback items which are tagged with

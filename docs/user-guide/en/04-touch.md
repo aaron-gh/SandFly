@@ -51,7 +51,7 @@ For apps where activating an item does nothing, turn the app on under **Touch** 
 
 #### Speech while you touch the screen {#touch-speech}
 
-By default, touching the screen stops speech. To keep speech going until touch focuses an item, turn off **Speech** > **Stop speech when touching the screen**. See [](#speech).
+By default, touching the screen stops speech. To keep speech going until touch focuses an item, turn off **Speech** > **Stopping speech** > **Stop speech when touching the screen**. With the setting off, a gesture that runs a command still stops speech, except commands that adjust speech or audio, such as volume, speech rate, pitch, pause or resume, and selecting or adjusting a reading control that changes speech or audio. See [](#speech).
 
 ### Lock touch {#touch-lock}
 

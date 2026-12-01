@@ -2042,17 +2042,22 @@ public class GestureController {
   }
 
   /**
-   * Stops speech before the command [action] of a recognised gesture runs, with Stop speech when
-   * touching the screen off; see {@link FocusFeedbackMapper#gestureStopsSpeech}.
+   * Stops speech, playing or queued, before the command {@code action} of a recognised gesture
+   * runs, with Stop speech when touching the screen off. With the setting on, the start of the
+   * touch has already stopped it. With it off, nothing else stops window names, notifications,
+   * announcements and other speech that new speech can't interrupt, and the gesture's speech
+   * would wait for them. Commands that adjust speech, such as volume or speech rate, leave it
+   * playing; see {@link SpeechAdjustingCommands}.
    */
   private void stopSpeechForGesture(@Nullable String action, EventId eventId) {
-    boolean runsCommand =
-        !TextUtils.isEmpty(action)
-            && !TextUtils.equals(action, service.getString(R.string.shortcut_value_unassigned));
-    if (FocusFeedbackMapper.gestureStopsSpeech(
-        runsCommand, actorState.getSpeechState().isSpeaking())) {
-      pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
+    if (FocusFeedbackMapper.touchStopsSpeech()
+        || TextUtils.isEmpty(action)
+        || !actorState.getSpeechState().isSpeakingOrQueued()
+        || action.equals(service.getString(R.string.shortcut_value_unassigned))
+        || SpeechAdjustingCommands.keepsSpeech(service, action)) {
+      return;
     }
+    pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
   }
 
   /** Performs [action] of the gesture [gestureId], noting the gesture. */

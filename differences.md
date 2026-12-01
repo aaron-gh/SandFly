@@ -407,7 +407,7 @@ While touch is locked, touches and gestures on the screen do nothing, and nothin
 
 ### Speech kept while you touch the screen
 
-TalkBack stops speech when a finger touches the screen. To keep speech going until touch focuses an item, turn off **Speech** > **Stopping speech** > **Stop speech when touching the screen**, which is on by default. When touch focuses an item, all speech stops, including notifications, window titles and other speech that new speech doesn't cut off; gestures that speak still interrupt. Activating an item, with a double tap, a key or a braille display, stops speech whether the setting is on or off.
+TalkBack stops speech when a finger touches the screen. To keep speech going until touch focuses an item, turn off **Speech** > **Stopping speech** > **Stop speech when touching the screen**, which is on by default. When touch focuses an item, all speech stops, including notifications, window titles and other speech that new speech doesn't cut off; a gesture that runs a command stops speech too, except commands that adjust speech or audio, such as volume, speech rate, pitch, pause or resume, and selecting or adjusting a reading control that changes speech or audio. Activating an item, with a double tap, a key or a braille display, stops speech whether the setting is on or off.
 
 ### Buttons drawn over a view that covers the page
 
