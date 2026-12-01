@@ -1085,7 +1085,16 @@ public class FailoverTextToSpeech {
 
   /** The audio usage a text is said with, if it has one of its own. */
   private static @Nullable Integer usageOf(@Nullable Bundle bundle) {
-    String usage = bundle == null ? null : bundle.getString(SPEECH_PARAM_USAGE);
+    return parseUsage(bundle == null ? null : bundle.getString(SPEECH_PARAM_USAGE));
+  }
+
+  /** The audio usage a text is said with, if it has one of its own, from the speech params. */
+  @VisibleForTesting
+  static @Nullable Integer usageOf(@Nullable Map<String, String> params) {
+    return parseUsage(params == null ? null : params.get(SPEECH_PARAM_USAGE));
+  }
+
+  private static @Nullable Integer parseUsage(@Nullable String usage) {
     if (usage == null) {
       return null;
     }
@@ -1387,6 +1396,7 @@ public class FailoverTextToSpeech {
         text,
         EmojiSpeech.rate() * defaultRate,
         defaultPitch,
+        usageOf(params),
         () ->
             speakNow(
                 text,
@@ -1460,6 +1470,7 @@ public class FailoverTextToSpeech {
         text,
         rateFactor * defaultRate,
         pitchFactor * defaultPitch,
+        usageOf(params),
         () ->
             speakNow(
                 text,
