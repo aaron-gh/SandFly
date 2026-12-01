@@ -770,6 +770,10 @@ In TalkBack, only Ctrl on a physical keyboard stops speech, so that a window nam
 
 Neither is on watches. A window name that a key stopped isn't spoken later. Pressing Ctrl alone pauses speech, and SandFly keeps the key from the app, so that an app such as YouTube doesn't show its keyboard shortcuts. A shortcut with Ctrl still reaches the app. An app that needs Ctrl alone, such as a remote desktop app, doesn't receive it.
 
+### Queue command feedback
+
+**Speech** > **Queue command feedback**, on by default, makes the answer of a command wait for the answer before it, such as the battery level after the time and date. Off, a new answer replaces the one being said, in SandFly's voice and in the voice profile of **Voice for command feedback and text editing**. The speech and the notifications around it go on.
+
 ### Speech while an app records
 
 While another app records from the microphone without headphones, and during calls, TalkBack drops announcements that you request with a gesture or key. SandFly speaks them: the time and date, the battery, the status, the window title, phonetic letters, **Copy item details**, and turning scripts on or off.
@@ -882,6 +886,8 @@ In **Verbosity** > **Announcements**:
 - **Announce full charge**: SandFly speaks "Battery fully charged" and plays the **Full charge** sound once when the battery is full while the charger is connected, also with notification reading off. Off by default.
 - **Battery level**: SandFly speaks the battery level each time it reaches a multiple of 5% or 10%, or every 15 minutes, 30 minutes or hour, charging or not, and not while the screen is off. **Off** by default. **Battery level voice** is **Notification voice**, **SandFly's voice**, the default, or a voice profile.
 - **Announce keyboard shown or hidden**: SandFly speaks when an on-screen keyboard is shown or hidden. On by default.
+- **Caller voice**: the caller of an incoming call is said in **SandFly's voice**, the default, or in a voice profile.
+- **Caller volume**: the caller is said at **Same as the speech volume**, the default, or at the accessibility, media or ring volume, in either voice. During a call, the caller is said at the speech volume.
 - **Announce call length**: when a phone call ends, SandFly speaks how long it lasted, from when the call was answered or dialed. Off by default.
 - **Include seconds in the time**: the time that SandFly speaks includes the seconds. Off by default. **Include seconds when the screen turns on**, on by default, applies it to the time spoken when the screen turns on.
 - **Time format**, which TalkBack has in **Advanced settings**: **Use device time format**, **12 hour** or **24 hour**.
