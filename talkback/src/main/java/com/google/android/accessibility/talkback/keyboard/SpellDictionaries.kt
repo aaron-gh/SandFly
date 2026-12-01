@@ -41,8 +41,7 @@ import java.util.concurrent.TimeUnit
  * LibreOffice's dictionaries (https://github.com/LibreOffice/dictionaries).
  *
  * With each dictionary comes the language's context model (a [ContextModel], gzipped), made by
- * tools/context_model.py from the Leipzig Corpora Collection and published with SandFly's
- * language data.
+ * tools/context_model.py from the Leipzig Corpora Collection and published at data.sandfly.dev.
  */
 object SpellDictionaries {
   private const val TAG = "SandFlyKeyboardSpelling"
@@ -59,9 +58,11 @@ object SpellDictionaries {
 
   private class Dictionary(val aff: Part, val dic: Part)
 
-  /** The release of SandFly's language data that the context models come from. */
-  private const val LANGUAGE_DATA =
-    "https://github.com/aaron-gh/SandFly/releases/download/language-data-1"
+  /**
+   * The context models: SandFly's R2 bucket sandfly-language-data, on Cloudflare's CDN. A new
+   * model goes under a new directory, so that files once published never change.
+   */
+  private const val LANGUAGE_DATA = "https://data.sandfly.dev/context/1"
 
   /** The context model of each language: its size and SHA-256, gzipped. */
   private val contextModels: Map<WordLanguage, Part> =
