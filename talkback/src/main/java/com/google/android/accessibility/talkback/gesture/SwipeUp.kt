@@ -19,11 +19,16 @@ package com.google.android.accessibility.talkback.gesture
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
+import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.VisibleForTesting
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages
+import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
+import com.google.android.accessibility.utils.Filter
 import com.google.android.accessibility.utils.monitor.ScreenMonitor
 
 /**
@@ -54,15 +59,63 @@ class SwipeUp(private val service: AccessibilityService) {
     HomeScreenPages.isHomeAppPackage(service, activeWindowPackage())
 
   /** The package of the active window, from its root or else from the window list. */
-  fun activeWindowPackage(): CharSequence? {
-    service.rootInActiveWindow?.packageName?.let {
+  fun activeWindowPackage(): CharSequence? = activeRoot()?.packageName
+
+  /** The root of the active window, read from the window list if the service has none. */
+  private fun activeRoot(): AccessibilityNodeInfo? {
+    service.rootInActiveWindow?.let {
       return it
     }
     for (window in AccessibilityServiceCompatUtils.getWindows(service)) {
-      if (window.isActive) return window.root?.packageName
+      if (window.isActive) return window.root
     }
     return null
   }
+
+  /**
+   * Where a scroll command whose content moves [up], or down, sends a swipe instead of scrolling:
+   * [LOCK_SCREEN] for a scroll up while the lock screen is in front and nothing on it can scroll
+   * up, such as its notification list; [HOME_SCREEN] while a home app is in front and shows no
+   * list, such as its apps list, widget list or settings; otherwise [NO_SWIPE]. The package of the
+   * active window comes first, so other apps cost one lookup of the active window.
+   */
+  fun verticalScrollSwipe(up: Boolean): Int {
+    val root = activeRoot() ?: return NO_SWIPE
+    val packageName = root.packageName ?: return NO_SWIPE
+    val node = AccessibilityNodeInfoCompat.wrap(root)
+    return when {
+      packageName.toString() == SYSTEM_UI -> {
+        val locked = up && ScreenMonitor.isDeviceLocked(service)
+        if (locked && !hasNode(node, ScrollSwipeDirection::scrollsTowardEnd)) {
+          LOCK_SCREEN
+        } else {
+          NO_SWIPE
+        }
+      }
+      HomeScreenPages.isHomeAppPackage(service, packageName) -> {
+        val window = Rect()
+        node.getBoundsInScreen(window)
+        val windowArea = window.width().toLong() * window.height()
+        if (hasNode(node) { ScrollSwipeDirection.isHomeAppList(it, windowArea) }) {
+          NO_SWIPE
+        } else {
+          HOME_SCREEN
+        }
+      }
+      else -> NO_SWIPE
+    }
+  }
+
+  /** Whether [root] or a node under it, leaving out what isn't shown, matches [accept]. */
+  private fun hasNode(
+    root: AccessibilityNodeInfoCompat,
+    accept: (AccessibilityNodeInfoCompat) -> Boolean,
+  ): Boolean =
+    AccessibilityNodeInfoUtils.searchFromBfs(
+      root,
+      Filter.node(accept),
+      Filter.node { !it.isVisibleToUser },
+    ) != null
 
   /**
    * Swipes up with [fingers] fingers, one or two, in the middle of the screen. Returns whether it
@@ -122,6 +175,13 @@ class SwipeUp(private val service: AccessibilityService) {
       val high = height * END_FRACTION
       return if (up) low to high else high to low
     }
+
+    /** [verticalScrollSwipe]: scroll as usual. */
+    const val NO_SWIPE = 0
+    /** [verticalScrollSwipe]: two fingers up, which unlock the phone or show the PIN. */
+    const val LOCK_SCREEN = 1
+    /** [verticalScrollSwipe]: one finger up or down on the home screen. */
+    const val HOME_SCREEN = 2
 
     private const val SYSTEM_UI = "com.android.systemui"
     private const val START_FRACTION = 0.75f
