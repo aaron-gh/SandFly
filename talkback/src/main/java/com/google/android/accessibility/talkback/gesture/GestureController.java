@@ -898,6 +898,15 @@ public class GestureController {
       result = keyComboManager != null;
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_touch_lock))) {
       result = TouchLock.toggle();
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_toggle_explore_by_touch))) {
+      Boolean on = service.toggleTouchExplorationByCommand();
+      result = on != null;
+      if (on != null) {
+        speak(
+            service.getString(
+                on ? R.string.explore_by_touch_now_on : R.string.explore_by_touch_now_off));
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_search_emoji))
         || action.equals(service.getString(R.string.shortcut_value_choose_symbol))) {
       result =

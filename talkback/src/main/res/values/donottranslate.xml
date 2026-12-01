@@ -2806,6 +2806,7 @@
   <string name="shortcut_value_toggle_browse_mode" translatable="false">TOGGLE_BROWSE_MODE</string>
   <string name="shortcut_value_toggle_arrow_key_nav" translatable="false">TOGGLE_ARROW_KEY_NAV</string>
   <string name="shortcut_value_toggle_touch_lock" translatable="false">TOGGLE_TOUCH_LOCK</string>
+  <string name="shortcut_value_toggle_explore_by_touch" translatable="false">TOGGLE_EXPLORE_BY_TOUCH</string>
   <string name="shortcut_value_toggle_blackberry_mode" translatable="false">TOGGLE_BLACKBERRY_MODE</string>
   <string name="shortcut_value_quick_tasks" translatable="false">QUICK_TASKS</string>
   <string name="shortcut_value_search_emoji" translatable="false">SEARCH_EMOJI</string>
