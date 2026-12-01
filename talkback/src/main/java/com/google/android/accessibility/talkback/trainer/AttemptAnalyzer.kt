@@ -110,6 +110,8 @@ enum class FindingKind {
   STROKE_WRONG_DIRECTION,
   SHAKE_TOO_LIGHT,
   SHAKE_TOO_FEW_SWINGS,
+  /** Android cancelled a touch before it lifted, as it does for a touch it takes for a palm. */
+  TOUCH_CANCELLED,
 }
 
 /** A side of the screen. */
@@ -217,6 +219,8 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
         is Shape.TwoStroke -> twoStroke(check, shape, usable)
       }
     }
+    // A cancelled touch ends no gesture, however its taps or swipes measure.
+    if (usable.any { it.cancelled }) check.problem(FindingKind.TOUCH_CANCELLED)
     val shape = exercise.shape
     if (shape !is Shape.EdgeMenu && menuChoice != null) {
       check.problem(FindingKind.MENU_OPENED_INSTEAD)

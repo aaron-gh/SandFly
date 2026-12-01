@@ -73,6 +73,47 @@ class TouchRecorderTest {
   }
 
   @Test
+  fun cancel_marksTheTouchCancelled() {
+    recorder.onMotionEvent(event(ACTION_DOWN, 0, 0 to (100f to 100f)))
+    recorder.onMotionEvent(event(ACTION_UP, 60, 0 to (100f to 100f)))
+    recorder.onMotionEvent(event(ACTION_DOWN, 180, 0 to (100f to 100f)))
+    recorder.onMotionEvent(event(ACTION_CANCEL, 240, 0 to (100f to 100f)))
+
+    assertFalse(recorder.touches[0].cancelled)
+    assertTrue(recorder.touches[1].cancelled)
+    assertEquals(240L, recorder.touches[1].upMs)
+  }
+
+  @Test
+  fun pointerUpWithCanceledFlag_marksTheTouchCancelled() {
+    recorder.onMotionEvent(event(ACTION_DOWN, 0, 0 to (100f to 100f)))
+    recorder.onMotionEvent(event(ACTION_POINTER_DOWN, 10, 0 to (100f to 100f), 1 to (200f to 100f), index = 1))
+    recorder.onMotionEvent(
+      event(
+        ACTION_POINTER_UP,
+        40,
+        0 to (100f to 100f),
+        1 to (200f to 100f),
+        index = 1,
+        flags = MotionEvent.FLAG_CANCELED,
+      )
+    )
+    recorder.onMotionEvent(event(ACTION_UP, 80, 0 to (100f to 100f)))
+
+    assertTrue(recorder.touches.single().cancelled)
+  }
+
+  @Test
+  fun largestContact_isTheLargestTouchMajor() {
+    recorder.onMotionEvent(event(ACTION_DOWN, 0, 0 to (100f to 100f), touchMajor = 40f))
+    recorder.onMotionEvent(event(ACTION_MOVE, 30, 0 to (100f to 100f), touchMajor = 90f))
+    recorder.onMotionEvent(event(ACTION_UP, 60, 0 to (100f to 100f), touchMajor = 50f))
+
+    assertEquals(90f, recorder.touches.single().fingers.single().largestContactPx)
+    assertFalse(recorder.touches.single().cancelled)
+  }
+
+  @Test
   fun endUnseenTouch_liftsTheFingersWhereTheyWereLastSeen() {
     recorder.onMotionEvent(event(ACTION_DOWN, 0, 0 to (100f to 100f)))
     recorder.onMotionEvent(event(ACTION_MOVE, 30, 0 to (110f to 100f)))
@@ -116,6 +157,8 @@ class TouchRecorderTest {
     timeMs: Long,
     vararg fingers: Pair<Int, Pair<Float, Float>>,
     index: Int = 0,
+    flags: Int = 0,
+    touchMajor: Float = 0f,
   ): MotionEvent {
     val properties =
       Array(fingers.size) { i ->
@@ -131,6 +174,7 @@ class TouchRecorderTest {
           y = fingers[i].second.second
           pressure = 1f
           size = 1f
+          this.touchMajor = touchMajor
         }
       }
     val fullAction =
@@ -139,6 +183,6 @@ class TouchRecorderTest {
       } else {
         action
       }
-    return MotionEvent.obtain(0, timeMs, fullAction, fingers.size, properties, coords, 0, 0, 1f, 1f, 0, 0, 0, 0)
+    return MotionEvent.obtain(0, timeMs, fullAction, fingers.size, properties, coords, 0, 0, 1f, 1f, 0, 0, 0, flags)
   }
 }

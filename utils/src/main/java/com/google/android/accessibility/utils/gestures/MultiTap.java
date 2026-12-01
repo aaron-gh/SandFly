@@ -45,7 +45,8 @@ public class MultiTap extends GestureMatcher {
   int doubleTapSlop;
   // The acceptable distance the pointer can move and still count as a tap.
   int touchSlop;
-  int tapTimeout;
+  // Added to the one-finger tap time, as on watches.
+  int deltaTapTimeout;
   int currentTaps;
   float baseX;
   float baseY;
@@ -84,8 +85,7 @@ public class MultiTap extends GestureMatcher {
                 * configProvider.getDoubleTapSlopMultiplier());
     LogUtils.v(TAG, "Double-Tap slop is: %d", doubleTapSlop);
     touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
-    int deltaTapTimeout = context.getResources().getInteger(R.integer.config_tap_timeout_delta);
-    tapTimeout = ViewConfiguration.getTapTimeout() + deltaTapTimeout;
+    deltaTapTimeout = context.getResources().getInteger(R.integer.config_tap_timeout_delta);
   }
 
   @Override
@@ -294,7 +294,8 @@ public class MultiTap extends GestureMatcher {
   protected boolean isValidUpEvent(MotionEvent upEvent) {
     long time = upEvent.getEventTime();
     long timeDelta = time - lastDownTime;
-    if (timeDelta > tapTimeout) {
+    // The Longest one-finger tap setting, read at each tap so that a change applies at once.
+    if (timeDelta > GestureConfiguration.getOneFingerTapTimeMs() + deltaTapTimeout) {
       debugMotionEvent(TAG, "isValidUpEvent/tapTimeout's over. Gesture:%d", getGestureId());
       return false;
     }

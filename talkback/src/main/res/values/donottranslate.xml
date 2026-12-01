@@ -337,6 +337,7 @@
     <string name="pref_multi_tap_timeout_key" translatable="false">pref_multi_tap_timeout</string>
     <string name="pref_swipe_hold_time_key" translatable="false">pref_swipe_hold_time</string>
     <string name="pref_tap_hold_time_key" translatable="false">pref_tap_hold_time</string>
+    <string name="pref_one_finger_tap_time_key" translatable="false">pref_one_finger_tap_time</string>
     <string name="pref_swipe_start_time_key" translatable="false">pref_swipe_start_time</string>
     <string name="pref_swipes_before_lift_key" translatable="false">pref_swipes_before_lift</string>
     <string name="pref_android_gesture_navigation_key" translatable="false">pref_android_gesture_navigation</string>
@@ -2375,6 +2376,21 @@
 
     <string name="pref_multi_tap_timeout_default" translatable="false">250</string>
     <string name="pref_swipe_hold_time_default" translatable="false">250</string>
+
+  <!-- Longest one-finger tap: 0 is Android's tap timeout. -->
+    <string name="pref_one_finger_tap_time_default" translatable="false">0</string>
+    <string-array name="pref_one_finger_tap_time_entries">
+      <item>@string/value_corner_tap_time_system</item>
+      <item>@string/value_touch_explore_time_out_150ms</item>
+      <item>@string/value_handwriting_wait_200</item>
+      <item>@string/value_touch_explore_time_out_250ms</item>
+    </string-array>
+    <string-array name="pref_one_finger_tap_time_values">
+      <item>0</item>
+      <item>150</item>
+      <item>200</item>
+      <item>250</item>
+    </string-array>
 
   <!-- Tap and hold time: 0 is Android's touch and hold delay. -->
     <string name="pref_tap_hold_time_default" translatable="false">0</string>

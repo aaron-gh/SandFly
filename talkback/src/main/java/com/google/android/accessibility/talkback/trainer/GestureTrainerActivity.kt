@@ -56,6 +56,7 @@ import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings
 import com.google.android.accessibility.talkback.preference.base.TalkBackGestureShortcutPreferenceFragment
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch
+import com.google.android.accessibility.talkback.report.ReportNotes
 import com.google.android.accessibility.talkback.tutorial.TutorialHooks
 import com.google.android.accessibility.utils.FeatureSupport
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
@@ -64,6 +65,7 @@ import com.google.android.accessibility.utils.output.FeedbackItem
 import com.google.android.accessibility.utils.output.SpeechController
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
+import java.util.Locale
 
 /**
  * Teaches gestures: the user picks a group, and for each gesture the trainer explains how to make
@@ -664,7 +666,7 @@ class GestureTrainerActivity : AppCompatActivity() {
           statistics.add(exercise, recorder.touches, it.success)
         }
       }
-    if (GestureLog.enabled) logTry(report)
+    logTry(report)
     reports += report
     newTry()
     val said = tryText(reports.size, report, short = true)
@@ -687,16 +689,28 @@ class GestureTrainerActivity : AppCompatActivity() {
     handler.postDelayed(showOnce, RESULTS_FALLBACK_MS)
   }
 
+  /**
+   * Notes the try for problem reports whatever the log level, as the log may no longer reach back
+   * to it, and logs it with Log output level Debug. Each finger has its start, end, time down and
+   * largest contact; a touch that Android cancelled is marked.
+   */
   private fun logTry(report: AttemptReport) {
     val exercise = exercise
     val touches =
-      recorder.touches.joinToString(" ") { touch ->
+      recorder.touches.take(MAX_NOTED_TOUCHES).joinToString(" ") { touch ->
         touch.fingers.joinToString(",", "[", "]") { f ->
-          "(%.0f,%.0f)->(%.0f,%.0f)@%dms".format(f.start.x, f.start.y, f.end.x, f.end.y, f.upMs - f.downMs)
-        }
+          "(%.0f,%.0f)->(%.0f,%.0f)@%dms contact %.1fmm".format(
+            Locale.ROOT,
+            f.start.x,
+            f.start.y,
+            f.end.x,
+            f.end.y,
+            f.upMs - f.downMs,
+            limits.toMm(f.largestContactPx),
+          )
+        } + if (touch.cancelled) " cancelled" else ""
       }
-    Log.d(
-      LOG_TAG,
+    val text =
       "try ${reports.size + 1} of ${exercise?.gestureId} ${exercise?.shape} " +
         "screen=${limits.screenWidth}x${limits.screenHeight} pxPerCm=${limits.pxPerCm}: " +
         "recognized=${report.recognized} menu=${report.menuChoice} " +
@@ -704,8 +718,9 @@ class GestureTrainerActivity : AppCompatActivity() {
         report.findings.joinToString { "${it.kind}/${it.severity} ${it.value} of ${it.limit}" } +
         " | " +
         report.measures.joinToString { "${it.kind}=${it.value}" } +
-        " | touches $touches",
-    )
+        " | touches $touches"
+    ReportNotes.gestureTrainer.add(text)
+    if (GestureLog.enabled) Log.d(LOG_TAG, text)
   }
 
   // Results
@@ -873,6 +888,11 @@ class GestureTrainerActivity : AppCompatActivity() {
     }
     if (exercise.shape is Shape.Taps && exercise.shape.fingers == 1) {
       add(FindingKind.TAPS_TOO_SLOW, R.string.gesture_trainer_advice_tap_time, R.string.pref_multi_tap_timeout_key)
+      add(
+        FindingKind.TAP_HELD_LONG,
+        R.string.gesture_trainer_advice_one_finger_tap_time,
+        R.string.pref_one_finger_tap_time_key,
+      )
     }
     add(FindingKind.SWIPE_HOLD_TOO_SHORT, R.string.gesture_trainer_advice_swipe_hold, R.string.pref_swipe_hold_time_key)
     // Only where the Tap and hold time sets how long the hold is: not for the recovery gesture, or
@@ -922,6 +942,7 @@ class GestureTrainerActivity : AppCompatActivity() {
         R.string.pref_screen_edge_menu_right_key -> R.string.title_pref_edge_menu_right
         R.string.pref_swipe_hold_time_key -> R.string.title_pref_swipe_hold_time
         R.string.pref_tap_hold_time_key -> R.string.title_pref_tap_hold_time
+        R.string.pref_one_finger_tap_time_key -> R.string.title_pref_one_finger_tap_time
         R.string.pref_back_tap_sensitivity_key -> R.string.title_pref_back_tap_sensitivity
         R.string.pref_shake_sensitivity_key -> R.string.title_pref_shake_sensitivity
         R.string.pref_two_stroke_swipe_time_key -> R.string.title_pref_two_stroke_swipe_time
@@ -1173,6 +1194,7 @@ class GestureTrainerActivity : AppCompatActivity() {
       FindingKind.SHAKE_TOO_LIGHT ->
         getString(R.string.gesture_trainer_finding_shake_too_light, (100 * v / l.coerceAtLeast(0.01f)).toInt())
       FindingKind.SHAKE_TOO_FEW_SWINGS -> getString(R.string.gesture_trainer_finding_shake_too_few_swings, ms, limitMs)
+      FindingKind.TOUCH_CANCELLED -> getString(R.string.gesture_trainer_finding_touch_cancelled)
     }
   }
 
@@ -1243,6 +1265,7 @@ class GestureTrainerActivity : AppCompatActivity() {
         FindingKind.STROKE_WRONG_DIRECTION -> R.string.gesture_trainer_tip_wrong_direction
         FindingKind.SHAKE_TOO_LIGHT -> R.string.gesture_trainer_tip_shake_too_light
         FindingKind.SHAKE_TOO_FEW_SWINGS -> R.string.gesture_trainer_tip_shake_too_few_swings
+        FindingKind.TOUCH_CANCELLED -> R.string.gesture_trainer_tip_touch_cancelled
       }
     )
 
@@ -1606,6 +1629,9 @@ class GestureTrainerActivity : AppCompatActivity() {
   companion object {
     const val TRIES = 3
     private const val LOG_TAG = "GestureTrainer"
+
+    /** The most touches of a try that its note for problem reports lists. */
+    private const val MAX_NOTED_TOUCHES = 12
     private const val SETTLE_MS = 120L
     private const val SLOW_TAPS_GRACE_MS = 1000L
     private const val GESTURE_MARGIN_MS = 250L

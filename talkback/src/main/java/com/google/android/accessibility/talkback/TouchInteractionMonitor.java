@@ -792,6 +792,12 @@ public class TouchInteractionMonitor
             context.getResources(),
             R.string.pref_tap_hold_time_key,
             R.string.pref_tap_hold_time_default));
+    GestureConfiguration.setOneFingerTapTimeMs(
+        SharedPreferencesUtils.getIntFromStringPref(
+            prefs,
+            context.getResources(),
+            R.string.pref_one_finger_tap_time_key,
+            R.string.pref_one_finger_tap_time_default));
     GestureConfiguration.setSwipeStartTimeMs(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,
@@ -997,6 +1003,7 @@ public class TouchInteractionMonitor
         } else if (context.getString(R.string.pref_multi_tap_timeout_key).equals(key)
             || context.getString(R.string.pref_swipe_hold_time_key).equals(key)
             || context.getString(R.string.pref_tap_hold_time_key).equals(key)
+            || context.getString(R.string.pref_one_finger_tap_time_key).equals(key)
             || context.getString(R.string.pref_swipe_start_time_key).equals(key)
             || context.getString(R.string.pref_swipes_before_lift_key).equals(key)
             || context.getString(R.string.pref_two_stroke_swipe_time_key).equals(key)
@@ -3434,6 +3441,9 @@ public class TouchInteractionMonitor
     return controllerState != STATE_DELEGATING && controllerState != STATE_TOUCH_EXPLORING;
   }
 
+  /** How long after the Longest one-finger tap time touch exploration of a held finger starts. */
+  private static final int LONG_TAP_EXPLORE_MARGIN_MS = 20;
+
   private class RequestTouchExplorationDelayed implements Runnable {
     private final int mDelay;
     private long postTime;
@@ -3478,6 +3488,12 @@ public class TouchInteractionMonitor
         actualDelay = mDelay - (actualDelay - remaining);
       } else {
         startTime = postTime;
+        int longTapMs = GestureConfiguration.getLongOneFingerTapTimeMs();
+        if (longTapMs > 0 && postTimerClass != PostTimerClass.IME) {
+          // With Longest one-finger tap set, a tap that long is still a tap of a double tap: touch
+          // exploration, which stops the gesture matchers, waits until it can no longer be one.
+          actualDelay = Math.max(actualDelay, longTapMs + LONG_TAP_EXPLORE_MARGIN_MS);
+        }
         if (postTimerClass == PostTimerClass.IME) {
           timerAction =
               switch (typingFocusUserIntentTimeout) {

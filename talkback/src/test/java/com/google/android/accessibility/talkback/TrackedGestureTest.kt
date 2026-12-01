@@ -39,6 +39,7 @@ import android.view.MotionEvent.ACTION_MOVE
 import android.view.MotionEvent.ACTION_POINTER_DOWN
 import android.view.MotionEvent.ACTION_POINTER_UP
 import android.view.MotionEvent.ACTION_UP
+import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityWindowInfo
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics
 import com.google.android.accessibility.talkback.gesture.EdgeMenus
@@ -197,6 +198,7 @@ class TrackedGestureTest {
     monitor.stop()
     controller.unregisterCallback(monitor)
     GestureConfiguration.setSwipesBeforeLift(false)
+    GestureConfiguration.setOneFingerTapTimeMs(0)
   }
 
   private fun callController(name: String, type: Class<*>, argument: Any) {
@@ -1666,5 +1668,35 @@ class TrackedGestureTest {
     assertEquals(listOf<Int>(), service.gestures)
     runUntil(1200)
     assertEquals(listOf(AccessibilityService.GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  /** One finger taps twice at the middle of the screen, each tap down [tapMs]. */
+  private fun longDoubleTap(tapMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 160f, 240f)
+    touchAt(ACTION_UP, tapMs, 160f, 240f)
+    touchAt(ACTION_DOWN, tapMs + 115, 160f, 240f)
+    touchAt(ACTION_UP, 2 * tapMs + 115, 160f, 240f)
+    runUntil(2 * tapMs + 1200)
+  }
+
+  @Test
+  fun oneFingerDoubleTapWithTapsLongerThanTheTapTimeoutIsNoDoubleTap() {
+    longDoubleTap(ViewConfiguration.getTapTimeout() + 5L)
+    assertEquals(false, service.gestures.contains(AccessibilityService.GESTURE_DOUBLE_TAP))
+  }
+
+  @Test
+  fun longestOneFingerTapAllowsLongerTapsInADoubleTap() {
+    GestureConfiguration.setOneFingerTapTimeMs(200)
+    longDoubleTap(ViewConfiguration.getTapTimeout() + 5L)
+    assertEquals(listOf(AccessibilityService.GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun longestOneFingerTapStillRejectsTapsLongerThanIt() {
+    GestureConfiguration.setOneFingerTapTimeMs(150)
+    longDoubleTap(180)
+    assertEquals(false, service.gestures.contains(AccessibilityService.GESTURE_DOUBLE_TAP))
   }
 }

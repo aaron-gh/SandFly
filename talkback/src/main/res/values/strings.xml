@@ -4480,6 +4480,8 @@
     <string name="title_pref_swipe_hold_time">Hold time after a swipe</string>
     <!-- Title of the setting for how long the finger stays down on the last tap of a tap and hold gesture, such as a 2-finger double-tap and hold, before the gesture runs. [CHAR_LIMIT=60] -->
     <string name="title_pref_tap_hold_time">Tap and hold time</string>
+    <!-- Title of the setting for how long the finger may stay down on each tap of a one-finger double tap or triple tap. [CHAR_LIMIT=60] -->
+    <string name="title_pref_one_finger_tap_time">Longest one-finger tap</string>
     <!-- Title of the setting for how long a one-finger swipe may take to move its first centimeter before the touch is treated as exploring the screen instead of a gesture. [CHAR_LIMIT=60] -->
     <string name="title_pref_swipe_start_time">Gesture start time</string>
     <!-- Title of the switch that runs a one-finger swipe once it has moved its first centimeter, before the finger lifts. [CHAR_LIMIT=60] -->
@@ -6941,4 +6943,10 @@
   <string name="list_gestures_none">No gestures</string>
   <!-- Spoken by List gestures in this app when the app in front has no gestures of its own. [CHAR LIMIT=NONE] -->
   <string name="list_app_gestures_none">No gestures in this app</string>
+  <!-- Gesture trainer: why a try was not recognized, when Android cancelled the touch, as it does for a palm. [CHAR LIMIT=NONE] -->
+  <string name="gesture_trainer_finding_touch_cancelled">Android cancelled the touch before it lifted, as it does for a touch it takes for a palm.</string>
+  <!-- Gesture trainer: advice for one-finger taps held too long for a double tap, with the setting's title. [CHAR LIMIT=NONE] -->
+  <string name="gesture_trainer_advice_one_finger_tap_time">The finger stays down too long on a tap. A longer <xliff:g id="setting">%1$s</xliff:g> allows longer taps.</string>
+  <!-- Gesture trainer: tip for a touch that Android cancelled. [CHAR LIMIT=NONE] -->
+  <string name="gesture_trainer_tip_touch_cancelled">Android cancels touches with a large or uneven contact area. Touch with a smaller area of contact.</string>
 </resources>

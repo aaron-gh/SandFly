@@ -203,6 +203,13 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     @JvmField val shortcutDialog = ReportNotes(MAX_ENTRIES)
 
     /**
+     * Each try in the gesture trainer: the gesture, whether it was recognized, the findings and
+     * measures, and each finger's path, time down and largest contact, with touches that Android
+     * cancelled marked.
+     */
+    @JvmField val gestureTrainer = ReportNotes(MAX_ENTRIES)
+
+    /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's
      * accessibility service or the dialog's window, whether the dialog [taken] it, and the shortcut
      * [shown] and the [error] shown after it.
