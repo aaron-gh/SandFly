@@ -2872,4 +2872,45 @@
     <string name="title_pref_caller_stream">Głośność ogłaszania rozmówcy</string>
     <string name="caller_stream_speech">Taka sama jak głośność mowy</string>
     <string name="title_pref_command_feedback_queue">Odczytuj wyniki poleceń po kolei</string>
+    <string name="title_pref_category_spelling">Pisownia</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Sprawdzanie pisowni</string>
+    <string name="value_spell_checker_android">Sprawdzanie pisowni w Androidzie</string>
+    <string name="value_spell_checker_dictionary">Pobrany słownik</string>
+    <string name="value_spell_checker_off">Wyłączone</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Język sprawdzania pisowni</string>
+    <string name="value_spell_language_word_list">Taki sam jak język listy słów</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Pobierz słownik</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Pobieranie słownika</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Usuń słownik</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Pobrano słownik</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Nie udało się pobrać słownika</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Usunięto słownik</string>
+    <string name="shortcut_zoom_in">Powiększ</string>
+    <string name="shortcut_zoom_out">Pomniejsz</string>
+    <string name="title_pref_one_finger_tap_time">Maksymalny czas stuknięcia jednym palcem</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Za długo trzymasz palec na ekranie przy stuknięciu. Zwiększ wartość ustawienia „<xliff:g id="setting">%1$s</xliff:g>”, aby SandFly rozpoznawał dłuższe stuknięcia.</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android anulował dotyk przed uniesieniem palca. Tak się dzieje na przykład wtedy, gdy uzna dotyk za oparcie dłoni o ekran.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android anuluje dotknięcia o dużej lub nieregularnej powierzchni. Spróbuj dotknąć ekranu mniejszą częścią palca.</string>
+    <string name="shortcut_list_gestures">Pokaż listę gestów</string>
+    <string name="shortcut_list_app_gestures">Pokaż listę gestów w tej aplikacji</string>
+    <string name="list_gestures_profile_title">Gesty w profilu „<xliff:g id="profile" example="Games">%1$s</xliff:g>”</string>
+    <string name="list_gestures_none">Brak przypisanych gestów</string>
+    <string name="list_app_gestures_none">Brak gestów przypisanych do tej aplikacji</string>
+    <string name="shortcut_toggle_explore_by_touch">Włącz lub wyłącz czytanie dotykiem</string>
+    <string name="explore_by_touch_now_on">Czytanie dotykiem włączone</string>
+    <string name="explore_by_touch_now_off">Czytanie dotykiem wyłączone. Aby je włączyć, uruchom to polecenie klawiszem albo wyłącz i włącz SandFly.</string>
+    <string name="shortcut_toggle_keep_screen_on">Włącz lub wyłącz blokadę wygaszania ekranu</string>
+    <string name="keep_screen_on_now_on">Automatyczne wygaszanie ekranu zablokowane</string>
+    <string name="keep_screen_on_now_off">Przywrócono automatyczne wygaszanie ekranu</string>
+    <string name="title_pref_volume_keys_during_calls">Polecenia klawiszy głośności podczas połączeń</string>
+    <string name="dictation_recognition_gigaam">GigaAM (rosyjski)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM wymaga pobrania modelu</string>
+    <string name="title_pref_gigaam_models">Modele GigaAM (rosyjski)</string>
+    <string name="title_pref_ai_descriptions_service">Usługa AI do opisów obrazów i ekranów</string>
+    <string name="title_pref_ai_translation_service">Usługa AI do tłumaczenia</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Model wybrany w ustawieniach usługi „<xliff:g id="service" example="Claude">%1$s</xliff:g>”</string>
+    <string name="live_recognition_torch">Latarka</string>
+    <string name="item_detail_description">Opis</string>
 </resources>
