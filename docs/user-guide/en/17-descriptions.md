@@ -149,6 +149,8 @@ The screen has these items:
 3. Choose the API key item, such as **Claude API key**. Choose **Get a key** to open the website of the service and create a key, where the service offers one. Paste the key and choose **Save**.
 4. Choose the model item, such as **Claude model**. SandFly gets the list of models for your key. Choose a model, or choose **Enter a model name** and type it. When the list can't be fetched, SandFly shows why and opens a field for the model name.
 
+The list shows only models that answer chat requests and, where the service says which models take images, those that take images. Models for speech, transcription, image generation, embeddings and moderation aren't listed. The model in use is always listed. To use a model that isn't listed, choose **Enter a model name**.
+
 A service is set up once it has an address, an API key and a model. If no other service is in use, SandFly uses a service as soon as it is set up. To remove a key, clear the field and choose **Save**. When the service in use loses its key or model, SandFly uses the next service that is set up, or **None**.
 
 API keys stay on the phone: exported settings don't include them. See [](#profiles).
@@ -167,7 +169,7 @@ The **AI service** reading control, off by default, changes the same setting. Sw
 **Gemini settings** has two items:
 
 - **Gemini API key**: the key from Google AI Studio. **Get a key** opens the page that creates one.
-- **Gemini model**: **Automatic** (the default) uses Gemini Flash, and Gemini Flash-Lite when Flash is busy. You can choose another model from the list Google gives for your key; SandFly asks Flash-Lite when that model is busy or takes too long.
+- **Gemini model**: **Automatic** (the default) uses Gemini Flash, and Gemini Flash-Lite when Flash is busy. You can choose another model from the list Google gives for your key; SandFly asks Flash-Lite when that model is busy or takes too long. The list shows only Gemini models that describe images, and the model in use.
 
 On the free tier of the Gemini API, Google can keep what it receives and use it to improve its products.
 

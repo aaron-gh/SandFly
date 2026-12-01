@@ -45,7 +45,19 @@ object GeminiModel {
 
   /** Models for other uses than describing, which can't answer with text about an image. */
   private val NOT_FOR_IMAGES =
-    listOf("tts", "image", "live", "embedding", "audio", "transcribe", "robotics", "banana", "veo", "lyria")
+    listOf(
+      "tts",
+      "image",
+      "live",
+      "embedding",
+      "audio",
+      "transcribe",
+      "robotics",
+      "banana",
+      "veo",
+      "lyria",
+      "computer-use",
+    )
 
   /** A model that can describe images, by its id and Google's name for it. */
   data class Choice(val id: String, val name: String)
