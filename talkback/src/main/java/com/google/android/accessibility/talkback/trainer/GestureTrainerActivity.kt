@@ -888,6 +888,11 @@ class GestureTrainerActivity : AppCompatActivity() {
     }
     if (exercise.shape is Shape.Taps && exercise.shape.fingers == 1) {
       add(FindingKind.TAPS_TOO_SLOW, R.string.gesture_trainer_advice_tap_time, R.string.pref_multi_tap_timeout_key)
+      add(
+        FindingKind.TAP_HELD_LONG,
+        R.string.gesture_trainer_advice_one_finger_tap_time,
+        R.string.pref_one_finger_tap_time_key,
+      )
     }
     add(FindingKind.SWIPE_HOLD_TOO_SHORT, R.string.gesture_trainer_advice_swipe_hold, R.string.pref_swipe_hold_time_key)
     // Only where the Tap and hold time sets how long the hold is: not for the recovery gesture, or
@@ -937,6 +942,7 @@ class GestureTrainerActivity : AppCompatActivity() {
         R.string.pref_screen_edge_menu_right_key -> R.string.title_pref_edge_menu_right
         R.string.pref_swipe_hold_time_key -> R.string.title_pref_swipe_hold_time
         R.string.pref_tap_hold_time_key -> R.string.title_pref_tap_hold_time
+        R.string.pref_one_finger_tap_time_key -> R.string.title_pref_one_finger_tap_time
         R.string.pref_back_tap_sensitivity_key -> R.string.title_pref_back_tap_sensitivity
         R.string.pref_shake_sensitivity_key -> R.string.title_pref_shake_sensitivity
         R.string.pref_two_stroke_swipe_time_key -> R.string.title_pref_two_stroke_swipe_time

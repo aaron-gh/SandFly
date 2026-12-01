@@ -759,6 +759,8 @@ class TrainerLimits(
   val twoStrokeMs: Long = 1000,
   /** The rotation of the display, a [android.view.Surface] rotation. */
   val rotation: Int = 0,
+  /** How long the finger of each tap of a one-finger double tap or other multi-tap stays down. */
+  val oneFingerTapMs: Long = tapTimeoutMs,
 ) {
   fun toMm(px: Float): Float = px / pxPerCm * 10f
 
@@ -777,9 +779,10 @@ class TrainerLimits(
 
   /**
    * How long the fingers of a tap of [fingers] fingers that isn't held may stay down, from the last
-   * landing to the first lifting, as the tap matchers allow.
+   * landing to the first lifting, as the tap matchers allow: one finger has the Longest one-finger
+   * tap setting.
    */
-  fun tapMs(fingers: Int): Long = fingers * tapTimeoutMs
+  fun tapMs(fingers: Int): Long = if (fingers == 1) oneFingerTapMs else fingers * tapTimeoutMs
 
   companion object {
     private const val SWIPE_START_MS_PER_CM = 150
@@ -836,6 +839,7 @@ class TrainerLimits(
         swipeHoldMs = GestureConfiguration.getSwipeHoldTimeMs().toLong(),
         twoStrokeMs = TrainerExercises.twoStrokeSwipeTimeMs(context).toLong(),
         rotation = rotation,
+        oneFingerTapMs = GestureConfiguration.getOneFingerTapTimeMs().toLong(),
       )
     }
   }

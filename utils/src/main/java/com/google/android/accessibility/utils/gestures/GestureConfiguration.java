@@ -128,6 +128,39 @@ public final class GestureConfiguration {
         timeMs >= MIN_TAP_HOLD_TIME_MS && timeMs <= MAX_TAP_HOLD_TIME_MS ? timeMs : 0;
   }
 
+  /** The longest one-finger tap time the setting offers. */
+  private static final int MAX_ONE_FINGER_TAP_TIME_MS = 250;
+
+  // 0 while one-finger taps use Android's tap timeout.
+  private static volatile int oneFingerTapTimeMs = 0;
+
+  /**
+   * Returns how long the finger of each tap of a one-finger double tap or other multi-tap may stay
+   * down: the Longest one-finger tap setting, or Android's tap timeout while that is System
+   * default.
+   */
+  public static int getOneFingerTapTimeMs() {
+    int timeMs = oneFingerTapTimeMs;
+    return timeMs > 0 ? timeMs : ViewConfiguration.getTapTimeout();
+  }
+
+  /** Returns the Longest one-finger tap setting, or 0 while it is System default. */
+  public static int getLongOneFingerTapTimeMs() {
+    return oneFingerTapTimeMs;
+  }
+
+  /**
+   * Sets the longest one-finger tap. 0, or a value outside the setting's choices, such as from a
+   * restored settings file, uses Android's tap timeout. A tap longer than Android's double-tap
+   * timeout would start touch exploration before it lifts, so no choice reaches it.
+   */
+  public static void setOneFingerTapTimeMs(int timeMs) {
+    oneFingerTapTimeMs =
+        timeMs > ViewConfiguration.getTapTimeout() && timeMs <= MAX_ONE_FINGER_TAP_TIME_MS
+            ? timeMs
+            : 0;
+  }
+
   /**
    * Returns how long the fingers of a {@code fingerCount}-finger tap may stay down, from the last
    * landing, for the multi-finger tap matcher to accept the tap.
