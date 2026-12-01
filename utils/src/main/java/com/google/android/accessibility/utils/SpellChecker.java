@@ -552,14 +552,21 @@ public class SpellChecker {
     return new SuggestionSpan(context, suggestions, flag);
   }
 
-  private static int getSuggestionType(SuggestionsInfo suggestionsInfo) {
+  /**
+   * Returns whether a word is misspelled or a grammar error, or {@link #FLAG_UNKNOWN_RESULT} for
+   * neither. As in Android's text fields, only a word not in the dictionary that looks like a typo
+   * or a grammar error is one. Recommended suggestions alone, which spell checkers can give for a
+   * word in the dictionary, don't make it one.
+   */
+  @VisibleForTesting
+  static int getSuggestionType(SuggestionsInfo suggestionsInfo) {
     int attribute = suggestionsInfo.getSuggestionsAttributes();
-    if ((attribute & RESULT_ATTR_LOOKS_LIKE_TYPO) != 0) {
+    if ((attribute & RESULT_ATTR_IN_THE_DICTIONARY) != 0) {
+      return FLAG_UNKNOWN_RESULT;
+    } else if ((attribute & RESULT_ATTR_LOOKS_LIKE_TYPO) != 0) {
       return FLAG_MISSPELLED;
     } else if ((attribute & RESULT_ATTR_LOOKS_LIKE_GRAMMAR_ERROR) != 0) {
       return FLAG_GRAMMAR_ERROR;
-    } else if ((attribute & RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS) != 0) {
-      return FLAG_MISSPELLED;
     }
     return FLAG_UNKNOWN_RESULT;
   }
