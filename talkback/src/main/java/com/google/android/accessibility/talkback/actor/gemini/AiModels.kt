@@ -82,7 +82,12 @@ object AiModels {
    * the service can't be asked.
    */
   @Throws(IOException::class)
-  fun list(provider: AiProvider, address: String, apiKey: String): List<GeminiModel.Choice> {
+  fun list(
+    provider: AiProvider,
+    address: String,
+    apiKey: String,
+    images: Boolean = true,
+  ): List<GeminiModel.Choice> {
     val connection = URL(address.trim().trimEnd('/') + "/models").openConnection() as HttpURLConnection
     try {
       connection.connectTimeout = TIMEOUT_MS
@@ -111,7 +116,7 @@ object AiModels {
           if (out.size() > MAX_LIST_BYTES) throw IOException("The list is too long")
           out.toByteArray().decodeToString()
         }
-      return parse(body, provider)
+      return parse(body, provider, images)
     } finally {
       connection.disconnect()
     }

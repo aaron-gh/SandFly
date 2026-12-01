@@ -131,7 +131,7 @@ object AiUsePreference {
     executor.execute {
       val result = runCatching {
         if (service == AiProvider.GEMINI) GeminiModel.list(key)
-        else AiModels.list(service, address, key)
+        else AiModels.list(service, address, key, images = use != AiUse.TRANSLATION)
       }
       main.post {
         if (!fragment.isAdded) return@post
