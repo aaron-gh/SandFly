@@ -102,6 +102,28 @@
         android:key="@string/pref_sandfly_keyboard_word_language_key"
         android:summary="%s"
         android:title="@string/title_pref_sandfly_keyboard_word_language" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="@string/pref_sandfly_keyboard_spell_checker_default"
+        android:entries="@array/pref_sandfly_keyboard_spell_checker_entries"
+        android:entryValues="@array/pref_sandfly_keyboard_spell_checker_values"
+        android:key="@string/pref_sandfly_keyboard_spell_checker_key"
+        android:summary="%s"
+        android:title="@string/title_pref_sandfly_keyboard_spell_checker" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="@string/pref_sandfly_keyboard_spell_language_default"
+        android:entries="@array/pref_sandfly_keyboard_spell_language_entries"
+        android:entryValues="@array/pref_sandfly_keyboard_spell_language_values"
+        android:key="@string/pref_sandfly_keyboard_spell_language_key"
+        android:summary="%s"
+        android:title="@string/title_pref_sandfly_keyboard_spell_language" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:key="@string/pref_sandfly_keyboard_download_dictionary_key"
+        android:persistent="false"
+        android:title="@string/title_pref_sandfly_keyboard_download_dictionary" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:key="@string/pref_sandfly_keyboard_delete_dictionary_key"
+        android:persistent="false"
+        android:title="@string/title_pref_sandfly_keyboard_delete_dictionary" />
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
         android:key="@string/pref_sandfly_keyboard_delete_learned_words_key"
         android:persistent="false"

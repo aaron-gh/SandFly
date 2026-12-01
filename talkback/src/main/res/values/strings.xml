@@ -4857,6 +4857,32 @@
     <string name="title_pref_sandfly_keyboard_delete_learned_words">Delete learned words</string>
     <!-- Shown after Delete learned words. -->
     <string name="sandfly_keyboard_learned_words_deleted">Learned words deleted</string>
+    <!-- Typing > Physical keyboard: what checks the spelling of words for auto-correct and word suggestions in the SandFly keyboard. -->
+    <string name="title_pref_sandfly_keyboard_spell_checker">Spell checker</string>
+    <!-- Spell checker: the spell checker set in Android's settings, such as Gboard's. -->
+    <string name="value_spell_checker_android">Android spell checker</string>
+    <!-- Spell checker: a spelling dictionary that the user downloads in SandFly. -->
+    <string name="value_spell_checker_dictionary">Downloaded dictionary</string>
+    <!-- Spell checker: no spelling check. -->
+    <string name="value_spell_checker_off">Off</string>
+    <!-- Typing > Physical keyboard: the language whose spelling the spell checker checks. -->
+    <string name="title_pref_sandfly_keyboard_spell_language">Spell checker language</string>
+    <!-- Spell checker language: the same as the Word list language setting. -->
+    <string name="value_spell_language_word_list">Word list language</string>
+    <!-- Typing > Physical keyboard: downloads the spelling dictionary of the spell checker language. Also the title of the dialog that confirms it. -->
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Download dictionary</string>
+    <!-- Typing > Physical keyboard: shown in place of Download dictionary while the dictionary downloads. -->
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Downloading dictionary</string>
+    <!-- Typing > Physical keyboard: deletes the downloaded spelling dictionary of the spell checker language. -->
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Delete dictionary</string>
+    <!-- Message of the Download dictionary dialog: the language and the download size, such as "English (UK), 555 kB". -->
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <!-- Shown when a spelling dictionary download ends. -->
+    <string name="sandfly_keyboard_dictionary_downloaded">Dictionary downloaded</string>
+    <!-- Shown when a spelling dictionary download fails. -->
+    <string name="sandfly_keyboard_dictionary_download_failed">Dictionary download failed</string>
+    <!-- Shown after Delete dictionary. -->
+    <string name="sandfly_keyboard_dictionary_deleted">Dictionary deleted</string>
     <!-- Summary of Speak password characters. -->
     <string name="summary_pref_speak_password_characters">With the SandFly keyboard, speaks the characters typed, deleted and passed over in password fields</string>
     <!-- Double-press characters: button that adds a key with the characters its double press types. -->

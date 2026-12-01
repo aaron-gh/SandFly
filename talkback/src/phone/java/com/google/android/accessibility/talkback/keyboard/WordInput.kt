@@ -32,7 +32,6 @@ import com.google.android.accessibility.talkback.keyboard.words.WordLanguage
 import com.google.android.accessibility.talkback.keyboard.words.WordList
 import com.google.android.accessibility.talkback.keyboard.words.WordSuggester
 import com.google.android.libraries.accessibility.utils.log.LogUtils
-import java.util.Locale
 
 /**
  * Auto-correct and word suggestions of the SandFly keyboard. The app types the letters, so the
@@ -149,17 +148,24 @@ internal class WordInput(
     )
 
   /** The language of the word list: the setting's, else the system's, or null if none has one. */
-  private fun language(): WordLanguage? {
-    val value =
-      prefs.getString(context.getString(R.string.pref_sandfly_keyboard_word_language_key), null)
-    return WordLanguage.fromCode(value) ?: WordLanguage.forLocale(Locale.getDefault())
+  private fun language(): WordLanguage? = SpellingSettings.wordListLanguage(context, prefs)
+
+  /** The spell checker the settings choose. */
+  private fun spellChoice(): SpellChoice {
+    val checker = SpellingSettings.checker(context, prefs)
+    val language = SpellingSettings.language(context, prefs)
+    val downloaded =
+      checker == SpellingSettings.Checker.DICTIONARY &&
+        language != null &&
+        SpellDictionaries.isDownloaded(context, language)
+    return SpellChoice(checker, language, downloaded)
   }
 
   /** The suggester, starting to read its list if needed, or null without one. */
   private fun suggester(): WordSuggester? {
     if (!fieldTakesWords || !(autoCorrectOn() || suggestionsOn())) return null
     val language = language() ?: return null
-    return WordData.suggester(context, language)
+    return WordData.suggester(context, language, spellChoice())
   }
 
   fun onStartInput(info: EditorInfo, restarting: Boolean) {

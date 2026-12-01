@@ -16,10 +16,8 @@
 package com.google.android.accessibility.talkback.keyboard
 
 import android.content.Context
-import android.net.ConnectivityManager
 import android.os.Handler
 import android.os.Looper
-import android.os.SystemClock
 import android.util.AtomicFile
 import androidx.core.os.UserManagerCompat
 import com.google.android.accessibility.talkback.keyboard.words.LearnedWords
@@ -48,7 +46,7 @@ internal object WordData {
   private val saver = Executors.newSingleThreadExecutor { Thread(it, "SandFlyKeyboardWordsSave") }
 
   /** Downloads and opens dictionaries and spell checker sessions, one at a time. */
-  private val spelling =
+  private val spellingThread =
     ThreadPoolExecutor(1, 1, 30, TimeUnit.SECONDS, LinkedBlockingQueue()) {
         Thread(it, "SandFlyKeyboardSpelling").apply { isDaemon = true }
       }
@@ -60,13 +58,14 @@ internal object WordData {
   private var loaded: WordSuggester? = null
   private var loading: WordLanguage? = null
 
-  /** The suggester for [language], or null while its list is read; starts reading it. Main thread. */
-  fun suggester(context: Context, language: WordLanguage): WordSuggester? {
+  /**
+   * The suggester for [language], with the spell checker of [spelling], or null while its list is
+   * read; starts reading it. Main thread.
+   */
+  fun suggester(context: Context, language: WordLanguage, spelling: SpellChoice): WordSuggester? {
     loaded?.let {
       if (it.language == language) {
-        val check = spell ?: spellCheck(context.applicationContext, language)
-        it.spellCheck = check
-        openDictionaryAgain(context.applicationContext, check)
+        it.spellCheck = spellCheck(context.applicationContext, spelling)
         return it
       }
     }
@@ -100,7 +99,7 @@ internal object WordData {
             if (loading == language) {
               loading = null
               if (suggester != null) {
-                suggester.spellCheck = spellCheck(app, language)
+                suggester.spellCheck = spellCheck(app, spelling)
                 loaded = suggester
                 SandFlyKeyboardHost.learnedWordsDeleter = ::deleteLearned
               }
@@ -115,17 +114,35 @@ internal object WordData {
   }
 
   /**
-   * The spelling check of [language], which opens Android's spell checker and then the language's
-   * dictionary, on a thread of their own. Main thread.
+   * The spell checker of [spelling], which opens on a thread of its own, or null for none. A
+   * dictionary is used only once downloaded. Main thread.
    */
-  private fun spellCheck(app: Context, language: WordLanguage): KeyboardSpellCheck {
+  private fun spellCheck(app: Context, spelling: SpellChoice): KeyboardSpellCheck? {
     spell?.let {
-      if (it.language == language && !it.isClosed) return it
+      if (it.choice == spelling && !it.isClosed) return it
       it.close()
+      spell = null
     }
-    val check = KeyboardSpellCheck(language)
+    val language = spelling.language ?: return null
+    when (spelling.checker) {
+      SpellingSettings.Checker.OFF -> return null
+      SpellingSettings.Checker.DICTIONARY -> if (!spelling.downloaded) return null
+      SpellingSettings.Checker.SYSTEM -> {}
+    }
+    val check = KeyboardSpellCheck(spelling)
     spell = check
-    openDictionary(app, check)
+    spellingThread.execute {
+      try {
+        if (check.isClosed) return@execute
+        if (spelling.checker == SpellingSettings.Checker.DICTIONARY) {
+          KeyboardSpellCheck.openDictionary(app, language)?.let(check::useDictionary)
+        } else {
+          SystemSpellCheck.open(app, language.locale)?.let(check::useSystem)
+        }
+      } catch (e: Throwable) {
+        LogUtils.e(TAG, "Can't open the spell checker of %s: %s", language.code, e)
+      }
+    }
     return check
   }
 
@@ -138,52 +155,6 @@ internal object WordData {
     spell = null
     if (loaded?.spellCheck === check) loaded?.spellCheck = null
     check.close()
-  }
-
-  /** How long after an attempt without a dictionary the next one is made. */
-  private const val DICTIONARY_RETRY_MS = 10 * 60 * 1000L
-
-  /** Tries again to open the dictionary of [check] a while after the last attempt. Main thread. */
-  private fun openDictionaryAgain(app: Context, check: KeyboardSpellCheck) {
-    if (check.isClosed || check.hasDictionary || check.attempting) return
-    if (SystemClock.elapsedRealtime() - check.attemptedAt < DICTIONARY_RETRY_MS) return
-    openDictionary(app, check)
-  }
-
-  /**
-   * Opens the dictionary of [check], downloading it first on a network without data limits, and
-   * Android's spell checker while there is no dictionary. Main thread.
-   */
-  private fun openDictionary(app: Context, check: KeyboardSpellCheck) {
-    val language = check.language
-    check.attempting = true
-    check.attemptedAt = SystemClock.elapsedRealtime()
-    spelling.execute {
-      try {
-        val downloaded = SpellDictionaries.isDownloaded(app, language)
-        // Android's spell checker serves while the dictionary downloads, and where there is none.
-        if (!downloaded && !check.isClosed && !check.hasSystem) {
-          SystemSpellCheck.open(app, language.locale)?.let(check::useSystem)
-        }
-        if (check.isClosed) return@execute
-        val dictionary =
-          if (downloaded || isUnmetered(app)) SpellDictionaries.open(app, language) else null
-        if (dictionary != null) {
-          check.useDictionary(dictionary)
-        } else if (!check.isClosed && !check.hasSystem) {
-          SystemSpellCheck.open(app, language.locale)?.let(check::useSystem)
-        }
-      } catch (e: Throwable) {
-        LogUtils.e(TAG, "Can't open the spelling check of %s: %s", language.code, e)
-      } finally {
-        main.post { check.attempting = false }
-      }
-    }
-  }
-
-  private fun isUnmetered(context: Context): Boolean {
-    val manager = context.getSystemService(ConnectivityManager::class.java) ?: return false
-    return manager.activeNetwork != null && !manager.isActiveNetworkMetered
   }
 
   /** The suggester for [language] if its list is read, without starting to read it. */

@@ -15,35 +15,33 @@
  */
 package com.google.android.accessibility.talkback.keyboard
 
+import android.content.Context
+import android.os.SystemClock
 import com.google.android.accessibility.hunspell.Hunspell
 import com.google.android.accessibility.talkback.keyboard.words.SpellCheck
 import com.google.android.accessibility.talkback.keyboard.words.WordLanguage
+import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.Closeable
 
 /**
- * The spelling check of the SandFly keyboard for one language: its Hunspell dictionary
- * ([SpellDictionaries]) once that is open, and Android's spell checker ([SystemSpellCheck]) until
- * then or without one.
+ * The spell checker settings that a [KeyboardSpellCheck] is for: the checker, its language and,
+ * for the downloaded dictionary, whether it is downloaded.
  */
-internal class KeyboardSpellCheck(val language: WordLanguage) : SpellCheck, Closeable {
+internal data class SpellChoice(
+  val checker: SpellingSettings.Checker,
+  val language: WordLanguage?,
+  val downloaded: Boolean,
+)
+
+/**
+ * The spell checker of the SandFly keyboard for one [SpellChoice]: the downloaded Hunspell
+ * dictionary ([SpellDictionaries]) or Android's spell checker ([SystemSpellCheck]), once open.
+ */
+internal class KeyboardSpellCheck(val choice: SpellChoice) : SpellCheck, Closeable {
   @Volatile private var hunspell: Hunspell? = null
   @Volatile private var system: SystemSpellCheck? = null
   @Volatile var isClosed = false
     private set
-
-  /** Whether an attempt to open the dictionary is under way. Main thread. */
-  var attempting = false
-
-  /** When the last attempt to open the dictionary started, on the elapsed realtime clock. */
-  var attemptedAt = 0L
-
-  /** Whether the Hunspell dictionary is in use. */
-  val hasDictionary: Boolean
-    get() = hunspell != null
-
-  /** Whether Android's spell checker is in use. */
-  val hasSystem: Boolean
-    get() = system != null
 
   override fun isCorrect(word: String, typed: Boolean): Boolean? {
     hunspell?.let {
@@ -53,7 +51,7 @@ internal class KeyboardSpellCheck(val language: WordLanguage) : SpellCheck, Clos
     return if (typed) system.check(word, SYSTEM_WAIT_MS) else system.cached(word)
   }
 
-  /** Uses [dictionary] from now on, in place of Android's spell checker. */
+  /** Uses [dictionary]. */
   @Synchronized
   fun useDictionary(dictionary: Hunspell) {
     if (isClosed) {
@@ -65,7 +63,7 @@ internal class KeyboardSpellCheck(val language: WordLanguage) : SpellCheck, Clos
     system = null
   }
 
-  /** Uses [check] while there is no dictionary. */
+  /** Uses [check], where there is no dictionary. */
   @Synchronized
   fun useSystem(check: SystemSpellCheck) {
     if (isClosed || hunspell != null) {
@@ -85,11 +83,37 @@ internal class KeyboardSpellCheck(val language: WordLanguage) : SpellCheck, Clos
     system = null
   }
 
-  private companion object {
+  companion object {
+    private const val TAG = "SandFlyKeyboardSpelling"
+
+    /** Opens the downloaded dictionary of [language], or returns null. Not on the main thread. */
+    fun openDictionary(context: Context, language: WordLanguage): Hunspell? {
+      val start = SystemClock.elapsedRealtime()
+      val hunspell =
+        try {
+          Hunspell.open(
+            SpellDictionaries.affFile(context, language),
+            SpellDictionaries.dicFile(context, language),
+          )
+        } catch (e: Throwable) {
+          // An out of memory leaves auto-correct without a spell checker.
+          LogUtils.e(TAG, "Can't open the %s dictionary: %s", language.code, e)
+          null
+        }
+      LogUtils.i(
+        TAG,
+        "Dictionary %s opened: %b in %d ms",
+        language.code,
+        hunspell != null,
+        SystemClock.elapsedRealtime() - start,
+      )
+      return hunspell
+    }
+
     /**
      * The longest wait for Android's spell checker when a word ends, on the main thread. Gboard
      * answers in a few tens of milliseconds; without an answer, the word list decides.
      */
-    const val SYSTEM_WAIT_MS = 120L
+    private const val SYSTEM_WAIT_MS = 120L
   }
 }

@@ -16,26 +16,31 @@
 package com.google.android.accessibility.talkback.keyboard
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
-import com.google.android.accessibility.hunspell.Hunspell
+import android.widget.Toast
+import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.actor.gemini.local.ModelDownloader
 import com.google.android.accessibility.talkback.actor.gemini.local.ModelFiles
 import com.google.android.accessibility.talkback.keyboard.words.WordLanguage
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.File
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 
 /**
- * The Hunspell dictionaries of the SandFly keyboard's auto-correct, one for each word list
- * language. [WordData] downloads a dictionary when its language is used on a network without data
- * limits, into the app's files, `spelling/<language>`, from a fixed revision of its source, checked
- * against its size and SHA-256. Not bundled, as they take 0.5 to 9 MB each and are under their own
- * licenses.
+ * The Hunspell dictionaries of the SandFly keyboard's spell checker, one for each word list
+ * language. A dictionary is downloaded only when the user chooses **Download dictionary**, into the
+ * app's files, `spelling/<language>`, from a fixed revision of its source, checked against its size
+ * and SHA-256. Not bundled, as they take 0.5 to 9 MB each and are under their own licenses.
  *
  * English, German, Spanish, French, Portuguese, Hungarian, Turkish, Russian and Ukrainian come from
  * wooorm/dictionaries (https://github.com/wooorm/dictionaries), Arabic (Ayaspell) from
  * LibreOffice's dictionaries (https://github.com/LibreOffice/dictionaries).
  */
-internal object SpellDictionaries {
+object SpellDictionaries {
   private const val TAG = "SandFlyKeyboardSpelling"
   private const val DIRECTORY = "spelling"
 
@@ -45,9 +50,6 @@ internal object SpellDictionaries {
   private const val LIBREOFFICE =
     "https://raw.githubusercontent.com/LibreOffice/dictionaries/" +
       "79195b017e6d70151337856c59e7d13d311d6630"
-
-  /** No new download for this long after one fails. */
-  private const val RETRY_MS = 30 * 60 * 1000L
 
   private class Part(val url: String, val size: Long, val sha256: String)
 
@@ -170,74 +172,120 @@ internal object SpellDictionaries {
         ),
     )
 
-  /** When a download of each language last failed, on the elapsed realtime clock. */
-  private val failedAt = HashMap<WordLanguage, Long>()
-
   private val downloader = ModelDownloader()
 
+  private val main = Handler(Looper.getMainLooper())
+
+  private val downloads =
+    ThreadPoolExecutor(1, 1, 30, TimeUnit.SECONDS, LinkedBlockingQueue()) {
+        Thread(it, "SandFlyKeyboardDictionary").apply { isDaemon = true }
+      }
+      .apply { allowCoreThreadTimeOut(true) }
+
+  /** The languages whose dictionaries are downloading. Main thread. */
+  private val downloading = HashSet<WordLanguage>()
+
+  /** Called on the main thread when a download ends, with whether it succeeded. Main thread. */
+  private val listeners = ArrayList<(WordLanguage, Boolean) -> Unit>()
+
+  private fun directory(context: Context, language: WordLanguage) =
+    File(context.filesDir, "$DIRECTORY/${language.code}")
+
+  /** The affix file of the dictionary of [language]. */
+  @JvmStatic
+  fun affFile(context: Context, language: WordLanguage) =
+    File(directory(context, language), "index.aff")
+
+  /** The word file of the dictionary of [language]. */
+  @JvmStatic
+  fun dicFile(context: Context, language: WordLanguage) =
+    File(directory(context, language), "index.dic")
+
   /** Whether the dictionary of [language] is in the app's files. */
-  fun isDownloaded(context: Context, language: WordLanguage): Boolean {
-    val directory = File(context.filesDir, "$DIRECTORY/${language.code}")
-    return File(directory, "index.aff").isFile && File(directory, "index.dic").isFile
+  @JvmStatic
+  fun isDownloaded(context: Context, language: WordLanguage): Boolean =
+    affFile(context, language).isFile && dicFile(context, language).isFile
+
+  /** Whether the dictionary of [language] is downloading. Main thread. */
+  @JvmStatic fun isDownloading(language: WordLanguage): Boolean = language in downloading
+
+  /** The download size of the dictionary of [language] in bytes, or 0 without one. */
+  @JvmStatic
+  fun sizeBytes(language: WordLanguage): Long =
+    dictionaries[language]?.let { it.aff.size + it.dic.size } ?: 0L
+
+  @JvmStatic
+  fun addListener(listener: (WordLanguage, Boolean) -> Unit) {
+    listeners += listener
   }
 
-  /**
-   * The dictionary of [language], downloaded first if it isn't in the app's files, or null without
-   * one. Blocks for the download: call it on a thread of its own, one call at a time.
-   */
-  fun open(context: Context, language: WordLanguage): Hunspell? {
-    val dictionary = dictionaries[language] ?: return null
-    val directory = File(context.filesDir, "$DIRECTORY/${language.code}")
-    val aff = File(directory, "index.aff")
-    val dic = File(directory, "index.dic")
-    if (!aff.isFile || !dic.isFile) {
-      val failed = failedAt[language]
-      if (failed != null && SystemClock.elapsedRealtime() - failed < RETRY_MS) return null
-      val start = SystemClock.elapsedRealtime()
-      for ((part, target) in listOf(dictionary.aff to aff, dictionary.dic to dic)) {
-        if (target.isFile) continue
-        val result =
-          try {
-            downloader.download(
-              part.url,
-              target,
-              part.size,
-              part.sha256,
-              onProgress = {},
-              isCancelled = { false },
-            )
-          } catch (e: Throwable) {
-            ModelDownloader.Result.Failed(ModelFiles.Failure.NETWORK)
-          }
-        if (result != ModelDownloader.Result.Done) {
-          failedAt[language] = SystemClock.elapsedRealtime()
-          LogUtils.w(TAG, "Can't download the %s dictionary: %s", language.code, result)
-          return null
+  @JvmStatic
+  fun removeListener(listener: (WordLanguage, Boolean) -> Unit) {
+    listeners -= listener
+  }
+
+  /** Starts downloading the dictionary of [language], unless it is downloading. Main thread. */
+  @JvmStatic
+  fun startDownload(context: Context, language: WordLanguage) {
+    val dictionary = dictionaries[language] ?: return
+    if (!downloading.add(language)) return
+    val app = context.applicationContext
+    downloads.execute {
+      val succeeded =
+        try {
+          download(app, language, dictionary)
+        } catch (e: Throwable) {
+          LogUtils.e(TAG, "Can't download the %s dictionary: %s", language.code, e)
+          false
         }
+      main.post {
+        downloading -= language
+        val message =
+          if (succeeded) R.string.sandfly_keyboard_dictionary_downloaded
+          else R.string.sandfly_keyboard_dictionary_download_failed
+        Toast.makeText(app, message, Toast.LENGTH_SHORT).show()
+        listeners.toList().forEach { it(language, succeeded) }
       }
-      LogUtils.i(
-        TAG,
-        "Dictionary %s downloaded in %d ms",
-        language.code,
-        SystemClock.elapsedRealtime() - start,
-      )
     }
+  }
+
+  private fun download(context: Context, language: WordLanguage, dictionary: Dictionary): Boolean {
     val start = SystemClock.elapsedRealtime()
-    val hunspell =
-      try {
-        Hunspell.open(aff, dic)
-      } catch (e: Throwable) {
-        // An out of memory leaves auto-correct to the system spell checker.
-        LogUtils.e(TAG, "Can't open the %s dictionary: %s", language.code, e)
-        null
+    val parts =
+      listOf(
+        dictionary.aff to affFile(context, language),
+        dictionary.dic to dicFile(context, language),
+      )
+    for ((part, target) in parts) {
+      if (target.isFile) continue
+      val result =
+        downloader.download(
+          part.url,
+          target,
+          part.size,
+          part.sha256,
+          onProgress = {},
+          isCancelled = { false },
+        )
+      if (result != ModelDownloader.Result.Done) {
+        LogUtils.w(TAG, "Can't download the %s dictionary: %s", language.code, result)
+        // A partial download isn't resumed: the next one starts again.
+        ModelFiles.partFile(target).delete()
+        return false
       }
+    }
     LogUtils.i(
       TAG,
-      "Dictionary %s opened: %b in %d ms",
+      "Dictionary %s downloaded in %d ms",
       language.code,
-      hunspell != null,
       SystemClock.elapsedRealtime() - start,
     )
-    return hunspell
+    return true
+  }
+
+  /** Deletes the dictionary of [language]. */
+  @JvmStatic
+  fun delete(context: Context, language: WordLanguage) {
+    directory(context, language).listFiles()?.forEach { it.delete() }
   }
 }
