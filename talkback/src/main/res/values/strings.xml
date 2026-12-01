@@ -6678,7 +6678,7 @@
   </string-array>
   <!-- Dictation setting: how speech is turned into text. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_dictation_recognition">Speech recognition</string>
-  <!-- Speech recognition choice: Rambler for languages it supports, then Whisper, then Android speech recognition. [CHAR_LIMIT=NONE] -->
+  <!-- Speech recognition choice: Google on-device speech recognition, then Rambler for languages it supports, then GigaAM for Russian, then Whisper, then Android speech recognition. [CHAR_LIMIT=NONE] -->
   <string name="dictation_recognition_automatic">Automatic</string>
   <!-- Speech recognition choice: Google's speech recognition that runs on the phone, from the Speech Recognition & Synthesis app. [CHAR_LIMIT=NONE] -->
   <string name="dictation_recognition_google">Google on-device speech recognition</string>
@@ -6694,6 +6694,12 @@
   <string name="dictation_rambler_needs_key">Rambler, needs a Gemini API key</string>
   <!-- Summary of Speech recognition when Whisper is chosen but no Whisper model is downloaded. Whisper is a product name. [CHAR_LIMIT=NONE] -->
   <string name="dictation_whisper_needs_model">Whisper, needs a downloaded model</string>
+  <!-- Speech recognition choice: GigaAM speech recognition on the phone, which recognizes only Russian. GigaAM is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="dictation_recognition_gigaam">GigaAM (Russian)</string>
+  <!-- Summary of Speech recognition when GigaAM is chosen but no GigaAM model is downloaded. GigaAM is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="dictation_gigaam_needs_model">GigaAM, needs a downloaded model</string>
+  <!-- Dictation settings category listing the GigaAM speech recognition models for Russian that can be downloaded. GigaAM is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_gigaam_models">GigaAM models (Russian)</string>
   <!-- Dictation settings category listing the Whisper speech recognition models that can be downloaded. Whisper is a product name. [CHAR_LIMIT=NONE] -->
   <!-- Setting: a Whisper model file in whisper.cpp's format that the user chooses on the phone, for dictation. -->
   <string name="title_pref_whisper_custom_model">Model file</string>

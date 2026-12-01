@@ -36,17 +36,30 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 private const val HUGGING_FACE = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/"
 private const val FUTO = "https://voiceinput.futo.org/VoiceInput/"
+/** CrispASR's GGUF files of GigaAM v3, at a fixed revision so that the hashes stay valid. */
+private const val GIGAAM =
+  "https://huggingface.co/cstr/gigaam-v3-GGUF/resolve/5df03d88f87f66ab6afc17c615370d20cda93669/"
 
 /**
- * The Whisper models that Dictate can use on the phone: which are downloaded, the one in use, and
- * the download in progress. One instance lives for the whole process, so a download carries on
- * while Dictation settings are closed.
+ * The speech recognition models that Dictate can use on the phone, Whisper's and GigaAM's: which
+ * are downloaded, the one of each in use, and the download in progress. One instance lives for the
+ * whole process, so a download carries on while Dictation settings are closed.
  */
 class WhisperModels private constructor(context: Context) {
+  /** What runs a model. */
+  enum class Engine(val directory: String) {
+    /** whisper.cpp. */
+    WHISPER("whisper"),
+    /** GigaAM v3 on ggml, for Russian only. */
+    GIGAAM("gigaam"),
+  }
+
   /**
-   * A Whisper model in whisper.cpp's format: OpenAI's from Hugging Face, which know 99 languages,
-   * and FUTO's, fine-tuned to encode only the spoken audio rather than 30 seconds ([shortContext]),
-   * which is much faster for short dictation. The English ones know only English.
+   * A model: Whisper's in whisper.cpp's format, OpenAI's from Hugging Face, which know 99
+   * languages, and FUTO's, fine-tuned to encode only the spoken audio rather than 30 seconds
+   * ([shortContext]), which is much faster for short dictation, where the English ones know only
+   * English; and GigaAM v3 for Russian, the end-to-end RNN-T version, which adds punctuation and
+   * capital letters.
    */
   enum class Model(
     val id: String,
@@ -56,6 +69,7 @@ class WhisperModels private constructor(context: Context) {
     val sha256: String,
     private val source: String = HUGGING_FACE,
     val shortContext: Boolean = false,
+    val engine: Engine = Engine.WHISPER,
   ) {
     TINY(
       "tiny",
@@ -138,6 +152,24 @@ class WhisperModels private constructor(context: Context) {
       "15ef255465a6dc582ecf1ec651a4618c7ee2c18c05570bbe46493d248d465ac4",
       FUTO,
       shortContext = true,
+    ),
+    GIGAAM_Q8(
+      "gigaam-v3-e2e-rnnt-q8",
+      "GigaAM v3 (8-bit)",
+      "gigaam-v3-e2e-rnnt-q8_0.gguf",
+      248_765_312,
+      "3aa25ce8a3e8ea9ebc66fc1f1a650a8d515f85c1846c76aaba1af84c1ded56b0",
+      GIGAAM,
+      engine = Engine.GIGAAM,
+    ),
+    GIGAAM_Q4(
+      "gigaam-v3-e2e-rnnt-q4",
+      "GigaAM v3 (4-bit)",
+      "gigaam-v3-e2e-rnnt-q4_k.gguf",
+      154_393_472,
+      "d7ce1f45afa7b6abf3462310c06d1ace1b017cb0c26e99a9cc9099c9b8e45d6d",
+      GIGAAM,
+      engine = Engine.GIGAAM,
     );
 
     val url: String
@@ -157,7 +189,8 @@ class WhisperModels private constructor(context: Context) {
   }
 
   private val prefs = SharedPreferencesUtils.getSharedPreferences(context.applicationContext)
-  private val directory = File(context.applicationContext.filesDir, "whisper")
+  private val filesDir = context.applicationContext.filesDir
+  private val directory = File(filesDir, Engine.WHISPER.directory)
   private val main = Handler(Looper.getMainLooper())
   private val worker =
     Executors.newSingleThreadExecutor { Thread(it, "whisper-model").apply { isDaemon = true } }
@@ -176,25 +209,46 @@ class WhisperModels private constructor(context: Context) {
     listeners.remove(listener)
   }
 
-  fun file(model: Model) = File(directory, model.fileName)
+  fun file(model: Model) = File(File(filesDir, model.engine.directory), model.fileName)
 
   fun isInstalled(model: Model) = file(model).isFile
 
   /**
-   * The listed model Dictate uses: the chosen one if it is downloaded, else the first downloaded
-   * one. Null while the user's own model file is in use; see [activeWhisper].
+   * The listed Whisper model Dictate uses: the chosen one if it is downloaded, else the first
+   * downloaded one. Null while the user's own model file is in use; see [activeWhisper].
    */
   fun activeModel(): Model? {
     if (!WhisperEngines.isAvailable()) return null
     val chosenId = chosenId()
     if (chosenId == CUSTOM_ID && hasCustom()) return null
-    val chosen = Model.of(chosenId)
-    return chosen?.takeIf { isInstalled(it) } ?: Model.entries.firstOrNull { isInstalled(it) }
+    return active(Engine.WHISPER, chosenId)
   }
 
-  /** The ID of the chosen model, or of the user's own model file. */
+  /** The GigaAM model Dictate uses for Russian: the chosen one if downloaded, else the first. */
+  fun activeGigaam(): Model? {
+    if (!WhisperEngines.isAvailable()) return null
+    return active(Engine.GIGAAM, prefs.getString(DictationSettings.PREF_GIGAAM_MODEL, null))
+  }
+
+  private fun active(engine: Engine, chosenId: String?): Model? {
+    val chosen = Model.of(chosenId)?.takeIf { it.engine == engine && isInstalled(it) }
+    return chosen ?: Model.entries.firstOrNull { it.engine == engine && isInstalled(it) }
+  }
+
+  /** Whether Dictate uses [model]. */
+  fun isActive(model: Model): Boolean =
+    model == if (model.engine == Engine.GIGAAM) activeGigaam() else activeModel()
+
+  /** The ID of the chosen Whisper model, or of the user's own model file. */
   @androidx.annotation.VisibleForTesting
   internal fun chosenId(): String? = prefs.getString(DictationSettings.PREF_WHISPER_MODEL, null)
+
+  /** The setting that holds the chosen model of [engine]. */
+  private fun choiceKey(engine: Engine) =
+    when (engine) {
+      Engine.WHISPER -> DictationSettings.PREF_WHISPER_MODEL
+      Engine.GIGAAM -> DictationSettings.PREF_GIGAAM_MODEL
+    }
 
   /** A model file that Dictate can use, and whether it encodes only the spoken audio. */
   data class Active(val file: File, val shortContext: Boolean)
@@ -313,15 +367,16 @@ class WhisperModels private constructor(context: Context) {
   }
 
   fun setActive(model: Model) {
-    prefs.edit { putString(DictationSettings.PREF_WHISPER_MODEL, model.id) }
+    prefs.edit { putString(choiceKey(model.engine), model.id) }
     notifyListeners()
   }
 
   fun startDownload(model: Model) {
     if (state is State.Downloading) return
-    directory.mkdirs()
+    val folder = file(model).parentFile!!
+    folder.mkdirs()
     val needed = model.sizeBytes - ModelFiles.partFile(file(model)).length()
-    if (StatFs(directory.path).availableBytes < needed + needed / 10) {
+    if (StatFs(folder.path).availableBytes < needed + needed / 10) {
       setState(State.Failed(model, ModelFiles.Failure.LOW_SPACE))
       return
     }
@@ -357,17 +412,16 @@ class WhisperModels private constructor(context: Context) {
   }
 
   /**
-   * A downloaded model is used unless another chosen one is downloaded, or the user's own model
-   * file is chosen.
+   * A downloaded model is used unless another chosen one of its engine is downloaded, or the user's
+   * own model file is chosen.
    */
   @androidx.annotation.VisibleForTesting
   internal fun chooseDownloaded(model: Model) {
-    val chosenId = chosenId()
-    if (chosenId == CUSTOM_ID && hasCustom()) return
-    val chosen = Model.of(chosenId)
-    if (chosen == null || !isInstalled(chosen)) {
-      prefs.edit { putString(DictationSettings.PREF_WHISPER_MODEL, model.id) }
-    }
+    val key = choiceKey(model.engine)
+    val chosenId = prefs.getString(key, null)
+    if (model.engine == Engine.WHISPER && chosenId == CUSTOM_ID && hasCustom()) return
+    val chosen = Model.of(chosenId)?.takeIf { it.engine == model.engine }
+    if (chosen == null || !isInstalled(chosen)) prefs.edit { putString(key, model.id) }
   }
 
   fun cancelDownload() {
@@ -376,6 +430,8 @@ class WhisperModels private constructor(context: Context) {
 
   fun delete(model: Model) {
     worker.execute {
+      // A GigaAM model kept loaded maps its file, whose space is freed only once it is closed.
+      WhisperEngines.releaseKept(file(model))
       file(model).delete()
       ModelFiles.partFile(file(model)).delete()
       setState(State.Idle)

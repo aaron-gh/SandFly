@@ -144,6 +144,7 @@ object SyncParts {
       "pref_on_device_ai_model",
       "pref_on_device_ai_processor",
       "pref_dictation_whisper_model",
+      "pref_dictation_gigaam_model",
       "pref_dictation_whisper_gpu",
       "pref_whisper_custom_model_name",
       "pref_external_displays_allowed",
