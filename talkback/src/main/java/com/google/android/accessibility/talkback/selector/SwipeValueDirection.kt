@@ -22,7 +22,7 @@ import android.accessibilityservice.AccessibilityService
  * The direction a swipe that runs Move reading control down or forward, or up or backward, changes
  * a value in, such as a slider's or Speech rate's: swipes up and towards the end of a line
  * increase it, swipes down and towards the start of a line decrease it, whichever of the two
- * commands the swipe runs.
+ * commands the swipe runs. The Scroll reading control scrolls forward where a value increases.
  */
 object SwipeValueDirection {
 

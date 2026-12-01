@@ -74,6 +74,7 @@ A reading control sets what a swipe up or swipe down does. Most reading controls
 - To select the first reading control of the list in use, assign a gesture or keyboard shortcut to **First reading control**. It has none by default.
 - To move by the selected reading control, swipe down to go forward and swipe up to go back. These are the **Move reading control down or forward** and **Move reading control up or backward** commands.
 - On reading controls that change a value, such as **Adjust slider**, **Adjust value** and **Speech rate**, the direction of the swipe sets the change, whichever of the two commands the swipe runs: a swipe up or right increases the value, a swipe down or left decreases it. This applies to straight swipes with one to four fingers. With a right-to-left language, a swipe left increases the value and a swipe right decreases it. With other gestures, keyboard shortcuts and braille display commands, **Move reading control up or backward** increases the value and **Move reading control down or forward** decreases it.
+- The **Scroll** reading control also follows the direction of a straight swipe: a swipe up or right scrolls forward, a swipe down or left scrolls back. With a right-to-left language, a swipe left scrolls forward and a swipe right scrolls back. With other gestures, keyboard shortcuts and braille display commands, **Move reading control up or backward** scrolls forward and **Move reading control down or forward** scrolls back.
 
 SandFly reads the name of each reading control as you select it. Swiping right and left moves by item, whichever reading control is selected, except with **Rows and columns** in a table.
 
@@ -107,7 +108,7 @@ These reading controls move to the next or previous item of one kind. Swipe down
 - **Containers**: out of the current container to the next or previous one. Containers are lists, grids, scroll views, toolbars, tab bars, navigation bars, search bars and panes. A bar inside a bar, such as a search bar in a toolbar, counts as one. Going back moves to the start of the previous container, except on web pages. Not in the list by default.
 - **Vertical navigation**: the item below or above. See [](#reading-vertical).
 - **Screen search**: the results of the last screen search. See [](#reading-search).
-- **Scroll**: scrolls the list forward when you swipe down and back when you swipe up. When a list doesn't respond to scrolling, SandFly sends a swipe to the list instead. Not in the list by default.
+- **Scroll**: scrolls the list forward when you swipe up or right and back when you swipe down or left. When a list doesn't respond to scrolling, SandFly sends a swipe to the list instead. Not in the list by default.
 
 The reading controls under **Element navigation** and **Heading levels** on the **Reading controls** screen, such as **Landmarks**, **Buttons**, **Edit fields**, **Lists** and **Tables**, move by the elements of web pages, and also work in apps. See [](#web).
 

@@ -108,4 +108,35 @@ class SwipeValueDirectionTest {
     // Move reading control up or backward on swipe left decreases it.
     assertFalse(SwipeValueDirection.commandIncreases(/* isNext= */ false, false))
   }
+
+  @Test
+  fun scroll_swipeUpAndRightScrollForward_swipeDownAndLeftScrollBack() {
+    // The Scroll reading control scrolls forward where a value increases (report #751).
+    assertEquals(
+      true,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_UP, /* rtl= */ false),
+    )
+    assertEquals(
+      true,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_RIGHT, /* rtl= */ false),
+    )
+    assertEquals(
+      false,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_DOWN, /* rtl= */ false),
+    )
+    assertEquals(
+      false,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_LEFT, /* rtl= */ false),
+    )
+    // Move reading control down or forward on swipe right scrolls forward.
+    assertTrue(SwipeValueDirection.commandIncreases(/* isNext= */ true, true))
+  }
+
+  @Test
+  fun scroll_withoutSwipe_keepsTheEarlierDirection() {
+    // Keyboard, braille display and other gestures: Move reading control up or backward scrolls
+    // forward, Move reading control down or forward scrolls back.
+    assertTrue(SwipeValueDirection.commandIncreases(/* isNext= */ false, null))
+    assertFalse(SwipeValueDirection.commandIncreases(/* isNext= */ true, null))
+  }
 }

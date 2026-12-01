@@ -897,8 +897,8 @@ public class SelectorController implements UserInputEventListener {
   // Whether a command, not a gesture on the selected reading control, is changing a value.
   private boolean adjustingByCommand;
 
-  // Whether the swipe adjusting the selected reading control increases a value, or null when no
-  // swipe sets the direction. See SwipeValueDirection.
+  // Whether the swipe adjusting the selected reading control increases a value or scrolls forward,
+  // or null when no swipe sets the direction. See SwipeValueDirection.
   private @Nullable Boolean swipeIncreases;
 
   /** Lists all {@link Setting} that should be hidden for users. */
@@ -2869,7 +2869,7 @@ public class SelectorController implements UserInputEventListener {
 
   /**
    * Whether adjusting a reading control with {@code isNext} increases a value, such as a slider's or
-   * Speech rate's.
+   * Speech rate's, or scrolls forward with the Scroll reading control.
    */
   private boolean increases(boolean isNext) {
     return SwipeValueDirection.commandIncreases(isNext, swipeIncreases);
@@ -3012,7 +3012,7 @@ public class SelectorController implements UserInputEventListener {
         return;
       }
       case SCROLLING_SEQUENTIAL -> {
-        scrollForwardBackward(eventId, isNext);
+        scrollForwardBackward(eventId, /* forward= */ increases(isNext));
         return;
       }
       case CHANGE_ACCESSIBILITY_VOLUME -> {
@@ -3929,15 +3929,15 @@ public class SelectorController implements UserInputEventListener {
   }
 
   /**
-   * Perform scrolling to previous/next page. Lists that don't move for their scroll action get a
-   * swipe instead.
+   * Scrolls a page forward or back. Lists that don't move for their scroll action get a swipe
+   * instead.
    */
-  private void scrollForwardBackward(EventId eventId, boolean isNext) {
+  private void scrollForwardBackward(EventId eventId, boolean forward) {
     if (pageScroller != null) {
-      pageScroller.scroll(eventId, /* forward= */ !isNext);
+      pageScroller.scroll(eventId, forward);
       return;
     }
-    pipeline.returnFeedback(eventId, Feedback.focusDirection(isNext ? PREVIOUS_PAGE : NEXT_PAGE));
+    pipeline.returnFeedback(eventId, Feedback.focusDirection(forward ? NEXT_PAGE : PREVIOUS_PAGE));
   }
 
   /** Stops a swipe that the Scroll reading control has waiting, such as when a key is pressed. */
