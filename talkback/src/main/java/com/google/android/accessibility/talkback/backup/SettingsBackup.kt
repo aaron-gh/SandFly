@@ -916,8 +916,11 @@ object SettingsBackup {
       is Long -> JSONObject().put("type", "long").put("value", value)
       is Float -> JSONObject().put("type", "float").put("value", value.toString())
       is String -> JSONObject().put("type", "string").put("value", value)
+      // Sorted, so that the same set always gives the same text.
       is Set<*> ->
-        JSONObject().put("type", "set").put("value", JSONArray(value.map { it.toString() }))
+        JSONObject()
+          .put("type", "set")
+          .put("value", JSONArray(value.map { it.toString() }.sorted()))
       else -> null
     }
 
