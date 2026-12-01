@@ -89,6 +89,11 @@
         android:title="@string/title_pref_keep_open_after_sending" />
 
     <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:key="@string/pref_brailleime_announce_field_suggestions"
+        android:title="@string/title_pref_announce_field_suggestions" />
+
+    <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_return_to_previous_keyboard"
         android:title="@string/title_pref_return_to_previous_keyboard" />
 

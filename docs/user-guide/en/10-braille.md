@@ -68,6 +68,8 @@ Gestures that start with held dots, such as holding dot 4, 5 or 6 and swiping up
 | Hold dots 4, 5 and 6, swipe right | Search emoji |
 | Hold dots 4, 5 and 6, swipe left | Next braille mode |
 
+Holding dots 5 and 6 and swiping moves through the autocomplete suggestions of the app; see [](#braille-keyboard-suggestions).
+
 Each gesture with held dots also works with the matching dots of the other hand, such as dots 1, 2 and 3 for dots 4, 5 and 6. A swipe counts when it goes up to about 35 degrees off the horizontal or vertical.
 
 The three-finger swipe up opens **Braille keyboard options**: **Switch to next language**, **Switch to** contracted or uncontracted **braille**, **Update dot positions**, **Review gestures**, **Open tutorial** and **Settings**.
@@ -160,6 +162,22 @@ Any other gesture closes the search. The names are the Unicode CLDR names in the
 
 The braille keyboard stays open. Dictation uses the settings in **Typing** > **Dictation**; see [](#typing-dictate). To change the gesture, go to **Braille** > **Braille keyboard** > **Gestures** > **Basic controls** > **Dictate**.
 
+#### Autocomplete suggestions {#braille-keyboard-suggestions}
+
+Some apps show suggestions for the text that you type, such as contacts filtered by the name typed in the recipient field of Messages, the dropdown list of a field, or autofill and datalist suggestions on web pages. The braille keyboard covers them, so it has gestures for them:
+
+| Gesture | Action |
+| --- | --- |
+| Hold dots 5 and 6, swipe down | Next autocomplete suggestion |
+| Hold dots 5 and 6, swipe up | Previous autocomplete suggestion |
+| Hold dots 5 and 6, swipe right | Choose autocomplete suggestion |
+
+The next and previous gestures read the suggestion. At the first or last suggestion, SandFly reads it again. **Choose autocomplete suggestion** types the braille typed so far into the field, clicks the suggestion that you moved to, or the first one, and reads it. With no suggestions, SandFly announces "No autocomplete suggestions". Holding dots 2 and 3 works the same.
+
+When the number of suggestions changes while you type, SandFly announces it, such as "3 autocomplete suggestions". To turn this off, turn off **Braille** > **Braille keyboard** > **Announce autocomplete suggestions**. It's on by default.
+
+SandFly takes as suggestions a popup window over the app, such as a dropdown list, or else the first list after the text field in its window. Only the suggestions on the screen can be reached; the number announced can include ones further down the list. To change the gestures, go to **Braille** > **Braille keyboard** > **Gestures** > **Basic controls**.
+
 #### Other braille keyboard settings {#braille-keyboard-settings}
 
 In **Braille** > **Braille keyboard**:
@@ -169,6 +187,7 @@ In **Braille** > **Braille keyboard**:
 - **Typing sounds**: plays a sound for each character, and a sound each for space, delete and new line, at the SandFly sound volume. A sound theme can replace them. Off by default. See [](#sound).
 - **Say "Submitting text"**: announces "Submitting text" when you submit text with a two-finger swipe up. On by default.
 - **Keep the keyboard open after sending**: the braille keyboard stays open after Submit text presses the send button next to the field. Off, it hides after every Submit text. Off by default.
+- **Announce autocomplete suggestions**: announces the number of autocomplete suggestions of the app when it changes. On by default. See [](#braille-keyboard-suggestions).
 - **Return to the previous keyboard**: when you hide the braille keyboard with **Hide keyboard**, or leave its text field, SandFly changes back to the keyboard you used before it. Submit text, turning the screen off and rotating the screen don't change the keyboard. Open the braille keyboard again with **Switch to braille keyboard**. It doesn't apply while a braille display is connected. Off by default.
 - **Capitalize sentences**: types the first letter of a sentence as a capital, at the start of a field, after a new line, and after a full stop, question mark or exclamation mark followed by a space. It doesn't change password, email address, web address or number fields. Off by default.
 

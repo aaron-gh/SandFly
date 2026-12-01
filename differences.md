@@ -1465,6 +1465,10 @@ The braille keyboard uses the same vibration effects as the rest of SandFly. Sub
 
 If you swiped to another control while the braille keyboard opened, TalkBack moves by character, word or line in that control instead of in the text field. SandFly moves focus back to the text field before each command.
 
+### Autocomplete suggestions from the braille keyboard
+
+TalkBack's braille keyboard covers the suggestions that apps show while you type, such as contacts filtered by name, dropdown lists of fields, and autofill on web pages, so they can only be reached by closing the keyboard. In SandFly, hold dots 5 and 6 and swipe down or up to read the next or previous suggestion, and swipe right to choose it; holding dots 2 and 3 works the same. SandFly announces the number of suggestions when it changes, such as "3 autocomplete suggestions"; **Announce autocomplete suggestions** turns this off. You can change the gestures in **Braille** > **Braille keyboard** > **Gestures**.
+
 ### No windows over the braille keyboard
 
 While the braille keyboard is shown, gestures run only commands that open no window, such as navigation, reading controls and **Dictate**, so that no window opens over the keyboard. Braille commands still open over it.

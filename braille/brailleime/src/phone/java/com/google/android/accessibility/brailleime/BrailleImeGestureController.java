@@ -109,14 +109,17 @@ public class BrailleImeGestureController {
           NEXT_BRAILLE_TABLE,
           EMOJI_SEARCH,
           NEXT_BRAILLE_MODE,
-          DICTATE ->
+          DICTATE,
+          CHOOSE_FIELD_SUGGESTION ->
           BrailleImeVibrator.getInstance(context).vibrate(VibrationType.OTHER_GESTURES);
       case NEXT_GRANULARITY,
           PREVIOUS_GRANULARITY,
           ADD_SPACE_OR_NEXT_ITEM,
           DELETE_CHARACTER_OR_PREVIOUS_ITEM,
           MOVE_CURSOR_FORWARD,
-          MOVE_CURSOR_BACKWARD ->
+          MOVE_CURSOR_BACKWARD,
+          PREVIOUS_FIELD_SUGGESTION,
+          NEXT_FIELD_SUGGESTION ->
           BrailleImeVibrator.getInstance(context)
               .vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
       case ADD_NEWLINE, DELETE_WORD ->

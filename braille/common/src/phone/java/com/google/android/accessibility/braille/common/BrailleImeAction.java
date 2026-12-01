@@ -66,7 +66,10 @@ public enum BrailleImeAction implements ImeAction {
   NEXT_BRAILLE_TABLE(R.string.bk_gesture_next_braille_table),
   EMOJI_SEARCH(R.string.bk_gesture_emoji_search),
   NEXT_BRAILLE_MODE(R.string.bk_gesture_next_braille_mode),
-  DICTATE(R.string.bk_gesture_dictate);
+  DICTATE(R.string.bk_gesture_dictate),
+  PREVIOUS_FIELD_SUGGESTION(R.string.bk_gesture_previous_field_suggestion),
+  NEXT_FIELD_SUGGESTION(R.string.bk_gesture_next_field_suggestion),
+  CHOOSE_FIELD_SUGGESTION(R.string.bk_gesture_choose_field_suggestion);
 
   @StringRes private final int descriptionRes;
   private final BrailleImeAction rootAction;

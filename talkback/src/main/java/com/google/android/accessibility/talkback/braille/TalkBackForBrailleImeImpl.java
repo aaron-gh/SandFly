@@ -70,6 +70,9 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   private boolean overlayPassThroughLocked;
   private boolean touchGoesToOverlayKeyboard;
 
+  private final FieldSuggestionWatcher fieldSuggestionWatcher =
+      new FieldSuggestionWatcher(() -> brailleImeForTalkBack, this::findInputField);
+
   @VisibleForTesting
   static final Setting[] VALID_CURSOR_GRANULARITIES =
       new Setting[] {
@@ -218,6 +221,7 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
     if (input != null) {
       input.onBrailleKeyboardShown();
     }
+    fieldSuggestionWatcher.onKeyboardShown();
   }
 
   private void passWholeScreenThroughKeepingExploreByTouchOn() {
@@ -274,6 +278,7 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
 
   @Override
   public void onBrailleImeInactivated(boolean usePassThrough) {
+    fieldSuggestionWatcher.onKeyboardHidden();
     if (overlayPassThroughLocked) {
       releaseOverlayPassThrough();
     }
@@ -404,6 +409,45 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   @Override
   public void toggleDictation() {
     service.dictateFromBrailleKeyboard();
+  }
+
+  @Override
+  public List<String> getFieldSuggestions() {
+    AccessibilityNodeInfoCompat field = findInputField();
+    FieldSuggestionFinder.Suggestions suggestions =
+        field == null ? null : FieldSuggestionFinder.find(field);
+    return suggestions == null ? List.of() : suggestions.getLabels();
+  }
+
+  @Override
+  public boolean chooseFieldSuggestion(int index, String label) {
+    AccessibilityNodeInfoCompat field = findInputField();
+    FieldSuggestionFinder.Suggestions suggestions =
+        field == null ? null : FieldSuggestionFinder.find(field);
+    if (suggestions == null) {
+      return false;
+    }
+    List<String> labels = suggestions.getLabels();
+    int at =
+        index >= 0 && index < labels.size() && labels.get(index).equals(label)
+            ? index
+            : labels.indexOf(label);
+    return at >= 0 && FieldSuggestionFinder.click(suggestions.getItems().get(at));
+  }
+
+  /**
+   * Looks for autocomplete suggestions after windows or the text change, while the braille keyboard
+   * is shown.
+   */
+  public void onAccessibilityEvent(AccessibilityEvent event) {
+    fieldSuggestionWatcher.onAccessibilityEvent(event);
+  }
+
+  private @Nullable AccessibilityNodeInfoCompat findInputField() {
+    AccessibilityNodeInfoCompat field = createFocusFinder().findFocusCompat(FOCUS_INPUT);
+    return field != null && (field.isEditable() || Role.getRole(field) == Role.ROLE_EDIT_TEXT)
+        ? field
+        : null;
   }
 
   @Override

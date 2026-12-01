@@ -1476,6 +1476,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (talkBackForBrailleIme != null && talkBackForBrailleIme.isTouchOfOverlayKeyboard(event)) {
       return;
     }
+    if (talkBackForBrailleIme != null) {
+      talkBackForBrailleIme.onAccessibilityEvent(event);
+    }
     // The quick settings panel is using the system's quick settings for the user, who doesn't need
     // to hear them open and close. Notifications that arrive meanwhile are still read.
     if (SystemPanelClicker.shouldDrop(event.getPackageName())

@@ -41,6 +41,7 @@ import androidx.annotation.Nullable;
 import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
 import com.google.android.accessibility.braille.common.BrailleImeAction;
 import com.google.android.accessibility.braille.common.FeedbackManager;
+import com.google.android.accessibility.braille.common.TalkBackSpeaker.AnnounceType;
 import com.google.android.accessibility.braille.common.ImeConnection;
 import com.google.android.accessibility.braille.common.translate.EditBuffer;
 import com.google.android.accessibility.braille.common.translate.EditBufferUtils;
@@ -49,6 +50,7 @@ import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPer
 import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme;
 import com.google.android.accessibility.utils.FocusFinder;
 import com.google.common.annotations.VisibleForTesting;
+import java.util.List;
 
 /**
  * Handles user input and provides feedback within the Braille IME. This class utilizes {@link
@@ -61,6 +63,7 @@ public class BrailleImeActor {
   private final FeedbackManager feedbackManager;
   private final Callback callback;
   private final Handler handler;
+  private final FieldSuggestionCursor fieldSuggestionCursor = new FieldSuggestionCursor();
 
   /** Callback for actions which request InputMethodService. */
   public interface Callback {
@@ -160,6 +163,9 @@ public class BrailleImeActor {
       case NEXT_BRAILLE_MODE -> result = talkBackForBrailleIme.showBrailleCommands();
       // The braille being typed goes into the field first, so that dictated text comes after it.
       case DICTATE -> performTextAction(imeConnection, talkBackForBrailleIme::toggleDictation);
+      case PREVIOUS_FIELD_SUGGESTION -> result = moveFieldSuggestion(/* forward= */ false);
+      case NEXT_FIELD_SUGGESTION -> result = moveFieldSuggestion(/* forward= */ true);
+      case CHOOSE_FIELD_SUGGESTION -> result = chooseFieldSuggestion(imeConnection);
       case NEXT_GRANULARITY ->
           performTextAction(imeConnection, ScreenReaderAction.NEXT_READING_CONTROL);
       case PREVIOUS_GRANULARITY ->
@@ -309,6 +315,63 @@ public class BrailleImeActor {
       }
     }
     return result;
+  }
+
+  /** Forgets the autocomplete suggestion moved to, as when another field is edited. */
+  public void resetFieldSuggestion() {
+    fieldSuggestionCursor.reset();
+  }
+
+  /**
+   * Moves to the next or previous autocomplete suggestion that the app shows for the field, and
+   * reads it. Returns false when there is none.
+   */
+  private boolean moveFieldSuggestion(boolean forward) {
+    List<String> labels = talkBackForBrailleIme.getFieldSuggestions();
+    int index = fieldSuggestionCursor.move(labels, forward);
+    if (index == FieldSuggestionCursor.NONE) {
+      BrailleCommonTalkBackSpeaker.getInstance()
+          .speak(
+              context.getString(R.string.no_field_suggestions_announcement),
+              AnnounceType.INTERRUPT);
+      return false;
+    }
+    if (index == FieldSuggestionCursor.END) {
+      feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
+      BrailleCommonTalkBackSpeaker.getInstance()
+          .speak(fieldSuggestionCursor.getCurrent(), AnnounceType.INTERRUPT);
+      return false;
+    }
+    BrailleCommonTalkBackSpeaker.getInstance().speak(labels.get(index), AnnounceType.INTERRUPT);
+    return true;
+  }
+
+  /**
+   * Clicks the autocomplete suggestion moved to, or the first one, after the braille being typed
+   * goes into the field. Returns false when the app shows none.
+   */
+  private boolean chooseFieldSuggestion(ImeConnection imeConnection) {
+    List<String> labels = talkBackForBrailleIme.getFieldSuggestions();
+    int index = fieldSuggestionCursor.choice(labels);
+    if (index == FieldSuggestionCursor.NONE) {
+      BrailleCommonTalkBackSpeaker.getInstance()
+          .speak(
+              context.getString(R.string.no_field_suggestions_announcement),
+              AnnounceType.INTERRUPT);
+      return false;
+    }
+    String label = labels.get(index);
+    fieldSuggestionCursor.reset();
+    performTextAction(
+        imeConnection,
+        () -> {
+          if (talkBackForBrailleIme.chooseFieldSuggestion(index, label)) {
+            BrailleCommonTalkBackSpeaker.getInstance().speak(label, AnnounceType.INTERRUPT);
+          } else {
+            feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
+          }
+        });
+    return true;
   }
 
   /** Returns whether a backward delete would have no text to remove. */
