@@ -130,6 +130,12 @@ public class FeedbackItem {
    */
   public static final int FLAG_CALLER_FEEDBACK = 0x80000;
 
+  /**
+   * Flag to indicate that each capital letter marked with a {@link CapitalLetterSpan}, such as in
+   * spelled text, is said apart, so that only it has the pitch or sound for capital letters.
+   */
+  public static final int FLAG_CAPITAL_LETTERS_APART = 0x100000;
+
   /** Unique ID defining this generated feedback */
   private String mUtteranceId = "";
 
@@ -550,6 +556,7 @@ public class FeedbackItem {
       case FLAG_COMMAND_FEEDBACK -> "FLAG_COMMAND_FEEDBACK";
       case FLAG_POPUP_FEEDBACK -> "FLAG_POPUP_FEEDBACK";
       case FLAG_CALLER_FEEDBACK -> "FLAG_CALLER_FEEDBACK";
+      case FLAG_CAPITAL_LETTERS_APART -> "FLAG_CAPITAL_LETTERS_APART";
       default -> null;
     };
   }
