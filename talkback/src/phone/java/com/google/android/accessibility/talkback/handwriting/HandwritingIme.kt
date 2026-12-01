@@ -26,6 +26,7 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import com.google.android.accessibility.talkback.keyboard.SandFlySpelling
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import com.google.android.accessibility.talkback.R
@@ -294,7 +295,9 @@ class HandwritingIme : InputMethodService() {
     recognizer.recognize(written, view.width.toFloat(), view.height.toFloat(), textBefore(PRE_CONTEXT_LENGTH)) { result ->
       when (result) {
         is Result.Candidates -> {
-          val candidates = result.candidates()
+          // The dictionary puts a word spelled right first, or offers a correction.
+          val before = textBefore(PRE_CONTEXT_LENGTH)
+          val candidates = SandFlySpelling.rankHandwriting(this, result.candidates(), before)
           when {
             candidates.isEmpty() -> speak(getString(R.string.handwriting_not_recognized))
             tutorial.isActive -> tutorial.onWriting(candidates)

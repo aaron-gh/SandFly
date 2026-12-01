@@ -77,6 +77,27 @@ public class SpellCheckerTest {
   }
 
   @Test
+  public void localChecker_answersInPlaceOfAndroid() {
+    Context context = RuntimeEnvironment.getApplication();
+    SpellChecker.setLocalChecker(
+        text ->
+            ImmutableList.of(
+                new SpellChecker.Misspelling(4, 11, new String[] {"receive", "relieve"})));
+    try {
+      CharSequence result = SpellChecker.getTextWithSuggestionSpans(context, "who recieve it");
+      SuggestionSpan[] spans =
+          ((Spanned) result).getSpans(0, result.length(), SuggestionSpan.class);
+      assertEquals(1, spans.length);
+      assertEquals(4, ((Spanned) result).getSpanStart(spans[0]));
+      assertEquals("receive", spans[0].getSuggestions()[0]);
+      assertTrue((spans[0].getFlags() & SuggestionSpan.FLAG_MISSPELLED) != 0);
+    } finally {
+      SpellChecker.setLocalChecker(null);
+    }
+  }
+
+
+  @Test
   public void noNewSessionIsTriedForAWhileAfterOneFails() {
     Context context = RuntimeEnvironment.getApplication();
     SpellChecker.resetSessionUnavailable();
