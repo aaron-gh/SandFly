@@ -70,6 +70,20 @@ file picker so you can choose a filename and location; exporting alone does not 
 use. Back or Navigate up asks before discarding the draft. If you leave the Control sounds
 setting untouched, it is enabled automatically when the saved theme contains control sounds.
 
+## Generating a theme
+
+**Generate a theme**, under the installed themes, makes the sounds of a new theme from a
+description. The AI service in use writes a prompt for each sound, and ElevenLabs Sound Effects
+generates the sounds with your own ElevenLabs API key, from the phone. Choose the sounds to
+generate, and whether the others play SandFly's sounds or no sound. Each sound is cut to about
+twice the length of SandFly's own and set to the same level.
+
+The generated theme opens in a list of its sounds. A sound plays when it gets accessibility focus
+and when it is chosen. **Change sound**, in its actions, asks what to change and generates it
+again; **Generate again** uses the same prompt. **Save** saves the theme and uses it. The theme
+keeps a `NOTICE.txt` with the prompts, which is saved with it as a theme file. ElevenLabs' terms
+decide how the sounds may be used and shared.
+
 ## Making a theme
 
 A theme file is a ZIP file with a `theme.json` and the sound files, all in the same folder. Name

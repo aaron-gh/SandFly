@@ -118,6 +118,7 @@ Een geluidsthema is een set geluiden en trillingen die de ingebouwde vervangen. 
 **Geluid en trillen** > **Geluidsthema's** heeft deze delen:
 
 - **Nieuw thema maken**: maakt een nieuw thema. Zie [](#sound-themes-create).
+- **Generate a theme**: maakt de geluiden van een nieuw thema op basis van een beschrijving. Zie [](#sound-themes-generate).
 - **Geïnstalleerde thema's**: elk geïnstalleerd thema. Het thema dat in gebruik is toont "In gebruik" in zijn samenvatting.
 - **Instellingen van** en de naam van het thema dat in gebruik is: de instellingen voor bedieningsgeluiden en de geluidslijst van het thema. Zie [](#sound-control-sounds) en [](#sound-themes-replace).
 - **Thema installeren**: **Uit een bestand**, **Van een koppeling** en **Van een bron**. Zie [](#sound-themes-install).
@@ -186,6 +187,19 @@ Als de map is verwijderd of SandFly de map niet meer kan lezen, opent de mapkiez
 6. Kies **Opslaan** om het thema op te slaan en te gebruiken, of **Opslaan als themabestand** om het op te slaan als ZIP-bestand zonder het te gebruiken.
 
 Om te stoppen zonder op te slaan, ga je terug en kies je **Verwijderen**. **Doorgaan met bewerken** gaat terug naar het thema. Als je **Geluiden en trillingen van bedieningselementen** ongewijzigd laat, wordt dit aangezet wanneer het opgeslagen thema bedieningsgeluiden heeft.
+
+#### Een geluidsthema genereren {#sound-themes-generate}
+
+**Generate a theme** maakt de geluiden van een nieuw thema op basis van een beschrijving. De AI-service die in gebruik is (zie [](#descriptions-ai-services)) schrijft een prompt voor elk geluid, en ElevenLabs Sound Effects genereert de geluiden met je eigen ElevenLabs-account. Verzoeken gaan rechtstreeks van de telefoon naar ElevenLabs. SandFly kort elk geluid in tot ongeveer twee keer de lengte van het eigen geluid en zet het op hetzelfde niveau.
+
+1. Ga naar **Geluid en trillen** > **Geluidsthema's** > **Generate a theme**.
+2. Kies **Theme description** en beschrijf de geluiden, zoals "zachte houten tikken".
+3. Kies **ElevenLabs API key** en voer de sleutel van je ElevenLabs-account in. **Get a key** opent de pagina met API-sleutels van ElevenLabs.
+4. Selecteer onder de groepen geluiden, zoals **Navigation** en **Edge gestures**, de geluiden die je wilt genereren. **Select all** en **Select none** selecteren alle geluiden van een groep.
+5. Zet **Sounds not generated** op **SandFly sounds** of **No sound**.
+6. Kies **Generate**. De samenvatting toont het aantal geluiden en ongeveer hoeveel ElevenLabs-credits ze gebruiken.
+
+SandFly maakt één thema en opent het in een lijst van de gegenereerde geluiden. Een geluid speelt af als het toegankelijkheidsfocus krijgt, en nog eens als je het kiest. **Change sound** in het actiemenu vraagt wat er moet veranderen en genereert het geluid opnieuw. **Generate again** genereert het geluid opnieuw met dezelfde prompt. **Save** slaat het thema op en gebruikt het. Het thema bewaart een `NOTICE.txt` met de prompts. De voorwaarden van ElevenLabs bepalen hoe gegenereerde geluiden gebruikt en gedeeld mogen worden.
 
 #### Themabestanden {#sound-themes-files}
 

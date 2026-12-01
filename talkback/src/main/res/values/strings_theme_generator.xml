@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sound themes: the screen that generates a theme with an AI service and ElevenLabs Sound Effects. -->
+    <string name="theme_generator_title">Generate a theme</string>
+    <string name="theme_generator_description">Theme description</string>
+    <!-- Label of the field for the theme description. -->
+    <string name="theme_generator_description_label">Describe the sounds, such as soft wooden taps and felt knocks.</string>
+    <!-- ElevenLabs is a product name. -->
+    <string name="theme_generator_key">ElevenLabs API key</string>
+    <string name="theme_generator_key_message">ElevenLabs Sound Effects generates the sounds on your ElevenLabs account. Requests go from this device to ElevenLabs.</string>
+    <string name="theme_generator_others">Sounds not generated</string>
+    <string name="theme_generator_others_default">SandFly sounds</string>
+    <string name="theme_generator_others_none">No sound</string>
+    <string name="theme_generator_generate">Generate</string>
+    <plurals name="theme_generator_generate_summary">
+        <item quantity="one">%1$d sound, about %2$d ElevenLabs credits</item>
+        <item quantity="other">%1$d sounds, about %2$d ElevenLabs credits</item>
+    </plurals>
+    <string name="theme_generator_select_all">Select all</string>
+    <string name="theme_generator_select_none">Select none</string>
+    <string name="theme_generator_group_navigation">Navigation</string>
+    <string name="theme_generator_group_text">Text and web pages</string>
+    <string name="theme_generator_group_system">System</string>
+    <string name="theme_generator_group_edge">Edge gestures</string>
+    <string name="theme_generator_group_controls">Control sounds</string>
+    <string name="theme_generator_group_braille">Braille</string>
+    <string name="theme_generator_group_agent">SandFly Pro agent</string>
+    <string name="theme_generator_group_other">Other</string>
+    <string name="theme_generator_needs_description">Enter a theme description.</string>
+    <string name="theme_generator_needs_key">Enter an ElevenLabs API key.</string>
+    <string name="theme_generator_needs_sounds">Select at least one sound.</string>
+    <string name="theme_generator_needs_ai">Set up an AI service in AI services. It writes the prompt for each sound.</string>
+    <string name="theme_generator_planning">Writing prompts for the sounds.</string>
+    <!-- Progress: %1$d is the number of the sound, %2$d the number of sounds, %3$s the sound, such as Focus on an item. -->
+    <string name="theme_generator_progress">Generating sound %1$d of %2$d: %3$s</string>
+    <string name="theme_generator_plan_failed">The AI service\'s answer can\'t be used. Try again.</string>
+    <string name="theme_generator_all_failed">No sounds were generated.</string>
+    <!-- %1$s lists the sounds, such as Focus on an item, Click. -->
+    <string name="theme_generator_some_failed">These sounds weren\'t generated: %1$s. Use Generate again on them.</string>
+    <string name="theme_generator_cancelled">Cancelled.</string>
+    <string name="theme_generator_no_connection">ElevenLabs can\'t be reached. Check the internet connection.</string>
+    <string name="theme_generator_no_credits">The ElevenLabs account has no credits left.</string>
+    <string name="theme_generator_bad_key">ElevenLabs doesn\'t accept the API key.</string>
+    <string name="theme_generator_bad_audio">ElevenLabs returned audio that can\'t be used. Try again.</string>
+    <!-- %1$d is the HTTP status, %2$s ElevenLabs' message. -->
+    <string name="theme_generator_failed">ElevenLabs error %1$d: %2$s</string>
+    <string name="theme_generator_failed_other">The sound wasn\'t generated.</string>
+    <string name="theme_generator_sounds">Sounds</string>
+    <string name="theme_generator_generating">Generating</string>
+    <string name="theme_generator_not_generated">Not generated</string>
+    <string name="theme_generator_wait">A sound is being generated.</string>
+    <!-- Accessibility action of a generated sound: asks what to change and generates it again. -->
+    <string name="theme_generator_change">Change sound</string>
+    <!-- %1$s is the sound, such as Focus on an item. -->
+    <string name="theme_generator_change_title">Change %1$s</string>
+    <string name="theme_generator_change_label">What to change</string>
+    <!-- Accessibility action of a generated sound: generates it again from the same prompt. -->
+    <string name="theme_generator_again">Generate again</string>
+</resources>
