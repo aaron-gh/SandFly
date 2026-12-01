@@ -158,10 +158,24 @@ internal class SystemSpellCheck private constructor(private val thread: HandlerT
     private const val MAX_MISSED = 3
     private const val STALE_MS = 2000L
     private const val OPEN_WAIT_MS = 1000L
+    private const val PROBE_WAIT_MS = 1000L
 
     /**
-     * A session with the spell checker for [locale], or null where it is off or has no such
-     * language. Waits up to a second for the session; don't call it on the main thread.
+     * A word of no language, in the script of [locale]: a checker that accepts it accepts every
+     * word. Samsung's spell checker does, and Gboard's does while another keyboard, such as the
+     * SandFly keyboard, is the current one.
+     */
+    private fun probeWord(locale: Locale): String =
+      when (locale.language) {
+        "ru",
+        "uk" -> "щжщжщж"
+        "ar" -> "ظظظضضض"
+        else -> "xqzwvkj"
+      }
+
+    /**
+     * A session with the spell checker for [locale], or null where it is off, has no such language
+     * or accepts every word. Waits up to two seconds; don't call it on the main thread.
      */
     fun open(context: Context, locale: Locale): SystemSpellCheck? {
       val manager = context.getSystemService(TextServicesManager::class.java) ?: return null
@@ -194,6 +208,12 @@ internal class SystemSpellCheck private constructor(private val thread: HandlerT
         opened.await(OPEN_WAIT_MS, TimeUnit.MILLISECONDS)
       } catch (_: InterruptedException) {}
       if (check.session == null) {
+        check.close()
+        return null
+      }
+      val probe = probeWord(locale)
+      if (check.check(probe, PROBE_WAIT_MS) != false) {
+        LogUtils.i(TAG, "Android's spell checker accepts every word for %s; not used", locale)
         check.close()
         return null
       }
