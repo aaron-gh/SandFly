@@ -509,7 +509,7 @@ When focus moves onto an item with actions, a slider, a table or a spelling mist
 
 ### Scroll reading control direction
 
-In TalkBack, the **Scroll** reading control scrolls back on a swipe down and forward on a swipe up. In SandFly, a straight swipe sets the direction, whichever of **Move reading control down or forward** and **Move reading control up or backward** it runs: a swipe down or right scrolls forward, a swipe up or left scrolls back. With a right-to-left language, a swipe left scrolls forward. Keyboard shortcuts, braille display commands and other gestures keep the TalkBack direction.
+In TalkBack, with the **Scroll** reading control, **Move reading control up or backward** scrolls forward and **Move reading control down or forward** scrolls back, whichever gesture runs them. In SandFly, a straight swipe sets the direction, whichever of the two commands it runs: a swipe up or right scrolls forward, a swipe down or left scrolls back. With a right-to-left language, a swipe left scrolls forward. Keyboard shortcuts, braille display commands and other gestures keep the TalkBack direction.
 
 ### Double tap with the actions reading control on Android 11
 

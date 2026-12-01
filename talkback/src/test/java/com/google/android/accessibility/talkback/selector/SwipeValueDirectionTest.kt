@@ -17,7 +17,6 @@
 package com.google.android.accessibility.talkback.selector
 
 import android.accessibilityservice.AccessibilityService
-import com.google.android.accessibility.talkback.selector.SwipeValueDirection.Swipe
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -26,58 +25,59 @@ import org.junit.Test
 
 class SwipeValueDirectionTest {
 
-  private fun increases(gestureId: Int, rtl: Boolean): Boolean? =
-    SwipeValueDirection.of(gestureId, rtl)?.increases
-
-  private fun scrollsForward(gestureId: Int, rtl: Boolean): Boolean? =
-    SwipeValueDirection.of(gestureId, rtl)?.scrollsForward
-
   @Test
   fun swipeUpIncreasesAndSwipeDownDecreases() {
     for (rtl in listOf(false, true)) {
-      assertEquals(true, increases(AccessibilityService.GESTURE_SWIPE_UP, rtl))
-      assertEquals(false, increases(AccessibilityService.GESTURE_SWIPE_DOWN, rtl))
+      assertEquals(true, SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_UP, rtl))
+      assertEquals(
+        false,
+        SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_DOWN, rtl),
+      )
     }
   }
 
   @Test
   fun swipeRightIncreasesAndSwipeLeftDecreases() {
-    assertEquals(true, increases(AccessibilityService.GESTURE_SWIPE_RIGHT, /* rtl= */ false))
-    assertEquals(false, increases(AccessibilityService.GESTURE_SWIPE_LEFT, /* rtl= */ false))
+    assertEquals(
+      true,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_RIGHT, /* rtl= */ false),
+    )
+    assertEquals(
+      false,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_LEFT, /* rtl= */ false),
+    )
   }
 
   @Test
   fun rightToLeft_swipeLeftIncreasesAndSwipeRightDecreases() {
-    assertEquals(true, increases(AccessibilityService.GESTURE_SWIPE_LEFT, /* rtl= */ true))
-    assertEquals(false, increases(AccessibilityService.GESTURE_SWIPE_RIGHT, /* rtl= */ true))
+    assertEquals(
+      true,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_LEFT, /* rtl= */ true),
+    )
+    assertEquals(
+      false,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_RIGHT, /* rtl= */ true),
+    )
   }
 
   @Test
   fun multiFingerSwipesFollowTheirDirection() {
-    assertEquals(true, increases(AccessibilityService.GESTURE_2_FINGER_SWIPE_RIGHT, false))
-    assertEquals(false, increases(AccessibilityService.GESTURE_3_FINGER_SWIPE_LEFT, false))
-    assertEquals(true, increases(AccessibilityService.GESTURE_4_FINGER_SWIPE_UP, false))
-    assertEquals(false, increases(AccessibilityService.GESTURE_2_FINGER_SWIPE_DOWN, false))
-    assertEquals(true, scrollsForward(AccessibilityService.GESTURE_2_FINGER_SWIPE_RIGHT, false))
-    assertEquals(false, scrollsForward(AccessibilityService.GESTURE_3_FINGER_SWIPE_LEFT, false))
-    assertEquals(false, scrollsForward(AccessibilityService.GESTURE_4_FINGER_SWIPE_UP, false))
-    assertEquals(true, scrollsForward(AccessibilityService.GESTURE_2_FINGER_SWIPE_DOWN, false))
-  }
-
-  @Test
-  fun scroll_swipeDownAndRightScrollForward_swipeUpAndLeftScrollBack() {
-    assertEquals(true, scrollsForward(AccessibilityService.GESTURE_SWIPE_DOWN, false))
-    assertEquals(true, scrollsForward(AccessibilityService.GESTURE_SWIPE_RIGHT, false))
-    assertEquals(false, scrollsForward(AccessibilityService.GESTURE_SWIPE_UP, false))
-    assertEquals(false, scrollsForward(AccessibilityService.GESTURE_SWIPE_LEFT, false))
-  }
-
-  @Test
-  fun scroll_rightToLeft_swipeLeftScrollsForwardAndSwipeRightBack() {
-    assertEquals(true, scrollsForward(AccessibilityService.GESTURE_SWIPE_LEFT, /* rtl= */ true))
-    assertEquals(false, scrollsForward(AccessibilityService.GESTURE_SWIPE_RIGHT, /* rtl= */ true))
-    assertEquals(true, scrollsForward(AccessibilityService.GESTURE_SWIPE_DOWN, /* rtl= */ true))
-    assertEquals(false, scrollsForward(AccessibilityService.GESTURE_SWIPE_UP, /* rtl= */ true))
+    assertEquals(
+      true,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_2_FINGER_SWIPE_RIGHT, false),
+    )
+    assertEquals(
+      false,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_3_FINGER_SWIPE_LEFT, false),
+    )
+    assertEquals(
+      true,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_4_FINGER_SWIPE_UP, false),
+    )
+    assertEquals(
+      false,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_2_FINGER_SWIPE_DOWN, false),
+    )
   }
 
   @Test
@@ -88,48 +88,55 @@ class SwipeValueDirectionTest {
         AccessibilityService.GESTURE_SWIPE_UP_AND_DOWN,
         AccessibilityService.GESTURE_SWIPE_RIGHT_AND_LEFT,
       )) {
-      assertNull(SwipeValueDirection.of(gesture, /* rtl= */ false))
-      assertNull(SwipeValueDirection.of(gesture, /* rtl= */ true))
+      assertNull(SwipeValueDirection.increases(gesture, /* rtl= */ false))
+      assertNull(SwipeValueDirection.increases(gesture, /* rtl= */ true))
     }
   }
 
   @Test
   fun withoutSwipe_moveUpOrBackwardIncreases() {
-    // Keyboard, braille display and gestures other than straight swipes: Move reading control up
-    // or backward, on swipe up by default, increases a slider.
+    // Default gestures, keyboard and braille display: swipe up runs Move reading control up or
+    // backward, which increases a slider.
     assertTrue(SwipeValueDirection.commandIncreases(/* isNext= */ false, null))
     assertFalse(SwipeValueDirection.commandIncreases(/* isNext= */ true, null))
   }
 
   @Test
-  fun withoutSwipe_moveUpOrBackwardScrollsForward() {
-    // Keyboard, braille display and gestures other than straight swipes keep the earlier scroll
-    // direction: Move reading control down or forward scrolls back.
-    assertTrue(SwipeValueDirection.commandScrollsForward(/* isNext= */ false, null))
-    assertFalse(SwipeValueDirection.commandScrollsForward(/* isNext= */ true, null))
-  }
-
-  @Test
   fun reassignedSwipes_directionFollowsTheSwipe() {
-    // Move reading control down or forward on swipe right (report #623) increases a slider and,
-    // report #751, scrolls forward.
-    assertTrue(SwipeValueDirection.commandIncreases(/* isNext= */ true, Swipe.TOWARDS_LINE_END))
-    assertTrue(
-      SwipeValueDirection.commandScrollsForward(/* isNext= */ true, Swipe.TOWARDS_LINE_END)
-    )
-    // Move reading control up or backward on swipe left decreases it and scrolls back.
-    assertFalse(
-      SwipeValueDirection.commandIncreases(/* isNext= */ false, Swipe.TOWARDS_LINE_START)
-    )
-    assertFalse(
-      SwipeValueDirection.commandScrollsForward(/* isNext= */ false, Swipe.TOWARDS_LINE_START)
-    )
+    // Move reading control down or forward on swipe right (report #623) increases a slider.
+    assertTrue(SwipeValueDirection.commandIncreases(/* isNext= */ true, true))
+    // Move reading control up or backward on swipe left decreases it.
+    assertFalse(SwipeValueDirection.commandIncreases(/* isNext= */ false, false))
   }
 
   @Test
-  fun defaultSwipes_scrollDirection() {
-    // Swipe down runs Move reading control down or forward by default and scrolls forward.
-    assertTrue(SwipeValueDirection.commandScrollsForward(/* isNext= */ true, Swipe.DOWN))
-    assertFalse(SwipeValueDirection.commandScrollsForward(/* isNext= */ false, Swipe.UP))
+  fun scroll_swipeUpAndRightScrollForward_swipeDownAndLeftScrollBack() {
+    // The Scroll reading control scrolls forward where a value increases (report #751).
+    assertEquals(
+      true,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_UP, /* rtl= */ false),
+    )
+    assertEquals(
+      true,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_RIGHT, /* rtl= */ false),
+    )
+    assertEquals(
+      false,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_DOWN, /* rtl= */ false),
+    )
+    assertEquals(
+      false,
+      SwipeValueDirection.increases(AccessibilityService.GESTURE_SWIPE_LEFT, /* rtl= */ false),
+    )
+    // Move reading control down or forward on swipe right scrolls forward.
+    assertTrue(SwipeValueDirection.commandIncreases(/* isNext= */ true, true))
+  }
+
+  @Test
+  fun scroll_withoutSwipe_keepsTheEarlierDirection() {
+    // Keyboard, braille display and other gestures: Move reading control up or backward scrolls
+    // forward, Move reading control down or forward scrolls back.
+    assertTrue(SwipeValueDirection.commandIncreases(/* isNext= */ false, null))
+    assertFalse(SwipeValueDirection.commandIncreases(/* isNext= */ true, null))
   }
 }
