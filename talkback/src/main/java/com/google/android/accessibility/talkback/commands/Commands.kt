@@ -1284,6 +1284,10 @@ object Commands {
           Key.HIDE_OR_SHOW_SCREEN,
         )
         gesture(
+          R.string.shortcut_value_toggle_keep_screen_on,
+          R.string.shortcut_toggle_keep_screen_on,
+        )
+        gesture(
           R.string.shortcut_value_toggle_focus_indicator,
           R.string.title_pref_show_focus_indicator,
           available = FeatureSupport.supportCustomizingFocusIndicator(),
