@@ -27,10 +27,12 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.MissingResourceException;
 import java.util.Set;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.function.LongSupplier;
+import java.util.function.Supplier;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -47,7 +49,9 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * them for an engine, and closes its connection when none are left. Thread-safe.
  *
  * <p>The languages found are saved in a {@link Store}, by engine, so that they are known at once
- * after a restart. When an engine connects, {@link #prepare} loads them.
+ * after a restart. When an engine connects, {@link #prepare} loads them, and looks up in the
+ * background the languages text is likely to be marked with, and the saved ones again, in case a
+ * voice was installed or removed since.
  */
 final class LocaleSpeechParams {
   private static final String TAG = "LocaleSpeechParams";
@@ -148,6 +152,9 @@ final class LocaleSpeechParams {
   private final LongSupplier clock;
   private final Store store;
 
+  /** The languages to look up when an engine connects. Called on the executor's thread. */
+  private final Supplier<Collection<Locale>> likelyLocales;
+
   // Use with this object.
   private @Nullable String engine;
   private final Map<Locale, Found> entries =
@@ -158,11 +165,17 @@ final class LocaleSpeechParams {
         }
       };
 
-  /** Languages speech waits for. */
+  /** Languages speech waits for, looked up first. */
   private final Set<Locale> pending = new LinkedHashSet<>();
+
+  /** Languages looked up in advance, after {@link #pending}. */
+  private final Set<Locale> warm = new LinkedHashSet<>();
 
   /** Whether the saved languages of {@link #engine} are still to be loaded. */
   private boolean loadNeeded;
+
+  /** Whether {@link #warm} is still to be filled, after {@link #prepare}. */
+  private boolean warmNeeded;
 
   /** Whether {@link #entries} changed since they were saved. */
   private boolean changed;
@@ -177,21 +190,28 @@ final class LocaleSpeechParams {
   /** When a task may start after a connection couldn't be made then; see {@link Connector}. */
   private long connectAgainAt;
 
-  LocaleSpeechParams(Connector connector, Executor executor, LongSupplier clock, Store store) {
+  LocaleSpeechParams(
+      Connector connector,
+      Executor executor,
+      LongSupplier clock,
+      Store store,
+      Supplier<Collection<Locale>> likelyLocales) {
     this.connector = connector;
     this.executor = executor;
     this.clock = clock;
     this.store = store;
+    this.likelyLocales = likelyLocales;
   }
 
   /**
-   * Prepares the languages of {@code engine}, as it connects: loads those saved for it in the
-   * background. Doesn't call the engine.
+   * Prepares the languages of {@code engine}, as it connects: loads those saved for it, and looks
+   * up the likely languages and the saved ones in the background. Doesn't call the engine.
    */
   synchronized void prepare(String engine) {
     if (closed || !switchTo(engine)) {
       return;
     }
+    warmNeeded = true;
     startIfNeeded();
   }
 
@@ -245,6 +265,7 @@ final class LocaleSpeechParams {
     closed = true;
     entries.clear();
     pending.clear();
+    warm.clear();
   }
 
   /** Makes {@code engine} the engine of the languages, and returns whether it changed. */
@@ -256,7 +277,9 @@ final class LocaleSpeechParams {
     this.engine = engine;
     entries.clear();
     pending.clear();
+    warm.clear();
     loadNeeded = true;
+    warmNeeded = false;
     changed = false;
     connectAgainAt = 0;
     return true;
@@ -264,10 +287,11 @@ final class LocaleSpeechParams {
 
   /** Starts the task that loads and looks for the waiting languages, if it isn't running. */
   private void startIfNeeded() {
-    if ((!loadNeeded && pending.isEmpty())
+    boolean work = loadNeeded || warmNeeded || !pending.isEmpty() || !warm.isEmpty();
+    if (!work
         || engine == null
         || engine.equals(runningTarget)
-        || (!loadNeeded && clock.getAsLong() < connectAgainAt)) {
+        || (!loadNeeded && !warmNeeded && clock.getAsLong() < connectAgainAt)) {
       return;
     }
     String target = engine;
@@ -281,13 +305,13 @@ final class LocaleSpeechParams {
   }
 
   /**
-   * Loads the saved languages of {@code target} if they aren't yet, and looks for the waiting
-   * languages over one connection.
+   * Loads the saved languages of {@code target} if they aren't yet, fills {@link #warm} after
+   * {@link #prepare}, and looks for the waiting languages over one connection.
    */
   private void look(String target) {
     @Nullable Connection connection = null;
     try {
-      load(target);
+      loadAndWarm(target);
       while (true) {
         Locale locale;
         synchronized (this) {
@@ -295,10 +319,13 @@ final class LocaleSpeechParams {
             return;
           }
           // Left waiting until it is found, so that lookups don't add it again.
-          if (pending.isEmpty()) {
+          if (!pending.isEmpty()) {
+            locale = pending.iterator().next();
+          } else if (!warm.isEmpty()) {
+            locale = warm.iterator().next();
+          } else {
             return;
           }
-          locale = pending.iterator().next();
         }
         if (connection == null) {
           try {
@@ -327,6 +354,7 @@ final class LocaleSpeechParams {
         LogUtils.d(TAG, "%s on %s: %s", locale, target, params);
         synchronized (this) {
           pending.remove(locale);
+          warm.remove(locale);
           Found known = entries.get(locale);
           // A saved language whose lookup failed keeps its voice; one the engine no longer has a
           // voice for loses it.
@@ -359,19 +387,37 @@ final class LocaleSpeechParams {
     }
   }
 
-  /** Loads the saved languages of {@code target} if they aren't yet. */
-  private void load(String target) {
+  /**
+   * Loads the saved languages of {@code target} if they aren't yet, and fills {@link #warm} after
+   * {@link #prepare}: first the likely languages not known yet, then the saved ones again.
+   */
+  private void loadAndWarm(String target) {
+    boolean load;
+    boolean warmUp;
     synchronized (this) {
-      if (closed || !target.equals(engine) || !loadNeeded) {
+      if (closed || !target.equals(engine)) {
         return;
       }
+      load = loadNeeded;
+      warmUp = warmNeeded;
       loadNeeded = false;
+      warmNeeded = false;
     }
     Map<Locale, Params> saved = Collections.emptyMap();
-    try {
-      saved = store.load(target);
-    } catch (Throwable t) {
-      LogUtils.w(TAG, "Loading the languages of %s failed: %s", target, t);
+    if (load) {
+      try {
+        saved = store.load(target);
+      } catch (Throwable t) {
+        LogUtils.w(TAG, "Loading the languages of %s failed: %s", target, t);
+      }
+    }
+    Collection<Locale> likely = Collections.emptyList();
+    if (warmUp) {
+      try {
+        likely = likelyLocales.get();
+      } catch (Throwable t) {
+        LogUtils.w(TAG, "Listing the likely languages failed: %s", t);
+      }
     }
     synchronized (this) {
       if (closed || !target.equals(engine)) {
@@ -381,6 +427,23 @@ final class LocaleSpeechParams {
         if (!entries.containsKey(entry.getKey())) {
           entries.put(entry.getKey(), new Found(entry.getValue(), 0));
         }
+      }
+      if (!warmUp) {
+        return;
+      }
+      for (Locale locale : likely) {
+        if (warm.size() >= MAX_LOCALES) {
+          break;
+        }
+        if (!entries.containsKey(locale)) {
+          warm.add(locale);
+        }
+      }
+      for (Locale locale : saved.keySet()) {
+        if (warm.size() >= MAX_LOCALES) {
+          break;
+        }
+        warm.add(locale);
       }
     }
   }
@@ -417,5 +480,7 @@ final class LocaleSpeechParams {
       entries.put(it.next(), new Found(null, now));
       it.remove();
     }
+    // Looked up again at the next connection of the engine.
+    warm.clear();
   }
 }

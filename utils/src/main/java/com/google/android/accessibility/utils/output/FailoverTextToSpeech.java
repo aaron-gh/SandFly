@@ -35,12 +35,14 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.database.ContentObserver;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.HandlerThread;
+import android.os.LocaleList;
 import android.os.Looper;
 import android.os.Message;
 import android.os.ParcelFileDescriptor;
@@ -60,6 +62,9 @@ import android.text.style.LocaleSpan;
 import android.text.style.TtsSpan;
 import android.util.Log;
 import android.util.Pair;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 import androidx.core.content.ContextCompat;
@@ -85,11 +90,13 @@ import com.google.auto.value.AutoValue;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
@@ -915,7 +922,8 @@ public class FailoverTextToSpeech {
             this::connectForLocales,
             LOCALE_LOOKUP,
             SystemClock::uptimeMillis,
-            SavedLocaleSpeechParams.of(context));
+            SavedLocaleSpeechParams.of(context),
+            this::likelyLocales);
     ContextCompat.registerReceiver(
         context, mediaStateMonitor, mediaStateMonitor.getFilter(), RECEIVER_EXPORTED);
     if (enableSpeechCache) {
@@ -5054,6 +5062,45 @@ public class FailoverTextToSpeech {
         closeLocaleConnection(engine, open);
       }
     };
+  }
+
+  /**
+   * The languages text is likely to be marked with, for {@link #localeParams} to look up when an
+   * engine connects: those in Voices by language, the device's languages and the languages of the
+   * enabled keyboards, each also without its country. Called on its lookup thread.
+   */
+  private Collection<Locale> likelyLocales() {
+    Set<Locale> locales = new LinkedHashSet<>();
+    List<Locale> found = new ArrayList<>();
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    for (String tag : LanguageVoices.languages(prefs)) {
+      found.add(Locale.forLanguageTag(tag));
+    }
+    LocaleList system = Resources.getSystem().getConfiguration().getLocales();
+    for (int i = 0; i < system.size(); i++) {
+      found.add(system.get(i));
+    }
+    InputMethodManager keyboards = context.getSystemService(InputMethodManager.class);
+    if (keyboards != null) {
+      for (InputMethodInfo keyboard : keyboards.getEnabledInputMethodList()) {
+        for (InputMethodSubtype subtype :
+            keyboards.getEnabledInputMethodSubtypeList(
+                keyboard, /* allowsImplicitlyEnabledSubtypes= */ true)) {
+          String tag = subtype.getLanguageTag();
+          if (!TextUtils.isEmpty(tag)) {
+            found.add(Locale.forLanguageTag(tag));
+          }
+        }
+      }
+    }
+    for (Locale locale : found) {
+      if (locale == null || TextUtils.isEmpty(locale.getLanguage())) {
+        continue;
+      }
+      locales.add(locale);
+      locales.add(new Locale(locale.getLanguage()));
+    }
+    return locales;
   }
 
   /** Closes a connection of {@link #connectForLocales}, and marks its engine not busy. */

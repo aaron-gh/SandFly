@@ -66,6 +66,9 @@ public class LocaleSpeechParamsTest {
   /** The saved languages, by engine. */
   private final Map<String, Map<Locale, Params>> saved = new HashMap<>();
 
+  /** The languages likely to be marked, looked up when an engine connects. */
+  private final List<Locale> likely = new ArrayList<>();
+
   private final LocaleSpeechParams.Store store =
       new LocaleSpeechParams.Store() {
         @Override
@@ -82,7 +85,8 @@ public class LocaleSpeechParamsTest {
   private final LocaleSpeechParams params = newParams(tasks::add);
 
   private LocaleSpeechParams newParams(Executor executor) {
-    return new LocaleSpeechParams(this::connect, executor, () -> now, store);
+    return new LocaleSpeechParams(
+        this::connect, executor, () -> now, store, () -> new ArrayList<>(likely));
   }
 
   private @Nullable Connection connect(String engine) throws Exception {
@@ -332,6 +336,67 @@ public class LocaleSpeechParamsTest {
   }
 
   @Test
+  public void prepare_looksUpTheLikelyLanguages_andTheSavedOnesAgain_overOneConnection() {
+    saved.put(ENGINE, new LinkedHashMap<>(Map.of(FRENCH, new Params("old-fr", "fr", "", ""))));
+    likely.add(ARABIC);
+    likely.add(FRENCH);
+
+    params.prepare(ENGINE);
+    runTasks();
+
+    assertEquals(1, connections.size());
+    // The likely languages not known yet first, then the saved ones again.
+    assertEquals(List.of(ARABIC, FRENCH), connections.get(0));
+    assertEquals(ENGINE + "-ar", params.lookup(ENGINE, ARABIC).voiceName());
+    assertEquals(ENGINE + "-fr_FR", params.lookup(ENGINE, FRENCH).voiceName());
+    assertEquals(ENGINE + "-fr_FR", saved.get(ENGINE).get(FRENCH).voiceName());
+  }
+
+  @Test
+  public void savedLanguage_whoseVoiceIsGone_isForgotten() {
+    saved.put(ENGINE, new LinkedHashMap<>(Map.of(KLINGON, new Params("old-tlh", "tlh", "", ""))));
+
+    params.prepare(ENGINE);
+    runTasks();
+
+    assertNull(params.lookup(ENGINE, KLINGON));
+    assertTrue(saved.get(ENGINE).isEmpty());
+  }
+
+  @Test
+  public void speechLookups_comeBeforeTheLikelyLanguages() {
+    likely.add(FRENCH);
+    params.prepare(ENGINE);
+    params.lookup(ENGINE, ARABIC);
+    runTasks();
+
+    assertEquals(List.of(ARABIC, FRENCH), connections.get(0));
+  }
+
+  @Test
+  public void likelyLanguages_areBounded() {
+    for (int i = 0; i < LocaleSpeechParams.MAX_LOCALES + 10; i++) {
+      likely.add(new Locale("x" + i));
+    }
+    params.prepare(ENGINE);
+    runTasks();
+
+    assertEquals(LocaleSpeechParams.MAX_LOCALES, connections.get(0).size());
+  }
+
+  @Test
+  public void prepare_sameEngineAgain_looksNothingUpAgain() {
+    likely.add(ARABIC);
+    params.prepare(ENGINE);
+    runTasks();
+
+    params.prepare(ENGINE);
+
+    assertTrue(tasks.isEmpty());
+    assertEquals(1, connections.size());
+  }
+
+  @Test
   public void refusedConnection_stillLoadsTheSavedLanguages() {
     saved.put(ENGINE, new LinkedHashMap<>(Map.of(ARABIC, new Params("saved-ar", "ara", "", ""))));
     refuseConnection = true;
@@ -340,5 +405,16 @@ public class LocaleSpeechParamsTest {
     runTasks();
 
     assertEquals("saved-ar", params.lookup(ENGINE, ARABIC).voiceName());
+  }
+
+  @Test
+  public void failedLookup_ofASavedLanguage_keepsItsVoice() {
+    saved.put(ENGINE, new LinkedHashMap<>(Map.of(FRENCH, new Params("saved-fr", "fra", "", ""))));
+    throwOnResolve = true;
+
+    params.prepare(ENGINE);
+    runTasks();
+
+    assertEquals("saved-fr", params.lookup(ENGINE, FRENCH).voiceName());
   }
 }
