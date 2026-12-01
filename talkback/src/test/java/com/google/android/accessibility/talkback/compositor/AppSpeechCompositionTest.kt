@@ -16,7 +16,10 @@
 
 package com.google.android.accessibility.talkback.compositor
 
+import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter.Source
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,6 +29,27 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class AppSpeechCompositionTest {
+  @Test
+  fun appSpeech_isCheckedAgainstTheSendingPackageOnly() {
+    assertEquals(
+      "a.sender",
+      Compositor.filteredPackage(Source.APP_SPEECH, "a.sender", "b.node", null),
+    )
+  }
+
+  @Test
+  fun appSpeechWithoutSender_isCheckedAgainstTheSourceNode() {
+    assertEquals("b.node", Compositor.filteredPackage(Source.APP_SPEECH, null, "b.node", "c.i"))
+    assertEquals("c.i", Compositor.filteredPackage(Source.APP_SPEECH, null, null, "c.i"))
+  }
+
+  @Test
+  fun focus_isCheckedAgainstTheSourceNodeFirst() {
+    assertEquals("b.node", Compositor.filteredPackage(Source.APP_FOCUS, "a.sender", "b.node", null))
+    assertEquals("a.sender", Compositor.filteredPackage(Source.USER_FOCUS, "a.sender", null, "c.i"))
+    assertNull(Compositor.filteredPackage(Source.TEXT_EDIT, null, null, null))
+  }
+
   @Test
   fun actionsSound_playsAfterSpeechOnlyWhileSpeechIsHeard() {
     assertTrue(Compositor.playsActionsEarconAfterSpeech(1, true, false))
