@@ -225,4 +225,104 @@ class ScreenOnKeeperTest {
 
     assertEquals("not kept on, removed 31.0 s before", keeper.describe())
   }
+
+  @Test
+  fun hold_showsWindowWithNoLimit() {
+    assertTrue(keeper.setHeld(true))
+
+    assertTrue(keeper.isShown)
+    assertNull(timerAt)
+    advanceTo(now + 60 * 60 * 1000L)
+    assertTrue(keeper.isShown)
+  }
+
+  @Test
+  fun holdEnd_removesWindowAtOnce() {
+    keeper.setHeld(true)
+
+    assertFalse(keeper.setHeld(false))
+
+    assertFalse(keeper.isShown)
+    assertEquals(listOf(true, false), shownChanges)
+  }
+
+  @Test
+  fun holdEnd_keepsWindowForRequest() {
+    keeper.setHeld(true)
+    keeper.request(KeepScreenOn.SPEECH, 60_000)
+
+    keeper.setHeld(false)
+
+    assertTrue(keeper.isShown)
+    keeper.release(KeepScreenOn.SPEECH)
+    advanceTo(now + HIDE_DELAY_MS)
+    assertFalse(keeper.isShown)
+  }
+
+  @Test
+  fun requestEnd_keepsWindowWhileHeld() {
+    keeper.setHeld(true)
+    keeper.request(KeepScreenOn.SPEECH, 60_000)
+    keeper.release(KeepScreenOn.SPEECH)
+
+    advanceTo(now + 2 * 60_000)
+
+    assertTrue(keeper.isShown)
+    assertEquals(listOf(true), shownChanges)
+  }
+
+  @Test
+  fun hold_lastsThroughScreenOff() {
+    keeper.setHeld(true)
+
+    keeper.setScreenOn(false)
+    assertFalse(keeper.isShown)
+    assertTrue(keeper.isHeld)
+
+    keeper.setScreenOn(true)
+    assertTrue(keeper.isShown)
+    assertEquals(listOf(true, false, true), shownChanges)
+  }
+
+  @Test
+  fun holdWhileScreenOff_showsWindowWhenScreenTurnsOn() {
+    keeper.setScreenOn(false)
+
+    assertTrue(keeper.setHeld(true))
+    assertFalse(keeper.isShown)
+
+    keeper.setScreenOn(true)
+    assertTrue(keeper.isShown)
+  }
+
+  @Test
+  fun pause_endsHold() {
+    keeper.setHeld(true)
+
+    keeper.setPaused(true)
+    assertFalse(keeper.isShown)
+    assertFalse(keeper.isHeld)
+    assertFalse(keeper.setHeld(true))
+
+    keeper.setPaused(false)
+    assertFalse(keeper.isShown)
+    assertTrue(keeper.setHeld(true))
+    assertTrue(keeper.isShown)
+  }
+
+  @Test
+  fun screenOnWithoutHold_showsNothing() {
+    keeper.setScreenOn(false)
+    keeper.setScreenOn(true)
+
+    assertFalse(keeper.isShown)
+    assertTrue(shownChanges.isEmpty())
+  }
+
+  @Test
+  fun describe_namesCommandWhileHeld() {
+    keeper.setHeld(true)
+
+    assertEquals("kept on for command", keeper.describe())
+  }
 }

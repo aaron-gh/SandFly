@@ -801,6 +801,10 @@ When an app starts recording without headphones while a double tap and hold hold
 
 TalkBack keeps the screen on only while it speaks the item that focus moved to, so other long speech, such as the new text of the focused item, stops when the screen times out. SandFly keeps the screen on while it speaks anything, through a wake lock and a one-pixel window that keeps the screen on, as the wake lock doesn't on some Samsung phones. The window is removed 2 seconds after speech ends, at once when the screen turns off or SandFly pauses, and after 10 minutes of one utterance at most. On the lock screen, only speech of the focused item and image descriptions keep the screen on; notification readouts never do, and nothing does while the screen is off.
 
+### Keep screen on command
+
+TalkBack has no command to keep the screen on. The **Keep screen on or allow screen timeout** command, in the **SandFly** category, keeps the screen from timing out with the same one-pixel window, and announces "Screen kept on" or "Screen timeout allowed". The power key still turns the screen off; the screen is kept on again each time it turns on, also on the lock screen, until the command runs again or SandFly pauses or turns off.
+
 ### Speech history
 
 The **Speech history** command, in the **Reading** category, opens a list of the last 100 texts that SandFly spoke, newest first. Double-tap a text for **Copy**, and for **Show all** when the list shortens the text. **Clear history** removes every text. The history is kept in memory only, is never saved or logged, and is cleared when SandFly turns off. It leaves out speech while a password field has focus, speech while the list is open, and the hints and messages that **Repeat last spoken phrase** also leaves out. Each text is kept to 2,000 characters.

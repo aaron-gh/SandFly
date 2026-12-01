@@ -5065,6 +5065,12 @@
     <string name="explore_by_touch_now_on">Explore by touch on</string>
     <!-- Spoken when the Turn explore by touch on or off command turns touch exploration off. Touch gestures don't work then, so the command must run from a key, or SandFly must be turned off and on. [CHAR LIMIT=NONE] -->
     <string name="explore_by_touch_now_off">Explore by touch off. To turn it on, run this command with a key, or turn SandFly off and on.</string>
+    <!-- Command that keeps the screen from turning off after the screen timeout, or ends that. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_keep_screen_on">Keep screen on or allow screen timeout</string>
+    <!-- Spoken when the Keep screen on or allow screen timeout command starts keeping the screen on. [CHAR LIMIT=NONE] -->
+    <string name="keep_screen_on_now_on">Screen kept on</string>
+    <!-- Spoken when the Keep screen on or allow screen timeout command stops keeping the screen on. [CHAR LIMIT=NONE] -->
+    <string name="keep_screen_on_now_off">Screen timeout allowed</string>
     <!-- Title for the dialog shown when a user attempts to disable Explore by Touch.  -->
     <string name="dialog_title_disable_exploration">Disable Explore by touch?</string>
     <!-- Message for the dialog shown when a user attempts to disable Explore by Touch. -->

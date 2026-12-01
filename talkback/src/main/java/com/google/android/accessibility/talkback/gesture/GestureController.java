@@ -205,6 +205,7 @@ import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.monitor.RecentUserInput;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
 import com.google.android.accessibility.utils.output.OutputMute;
+import com.google.android.accessibility.utils.KeepScreenOn;
 import com.google.android.accessibility.utils.KeyboardUtils;
 import com.google.android.accessibility.utils.labeling.Label;
 import com.google.android.accessibility.utils.labeling.LabelManager;
@@ -515,6 +516,7 @@ public class GestureController {
     R.string.shortcut_value_toggle_browse_mode,
     R.string.shortcut_value_toggle_arrow_key_nav,
     R.string.shortcut_value_toggle_touch_lock,
+    R.string.shortcut_value_toggle_keep_screen_on,
     R.string.shortcut_value_row_up,
     R.string.shortcut_value_row_down,
     R.string.shortcut_value_column_left,
@@ -1291,6 +1293,14 @@ public class GestureController {
         result = pipeline.returnFeedback(eventId, Feedback.dimScreen(BRIGHTEN));
       } else {
         result = pipeline.returnFeedback(eventId, Feedback.dimScreen(DIM));
+      }
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_keep_screen_on))) {
+      Boolean held = KeepScreenOn.toggleHeld();
+      result = held != null;
+      if (held != null) {
+        speak(
+            service.getString(
+                held ? R.string.keep_screen_on_now_on : R.string.keep_screen_on_now_off));
       }
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_focus_indicator))) {
       boolean shown =

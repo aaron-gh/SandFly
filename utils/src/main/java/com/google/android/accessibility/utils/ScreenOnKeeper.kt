@@ -27,6 +27,10 @@ import java.util.function.LongSupplier
  * pause and [releaseAll] drop every request and remove the window at once. Requests made while the
  * screen is off or while paused are ignored.
  *
+ * [setHeld] keeps the window shown with no time limit, for the Keep screen on command, while the
+ * screen is on. The hold lasts through screen off, and shows the window again when the screen turns
+ * on; pausing ends it.
+ *
  * Not thread-safe: calls come from one thread.
  */
 class ScreenOnKeeper(
@@ -50,6 +54,8 @@ class ScreenOnKeeper(
   private val deadlines = HashMap<String, Long>()
   private var screenOn = true
   private var paused = false
+  // Whether the Keep screen on command keeps the screen on.
+  private var held = false
   private var shown = false
   // When the window is removed after the last request ended, or NONE.
   private var hideAtMs = NONE
@@ -59,6 +65,25 @@ class ScreenOnKeeper(
   /** Whether the window is shown. */
   val isShown: Boolean
     get() = shown
+
+  /** Whether [setHeld] keeps the screen on. */
+  val isHeld: Boolean
+    get() = held
+
+  /**
+   * Keeps the screen on with no time limit while the screen is on, or ends that. Ignored while
+   * paused. Returns whether the screen is held on now.
+   */
+  fun setHeld(on: Boolean): Boolean {
+    if (on && paused) {
+      return false
+    }
+    if (held != on) {
+      held = on
+      update(immediate = !on)
+    }
+    return held
+  }
 
   /** Keeps the screen on for [owner], for at most [limitMs] from now. Replaces its earlier limit. */
   fun request(owner: String, limitMs: Long) {
@@ -82,18 +107,24 @@ class ScreenOnKeeper(
     update(immediate = true)
   }
 
-  /** Takes the screen state. Turning off ends every request. */
+  /**
+   * Takes the screen state. Turning off ends every request; turning on shows the window again
+   * while [setHeld] holds it.
+   */
   fun setScreenOn(on: Boolean) {
     screenOn = on
     if (!on) {
       releaseAll()
+    } else if (held) {
+      update(immediate = false)
     }
   }
 
-  /** Takes whether SandFly is paused. Pausing ends every request. */
+  /** Takes whether SandFly is paused. Pausing ends every request and the hold. */
   fun setPaused(paused: Boolean) {
     this.paused = paused
     if (paused) {
+      held = false
       releaseAll()
     }
   }
@@ -104,7 +135,8 @@ class ScreenOnKeeper(
    */
   fun describe(): String {
     val now = clock.asLong
-    val owners = deadlines.filterValues { it > now }.keys.sorted()
+    val owners =
+      deadlines.filterValues { it > now }.keys.sorted() + if (held) listOf(COMMAND) else listOf()
     return when {
       shown && owners.isNotEmpty() -> "kept on for ${owners.joinToString(", ")}"
       shown && hideAtMs != NONE -> "kept on, removed in ${seconds(hideAtMs - now)}"
@@ -123,10 +155,13 @@ class ScreenOnKeeper(
     val now = clock.asLong
     deadlines.values.removeIf { it <= now }
     timer.cancel()
-    if (deadlines.isNotEmpty()) {
+    val keptOn = held && screenOn && !paused
+    if (deadlines.isNotEmpty() || keptOn) {
       hideAtMs = NONE
       show(true)
-      timer.schedule(deadlines.values.min() - now)
+      if (deadlines.isNotEmpty()) {
+        timer.schedule(deadlines.values.min() - now)
+      }
       return
     }
     if (!shown) {
@@ -165,6 +200,9 @@ class ScreenOnKeeper(
     const val HIDE_DELAY_MS = 2_000L
 
     private const val NONE = -1L
+
+    // The owner that describe() names for the hold of the Keep screen on command.
+    private const val COMMAND = "command"
 
     private fun seconds(ms: Long): String =
       String.format(Locale.ROOT, "%.1f s", ms.coerceAtLeast(0) / 1000.0)
