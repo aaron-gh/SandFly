@@ -96,8 +96,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CancellationException;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
@@ -477,8 +477,7 @@ public class FailoverTextToSpeech {
    * The speech parameters of each language text is marked with, sent with its utterances instead
    * of setting the language on the engine on the main thread.
    */
-  private final LocaleSpeechParams localeParams =
-      new LocaleSpeechParams(this::connectForLocales, LOCALE_LOOKUP, SystemClock::uptimeMillis);
+  private final LocaleSpeechParams localeParams;
 
   /**
    * How long speech plays the usual way after the audio mode changes, such as when a call starts or
@@ -911,6 +910,12 @@ public class FailoverTextToSpeech {
    */
   public FailoverTextToSpeech(Context context, boolean enableSpeechCache) {
     this.context = context;
+    localeParams =
+        new LocaleSpeechParams(
+            this::connectForLocales,
+            LOCALE_LOOKUP,
+            SystemClock::uptimeMillis,
+            SavedLocaleSpeechParams.of(context));
     ContextCompat.registerReceiver(
         context, mediaStateMonitor, mediaStateMonitor.getFilter(), RECEIVER_EXPORTED);
     if (enableSpeechCache) {
@@ -4403,6 +4408,10 @@ public class FailoverTextToSpeech {
     }
 
     updateDefaultLocale();
+    if (ttsEngine != null && !forVoiceProfile) {
+      // A voice profile's engine speaks no text marked with a language.
+      localeParams.prepare(ttsEngine);
+    }
 
     applyAudioAttributes();
 

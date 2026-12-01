@@ -27,11 +27,15 @@ import com.google.android.accessibility.utils.output.LocaleSpeechParams.Connecti
 import com.google.android.accessibility.utils.output.LocaleSpeechParams.Params;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import java.util.concurrent.Executor;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -57,9 +61,29 @@ public class LocaleSpeechParamsTest {
   private int closed;
   private boolean refuseConnection;
   private boolean failConnection;
+  private boolean throwOnResolve;
 
-  private final LocaleSpeechParams params =
-      new LocaleSpeechParams(this::connect, tasks::add, () -> now);
+  /** The saved languages, by engine. */
+  private final Map<String, Map<Locale, Params>> saved = new HashMap<>();
+
+  private final LocaleSpeechParams.Store store =
+      new LocaleSpeechParams.Store() {
+        @Override
+        public Map<Locale, Params> load(String engine) {
+          return new LinkedHashMap<>(saved.getOrDefault(engine, Map.of()));
+        }
+
+        @Override
+        public void save(String engine, Map<Locale, Params> found) {
+          saved.put(engine, new LinkedHashMap<>(found));
+        }
+      };
+
+  private final LocaleSpeechParams params = newParams(tasks::add);
+
+  private LocaleSpeechParams newParams(Executor executor) {
+    return new LocaleSpeechParams(this::connect, executor, () -> now, store);
+  }
 
   private @Nullable Connection connect(String engine) throws Exception {
     if (refuseConnection) {
@@ -74,6 +98,9 @@ public class LocaleSpeechParamsTest {
       @Override
       public @Nullable Params resolve(Locale locale) {
         looked.add(locale);
+        if (throwOnResolve) {
+          throw new IllegalStateException("engine stopped");
+        }
         if (locale.equals(KLINGON)) {
           return null;
         }
@@ -229,6 +256,9 @@ public class LocaleSpeechParamsTest {
     Set<String> voices = new HashSet<>();
     voices.add(ENGINE + "-ar");
     params.onVoicesListed(voices);
+    // The change is saved.
+    runTasks();
+    assertEquals(Set.of(ARABIC), saved.get(ENGINE).keySet());
 
     assertEquals(ENGINE + "-ar", params.lookup(ENGINE, ARABIC).voiceName());
     assertTrue(tasks.isEmpty());
@@ -253,12 +283,10 @@ public class LocaleSpeechParamsTest {
   @Test
   public void rejectedTask_isStartedAgainAtTheNextLookup() {
     LocaleSpeechParams rejecting =
-        new LocaleSpeechParams(
-            this::connect,
+        newParams(
             runnable -> {
               throw new java.util.concurrent.RejectedExecutionException();
-            },
-            () -> now);
+            });
     assertNull(rejecting.lookup(ENGINE, ARABIC));
     assertNull(rejecting.lookup(ENGINE, ARABIC));
     assertTrue(connections.isEmpty());
@@ -287,5 +315,30 @@ public class LocaleSpeechParamsTest {
     assertEquals("country", LocaleSpeechParams.KEY_COUNTRY);
     assertEquals("variant", LocaleSpeechParams.KEY_VARIANT);
     assertFalse(LocaleSpeechParams.KEY_VOICE_NAME.isEmpty());
+  }
+
+  @Test
+  public void foundLanguages_areSaved_andKnownAtOnceAfterARestart() {
+    params.lookup(ENGINE, ARABIC);
+    params.lookup(ENGINE, KLINGON);
+    runTasks();
+    assertEquals(Set.of(ARABIC), saved.get(ENGINE).keySet());
+
+    LocaleSpeechParams restarted = newParams(tasks::add);
+    restarted.prepare(ENGINE);
+    runTasks();
+
+    assertEquals(ENGINE + "-ar", restarted.lookup(ENGINE, ARABIC).voiceName());
+  }
+
+  @Test
+  public void refusedConnection_stillLoadsTheSavedLanguages() {
+    saved.put(ENGINE, new LinkedHashMap<>(Map.of(ARABIC, new Params("saved-ar", "ara", "", ""))));
+    refuseConnection = true;
+
+    params.prepare(ENGINE);
+    runTasks();
+
+    assertEquals("saved-ar", params.lookup(ENGINE, ARABIC).voiceName());
   }
 }
