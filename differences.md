@@ -1750,6 +1750,7 @@ SandFly Pro is a paid add-on that adds AI features without an API key of your ow
 - **Screen recognition**: **Recognize screen** finds the buttons and other elements that an app draws without making them accessible, and adds them as items that you can read, touch and activate. **SandFly Pro** > **Automatic screen recognition** recognizes every screen of the apps you choose.
 - **Script agent**: **Build a script with SandFly Pro**, on the **Scripts** screen, writes a script from a description of what it should do, and opens it in the script builder for review.
 - **AI service**: **SandFly Pro** as the AI service in **AI services** describes images and screens, answers questions, describes the camera view in Live recognition and translates.
+- **Settings sync**: **Back up and restore** > **Settings sync** keeps the settings the same on the devices signed in to the same SandFly account, in the same sync group.
 
 SandFly Pro needs an internet connection. The agent, screen recognition and the script agent need Android 11 or later. Each code has a monthly usage limit.
 

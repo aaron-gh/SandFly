@@ -82,6 +82,45 @@ Jeśli nie masz dostępu do starego urządzenia, otwórz **Pomoc i opinie** > **
 
 Jeśli ta sama aktywacja zostanie wykryta na dwóch urządzeniach, na przykład po skopiowaniu ustawień z jednego telefonu na drugi, SandFly wyłączy Pro na tym urządzeniu i poinformuje o tym. Wpisz kod ponownie na ekranie **SandFly Pro**.
 
+### Synchronizacja ustawień {#pro-sync}
+
+**Settings sync** utrzymuje te same ustawienia na urządzeniach zalogowanych na to samo konto SandFly, w tej samej grupie synchronizacji. Każde urządzenie potrzebuje aktywnego kodu SandFly Pro. Urządzenia nie muszą mieć tego samego kodu, więc jedno konto może synchronizować więcej urządzeń, niż pozwala jeden kod. Synchronizacja jest wyłączona, dopóki jej nie włączysz, osobno na każdym urządzeniu.
+
+1. Otwórz **Kopia zapasowa i przywracanie** > **Settings sync**.
+2. Wybierz **SandFly account** i zaloguj się, jeśli na tym urządzeniu nie jest zalogowane żadne konto. Zobacz [](#sandfly-account).
+3. Wybierz grupę synchronizacji w **Sync group**. Zobacz [](#pro-sync-groups).
+4. Włącz **Sync this device**. Jeśli inne urządzenia w grupie mają już zsynchronizowane dane, wybierz **Replace this device's data**, żeby je pobrać, albo **Replace synced data**, żeby wysłać dane tego urządzenia.
+
+SandFly synchronizuje dane po uruchomieniu, minutę po zmianie ustawienia, co 30 minut oraz po wybraniu **Sync now**. W **What to sync** wyłącz części, których to urządzenie nie synchronizuje. Klucze API, licencja SandFly Pro i historia schowka nigdy nie są synchronizowane.
+
+**Delete synced data** usuwa z serwera dane grupy synchronizacji tego urządzenia i wyłącza synchronizację na tym urządzeniu.
+
+#### Grupy synchronizacji {#pro-sync-groups}
+
+Urządzenia synchronizują się tylko z urządzeniami z tej samej grupy synchronizacji. Dane każdej grupy są przechowywane osobno. Urządzenie bez wybranej grupy należy do **Default**. Na przykład Fold i Nothing Phone w **Default** mają te same ustawienia, a Q25 w grupie o nazwie Q25 ma własne.
+
+Żeby zmienić grupę, wykonaj te kroki.
+
+1. Wybierz **Sync group**. Lista zawiera grupy konta i **New sync group**.
+2. Wybierz grupę, a potem **Use on this device**. Możesz też wybrać **New sync group**, wpisać nazwę i wybrać **OK**.
+
+Jeśli synchronizacja jest włączona, a grupa ma zsynchronizowane dane, wybierz **Replace this device's data** albo **Replace synced data**. Nowa grupa otrzymuje dane tego urządzenia.
+
+Żeby usunąć dane innej grupy, wybierz ją w **Sync group**, a potem wybierz **Delete synced data**. Konto może mieć 20 grup synchronizacji.
+
+Dane zsynchronizowane przed wprowadzeniem kont SandFly należą do swojego kodu. Przejmuje je pierwsze konto, które zsynchronizuje dane na urządzeniu z tym kodem.
+
+#### Konto SandFly {#sandfly-account}
+
+Konto SandFly to adres e-mail i nazwa. Korzystają z niego **Settings sync** i przesyłanie do katalogu SandFly. Żeby się zalogować, wykonaj te kroki.
+
+1. Wybierz **SandFly account** na ekranie **Settings sync** albo na ekranie **SandFly directory**.
+2. Wpisz swój adres e-mail. Serwer SandFly wyśle na niego kod. Adres nie jest pokazywany innym.
+3. Wpisz kod. Każde logowanie wymaga nowego kodu.
+4. W przypadku nowego konta wpisz nazwę pokazywaną przy przesłanych elementach, od 2 do 40 znaków.
+
+Gdy konto jest zalogowane, **SandFly account** pokazuje jego nazwę i adres. Wybierz je, a potem **Name shown on uploads**, żeby zmienić nazwę, albo **Sign out**, żeby wylogować się na tym urządzeniu.
+
 ### Użyj SandFly Pro jako usługi AI {#pro-ai-service}
 
 Po aktywacji otwórz **Usługi AI** > **Usługa AI** i wybierz **SandFly Pro**. Bez własnego klucza API możesz wtedy opisywać obrazy i ekrany, zadawać o nie pytania, opisywać widok z aparatu w rozpoznawaniu na żywo oraz tłumaczyć w trybie **Usługa AI**. Jeśli w chwili aktywacji nie jest używana inna usługa, SandFly wybierze Pro automatycznie. Zobacz [](#descriptions-ai-services).

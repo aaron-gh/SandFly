@@ -256,6 +256,7 @@ class GuideMarkdownTest {
     val sections =
       SettingsGuideSections.SECTIONS.values.toSet() +
         SettingsGuideSections.PRO_SETTINGS +
+        SettingsGuideSections.PRO_SYNC +
         SettingsGuideSections.APP_KEYBOARD_SHORTCUTS
     for (language in listOf("en", "id", "nl", "pl")) {
       val ids =
