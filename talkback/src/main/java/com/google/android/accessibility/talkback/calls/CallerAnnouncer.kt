@@ -71,6 +71,7 @@ constructor(
   private val callsInShade: () -> String? = { CallNotifications.describeCallsInShade(context) },
   private val clock: () -> Long = SystemClock::uptimeMillis,
   private val handler: Handler = Handler(Looper.getMainLooper()),
+  private val speakFirst: (CharSequence) -> Unit = speak,
 ) : CallStateMonitor.CallStateChangedListener {
 
   /** Announce caller choices, with the number of announcements per call. */
@@ -228,6 +229,41 @@ constructor(
     CallNotifications.isIncomingCall(packageName, notification) ||
       AnswerCall.isRinging(callState.asInt, audioMode.asInt)
 
+  /**
+   * Handles an incoming call [notification] of [packageName] received from the notification
+   * listener while the device is locked (where Android only gives accessibility events a redacted
+   * public version that often omits the call category and caller details). Returns true when the
+   * caller was announced.
+   */
+  @MainThread
+  fun onCallNotificationFromListener(
+    packageName: CharSequence?,
+    notification: Notification,
+    dnd: Boolean,
+    allowedDuringDnd: Boolean,
+  ): Boolean {
+    if (notification.category != Notification.CATEGORY_CALL) return false
+    val incoming = isIncomingCall(packageName, notification)
+    logCallNotification(packageName, notification, incoming)
+    if (!incoming) return false
+    onIncomingCall(notification)
+    if (dnd && !allowedDuringDnd) {
+      LogUtils.d(TAG, "Do not announce call: DND is enabled")
+      return false
+    }
+    if (!announcesIncomingCalls()) {
+      LogUtils.d(TAG, "Do not announce call: Announce caller is off")
+      return false
+    }
+    if (!onIncomingCallAnnounced()) {
+      LogUtils.d(TAG, "Do not announce call: announced the number of times chosen")
+      return false
+    }
+    val caller = lastCaller?.takeIf { it.isNotBlank() } ?: callerText(context, notification)
+    if (caller.isNotBlank()) speakFirst(caller)
+    return true
+  }
+
   /** What Say caller says: the caller of the ringing call, or that no call rings. */
   @MainThread
   fun sayCallerText(): CharSequence {
@@ -383,25 +419,29 @@ constructor(
     ): CallerAnnouncer =
       CallerAnnouncer(
         context,
-        { text ->
-          pipeline.returnFeedback(
-            EVENT_ID_UNTRACKED,
-            Feedback.speech(
-              text,
-              SpeechController.SpeakOptions.create()
-                .setQueueMode(SpeechController.QUEUE_MODE_QUEUE)
-                .setFlags(
-                  FeedbackItem.FLAG_NO_HISTORY or
-                    FeedbackItem.FLAG_CALLER_FEEDBACK or
-                    FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE or
-                    FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE or
-                    FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE
-                ),
-            ),
-          )
-        },
+        { text -> speakCaller(pipeline, text, first = false) },
         callState,
         isSpeaking,
+        speakFirst = { text -> speakCaller(pipeline, text, first = true) },
       )
+
+    private fun speakCaller(pipeline: Pipeline.FeedbackReturner, text: CharSequence, first: Boolean) {
+      val flags =
+        FeedbackItem.FLAG_CALLER_FEEDBACK or
+          FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE or
+          FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE or
+          FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE or
+          if (first) 0 else FeedbackItem.FLAG_NO_HISTORY
+      val queueMode =
+        if (first) SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH
+        else SpeechController.QUEUE_MODE_QUEUE
+      pipeline.returnFeedback(
+        EVENT_ID_UNTRACKED,
+        Feedback.speech(
+          text,
+          SpeechController.SpeakOptions.create().setQueueMode(queueMode).setFlags(flags),
+        ),
+      )
+    }
   }
 }

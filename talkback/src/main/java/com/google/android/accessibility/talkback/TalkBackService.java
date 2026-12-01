@@ -167,6 +167,7 @@ import com.google.android.accessibility.talkback.braille.TalkBackForBrailleDispl
 import com.google.android.accessibility.talkback.braille.TalkBackForBrailleImeImpl;
 import com.google.android.accessibility.talkback.braille.TalkBackForBrailleImeImpl.TalkBackPrivateMethodProvider;
 import com.google.android.accessibility.talkback.commands.RemovedCommands;
+import com.google.android.accessibility.talkback.calls.CallNotifications;
 import com.google.android.accessibility.talkback.calls.CallerAnnouncer;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
 import com.google.android.accessibility.talkback.compositor.ActionsAvailable;
@@ -2540,6 +2541,23 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** Announce caller repeats and the Say caller command, or null before SandFly has started. */
   public @Nullable CallerAnnouncer getCallerAnnouncer() {
     return callerAnnouncer;
+  }
+
+  /**
+   * Handles a call notification received from {@link
+   * com.google.android.accessibility.talkback.notificationlist.NotificationListService} while the
+   * device is locked and accessibility events only carry a redacted public version.
+   */
+  public void onCallNotificationFromListener(
+      String packageName, android.app.Notification notification, boolean allowedByDndFilter) {
+    CallNotifications.onNotificationEvent(this, packageName, notification);
+    boolean dnd = SettingsUtils.getDoNotDisturbState(this) > 0;
+    boolean dndAllowed = NotificationReader.callAllowedDuringDnd(allowedByDndFilter);
+    if (callerAnnouncer != null
+        && callerAnnouncer.onCallNotificationFromListener(
+            packageName, notification, dnd, dndAllowed)) {
+      NotificationReader.noteCall(packageName, notification);
+    }
   }
 
   public VoiceActionMonitor getVoiceActionMonitor() {

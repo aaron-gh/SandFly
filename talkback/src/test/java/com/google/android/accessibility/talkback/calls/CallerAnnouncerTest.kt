@@ -461,4 +461,119 @@ class CallerAnnouncerTest {
       LogUtils.setLogLevel(level)
     }
   }
+
+  @Test
+  fun listenerCall_announcesCallerImmediatelyAndRepeats() {
+    setMode("twice")
+    val firstSpoken = mutableListOf<String>()
+    val firstAnnouncer =
+      CallerAnnouncer(
+        context = context,
+        speak = { spoken += it.toString() },
+        callState = IntSupplier { callState },
+        isSpeaking = BooleanSupplier { speaking },
+        audioMode = IntSupplier { audioMode },
+        callerInShade = { inShade },
+        listenerConnected = BooleanSupplier { true },
+        speakFirst = { firstSpoken += it.toString() },
+      )
+    val callNotification =
+      Notification.Builder(context, "calls")
+        .setCategory(Notification.CATEGORY_CALL)
+        .setContentTitle("Sam")
+        .setContentText("Incoming call")
+        .setFullScreenIntent(
+          android.app.PendingIntent.getActivity(
+            context,
+            0,
+            android.content.Intent(),
+            android.app.PendingIntent.FLAG_IMMUTABLE,
+          ),
+          true,
+        )
+        .build()
+    callState = CALL_STATE_RINGING
+    assertTrue(
+      firstAnnouncer.onCallNotificationFromListener(
+        "com.google.android.dialer",
+        callNotification,
+        dnd = false,
+        allowedDuringDnd = false,
+      )
+    )
+    assertEquals(1, firstSpoken.size)
+    assertTrue(firstSpoken[0].contains("Sam"))
+    assertEquals(0, spoken.size)
+    idle(CallerAnnouncer.REPEAT_MS)
+    assertEquals(1, spoken.size)
+    assertTrue(spoken[0].contains("Sam"))
+    idle(60_000)
+    assertEquals(1, spoken.size)
+    firstAnnouncer.shutdown()
+  }
+
+  @Test
+  fun listenerCall_respectsDndAndOff_whileKeepingSayCaller() {
+    setMode("twice")
+    val callNotification =
+      Notification.Builder(context, "calls")
+        .setCategory(Notification.CATEGORY_CALL)
+        .setContentTitle("Sam")
+        .setContentText("Incoming call")
+        .build()
+    callState = CALL_STATE_RINGING
+    assertFalse(
+      announcer.onCallNotificationFromListener(
+        "com.google.android.dialer",
+        callNotification,
+        dnd = true,
+        allowedDuringDnd = false,
+      )
+    )
+    assertEquals(0, spoken.size)
+    assertTrue(announcer.sayCallerText().toString().contains("Sam"))
+
+    setMode("off")
+    assertFalse(
+      announcer.onCallNotificationFromListener(
+        "com.google.android.dialer",
+        callNotification,
+        dnd = false,
+        allowedDuringDnd = true,
+      )
+    )
+    assertTrue(announcer.sayCallerText().toString().contains("Sam"))
+  }
+
+  @Test
+  fun listenerCall_ignoresNonIncomingOrNonCallNotification() {
+    setMode("twice")
+    val missedCall =
+      Notification.Builder(context, "missed")
+        .setCategory(Notification.CATEGORY_MISSED_CALL)
+        .setContentTitle("Sam")
+        .build()
+    assertFalse(
+      announcer.onCallNotificationFromListener(
+        "com.google.android.dialer",
+        missedCall,
+        dnd = false,
+        allowedDuringDnd = true,
+      )
+    )
+    val ongoingCall =
+      Notification.Builder(context, "calls")
+        .setCategory(Notification.CATEGORY_CALL)
+        .setContentTitle("Sam")
+        .setOngoing(true)
+        .build()
+    assertFalse(
+      announcer.onCallNotificationFromListener(
+        "com.google.android.dialer",
+        ongoingCall,
+        dnd = false,
+        allowedDuringDnd = true,
+      )
+    )
+  }
 }
