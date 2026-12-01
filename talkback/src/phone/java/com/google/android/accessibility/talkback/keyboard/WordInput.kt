@@ -178,6 +178,8 @@ internal class WordInput(
     }
     // Starts reading the word list, so that it is there for the first word.
     suggester()
+    // The dictionary takes up to tens of megabytes; it goes when both switches are off.
+    if (!autoCorrectOn() && !suggestionsOn()) WordData.closeSpellCheck()
   }
 
   fun onFinishInput() {

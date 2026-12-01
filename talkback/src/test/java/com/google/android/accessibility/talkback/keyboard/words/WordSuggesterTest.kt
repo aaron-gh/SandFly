@@ -75,8 +75,7 @@ class WordSuggesterTest {
         "form", "from", "its", "it's", "were", "well", "hell", "the", "then", "than", "though",
         "through", "quiet", "quite", "lose", "loose", "affect", "effect", "trail", "trial",
         "angel", "angle", "dessert", "desert", "casual", "causal", "united", "keyboard", "lets", "wed",
-        "Zinwa", "sandfly", "talkback", "swipes", "swiped", "swiping", "gestures", "corrected",
-        "door's", "happily", "cafe", "lol",
+        "Zinwa", "sandfly", "talkback", "cafe", "lol",
       )
     val changed =
       words.mapNotNull { word ->
@@ -85,23 +84,52 @@ class WordSuggesterTest {
     assertTrue(changed.joinToString("\n"), changed.isEmpty())
   }
 
-  @Test
-  fun marksDictionaryWords() {
-    val list = englishList()
-    assertTrue(list.isDictionaryWord("gestures"))
-    // Added from the dictionary as a form of swipe.
-    assertTrue(list.isDictionaryWord("swipes"))
-    assertFalse(list.isDictionaryWord("recieve"))
-    assertTrue("recieve" in list)
-    val text = "the\t5\td\nteh\t2\nwipes\t1\ta\n"
-    val read = WordList.read(text.reader().buffered(), WordLanguage.EN_US)
-    assertTrue(read.isDictionaryWord("the"))
-    assertFalse(read.isDictionaryWord("teh"))
-    assertTrue(read.isDictionaryWord("wipes"))
-    assertEquals(2, read.count("teh"))
+  /** A spelling check that accepts [right] and rejects [wrong], and doesn't know other words. */
+  private class FakeSpellCheck(val right: Set<String>, val wrong: Set<String> = emptySet()) :
+    SpellCheck {
+    val typedChecks = ArrayList<String>()
+
+    override fun isCorrect(word: String, typed: Boolean): Boolean? {
+      if (typed) typedChecks += word
+      return when (word) {
+        in right -> true
+        in wrong -> false
+        else -> null
+      }
+    }
   }
 
-  /** A list without dictionary marks, as the lists of languages other than English are. */
+  @Test
+  fun leavesWordsSpelledRightAsTyped() {
+    val words = listOf("swipes", "swiped", "swiping", "gestures", "corrected", "door's", "happily")
+    val withoutCheck = suggester()
+    // Without a spelling check, the list decides, and these are corrected.
+    assertTrue(words.any { withoutCheck.correction(it, sentenceStart = false) != null })
+    val check = FakeSpellCheck(words.toSet())
+    val suggester = suggester().apply { spellCheck = check }
+    val changed =
+      words.mapNotNull { word ->
+        suggester.correction(word, sentenceStart = false)?.let { "$word -> $it" }
+      }
+    assertTrue(changed.joinToString("\n"), changed.isEmpty())
+    assertTrue(check.typedChecks.toString(), "swipes" in check.typedChecks)
+  }
+
+  @Test
+  fun leavesOutWordsSpelledWrong() {
+    val check = FakeSpellCheck(right = setOf("receive"), wrong = setOf("recieve", "recieved"))
+    val suggester = suggester().apply { spellCheck = check }
+    assertEquals("receive", suggester.correction("recieve", sentenceStart = false))
+    val forReciev = suggester.suggestions("reciev")
+    assertFalse(forReciev.toString(), "recieve" in forReciev)
+    // A word spelled right gains an apostrophe where the word with it is far more common, and loses
+    // none.
+    val apostrophes = suggester().apply { spellCheck = FakeSpellCheck(setOf("cant", "door's")) }
+    assertEquals("can't", apostrophes.correction("cant", sentenceStart = false))
+    assertNull(apostrophes.correction("door's", sentenceStart = false))
+  }
+
+  /** A list of a few words, without a spelling check. */
   private fun unmarkedSuggester(learned: LearnedWords, vararg counts: Pair<String, Long>) =
     WordSuggester(
       WordLanguage.EN_US,

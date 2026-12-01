@@ -51,6 +51,7 @@ dependencies {
     implementation libs.camera.view
     // Dictation with Whisper on the phone.
     phoneImplementation project(':whisper')
+    phoneImplementation project(':hunspell')
     // Whisper on Adreno GPUs, loaded only when used there.
     phoneRuntimeOnly project(':whisperopencl')
     // The shell service's interface and commands, which scripts and SandFly AI use too.
