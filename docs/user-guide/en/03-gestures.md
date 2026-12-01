@@ -316,6 +316,10 @@ To change the profile in use:
 
 SandFly speaks the name of the profile when it changes. Next and previous go through **Default** and then the profiles in the order of the **Gesture profiles** screen. Profiles don't change fingerprint gestures or keyboard shortcuts. Settings profiles, which change other settings, are described in [](#profiles).
 
+### List gestures {#gestures-list}
+
+The **List gestures** command opens a list of the gestures that run a command, by the categories of the **Gestures** screen, each with its command, such as "Swipe up then right: Read from top". With a gesture profile in use, the gestures of the profile replace those of the **Gestures** screen, and the title of the list names the profile. The **List gestures in this app** command lists only the gestures of the app in front in **Gestures in apps**, including gestures set to **Unassigned**; when the app has none, SandFly says "No gestures in this app". Activate a gesture in either list to close the list and run its command in the app. Both commands are in the **SandFly** category and have no gesture by default.
+
 ### App shortcuts {#gestures-app-shortcuts}
 
 The **App shortcuts** category of commands lists the shortcuts that touching and holding an app icon on the home screen shows, such as a new message, and the shortcuts you add on the **App shortcuts** screen. Shortcuts that an app adds while it runs, such as recent conversations, and shortcuts that only the home screen app may open are listed only from Android 12, with Shizuku started through adb or wireless debugging, or with root. A command list reads them each time it opens. You can assign them to gestures, edge menus and keyboard shortcuts.

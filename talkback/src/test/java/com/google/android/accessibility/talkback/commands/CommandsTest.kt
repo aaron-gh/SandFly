@@ -106,6 +106,8 @@ class CommandsTest {
         R.string.shortcut_value_share_screenshot,
         R.string.shortcut_value_voice_editing,
         R.string.shortcut_value_say_caller,
+        R.string.shortcut_value_list_gestures,
+        R.string.shortcut_value_list_app_gestures,
       )) {
       assertTrue(context.getString(res) in values)
     }

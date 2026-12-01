@@ -6901,4 +6901,14 @@
   <string name="title_pref_voice_phrases_not_understood">Save phrases not understood</string>
   <!-- Spoken after the message that a voice command isn't recognized, when it is the 3rd time and the phrase is now listed under Phrases not understood in the Voice commands settings. "Phrases not understood" is the heading of that list. [CHAR LIMIT=NONE] -->
   <string name="voice_phrases_not_understood_listed">Added to Phrases not understood.</string>
+  <!-- Command that opens a list of the gestures that run commands, in the gesture profile in use, each with its command. [CHAR LIMIT=NONE] -->
+  <string name="shortcut_list_gestures">List gestures</string>
+  <!-- Command that opens a list of the gestures that the app in front has of its own, in Gestures in apps, each with its command. [CHAR LIMIT=NONE] -->
+  <string name="shortcut_list_app_gestures">List gestures in this app</string>
+  <!-- Title of the list of gestures while a gesture profile other than Default is in use. [CHAR LIMIT=NONE] -->
+  <string name="list_gestures_profile_title">Gestures: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+  <!-- Shown in the list of gestures when no gesture runs a command. [CHAR LIMIT=NONE] -->
+  <string name="list_gestures_none">No gestures</string>
+  <!-- Spoken by List gestures in this app when the app in front has no gestures of its own. [CHAR LIMIT=NONE] -->
+  <string name="list_app_gestures_none">No gestures in this app</string>
 </resources>
