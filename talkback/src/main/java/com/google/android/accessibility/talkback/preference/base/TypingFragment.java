@@ -30,6 +30,7 @@ import com.google.android.accessibility.talkback.keyboard.SandFlyKeyboardHost;
 import com.google.android.accessibility.talkback.keyboard.SpellDictionaries;
 import com.google.android.accessibility.talkback.keyboard.SpellingSettings;
 import com.google.android.accessibility.talkback.keyboard.words.WordLanguage;
+import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.PreferenceSettingsUtils;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
@@ -167,6 +168,11 @@ public class TypingFragment extends TalkBackLatencyReductionPreferenceFragment {
     Context context = getContext();
     if (context == null) {
       return;
+    }
+    Preference category = findPreference("pref_typing_category_spelling");
+    if (category != null) {
+      // Proofreading, handwriting and the SandFly keyboard's spelling need the phone build.
+      category.setVisible(!FormFactorUtils.isAndroidWear() && !FormFactorUtils.isAndroidTv());
     }
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
     SpellingSettings.Checker checker = SpellingSettings.checker(context, prefs);

@@ -102,6 +102,22 @@
         android:key="@string/pref_sandfly_keyboard_word_language_key"
         android:summary="%s"
         android:title="@string/title_pref_sandfly_keyboard_word_language" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:key="@string/pref_sandfly_keyboard_delete_learned_words_key"
+        android:persistent="false"
+        android:title="@string/title_pref_sandfly_keyboard_delete_learned_words" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_speak_password_characters_default"
+        android:key="@string/pref_speak_password_characters_key"
+        android:summary="@string/summary_pref_speak_password_characters"
+        android:title="@string/title_pref_speak_password_characters" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:key="@string/pref_physical_keyboard_key"
+        android:title="@string/title_pref_system_physical_keyboard" />
+  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_typing_category_spelling"
+      android:title="@string/title_pref_category_spelling">
     <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
         android:defaultValue="@string/pref_sandfly_keyboard_spell_checker_default"
         android:entries="@array/pref_sandfly_keyboard_spell_checker_entries"
@@ -124,18 +140,6 @@
         android:key="@string/pref_sandfly_keyboard_delete_dictionary_key"
         android:persistent="false"
         android:title="@string/title_pref_sandfly_keyboard_delete_dictionary" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-        android:key="@string/pref_sandfly_keyboard_delete_learned_words_key"
-        android:persistent="false"
-        android:title="@string/title_pref_sandfly_keyboard_delete_learned_words" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
-        android:defaultValue="@bool/pref_speak_password_characters_default"
-        android:key="@string/pref_speak_password_characters_key"
-        android:summary="@string/summary_pref_speak_password_characters"
-        android:title="@string/title_pref_speak_password_characters" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-        android:key="@string/pref_physical_keyboard_key"
-        android:title="@string/title_pref_system_physical_keyboard" />
   </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_typing_category_other"
