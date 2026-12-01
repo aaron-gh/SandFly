@@ -173,8 +173,11 @@ class NotificationListService : NotificationListenerService() {
       if (notification.notification.category == Notification.CATEGORY_CALL) {
         if (notification.packageName != packageName && NotificationReader.readsFromListener()) {
           val dndAllowed =
-            Ranking().takeIf { ranking?.getRanking(notification.key, it) == true }?.matchesInterruptionFilter()
-              ?: (matchesInterruptionFilter(notification.packageName, notification.notification) == true)
+            Ranking()
+              .takeIf { ranking?.getRanking(notification.key, it) == true }
+              ?.matchesInterruptionFilter()
+              ?: (matchesInterruptionFilter(notification.packageName, notification.notification) ==
+                true)
           TalkBackService.getInstance()?.onCallNotificationFromListener(
             notification.packageName,
             notification.notification,

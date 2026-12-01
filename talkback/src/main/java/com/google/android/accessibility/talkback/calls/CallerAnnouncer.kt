@@ -425,7 +425,11 @@ constructor(
         speakFirst = { text -> speakCaller(pipeline, text, first = true) },
       )
 
-    private fun speakCaller(pipeline: Pipeline.FeedbackReturner, text: CharSequence, first: Boolean) {
+    private fun speakCaller(
+      pipeline: Pipeline.FeedbackReturner,
+      text: CharSequence,
+      first: Boolean,
+    ) {
       val flags =
         FeedbackItem.FLAG_CALLER_FEEDBACK or
           FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE or

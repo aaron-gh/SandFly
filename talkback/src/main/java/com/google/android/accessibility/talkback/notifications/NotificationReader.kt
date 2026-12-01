@@ -47,6 +47,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.calls.CallerAnnouncer
 import com.google.android.accessibility.talkback.compositor.rule.EventTypeNotificationStateChangedFeedbackRule
 import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter
 import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements
@@ -287,9 +288,7 @@ object NotificationReader {
       if (
         (key == NotificationSettings.Companion.Keys.ENABLED && prefs.getBoolean(key, true)) ||
           (key == context?.getString(R.string.pref_announce_caller_key) &&
-            com.google.android.accessibility.talkback.calls.CallerAnnouncer.parse(
-              prefs.getString(key, null)
-            ) != com.google.android.accessibility.talkback.calls.CallerAnnouncer.Mode.OFF)
+            CallerAnnouncer.parse(prefs.getString(key, null)) != CallerAnnouncer.Mode.OFF)
       ) {
         context?.let { NotificationListService.onSandFlyStarted(it) }
       }

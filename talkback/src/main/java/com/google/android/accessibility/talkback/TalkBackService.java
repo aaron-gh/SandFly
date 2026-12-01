@@ -64,6 +64,7 @@ import android.accessibilityservice.FingerprintGestureController;
 import android.accessibilityservice.FingerprintGestureController.FingerprintGestureCallback;
 import android.accessibilityservice.TouchInteractionController;
 import android.annotation.SuppressLint;
+import android.app.Notification;
 import android.app.NotificationManager;
 import android.content.BroadcastReceiver;
 import android.content.ClipboardManager;
@@ -2549,7 +2550,7 @@ public class TalkBackService extends AccessibilityServiceCompat
    * device is locked and accessibility events only carry a redacted public version.
    */
   public void onCallNotificationFromListener(
-      String packageName, android.app.Notification notification, boolean allowedByDndFilter) {
+      String packageName, Notification notification, boolean allowedByDndFilter) {
     CallNotifications.onNotificationEvent(this, packageName, notification);
     boolean dnd = SettingsUtils.getDoNotDisturbState(this) > 0;
     boolean dndAllowed = NotificationReader.callAllowedDuringDnd(allowedByDndFilter);
