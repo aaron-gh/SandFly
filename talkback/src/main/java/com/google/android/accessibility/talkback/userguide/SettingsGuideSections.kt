@@ -126,6 +126,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.preference.base.TypingMethodPrefFragment" to "typing-method",
       "$TALKBACK.preference.base.TypingFocusDelayPrefFragment" to "typing-focus-delay",
       "$TALKBACK.keyboard.DoublePressCharactersFragment" to "keyboards-double-press",
+      "$TALKBACK.keyboard.AbbreviationsFragment" to "keyboards-abbreviations",
       "$TALKBACK.dictation.DictationFragment" to "typing-dictation",
       // Braille.
       "$TALKBACK.preference.base.BrailleFragment" to "braille",

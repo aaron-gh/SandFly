@@ -77,6 +77,15 @@
         android:key="@string/pref_sandfly_keyboard_double_space_period_key"
         android:title="@string/title_pref_sandfly_keyboard_double_space_period" />
     <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_sandfly_keyboard_ueb_contractions_default"
+        android:key="@string/pref_sandfly_keyboard_ueb_contractions_key"
+        android:title="@string/title_pref_sandfly_keyboard_ueb_contractions" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:fragment="com.google.android.accessibility.talkback.keyboard.AbbreviationsFragment"
+        android:key="@string/pref_sandfly_keyboard_abbreviations_key"
+        android:persistent="false"
+        android:title="@string/title_pref_sandfly_keyboard_abbreviations" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_sandfly_keyboard_autocorrect_default"
         android:key="@string/pref_sandfly_keyboard_autocorrect_key"
         android:title="@string/title_pref_sandfly_keyboard_autocorrect" />

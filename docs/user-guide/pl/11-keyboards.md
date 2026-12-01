@@ -362,6 +362,7 @@ Menu **Pisanie** > **Klawiatura fizyczna** pojawia się po podłączeniu klawiat
 - **Wpisywanie po przytrzymaniu klawisza** określa, jaki znak klawiatura SandFly wpisuje po przytrzymaniu klawisza.
 - **Znaki podwójnego naciśnięcia** określają, co klawiatura SandFly wpisuje po naciśnięciu klawisza dwa razy. Zobacz [](#keyboards-double-press).
 - **Podwójna spacja wstawia kropkę** sprawia, że dwukrotna spacja po słowie wpisuje kropkę i spację. Działa z klawiaturą SandFly i domyślnie jest wyłączona.
+- **UEB contractions** i **Abbreviations** sprawiają, że spacja lub Enter po skrócie wpisuje tekst, który skrót oznacza, np. today zamiast td. Działa z klawiaturą SandFly. **UEB contractions** jest domyślnie wyłączone. Zobacz [](#keyboards-abbreviations).
 - **Autokorekta**, **Podpowiedzi słów**, **Wypowiadaj podpowiedź**, **Enter wpisuje wypowiedzianą podpowiedź**, **Język listy słów** i **Usuń zapamiętane słowa** dotyczą poprawek i podpowiedzi dla słowa wpisywanego klawiaturą SandFly. **Autokorekta** i **Podpowiedzi słów** są domyślnie wyłączone. Zobacz [](#keyboards-word-suggestions).
 - **Odczytuj znaki hasła** sprawia, że SandFly w polach haseł z klawiaturą SandFly odczytuje każdy wpisany, usunięty lub mijany znak zamiast „punktor”. Domyślnie opcja jest wyłączona. Zobacz [](#keyboards-passwords).
 - **Ustawienia klawiatury fizycznej Androida** otwierają systemowe ustawienia klawiatury, np. wybór układu.
@@ -374,6 +375,7 @@ Klawiatura SandFly to metoda wprowadzania tekstu dla klawiatur fizycznych. Nie w
 - Wpisywanie znaku Alt lub wielkiej litery po przytrzymaniu klawisza.
 - Wpisywanie znaku z Shift po naciśnięciu i zwolnieniu Shift przed tym znakiem, jak na klawiaturze BlackBerry. Ponowne naciśnięcie i zwolnienie Shift przed znakiem anuluje zmianę.
 - Wpisywanie dodatkowych znaków po dwóch naciśnięciach, np. ğ po dwóch G i kropki po dwóch spacjach.
+- Skróty, w tym skróty brajla Unified English Braille, np. td dla today.
 - Wyszukiwanie emoji i listę symboli.
 - Tryb edycji, w którym pojedyncze klawisze przesuwają kursor, zaznaczają, kopiują, wycinają i wklejają.
 
@@ -407,6 +409,19 @@ Pierwsze naciśnięcie wpisuje zwykły znak klawisza. Jeśli naciśniesz ten sam
 Po włączeniu **Podwójna spacja wstawia kropkę** dwa naciśnięcia spacji po literze lub cyfrze zastępują pierwszą spację kropką i spacją.
 
 Ta funkcja jest pomijana w polach haseł.
+
+#### Skróty {#keyboards-abbreviations}
+
+Z klawiaturą SandFly spacja lub Enter po skrócie zastępuje go tekstem, który oznacza, a SandFly wypowiada ten tekst. Między nimi może być znak interpunkcyjny: td. i spacja wpisują „today. ”.
+
+- **Pisanie** > **Klawiatura fizyczna** > **UEB contractions**, domyślnie wyłączone: skróty brajla Unified English Braille, wpisywane literami ich komórek. Są to alfabetyczne skróty wyrazowe, np. b dla but, c dla can i x dla it; ch dla child, sh dla shall, th dla this, wh dla which, ou dla out, st dla still i en dla enough; oraz skróty typu shortform, np. td dla today, abv dla above i brl dla braille. Komórkę skrótu wewnątrz shortformu wpisuje się jej literami: sch dla such, shd dla should, themvs dla themselves. Skrótów z komórkami, które nie są literami, np. punkty 5-6 + n dla -ation, nie da się wpisać. Pominięto shortformy bet, ben i alt, bo są osobnymi słowami.
+- **Pisanie** > **Klawiatura fizyczna** > **Abbreviations** pokazuje dodane przez Ciebie skróty. Wybierz **Add an abbreviation**. W polu **Abbreviation** wpisz od 1 do 32 liter, a w polu **Text** do 500 znaków w jednym wierszu. Wybierz zapisany skrót, aby użyć **Edytuj** lub **Usuń**. Twoje skróty mają pierwszeństwo przed UEB contractions. Aby skrót UEB nie był rozwijany, dodaj go z nim samym jako tekstem, np. st dla st.
+
+Skrót wpisany małymi literami jest rozwijany bez zmian. Skrót wpisany wielką pierwszą literą jest rozwijany tylko na początku zdania, z wielką literą: B dla But. Skróty wpisane wielkimi literami, np. TD, zostają bez zmian. Skrót jest rozwijany tylko po spacji, otwierającym cudzysłowie lub nawiasie albo na początku tekstu, więc e.g. i 4th zostają bez zmian. Skróty wyrazowe i shortformy przyjmują 's, 'd, 'll, 're i 've: y'll dla you'll, x's dla it's.
+
+Aby cofnąć rozwinięcie, naciśnij Backspace zaraz po nim. Skrót wraca w wpisanej postaci, ze spacją, a SandFly mówi „td, expansion undone”.
+
+Gdy **Wypowiadaj podpowiedź** jest włączone, klawiatura wypowiada tekst skrótu podczas jego wpisywania. **Autokorekta** zostawia skróty bez zmian. Skróty nie działają w polach haseł, adresów e-mail, adresów internetowych i liczb ani w polach oznaczonych jako bez podpowiedzi.
 
 #### Wyszukuj emotikony i wybieraj symbole {#keyboards-emoji}
 

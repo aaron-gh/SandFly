@@ -48,6 +48,9 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * - Speak suggestion: right after the keyboard echo of each key typed in a word, or when typing
  *   pauses within it, the keyboard says, at a lower pitch, the correction that Space would put in
  *   its place ("receive, correction"), or else the first word suggestion. The next key stops it.
+ * - Abbreviations ([Abbreviations]): Space or Enter after an abbreviation, with or without
+ *   punctuation between, puts its text in its place. Delete right after it puts back what was
+ *   typed. Auto-correct leaves abbreviations for the Space, and Speak suggestion says their text.
  *
  * Neither is used in password, email, web address and number fields, nor in fields that ask for no
  * suggestions. Words are learned, for ranking and undone corrections, only where the field allows
@@ -123,10 +126,26 @@ internal class WordInput(
   /** The last correction, which Delete undoes while the cursor is at its end. */
   private var correction: Correction? = null
 
-  private class Correction(val original: String, val start: Int, val typed: String) {
+  /**
+   * A correction, or with [expansion] an abbreviation expanded; [said] is what undoing it says the
+   * text is.
+   */
+  private class Correction(
+    val original: String,
+    val start: Int,
+    val typed: String,
+    val expansion: Boolean = false,
+    val said: String = original,
+  ) {
     val end: Int
       get() = start + typed.length
   }
+
+  /** The abbreviations last read, and the settings they were read from. */
+  private var abbreviationTable: Map<String, String> = emptyMap()
+  private var abbreviationSource: String? = null
+  private var abbreviationUeb = false
+  private var abbreviationsRead = false
 
   /** Where the cursor goes after the keyboard's own edit, and until when it is waited for. */
   private var ownEditEnd = -1
@@ -152,6 +171,27 @@ internal class WordInput(
       context.getString(R.string.pref_sandfly_keyboard_suggestions_key),
       context.resources.getBoolean(R.bool.pref_sandfly_keyboard_suggestions_default),
     )
+
+  /**
+   * The abbreviations that Space and Enter expand in the field being edited, empty where none are
+   * or the field takes no suggestions.
+   */
+  private fun abbreviations(): Map<String, String> {
+    if (!fieldTakesWords) return emptyMap()
+    val ueb =
+      prefs.getBoolean(
+        context.getString(R.string.pref_sandfly_keyboard_ueb_contractions_key),
+        context.resources.getBoolean(R.bool.pref_sandfly_keyboard_ueb_contractions_default),
+      )
+    val source = prefs.getString(Abbreviations.KEY, null)
+    if (!abbreviationsRead || ueb != abbreviationUeb || source != abbreviationSource) {
+      abbreviationTable = Abbreviations.table(Abbreviations.parse(source), ueb)
+      abbreviationSource = source
+      abbreviationUeb = ueb
+      abbreviationsRead = true
+    }
+    return abbreviationTable
+  }
 
   /** The language of the word list: the setting's, else the system's, or null if none has one. */
   private fun language(): WordLanguage? = SpellingSettings.wordListLanguage(context, prefs)
@@ -284,24 +324,20 @@ internal class WordInput(
     val offer = validOffer()
     offered = null
     val suggester = suggester()
-    if (suggester != null) {
-      useLayout(suggester, event)
-      if (event.repeatCount == 0 && onWordKey(keyCode, event, connection, suggester, offer)) {
-        return true
-      }
-    } else {
-      list = null
-      correction = null
+    if (suggester != null) useLayout(suggester, event) else list = null
+    if (event.repeatCount == 0 && onWordKey(keyCode, event, connection, suggester, offer)) {
+      return true
     }
     followTyping(keyCode, event)
     return false
   }
 
+  /** Handles a key for abbreviations, and with [suggester], for auto-correct and suggestions. */
   private fun onWordKey(
     keyCode: Int,
     event: KeyEvent,
     connection: InputConnection,
-    suggester: WordSuggester,
+    suggester: WordSuggester?,
     offer: Offer?,
   ): Boolean {
     val made = correction
@@ -314,7 +350,7 @@ internal class WordInput(
     }
     val open = list
     if (open != null) {
-      if (onListKey(open, keyCode, event, connection, suggester)) return true
+      if (suggester != null && onListKey(open, keyCode, event, connection, suggester)) return true
       list = null
     }
     // Enter, or the click of the Zinwa Q25's trackpad, which sends Enter, types the suggestion
@@ -327,7 +363,7 @@ internal class WordInput(
       }
     }
     val upOrDown = keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN
-    if (upOrDown && noModifiers(event) && wordActive && suggestionsOn()) {
+    if (upOrDown && suggester != null && noModifiers(event) && wordActive && suggestionsOn()) {
       val word = currentWord(connection) ?: return false
       openList(word, suggester, next = keyCode == KeyEvent.KEYCODE_DPAD_DOWN, offer = offer)
       lastMoveKey = keyCode
@@ -336,7 +372,12 @@ internal class WordInput(
     }
     val ending = endingCharacter(keyCode, event)
     if (ending != null && wordActive && selStart == selEnd) {
+      val table = abbreviations()
+      if ((ending == ' ' || ending == '\n') && expand(table, ending, connection)) return true
       val word = currentWord(connection) ?: return false
+      // An abbreviation before punctuation is left as typed for the Space after it.
+      if (table.isNotEmpty() && pendingExpansion(table, connection) != null) return false
+      if (suggester == null) return false
       if (autoCorrectOn()) {
         val corrected = suggester.correction(word.text, word.sentenceStart, word.previous)
         if (corrected != null && corrected != word.text) {
@@ -477,8 +518,14 @@ internal class WordInput(
   private fun announcePause() {
     if (!wordActive || list != null || selStart != selEnd) return
     val connection = connection() ?: return
-    val suggester = suggester() ?: return
     val word = currentWord(connection) ?: return
+    val expansion = pendingExpansion(abbreviations(), connection)
+    if (expansion != null && expansion.typed == word.text) {
+      offered = Offer(expansion.word, word.text, selStart)
+      announce(expansion.word, announceImmediately)
+      return
+    }
+    val suggester = suggester() ?: return
     if (autoCorrectOn()) {
       val corrected = suggester.correction(word.text, word.sentenceStart, word.previous)
       if (corrected != null && corrected != word.text) {
@@ -545,13 +592,13 @@ internal class WordInput(
     open: Suggestions,
     after: Char,
     connection: InputConnection,
-    suggester: WordSuggester,
+    suggester: WordSuggester?,
   ) {
     list = null
     val chosen = open.current
     if (!replace(connection, open.typed, chosen + after, keepsWord = false)) return
     typedCharacter = after
-    if (learning) suggester.recordUse(chosen)
+    if (learning) suggester?.recordUse(chosen)
     SandFlyKeyboardHost.speak(chosen)
   }
 
@@ -577,14 +624,68 @@ internal class WordInput(
     SandFlyKeyboardHost.speak(context.getString(R.string.sandfly_keyboard_corrected, corrected))
   }
 
-  private fun undo(made: Correction, connection: InputConnection, suggester: WordSuggester) {
+  private fun undo(made: Correction, connection: InputConnection, suggester: WordSuggester?) {
     val start = made.start
     val word = Word(made.typed, start, sentenceStart = false)
-    if (!replace(connection, word, made.original, keepsWord = true)) return
-    if (learning) suggester.addWord(made.original)
+    // An expansion gives back the abbreviation with the character that expanded it, which then
+    // doesn't expand it again.
+    if (!replace(connection, word, made.original, keepsWord = !made.expansion)) return
+    if (made.expansion) {
+      SandFlyKeyboardHost.speak(
+        context.getString(R.string.sandfly_keyboard_expansion_undone, made.said)
+      )
+      return
+    }
+    if (learning) suggester?.addWord(made.original)
     SandFlyKeyboardHost.speak(
-      context.getString(R.string.sandfly_keyboard_correction_undone, made.original)
+      context.getString(R.string.sandfly_keyboard_correction_undone, made.said)
     )
+  }
+
+  /**
+   * The expansion of the abbreviation before the cursor, with or without punctuation after it, or
+   * null where there is none.
+   */
+  private fun pendingExpansion(
+    table: Map<String, String>,
+    connection: InputConnection,
+  ): Abbreviations.Expansion? {
+    if (table.isEmpty()) return null
+    val before = connection.getTextBeforeCursor(MAX_BEFORE, 0)?.toString() ?: return null
+    val after = connection.getTextAfterCursor(1, 0)?.firstOrNull()
+    return Abbreviations.expansion(
+      before,
+      after,
+      table,
+      sentenceStartWithoutText = before.length < MAX_BEFORE,
+    )
+  }
+
+  /**
+   * Puts the text of the abbreviation before the cursor in its place, followed by [ending], Space
+   * or Enter. Returns false where there is none.
+   */
+  private fun expand(
+    table: Map<String, String>,
+    ending: Char,
+    connection: InputConnection,
+  ): Boolean {
+    val found = pendingExpansion(table, connection) ?: return false
+    val cursor = cursorPosition(connection) ?: return false
+    val word = Word(found.typed, cursor - found.typed.length, sentenceStart = false)
+    // Enter goes to the app after the expansion, as a key: it may send rather than type.
+    val text = if (ending == '\n') found.text else found.text + ending
+    if (!replace(connection, word, text, keepsWord = false)) return false
+    if (ending == '\n') {
+      connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
+      connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
+    } else {
+      typedCharacter = ending
+      correction =
+        Correction(found.typed + ending, word.start, text, expansion = true, said = found.typed)
+    }
+    SandFlyKeyboardHost.speak(found.word)
+    return true
   }
 
   /**
