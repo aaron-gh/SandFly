@@ -246,7 +246,6 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
   private final Actors actors;
   private final SpeechController speechController;
   private final SpeechObserver speechObserver;
-  private final SpeechController speechController;
   private final UserInterface userInterface;
   private final DiagnosticOverlayControllerImpl diagnosticOverlayController;
   private final Compositor compositor;
@@ -302,7 +301,6 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
     actors.setUserInterface(userInterface);
 
     feedbackDelayer = new FeedbackDelayer(this, actors);
-    this.speechController = speechController;
     speechObserver = new SpeechObserver(proximitySensorMonitor, speechController);
   }
 
