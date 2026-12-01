@@ -897,9 +897,9 @@ public class SelectorController implements UserInputEventListener {
   // Whether a command, not a gesture on the selected reading control, is changing a value.
   private boolean adjustingByCommand;
 
-  // Whether the swipe adjusting the selected reading control increases a value, or null when no
-  // swipe sets the direction. See SwipeValueDirection.
-  private @Nullable Boolean swipeIncreases;
+  // The swipe adjusting the selected reading control, or null when no swipe sets the direction.
+  // See SwipeValueDirection.
+  private SwipeValueDirection.@Nullable Swipe swipe;
 
   /** Lists all {@link Setting} that should be hidden for users. */
   private final ImmutableList<Setting> hiddenSettings;
@@ -2853,17 +2853,18 @@ public class SelectorController implements UserInputEventListener {
 
   /**
    * Changes the value of the selected reading control, as {@link #adjustSelectedSetting(EventId,
-   * boolean)} does, for a swipe: a value such as a slider's goes up when {@code swipeIncreases} is
-   * true and down when it is false. Null leaves it to {@code isNext}.
+   * boolean)} does, for a swipe: {@code swipe} sets whether a value such as a slider's goes up or
+   * down, and whether the Scroll reading control scrolls forward or back. Null leaves it to {@code
+   * isNext}.
    */
   public void adjustSelectedSetting(
-      EventId eventId, boolean isNext, @Nullable Boolean swipeIncreases) {
-    @Nullable Boolean previous = this.swipeIncreases;
-    this.swipeIncreases = swipeIncreases;
+      EventId eventId, boolean isNext, SwipeValueDirection.@Nullable Swipe swipe) {
+    SwipeValueDirection.@Nullable Swipe previous = this.swipe;
+    this.swipe = swipe;
     try {
       adjustSelectedSetting(eventId, isNext);
     } finally {
-      this.swipeIncreases = previous;
+      this.swipe = previous;
     }
   }
 
@@ -2872,7 +2873,7 @@ public class SelectorController implements UserInputEventListener {
    * Speech rate's.
    */
   private boolean increases(boolean isNext) {
-    return SwipeValueDirection.commandIncreases(isNext, swipeIncreases);
+    return SwipeValueDirection.commandIncreases(isNext, swipe);
   }
 
   /** Change the value of the selected setting or scroll forward/backard of the seeker. */
@@ -3012,7 +3013,8 @@ public class SelectorController implements UserInputEventListener {
         return;
       }
       case SCROLLING_SEQUENTIAL -> {
-        scrollForwardBackward(eventId, isNext);
+        scrollForwardBackward(
+            eventId, /* forward= */ SwipeValueDirection.commandScrollsForward(isNext, swipe));
         return;
       }
       case CHANGE_ACCESSIBILITY_VOLUME -> {
@@ -3929,15 +3931,15 @@ public class SelectorController implements UserInputEventListener {
   }
 
   /**
-   * Perform scrolling to previous/next page. Lists that don't move for their scroll action get a
-   * swipe instead.
+   * Scrolls a page forward or back. Lists that don't move for their scroll action get a swipe
+   * instead.
    */
-  private void scrollForwardBackward(EventId eventId, boolean isNext) {
+  private void scrollForwardBackward(EventId eventId, boolean forward) {
     if (pageScroller != null) {
-      pageScroller.scroll(eventId, /* forward= */ !isNext);
+      pageScroller.scroll(eventId, forward);
       return;
     }
-    pipeline.returnFeedback(eventId, Feedback.focusDirection(isNext ? PREVIOUS_PAGE : NEXT_PAGE));
+    pipeline.returnFeedback(eventId, Feedback.focusDirection(forward ? NEXT_PAGE : PREVIOUS_PAGE));
   }
 
   /** Stops a swipe that the Scroll reading control has waiting, such as when a key is pressed. */

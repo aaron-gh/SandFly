@@ -507,6 +507,10 @@ Phone numbers come from the Android text classifier, which also finds dates, tim
 
 When focus moves onto an item with actions, a slider, a table or a spelling mistake, TalkBack changes the reading control to the one for that item, such as **Actions**, **Adjust slider** or **Proofread**, and changes it back afterwards. On web pages, where many items have actions, this replaces a reading control you chose, such as **Headings**. To keep the reading control you chose, turn off **Reading controls** > **Change reading control automatically**, which is on by default. With it off, **Actions**, when you choose it, also stays selected on items without actions. For the change on web pages, see [Actions on web pages](#actions-on-web-pages).
 
+### Scroll reading control direction
+
+In TalkBack, the **Scroll** reading control scrolls back on a swipe down and forward on a swipe up. In SandFly, a straight swipe sets the direction, whichever of **Move reading control down or forward** and **Move reading control up or backward** it runs: a swipe down or right scrolls forward, a swipe up or left scrolls back. With a right-to-left language, a swipe left scrolls forward. Keyboard shortcuts, braille display commands and other gestures keep the TalkBack direction.
+
 ### Double tap with the actions reading control on Android 11
 
 On Android 11, when you choose an action with the **Actions** reading control, a double tap in TalkBack only plays a sound. In SandFly, a double tap performs the action, and a double-tap and hold performs a long press.

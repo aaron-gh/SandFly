@@ -1220,10 +1220,10 @@ public class GestureController {
       selectorController.selectFirstSetting(eventId, AnnounceType.DESCRIPTION_AND_HINT);
     } else if (action.equals(
         service.getString(R.string.shortcut_value_selected_setting_previous_action))) {
-      selectorController.adjustSelectedSetting(eventId, false, swipeIncreasesValue());
+      selectorController.adjustSelectedSetting(eventId, false, performingSwipe());
     } else if (action.equals(
         service.getString(R.string.shortcut_value_selected_setting_next_action))) {
-      selectorController.adjustSelectedSetting(eventId, true, swipeIncreasesValue());
+      selectorController.adjustSelectedSetting(eventId, true, performingSwipe());
     } else if (action.equals(
             service.getString(R.string.shortcut_value_action_setting_activate_current_action))
         || action.equals(service.getString(R.string.shortcut_value_perform_click_action))) {
@@ -2059,15 +2059,14 @@ public class GestureController {
   }
 
   /**
-   * Whether the gesture being performed increases a value, such as a slider's, or null when no
-   * straight swipe is being performed.
+   * The straight swipe being performed, which sets the direction of a reading control's change, or
+   * null when no straight swipe is being performed.
    */
-  private @Nullable Boolean swipeIncreasesValue() {
+  private SwipeValueDirection.@Nullable Swipe performingSwipe() {
     if (performingGestureId == NO_GESTURE) {
       return null;
     }
-    return SwipeValueDirection.increases(
-        performingGestureId, WindowUtils.isScreenLayoutRTL(service));
+    return SwipeValueDirection.of(performingGestureId, WindowUtils.isScreenLayoutRTL(service));
   }
 
   /**
