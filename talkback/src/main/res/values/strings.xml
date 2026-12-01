@@ -4846,7 +4846,7 @@
     <string name="title_pref_sandfly_keyboard_braille_keys">Braille keys</string>
     <!-- Choices of Braille keys: the keys for dots 1 to 6, in that order. The letters are the keys of a US keyboard and aren't translated. -->
     <string-array name="pref_sandfly_keyboard_braille_keys_entries">
-        <item>Both hands: F D S J K L</item>
+        <item>Perkins layout: F D S J K L</item>
         <item>Left hand: Q W E A S D</item>
         <item>Right hand: Y U I H J K</item>
     </string-array>

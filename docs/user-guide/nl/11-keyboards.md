@@ -428,7 +428,7 @@ Met **Typen** > **Fysiek toetsenbord** > **Braille input** aan zijn zes toetsen 
 
 **Braille keys** bepaalt welke toetsen de punten zijn:
 
-- **Both hands: F D S J K L**, de standaard: F, D en S zijn punt 1, 2 en 3, en J, K en L zijn punt 4, 5 en 6, zoals op een Perkins-brailleschrijfmachine. A en puntkomma zijn punt 7 en 8.
+- **Perkins layout: F D S J K L**, de standaard: F, D en S zijn punt 1, 2 en 3, en J, K en L zijn punt 4, 5 en 6, zoals op een Perkins-brailleschrijfmachine. A en puntkomma zijn punt 7 en 8. Met **One key at a time** kun je met deze toetsen ook met één hand typen.
 - **Left hand: Q W E A S D**: Q, W en E zijn punt 1, 2 en 3, en A, S en D zijn punt 4, 5 en 6.
 - **Right hand: Y U I H J K**: Y, U en I zijn punt 1, 2 en 3, en H, J en K zijn punt 4, 5 en 6.
 

@@ -438,7 +438,7 @@ With **Typing** > **Physical keyboard** > **Braille input** on, six keys of the 
 
 **Braille keys** sets which keys are the dots:
 
-- **Both hands: F D S J K L**, the default: F, D and S are dots 1, 2 and 3, and J, K and L are dots 4, 5 and 6, as on a Perkins brailler. A and semicolon are dots 7 and 8.
+- **Perkins layout: F D S J K L**, the default: F, D and S are dots 1, 2 and 3, and J, K and L are dots 4, 5 and 6, as on a Perkins brailler. A and semicolon are dots 7 and 8. With **One key at a time**, one hand can type with these keys too.
 - **Left hand: Q W E A S D**: Q, W and E are dots 1, 2 and 3, and A, S and D are dots 4, 5 and 6.
 - **Right hand: Y U I H J K**: Y, U and I are dots 1, 2 and 3, and H, J and K are dots 4, 5 and 6.
 

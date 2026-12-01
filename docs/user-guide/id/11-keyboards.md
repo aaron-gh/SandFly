@@ -428,7 +428,7 @@ Dengan **Mengetik** > **Keyboard fisik** > **Braille input** aktif, enam tombol 
 
 **Braille keys** menentukan tombol mana yang menjadi titik:
 
-- **Both hands: F D S J K L**, default: F, D, dan S adalah titik 1, 2, dan 3, serta J, K, dan L adalah titik 4, 5, dan 6, seperti pada mesin braille Perkins. A dan titik koma adalah titik 7 dan 8.
+- **Perkins layout: F D S J K L**, default: F, D, dan S adalah titik 1, 2, dan 3, serta J, K, dan L adalah titik 4, 5, dan 6, seperti pada mesin braille Perkins. A dan titik koma adalah titik 7 dan 8. Dengan **One key at a time**, tombol-tombol ini juga dapat digunakan dengan satu tangan.
 - **Left hand: Q W E A S D**: Q, W, dan E adalah titik 1, 2, dan 3, serta A, S, dan D adalah titik 4, 5, dan 6.
 - **Right hand: Y U I H J K**: Y, U, dan I adalah titik 1, 2, dan 3, serta H, J, dan K adalah titik 4, 5, dan 6.
 

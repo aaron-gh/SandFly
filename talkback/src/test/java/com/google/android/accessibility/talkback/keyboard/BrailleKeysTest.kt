@@ -29,11 +29,11 @@ import org.junit.runners.JUnit4
 class BrailleKeysTest {
   @Test
   fun layouts() {
-    assertEquals(1, Layout.BOTH_HANDS.dotOf(KeyEvent.KEYCODE_F))
-    assertEquals(3, Layout.BOTH_HANDS.dotOf(KeyEvent.KEYCODE_S))
-    assertEquals(6, Layout.BOTH_HANDS.dotOf(KeyEvent.KEYCODE_L))
-    assertEquals(7, Layout.BOTH_HANDS.dotOf(KeyEvent.KEYCODE_A))
-    assertEquals(0, Layout.BOTH_HANDS.dotOf(KeyEvent.KEYCODE_G))
+    assertEquals(1, Layout.PERKINS.dotOf(KeyEvent.KEYCODE_F))
+    assertEquals(3, Layout.PERKINS.dotOf(KeyEvent.KEYCODE_S))
+    assertEquals(6, Layout.PERKINS.dotOf(KeyEvent.KEYCODE_L))
+    assertEquals(7, Layout.PERKINS.dotOf(KeyEvent.KEYCODE_A))
+    assertEquals(0, Layout.PERKINS.dotOf(KeyEvent.KEYCODE_G))
     assertEquals(1, Layout.LEFT_HAND.dotOf(KeyEvent.KEYCODE_Q))
     assertEquals(4, Layout.LEFT_HAND.dotOf(KeyEvent.KEYCODE_A))
     assertEquals(6, Layout.LEFT_HAND.dotOf(KeyEvent.KEYCODE_D))
@@ -41,7 +41,7 @@ class BrailleKeysTest {
     assertEquals(3, Layout.RIGHT_HAND.dotOf(KeyEvent.KEYCODE_I))
     assertEquals(5, Layout.RIGHT_HAND.dotOf(KeyEvent.KEYCODE_J))
     assertEquals(Layout.RIGHT_HAND, Layout.of("right_hand"))
-    assertEquals(Layout.BOTH_HANDS, Layout.of(null))
+    assertEquals(Layout.PERKINS, Layout.of(null))
   }
 
   @Test
