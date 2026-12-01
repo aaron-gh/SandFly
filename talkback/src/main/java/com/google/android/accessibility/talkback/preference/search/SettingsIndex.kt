@@ -478,8 +478,9 @@ object SettingsIndex {
       !physicalKeyboard || wear || tv,
       R.string.pref_sandfly_keyboard_delete_learned_words_key,
     )
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_spell_checker_key)
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_spell_language_key)
+    // Spelling applies to the braille and handwriting keyboards and proofreading too.
+    hideIf(wear || tv, R.string.pref_sandfly_keyboard_spell_checker_key)
+    hideIf(wear || tv, R.string.pref_sandfly_keyboard_spell_language_key)
     // As TypingFragment shows them: with the downloaded dictionary chosen, Download dictionary
     // until it is downloaded, then Delete dictionary.
     val spellPrefs = SharedPreferencesUtils.getSharedPreferences(context)
@@ -490,11 +491,11 @@ object SettingsIndex {
     val dictionaryDownloaded =
       dictionaryChosen && SpellDictionaries.isComplete(context, spellLanguage!!)
     hideIf(
-      !physicalKeyboard || wear || tv || !dictionaryChosen || dictionaryDownloaded,
+      wear || tv || !dictionaryChosen || dictionaryDownloaded,
       R.string.pref_sandfly_keyboard_download_dictionary_key,
     )
     hideIf(
-      !physicalKeyboard || wear || tv || !dictionaryDownloaded,
+      wear || tv || !dictionaryDownloaded,
       R.string.pref_sandfly_keyboard_delete_dictionary_key,
     )
     hideIf(!physicalKeyboard || !KeypadKeys.isAvailable(), R.string.pref_keypad_letter_keys_key)

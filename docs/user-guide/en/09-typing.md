@@ -145,7 +145,7 @@ The **Text editing** group of **Commands** also has:
 - **Delete to start of document** and **Delete to end of document**: delete the text from the cursor to the start or the end of the text in the text field, and SandFly says the text deleted. They work only in the field being typed in; in another field, or one without a cursor, SandFly says "No cursor in this field". These four commands don't work in password fields, and at the start or end already SandFly says "Beginning of field" or "End of field". The voice commands "copy to the start" and "delete to the end" do the same. See [](#voice-commands-editing).
 - **Character count**: reads the length of the text, such as "12 characters, 3 words". In a password field, only the characters are counted.
 - **Read text field**: reads the whole text of the text field, or "Empty" and the hint when it has no text.
-- **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos.
+- **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos. **Typing** > **Spelling** sets which spell checker finds them; see [](#keyboards-word-suggestions).
 - **Dictate**: see [](#typing-dictate).
 - **Start voice editing**: records voice commands for the text field one after another. See [](#voice-commands-editing).
 - **Switch keyboard**: changes to the next keyboard. Voice typing input methods, such as Google voice typing, are skipped. Available on Android 11 and later.
@@ -323,4 +323,6 @@ While the handwriting keyboard is shown, only commands that open no window run, 
 
 ### Physical keyboards {#typing-physical-keyboard}
 
-While a physical keyboard is connected, the **Physical keyboard** group of **Typing** has **Letter keys press keypad buttons**, **Enter sends messages**, **SandFly keyboard**, **Held keys type**, **Double-press characters**, **Double space types a period**, **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language**, **Spell checker**, **Spell checker language**, **Download dictionary**, **Delete learned words**, **Speak password characters** and **Android physical keyboard settings**. These settings are described in [](#keyboards).
+While a physical keyboard is connected, the **Physical keyboard** group of **Typing** has **Letter keys press keypad buttons**, **Enter sends messages**, **SandFly keyboard**, **Held keys type**, **Double-press characters**, **Double space types a period**, **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language**, **Delete learned words**, **Speak password characters** and **Android physical keyboard settings**. These settings are described in [](#keyboards).
+
+The **Spelling** group of **Typing** has **Spell checker**, **Spell checker language** and **Download dictionary**, for the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard, with or without a physical keyboard. They are described in [](#keyboards-word-suggestions).

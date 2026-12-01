@@ -4857,7 +4857,9 @@
     <string name="title_pref_sandfly_keyboard_delete_learned_words">Delete learned words</string>
     <!-- Shown after Delete learned words. -->
     <string name="sandfly_keyboard_learned_words_deleted">Learned words deleted</string>
-    <!-- Typing > Physical keyboard: what checks the spelling of words for auto-correct and word suggestions in the SandFly keyboard. -->
+    <!-- Typing: the group of the spell checker settings, which apply to the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard. -->
+    <string name="title_pref_category_spelling">Spelling</string>
+    <!-- Typing > Spelling: what checks the spelling of words for auto-correct and word suggestions in the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard. -->
     <string name="title_pref_sandfly_keyboard_spell_checker">Spell checker</string>
     <!-- Spell checker: the spell checker set in Android's settings, such as Gboard's. -->
     <string name="value_spell_checker_android">Android spell checker</string>
@@ -4865,15 +4867,15 @@
     <string name="value_spell_checker_dictionary">Downloaded dictionary</string>
     <!-- Spell checker: no spelling check. -->
     <string name="value_spell_checker_off">Off</string>
-    <!-- Typing > Physical keyboard: the language whose spelling the spell checker checks. -->
+    <!-- Typing > Spelling: the language whose spelling the spell checker checks. -->
     <string name="title_pref_sandfly_keyboard_spell_language">Spell checker language</string>
     <!-- Spell checker language: the same as the Word list language setting. -->
     <string name="value_spell_language_word_list">Word list language</string>
-    <!-- Typing > Physical keyboard: downloads the spelling dictionary of the spell checker language. Also the title of the dialog that confirms it. -->
+    <!-- Typing > Spelling: downloads the spelling dictionary of the spell checker language. Also the title of the dialog that confirms it. -->
     <string name="title_pref_sandfly_keyboard_download_dictionary">Download dictionary</string>
-    <!-- Typing > Physical keyboard: shown in place of Download dictionary while the dictionary downloads. -->
+    <!-- Typing > Spelling: shown in place of Download dictionary while the dictionary downloads. -->
     <string name="title_pref_sandfly_keyboard_downloading_dictionary">Downloading dictionary</string>
-    <!-- Typing > Physical keyboard: deletes the downloaded spelling dictionary of the spell checker language. -->
+    <!-- Typing > Spelling: deletes the downloaded spelling dictionary of the spell checker language. -->
     <string name="title_pref_sandfly_keyboard_delete_dictionary">Delete dictionary</string>
     <!-- Message of the Download dictionary dialog: the language and the download size, such as "English (UK), 555 kB". -->
     <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
