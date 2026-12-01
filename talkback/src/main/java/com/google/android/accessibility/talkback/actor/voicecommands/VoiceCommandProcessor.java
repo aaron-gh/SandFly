@@ -104,9 +104,11 @@ import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.Voi
 import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import com.google.android.accessibility.talkback.focusmanagement.EditCommandField;
 import com.google.android.accessibility.talkback.menurules.RuleAction;
 import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.talkback.selector.SelectorController.Setting;
+import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.LocaleUtils;
@@ -966,11 +968,22 @@ public class VoiceCommandProcessor {
     return command.substring(prefix.length());
   }
 
+  /**
+   * The focused text field, or else the text field with input focus or the first one on screen;
+   * says "Not editable" and returns null when there is none.
+   */
   private @Nullable AccessibilityNodeInfoCompat getEditTextFocus() {
     // TODO: Apply the input focus node if the accessibility focus is on IME window.
     @Nullable AccessibilityNodeInfoCompat node =
         accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
     if (Role.getRole(node) == Role.ROLE_EDIT_TEXT) {
+      return node;
+    }
+    node =
+        EditCommandField.find(
+            accessibilityFocusMonitor.getInputFocus(),
+            () -> AccessibilityServiceCompatUtils.getRootInActiveWindow(service));
+    if (node != null) {
       return node;
     } else {
       speakDelayed(service.getString(R.string.not_editable));

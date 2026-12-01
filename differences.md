@@ -1159,7 +1159,7 @@ These commands are in the **Text editing** category:
 - **Clear text** removes all text from the focused text field.
 - **Copy to start of document**, **Copy to end of document**, **Delete to start of document** and **Delete to end of document** copy or delete the text from the cursor to the start or end of the text in the focused text field, as the voice commands "copy to the start" and "delete to the end" do. Not in password fields.
 - **Character count** speaks how long the text in the focused text field is, such as "120 characters, 24 words". An emoji or a letter with an accent is one character. A hint shown in an empty field counts as no text. In a password field, it speaks only the characters.
-- **Read text field** speaks the whole text of the text field with input focus, or else of the focused text field. A text field without text, or showing its hint, is "Empty", followed by the hint. With no text field, it speaks "Not editable". The text goes into the speech history, except in a password field.
+- **Read text field** speaks the whole text of the text field with input focus, or else of the focused text field. A text field without text, or showing its hint, is "Empty", followed by the hint. With no text field there, it reads the first text field of the current window, and with none on the screen it speaks "Not editable". The text goes into the speech history, except in a password field.
 - **Switch keyboard** switches to the next on-screen keyboard turned on in the Android keyboard settings, after the last one to the first, and speaks its name. It announces "No other keyboard turned on" when there is only one. It needs Android 11 or later.
 - **Previous keyboard** goes the other way: to the keyboard before the current one, from the first to the last.
 - Both skip input methods that only record speech or are only auxiliary, such as Google voice typing.
@@ -1167,6 +1167,7 @@ These commands are in the **Text editing** category:
 - **Add last spoken phrase to clipboard** adds the last phrase that SandFly spoke to the end of the text on the clipboard, on a new line.
 - **Editing menu** opens a menu of **Clipboard history**, **Copy**, **Add to clipboard**, **Cut**, **Paste**, **Clear text**, **Select all** and **Start or end selection mode**.
 - **Paste**, **Cut**, **Clear text**, **Move cursor to beginning** and **Move cursor to end** also work while focus is on a key of the on-screen keyboard, on the text field that the keyboard types into. TalkBack announces "Not editable" unless the text field has focus.
+- With focus on an item that isn't a text field, these commands, **New line**, the copy and delete to start or end of document commands, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order, without moving focus. TalkBack announces "Not editable".
 
 The actions of a text field also include **Granular editing**, except in password fields.
 

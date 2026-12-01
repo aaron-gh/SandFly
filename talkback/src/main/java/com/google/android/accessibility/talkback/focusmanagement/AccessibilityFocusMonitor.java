@@ -247,4 +247,19 @@ public class AccessibilityFocusMonitor {
     }
     return getEditingNodeFromFocusedKeyboard(node);
   }
+
+  /**
+   * The text field that editing commands act on: the one from {@link #getNodeForEditingActions},
+   * or else the text field with input focus, or else the first text field of the active window in
+   * reading order. Focus doesn't move.
+   */
+  public @Nullable AccessibilityNodeInfoCompat getTextFieldForEditingCommands(
+      @Nullable AccessibilityNodeInfoCompat node) {
+    @Nullable AccessibilityNodeInfoCompat field = getNodeForEditingActions(node);
+    if (field != null) {
+      return field;
+    }
+    return EditCommandField.find(
+        getInputFocus(), () -> AccessibilityServiceCompatUtils.getRootInActiveWindow(service));
+  }
 }
