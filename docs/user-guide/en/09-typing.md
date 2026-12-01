@@ -32,6 +32,8 @@ Touch the keyboard and slide your finger over the keys. SandFly reads each key u
 
 With any method, you can also use split-tap: hold one finger on a key, and tap the screen with another finger to type it.
 
+Keyboards built on Android's open-source keyboard, such as HeliBoard, OpenBoard, FUTO Keyboard and Simple Keyboard, type the key under your finger themselves when you lift it, whatever the typing method. With these keyboards, SandFly doesn't type the key again on lift.
+
 On Android 13 and later, choosing **Hold finger to select any key, then lift**, **Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.** or **Tap any key to type it, or hold finger to select any key, then lift** sets **Typing focus delay** to 0.15 seconds. See [](#typing-focus-delay).
 
 #### Touch and hold a key {#typing-touch-and-hold}

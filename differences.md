@@ -1128,6 +1128,10 @@ On Android 13 and later, **Typing** > **Typing method** has **Tap or lift on any
 
 On Android 11 and later, **Typing** > **Typing method** has **Tap or lift on any key to type it, without touch exploration on the keyboard**. The keyboard window is in the touch exploration passthrough region while it is shown, so the keyboard gets touches as with the screen reader off: a tap types a key, and lifting the finger on a key after sliding to it types it. Keys under the finger aren't spoken; typed characters are spoken by **Keyboard echo**. Gestures and touch exploration work on the rest of the screen. SandFly's own keyboards are left out.
 
+### Keyboards that type on lift
+
+Keyboards built on Android's open-source keyboard (LatinIME), such as HeliBoard, OpenBoard, FUTO Keyboard and Simple Keyboard, type the key under touch exploration when the finger lifts. SandFly recognizes their keys by class name and activates nothing on lift there, with any typing method or **Lift to activate**, so each key is typed once.
+
 ### Keys held down after the touch and hold delay
 
 With **Typing** > **Hold keys down after the touch and hold delay** on, SandFly presses the key down at the end of **Touch and hold delay when typing** and passes the rest of the touch to the keyboard, as a double-tap and hold does. The keyboard then handles the touch as a long press of its own, such as a Delete key that repeats while held. This applies with the typing methods that type on lift, on all keyboards except Gboard and Pixelboard versions before 18.8. It's off by default.

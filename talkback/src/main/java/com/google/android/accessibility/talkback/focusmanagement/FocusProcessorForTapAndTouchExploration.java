@@ -38,6 +38,7 @@ import android.view.ViewConfiguration;
 import androidx.annotation.IntDef;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.util.regex.Pattern;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
@@ -141,6 +142,28 @@ public class FocusProcessorForTapAndTouchExploration {
         || typingMethod == KEYBOARD_WITHOUT_GESTURES
         || typingMethod == KEYBOARD_DIRECT_TOUCH
         || (typingMethod == LIFT_TO_TYPE && Role.getRole(key) == Role.ROLE_TEXT_ENTRY_KEY);
+  }
+
+  /**
+   * The class of the keys of keyboards built on Android's open-source keyboard (LatinIME), such as
+   * HeliBoard, OpenBoard, FUTO Keyboard and Simple Keyboard: {@code <package>.keyboard.Key}, or a
+   * class nested in it, such as {@code Key$Spacer}.
+   */
+  private static final Pattern HOVER_EXIT_TYPING_KEY_CLASS =
+      Pattern.compile("(?:\\w+\\.)+keyboard\\.Key(?:\\$\\w+)?");
+
+  /**
+   * Returns whether {@code className} is the class of a key of a keyboard that types the key under
+   * touch exploration's hover itself when the hover exits, as the finger lifts. A click from SandFly
+   * on lift would type that key a second time.
+   */
+  public static boolean typesOnHoverExit(@Nullable CharSequence className) {
+    return className != null && HOVER_EXIT_TYPING_KEY_CLASS.matcher(className).matches();
+  }
+
+  /** {@link #typesOnHoverExit(CharSequence)} for the class of {@code node}. */
+  private static boolean typesOnHoverExit(@Nullable AccessibilityNodeInfoCompat node) {
+    return node != null && typesOnHoverExit(node.getClassName());
   }
 
   /** The timeout after which an event is no longer considered a tap. */
@@ -619,7 +642,9 @@ public class FocusProcessorForTapAndTouchExploration {
 
     boolean result = false;
     boolean liftActivates = liftActivates();
-    if (liftActivates && fingerAtScreenEdge) {
+    if (typesOnHoverExit(lastFocusableNodeBeingTouched)) {
+      LogUtils.v(TAG, "Not activating: the keyboard types the key as the hover exits");
+    } else if (liftActivates && fingerAtScreenEdge) {
       LogUtils.v(TAG, "Not activating: the finger lifted at the edge of the screen");
     } else if (liftActivates && heldToCancel) {
       LogUtils.v(TAG, "Not activating: the finger was held on the item to cancel");
@@ -755,6 +780,7 @@ public class FocusProcessorForTapAndTouchExploration {
   public boolean liftActivates() {
     return mayBeLiftToType
         && !isSplitTap
+        && !typesOnHoverExit(lastFocusableNodeBeingTouched)
         && ((isEnableLiftToType() && supportsLiftToType(lastFocusableNodeBeingTouched))
             || shouldLiftToActivate(lastFocusableNodeBeingTouched));
   }
