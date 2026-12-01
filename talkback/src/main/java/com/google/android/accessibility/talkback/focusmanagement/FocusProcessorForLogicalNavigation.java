@@ -4756,15 +4756,17 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
-   * With any typing method but double-tap, a swipe from the keyboard goes on in the app from the
-   * text field being typed in, rather than through the keyboard.
+   * With any typing method but double-tap, a swipe from a key of the keyboard goes on in the app
+   * from the text field being typed in, rather than through the keyboard. A swipe from an item of a
+   * list or grid in the keyboard, such as a word suggestion or an emoji, moves through the list.
    */
   private AccessibilityNodeInfoCompat textFieldForKeyAfterTyping(
       AccessibilityNodeInfoCompat pivot, NavigationAction navigationAction) {
     if (!swipesFromKeysStayInApp(typingMethod, swipesThroughKeys)
         || navigationAction.actionType != NavigationAction.DIRECTIONAL_NAVIGATION
         || !TraversalStrategyUtils.isLogicalDirection(navigationAction.searchDirection)
-        || !isInKeyboard(pivot)) {
+        || !isInKeyboard(pivot)
+        || AccessibilityNodeInfoUtils.isInCollection(pivot)) {
       return pivot;
     }
     @Nullable AccessibilityNodeInfoCompat field =
