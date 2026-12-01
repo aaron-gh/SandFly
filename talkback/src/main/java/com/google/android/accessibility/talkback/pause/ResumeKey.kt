@@ -38,40 +38,43 @@ enum class ResumeKey(val value: String, val keyCode: Int, val presses: Int) {
   val isLongPress: Boolean
     get() = presses == LONG
 
+  /** Whether a press of [keyCode] can resume SandFly; never for [NONE]. */
+  fun matches(keyCode: Int): Boolean = this != NONE && keyCode == this.keyCode
+
   companion object {
     /** The choice stored as [value], or the default, three presses of volume down. */
     @JvmStatic
-    fun from(value: String?): ResumeKey = entries.firstOrNull { it.value == value } ?: VOLUME_DOWN_TRIPLE
+    fun from(value: String?): ResumeKey =
+      entries.firstOrNull { it.value == value } ?: VOLUME_DOWN_TRIPLE
+
+    /** Whether [keyCode] is volume up or volume down, the only keys a choice can match. */
+    @JvmStatic
+    fun isVolumeKey(keyCode: Int): Boolean =
+      keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
   }
 }
 
 /**
- * Detects [presses] quick presses of a key. Each press must come within [maxGapMs] of the one
- * before.
+ * Detects a series of exactly [presses] quick presses of a key, so that pressing a volume key more
+ * times to change the volume doesn't count. Each press must come within [maxGapMs] of the one
+ * before; the series ends when no press follows within [maxGapMs].
  */
-class MultiPressDetector(private val maxGapMs: Long = MAX_GAP_MS) {
+class MultiPressDetector(val maxGapMs: Long) {
   private var count = 0
   private var lastPressTime = 0L
 
   /**
-   * Records a key press at [time], in milliseconds. Returns true on press number [presses] of a
-   * quick series, and starts counting again.
+   * Records a key press at [time], in milliseconds. Returns true when it is press number [presses]
+   * of a quick series: the series counts if no further press follows within [maxGapMs]. A further
+   * press returns false, and the series goes on counting.
    */
   fun onPress(time: Long, presses: Int): Boolean {
     count = if (count > 0 && time - lastPressTime in 0..maxGapMs) count + 1 else 1
     lastPressTime = time
-    if (count >= presses) {
-      count = 0
-      return true
-    }
-    return false
+    return presses > 0 && count == presses
   }
 
   fun reset() {
     count = 0
-  }
-
-  private companion object {
-    const val MAX_GAP_MS = 600L
   }
 }
