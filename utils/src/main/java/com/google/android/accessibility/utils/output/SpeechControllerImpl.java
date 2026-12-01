@@ -2070,7 +2070,6 @@ public class SpeechControllerImpl implements SpeechController {
       boolean notifyObserver,
       boolean interruptItemsThatCanIgnoreInterrupts,
       boolean holdForPause) {
-    OutputMirror.speechInterrupted();
     if (mHandler.getLooper().isCurrentThread()) {
       interruptFromHandlerThread(
           stopTtsSpeechCompletely,
@@ -2104,6 +2103,8 @@ public class SpeechControllerImpl implements SpeechController {
       clearCurrentAndQueuedUtterances(notifyObserver);
     }
     LogUtils.v(TAG, "interruptInternal, stopTtsSpeechCompletely=" + stopTtsSpeechCompletely);
+    // Only once speech stops: an interruption that leaves the current speech going isn't one.
+    OutputMirror.speechInterrupted();
 
     clearUtteranceRangeStartCallbacks();
     // The interrupted utterances don't start.
