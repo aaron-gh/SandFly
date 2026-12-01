@@ -217,7 +217,10 @@ class CommandMenuFragment :
     if (node is CommandMenus.Submenu) actions += R.string.menu_open to { open(node) }
     if (index > 0) actions += R.string.action_move_up to { move(nodes, index, -1) }
     if (index < nodes.size - 1) actions += R.string.action_move_down to { move(nodes, index, 1) }
-    actions += R.string.menu_move_to to { moveTo(index, node) }
+    val destinations = CommandMenus.destinations(requireContext(), prefs, place, node)
+    if (destinations.isNotEmpty()) {
+      actions += R.string.menu_move_to to { moveTo(index, node, destinations) }
+    }
     if (node is CommandMenus.Submenu) {
       actions += R.string.menu_rename to { renameSubmenu(index, node) }
       actions += R.string.menu_delete to { confirmDeleteSubmenu(index, node) }
@@ -243,9 +246,13 @@ class CommandMenuFragment :
     return true
   }
 
-  private fun moveTo(index: Int, node: CommandMenus.Node) {
+  private fun moveTo(
+    index: Int,
+    node: CommandMenus.Node,
+    destinations: List<CommandMenus.Destination> = CommandMenus.destinations(requireContext(), prefs, place, node),
+  ) {
+    if (destinations.isEmpty()) return
     val context = requireContext()
-    val destinations = CommandMenus.destinations(context, prefs, place, node)
     choose(getString(R.string.menu_move_to), destinations.map { it.path }) { chosen ->
       val destination = destinations[chosen]
       if (CommandMenus.moveTo(context, prefs, place, index, destination.place)) {
@@ -337,14 +344,18 @@ class CommandMenuFragment :
       // Rows are reused for other preferences, so every bind replaces all the actions.
       val row = holder.itemView
       setMoveActions(row, index, nodes.size) { move(nodes, index, it) }
-      val moveToText = getString(R.string.menu_move_to)
-      ViewCompat.replaceAccessibilityAction(
-        row,
-        AccessibilityActionCompat(R.id.accessibility_custom_action_3, moveToText),
-        moveToText,
-      ) { _, _ ->
-        moveTo(index, node)
-        true
+      if (CommandMenus.destinations(context, prefs, place, node).isNotEmpty()) {
+        val moveToText = getString(R.string.menu_move_to)
+        ViewCompat.replaceAccessibilityAction(
+          row,
+          AccessibilityActionCompat(R.id.accessibility_custom_action_3, moveToText),
+          moveToText,
+        ) { _, _ ->
+          moveTo(index, node)
+          true
+        }
+      } else {
+        ViewCompat.removeAccessibilityAction(row, R.id.accessibility_custom_action_3)
       }
       val removeText =
         getString(if (node is CommandMenus.Submenu) R.string.menu_delete else R.string.quick_settings_remove)
@@ -474,6 +485,14 @@ class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_c
         )
       }
       group.setCollapsible(getString(R.string.category_collapsed), getString(R.string.category_expanded))
+    }
+    SettingsSearch.addSearchItem(screen) {
+      SettingsSearch.searchRows(
+        this,
+        { it.key?.startsWith("pref_menu_add_row_") == true },
+      ) { row ->
+        row.performClick()
+      }
     }
   }
 
