@@ -17,9 +17,11 @@
 package com.google.android.accessibility.talkback.gesture
 
 import android.content.Context
+import android.os.Looper
 import android.os.SystemClock
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -30,6 +32,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -76,6 +79,41 @@ class QuickTasksTest {
     // A gesture taken out of Quick Tasks ends them.
     assertNull(QuickTasks.action(up, now))
     assertNull(QuickTasks.action(threeFingerUp, now))
+  }
+
+  @Test
+  fun twoFingerSwipesAreTakenOnlyWhileQuickTasksWithOneAreOn() {
+    val changes = mutableListOf<Boolean>()
+    QuickTasks.setTwoFingerSwipesListener { changes.add(it) }
+    try {
+      assertFalse(QuickTasks.takesTwoFingerSwipes())
+      QuickTasks.start(context) {}
+      assertTrue(QuickTasks.takesTwoFingerSwipes())
+      // A gesture that isn't one of them ends Quick Tasks.
+      assertNull(QuickTasks.action(threeFingerUp, SystemClock.uptimeMillis()))
+      assertFalse(QuickTasks.takesTwoFingerSwipes())
+      assertEquals(listOf(true, false), changes)
+
+      // Without two-finger swipes, Quick Tasks leave them to the app.
+      val twoFingerUp = context.getString(R.string.pref_shortcut_2finger_swipe_up_key)
+      val twoFingerDown = context.getString(R.string.pref_shortcut_2finger_swipe_down_key)
+      for (key in listOf(twoFingerUp, twoFingerDown)) {
+        QuickTasks.setRowValue(context, prefs, QuickTasks.rowKey(key), GestureProfiles.DEFAULT_VALUE)
+      }
+      QuickTasks.start(context) {}
+      assertFalse(QuickTasks.takesTwoFingerSwipes())
+      QuickTasks.stop()
+      assertEquals(listOf(true, false), changes)
+
+      // Running out of time ends them too.
+      QuickTasks.reset(prefs)
+      QuickTasks.start(context) {}
+      shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(QuickTasks.TIMEOUT_MS + 100))
+      assertFalse(QuickTasks.takesTwoFingerSwipes())
+      assertEquals(listOf(true, false, true, false), changes)
+    } finally {
+      QuickTasks.setTwoFingerSwipesListener(null)
+    }
   }
 
   @Test

@@ -24,6 +24,7 @@ import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import java.util.function.Consumer
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -33,7 +34,8 @@ import org.json.JSONObject
  * default, one finger up and down changes the speech volume, right and left the speech rate; two
  * fingers up repeat the last thing spoken, down spell it; a two-finger tap hides or shows the
  * screen. Each of them gives another [TIMEOUT_MS]. Any other gesture ends Quick Tasks and runs its
- * own command; running out of time ends them with a vibration.
+ * own command; running out of time ends them with a vibration. Two-finger swipes among them are
+ * taken while Quick Tasks are on, also where Handle two-finger swipes in SandFly is off.
  */
 object QuickTasks {
 
@@ -63,10 +65,16 @@ object QuickTasks {
 
   @Volatile private var tasks: Map<String, String> = emptyMap()
   @Volatile private var until = 0L
+  // Whether the Quick Tasks started last have a two-finger swipe or two-finger angle gesture.
+  @Volatile private var hasTwoFingerSwipe = false
+  // Told on the main thread when Quick Tasks start or stop taking two-finger swipes.
+  private var twoFingerSwipesListener: Consumer<Boolean>? = null
+  private var takingTwoFingerSwipes = false
   private var onTimeout: Runnable? = null
   private val timeout = Runnable {
     if (until != 0L) {
       until = 0L
+      setTakingTwoFingerSwipes(false)
       val callback = onTimeout
       onTimeout = null
       callback?.run()
@@ -136,8 +144,35 @@ object QuickTasks {
   fun start(context: Context, onTimeout: Runnable) {
     // Read each time, as the Quick Tasks screen can change them.
     tasks = read(context, SharedPreferencesUtils.getSharedPreferences(context))
+    val twoFingerKeys = GestureShortcutMapping.twoFingerSwipeKeys(context)
+    hasTwoFingerSwipe = tasks.keys.any { it in twoFingerKeys }
     this.onTimeout = onTimeout
     extend(SystemClock.uptimeMillis())
+    setTakingTwoFingerSwipes(hasTwoFingerSwipe)
+  }
+
+  /**
+   * Whether Quick Tasks are on and have a two-finger swipe, so that two-finger swipes are taken
+   * from the app while they are on.
+   */
+  @JvmStatic
+  fun takesTwoFingerSwipes(): Boolean = hasTwoFingerSwipe && isActive(SystemClock.uptimeMillis())
+
+  /**
+   * Sets [listener], or none for null, told on the main thread when Quick Tasks start or stop
+   * taking two-finger swipes, such as to switch Android's two-finger passthrough.
+   */
+  @JvmStatic
+  fun setTwoFingerSwipesListener(listener: Consumer<Boolean>?) {
+    twoFingerSwipesListener = listener
+    takingTwoFingerSwipes = false
+  }
+
+  private fun setTakingTwoFingerSwipes(taking: Boolean) {
+    if (taking != takingTwoFingerSwipes) {
+      takingTwoFingerSwipes = taking
+      twoFingerSwipesListener?.accept(taking)
+    }
   }
 
   /** Whether Quick Tasks are on. */
@@ -177,6 +212,7 @@ object QuickTasks {
     until = 0L
     onTimeout = null
     handler.removeCallbacks(timeout)
+    setTakingTwoFingerSwipes(false)
   }
 
   private fun extend(now: Long) {

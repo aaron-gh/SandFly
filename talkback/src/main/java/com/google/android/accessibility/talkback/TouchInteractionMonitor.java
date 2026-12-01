@@ -384,6 +384,8 @@ public class TouchInteractionMonitor
   private int endsWithoutClear = 0;
   // Whether a finger went down, as Android reported to SandFly, since touch interacting began.
   private boolean fingerDownWhileInteracting = false;
+  // Whether two-finger swipes go to the app, as Handle two-finger swipes in SandFly sets them.
+  private boolean twoFingerPassthroughSetting = false;
   // A list of motion events that should be queued until a pending transition has taken place.
   private final Queue<MotionEvent> queuedMotionEvents = new LinkedList<>();
   // Whether this monitor is waiting for a state transition.
@@ -1020,6 +1022,7 @@ public class TouchInteractionMonitor
       fingerDownWhileInteracting = true;
     }
     if (action == ACTION_DOWN) {
+      applyTwoFingerPassthrough();
       twoStrokeSwipes.onTouchDown();
       // A touch whose end was not seen counts as ended without an edge menu.
       closeEdgeSubmenusAfterOtherTouch();
@@ -2991,7 +2994,19 @@ public class TouchInteractionMonitor
   }
 
   public void setTwoFingerPassthroughEnabled(boolean mode) {
+    twoFingerPassthroughSetting = mode;
     gestureDetector.setTwoFingerPassthroughEnabled(mode);
+  }
+
+  /**
+   * At the first finger of a touch, gives two-finger swipes to SandFly while Quick Tasks with a
+   * two-finger swipe are on, and back to the app otherwise, where Handle two-finger swipes in
+   * SandFly is off.
+   */
+  private void applyTwoFingerPassthrough() {
+    if (twoFingerPassthroughSetting) {
+      gestureDetector.setTwoFingerPassthroughEnabled(!QuickTasks.takesTwoFingerSwipes());
+    }
   }
 
   public void setServiceHandlesDoubleTap(boolean mode) {

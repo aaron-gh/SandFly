@@ -231,6 +231,7 @@ import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.gesture.KeyboardExploration;
 import com.google.android.accessibility.talkback.gesture.KeyboardHover;
 import com.google.android.accessibility.talkback.gesture.PowerCommands;
+import com.google.android.accessibility.talkback.gesture.QuickTasks;
 import com.google.android.accessibility.talkback.gesture.SyntheticTouches;
 import com.google.android.accessibility.talkback.gesture.TextTraversalTracker;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
@@ -1146,6 +1147,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     unlockedBootHandler.removeCallbacks(checkUnlockedBoot);
     AppGestures.setFrontAppRefresh(null);
     AppGestures.setSystemUiActive(null);
+    QuickTasks.setTwoFingerSwipesListener(null);
     if (userInterface != null) {
       userInterface.unregisterAllListeners();
     }
@@ -2875,6 +2877,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     SettingsProfiles.preload(this);
     AppGestures.setFrontAppRefresh(this::updateFrontApp);
     AppGestures.setSystemUiActive(this::isSystemUiActive);
+    QuickTasks.setTwoFingerSwipesListener(this::onQuickTasksTakeTwoFingerSwipes);
     EventId talkbackOnEventId =
         Performance.getInstance().onHintEventReceived(Performance.HINT_SUB_TYPE_TALKBACK_ON);
 
@@ -6392,6 +6395,21 @@ public class TalkBackService extends AccessibilityServiceCompat
           .returnFeedback(
               Performance.EVENT_ID_UNTRACKED, Feedback.passThroughMode(DISABLE_PASSTHROUGH));
     }
+  }
+
+  /**
+   * Gives two-finger swipes to SandFly while Quick Tasks with a two-finger swipe are on, and back
+   * to the app when they end, where Handle two-finger swipes in SandFly is off and Android detects
+   * the gestures. SandFly's own gesture detection switches at the first finger of each touch.
+   */
+  private void onQuickTasksTakeTwoFingerSwipes(boolean taking) {
+    if (prefs == null
+        || !FeatureSupport.isMultiFingerGestureSupported()
+        || shouldUseTalkbackGestureDetection()
+        || GestureLayout.handlesTwoFingerSwipes(prefs)) {
+      return;
+    }
+    requestServiceFlag(AccessibilityServiceInfo.FLAG_REQUEST_2_FINGER_PASSTHROUGH, !taking);
   }
 
   protected boolean shouldUseTalkbackGestureDetection() {

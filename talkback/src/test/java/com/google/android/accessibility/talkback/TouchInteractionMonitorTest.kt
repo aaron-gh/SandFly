@@ -33,6 +33,7 @@ import android.os.SystemClock
 import android.view.Display
 import android.view.MotionEvent
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
+import com.google.android.accessibility.talkback.gesture.QuickTasks
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_CLOCKWISE
 import android.view.MotionEvent.ACTION_DOWN
 import android.view.MotionEvent.ACTION_MOVE
@@ -378,6 +379,41 @@ class TouchInteractionMonitorTest {
       assertEquals(listOf(true, false), lockChanges)
     } finally {
       TouchLock.stop()
+    }
+  }
+
+  @Test
+  fun quickTasksWithATwoFingerSwipeTakeTwoFingerSwipesFromTheNextTouch() {
+    fun twoFingerPassthrough(): Boolean {
+      val detector =
+        TouchInteractionMonitor::class.java.getDeclaredField("gestureDetector").apply {
+          isAccessible = true
+        }.get(monitor) as GestureManifold
+      return detector.isTwoFingerPassthroughEnabled
+    }
+    try {
+      stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+      touchAt(ACTION_DOWN, 160f, 200f, 0)
+      touchAt(ACTION_UP, 160f, 200f, 50)
+      runUntil(100)
+      assertEquals(true, twoFingerPassthrough())
+
+      // The default Quick Tasks have two-finger swipe up and down.
+      QuickTasks.start(service) {}
+      assertEquals(true, twoFingerPassthrough())
+      touchAt(ACTION_DOWN, 160f, 200f, 200)
+      runUntil(210)
+      assertEquals(false, twoFingerPassthrough())
+      touchAt(ACTION_UP, 160f, 200f, 250)
+
+      QuickTasks.stop()
+      touchAt(ACTION_DOWN, 160f, 200f, 400)
+      runUntil(410)
+      assertEquals(true, twoFingerPassthrough())
+      touchAt(ACTION_UP, 160f, 200f, 450)
+      runUntil(500)
+    } finally {
+      QuickTasks.stop()
     }
   }
 
