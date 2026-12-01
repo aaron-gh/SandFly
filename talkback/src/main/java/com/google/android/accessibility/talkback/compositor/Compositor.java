@@ -43,6 +43,7 @@ import com.google.android.accessibility.utils.input.TextEventInterpretation;
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech.SpeechParam;
 import com.google.android.accessibility.utils.output.FeedbackItem;
 import com.google.android.accessibility.utils.output.LanguageSwitch;
+import com.google.android.accessibility.utils.output.OutputMute;
 import com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
 import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
 import com.google.android.accessibility.utils.output.SpeechController;
@@ -319,6 +320,9 @@ public class Compositor {
         @Nullable EventId eventId,
         Bundle speechParams,
         LoadSpeechResultNotifier statusNotifier);
+
+    /** Whether voice feedback is off, so that speech is dropped with its completion. */
+    boolean isMute();
   }
 
   /** Limited-scope interface to map an event to text for announcement. */
@@ -571,7 +575,9 @@ public class Compositor {
     SpeakOptions speakOptions = null;
     int earcon = eventFeedback.earcon();
     int actionsEarcon = eventFeedback.actionsEarcon();
-    boolean actionsAfterSpeech = actionsEarcon != -1 && eventFeedback.actionsEarconAfterSpeech();
+    boolean actionsAfterSpeech =
+        playsActionsEarconAfterSpeech(
+            actionsEarcon, eventFeedback.actionsEarconAfterSpeech(), isSpeechMuted());
     if (earcon != -1) {
       if (speakOptions == null) {
         speakOptions = SpeakOptions.create();
@@ -740,6 +746,28 @@ public class Compositor {
     }
     return AppSpeechFilter.alwaysMutes(source, packageName)
         || (active && AppSpeechFilter.mutes(source, packageName));
+  }
+
+  /**
+   * Whether the Actions available sound {@code actionsEarcon} plays once the speech has been
+   * spoken, as {@code afterSpeech} sets, rather than with the other sounds. With speech muted, the
+   * speech and the completion that would play it are dropped.
+   */
+  @VisibleForTesting
+  static boolean playsActionsEarconAfterSpeech(
+      int actionsEarcon, boolean afterSpeech, boolean speechMuted) {
+    return actionsEarcon != -1 && afterSpeech && !speechMuted;
+  }
+
+  /** Whether speech is dropped as it is spoken: voice feedback is off or a script mutes speech. */
+  private boolean isSpeechMuted() {
+    if (OutputMute.isSpeechMuted()) {
+      return true;
+    }
+    if (speechController != null) {
+      return speechController.isMute();
+    }
+    return speaker != null && speaker.isMute();
   }
 
   /**

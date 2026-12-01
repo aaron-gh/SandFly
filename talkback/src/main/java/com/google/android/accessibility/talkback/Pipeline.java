@@ -224,6 +224,11 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
                   eventId, Feedback.synthesize(text, speechParams, statusNotifier).build());
           execute(feedback);
         }
+
+        @Override
+        public boolean isMute() {
+          return speechController.isMute();
+        }
       };
 
   public Compositor.Speaker getSpeaker() {
@@ -239,6 +244,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
   private final Mappers mappers;
   private final Actors actors;
   private final SpeechObserver speechObserver;
+  private final SpeechController speechController;
   private final UserInterface userInterface;
   private final DiagnosticOverlayControllerImpl diagnosticOverlayController;
   private final Compositor compositor;
@@ -293,6 +299,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
     actors.setUserInterface(userInterface);
 
     feedbackDelayer = new FeedbackDelayer(this, actors);
+    this.speechController = speechController;
     speechObserver = new SpeechObserver(proximitySensorMonitor, speechController);
   }
 
