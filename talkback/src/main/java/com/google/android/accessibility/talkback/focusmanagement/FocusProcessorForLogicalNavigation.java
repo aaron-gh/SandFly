@@ -4898,7 +4898,7 @@ public class FocusProcessorForLogicalNavigation {
    * with left or right scroll or page actions, or a collection of one row.
    */
   @VisibleForTesting
-  static boolean scrollsSideways(AccessibilityNodeInfoCompat node) {
+  public static boolean scrollsSideways(AccessibilityNodeInfoCompat node) {
     int role = Role.getRole(node);
     if (role == Role.ROLE_PAGER || role == Role.ROLE_HORIZONTAL_SCROLL_VIEW) {
       return true;

@@ -17,6 +17,11 @@
 package com.google.android.accessibility.talkback.gesture
 
 import android.accessibilityservice.AccessibilityService
+import android.graphics.Rect
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
+import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForLogicalNavigation
+import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 
 /**
  * The direction of the swipe a scroll command sends to the lock screen or the home screen, which
@@ -59,5 +64,67 @@ object ScrollSwipeDirection {
    * two fingers up for Scroll back in the BlackBerry layout.
    */
   @JvmStatic
-  fun forCommand(named: Int, gestureId: Int): Int = if (named != NONE) named else ofGesture(gestureId)
+  fun forCommand(named: Int, gestureId: Int): Int =
+    if (named != NONE) named else ofGesture(gestureId)
+
+  /**
+   * Whether [node] is a list the home app shows, such as its apps list, widget list or settings,
+   * where scroll commands scroll instead of sending a swipe: it is shown, scrolls up and down and
+   * covers half of the window [windowArea] pixels in size or more. Home screen pages scroll
+   * sideways, and list widgets on them cover less.
+   */
+  @JvmStatic
+  fun isHomeAppList(node: AccessibilityNodeInfoCompat, windowArea: Long): Boolean {
+    if (windowArea <= 0 || !node.isVisibleToUser || !isVerticalList(node)) return false
+    val bounds = Rect()
+    node.getBoundsInScreen(bounds)
+    return bounds.width().toLong() * bounds.height() * 2 >= windowArea
+  }
+
+  /**
+   * Whether [node] scrolls up and down: it takes a scroll up, scroll down, page up or page down
+   * action, or it is a collection that scrolls forward or back and not sideways. A view that only
+   * scrolls forward or back with no collection, such as a launcher's home screen pages, doesn't
+   * count.
+   */
+  @JvmStatic
+  fun isVerticalList(node: AccessibilityNodeInfoCompat): Boolean {
+    if (
+      AccessibilityNodeInfoUtils.supportsAnyAction(
+        node,
+        AccessibilityActionCompat.ACTION_SCROLL_UP.id,
+        AccessibilityActionCompat.ACTION_SCROLL_DOWN.id,
+        AccessibilityActionCompat.ACTION_PAGE_UP.id,
+        AccessibilityActionCompat.ACTION_PAGE_DOWN.id,
+      )
+    ) {
+      return true
+    }
+    val forward = AccessibilityActionCompat.ACTION_SCROLL_FORWARD.id
+    val backward = AccessibilityActionCompat.ACTION_SCROLL_BACKWARD.id
+    return node.collectionInfo != null &&
+      AccessibilityNodeInfoUtils.supportsAnyAction(node, forward, backward, forward, backward) &&
+      !FocusProcessorForLogicalNavigation.scrollsSideways(node)
+  }
+
+  /**
+   * Whether [node] is shown and can scroll its content up, toward its end, as Scroll up does: it
+   * takes a page down or scroll down action, or scrolls forward and not sideways. On the lock
+   * screen, such a notification list scrolls instead of the swipe that shows the PIN.
+   */
+  @JvmStatic
+  fun scrollsTowardEnd(node: AccessibilityNodeInfoCompat): Boolean {
+    if (!node.isVisibleToUser) return false
+    val pageDown = AccessibilityActionCompat.ACTION_PAGE_DOWN.id
+    val scrollDown = AccessibilityActionCompat.ACTION_SCROLL_DOWN.id
+    if (
+      AccessibilityNodeInfoUtils.supportsAnyAction(node, pageDown, scrollDown, pageDown, scrollDown)
+    ) {
+      return true
+    }
+    return AccessibilityNodeInfoUtils.supportsAction(
+      node,
+      AccessibilityActionCompat.ACTION_SCROLL_FORWARD.id,
+    ) && !FocusProcessorForLogicalNavigation.scrollsSideways(node)
+  }
 }

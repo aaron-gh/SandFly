@@ -800,20 +800,25 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_back))) {
       // At the top of a list, scrolling back pulls it down to refresh, as two fingers do.
       result =
-          pullToRefresh.pullIfAtTop(eventId)
+          swipeForVerticalScroll(action)
+              || pullToRefresh.pullIfAtTop(eventId)
               || pipeline.returnFeedback(eventId, Feedback.focusDirection(PREVIOUS_PAGE))
               || swipeSidewaysForPageScroll(action);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_forward))) {
       result =
-          pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE))
+          swipeForVerticalScroll(action)
+              || pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE))
               || swipeSidewaysForPageScroll(action);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_up))) {
       // Scroll up moves the content up, toward the end of the list.
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_UP));
+      result =
+          swipeForVerticalScroll(action)
+              || pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_UP));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_down))) {
       // Scroll down moves the content down, toward the top, where it pulls the list to refresh.
       result =
-          pullToRefresh.pullIfAtTop(eventId)
+          swipeForVerticalScroll(action)
+              || pullToRefresh.pullIfAtTop(eventId)
               || pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_DOWN));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_left))) {
       result =
@@ -1880,9 +1885,6 @@ public class GestureController {
         GestureShortcutMapping.getGestureString(service, gestureId),
         action);
     stopSpeechForGesture(action, eventId);
-    if (swipeForVerticalScroll(action, gestureId)) {
-      return;
-    }
     GestureSpeechTiming.onGesture(action);
     if (TutorialHooks.onGesture(gestureId, action)) {
       return;
@@ -1935,19 +1937,25 @@ public class GestureController {
    * or VoiceOver's Three-finger swipe up, send two fingers up on the lock screen to unlock it or
    * show the PIN, pattern or password, and one finger up on the launcher to open its apps list.
    * Scroll down, and the two on a swipe down, send one finger down on the launcher, which opens the
-   * notification shade where the launcher does that. A swipe up or down with another command runs
-   * that command. Returns whether the swipe was sent.
+   * notification shade where the launcher does that. The launcher's lists, such as its apps list,
+   * and a lock screen list that can scroll up scroll as in other apps; see {@link
+   * SwipeUp#verticalScrollSwipe}. Runs only for the gesture being performed, after the tutorial and
+   * scripts had it, not for keys or other commands. Returns whether the swipe was sent.
    */
-  private boolean swipeForVerticalScroll(@Nullable String action, int gestureId) {
-    int direction = homeScreenSwipeDirection(action, gestureId);
+  private boolean swipeForVerticalScroll(String action) {
+    if (performingGestureId == NO_GESTURE) {
+      return false;
+    }
+    int direction = homeScreenSwipeDirection(action, performingGestureId);
     if (direction != ScrollSwipeDirection.UP && direction != ScrollSwipeDirection.DOWN) {
       return false;
     }
     boolean up = direction == ScrollSwipeDirection.UP;
+    int target = swipeUp.verticalScrollSwipe(up);
     boolean sent;
-    if (up && swipeUp.isLockScreenShown()) {
+    if (target == SwipeUp.LOCK_SCREEN) {
       sent = swipeUp.swipeUp(/* fingers= */ 2);
-    } else if (swipeUp.isHomeScreenShown()) {
+    } else if (target == SwipeUp.HOME_SCREEN) {
       sent = up ? swipeUp.swipeUp(/* fingers= */ 1) : swipeUp.swipeDown();
     } else {
       sent = false;

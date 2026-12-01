@@ -68,7 +68,9 @@ object HomeScreenPages {
     return coversWindow(node) ||
       AccessibilityNodeInfoUtils.hasMatchingDescendant(
         node,
-        Filter.node { it.isVisibleToUser && AccessibilityNodeInfoUtils.isAccessibilityFocusable(it) },
+        Filter.node {
+          it.isVisibleToUser && AccessibilityNodeInfoUtils.isAccessibilityFocusable(it)
+        },
       )
   }
 
@@ -109,7 +111,11 @@ object HomeScreenPages {
    */
   @VisibleForTesting
   @JvmStatic
-  fun isHomeApp(packageName: CharSequence?, launchers: Set<String>, resolvedHome: String?): Boolean {
+  fun isHomeApp(
+    packageName: CharSequence?,
+    launchers: Set<String>,
+    resolvedHome: String?,
+  ): Boolean {
     val name = packageName?.toString() ?: return false
     if (name == ANDROID_PACKAGE) return false
     return name in launchers || name == resolvedHome
