@@ -118,6 +118,7 @@ Temat dźwiękowy to zestaw dźwięków i wibracji zastępujących wbudowane syg
 Ekran **Dźwięk i wibracje** > **Tematy dźwiękowe** składa się z poniższych części.
 
 - **Nowy temat dźwiękowy** tworzy temat. Zobacz [](#sound-themes-create).
+- **Generate a theme** tworzy dźwięki nowego tematu na podstawie opisu. Zobacz [](#sound-themes-generate).
 - **Zainstalowane tematy** pokazują wszystkie tematy. Używany temat ma odpowiednie oznaczenie w podsumowaniu.
 - Grupa **Ustawienia tematu** wraz z nazwą aktywnego tematu zawiera ustawienia dźwięków kontrolek oraz listę dźwięków. Zobacz [](#sound-control-sounds) i [](#sound-themes-replace).
 - **Zainstaluj temat** pozwala wybrać **Z pliku**, **Z linku** lub **Ze źródła**. Zobacz [](#sound-themes-install).
@@ -186,6 +187,19 @@ Jeśli folder zostanie usunięty albo SandFly nie może go już odczytać, syste
 6. Wybierz **Zapisz**, aby zapisać i włączyć temat, albo **Zapisz jako plik tematu**, aby zapisać go jako ZIP bez włączania.
 
 Aby wyjść bez zapisu, wróć i wybierz **Odrzuć**. Przycisk **Edytuj dalej** wraca do tematu. Jeśli zostawisz **Dźwięki i wibracje kontrolek** bez zmian, SandFly włączy je podczas zapisu tematu zawierającego dźwięki kontrolek.
+
+#### Wygeneruj temat dźwiękowy {#sound-themes-generate}
+
+**Generate a theme** tworzy dźwięki nowego tematu na podstawie opisu. Używana usługa AI (zobacz [](#descriptions-ai-services)) pisze prompt dla każdego dźwięku, a ElevenLabs Sound Effects generuje dźwięki na Twoim własnym koncie ElevenLabs. Żądania trafiają z telefonu bezpośrednio do ElevenLabs. SandFly przycina każdy dźwięk do mniej więcej dwukrotnej długości własnego dźwięku i ustawia ten sam poziom.
+
+1. Otwórz **Dźwięk i wibracje** > **Tematy dźwiękowe** > **Generate a theme**.
+2. Wybierz **Theme description** i opisz dźwięki, na przykład „miękkie stuknięcia w drewno”.
+3. Wybierz **ElevenLabs API key** i wpisz klucz swojego konta ElevenLabs. **Get a key** otwiera stronę kluczy API ElevenLabs.
+4. W grupach dźwięków, takich jak **Navigation** i **Edge gestures**, zaznacz dźwięki do wygenerowania. **Select all** i **Select none** zaznaczają wszystkie dźwięki grupy.
+5. Ustaw **Sounds not generated** na **SandFly sounds** lub **No sound**.
+6. Wybierz **Generate**. Podsumowanie pokazuje liczbę dźwięków i przybliżoną liczbę kredytów ElevenLabs.
+
+SandFly tworzy jeden temat i otwiera listę wygenerowanych dźwięków. Dźwięk odtwarza się, gdy otrzyma fokus ułatwień dostępu, i ponownie po wybraniu. **Change sound** w menu działań pyta, co zmienić, i generuje dźwięk ponownie. **Generate again** generuje dźwięk ponownie z tym samym promptem. **Save** zapisuje temat i go włącza. Temat zawiera plik `NOTICE.txt` z promptami. Warunki ElevenLabs określają, jak można używać wygenerowanych dźwięków i je udostępniać.
 
 #### Pliki tematów {#sound-themes-files}
 

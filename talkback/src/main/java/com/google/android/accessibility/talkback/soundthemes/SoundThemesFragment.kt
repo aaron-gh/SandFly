@@ -129,6 +129,14 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     val active = SoundThemes.active(context, prefs)
 
     screen.addPreference(action(context, getString(R.string.theme_create), null) { createTheme() })
+    screen.addPreference(
+      AccessibilitySuitePreference(context).apply {
+        title = getString(R.string.theme_generator_title)
+        fragment = GenerateThemeFragment::class.java.name
+        isPersistent = false
+        isIconSpaceReserved = false
+      }
+    )
 
     val installed = category(context, getString(R.string.sound_themes_installed_category))
     screen.addPreference(installed)

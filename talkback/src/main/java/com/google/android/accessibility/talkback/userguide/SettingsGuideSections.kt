@@ -76,6 +76,8 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.preference.base.SoundAndVibrationFragment" to "sound",
       "$TALKBACK.soundthemes.SoundThemesFragment" to "sound-themes",
       "$TALKBACK.soundthemes.ThemeSoundsFragment" to "sound-themes-replace",
+      "$TALKBACK.soundthemes.GenerateThemeFragment" to "sound-themes-generate",
+      "$TALKBACK.soundthemes.GeneratedThemeFragment" to "sound-themes-generate",
       "$TALKBACK.scripting.SoundThemeSourcesFragment" to "sound-themes-install",
       "$TALKBACK.scripting.SoundThemeSourceFragment" to "sound-themes-install",
       "$TALKBACK.individualfeedback.IndividualFeedbackFragment" to "sound-individual",
