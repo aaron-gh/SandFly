@@ -34,6 +34,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
@@ -416,7 +417,10 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : Tal
       dialog()
         .setTitle(title)
         .apply { if (message != null) setMessage(message) }
-        .setView(layout)
+        // The controls scroll, so that a dialog shorter than them, with the keyboard shown or a
+        // large font, doesn't cut off the second field and the checkboxes. Screen readers skip
+        // controls that are cut off.
+        .setView(ScrollView(context).apply { addView(layout) })
         .setPositiveButton(android.R.string.ok, null)
         .setNegativeButton(android.R.string.cancel, null)
         .create()
