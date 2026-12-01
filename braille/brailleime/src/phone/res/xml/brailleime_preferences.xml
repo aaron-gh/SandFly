@@ -12,6 +12,10 @@
         android:title="@string/review_all_gestures_title" />
 
     <Preference
+        android:key="@string/pref_brailleime_one_handed_gestures"
+        android:title="@string/one_handed_gestures_title" />
+
+    <Preference
         android:key="@string/pref_brailleime_translator_codes_preferred"
         android:summary="%s"
         android:title="@string/preferred_languages_title" />
@@ -51,6 +55,10 @@
         android:key="@string/pref_brailleime_accumulate_mode"
         android:summary="@string/summary_pref_accumulate_presses"
         android:title="@string/title_pref_accumulate_presses" />
+
+    <SwitchPreferenceCompat
+        android:key="@string/pref_brailleime_one_dot_at_a_time"
+        android:title="@string/title_pref_one_dot_at_a_time" />
 
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_quick_calibration"

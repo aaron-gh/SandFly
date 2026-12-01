@@ -361,6 +361,9 @@ class BrailleScreenInput(
           .setReverseDots(BrailleUserPreferences.readReverseDotsMode(service))
           .setFlipDotsVertically(BrailleUserPreferences.readFlipDotsVertically(service))
           .setBrailleType(BrailleUserPreferences.getCurrentTypingLanguageType(service))
+          .setSlateLayout(
+            BrailleInputOptions.SlateLayout.of(BrailleUserPreferences.readLayoutMode(service))
+          )
           .setTutorialMode(false)
           .build(),
         isTabletop(orientator),

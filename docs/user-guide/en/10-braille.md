@@ -29,11 +29,15 @@ The first time the keyboard opens, a tutorial starts. To open the keyboard witho
 
 #### Hold the device {#braille-keyboard-hold}
 
-You can type in three ways, set in **Braille** > **Braille keyboard** > **Layout**:
+You can type in five ways, set in **Braille** > **Braille keyboard** > **Layout**:
 
 - **Adapt to how you hold the device**: SandFly uses screen-away mode while you hold the device up with the screen facing away from you, and tabletop mode while it lies flat. This is the default on phones.
 - **Screen-away mode**: hold the device with the screen away from you, and type with the fingers of both hands on the back edges.
 - **Tabletop mode**: lay the device flat on a table in front of you. This is the default on tablets.
+- **Slate and stylus mode**: hold the device upright with the screen facing you, or lay it flat. The dots are in two columns down the screen: 4, 5 and 6 on the left and 1, 2 and 3 on the right, from top to bottom, as a cell is written with a slate and stylus. With eight-dot braille, dot 8 is under dot 6 and dot 7 under dot 3.
+- **Reverse slate and stylus mode**: as slate and stylus mode, with 1, 2 and 3 on the left and 4, 5 and 6 on the right, as a cell is read.
+
+In the slate and stylus modes, the dots stay where they are drawn on the screen as displayed: they don't turn with the device, calibration and dot tracking don't move them, and swipes go the way they look on the screen. Cells are built one dot at a time, and the keyboard uses the one-handed gestures; see [](#braille-keyboard-type).
 
 SandFly keeps the dots under your fingers whichever way you hold the device, with auto-rotate on or off. See [](#braille-keyboard-orientation).
 
@@ -42,6 +46,10 @@ SandFly keeps the dots under your fingers whichever way you hold the device, wit
 Touch the dots of a cell at the same time, then lift your fingers. SandFly types the character and reads it, as set in **Typing** > **Keyboard echo** > **Braille keyboard**.
 
 With **Braille** > **Braille keyboard** > **Include all pressed dots** on, each dot that you touch is part of the cell, even if you lift it before you touch the other dots. It's on by default.
+
+With **Braille** > **Braille keyboard** > **Build cells one dot at a time** on, a touch adds its dots to the cell instead of typing it, and SandFly says the dots, such as "dots 1 4". Touching a dot again takes it away. Swipe right, the default space gesture, to type the cell; with no dots, it types a space. Swipe left, the default delete gesture, to clear the cell; SandFly says "No dots". Any other gesture types the cell before it acts. It's off by default. With a slate and stylus mode, cells are always built this way.
+
+With a slate and stylus mode, or **Build cells one dot at a time** on, the keyboard uses **Braille** > **Braille keyboard** > **One-handed gestures** in place of its other gestures, as only one hand is on the screen. They start as the default swipes of one, two and three fingers. Four-finger swipes up, down, right and left switch to the next braille table, switch to the next braille mode, start or stop dictation and search emoji. The other actions of gestures with held dots, such as moving by word or line, selecting, cutting, copying and pasting, are unassigned: assign them on the **One-handed gestures** screen, which takes swipes of up to four fingers.
 
 The braille keyboard has its own gestures. The most common, with the default gestures:
 

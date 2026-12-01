@@ -115,12 +115,18 @@ public class BrailleInputPlaneTablet extends BrailleInputPlane {
 
   @Override
   BrailleInputPlaneResult createSwipe(Swipe swipe) {
+    if (isSlate()) {
+      return createSlateSwipe(swipe);
+    }
     return BrailleInputPlaneResult.createSwipe(getReorientedSwipe(swipe));
   }
 
   @Override
   BrailleInputPlaneResult createDotHoldAndSwipe(
       Swipe swipe, BrailleCharacter heldBrailleCharacter) {
+    if (isSlate()) {
+      return createSlateDotHoldAndSwipe(swipe, heldBrailleCharacter);
+    }
     return BrailleInputPlaneResult.createDotHoldAndDotSwipe(
         getReorientedSwipe(swipe), heldBrailleCharacter);
   }
@@ -132,6 +138,9 @@ public class BrailleInputPlaneTablet extends BrailleInputPlane {
 
   @Override
   PointF getCaptionCenterPoint(Size screenSize) {
+    if (isSlate()) {
+      return new PointF(screenSize.getWidth() / 2.0f, screenSize.getHeight() / 2.0f);
+    }
     PointF pointF = new PointF();
     pointF.x = screenSize.getWidth() / 2.0f;
     pointF.y = isTableTopMode ? screenSize.getHeight() / 3.0f : screenSize.getHeight() / 2.0f;

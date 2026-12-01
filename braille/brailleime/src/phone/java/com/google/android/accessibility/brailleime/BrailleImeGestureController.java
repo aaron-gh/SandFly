@@ -17,7 +17,11 @@
 package com.google.android.accessibility.brailleime;
 
 import android.content.Context;
+import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
 import com.google.android.accessibility.braille.common.BrailleImeAction;
+import com.google.android.accessibility.braille.common.BrailleUserPreferences;
+import com.google.android.accessibility.braille.common.TalkBackSpeaker;
+import com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils;
 import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
 import com.google.android.accessibility.brailleime.BrailleImeVibrator.VibrationType;
 import com.google.android.accessibility.brailleime.analytics.BrailleImeAnalytics;
@@ -35,6 +39,13 @@ public class BrailleImeGestureController {
   private final Context context;
   private final BrailleImeActor brailleImeActor;
   private BrailleImeAnalytics brailleImeAnalytics;
+
+  /**
+   * The cell being built with Build cells one dot at a time on: each tap adds its dots, or takes
+   * away dots already in it; the space gesture types it, the delete gesture clears it, and other
+   * gestures type it before they act.
+   */
+  private BrailleCharacter pendingCell = BrailleCharacter.EMPTY_CELL;
 
   public BrailleImeGestureController(Context context, BrailleImeActor brailleImeActor) {
     this.context = context;
@@ -65,6 +76,25 @@ public class BrailleImeGestureController {
   }
 
   public String performTyping(BrailleCharacter brailleChar) {
+    if (BrailleUserPreferences.readBuildsCells(context)) {
+      pendingCell = new BrailleCharacter((byte) (pendingCell.toByte() ^ brailleChar.toByte()));
+      BrailleImeVibrator.getInstance(context).vibrate(VibrationType.BRAILLE_COMMISSION);
+      String dots =
+          pendingCell.isEmpty()
+              ? context.getString(R.string.braille_cell_no_dots)
+              : BrailleTranslateUtils.getDotsText(context.getResources(), pendingCell);
+      BrailleCommonTalkBackSpeaker.getInstance().speak(dots, TalkBackSpeaker.AnnounceType.INTERRUPT);
+      return null;
+    }
+    return typeCell(brailleChar);
+  }
+
+  /** Forgets the cell being built, as the keyboard closes or the field changes. */
+  public void resetCell() {
+    pendingCell = BrailleCharacter.EMPTY_CELL;
+  }
+
+  private String typeCell(BrailleCharacter brailleChar) {
     String result = brailleImeActor.performTyping(brailleChar);
     brailleImeAnalytics.logTotalBrailleCharCount(1);
     BrailleImeVibrator.getInstance(context).vibrate(VibrationType.BRAILLE_COMMISSION);
@@ -73,8 +103,12 @@ public class BrailleImeGestureController {
   }
 
   private boolean performAction(Gesture gesture) {
-    List<BrailleImeAction> currentActions = BrailleImeGestureAction.getAction(context, gesture);
-    List<BrailleImeAction> defaultActions = BrailleImeGestureAction.getDefaultAction(gesture);
+    // With a slate layout or cells built one dot at a time, one hand is on the screen.
+    boolean oneHanded = BrailleUserPreferences.readOneHandedGestures(context);
+    List<BrailleImeAction> currentActions =
+        BrailleImeGestureAction.getAction(context, gesture, oneHanded);
+    List<BrailleImeAction> defaultActions =
+        BrailleImeGestureAction.getDefaultAction(gesture, oneHanded);
     // Use the root one.
     Optional<BrailleImeAction> optionalBrailleImeAction =
         currentActions.stream().filter(action -> action.equals(action.getRootAction())).findFirst();
@@ -83,6 +117,23 @@ public class BrailleImeGestureController {
       return false;
     }
     BrailleImeAction action = optionalBrailleImeAction.get();
+    if (!pendingCell.isEmpty()) {
+      BrailleCharacter cell = pendingCell;
+      pendingCell = BrailleCharacter.EMPTY_CELL;
+      if (action == BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM) {
+        BrailleImeVibrator.getInstance(context)
+            .vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+        BrailleCommonTalkBackSpeaker.getInstance()
+            .speak(
+                context.getString(R.string.braille_cell_no_dots),
+                TalkBackSpeaker.AnnounceType.INTERRUPT);
+        return true;
+      }
+      typeCell(cell);
+      if (action == BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM) {
+        return true;
+      }
+    }
     // Checked before the action runs, because the action changes the text.
     boolean nothingToDelete =
         (action == BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM

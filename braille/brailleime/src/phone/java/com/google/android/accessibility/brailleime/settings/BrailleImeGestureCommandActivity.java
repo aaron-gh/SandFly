@@ -112,10 +112,15 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
     private Handler handler;
     private int orientation;
 
+    /** Whether this is the list of one-handed gestures. */
+    private boolean oneHanded;
+
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
       getPreferenceManager().setSharedPreferencesName(BRAILLE_SHARED_PREFS_FILENAME);
       Category category = (Category) getActivity().getIntent().getSerializableExtra(CATEGORY);
+      oneHanded =
+          getActivity().getIntent().getBooleanExtra(BrailleImeGestureActivity.ONE_HANDED, false);
       PreferenceSettingsUtils.addPreferencesFromResource(this, R.xml.brailleime_gesture_commands);
       getActivity().setTitle(category.getTitle(getResources()));
 
@@ -151,7 +156,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
         for (SupportedCommand command : filteredCommands) {
           Preference preference = new Preference(getContext());
           preference.setTitle(command.getActionDescription(getContext()));
-          preference.setSummary(command.getGestureDescription(getContext()));
+          preference.setSummary(command.getGestureDescription(getContext(), oneHanded));
           // setEnabled is to gray out preference. In older design, it's not gray out.
           preference.setEnabled(
               !FeatureFlagReader.useGestureCustomization(getContext()) || command.isEditable());
@@ -188,14 +193,17 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
         orientation = getResources().getConfiguration().orientation;
         keyboardView = new AccessibilityOverlayKeyboardView(getContext(), keyboardViewCallback);
         customGesturedialog = new CustomGestureDialog(getContext(), customGestureDialogCallback);
+        customGesturedialog.setOneHanded(oneHanded);
         changeGestureDialog = new ChangeGestureDialog(getContext(), changeGestureDialogCallback);
         customGestureTalkBackOffDialog =
             new CustomGestureTalkBackOffDialog(getContext(), talkbackOffDialogCallback);
         customGestureTooFewTouchPointsDialog =
             new CustomGestureTooFewTouchPointsDialog(getContext());
         resetToDefaultDialog = new ResetToDefaultDialog(getContext(), resetToDefaultDialogCallback);
+        resetToDefaultDialog.setOneHanded(oneHanded);
         mirroredGestureDialog =
             new MirroredGestureDialog(getContext(), mirroredGestureDialogCallback);
+        mirroredGestureDialog.setOneHanded(oneHanded);
       }
     }
 
@@ -229,6 +237,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       keyboardView.setWindowManager(talkBackForBrailleIme.getWindowManager());
       keyboardView.createViewContainer();
       keyboardView.createAndAddCustomGestureView(customGestureCallback);
+      keyboardView.getCustomGestureView().setOneHanded(oneHanded);
       showPerformGestureHint();
       handler.sendEmptyMessageDelayed(MSG_GESTURE_TIMEOUT, CUSTOM_GESTURE_TIMEOUT.toMillis());
       handler.sendEmptyMessageDelayed(
@@ -255,18 +264,20 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
     }
 
     private void writeGestureAction(BrailleImeAction action, List<String> gestures) {
-      BrailleUserPreferences.writeGestureAction(getContext(), new Pair<>(action, gestures));
+      BrailleUserPreferences.writeGestureAction(
+          getContext(), new Pair<>(action, gestures), oneHanded);
       List<BrailleImeAction> sameActions = getActionWithSameRoot(action);
       for (BrailleImeAction sameAction : sameActions) {
-        BrailleUserPreferences.writeGestureAction(getContext(), new Pair<>(sameAction, gestures));
+        BrailleUserPreferences.writeGestureAction(
+            getContext(), new Pair<>(sameAction, gestures), oneHanded);
       }
     }
 
     private void resetGestureAction(BrailleImeAction action) {
-      BrailleUserPreferences.resetGestureAction(getContext(), action);
+      BrailleUserPreferences.resetGestureAction(getContext(), action, oneHanded);
       List<BrailleImeAction> sameActions = getActionWithSameRoot(action);
       for (BrailleImeAction sameAction : sameActions) {
-        BrailleUserPreferences.resetGestureAction(getContext(), sameAction);
+        BrailleUserPreferences.resetGestureAction(getContext(), sameAction, oneHanded);
       }
     }
 
@@ -276,7 +287,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
         return;
       }
       for (BrailleImeAction oldAction : otherActions) {
-        List<Gesture> gestures = BrailleImeGestureAction.getGesture(getContext(), oldAction);
+        List<Gesture> gestures = BrailleImeGestureAction.getGesture(getContext(), oldAction, oneHanded);
         gestures.remove(gesture);
         writeGestureAction(
             oldAction,
@@ -375,14 +386,14 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
 
     private ImmutableList<BrailleImeAction> getOtherAction(Gesture gesture) {
       List<BrailleImeAction> brailleImeActionList =
-          BrailleImeGestureAction.getAction(getContext(), gesture);
+          BrailleImeGestureAction.getAction(getContext(), gesture, oneHanded);
       return brailleImeActionList.stream()
           .filter(action -> !action.equals(brailleImeAction))
           .collect(toImmutableList());
     }
 
     private boolean closeKeyboard(Swipe swipe) {
-      if (!BrailleImeGestureAction.getGesture(getContext(), HIDE_KEYBOARD).contains(swipe)) {
+      if (!BrailleImeGestureAction.getGesture(getContext(), HIDE_KEYBOARD, oneHanded).contains(swipe)) {
         return false;
       }
       keyboardView.tearDown();
@@ -401,7 +412,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           command -> {
             Preference preference = findPreference(action.name());
             if (preference != null) {
-              preference.setSummary(command.getGestureDescription(getContext()));
+              preference.setSummary(command.getGestureDescription(getContext(), oneHanded));
             }
           });
     }
@@ -413,7 +424,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           .noneMatch(
               command ->
                   !command.isEditable()
-                      && command.getBrailleImeGesture(getContext()).contains(gesture));
+                      && command.getBrailleImeGesture(getContext(), oneHanded).contains(gesture));
     }
 
     private String getLayoutMode() {
@@ -568,7 +579,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           @Override
           public void onReset() {
             List<Gesture> defaultGestures =
-                BrailleImeGestureAction.getDefaultGesture(brailleImeAction);
+                BrailleImeGestureAction.getDefaultGesture(brailleImeAction, oneHanded);
             for (Gesture gesture : defaultGestures) {
               if (gesture.equals(UNASSIGNED_GESTURE)) {
                 continue;

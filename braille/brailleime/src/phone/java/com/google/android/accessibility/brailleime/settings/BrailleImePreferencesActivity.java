@@ -220,6 +220,12 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
         Preference seeAllActionPref =
             findPreference(getString(R.string.pref_brailleime_review_all_gestures));
         seeAllActionPref.setIntent(new Intent(getContext(), BrailleImeGestureActivity.class));
+        // The gestures of the slate layouts and of cells built one dot at a time.
+        Preference oneHandedPref =
+            findPreference(getString(R.string.pref_brailleime_one_handed_gestures));
+        oneHandedPref.setIntent(
+            new Intent(getContext(), BrailleImeGestureActivity.class)
+                .putExtra(BrailleImeGestureActivity.ONE_HANDED, true));
       }
 
       {
@@ -284,6 +290,19 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
         dotTrackingPref.setOnPreferenceClickListener(
             preference -> {
               BrailleUserPreferences.writeDotTracking(
+                  getContext(), ((SwitchPreferenceCompat) preference).isChecked());
+              return true;
+            });
+      }
+
+      {
+        // Build cells one dot at a time preference.
+        SwitchPreferenceCompat oneDotPref =
+            findPreference(getString(R.string.pref_brailleime_one_dot_at_a_time));
+        oneDotPref.setChecked(BrailleUserPreferences.readOneDotAtATime(getContext()));
+        oneDotPref.setOnPreferenceClickListener(
+            preference -> {
+              BrailleUserPreferences.writeOneDotAtATime(
                   getContext(), ((SwitchPreferenceCompat) preference).isChecked());
               return true;
             });

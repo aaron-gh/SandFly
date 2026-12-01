@@ -21,6 +21,14 @@ public class ResetToDefaultDialog extends CommonDialog {
     void onReset();
   }
 
+  /** Whether the dialog is about the one-handed gestures. */
+  private boolean oneHanded;
+
+  /** Sets whether the dialog is about the one-handed gestures. */
+  public void setOneHanded(boolean oneHanded) {
+    this.oneHanded = oneHanded;
+  }
+
   public ResetToDefaultDialog(Context context, ButtonClickListener callback) {
     this.context = context;
     this.callback = callback;
@@ -41,7 +49,7 @@ public class ResetToDefaultDialog extends CommonDialog {
                 context.getString(
                     R.string.reset_to_default_dialog_message,
                     getCombinedGestureDescription(
-                        context, BrailleImeGestureAction.getDefaultGesture(action))))
+                        context, BrailleImeGestureAction.getDefaultGesture(action, oneHanded))))
             .setPositiveButton(
                 R.string.reset_to_default_dialog_positive_button,
                 (dialogInterface, i) -> callback.onReset())

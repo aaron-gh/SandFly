@@ -69,6 +69,14 @@ public class CustomGestureView extends FrameLayout
     void onDetectionChanged(boolean isTabletop);
   }
 
+  /** Whether the gesture recorded is one of the one-handed gestures, which are swipes only. */
+  private boolean oneHanded;
+
+  /** Sets whether the gesture recorded is one of the one-handed gestures. */
+  public void setOneHanded(boolean oneHanded) {
+    this.oneHanded = oneHanded;
+  }
+
   public CustomGestureView(
       Context context, CustomGestureCallback customGestureCallback, Size screenSize) {
     super(context);
@@ -230,7 +238,7 @@ public class CustomGestureView extends FrameLayout
 
         @Override
         public boolean onSwipeProduced(Swipe swipe) {
-          if (!isValid(swipe)) {
+          if (!isValid(swipe, oneHanded)) {
             return onInvalidGesture();
           }
           return customGestureCallback.onSwipeProduced(swipe);
@@ -238,7 +246,7 @@ public class CustomGestureView extends FrameLayout
 
         @Override
         public boolean onDotHoldAndDotSwipe(DotHoldSwipe dotHoldSwipe) {
-          if (!isValid(dotHoldSwipe)) {
+          if (!isValid(dotHoldSwipe, oneHanded)) {
             return onInvalidGesture();
           }
           return customGestureCallback.onDotHoldAndDotSwipe(dotHoldSwipe);
