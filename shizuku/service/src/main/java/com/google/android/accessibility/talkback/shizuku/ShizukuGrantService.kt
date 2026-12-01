@@ -109,7 +109,8 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
 
   private fun inject(event: InputEvent): String? =
     try {
-      val injected = inputManager().let { (manager, inject) -> inject.invoke(manager, event, INJECT_ASYNC) }
+      val injected =
+        inputManager().let { (manager, inject) -> inject.invoke(manager, event, INJECT_ASYNC) }
       if (injected == false) "Not injected" else null
     } catch (e: InvocationTargetException) {
       e.targetException.toString()
@@ -117,9 +118,11 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
       e.toString()
     }
 
-  override fun watchVibrations(watcher: IVibrationWatcher?): String? = remote.watchVibrations(watcher)
+  override fun watchVibrations(watcher: IVibrationWatcher?): String? =
+    remote.watchVibrations(watcher)
 
-  override fun captureAudio(excludeUid: Int): ParcelFileDescriptor? = remote.captureAudio(excludeUid)
+  override fun captureAudio(excludeUid: Int): ParcelFileDescriptor? =
+    remote.captureAudio(excludeUid)
 
   override fun stopAudioCapture() = remote.stopAudioCapture()
 

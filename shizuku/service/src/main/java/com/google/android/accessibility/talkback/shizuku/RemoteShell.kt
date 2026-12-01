@@ -178,10 +178,14 @@ internal class RemoteShell(private val context: () -> Context?) {
   fun captureAudio(excludeUid: Int): ParcelFileDescriptor? {
     stopAudioCapture()
     val context = context() ?: return null
+    var policy: Any? = null
+    var record: AudioRecord? = null
+    var pipe: Array<ParcelFileDescriptor>? = null
     return try {
       val rules = Class.forName("android.media.audiopolicy.AudioMixingRule\$Builder")
       val builder = rules.getConstructor().newInstance()
-      val addRule = rules.getMethod("addRule", AudioAttributes::class.java, Int::class.javaPrimitiveType)
+      val addRule =
+        rules.getMethod("addRule", AudioAttributes::class.java, Int::class.javaPrimitiveType)
       for (usage in CAPTURED_USAGES) {
         addRule.invoke(builder, AudioAttributes.Builder().setUsage(usage).build(), RULE_MATCH_USAGE)
       }
@@ -201,39 +205,51 @@ internal class RemoteShell(private val context: () -> Context?) {
           .setChannelMask(AudioFormat.CHANNEL_IN_STEREO)
           .build()
       val mix = mix(rule, format, ROUTE_FLAG_LOOP_BACK_RENDER)
-      val policy = register(context, mix) ?: return null
-      val record = recordSink(context, mix, format) ?: policy.javaClass.getMethod("createAudioRecordSink", mix.javaClass).invoke(policy, mix) as AudioRecord
-      record.startRecording()
-      Log.i(TAG, "Recording what other apps play, state ${record.recordingState}")
-      capturePolicy = policy
-      val (read, write) = ParcelFileDescriptor.createPipe()
-      captureThread =
+      val registered = register(context, mix) ?: return null
+      policy = registered
+      val recorder =
+        recordSink(context, mix, format)
+          ?: registered.javaClass
+            .getMethod("createAudioRecordSink", mix.javaClass)
+            .invoke(registered, mix) as AudioRecord
+      record = recorder
+      recorder.startRecording()
+      Log.i(TAG, "Recording what other apps play, state ${recorder.recordingState}")
+      val (read, write) = ParcelFileDescriptor.createPipe().also { pipe = it }
+      val thread =
         Thread(
-            {
-              val out = ParcelFileDescriptor.AutoCloseOutputStream(write)
-              val buffer = ByteArray(SAMPLE_RATE / 100 * 4)
-              try {
-                while (!Thread.currentThread().isInterrupted) {
-                  val count = record.read(buffer, 0, buffer.size)
-                  if (count < 0) break
-                  if (count > 0) out.write(buffer, 0, count)
-                }
-              } catch (e: IOException) {
-                // SandFly closed the pipe.
-              } finally {
-                record.release()
-                try {
-                  out.close()
-                } catch (e: IOException) {}
-                unregisterIfCurrent(policy)
+          {
+            val out = ParcelFileDescriptor.AutoCloseOutputStream(write)
+            val buffer = ByteArray(SAMPLE_RATE / 100 * 4)
+            try {
+              while (!Thread.currentThread().isInterrupted) {
+                val count = recorder.read(buffer, 0, buffer.size)
+                if (count < 0) break
+                if (count > 0) out.write(buffer, 0, count)
               }
-            },
-            "RemoteAudioCapture",
-          )
-          .also { it.start() }
+            } catch (e: IOException) {
+              // SandFly closed the pipe.
+            } finally {
+              recorder.release()
+              try {
+                out.close()
+              } catch (e: IOException) {}
+              unregisterIfCurrent(registered)
+            }
+          },
+          "RemoteAudioCapture",
+        )
+      thread.start()
+      // Set once the thread runs: its end waits for this lock and then unregisters the policy.
+      capturePolicy = registered
+      captureThread = thread
       read
     } catch (e: Throwable) {
-      Log.w(TAG, "Audio capture failed", (e as? java.lang.reflect.InvocationTargetException)?.targetException ?: e)
+      Log.w(TAG, "Audio capture failed", cause(e))
+      // A failed step leaves no recorder, pipe or policy behind.
+      record?.release()
+      pipe?.forEach { closeQuietly(it) }
+      policy?.let { unregister(it) }
       null
     }
   }
@@ -275,11 +291,18 @@ internal class RemoteShell(private val context: () -> Context?) {
     micPolicy = null
     if (pcm == null) return null
     val context = context() ?: return "No context".also { pcm.close() }
+    var policy: Any? = null
+    var track: AudioTrack? = null
     return try {
       val rules = Class.forName("android.media.audiopolicy.AudioMixingRule\$Builder")
       val builder = rules.getConstructor().newInstance()
-      val addRule = rules.getMethod("addRule", AudioAttributes::class.java, Int::class.javaPrimitiveType)
-      val setPreset = AudioAttributes.Builder::class.java.getMethod("setCapturePreset", Int::class.javaPrimitiveType)
+      val addRule =
+        rules.getMethod("addRule", AudioAttributes::class.java, Int::class.javaPrimitiveType)
+      val setPreset =
+        AudioAttributes.Builder::class.java.getMethod(
+          "setCapturePreset",
+          Int::class.javaPrimitiveType,
+        )
       for (preset in INJECTED_PRESETS) {
         val attributes = AudioAttributes.Builder().also { setPreset.invoke(it, preset) }.build()
         addRule.invoke(builder, attributes, RULE_MATCH_CAPTURE_PRESET)
@@ -292,43 +315,57 @@ internal class RemoteShell(private val context: () -> Context?) {
           .setChannelMask(AudioFormat.CHANNEL_IN_MONO)
           .build()
       val mix = mix(rule, format, ROUTE_FLAG_LOOP_BACK)
-      val policy = register(context, mix) ?: return "Audio policy refused".also { pcm.close() }
-      val track = trackSource(context, mix) ?: policy.javaClass.getMethod("createAudioTrackSource", mix.javaClass).invoke(policy, mix) as AudioTrack
-      track.play()
-      micPolicy = policy
-      micThread =
+      val registered =
+        register(context, mix) ?: return "Audio policy refused".also { pcm.close() }
+      // From here on, a failure unregisters the policy: while it is registered, every app's
+      // microphone recordings get this track instead of the microphone.
+      policy = registered
+      val source =
+        trackSource(context, mix)
+          ?: registered.javaClass
+            .getMethod("createAudioTrackSource", mix.javaClass)
+            .invoke(registered, mix) as AudioTrack
+      track = source
+      source.play()
+      val thread =
         Thread(
-            {
-              val input = ParcelFileDescriptor.AutoCloseInputStream(pcm)
-              val buffer = ByteArray(SAMPLE_RATE / 100 * 2)
+          {
+            val input = ParcelFileDescriptor.AutoCloseInputStream(pcm)
+            val buffer = ByteArray(SAMPLE_RATE / 100 * 2)
+            try {
+              while (!Thread.currentThread().isInterrupted) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                if (count > 0) source.write(buffer, 0, count)
+              }
+            } catch (e: IOException) {
+              // SandFly closed the pipe.
+            } finally {
+              source.release()
               try {
-                while (!Thread.currentThread().isInterrupted) {
-                  val count = input.read(buffer)
-                  if (count < 0) break
-                  if (count > 0) track.write(buffer, 0, count)
-                }
-              } catch (e: IOException) {
-                // SandFly closed the pipe.
-              } finally {
-                track.release()
-                try {
-                  input.close()
-                } catch (e: IOException) {}
-                synchronized(this) {
-                  if (micPolicy === policy) {
-                    unregister(policy)
-                    micPolicy = null
-                  }
+                input.close()
+              } catch (e: IOException) {}
+              synchronized(this) {
+                if (micPolicy === registered) {
+                  unregister(registered)
+                  micPolicy = null
                 }
               }
-            },
-            "RemoteMicrophone",
-          )
-          .also { it.start() }
+            }
+          },
+          "RemoteMicrophone",
+        )
+      thread.start()
+      // Set once the thread runs: its end waits for this lock and then unregisters the policy.
+      micPolicy = registered
+      micThread = thread
       null
     } catch (e: Throwable) {
-      pcm.close()
-      e.toString()
+      Log.w(TAG, "Microphone injection failed", cause(e))
+      track?.release()
+      policy?.let { unregister(it) }
+      closeQuietly(pcm)
+      cause(e).toString()
     }
   }
 
@@ -342,20 +379,33 @@ internal class RemoteShell(private val context: () -> Context?) {
   private fun recordSink(context: Context, mix: Any, format: AudioFormat): AudioRecord? {
     if (android.os.Build.VERSION.SDK_INT < 31) return null
     val attributes = AudioAttributes.Builder()
-    AudioAttributes.Builder::class.java.getMethod("setInternalCapturePreset", Int::class.javaPrimitiveType).invoke(attributes, SOURCE_REMOTE_SUBMIX)
+    AudioAttributes.Builder::class
+      .java
+      .getMethod("setInternalCapturePreset", Int::class.javaPrimitiveType)
+      .invoke(attributes, SOURCE_REMOTE_SUBMIX)
     val addTag = AudioAttributes.Builder::class.java.getMethod("addTag", String::class.java)
     addTag.invoke(attributes, "addr=" + mix.javaClass.getMethod("getRegistration").invoke(mix))
     addTag.invoke(attributes, "fixedVolume")
     val builder = AudioRecord.Builder()
-    AudioRecord.Builder::class.java.getMethod("setAudioAttributes", AudioAttributes::class.java).invoke(builder, attributes.build())
-    return builder.setAudioFormat(format).setContext(context).setBufferSizeInBytes(SAMPLE_RATE * 4 / 10).build()
+    AudioRecord.Builder::class
+      .java
+      .getMethod("setAudioAttributes", AudioAttributes::class.java)
+      .invoke(builder, attributes.build())
+    return builder
+      .setAudioFormat(format)
+      .setContext(context)
+      .setBufferSizeInBytes(SAMPLE_RATE * 4 / 10)
+      .build()
   }
 
   /** The track that feeds [mix]'s recordings, attributed to [context], as [recordSink]. */
   private fun trackSource(context: Context, mix: Any): AudioTrack? {
     if (android.os.Build.VERSION.SDK_INT < 31) return null
     val attributes = AudioAttributes.Builder()
-    AudioAttributes.Builder::class.java.getMethod("setUsage", Int::class.javaPrimitiveType).invoke(attributes, USAGE_VIRTUAL_SOURCE)
+    AudioAttributes.Builder::class
+      .java
+      .getMethod("setUsage", Int::class.javaPrimitiveType)
+      .invoke(attributes, USAGE_VIRTUAL_SOURCE)
     AudioAttributes.Builder::class.java.getMethod("addTag", String::class.java)
       .invoke(attributes, "addr=" + mix.javaClass.getMethod("getRegistration").invoke(mix))
     val format =
@@ -364,9 +414,16 @@ internal class RemoteShell(private val context: () -> Context?) {
         .setSampleRate(SAMPLE_RATE)
         .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
         .build()
-    val builder = AudioTrack.Builder().setAudioAttributes(attributes.build()).setAudioFormat(format).setBufferSizeInBytes(SAMPLE_RATE / 5)
+    val builder =
+      AudioTrack.Builder()
+        .setAudioAttributes(attributes.build())
+        .setAudioFormat(format)
+        .setBufferSizeInBytes(SAMPLE_RATE / 5)
     try {
-      AudioTrack.Builder::class.java.getMethod("setContext", Context::class.java).invoke(builder, context)
+      AudioTrack.Builder::class
+        .java
+        .getMethod("setContext", Context::class.java)
+        .invoke(builder, context)
     } catch (e: NoSuchMethodException) {
       // Before Android 14 the track takes the context's attribution another way.
     }
@@ -389,8 +446,10 @@ internal class RemoteShell(private val context: () -> Context?) {
     val policy = policies.getMethod("build").invoke(builder)!!
     val audioManager = audioManager(context)
     val result =
-      AudioManager::class.java.getMethod("registerAudioPolicy", policy.javaClass).invoke(audioManager, policy)
-        as Int
+      AudioManager::class
+        .java
+        .getMethod("registerAudioPolicy", policy.javaClass)
+        .invoke(audioManager, policy) as Int
     if (result != 0) {
       Log.w(TAG, "Audio policy not registered: $result")
       return null
@@ -409,10 +468,23 @@ internal class RemoteShell(private val context: () -> Context?) {
   private fun unregister(policy: Any) {
     try {
       val audioManager = audioManager(context() ?: return)
-      AudioManager::class.java.getMethod("unregisterAudioPolicy", policy.javaClass).invoke(audioManager, policy)
+      AudioManager::class
+        .java
+        .getMethod("unregisterAudioPolicy", policy.javaClass)
+        .invoke(audioManager, policy)
     } catch (e: Throwable) {
       Log.w(TAG, "Audio policy not unregistered: $e")
     }
+  }
+
+  /** The exception a reflective call threw, rather than its wrapper. */
+  private fun cause(e: Throwable): Throwable =
+    (e as? java.lang.reflect.InvocationTargetException)?.targetException ?: e
+
+  private fun closeQuietly(descriptor: ParcelFileDescriptor) {
+    try {
+      descriptor.close()
+    } catch (e: IOException) {}
   }
 
   // Touches.
