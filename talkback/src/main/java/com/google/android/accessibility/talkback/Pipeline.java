@@ -248,9 +248,9 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
 
   /**
    * Counts cancellations of focus hints by feedback that speaks nothing, such as a key press or a
-   * click. Stopping speech posts the stopped utterance's completion, so the completion can run
-   * after the cancellation that should have dropped its hint. A completion that runs after such a
-   * cancellation doesn't schedule the hint.
+   * click, and by stopping or pausing all speech. Stopping speech posts the stopped utterance's
+   * completion, so the completion can run after the cancellation that should have dropped its
+   * hint. A completion that runs after such a cancellation doesn't schedule the hint.
    */
   private volatile int focusHintCancels = 0;
 
@@ -373,6 +373,11 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
     for (int p = 0; p < parts.size(); ++p) {
       Feedback.Part part = parts.get(p);
 
+      // Speech stopped or paused drops the hint that waits for it, before this part's own hint.
+      if (dropsWaitingHints(part)) {
+        dropWaitingHints(part.senderName());
+      }
+
       // Convert Feedback if this is speak hint
       if ((part.speech() != null)
           && (part.speech().hintSpeakOptions() != null)
@@ -457,6 +462,22 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
       }
     }
     return false;
+  }
+
+  /** Returns whether {@code part} stops or pauses all speech, dropping usage hints that wait. */
+  @VisibleForTesting
+  static boolean dropsWaitingHints(Feedback.Part part) {
+    return part.interruptAllFeedback()
+        || (part.speech() != null
+            && part.speech().action() == Feedback.Speech.Action.PAUSE_OR_RESUME);
+  }
+
+  /**
+   * Drops usage hints that wait for their delay or for the completion of speech that is stopped.
+   */
+  private void dropWaitingHints(@Nullable String senderName) {
+    focusHintCancels++;
+    cancelDelay(Feedback.HINT, /* level= */ 2, senderName);
   }
 
   private static boolean speakUsageHints(Context context) {
@@ -600,12 +621,15 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
 
   public void interruptAllFeedback(boolean stopTtsSpeechCompletely) {
     cancelAllDelays();
+    // The stopped utterance's completion is posted after the delays are cleared.
+    focusHintCancels++;
     actors.interruptAllFeedback(stopTtsSpeechCompletely);
   }
 
   /** Interrupts all feedback, holding low-latency speech mid-word for a pause that follows. */
   public void interruptAllFeedbackHoldingForPause() {
     cancelAllDelays();
+    focusHintCancels++;
     actors.interruptAllFeedbackHoldingForPause();
   }
 
