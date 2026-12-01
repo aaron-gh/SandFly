@@ -118,7 +118,6 @@ Tema suara adalah sekumpulan suara dan getaran yang menggantikan bawaan SandFly.
 **Suara dan getaran** > **Tema suara** memiliki bagian berikut:
 
 - **Buat tema baru**: membuat tema baru. Lihat [](#sound-themes-create).
-- **Generate a theme**: membuat suara tema baru dari sebuah deskripsi. Lihat [](#sound-themes-generate).
 - **Tema terinstal**: setiap tema yang terinstal. Tema yang sedang dipakai menampilkan "Digunakan" pada ringkasannya.
 - **Setelan** diikuti nama tema yang sedang digunakan: setelan suara kontrol dan daftar suara tema tersebut. Lihat [](#sound-control-sounds) dan [](#sound-themes-replace).
 - **Instal tema**: **Dari file**, **Dari tautan**, dan **Dari sebuah sumber**. Lihat [](#sound-themes-install).
@@ -187,19 +186,6 @@ Jika folder dihapus atau SandFly tidak dapat lagi membacanya, pemilih folder aka
 6. Pilih **Simpan** untuk menyimpan tema dan langsung menggunakannya, atau **Simpan sebagai file tema** untuk menyimpannya sebagai file ZIP tanpa langsung menggunakannya.
 
 Untuk keluar tanpa menyimpan, kembali lalu pilih **Buang**. **Lanjutkan mengedit** membawa Anda kembali ke tema. Jika Anda tidak mengubah **Suara dan getaran kontrol**, opsi tersebut akan otomatis diaktifkan bila tema yang disimpan berisi suara kontrol.
-
-#### Membuat tema suara dengan AI {#sound-themes-generate}
-
-**Generate a theme** membuat suara tema baru dari sebuah deskripsi. Layanan AI yang digunakan (lihat [](#descriptions-ai-services)) menulis prompt untuk setiap suara, dan ElevenLabs Sound Effects membuat suaranya dengan akun ElevenLabs Anda sendiri. Permintaan dikirim langsung dari ponsel ke ElevenLabs. SandFly memotong setiap suara hingga kira-kira dua kali panjang suara bawaannya dan menyetelnya ke tingkat yang sama.
-
-1. Buka **Suara dan getaran** > **Tema suara** > **Generate a theme**.
-2. Pilih **Theme description** dan jelaskan suaranya, misalnya "ketukan kayu yang lembut".
-3. Pilih **ElevenLabs API key** dan masukkan kunci akun ElevenLabs Anda. **Get a key** membuka halaman kunci API ElevenLabs.
-4. Pada kelompok suara, seperti **Navigation** dan **Edge gestures**, pilih suara yang akan dibuat. **Select all** dan **Select none** memilih semua suara dalam satu kelompok.
-5. Setel **Sounds not generated** ke **SandFly sounds** atau **No sound**.
-6. Pilih **Generate**. Ringkasannya menunjukkan jumlah suara dan perkiraan kredit ElevenLabs yang digunakan.
-
-SandFly membuat satu tema dan membukanya dalam daftar suara yang dibuat. Suara diputar saat mendapat fokus aksesibilitas, dan sekali lagi saat Anda memilihnya. **Change sound** di menu tindakan menanyakan apa yang ingin diubah, lalu membuat suara itu lagi. **Generate again** membuat suara itu lagi dengan prompt yang sama. **Save** menyimpan tema dan menggunakannya. Tema menyimpan `NOTICE.txt` berisi prompt. Ketentuan ElevenLabs menentukan cara suara yang dibuat boleh digunakan dan dibagikan.
 
 #### File tema {#sound-themes-files}
 

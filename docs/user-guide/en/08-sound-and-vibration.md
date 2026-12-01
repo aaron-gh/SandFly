@@ -118,7 +118,6 @@ A sound theme is a set of sounds and vibrations that replace the built-in ones. 
 **Sound and vibration** > **Sound themes** has these parts:
 
 - **Create new theme**: makes a new theme. See [](#sound-themes-create).
-- **Generate a theme**: generates the sounds of a new theme from a description. See [](#sound-themes-generate).
 - **Installed themes**: each installed theme. The theme in use shows "In use" in its summary.
 - **Settings of** and the name of the theme in use: the control sound settings and the sound list of the theme. See [](#sound-control-sounds) and [](#sound-themes-replace).
 - **Install a theme**: **From a file**, **From a link**, **SandFly directory** and **From a source**. See [](#sound-themes-install).
@@ -197,26 +196,6 @@ If the folder is removed or SandFly can no longer read it, the folder picker ope
 6. Choose **Save** to save the theme and use it, or **Save as a theme file** to save it as a ZIP file without using it.
 
 To leave without saving, go back and choose **Discard**. **Keep editing** returns to the theme. If you leave **Control sounds and vibrations** unchanged, it is turned on when the saved theme has control sounds.
-
-#### Generate a sound theme {#sound-themes-generate}
-
-**Generate a theme** makes the sounds of a new theme from a description. The AI service in use (see [](#descriptions-ai-services)) writes a prompt for each sound, and ElevenLabs Sound Effects generates the sounds on your own ElevenLabs account. Requests go from the phone to ElevenLabs directly. SandFly cuts each sound to about twice the length of its own and sets it to the same level.
-
-1. Go to **Sound and vibration** > **Sound themes** > **Generate a theme**.
-2. Choose **Theme description** and describe the sounds, such as "soft wooden taps and felt knocks".
-3. Choose **ElevenLabs API key** and enter the key of your ElevenLabs account. **Get a key** opens the ElevenLabs API key page.
-4. Under the groups of sounds, such as **Navigation** and **Edge gestures**, select the sounds to generate. **Select all** and **Select none** select every sound of a group. The most frequent sounds are selected at first.
-5. Set **Sounds not generated** to **SandFly sounds** or **No sound**.
-6. Choose **Generate**. Its summary shows the number of sounds and about how many ElevenLabs credits they use.
-
-SandFly makes one theme and opens it in a list of the generated sounds:
-
-- A sound plays when it gets accessibility focus, and again when you choose it.
-- **Change sound**, in the actions menu of a sound, asks what to change, such as "lower and softer". The AI service rewrites the prompt and the sound is generated again.
-- **Generate again**, in the actions menu, generates the sound again from the same prompt.
-- **Save** saves the theme and uses it. To leave without saving, go back and choose **Discard**.
-
-After saving, the theme's sounds can be replaced like those of any theme; see [](#sound-themes-replace). The theme keeps a `NOTICE.txt` with the prompts. ElevenLabs' terms decide how generated sounds may be used and shared.
 
 #### Theme files {#sound-themes-files}
 
