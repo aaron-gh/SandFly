@@ -187,6 +187,14 @@ public class FocusProcessorForLogicalNavigation {
                 }
               });
 
+  /**
+   * Scrollable items that Scroll up, down, left and right may find on the screen when the focused
+   * item doesn't scroll: no sliders, number pickers, date pickers or time pickers, where a scroll
+   * action changes a value. The focused item itself still takes the action.
+   */
+  private static final Filter<AccessibilityNodeInfoCompat> FILTER_NOT_VALUE_CONTROL =
+      Filter.node(node -> !changesValueWhenScrolled(node));
+
   ///////////////////////////////////////////////////////////////////////////////////////////////
   // Member variables
 
@@ -1883,7 +1891,9 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
     AccessibilityNodeInfoCompat root = AccessibilityNodeInfoUtils.getRoot(pivot);
-    if (root != null && AccessibilityNodeInfoUtils.searchFromBfs(root, filter) != null) {
+    if (root != null
+        && AccessibilityNodeInfoUtils.searchFromBfs(root, filter.and(FILTER_NOT_VALUE_CONTROL))
+            != null) {
       return null;
     }
     AccessibilityNodeInfoCompat pager = SidewaysSwipe.pagerHolding(pivot);
@@ -4891,6 +4901,19 @@ public class FocusProcessorForLogicalNavigation {
                   .and(Filter.node(FocusProcessorForLogicalNavigation::scrollsSideways)));
     }
     return new NodeActionFilter(pageAction).or(new NodeActionFilter(scrollAction));
+  }
+
+  /**
+   * Returns whether a scroll action on {@code node} changes a value instead of moving content: a
+   * slider, a number picker, a date picker or a time picker.
+   */
+  @VisibleForTesting
+  static boolean changesValueWhenScrolled(AccessibilityNodeInfoCompat node) {
+    int role = Role.getRole(node);
+    return role == Role.ROLE_SEEK_CONTROL
+        || role == Role.ROLE_NUMBER_PICKER
+        || role == Role.ROLE_DATE_PICKER
+        || role == Role.ROLE_TIME_PICKER;
   }
 
   /**
@@ -9817,8 +9840,14 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
 
-    final Filter<AccessibilityNodeInfoCompat> scrollableFilter =
+    final Filter<AccessibilityNodeInfoCompat> actionFilter =
         getScrollOrPageActionFilter(navigationAction);
+    if (actionFilter == null) {
+      return null;
+    }
+    // A slider or picker away from the focus changes its value for a scroll action.
+    final Filter<AccessibilityNodeInfoCompat> scrollableFilter =
+        actionFilter.and(FILTER_NOT_VALUE_CONTROL);
 
     // Do the first BFS search without considering Pager role, no matter if we want to give pager a
     // lower priority or not. For the case pagerWithLowPriority==true, it only allows to get a pager
