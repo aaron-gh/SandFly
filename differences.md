@@ -803,7 +803,7 @@ TalkBack keeps the screen on only while it speaks the item that focus moved to, 
 
 ### Keep screen on command
 
-TalkBack has no command to keep the screen on. The **Keep screen on or allow screen timeout** command, in the **SandFly** category, keeps the screen from timing out with the same one-pixel window, and announces "Screen kept on" or "Screen timeout allowed". The power key still turns the screen off; the screen is kept on again each time it turns on, also on the lock screen, until the command runs again or SandFly pauses or turns off.
+TalkBack has no command to keep the screen on. The **Keep screen on or allow screen timeout** command, in the **SandFly** category, keeps the screen from timing out with the same one-pixel window, and announces "Screen kept on" or "Screen timeout allowed". The power key still turns the screen off, and on the lock screen the screen times out as usual; after an unlock, the screen is kept on again, until the command runs again or SandFly pauses or turns off.
 
 ### Speech history
 

@@ -45,7 +45,7 @@ To change the sounds for hiding and showing the screen, see [](#sound). To have 
 
 The **Keep screen on or allow screen timeout** command, in the **SandFly** group of commands, stops the screen from turning off after the Android screen timeout, and starts the timeout again. SandFly says "Screen kept on" or "Screen timeout allowed". Assign the command to a gesture, a keyboard shortcut, a volume key press, Quick Tasks or the SandFly menu; see [](#commands).
 
-While the screen is kept on, the power key still turns the screen off. The screen is kept on again, also on the lock screen, each time it turns on, until you run the command again, pause SandFly or turn SandFly off. No permission is needed.
+While the screen is kept on, the power key still turns the screen off. On the lock screen, the screen times out as usual; after you unlock the device, the screen is kept on again, until you run the command again, pause SandFly or turn SandFly off. No permission is needed.
 
 ### Change the screen brightness {#display-brightness}
 

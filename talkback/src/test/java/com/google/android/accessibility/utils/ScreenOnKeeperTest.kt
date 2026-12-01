@@ -325,4 +325,50 @@ class ScreenOnKeeperTest {
 
     assertEquals("kept on for command", keeper.describe())
   }
+
+  @Test
+  fun hold_keepsNothingOnWhileLocked() {
+    keeper.setHeld(true)
+    keeper.setScreenOn(false)
+    keeper.setLocked(true)
+
+    keeper.setScreenOn(true)
+    assertFalse(keeper.isShown)
+    assertTrue(keeper.isHeld)
+    assertEquals("not kept on, removed 0.0 s before", keeper.describe())
+
+    keeper.setLocked(false)
+    assertTrue(keeper.isShown)
+    assertEquals(listOf(true, false, true), shownChanges)
+  }
+
+  @Test
+  fun holdWhileLocked_showsWindowAtUnlock() {
+    keeper.setLocked(true)
+
+    assertTrue(keeper.setHeld(true))
+    assertFalse(keeper.isShown)
+
+    keeper.setLocked(false)
+    assertTrue(keeper.isShown)
+  }
+
+  @Test
+  fun lock_removesHeldWindowAtOnce() {
+    keeper.setHeld(true)
+
+    keeper.setLocked(true)
+
+    assertFalse(keeper.isShown)
+    assertNull(timerAt)
+  }
+
+  @Test
+  fun locked_speechRequestStillShowsWindow() {
+    keeper.setLocked(true)
+
+    keeper.request(KeepScreenOn.SPEECH, 60_000)
+
+    assertTrue(keeper.isShown)
+  }
 }

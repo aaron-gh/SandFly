@@ -28,8 +28,8 @@ import java.util.function.LongSupplier
  * screen is off or while paused are ignored.
  *
  * [setHeld] keeps the window shown with no time limit, for the Keep screen on command, while the
- * screen is on. The hold lasts through screen off, and shows the window again when the screen turns
- * on; pausing ends it.
+ * screen is on and the device is unlocked. The hold lasts through screen off and the lock screen,
+ * and shows the window again once the screen is on and the device unlocked; pausing ends it.
  *
  * Not thread-safe: calls come from one thread.
  */
@@ -56,6 +56,8 @@ class ScreenOnKeeper(
   private var paused = false
   // Whether the Keep screen on command keeps the screen on.
   private var held = false
+  // Whether the device is locked, when the hold doesn't keep the screen on.
+  private var locked = false
   private var shown = false
   // When the window is removed after the last request ended, or NONE.
   private var hideAtMs = NONE
@@ -120,6 +122,20 @@ class ScreenOnKeeper(
     }
   }
 
+  /**
+   * Takes whether the device is locked. While it is, the hold doesn't keep the screen on, so a
+   * screen turned on in a pocket times out.
+   */
+  fun setLocked(locked: Boolean) {
+    if (this.locked == locked) {
+      return
+    }
+    this.locked = locked
+    if (held) {
+      update(immediate = locked)
+    }
+  }
+
   /** Takes whether SandFly is paused. Pausing ends every request and the hold. */
   fun setPaused(paused: Boolean) {
     this.paused = paused
@@ -136,7 +152,8 @@ class ScreenOnKeeper(
   fun describe(): String {
     val now = clock.asLong
     val owners =
-      deadlines.filterValues { it > now }.keys.sorted() + if (held) listOf(COMMAND) else listOf()
+      deadlines.filterValues { it > now }.keys.sorted() +
+        if (held && !locked) listOf(COMMAND) else listOf()
     return when {
       shown && owners.isNotEmpty() -> "kept on for ${owners.joinToString(", ")}"
       shown && hideAtMs != NONE -> "kept on, removed in ${seconds(hideAtMs - now)}"
@@ -155,7 +172,7 @@ class ScreenOnKeeper(
     val now = clock.asLong
     deadlines.values.removeIf { it <= now }
     timer.cancel()
-    val keptOn = held && screenOn && !paused
+    val keptOn = held && screenOn && !paused && !locked
     if (deadlines.isNotEmpty() || keptOn) {
       hideAtMs = NONE
       show(true)

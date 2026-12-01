@@ -52,16 +52,17 @@ object KeepScreenOn {
   @JvmStatic fun screenOffCount(): Int = screenOffCount
 
   /**
-   * Starts keeping the screen on with [window] when asked, while the screen is [screenOn]. Called
-   * on the main thread when the service starts.
+   * Starts keeping the screen on with [window] when asked, while the screen is [screenOn] and the
+   * device is [locked] or not. Called on the main thread when the service starts.
    */
   @JvmStatic
-  fun attach(window: ScreenOnKeeper.Window, screenOn: Boolean) {
+  fun attach(window: ScreenOnKeeper.Window, screenOn: Boolean, locked: Boolean) {
     detach()
     val newTimer = HandlerTimer(handler)
     val newKeeper = ScreenOnKeeper(window, newTimer) { SystemClock.uptimeMillis() }
     newTimer.onTimer = Runnable { if (keeper === newKeeper) newKeeper.onTimer() }
     newKeeper.setScreenOn(screenOn)
+    newKeeper.setLocked(locked)
     noteScreenOn(screenOn)
     timer = newTimer
     keeper = newKeeper
@@ -92,7 +93,8 @@ object KeepScreenOn {
 
   /**
    * Keeps the screen on with no time limit, for the Keep screen on command, or ends that. The hold
-   * lasts through screen off and ends when SandFly pauses or stops. Returns whether the screen is
+   * lasts through screen off, keeps nothing on while the device is locked, and ends when SandFly
+   * pauses or stops. Returns whether the screen is
    * held on now, or null while no window is attached. Called on the main thread.
    */
   @JvmStatic
@@ -117,6 +119,14 @@ object KeepScreenOn {
       screenOffCount++
     }
     screenOn = on
+  }
+
+  /**
+   * Takes whether the device is locked; see [ScreenOnKeeper.setLocked]. Called on the main thread.
+   */
+  @JvmStatic
+  fun setLocked(locked: Boolean) {
+    keeper?.setLocked(locked)
   }
 
   /** Takes whether SandFly is paused. Called on the main thread. */

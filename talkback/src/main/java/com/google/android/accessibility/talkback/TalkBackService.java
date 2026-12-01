@@ -397,6 +397,7 @@ import com.google.android.accessibility.utils.monitor.DisplayMonitor;
 import com.google.android.accessibility.utils.monitor.HeadphoneStateMonitor;
 import com.google.android.accessibility.utils.monitor.InputDeviceMonitor;
 import com.google.android.accessibility.utils.monitor.InputModeTracker;
+import com.google.android.accessibility.utils.monitor.ScreenMonitor;
 import com.google.android.accessibility.utils.monitor.SpeechStateMonitor;
 import com.google.android.accessibility.utils.monitor.TouchMonitor;
 import com.google.android.accessibility.utils.output.ActorStateProvider;
@@ -3712,11 +3713,18 @@ public class TalkBackService extends AccessibilityServiceCompat
           if (!isInteractive) {
             cancelContinuousCopy();
           }
+          if (isInteractive) {
+            // Before the screen state, so the window isn't shown on the lock screen at all.
+            KeepScreenOn.setLocked(ScreenMonitor.isDeviceLocked(this));
+          }
           KeepScreenOn.setScreenOn(isInteractive);
         });
+    ringerModeAndScreenMonitor.addDeviceUnlockedListener(() -> KeepScreenOn.setLocked(false));
     PowerManager powerManager = getSystemService(PowerManager.class);
     KeepScreenOn.attach(
-        new KeepScreenOnWindow(this), powerManager == null || powerManager.isInteractive());
+        new KeepScreenOnWindow(this),
+        powerManager == null || powerManager.isInteractive(),
+        ScreenMonitor.isDeviceLocked(this));
     splitScreen = new SplitScreen(this);
     appSwitcherKeys =
         new AppSwitcherKeys(
