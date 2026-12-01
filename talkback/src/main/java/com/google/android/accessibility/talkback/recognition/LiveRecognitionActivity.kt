@@ -51,6 +51,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
 import androidx.camera.camera2.interop.Camera2Interop
 import androidx.camera.camera2.interop.ExperimentalCamera2Interop
+import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
 import androidx.camera.core.ImageAnalysis
@@ -143,6 +144,19 @@ class LiveRecognitionActivity : ComponentActivity() {
   private var lightListener: SensorEventListener? = null
   private val lightTone = LightTonePlayer()
   private val exposure = CameraExposure()
+  /** The torch check box, or null without a camera flash. */
+  private var torchBox: CheckBox? = null
+  /** The bound camera while it has a flash unit. */
+  private var torchCamera: Camera? = null
+  /** The torch state set by hand while the camera runs, or null to follow [LiveTorch.AUTO_PREF]. */
+  private var manualTorch: Boolean? = null
+  /** Whether the light sensor read dark, for [LiveTorch.AUTO_PREF]. */
+  private var dark = false
+  /** Whether the torch is on, or is turned on when the camera opens. */
+  private var torchLit = false
+  /** Whether Light level or Light level tone was on at the last [reconcile]. */
+  private var lightModes = false
+  private var torchListener: SensorEventListener? = null
   private var spokenLight: Int? = null
   private var pendingLight: Int? = null
   private val speakLight = Runnable {
@@ -228,6 +242,9 @@ class LiveRecognitionActivity : ComponentActivity() {
       // Sent with each request, so recognition keeps running.
       setOnCheckedChangeListener { _, checked -> pointAbove = checked == above.id }
     })
+    if (packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
+      addTorchControls(column)
+    }
     setContentView(ScrollView(this).apply { addView(column); fitsSystemWindows = true })
   }
 
@@ -263,6 +280,31 @@ class LiveRecognitionActivity : ComponentActivity() {
       addView(dictateButton)
     }
     return askPanel
+  }
+
+  /**
+   * The Torch check box, which works while the camera runs, and the Turn on the torch when dark
+   * setting.
+   */
+  private fun addTorchControls(column: LinearLayout) {
+    torchBox = CheckBox(this).apply {
+      setText(R.string.live_recognition_torch)
+      textSize = 20f
+      isEnabled = false
+      setOnClickListener { toggleTorch() }
+    }
+    column.addView(torchBox)
+    column.addView(CheckBox(this).apply {
+      setText(R.string.title_pref_picture_framing_torch)
+      textSize = 20f
+      isChecked = prefs.getBoolean(LiveTorch.AUTO_PREF, false)
+      setOnCheckedChangeListener { _, checked ->
+        prefs.edit { putBoolean(LiveTorch.AUTO_PREF, checked) }
+        if (!checked) dark = false
+        updateTorchSensor()
+        applyTorch()
+      }
+    })
   }
 
   override fun onNewIntent(intent: Intent) {
@@ -307,6 +349,7 @@ class LiveRecognitionActivity : ComponentActivity() {
   }
 
   override fun onDestroy() {
+    stopTorchSensor()
     lightTone.stop()
     describer?.close()
     if (recognizerUsed) recognizer.close()
@@ -494,6 +537,14 @@ class LiveRecognitionActivity : ComponentActivity() {
     val token = ++generation
     LogUtils.i(TAG, "Modes: %s", enabled)
     stopLight()
+    stopTorchSensor()
+    if (torchLit) torchCamera?.cameraControl?.enableTorch(false)
+    torchLit = false
+    torchCamera = null
+    // The torch would change what they measure.
+    val light = !LiveTorch.allowsAuto(enabled)
+    if (light && !lightModes) manualTorch = null
+    lightModes = light
     lightTone.stop()
     TalkBackService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
     describer?.close()
@@ -514,6 +565,11 @@ class LiveRecognitionActivity : ComponentActivity() {
     updateSwitches()
     handler.removeCallbacks(runningCheck)
     window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    if (!resumed || enabled.none { it.usesCamera }) {
+      manualTorch = null
+      dark = false
+    }
+    updateTorchBox()
     if (!resumed || enabled.isEmpty()) {
       status.setText(R.string.live_recognition_camera_off)
       return
@@ -569,6 +625,77 @@ class LiveRecognitionActivity : ComponentActivity() {
     handler.removeCallbacks(speakLight)
     spokenLight = null
     pendingLight = null
+  }
+
+  /** Turns the torch on or off by hand, until the camera stops or a light mode is turned on. */
+  private fun toggleTorch() {
+    if (torchCamera == null) {
+      updateTorchBox()
+      return
+    }
+    manualTorch = !torchLit
+    updateTorchSensor()
+    applyTorch()
+    speakTorch(true)
+  }
+
+  /** Turns the torch on or off as [LiveTorch.isLit] says, while the camera runs with a flash. */
+  private fun applyTorch() {
+    val target = torchCamera ?: return
+    val auto = prefs.getBoolean(LiveTorch.AUTO_PREF, false) && LiveTorch.allowsAuto(enabled)
+    val lit = LiveTorch.isLit(manualTorch, auto, dark)
+    if (lit == torchLit) return
+    torchLit = lit
+    target.cameraControl.enableTorch(lit)
+    updateTorchBox()
+  }
+
+  private fun updateTorchBox() {
+    val box = torchBox ?: return
+    box.isEnabled = torchCamera != null
+    box.isChecked = torchLit
+  }
+
+  private fun speakTorch(interrupt: Boolean) = speak(getString(R.string.live_recognition_mode_state,
+    getString(R.string.live_recognition_torch),
+    getString(if (torchLit) R.string.value_on else R.string.value_off)), interrupt)
+
+  /**
+   * Reads the light sensor while the camera runs with a flash and the torch follows it: with
+   * [LiveTorch.AUTO_PREF] on, not set by hand, and without Light level or Light level tone.
+   */
+  private fun updateTorchSensor() {
+    val follows = torchCamera != null && manualTorch == null && LiveTorch.allowsAuto(enabled) &&
+      prefs.getBoolean(LiveTorch.AUTO_PREF, false)
+    if (!follows) {
+      stopTorchSensor()
+      return
+    }
+    if (torchListener != null) return
+    val manager = sensors ?: return
+    val sensor = manager.getDefaultSensor(Sensor.TYPE_LIGHT) ?: return
+    val listener =
+      object : SensorEventListener {
+        override fun onSensorChanged(event: SensorEvent) {
+          if (torchListener !== this || event.values.isEmpty()) return
+          val now = LiveTorch.isDark(event.values[0], dark)
+          if (now == dark) return
+          dark = now
+          val wasLit = torchLit
+          applyTorch()
+          if (torchLit != wasLit) speakTorch(false)
+        }
+
+        override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {}
+      }
+    if (manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_NORMAL, handler)) {
+      torchListener = listener
+    }
+  }
+
+  private fun stopTorchSensor() {
+    torchListener?.let { sensors?.unregisterListener(it) }
+    torchListener = null
   }
 
   /** Describes frames with what Describe image uses: see [AiBackend]. */
@@ -741,11 +868,21 @@ class LiveRecognitionActivity : ComponentActivity() {
         preview = newPreview
         analysis = newAnalysis
         val camera = provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, newPreview, newAnalysis)
+        if (torchBox != null && camera.cameraInfo.hasFlashUnit()) {
+          torchCamera = camera
+          applyTorch()
+          updateTorchSensor()
+          updateTorchBox()
+        }
         cameraState = camera.cameraInfo.cameraState
         cameraState?.observe(this) { state ->
-          if (generation == token && state.error != null) {
+          if (generation != token) return@observe
+          if (state.error != null) {
             LogUtils.e(TAG, "Camera error %d", state.error!!.code)
             cameraFailed()
+          } else if (state.type == CameraState.Type.OPEN && torchLit) {
+            // The torch can't turn on before the camera is open, and turns off when it closes.
+            camera.cameraControl.enableTorch(true)
           }
         }
       } catch (e: Exception) {

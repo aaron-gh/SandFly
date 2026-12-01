@@ -6901,4 +6901,6 @@
   <string name="title_pref_voice_phrases_not_understood">Save phrases not understood</string>
   <!-- Spoken after the message that a voice command isn't recognized, when it is the 3rd time and the phrase is now listed under Phrases not understood in the Voice commands settings. "Phrases not understood" is the heading of that list. [CHAR LIMIT=NONE] -->
   <string name="voice_phrases_not_understood_listed">Added to Phrases not understood.</string>
+  <!-- Check box on the Live recognition screen, enabled while the camera runs: turns the torch (flashlight) of the rear camera on or off. Also spoken with its state, as "Torch, on". [CHAR LIMIT=NONE] -->
+  <string name="live_recognition_torch">Torch</string>
 </resources>
