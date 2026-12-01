@@ -5053,6 +5053,12 @@
     <!-- Label for the "enable all" button in TalkbackDumpA11yEventActivity. Clicking on the button will toggle all the switches to "on" in DumpA11yEvent preference setting. -->
     <string name="button_enable_all_events">Enable all</string>
 
+    <!-- Command that turns touch exploration off, without a confirmation dialog, and on again. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_explore_by_touch">Turn explore by touch on or off</string>
+    <!-- Spoken when the Turn explore by touch on or off command turns touch exploration on. [CHAR LIMIT=NONE] -->
+    <string name="explore_by_touch_now_on">Explore by touch on</string>
+    <!-- Spoken when the Turn explore by touch on or off command turns touch exploration off. Touch gestures don't work then, so the command must run from a key, or SandFly must be turned off and on. [CHAR LIMIT=NONE] -->
+    <string name="explore_by_touch_now_off">Explore by touch off. To turn it on, run this command with a key, or turn SandFly off and on.</string>
     <!-- Title for the dialog shown when a user attempts to disable Explore by Touch.  -->
     <string name="dialog_title_disable_exploration">Disable Explore by touch?</string>
     <!-- Message for the dialog shown when a user attempts to disable Explore by Touch. -->

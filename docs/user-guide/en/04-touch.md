@@ -72,6 +72,10 @@ SandFly speaks nothing when touch locks automatically.
 
 Scripts can also lock touch for up to 10 seconds; see [](#scripts).
 
+### Turn explore by touch off {#touch-explore-by-touch-off}
+
+The **Turn explore by touch on or off** command, in the **SandFly** category, turns explore by touch off without a confirmation dialog, and on again. While it is off, SandFly keeps speaking, touches go to the apps as with no screen reader on, and touch gestures do nothing. Keys, volume key commands, fingerprint gestures, back tap and shake still work, so assign the command to a volume key press or a keyboard shortcut to turn explore by touch on again; see [](#buttons). Explore by touch is on again when SandFly turns off and on. The **Explore by touch** setting in **Developer settings** doesn't change. The command isn't on watches or TVs.
+
 ### Direct touch {#touch-direct-touch}
 
 Some apps, such as audio games, need touches as they are made, but explore by touch takes the taps and swipes first. With direct touch, SandFly passes touches straight to the apps you choose, while SandFly stays on and keeps speaking. Direct touch needs Android 11 or later and isn't on watches or TVs.

@@ -870,6 +870,12 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** The system feature if the device supports touch screen */
   private boolean supportsTouchScreen = true;
 
+  /**
+   * Whether the Turn explore by touch on or off command turned touch exploration off. It stays off
+   * until the command runs again or SandFly starts again; the setting doesn't change.
+   */
+  private boolean touchExplorationOffByCommand = false;
+
   /** Feature flag from P/H experimentation framework, for using service gesture detection. */
   private boolean gestureDetectionFeatureFlag = true;
 
@@ -4324,6 +4330,8 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     setServiceState(ServiceStateListener.SERVICE_STATE_ACTIVE);
     stopForeground(true);
+    // Touch exploration that the command turned off is on again each time SandFly starts.
+    touchExplorationOffByCommand = false;
 
     AccessibilityServiceInfo info = getServiceInfo();
     if (info == null) {
@@ -5704,8 +5712,9 @@ public class TalkBackService extends AccessibilityServiceCompat
    *     no change to touch exploration state occurred.
    */
   private @Nullable Boolean requestTouchExploration(boolean requestedState) {
-    if (requestedState && PauseController.isPaused()) {
-      // Touch works as if no screen reader is on until Backtalk resumes.
+    if (requestedState && (PauseController.isPaused() || touchExplorationOffByCommand)) {
+      // Touch works as if no screen reader is on until Backtalk resumes, or until the command
+      // turns touch exploration on again.
       requestedState = false;
     }
     requestServiceFlag(
@@ -5713,6 +5722,37 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Touches that are not explored would go to the strip.
     updateLiftCancelStrip();
     return isTouchExplorationEnabled();
+  }
+
+  /**
+   * Turns touch exploration off, or on again, for the Turn explore by touch on or off command.
+   * Turning it on also turns on the Explore by touch setting when that is off. Returns whether
+   * touch exploration is now on, or null when the screen has no touch exploration to change.
+   */
+  public @Nullable Boolean toggleTouchExplorationByCommand() {
+    if (!supportsTouchScreen || FormFactorUtils.isAndroidTv() || isBrailleKeyboardActivated()) {
+      return null;
+    }
+    if (Boolean.TRUE.equals(isTouchExplorationEnabled())) {
+      touchExplorationOffByCommand = true;
+      requestTouchExploration(false);
+      return false;
+    }
+    touchExplorationOffByCommand = false;
+    if (!getBooleanPref(
+        R.string.pref_explore_by_touch_key, R.bool.pref_explore_by_touch_default)) {
+      // Applied when the preferences reload, and below in case they already did.
+      SharedPreferencesUtils.putBooleanPref(
+          prefs, getResources(), R.string.pref_explore_by_touch_key, true);
+    }
+    applyTouchExplorationPreference();
+    return Boolean.TRUE.equals(isTouchExplorationEnabled());
+  }
+
+  /** Whether the Turn explore by touch on or off command has touch exploration off now. */
+  public static boolean isTouchExplorationOffByCommand() {
+    TalkBackService service = getInstance();
+    return service != null && service.touchExplorationOffByCommand;
   }
 
   /** Turns explore by touch on or off as the preference says. */

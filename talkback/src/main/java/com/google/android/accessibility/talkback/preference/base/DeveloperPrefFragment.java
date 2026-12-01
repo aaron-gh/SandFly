@@ -439,8 +439,11 @@ public class DeveloperPrefFragment extends TalkbackBaseFragment {
         SharedPreferencesUtils.getBooleanPref(
             prefs, res, R.string.pref_explore_by_touch_key, R.bool.pref_explore_by_touch_default);
     boolean reflectedState = prefTouchExploration.isChecked();
+    // Touch exploration that the command turned off for now leaves the setting as it is.
     boolean actualState =
-        TalkBackService.isServiceActive() ? isTouchExplorationEnabled(resolver) : requestedState;
+        TalkBackService.isServiceActive() && !TalkBackService.isTouchExplorationOffByCommand()
+            ? isTouchExplorationEnabled(resolver)
+            : requestedState;
 
     // If touch exploration is actually off and we requested it on, the user
     // must have declined the "Enable touch exploration" dialog. Update the
