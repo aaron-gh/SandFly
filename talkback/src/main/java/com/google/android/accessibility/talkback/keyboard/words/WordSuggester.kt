@@ -19,7 +19,6 @@ import java.util.PriorityQueue
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.pow
 
 /**
  * Suggestions and corrections for a word typed on a physical keyboard, from a [WordList] and the
@@ -95,24 +94,43 @@ class WordSuggester(
     if (typed.drop(1).any { it.isUpperCase() }) return null
     // A capital within a sentence makes a name.
     if (typed[0].isUpperCase() && !sentenceStart) return null
-    val typedCount = effectiveCount(lower)
+    // The list's counts decide, not the user's uses, so that a word left as typed once is left
+    // every time.
+    val listCount = words.count(lower)
     val candidates = corrections(lower).filter { it.word != lower }
     if (candidates.isEmpty()) return null
-    // A missing apostrophe, as in dont and im, where the word with it is more common.
+    // A missing apostrophe, as in dont and im, where the word with it is more common. A dictionary
+    // word, such as cant, only gains one.
     val bare = lower.replace("'", "")
-    candidates
-      .filter { it.word != lower && it.word.replace("'", "") == bare }
-      .maxByOrNull { it.count }
-      ?.let { if (it.count >= typedCount * APOSTROPHE_RATIO) return format(it.word, typed) }
-    if (lower.length < MIN_CORRECTED_LENGTH) return null
-    if (typedCount >= words.commonCount) return null
-    val best = candidates.maxBy { it.score }
-    if (typedCount > 0) {
-      if (best.count < typedCount * requiredRatio(best.cost)) return null
-    } else if (best.cost > maxUnlistedCost(lower.length)) {
-      // A word not in the list, such as a name, is corrected only for one mistake.
-      return null
+    val dictionaryWord = words.isDictionaryWord(lower)
+    val apostrophes = lower.count { it == '\'' }
+    val withApostrophe =
+      candidates
+        .filter { it.word.replace("'", "") == bare }
+        .filter { !dictionaryWord || it.word.count { c -> c == '\'' } > apostrophes }
+        .maxByOrNull { words.count(it.word) }
+    if (withApostrophe != null) {
+      if (words.count(withApostrophe.word) >= listCount * APOSTROPHE_RATIO) {
+        return format(withApostrophe.word, typed)
+      }
     }
+    if (lower.length < MIN_CORRECTED_LENGTH) return null
+    // A dictionary word is as meant, however common a word close to it is.
+    if (dictionaryWord) return null
+    if (listCount >= words.commonCount) return null
+    if (listCount > 0) {
+      // A word of the list that isn't a dictionary word, or of a list without them, is corrected
+      // for one mistake to a word much more common in the list.
+      val best =
+        candidates
+          .filter { mistakes(lower, it.word) <= 1f }
+          .maxByOrNull { it.score } ?: return null
+      if (words.count(best.word) < listCount * CORRECTION_RATIO) return null
+      return format(best.word, typed)
+    }
+    val best = candidates.maxBy { it.score }
+    // A word not in the list, such as a name, is corrected only for one mistake.
+    if (best.cost > maxUnlistedCost(lower.length)) return null
     return format(best.word, typed)
   }
 
@@ -289,7 +307,7 @@ class WordSuggester(
 
     /**
      * How many more times a correction of one mistake must be used than the typed word, where that
-     * is in the list too, as word lists have common misspellings: in the English list, recieve,
+     * is in the list too and not a dictionary word, as word lists have common misspellings: in the English list, recieve,
      * wierd and definately are 63, 14 and 9.2 times rarer than their corrections, words such as
      * dessert, quiet and trail at most 4.7 times rarer than desert, quite and trial.
      */
@@ -317,11 +335,38 @@ class WordSuggester(
       }
 
     /**
-     * How many times more common a correction of [cost] must be than the typed word, where that is
-     * in the list: [CORRECTION_RATIO] for one mistake, ten times more for each mistake after it.
+     * The mistakes that turn [b] into [a], typed: a letter added, left out, changed or swapped with
+     * the next one is one, a letter typed twice or once for two half of one. Gestures and features
+     * are two apart, though their two letters are neighbouring keys; tommorow and tomorrow one.
      */
-    fun requiredRatio(cost: Float): Double =
-      if (cost <= 1f) CORRECTION_RATIO else CORRECTION_RATIO * 10.0.pow((cost - 1f).toDouble())
+    fun mistakes(a: String, b: String): Float {
+      var beforePrevious = FloatArray(b.length + 1)
+      var previous = FloatArray(b.length + 1)
+      var row = FloatArray(b.length + 1)
+      fun missing(j: Int) = if (j > 1 && b[j - 1] == b[j - 2]) 0.5f else 1f
+      for (j in 1..b.length) previous[j] = previous[j - 1] + missing(j)
+      for (i in 1..a.length) {
+        val extra = if (i > 1 && a[i - 1] == a[i - 2]) 0.5f else 1f
+        row[0] = previous[0] + extra
+        for (j in 1..b.length) {
+          val missing = missing(j)
+          var d =
+            min(
+              previous[j - 1] + if (a[i - 1] == b[j - 1]) 0f else 1f,
+              min(previous[j] + extra, row[j - 1] + missing),
+            )
+          if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
+            d = min(d, beforePrevious[j - 2] + 1f)
+          }
+          row[j] = d
+        }
+        val spare = beforePrevious
+        beforePrevious = previous
+        previous = row
+        row = spare
+      }
+      return previous[b.length]
+    }
 
     /** The highest cost of a correction of a word not in the list: one mistake, two in long words. */
     fun maxUnlistedCost(length: Int): Float = if (length >= 8) 1.6f else 1f

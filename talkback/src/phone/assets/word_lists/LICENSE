@@ -6,7 +6,24 @@ They are the word lists of TapType, by the same author as SandFly.
 en_us.txt, en_gb.txt
   Counts from count_1w.txt by Peter Norvig (https://norvig.com/ngrams/),
   from the Google Web Trillion Word Corpus, with contractions and informal
-  words added.
+  words added. A third column, d, marks the words that SCOWL has; words
+  marked a are forms of listed words added from SCOWL
+  (tools/english_dictionary_words.py).
+
+  SCOWL (Spell Checker Oriented Word Lists), http://wordlist.aspell.net:
+  Copyright 2000-2018 by Kevin Atkinson
+
+  Permission to use, copy, modify, distribute and sell these word
+  lists, the associated scripts, the output created from the scripts,
+  and its documentation for any purpose is hereby granted without fee,
+  provided that the above copyright notice appears in all copies and
+  that both that copyright notice and this permission notice appear in
+  supporting documentation. Kevin Atkinson makes no representations
+  about the suitability of this array for any purpose. It is provided
+  "as is" without express or implied warranty.
+
+  SCOWL includes word lists of other authors under similar terms; see
+  the Copyright file of SCOWL 2020.12.07.
 
 de.txt, es.txt, fr.txt, pt_br.txt, pt_pt.txt, hu.txt, tr.txt, ru.txt, uk.txt, ar.txt
   FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords),

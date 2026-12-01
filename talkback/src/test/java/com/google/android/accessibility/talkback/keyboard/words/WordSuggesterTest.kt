@@ -75,13 +75,63 @@ class WordSuggesterTest {
         "form", "from", "its", "it's", "were", "well", "hell", "the", "then", "than", "though",
         "through", "quiet", "quite", "lose", "loose", "affect", "effect", "trail", "trial",
         "angel", "angle", "dessert", "desert", "casual", "causal", "united", "keyboard", "lets", "wed",
-        "Zinwa", "sandfly", "talkback",
+        "Zinwa", "sandfly", "talkback", "swipes", "swiped", "swiping", "gestures", "corrected",
+        "door's", "happily", "cafe", "lol",
       )
     val changed =
       words.mapNotNull { word ->
         suggester.correction(word, sentenceStart = false)?.let { "$word -> $it" }
       }
     assertTrue(changed.joinToString("\n"), changed.isEmpty())
+  }
+
+  @Test
+  fun marksDictionaryWords() {
+    val list = englishList()
+    assertTrue(list.isDictionaryWord("gestures"))
+    // Added from the dictionary as a form of swipe.
+    assertTrue(list.isDictionaryWord("swipes"))
+    assertFalse(list.isDictionaryWord("recieve"))
+    assertTrue("recieve" in list)
+    val text = "the\t5\td\nteh\t2\nwipes\t1\ta\n"
+    val read = WordList.read(text.reader().buffered(), WordLanguage.EN_US)
+    assertTrue(read.isDictionaryWord("the"))
+    assertFalse(read.isDictionaryWord("teh"))
+    assertTrue(read.isDictionaryWord("wipes"))
+    assertEquals(2, read.count("teh"))
+  }
+
+  /** A list without dictionary marks, as the lists of languages other than English are. */
+  private fun unmarkedSuggester(learned: LearnedWords, vararg counts: Pair<String, Long>) =
+    WordSuggester(
+      WordLanguage.EN_US,
+      WordList.empty().apply { counts.forEach { (word, count) -> put(word, count) } },
+      learned,
+    )
+
+  @Test
+  fun correctsListWordsForOneMistakeOnly() {
+    val suggester =
+      unmarkedSuggester(LearnedWords(), "gestures" to 1_332_261L, "features" to 160_961_088L)
+    // Two neighbouring keys are two mistakes.
+    assertNull(suggester.correction("gestures", sentenceStart = false))
+    val oneMistake =
+      unmarkedSuggester(LearnedWords(), "recieve" to 1_398_473L, "receive" to 88_000_000L)
+    assertEquals("receive", oneMistake.correction("recieve", sentenceStart = false))
+    assertEquals(2f, WordSuggester.mistakes("gestures", "features"))
+    assertEquals(1f, WordSuggester.mistakes("tommorow", "tomorrow"))
+    assertEquals(1f, WordSuggester.mistakes("recieve", "receive"))
+    assertEquals(0.5f, WordSuggester.mistakes("helllo", "hello"))
+  }
+
+  @Test
+  fun usesDontMakeCorrections() {
+    val learned = LearnedWords()
+    val suggester =
+      unmarkedSuggester(learned, "corrected" to 6_122_004L, "correct" to 44_467_948L)
+    assertNull(suggester.correction("corrected", sentenceStart = false))
+    repeat(20) { suggester.recordUse("correct") }
+    assertNull(suggester.correction("corrected", sentenceStart = false))
   }
 
   @Test
