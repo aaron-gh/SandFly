@@ -50,7 +50,8 @@ class VolumeKeyVolume(private val context: Context) {
   /**
    * Changes the volume as a press of [keyCode] does, [repeated] while the key is held, starting
    * from [stream]: with [AudioManager.USE_DEFAULT_STREAM_TYPE], the stream of the call, the media
-   * playing or the ringer, as Android chooses. Android's volume panel shows only with [showUi].
+   * playing or the ringer, as Android chooses. [AudioManager.STREAM_VOICE_CALL] changes the call
+   * volume, not a media session's. Android's volume panel shows only with [showUi].
    */
   fun adjust(keyCode: Int, repeated: Boolean, stream: Int, showUi: Boolean) {
     val audio = audioManager ?: return
@@ -85,9 +86,13 @@ class VolumeKeyVolume(private val context: Context) {
     }
   }
 
-  /** Whether Android changes [stream] rather than the session's volume: it is playing. */
+  /**
+   * Whether Android changes [stream] rather than the session's volume: it is playing, or it is the
+   * call stream, which Android changes during a call.
+   */
   private fun prefersStream(stream: Int, audio: AudioManager): Boolean =
-    stream == AudioManager.STREAM_MUSIC && audio.isMusicActive
+    stream == AudioManager.STREAM_VOICE_CALL ||
+      (stream == AudioManager.STREAM_MUSIC && audio.isMusicActive)
 
   /** The session Android gives volume keys to, or null when none plays or none can be seen. */
   private fun volumeSession(): MediaController? {

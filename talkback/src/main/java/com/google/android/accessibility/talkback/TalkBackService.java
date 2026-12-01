@@ -2054,7 +2054,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     // asks.
     if (volumeKeyCommands != null
         && volumeKeyCommands.onKeyEvent(
-            keyEvent, () -> volumeKeyCommandsOffReason(triggerModifierPressed, keyCode))) {
+            keyEvent,
+            duringCall ->
+                volumeKeyCommandsOffReason(triggerModifierPressed, keyCode, duringCall))) {
       return true;
     }
     if (useDeferredVolumeKeyNow(keyEvent)) {
@@ -2184,11 +2186,15 @@ public class TalkBackService extends AccessibilityServiceCompat
    * Returns null when double, triple and long presses of the volume key {@code keyCode} run their
    * commands now, and otherwise why they don't. They run as for {@link #canUseVolumeKeyPresses},
    * and also while an always-on display shows the lock screen. While a call rings, only a key with
-   * Answer call, End call or Say caller among its presses' commands is counted.
+   * Answer call, End call or Say caller among its presses' commands is counted. {@code duringCall}
+   * presses, during a call with Volume key commands during calls on, are counted during a phone
+   * call.
    */
-  private @Nullable String volumeKeyCommandsOffReason(boolean triggerModifierPressed, int keyCode) {
+  private @Nullable String volumeKeyCommandsOffReason(
+      boolean triggerModifierPressed, int keyCode, boolean duringCall) {
     String reason =
-        volumeKeysTakenOffReason(triggerModifierPressed, isRingingCallAnsweredBy(keyCode));
+        volumeKeysTakenOffReason(
+            triggerModifierPressed, duringCall || isRingingCallAnsweredBy(keyCode));
     if (reason != null) {
       return reason;
     }
@@ -2216,20 +2222,20 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   private boolean canTakeVolumeKeys(boolean triggerModifierPressed) {
-    return canTakeVolumeKeys(triggerModifierPressed, /* whileRinging= */ false);
+    return canTakeVolumeKeys(triggerModifierPressed, /* duringPhoneCall= */ false);
   }
 
   /**
-   * Returns whether SandFly may keep volume key presses from Android now. {@code whileRinging}
-   * allows it while a call rings, though not during a call.
+   * Returns whether SandFly may keep volume key presses from Android now. {@code duringPhoneCall}
+   * allows it while a phone call rings or goes on.
    */
-  private boolean canTakeVolumeKeys(boolean triggerModifierPressed, boolean whileRinging) {
-    return volumeKeysTakenOffReason(triggerModifierPressed, whileRinging) == null;
+  private boolean canTakeVolumeKeys(boolean triggerModifierPressed, boolean duringPhoneCall) {
+    return volumeKeysTakenOffReason(triggerModifierPressed, duringPhoneCall) == null;
   }
 
   /** Why {@link #canTakeVolumeKeys} is false, or null when it is true. */
   private @Nullable String volumeKeysTakenOffReason(
-      boolean triggerModifierPressed, boolean whileRinging) {
+      boolean triggerModifierPressed, boolean duringPhoneCall) {
     if (!isServiceActive()) {
       return "service not active";
     }
@@ -2250,7 +2256,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (pipeline.getActorState().getContinuousRead().isActive()) {
       return "continuous reading";
     }
-    if (!whileRinging && isPhoneCallActive()) {
+    if (!duringPhoneCall && isPhoneCallActive()) {
       return "phone call, state " + voiceActionMonitor.getCurrentCallState();
     }
     return null;
@@ -3683,7 +3689,11 @@ public class TalkBackService extends AccessibilityServiceCompat
                   moveCursorOrAdjustSlider(keyCode == KeyEvent.KEYCODE_VOLUME_UP, use);
                 }
               }
-            });
+            },
+            () ->
+                voiceActionMonitor != null
+                    && voiceActionMonitor.getCurrentCallState()
+                        == TelephonyManager.CALL_STATE_OFFHOOK);
     ringerModeAndScreenMonitor.addScreenChangedListener(
         (isInteractive, eventId) -> {
           if (!isInteractive) {

@@ -67,6 +67,11 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
     VOLUME,
     /** Every press is kept from Android; presses with no command do nothing. */
     NOTHING,
+    /**
+     * During a call: single press commands don't run, a key with no other command passes to
+     * Android, and presses with no command change the volume.
+     */
+    CALL,
   }
 
   /**
@@ -230,15 +235,16 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
         finishPresses()
       }
     }
+    val noCommand = commandsFor(keyCode, others).isEmpty
+    val passesWithoutCommand = others == OtherPresses.ANDROID || others == OtherPresses.CALL
     if (isDown(otherKey(keyCode))) {
       // Both volume keys, the first of which passed to Android.
-      if (!commandsFor(keyCode).isEmpty || others != OtherPresses.ANDROID) {
+      if (!noCommand || !passesWithoutCommand) {
         callbacks.passed(keyCode, "other volume key held")
       }
       return false
     }
-    val noCommand = commandsFor(keyCode).isEmpty
-    if (noCommand && others == OtherPresses.ANDROID || !canUse()) {
+    if (noCommand && passesWithoutCommand || !canUse()) {
       return false
     }
     key = keyCode
@@ -273,7 +279,7 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
       return true
     }
     presses++
-    if (presses >= commandsFor(key).maxPresses) {
+    if (presses >= commandsFor(key, others).maxPresses) {
       finishPresses()
     } else {
       timer.schedule(timeouts.multiPress) { finishPresses() }
@@ -302,7 +308,7 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
     timer.cancel()
     val keyCode = key
     val count = presses
-    val commands = commandsFor(keyCode)
+    val commands = commandsFor(keyCode, others)
     val changesVolume = others != OtherPresses.NOTHING
     reset()
     val command =
@@ -414,6 +420,16 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
     } else {
       KeyEvent.KEYCODE_VOLUME_UP
     }
+
+  /** The commands of [keyCode] that run with [others]: no single press command during a call. */
+  private fun commandsFor(keyCode: Int, others: OtherPresses): KeyCommands {
+    val commands = commandsFor(keyCode)
+    return if (others == OtherPresses.CALL && commands.single != null) {
+      commands.copy(single = null)
+    } else {
+      commands
+    }
+  }
 
   private fun commandsFor(keyCode: Int): KeyCommands =
     when (keyCode) {
