@@ -18,7 +18,7 @@ The list holds only the commands that the device supports. For example, commands
 - **Navigation setting**: the **Navigation** menu, **Page navigation**, and next and previous navigation setting.
 - **Object navigation** and **Screen review**: commands for desktop-style object navigation and the review cursor, mostly for keyboards. See [](#keyboards).
 - **Activation**: **Activate**, **Touch and hold**, **Activate with a tap**, **Hold a touch on the focused item**, **Activate confirm button**, **Activate cancel button**, **Show custom actions**, **Addresses and numbers**, **Add or edit labels**, **Open SandFly menu**, **Pass through system gesture**, **Turn direct touch on or off for this app**, and **Double tap taps the screen in this app**.
-- **Scrolling**: scroll forward, back, up, down, left and right, to the top and to the bottom, and **Refresh**.
+- **Scrolling**: scroll forward, back, up, down, left and right, to the top and to the bottom, **Refresh**, **Zoom in** and **Zoom out**.
 - **Navigate by text** and **Navigate by element**: next and previous character, word, line, sentence, paragraph, heading, link, control, button, list, table, landmark and other kinds of item.
 - **Tables**: next and previous row and column, the start and end of rows, columns and tables, and row and column headers.
 - **Web**: **Turn browse mode on or off**, lists of headings, landmarks, links, controls and tables, and the address of a link or page. See [](#web).

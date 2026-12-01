@@ -1235,6 +1235,13 @@ public class GestureController {
       result = pipeline.returnFeedback(eventId, Feedback.focus(LONG_CLICK_CURRENT));
     } else if (action.equals(service.getString(R.string.shortcut_value_touch_click_action))) {
       result = pipeline.returnFeedback(eventId, Feedback.focus(TOUCH_CLICK_CURRENT));
+    } else if (action.equals(service.getString(R.string.shortcut_value_zoom_in))
+        || action.equals(service.getString(R.string.shortcut_value_zoom_out))) {
+      result =
+          Zoom.zoom(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
+              action.equals(service.getString(R.string.shortcut_value_zoom_in)));
     } else if (ButtonCommands.kindOf(service, action) != null) {
       ButtonCommands.Kind kind = ButtonCommands.kindOf(service, action);
       AccessibilityNodeInfoCompat button =

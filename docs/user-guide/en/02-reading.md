@@ -164,6 +164,7 @@ These commands, in the **Scrolling** category, have no gesture by default:
 
 - **Scroll to top** and **Scroll to bottom** scroll the list that has focus to its start or end, a page at a time, and then focus its first or last item. A touch, gesture or key stops them. Not on watches.
 - **Refresh** scrolls the list to its top and pulls it down. It needs Android 13 or later.
+- **Zoom in** and **Zoom out** spread two fingers apart or pinch them together on the focused item, or on the middle of the screen without focus, as on maps, photos and some home screens. The fingers move along the longer side of the item, at least 3 cm apart and within the screen. They need Android 11 or later.
 
 While you scroll with two fingers, SandFly plays the scroll sound and a light vibration for each item that scrolls past. The pitch of the scroll sound rises from the top of the list to the bottom. Scrolls that SandFly makes to reach the next item make no sound. For sound and vibration settings, see [](#sound).
 

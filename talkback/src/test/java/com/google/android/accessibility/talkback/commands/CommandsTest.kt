@@ -109,6 +109,8 @@ class CommandsTest {
         R.string.shortcut_value_toggle_explore_by_touch,
         R.string.shortcut_value_list_gestures,
         R.string.shortcut_value_list_app_gestures,
+        R.string.shortcut_value_zoom_in,
+        R.string.shortcut_value_zoom_out,
       )) {
       assertTrue(context.getString(res) in values)
     }

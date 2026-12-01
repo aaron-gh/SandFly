@@ -2815,6 +2815,10 @@
     <string name="shortcut_scroll_to_bottom">Scroll to bottom</string>
     <!-- Gesture action and keyboard shortcut that scrolls a list to its top and pulls it down, which refreshes it in most apps. [CHAR LIMIT=40] -->
     <string name="shortcut_refresh">Refresh</string>
+    <!-- Command that spreads two fingers apart on the focused item, or the middle of the screen, as on maps and photos. [CHAR LIMIT=40] -->
+    <string name="shortcut_zoom_in">Zoom in</string>
+    <!-- Command that pinches two fingers together on the focused item, or the middle of the screen, as on maps and photos. [CHAR LIMIT=40] -->
+    <string name="shortcut_zoom_out">Zoom out</string>
     <!-- Label for the shortcut that tries to scroll current view up. [CHAR_LIMIT=40] -->
     <string name="shortcut_scroll_up">Scroll up</string>
     <!-- Label for the shortcut that tries to scroll current view down. [CHAR_LIMIT=40] -->
