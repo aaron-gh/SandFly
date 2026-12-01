@@ -2713,7 +2713,8 @@ public class SpeechControllerImpl implements SpeechController {
    * @param usage the audio usage the voice plays the fragment with, such as the volume of the
    *     caller of a call, or null for the one of SandFly's speech
    * @param fallback says the fragment in SandFly's voice, when the command voice can't
-   * @return false if there is no command voice, so the speech engine says the fragment
+   * @return false if there is no command voice or it isn't active, so the speech engine says the
+   *     fragment
    */
   private boolean speakInCommandVoice(
       @Nullable CommandVoice voice,
@@ -2725,7 +2726,7 @@ public class SpeechControllerImpl implements SpeechController {
       boolean holdScreen,
       @Nullable Integer usage,
       Runnable fallback) {
-    if (voice == null || !voice.isActive()) {
+    if (voice == null) {
       return false;
     }
     final boolean over = voice.isOverSpeech();
@@ -2733,9 +2734,13 @@ public class SpeechControllerImpl implements SpeechController {
     if (over && replacesEarlier && !utteranceId.equals(replacedEarlierUtteranceId)) {
       // Said over SandFly's speech, the item before it has ended in the speech queue already, so
       // there is nothing there for the group to interrupt: the voice stops what it says of it.
-      // Once per item: its later fragments must not stop its earlier ones.
+      // Once per item: its later fragments must not stop its earlier ones. Also when SandFly's
+      // voice says this item, as while the voice profile reads a notification.
       replacedEarlierUtteranceId = utteranceId;
       voice.stopGroup(group, /* includingOverSpeech= */ true);
+    }
+    if (!voice.isActive()) {
+      return false;
     }
     if (flush) {
       // The speech engine would have stopped what SandFly is saying, and its emoji and language
