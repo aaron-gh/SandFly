@@ -37,6 +37,16 @@
         android:title="@string/context_menu_layout_selection"
         android:summary="%s" />
 
+    <ListPreference
+        android:key="@string/pref_brailleime_orientation_lock_screen_away_setting"
+        android:persistent="false"
+        android:title="@string/title_pref_orientation_lock_screen_away" />
+
+    <ListPreference
+        android:key="@string/pref_brailleime_orientation_lock_tabletop_setting"
+        android:persistent="false"
+        android:title="@string/title_pref_orientation_lock_tabletop" />
+
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_accumulate_mode"
         android:summary="@string/summary_pref_accumulate_presses"

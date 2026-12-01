@@ -2325,6 +2325,11 @@ public class BrailleIme extends InputMethodService {
             }
             refreshEditBufferAndBrailleDisplay();
             useSubtypeOfTable();
+          } else if (key.startsWith(getString(R.string.pref_brailleime_orientation_lock))) {
+            // Set in the braille keyboard settings, or by Lock or unlock orientation.
+            if (keyboardView != null && keyboardView.isInputViewCreated()) {
+              keyboardView.updateOrientationLock();
+            }
           } else if (key.equals(getString(R.string.pref_brailleime_tablet_held_up_faces_away))) {
             tabletHeldUpFacesAway =
                 BrailleUserPreferences.readTabletHeldUpFacesAway(BrailleIme.this);

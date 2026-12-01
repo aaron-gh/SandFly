@@ -25,6 +25,9 @@
   <string name="pref_brailleime_layout_mode" translatable="false">pref_brailleime_layout_mode</string>
   <!-- Prefix of the keys for the orientation locks, one for each screen size and mode. -->
   <string name="pref_brailleime_orientation_lock" translatable="false">pref_brailleime_orientation_lock</string>
+  <!-- Settings entries for the orientation locks of this screen size. Not stored under these keys. -->
+  <string name="pref_brailleime_orientation_lock_screen_away_setting" translatable="false">pref_brailleime_orientation_lock_screen_away_setting</string>
+  <string name="pref_brailleime_orientation_lock_tabletop_setting" translatable="false">pref_brailleime_orientation_lock_tabletop_setting</string>
   <!-- Auto launch tutorial when opens Braille keyboard. -->
   <string name="pref_brailleime_auto_launch_tutorial" translatable="false">pref_brailleime_auto_launch_tutorial</string>
   <!-- How many times the keyboard has been exited (used by escape reminder). -->

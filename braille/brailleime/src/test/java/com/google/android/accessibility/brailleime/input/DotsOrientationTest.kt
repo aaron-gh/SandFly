@@ -479,6 +479,38 @@ class DotsOrientationTest {
     }
   }
 
+  @Test
+  fun lockChoices_offerEveryLockTheKeyboardCanSet() {
+    val phone = DotsOrientation.lockChoices(phone = true).toList()
+    assertEquals(DotsOrientation.UNLOCKED, phone.first())
+    assertTrue(phone.contains(DotsOrientation.phoneLock(true)))
+    assertTrue(phone.contains(DotsOrientation.phoneLock(false)))
+    assertEquals(3, phone.size)
+    val tablet = DotsOrientation.lockChoices(phone = false).toList()
+    assertEquals(listOf(DotsOrientation.UNLOCKED, 0, 1, 2, 3), tablet)
+  }
+
+  @Test
+  fun lockPortPosition_namesTheSideOfTheChargingPort() {
+    assertNull(DotsOrientation.lockPortPosition(DotsOrientation.UNLOCKED, true, false, true))
+    assertEquals(
+      PortPosition.RIGHT,
+      DotsOrientation.lockPortPosition(DotsOrientation.LOCKED_PORT_ON_RIGHT, true, true, true),
+    )
+    assertEquals(
+      PortPosition.LEFT,
+      DotsOrientation.lockPortPosition(DotsOrientation.LOCKED_PORT_ON_LEFT, true, false, false),
+    )
+    assertEquals(PortPosition.FAR, DotsOrientation.lockPortPosition(rotation180, false, true, true))
+    assertEquals(PortPosition.UP, DotsOrientation.lockPortPosition(rotation180, false, false, true))
+    assertEquals(
+      PortPosition.LEFT,
+      DotsOrientation.lockPortPosition(rotation90, false, false, true),
+    )
+    // A tablet whose natural orientation is landscape could have the port on any edge.
+    assertNull(DotsOrientation.lockPortPosition(rotation90, false, true, false))
+  }
+
   private fun map(turns: Int, width: Float, height: Float, x: Float, y: Float): FloatArray {
     val m = DotsOrientation.layoutToScreen(turns, width, height)
     return floatArrayOf(m[0] * x + m[1] * y + m[2], m[3] * x + m[4] * y + m[5])
