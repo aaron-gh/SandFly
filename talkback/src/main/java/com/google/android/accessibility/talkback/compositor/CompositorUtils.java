@@ -34,6 +34,7 @@ import com.google.android.accessibility.utils.output.EmojiSpeech;
 import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
 import com.google.android.accessibility.utils.output.TextFormattingUtils;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -102,7 +103,11 @@ public final class CompositorUtils {
   /** Joins the unique char sequence texts of the input values to one char sequence. */
   public static CharSequence dedupJoin(
       CharSequence value1, CharSequence value2, CharSequence value3) {
-    CharSequence[] values = {value1, value2, value3};
+    return dedupJoin(Arrays.asList(value1, value2, value3));
+  }
+
+  /** Joins the unique char sequence texts of {@code values} to one char sequence. */
+  public static CharSequence dedupJoin(List<CharSequence> values) {
     SpannableStringBuilder builder = new SpannableStringBuilder();
     HashSet<String> uniqueValues = new HashSet<>();
     boolean first = true;

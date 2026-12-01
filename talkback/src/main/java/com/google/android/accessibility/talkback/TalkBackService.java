@@ -28,12 +28,6 @@ import static com.google.android.accessibility.talkback.TalkBackServiceDumpHelpe
 import static com.google.android.accessibility.talkback.TalkBackServiceDumpHelperKt.getConditionDefaultVerboseOnly;
 import static com.google.android.accessibility.talkback.TalkBackServiceDumpHelperKt.getConditionGivenArgs;
 import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.GESTURE_SPLIT_TAP;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_ROLE_STATE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_STATE_ROLE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_STATE_NAME_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_ROLE_NAME_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_NAME_STATE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_NAME_ROLE_POSITION;
 import static com.google.android.accessibility.talkback.dynamicfeature.ModuleDownloadPrompter.Requester.ONBOARDING;
 import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType.ICON_LABEL;
 import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION;
@@ -180,7 +174,7 @@ import com.google.android.accessibility.talkback.compositor.EventFilter;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.compositor.ItemTypes;
 import com.google.android.accessibility.talkback.compositor.PreparedFocusSpeech;
-import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DescriptionOrder;
+import com.google.android.accessibility.talkback.compositor.roledescription.ItemDetailsOrder;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.controller.TelevisionNavigationController;
 import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings;
@@ -5546,7 +5540,14 @@ public class TalkBackService extends AccessibilityServiceCompat
       String descriptionOrder =
           SharedPreferencesUtils.getStringPref(
               prefs, res, R.string.pref_node_desc_order_key, R.string.pref_node_desc_order_default);
-      globalVariables.setDescriptionOrder(prefValueToDescriptionOrder(res, descriptionOrder));
+      List<String> itemDetails = ItemDetailsOrder.details(descriptionOrder);
+      if (itemDetails == null) {
+        LogUtils.e(TAG, "Unhandled description order preference value \"%s\"", descriptionOrder);
+        itemDetails =
+            ItemDetailsOrder.details(res.getString(R.string.pref_node_desc_order_default));
+      }
+      globalVariables.setDescriptionOrder(ItemDetailsOrder.descriptionOrder(itemDetails));
+      globalVariables.setDescriptionPosition(ItemDetailsOrder.descriptionPosition(itemDetails));
 
       // Update preference: speak element IDs.
       boolean speakElementIds =
@@ -5667,32 +5668,6 @@ public class TalkBackService extends AccessibilityServiceCompat
         && PreferencesActivityUtils.isDiagnosisModeOn(prefs, getResources())) {
       LogUtils.setLogLevel(Log.VERBOSE);
       MainThreadStallLogger.setEnabled(true);
-    }
-  }
-
-  @DescriptionOrder
-  private static int prefValueToDescriptionOrder(Resources resources, String value) {
-    if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_role_name_state_pos))) {
-      return DESC_ORDER_ROLE_NAME_STATE_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_state_name_role_pos))) {
-      return DESC_ORDER_STATE_NAME_ROLE_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_name_role_state_pos))) {
-      return DESC_ORDER_NAME_ROLE_STATE_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_name_state_role_pos))) {
-      return DESC_ORDER_NAME_STATE_ROLE_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_role_state_name_pos))) {
-      return DESC_ORDER_ROLE_STATE_NAME_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_state_role_name_pos))) {
-      return DESC_ORDER_STATE_ROLE_NAME_POSITION;
-    } else {
-      LogUtils.e(TAG, "Unhandled description order preference value \"%s\"", value);
-      return DESC_ORDER_STATE_NAME_ROLE_POSITION;
     }
   }
 

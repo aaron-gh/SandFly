@@ -17,12 +17,12 @@ The **Items** group sets what SandFly says about each item:
 - **Speak Actions available**: says "Actions available" after an item with actions of its app, such as Reply on a chat message. Works with **Speak usage hints** on or off; with usage hints on, the hint then gives only the gesture that shows the actions, such as "Use tap with 2 fingers to view actions". Off by default. For the items it applies to and the **Actions available** sound, see [](#sound-actions-available).
 - **Speak list information**: says list positions and list details. On by default.
 - **Speak grid and table information**: says rows and columns in grids, tables, and pagers laid out in rows and columns, such as a folder on a home screen. On by default. The **Tables** settings apply only while it's on. See [](#verbosity-tables).
-- **Order of item details**: the order of the name, type and state of an item. See [](#verbosity-item-order).
+- **Order of item details**: the order of the name, description, type and state of an item. See [](#verbosity-item-order).
 - **Speak element IDs**: says the ID of buttons that have no label. Off by default.
 
 #### Change the order of item details {#verbosity-item-order}
 
-**Verbosity** > **Order of item details** lists **State**, **Name** and **Type** in the order SandFly says them. The default is **State, name, type**.
+**Verbosity** > **Order of item details** lists **State**, **Name**, **Description** and **Type** in the order SandFly says them. The default is **State, name, description, type**.
 
 To move a detail, do one of the following:
 
@@ -32,6 +32,8 @@ To move a detail, do one of the following:
 SandFly announces the position of the detail as you pick it up, move it, and drop it.
 
 The order also applies to rows whose check box or switch has no text of its own, which SandFly reads as one control with the text of the row as its name, and to buttons and tabs whose label is a separate item inside them.
+
+**Description** is the text of such a row, button or tab after its first text, such as the summary below the title of a settings row; the first text is the name. For example, with **Name, state, description, type**, a settings switch is read as its title, its state, its summary and then "switch". Other items, and items on web pages, are read with the description as part of the name.
 
 ### Text and symbols {#verbosity-text}
 

@@ -30,6 +30,7 @@ import androidx.preference.PreferenceScreen
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.compositor.roledescription.ItemDetailsOrder
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 class ItemDetailsOrderFragment : TalkbackBaseFragment() {
@@ -40,7 +41,7 @@ class ItemDetailsOrderFragment : TalkbackBaseFragment() {
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     val context = requireContext()
-    details = detailsOf(orderValues(context)[savedOrderIndex(context)]).toMutableList()
+    details = savedDetails(context).toMutableList()
     preferenceScreen = preferenceManager.createPreferenceScreen(context)
   }
 
@@ -65,7 +66,7 @@ class ItemDetailsOrderFragment : TalkbackBaseFragment() {
 
   private fun save() {
     val context = requireContext()
-    val value = orderValues(context).first { detailsOf(it) == details }
+    val value = ItemDetailsOrder.value(details.map { it.token })
     SharedPreferencesUtils.getSharedPreferences(context).edit {
       putString(context.getString(R.string.pref_node_desc_order_key), value)
     }
@@ -161,30 +162,21 @@ class ItemDetailsOrderFragment : TalkbackBaseFragment() {
     NAME("name", R.string.item_detail_name),
     TYPE("role", R.string.item_detail_type),
     STATE("state", R.string.item_detail_state),
+    DESCRIPTION("description", R.string.item_detail_description),
   }
 
   companion object {
-    private fun orderValues(context: Context): Array<String> =
-      context.resources.getStringArray(R.array.pref_node_desc_order_values)
-
-    private fun savedOrderIndex(context: Context): Int {
-      val values = orderValues(context)
+    private fun savedDetails(context: Context): List<ItemDetail> {
       val default = context.getString(R.string.pref_node_desc_order_default)
       val saved =
         SharedPreferencesUtils.getSharedPreferences(context)
           .getString(context.getString(R.string.pref_node_desc_order_key), default)
-      return values.indexOf(saved).takeIf { it >= 0 } ?: values.indexOf(default)
+      val tokens = ItemDetailsOrder.details(saved) ?: ItemDetailsOrder.details(default).orEmpty()
+      return tokens.mapNotNull { token -> ItemDetail.entries.firstOrNull { it.token == token } }
     }
-
-    private fun detailsOf(value: String): List<ItemDetail> =
-      value.substringAfter("_value_").removeSuffix("_pos").split('_').map { token ->
-        ItemDetail.entries.first { it.token == token }
-      }
 
     @JvmStatic
-    fun getSummary(context: Context): CharSequence {
-      val entries = context.resources.getStringArray(R.array.pref_node_desc_order_entries)
-      return entries[savedOrderIndex(context)]
-    }
+    fun getSummary(context: Context): CharSequence =
+      savedDetails(context).joinToString(", ") { context.getString(it.title) }
   }
 }

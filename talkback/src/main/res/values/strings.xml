@@ -4978,6 +4978,8 @@
     <string name="item_detail_type">Type</string>
     <!-- Order of item details settings: the item's state, such as "checked". [CHAR LIMIT=30] -->
     <string name="item_detail_state">State</string>
+    <!-- Order of item details settings: text of an item after its name, such as the summary below the title of a settings row. [CHAR LIMIT=30] -->
+    <string name="item_detail_description">Description</string>
     <!-- Settings lists that can be reordered: accessibility action that moves an item earlier. [CHAR LIMIT=30] -->
     <string name="action_move_up">Move up</string>
     <!-- Settings lists that can be reordered: accessibility action that moves an item later. [CHAR LIMIT=30] -->
