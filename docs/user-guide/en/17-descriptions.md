@@ -24,7 +24,8 @@ The first time you run **Describe screen**, SandFly shows the **Screen descripti
 
 **Image and screen descriptions** has these settings:
 
-- **Detailed image descriptions** (off by default): **Describe image** sends the focused image to the AI service in use, or to the on-device model, for a full description.
+- **Detailed image descriptions** (off by default): **Describe image** sends the focused image to the AI service for descriptions, or to the on-device model, for a full description.
+- **AI service for descriptions**: the AI service and model that describe images and screens, answer questions about them and describe the camera view in Live recognition. See [](#descriptions-service-per-use).
 - **Automatic descriptions for text in images**: SandFly reads the text in an image when focus moves to it. Choose **All images**, **Unlabelled images only** (the default) or **Don't describe images**. Text is recognized on the phone.
 - **Cyrillic text recognition**: downloads and deletes the text recognition models for languages written in Cyrillic, such as Russian, Ukrainian and Serbian. See [](#descriptions-cyrillic-text). Not on watches.
 - **Live recognition**: opens the Live recognition screen. See [](#descriptions-live-recognition). Only on devices with a camera.
@@ -133,7 +134,7 @@ The guidance uses the text that text recognition finds on the phone, a few frame
 
 ### AI services {#descriptions-ai-services}
 
-**AI services**, in the main SandFly settings, chooses what describes images and screens and answers questions about them. The same service is used by Live recognition, by translation with the **AI service** option and by other features that use AI.
+**AI services**, in the main SandFly settings, chooses what describes images and screens and answers questions about them. The same service is used by Live recognition, by translation with the **AI service** option and by other features that use AI. Descriptions and translation can each use another service; see [](#descriptions-service-per-use).
 
 The screen has these items:
 
@@ -163,6 +164,16 @@ API keys stay on the phone: exported settings don't include them. See [](#profil
 When no service is set up, SandFly says "No AI service is set up. Set one up in its settings below."
 
 The **AI service** reading control, off by default, changes the same setting. Swipe up or down to switch between the services that are set up; SandFly says the name of the service. **None** and SandFly Pro without a licence aren't in it. With fewer than two services set up, SandFly says "Only one AI service set up" or "No AI service set up" and the setting stays. Add it in **Reading controls**; see [](#commands). The **AI service: next value** and **AI service: previous value** commands, in **Setting values**, do the same without selecting the reading control.
+
+#### AI service for descriptions and translation {#descriptions-service-per-use}
+
+Descriptions and translation can each use a service other than the one in **AI services** > **AI service**, such as Gemini for descriptions and DeepSeek for translation:
+
+1. Go to **Image and screen descriptions** > **AI service for descriptions**, or **Translation** > **AI service for translation**. The translation setting is shown while **Translation service** is **AI service**.
+2. Choose **Same as AI services** (the default), or a service that is set up.
+3. For a service, choose its model: **Model in** _service_ **settings**, a model from the list of the service, or **Enter a model name**. SandFly Pro has no model choice.
+
+When the chosen service is no longer set up, the setting shows "not set up", and the service in **AI services** is used. While **Use on-device AI** is on, the on-device model is used for both. Other features, such as voice commands with AI, use the service in **AI services**. The **AI service** reading control changes only the service in **AI services**.
 
 #### Gemini settings {#descriptions-gemini}
 

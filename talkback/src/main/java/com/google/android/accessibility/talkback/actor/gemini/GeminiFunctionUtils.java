@@ -716,9 +716,10 @@ public class GeminiFunctionUtils {
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
     if (isGeminiApiConsentMessage(messageRes)
         && !LocalModelManager.Companion.get(context).answersRequests()
-        && AiService.isSetUp(prefs)) {
+        && AiService.isSetUp(prefs, AiUse.DESCRIPTIONS)) {
       return context.getString(
-          R.string.dialog_message_ai_service_consent, AiService.INSTANCE.host(prefs));
+          R.string.dialog_message_ai_service_consent,
+          AiService.INSTANCE.host(prefs, AiUse.DESCRIPTIONS));
     }
     String tos = termsLinkText(context, messageRes);
     String rawText = context.getString(messageRes, tos);

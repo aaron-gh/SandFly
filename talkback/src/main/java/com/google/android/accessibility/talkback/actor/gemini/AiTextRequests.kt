@@ -26,19 +26,20 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Asks a text prompt of whatever Automatic descriptions uses: the on-device model, the AI service in
- * use, or Gemini. Main thread only.
+ * Asks a text prompt of the on-device model, or of the AI service for [use], or Gemini. Main thread
+ * only.
  *
  * @param announce speaks why the on-device model could not answer, such as low memory
  */
 class AiTextRequests(
   context: Context,
   retryWhenBusy: Boolean = true,
+  private val use: AiUse = AiUse.GENERAL,
   announce: Consumer<String>,
 ) {
   private val appContext = context.applicationContext
   private val prefs = SharedPreferencesUtils.getSharedPreferences(appContext)
-  private val performer = LocalGemmaRequestPerformer(appContext, announce, retryWhenBusy)
+  private val performer = LocalGemmaRequestPerformer(appContext, announce, retryWhenBusy, use)
 
   /**
    * Asks [prompt], for a JSON answer when [json]. [done] gets the answer or the failure, which is
@@ -53,10 +54,10 @@ class AiTextRequests(
             .put(JSONObject().put("role", "user").put("parts", JSONArray().put(JSONObject().put("text", prompt)))),
         )
     if (json) request.put("generationConfig", JSONObject().put("responseMimeType", "application/json"))
-    val urls = GeminiModel.chain(prefs).map { GEMINI_URL + it + ":generateContent" }
+    val urls = use.geminiChain(prefs).map { GEMINI_URL + it + ":generateContent" }
     performer.performRequest(
       urls,
-      geminiKey(prefs),
+      geminiKey(prefs, use),
       request,
       object : GeminiRestRequestPerformer.GeminiRestResponseCallback {
         override fun onResponse(response: DataFieldUtils.GeminiResponse) {
@@ -76,18 +77,22 @@ class AiTextRequests(
   companion object {
     private const val GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/"
 
-    /** Whether a request can be answered: the on-device model, another AI service or Gemini is set up. */
+    /**
+     * Whether a request for [use] can be answered: the on-device model, another AI service or
+     * Gemini is set up.
+     */
     @JvmStatic
-    fun isSetUp(context: Context): Boolean {
+    @JvmOverloads
+    fun isSetUp(context: Context, use: AiUse = AiUse.GENERAL): Boolean {
       val prefs = SharedPreferencesUtils.getSharedPreferences(context)
       return LocalModelManager.get(context).answersRequests() ||
-        AiService.isSetUp(prefs) ||
-        geminiKey(prefs).isNotEmpty()
+        AiService.isSetUp(prefs, use) ||
+        geminiKey(prefs, use).isNotEmpty()
     }
 
-    // Gemini is asked only while it is the service in use, as for Describe image.
-    private fun geminiKey(prefs: SharedPreferences): String =
-      if (AiProvider.active(prefs) != AiProvider.GEMINI) ""
+    // Gemini is asked only while it is the service for [use], as for Describe image.
+    private fun geminiKey(prefs: SharedPreferences, use: AiUse): String =
+      if (use.provider(prefs) != AiProvider.GEMINI) ""
       else GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
   }
 }

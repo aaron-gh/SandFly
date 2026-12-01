@@ -33,8 +33,8 @@ import org.json.JSONObject;
 
 /**
  * Sends Gemini requests to the cloud, to the model on the phone when the user chose on-device AI, or
- * to another AI service the user set up. The choice is read for each request, so changing it needs
- * no restart.
+ * to another AI service the user set up, for the {@link AiUse} of the requests. The choice is read
+ * for each request, so changing it needs no restart.
  */
 public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
 
@@ -42,22 +42,27 @@ public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
   private final SharedPreferences prefs;
   private final LocalGemmaRunner runner;
   private final AiServiceRequestPerformer aiService;
+  private final AiUse use;
 
   /**
+   * For descriptions.
+   *
    * @param announce speaks why the model on the phone could not answer, such as low memory
    */
   public LocalGemmaRequestPerformer(Context context, Consumer<String> announce) {
-    this(context, announce, /* retryWhenBusy= */ true);
+    this(context, announce, /* retryWhenBusy= */ true, AiUse.DESCRIPTIONS);
   }
 
   /**
    * @param announce speaks why the model on the phone could not answer, such as low memory
    * @param retryWhenBusy whether transient busy responses are retried after a pause
+   * @param use what the requests are for, which chooses the AI service they go to
    */
   public LocalGemmaRequestPerformer(
-      Context context, Consumer<String> announce, boolean retryWhenBusy) {
+      Context context, Consumer<String> announce, boolean retryWhenBusy, AiUse use) {
     super(context, retryWhenBusy);
     this.context = context.getApplicationContext();
+    this.use = use;
     this.prefs = SharedPreferencesUtils.getSharedPreferences(context);
     ExecutorService worker =
         Executors.newSingleThreadExecutor(
@@ -82,7 +87,8 @@ public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
             canceller,
             mainHandler::post,
             announce);
-    this.aiService = new AiServiceRequestPerformer(this.context, retryWhenBusy);
+    this.aiService =
+        new AiServiceRequestPerformer(this.context, retryWhenBusy, /* queueOverride= */ null, use);
   }
 
   /**
@@ -99,7 +105,7 @@ public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
 
   @Override
   public boolean isKeylessInitialized() {
-    return useOnDevice() || AiService.isSetUp(prefs);
+    return useOnDevice() || AiService.isSetUp(prefs, use);
   }
 
   // The list of models is what every request comes through, the single address included, so this
@@ -109,11 +115,11 @@ public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
       List<String> urls, String apiKey, JSONObject postData, GeminiRestResponseCallback callback) {
     if (useOnDevice()) {
       runner.run(postData, loggingFailures(callback));
-    } else if (AiService.isSetUp(prefs)) {
+    } else if (AiService.isSetUp(prefs, use)) {
       aiService.performRequest(
-          AiService.INSTANCE.address(prefs),
-          AiService.INSTANCE.model(prefs),
-          AiService.INSTANCE.apiKey(prefs),
+          AiService.INSTANCE.address(prefs, use),
+          AiService.INSTANCE.model(prefs, use),
+          AiService.INSTANCE.apiKey(prefs, use),
           postData,
           loggingFailures(callback));
     } else {

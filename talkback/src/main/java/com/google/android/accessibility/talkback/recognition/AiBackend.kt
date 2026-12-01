@@ -19,13 +19,14 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.google.android.accessibility.talkback.actor.gemini.AiProvider
 import com.google.android.accessibility.talkback.actor.gemini.AiService
+import com.google.android.accessibility.talkback.actor.gemini.AiUse
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
 
 /** What describes frames for the modes that use AI: the same as for Describe image. */
 internal enum class AiBackend {
   /** The on-device model, when Use on-device AI is on and the model is downloaded. */
   ON_DEVICE,
-  /** The AI service in use, other than Gemini, through its chat API. */
+  /** The AI service for descriptions, other than Gemini, through its chat API. */
   SERVICE,
   /** Gemini, through the Live API. */
   GEMINI,
@@ -36,8 +37,8 @@ internal enum class AiBackend {
     fun of(context: Context, prefs: SharedPreferences): AiBackend =
       when {
         LocalModelManager.get(context).answersRequests() -> ON_DEVICE
-        AiService.isSetUp(prefs) -> SERVICE
-        AiProvider.active(prefs) == AiProvider.GEMINI -> GEMINI
+        AiService.isSetUp(prefs, AiUse.DESCRIPTIONS) -> SERVICE
+        AiUse.DESCRIPTIONS.provider(prefs) == AiProvider.GEMINI -> GEMINI
         else -> NONE
       }
 
