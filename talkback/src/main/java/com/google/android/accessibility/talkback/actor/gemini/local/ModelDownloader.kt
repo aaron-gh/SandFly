@@ -67,7 +67,9 @@ class ModelDownloader(
             else -> return Result.Failed(ModelFiles.Failure.HTTP)
           }
         if (!append) have = 0L
-        if (!copy(connection, part, append, have, onProgress, isCancelled)) return Result.Cancelled
+        if (!copy(connection, part, append, have, expectedSize, onProgress, isCancelled)) {
+          return Result.Cancelled
+        }
       } catch (_: IOException) {
         return Result.Failed(ModelFiles.Failure.NETWORK)
       } finally {
@@ -90,6 +92,7 @@ class ModelDownloader(
     part: File,
     append: Boolean,
     startAt: Long,
+    expectedSize: Long,
     onProgress: (Long) -> Unit,
     isCancelled: () -> Boolean,
   ): Boolean {
@@ -103,6 +106,8 @@ class ModelDownloader(
           if (read < 0) break
           output.write(buffer, 0, read)
           total += read
+          // A server that sends more than the file is wrong; this stops it filling the storage.
+          if (total > expectedSize) throw IOException("More than $expectedSize bytes")
           onProgress(total)
         }
       }

@@ -27,6 +27,7 @@ include ':talkback'
 include ':utils'
 include ':proguard'
 include ':whisper'
+include ':hunspell'
 include ':whisperopencl'
 project(':whisperopencl').projectDir = new File('whisper-opencl')
 include ':luamemory'

@@ -22,7 +22,7 @@ import kotlin.math.min
 
 /**
  * Suggestions and corrections for a word typed on a physical keyboard, from a [WordList] and the
- * words the user typed ([LearnedWords]).
+ * words the user typed ([LearnedWords]), with a [SpellCheck] for which words are spelled right.
  *
  * Corrections come from an edit distance search through the list's trie, where the mistakes made
  * on a keyboard cost less than others: a neighbouring key ([KeyLayout]), a letter typed twice or
@@ -38,6 +38,12 @@ class WordSuggester(
 ) {
   /** The keyboard's layout, for neighbouring keys. */
   var layout: KeyLayout = language.defaultLayout
+
+  /**
+   * Which words are spelled right. Words it accepts are left as typed and words it rejects aren't
+   * offered; without an answer, the list's counts decide.
+   */
+  var spellCheck: SpellCheck? = null
 
   /** A word found for a typed word: its edit cost, the letters it adds, and its rank. */
   class Candidate(val word: String, val cost: Float, val added: Int, val count: Long) {
@@ -72,6 +78,7 @@ class WordSuggester(
     val result = LinkedHashSet<String>()
     if (fixed != null && fixed != typed) result += fixed
     best.values
+      .filter { isOffered(it.word) }
       .sortedByDescending { it.score }
       .map { format(it.word, typed) }
       .filterTo(result) { it != typed }
@@ -99,15 +106,15 @@ class WordSuggester(
     val listCount = words.count(lower)
     val candidates = corrections(lower).filter { it.word != lower }
     if (candidates.isEmpty()) return null
-    // A missing apostrophe, as in dont and im, where the word with it is more common. A dictionary
-    // word, such as cant, only gains one.
+    // A missing apostrophe, as in dont and im, where the word with it is more common. A word
+    // spelled right, such as cant, only gains one.
     val bare = lower.replace("'", "")
-    val dictionaryWord = words.isDictionaryWord(lower)
+    val spelledRight = isSpelledRight(typed, lower)
     val apostrophes = lower.count { it == '\'' }
     val withApostrophe =
       candidates
-        .filter { it.word.replace("'", "") == bare }
-        .filter { !dictionaryWord || it.word.count { c -> c == '\'' } > apostrophes }
+        .filter { it.word.replace("'", "") == bare && isOffered(it.word) }
+        .filter { spelledRight != true || it.word.count { c -> c == '\'' } > apostrophes }
         .maxByOrNull { words.count(it.word) }
     if (withApostrophe != null) {
       if (words.count(withApostrophe.word) >= listCount * APOSTROPHE_RATIO) {
@@ -115,23 +122,48 @@ class WordSuggester(
       }
     }
     if (lower.length < MIN_CORRECTED_LENGTH) return null
-    // A dictionary word is as meant, however common a word close to it is.
-    if (dictionaryWord) return null
+    // A word spelled right is as meant, however common a word close to it is.
+    if (spelledRight == true) return null
     if (listCount >= words.commonCount) return null
+    val offered = candidates.filter { isOffered(it.word) }
+    if (offered.isEmpty()) return null
     if (listCount > 0) {
-      // A word of the list that isn't a dictionary word, or of a list without them, is corrected
-      // for one mistake to a word much more common in the list.
+      // A word of the list, where the spelling check doesn't accept it, is corrected for one
+      // mistake to a word much more common in the list.
       val best =
-        candidates
-          .filter { mistakes(lower, it.word) <= 1f }
-          .maxByOrNull { it.score } ?: return null
+        offered.filter { mistakes(lower, it.word) <= 1f }.maxByOrNull { it.score } ?: return null
       if (words.count(best.word) < listCount * CORRECTION_RATIO) return null
       return format(best.word, typed)
     }
-    val best = candidates.maxBy { it.score }
+    val best = offered.maxBy { it.score }
     // A word not in the list, such as a name, is corrected only for one mistake.
     if (best.cost > maxUnlistedCost(lower.length)) return null
     return format(best.word, typed)
+  }
+
+  /**
+   * Whether the spelling check accepts [typed], as typed or in [lower] case: true, false, or null
+   * without an answer.
+   */
+  private fun isSpelledRight(typed: String, lower: String): Boolean? {
+    val check = spellCheck ?: return null
+    val answer = check.isCorrect(normalized(typed), typed = true)
+    if (answer != false || typed == lower) return answer
+    return check.isCorrect(lower, typed = false)
+  }
+
+  /**
+   * Whether [candidate], a word of the list in lowercase, may be offered as a correction or
+   * suggestion: unless the spelling check rejects it in lowercase and doesn't accept its listed or
+   * capitalized form, as for misspellings that the list has, such as recieve. Words the user added and
+   * common words are always offered.
+   */
+  private fun isOffered(candidate: String): Boolean {
+    val check = spellCheck ?: return true
+    if (learned.isAdded(candidate) || words.count(candidate) >= words.commonCount) return true
+    if (check.isCorrect(candidate, typed = false) != false) return true
+    val capital = words.capitalForm(candidate) ?: language.capitalize(candidate)
+    return capital != candidate && check.isCorrect(capital, typed = false) == true
   }
 
   /** Whether [word], in any case, is a word of the list or one the user added. */
@@ -307,9 +339,10 @@ class WordSuggester(
 
     /**
      * How many more times a correction of one mistake must be used than the typed word, where that
-     * is in the list too and not a dictionary word, as word lists have common misspellings: in the English list, recieve,
-     * wierd and definately are 63, 14 and 9.2 times rarer than their corrections, words such as
-     * dessert, quiet and trail at most 4.7 times rarer than desert, quite and trial.
+     * is in the list too and the spelling check doesn't accept it, as word lists have common
+     * misspellings: in the English list, recieve, wierd and definately are 63, 14 and 9.2 times
+     * rarer than their corrections, words such as dessert, quiet and trail at most 4.7 times rarer
+     * than desert, quite and trial.
      */
     private const val CORRECTION_RATIO = 8.0
 
