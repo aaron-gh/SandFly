@@ -19,6 +19,7 @@ import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_CONTENT_
 import static android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.SELECTION_MODE_NONE;
 import static androidx.core.view.ViewCompat.ACCESSIBILITY_LIVE_REGION_NONE;
 import static com.google.android.accessibility.talkback.compositor.CompositorUtils.PRUNE_EMPTY;
+import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_NAME;
 import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.isStateBeforeName;
 
 import android.accessibilityservice.AccessibilityService;
@@ -466,23 +467,59 @@ public class TreeNodesDescription {
         && role != Role.ROLE_PAGER
         && isNamedByChildren(node)) {
       RoleDescription roleDescription = roleDescriptionExtractor.getRoleDescription(node);
-      CharSequence childrenText =
-          CompositorUtils.joinCharSequences(
-              joinList.subList(1, joinList.size()), CompositorUtils.getSeparator(), PRUNE_EMPTY);
-      CharSequence description =
-          RoleDescriptionExtractor.joinInOrder(
-              globalVariables.getDescriptionOrder(),
-              childrenText,
-              roleDescription.nodeRole(node, context, globalVariables),
-              roleDescription.nodeState(event, node, context, globalVariables));
-      return description;
+      CharSequence[] nameAndDescription =
+          nameAndDescription(joinList.subList(1, joinList.size()), canSplitName(node));
+      return RoleDescriptionExtractor.joinInOrder(
+          globalVariables.getDescriptionOrder(),
+          globalVariables.getDescriptionPosition(),
+          nameAndDescription[0],
+          nameAndDescription[1],
+          roleDescription.nodeRole(node, context, globalVariables),
+          roleDescription.nodeState(event, node, context, globalVariables));
     }
 
-    CharSequence description =
-        CompositorUtils.joinCharSequences(joinList, CompositorUtils.getSeparator(), PRUNE_EMPTY);
-    return namelessControl == null
-        ? description
-        : describeWithNamelessControl(description, namelessControl, event);
+    if (namelessControl == null) {
+      return CompositorUtils.joinCharSequences(
+          joinList, CompositorUtils.getSeparator(), PRUNE_EMPTY);
+    }
+    // The first text is the row's own description, empty unless it has text of its own.
+    CharSequence[] nameAndDescription =
+        nameAndDescription(joinList, TextUtils.isEmpty(joinList.get(0)) && canSplitName(node));
+    return describeWithNamelessControl(
+        nameAndDescription[0], nameAndDescription[1], namelessControl, event);
+  }
+
+  /**
+   * Returns whether the texts of the children of {@code node} can be split into its name and
+   * description. The texts of a web element can be parts of one sentence, such as the text around
+   * a link.
+   */
+  private boolean canSplitName(AccessibilityNodeInfoCompat node) {
+    return globalVariables.getDescriptionPosition() != DESCRIPTION_AFTER_NAME
+        && TextUtils.isEmpty(AccessibilityNodeInfoUtils.getChromeRole(node));
+  }
+
+  /**
+   * Returns the name and description of an item named by {@code texts}, the descriptions of its
+   * children in order: the first text that isn't empty is its name, such as the title of a settings
+   * row, and the texts after it are its description, such as the summary of the row. Unless {@code
+   * split}, all the texts are its name and the description is empty.
+   */
+  static CharSequence[] nameAndDescription(List<CharSequence> texts, boolean split) {
+    if (split) {
+      for (int i = 0; i < texts.size(); i++) {
+        if (!TextUtils.isEmpty(texts.get(i))) {
+          return new CharSequence[] {
+            texts.get(i),
+            CompositorUtils.joinCharSequences(
+                texts.subList(i + 1, texts.size()), CompositorUtils.getSeparator(), PRUNE_EMPTY)
+          };
+        }
+      }
+    }
+    return new CharSequence[] {
+      CompositorUtils.joinCharSequences(texts, CompositorUtils.getSeparator(), PRUNE_EMPTY), ""
+    };
   }
 
   /**
@@ -541,11 +578,15 @@ public class TreeNodesDescription {
   }
 
   /**
-   * Puts the type and state of {@code control}, a {@link #isNamelessControl nameless control}, around
-   * {@code text}, the rest of its parent's description, in the description order.
+   * Puts the type and state of {@code control}, a {@link #isNamelessControl nameless control},
+   * around {@code name} and {@code description}, the rest of its parent's description, in the
+   * description order.
    */
   private CharSequence describeWithNamelessControl(
-      CharSequence text, AccessibilityNodeInfoCompat control, AccessibilityEvent event) {
+      CharSequence name,
+      CharSequence description,
+      AccessibilityNodeInfoCompat control,
+      AccessibilityEvent event) {
     RoleDescription roleDescription = roleDescriptionExtractor.getRoleDescription(control);
     CharSequence role = roleDescription.nodeRole(control, context, globalVariables);
     CharSequence state =
@@ -553,7 +594,12 @@ public class TreeNodesDescription {
             roleDescription.nodeState(event, control, context, globalVariables),
             nodeStatusDescription(control));
     return RoleDescriptionExtractor.joinInOrder(
-        globalVariables.getDescriptionOrder(), text, role, state);
+        globalVariables.getDescriptionOrder(),
+        globalVariables.getDescriptionPosition(),
+        name,
+        description,
+        role,
+        state);
   }
 
   /**

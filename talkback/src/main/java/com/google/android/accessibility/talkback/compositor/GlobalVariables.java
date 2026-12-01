@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.compositor;
 
 import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.ENUM_VERBOSITY_DESCRIPTION_ORDER;
+import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_NAME;
 import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_NAME_STATE_POSITION;
 import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_KEYBOARD;
 import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_NON_ALPHABETIC_KEYBOARD;
@@ -38,6 +39,7 @@ import com.google.android.accessibility.talkback.screenelements.ScreenElements;
 import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree;
 import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree.VariableDelegate;
 import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DescriptionOrder;
+import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DescriptionPosition;
 import com.google.android.accessibility.talkback.compositor.rule.EventTypeViewAccessibilityFocusedFeedbackRule;
 import com.google.android.accessibility.talkback.compositor.rule.InputTextFeedbackRules;
 import com.google.android.accessibility.talkback.compositor.rule.MagnificationStateChangedFeedbackRule;
@@ -226,6 +228,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   // The control sound playing for the focus being described, or 0.
   private int roleSoundOfFocus = 0;
   @DescriptionOrder private int descriptionOrder = DESC_ORDER_ROLE_NAME_STATE_POSITION;
+  @DescriptionPosition private int descriptionPosition = DESCRIPTION_AFTER_NAME;
   private boolean speakElementIds = false;
   private boolean countRepeatedSymbols = false;
   private boolean speakWindowNamesOnFocusMove = true;
@@ -901,6 +904,17 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   /** Sets description order of TalkBack feedback. */
   public void setDescriptionOrder(@DescriptionOrder int value) {
     descriptionOrder = value;
+  }
+
+  /** Returns where the description of an item goes among its name, type and state. */
+  @DescriptionPosition
+  public int getDescriptionPosition() {
+    return descriptionPosition;
+  }
+
+  /** Sets where the description of an item goes among its name, type and state. */
+  public void setDescriptionPosition(@DescriptionPosition int value) {
+    descriptionPosition = value;
   }
 
   /** Returns if TalkBack speaks element IDs. */
