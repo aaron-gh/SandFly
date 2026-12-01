@@ -1072,13 +1072,31 @@ public class FailoverTextToSpeech {
   /**
    * The volume the caller of a call is said at, the accessibility, media or ring one, or null for
    * the speech volume. The call volume is left out: it plays on the earpiece when no headset is
-   * connected.
+   * connected. During a call, the caller is said at the speech volume.
    */
   public static @Nullable String callerStream(Context context) {
     String chosen =
         SharedPreferencesUtils.getSharedPreferences(context)
             .getString(PREF_CALLER_STREAM_KEY, null);
-    return chosen != null && STREAM_VALUES.contains(chosen) && !STREAM_VALUE_CALL.equals(chosen)
+    if (chosen == null) {
+      return null;
+    }
+    AudioManager audioManager = context.getSystemService(AudioManager.class);
+    int mode = audioManager == null ? AudioManager.MODE_NORMAL : AudioModes.current(audioManager);
+    return callerStreamFor(chosen, mode);
+  }
+
+  /**
+   * The volume the caller is said at with Caller volume set to {@code chosen} in audio mode {@code
+   * audioMode}, or null for the speech volume: only while no call has the audio mode, as while the
+   * call rings.
+   */
+  @VisibleForTesting
+  static @Nullable String callerStreamFor(@Nullable String chosen, int audioMode) {
+    if (chosen == null || !STREAM_VALUES.contains(chosen) || STREAM_VALUE_CALL.equals(chosen)) {
+      return null;
+    }
+    return audioMode == AudioManager.MODE_NORMAL || audioMode == AudioManager.MODE_RINGTONE
         ? chosen
         : null;
   }
