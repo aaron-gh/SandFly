@@ -914,6 +914,10 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
   public void setTwoFingerPassthroughEnabled(boolean mode) {
     if (twoFingerPassthroughEnabled != mode) {
       twoFingerPassthroughEnabled = mode;
+      // Matchers left out of the gesture list saw no events; they start over when they return.
+      for (GestureMatcher matcher : twoFingerSwipes) {
+        matcher.clear();
+      }
       if (!mode) {
         multiFingerGestures.addAll(twoFingerSwipes);
         if (multiFingerGesturesEnabled) {

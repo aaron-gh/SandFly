@@ -3502,6 +3502,23 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     fingerprintGestureIdToActionKey = newFingerPrintGestureIdToActionKey;
   }
 
+  /**
+   * Returns the preference keys of the gestures that Handle two-finger swipes in SandFly leaves
+   * to the app while off: the two-finger swipes and the two-finger angle gestures.
+   */
+  public static java.util.Set<String> twoFingerSwipeKeys(Context context) {
+    java.util.Set<String> keys = new java.util.HashSet<>();
+    for (TalkBackGesture gesture : TalkBackGesture.values()) {
+      // Fingerprint gesture IDs are numbered apart from the others.
+      if (gesture.gestureType != FINGERPRINT
+          && (isTwoFingerSwipe(gesture)
+              || GestureConfiguration.isTwoFingerAngle(gesture.gestureId))) {
+        keys.add(context.getString(gesture.keyId));
+      }
+    }
+    return keys;
+  }
+
   private static boolean isTwoFingerSwipe(TalkBackGesture gesture) {
     return gesture == TalkBackGesture.TWO_FINGER_SWIPE_UP
         || gesture == TalkBackGesture.TWO_FINGER_SWIPE_DOWN
