@@ -129,6 +129,9 @@ final class ProfileVoice {
     final float rate;
     final float pitch;
 
+    /** The audio usage it is played with, or null for the one of SandFly's speech. */
+    final @Nullable Integer usage;
+
     /** Says the fragment with the main engine instead. */
     final Runnable fallback;
 
@@ -141,12 +144,14 @@ final class ProfileVoice {
         CharSequence text,
         float rate,
         float pitch,
+        @Nullable Integer usage,
         Runnable fallback) {
       this.utteranceId = utteranceId;
       this.engineId = engineId;
       this.text = text;
       this.rate = rate;
       this.pitch = pitch;
+      this.usage = usage;
       this.fallback = fallback;
     }
   }
@@ -230,13 +235,16 @@ final class ProfileVoice {
   /**
    * Says {@code text}, a fragment of utterance {@code utteranceId}, with this voice, stopping any
    * fragment it is saying. {@code rateFactor} and {@code pitchFactor} multiply the profile's rate
-   * and pitch. {@code fallback} says it with the main engine if this voice can't.
+   * and pitch. {@code usage} is the audio usage to play it with, such as the volume of the caller
+   * of a call, or null for the one of SandFly's speech. {@code fallback} says it with the main
+   * engine if this voice can't.
    */
   void speak(
       String utteranceId,
       CharSequence text,
       float rateFactor,
       float pitchFactor,
+      @Nullable Integer usage,
       Runnable fallback) {
     stop();
     @Nullable VoiceProfile voiceProfile = profile;
@@ -251,6 +259,7 @@ final class ProfileVoice {
             text,
             voiceProfile.rate() * rateFactor,
             voiceProfile.pitch() * pitchFactor,
+            usage,
             fallback);
     current = request;
     handler.removeCallbacks(release);
@@ -475,7 +484,10 @@ final class ProfileVoice {
       connection.setAudioAttributes(
           CapturePolicy.applyTo(
                   new AudioAttributes.Builder()
-                      .setUsage(FailoverTextToSpeech.speechUsage(context))
+                      .setUsage(
+                          request.usage != null
+                              ? request.usage
+                              : FailoverTextToSpeech.speechUsage(context))
                       .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH),
                   SharedPreferencesUtils.getSharedPreferences(context))
               .build());

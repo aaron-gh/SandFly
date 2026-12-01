@@ -17,9 +17,12 @@
 package com.google.android.accessibility.utils.output;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 
 import android.media.AudioAttributes;
 import android.media.AudioManager;
+import java.util.HashMap;
+import java.util.Map;
 import org.junit.Test;
 
 public class FailoverTextToSpeechStreamTest {
@@ -57,5 +60,53 @@ public class FailoverTextToSpeechStreamTest {
     assertEquals(
         AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY,
         FailoverTextToSpeech.usageForStream(null));
+  }
+
+  @Test
+  public void callerStreamFor_appliesWhileRingingOrWithNoCall() {
+    assertEquals(
+        FailoverTextToSpeech.STREAM_VALUE_RING,
+        FailoverTextToSpeech.callerStreamFor(
+            FailoverTextToSpeech.STREAM_VALUE_RING, AudioManager.MODE_RINGTONE));
+    assertEquals(
+        FailoverTextToSpeech.STREAM_VALUE_MEDIA,
+        FailoverTextToSpeech.callerStreamFor(
+            FailoverTextToSpeech.STREAM_VALUE_MEDIA, AudioManager.MODE_NORMAL));
+  }
+
+  @Test
+  public void callerStreamFor_duringACall_isTheSpeechVolume() {
+    assertNull(
+        FailoverTextToSpeech.callerStreamFor(
+            FailoverTextToSpeech.STREAM_VALUE_RING, AudioManager.MODE_IN_CALL));
+    assertNull(
+        FailoverTextToSpeech.callerStreamFor(
+            FailoverTextToSpeech.STREAM_VALUE_MEDIA, AudioManager.MODE_IN_COMMUNICATION));
+    assertNull(
+        FailoverTextToSpeech.callerStreamFor(
+            FailoverTextToSpeech.STREAM_VALUE_ACCESSIBILITY, AudioManager.MODE_CALL_SCREENING));
+  }
+
+  @Test
+  public void callerStreamFor_callOrUnknownVolume_isTheSpeechVolume() {
+    assertNull(
+        FailoverTextToSpeech.callerStreamFor(
+            FailoverTextToSpeech.STREAM_VALUE_CALL, AudioManager.MODE_RINGTONE));
+    assertNull(FailoverTextToSpeech.callerStreamFor("speech", AudioManager.MODE_RINGTONE));
+    assertNull(FailoverTextToSpeech.callerStreamFor(null, AudioManager.MODE_RINGTONE));
+  }
+
+  @Test
+  public void usageOf_readsTheUsageFromTheParams() {
+    Map<String, String> params = new HashMap<>();
+    assertNull(FailoverTextToSpeech.usageOf(params));
+    params.put(
+        FailoverTextToSpeech.SPEECH_PARAM_USAGE,
+        String.valueOf(AudioAttributes.USAGE_NOTIFICATION_RINGTONE));
+    assertEquals(
+        Integer.valueOf(AudioAttributes.USAGE_NOTIFICATION_RINGTONE),
+        FailoverTextToSpeech.usageOf(params));
+    params.put(FailoverTextToSpeech.SPEECH_PARAM_USAGE, "ring");
+    assertNull(FailoverTextToSpeech.usageOf(params));
   }
 }

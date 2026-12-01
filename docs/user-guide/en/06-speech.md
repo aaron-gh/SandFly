@@ -112,7 +112,7 @@ Speech that is off or muted, the speech filter and script rewrites, the pronunci
 
 **Read command feedback over SandFly's speech** is available while a voice profile is chosen. With it off, the feedback waits in SandFly's speech queue. With it on, it is said at once, over what SandFly is saying. It's off by default.
 
-**Queue command feedback** sets what happens when you give a command while the answer to a command is still being said, such as the time and date, and then the battery level. On, the default, the new answer waits for the one before it. Off, it replaces the one before it, so you hear the latest answer at once. Only the answer of a command is replaced: the speech and the notifications around it go on. It applies in SandFly's voice and in a voice profile, also with **Read command feedback over SandFly's speech** on, where the new answer stops the one before it in the profile and SandFly's speech isn't cut off. Notifications have their own setting, **Notifications** > **When another notification is read**.
+**Queue command feedback** sets what happens when you give a command while the answer to a command is still being said, such as the time and date, and then the battery level. On, the default, the new answer waits for the one before it. Off, it replaces the one before it, so you hear the latest answer at once. Only the answer of a command is replaced: the speech and the notifications around it go on. It applies in SandFly's voice and in a voice profile, also with **Read command feedback over SandFly's speech** on, where the new answer stops the one before it in the profile and SandFly's speech isn't cut off. This includes a new answer said in SandFly's voice, as while the profile reads a notification. Notifications have their own setting, **Notifications** > **When another notification is read**.
 
 If the engine of the voice profile doesn't start within 2 seconds, SandFly's own voice says the text. With **Read command feedback over SandFly's speech** on, the text is dropped instead.
 
@@ -124,7 +124,7 @@ It works as **Voice for command feedback and text editing** does: speech that is
 
 **Read popups over SandFly's speech** is available while a voice profile is chosen. With it off, the popup waits in SandFly's speech queue, after what SandFly is saying and what is queued before it, and what comes after it waits for the popup to end. With it on, the popup still waits for its turn in the queue, but its voice says it over what comes after it, which doesn't wait for it. It's off by default.
 
-**Queue popups** sets what happens when a popup comes while another is being said. On, the default, the new popup waits for the one before it. Off, it replaces the one before it, also with **Read popups over SandFly's speech** on, where the voice stops saying the old one. Only popups are replaced.
+**Queue popups** sets what happens when a popup comes while another is being said. On, the default, the new popup waits for the one before it. Off, it replaces the one before it. With **Read popups over SandFly's speech** on, the voice stops saying the old one, also when SandFly's voice says the new popup. Only popups are replaced.
 
 ### Voice effects {#voice-effects}
 

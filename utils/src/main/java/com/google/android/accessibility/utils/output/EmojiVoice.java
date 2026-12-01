@@ -69,8 +69,9 @@ final class EmojiVoice {
       CharSequence text,
       float rateFactor,
       float pitchFactor,
+      @Nullable Integer usage,
       Runnable fallback) {
-    voice.speak(utteranceId, text, rateFactor, pitchFactor, fallback);
+    voice.speak(utteranceId, text, rateFactor, pitchFactor, usage, fallback);
   }
 
   void stop() {
