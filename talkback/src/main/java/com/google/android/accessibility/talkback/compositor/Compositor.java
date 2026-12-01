@@ -43,6 +43,7 @@ import com.google.android.accessibility.utils.input.TextEventInterpretation;
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech.SpeechParam;
 import com.google.android.accessibility.utils.output.FeedbackItem;
 import com.google.android.accessibility.utils.output.LanguageSwitch;
+import com.google.android.accessibility.utils.output.OutputMute;
 import com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
 import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
 import com.google.android.accessibility.utils.output.SpeechController;
@@ -319,6 +320,9 @@ public class Compositor {
         @Nullable EventId eventId,
         Bundle speechParams,
         LoadSpeechResultNotifier statusNotifier);
+
+    /** Whether voice feedback is off, so that speech is dropped with its completion. */
+    boolean isMute();
   }
 
   /** Limited-scope interface to map an event to text for announcement. */
@@ -571,7 +575,9 @@ public class Compositor {
     SpeakOptions speakOptions = null;
     int earcon = eventFeedback.earcon();
     int actionsEarcon = eventFeedback.actionsEarcon();
-    boolean actionsAfterSpeech = actionsEarcon != -1 && eventFeedback.actionsEarconAfterSpeech();
+    boolean actionsAfterSpeech =
+        playsActionsEarconAfterSpeech(
+            actionsEarcon, eventFeedback.actionsEarconAfterSpeech(), isSpeechMuted());
     if (earcon != -1) {
       if (speakOptions == null) {
         speakOptions = SpeakOptions.create();
@@ -722,24 +728,64 @@ public class Compositor {
     if (!active && source != AppSpeechFilter.Source.APP_SPEECH) {
       return false;
     }
-    if (source == AppSpeechFilter.Source.APP_SPEECH
-        && eventPackage != null
-        && (AppSpeechFilter.alwaysMutes(source, eventPackage)
-            || (active && AppSpeechFilter.mutes(source, eventPackage)))) {
-      return true;
-    }
-    @Nullable CharSequence packageName = null;
-    if (options.sourceNode != null) {
-      packageName = options.sourceNode.getPackageName();
-    }
-    if (packageName == null && options.eventObject != null) {
-      packageName = options.eventObject.getPackageName();
-    }
-    if (packageName == null && options.eventInterpretation != null) {
-      packageName = options.eventInterpretation.getPackageName();
-    }
+    @Nullable CharSequence packageName =
+        filteredPackage(
+            source,
+            eventPackage,
+            (options.sourceNode == null) ? null : options.sourceNode.getPackageName(),
+            (options.eventInterpretation == null)
+                ? null
+                : options.eventInterpretation.getPackageName());
     return AppSpeechFilter.alwaysMutes(source, packageName)
         || (active && AppSpeechFilter.mutes(source, packageName));
+  }
+
+  /**
+   * The package that {@link AppSpeechFilter} checks speech from {@code source} against: for app
+   * speech the package that sent the event, as an announcement can name a source node of another
+   * app; otherwise the package of the source node, of the event, or of its interpretation.
+   */
+  @VisibleForTesting
+  static @Nullable CharSequence filteredPackage(
+      AppSpeechFilter.Source source,
+      @Nullable CharSequence eventPackage,
+      @Nullable CharSequence sourceNodePackage,
+      @Nullable CharSequence interpretationPackage) {
+    if (source == AppSpeechFilter.Source.APP_SPEECH && eventPackage != null) {
+      return eventPackage;
+    }
+    if (sourceNodePackage != null) {
+      return sourceNodePackage;
+    }
+    return (eventPackage != null) ? eventPackage : interpretationPackage;
+  }
+
+  /**
+   * Whether the Actions available sound {@code actionsEarcon} plays once the speech has been
+   * spoken, as {@code afterSpeech} sets, rather than with the other sounds. With speech muted, the
+   * speech and the completion that would play it are dropped.
+   */
+  @VisibleForTesting
+  static boolean playsActionsEarconAfterSpeech(
+      int actionsEarcon, boolean afterSpeech, boolean speechMuted) {
+    return actionsEarcon != -1 && afterSpeech && !speechMuted;
+  }
+
+  /** Whether speech is dropped as it is spoken: voice feedback is off or a script mutes speech. */
+  private boolean isSpeechMuted() {
+    if (OutputMute.isSpeechMuted()) {
+      return true;
+    }
+    if (speechController != null) {
+      return speechController.isMute();
+    }
+    return speaker != null && speaker.isMute();
+  }
+
+  /** Whether {@code options} has a source node in a live region. */
+  private static boolean isLiveRegion(HandleEventOptions options) {
+    return options.sourceNode != null
+        && options.sourceNode.getLiveRegion() != View.ACCESSIBILITY_LIVE_REGION_NONE;
   }
 
   /**
@@ -754,8 +800,7 @@ public class Compositor {
       case EVENT_TYPE_WINDOW_STATE_CHANGED -> kind = "Window change";
       case EVENT_TYPE_NOTIFICATION_STATE_CHANGED -> kind = "Notification or toast";
       case EVENT_TYPE_WINDOW_CONTENT_CHANGED -> {
-        if (options.sourceNode == null
-            || options.sourceNode.getLiveRegion() == View.ACCESSIBILITY_LIVE_REGION_NONE) {
+        if (!isLiveRegion(options)) {
           return;
         }
         kind = "Live region";
@@ -776,7 +821,9 @@ public class Compositor {
             ttsOutput));
   }
 
-  /** What caused the speech for {@code event}, or null for speech the filter always lets through. */
+  /**
+   * What caused the speech for {@code event}, or null for speech the filter always lets through.
+   */
   private static AppSpeechFilter.@Nullable Source speechSource(
       int event, HandleEventOptions options) {
     switch (event) {
@@ -802,10 +849,7 @@ public class Compositor {
       }
       case EVENT_TYPE_WINDOW_CONTENT_CHANGED -> {
         // Other content changes say the new state of an item, such as a switch the user turned on.
-        return (options.sourceNode != null
-                && options.sourceNode.getLiveRegion() != View.ACCESSIBILITY_LIVE_REGION_NONE)
-            ? AppSpeechFilter.Source.APP_SPEECH
-            : null;
+        return isLiveRegion(options) ? AppSpeechFilter.Source.APP_SPEECH : null;
       }
       case EVENT_TYPE_INPUT_TEXT_CLEAR,
           EVENT_TYPE_INPUT_TEXT_REMOVE,

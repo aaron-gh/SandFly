@@ -170,14 +170,15 @@ object AppSpeechFilter {
 
   /**
    * Whether focus set by an action of [sourceAction], one of [FocusActionInfo]'s source actions,
-   * was moved by the user. Focus SandFly moves after a window change, a scroll or input focus is
-   * counted as moved by the app, as the app may have caused it.
+   * was moved by the user, including a macro's steps. Focus SandFly moves after a window change, a
+   * scroll or input focus is counted as moved by the app, as the app may have caused it.
    */
   @JvmStatic
   fun isMovedByUser(sourceAction: Int): Boolean =
     sourceAction == FocusActionInfo.TOUCH_EXPLORATION ||
       sourceAction == FocusActionInfo.LOGICAL_NAVIGATION ||
-      sourceAction == FocusActionInfo.KEYBOARD_SHORTCUT_REFOCUS
+      sourceAction == FocusActionInfo.KEYBOARD_SHORTCUT_REFOCUS ||
+      sourceAction == FocusActionInfo.COMMAND
 
   /**
    * Whether the screen-on and unlock readouts are left out now: an assistant's window is shown or

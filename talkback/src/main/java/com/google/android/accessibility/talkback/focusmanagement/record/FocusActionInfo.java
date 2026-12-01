@@ -38,6 +38,7 @@ public class FocusActionInfo {
     SCREEN_STATE_CHANGE,
     ENSURE_ON_SCREEN,
     KEYBOARD_SHORTCUT_REFOCUS,
+    COMMAND,
   })
   @Retention(RetentionPolicy.SOURCE)
   public @interface SourceAction {}
@@ -62,6 +63,9 @@ public class FocusActionInfo {
 
   /** Triggered by keyboard shortcut to refocus the currently focused node. */
   public static final int KEYBOARD_SHORTCUT_REFOCUS = 7;
+
+  /** Triggered by a command that the user runs, such as a step of a macro, focusing an item. */
+  public static final int COMMAND = 8;
 
   /**
    * Type of initial focus for source {@code SCREEN_STATE_CHANGE} and {@code ENSURE_ON_SCREEN}. It
@@ -146,6 +150,8 @@ public class FocusActionInfo {
         return "ENSURE_ON_SCREEN";
       case KEYBOARD_SHORTCUT_REFOCUS:
         return "KEYBOARD_SHORTCUT_REFOCUS";
+      case COMMAND:
+        return "COMMAND";
       case UNKNOWN:
         // Fall down
       default:

@@ -165,10 +165,11 @@ class AppSpeechFilterTest {
   }
 
   @Test
-  fun isMovedByUser_countsTouchNavigationAndKeys() {
+  fun isMovedByUser_countsTouchNavigationKeysAndCommands() {
     assertTrue(AppSpeechFilter.isMovedByUser(FocusActionInfo.TOUCH_EXPLORATION))
     assertTrue(AppSpeechFilter.isMovedByUser(FocusActionInfo.LOGICAL_NAVIGATION))
     assertTrue(AppSpeechFilter.isMovedByUser(FocusActionInfo.KEYBOARD_SHORTCUT_REFOCUS))
+    assertTrue(AppSpeechFilter.isMovedByUser(FocusActionInfo.COMMAND))
     assertFalse(AppSpeechFilter.isMovedByUser(FocusActionInfo.UNKNOWN))
     assertFalse(AppSpeechFilter.isMovedByUser(FocusActionInfo.MANUAL_SCROLL))
     assertFalse(AppSpeechFilter.isMovedByUser(FocusActionInfo.FOCUS_SYNCHRONIZATION))
