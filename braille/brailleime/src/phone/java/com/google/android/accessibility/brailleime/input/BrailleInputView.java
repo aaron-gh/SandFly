@@ -703,14 +703,17 @@ public class BrailleInputView extends View
    */
   @Nullable
   public PortPosition getLockedPortPosition() {
-    int lock = readOrientationLock();
-    if (lock == DotsOrientation.UNLOCKED) {
-      return null;
-    }
-    if (isPhone()) {
-      return DotsOrientation.phonePortPosition(DotsOrientation.phoneLockPortOnRight(lock));
-    }
-    return tabletPortPosition(lock, tabletopMode);
+    return DotsOrientation.lockPortPosition(
+        readOrientationLock(),
+        isPhone(),
+        tabletopMode,
+        Utils.isDeviceDefaultPortrait(getContext()));
+  }
+
+  /** Turns the dots to the orientation lock after it was changed in settings. */
+  public void updateOrientationLock() {
+    updateTurnedAround();
+    invalidate();
   }
 
   /**

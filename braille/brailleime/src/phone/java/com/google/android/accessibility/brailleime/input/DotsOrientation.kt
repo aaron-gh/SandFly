@@ -286,6 +286,42 @@ object DotsOrientation {
   /** The side of the charging port in a phone's orientation lock. */
   @JvmStatic fun phoneLockPortOnRight(lock: Int): Boolean = lock == LOCKED_PORT_ON_RIGHT
 
+  /**
+   * The orientation locks offered in the braille keyboard settings: unlocked, then the charging
+   * port on the left or right of a phone, or the four screen rotations of a tablet.
+   */
+  @JvmStatic
+  fun lockChoices(phone: Boolean): IntArray =
+    if (phone) {
+      intArrayOf(UNLOCKED, LOCKED_PORT_ON_LEFT, LOCKED_PORT_ON_RIGHT)
+    } else {
+      intArrayOf(
+        UNLOCKED,
+        Surface.ROTATION_0,
+        Surface.ROTATION_90,
+        Surface.ROTATION_180,
+        Surface.ROTATION_270,
+      )
+    }
+
+  /**
+   * Where the charging port is with this orientation lock, or null when unlocked or when it cannot
+   * be said, as on a tablet whose natural orientation is landscape ([portraitNatural] false).
+   */
+  @JvmStatic
+  fun lockPortPosition(
+    lock: Int,
+    phone: Boolean,
+    tabletop: Boolean,
+    portraitNatural: Boolean,
+  ): PortPosition? =
+    when {
+      lock == UNLOCKED -> null
+      phone -> phonePortPosition(phoneLockPortOnRight(lock))
+      portraitNatural -> tabletPortPosition(lock, tabletop)
+      else -> null
+    }
+
   /** Where the charging port is on a phone, which is only ever on the user's left or right. */
   @JvmStatic
   fun phonePortPosition(portOnRight: Boolean): PortPosition =

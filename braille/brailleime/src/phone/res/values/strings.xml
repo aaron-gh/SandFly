@@ -178,6 +178,15 @@
   <!-- Summary of the option that takes a tablet held up to be held with the screen facing away. [CHAR_LIMIT=100]-->
   <string name="summary_pref_tablet_held_up_faces_away">When off, a tablet or unfolded phone held up uses the tabletop layout, facing you</string>
 
+  <!-- Title of the option that locks which way the braille dots face in screen-away mode, the same lock that the keyboard gesture "Lock or unlock orientation" (bk_gesture_toggle_orientation_lock) sets. [CHAR_LIMIT=60]-->
+  <string name="title_pref_orientation_lock_screen_away">Orientation lock in screen-away mode</string>
+  <!-- Title of the option that locks which way the braille dots face in tabletop mode, the same lock that the keyboard gesture "Lock or unlock orientation" (bk_gesture_toggle_orientation_lock) sets. [CHAR_LIMIT=60]-->
+  <string name="title_pref_orientation_lock_tabletop">Orientation lock in tabletop mode</string>
+  <!-- Value of an orientation lock option: the braille dots follow how the device is held. [CHAR_LIMIT=40]-->
+  <string name="orientation_lock_unlocked">Unlocked</string>
+  <!-- Value of an orientation lock option on a tablet whose charging port position cannot be named: the screen rotation in degrees the dots face, such as "Screen rotation 90°". [CHAR_LIMIT=40]-->
+  <string name="orientation_lock_rotation">Screen rotation %1$d°</string>
+
   <!-- Title of the option that plays keyboard sounds while typing braille. [CHAR_LIMIT=60]-->
   <string name="title_pref_typing_sounds">Typing sounds</string>
   <!-- Summary of the option that plays keyboard sounds while typing braille. [CHAR_LIMIT=150]-->

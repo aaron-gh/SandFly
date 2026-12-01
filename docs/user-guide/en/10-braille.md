@@ -113,6 +113,8 @@ SandFly announces where the charging port is when the mode changes and after eac
 
 To keep the dots facing the way they are, hold dots 4, 5 and 6 and swipe up. SandFly announces "Orientation locked". Do the same again to unlock. There is a lock for each screen size and mode, so you can lock a foldable one way when it's folded and another way when it's unfolded.
 
+You can also set the locks in **Braille** > **Braille keyboard** > **Orientation lock in screen-away mode** and **Orientation lock in tabletop mode**: **Unlocked**, or the side of the charging port, such as **Charging port on the left**. On a phone, the port can be on the left or right; on a tablet, also pointing down or up in screen-away mode, and toward or away from you in tabletop mode. A tablet whose natural orientation is landscape lists screen rotations instead, such as **Screen rotation 90°**. The settings change the locks for the screen size in use, folded or unfolded, and the gesture changes the same locks.
+
 When you lay a phone flat after holding it up, SandFly assumes that it faced you, unless you typed on it in screen-away mode. A tablet or an unfolded foldable held in portrait is assumed to face you, and one held sideways is assumed to face away, as when typing screen away. If you hold or stand a tablet facing you, turn off **Braille** > **Braille keyboard** > **Tablet held up faces away**. A tablet held up any way round then uses the tabletop layout facing you, with your thumbs on the bottom edge. The setting is on by default, and is also a reading control, in the **Display** group of **Reading controls**.
 
 Limitations:

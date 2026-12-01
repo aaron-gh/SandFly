@@ -42,6 +42,7 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreferenceCompat;
 import com.google.android.accessibility.braille.common.BrailleCommonUtils;
 import com.google.android.accessibility.braille.common.BraillePreferenceUtils;
+import com.google.android.accessibility.braille.common.BrailleUtils;
 import com.google.android.accessibility.braille.common.BrailleUserPreferences;
 import com.google.android.accessibility.braille.common.TouchDots;
 import com.google.android.accessibility.braille.common.settings.BrailleLanguagesActivity;
@@ -50,6 +51,8 @@ import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme
 import com.google.android.accessibility.brailleime.FeatureFlagReader;
 import com.google.android.accessibility.brailleime.R;
 import com.google.android.accessibility.brailleime.Utils;
+import com.google.android.accessibility.brailleime.input.DotsOrientation;
+import com.google.android.accessibility.brailleime.input.PortPosition;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.PackageManagerUtils;
@@ -392,8 +395,68 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
         }
       }
 
+      configureOrientationLockPref(
+          R.string.pref_brailleime_orientation_lock_screen_away_setting, /* tabletop= */ false);
+      configureOrientationLockPref(
+          R.string.pref_brailleime_orientation_lock_tabletop_setting, /* tabletop= */ true);
+
       // Preferred braille grade
       updateBrailleGradeSummary();
+    }
+
+    /**
+     * Sets up the orientation lock of a mode for this screen size: the lock that Lock or unlock
+     * orientation sets on the keyboard, so a foldable has one folded and one unfolded.
+     */
+    private void configureOrientationLockPref(int keyId, boolean tabletop) {
+      ListPreference pref = findPreference(getString(keyId));
+      if (pref == null) {
+        return;
+      }
+      Context context = getContext();
+      boolean phone = BrailleUtils.isPhoneSizedDevice(getResources());
+      boolean portraitNatural = Utils.isDeviceDefaultPortrait(context);
+      int[] choices = DotsOrientation.lockChoices(phone);
+      CharSequence[] values = new CharSequence[choices.length];
+      CharSequence[] entries = new CharSequence[choices.length];
+      for (int i = 0; i < choices.length; i++) {
+        values[i] = String.valueOf(choices[i]);
+        entries[i] = orientationLockName(choices[i], phone, tabletop, portraitNatural);
+      }
+      pref.setEntryValues(values);
+      pref.setEntries(entries);
+      String value =
+          String.valueOf(BrailleUserPreferences.readOrientationLock(context, !phone, tabletop));
+      pref.setValue(
+          pref.findIndexOfValue(value) < 0 ? String.valueOf(DotsOrientation.UNLOCKED) : value);
+      pref.setSummaryProvider(preference -> ((ListPreference) preference).getEntry());
+      pref.setOnPreferenceChangeListener(
+          (preference, newValue) -> {
+            BrailleUserPreferences.writeOrientationLock(
+                context, !phone, tabletop, Integer.parseInt(newValue.toString()));
+            return true;
+          });
+    }
+
+    private String orientationLockName(
+        int lock, boolean phone, boolean tabletop, boolean portraitNatural) {
+      if (lock == DotsOrientation.UNLOCKED) {
+        return getString(R.string.orientation_lock_unlocked);
+      }
+      PortPosition position =
+          DotsOrientation.lockPortPosition(lock, phone, tabletop, portraitNatural);
+      if (position == null) {
+        return getString(R.string.orientation_lock_rotation, lock * 90);
+      }
+      return getString(
+          switch (position) {
+            case LEFT -> R.string.port_left_announcement;
+            case RIGHT -> R.string.port_right_announcement;
+            case NEAR -> R.string.port_near_announcement;
+            case FAR -> R.string.port_far_announcement;
+            case DOWN -> R.string.port_down_announcement;
+            case UP -> R.string.port_up_announcement;
+          });
     }
 
     private void showSwitchInputCodeGestureTipDialog() {
