@@ -2676,6 +2676,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_value_toggle_editing_mode, R.string.shortcut_toggle_editing_mode),
     SPELL_PASSWORD_FIELD(
         R.string.shortcut_value_spell_password_field, R.string.shortcut_spell_password_field),
+    TOGGLE_BRAILLE_INPUT(
+        R.string.shortcut_value_toggle_braille_input, R.string.shortcut_toggle_braille_input),
     NEXT_WORD_SUGGESTION(
         R.string.shortcut_value_next_word_suggestion, R.string.shortcut_next_word_suggestion),
     PREVIOUS_WORD_SUGGESTION(

@@ -50,6 +50,8 @@ import java.util.Locale
  * - Shift pressed and released alone types the next letter as a capital, as on BlackBerry
  *   keyboards; pressed again, it doesn't.
  * - Auto-correct and word suggestions, each off until turned on ([WordInput]).
+ * - Braille input, off until turned on: braille keys of the keyboard type braille cells through the
+ *   braille keyboard's table ([BrailleTyping]).
  * - The characters of password fields, which Android gives accessibility services only as bullets
  *   but gives the input method through its input connection: with Speak password characters on,
  *   it says a character typed, deleted or moved over, and Spell the password field spells the
@@ -70,6 +72,11 @@ class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
 
   /** Auto-correct and word suggestions. */
   private val words by lazy { WordInput(this, prefs) { currentInputConnection } }
+
+  /** Braille input. */
+  private val braille by lazy {
+    BrailleTyping(this, prefs, { currentInputConnection }, { currentInputEditorInfo })
+  }
 
   /** Follows the password field being edited for Speak password characters. */
   private val passwordEcho by lazy { PasswordSpeech.Echo(this) }
@@ -170,6 +177,8 @@ class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
     return true
   }
 
+  override fun finishBrailleWord(): Boolean = editing && braille.finish()
+
   /** A key SandFly took, such as Shift + Sym, wasn't Shift pressed alone, and ends a Shift press. */
   override fun onKeyTaken() {
     shiftAlone = false
@@ -226,10 +235,12 @@ class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
     passwordEcho.stop()
     followPasswordField()
     words.onStartInput(attribute, restarting)
+    braille.onStartInput(attribute)
   }
 
   override fun onFinishInput() {
     editing = false
+    braille.onFinishInput()
     words.onFinishInput()
     passwordEcho.stop()
     if (chooser != null) closeChooser("input finished")
@@ -295,6 +306,12 @@ class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
       return taken || super.onKeyDown(keyCode, event)
     }
     followShiftKey(keyCode, event)
+    if (editing && braille.onKeyDown(keyCode, event)) {
+      takenKeys += keyCode
+      lastPress = null
+      shiftNext = false
+      return true
+    }
     if (words.onKeyDown(keyCode, event, currentInputConnection)) {
       takenKeys += keyCode
       val typed = words.typedCharacter
@@ -387,6 +404,7 @@ class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
   ) {
     super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
     if (password) followPasswordField()
+    braille.onUpdateSelection(newSelStart, newSelEnd, candidatesStart, candidatesEnd)
     val ownEdit = words.onUpdateSelection(newSelStart, newSelEnd, candidatesStart)
     // Typing a character moves the cursor one place on; any other move ends the double press,
     // except the keyboard's own edit that typed it, such as a correction with its space.
@@ -531,7 +549,8 @@ class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
       }
       shiftAlone = false
     }
-    if (takenKeys.remove(keyCode)) {
+    val brailleKey = braille.onKeyUp(keyCode)
+    if (takenKeys.remove(keyCode) || brailleKey) {
       return true
     }
     if (keyCode == heldKey) {

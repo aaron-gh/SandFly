@@ -3908,7 +3908,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     textEventFilter.setTextChangeSuppressor(
         eventTime ->
             SandflyDictation.typedSpokenText(eventTime)
-                || editTextActionHistory.hasSpokenEditAtTime(eventTime));
+                || editTextActionHistory.hasSpokenEditAtTime(eventTime)
+                // Braille input of the SandFly keyboard, which says the cells and words typed.
+                || SandFlyKeyboardHost.isBrailleEdit(eventTime));
     // The SandFly keyboard, which says the characters of a password field with Speak password
     // characters on.
     textEventFilter.setPasswordCharacterSuppressor(SandFlyKeyboardHost::speaksPasswordCharacters);

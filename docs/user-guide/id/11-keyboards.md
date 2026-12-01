@@ -370,6 +370,7 @@ Jika Sym menjadi tombol SandFly, lapisan simbol keyboard tidak tersedia dari Sym
 - **Ketikan tombol yang ditahan**: karakter yang diketik saat tombol ditahan dengan Keyboard SandFly.
 - **Karakter saat tombol ditekan dua kali**: karakter yang diketik saat tombol ditekan dua kali dengan Keyboard SandFly. Lihat [](#keyboards-double-press).
 - **Spasi dua kali mengetikkan titik**: dengan Keyboard SandFly, Spasi yang ditekan dua kali setelah sebuah kata mengetikkan titik dan spasi. Nonaktif secara default.
+- **Braille input**, **Braille key presses**, dan **Braille keys**: dengan Keyboard SandFly, enam tombol mengetikkan sel braille. **Braille input** nonaktif secara default. Lihat [](#keyboards-braille-input).
 - **UEB contractions** dan **Abbreviations**: dengan Keyboard SandFly, Spasi atau Enter setelah singkatan mengetikkan teks yang diwakilinya, seperti today untuk td. **UEB contractions** nonaktif secara default. Lihat [](#keyboards-abbreviations).
 - **Koreksi otomatis**, **Saran kata**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, dan **Hapus kata yang dipelajari**: koreksi dan saran untuk kata yang sedang diketik dengan Keyboard SandFly. **Koreksi otomatis** dan **Saran kata** nonaktif secara default. Lihat [](#keyboards-word-suggestions).
 - **Ucapkan karakter sandi**: dengan Keyboard SandFly, di kolom sandi, SandFly mengucapkan setiap karakter yang diketik, dihapus, atau dilewati, alih-alih "butir". Nonaktif secara default. Lihat [](#keyboards-passwords).
@@ -384,6 +385,7 @@ Keyboard SandFly adalah metode input untuk keyboard fisik. Keyboard ini tidak me
 - Shift yang ditekan lalu dilepas sebelum sebuah tombol, sehingga tombol itu diketik dengan Shift, seperti di keyboard BlackBerry. Menekan dan melepas Shift sekali lagi sebelum tombol itu membatalkannya.
 - Penekanan dua kali untuk mengetikkan karakter lain, seperti G G untuk ğ, dan titik untuk Spasi yang ditekan dua kali.
 - Singkatan, termasuk kontraksi Unified English Braille, seperti td untuk today.
+- Input braille dengan enam tombol keyboard.
 - Pencarian emoji dan daftar simbol.
 - Mode pengeditan, tempat tombol tunggal memindahkan kursor serta memilih, menyalin, memotong, dan menempel.
 - Koreksi otomatis dan saran kata.
@@ -419,6 +421,29 @@ Tekanan pertama mengetikkan karakter tombol tersebut. Jika Anda menekan tombol y
 Saat **Spasi dua kali mengetikkan titik** aktif, Spasi yang ditekan dua kali setelah huruf atau angka mengganti spasi pertama dengan titik dan spasi.
 
 Penekanan dua kali tidak berlaku di kolom sandi.
+
+#### Input braille {#keyboards-braille-input}
+
+Dengan **Mengetik** > **Keyboard fisik** > **Braille input** aktif, enam tombol keyboard fisik menjadi tombol braille, dan Keyboard SandFly mengetikkan braille dengannya. Sel-selnya melalui tabel braille dan tingkat braille keyboard braille, sehingga braille kontraksi berfungsi seperti di layar. Lihat [](#braille-keyboard-languages). Braille input nonaktif secara default.
+
+**Braille keys** menentukan tombol mana yang menjadi titik:
+
+- **Both hands: F D S J K L**, default: F, D, dan S adalah titik 1, 2, dan 3, serta J, K, dan L adalah titik 4, 5, dan 6, seperti pada mesin braille Perkins. A dan titik koma adalah titik 7 dan 8.
+- **Left hand: Q W E A S D**: Q, W, dan E adalah titik 1, 2, dan 3, serta A, S, dan D adalah titik 4, 5, dan 6.
+- **Right hand: Y U I H J K**: Y, U, dan I adalah titik 1, 2, dan 3, serta H, J, dan K adalah titik 4, 5, dan 6.
+
+Tombol-tombol ini adalah tombol keyboard AS, apa pun tata letak yang diketik keyboard.
+
+**Braille key presses** menentukan cara sel diketik:
+
+- **Keys together**, default: tekan tombol-tombol satu sel bersamaan. Sel diketik saat tombol terakhir dilepas.
+- **One key at a time**: setiap tombol braille menambahkan titiknya ke sel, dan SandFly mengucapkan titik-titiknya, seperti "dots 1 4". Tombol yang ditekan lagi menghapus titiknya. Spasi mengetikkan sel; Spasi tanpa titik mengetikkan spasi. Backspace mengosongkan sel, dan SandFly mengucapkan "No dots". Keyboard yang tidak dapat mendeteksi beberapa tombol sekaligus, seperti pada beberapa ponsel keyboard, mengetik braille dengan cara ini.
+
+Spasi mengetikkan spasi, serta Backspace dan Delete menghapus. Enter dan tombol lain menyelesaikan kata yang diketik dalam braille lalu menjalankan fungsinya, sehingga Enter tetap mengirim pesan atau membuat baris baru. Tombol huruf yang bukan tombol braille mengetikkan hurufnya. Tombol dengan Shift, Alt, Ctrl, atau pengubah lain diteruskan ke aplikasi dan SandFly seperti tanpa input braille.
+
+**Turn braille input on or off**, di kategori perintah **Pengeditan teks**, mengaktifkan atau menonaktifkan setelan ini, dan SandFly mengucapkan "Braille input on" atau "Braille input off". Perintah ini tidak memiliki pintasan default; tetapkan di **Pintasan keyboard**.
+
+Sel dan kata diucapkan sesuai setelan **Gema keyboard braille**. Lihat [](#typing-keyboard-echo). Input braille berlaku di kolom teks, tidak di kolom angka, telepon, dan tanggal.
 
 #### Singkatan {#keyboards-abbreviations}
 

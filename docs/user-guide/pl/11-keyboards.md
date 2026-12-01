@@ -362,6 +362,7 @@ Menu **Pisanie** > **Klawiatura fizyczna** pojawia się po podłączeniu klawiat
 - **Wpisywanie po przytrzymaniu klawisza** określa, jaki znak klawiatura SandFly wpisuje po przytrzymaniu klawisza.
 - **Znaki podwójnego naciśnięcia** określają, co klawiatura SandFly wpisuje po naciśnięciu klawisza dwa razy. Zobacz [](#keyboards-double-press).
 - **Podwójna spacja wstawia kropkę** sprawia, że dwukrotna spacja po słowie wpisuje kropkę i spację. Działa z klawiaturą SandFly i domyślnie jest wyłączona.
+- **Braille input**, **Braille key presses** i **Braille keys** sprawiają, że sześć klawiszy wpisuje komórki brajlowskie klawiaturą SandFly. **Braille input** jest domyślnie wyłączone. Zobacz [](#keyboards-braille-input).
 - **UEB contractions** i **Abbreviations** sprawiają, że spacja lub Enter po skrócie wpisuje tekst, który skrót oznacza, np. today zamiast td. Działa z klawiaturą SandFly. **UEB contractions** jest domyślnie wyłączone. Zobacz [](#keyboards-abbreviations).
 - **Autokorekta**, **Podpowiedzi słów**, **Wypowiadaj podpowiedź**, **Enter wpisuje wypowiedzianą podpowiedź**, **Język listy słów** i **Usuń zapamiętane słowa** dotyczą poprawek i podpowiedzi dla słowa wpisywanego klawiaturą SandFly. **Autokorekta** i **Podpowiedzi słów** są domyślnie wyłączone. Zobacz [](#keyboards-word-suggestions).
 - **Odczytuj znaki hasła** sprawia, że SandFly w polach haseł z klawiaturą SandFly odczytuje każdy wpisany, usunięty lub mijany znak zamiast „punktor”. Domyślnie opcja jest wyłączona. Zobacz [](#keyboards-passwords).
@@ -376,6 +377,7 @@ Klawiatura SandFly to metoda wprowadzania tekstu dla klawiatur fizycznych. Nie w
 - Wpisywanie znaku z Shift po naciśnięciu i zwolnieniu Shift przed tym znakiem, jak na klawiaturze BlackBerry. Ponowne naciśnięcie i zwolnienie Shift przed znakiem anuluje zmianę.
 - Wpisywanie dodatkowych znaków po dwóch naciśnięciach, np. ğ po dwóch G i kropki po dwóch spacjach.
 - Skróty, w tym skróty brajla Unified English Braille, np. td dla today.
+- Wpisywanie brajlem sześcioma klawiszami klawiatury.
 - Wyszukiwanie emoji i listę symboli.
 - Tryb edycji, w którym pojedyncze klawisze przesuwają kursor, zaznaczają, kopiują, wycinają i wklejają.
 
@@ -409,6 +411,29 @@ Pierwsze naciśnięcie wpisuje zwykły znak klawisza. Jeśli naciśniesz ten sam
 Po włączeniu **Podwójna spacja wstawia kropkę** dwa naciśnięcia spacji po literze lub cyfrze zastępują pierwszą spację kropką i spacją.
 
 Ta funkcja jest pomijana w polach haseł.
+
+#### Wpisywanie brajlem {#keyboards-braille-input}
+
+Gdy **Pisanie** > **Klawiatura fizyczna** > **Braille input** jest włączone, sześć klawiszy klawiatury fizycznej to klawisze brajlowskie, a klawiatura SandFly wpisuje nimi brajl. Komórki przechodzą przez tablicę brajlowską i stopień brajla klawiatury brajlowskiej, więc brajl skrótowy działa jak na ekranie. Zobacz [](#braille-keyboard-languages). Domyślnie wpisywanie brajlem jest wyłączone.
+
+**Braille keys** określa, które klawisze są punktami:
+
+- **Both hands: F D S J K L**, domyślnie: F, D i S to punkty 1, 2 i 3, a J, K i L to punkty 4, 5 i 6, jak na maszynie brajlowskiej Perkins. A i średnik to punkty 7 i 8.
+- **Left hand: Q W E A S D**: Q, W i E to punkty 1, 2 i 3, a A, S i D to punkty 4, 5 i 6.
+- **Right hand: Y U I H J K**: Y, U i I to punkty 1, 2 i 3, a H, J i K to punkty 4, 5 i 6.
+
+To klawisze klawiatury amerykańskiej, niezależnie od układu, który wpisuje klawiatura.
+
+**Braille key presses** określa sposób wpisywania komórki:
+
+- **Keys together**, domyślnie: naciśnij klawisze komórki jednocześnie. Komórka jest wpisywana po zwolnieniu ostatniego z nich.
+- **One key at a time**: każdy klawisz brajlowski dodaje swój punkt do komórki, a SandFly wypowiada punkty, np. „dots 1 4”. Ponowne naciśnięcie klawisza usuwa jego punkt. Spacja wpisuje komórkę; spacja bez punktów wpisuje spację. Backspace czyści komórkę, a SandFly mówi „No dots”. Klawiatury, które nie rejestrują kilku klawiszy naraz, jak w niektórych telefonach z klawiaturą, wpisują brajl w ten sposób.
+
+Spacja wpisuje spację, a Backspace i Delete usuwają. Enter i inne klawisze kończą słowo wpisane brajlem, a potem działają jak zwykle, więc Enter nadal wysyła wiadomość lub zaczyna nowy wiersz. Klawisze liter, które nie są klawiszami brajlowskimi, wpisują swoje litery. Klawisze z Shift, Alt, Ctrl lub innym modyfikatorem trafiają do aplikacji i SandFly jak bez wpisywania brajlem.
+
+Polecenie **Turn braille input on or off** w kategorii **Edytowanie tekstu** włącza lub wyłącza to ustawienie, a SandFly mówi „Braille input on” lub „Braille input off”. Nie ma domyślnego skrótu; przypisz go w **Skróty klawiszowe**.
+
+Komórki i słowa są wypowiadane zgodnie z ustawieniem **Echo klawiatury brajlowskiej**. Zobacz [](#typing-keyboard-echo). Wpisywanie brajlem działa w polach tekstowych, ale nie w polach liczb, telefonów i dat.
 
 #### Skróty {#keyboards-abbreviations}
 

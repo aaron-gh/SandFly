@@ -77,6 +77,24 @@
         android:key="@string/pref_sandfly_keyboard_double_space_period_key"
         android:title="@string/title_pref_sandfly_keyboard_double_space_period" />
     <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_sandfly_keyboard_braille_input_default"
+        android:key="@string/pref_sandfly_keyboard_braille_input_key"
+        android:title="@string/title_pref_sandfly_keyboard_braille_input" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="@string/pref_sandfly_keyboard_braille_presses_default"
+        android:entries="@array/pref_sandfly_keyboard_braille_presses_entries"
+        android:entryValues="@array/pref_sandfly_keyboard_braille_presses_values"
+        android:key="@string/pref_sandfly_keyboard_braille_presses_key"
+        android:summary="%s"
+        android:title="@string/title_pref_sandfly_keyboard_braille_presses" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="@string/pref_sandfly_keyboard_braille_keys_default"
+        android:entries="@array/pref_sandfly_keyboard_braille_keys_entries"
+        android:entryValues="@array/pref_sandfly_keyboard_braille_keys_values"
+        android:key="@string/pref_sandfly_keyboard_braille_keys_key"
+        android:summary="%s"
+        android:title="@string/title_pref_sandfly_keyboard_braille_keys" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_sandfly_keyboard_ueb_contractions_default"
         android:key="@string/pref_sandfly_keyboard_ueb_contractions_key"
         android:title="@string/title_pref_sandfly_keyboard_ueb_contractions" />

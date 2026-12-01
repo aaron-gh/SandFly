@@ -380,6 +380,7 @@ With Sym as the SandFly key, the symbol layer of the keyboard isn't available fr
 - **Held keys type**: what a key held down types with the SandFly keyboard.
 - **Double-press characters**: what a key pressed twice types with the SandFly keyboard. See [](#keyboards-double-press).
 - **Double space types a period**: with the SandFly keyboard, Space pressed twice after a word types a period and a space. Off by default.
+- **Braille input**, **Braille key presses** and **Braille keys**: with the SandFly keyboard, six keys type braille cells. **Braille input** is off by default. See [](#keyboards-braille-input).
 - **UEB contractions** and **Abbreviations**: with the SandFly keyboard, Space or Enter after an abbreviation types the text it stands for, such as today for td. **UEB contractions** is off by default. See [](#keyboards-abbreviations).
 - **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language** and **Delete learned words**: corrections and suggestions for the word being typed with the SandFly keyboard. **Auto-correct** and **Word suggestions** are off by default. See [](#keyboards-word-suggestions).
 - **Speak password characters**: with the SandFly keyboard, in password fields, SandFly says each character typed, deleted or passed over instead of "bullet". Off by default. See [](#keyboards-passwords).
@@ -394,6 +395,7 @@ The SandFly keyboard is an input method for physical keyboards. It shows no keys
 - Shift pressed and released before a key, which types that key with Shift, as on BlackBerry keyboards. Shift pressed and released again before the key cancels it.
 - Double presses that type other characters, such as G G for ğ, and a period for Space pressed twice.
 - Abbreviations, including the Unified English Braille contractions, such as td for today.
+- Braille input with six keys of the keyboard.
 - Emoji search and a symbol list.
 - Editing mode, in which single keys move the cursor and select, copy, cut and paste.
 - Auto-correct and word suggestions.
@@ -429,6 +431,29 @@ The first press types the character of the key. A second press of the same key w
 With **Double space types a period** on, Space pressed twice after a letter or digit puts a period and a space in place of the first space.
 
 Double presses don't apply in password fields.
+
+#### Braille input {#keyboards-braille-input}
+
+With **Typing** > **Physical keyboard** > **Braille input** on, six keys of the physical keyboard are braille keys, and the SandFly keyboard types braille with them. The cells go through the braille table and grade of the braille keyboard, so contracted braille works as on the screen. See [](#braille-keyboard-languages). Braille input is off by default.
+
+**Braille keys** sets which keys are the dots:
+
+- **Both hands: F D S J K L**, the default: F, D and S are dots 1, 2 and 3, and J, K and L are dots 4, 5 and 6, as on a Perkins brailler. A and semicolon are dots 7 and 8.
+- **Left hand: Q W E A S D**: Q, W and E are dots 1, 2 and 3, and A, S and D are dots 4, 5 and 6.
+- **Right hand: Y U I H J K**: Y, U and I are dots 1, 2 and 3, and H, J and K are dots 4, 5 and 6.
+
+The keys are those of a US keyboard, whatever layout the keyboard types.
+
+**Braille key presses** sets how a cell is typed:
+
+- **Keys together**, the default: press the keys of a cell together. The cell is typed when the last of them is released.
+- **One key at a time**: each braille key adds its dot to the cell, and SandFly says the dots, such as "dots 1 4". A key pressed again takes its dot away. Space types the cell; Space with no dots types a space. Backspace clears the cell, and SandFly says "No dots". Keyboards that don't register several keys at once, as on some keyboard phones, type braille this way.
+
+Space types a space, and Backspace and Delete delete. Enter and other keys finish the word typed in braille and then do what they do, so Enter still sends a message or starts a new line. Letter keys that aren't braille keys type their letters. Keys with Shift, Alt, Ctrl or another modifier go to the app and SandFly as without braille input.
+
+**Turn braille input on or off**, in the **Text editing** category of commands, turns the setting on or off, and SandFly says "Braille input on" or "Braille input off". It has no default shortcut; assign it in **Keyboard shortcuts**.
+
+Cells and words are spoken as **Braille keyboard echo** sets. See [](#typing-keyboard-echo). Braille input applies in text fields, not in number, phone and date fields.
 
 #### Abbreviations {#keyboards-abbreviations}
 
