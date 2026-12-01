@@ -223,8 +223,9 @@ class AiProviderFragment : TalkbackBaseFragment() {
     }
   }
 
-  private fun showModels(models: List<GeminiModel.Choice>) {
+  private fun showModels(listed: List<GeminiModel.Choice>) {
     val chosen = provider.model(prefs)
+    val models = AiModels.withChosen(listed, chosen)
     val labels =
       listOf(getString(R.string.ai_provider_enter_model)) +
         models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }

@@ -83,11 +83,12 @@ object GeminiModelPreference {
   private fun showChoices(
     fragment: PreferenceFragmentCompat,
     preference: Preference,
-    models: List<GeminiModel.Choice>,
+    listed: List<GeminiModel.Choice>,
   ) {
     val context = fragment.requireContext()
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val chosen = GeminiModel.chosen(prefs)
+    val models = AiModels.withChosen(listed, chosen)
     val ids = listOf("") + models.map { it.id }
     val labels =
       listOf(context.getString(R.string.gemini_model_automatic)) +
