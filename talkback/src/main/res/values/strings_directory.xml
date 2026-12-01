@@ -120,4 +120,123 @@
     <string name="directory_installed_version">Version <xliff:g id="version" example="2">%1$s</xliff:g>, installed</string>
     <!-- A newer version of a directory item installed or uploaded on this phone. [CHAR LIMIT=NONE] -->
     <string name="directory_update_available">Version <xliff:g id="version" example="3">%1$s</xliff:g> available, version <xliff:g id="installed" example="2">%2$s</xliff:g> installed</string>
+    <!-- Action on a directory item, and title of the screen listing its reviews. [CHAR LIMIT=NONE] -->
+    <string name="directory_reviews">Reviews</string>
+    <!-- Title of the screen listing the reviews of a directory item. [CHAR LIMIT=NONE] -->
+    <string name="directory_reviews_of">Reviews of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Title of the screen showing one review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review">Review</string>
+    <!-- Heading of a review's screen, naming the reviewed directory item. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_of">Review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- A directory item without reviews. [CHAR LIMIT=NONE] -->
+    <string name="directory_no_reviews">No reviews</string>
+    <!-- A review's rating and author. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <!-- When a review or response was last edited. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_edited">edited <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <!-- A review or response SandFly deleted, with the reason. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_removed_reason">Removed by SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <!-- SandFly's reason for a change to a review or response, in a notification. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_reason">Reason: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <!-- The account's own review of a directory item. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_yours">Your review</string>
+    <!-- Action that writes a review of a directory item. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_write">Write a review</string>
+    <!-- Title of the dialog that writes a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_write_title">Review <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Title of the dialog that edits a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_edit_title">Edit review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Label of the list of 1 to 5 stars in the review dialog. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_rating">Rating</string>
+    <!-- Label of the text field in the review dialog. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_text">Review text</string>
+    <!-- Title of the dialog that reports a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_report_title">Report review by <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- Title of the dialog that reports a response to a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_report_title">Report response by <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- Question before deleting the account's own review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_delete_message">Delete your review and its earlier versions?</string>
+    <!-- Question before deleting the account's own response to a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_delete_message">Delete your response and its earlier versions?</string>
+    <!-- The uploader's response, below a review in the list. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_from">Response from <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <!-- Heading of the uploader's response on a review's screen. [CHAR LIMIT=NONE] -->
+    <string name="directory_response">Response</string>
+    <!-- The uploader's response on a review's screen. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_by">Response from <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- Action of the item's uploader that responds to a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_respond">Respond</string>
+    <!-- Heading of the earlier and current versions of a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_revisions">Review revisions</string>
+    <!-- Heading of the earlier and current versions of a response. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_revisions">Response revisions</string>
+    <!-- A revision of a review or response that SandFly wrote. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_edited_by_sandfly">edited by SandFly</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_edit">Edit review</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_delete">Delete review</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_response_edit">Edit response</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_response_delete">Delete response</string>
+    <!-- Title of the dialog that writes the uploader's response to a review by the named person. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_title">Response to <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- Screen listing the account's notifications about reviews and responses. [CHAR LIMIT=NONE] -->
+    <string name="directory_notifications">Review notifications</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_no_notifications">No notifications</string>
+    <!-- A notification not yet seen. [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_unread">Unread</string>
+    <!-- Notification: a review of the account's upload. [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_new">New review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Notification: a review of the account's upload was edited. [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_edited">Review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> edited</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_deleted">SandFly deleted your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_restored">SandFly restored your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_support_edited">SandFly edited your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_revision_deleted">SandFly deleted an earlier version of your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Notification: the uploader responded to the account's review. [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_new">Response to your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_edited">Response to your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> edited</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_deleted">SandFly deleted your response to a review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_restored">SandFly restored your response to a review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_support_edited">SandFly edited your response to a review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_revision_deleted">SandFly deleted an earlier version of your response to a review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_own">Your own uploads can\'t be reviewed.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_owner">Only the uploader can respond.</string>
+    <!-- A review or response SandFly deleted can\'t be edited or written again. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_removed">SandFly removed this. It can\'t be changed.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_text">At most 2000 characters.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_revisions">Edited too many times.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_not_found">Not found. It may have been deleted.</string>
+    <!-- A rating out of 5. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> star</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> stars</item>
+    </plurals>
+    <!-- The average rating of a directory item out of 5, and how many reviews it has. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_rating">
+        <item quantity="one">Rated <xliff:g id="rating" example="4.5">%1$s</xliff:g> of 5, <xliff:g id="count" example="1">%2$d</xliff:g> review</item>
+        <item quantity="other">Rated <xliff:g id="rating" example="4.5">%1$s</xliff:g> of 5, <xliff:g id="count" example="12">%2$d</xliff:g> reviews</item>
+    </plurals>
+    <!-- Notification standing for several review notifications. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> new review notification</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> new review notifications</item>
+    </plurals>
 </resources>

@@ -297,6 +297,7 @@ import com.google.android.accessibility.talkback.pause.PauseController;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
 import com.google.android.accessibility.talkback.quicksettings.SystemPanelClicker;
 import com.google.android.accessibility.talkback.recognition.LiveRecognition;
+import com.google.android.accessibility.talkback.scripting.DirectoryInbox;
 import com.google.android.accessibility.talkback.scripting.ScriptHost;
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory;
 import com.google.android.accessibility.talkback.scripting.ScriptServices;
@@ -1272,6 +1273,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     Distribution.onServiceDestroyed();
     ReportInbox.stopFollowing();
+    DirectoryInbox.stopFollowing();
     ExitAfterTurnOff.schedule(getApplication());
     ShizukuGrants.onServiceDestroyed();
     ScreenElements.detach();
@@ -2957,6 +2959,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     new TalkBackUpdateHelper(this).checkUpdate();
     Distribution.onServiceConnected(this);
     ReportInbox.startFollowing(this);
+    DirectoryInbox.startFollowing(this);
     ShizukuGrants.onServiceConnected(this);
     ScreenElements.attach(this, () -> pipeline == null ? null : pipeline.getFeedbackReturner());
     SpeechHistory.start();

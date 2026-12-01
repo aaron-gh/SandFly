@@ -58,6 +58,10 @@ data class DirectoryItem(
   val downloads: Long,
   /** Set in the uploader's own list when SandFly's developer deleted the item. */
   val deleted: Boolean = false,
+  /** The average rating of its reviews, or null without reviews. */
+  val rating: Double? = null,
+  /** How many reviews it has. */
+  val ratings: Int = 0,
 )
 
 data class DirectoryPage(val items: List<DirectoryItem>, val more: Boolean)
@@ -163,6 +167,11 @@ object SandflyDirectory {
     return item(answer.getJSONObject("item")) ?: throw IOException("The answer could not be read")
   }
 
+  /** What a failed review request means, for the person. */
+  fun reviewMessageOf(context: Context, error: Throwable): String =
+    if (error is AccountException && error.code == "removed") context.getString(R.string.directory_review_error_removed)
+    else messageOf(context, error)
+
   /** What a failed directory request means, for the person. */
   fun messageOf(context: Context, error: Throwable): String {
     if (error !is AccountException) return AccountDialogs.messageOf(context, error)
@@ -176,9 +185,87 @@ object SandflyDirectory {
       "duplicate" -> context.getString(R.string.directory_error_duplicate, details.optString("of"))
       "large" -> context.getString(R.string.directory_error_large)
       "invalid" -> context.getString(R.string.directory_error_invalid, details.optString("message"))
+      "own" -> context.getString(R.string.directory_review_error_own)
+      "owner" -> context.getString(R.string.directory_review_error_owner)
+      "text" -> context.getString(R.string.directory_review_error_text)
+      "revisions" -> context.getString(R.string.directory_review_error_revisions)
+      "not found" -> context.getString(R.string.directory_review_error_not_found)
       else -> AccountDialogs.messageOf(context, error)
     }
   }
+
+  // ---------------------------------------------------------------------------------------------
+  // Reviews and notifications
+
+  /** One page of the reviews of the item [itemId], newest first. */
+  @Throws(IOException::class)
+  fun reviews(context: Context, itemId: String, offset: Int): ReviewPage {
+    val answer = optional(context, "GET", "/directory/reviews?item=${encode(itemId)}&offset=$offset")
+    return ReviewPage(
+      DirectoryReviews.item(answer.getJSONObject("item")),
+      DirectoryReviews.posts(answer.optJSONArray("reviews")),
+      answer.optBoolean("more"),
+      answer.optJSONObject("mine")?.let(DirectoryReviews::post),
+    )
+  }
+
+  /** The review [id], or the review the response [id] answers, with its revisions. */
+  @Throws(IOException::class)
+  fun review(context: Context, id: String): ReviewDetails {
+    val answer = optional(context, "GET", "/directory/review?id=${encode(id)}")
+    return ReviewDetails(
+      DirectoryReviews.item(answer.getJSONObject("item")),
+      DirectoryReviews.post(answer.getJSONObject("review")) ?: throw IOException("The answer could not be read"),
+      DirectoryReviews.revisions(answer.optJSONArray("revisions")),
+      DirectoryReviews.revisions(answer.optJSONArray("response_revisions")),
+    )
+  }
+
+  /** Writes the account's review of the item [itemId], or changes it. */
+  @Throws(IOException::class)
+  fun writeReview(context: Context, itemId: String, rating: Int, text: String) {
+    authorized(context, "POST", "/directory/review", JSONObject().put("item", itemId).put("rating", rating).put("text", text))
+  }
+
+  /** Writes the uploader's response to the review [reviewId], or changes it. */
+  @Throws(IOException::class)
+  fun writeResponse(context: Context, reviewId: String, text: String) {
+    authorized(context, "POST", "/directory/response", JSONObject().put("review", reviewId).put("text", text))
+  }
+
+  /** Deletes the account's own review or response [post]. */
+  @Throws(IOException::class)
+  fun deletePost(context: Context, post: DirectoryPost) {
+    val path = if (post.isReview) "/directory/review" else "/directory/response"
+    authorized(context, "DELETE", "$path?id=" + encode(post.id), null)
+  }
+
+  /** Reports the review or response [id]. */
+  @Throws(IOException::class)
+  fun reportPost(id: String, reason: String) {
+    request("POST", "/directory/reviews/report", JSONObject().put("id", id).put("reason", reason))
+  }
+
+  /** One page of the account's notifications, newest first, or only those after [after]. */
+  @Throws(IOException::class)
+  fun notifications(context: Context, offset: Int, after: Long = 0): NotificationPage {
+    val answer = authorized(context, "GET", "/directory/notifications?offset=$offset&after=$after", null)
+    return NotificationPage(
+      DirectoryReviews.notifications(answer.optJSONArray("notifications")),
+      answer.optBoolean("more"),
+      answer.optInt("unread"),
+    )
+  }
+
+  /** Marks the account's notifications up to [upTo] read. */
+  @Throws(IOException::class)
+  fun markNotificationsRead(context: Context, upTo: Long) {
+    authorized(context, "POST", "/directory/notifications/read", JSONObject().put("up_to", upTo))
+  }
+
+  /** A request with the account's token when one is signed in, for what it shows only to it. */
+  private fun optional(context: Context, method: String, path: String): JSONObject =
+    open(method, SERVER + path, SandflyAccount.token(context), null) { readJson(it) }
 
   private fun authorized(context: Context, method: String, path: String, body: JSONObject?): JSONObject {
     val token = SandflyAccount.token(context) ?: throw AccountException("token", 401, JSONObject())
@@ -272,6 +359,8 @@ object SandflyDirectory {
       fileName = o.optString("file_name"),
       downloads = o.optLong("downloads"),
       deleted = !o.isNull("deleted_at") && o.has("deleted_at"),
+      rating = if (o.isNull("rating")) null else o.optDouble("rating").takeUnless { it.isNaN() },
+      ratings = o.optInt("ratings"),
     )
   }
 

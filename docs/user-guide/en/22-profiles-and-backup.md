@@ -179,11 +179,11 @@ To upload an item:
 
 An upload includes the macros that the item runs, and the macros that those run. The uploads of each account are identified by kind and name, and an app's by its package. Uploading the same name or app again is the next version of your upload, numbered 1, 2 and so on. An upload that is the same as its last version is refused. Others can upload items with the same names; each is a separate item.
 
-To install an item, select **SandFly directory** on the **Macros**, **Gesture profiles**, **Gestures in apps** or **Keyboard shortcuts in apps** screen, or under **Keymap** on the **Keyboard shortcuts** screen. On the screen of an app, **SandFly directory** lists the uploads for that app. Select an item, then **Install** or **Report**. Installing imports the item and its macros as **Import from file** does. When it replaces items on this phone with the same names, SandFly lists them and asks first; choose **Replace** to install.
+To install an item, select **SandFly directory** on the **Macros**, **Gesture profiles**, **Gestures in apps** or **Keyboard shortcuts in apps** screen, or under **Keymap** on the **Keyboard shortcuts** screen. On the screen of an app, **SandFly directory** lists the uploads for that app. Select an item, then **Install**, **Reviews** or **Report**. Installing imports the item and its macros as **Import from file** does. When it replaces items on this phone with the same names, SandFly lists them and asks first; choose **Replace** to install.
 
 Items installed from the directory, and items you uploaded, show their version in the list. When a newer version is uploaded, the item is listed under **Updates** at the top of the list. Select it and choose **Install** to update it. Installed items aren't updated automatically.
 
-**Search**, **Show more**, **SandFly account** and **Your uploads** work as for scripts; see [](#scripts-directory).
+**Search**, **Show more**, **SandFly account**, **Your uploads** and **Review notifications** work as for scripts; see [](#scripts-directory). For reviews, see [](#scripts-directory-reviews).
 
 #### Write an item file {#profiles-item-reference}
 

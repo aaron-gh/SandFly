@@ -57,20 +57,40 @@ Select a source to list its scripts. Select a script to download it and open the
 
 #### SandFly directory {#scripts-directory}
 
-The SandFly directory holds scripts, sound themes and SandFly items such as macros that SandFly users upload; for items, see [](#profiles-item-directory). **Scripts** > **SandFly directory** lists its scripts by name, with their version, whether SandFly signed them, who uploaded them and their description. **Search** finds scripts by name, author, uploader or description; **Show more** loads the next 50.
+The SandFly directory holds scripts, sound themes and SandFly items such as macros that SandFly users upload; for items, see [](#profiles-item-directory). **Scripts** > **SandFly directory** lists its scripts by name, with their version, whether SandFly signed them, who uploaded them, their rating and their description. **Search** finds scripts by name, author, uploader or description; **Show more** loads the next 50.
 
 Select a script, then:
 
 - **Install**: downloads the script and opens the install dialog.
+- **Reviews**: lists its reviews; see [](#scripts-directory-reviews).
 - **Report**: sends a reason to SandFly's developer, such as malware or content that doesn't belong in the directory.
 
 To upload a script, open its page under **Scripts** and select **Upload to the SandFly directory**. Uploads need a SandFly account; without one signed in, SandFly asks you to sign in first. See [](#sandfly-account).
 
 A script is identified by the `id` in its manifest. The first account to upload an `id` owns it; only that account can upload newer versions. Each upload needs a higher `version` than the versions before it. Uploads that are the same as a script already in the directory are refused, even with another `id` or name.
 
-Under **Uploads**, **SandFly account** signs in, changes the name shown on uploads or signs out. **Your uploads** lists what you uploaded, with its downloads; select one to delete it from the directory. Installed copies stay installed.
+Under **Uploads**, **SandFly account** signs in, changes the name shown on uploads or signs out. **Your uploads** lists what you uploaded, with its downloads and rating; select one, then **Reviews** to read its reviews, or **Delete** to delete it from the directory. Installed copies stay installed. **Review notifications** lists the notifications of the account signed in; see [](#scripts-directory-reviews).
 
 SandFly's developer can sign scripts in the directory, remove uploads and ban accounts from uploading. A banned account still works for Settings sync. A new version of a script is not signed until SandFly's developer signs it. See [](#scripts-updates).
+
+#### Reviews in the SandFly directory {#scripts-directory-reviews}
+
+Every script, sound theme and item in the SandFly directory can be rated from 1 to 5 stars and reviewed. The lists show each upload's average rating and number of reviews. **Reviews** lists the reviews of an upload, newest first, each with its rating, author, date, the version reviewed and the uploader's response.
+
+- **Write a review**: choose a **Rating** and enter a **Review text**, which can be empty. Reviews need a SandFly account; one review per account and upload. Your own uploads can't be reviewed. Once written, **Your review** is listed first.
+- Select a review to open it. Select the review again for **Edit review** and **Delete review** (your own), **Respond** (the uploader of the item), or **Report**. Under **Response**, the uploader edits or deletes their response, and others report it.
+- Every edit is kept. **Review revisions** and **Response revisions** list every version of a review or response, with its date and rating; versions SandFly's developer wrote say **edited by SandFly**.
+- Deleting your review or response deletes its earlier versions too. A deleted review's response is deleted with it.
+
+SandFly's developer can edit and delete reviews and responses, and delete their earlier versions. A review or response deleted by SandFly is shown to its author as **Removed by SandFly** with the reason, and can't be edited or written again.
+
+**Review notifications**, under **Uploads**, lists:
+
+- new and edited reviews of your uploads;
+- new and edited responses to your reviews;
+- changes SandFly's developer made to your reviews and responses, with the reason.
+
+Select a notification to open the review. While SandFly is on and an account is signed in, SandFly checks for new notifications every hour and shows each as an Android notification in the **SandFly directory** channel; more than 5 at once are shown as one. Notifications from before the account signed in on this phone are listed but not shown. Opening **Review notifications** marks them read.
 
 #### Review a script before installing {#scripts-install-dialog}
 

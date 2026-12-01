@@ -129,7 +129,7 @@ A theme file is a ZIP file. To install one, use one of these:
 
 - **From a file**: choose a theme file with the system file picker.
 - **From a link**: enter or paste a link to a theme file, or to a GitHub repository with a theme in it, and choose **Install**. Links must start with `https`.
-- **SandFly directory**: themes that SandFly users uploaded. Select a theme, then **Install**, or **Report** to send a reason to SandFly's developer. **Search** finds themes by name, author, uploader or description. Signing in, uploads and **Your uploads** work as for scripts; see [](#scripts-directory).
+- **SandFly directory**: themes that SandFly users uploaded. Select a theme, then **Install**, **Reviews** (see [](#scripts-directory-reviews)), or **Report** to send a reason to SandFly's developer. **Search** finds themes by name, author, uploader or description. Signing in, uploads, **Your uploads** and **Review notifications** work as for scripts; see [](#scripts-directory).
 - **From a source**: a list of repositories on GitHub, GitLab, Codeberg, Gitea or Bitbucket. Choose **Add source** and enter the address of a repository, such as `github.com/owner/repository`. Choose a source to list its theme files, and choose a theme file to install it. The list starts with the SandFly themes repository. **Remove source** removes a source from the list; themes installed from it stay installed.
 - Open a theme file with SandFly from a file manager or the downloads of a browser, or share a theme file or a link with SandFly from another app, and choose **Install sound theme**.
 
