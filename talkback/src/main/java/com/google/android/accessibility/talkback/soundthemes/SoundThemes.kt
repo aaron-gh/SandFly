@@ -439,6 +439,20 @@ object SoundThemes {
     SoundThemeOrigins.remove(context, id)
   }
 
+  /**
+   * Removes the theme [id] for Settings sync: as [delete], and for Backtalk's theme, removes its
+   * sounds and settings, so that it is as installed.
+   */
+  @JvmStatic
+  fun deleteSynced(context: Context, prefs: SharedPreferences, id: String) {
+    if (id != BACKTALK) {
+      delete(context, prefs, id)
+      return
+    }
+    File(themesDirectory(context), BACKTALK).deleteRecursively()
+    changed(prefs)
+  }
+
   /** Sets the version in the theme.json of the installed theme [id]. */
   @Throws(IOException::class)
   fun setVersion(context: Context, id: String, version: String?) {
