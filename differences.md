@@ -710,6 +710,8 @@ When text is marked as another language, TalkBack switches the voice to that lan
 
 With a change turned off, SandFly doesn't split the text or pause around it. Text marked as the language and country of the voice, such as US English for a US English voice, isn't split either, whatever the settings, since the voice doesn't change. SandFly compares languages by their codes only, so Serbian in Latin and in Cyrillic script counts as two dialects, and Norwegian marked as `no` and as `nb` counts as two languages.
 
+TalkBack sets the language on the speech engine for each change, on its main thread, which calls the engine several times. An engine that answers slowly while it speaks, such as MultiTTS, then holds up gestures until it answers. SandFly finds the engine's voice for each language once, in the background over a separate connection, and sends the voice with each text in that language; the engine's language isn't changed. Until the voice is found, the text is read in the voice in use.
+
 With **Switch language automatically** on, SandFly also finds the language of text that apps don't mark from its script, such as Arabic or Greek letters in English text, and from letters that only one of your languages uses. **Speech** > **Languages** > **Identify languages from words**, off by default, also distinguishes languages written in the same script by their words, with on-device language identification from Google Play services, for pieces of text of at least 12 letters.
 
 The **Switch language automatically** and **Identify languages from words** commands, in the **Speech** category, turn those settings on or off, and announce "Switch language automatically on" or "off", and "Identify languages from words on" or "off".

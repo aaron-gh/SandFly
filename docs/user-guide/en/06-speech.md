@@ -160,6 +160,8 @@ When an app marks text as another language, SandFly switches the voice to that l
 
 With a change turned off, SandFly reads the text in the voice in use, without pauses around it.
 
+SandFly finds the engine's voice for each language in the background, the first time text in that language is read after SandFly starts or the speech engine changes. Until the voice is found, which can take a few seconds, and for a language the engine has no voice for, the text is read in the voice in use.
+
 With **Switch language automatically** on, SandFly also finds the language of text that apps don't mark from its script, such as Arabic or Greek letters in English text, and from letters that only one of your languages uses. Text in a script that none of your languages is written in is read in the language whose letters it uses, such as Ukrainian for Cyrillic with є, ї or ґ, and otherwise in the language most often written in that script, such as Russian for Cyrillic. **Identify languages from words** uses on-device language identification from Google Play services, for pieces of text of at least 12 letters.
 
 The **Switch language automatically** and **Identify languages from words** commands, in the **Speech** group of commands, turn these settings on or off.
