@@ -2401,6 +2401,7 @@
     </plurals>
     <string name="title_continuous_copy">النسخ المتواصل</string>
     <string name="continuous_copy_save">حفظ</string>
+    <string name="continuous_copy_select_more">تحديد المزيد</string>
     <string name="continuous_copy_no_focus">لا يوجد عنصر محلّ التركيز</string>
     <string name="clipboard_history_select">تحديد</string>
     <string name="title_repeat_last_spoken_phrase_slower">تكرار آخر عبارة محكية بشكل أبطأ</string>

@@ -2356,6 +2356,7 @@
     </plurals>
     <string name="title_continuous_copy">Nepārtraukta kopēšana</string>
     <string name="continuous_copy_save">Saglabāt</string>
+    <string name="continuous_copy_select_more">Atlasīt vairāk</string>
     <string name="continuous_copy_no_focus">Nevienam vienumam nav fokusa</string>
     <string name="clipboard_history_select">Atlasīt</string>
     <string name="title_repeat_last_spoken_phrase_slower">Atkārtot pēdējo izrunāto frāzi lēnāk</string>

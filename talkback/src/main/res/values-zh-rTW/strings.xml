@@ -2360,6 +2360,7 @@
     </plurals>
     <string name="title_continuous_copy">連續複製</string>
     <string name="continuous_copy_save">儲存</string>
+    <string name="continuous_copy_select_more">選擇更多</string>
     <string name="continuous_copy_no_focus">沒有項目取得焦點</string>
     <string name="clipboard_history_select">選取</string>
     <string name="title_repeat_last_spoken_phrase_slower">以較慢速度重複朗讀系統最後唸出的詞組</string>

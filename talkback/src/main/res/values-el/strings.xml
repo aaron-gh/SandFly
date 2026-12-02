@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Συνεχής αντιγραφή</string>
     <string name="continuous_copy_save">Αποθήκευση</string>
+    <string name="continuous_copy_select_more">Επιλογή περισσότερων</string>
     <string name="continuous_copy_no_focus">Κανένα στοιχείο δεν έχει εστίαση</string>
     <string name="clipboard_history_select">Επιλογή</string>
     <string name="title_repeat_last_spoken_phrase_slower">Πιο αργή επανάληψη τελευταίας φράσης που εκφωνήθηκε</string>

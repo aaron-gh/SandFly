@@ -2380,6 +2380,7 @@
     </plurals>
     <string name="title_continuous_copy">Бесперапыннае капіраванне</string>
     <string name="continuous_copy_save">Захаваць</string>
+    <string name="continuous_copy_select_more">Выбраць яшчэ</string>
     <string name="continuous_copy_no_focus">Ніводзін элемент не ў фокусе</string>
     <string name="clipboard_history_select">Выбраць</string>
     <string name="title_repeat_last_spoken_phrase_slower">Паўтарыць апошнюю фразу павольней</string>

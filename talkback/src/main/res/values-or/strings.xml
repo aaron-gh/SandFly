@@ -2363,6 +2363,7 @@
     </plurals>
     <string name="title_continuous_copy">ଲଗାତାର କପି</string>
     <string name="continuous_copy_save">ସେଭ କରନ୍ତୁ</string>
+    <string name="continuous_copy_select_more">ଆହୁରି ବାଛନ୍ତୁ</string>
     <string name="continuous_copy_no_focus">କୌଣସି ଆଇଟମରେ ଫୋକସ ନାହିଁ</string>
     <string name="clipboard_history_select">ବାଛନ୍ତୁ</string>
     <string name="title_repeat_last_spoken_phrase_slower">କୁହାଯାଇଥିବା ଗତଥରର ବାକ୍ୟାଂଶକୁ ଧୀରେ ରିପିଟ କରନ୍ତୁ</string>

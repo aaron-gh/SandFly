@@ -2365,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">کپی پیوسته</string>
     <string name="continuous_copy_save">ذخیره</string>
+    <string name="continuous_copy_select_more">انتخاب موارد بیشتر</string>
     <string name="continuous_copy_no_focus">هیچ موردی کانونی نیست</string>
     <string name="clipboard_history_select">انتخاب</string>
     <string name="title_repeat_last_spoken_phrase_slower">تکرار کندتر آخرین عبارت گفته‌شده</string>

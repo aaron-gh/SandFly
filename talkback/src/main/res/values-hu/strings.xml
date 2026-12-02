@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Folyamatos másolás</string>
     <string name="continuous_copy_save">Mentés</string>
+    <string name="continuous_copy_select_more">Továbbiak kijelölése</string>
     <string name="continuous_copy_no_focus">Egy elem sincs fókuszban</string>
     <string name="clipboard_history_select">Kijelölés</string>
     <string name="title_repeat_last_spoken_phrase_slower">Az utolsó felolvasott mondat ismétlése lassabban</string>

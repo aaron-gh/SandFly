@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">مسلسل کاپی</string>
     <string name="continuous_copy_save">محفوظ کریں</string>
+    <string name="continuous_copy_select_more">مزید منتخب کریں</string>
     <string name="continuous_copy_no_focus">کسی آئٹم پر فوکس نہیں</string>
     <string name="clipboard_history_select">منتخب کریں</string>
     <string name="title_repeat_last_spoken_phrase_slower">آخری بولے گئے جملے کو آہستہ دہرائیں</string>

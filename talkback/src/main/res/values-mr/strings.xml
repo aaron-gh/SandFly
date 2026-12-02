@@ -2367,6 +2367,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     </plurals>
     <string name="title_continuous_copy">सलग कॉपी</string>
     <string name="continuous_copy_save">सेव्ह करा</string>
+    <string name="continuous_copy_select_more">आणखी निवडा</string>
     <string name="continuous_copy_no_focus">कोणत्याही आयटमवर फोकस नाही</string>
     <string name="clipboard_history_select">निवडा</string>
     <string name="title_repeat_last_spoken_phrase_slower">शेवटी बोललेले शब्द हळू रिपीट करा</string>

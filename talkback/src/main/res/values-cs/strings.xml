@@ -2198,6 +2198,7 @@
     </plurals>
     <string name="title_continuous_copy">Souvislé kopírování</string>
     <string name="continuous_copy_save">Uložit</string>
+    <string name="continuous_copy_select_more">Vybrat další</string>
     <string name="continuous_copy_no_focus">Žádná položka nemá fokus</string>
     <string name="clipboard_history_select">Vybrat</string>
     <string name="title_repeat_last_spoken_phrase_slower">Opakovat poslední vyslovenou větu pomaleji</string>

@@ -2360,6 +2360,7 @@
     </plurals>
     <string name="title_continuous_copy">คัดลอกต่อเนื่อง</string>
     <string name="continuous_copy_save">บันทึก</string>
+    <string name="continuous_copy_select_more">เลือกเพิ่ม</string>
     <string name="continuous_copy_no_focus">ไม่มีรายการที่มีโฟกัส</string>
     <string name="clipboard_history_select">เลือก</string>
     <string name="title_repeat_last_spoken_phrase_slower">พูดวลีที่พูดล่าสุดซ้ำให้ช้าลง</string>

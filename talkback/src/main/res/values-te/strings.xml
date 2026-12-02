@@ -2355,6 +2355,7 @@
     </plurals>
     <string name="title_continuous_copy">నిరంతర కాపీ</string>
     <string name="continuous_copy_save">సేవ్ చేయండి</string>
+    <string name="continuous_copy_select_more">మరిన్ని ఎంచుకోండి</string>
     <string name="continuous_copy_no_focus">ఏ ఐటెమ్‌పైనా ఫోకస్ లేదు</string>
     <string name="clipboard_history_select">ఎంచుకోండి</string>
     <string name="title_repeat_last_spoken_phrase_slower">చివరిగా పలికిన పదబంధాన్ని నెమ్మదిగా రిపీట్ చేయండి</string>

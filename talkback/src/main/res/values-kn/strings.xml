@@ -2365,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">ನಿರಂತರ ನಕಲು</string>
     <string name="continuous_copy_save">ಉಳಿಸಿ</string>
+    <string name="continuous_copy_select_more">ಇನ್ನಷ್ಟು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="continuous_copy_no_focus">ಯಾವುದೇ ಐಟಂ ಫೋಕಸ್ ಹೊಂದಿಲ್ಲ</string>
     <string name="clipboard_history_select">ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="title_repeat_last_spoken_phrase_slower">ಕೊನೆಯದಾಗಿ ಮಾತನಾಡಿದ ಪದವನ್ನು ನಿಧಾನವಾಗಿ ಪುನರಾವರ್ತಿಸಿ</string>

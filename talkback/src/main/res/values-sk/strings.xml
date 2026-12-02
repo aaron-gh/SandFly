@@ -2382,6 +2382,7 @@
     </plurals>
     <string name="title_continuous_copy">Nepretržité kopírovanie</string>
     <string name="continuous_copy_save">Uložiť</string>
+    <string name="continuous_copy_select_more">Vybrať ďalšie</string>
     <string name="continuous_copy_no_focus">Žiadna položka nie je označená</string>
     <string name="clipboard_history_select">Vybrať</string>
     <string name="title_repeat_last_spoken_phrase_slower">Zopakovať poslednú vyslovenú frázu pomalšie</string>

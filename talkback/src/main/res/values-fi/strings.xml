@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Jatkuva kopiointi</string>
     <string name="continuous_copy_save">Tallenna</string>
+    <string name="continuous_copy_select_more">Valitse lisää</string>
     <string name="continuous_copy_no_focus">Mikään kohde ei ole korostettuna</string>
     <string name="clipboard_history_select">Valitse</string>
     <string name="title_repeat_last_spoken_phrase_slower">Toista viimeksi sanottu lause hitaammin</string>

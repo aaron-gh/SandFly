@@ -2359,6 +2359,7 @@
     </plurals>
     <string name="title_continuous_copy">ဆက်တိုက် ကူးယူခြင်း</string>
     <string name="continuous_copy_save">သိမ်းရန်</string>
+    <string name="continuous_copy_select_more">ထပ် ရွေးရန်</string>
     <string name="continuous_copy_no_focus">ဖိုကပ်စ်ရှိသော အရာ မရှိပါ</string>
     <string name="clipboard_history_select">ရွေးရန်</string>
     <string name="title_repeat_last_spoken_phrase_slower">နောက်ဆုံးပြောခဲ့သည့် စကားရပ်ကို ပိုနှေးစွာ ပြန်ပြောရန်</string>

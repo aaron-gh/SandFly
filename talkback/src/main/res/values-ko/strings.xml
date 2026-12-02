@@ -2359,6 +2359,7 @@
     </plurals>
     <string name="title_continuous_copy">연속 복사</string>
     <string name="continuous_copy_save">저장</string>
+    <string name="continuous_copy_select_more">더 선택</string>
     <string name="continuous_copy_no_focus">포커스가 있는 항목이 없습니다</string>
     <string name="clipboard_history_select">선택</string>
     <string name="title_repeat_last_spoken_phrase_slower">마지막으로 말한 문구 느리게 반복</string>

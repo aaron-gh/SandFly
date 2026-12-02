@@ -3291,6 +3291,8 @@
     <string name="title_continuous_copy">Continuous copy</string>
     <!-- Button in the Continuous copy window that puts the checked texts, one per line, on the clipboard and in the clipboard history. [CHAR LIMIT=20] -->
     <string name="continuous_copy_save">Save</string>
+    <!-- Button in the Continuous copy window that closes it, goes on collecting from the item after the last text collected, and shows the window again with the texts of both collections. [CHAR LIMIT=30] -->
+    <string name="continuous_copy_select_more">Select more</string>
     <!-- Spoken when the Continuous copy command runs while no item has accessibility focus. [CHAR LIMIT=NONE] -->
     <string name="continuous_copy_no_focus">No item has focus</string>
     <!-- Spoken when the Continuous copy command starts collecting the texts of the items after the focused one; a touch on the screen ends the collection. [CHAR LIMIT=NONE] -->

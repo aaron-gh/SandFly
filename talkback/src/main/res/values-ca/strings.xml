@@ -2371,6 +2371,7 @@
     </plurals>
     <string name="title_continuous_copy">Còpia contínua</string>
     <string name="continuous_copy_save">Desa</string>
+    <string name="continuous_copy_select_more">Selecciona més</string>
     <string name="continuous_copy_no_focus">Cap element té el focus</string>
     <string name="clipboard_history_select">Selecciona</string>
     <string name="title_repeat_last_spoken_phrase_slower">Repeteix la darrera frase enunciada més lentament</string>

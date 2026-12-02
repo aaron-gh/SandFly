@@ -2365,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">निरन्तर कपी</string>
     <string name="continuous_copy_save">सेभ गर्नुहोस्</string>
+    <string name="continuous_copy_select_more">थप चयन गर्नुहोस्</string>
     <string name="continuous_copy_no_focus">कुनै वस्तुमा फोकस छैन</string>
     <string name="clipboard_history_select">चयन गर्नुहोस्</string>
     <string name="title_repeat_last_spoken_phrase_slower">पछिल्लो पटक बोलिएको वाक्यांश ढिलो गरी दोहोर्‍याउनुहोस्</string>

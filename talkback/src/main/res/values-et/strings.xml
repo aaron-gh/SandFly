@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Pidev kopeerimine</string>
     <string name="continuous_copy_save">Salvesta</string>
+    <string name="continuous_copy_select_more">Vali veel</string>
     <string name="continuous_copy_no_focus">Ükski üksus pole fookuses</string>
     <string name="clipboard_history_select">Vali</string>
     <string name="title_repeat_last_spoken_phrase_slower">Viimasena kõneldud fraasi aeglasem kordamine</string>

@@ -2373,6 +2373,7 @@
     </plurals>
     <string name="title_continuous_copy">העתקה רציפה</string>
     <string name="continuous_copy_save">שמירה</string>
+    <string name="continuous_copy_select_more">סימון עוד</string>
     <string name="continuous_copy_no_focus">אין פריט במיקוד</string>
     <string name="clipboard_history_select">בחירה</string>
     <string name="title_repeat_last_spoken_phrase_slower">חזרה איטית יותר על המשפט האחרון שהוקרא</string>

@@ -2339,6 +2339,7 @@
     </plurals>
     <string name="title_continuous_copy">Salin berkelanjutan</string>
     <string name="continuous_copy_save">Simpan</string>
+    <string name="continuous_copy_select_more">Pilih lagi</string>
     <string name="continuous_copy_no_focus">Tidak ada item yang difokuskan</string>
     <string name="title_repeat_last_spoken_phrase_slower">Ulangi frasa yang terakhir diucapkan lebih lambat</string>
     <string name="title_sheets_edit_cell">Edit sel</string>

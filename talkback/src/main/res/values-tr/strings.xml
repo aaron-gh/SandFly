@@ -2365,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">Sürekli kopyalama</string>
     <string name="continuous_copy_save">Kaydet</string>
+    <string name="continuous_copy_select_more">Daha fazla seç</string>
     <string name="continuous_copy_no_focus">Odakta öğe yok</string>
     <string name="clipboard_history_select">Seç</string>
     <string name="title_repeat_last_spoken_phrase_slower">Son söylenen ifadeyi daha yavaş tekrarla</string>

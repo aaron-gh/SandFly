@@ -2359,6 +2359,7 @@
     </plurals>
     <string name="title_continuous_copy">ສຳເນົາຕໍ່ເນື່ອງ</string>
     <string name="continuous_copy_save">ບັນທຶກ</string>
+    <string name="continuous_copy_select_more">ເລືອກເພີ່ມ</string>
     <string name="continuous_copy_no_focus">ບໍ່ມີລາຍການທີ່ໂຟກັສ</string>
     <string name="clipboard_history_select">ເລືອກ</string>
     <string name="title_repeat_last_spoken_phrase_slower">ອ່ານຊ້ຳກຸ່ມຄຳທີ່ເວົ້າຫຼ້າສຸດໃຫ້ຊ້າລົງ</string>

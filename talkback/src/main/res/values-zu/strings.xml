@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Ukukopisha okuqhubekayo</string>
     <string name="continuous_copy_save">Londoloza</string>
+    <string name="continuous_copy_select_more">Khetha okwengeziwe</string>
     <string name="continuous_copy_no_focus">Ayikho into egxilisiwe</string>
     <string name="clipboard_history_select">Khetha</string>
     <string name="title_repeat_last_spoken_phrase_slower">Phinda umshwana okhulunyiwe wokugcina kancane</string>

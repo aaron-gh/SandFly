@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Aaneenlopende kopiëring</string>
     <string name="continuous_copy_save">Stoor</string>
+    <string name="continuous_copy_select_more">Kies meer</string>
     <string name="continuous_copy_no_focus">Geen item het fokus nie</string>
     <string name="clipboard_history_select">Kies</string>
     <string name="title_repeat_last_spoken_phrase_slower">Herhaal laaste gesproke frase stadiger</string>
