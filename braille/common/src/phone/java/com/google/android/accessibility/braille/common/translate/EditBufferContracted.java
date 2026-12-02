@@ -76,10 +76,9 @@ public abstract class EditBufferContracted implements EditBuffer {
 
   @Override
   public String appendBraille(ImeConnection imeConnection, BrailleCharacter brailleCharacter) {
-    CharSequence selectedText = imeConnection.inputConnection.getSelectedText(0);
-    if (!TextUtils.isEmpty(selectedText)) {
-      // Delete selection first.
-      imeConnection.inputConnection.commitText("", 1);
+    if (brailleCharacter.equals(BrailleCharacter.EMPTY_CELL)) {
+      appendSpace(imeConnection);
+      return " ";
     }
     updateHoldingsPosition(brailleCharacter);
     int previousTranslationIndex = holdingPosition - 1;
@@ -90,13 +89,16 @@ public abstract class EditBufferContracted implements EditBuffer {
           hideTextForPasswordIfNecessary(imeConnection, result, /* brailleCharacterLength= */ 1);
       EditBufferUtils.speak(context, talkBack, result);
     }
+    if (holdingPosition == holdings.size()
+        && endsWithCommitPunctuation(imeConnection, holdings, brailleCharacter)) {
+      commit(imeConnection);
+    }
     return result;
   }
 
   @Override
   public void appendSpace(ImeConnection imeConnection) {
-    updateHoldingsPosition(new BrailleCharacter());
-    clearHoldingsAndSendToEditor(imeConnection, /* ignoreHoldingsPosition= */ false);
+    clearHoldingsAndSendToEditor(imeConnection, /* ignoreHoldingsPosition= */ false, " ");
   }
 
   @Override
@@ -159,7 +161,6 @@ public abstract class EditBufferContracted implements EditBuffer {
       EditBufferUtils.speakDelete(context, talkBack, deletedWord);
       holdingPosition = NO_CURSOR;
       holdings.clear();
-      imeConnection.inputConnection.setComposingText("", 0);
     } else {
       CharSequence hunkBeforeCursor =
           imeConnection.inputConnection.getTextBeforeCursor(DELETE_WORD_MAX, 0);
@@ -256,6 +257,12 @@ public abstract class EditBufferContracted implements EditBuffer {
   /** Whether the non-initial braille character should be forced to announce the dots. */
   protected abstract boolean forceNonInitialDefaultTranslation(String dotsNumber);
 
+  /** Whether a newly added cell unambiguously ends the pending word. */
+  protected boolean endsWithCommitPunctuation(
+      ImeConnection imeConnection, BrailleWord holdings, BrailleCharacter lastCell) {
+    return false;
+  }
+
   private void updateHoldingsPosition(BrailleCharacter brailleCharacter) {
     if (holdingPosition == NO_CURSOR || holdingPosition == holdings.size()) {
       holdings.append(brailleCharacter);
@@ -284,9 +291,9 @@ public abstract class EditBufferContracted implements EditBuffer {
     }
     InputConnection inputConnection = imeConnection.inputConnection;
     String wordBefore =
-        adjoiningLetters(inputConnection.getTextBeforeCursor(WORD_CONTEXT_MAX, 0), true);
+        adjoiningWordContext(inputConnection.getTextBeforeCursor(WORD_CONTEXT_MAX, 0), true);
     String wordAfter =
-        adjoiningLetters(inputConnection.getTextAfterCursor(WORD_CONTEXT_MAX, 0), false);
+        adjoiningWordContext(inputConnection.getTextAfterCursor(WORD_CONTEXT_MAX, 0), false);
     String holdingsBeforeCursor =
         translator.translateToPrint(
             holdings.subword(0, holdingPosition),
@@ -303,22 +310,26 @@ public abstract class EditBufferContracted implements EditBuffer {
       }
     }
 
-    int textCursorStartIndex = getTextCursorStartIndex(inputConnection);
-
-    checkSpaceBetweenNumberAndChar(imeConnection, holdingsBeforeCursor);
-    inputConnection.commitText(
-        holdingsBeforeCursor + appendix + holdingsAfterCursor, /* newCursorPosition= */ 1);
-
-    boolean unused =
-        moveTextFieldCursor(
-            imeConnection,
-            holdingsBeforeCursor.length() + textCursorStartIndex + appendix.length());
-
-    holdings.clear();
-    holdingPosition = NO_CURSOR;
+    inputConnection.beginBatchEdit();
+    try {
+      checkSpaceBetweenNumberAndChar(imeConnection, holdingsBeforeCursor);
+      int insertionStart =
+          holdingsAfterCursor.isEmpty() ? NO_CURSOR : getTextCursorStartIndex(inputConnection);
+      String beforeCursor = holdingsBeforeCursor + appendix;
+      if (inputConnection.commitText(beforeCursor + holdingsAfterCursor, /* newCursorPosition= */ 1)) {
+        holdings.clear();
+        holdingPosition = NO_CURSOR;
+        if (insertionStart != NO_CURSOR) {
+          int cursor = insertionStart + beforeCursor.length();
+          inputConnection.setSelection(cursor, cursor);
+        }
+      }
+    } finally {
+      inputConnection.endBatchEdit();
+    }
   }
 
-  private static String adjoiningLetters(CharSequence text, boolean beforeCursor) {
+  private static String adjoiningWordContext(CharSequence text, boolean beforeCursor) {
     if (TextUtils.isEmpty(text)) {
       return "";
     }
@@ -327,17 +338,27 @@ public abstract class EditBufferContracted implements EditBuffer {
       int codePoint =
           beforeCursor ? Character.codePointBefore(text, index) : Character.codePointAt(text, index);
       int type = Character.getType(codePoint);
-      if (!Character.isLetter(codePoint)
+      int length = Character.charCount(codePoint);
+      int start = beforeCursor ? index - length : index;
+      if (!Character.isLetterOrDigit(codePoint)
           && type != Character.NON_SPACING_MARK
-          && type != Character.COMBINING_SPACING_MARK) {
+          && type != Character.COMBINING_SPACING_MARK
+          && type != Character.ENCLOSING_MARK
+          && !isNumericSeparator(text, codePoint, start, start + length)) {
         break;
       }
-      int length = Character.charCount(codePoint);
       index += beforeCursor ? -length : length;
     }
     return beforeCursor
         ? text.subSequence(index, text.length()).toString()
         : text.subSequence(0, index).toString();
+  }
+
+  private static boolean isNumericSeparator(CharSequence text, int codePoint, int start, int end) {
+    return (codePoint == '.' || codePoint == ',')
+        && (start > 0 || end < text.length())
+        && (start == 0 || Character.isDigit(Character.codePointBefore(text, start)))
+        && (end == text.length() || Character.isDigit(Character.codePointAt(text, end)));
   }
 
   protected void checkSpaceBetweenNumberAndChar(ImeConnection imeConnection, String appendedText) {
@@ -346,11 +367,11 @@ public abstract class EditBufferContracted implements EditBuffer {
 
   private int getTextCursorStartIndex(InputConnection inputConnection) {
     ExtractedText extractedText = inputConnection.getExtractedText(new ExtractedTextRequest(), 0);
-    CharSequence textLengthBeforeCursor = "";
-    if (extractedText != null && extractedText.text != null && extractedText.selectionStart >= 0) {
-      textLengthBeforeCursor = extractedText.text.subSequence(0, extractedText.selectionStart);
+    if (extractedText == null || extractedText.selectionStart < 0 || extractedText.selectionEnd < 0) {
+      return NO_CURSOR;
     }
-    return TextUtils.isEmpty(textLengthBeforeCursor) ? 0 : textLengthBeforeCursor.length();
+    return extractedText.startOffset
+        + Math.min(extractedText.selectionStart, extractedText.selectionEnd);
   }
 
   private String getAnnouncement(
@@ -442,8 +463,8 @@ public abstract class EditBufferContracted implements EditBuffer {
 
   private static String getTranslateDifference(
       BrailleTranslator translator, BrailleWord brailleWord, int firstIndex, int secondIndex) {
-    String longerString = translator.translateToPrint(brailleWord.subword(0, secondIndex));
-    String shorterString = translator.translateToPrint(brailleWord.subword(0, firstIndex));
+    String longerString = translator.translateToPrintPartial(brailleWord.subword(0, secondIndex));
+    String shorterString = translator.translateToPrintPartial(brailleWord.subword(0, firstIndex));
     if (longerString.startsWith(shorterString)) {
       return longerString.substring(shorterString.length());
     }
