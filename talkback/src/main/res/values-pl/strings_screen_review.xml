@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Rozpoznawanie tekstu</string>
     <string name="recognize_screen_text_none">Nie rozpoznano tekstu</string>
     <string name="recognize_screen_text_failed">Nie udało się rozpoznać tekstu</string>
-    <string name="recognize_screen_text_downloading">Pobieranie modułu rozpoznawania tekstu. Spróbuj ponownie za minutę.</string>
     <string name="recognized_text_closed">Zakończono przegląd rozpoznanego tekstu</string>
     <string name="object_navigation_no_parent">Brak obiektu nadrzędnego</string>
     <string name="object_navigation_no_child">Brak obiektu podrzędnego</string>

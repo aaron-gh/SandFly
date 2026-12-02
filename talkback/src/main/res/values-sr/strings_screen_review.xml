@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Препознавање текста</string>
     <string name="recognize_screen_text_none">Текст није препознат</string>
     <string name="recognize_screen_text_failed">Препознавање текста није успело</string>
-    <string name="recognize_screen_text_downloading">Преузима се препознавање текста. Пробајте поново за минут.</string>
     <string name="recognized_text_closed">Препознати текст је затворен</string>
     <string name="object_navigation_no_parent">Нема надређеног објекта</string>
     <string name="object_navigation_no_child">Нема подређеног објекта</string>

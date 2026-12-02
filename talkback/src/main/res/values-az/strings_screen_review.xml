@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Mətn tanınır</string>
     <string name="recognize_screen_text_none">Mətn tanınmadı</string>
     <string name="recognize_screen_text_failed">Mətni tanımaq alınmadı</string>
-    <string name="recognize_screen_text_downloading">Mətn tanıma endirilir. Bir dəqiqədən sonra yenidən cəhd edin.</string>
     <string name="recognized_text_closed">Tanınmış mətn bağlandı</string>
     <string name="object_navigation_no_parent">Əhatə edən obyekt yoxdur</string>
     <string name="object_navigation_no_child">Daxili obyekt yoxdur</string>

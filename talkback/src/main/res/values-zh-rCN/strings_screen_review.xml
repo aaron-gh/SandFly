@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">正在识别文字</string>
     <string name="recognize_screen_text_none">未识别出文字</string>
     <string name="recognize_screen_text_failed">文字识别失败</string>
-    <string name="recognize_screen_text_downloading">正在下载文字识别功能。请过一分钟再试。</string>
     <string name="recognized_text_closed">已关闭识别出的文字</string>
     <string name="object_navigation_no_parent">没有上级对象</string>
     <string name="object_navigation_no_child">没有下级对象</string>

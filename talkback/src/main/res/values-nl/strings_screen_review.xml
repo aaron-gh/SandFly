@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Tekst wordt herkend</string>
     <string name="recognize_screen_text_none">Geen tekst herkend</string>
     <string name="recognize_screen_text_failed">Tekstherkenning mislukt</string>
-    <string name="recognize_screen_text_downloading">Tekstherkenning wordt gedownload. Probeer het over een minuut opnieuw.</string>
     <string name="recognized_text_closed">Herkende tekst gesloten</string>
     <string name="object_navigation_no_parent">Geen bovenliggend object</string>
     <string name="object_navigation_no_child">Geen onderliggend object</string>

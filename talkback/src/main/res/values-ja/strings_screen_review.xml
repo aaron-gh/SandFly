@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">テキストを認識しています</string>
     <string name="recognize_screen_text_none">テキストが認識されませんでした</string>
     <string name="recognize_screen_text_failed">テキストを認識できませんでした</string>
-    <string name="recognize_screen_text_downloading">テキスト認識をダウンロードしています。1 分後にもう一度お試しください。</string>
     <string name="recognized_text_closed">認識したテキストを閉じました</string>
     <string name="object_navigation_no_parent">親オブジェクトがありません</string>
     <string name="object_navigation_no_child">子オブジェクトがありません</string>

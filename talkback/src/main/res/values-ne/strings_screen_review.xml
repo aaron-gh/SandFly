@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">टेक्स्ट पहिचान गरिँदै छ</string>
     <string name="recognize_screen_text_none">कुनै टेक्स्ट पहिचान भएन</string>
     <string name="recognize_screen_text_failed">टेक्स्ट पहिचान असफल भयो</string>
-    <string name="recognize_screen_text_downloading">टेक्स्ट पहिचान डाउनलोड हुँदै छ। एक मिनेटपछि फेरि प्रयास गर्नुहोस्।</string>
     <string name="recognized_text_closed">पहिचान गरिएको टेक्स्ट बन्द भयो</string>
     <string name="object_navigation_no_parent">समावेश गर्ने अब्जेक्ट छैन</string>
     <string name="object_navigation_no_child">समावेश भएको अब्जेक्ट छैन</string>

@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">ກຳລັງຈຳແນກຂໍ້ຄວາມ</string>
     <string name="recognize_screen_text_none">ບໍ່ພົບຂໍ້ຄວາມ</string>
     <string name="recognize_screen_text_failed">ການຈຳແນກຂໍ້ຄວາມລົ້ມເຫຼວ</string>
-    <string name="recognize_screen_text_downloading">ກຳລັງດາວໂຫຼດການຈຳແນກຂໍ້ຄວາມ. ລອງໃໝ່ໃນອີກໜຶ່ງນາທີ.</string>
     <string name="recognized_text_closed">ປິດຂໍ້ຄວາມທີ່ຈຳແນກແລ້ວ</string>
     <string name="object_navigation_no_parent">ບໍ່ມີວັດຖຸທີ່ບັນຈຸ</string>
     <string name="object_navigation_no_child">ບໍ່ມີວັດຖຸທີ່ຖືກບັນຈຸ</string>

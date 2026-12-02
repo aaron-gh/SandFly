@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Inatambua maandishi</string>
     <string name="recognize_screen_text_none">Hakuna maandishi yaliyotambuliwa</string>
     <string name="recognize_screen_text_failed">Imeshindwa kutambua maandishi</string>
-    <string name="recognize_screen_text_downloading">Inapakua utambuzi wa maandishi. Jaribu tena baada ya dakika moja.</string>
     <string name="recognized_text_closed">Maandishi yaliyotambuliwa yamefungwa</string>
     <string name="object_navigation_no_parent">Hakuna kitu kinachojumuisha</string>
     <string name="object_navigation_no_child">Hakuna kitu kilichojumuishwa</string>

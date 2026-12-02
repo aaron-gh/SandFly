@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Розпізнавання тексту</string>
     <string name="recognize_screen_text_none">Текст не розпізнано</string>
     <string name="recognize_screen_text_failed">Не вдалося розпізнати текст</string>
-    <string name="recognize_screen_text_downloading">Завантаження розпізнавання тексту. Повторіть спробу за хвилину.</string>
     <string name="recognized_text_closed">Розпізнаний текст закрито</string>
     <string name="object_navigation_no_parent">Немає батьківського об’єкта</string>
     <string name="object_navigation_no_child">Немає дочірнього об’єкта</string>

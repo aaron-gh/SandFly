@@ -597,15 +597,7 @@ class ScreenReview(
       }
       .addOnFailureListener { e ->
         LogUtils.w(TAG, "Text recognition failed: %s", e)
-        // Google Play services installs the recognizer when an app first needs it.
-        if (LanguageTextRecognizer.isUnavailable(e)) {
-          recognizer
-            .download()
-            .addOnSuccessListener { speak(service.getString(R.string.recognize_screen_text_downloading)) }
-            .addOnFailureListener { speak(service.getString(R.string.recognize_screen_text_failed)) }
-        } else {
-          speak(service.getString(R.string.recognize_screen_text_failed))
-        }
+        speak(service.getString(R.string.recognize_screen_text_failed))
       }
       .addOnCompleteListener { bitmap.recycle() }
   }

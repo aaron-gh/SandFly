@@ -18,19 +18,18 @@ import java.util.concurrent.atomic.AtomicBoolean
 /**
  * Recognizes text with the ML Kit recognizer for the script of the languages in use: the speech
  * language, then the system languages. The recognizers other than the Latin one also read Latin
- * letters. While Google Play services has no model for the script, the Latin recognizer reads the
- * image and the model download is requested. While it has no Latin model either, Tesseract reads
- * the image with its Latin model, when that is downloaded.
+ * letters. The ML Kit recognizers and their models are in the app, not loaded from Google Play
+ * services, so they work without it.
  *
  * ML Kit has no Cyrillic recognizer: Cyrillic text is read with Tesseract, with the model of the
  * language that the user downloads ([CyrillicOcr]). Until it is downloaded, the Latin recognizer
- * reads the image, and [MissingModelListener] is told once.
+ * reads the image, and [MissingModelListener] is told once. When Tesseract can't be loaded, the
+ * Latin recognizer reads the image for a minute before Tesseract is tried again.
  *
- * The recognizers run in the `:mlkit` process, through [MlKitHelper], since they load Google Play
- * services code, and an update of Google Play services stops every process with its code loaded.
- * Images are taken as bitmaps, not as ML Kit InputImages: InputImage.fromBitmap needs ML Kit's
- * context, which ML Kit's content provider sets up in SandFly's process only after the user unlocks
- * the phone once it has started.
+ * The recognizers run in the `:mlkit` process, through [MlKitHelper], so that a crash in their
+ * native code stops only that process. Images are taken as bitmaps, not as ML Kit InputImages:
+ * InputImage.fromBitmap needs ML Kit's context, which ML Kit's content provider sets up in
+ * SandFly's process only after the user unlocks the phone once it has started.
  */
 class LanguageTextRecognizer
 @JvmOverloads
@@ -62,19 +61,18 @@ constructor(
   /** The recognizer chosen, the Tesseract models for Cyrillic, and the language without a model. */
   private class Choice(val script: Script, val models: String? = null, val missing: Locale? = null)
 
-  private val downloadRequested = HashSet<Script>()
   private var latinUntil = 0L
   private var closed = false
 
-  /** The script recognized next, which is Latin while the model of the wanted one is missing. */
+  /** The script recognized next, which is Latin while Cyrillic text can't be read. */
   @Synchronized fun script(): Script = choose().script
 
   @Synchronized
   private fun choose(): Choice {
     val languages = languages()
     val wanted = scriptFor(languages)
-    if (wanted != Script.LATIN && clock() < latinUntil) return Choice(Script.LATIN)
     if (wanted != Script.CYRILLIC) return Choice(wanted)
+    if (clock() < latinUntil) return Choice(Script.LATIN)
     val language = languages.first { scriptOf(it) == Script.CYRILLIC }
     val model = CyrillicOcr.modelFor(language)
     if (!TesseractRecognizer.IS_AVAILABLE || model == null || !modelInstalled(model)) {
@@ -97,52 +95,17 @@ constructor(
       choice = choose()
     }
     choice.missing?.let { reportMissingModel(it) }
-    val script = choice.script
-    val task = helper.recognizeText(bitmap, rotation, script, choice.models)
-    if (script == Script.LATIN) {
-      return task.continueWithTask { withoutLatinModel(it, bitmap, rotation) }
-    }
+    val task = helper.recognizeText(bitmap, rotation, choice.script, choice.models)
+    if (choice.script != Script.CYRILLIC) return task
     return task.continueWithTask { result ->
       if (result.isSuccessful || !isUnavailable(result.exception)) return@continueWithTask result
       synchronized(this) {
         if (closed) return@continueWithTask result
-        LogUtils.w(TAG, "No %s text recognizer, Latin is used", script)
-        latinUntil = clock() + SCRIPT_RETRY_MS
-        // Google Play services has no Tesseract models; the user downloads them in settings.
-        if (script != Script.CYRILLIC) requestDownload(script)
+        LogUtils.w(TAG, "Tesseract not available, Latin is used")
+        latinUntil = clock() + TESSERACT_RETRY_MS
       }
-      helper.recognizeText(bitmap, rotation, Script.LATIN).continueWithTask {
-        withoutLatinModel(it, bitmap, rotation)
-      }
+      helper.recognizeText(bitmap, rotation, Script.LATIN)
     }
-  }
-
-  /**
-   * When the Latin recognizer failed as Google Play services has no model for it, asks for the
-   * model, and reads [bitmap] with Tesseract's Latin model if it is downloaded.
-   */
-  private fun withoutLatinModel(result: Task<Text>, bitmap: Bitmap, rotation: Int): Task<Text> {
-    if (result.isSuccessful || !isUnavailable(result.exception)) return result
-    synchronized(this) {
-      if (closed) return result
-      requestDownload(Script.LATIN)
-    }
-    if (!TesseractRecognizer.IS_AVAILABLE || !modelInstalled(CyrillicOcr.LATIN_MODEL)) return result
-    LogUtils.w(TAG, "No Latin text recognizer, Tesseract is used")
-    return helper.recognizeText(bitmap, rotation, Script.CYRILLIC, CyrillicOcr.LATIN_MODEL)
-  }
-
-  /**
-   * Asks Google Play services to download the model of the recognizer last used, such as after
-   * [process] failed with [MlKitException.UNAVAILABLE].
-   */
-  @Synchronized
-  fun download(): Task<Void?> {
-    if (closed) return Tasks.forException(IllegalStateException("Text recognizer closed"))
-    val script = script()
-    // Tesseract models are downloaded in settings, not by Google Play services.
-    if (script == Script.CYRILLIC) return Tasks.forResult(null)
-    return helper.installTextRecognizer(script)
   }
 
   /** Stops new requests. The recognizers in the other process stay until it is unbound. */
@@ -151,18 +114,11 @@ constructor(
     closed = true
   }
 
-  private fun requestDownload(script: Script) {
-    if (!downloadRequested.add(script)) return
-    helper.installTextRecognizer(script).addOnFailureListener { e ->
-      LogUtils.w(TAG, "%s text recognizer not downloaded: %s", script, e)
-    }
-  }
-
   companion object {
     private const val TAG = "LanguageTextRecognizer"
 
-    /** How long the Latin recognizer stands in after the wanted one's model was missing. */
-    private const val SCRIPT_RETRY_MS = 60_000L
+    /** How long the Latin recognizer stands in after Tesseract couldn't be loaded. */
+    private const val TESSERACT_RETRY_MS = 60_000L
 
     @Volatile private var missingModelListener: MissingModelListener? = null
     private val missingModelReported = AtomicBoolean(false)
@@ -273,7 +229,7 @@ constructor(
         else -> Script.LATIN
       }
 
-    /** Whether [e] says Google Play services has no model for the recognizer yet. */
+    /** Whether [e] says the recognizer can't be used, as when Tesseract's library isn't loaded. */
     @JvmStatic
     fun isUnavailable(e: Exception?): Boolean =
       e is MlKitException && e.errorCode == MlKitException.UNAVAILABLE

@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Kuqashelwa umbhalo</string>
     <string name="recognize_screen_text_none">Awukho umbhalo oqashelwe</string>
     <string name="recognize_screen_text_failed">Ukuqaphela umbhalo kuhlulekile</string>
-    <string name="recognize_screen_text_downloading">Kudawunilodwa ukuqaphela umbhalo. Zama futhi ngemva komzuzu.</string>
     <string name="recognized_text_closed">Umbhalo oqashelwe uvaliwe</string>
     <string name="object_navigation_no_parent">Ayikho into equkethe</string>
     <string name="object_navigation_no_child">Ayikho into equkethwe</string>

@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Разпознаване на текст</string>
     <string name="recognize_screen_text_none">Не е разпознат текст</string>
     <string name="recognize_screen_text_failed">Разпознаването на текст не бе успешно</string>
-    <string name="recognize_screen_text_downloading">Изтегляне на разпознаването на текст. Опитайте отново след минута.</string>
     <string name="recognized_text_closed">Разпознатият текст е затворен</string>
     <string name="object_navigation_no_parent">Няма съдържащ обект</string>
     <string name="object_navigation_no_child">Няма съдържан обект</string>

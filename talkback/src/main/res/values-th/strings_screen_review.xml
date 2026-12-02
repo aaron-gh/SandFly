@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">กำลังจดจำข้อความ</string>
     <string name="recognize_screen_text_none">ไม่พบข้อความที่จดจำได้</string>
     <string name="recognize_screen_text_failed">การจดจำข้อความล้มเหลว</string>
-    <string name="recognize_screen_text_downloading">กำลังดาวน์โหลดการจดจำข้อความ โปรดลองอีกครั้งในอีก 1 นาที</string>
     <string name="recognized_text_closed">ปิดข้อความที่จดจำแล้ว</string>
     <string name="object_navigation_no_parent">ไม่มีออบเจ็กต์ที่บรรจุ</string>
     <string name="object_navigation_no_child">ไม่มีออบเจ็กต์ที่อยู่ภายใน</string>

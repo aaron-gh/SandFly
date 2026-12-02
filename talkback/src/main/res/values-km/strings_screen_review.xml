@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">កំពុងស្គាល់អត្ថបទ</string>
     <string name="recognize_screen_text_none">មិនបានស្គាល់អត្ថបទទេ</string>
     <string name="recognize_screen_text_failed">ការស្គាល់អត្ថបទមិនបានសម្រេច</string>
-    <string name="recognize_screen_text_downloading">កំពុងទាញយកការស្គាល់អត្ថបទ។ សូមព្យាយាមម្ដងទៀតក្នុងរយៈពេលមួយនាទី។</string>
     <string name="recognized_text_closed">បានបិទអត្ថបទដែលបានស្គាល់</string>
     <string name="object_navigation_no_parent">គ្មានវត្ថុដែលផ្ទុកទេ</string>
     <string name="object_navigation_no_child">គ្មានវត្ថុនៅខាងក្នុងទេ</string>

@@ -170,7 +170,7 @@
     <string name="live_recognition_timeout">Gemini didn\'t answer in time. Modes that use Gemini turned off.</string>
     <!-- Spoken when Gemini ends the session, which it does after a few minutes. [CHAR LIMIT=NONE] -->
     <string name="live_recognition_session_ended">The Gemini session ended. Modes that use Gemini turned off.</string>
-    <!-- Spoken when text recognition on the phone fails, for example while Google Play services still downloads its model. [CHAR LIMIT=NONE] -->
+    <!-- Spoken when text recognition on the phone fails. [CHAR LIMIT=NONE] -->
     <string name="live_recognition_ocr_error">Text recognition is not available. Text turned off.</string>
     <!-- Choice on the Live recognition screen: Point and Speak reads the text above the fingertip. [CHAR LIMIT=40] -->
     <string name="live_recognition_point_above">Read above the fingertip</string>

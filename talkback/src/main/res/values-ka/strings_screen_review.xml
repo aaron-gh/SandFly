@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">მიმდინარეობს ტექსტის ამოცნობა</string>
     <string name="recognize_screen_text_none">ტექსტი ვერ ამოიცნო</string>
     <string name="recognize_screen_text_failed">ტექსტის ამოცნობა ვერ მოხერხდა</string>
-    <string name="recognize_screen_text_downloading">მიმდინარეობს ტექსტის ამოცნობის ჩამოტვირთვა. ცადეთ ხელახლა ერთ წუთში.</string>
     <string name="recognized_text_closed">ამოცნობილი ტექსტი დაიხურა</string>
     <string name="object_navigation_no_parent">შემცველი ობიექტი არ არის</string>
     <string name="object_navigation_no_child">შიდა ობიექტი არ არის</string>

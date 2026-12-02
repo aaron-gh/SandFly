@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Տեքստի ճանաչում</string>
     <string name="recognize_screen_text_none">Տեքստ չի ճանաչվել</string>
     <string name="recognize_screen_text_failed">Չհաջողվեց ճանաչել տեքստը</string>
-    <string name="recognize_screen_text_downloading">Տեքստի ճանաչումը ներբեռնվում է։ Նորից փորձեք մեկ րոպեից։</string>
     <string name="recognized_text_closed">Ճանաչված տեքստը փակվեց</string>
     <string name="object_navigation_no_parent">Պարունակող օբյեկտ չկա</string>
     <string name="object_navigation_no_child">Ներառված օբյեկտ չկա</string>

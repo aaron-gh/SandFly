@@ -78,8 +78,6 @@
     <string name="recognize_screen_text_none">No text recognized</string>
     <!-- Spoken by the screen reader. [CHAR LIMIT=NONE] -->
     <string name="recognize_screen_text_failed">Text recognition failed</string>
-    <!-- Spoken when screen text recognition is not installed yet and Google Play services starts downloading it. [CHAR LIMIT=NONE] -->
-    <string name="recognize_screen_text_downloading">Downloading text recognition. Try again in a minute.</string>
     <!-- Spoken by the screen reader. [CHAR LIMIT=NONE] -->
     <string name="recognized_text_closed">Recognized text closed</string>
     <!-- Spoken by the screen reader. [CHAR LIMIT=NONE] -->

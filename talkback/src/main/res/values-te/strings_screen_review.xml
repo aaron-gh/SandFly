@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">టెక్స్ట్‌ను గుర్తిస్తోంది</string>
     <string name="recognize_screen_text_none">టెక్స్ట్ ఏదీ గుర్తించబడలేదు</string>
     <string name="recognize_screen_text_failed">టెక్స్ట్ గుర్తింపు విఫలమైంది</string>
-    <string name="recognize_screen_text_downloading">టెక్స్ట్ గుర్తింపును డౌన్‌లోడ్ చేస్తోంది. ఒక నిమిషంలో మళ్లీ ట్రై చేయండి.</string>
     <string name="recognized_text_closed">గుర్తించిన టెక్స్ట్ మూసివేయబడింది</string>
     <string name="object_navigation_no_parent">కలిగి ఉన్న ఆబ్జెక్ట్ లేదు</string>
     <string name="object_navigation_no_child">లోపలి ఆబ్జెక్ట్ లేదు</string>

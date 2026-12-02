@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Tunnistetaan tekstiä</string>
     <string name="recognize_screen_text_none">Tekstiä ei tunnistettu</string>
     <string name="recognize_screen_text_failed">Tekstintunnistus epäonnistui</string>
-    <string name="recognize_screen_text_downloading">Ladataan tekstintunnistusta. Yritä uudelleen minuutin kuluttua.</string>
     <string name="recognized_text_closed">Tunnistettu teksti suljettu</string>
     <string name="object_navigation_no_parent">Ei yläobjektia</string>
     <string name="object_navigation_no_child">Ei alaobjektia</string>

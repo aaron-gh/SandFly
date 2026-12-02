@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">စာသား မှတ်သိနေသည်</string>
     <string name="recognize_screen_text_none">မှတ်သိထားသော စာသား မရှိပါ</string>
     <string name="recognize_screen_text_failed">စာသား မှတ်သိခြင်း မအောင်မြင်ပါ</string>
-    <string name="recognize_screen_text_downloading">စာသား မှတ်သိခြင်းကို ဒေါင်းလုဒ်လုပ်နေသည်။ တစ်မိနစ်အကြာတွင် ထပ်စမ်းကြည့်ပါ။</string>
     <string name="recognized_text_closed">မှတ်သိထားသော စာသားကို ပိတ်လိုက်သည်</string>
     <string name="object_navigation_no_parent">အပြင်ဘက် အရာဝတ္ထု မရှိပါ</string>
     <string name="object_navigation_no_child">အတွင်း အရာဝတ္ထု မရှိပါ</string>

@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">ટેક્સ્ટ ઓળખાઈ રહી છે</string>
     <string name="recognize_screen_text_none">કોઈ ટેક્સ્ટ ઓળખાઈ નથી</string>
     <string name="recognize_screen_text_failed">ટેક્સ્ટ ઓળખ નિષ્ફળ થઈ</string>
-    <string name="recognize_screen_text_downloading">ટેક્સ્ટ ઓળખ ડાઉનલોડ થઈ રહી છે. એક મિનિટમાં ફરી પ્રયાસ કરો.</string>
     <string name="recognized_text_closed">ઓળખાયેલી ટેક્સ્ટ બંધ થઈ</string>
     <string name="object_navigation_no_parent">કોઈ સમાવતો ઑબ્જેક્ટ નથી</string>
     <string name="object_navigation_no_child">કોઈ સમાવિષ્ટ ઑબ્જેક્ટ નથી</string>

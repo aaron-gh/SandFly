@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">உரையை அறிகிறது</string>
     <string name="recognize_screen_text_none">உரை எதுவும் அறியப்படவில்லை</string>
     <string name="recognize_screen_text_failed">உரையை அறிய முடியவில்லை</string>
-    <string name="recognize_screen_text_downloading">உரை அறிதல் பதிவிறக்கப்படுகிறது. ஒரு நிமிடம் கழித்து மீண்டும் முயலவும்.</string>
     <string name="recognized_text_closed">அறியப்பட்ட உரை மூடப்பட்டது</string>
     <string name="object_navigation_no_parent">உள்ளடக்கிய பொருள் இல்லை</string>
     <string name="object_navigation_no_child">உள்ளடங்கிய பொருள் இல்லை</string>

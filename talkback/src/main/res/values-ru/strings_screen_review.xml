@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Распознавание текста</string>
     <string name="recognize_screen_text_none">Текст не распознан</string>
     <string name="recognize_screen_text_failed">Не удалось распознать текст</string>
-    <string name="recognize_screen_text_downloading">Загрузка модуля распознавания текста. Повторите попытку через минуту.</string>
     <string name="recognized_text_closed">Распознанный текст закрыт</string>
     <string name="object_navigation_no_parent">Нет содержащего объекта</string>
     <string name="object_navigation_no_child">Нет вложенного объекта</string>

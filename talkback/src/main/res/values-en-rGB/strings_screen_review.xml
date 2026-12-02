@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Recognising text</string>
     <string name="recognize_screen_text_none">No text recognised</string>
     <string name="recognize_screen_text_failed">Text recognition failed</string>
-    <string name="recognize_screen_text_downloading">Downloading text recognition. Try again in a minute.</string>
     <string name="recognized_text_closed">Recognised text closed</string>
     <string name="object_navigation_no_parent">No containing object</string>
     <string name="object_navigation_no_child">No contained object</string>

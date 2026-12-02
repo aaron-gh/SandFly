@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Prepoznavanje besedila</string>
     <string name="recognize_screen_text_none">Ni prepoznanega besedila</string>
     <string name="recognize_screen_text_failed">Prepoznavanje besedila ni uspelo</string>
-    <string name="recognize_screen_text_downloading">Prenašanje prepoznavanja besedila. Poskusite znova čez minuto.</string>
     <string name="recognized_text_closed">Prepoznano besedilo zaprto</string>
     <string name="object_navigation_no_parent">Ni vsebujočega predmeta</string>
     <string name="object_navigation_no_child">Ni vsebovanega predmeta</string>
