@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">تغییرات کنار گذاشته شود؟</string>
     <string name="script_code_discard">کنار گذاشتن</string>
     <string name="script_code_keep_editing">ادامه ویرایش</string>
+    <string name="script_clear_storage_confirm">داده‌های ذخیره‌شده توسط <xliff:g id="name">%1$s</xliff:g> حذف شود؟</string>
+    <string name="script_share">هم‌رسانی</string>
+    <string name="script_share_failed">اسکریپت هم‌رسانی نشد</string>
 </resources>

@@ -71,6 +71,46 @@
     </RadioGroup>
 
     <TextView
+        android:id="@+id/check_scope_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/continuous_copy_check_scope"
+        android:textAppearance="@style/A11yAlertDialogContentTextStyle"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp"
+        android:visibility="gone" />
+
+    <RadioGroup
+        android:id="@+id/check_scope_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="8dp"
+        android:visibility="gone">
+
+        <RadioButton
+            android:id="@+id/radio_check_item"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/continuous_copy_check_item"
+            android:textAppearance="@style/A11yAlertDialogContentTextStyle" />
+
+        <RadioButton
+            android:id="@+id/radio_check_item_and_below"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/continuous_copy_check_item_and_below"
+            android:textAppearance="@style/A11yAlertDialogContentTextStyle" />
+
+        <RadioButton
+            android:id="@+id/radio_check_same_type"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/continuous_copy_check_same_type"
+            android:textAppearance="@style/A11yAlertDialogContentTextStyle" />
+    </RadioGroup>
+
+    <TextView
         android:id="@+id/truncated_notice"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -92,6 +132,14 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:scrollbars="vertical" />
+
+    <Button
+        android:id="@+id/select_more"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/continuous_copy_select_more"
+        android:visibility="gone" />
 
     <Button
         android:id="@+id/scroll_down"

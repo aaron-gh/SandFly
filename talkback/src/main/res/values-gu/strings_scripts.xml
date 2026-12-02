@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">ફેરફારો કાઢી નાખીએ?</string>
     <string name="script_code_discard">કાઢી નાખો</string>
     <string name="script_code_keep_editing">સંપાદન કરતા રહો</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> દ્વારા સ્ટોર કરેલો ડેટા ડિલીટ કરીએ?</string>
+    <string name="script_share">શેર કરો</string>
+    <string name="script_share_failed">સ્ક્રિપ્ટ શેર કરી શકાઈ નથી</string>
 </resources>

@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">කථනයට සමානයි</string>
     <string name="notification_stream_notification">දැනුම්දීම් හඬ පරිමාව</string>
     <string name="notification_stream_alarm">එලාම් හඬ පරිමාව</string>
+    <string name="notification_history_tile_label">දැනුම්දීම් ඉතිහාසය</string>
 </resources>

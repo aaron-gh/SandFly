@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Kufana nenkulumo</string>
     <string name="notification_stream_notification">Ivolumu yesaziso</string>
     <string name="notification_stream_alarm">Ivolumu ye-alamu</string>
+    <string name="notification_history_tile_label">Umlando wesaziso</string>
 </resources>

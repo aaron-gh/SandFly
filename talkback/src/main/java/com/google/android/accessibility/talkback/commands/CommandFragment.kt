@@ -39,8 +39,8 @@ import com.google.android.accessibility.talkback.scripting.Scripts
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
- * One command: Run command, its item in the SandFly menu, and the gestures, arrow keys and keyboard
- * shortcut that run it, to change or add to.
+ * One command: Run command, its item in the SandFly menu, and the gestures, Quick Tasks gestures,
+ * arrow keys and keyboard shortcut that run it, to change or add to.
  */
 class CommandFragment : TalkbackBaseFragment() {
 
@@ -52,7 +52,10 @@ class CommandFragment : TalkbackBaseFragment() {
 
   override fun getTitle(): CharSequence = command?.label ?: getString(R.string.title_pref_commands)
 
-  /** The gestures, then the arrow keys of arrow key navigation: each can run one command. */
+  /**
+   * The gestures, the gestures of Quick Tasks, then the arrow keys of arrow key navigation: each can
+   * run one command.
+   */
   private class Section(
     val name: String,
     @StringRes val title: Int,
@@ -73,6 +76,11 @@ class CommandFragment : TalkbackBaseFragment() {
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     preferenceManager.setStorageDeviceProtected()
     val gestures = readGestures(this)
+    // From the same Gestures screen, which readGestures has read.
+    val quickTasks =
+      CommandBindings.quickTaskSlots(
+        CommandBindings.quickTaskCategories(requireContext(), preferenceScreen)
+      )
     sections =
       listOfNotNull(
         Section(
@@ -84,6 +92,16 @@ class CommandFragment : TalkbackBaseFragment() {
           R.string.command_remove_gesture,
           gestures,
         ),
+        Section(
+          QUICK_TASKS,
+          R.string.shortcut_quick_tasks,
+          R.string.command_no_quick_tasks,
+          R.string.command_add_quick_task,
+          R.string.command_choose_quick_task,
+          R.string.command_remove_quick_task,
+          quickTasks,
+        )
+          .takeIf { quickTasks.isNotEmpty() },
         // Keymaps whose arrow keys move SandFly focus, such as NVDA's, have no arrow key navigation.
         Section(
           "arrow_keys",
@@ -494,9 +512,9 @@ class CommandFragment : TalkbackBaseFragment() {
   }
 
   private fun assign(gesture: CommandBindings.GestureSlot, value: String) {
-    prefs.edit().putString(gesture.key, value).apply()
-    fill()
     val context = requireContext()
+    gesture.save(context, prefs, value)
+    fill()
     PreferencesActivityUtils.announceText(
       getString(
         R.string.command_gesture_assigned,
@@ -511,6 +529,7 @@ class CommandFragment : TalkbackBaseFragment() {
     const val ARG_COMMAND = "command"
 
     private const val GESTURES = "gestures"
+    private const val QUICK_TASKS = "quick_tasks"
   }
 }
 

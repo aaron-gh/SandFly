@@ -811,6 +811,10 @@ object Commands {
           R.string.title_pref_identify_languages_from_words,
         )
         gesture(
+          R.string.shortcut_value_toggle_speech_dictionary,
+          R.string.shortcut_toggle_speech_dictionary,
+        )
+        gesture(
           R.string.shortcut_value_voice_profiles,
           R.string.shortcut_voice_profiles,
           Key.SHOW_VOICE_PROFILES,

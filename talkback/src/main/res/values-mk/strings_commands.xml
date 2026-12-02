@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> наредба</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> наредби</item>
     </plurals>
+    <string name="command_add_quick_task">Додај движење за Брзи задачи</string>
+    <string name="command_choose_quick_task">Избери движење за Брзи задачи</string>
+    <string name="command_no_quick_tasks">Нема движења за Брзи задачи</string>
+    <string name="command_remove_quick_task">Отстрани од Брзи задачи</string>
 </resources>

@@ -1576,7 +1576,7 @@
     <string name="dialog_message_screen_overview_promotion">Uno screenshot dello schermo viene inviato all\'API Gemini di Google per essere descritto; l\'operazione richiede alcuni secondi. Con AI sul dispositivo attiva, viene invece descritto su questo telefono e non viene inviato.\n\nCon una chiave API gratuita, Google può conservare ciò che riceve, usarlo per migliorare i propri prodotti e farlo esaminare da persone. L\'IA generativa è sperimentale, quindi commetterà errori. Si applicano i <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
     <string name="shortcut_title_open_app">Apri l\'app</string>
     <string name="shortcut_open_app">Apri <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
-    <string name="shortcut_scroll_to_top">Scorri verso l\'alto</string>
+    <string name="shortcut_scroll_to_top">Scorri fino in cima</string>
     <string name="shortcut_write_reading_control">Scrivere la lettera di un controllo di lettura</string>
     <string name="title_pref_reading_control_letters">Lettere dell\'alfabeto scritte a mano</string>
     <string name="reading_control_letter_none">Nessuna</string>
@@ -2372,6 +2372,7 @@
     </plurals>
     <string name="title_continuous_copy">Copia continua</string>
     <string name="continuous_copy_save">Salva</string>
+    <string name="continuous_copy_select_more">Seleziona altro</string>
     <string name="continuous_copy_no_focus">Nessun elemento selezionato</string>
     <string name="clipboard_history_select">Seleziona</string>
     <string name="title_repeat_last_spoken_phrase_slower">Ripeti più lentamente l\'ultima frase pronunciata</string>
@@ -3039,4 +3040,35 @@
     <string name="title_pref_speech_equalizer_output_separate">Effetti separati per questa uscita</string>
     <string name="document_edge_edit_no_cursor">Nessun cursore in questo campo</string>
     <string name="keycombo_record_dialog_keys">Registra Invio, Backspace ed Esc</string>
+  <string name="confirm_delete">Elimina</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Eliminare <xliff:g id="count" example="1">%d</xliff:g> elemento?</item>
+        <item quantity="many">Eliminare tutti i <xliff:g id="count" example="12">%d</xliff:g> elementi?</item>
+        <item quantity="other">Eliminare tutti i <xliff:g id="count" example="12">%d</xliff:g> elementi?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Eliminare <xliff:g id="count" example="1">%d</xliff:g> elemento?</item>
+        <item quantity="many">Eliminare <xliff:g id="count" example="3">%d</xliff:g> elementi?</item>
+        <item quantity="other">Eliminare <xliff:g id="count" example="3">%d</xliff:g> elementi?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Questo elemento</string>
+  <string name="continuous_copy_check_item_and_below">Questo elemento e tutti quelli sotto</string>
+  <string name="continuous_copy_check_same_type">Tutti gli elementi di questo tipo</string>
+  <string name="continuous_copy_check_scope">La casella di controllo cambia</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Salva, <xliff:g id="count" example="1">%1$s</xliff:g> carattere</item>
+        <item quantity="many">Salva, <xliff:g id="count" example="1,234">%1$s</xliff:g> caratteri</item>
+        <item quantity="other">Salva, <xliff:g id="count" example="1,234">%1$s</xliff:g> caratteri</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> di <xliff:g id="total" example="17">%2$d</xliff:g> selezionati</string>
+  <string name="continuous_copy_started">Copia in corso. Tocca lo schermo per interrompere.</string>
+  <string name="continuous_copy_stopped_selected">Copia interrotta, <xliff:g id="selected" example="15">%1$d</xliff:g> di <xliff:g id="total" example="17">%2$d</xliff:g> selezionati</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Eliminare tutte le parole apprese?</string>
+  <string name="shortcut_toggle_speech_dictionary">Attiva o disattiva dizionario vocale</string>
+  <string name="speech_dictionary_now_off">Dizionario vocale disattivato</string>
+  <string name="speech_dictionary_now_on">Dizionario vocale attivato</string>
+  <string name="title_pref_selector_per_app">Ricorda il controllo di lettura in ogni app</string>
+  <string name="title_pref_speech_dictionary_on">Usa dizionario vocale</string>
+  <string name="shortcut_zoom_in">Aumenta zoom</string>
+  <string name="shortcut_zoom_out">Riduci zoom</string>
 </resources>

@@ -96,4 +96,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> komanda</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> komandas</item>
     </plurals>
+    <string name="command_add_quick_task">Pievienot Ātro uzdevumu žestu</string>
+    <string name="command_choose_quick_task">Izvēlēties Ātro uzdevumu žestu</string>
+    <string name="command_no_quick_tasks">Nav Ātro uzdevumu žestu</string>
+    <string name="command_remove_quick_task">Noņemt no Ātrajiem uzdevumiem</string>
 </resources>

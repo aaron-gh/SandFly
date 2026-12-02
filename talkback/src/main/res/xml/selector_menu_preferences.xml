@@ -5,6 +5,10 @@
         android:defaultValue="@bool/pref_selector_auto_switch_default"
         android:key="@string/pref_selector_auto_switch_key"
         android:title="@string/title_pref_selector_auto_switch"/>
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_selector_per_app_default"
+        android:key="@string/pref_selector_per_app_key"
+        android:title="@string/title_pref_selector_per_app"/>
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
         android:fragment="com.google.android.accessibility.talkback.selector.ReadingControlLettersFragment"
         android:key="pref_reading_control_letters_screen"

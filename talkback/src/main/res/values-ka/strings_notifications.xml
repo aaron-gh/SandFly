@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">მეტყველების იგივე</string>
     <string name="notification_stream_notification">შეტყობინებების ხმა</string>
     <string name="notification_stream_alarm">მაღვიძარას ხმა</string>
+    <string name="notification_history_tile_label">შეტყობინებების ისტორია</string>
 </resources>

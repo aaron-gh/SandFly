@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Copia continua</string>
     <string name="continuous_copy_save">Gardar</string>
+    <string name="continuous_copy_select_more">Seleccionar máis</string>
     <string name="continuous_copy_no_focus">Ningún elemento ten o foco</string>
     <string name="clipboard_history_select">Seleccionar</string>
     <string name="title_repeat_last_spoken_phrase_slower">Repetir última frase pronunciada máis lento</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Efectos propios para esta saída</string>
     <string name="document_edge_edit_no_cursor">Non hai cursor neste campo</string>
     <string name="keycombo_record_dialog_keys">Gravar Intro, Retroceso e Escape</string>
+  <string name="confirm_delete">Eliminar</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Queres eliminar <xliff:g id="count" example="1">%d</xliff:g> elemento?</item>
+        <item quantity="other">Queres eliminar os <xliff:g id="count" example="12">%d</xliff:g> elementos?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Queres eliminar <xliff:g id="count" example="1">%d</xliff:g> elemento?</item>
+        <item quantity="other">Queres eliminar <xliff:g id="count" example="3">%d</xliff:g> elementos?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Este elemento</string>
+  <string name="continuous_copy_check_item_and_below">Este elemento e todos os de abaixo</string>
+  <string name="continuous_copy_check_same_type">Todos os elementos deste tipo</string>
+  <string name="continuous_copy_check_scope">A caixa de verificación cambia</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Gardar, <xliff:g id="count" example="1">%1$s</xliff:g> carácter</item>
+        <item quantity="other">Gardar, <xliff:g id="count" example="1,234">%1$s</xliff:g> caracteres</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> de <xliff:g id="total" example="17">%2$d</xliff:g> seleccionados</string>
+  <string name="continuous_copy_started">Copiando. Toca a pantalla para deter a copia.</string>
+  <string name="continuous_copy_stopped_selected">Copia detida, <xliff:g id="selected" example="15">%1$d</xliff:g> de <xliff:g id="total" example="17">%2$d</xliff:g> seleccionados</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Queres eliminar todas as palabras aprendidas?</string>
+  <string name="shortcut_toggle_speech_dictionary">Activar ou desactivar o dicionario de voz</string>
+  <string name="speech_dictionary_now_off">Dicionario de voz desactivado</string>
+  <string name="speech_dictionary_now_on">Dicionario de voz activado</string>
+  <string name="title_pref_selector_per_app">Lembrar o control de lectura en cada aplicación</string>
+  <string name="title_pref_speech_dictionary_on">Usar o dicionario de voz</string>
+  <string name="shortcut_zoom_in">Achegar</string>
+  <string name="shortcut_zoom_out">Afastar</string>
 </resources>

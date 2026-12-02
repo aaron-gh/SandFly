@@ -2360,6 +2360,7 @@
     </plurals>
     <string name="title_continuous_copy">連續複製</string>
     <string name="continuous_copy_save">儲存</string>
+    <string name="continuous_copy_select_more">選擇更多</string>
     <string name="continuous_copy_no_focus">沒有項目取得焦點</string>
     <string name="clipboard_history_select">選取</string>
     <string name="title_repeat_last_spoken_phrase_slower">以較慢速度重複朗讀系統最後唸出的詞組</string>
@@ -3022,4 +3023,29 @@
     <string name="title_pref_speech_equalizer_output_separate">此輸出使用個別效果</string>
     <string name="document_edge_edit_no_cursor">這個欄位中沒有游標</string>
     <string name="keycombo_record_dialog_keys">記錄 Enter 鍵、Backspace 鍵和 Esc 鍵</string>
+  <string name="confirm_delete">刪除</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">刪除全部 <xliff:g id="count" example="12">%d</xliff:g> 個項目？</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">刪除 <xliff:g id="count" example="3">%d</xliff:g> 個項目？</item>
+    </plurals>
+  <string name="continuous_copy_check_item">此項目</string>
+  <string name="continuous_copy_check_item_and_below">此項目及以下所有項目</string>
+  <string name="continuous_copy_check_same_type">此類型的所有項目</string>
+  <string name="continuous_copy_check_scope">核取方塊變更範圍</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">儲存，<xliff:g id="count" example="1,234">%1$s</xliff:g> 個字元</item>
+    </plurals>
+  <string name="continuous_copy_selected">已選取 <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">正在複製。輕觸螢幕即可停止。</string>
+  <string name="continuous_copy_stopped_selected">已停止複製，已選取 <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">刪除所有已學習的字詞？</string>
+  <string name="shortcut_toggle_speech_dictionary">開啟或關閉朗讀字典</string>
+  <string name="speech_dictionary_now_off">朗讀字典已關閉</string>
+  <string name="speech_dictionary_now_on">朗讀字典已開啟</string>
+  <string name="title_pref_selector_per_app">在每個應用程式中記住朗讀控制項</string>
+  <string name="title_pref_speech_dictionary_on">使用朗讀字典</string>
+  <string name="shortcut_zoom_in">放大</string>
+  <string name="shortcut_zoom_out">縮小</string>
 </resources>

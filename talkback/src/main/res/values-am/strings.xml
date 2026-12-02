@@ -1673,7 +1673,7 @@
     <string name="quick_settings_added">%1$s ታክሏል</string>
     <string name="quick_settings_removed">%1$s ተወግዷል</string>
     <string name="title_pref_vibration_strength">የንዝረት ጥንካሬ</string>
-    <string name="shortcut_scroll_to_top">ወደ ላይ ይሸብልሉ</string>
+    <string name="shortcut_scroll_to_top">ወደ ላይኛው ጫፍ ይሸብልሉ</string>
     <string name="shortcut_write_reading_control">የንባብ መቆጣጠሪያ ፊደል ይጻፉ</string>
     <string name="title_pref_reading_control_letters">በእጅ የሚጻፉ ፊደሎች</string>
     <string name="reading_control_letter_none">ምንም</string>
@@ -1721,7 +1721,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>፣ <xliff:g id="index" example="2">%2$d</xliff:g> ከ<xliff:g id="count" example="5">%3$d</xliff:g></string>
     <string name="handwriting_empty">ባዶ ጽሑፍ</string>
     <string name="handwriting_not_available">የእጅ ጽሑፍ ማወቂያ በዚህ መሣሪያ ላይ አይገኝም</string>
-    <string name="shortcut_scroll_to_bottom">ወደ ታች ይሸብልሉ</string>
+    <string name="shortcut_scroll_to_bottom">ወደ ታችኛው ጫፍ ይሸብልሉ</string>
     <string name="shortcut_refresh">አድስ</string>
     <string name="shortcut_system_quick_settings">የስርዓት ፈጣን ቅንጅቶች</string>
     <string name="shortcut_lock_screen">የመሳሪያውን ማያ ገጽ ቆልፍ</string>
@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">ተከታታይ ቅጂ</string>
     <string name="continuous_copy_save">አስቀምጥ</string>
+    <string name="continuous_copy_select_more">ተጨማሪ ምረጥ</string>
     <string name="continuous_copy_no_focus">ምንም ንጥል ትኩረት የለውም</string>
     <string name="clipboard_history_select">ምረጥ</string>
     <string name="title_repeat_last_spoken_phrase_slower">መጨረሻ የተነገረውን ሐረግ በዝግታ ድገም</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">ለዚህ ውጽዓት የተለዩ ውጤቶች</string>
     <string name="document_edge_edit_no_cursor">በዚህ መስክ ውስጥ ጠቋሚ የለም</string>
     <string name="keycombo_record_dialog_keys">Enter፣ የኋሊት መደምሰሻ እና Esc ቅዳ</string>
+  <string name="confirm_delete">ሰርዝ</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ንጥል ይሰረዝ?</item>
+        <item quantity="other">ሁሉም <xliff:g id="count" example="12">%d</xliff:g> ንጥሎች ይሰረዙ?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ንጥል ይሰረዝ?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ንጥሎች ይሰረዙ?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ይህ ንጥል</string>
+  <string name="continuous_copy_check_item_and_below">ይህ ንጥል እና ከታች ያሉት ሁሉ</string>
+  <string name="continuous_copy_check_same_type">የዚህ ዓይነት ሁሉም ንጥሎች</string>
+  <string name="continuous_copy_check_scope">የአመልካች ሳጥን የሚቀይረው</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">አስቀምጥ፣ <xliff:g id="count" example="1">%1$s</xliff:g> ቁምፊ</item>
+        <item quantity="other">አስቀምጥ፣ <xliff:g id="count" example="1,234">%1$s</xliff:g> ቁምፊዎች</item>
+    </plurals>
+  <string name="continuous_copy_selected">ከ<xliff:g id="total" example="17">%2$d</xliff:g> ውስጥ <xliff:g id="selected" example="15">%1$d</xliff:g> ተመርጠዋል</string>
+  <string name="continuous_copy_started">በመቅዳት ላይ። ለማቆም ማያ ገጹን ይንኩ።</string>
+  <string name="continuous_copy_stopped_selected">መቅዳት ቆሟል፣ ከ<xliff:g id="total" example="17">%2$d</xliff:g> ውስጥ <xliff:g id="selected" example="15">%1$d</xliff:g> ተመርጠዋል</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">ሁሉም የተማሩ ቃላት ይሰረዙ?</string>
+  <string name="shortcut_toggle_speech_dictionary">የንግግር መዝገበ ቃላትን አብራ ወይም አጥፋ</string>
+  <string name="speech_dictionary_now_off">የንግግር መዝገበ ቃላት ጠፍቷል</string>
+  <string name="speech_dictionary_now_on">የንግግር መዝገበ ቃላት በርቷል</string>
+  <string name="title_pref_selector_per_app">በእያንዳንዱ መተግበሪያ ውስጥ የንባብ መቆጣጠሪያን አስታውስ</string>
+  <string name="title_pref_speech_dictionary_on">የንግግር መዝገበ ቃላትን ተጠቀም</string>
+  <string name="shortcut_zoom_in">አጉላ</string>
+  <string name="shortcut_zoom_out">አሳንስ</string>
 </resources>

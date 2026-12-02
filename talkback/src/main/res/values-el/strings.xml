@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Συνεχής αντιγραφή</string>
     <string name="continuous_copy_save">Αποθήκευση</string>
+    <string name="continuous_copy_select_more">Επιλογή περισσότερων</string>
     <string name="continuous_copy_no_focus">Κανένα στοιχείο δεν έχει εστίαση</string>
     <string name="clipboard_history_select">Επιλογή</string>
     <string name="title_repeat_last_spoken_phrase_slower">Πιο αργή επανάληψη τελευταίας φράσης που εκφωνήθηκε</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Ξεχωριστά εφέ για αυτήν την έξοδο</string>
     <string name="document_edge_edit_no_cursor">Δεν υπάρχει δρομέας σε αυτό το πεδίο</string>
     <string name="keycombo_record_dialog_keys">Καταγραφή των Enter, Backspace και Esc</string>
+  <string name="confirm_delete">Διαγραφή</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Διαγραφή <xliff:g id="count" example="1">%d</xliff:g> στοιχείου;</item>
+        <item quantity="other">Διαγραφή και των <xliff:g id="count" example="12">%d</xliff:g> στοιχείων;</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Διαγραφή <xliff:g id="count" example="1">%d</xliff:g> στοιχείου;</item>
+        <item quantity="other">Διαγραφή <xliff:g id="count" example="3">%d</xliff:g> στοιχείων;</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Αυτό το στοιχείο</string>
+  <string name="continuous_copy_check_item_and_below">Αυτό το στοιχείο και όλα από κάτω</string>
+  <string name="continuous_copy_check_same_type">Όλα τα στοιχεία αυτού του τύπου</string>
+  <string name="continuous_copy_check_scope">Το πλαίσιο ελέγχου αλλάζει</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Αποθήκευση, <xliff:g id="count" example="1">%1$s</xliff:g> χαρακτήρας</item>
+        <item quantity="other">Αποθήκευση, <xliff:g id="count" example="1,234">%1$s</xliff:g> χαρακτήρες</item>
+    </plurals>
+  <string name="continuous_copy_selected">Επιλέχθηκαν <xliff:g id="selected" example="15">%1$d</xliff:g> από <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Αντιγραφή σε εξέλιξη. Αγγίξτε την οθόνη για διακοπή.</string>
+  <string name="continuous_copy_stopped_selected">Η αντιγραφή διακόπηκε, επιλέχθηκαν <xliff:g id="selected" example="15">%1$d</xliff:g> από <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Διαγραφή όλων των λέξεων που έχουν εκμαθηθεί;</string>
+  <string name="shortcut_toggle_speech_dictionary">Ενεργοποίηση ή απενεργοποίηση λεξικού ομιλίας</string>
+  <string name="speech_dictionary_now_off">Λεξικό ομιλίας ανενεργό</string>
+  <string name="speech_dictionary_now_on">Λεξικό ομιλίας ενεργό</string>
+  <string name="title_pref_selector_per_app">Απομνημόνευση ελέγχου ανάγνωσης σε κάθε εφαρμογή</string>
+  <string name="title_pref_speech_dictionary_on">Χρήση λεξικού ομιλίας</string>
+  <string name="shortcut_zoom_in">Μεγέθυνση</string>
+  <string name="shortcut_zoom_out">Σμίκρυνση</string>
 </resources>

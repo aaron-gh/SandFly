@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Siku ya wiki</string>
     <string name="status_item_date">Tarehe</string>
     <string name="status_item_week_number">Nambari ya wiki</string>
+    <string name="status_data_ethernet">Data kupitia Ethernet</string>
+    <string name="status_data_mobile">Data kupitia data ya simu</string>
+    <string name="status_data_none">Hakuna muunganisho wa data</string>
+    <string name="status_data_vpn">Data kupitia VPN</string>
+    <string name="status_data_wifi">Data kupitia Wi-Fi</string>
+    <string name="status_item_data_network">Mtandao wa data</string>
 </resources>

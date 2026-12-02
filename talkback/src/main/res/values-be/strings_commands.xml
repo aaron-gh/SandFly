@@ -97,4 +97,8 @@
         <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> каманд</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> каманды</item>
     </plurals>
+    <string name="command_add_quick_task">Дадаць жэст Хуткіх задач</string>
+    <string name="command_choose_quick_task">Выберыце жэст Хуткіх задач</string>
+    <string name="command_no_quick_tasks">Няма жэстаў Хуткіх задач</string>
+    <string name="command_remove_quick_task">Выдаліць з Хуткіх задач</string>
 </resources>

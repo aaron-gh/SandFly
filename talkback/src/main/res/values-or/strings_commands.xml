@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ନିର୍ଦ୍ଦେଶ</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> ନିର୍ଦ୍ଦେଶ</item>
     </plurals>
+    <string name="command_add_quick_task">ଦ୍ରୁତ କାର୍ଯ୍ୟ ଜେଶ୍ଚର ଯୋଗ କରନ୍ତୁ</string>
+    <string name="command_choose_quick_task">ଦ୍ରୁତ କାର୍ଯ୍ୟ ଜେଶ୍ଚର ବାଛନ୍ତୁ</string>
+    <string name="command_no_quick_tasks">କୌଣସି ଦ୍ରୁତ କାର୍ଯ୍ୟ ଜେଶ୍ଚର ନାହିଁ</string>
+    <string name="command_remove_quick_task">ଦ୍ରୁତ କାର୍ଯ୍ୟରୁ କାଢ଼ନ୍ତୁ</string>
 </resources>

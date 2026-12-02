@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Zelfde als spraak</string>
     <string name="notification_stream_notification">Meldingsvolume</string>
     <string name="notification_stream_alarm">Alarmvolume</string>
+    <string name="notification_history_tile_label">Meldingsgeschiedenis</string>
 </resources>

@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Veckodag</string>
     <string name="status_item_date">Datum</string>
     <string name="status_item_week_number">Veckonummer</string>
+    <string name="status_data_ethernet">Data via Ethernet</string>
+    <string name="status_data_mobile">Data via mobildata</string>
+    <string name="status_data_none">Ingen dataanslutning</string>
+    <string name="status_data_vpn">Data via VPN</string>
+    <string name="status_data_wifi">Data via Wi-Fi</string>
+    <string name="status_item_data_network">Datanätverk</string>
 </resources>

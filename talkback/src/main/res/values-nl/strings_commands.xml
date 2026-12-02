@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> commando</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> commando\'s</item>
     </plurals>
+    <string name="command_add_quick_task">Snelle taken-gebaar toevoegen</string>
+    <string name="command_choose_quick_task">Snelle taken-gebaar kiezen</string>
+    <string name="command_no_quick_tasks">Geen Snelle taken-gebaren</string>
+    <string name="command_remove_quick_task">Verwijderen uit Snelle taken</string>
 </resources>

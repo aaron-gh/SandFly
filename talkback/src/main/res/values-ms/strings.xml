@@ -1572,7 +1572,7 @@
     <string name="dialog_message_screen_overview_promotion">Tangkapan skrin dihantar ke Gemini API Google untuk diterangkan, dan ini mengambil masa beberapa saat. Apabila AI pada peranti dihidupkan, tangkapan skrin diterangkan pada telefon ini dan tidak dihantar.\n\nDengan kunci API percuma, Google boleh menyimpan perkara yang diterimanya, menggunakannya untuk menambah baik produknya dan meminta manusia menyemaknya. AI generatif masih dalam percubaan, jadi ia akan membuat kesilapan. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> terpakai.</string>
     <string name="shortcut_title_open_app">Buka apl</string>
     <string name="shortcut_open_app">Buka <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
-    <string name="shortcut_scroll_to_top">Tatal ke atas</string>
+    <string name="shortcut_scroll_to_top">Tatal ke paling atas</string>
     <string name="shortcut_write_reading_control">Tulis huruf kawalan bacaan</string>
     <string name="title_pref_reading_control_letters">Huruf abjad tulisan tangan</string>
     <string name="reading_control_letter_none">Tiada</string>
@@ -1620,7 +1620,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="index" example="2">%2$d</xliff:g> daripada <xliff:g id="count" example="5">%3$d</xliff:g></string>
     <string name="handwriting_empty">Teks kosong</string>
     <string name="handwriting_not_available">Pengecaman tulisan tangan tidak tersedia pada peranti ini</string>
-    <string name="shortcut_scroll_to_bottom">Tatal ke bawah</string>
+    <string name="shortcut_scroll_to_bottom">Tatal ke paling bawah</string>
     <string name="shortcut_refresh">Segarkan semula</string>
     <string name="shortcut_system_notifications">Bidai pemberitahuan sistem</string>
     <string name="shortcut_system_quick_settings">Tetapan pantas sistem</string>
@@ -2359,6 +2359,7 @@
     </plurals>
     <string name="title_continuous_copy">Salinan berterusan</string>
     <string name="continuous_copy_save">Simpan</string>
+    <string name="continuous_copy_select_more">Pilih lagi</string>
     <string name="continuous_copy_no_focus">Tiada item yang difokuskan</string>
     <string name="clipboard_history_select">Pilih</string>
     <string name="title_repeat_last_spoken_phrase_slower">Ulang ungkapan terakhir yang dituturkan dengan lebih perlahan</string>
@@ -3021,4 +3022,29 @@
     <string name="title_pref_speech_equalizer_output_separate">Kesan berasingan untuk output ini</string>
     <string name="document_edge_edit_no_cursor">Tiada kursor dalam medan ini</string>
     <string name="keycombo_record_dialog_keys">Rakam Enter, Undur ruang dan Escape</string>
+  <string name="confirm_delete">Padam</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">Padam kesemua <xliff:g id="count" example="12">%d</xliff:g> item?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">Padam <xliff:g id="count" example="3">%d</xliff:g> item?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Item ini</string>
+  <string name="continuous_copy_check_item_and_below">Item ini dan semua di bawahnya</string>
+  <string name="continuous_copy_check_same_type">Semua item jenis ini</string>
+  <string name="continuous_copy_check_scope">Perubahan kotak pilihan</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">Simpan, <xliff:g id="count" example="1,234">%1$s</xliff:g> aksara</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> daripada <xliff:g id="total" example="17">%2$d</xliff:g> dipilih</string>
+  <string name="continuous_copy_started">Menyalin. Sentuh skrin untuk berhenti.</string>
+  <string name="continuous_copy_stopped_selected">Penyalinan dihentikan, <xliff:g id="selected" example="15">%1$d</xliff:g> daripada <xliff:g id="total" example="17">%2$d</xliff:g> dipilih</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Padam semua perkataan yang dipelajari?</string>
+  <string name="shortcut_toggle_speech_dictionary">Hidupkan atau matikan kamus pertuturan</string>
+  <string name="speech_dictionary_now_off">Kamus pertuturan dimatikan</string>
+  <string name="speech_dictionary_now_on">Kamus pertuturan dihidupkan</string>
+  <string name="title_pref_selector_per_app">Ingat kawalan bacaan dalam setiap apl</string>
+  <string name="title_pref_speech_dictionary_on">Gunakan kamus pertuturan</string>
+  <string name="shortcut_zoom_in">Zum masuk</string>
+  <string name="shortcut_zoom_out">Zum keluar</string>
 </resources>

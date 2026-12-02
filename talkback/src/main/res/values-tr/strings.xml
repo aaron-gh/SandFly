@@ -2365,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">Sürekli kopyalama</string>
     <string name="continuous_copy_save">Kaydet</string>
+    <string name="continuous_copy_select_more">Daha fazla seç</string>
     <string name="continuous_copy_no_focus">Odakta öğe yok</string>
     <string name="clipboard_history_select">Seç</string>
     <string name="title_repeat_last_spoken_phrase_slower">Son söylenen ifadeyi daha yavaş tekrarla</string>
@@ -3030,4 +3031,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Bu çıkış için ayrı efektler</string>
     <string name="document_edge_edit_no_cursor">Bu alanda imleç yok</string>
     <string name="keycombo_record_dialog_keys">Enter, Geri tuşu ve Esc tuşlarını kaydet</string>
+  <string name="confirm_delete">Sil</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> öğe silinsin mi?</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> öğenin tümü silinsin mi?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> öğe silinsin mi?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> öğe silinsin mi?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Bu öğe</string>
+  <string name="continuous_copy_check_item_and_below">Bu öğe ve altındakilerin tümü</string>
+  <string name="continuous_copy_check_same_type">Bu türdeki tüm öğeler</string>
+  <string name="continuous_copy_check_scope">Onay kutusunun değiştirdiği</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Kaydet, <xliff:g id="count" example="1">%1$s</xliff:g> karakter</item>
+        <item quantity="other">Kaydet, <xliff:g id="count" example="1,234">%1$s</xliff:g> karakter</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> öğeden <xliff:g id="selected" example="15">%1$d</xliff:g> tanesi seçildi</string>
+  <string name="continuous_copy_started">Kopyalanıyor. Durdurmak için ekrana dokunun.</string>
+  <string name="continuous_copy_stopped_selected">Kopyalama durduruldu, <xliff:g id="total" example="17">%2$d</xliff:g> öğeden <xliff:g id="selected" example="15">%1$d</xliff:g> tanesi seçildi</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Öğrenilen tüm kelimeler silinsin mi?</string>
+  <string name="shortcut_toggle_speech_dictionary">Konuşma sözlüğünü aç veya kapat</string>
+  <string name="speech_dictionary_now_off">Konuşma sözlüğü kapalı</string>
+  <string name="speech_dictionary_now_on">Konuşma sözlüğü açık</string>
+  <string name="title_pref_selector_per_app">Okuma kontrolünü her uygulamada hatırla</string>
+  <string name="title_pref_speech_dictionary_on">Konuşma sözlüğünü kullan</string>
+  <string name="shortcut_zoom_in">Yakınlaştır</string>
+  <string name="shortcut_zoom_out">Uzaklaştır</string>
 </resources>

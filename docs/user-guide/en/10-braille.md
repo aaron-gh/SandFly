@@ -249,6 +249,7 @@ In app search, type the name of an app in uncontracted braille of the braille ke
 - Swipe down or up for the next or previous app.
 - Swipe left to delete the last cell, and swipe left with two fingers to clear.
 - Swipe up with two fingers to open the app, or swipe up with three fingers to open it in split screen. When you entered app search from braille commands, braille commands show again over the app.
+- Hold dots 4, 5 and 6 and swipe down to change to the next braille keyboard language, as on the braille keyboard. The cells typed so far are cleared.
 - Swipe down with two fingers to close.
 
 App search closes after 15 seconds without a touch. To open app search directly, run **Type an app's name in braille to open it**, in the **System actions** group of **Commands**.
@@ -258,7 +259,7 @@ App search closes after 15 seconds without a touch. To open app search directly,
 **Find text**, **Find next text** and **Find previous text** are in the **Braille** group of **Commands**, and have braille cells by default.
 
 1. Run **Find text**. SandFly announces "Type text to find".
-2. Type the text in uncontracted braille. Swipe right for a space, swipe left to delete, and swipe left with two fingers to clear.
+2. Type the text in uncontracted braille. Swipe right for a space, swipe left to delete, and swipe left with two fingers to clear. Hold dots 4, 5 and 6 and swipe down to change to the next braille keyboard language, which clears the text typed so far.
 3. Swipe up or right with two fingers. Focus moves to the next item that contains the text.
 
 **Find text** goes on from the top of the screen when it reaches the bottom, and SandFly announces "Wrapped". **Find next text** and **Find previous text** look for the same text again, after or before the focused item, without wrapping. When no text has been found yet, they start as **Find text** does. Swipe down with two fingers to leave without finding. SandFly keeps the text until braille commands close.
@@ -278,7 +279,7 @@ You can also give a command a cell from its own screen in **Commands**, in its *
 
 A cell runs the command of the braille command profile in use, otherwise the command that the app in front gives it, otherwise the default command.
 
-- **Braille commands in apps**: choose **Add app**, choose an app, then add cells as for the defaults. In an app, **Unassigned** stops a cell running its default command. **Remove app** removes the app and its cells.
+- **Braille commands in apps**: choose **Add app**, choose an app, then add cells as for the defaults. In an app, **Unassigned** stops a cell running its default command. **Remove app** removes the app and its cells, after you confirm when it has more than one cell.
 - **Braille command profiles**: choose **Add braille command profile**, enter a name, then add cells. In a profile, choose **Rename** or **Delete braille command profile**.
 - **Braille command profile in use**: shown when there is a profile. Choose **Default** or a profile.
 

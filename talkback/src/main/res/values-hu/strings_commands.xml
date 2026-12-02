@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> parancs</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> parancs</item>
     </plurals>
+    <string name="command_add_quick_task">Gyors feladatok kézmozdulat hozzáadása</string>
+    <string name="command_choose_quick_task">Gyors feladatok kézmozdulat kiválasztása</string>
+    <string name="command_no_quick_tasks">Nincs Gyors feladatok kézmozdulat</string>
+    <string name="command_remove_quick_task">Eltávolítás a Gyors feladatokból</string>
 </resources>

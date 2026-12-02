@@ -97,4 +97,8 @@
         <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> příkazu</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> příkazů</item>
     </plurals>
+    <string name="command_add_quick_task">Přidat gesto Rychlých úloh</string>
+    <string name="command_choose_quick_task">Vyberte gesto Rychlých úloh</string>
+    <string name="command_no_quick_tasks">Žádná gesta Rychlých úloh</string>
+    <string name="command_remove_quick_task">Odebrat z Rychlých úloh</string>
 </resources>

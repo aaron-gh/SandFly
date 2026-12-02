@@ -28,7 +28,10 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * later, which Gboard types itself when touch exploration's hover ends: SandFly's long press of the
  * key, the end of the touch, and each text change that follows, received and kept for keyboard
  * echo. A text change received but not kept was dropped by the text event filter; none received
- * means the app or Gboard sent none. Notes name no texts, only classes and counts. (#609, #647)
+ * means the app or Gboard sent none. Also, for any Gboard version, each announcement Gboard makes
+ * during a touch, such as when its popup opens, with Gboard's version, the typing method and whether
+ * SandFly explores the keyboard itself. Notes name no texts, only classes and counts. (#609,
+ * #647, #793)
  */
 object GboardPopupNotes {
   private const val TAG = "GboardPopupNotes"
@@ -51,6 +54,25 @@ object GboardPopupNotes {
     note(
       "Touch ended after the long press, last item class ${lastItem?.className}, " +
         "package ${lastItem?.packageName}"
+    )
+  }
+
+  /**
+   * Gboard [version] made an announcement during a touch, with typing method
+   * [typingMethod]. [exploredBySandFly] is whether SandFly explores the touch on the keyboard itself
+   * rather than Android's touch exploration, and [popupFound] whether it found the popup.
+   */
+  @JvmStatic
+  fun onAnnouncementDuringTouch(
+    version: String?,
+    typingMethod: Int,
+    exploredBySandFly: Boolean,
+    popupFound: Boolean,
+  ) {
+    note(
+      "Gboard $version announcement during a touch: typing method $typingMethod, keyboard " +
+        "explored by ${if (exploredBySandFly) "SandFly" else "Android"}, popup found " +
+        (if (popupFound) "yes" else "no")
     )
   }
 

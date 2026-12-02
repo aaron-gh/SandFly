@@ -64,7 +64,11 @@ class PlaceMarkersFragment : NotificationCodeFragment(R.string.title_place_marke
           it.isIconSpaceReserved = false
           it.layoutResource = R.layout.listitem_2texts
           it.actions =
-            listOf(RowAction(getString(R.string.shortcut_delete_screen_place_markers)) { deleteScreen(saved.key) })
+            listOf(
+              RowAction(getString(R.string.shortcut_delete_screen_place_markers)) {
+                confirmDeleteAll(count) { deleteScreen(saved.key) }
+              }
+            )
           it.fragment = PlaceMarkerScreenFragment::class.java.name
           it.extras.putAll(argumentsOf(saved.key))
         }
@@ -149,8 +153,10 @@ class PlaceMarkerScreenFragment : NotificationCodeFragment(R.string.title_place_
       row.key = "marker$index"
     }
     screen.action(getString(R.string.shortcut_delete_screen_place_markers)) {
-      sayDeleted(context, PlaceMarkerStore.removeScreen(context, saved.key))
-      leave()
+      confirmDeleteAll(saved.markers.size) {
+        sayDeleted(context, PlaceMarkerStore.removeScreen(context, saved.key))
+        leave()
+      }
     }
   }
 

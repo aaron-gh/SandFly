@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Үздіксіз көшіру</string>
     <string name="continuous_copy_save">Сақтау</string>
+    <string name="continuous_copy_select_more">Тағы таңдау</string>
     <string name="continuous_copy_no_focus">Ешбір элементте фокус жоқ</string>
     <string name="clipboard_history_select">Таңдау</string>
     <string name="title_repeat_last_spoken_phrase_slower">Соңғы айтылған фразаны баяуырақ қайталау</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Осы шығысқа арналған жеке әсерлер</string>
     <string name="document_edge_edit_no_cursor">Бұл өрісте курсор жоқ</string>
     <string name="keycombo_record_dialog_keys">Enter, Backspace және Esc пернелерін жазу</string>
+  <string name="confirm_delete">Жою</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> элементті жою керек пе?</item>
+        <item quantity="other">Барлық <xliff:g id="count" example="12">%d</xliff:g> элементті жою керек пе?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> элементті жою керек пе?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> элементті жою керек пе?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Осы элемент</string>
+  <string name="continuous_copy_check_item_and_below">Осы элемент және одан төмендегілердің барлығы</string>
+  <string name="continuous_copy_check_same_type">Осы түрдегі барлық элемент</string>
+  <string name="continuous_copy_check_scope">Құсбелгі ұяшығы өзгертетін элементтер</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Сақтау, <xliff:g id="count" example="1">%1$s</xliff:g> таңба</item>
+        <item quantity="other">Сақтау, <xliff:g id="count" example="1,234">%1$s</xliff:g> таңба</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> ішінен <xliff:g id="selected" example="15">%1$d</xliff:g> таңдалды</string>
+  <string name="continuous_copy_started">Көшірілуде. Тоқтату үшін экранды түртіңіз.</string>
+  <string name="continuous_copy_stopped_selected">Көшіру тоқтатылды, <xliff:g id="total" example="17">%2$d</xliff:g> ішінен <xliff:g id="selected" example="15">%1$d</xliff:g> таңдалды</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Барлық үйренген сөзді жою керек пе?</string>
+  <string name="shortcut_toggle_speech_dictionary">Сөйлеу сөздігін қосу не өшіру</string>
+  <string name="speech_dictionary_now_off">Сөйлеу сөздігі өшірулі</string>
+  <string name="speech_dictionary_now_on">Сөйлеу сөздігі қосулы</string>
+  <string name="title_pref_selector_per_app">Әр қолданбада оқуды басқару элементін есте сақтау</string>
+  <string name="title_pref_speech_dictionary_on">Сөйлеу сөздігін пайдалану</string>
+  <string name="shortcut_zoom_in">Үлкейту</string>
+  <string name="shortcut_zoom_out">Кішірейту</string>
 </resources>

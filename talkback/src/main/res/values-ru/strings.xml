@@ -1647,7 +1647,7 @@
     <string name="summary_pref_speaker_devices_no_devices">Пока нет подключённых Bluetooth- или проводных устройств</string>
     <string name="shortcut_title_open_app">Открыть приложение</string>
     <string name="shortcut_open_app">Открыть <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
-    <string name="shortcut_scroll_to_top">Прокрутить вверх</string>
+    <string name="shortcut_scroll_to_top">Прокрутить в начало</string>
     <string name="shortcut_write_reading_control">Написать букву элемента управления чтением</string>
     <string name="title_pref_reading_control_letters">Рукописные буквы алфавита</string>
     <string name="reading_control_letter_none">Нет</string>
@@ -1695,8 +1695,10 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="index" example="2">%2$d</xliff:g> из <xliff:g id="count" example="5">%3$d</xliff:g></string>
     <string name="handwriting_empty">Пустой текст</string>
     <string name="handwriting_not_available">Распознавание рукописного ввода недоступно на этом устройстве.</string>
-    <string name="shortcut_scroll_to_bottom">Прокрутить вниз</string>
+    <string name="shortcut_scroll_to_bottom">Прокрутить в конец</string>
     <string name="shortcut_refresh">Обновить</string>
+    <string name="shortcut_zoom_in">Увеличить масштаб</string>
+    <string name="shortcut_zoom_out">Уменьшить масштаб</string>
     <string name="shortcut_system_notifications">Панель уведомлений системы</string>
     <string name="shortcut_system_quick_settings">Быстрые настройки системы</string>
     <string name="shortcut_lock_screen">Заблокировать экран устройства</string>
@@ -2384,6 +2386,7 @@
     </plurals>
     <string name="title_continuous_copy">Непрерывное копирование</string>
     <string name="continuous_copy_save">Сохранить</string>
+    <string name="continuous_copy_select_more">Выбрать ещё</string>
     <string name="continuous_copy_no_focus">Нет элемента в фокусе</string>
     <string name="clipboard_history_select">Выбрать</string>
     <string name="title_repeat_last_spoken_phrase_slower">Повторить последнюю фразу медленнее</string>
@@ -3055,4 +3058,36 @@
     <string name="title_pref_speech_equalizer_output_separate">Отдельные эффекты для этого устройства вывода</string>
     <string name="document_edge_edit_no_cursor">В этом поле нет курсора</string>
     <string name="keycombo_record_dialog_keys">Записывать Enter, Backspace и Escape</string>
+  <string name="confirm_delete">Удалить</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Удалить <xliff:g id="count" example="1">%d</xliff:g> элемент?</item>
+        <item quantity="few">Удалить все <xliff:g id="count" example="12">%d</xliff:g> элемента?</item>
+        <item quantity="many">Удалить все <xliff:g id="count" example="12">%d</xliff:g> элементов?</item>
+        <item quantity="other">Удалить все <xliff:g id="count" example="12">%d</xliff:g> элемента?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Удалить <xliff:g id="count" example="1">%d</xliff:g> элемент?</item>
+        <item quantity="few">Удалить <xliff:g id="count" example="3">%d</xliff:g> элемента?</item>
+        <item quantity="many">Удалить <xliff:g id="count" example="3">%d</xliff:g> элементов?</item>
+        <item quantity="other">Удалить <xliff:g id="count" example="3">%d</xliff:g> элемента?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Этот элемент</string>
+  <string name="continuous_copy_check_item_and_below">Этот элемент и все ниже</string>
+  <string name="continuous_copy_check_same_type">Все элементы этого типа</string>
+  <string name="continuous_copy_check_scope">Флажок изменяет</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Сохранить, <xliff:g id="count" example="1">%1$s</xliff:g> символ</item>
+        <item quantity="few">Сохранить, <xliff:g id="count" example="1,234">%1$s</xliff:g> символа</item>
+        <item quantity="many">Сохранить, <xliff:g id="count" example="1,234">%1$s</xliff:g> символов</item>
+        <item quantity="other">Сохранить, <xliff:g id="count" example="1,234">%1$s</xliff:g> символа</item>
+    </plurals>
+  <string name="continuous_copy_selected">Выбрано <xliff:g id="selected" example="15">%1$d</xliff:g> из <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Копирование. Коснитесь экрана, чтобы остановить.</string>
+  <string name="continuous_copy_stopped_selected">Копирование остановлено, выбрано <xliff:g id="selected" example="15">%1$d</xliff:g> из <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Удалить все изученные слова?</string>
+  <string name="shortcut_toggle_speech_dictionary">Включить или выключить словарь произношения</string>
+  <string name="speech_dictionary_now_off">Словарь произношения выключен</string>
+  <string name="speech_dictionary_now_on">Словарь произношения включён</string>
+  <string name="title_pref_selector_per_app">Запоминать элемент управления чтением для каждого приложения</string>
+  <string name="title_pref_speech_dictionary_on">Использовать словарь произношения</string>
 </resources>

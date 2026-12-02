@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">ਲਗਾਤਾਰ ਕਾਪੀ</string>
     <string name="continuous_copy_save">ਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="continuous_copy_select_more">ਹੋਰ ਚੁਣੋ</string>
     <string name="continuous_copy_no_focus">ਕਿਸੇ ਵੀ ਆਈਟਮ \'ਤੇ ਫੋਕਸ ਨਹੀਂ ਹੈ</string>
     <string name="clipboard_history_select">ਚੁਣੋ</string>
     <string name="title_repeat_last_spoken_phrase_slower">ਆਖਰੀ ਬੋਲਿਆ ਗਿਆ ਵਾਕਾਂਸ਼ ਹੌਲੀ ਦੁਹਰਾਓ</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">ਇਸ ਆਉਟਪੁੱਟ ਲਈ ਵੱਖਰੇ ਪ੍ਰਭਾਵ</string>
     <string name="document_edge_edit_no_cursor">ਇਸ ਖੇਤਰ ਵਿੱਚ ਕੋਈ ਕਰਸਰ ਨਹੀਂ</string>
     <string name="keycombo_record_dialog_keys">Enter, ਬੈਕਸਪੇਸ ਅਤੇ Escape ਰਿਕਾਰਡ ਕਰੋ</string>
+  <string name="confirm_delete">ਮਿਟਾਓ</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">ਕੀ <xliff:g id="count" example="1">%d</xliff:g> ਆਈਟਮ ਮਿਟਾਉਣੀ ਹੈ?</item>
+        <item quantity="other">ਕੀ ਸਾਰੀਆਂ <xliff:g id="count" example="12">%d</xliff:g> ਆਈਟਮਾਂ ਮਿਟਾਉਣੀਆਂ ਹਨ?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">ਕੀ <xliff:g id="count" example="1">%d</xliff:g> ਆਈਟਮ ਮਿਟਾਉਣੀ ਹੈ?</item>
+        <item quantity="other">ਕੀ <xliff:g id="count" example="3">%d</xliff:g> ਆਈਟਮਾਂ ਮਿਟਾਉਣੀਆਂ ਹਨ?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ਇਹ ਆਈਟਮ</string>
+  <string name="continuous_copy_check_item_and_below">ਇਹ ਆਈਟਮ ਅਤੇ ਹੇਠਾਂ ਦੀਆਂ ਸਾਰੀਆਂ</string>
+  <string name="continuous_copy_check_same_type">ਇਸ ਕਿਸਮ ਦੀਆਂ ਸਾਰੀਆਂ ਆਈਟਮਾਂ</string>
+  <string name="continuous_copy_check_scope">ਚੈੱਕ ਬਾਕਸ ਬਦਲਾਅ</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">ਰੱਖਿਅਤ ਕਰੋ, <xliff:g id="count" example="1">%1$s</xliff:g> ਅੱਖਰ</item>
+        <item quantity="other">ਰੱਖਿਅਤ ਕਰੋ, <xliff:g id="count" example="1,234">%1$s</xliff:g> ਅੱਖਰ</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> ਵਿੱਚੋਂ <xliff:g id="selected" example="15">%1$d</xliff:g> ਚੁਣੇ ਗਏ</string>
+  <string name="continuous_copy_started">ਕਾਪੀ ਹੋ ਰਿਹਾ ਹੈ। ਰੋਕਣ ਲਈ ਸਕ੍ਰੀਨ ਨੂੰ ਛੋਹਵੋ।</string>
+  <string name="continuous_copy_stopped_selected">ਕਾਪੀ ਕਰਨਾ ਰੁਕ ਗਿਆ, <xliff:g id="total" example="17">%2$d</xliff:g> ਵਿੱਚੋਂ <xliff:g id="selected" example="15">%1$d</xliff:g> ਚੁਣੇ ਗਏ</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">ਕੀ ਸਾਰੇ ਸਿੱਖੇ ਸ਼ਬਦ ਮਿਟਾਉਣੇ ਹਨ?</string>
+  <string name="shortcut_toggle_speech_dictionary">ਬੋਲੀ ਸ਼ਬਦਕੋਸ਼ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</string>
+  <string name="speech_dictionary_now_off">ਬੋਲੀ ਸ਼ਬਦਕੋਸ਼ ਬੰਦ</string>
+  <string name="speech_dictionary_now_on">ਬੋਲੀ ਸ਼ਬਦਕੋਸ਼ ਚਾਲੂ</string>
+  <string name="title_pref_selector_per_app">ਹਰੇਕ ਐਪ ਵਿੱਚ ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲ ਯਾਦ ਰੱਖੋ</string>
+  <string name="title_pref_speech_dictionary_on">ਬੋਲੀ ਸ਼ਬਦਕੋਸ਼ ਵਰਤੋ</string>
+  <string name="shortcut_zoom_in">ਜ਼ੂਮ ਇਨ ਕਰੋ</string>
+  <string name="shortcut_zoom_out">ਜ਼ੂਮ ਆਊਟ ਕਰੋ</string>
 </resources>

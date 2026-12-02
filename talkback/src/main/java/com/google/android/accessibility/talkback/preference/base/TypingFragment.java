@@ -64,13 +64,7 @@ public class TypingFragment extends TalkBackLatencyReductionPreferenceFragment {
     if (deleteLearned != null) {
       deleteLearned.setOnPreferenceClickListener(
           preference -> {
-            Context context = getContext();
-            if (context != null) {
-              SandFlyKeyboardHost.deleteLearnedWords(context);
-              Toast.makeText(
-                      context, R.string.sandfly_keyboard_learned_words_deleted, Toast.LENGTH_SHORT)
-                  .show();
-            }
+            confirmDeleteLearnedWords();
             return true;
           });
     }
@@ -132,6 +126,27 @@ public class TypingFragment extends TalkBackLatencyReductionPreferenceFragment {
       return null;
     }
     return SpellingSettings.language(context, SharedPreferencesUtils.getSharedPreferences(context));
+  }
+
+  /** Asks before deleting the learned words of every language. */
+  private void confirmDeleteLearnedWords() {
+    Context context = getContext();
+    if (context == null) {
+      return;
+    }
+    A11yAlertDialogWrapper.materialDialogBuilder(context, getChildFragmentManager())
+        .setTitle(R.string.sandfly_keyboard_delete_learned_words_confirm)
+        .setPositiveButton(
+            R.string.confirm_delete,
+            (dialog, which) -> {
+              SandFlyKeyboardHost.deleteLearnedWords(context);
+              Toast.makeText(
+                      context, R.string.sandfly_keyboard_learned_words_deleted, Toast.LENGTH_SHORT)
+                  .show();
+            })
+        .setNegativeButton(android.R.string.cancel, null)
+        .create()
+        .show();
   }
 
   /** Asks to download the dictionary of the spell checker language, with its size. */

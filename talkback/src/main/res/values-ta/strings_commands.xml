@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> கட்டளை</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> கட்டளைகள்</item>
     </plurals>
+    <string name="command_add_quick_task">விரைவுப் பணிகள் சைகையைச் சேர்</string>
+    <string name="command_choose_quick_task">விரைவுப் பணிகள் சைகையைத் தேர்ந்தெடு</string>
+    <string name="command_no_quick_tasks">விரைவுப் பணிகள் சைகைகள் இல்லை</string>
+    <string name="command_remove_quick_task">விரைவுப் பணிகளிலிருந்து அகற்று</string>
 </resources>

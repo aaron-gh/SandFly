@@ -54,8 +54,8 @@
   <string name="close_button_description">Zamknij</string>
   <string name="show_keyboard_window">Pokazuję okno %1$s</string>
   <string name="hide_keyboard_window">klawiatura ukryta</string>
-  <string name="function_on">Komunikaty głosowe są włączone</string>
-  <string name="function_off">Komunikaty głosowe są wyłączone</string>
+  <string name="function_on">Mowa włączona</string>
+  <string name="function_off">Mowa wyłączona</string>
   <string name="emoji_name">Emotikon %1$s</string>
   <string name="format_bold">pogrubienie</string>
   <string name="format_italic">kursywa</string>

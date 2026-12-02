@@ -421,4 +421,5 @@
     <string name="notification_stream_speech">כמו הדיבור</string>
     <string name="notification_stream_notification">עוצמת הקול של ההתראות</string>
     <string name="notification_stream_alarm">עוצמת השעון המעורר</string>
+    <string name="notification_history_tile_label">היסטוריית התראות</string>
 </resources>

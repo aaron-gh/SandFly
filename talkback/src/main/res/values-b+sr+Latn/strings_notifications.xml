@@ -421,4 +421,5 @@
     <string name="notification_stream_speech">Kao govor</string>
     <string name="notification_stream_notification">Jačina zvuka obaveštenja</string>
     <string name="notification_stream_alarm">Jačina zvuka alarma</string>
+    <string name="notification_history_tile_label">Istorija obaveštenja</string>
 </resources>

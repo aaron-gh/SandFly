@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">ಮಾತಿನಂತೆಯೇ</string>
     <string name="notification_stream_notification">ಅಧಿಸೂಚನೆ ವಾಲ್ಯೂಮ್</string>
     <string name="notification_stream_alarm">ಅಲಾರಾಂ ವಾಲ್ಯೂಮ್</string>
+    <string name="notification_history_tile_label">ಅಧಿಸೂಚನೆ ಇತಿಹಾಸ</string>
 </resources>

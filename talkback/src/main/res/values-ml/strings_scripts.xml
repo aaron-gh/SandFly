@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">മാറ്റങ്ങൾ നിരസിക്കണോ?</string>
     <string name="script_code_discard">നിരസിക്കുക</string>
     <string name="script_code_keep_editing">എഡിറ്റിംഗ് തുടരുക</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> സംഭരിച്ച ഡാറ്റ ഇല്ലാതാക്കണോ?</string>
+    <string name="script_share">പങ്കിടുക</string>
+    <string name="script_share_failed">സ്ക്രിപ്റ്റ് പങ്കിടാനായില്ല</string>
 </resources>

@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">Giống lời nói</string>
     <string name="notification_stream_notification">Âm lượng thông báo</string>
     <string name="notification_stream_alarm">Âm lượng chuông báo</string>
+    <string name="notification_history_tile_label">Nhật ký thông báo</string>
 </resources>

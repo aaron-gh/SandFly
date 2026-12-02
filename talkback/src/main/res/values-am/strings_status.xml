@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">የሳምንቱ ቀን</string>
     <string name="status_item_date">ቀን</string>
     <string name="status_item_week_number">የሳምንት ቁጥር</string>
+    <string name="status_data_ethernet">ውሂብ በኤተርኔት</string>
+    <string name="status_data_mobile">ውሂብ በተንቀሳቃሽ ስልክ አውታረ መረብ</string>
+    <string name="status_data_none">ምንም የውሂብ ግንኙነት የለም</string>
+    <string name="status_data_vpn">ውሂብ በVPN</string>
+    <string name="status_data_wifi">ውሂብ በWi-Fi</string>
+    <string name="status_item_data_network">የውሂብ አውታረ መረብ</string>
 </resources>

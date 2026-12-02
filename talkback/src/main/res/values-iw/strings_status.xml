@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">היום בשבוע</string>
     <string name="status_item_date">תאריך</string>
     <string name="status_item_week_number">מספר השבוע</string>
+    <string name="status_data_ethernet">נתונים דרך Ethernet</string>
+    <string name="status_data_mobile">נתונים דרך הרשת הסלולרית</string>
+    <string name="status_data_none">אין חיבור נתונים</string>
+    <string name="status_data_vpn">נתונים דרך VPN</string>
+    <string name="status_data_wifi">נתונים דרך Wi-Fi</string>
+    <string name="status_item_data_network">רשת נתונים</string>
 </resources>

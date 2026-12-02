@@ -2371,6 +2371,7 @@
     </plurals>
     <string name="title_continuous_copy">Còpia contínua</string>
     <string name="continuous_copy_save">Desa</string>
+    <string name="continuous_copy_select_more">Selecciona més</string>
     <string name="continuous_copy_no_focus">Cap element té el focus</string>
     <string name="clipboard_history_select">Selecciona</string>
     <string name="title_repeat_last_spoken_phrase_slower">Repeteix la darrera frase enunciada més lentament</string>
@@ -3039,4 +3040,35 @@
     <string name="title_pref_speech_equalizer_output_separate">Efectes propis per a aquesta sortida</string>
     <string name="document_edge_edit_no_cursor">No hi ha cursor en aquest camp</string>
     <string name="keycombo_record_dialog_keys">Enregistra Retorn, Retrocés i Esc</string>
+  <string name="confirm_delete">Suprimeix</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Vols suprimir <xliff:g id="count" example="1">%d</xliff:g> element?</item>
+        <item quantity="many">Vols suprimir els <xliff:g id="count" example="12">%d</xliff:g> elements?</item>
+        <item quantity="other">Vols suprimir els <xliff:g id="count" example="12">%d</xliff:g> elements?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Vols suprimir <xliff:g id="count" example="1">%d</xliff:g> element?</item>
+        <item quantity="many">Vols suprimir <xliff:g id="count" example="3">%d</xliff:g> elements?</item>
+        <item quantity="other">Vols suprimir <xliff:g id="count" example="3">%d</xliff:g> elements?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Aquest element</string>
+  <string name="continuous_copy_check_item_and_below">Aquest element i tots els de sota</string>
+  <string name="continuous_copy_check_same_type">Tots els elements d\'aquest tipus</string>
+  <string name="continuous_copy_check_scope">La casella de selecció canvia</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Desa, <xliff:g id="count" example="1">%1$s</xliff:g> caràcter</item>
+        <item quantity="many">Desa, <xliff:g id="count" example="1,234">%1$s</xliff:g> caràcters</item>
+        <item quantity="other">Desa, <xliff:g id="count" example="1,234">%1$s</xliff:g> caràcters</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> de <xliff:g id="total" example="17">%2$d</xliff:g> seleccionats</string>
+  <string name="continuous_copy_started">S\'està copiant. Toca la pantalla per aturar-ho.</string>
+  <string name="continuous_copy_stopped_selected">Còpia aturada, <xliff:g id="selected" example="15">%1$d</xliff:g> de <xliff:g id="total" example="17">%2$d</xliff:g> seleccionats</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Vols suprimir totes les paraules apreses?</string>
+  <string name="shortcut_toggle_speech_dictionary">Activa o desactiva el diccionari de veu</string>
+  <string name="speech_dictionary_now_off">Diccionari de veu desactivat</string>
+  <string name="speech_dictionary_now_on">Diccionari de veu activat</string>
+  <string name="title_pref_selector_per_app">Recorda el control de lectura a cada aplicació</string>
+  <string name="title_pref_speech_dictionary_on">Utilitza el diccionari de veu</string>
+  <string name="shortcut_zoom_in">Amplia</string>
+  <string name="shortcut_zoom_out">Redueix</string>
 </resources>

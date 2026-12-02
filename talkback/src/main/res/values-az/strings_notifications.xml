@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Nitq ilə eyni</string>
     <string name="notification_stream_notification">Bildiriş səsi</string>
     <string name="notification_stream_alarm">Zəngli saatın səs səviyyəsi</string>
+    <string name="notification_history_tile_label">Bildiriş tarixçəsi</string>
 </resources>

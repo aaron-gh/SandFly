@@ -156,7 +156,7 @@ To record these, press the keys the same way in the shortcut dialog. In these ke
 3. Under **Keyboard shortcuts**, select **Add keyboard shortcut**, press the keys, and select **Save**.
 4. Choose a category, then a command, or choose **Unassigned**.
 
-**Add keyboard shortcut** is available only while SandFly is on. Select a shortcut for **Choose command** or **Remove**. **Remove app** removes the gestures and shortcuts of the app.
+**Add keyboard shortcut** is available only while SandFly is on. Select a shortcut for **Choose command** or **Remove**. **Remove app** removes the gestures and shortcuts of the app, after you confirm when there is more than one.
 
 The same screen has the gestures of each app. For gestures in apps, see [](#gestures).
 
@@ -521,7 +521,7 @@ A trackpad swipe sends two or more arrow presses; in the list, presses in the sa
 
 To undo a correction, press Backspace straight after it. SandFly says the word as you typed it, such as "recieve, correction undone", and the word is never corrected again.
 
-Words you type and choose rank higher in suggestions. These learned words, and the words whose correction you undid, are kept on the phone only, for each language. **Delete learned words** deletes them. Nothing is learned in password fields or in fields that turn off learning, such as private browsing.
+Words you type and choose rank higher in suggestions. These learned words, and the words whose correction you undid, are kept on the phone only, for each language. **Delete learned words** deletes them after you confirm. Nothing is learned in password fields or in fields that turn off learning, such as private browsing.
 
 **Word list language** sets the language of the words: **System language**, the default, or one of English (US), English (UK), German, Spanish, French, Portuguese (Brazil), Portuguese (Portugal), Hungarian, Turkish, Russian, Ukrainian and Arabic, each listed by its own name, such as Deutsch. Without a word list for the system language, nothing is corrected or suggested until you choose one. Corrections take the keys of your keyboard layout into account: a letter typed for the key next to it is corrected first. A letter typed without its accent, such as fur for für, is corrected too.
 

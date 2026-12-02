@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Ίδια με την ομιλία</string>
     <string name="notification_stream_notification">Ένταση ειδοποιήσεων</string>
     <string name="notification_stream_alarm">Ένταση ξυπνητηριού</string>
+    <string name="notification_history_tile_label">Ιστορικό ειδοποιήσεων</string>
 </resources>

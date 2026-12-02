@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">اسپیچ جیسی</string>
     <string name="notification_stream_notification">اطلاع کا والیوم</string>
     <string name="notification_stream_alarm">الارم والیوم</string>
+    <string name="notification_history_tile_label">اطلاعات کی سرگزشت</string>
 </resources>

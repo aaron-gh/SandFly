@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">ថ្ងៃនៃសប្ដាហ៍</string>
     <string name="status_item_date">កាលបរិច្ឆេទ</string>
     <string name="status_item_week_number">លេខសប្ដាហ៍</string>
+    <string name="status_data_ethernet">ទិន្នន័យតាម Ethernet</string>
+    <string name="status_data_mobile">ទិន្នន័យតាមទិន្នន័យចល័ត</string>
+    <string name="status_data_none">គ្មានការតភ្ជាប់ទិន្នន័យ</string>
+    <string name="status_data_vpn">ទិន្នន័យតាម VPN</string>
+    <string name="status_data_wifi">ទិន្នន័យតាម Wi-Fi</string>
+    <string name="status_item_data_network">បណ្ដាញទិន្នន័យ</string>
 </resources>

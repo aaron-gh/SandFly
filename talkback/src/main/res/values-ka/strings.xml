@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">უწყვეტი კოპირება</string>
     <string name="continuous_copy_save">შენახვა</string>
+    <string name="continuous_copy_select_more">მეტის არჩევა</string>
     <string name="continuous_copy_no_focus">ფოკუსში ერთეული არ არის</string>
     <string name="clipboard_history_select">არჩევა</string>
     <string name="title_repeat_last_spoken_phrase_slower">ბოლო ამოკითხული ფრაზის ნელა გამეორება</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">ცალკე ეფექტები ამ გამოსავლისთვის</string>
     <string name="document_edge_edit_no_cursor">ამ ველში კურსორი არ არის</string>
     <string name="keycombo_record_dialog_keys">Enter-ის, Backspace-ისა და Esc-ის ჩაწერა</string>
+  <string name="confirm_delete">წაშლა</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">წაიშალოს <xliff:g id="count" example="1">%d</xliff:g> ერთეული?</item>
+        <item quantity="other">წაიშალოს ყველა <xliff:g id="count" example="12">%d</xliff:g> ერთეული?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">წაიშალოს <xliff:g id="count" example="1">%d</xliff:g> ერთეული?</item>
+        <item quantity="other">წაიშალოს <xliff:g id="count" example="3">%d</xliff:g> ერთეული?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ეს ერთეული</string>
+  <string name="continuous_copy_check_item_and_below">ეს ერთეული და ყველა ქვემოთ მყოფი</string>
+  <string name="continuous_copy_check_same_type">ამ ტიპის ყველა ერთეული</string>
+  <string name="continuous_copy_check_scope">მოსანიშნი ველი ცვლის</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">შენახვა, <xliff:g id="count" example="1">%1$s</xliff:g> სიმბოლო</item>
+        <item quantity="other">შენახვა, <xliff:g id="count" example="1,234">%1$s</xliff:g> სიმბოლო</item>
+    </plurals>
+  <string name="continuous_copy_selected">არჩეულია <xliff:g id="selected" example="15">%1$d</xliff:g> / <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">მიმდინარეობს კოპირება. შესაჩერებლად შეეხეთ ეკრანს.</string>
+  <string name="continuous_copy_stopped_selected">კოპირება შეჩერდა, არჩეულია <xliff:g id="selected" example="15">%1$d</xliff:g> / <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">წაიშალოს ყველა ნასწავლი სიტყვა?</string>
+  <string name="shortcut_toggle_speech_dictionary">მეტყველების ლექსიკონის ჩართვა და გამორთვა</string>
+  <string name="speech_dictionary_now_off">მეტყველების ლექსიკონი გამორთულია</string>
+  <string name="speech_dictionary_now_on">მეტყველების ლექსიკონი ჩართულია</string>
+  <string name="title_pref_selector_per_app">კითხვის მართვის დამახსოვრება თითოეულ აპში</string>
+  <string name="title_pref_speech_dictionary_on">მეტყველების ლექსიკონის გამოყენება</string>
+  <string name="shortcut_zoom_in">გადიდება</string>
+  <string name="shortcut_zoom_out">დაპატარავება</string>
 </resources>

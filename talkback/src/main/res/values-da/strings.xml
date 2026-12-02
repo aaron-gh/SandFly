@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Kontinuerlig kopiering</string>
     <string name="continuous_copy_save">Gem</string>
+    <string name="continuous_copy_select_more">Markér flere</string>
     <string name="continuous_copy_no_focus">Intet element er i fokus</string>
     <string name="clipboard_history_select">Vælg</string>
     <string name="title_repeat_last_spoken_phrase_slower">Gentag den seneste sætning langsommere</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Separate effekter for denne udgang</string>
     <string name="document_edge_edit_no_cursor">Ingen markør i dette felt</string>
     <string name="keycombo_record_dialog_keys">Optag Enter, Backspace og Esc</string>
+  <string name="confirm_delete">Slet</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Vil du slette <xliff:g id="count" example="1">%d</xliff:g> element?</item>
+        <item quantity="other">Vil du slette alle <xliff:g id="count" example="12">%d</xliff:g> elementer?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Vil du slette <xliff:g id="count" example="1">%d</xliff:g> element?</item>
+        <item quantity="other">Vil du slette <xliff:g id="count" example="3">%d</xliff:g> elementer?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Dette element</string>
+  <string name="continuous_copy_check_item_and_below">Dette element og alle nedenunder</string>
+  <string name="continuous_copy_check_same_type">Alle elementer af denne type</string>
+  <string name="continuous_copy_check_scope">Afkrydsningsfeltet ændrer</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Gem, <xliff:g id="count" example="1">%1$s</xliff:g> tegn</item>
+        <item quantity="other">Gem, <xliff:g id="count" example="1,234">%1$s</xliff:g> tegn</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> af <xliff:g id="total" example="17">%2$d</xliff:g> valgt</string>
+  <string name="continuous_copy_started">Kopierer. Tryk på skærmen for at stoppe.</string>
+  <string name="continuous_copy_stopped_selected">Kopiering stoppet, <xliff:g id="selected" example="15">%1$d</xliff:g> af <xliff:g id="total" example="17">%2$d</xliff:g> valgt</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Vil du slette alle indlærte ord?</string>
+  <string name="shortcut_toggle_speech_dictionary">Aktivér eller deaktiver taleordbog</string>
+  <string name="speech_dictionary_now_off">Taleordbog fra</string>
+  <string name="speech_dictionary_now_on">Taleordbog til</string>
+  <string name="title_pref_selector_per_app">Husk indstilling for oplæsning i hver app</string>
+  <string name="title_pref_speech_dictionary_on">Brug taleordbog</string>
+  <string name="shortcut_zoom_in">Zoom ind</string>
+  <string name="shortcut_zoom_out">Zoom ud</string>
 </resources>

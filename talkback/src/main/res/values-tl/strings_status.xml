@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Araw ng linggo</string>
     <string name="status_item_date">Petsa</string>
     <string name="status_item_week_number">Numero ng linggo</string>
+    <string name="status_data_ethernet">Data sa Ethernet</string>
+    <string name="status_data_mobile">Data sa mobile data</string>
+    <string name="status_data_none">Walang koneksyon ng data</string>
+    <string name="status_data_vpn">Data sa VPN</string>
+    <string name="status_data_wifi">Data sa Wi-Fi</string>
+    <string name="status_item_data_network">Network ng data</string>
 </resources>

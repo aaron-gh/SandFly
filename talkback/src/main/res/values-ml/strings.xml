@@ -1572,7 +1572,7 @@
     <string name="dialog_message_screen_overview_promotion">സ്‌ക്രീനിന്റെ ഒരു സ്‌ക്രീൻഷോട്ട് വിവരിക്കാനായി Google-ന്റെ Gemini API-ലേക്ക് അയയ്ക്കുന്നു, ഇതിന് കുറച്ച് സെക്കൻഡുകൾ എടുക്കും. ഉപകരണത്തിലെ AI ഓണാണെങ്കിൽ, പകരം ഇത് ഈ ഫോണിൽ തന്നെ വിവരിക്കും, അയയ്ക്കില്ല.\n\nസൗജന്യ API കീ ഉപയോഗിക്കുമ്പോൾ, Google-ന് ലഭിക്കുന്നത് സൂക്ഷിക്കാനും ഉൽപ്പന്നങ്ങൾ മെച്ചപ്പെടുത്താൻ ഉപയോഗിക്കാനും ആളുകളെക്കൊണ്ട് അവലോകനം ചെയ്യിക്കാനും കഴിയും. ജനറേറ്റീവ് AI പരീക്ഷണാത്മകമാണ്, അതിനാൽ അത് തെറ്റുകൾ വരുത്തും. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> ബാധകമാണ്.</string>
     <string name="shortcut_title_open_app">ആപ്പ് തുറക്കുക</string>
     <string name="shortcut_open_app"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> തുറക്കുക</string>
-    <string name="shortcut_scroll_to_top">മുകളിലേക്ക് സ്ക്രോൾ ചെയ്യുക</string>
+    <string name="shortcut_scroll_to_top">ഏറ്റവും മുകളിലേക്ക് സ്ക്രോൾ ചെയ്യുക</string>
     <string name="shortcut_write_reading_control">വായനാ നിയന്ത്രണത്തിന്റെ അക്ഷരം എഴുതുക</string>
     <string name="title_pref_reading_control_letters">കൈയക്ഷര അക്ഷരങ്ങൾ</string>
     <string name="reading_control_letter_none">ഒന്നുമില്ല</string>
@@ -1620,7 +1620,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="count" example="5">%3$d</xliff:g>-ൽ <xliff:g id="index" example="2">%2$d</xliff:g></string>
     <string name="handwriting_empty">ശൂന്യമായ വാചകം</string>
     <string name="handwriting_not_available">ഈ ഉപകരണത്തിൽ കൈയക്ഷരം തിരിച്ചറിയൽ ലഭ്യമല്ല</string>
-    <string name="shortcut_scroll_to_bottom">താഴേക്ക് സ്ക്രോൾ ചെയ്യുക</string>
+    <string name="shortcut_scroll_to_bottom">ഏറ്റവും താഴേക്ക് സ്ക്രോൾ ചെയ്യുക</string>
     <string name="shortcut_refresh">പുതുക്കുക</string>
     <string name="shortcut_system_notifications">സിസ്റ്റം അറിയിപ്പ് പാനൽ</string>
     <string name="shortcut_system_quick_settings">സിസ്റ്റം ദ്രുത ക്രമീകരണങ്ങൾ</string>
@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">തുടർച്ചയായി പകർത്തൽ</string>
     <string name="continuous_copy_save">സംരക്ഷിക്കുക</string>
+    <string name="continuous_copy_select_more">കൂടുതൽ തിരഞ്ഞെടുക്കുക</string>
     <string name="continuous_copy_no_focus">ഒരു ഇനത്തിനും ഫോക്കസ് ഇല്ല</string>
     <string name="clipboard_history_select">തിരഞ്ഞെടുക്കുക</string>
     <string name="title_repeat_last_spoken_phrase_slower">അവസാനം പറഞ്ഞ വാചകം പതുക്കെ ആവർത്തിക്കുക</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">ഈ ഔട്ട്പുട്ടിന് പ്രത്യേക ഇഫക്റ്റുകൾ</string>
     <string name="document_edge_edit_no_cursor">ഈ ഫീൽഡിൽ കഴ്‌സർ ഇല്ല</string>
     <string name="keycombo_record_dialog_keys">എന്റർ, Backspace, എസ്കേപ്പ് എന്നിവ റെക്കോർഡ് ചെയ്യുക</string>
+  <string name="confirm_delete">ഇല്ലാതാക്കുക</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ഇനം ഇല്ലാതാക്കണോ?</item>
+        <item quantity="other">എല്ലാ <xliff:g id="count" example="12">%d</xliff:g> ഇനങ്ങളും ഇല്ലാതാക്കണോ?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ഇനം ഇല്ലാതാക്കണോ?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ഇനങ്ങൾ ഇല്ലാതാക്കണോ?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ഈ ഇനം</string>
+  <string name="continuous_copy_check_item_and_below">ഈ ഇനവും താഴെയുള്ള എല്ലാ ഇനങ്ങളും</string>
+  <string name="continuous_copy_check_same_type">ഈ തരത്തിലുള്ള എല്ലാ ഇനങ്ങളും</string>
+  <string name="continuous_copy_check_scope">ചെക്ക് ബോക്‌സ് മാറ്റുന്നത്</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">സംരക്ഷിക്കുക, <xliff:g id="count" example="1">%1$s</xliff:g> പ്രതീകം</item>
+        <item quantity="other">സംരക്ഷിക്കുക, <xliff:g id="count" example="1,234">%1$s</xliff:g> പ്രതീകങ്ങൾ</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g>-ൽ <xliff:g id="selected" example="15">%1$d</xliff:g> എണ്ണം തിരഞ്ഞെടുത്തു</string>
+  <string name="continuous_copy_started">പകർത്തുന്നു. നിർത്താൻ സ്ക്രീനിൽ സ്‌പർശിക്കുക.</string>
+  <string name="continuous_copy_stopped_selected">പകർത്തൽ നിർത്തി, <xliff:g id="total" example="17">%2$d</xliff:g>-ൽ <xliff:g id="selected" example="15">%1$d</xliff:g> എണ്ണം തിരഞ്ഞെടുത്തു</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">പഠിച്ച എല്ലാ വാക്കുകളും ഇല്ലാതാക്കണോ?</string>
+  <string name="shortcut_toggle_speech_dictionary">സംഭാഷണ നിഘണ്ടു ഓണാക്കുകയോ ഓഫാക്കുകയോ ചെയ്യുക</string>
+  <string name="speech_dictionary_now_off">സംഭാഷണ നിഘണ്ടു ഓഫ്</string>
+  <string name="speech_dictionary_now_on">സംഭാഷണ നിഘണ്ടു ഓൺ</string>
+  <string name="title_pref_selector_per_app">ഓരോ ആപ്പിലും വായനാ നിയന്ത്രണം ഓർമ്മിക്കുക</string>
+  <string name="title_pref_speech_dictionary_on">സംഭാഷണ നിഘണ്ടു ഉപയോഗിക്കുക</string>
+  <string name="shortcut_zoom_in">സൂം ഇൻ ചെയ്യുക</string>
+  <string name="shortcut_zoom_out">സൂം ഔട്ട് ചെയ്യുക</string>
 </resources>

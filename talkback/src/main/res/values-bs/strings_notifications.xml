@@ -421,4 +421,5 @@
     <string name="notification_stream_speech">Isto kao govor</string>
     <string name="notification_stream_notification">Jačina zvuka obavještenja</string>
     <string name="notification_stream_alarm">Jačina zvuka alarma</string>
+    <string name="notification_history_tile_label">Historija obavještenja</string>
 </resources>

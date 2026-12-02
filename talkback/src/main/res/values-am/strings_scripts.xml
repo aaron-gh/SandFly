@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">ለውጦቹ ይጣሉ?</string>
     <string name="script_code_discard">ጣል</string>
     <string name="script_code_keep_editing">ማርትዕን ቀጥል</string>
+    <string name="script_clear_storage_confirm">በ<xliff:g id="name">%1$s</xliff:g> የተከማቸው ውሂብ ይሰረዝ?</string>
+    <string name="script_share">አጋራ</string>
+    <string name="script_share_failed">ስክሪፕቱን ማጋራት አልተቻለም</string>
 </resources>

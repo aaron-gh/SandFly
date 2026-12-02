@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Nutq bilan bir xil</string>
     <string name="notification_stream_notification">Bildirishnoma ovozi</string>
     <string name="notification_stream_alarm">Budilnik ovozi</string>
+    <string name="notification_history_tile_label">Bildirishnomalar tarixi</string>
 </resources>

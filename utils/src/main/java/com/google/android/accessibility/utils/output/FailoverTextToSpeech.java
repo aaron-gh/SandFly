@@ -189,7 +189,56 @@ public class FailoverTextToSpeech {
   public void setVoice(Voice voice) {
     if (isReady()) {
       synchronized (ttsLock) {
-        tts.setVoice(voice);
+        setEngineVoice(voice);
+      }
+    }
+  }
+
+  /**
+   * Sets {@code voice} on {@link #tts} and keeps it in {@link #setOnEngine}. Call with {@link
+   * #ttsLock}.
+   */
+  private int setEngineVoice(Voice voice) {
+    int status = tts.setVoice(voice);
+    if (status == TextToSpeech.SUCCESS) {
+      setOnEngine = voice;
+    }
+    return status;
+  }
+
+  /**
+   * Sets {@code locale} on {@link #tts} and keeps it in {@link #setOnEngine}. Call with {@link
+   * #ttsLock}.
+   */
+  private int setEngineLanguage(Locale locale) {
+    int status = tts.setLanguage(locale);
+    if (!isNotAvailableStatus(status)) {
+      setOnEngine = locale;
+    }
+    return status;
+  }
+
+  /**
+   * Sets the voice or language last set on the engine in use again, after a lookup of languages
+   * over another connection to {@code engine}. Some engines, such as Jieshuo+, take the language
+   * last set on any connection for all speech, rather than the language sent with each text. Call
+   * on the main thread.
+   */
+  private void setEngineLanguageAgain(String engine) {
+    synchronized (ttsLock) {
+      @Nullable Object target = setOnEngine;
+      if (tts == null || !engine.equals(ttsEngine) || target == null) {
+        return;
+      }
+      try {
+        if (target instanceof Voice voice) {
+          tts.setVoice(voice);
+        } else if (target instanceof Locale locale) {
+          tts.setLanguage(locale);
+        }
+      } catch (RuntimeException e) {
+        // The engine may have stopped.
+        LogUtils.e(TAG, "Failed to set the language again: %s", e.toString());
       }
     }
   }
@@ -2448,7 +2497,7 @@ public class FailoverTextToSpeech {
           try {
             Voice engineDefault = tts.getDefaultVoice();
             if (engineDefault != null) {
-              tts.setVoice(engineDefault);
+              setEngineVoice(engineDefault);
             }
           } catch (RuntimeException e) {
             // The engine may have stopped.
@@ -2489,7 +2538,7 @@ public class FailoverTextToSpeech {
         // Each step is tried in turn, since a voice the engine lists can still fail to be set,
         // and the engine would otherwise keep the voice it had, such as another profile's.
         Voice voice = findVoice(profile.voice());
-        if (voice != null && tts.setVoice(voice) == TextToSpeech.SUCCESS) {
+        if (voice != null && setEngineVoice(voice) == TextToSpeech.SUCCESS) {
           LogUtils.i(TAG, "Voice profile voice: %s", voice.getName());
           clearUnsetProfileVoice();
           cachedTtsLocale = voice.getLocale();
@@ -2504,7 +2553,7 @@ public class FailoverTextToSpeech {
         }
         if (!profile.language().isEmpty()) {
           Locale language = Locale.forLanguageTag(profile.language());
-          if (!isNotAvailableStatus(tts.setLanguage(language))) {
+          if (!isNotAvailableStatus(setEngineLanguage(language))) {
             LogUtils.i(TAG, "Voice profile language: %s", language);
             cachedTtsLocale = language;
             return language;
@@ -2512,7 +2561,7 @@ public class FailoverTextToSpeech {
           LogUtils.w(TAG, "Voice profile language %s is not available", language);
         }
         Voice engineDefault = tts.getDefaultVoice();
-        if (engineDefault != null && tts.setVoice(engineDefault) == TextToSpeech.SUCCESS) {
+        if (engineDefault != null && setEngineVoice(engineDefault) == TextToSpeech.SUCCESS) {
           LogUtils.i(TAG, "Voice profile voice: engine default %s", engineDefault.getName());
           cachedTtsLocale = engineDefault.getLocale();
           return cachedTtsLocale;
@@ -4391,6 +4440,7 @@ public class FailoverTextToSpeech {
     synchronized (ttsLock) {
       oldVoices = engineVoices;
       cachedTtsLocale = null;
+      setOnEngine = null;
       unsupportedLocales.clear();
       engineVoices = voices;
       if (voices != null) {
@@ -4907,6 +4957,12 @@ public class FailoverTextToSpeech {
   private @Nullable Locale cachedTtsLocale;
 
   /**
+   * The {@link Voice} or {@link Locale} last set on {@link #tts}, or null if none was since it
+   * started. Guarded by {@code ttsLock}.
+   */
+  private @Nullable Object setOnEngine;
+
+  /**
    * Locales the engine rejected, with the uptime when it did, so that text marked with a language
    * the engine doesn't have doesn't call {@link TextToSpeech#setLanguage(Locale)} again for each
    * utterance. Cleared with {@link #cachedTtsLocale}; an entry is tried again after {@link
@@ -5075,8 +5131,11 @@ public class FailoverTextToSpeech {
     }
     TextToSpeech open = connection;
     return new LocaleSpeechParams.Connection() {
+      private boolean languageSet;
+
       @Override
       public LocaleSpeechParams.@Nullable Params resolve(Locale locale) {
+        languageSet = true;
         // The same calls as setLanguage on the engine in use, on this connection's own settings.
         if (isNotAvailableStatus(open.setLanguage(locale))) {
           return null;
@@ -5087,6 +5146,10 @@ public class FailoverTextToSpeech {
       @Override
       public void close() {
         closeLocaleConnection(engine, open);
+        if (languageSet) {
+          // On the connection in use, after this one is closed, so that it is set last.
+          mHandler.post(() -> setEngineLanguageAgain(engine));
+        }
       }
     };
   }
@@ -5154,7 +5217,7 @@ public class FailoverTextToSpeech {
           && SystemClock.uptimeMillis() - rejectedAt < UNSUPPORTED_LOCALE_RETRY_MS) {
         return TextToSpeech.LANG_NOT_SUPPORTED;
       }
-      int status = tts.setLanguage(locale);
+      int status = setEngineLanguage(locale);
       LogUtils.d(TAG, "set ttsLocale: %s with status %s", locale, status);
       if (isNotAvailableStatus(status)) {
         unsupportedLocales.put(locale, SystemClock.uptimeMillis());

@@ -497,6 +497,9 @@ public class FeedbackProcessingUtils {
         continue;
       }
       Spannable spannable = LanguageSwitch.markSpokenLanguages((Spannable) fragmentText);
+      // SandFly: the text is split where a link starts and ends, so a link that starts or ends
+      // inside a word would split the word (GitHub #337).
+      spannable = linksOnWholeWords(spannable);
       if (spannable != fragmentText) {
         fragmentText = spannable;
         fragment.setText(spannable);
@@ -632,6 +635,49 @@ public class FeedbackProcessingUtils {
       i++;
       item.addFragmentAtPosition(sound, i);
     }
+  }
+
+  /**
+   * SandFly: Returns {@code text} with each link that starts or ends inside a word widened to the
+   * whole word, in a copy, or {@code text} itself when no link does. Apps such as Gmail set links
+   * whose ends fall inside words, such as "ko|rzystać", and a link is spoken as a fragment of its
+   * own, with a sound and a different pitch.
+   */
+  @VisibleForTesting
+  static Spannable linksOnWholeWords(Spannable text) {
+    ClickableSpan[] links = text.getSpans(0, text.length(), BASE_CLICKABLE_SPAN);
+    if (links.length == 0) {
+      return text;
+    }
+    @Nullable BreakIterator words = null;
+    @Nullable Spannable copy = null;
+    for (ClickableSpan link : links) {
+      int start = text.getSpanStart(link);
+      int end = text.getSpanEnd(link);
+      if (start < 0 || end <= start) {
+        continue;
+      }
+      if (words == null) {
+        words = BreakIterator.getWordInstance();
+        words.setText(text.toString());
+      }
+      int wordStart = words.isBoundary(start) ? start : words.preceding(start);
+      int wordEnd = words.isBoundary(end) ? end : words.following(end);
+      if (wordStart == BreakIterator.DONE) {
+        wordStart = start;
+      }
+      if (wordEnd == BreakIterator.DONE) {
+        wordEnd = end;
+      }
+      if (wordStart == start && wordEnd == end) {
+        continue;
+      }
+      if (copy == null) {
+        copy = new SpannableString(text);
+      }
+      copy.setSpan(link, wordStart, wordEnd, text.getSpanFlags(link));
+    }
+    return (copy == null) ? text : copy;
   }
 
   private static CharSequence removeUnnecessarySpansForTts(CharSequence fragmentText) {

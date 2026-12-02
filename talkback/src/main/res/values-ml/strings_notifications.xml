@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">സംഭാഷണത്തിന്റേത് തന്നെ</string>
     <string name="notification_stream_notification">അറിയിപ്പ് വോളിയം</string>
     <string name="notification_stream_alarm">അലാറം വോളിയം</string>
+    <string name="notification_history_tile_label">അറിയിപ്പ് ചരിത്രം</string>
 </resources>

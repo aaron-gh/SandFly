@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">ຄືກັບການເວົ້າ</string>
     <string name="notification_stream_notification">ລະດັບສຽງການແຈ້ງເຕືອນ</string>
     <string name="notification_stream_alarm">ລະດັບສຽງປຸກ</string>
+    <string name="notification_history_tile_label">ປະຫວັດການແຈ້ງເຕືອນ</string>
 </resources>

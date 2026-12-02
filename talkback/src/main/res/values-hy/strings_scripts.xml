@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Չեղարկե՞լ փոփոխությունները</string>
     <string name="script_code_discard">Չեղարկել</string>
     <string name="script_code_keep_editing">Շարունակել խմբագրումը</string>
+    <string name="script_clear_storage_confirm">Ջնջե՞լ <xliff:g id="name">%1$s</xliff:g>-ի պահված տվյալները</string>
+    <string name="script_share">Կիսվել</string>
+    <string name="script_share_failed">Չհաջողվեց կիսվել սկրիպտով</string>
 </resources>

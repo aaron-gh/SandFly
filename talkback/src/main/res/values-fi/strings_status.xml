@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Viikonpäivä</string>
     <string name="status_item_date">Päivämäärä</string>
     <string name="status_item_week_number">Viikkonumero</string>
+    <string name="status_data_ethernet">Data Ethernetin kautta</string>
+    <string name="status_data_mobile">Data mobiiliverkon kautta</string>
+    <string name="status_data_none">Ei datayhteyttä</string>
+    <string name="status_data_vpn">Data VPN:n kautta</string>
+    <string name="status_data_wifi">Data Wi-Fin kautta</string>
+    <string name="status_item_data_network">Dataverkko</string>
 </resources>

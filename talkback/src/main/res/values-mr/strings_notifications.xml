@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">स्पीचप्रमाणेच</string>
     <string name="notification_stream_notification">सूचना व्हॉल्यूम</string>
     <string name="notification_stream_alarm">अलार्म व्हॉल्यूम</string>
+    <string name="notification_history_tile_label">सूचना इतिहास</string>
 </resources>

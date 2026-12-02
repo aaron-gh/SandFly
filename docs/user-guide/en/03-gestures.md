@@ -224,7 +224,7 @@ The first time SandFly starts, it opens the **Choose gestures** dialog, where yo
 
 Each of these gestures gives another 3 seconds. Any other gesture ends Quick Tasks and runs its own command. When the time runs out, the phone vibrates. In the BlackBerry layout, Quick Tasks is swipe down then right. In other layouts, assign it on the **Gestures** screen; it's under **SandFly** on the **Commands** screen.
 
-**Gestures** > **Quick Tasks** lists the gestures in the categories of the **Gestures** screen, except back taps, shake and fingerprint gestures. Activate a gesture to choose its command in Quick Tasks. **Not in Quick Tasks**, at the top of the list, takes the gesture out of Quick Tasks. **Unassigned** makes it do nothing while Quick Tasks are on. **Reset Quick Tasks** sets the default gestures back. While Quick Tasks with a two-finger swipe or a 2 finger angle gesture are on, SandFly takes two-finger swipes, also with **Handle two-finger swipes in SandFly** off; a two-finger swipe that isn't one of the Quick Tasks ends them, as other gestures do. See [](#gestures-two-finger-swipes).
+**Gestures** > **Quick Tasks** lists the gestures in the categories of the **Gestures** screen, except back taps, shake and fingerprint gestures. The two-finger swipes and the **2 finger angle** gestures are listed also with **Handle two-finger swipes in SandFly** off. Activate a gesture to choose its command in Quick Tasks. **Not in Quick Tasks**, at the top of the list, takes the gesture out of Quick Tasks. **Unassigned** makes it do nothing while Quick Tasks are on. **Reset Quick Tasks** sets the default gestures back. To choose the Quick Tasks gestures of one command, use the **Quick Tasks** group of the command on the **Commands** screen; see [](#commands-assign). While Quick Tasks with a two-finger swipe or a 2 finger angle gesture are on, SandFly takes two-finger swipes, also with **Handle two-finger swipes in SandFly** off; a two-finger swipe that isn't one of the Quick Tasks ends them, as other gestures do. See [](#gestures-two-finger-swipes).
 
 #### Handle two-finger swipes in SandFly {#gestures-two-finger-swipes}
 
@@ -289,7 +289,7 @@ To add gestures for an app:
 3. Under **Gestures**, choose **Add gesture**. The list shows each gesture with its command.
 4. Choose a gesture, then a category of commands, then a command. **Unassigned** makes the gesture do nothing in the app.
 
-Each gesture on the screen of the app shows its command in the app. Activate it for **Choose command** and **Remove**. Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app.
+Each gesture on the screen of the app shows its command in the app. Activate it for **Choose command** and **Remove**. Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
 
 The **Gestures for this app** command opens the screen of the app in front, so you can add a gesture while you use the app.
 

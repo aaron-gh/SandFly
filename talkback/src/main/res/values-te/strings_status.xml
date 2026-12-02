@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">వారంలో రోజు</string>
     <string name="status_item_date">తేదీ</string>
     <string name="status_item_week_number">వారం సంఖ్య</string>
+    <string name="status_data_ethernet">Ethernet ద్వారా డేటా</string>
+    <string name="status_data_mobile">మొబైల్ డేటా ద్వారా డేటా</string>
+    <string name="status_data_none">డేటా కనెక్షన్ లేదు</string>
+    <string name="status_data_vpn">VPN ద్వారా డేటా</string>
+    <string name="status_data_wifi">Wi-Fi ద్వారా డేటా</string>
+    <string name="status_item_data_network">డేటా నెట్‌వర్క్</string>
 </resources>

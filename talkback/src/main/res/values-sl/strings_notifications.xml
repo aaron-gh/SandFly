@@ -430,4 +430,5 @@
     <string name="notification_stream_speech">Enako kot govor</string>
     <string name="notification_stream_notification">Glasnost obvestil</string>
     <string name="notification_stream_alarm">Glasnost alarma</string>
+    <string name="notification_history_tile_label">Zgodovina obvestil</string>
 </resources>

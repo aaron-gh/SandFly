@@ -2359,6 +2359,7 @@
     </plurals>
     <string name="title_continuous_copy">연속 복사</string>
     <string name="continuous_copy_save">저장</string>
+    <string name="continuous_copy_select_more">더 선택</string>
     <string name="continuous_copy_no_focus">포커스가 있는 항목이 없습니다</string>
     <string name="clipboard_history_select">선택</string>
     <string name="title_repeat_last_spoken_phrase_slower">마지막으로 말한 문구 느리게 반복</string>
@@ -3021,4 +3022,29 @@
     <string name="title_pref_speech_equalizer_output_separate">이 출력에 별도 효과 사용</string>
     <string name="document_edge_edit_no_cursor">이 필드에 커서 없음</string>
     <string name="keycombo_record_dialog_keys">Enter, 백스페이스, Esc 기록</string>
+  <string name="confirm_delete">삭제</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">항목 <xliff:g id="count" example="12">%d</xliff:g>개를 모두 삭제하시겠습니까?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">항목 <xliff:g id="count" example="3">%d</xliff:g>개를 삭제하시겠습니까?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">이 항목</string>
+  <string name="continuous_copy_check_item_and_below">이 항목 및 아래의 모든 항목</string>
+  <string name="continuous_copy_check_same_type">이 유형의 모든 항목</string>
+  <string name="continuous_copy_check_scope">체크박스 변경 범위</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">저장, <xliff:g id="count" example="1,234">%1$s</xliff:g>자</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g>개 중 <xliff:g id="selected" example="15">%1$d</xliff:g>개 선택됨</string>
+  <string name="continuous_copy_started">복사 중입니다. 중지하려면 화면을 터치하세요.</string>
+  <string name="continuous_copy_stopped_selected">복사 중지됨, <xliff:g id="total" example="17">%2$d</xliff:g>개 중 <xliff:g id="selected" example="15">%1$d</xliff:g>개 선택됨</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">학습한 단어를 모두 삭제하시겠습니까?</string>
+  <string name="shortcut_toggle_speech_dictionary">음성 사전 사용 설정 또는 중지</string>
+  <string name="speech_dictionary_now_off">음성 사전 꺼짐</string>
+  <string name="speech_dictionary_now_on">음성 사전 켜짐</string>
+  <string name="title_pref_selector_per_app">앱별로 읽기 제어 설정 기억</string>
+  <string name="title_pref_speech_dictionary_on">음성 사전 사용</string>
+  <string name="shortcut_zoom_in">확대</string>
+  <string name="shortcut_zoom_out">축소</string>
 </resources>

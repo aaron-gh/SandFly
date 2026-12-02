@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Sama mis kõnel</string>
     <string name="notification_stream_notification">Märguannete helitugevus</string>
     <string name="notification_stream_alarm">Äratuse helitugevus</string>
+    <string name="notification_history_tile_label">Märguannete ajalugu</string>
 </resources>

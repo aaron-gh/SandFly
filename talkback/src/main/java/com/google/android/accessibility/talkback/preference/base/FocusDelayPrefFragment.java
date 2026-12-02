@@ -31,6 +31,9 @@ import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
 
 /** Fragment to customize focus latency. */
 public class FocusDelayPrefFragment extends TalkbackBaseFragment {
+  /** Tracks whether single-tap activation was automatically enabled for a short Focus delay. */
+  public static final String PREF_SINGLE_TAP_AUTO_ENABLED = "pref_single_tap_auto_enabled";
+
   private AccessibilitySuitePreferenceCategory focusDelayPrefCategory;
   private Context context;
   private SharedPreferences prefs;
@@ -133,7 +136,23 @@ public class FocusDelayPrefFragment extends TalkbackBaseFragment {
     }
   }
 
+  /**
+   * Turns Single-tap activation off again when it was turned on for a Focus delay under 0.1
+   * seconds and the delay is now 0.1 seconds or longer.
+   */
+  public static void restoreSingleTap(Context context, SharedPreferences prefs, int delay) {
+    if (delay >= FocusDelayPref.DELAY_150_MS.getDelay()
+        && prefs.getBoolean(PREF_SINGLE_TAP_AUTO_ENABLED, false)) {
+      prefs
+          .edit()
+          .putBoolean(context.getString(R.string.pref_single_tap_key), false)
+          .remove(PREF_SINGLE_TAP_AUTO_ENABLED)
+          .apply();
+    }
+  }
+
   private void saveFocusDelay(FocusDelayPref source, CharSequence value) {
+    restoreSingleTap(context, prefs, source.getDelay());
     SharedPreferencesUtils.putStringPref(
         prefs,
         context.getResources(),
@@ -160,8 +179,11 @@ public class FocusDelayPrefFragment extends TalkbackBaseFragment {
         .setPositiveButton(
             android.R.string.ok,
             (dialog, which) -> {
-              SharedPreferencesUtils.putBooleanPref(
-                  prefs, context.getResources(), R.string.pref_single_tap_key, true);
+              prefs
+                  .edit()
+                  .putBoolean(getString(R.string.pref_single_tap_key), true)
+                  .putBoolean(PREF_SINGLE_TAP_AUTO_ENABLED, true)
+                  .apply();
               saveFocusDelay(source, value);
             })
         .setOnDismissListener(dialog -> showSavedDelay())

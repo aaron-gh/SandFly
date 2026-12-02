@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Haftanın günü</string>
     <string name="status_item_date">Tarih</string>
     <string name="status_item_week_number">Hafta numarası</string>
+    <string name="status_data_ethernet">Veri Ethernet üzerinden</string>
+    <string name="status_data_mobile">Veri mobil veri üzerinden</string>
+    <string name="status_data_none">Veri bağlantısı yok</string>
+    <string name="status_data_vpn">Veri VPN üzerinden</string>
+    <string name="status_data_wifi">Veri Wi-Fi üzerinden</string>
+    <string name="status_item_data_network">Veri ağı</string>
 </resources>

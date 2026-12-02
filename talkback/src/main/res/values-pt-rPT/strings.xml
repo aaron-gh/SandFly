@@ -2426,6 +2426,7 @@
     </plurals>
     <string name="title_continuous_copy">Cópia contínua</string>
     <string name="continuous_copy_save">Guardar</string>
+    <string name="continuous_copy_select_more">Selecionar mais</string>
     <string name="continuous_copy_no_focus">Nenhum item focado</string>
     <string name="clipboard_history_select">Selecionar</string>
     <string name="title_repeat_last_spoken_phrase_slower">Repetir a última frase dita mais devagar</string>
@@ -3043,4 +3044,35 @@
     <string name="keycombo_record_dialog_keys">Gravar Enter, Retrocesso e Esc</string>
     <string name="title_pref_caller_stream">Volume de quem liga</string>
     <string name="caller_stream_speech">O mesmo volume da fala</string>
+  <string name="confirm_delete">Eliminar</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Eliminar <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="many">Eliminar todos os <xliff:g id="count" example="12">%d</xliff:g> itens?</item>
+        <item quantity="other">Eliminar todos os <xliff:g id="count" example="12">%d</xliff:g> itens?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Eliminar <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="many">Eliminar <xliff:g id="count" example="3">%d</xliff:g> itens?</item>
+        <item quantity="other">Eliminar <xliff:g id="count" example="3">%d</xliff:g> itens?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Este item</string>
+  <string name="continuous_copy_check_item_and_below">Este item e todos os seguintes</string>
+  <string name="continuous_copy_check_same_type">Todos os itens deste tipo</string>
+  <string name="continuous_copy_check_scope">A caixa de verificação altera</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Guardar, <xliff:g id="count" example="1">%1$s</xliff:g> caráter</item>
+        <item quantity="many">Guardar, <xliff:g id="count" example="1,234">%1$s</xliff:g> carateres</item>
+        <item quantity="other">Guardar, <xliff:g id="count" example="1,234">%1$s</xliff:g> carateres</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> de <xliff:g id="total" example="17">%2$d</xliff:g> selecionados</string>
+  <string name="continuous_copy_started">A copiar. Toque no ecrã para parar.</string>
+  <string name="continuous_copy_stopped_selected">Cópia parada, <xliff:g id="selected" example="15">%1$d</xliff:g> de <xliff:g id="total" example="17">%2$d</xliff:g> selecionados</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Eliminar todas as palavras aprendidas?</string>
+  <string name="shortcut_toggle_speech_dictionary">Ativar ou desativar o dicionário de fala</string>
+  <string name="speech_dictionary_now_off">Dicionário de fala desativado</string>
+  <string name="speech_dictionary_now_on">Dicionário de fala ativado</string>
+  <string name="title_pref_selector_per_app">Memorizar o controlo de leitura em cada app</string>
+  <string name="title_pref_speech_dictionary_on">Utilizar dicionário de fala</string>
+  <string name="shortcut_zoom_in">Aumentar zoom</string>
+  <string name="shortcut_zoom_out">Diminuir zoom</string>
 </resources>

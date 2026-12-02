@@ -2355,6 +2355,7 @@
     </plurals>
     <string name="title_continuous_copy">నిరంతర కాపీ</string>
     <string name="continuous_copy_save">సేవ్ చేయండి</string>
+    <string name="continuous_copy_select_more">మరిన్ని ఎంచుకోండి</string>
     <string name="continuous_copy_no_focus">ఏ ఐటెమ్‌పైనా ఫోకస్ లేదు</string>
     <string name="clipboard_history_select">ఎంచుకోండి</string>
     <string name="title_repeat_last_spoken_phrase_slower">చివరిగా పలికిన పదబంధాన్ని నెమ్మదిగా రిపీట్ చేయండి</string>
@@ -3020,4 +3021,32 @@
     <string name="title_pref_speech_equalizer_output_separate">ఈ అవుట్‌పుట్ కోసం వేరే ఎఫెక్ట్‌లు</string>
     <string name="document_edge_edit_no_cursor">ఈ ఫీల్డ్‌లో కర్సర్ లేదు</string>
     <string name="keycombo_record_dialog_keys">ఎంటర్, బ్యాక్‌స్పేస్, ఎస్కేప్‌లను రికార్డ్ చేయి</string>
+  <string name="confirm_delete">తొలగించండి</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ఐటెమ్‌ను తొలగించాలా?</item>
+        <item quantity="other">మొత్తం <xliff:g id="count" example="12">%d</xliff:g> ఐటెమ్‌లను తొలగించాలా?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ఐటెమ్‌ను తొలగించాలా?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ఐటెమ్‌లను తొలగించాలా?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ఈ ఐటెమ్</string>
+  <string name="continuous_copy_check_item_and_below">ఈ ఐటెమ్ మరియు దిగువన ఉన్నవన్నీ</string>
+  <string name="continuous_copy_check_same_type">ఈ రకానికి చెందిన అన్ని ఐటెమ్‌లు</string>
+  <string name="continuous_copy_check_scope">చెక్ బాక్స్ మార్చేవి</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">సేవ్ చేయండి, <xliff:g id="count" example="1">%1$s</xliff:g> అక్షరం</item>
+        <item quantity="other">సేవ్ చేయండి, <xliff:g id="count" example="1,234">%1$s</xliff:g> అక్షరాలు</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g>లో <xliff:g id="selected" example="15">%1$d</xliff:g> ఎంచుకోబడ్డాయి</string>
+  <string name="continuous_copy_started">కాపీ చేస్తోంది. ఆపడానికి స్క్రీన్‌ను తాకండి.</string>
+  <string name="continuous_copy_stopped_selected">కాపీ చేయడం ఆగింది, <xliff:g id="total" example="17">%2$d</xliff:g>లో <xliff:g id="selected" example="15">%1$d</xliff:g> ఎంచుకోబడ్డాయి</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">నేర్చుకున్న పదాలన్నింటినీ తొలగించాలా?</string>
+  <string name="shortcut_toggle_speech_dictionary">ప్రసంగ నిఘంటువును ఆన్ లేదా ఆఫ్ చేయండి</string>
+  <string name="speech_dictionary_now_off">ప్రసంగ నిఘంటువు ఆఫ్</string>
+  <string name="speech_dictionary_now_on">ప్రసంగ నిఘంటువు ఆన్</string>
+  <string name="title_pref_selector_per_app">ప్రతి యాప్‌లో రీడింగ్ కంట్రోల్‌ను గుర్తుంచుకోండి</string>
+  <string name="title_pref_speech_dictionary_on">ప్రసంగ నిఘంటువును ఉపయోగించండి</string>
+  <string name="shortcut_zoom_in">జూమ్ ఇన్ చేయండి</string>
+  <string name="shortcut_zoom_out">జూమ్ అవుట్ చేయండి</string>
 </resources>

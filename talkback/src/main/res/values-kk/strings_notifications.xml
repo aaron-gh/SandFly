@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Сөйлеумен бірдей</string>
     <string name="notification_stream_notification">Хабарландыру дыбысы</string>
     <string name="notification_stream_alarm">Оятқыш дыбыс деңгейі</string>
+    <string name="notification_history_tile_label">Хабарландыру тарихы</string>
 </resources>

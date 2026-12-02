@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">स्पिचसँग उही</string>
     <string name="notification_stream_notification">सूचना भोल्युम</string>
     <string name="notification_stream_alarm">अलार्म भोल्युम</string>
+    <string name="notification_history_tile_label">सूचना इतिहास</string>
 </resources>

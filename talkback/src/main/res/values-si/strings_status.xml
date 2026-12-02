@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">සතියේ දිනය</string>
     <string name="status_item_date">දිනය</string>
     <string name="status_item_week_number">සති අංකය</string>
+    <string name="status_data_ethernet">Ethernet හරහා දත්ත</string>
+    <string name="status_data_mobile">ජංගම දත්ත හරහා දත්ත</string>
+    <string name="status_data_none">දත්ත සම්බන්ධතාවක් නැත</string>
+    <string name="status_data_vpn">VPN හරහා දත්ත</string>
+    <string name="status_data_wifi">Wi-Fi හරහා දත්ත</string>
+    <string name="status_item_data_network">දත්ත ජාලය</string>
 </resources>

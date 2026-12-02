@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> perintah</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> perintah</item>
     </plurals>
+    <string name="command_add_quick_task">Tambahkan gerakan Tugas Cepat</string>
+    <string name="command_choose_quick_task">Pilih gerakan Tugas Cepat</string>
+    <string name="command_no_quick_tasks">Tidak ada gerakan Tugas Cepat</string>
+    <string name="command_remove_quick_task">Hapus dari Tugas Cepat</string>
 </resources>

@@ -430,4 +430,5 @@
     <string name="notification_stream_speech">Taka sama jak głośność mowy</string>
     <string name="notification_stream_notification">Głośność powiadomień</string>
     <string name="notification_stream_alarm">Głośność alarmu</string>
+    <string name="notification_history_tile_label">Historia powiadomień</string>
 </resources>

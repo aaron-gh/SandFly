@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টা কামাণ্ড</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g>টা কামাণ্ড</item>
     </plurals>
+    <string name="command_add_quick_task">দ্ৰুত কাৰ্যৰ নিৰ্দেশ যোগ কৰক</string>
+    <string name="command_choose_quick_task">দ্ৰুত কাৰ্যৰ নিৰ্দেশ বাছনি কৰক</string>
+    <string name="command_no_quick_tasks">দ্ৰুত কাৰ্যৰ কোনো নিৰ্দেশ নাই</string>
+    <string name="command_remove_quick_task">দ্ৰুত কাৰ্যৰ পৰা আঁতৰাওক</string>
 </resources>

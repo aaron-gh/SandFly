@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Hizketaren berbera</string>
     <string name="notification_stream_notification">Jakinarazpenen bolumena</string>
     <string name="notification_stream_alarm">Alarma bolumena</string>
+    <string name="notification_history_tile_label">Jakinarazpenen historia</string>
 </resources>

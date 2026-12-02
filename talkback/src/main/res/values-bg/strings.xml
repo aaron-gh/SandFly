@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Непрекъснато копиране</string>
     <string name="continuous_copy_save">Запазване</string>
+    <string name="continuous_copy_select_more">Избиране на още</string>
     <string name="continuous_copy_no_focus">Няма елемент на фокус</string>
     <string name="clipboard_history_select">Избиране</string>
     <string name="title_repeat_last_spoken_phrase_slower">Повтаряне на последната фраза по-бавно</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Отделни ефекти за този изход</string>
     <string name="document_edge_edit_no_cursor">Няма курсор в това поле</string>
     <string name="keycombo_record_dialog_keys">Записване на Enter, Backspace и Esc</string>
+  <string name="confirm_delete">Изтриване</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Да се изтрие ли <xliff:g id="count" example="1">%d</xliff:g> елемент?</item>
+        <item quantity="other">Да се изтрият ли всички <xliff:g id="count" example="12">%d</xliff:g> елемента?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Да се изтрие ли <xliff:g id="count" example="1">%d</xliff:g> елемент?</item>
+        <item quantity="other">Да се изтрият ли <xliff:g id="count" example="3">%d</xliff:g> елемента?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Този елемент</string>
+  <string name="continuous_copy_check_item_and_below">Този елемент и всички под него</string>
+  <string name="continuous_copy_check_same_type">Всички елементи от този тип</string>
+  <string name="continuous_copy_check_scope">Квадратчето за отметка променя</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Запазване, <xliff:g id="count" example="1">%1$s</xliff:g> знак</item>
+        <item quantity="other">Запазване, <xliff:g id="count" example="1,234">%1$s</xliff:g> знака</item>
+    </plurals>
+  <string name="continuous_copy_selected">Избрани: <xliff:g id="selected" example="15">%1$d</xliff:g> от <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Копира се. Докоснете екрана, за да спрете.</string>
+  <string name="continuous_copy_stopped_selected">Копирането е спряно, избрани: <xliff:g id="selected" example="15">%1$d</xliff:g> от <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Да се изтрият ли всички научени думи?</string>
+  <string name="shortcut_toggle_speech_dictionary">Включване или изключване на речника на речта</string>
+  <string name="speech_dictionary_now_off">Речникът на речта е изключен</string>
+  <string name="speech_dictionary_now_on">Речникът на речта е включен</string>
+  <string name="title_pref_selector_per_app">Запомняне на контролата за четене за всяко приложение</string>
+  <string name="title_pref_speech_dictionary_on">Използване на речника на речта</string>
+  <string name="shortcut_zoom_in">Увеличаване</string>
+  <string name="shortcut_zoom_out">Намаляване</string>
 </resources>

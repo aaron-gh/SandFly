@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Ярианыхтай адил</string>
     <string name="notification_stream_notification">Мэдэгдлийн дууны түвшин</string>
     <string name="notification_stream_alarm">Сэрүүлгийн дууны түвшин</string>
+    <string name="notification_history_tile_label">Мэдэгдлийн түүх</string>
 </resources>

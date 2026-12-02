@@ -194,7 +194,7 @@ The **Pronunciation** group has:
 - **Speak letters phonetically when typing**: for keyboard keys and letters you type or delete.
 - **Send long text a sentence at a time**: for speech engines that are slow to stop, such as Gryphon, so that a swipe stops long text at once. Many engines pause longer between sentences sent separately, so leave it off if your engine stops quickly. Off by default.
 - **Read line breaks as spaces**: reads text without the pauses at its line breaks. Off by default.
-- **Speech dictionary** and **Symbol dictionary**: see [](#speech-dictionary).
+- **Use speech dictionary**, **Speech dictionary** and **Symbol dictionary**: see [](#speech-dictionary).
 
 The two phonetic letter settings each have four choices:
 
@@ -218,6 +218,8 @@ To add an entry:
 Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown.
 
 **Import from file** and **Export to file** load and save the entries as a file. See [](#api-item-files).
+
+To speak text without the entries, such as to hear how the speech engine pronounces a word, turn off **Speech** > **Use speech dictionary**. The entries are kept. The **Turn speech dictionary on or off** command, in the **Speech** category, turns the setting on or off and announces "Speech dictionary on" or "Speech dictionary off". The symbol dictionary still applies while the speech dictionary is off.
 
 The braille dictionary, for braille displays, is in braille settings. See [](#braille).
 
@@ -270,7 +272,7 @@ The screen doesn't time out while SandFly speaks, and the screen timeout starts 
 The **Speech history** command, in the **Reading** group of commands, opens a list of the last 100 texts SandFly spoke, newest first.
 
 - Choose a text for **Copy**, and for **Show all** when the list shortens the text.
-- **Clear history**, at the end of the list, removes every text.
+- **Clear history**, at the end of the list, removes every text, after you confirm when there is more than one.
 
 The history is kept in memory only, is never saved or logged, and is cleared when SandFly turns off. It doesn't include speech while a password field has focus, or speech while the list is open. Each text is kept to 2,000 characters.
 

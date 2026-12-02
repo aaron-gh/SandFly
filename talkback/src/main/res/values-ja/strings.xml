@@ -2357,6 +2357,7 @@
     </plurals>
     <string name="title_continuous_copy">連続コピー</string>
     <string name="continuous_copy_save">保存</string>
+    <string name="continuous_copy_select_more">さらに選択</string>
     <string name="continuous_copy_no_focus">フォーカスされている項目がありません</string>
     <string name="clipboard_history_select">選択</string>
     <string name="title_repeat_last_spoken_phrase_slower">最後に読み上げたフレーズをゆっくり繰り返す</string>
@@ -3019,4 +3020,29 @@
     <string name="title_pref_speech_equalizer_output_separate">この出力に個別のエフェクトを使用</string>
     <string name="document_edge_edit_no_cursor">このフィールドにはカーソルがありません</string>
     <string name="keycombo_record_dialog_keys">Enter、Backspace、Esc を記録</string>
+  <string name="confirm_delete">削除</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> 件のアイテムをすべて削除しますか？</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> 件のアイテムを削除しますか？</item>
+    </plurals>
+  <string name="continuous_copy_check_item">このアイテム</string>
+  <string name="continuous_copy_check_item_and_below">このアイテムとその下のすべて</string>
+  <string name="continuous_copy_check_same_type">この種類のすべてのアイテム</string>
+  <string name="continuous_copy_check_scope">チェックボックスの変更対象</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">保存（<xliff:g id="count" example="1,234">%1$s</xliff:g> 文字）</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> 件中 <xliff:g id="selected" example="15">%1$d</xliff:g> 件を選択</string>
+  <string name="continuous_copy_started">コピー中です。停止するには画面に触れてください。</string>
+  <string name="continuous_copy_stopped_selected">コピーを停止しました。<xliff:g id="total" example="17">%2$d</xliff:g> 件中 <xliff:g id="selected" example="15">%1$d</xliff:g> 件を選択</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">学習したすべての単語を削除しますか？</string>
+  <string name="shortcut_toggle_speech_dictionary">読み上げ辞書の ON / OFF を切り替える</string>
+  <string name="speech_dictionary_now_off">読み上げ辞書: オフ</string>
+  <string name="speech_dictionary_now_on">読み上げ辞書: オン</string>
+  <string name="title_pref_selector_per_app">アプリごとに読み上げコントロールを記憶</string>
+  <string name="title_pref_speech_dictionary_on">読み上げ辞書を使用</string>
+  <string name="shortcut_zoom_in">拡大</string>
+  <string name="shortcut_zoom_out">縮小</string>
 </resources>

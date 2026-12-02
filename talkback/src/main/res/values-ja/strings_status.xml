@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">曜日</string>
     <string name="status_item_date">日付</string>
     <string name="status_item_week_number">週番号</string>
+    <string name="status_data_ethernet">イーサネット経由のデータ通信</string>
+    <string name="status_data_mobile">モバイルデータ経由のデータ通信</string>
+    <string name="status_data_none">データ接続なし</string>
+    <string name="status_data_vpn">VPN 経由のデータ通信</string>
+    <string name="status_data_wifi">Wi-Fi 経由のデータ通信</string>
+    <string name="status_item_data_network">データ ネットワーク</string>
 </resources>

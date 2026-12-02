@@ -2401,6 +2401,7 @@
     </plurals>
     <string name="title_continuous_copy">النسخ المتواصل</string>
     <string name="continuous_copy_save">حفظ</string>
+    <string name="continuous_copy_select_more">تحديد المزيد</string>
     <string name="continuous_copy_no_focus">لا يوجد عنصر محلّ التركيز</string>
     <string name="clipboard_history_select">تحديد</string>
     <string name="title_repeat_last_spoken_phrase_slower">تكرار آخر عبارة محكية بشكل أبطأ</string>
@@ -3078,4 +3079,44 @@
     <string name="title_pref_speech_equalizer_output_separate">تأثيرات منفصلة لهذا الإخراج</string>
     <string name="document_edge_edit_no_cursor">لا يوجد مؤشر في هذا الحقل</string>
     <string name="keycombo_record_dialog_keys">تسجيل Enter وBackspace وEscape</string>
+  <string name="confirm_delete">حذف</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="zero">هل تريد حذف <xliff:g id="count" example="12">%d</xliff:g> عنصر؟</item>
+        <item quantity="one">هل تريد حذف <xliff:g id="count" example="1">%d</xliff:g> عنصر؟</item>
+        <item quantity="two">هل تريد حذف جميع العناصر البالغ عددها <xliff:g id="count" example="12">%d</xliff:g>؟</item>
+        <item quantity="few">هل تريد حذف جميع العناصر البالغ عددها <xliff:g id="count" example="12">%d</xliff:g>؟</item>
+        <item quantity="many">هل تريد حذف جميع العناصر البالغ عددها <xliff:g id="count" example="12">%d</xliff:g>؟</item>
+        <item quantity="other">هل تريد حذف جميع العناصر البالغ عددها <xliff:g id="count" example="12">%d</xliff:g>؟</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="zero">هل تريد حذف <xliff:g id="count" example="3">%d</xliff:g> عنصر؟</item>
+        <item quantity="one">هل تريد حذف <xliff:g id="count" example="1">%d</xliff:g> عنصر؟</item>
+        <item quantity="two">هل تريد حذف <xliff:g id="count" example="3">%d</xliff:g> عنصرين؟</item>
+        <item quantity="few">هل تريد حذف <xliff:g id="count" example="3">%d</xliff:g> عناصر؟</item>
+        <item quantity="many">هل تريد حذف <xliff:g id="count" example="3">%d</xliff:g> عنصرًا؟</item>
+        <item quantity="other">هل تريد حذف <xliff:g id="count" example="3">%d</xliff:g> عنصر؟</item>
+    </plurals>
+  <string name="continuous_copy_check_item">هذا العنصر</string>
+  <string name="continuous_copy_check_item_and_below">هذا العنصر وكل العناصر التالية</string>
+  <string name="continuous_copy_check_same_type">كل العناصر من هذا النوع</string>
+  <string name="continuous_copy_check_scope">ما يغيّره مربع الاختيار</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="zero">حفظ، <xliff:g id="count" example="1,234">%1$s</xliff:g> حرف</item>
+        <item quantity="one">حفظ، <xliff:g id="count" example="1">%1$s</xliff:g> حرف</item>
+        <item quantity="two">حفظ، <xliff:g id="count" example="1,234">%1$s</xliff:g> حرفان</item>
+        <item quantity="few">حفظ، <xliff:g id="count" example="1,234">%1$s</xliff:g> أحرف</item>
+        <item quantity="many">حفظ، <xliff:g id="count" example="1,234">%1$s</xliff:g> حرفًا</item>
+        <item quantity="other">حفظ، <xliff:g id="count" example="1,234">%1$s</xliff:g> حرف</item>
+    </plurals>
+  <string name="continuous_copy_selected">تم تحديد <xliff:g id="selected" example="15">%1$d</xliff:g> من <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">جارٍ النسخ. المس الشاشة للإيقاف.</string>
+  <string name="continuous_copy_stopped_selected">توقف النسخ، تم تحديد <xliff:g id="selected" example="15">%1$d</xliff:g> من <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">هل تريد حذف كل الكلمات المكتسبة؟</string>
+  <string name="shortcut_toggle_speech_dictionary">تفعيل قاموس النطق أو إيقافه</string>
+  <string name="speech_dictionary_now_off">إيقاف قاموس النطق</string>
+  <string name="speech_dictionary_now_on">تفعيل قاموس النطق</string>
+  <string name="title_pref_selector_per_app">تذكُّر عنصر التحكّم في القراءة في كل تطبيق</string>
+  <string name="title_pref_speech_dictionary_on">استخدام قاموس النطق</string>
+  <string name="shortcut_zoom_in">تكبير</string>
+  <string name="shortcut_zoom_out">تصغير</string>
 </resources>

@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Asteko eguna</string>
     <string name="status_item_date">Data</string>
     <string name="status_item_week_number">Astearen zenbakia</string>
+    <string name="status_data_ethernet">Datuak Ethernet bidez</string>
+    <string name="status_data_mobile">Datuak sare mugikorraren bidez</string>
+    <string name="status_data_none">Ez dago datu-konexiorik</string>
+    <string name="status_data_vpn">Datuak VPN bidez</string>
+    <string name="status_data_wifi">Datuak wifi bidez</string>
+    <string name="status_item_data_network">Datu-sarea</string>
 </resources>

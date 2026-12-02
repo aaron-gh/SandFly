@@ -420,4 +420,5 @@
     <string name="notification_stream_speech">Come la voce</string>
     <string name="notification_stream_notification">Volume delle notifiche</string>
     <string name="notification_stream_alarm">Volume sveglia</string>
+    <string name="notification_history_tile_label">Cronologia delle notifiche</string>
 </resources>

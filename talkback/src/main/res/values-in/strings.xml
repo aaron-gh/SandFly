@@ -2339,6 +2339,7 @@
     </plurals>
     <string name="title_continuous_copy">Salin berkelanjutan</string>
     <string name="continuous_copy_save">Simpan</string>
+    <string name="continuous_copy_select_more">Pilih lagi</string>
     <string name="continuous_copy_no_focus">Tidak ada item yang difokuskan</string>
     <string name="title_repeat_last_spoken_phrase_slower">Ulangi frasa yang terakhir diucapkan lebih lambat</string>
     <string name="title_sheets_edit_cell">Edit sel</string>
@@ -3021,4 +3022,29 @@
     <string name="title_pref_speech_equalizer_output_separate">Efek terpisah untuk output ini</string>
     <string name="document_edge_edit_no_cursor">Tidak ada kursor di kolom ini</string>
     <string name="keycombo_record_dialog_keys">Rekam Enter, Backspace, dan Esc</string>
+  <string name="confirm_delete">Hapus</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">Hapus semua <xliff:g id="count" example="12">%d</xliff:g> item?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">Hapus <xliff:g id="count" example="3">%d</xliff:g> item?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Item ini</string>
+  <string name="continuous_copy_check_item_and_below">Item ini dan semua di bawahnya</string>
+  <string name="continuous_copy_check_same_type">Semua item jenis ini</string>
+  <string name="continuous_copy_check_scope">Perubahan kotak centang</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">Simpan, <xliff:g id="count" example="1,234">%1$s</xliff:g> karakter</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> dari <xliff:g id="total" example="17">%2$d</xliff:g> dipilih</string>
+  <string name="continuous_copy_started">Menyalin. Sentuh layar untuk berhenti.</string>
+  <string name="continuous_copy_stopped_selected">Penyalinan dihentikan, <xliff:g id="selected" example="15">%1$d</xliff:g> dari <xliff:g id="total" example="17">%2$d</xliff:g> dipilih</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Hapus semua kata yang dipelajari?</string>
+  <string name="shortcut_toggle_speech_dictionary">Aktifkan atau nonaktifkan kamus ucapan</string>
+  <string name="speech_dictionary_now_off">Kamus ucapan nonaktif</string>
+  <string name="speech_dictionary_now_on">Kamus ucapan aktif</string>
+  <string name="title_pref_selector_per_app">Ingat kontrol pembacaan di setiap aplikasi</string>
+  <string name="title_pref_speech_dictionary_on">Gunakan kamus ucapan</string>
+  <string name="shortcut_zoom_in">Perbesar</string>
+  <string name="shortcut_zoom_out">Perkecil</string>
 </resources>

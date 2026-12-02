@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">요일</string>
     <string name="status_item_date">날짜</string>
     <string name="status_item_week_number">주차</string>
+    <string name="status_data_ethernet">이더넷으로 데이터 사용</string>
+    <string name="status_data_mobile">모바일 데이터로 데이터 사용</string>
+    <string name="status_data_none">데이터 연결 없음</string>
+    <string name="status_data_vpn">VPN으로 데이터 사용</string>
+    <string name="status_data_wifi">Wi-Fi로 데이터 사용</string>
+    <string name="status_item_data_network">데이터 네트워크</string>
 </resources>

@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Usuku lweviki</string>
     <string name="status_item_date">Usuku lwenyanga</string>
     <string name="status_item_week_number">Inombolo yeviki</string>
+    <string name="status_data_ethernet">Idatha nge-Ethernet</string>
+    <string name="status_data_mobile">Idatha ngedatha yeselula</string>
+    <string name="status_data_none">Alukho uxhumano lwedatha</string>
+    <string name="status_data_vpn">Idatha nge-VPN</string>
+    <string name="status_data_wifi">Idatha nge-Wi-Fi</string>
+    <string name="status_item_data_network">Inethiwekhi yedatha</string>
 </resources>

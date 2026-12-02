@@ -95,4 +95,8 @@
         <item quantity="one">명령 <xliff:g id="count" example="1">%d</xliff:g>개</item>
         <item quantity="other">명령 <xliff:g id="count" example="12">%d</xliff:g>개</item>
     </plurals>
+    <string name="command_add_quick_task">빠른 작업 동작 추가</string>
+    <string name="command_choose_quick_task">빠른 작업 동작 선택</string>
+    <string name="command_no_quick_tasks">빠른 작업 동작 없음</string>
+    <string name="command_remove_quick_task">빠른 작업에서 삭제</string>
 </resources>

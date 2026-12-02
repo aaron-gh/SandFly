@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> εντολή</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> εντολές</item>
     </plurals>
+    <string name="command_add_quick_task">Προσθήκη κίνησης Γρήγορων εργασιών</string>
+    <string name="command_choose_quick_task">Επιλογή κίνησης Γρήγορων εργασιών</string>
+    <string name="command_no_quick_tasks">Χωρίς κινήσεις Γρήγορων εργασιών</string>
+    <string name="command_remove_quick_task">Κατάργηση από τις Γρήγορες εργασίες</string>
 </resources>

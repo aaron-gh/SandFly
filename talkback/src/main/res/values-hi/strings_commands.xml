@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> निर्देश</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> निर्देश</item>
     </plurals>
+    <string name="command_add_quick_task">त्वरित कार्य जेस्चर जोड़ें</string>
+    <string name="command_choose_quick_task">त्वरित कार्य जेस्चर चुनें</string>
+    <string name="command_no_quick_tasks">कोई त्वरित कार्य जेस्चर नहीं</string>
+    <string name="command_remove_quick_task">त्वरित कार्य से हटाएं</string>
 </resources>

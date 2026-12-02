@@ -35,6 +35,7 @@ import com.google.android.accessibility.braille.common.BrailleUserPreferences
 import com.google.android.accessibility.braille.common.BrailleUtils
 import com.google.android.accessibility.braille.common.DisplayKeyOverrides
 import com.google.android.accessibility.braille.common.TouchDots
+import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code
 import com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils
 import com.google.android.accessibility.braille.interfaces.BrailleCharacter
 import com.google.android.accessibility.braille.interfaces.BrailleWord
@@ -75,6 +76,8 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * - Find: the cells are read as uncontracted braille, as in app search, and form the text that Find
  *   text, Find next text and Find previous text look for on the screen. Right with one finger
  *   types a space, left deletes, up or right with two fingers finds.
+ *   In app search and Find, the braille keyboard's Switch to next braille table gesture changes the
+ *   language.
  * - Recording one cell for the Braille commands screen.
  *
  * The braille keyboard's Next braille mode gesture goes from braille commands to app search, then
@@ -331,15 +334,8 @@ class BrailleScreenInput(
       speak(service.getString(R.string.braille_app_not_available))
       return false
     }
-    val code = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(service)
     translator =
-      try {
-        BrailleUserPreferences.readTranslatorFactory(service)
-          .create(service, code.name, /* contractedMode= */ false)
-      } catch (e: RuntimeException) {
-        LogUtils.e(TAG, "No braille translator for %s: %s", code, e)
-        null
-      }
+      createTranslator(BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(service))
     if (translator == null) {
       speak(service.getString(R.string.braille_app_not_available))
       return false
@@ -357,15 +353,7 @@ class BrailleScreenInput(
         service,
         inputCallback,
         size,
-        BrailleInputOptions.builder()
-          .setReverseDots(BrailleUserPreferences.readReverseDotsMode(service))
-          .setFlipDotsVertically(BrailleUserPreferences.readFlipDotsVertically(service))
-          .setBrailleType(BrailleUserPreferences.getCurrentTypingLanguageType(service))
-          .setSlateLayout(
-            BrailleInputOptions.SlateLayout.of(BrailleUserPreferences.readLayoutMode(service))
-          )
-          .setTutorialMode(false)
-          .build(),
+        inputOptions(),
         isTabletop(orientator),
       )
     view.setAccumulationMode(BrailleUserPreferences.readAccumulateMode(service))
@@ -398,6 +386,58 @@ class BrailleScreenInput(
     enter(newMode)
     return true
   }
+
+  private fun createTranslator(code: Code): BrailleTranslator? =
+    try {
+      BrailleUserPreferences.readTranslatorFactory(service)
+        .create(service, code.name, /* contractedMode= */ false)
+    } catch (e: RuntimeException) {
+      LogUtils.e(TAG, "No braille translator for %s: %s", code, e)
+      null
+    }
+
+  private fun inputOptions(): BrailleInputOptions =
+    BrailleInputOptions.builder()
+      .setReverseDots(BrailleUserPreferences.readReverseDotsMode(service))
+      .setFlipDotsVertically(BrailleUserPreferences.readFlipDotsVertically(service))
+      .setBrailleType(BrailleUserPreferences.getCurrentTypingLanguageType(service))
+      .setSlateLayout(
+        BrailleInputOptions.SlateLayout.of(BrailleUserPreferences.readLayoutMode(service))
+      )
+      .setTutorialMode(false)
+      .build()
+
+  /**
+   * Changes to the next of the braille keyboard's languages, as its Switch to next braille table
+   * gesture does, and clears the cells typed in the language before.
+   */
+  private fun nextTable() {
+    restartIdleTimer()
+    val current = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(service)
+    val next = BrailleUserPreferences.getNextInputCode(service)
+    val nextTranslator = createTranslator(next) ?: return
+    // Contracted braille stays as it was with each language on the braille keyboard.
+    val contracted = BrailleUserPreferences.readContractedMode(service)
+    BrailleUserPreferences.writeContractedModeForCode(service, current, contracted)
+    BrailleUserPreferences.writeContractedMode(
+      service,
+      BrailleUserPreferences.readContractedModeForCode(service, next, contracted),
+    )
+    BrailleUserPreferences.writeCurrentActiveInputCode(service, next)
+    translator = nextTranslator
+    inputView?.setOptions(inputOptions())
+    cells.clear()
+    findWords.clear()
+    if (mode == Mode.APPS) search.shorten("")
+    speak(
+      service.getString(R.string.switch_to_language_announcement, next.getUserFacingName(service))
+    )
+  }
+
+  /** Whether [gesture] is the braille keyboard's Switch to next braille table gesture. */
+  private fun isNextTableGesture(gesture: Gesture): Boolean =
+    BrailleImeGestureAction.getAction(service, gesture)
+      .contains(BrailleImeAction.NEXT_BRAILLE_TABLE)
 
   /** Changes to [newMode] and says it, unless [quiet]. */
   private fun enter(newMode: Mode, quiet: Boolean = false) {
@@ -558,6 +598,9 @@ class BrailleScreenInput(
       }
     }
 
+  /** Whether the cells are read as text in the braille keyboard's language: app search and Find. */
+  private fun typesText(): Boolean = mode == Mode.APPS || mode == Mode.FIND
+
   /** Whether [gesture] is the braille keyboard's Next braille mode gesture. */
   private fun isNextModeGesture(gesture: Gesture): Boolean =
     BrailleImeGestureAction.getAction(service, gesture).contains(BrailleImeAction.NEXT_BRAILLE_MODE)
@@ -591,6 +634,10 @@ class BrailleScreenInput(
       }
 
       override fun onSwipeProduced(swipe: Swipe): Boolean {
+        if (typesText() && isNextTableGesture(swipe)) {
+          nextTable()
+          return true
+        }
         if (mode == Mode.FIND) return onFindSwipe(swipe)
         if (swipe.touchCount == 2 && swipe.direction == Swipe.Direction.DOWN) {
           cancel()
@@ -618,6 +665,10 @@ class BrailleScreenInput(
       }
 
       override fun onDotHoldAndDotSwipe(dotHoldSwipe: DotHoldSwipe): Boolean {
+        if (typesText() && isNextTableGesture(dotHoldSwipe)) {
+          nextTable()
+          return true
+        }
         // Find goes back to braille commands, as Next braille mode goes on from them.
         if (mode == Mode.RECORD || !isNextModeGesture(dotHoldSwipe)) return false
         nextMode()

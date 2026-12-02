@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> команда</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> команда</item>
     </plurals>
+    <string name="command_add_quick_task">Ыкчам тапшырмалар жаңсоосун кошуу</string>
+    <string name="command_choose_quick_task">Ыкчам тапшырмалар жаңсоосун тандоо</string>
+    <string name="command_no_quick_tasks">Ыкчам тапшырмалар жаңсоолору жок</string>
+    <string name="command_remove_quick_task">Ыкчам тапшырмалардан алып салуу</string>
 </resources>

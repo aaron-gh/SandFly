@@ -2380,6 +2380,7 @@
     </plurals>
     <string name="title_continuous_copy">Бесперапыннае капіраванне</string>
     <string name="continuous_copy_save">Захаваць</string>
+    <string name="continuous_copy_select_more">Выбраць яшчэ</string>
     <string name="continuous_copy_no_focus">Ніводзін элемент не ў фокусе</string>
     <string name="clipboard_history_select">Выбраць</string>
     <string name="title_repeat_last_spoken_phrase_slower">Паўтарыць апошнюю фразу павольней</string>
@@ -3051,4 +3052,38 @@
     <string name="title_pref_speech_equalizer_output_separate">Асобныя эфекты для гэтага вываду</string>
     <string name="document_edge_edit_no_cursor">У гэтым полі няма курсора</string>
     <string name="keycombo_record_dialog_keys">Запісваць Enter, Backspace і Esc</string>
+  <string name="confirm_delete">Выдаліць</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Выдаліць <xliff:g id="count" example="1">%d</xliff:g> элемент?</item>
+        <item quantity="few">Выдаліць усе <xliff:g id="count" example="12">%d</xliff:g> элементы?</item>
+        <item quantity="many">Выдаліць усе <xliff:g id="count" example="12">%d</xliff:g> элементаў?</item>
+        <item quantity="other">Выдаліць усе <xliff:g id="count" example="12">%d</xliff:g> элемента?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Выдаліць <xliff:g id="count" example="1">%d</xliff:g> элемент?</item>
+        <item quantity="few">Выдаліць <xliff:g id="count" example="3">%d</xliff:g> элементы?</item>
+        <item quantity="many">Выдаліць <xliff:g id="count" example="3">%d</xliff:g> элементаў?</item>
+        <item quantity="other">Выдаліць <xliff:g id="count" example="3">%d</xliff:g> элемента?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Гэты элемент</string>
+  <string name="continuous_copy_check_item_and_below">Гэты элемент і ўсе ніжэй</string>
+  <string name="continuous_copy_check_same_type">Усе элементы гэтага тыпу</string>
+  <string name="continuous_copy_check_scope">Што мяняе поле для птушкі</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Захаваць, <xliff:g id="count" example="1">%1$s</xliff:g> сімвал</item>
+        <item quantity="few">Захаваць, <xliff:g id="count" example="1,234">%1$s</xliff:g> сімвалы</item>
+        <item quantity="many">Захаваць, <xliff:g id="count" example="1,234">%1$s</xliff:g> сімвалаў</item>
+        <item quantity="other">Захаваць, <xliff:g id="count" example="1,234">%1$s</xliff:g> сімвала</item>
+    </plurals>
+  <string name="continuous_copy_selected">Выбрана <xliff:g id="selected" example="15">%1$d</xliff:g> з <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Капіраванне. Дакраніцеся да экрана, каб спыніць.</string>
+  <string name="continuous_copy_stopped_selected">Капіраванне спынена, выбрана <xliff:g id="selected" example="15">%1$d</xliff:g> з <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Выдаліць усе вывучаныя словы?</string>
+  <string name="shortcut_toggle_speech_dictionary">Уключыць або выключыць слоўнік маўлення</string>
+  <string name="speech_dictionary_now_off">Слоўнік маўлення выключаны</string>
+  <string name="speech_dictionary_now_on">Слоўнік маўлення ўключаны</string>
+  <string name="title_pref_selector_per_app">Запамінаць элемент кіравання чытаннем для кожнай праграмы</string>
+  <string name="title_pref_speech_dictionary_on">Выкарыстоўваць слоўнік маўлення</string>
+  <string name="shortcut_zoom_in">Павялічыць</string>
+  <string name="shortcut_zoom_out">Паменшыць</string>
 </resources>

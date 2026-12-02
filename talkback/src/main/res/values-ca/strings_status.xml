@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Dia de la setmana</string>
     <string name="status_item_date">Data</string>
     <string name="status_item_week_number">Número de setmana</string>
+    <string name="status_data_ethernet">Dades per Ethernet</string>
+    <string name="status_data_mobile">Dades per xarxa mòbil</string>
+    <string name="status_data_none">Cap connexió de dades</string>
+    <string name="status_data_vpn">Dades per VPN</string>
+    <string name="status_data_wifi">Dades per Wi‑Fi</string>
+    <string name="status_item_data_network">Xarxa de dades</string>
 </resources>

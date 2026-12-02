@@ -165,6 +165,7 @@ import com.google.android.accessibility.talkback.dictation.AiDictation;
 import com.google.android.accessibility.talkback.directtouch.DirectTouchController;
 import com.google.android.accessibility.talkback.doubletaptaps.DoubleTapTapsApps;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
+import com.google.android.accessibility.talkback.speechdictionary.SpeechDictionary;
 import com.google.android.accessibility.talkback.speechhistory.SpeechHistoryFragment;
 import com.google.android.accessibility.talkback.granularediting.CharacterCount;
 import com.google.android.accessibility.talkback.granularediting.TextFieldContents;
@@ -627,6 +628,7 @@ public class GestureController {
     R.string.shortcut_value_toggle_equalizer,
     R.string.shortcut_value_toggle_switch_languages,
     R.string.shortcut_value_toggle_identify_languages_from_words,
+    R.string.shortcut_value_toggle_speech_dictionary,
     R.string.shortcut_value_speech_pitch_decrease,
     R.string.shortcut_value_speech_pitch_increase,
     R.string.shortcut_value_speech_rate_decrease,
@@ -1858,6 +1860,12 @@ public class GestureController {
               on
                   ? R.string.identify_languages_from_words_now_on
                   : R.string.identify_languages_from_words_now_off));
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_speech_dictionary))) {
+      boolean on =
+          SpeechDictionary.toggle(service, SharedPreferencesUtils.getSharedPreferences(service));
+      speak(
+          service.getString(
+              on ? R.string.speech_dictionary_now_on : R.string.speech_dictionary_now_off));
     } else if (SandflyAi.getFeatures() != null
         && action.equals(service.getString(R.string.shortcut_value_ai_agent))) {
       SandflyAi.getFeatures().startAgent(service);

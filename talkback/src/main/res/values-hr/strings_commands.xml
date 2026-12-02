@@ -96,4 +96,8 @@
         <item quantity="few"><xliff:g id="count" example="12">%d</xliff:g> naredbe</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> naredbi</item>
     </plurals>
+    <string name="command_add_quick_task">Dodaj pokret za Brze zadatke</string>
+    <string name="command_choose_quick_task">Odaberi pokret za Brze zadatke</string>
+    <string name="command_no_quick_tasks">Nema pokreta za Brze zadatke</string>
+    <string name="command_remove_quick_task">Ukloni iz Brzih zadataka</string>
 </resources>

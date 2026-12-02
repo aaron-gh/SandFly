@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Kontinuerlig kopiering</string>
     <string name="continuous_copy_save">Spara</string>
+    <string name="continuous_copy_select_more">Markera fler</string>
     <string name="continuous_copy_no_focus">Inget objekt har fokus</string>
     <string name="clipboard_history_select">Markera</string>
     <string name="title_repeat_last_spoken_phrase_slower">Upprepa det senaste som lästes upp långsammare</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Separata effekter för den här utgången</string>
     <string name="document_edge_edit_no_cursor">Ingen markör i det här fältet</string>
     <string name="keycombo_record_dialog_keys">Spela in Retur, Backsteg och Esc</string>
+  <string name="confirm_delete">Ta bort</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Ta bort <xliff:g id="count" example="1">%d</xliff:g> objekt?</item>
+        <item quantity="other">Ta bort alla <xliff:g id="count" example="12">%d</xliff:g> objekt?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Ta bort <xliff:g id="count" example="1">%d</xliff:g> objekt?</item>
+        <item quantity="other">Ta bort <xliff:g id="count" example="3">%d</xliff:g> objekt?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Det här objektet</string>
+  <string name="continuous_copy_check_item_and_below">Det här objektet och alla nedanför</string>
+  <string name="continuous_copy_check_same_type">Alla objekt av den här typen</string>
+  <string name="continuous_copy_check_scope">Kryssrutan ändrar</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Spara, <xliff:g id="count" example="1">%1$s</xliff:g> tecken</item>
+        <item quantity="other">Spara, <xliff:g id="count" example="1,234">%1$s</xliff:g> tecken</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> av <xliff:g id="total" example="17">%2$d</xliff:g> markerade</string>
+  <string name="continuous_copy_started">Kopierar. Tryck på skärmen för att stoppa.</string>
+  <string name="continuous_copy_stopped_selected">Kopieringen stoppad, <xliff:g id="selected" example="15">%1$d</xliff:g> av <xliff:g id="total" example="17">%2$d</xliff:g> markerade</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Ta bort alla inlärda ord?</string>
+  <string name="shortcut_toggle_speech_dictionary">Slå på eller av talordlistan</string>
+  <string name="speech_dictionary_now_off">Talordlista av</string>
+  <string name="speech_dictionary_now_on">Talordlista på</string>
+  <string name="title_pref_selector_per_app">Kom ihåg läskontrollen i varje app</string>
+  <string name="title_pref_speech_dictionary_on">Använd talordlista</string>
+  <string name="shortcut_zoom_in">Zooma in</string>
+  <string name="shortcut_zoom_out">Zooma ut</string>
 </resources>

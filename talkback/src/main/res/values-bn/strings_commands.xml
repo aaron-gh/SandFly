@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টি কমান্ড</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g>টি কমান্ড</item>
     </plurals>
+    <string name="command_add_quick_task">দ্রুত কাজের জেসচার যোগ করুন</string>
+    <string name="command_choose_quick_task">দ্রুত কাজের জেসচার বেছে নিন</string>
+    <string name="command_no_quick_tasks">দ্রুত কাজের কোনও জেসচার নেই</string>
+    <string name="command_remove_quick_task">দ্রুত কাজ থেকে সরান</string>
 </resources>

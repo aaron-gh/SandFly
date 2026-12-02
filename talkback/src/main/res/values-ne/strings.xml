@@ -2365,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">निरन्तर कपी</string>
     <string name="continuous_copy_save">सेभ गर्नुहोस्</string>
+    <string name="continuous_copy_select_more">थप चयन गर्नुहोस्</string>
     <string name="continuous_copy_no_focus">कुनै वस्तुमा फोकस छैन</string>
     <string name="clipboard_history_select">चयन गर्नुहोस्</string>
     <string name="title_repeat_last_spoken_phrase_slower">पछिल्लो पटक बोलिएको वाक्यांश ढिलो गरी दोहोर्‍याउनुहोस्</string>
@@ -3030,4 +3031,32 @@
     <string name="title_pref_speech_equalizer_output_separate">यो आउटपुटका लागि छुट्टै प्रभावहरू</string>
     <string name="document_edge_edit_no_cursor">यो क्षेत्रमा कर्सर छैन</string>
     <string name="keycombo_record_dialog_keys">Enter, Backspace र Escape रेकर्ड गर्नुहोस्</string>
+  <string name="confirm_delete">मेटाउनुहोस्</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> वस्तु मेटाउने हो?</item>
+        <item quantity="other">सबै <xliff:g id="count" example="12">%d</xliff:g> वस्तुहरू मेटाउने हो?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> वस्तु मेटाउने हो?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> वस्तुहरू मेटाउने हो?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">यो वस्तु</string>
+  <string name="continuous_copy_check_item_and_below">यो वस्तु र तलका सबै</string>
+  <string name="continuous_copy_check_same_type">यस प्रकारका सबै वस्तुहरू</string>
+  <string name="continuous_copy_check_scope">जाँच बाकसले परिवर्तन गर्ने</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">सेभ गर्नुहोस्, <xliff:g id="count" example="1">%1$s</xliff:g> वर्ण</item>
+        <item quantity="other">सेभ गर्नुहोस्, <xliff:g id="count" example="1,234">%1$s</xliff:g> वर्ण</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> मध्ये <xliff:g id="selected" example="15">%1$d</xliff:g> चयन गरियो</string>
+  <string name="continuous_copy_started">कपी गर्दै। रोक्न स्क्रिन छुनुहोस्।</string>
+  <string name="continuous_copy_stopped_selected">कपी रोकियो, <xliff:g id="total" example="17">%2$d</xliff:g> मध्ये <xliff:g id="selected" example="15">%1$d</xliff:g> चयन गरियो</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">सिकेका सबै शब्दहरू मेटाउने हो?</string>
+  <string name="shortcut_toggle_speech_dictionary">वाचन शब्दकोश अन वा अफ गर्नुहोस्</string>
+  <string name="speech_dictionary_now_off">वाचन शब्दकोश अफ</string>
+  <string name="speech_dictionary_now_on">वाचन शब्दकोश अन</string>
+  <string name="title_pref_selector_per_app">हरेक एपमा रिडिङ कन्ट्रोल याद राख्नुहोस्</string>
+  <string name="title_pref_speech_dictionary_on">वाचन शब्दकोश प्रयोग गर्नुहोस्</string>
+  <string name="shortcut_zoom_in">जुम इन गर्नुहोस्</string>
+  <string name="shortcut_zoom_out">जुम आउट गर्नुहोस्</string>
 </resources>

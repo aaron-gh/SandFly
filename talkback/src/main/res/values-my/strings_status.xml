@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">ရက်သတ္တပတ်ရှိ နေ့</string>
     <string name="status_item_date">ရက်စွဲ</string>
     <string name="status_item_week_number">အပတ် နံပါတ်</string>
+    <string name="status_data_ethernet">Ethernet မှတစ်ဆင့် ဒေတာ</string>
+    <string name="status_data_mobile">မိုဘိုင်းဒေတာမှတစ်ဆင့် ဒေတာ</string>
+    <string name="status_data_none">ဒေတာချိတ်ဆက်မှု မရှိပါ</string>
+    <string name="status_data_vpn">VPN မှတစ်ဆင့် ဒေတာ</string>
+    <string name="status_data_wifi">Wi-Fi မှတစ်ဆင့် ဒေတာ</string>
+    <string name="status_item_data_network">ဒေတာကွန်ရက်</string>
 </resources>

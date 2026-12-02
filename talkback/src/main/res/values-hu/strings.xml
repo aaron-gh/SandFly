@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Folyamatos másolás</string>
     <string name="continuous_copy_save">Mentés</string>
+    <string name="continuous_copy_select_more">Továbbiak kijelölése</string>
     <string name="continuous_copy_no_focus">Egy elem sincs fókuszban</string>
     <string name="clipboard_history_select">Kijelölés</string>
     <string name="title_repeat_last_spoken_phrase_slower">Az utolsó felolvasott mondat ismétlése lassabban</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Külön effektusok ehhez a kimenethez</string>
     <string name="document_edge_edit_no_cursor">Ebben a mezőben nincs kurzor</string>
     <string name="keycombo_record_dialog_keys">Enter, Backspace és Esc rögzítése</string>
+  <string name="confirm_delete">Törlés</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> elem törlése?</item>
+        <item quantity="other">Az összes elem (<xliff:g id="count" example="12">%d</xliff:g>) törlése?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> elem törlése?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> elem törlése?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Ez az elem</string>
+  <string name="continuous_copy_check_item_and_below">Ez az elem és az összes alatta lévő</string>
+  <string name="continuous_copy_check_same_type">Az összes ilyen típusú elem</string>
+  <string name="continuous_copy_check_scope">A jelölőnégyzet által módosított elemek</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Mentés, <xliff:g id="count" example="1">%1$s</xliff:g> karakter</item>
+        <item quantity="other">Mentés, <xliff:g id="count" example="1,234">%1$s</xliff:g> karakter</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g> kijelölve</string>
+  <string name="continuous_copy_started">Másolás. A leállításhoz érintse meg a képernyőt.</string>
+  <string name="continuous_copy_stopped_selected">Másolás leállítva, <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g> kijelölve</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Törli az összes megtanult szót?</string>
+  <string name="shortcut_toggle_speech_dictionary">A beszédszótár be- vagy kikapcsolása</string>
+  <string name="speech_dictionary_now_off">Beszédszótár ki</string>
+  <string name="speech_dictionary_now_on">Beszédszótár be</string>
+  <string name="title_pref_selector_per_app">Felolvasásvezérlés megjegyzése alkalmazásonként</string>
+  <string name="title_pref_speech_dictionary_on">Beszédszótár használata</string>
+  <string name="shortcut_zoom_in">Nagyítás</string>
+  <string name="shortcut_zoom_out">Kicsinyítés</string>
 </resources>

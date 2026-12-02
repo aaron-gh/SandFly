@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Vil du kassere ændringerne?</string>
     <string name="script_code_discard">Kassér</string>
     <string name="script_code_keep_editing">Fortsæt redigering</string>
+    <string name="script_clear_storage_confirm">Vil du slette de data, som <xliff:g id="name">%1$s</xliff:g> har gemt?</string>
+    <string name="script_share">Del</string>
+    <string name="script_share_failed">Scriptet kunne ikke deles</string>
 </resources>

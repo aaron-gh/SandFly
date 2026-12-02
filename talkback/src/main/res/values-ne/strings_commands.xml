@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> आदेश</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> आदेशहरू</item>
     </plurals>
+    <string name="command_add_quick_task">द्रुत कार्यहरूको जेस्चर थप्नुहोस्</string>
+    <string name="command_choose_quick_task">द्रुत कार्यहरूको जेस्चर छान्नुहोस्</string>
+    <string name="command_no_quick_tasks">द्रुत कार्यहरूको कुनै जेस्चर छैन</string>
+    <string name="command_remove_quick_task">द्रुत कार्यहरूबाट हटाउनुहोस्</string>
 </resources>

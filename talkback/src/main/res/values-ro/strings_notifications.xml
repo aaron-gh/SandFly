@@ -421,4 +421,5 @@
     <string name="notification_stream_speech">La fel ca vorbirea</string>
     <string name="notification_stream_notification">Volumul notificărilor</string>
     <string name="notification_stream_alarm">Volumul alarmei</string>
+    <string name="notification_history_tile_label">Istoricul notificărilor</string>
 </resources>

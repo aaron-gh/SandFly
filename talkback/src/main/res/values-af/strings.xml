@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Aaneenlopende kopiëring</string>
     <string name="continuous_copy_save">Stoor</string>
+    <string name="continuous_copy_select_more">Kies meer</string>
     <string name="continuous_copy_no_focus">Geen item het fokus nie</string>
     <string name="clipboard_history_select">Kies</string>
     <string name="title_repeat_last_spoken_phrase_slower">Herhaal laaste gesproke frase stadiger</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Eie effekte vir hierdie uitvoer</string>
     <string name="document_edge_edit_no_cursor">Geen wyser in hierdie veld nie</string>
     <string name="keycombo_record_dialog_keys">Neem Enter, Backspace en Esc op</string>
+  <string name="confirm_delete">Vee uit</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Vee <xliff:g id="count" example="1">%d</xliff:g> item uit?</item>
+        <item quantity="other">Vee al <xliff:g id="count" example="12">%d</xliff:g> items uit?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Vee <xliff:g id="count" example="1">%d</xliff:g> item uit?</item>
+        <item quantity="other">Vee <xliff:g id="count" example="3">%d</xliff:g> items uit?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Hierdie item</string>
+  <string name="continuous_copy_check_item_and_below">Hierdie item en almal hieronder</string>
+  <string name="continuous_copy_check_same_type">Alle items van hierdie tipe</string>
+  <string name="continuous_copy_check_scope">Merkblokkie verander</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Stoor, <xliff:g id="count" example="1">%1$s</xliff:g> karakter</item>
+        <item quantity="other">Stoor, <xliff:g id="count" example="1,234">%1$s</xliff:g> karakters</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> van <xliff:g id="total" example="17">%2$d</xliff:g> gekies</string>
+  <string name="continuous_copy_started">Kopieer tans. Raak die skerm om te stop.</string>
+  <string name="continuous_copy_stopped_selected">Kopiëring gestop, <xliff:g id="selected" example="15">%1$d</xliff:g> van <xliff:g id="total" example="17">%2$d</xliff:g> gekies</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Vee alle aangeleerde woorde uit?</string>
+  <string name="shortcut_toggle_speech_dictionary">Skakel spraakwoordeboek aan of af</string>
+  <string name="speech_dictionary_now_off">Spraakwoordeboek af</string>
+  <string name="speech_dictionary_now_on">Spraakwoordeboek aan</string>
+  <string name="title_pref_selector_per_app">Onthou leeskontrole in elke app</string>
+  <string name="title_pref_speech_dictionary_on">Gebruik spraakwoordeboek</string>
+  <string name="shortcut_zoom_in">Zoem in</string>
+  <string name="shortcut_zoom_out">Zoem uit</string>
 </resources>

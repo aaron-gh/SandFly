@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Uzluksiz nusxalash</string>
     <string name="continuous_copy_save">Saqlash</string>
+    <string name="continuous_copy_select_more">Yana tanlash</string>
     <string name="continuous_copy_no_focus">Hech bir element fokusda emas</string>
     <string name="clipboard_history_select">Tanlash</string>
     <string name="title_repeat_last_spoken_phrase_slower">Oxirgi iborani sekinroq takrorlash</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Bu chiqish uchun alohida effektlar</string>
     <string name="document_edge_edit_no_cursor">Bu maydonda kursor yoʻq</string>
     <string name="keycombo_record_dialog_keys">Enter, Backspace va Esc tugmalarini yozib olish</string>
+  <string name="confirm_delete">Oʻchirish</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ta element oʻchirilsinmi?</item>
+        <item quantity="other">Barcha <xliff:g id="count" example="12">%d</xliff:g> ta element oʻchirilsinmi?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ta element oʻchirilsinmi?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ta element oʻchirilsinmi?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Shu element</string>
+  <string name="continuous_copy_check_item_and_below">Shu element va pastdagi barchasi</string>
+  <string name="continuous_copy_check_same_type">Shu turdagi barcha elementlar</string>
+  <string name="continuous_copy_check_scope">Belgilash katakchasi oʻzgartiradi</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Saqlash, <xliff:g id="count" example="1">%1$s</xliff:g> ta belgi</item>
+        <item quantity="other">Saqlash, <xliff:g id="count" example="1,234">%1$s</xliff:g> ta belgi</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> tadan <xliff:g id="selected" example="15">%1$d</xliff:g> tasi tanlandi</string>
+  <string name="continuous_copy_started">Nusxalanmoqda. Toʻxtatish uchun ekranga teging.</string>
+  <string name="continuous_copy_stopped_selected">Nusxalash toʻxtatildi, <xliff:g id="total" example="17">%2$d</xliff:g> tadan <xliff:g id="selected" example="15">%1$d</xliff:g> tasi tanlandi</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Barcha oʻrganilgan soʻzlar oʻchirilsinmi?</string>
+  <string name="shortcut_toggle_speech_dictionary">Nutq lugʻatini yoqish yoki oʻchirish</string>
+  <string name="speech_dictionary_now_off">Nutq lugʻati oʻchiq</string>
+  <string name="speech_dictionary_now_on">Nutq lugʻati yoniq</string>
+  <string name="title_pref_selector_per_app">Har bir ilovada oʻqish boshqaruvini eslab qolish</string>
+  <string name="title_pref_speech_dictionary_on">Nutq lugʻatidan foydalanish</string>
+  <string name="shortcut_zoom_in">Kattalashtirish</string>
+  <string name="shortcut_zoom_out">Kichiklashtirish</string>
 </resources>

@@ -2355,6 +2355,7 @@
     </plurals>
     <string name="title_continuous_copy">Sao chép liên tục</string>
     <string name="continuous_copy_save">Lưu</string>
+    <string name="continuous_copy_select_more">Chọn thêm</string>
     <string name="continuous_copy_no_focus">Không có mục nào có tiêu điểm</string>
     <string name="clipboard_history_select">Chọn</string>
     <string name="title_repeat_last_spoken_phrase_slower">Nhắc lại chậm hơn cụm từ được nói gần đây nhất</string>
@@ -3017,4 +3018,29 @@
     <string name="title_pref_speech_equalizer_output_separate">Hiệu ứng riêng cho đầu ra này</string>
     <string name="document_edge_edit_no_cursor">Không có con trỏ trong trường này</string>
     <string name="keycombo_record_dialog_keys">Ghi phím Enter, Backspace và Esc</string>
+  <string name="confirm_delete">Xoá</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">Xoá tất cả <xliff:g id="count" example="12">%d</xliff:g> mục?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">Xoá <xliff:g id="count" example="3">%d</xliff:g> mục?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Mục này</string>
+  <string name="continuous_copy_check_item_and_below">Mục này và tất cả các mục bên dưới</string>
+  <string name="continuous_copy_check_same_type">Tất cả các mục thuộc loại này</string>
+  <string name="continuous_copy_check_scope">Hộp đánh dấu thay đổi</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">Lưu, <xliff:g id="count" example="1,234">%1$s</xliff:g> ký tự</item>
+    </plurals>
+  <string name="continuous_copy_selected">Đã chọn <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Đang sao chép. Chạm vào màn hình để dừng.</string>
+  <string name="continuous_copy_stopped_selected">Đã dừng sao chép, đã chọn <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Xoá tất cả các từ đã học?</string>
+  <string name="shortcut_toggle_speech_dictionary">Bật hoặc tắt từ điển giọng nói</string>
+  <string name="speech_dictionary_now_off">Đã tắt từ điển giọng nói</string>
+  <string name="speech_dictionary_now_on">Đã bật từ điển giọng nói</string>
+  <string name="title_pref_selector_per_app">Ghi nhớ chế độ điều khiển chức năng đọc trong từng ứng dụng</string>
+  <string name="title_pref_speech_dictionary_on">Dùng từ điển giọng nói</string>
+  <string name="shortcut_zoom_in">Phóng to</string>
+  <string name="shortcut_zoom_out">Thu nhỏ</string>
 </resources>

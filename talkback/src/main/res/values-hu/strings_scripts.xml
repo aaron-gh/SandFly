@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Elveti a módosításokat?</string>
     <string name="script_code_discard">Elvetés</string>
     <string name="script_code_keep_editing">Szerkesztés folytatása</string>
+    <string name="script_clear_storage_confirm">Törli a(z) <xliff:g id="name">%1$s</xliff:g> által tárolt adatokat?</string>
+    <string name="script_share">Megosztás</string>
+    <string name="script_share_failed">Nem sikerült megosztani a szkriptet</string>
 </resources>

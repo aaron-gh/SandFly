@@ -85,9 +85,9 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * input focus, for the keyboard; the edit box's app gets it back when the window closes, which
  * the paste waits for.
  *
- * Back closes the actions of a text or Select, then the window. Another app's screen, such as an incoming
- * call, an alarm or an app opened from a notification, closes the window, as does a call ringing
- * or starting. Main thread only.
+ * Back closes a question before deleting texts, the actions of a text or Select, then the window.
+ * Another app's screen, such as an incoming call, an alarm or an app opened from a notification,
+ * closes the window, as does a call ringing or starting. Main thread only.
  */
 object ClipboardHistoryOverlay {
   private const val TAG = "ClipboardHistoryOverlay"
@@ -198,6 +198,9 @@ object ClipboardHistoryOverlay {
   private var removeCheckedButton: View? = null
   private var exportCheckedButton: View? = null
 
+  /** What Back does while a question before deleting texts is shown: the page shown before it. */
+  private var confirmBack: (() -> Unit)? = null
+
   // Whether a Back or Escape press went down while the window showed: its release is the window's.
   private var backKeyDown = false
 
@@ -300,6 +303,11 @@ object ClipboardHistoryOverlay {
   @JvmStatic
   fun back(): Boolean {
     if (!isShowing) return false
+    confirmBack?.let {
+      confirmBack = null
+      it()
+      return true
+    }
     val text = chosen
     when {
       text != null -> showList(focusText = text)
@@ -499,6 +507,7 @@ object ClipboardHistoryOverlay {
     focusBefore = null
     openedOver = null
     chosen = null
+    confirmBack = null
     entries = emptyList()
     historyEmpty = true
     listAdapter = null
@@ -526,20 +535,23 @@ object ClipboardHistoryOverlay {
   /**
    * Shows the list of texts, and puts accessibility focus on [focusText]'s row, or else on the
    * title, after [focusDelayMs]. With [select], the texts are check boxes, with buttons for the
-   * checked ones.
+   * checked ones, and [checked] checked.
    */
   private fun showList(
     focusText: String?,
     focusDelayMs: Long = PAGE_FOCUS_DELAY_MS,
     select: Boolean = false,
+    checked: List<String> = emptyList(),
   ) {
     val page = root ?: return
     val context = page.context
     // Select has no search field.
     if (select) hideKeyboard()
     chosen = null
+    confirmBack = null
     selecting = select
     selection.clear()
+    if (select) checked.forEach(selection::toggle)
     forgetButtons()
     page.removeAllViews()
     val title = heading(page, context.getString(R.string.title_clipboard_history))
@@ -589,8 +601,21 @@ object ClipboardHistoryOverlay {
     if (select) {
       removeCheckedButton =
         button(page, R.string.notification_remove) {
-          ClipboardHistory.removeAll(context, selection.checkedIn(entries))
-          showList(focusText = null)
+          val removed = selection.checkedIn(entries)
+          val remove = {
+            ClipboardHistory.removeAll(context, removed)
+            showList(focusText = null)
+          }
+          if (removed.size <= 1) {
+            remove()
+          } else {
+            val question =
+              context.resources.getQuantityString(R.plurals.confirm_delete_checked, removed.size, removed.size)
+            // Cancel and Back show Select again, with the same texts checked.
+            showConfirm(question, onConfirm = remove) {
+              showList(focusText = null, select = true, checked = removed)
+            }
+          }
         }
       // Watches have no file picker.
       if (ItemFileLauncher.isAvailable) {
@@ -620,10 +645,19 @@ object ClipboardHistoryOverlay {
       }
       clearButton =
         button(page, R.string.clipboard_history_clear) {
-          ClipboardHistory.clear(context)
-          // The button goes with the texts.
-          refreshList()
-          focusLater(PAGE_FOCUS_DELAY_MS) { empty }
+          val count = entries.size
+          val clear = {
+            ClipboardHistory.clear(context)
+            // The list shows that it is empty; the button goes with the texts.
+            showList(focusText = null)
+            focusLater(PAGE_FOCUS_DELAY_MS) { emptyView }
+          }
+          if (count <= 1) {
+            clear()
+          } else {
+            val question = context.resources.getQuantityString(R.plurals.confirm_delete_all, count, count)
+            showConfirm(question, onConfirm = clear) { showList(focusText = null) }
+          }
         }
       button(page, R.string.clipboard_history_settings) {
         openActivity(ClipboardHistoryActivity.MODE_SETTINGS, entry = null)
@@ -702,12 +736,41 @@ object ClipboardHistoryOverlay {
     exportCheckedButton = null
   }
 
+  /**
+   * Shows [question] in place of the list, with Delete, which runs [onConfirm], and Cancel, which
+   * runs [onCancel], as Back does.
+   */
+  private fun showConfirm(question: CharSequence, onConfirm: () -> Unit, onCancel: () -> Unit) {
+    val page = root ?: return
+    hideKeyboard()
+    chosen = null
+    listAdapter = null
+    forgetButtons()
+    selecting = false
+    selection.clear()
+    page.removeAllViews()
+    val title = heading(page, question)
+    // Takes the place of the list, so that the buttons are at the bottom as on the other pages.
+    page.addView(View(page.context), fillHeight())
+    button(page, R.string.confirm_delete) {
+      confirmBack = null
+      onConfirm()
+    }
+    button(page, android.R.string.cancel) {
+      confirmBack = null
+      onCancel()
+    }
+    confirmBack = onCancel
+    focusLater(PAGE_FOCUS_DELAY_MS) { title }
+  }
+
   /** Shows what can be done with [text], in place of the list. */
   private fun showActions(text: String) {
     val page = root ?: return
     val context = page.context
     hideKeyboard()
     chosen = text
+    confirmBack = null
     listAdapter = null
     forgetButtons()
     selecting = false

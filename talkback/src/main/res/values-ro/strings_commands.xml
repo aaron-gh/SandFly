@@ -96,4 +96,8 @@
         <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> comenzi</item>
         <item quantity="other"><xliff:g id="count" example="20">%d</xliff:g> de comenzi</item>
     </plurals>
+    <string name="command_add_quick_task">Adaugă gest pentru Sarcini rapide</string>
+    <string name="command_choose_quick_task">Alege gestul pentru Sarcini rapide</string>
+    <string name="command_no_quick_tasks">Niciun gest pentru Sarcini rapide</string>
+    <string name="command_remove_quick_task">Elimină din Sarcini rapide</string>
 </resources>

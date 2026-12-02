@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Etengabeko kopiatzea</string>
     <string name="continuous_copy_save">Gorde</string>
+    <string name="continuous_copy_select_more">Hautatu gehiago</string>
     <string name="continuous_copy_no_focus">Ez dago elementu fokuraturik</string>
     <string name="clipboard_history_select">Hautatu</string>
     <string name="title_repeat_last_spoken_phrase_slower">Errepikatu esandako azken esaldia motelago</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Efektu bereiziak irteera honetarako</string>
     <string name="document_edge_edit_no_cursor">Ez dago kurtsorerik eremu honetan</string>
     <string name="keycombo_record_dialog_keys">Grabatu Sartu, Atzera eta Ihes</string>
+  <string name="confirm_delete">Ezabatu</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> elementu ezabatu nahi duzu?</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> elementu guztiak ezabatu nahi dituzu?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> elementu ezabatu nahi duzu?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> elementu ezabatu nahi dituzu?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Elementu hau</string>
+  <string name="continuous_copy_check_item_and_below">Elementu hau eta beheko guztiak</string>
+  <string name="continuous_copy_check_same_type">Mota honetako elementu guztiak</string>
+  <string name="continuous_copy_check_scope">Koadroak aldatzen duena</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Gorde, <xliff:g id="count" example="1">%1$s</xliff:g> karaktere</item>
+        <item quantity="other">Gorde, <xliff:g id="count" example="1,234">%1$s</xliff:g> karaktere</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g> hautatuta</string>
+  <string name="continuous_copy_started">Kopiatzen. Gelditzeko, ukitu pantaila.</string>
+  <string name="continuous_copy_stopped_selected">Kopiatzea gelditu da, <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g> hautatuta</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Ikasitako hitz guztiak ezabatu nahi dituzu?</string>
+  <string name="shortcut_toggle_speech_dictionary">Aktibatu edo desaktibatu ahotsaren hiztegia</string>
+  <string name="speech_dictionary_now_off">Ahotsaren hiztegia desaktibatuta</string>
+  <string name="speech_dictionary_now_on">Ahotsaren hiztegia aktibatuta</string>
+  <string name="title_pref_selector_per_app">Gogoratu irakurketa kontrola aplikazio bakoitzean</string>
+  <string name="title_pref_speech_dictionary_on">Erabili ahotsaren hiztegia</string>
+  <string name="shortcut_zoom_in">Handiagotu</string>
+  <string name="shortcut_zoom_out">Txikiagotu</string>
 </resources>

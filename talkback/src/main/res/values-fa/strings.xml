@@ -1674,7 +1674,7 @@
     <string name="quick_settings_added">%1$s اضافه شد</string>
     <string name="quick_settings_removed">%1$s حذف شد</string>
     <string name="title_pref_vibration_strength">قدرت ارتعاش</string>
-    <string name="shortcut_scroll_to_top">پیمایش به بالا</string>
+    <string name="shortcut_scroll_to_top">پیمایش به ابتدا</string>
     <string name="shortcut_write_reading_control">حرف مربوط به یکی از کنترل‌های خواندن را بنویسید</string>
     <string name="title_pref_reading_control_letters">حروف الفبای دست نویس</string>
     <string name="reading_control_letter_none">هیچ‌کدام</string>
@@ -1722,7 +1722,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>، <xliff:g id="index" example="2">%2$d</xliff:g> از <xliff:g id="count" example="5">%3$d</xliff:g></string>
     <string name="handwriting_empty">متن خالی</string>
     <string name="handwriting_not_available">تشخیص دست خط در این دستگاه موجود نیست</string>
-    <string name="shortcut_scroll_to_bottom">پیمایش به پایین</string>
+    <string name="shortcut_scroll_to_bottom">پیمایش به انتها</string>
     <string name="shortcut_refresh">تازه کردن</string>
     <string name="shortcut_system_quick_settings">تنظیمات سریع سیستم</string>
     <string name="shortcut_lock_screen">صفحه دستگاه را قفل کنید</string>
@@ -2365,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">کپی پیوسته</string>
     <string name="continuous_copy_save">ذخیره</string>
+    <string name="continuous_copy_select_more">انتخاب موارد بیشتر</string>
     <string name="continuous_copy_no_focus">هیچ موردی کانونی نیست</string>
     <string name="clipboard_history_select">انتخاب</string>
     <string name="title_repeat_last_spoken_phrase_slower">تکرار کندتر آخرین عبارت گفته‌شده</string>
@@ -3030,4 +3031,32 @@
     <string name="title_pref_speech_equalizer_output_separate">جلوه‌های جداگانه برای این خروجی</string>
     <string name="document_edge_edit_no_cursor">این فیلد مکان‌نما ندارد</string>
     <string name="keycombo_record_dialog_keys">ضبط Enter، پس‌بر و Esc</string>
+  <string name="confirm_delete">حذف</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> مورد حذف شود؟</item>
+        <item quantity="other">همه <xliff:g id="count" example="12">%d</xliff:g> مورد حذف شوند؟</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> مورد حذف شود؟</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> مورد حذف شوند؟</item>
+    </plurals>
+  <string name="continuous_copy_check_item">این مورد</string>
+  <string name="continuous_copy_check_item_and_below">این مورد و همه موارد پایین آن</string>
+  <string name="continuous_copy_check_same_type">همه موارد این نوع</string>
+  <string name="continuous_copy_check_scope">آنچه چارگوش انتخاب تغییر می‌دهد</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">ذخیره، <xliff:g id="count" example="1">%1$s</xliff:g> نویسه</item>
+        <item quantity="other">ذخیره، <xliff:g id="count" example="1,234">%1$s</xliff:g> نویسه</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> از <xliff:g id="total" example="17">%2$d</xliff:g> انتخاب شده</string>
+  <string name="continuous_copy_started">درحال کپی. برای توقف، صفحه را لمس کنید.</string>
+  <string name="continuous_copy_stopped_selected">کپی متوقف شد، <xliff:g id="selected" example="15">%1$d</xliff:g> از <xliff:g id="total" example="17">%2$d</xliff:g> انتخاب شده</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">همه واژه‌های یادگرفته‌شده حذف شوند؟</string>
+  <string name="shortcut_toggle_speech_dictionary">روشن یا خاموش کردن فرهنگ لغت گفتار</string>
+  <string name="speech_dictionary_now_off">فرهنگ لغت گفتار خاموش</string>
+  <string name="speech_dictionary_now_on">فرهنگ لغت گفتار روشن</string>
+  <string name="title_pref_selector_per_app">به‌خاطر سپردن کنترل خواندن در هر برنامه</string>
+  <string name="title_pref_speech_dictionary_on">استفاده از فرهنگ لغت گفتار</string>
+  <string name="shortcut_zoom_in">بزرگ‌نمایی</string>
+  <string name="shortcut_zoom_out">کوچک‌نمایی</string>
 </resources>

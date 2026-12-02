@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ពាក្យបញ្ជា</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> ពាក្យបញ្ជា</item>
     </plurals>
+    <string name="command_add_quick_task">បញ្ចូលចលនាកិច្ចការរហ័ស</string>
+    <string name="command_choose_quick_task">ជ្រើសរើសចលនាកិច្ចការរហ័ស</string>
+    <string name="command_no_quick_tasks">គ្មានចលនាកិច្ចការរហ័ស</string>
+    <string name="command_remove_quick_task">ដកចេញពីកិច្ចការរហ័ស</string>
 </resources>

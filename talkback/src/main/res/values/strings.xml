@@ -463,6 +463,14 @@
     <string name="title_pref_line_breaks_as_spaces">Read line breaks as spaces</string>
     <!-- Title of the settings screen of text that all speech says differently, such as a word as another word, or a symbol as a space. [CHAR LIMIT=40] -->
     <string name="title_pref_speech_dictionary">Speech dictionary</string>
+    <!-- Setting: when off, the entries of the speech dictionary don't change speech. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_speech_dictionary_on">Use speech dictionary</string>
+    <!-- Command that turns the Use speech dictionary setting on or off. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_speech_dictionary">Turn speech dictionary on or off</string>
+    <!-- Spoken when the Turn speech dictionary on or off command turns the speech dictionary on. [CHAR LIMIT=NONE] -->
+    <string name="speech_dictionary_now_on">Speech dictionary on</string>
+    <!-- Spoken when the Turn speech dictionary on or off command turns the speech dictionary off. [CHAR LIMIT=NONE] -->
+    <string name="speech_dictionary_now_off">Speech dictionary off</string>
     <!-- First choice when choosing the app a speech dictionary entry is used in: it is used in every app. [CHAR LIMIT=40] -->
     <string name="speech_dictionary_all_apps">All apps</string>
     <!-- A speech dictionary entry that leaves a text out of speech. [CHAR LIMIT=NONE] -->
@@ -3283,8 +3291,29 @@
     <string name="title_continuous_copy">Continuous copy</string>
     <!-- Button in the Continuous copy window that puts the checked texts, one per line, on the clipboard and in the clipboard history. [CHAR LIMIT=20] -->
     <string name="continuous_copy_save">Save</string>
+    <!-- Button in the Continuous copy window that closes it, goes on collecting from the item after the last text collected, and shows the window again with the texts of both collections. [CHAR LIMIT=30] -->
+    <string name="continuous_copy_select_more">Select more</string>
     <!-- Spoken when the Continuous copy command runs while no item has accessibility focus. [CHAR LIMIT=NONE] -->
     <string name="continuous_copy_no_focus">No item has focus</string>
+    <!-- Spoken when the Continuous copy command starts collecting the texts of the items after the focused one; a touch on the screen ends the collection. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_started" tools:ignore="MissingTranslation">Copying. Touch the screen to stop.</string>
+    <!-- Title of the Continuous copy window, also spoken when a check box changed several items: how many of the collected texts are checked, of all of them. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_selected" tools:ignore="MissingTranslation"><xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+    <!-- Title of the Continuous copy window when the user ended the collection with a touch, a key or a command before the last item: how many of the collected texts are checked, of all of them. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_stopped_selected" tools:ignore="MissingTranslation">Copy stopped, <xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+    <!-- Save button of the Continuous copy window with the number of characters of the checked texts it saves, written with digit grouping. [CHAR LIMIT=NONE] -->
+    <plurals name="continuous_copy_save_characters" tools:ignore="MissingTranslation">
+        <item quantity="one">Save, <xliff:g id="count" example="1">%1$s</xliff:g> character</item>
+        <item quantity="other">Save, <xliff:g id="count" example="1,234">%1$s</xliff:g> characters</item>
+    </plurals>
+    <!-- Title of the options in the Continuous copy window that choose which items checking or unchecking an item changes. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_scope" tools:ignore="MissingTranslation">Check box changes</string>
+    <!-- Option of Check box changes in the Continuous copy window: only the item. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_item" tools:ignore="MissingTranslation">This item</string>
+    <!-- Option of Check box changes in the Continuous copy window: the item and every item after it in the list. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_item_and_below" tools:ignore="MissingTranslation">This item and all below</string>
+    <!-- Option of Check box changes in the Continuous copy window: every item of the same kind of control in the app (same class and view ID), such as all messages of a chat. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_same_type" tools:ignore="MissingTranslation">All items of this type</string>
     <!-- Label for the command that adds the text of the focused item, or the selected text, to the end of the text on the clipboard. [CHAR_LIMIT=40] -->
     <string name="shortcut_add_to_clipboard">Add to clipboard</string>
     <!-- Title of the window, command, SandFly menu item and reading control listing the texts copied, newest first. [CHAR_LIMIT=40] -->
@@ -3299,6 +3328,18 @@
     <string name="clipboard_history_hint">Swipe up or down to choose, then double-tap to paste</string>
     <!-- Action at the end of the clipboard history that removes every text from it. [CHAR_LIMIT=40] -->
     <string name="clipboard_history_clear">Clear history</string>
+    <!-- Question before an action that deletes every item of a list, such as Clear history in the clipboard history, speech history or notification history. [CHAR_LIMIT=NONE] -->
+    <plurals name="confirm_delete_all">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete all <xliff:g id="count" example="12">%d</xliff:g> items?</item>
+    </plurals>
+    <!-- Question before Remove deletes the texts checked in the clipboard history. [CHAR_LIMIT=NONE] -->
+    <plurals name="confirm_delete_checked">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete <xliff:g id="count" example="3">%d</xliff:g> items?</item>
+    </plurals>
+    <!-- Button of the questions before deleting every item of a list. [CHAR_LIMIT=20] -->
+    <string name="confirm_delete">Delete</string>
     <!-- Button in the clipboard history that shows the texts as check boxes, with Remove and Export to file for the checked texts. [CHAR_LIMIT=40] -->
     <string name="clipboard_history_select">Select</string>
     <!-- Hint of the search field at the top of the clipboard history, which lists only the texts that contain what is typed in it. [CHAR_LIMIT=NONE] -->
@@ -4805,6 +4846,8 @@
     <string name="title_pref_selector_links_controls_web_only">Links and Controls only in web content</string>
     <!-- Title of the switch that lets focus moving onto an item with actions, a slider, a table or a spelling mistake change the reading control to the one for that item, such as Actions or Adjust slider. [CHAR_LIMIT=60] -->
     <string name="title_pref_selector_auto_switch">Change reading control automatically</string>
+    <!-- Title of the switch that selects, when focus moves to another app, the reading control last selected in that app. [CHAR_LIMIT=60] -->
+    <string name="title_pref_selector_per_app">Remember reading control in each app</string>
     <!-- Title of the switch that makes touching the screen stop speech. When off, speech goes on until touch focuses an item. [CHAR LIMIT=NONE] -->
     <string name="title_pref_touch_stops_speech">Stop speech when touching the screen</string>
     <!-- Title of the switch that moves accessibility focus into a window when it opens or comes back, such as when an app opens or you go back. [CHAR LIMIT=NONE] -->
@@ -4981,6 +5024,8 @@
     <string name="value_word_language_system">System language</string>
     <!-- Typing > Physical keyboard: deletes the words that auto-correct and word suggestions learned from typing. -->
     <string name="title_pref_sandfly_keyboard_delete_learned_words">Delete learned words</string>
+    <!-- Question before Delete learned words deletes them. -->
+    <string name="sandfly_keyboard_delete_learned_words_confirm">Delete all learned words?</string>
     <!-- Shown after Delete learned words. -->
     <string name="sandfly_keyboard_learned_words_deleted">Learned words deleted</string>
     <!-- Typing: the group of the spell checker settings, which apply to the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard. -->

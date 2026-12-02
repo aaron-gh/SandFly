@@ -2373,6 +2373,7 @@
     </plurals>
     <string name="title_continuous_copy">Copiere continuă</string>
     <string name="continuous_copy_save">Salvează</string>
+    <string name="continuous_copy_select_more">Selectează mai multe</string>
     <string name="continuous_copy_no_focus">Niciun element focalizat</string>
     <string name="clipboard_history_select">Selectează</string>
     <string name="title_repeat_last_spoken_phrase_slower">Repetă mai lent ultima expresie rostită</string>
@@ -3041,4 +3042,35 @@
     <string name="title_pref_speech_equalizer_output_separate">Efecte separate pentru această ieșire</string>
     <string name="document_edge_edit_no_cursor">Niciun cursor în acest câmp</string>
     <string name="keycombo_record_dialog_keys">Înregistrează Enter, Backspace și Escape</string>
+  <string name="confirm_delete">Șterge</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Ștergi <xliff:g id="count" example="1">%d</xliff:g> element?</item>
+        <item quantity="few">Ștergi toate cele <xliff:g id="count" example="12">%d</xliff:g> elemente?</item>
+        <item quantity="other">Ștergi toate cele <xliff:g id="count" example="12">%d</xliff:g> de elemente?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Ștergi <xliff:g id="count" example="1">%d</xliff:g> element?</item>
+        <item quantity="few">Ștergi <xliff:g id="count" example="3">%d</xliff:g> elemente?</item>
+        <item quantity="other">Ștergi <xliff:g id="count" example="3">%d</xliff:g> de elemente?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Acest element</string>
+  <string name="continuous_copy_check_item_and_below">Acest element și toate cele de dedesubt</string>
+  <string name="continuous_copy_check_same_type">Toate elementele de acest tip</string>
+  <string name="continuous_copy_check_scope">Caseta de selectare modifică</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Salvează, <xliff:g id="count" example="1">%1$s</xliff:g> caracter</item>
+        <item quantity="few">Salvează, <xliff:g id="count" example="1,234">%1$s</xliff:g> caractere</item>
+        <item quantity="other">Salvează, <xliff:g id="count" example="1,234">%1$s</xliff:g> de caractere</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> din <xliff:g id="total" example="17">%2$d</xliff:g> selectate</string>
+  <string name="continuous_copy_started">Se copiază. Atinge ecranul pentru a opri.</string>
+  <string name="continuous_copy_stopped_selected">Copiere oprită, <xliff:g id="selected" example="15">%1$d</xliff:g> din <xliff:g id="total" example="17">%2$d</xliff:g> selectate</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Ștergi toate cuvintele învățate?</string>
+  <string name="shortcut_toggle_speech_dictionary">Activează sau dezactivează dicționarul de vorbire</string>
+  <string name="speech_dictionary_now_off">Dicționar de vorbire dezactivat</string>
+  <string name="speech_dictionary_now_on">Dicționar de vorbire activat</string>
+  <string name="title_pref_selector_per_app">Reține comanda pentru citire în fiecare aplicație</string>
+  <string name="title_pref_speech_dictionary_on">Folosește dicționarul de vorbire</string>
+  <string name="shortcut_zoom_in">Mărește</string>
+  <string name="shortcut_zoom_out">Micșorează</string>
 </resources>

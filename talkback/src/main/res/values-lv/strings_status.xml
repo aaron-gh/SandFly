@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Nedēļas diena</string>
     <string name="status_item_date">Datums</string>
     <string name="status_item_week_number">Nedēļas numurs</string>
+    <string name="status_data_ethernet">Dati, izmantojot Ethernet</string>
+    <string name="status_data_mobile">Dati, izmantojot mobilos datus</string>
+    <string name="status_data_none">Nav datu savienojuma</string>
+    <string name="status_data_vpn">Dati, izmantojot VPN</string>
+    <string name="status_data_wifi">Dati, izmantojot Wi-Fi</string>
+    <string name="status_item_data_network">Datu tīkls</string>
 </resources>

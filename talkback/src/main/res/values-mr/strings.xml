@@ -1575,7 +1575,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="dialog_message_screen_overview_promotion">स्क्रीनचे वर्णन करण्यासाठी तिचा स्क्रीनशॉट Google च्या Gemini API वर पाठवला जातो, ज्याला काही सेकंद लागतात. ऑन-डिव्हाइस AI सुरू असताना, त्याचे वर्णन त्याऐवजी याच फोनवर केले जाते आणि तो पाठवला जात नाही.\n\nविनामूल्य API की सह, Google ला मिळालेला डेटा ठेवू शकते, तो आपली उत्पादने सुधारण्यासाठी वापरू शकते आणि लोकांकडून त्याचे पुनरावलोकन करून घेऊ शकते. जनरेटिव्ह AI प्रायोगिक आहे, त्यामुळे त्यात चुका होतील. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> लागू होतात.</string>
     <string name="shortcut_title_open_app">ॲप उघडा</string>
     <string name="shortcut_open_app"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> उघडा</string>
-    <string name="shortcut_scroll_to_top">वर स्क्रोल करा</string>
+    <string name="shortcut_scroll_to_top">सर्वात वर स्क्रोल करा</string>
     <string name="shortcut_write_reading_control">वाचन नियंत्रणाचे अक्षर लिहा</string>
     <string name="title_pref_reading_control_letters">हस्तलिखित वर्णमाला अक्षरे</string>
     <string name="reading_control_letter_none">कोणतेही नाही</string>
@@ -1623,7 +1623,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="count" example="5">%3$d</xliff:g> पैकी <xliff:g id="index" example="2">%2$d</xliff:g></string>
     <string name="handwriting_empty">रिकामा मजकूर</string>
     <string name="handwriting_not_available">या डिव्हाइसवर हस्तलेखन ओळख उपलब्ध नाही</string>
-    <string name="shortcut_scroll_to_bottom">तळाशी स्क्रोल करा</string>
+    <string name="shortcut_scroll_to_bottom">सर्वात खाली स्क्रोल करा</string>
     <string name="shortcut_refresh">रिफ्रेश करा</string>
     <string name="shortcut_system_notifications">सिस्टम सूचना पॅनल</string>
     <string name="shortcut_system_quick_settings">सिस्टम द्रुत सेटिंग्ज</string>
@@ -2367,6 +2367,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     </plurals>
     <string name="title_continuous_copy">सलग कॉपी</string>
     <string name="continuous_copy_save">सेव्ह करा</string>
+    <string name="continuous_copy_select_more">आणखी निवडा</string>
     <string name="continuous_copy_no_focus">कोणत्याही आयटमवर फोकस नाही</string>
     <string name="clipboard_history_select">निवडा</string>
     <string name="title_repeat_last_spoken_phrase_slower">शेवटी बोललेले शब्द हळू रिपीट करा</string>
@@ -3032,4 +3033,32 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="title_pref_speech_equalizer_output_separate">या आउटपुटसाठी वेगळे इफेक्ट</string>
     <string name="document_edge_edit_no_cursor">या फील्डमध्ये कर्सर नाही</string>
     <string name="keycombo_record_dialog_keys">एंटर, बॅकस्पेस आणि एस्केप रेकॉर्ड करा</string>
+  <string name="confirm_delete">हटवा</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> आयटम हटवायचा?</item>
+        <item quantity="other">सर्व <xliff:g id="count" example="12">%d</xliff:g> आयटम हटवायचे?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> आयटम हटवायचा?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> आयटम हटवायचे?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">हा आयटम</string>
+  <string name="continuous_copy_check_item_and_below">हा आयटम आणि खालील सर्व</string>
+  <string name="continuous_copy_check_same_type">या प्रकारचे सर्व आयटम</string>
+  <string name="continuous_copy_check_scope">चेक बॉक्स बदलतो</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">सेव्ह करा, <xliff:g id="count" example="1">%1$s</xliff:g> वर्ण</item>
+        <item quantity="other">सेव्ह करा, <xliff:g id="count" example="1,234">%1$s</xliff:g> वर्ण</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> पैकी <xliff:g id="selected" example="15">%1$d</xliff:g> निवडले</string>
+  <string name="continuous_copy_started">कॉपी करत आहे. थांबवण्यासाठी स्क्रीनला स्पर्श करा.</string>
+  <string name="continuous_copy_stopped_selected">कॉपी थांबवले, <xliff:g id="total" example="17">%2$d</xliff:g> पैकी <xliff:g id="selected" example="15">%1$d</xliff:g> निवडले</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">शिकलेले सर्व शब्द हटवायचे?</string>
+  <string name="shortcut_toggle_speech_dictionary">उच्चार शब्दकोश सुरू किंवा बंद करा</string>
+  <string name="speech_dictionary_now_off">उच्चार शब्दकोश: बंद</string>
+  <string name="speech_dictionary_now_on">उच्चार शब्दकोश: सुरू</string>
+  <string name="title_pref_selector_per_app">प्रत्येक ॲपमध्ये वाचन नियंत्रण लक्षात ठेवा</string>
+  <string name="title_pref_speech_dictionary_on">उच्चार शब्दकोश वापरा</string>
+  <string name="shortcut_zoom_in">झूम इन करा</string>
+  <string name="shortcut_zoom_out">झूम आउट करा</string>
 </resources>

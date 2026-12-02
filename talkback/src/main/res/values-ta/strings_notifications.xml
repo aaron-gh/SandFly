@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">பேச்சைப் போலவே</string>
     <string name="notification_stream_notification">அறிவிப்பு ஒலியளவு</string>
     <string name="notification_stream_alarm">அலாரம் ஒலியளவு</string>
+    <string name="notification_history_tile_label">அறிவிப்பு வரலாறு</string>
 </resources>

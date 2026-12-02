@@ -1572,7 +1572,7 @@
     <string name="dialog_message_screen_overview_promotion">Дэлгэцийн агшныг тайлбарлуулахаар Google-ийн Gemini API руу илгээдэг бөгөөд үүнд хэдэн секунд зарцуулагдана. «Төхөөрөмж дээрх AI» асаалттай үед үүнийг оронд нь энэ утсан дээр тайлбарлах бөгөөд илгээхгүй.\n\nҮнэгүй API түлхүүр ашиглах үед Google хүлээн авсан зүйлээ хадгалж, бүтээгдэхүүнээ сайжруулахад ашиглаж, хүмүүсээр хянуулж болно. Үүсгэгч AI туршилтын шатанд байгаа тул алдаа гаргана. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> хамаарна.</string>
     <string name="shortcut_title_open_app">Програмыг нээх</string>
     <string name="shortcut_open_app"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> нээх</string>
-    <string name="shortcut_scroll_to_top">Дээд талд гүйлгэх</string>
+    <string name="shortcut_scroll_to_top">Хамгийн дээш гүйлгэх</string>
     <string name="shortcut_write_reading_control">Уншилтын хяналтын үсгийг бичих</string>
     <string name="title_pref_reading_control_letters">Гараар бичсэн цагаан толгойн үсэг</string>
     <string name="reading_control_letter_none">Байхгүй</string>
@@ -1620,7 +1620,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="count" example="5">%3$d</xliff:g>-ийн <xliff:g id="index" example="2">%2$d</xliff:g></string>
     <string name="handwriting_empty">Хоосон текст</string>
     <string name="handwriting_not_available">Энэ төхөөрөмж дээр гар бичмэлийг таних боломжгүй</string>
-    <string name="shortcut_scroll_to_bottom">Доош гүйлгэх</string>
+    <string name="shortcut_scroll_to_bottom">Хамгийн доош гүйлгэх</string>
     <string name="shortcut_refresh">Сэргээх</string>
     <string name="shortcut_system_notifications">Системийн мэдэгдлийн самбар</string>
     <string name="shortcut_system_quick_settings">Системийн хурдан тохиргоо</string>
@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Тасралтгүй хуулах</string>
     <string name="continuous_copy_save">Хадгалах</string>
+    <string name="continuous_copy_select_more">Нэмж сонгох</string>
     <string name="continuous_copy_no_focus">Фокустай зүйл алга</string>
     <string name="clipboard_history_select">Сонгох</string>
     <string name="title_repeat_last_spoken_phrase_slower">Сүүлд хэлсэн хэллэгийг удаан давтах</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Энэ гаралтад тусдаа эффект</string>
     <string name="document_edge_edit_no_cursor">Энэ талбарт курсор алга</string>
     <string name="keycombo_record_dialog_keys">Enter, Ухраах, Esc-г бичих</string>
+  <string name="confirm_delete">Устгах</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> зүйлийг устгах уу?</item>
+        <item quantity="other">Бүх <xliff:g id="count" example="12">%d</xliff:g> зүйлийг устгах уу?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> зүйлийг устгах уу?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> зүйлийг устгах уу?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Энэ зүйл</string>
+  <string name="continuous_copy_check_item_and_below">Энэ зүйл болон доорх бүх зүйл</string>
+  <string name="continuous_copy_check_same_type">Энэ төрлийн бүх зүйл</string>
+  <string name="continuous_copy_check_scope">Чагтлах нүд өөрчилнө</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Хадгалах, <xliff:g id="count" example="1">%1$s</xliff:g> тэмдэгт</item>
+        <item quantity="other">Хадгалах, <xliff:g id="count" example="1,234">%1$s</xliff:g> тэмдэгт</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g>-аас <xliff:g id="selected" example="15">%1$d</xliff:g> сонгосон</string>
+  <string name="continuous_copy_started">Хуулж байна. Зогсоохын тулд дэлгэцэд хүрнэ үү.</string>
+  <string name="continuous_copy_stopped_selected">Хуулах зогссон, <xliff:g id="total" example="17">%2$d</xliff:g>-аас <xliff:g id="selected" example="15">%1$d</xliff:g> сонгосон</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Бүх сурсан үгийг устгах уу?</string>
+  <string name="shortcut_toggle_speech_dictionary">Ярианы толь бичгийг асаах эсвэл унтраах</string>
+  <string name="speech_dictionary_now_off">Ярианы толь бичиг унтраалттай</string>
+  <string name="speech_dictionary_now_on">Ярианы толь бичиг асаалттай</string>
+  <string name="title_pref_selector_per_app">Апп бүрт уншилтын хяналтыг санах</string>
+  <string name="title_pref_speech_dictionary_on">Ярианы толь бичгийг ашиглах</string>
+  <string name="shortcut_zoom_in">Томруулах</string>
+  <string name="shortcut_zoom_out">Жижигрүүлэх</string>
 </resources>

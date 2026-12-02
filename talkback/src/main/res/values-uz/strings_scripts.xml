@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Oʻzgarishlar bekor qilinsinmi?</string>
     <string name="script_code_discard">Bekor qilish</string>
     <string name="script_code_keep_editing">Tahrirlashda davom etish</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> saqlagan maʼlumotlar oʻchirilsinmi?</string>
+    <string name="script_share">Ulashish</string>
+    <string name="script_share_failed">Skriptni ulashib boʻlmadi</string>
 </resources>

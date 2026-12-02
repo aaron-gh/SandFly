@@ -30,6 +30,7 @@ import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.NodeFocusCache
 import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
+import com.google.android.accessibility.utils.traversal.TraversalStrategy
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -146,6 +147,12 @@ object TraversalTreeCache {
 
   private var root: AccessibilityNodeInfoCompat? = null
   private var strategy: OrderedTraversalStrategy? = null
+
+  /**
+   * Whether [root] was read from its window for the saved order, rather than kept from an earlier
+   * navigation; see [isReadForOrder].
+   */
+  private var rootReadForOrder = true
   private var lastClearReason = "start"
   private var firstIgnoredChangeTime = 0L
   private var hits = 0
@@ -165,6 +172,14 @@ object TraversalTreeCache {
 
   /** Whether [localRoot] was read from its window rather than kept from a whole order of it. */
   private var localRootUnbuilt = false
+
+  /**
+   * Whether an event or node action that can change the nodes of the window of [localRoot] has come
+   * since [localRoot] was read. A node lists the children it had when it was read, so a root kept
+   * from before such a change leaves out what the app has shown since, such as a button or another
+   * screen in the same window without a window state event; see [currentRoot].
+   */
+  private var localRootChanged = false
 
   /**
    * The window where navigation always uses the whole order, until it shows another screen: its
@@ -584,12 +599,22 @@ object TraversalTreeCache {
     return above
   }
 
-  /** Saves the order of [root], replacing any saved order. */
+  /**
+   * Saves the order of [root], replacing any saved order. [rootRead] says whether [root] was read
+   * from its window for this order, rather than kept from an earlier navigation; see
+   * [isReadForOrder].
+   */
   @JvmStatic
-  fun put(root: AccessibilityNodeInfoCompat, strategy: OrderedTraversalStrategy) {
+  @JvmOverloads
+  fun put(
+    root: AccessibilityNodeInfoCompat,
+    strategy: OrderedTraversalStrategy,
+    rootRead: Boolean = true,
+  ) {
     generation.incrementAndGet()
     this.root = root
     this.strategy = strategy
+    rootReadForOrder = rootRead
     firstIgnoredChangeTime = 0L
     localTree = null
     overLimitPivot = null
@@ -597,6 +622,7 @@ object TraversalTreeCache {
     if (strategy.movesOnlyAmongSiblings()) {
       localRoot = root
       localRootUnbuilt = false
+      localRootChanged = false
       if (wholeOrderWindowId == windowId && !wholeOrderForCompose) {
         wholeOrderWindowId = NO_WINDOW_ID
       }
@@ -610,6 +636,46 @@ object TraversalTreeCache {
       unusedBackgroundBuilds = 0
     } else if (composeRoot?.windowId != wholeOrderWindowId || !wholeOrderForCompose) {
       composeRoot = null
+    }
+  }
+
+  /**
+   * Whether [order] is the saved order, was built from its window's root as read from the window
+   * for it, and no text, state, click or focus change in the window has been let through since. A
+   * root kept from an earlier navigation is a copy from then, and Android's node cache, which an
+   * order built from it reads, can hold the window as it was then: a launcher shows its apps screen
+   * in the window of its home screen without a window change. Reading the root from the window,
+   * which also reads nodes below it again, was done for every order before roots were kept, and
+   * clicks and focus changes threw the order away.
+   */
+  @JvmStatic
+  fun isReadForOrder(order: TraversalStrategy?): Boolean =
+    order != null && order === strategy && rootReadForOrder && firstIgnoredChangeTime == 0L
+
+  /** Whether the root of the saved order was read from its window for it; see [isReadForOrder]. */
+  @JvmStatic
+  fun savedRootRead(): Boolean = strategy != null && rootReadForOrder
+
+  /**
+   * Forgets everything kept about window [windowId]: its saved order, its root and the nodes read
+   * around the focus there, so that the next navigation there reads the window again. Used when a
+   * move finds nothing after the focused node in an order that was not read from the window for
+   * it; see [isReadForOrder].
+   */
+  @JvmStatic
+  fun forgetWindow(windowId: Int) {
+    if (localRoot?.windowId == windowId) {
+      localRoot = null
+      localRootUnbuilt = false
+    }
+    if (localTreeWindowId == windowId) {
+      localTree = null
+    }
+    if (overLimitPivot?.windowId == windowId) {
+      overLimitPivot = null
+    }
+    if (root?.windowId == windowId) {
+      clear(if (LogUtils.shouldLog(Log.DEBUG)) "nothing found after the focus" else "")
     }
   }
 
@@ -643,8 +709,39 @@ object TraversalTreeCache {
       AccessibilityNodeInfoUtils.getRoot(node)?.takeIf { it.windowId == windowId } ?: return null
     localRoot = root
     localRootUnbuilt = true
+    localRootChanged = false
     if (LogUtils.shouldLog(Log.DEBUG)) {
       Log.d(LOCAL_TAG, "Window $windowId has no order yet: working out items around the focus")
+    }
+    return root
+  }
+
+  /**
+   * [root] as the app has it now, for a whole order to be built from it. The root kept by
+   * [localRootFor] is read from the app again first if its window may have changed since it was
+   * read: built from the children it listed then, the order left out nodes added since, the focused
+   * node among them, so a search from there found nothing and stopped at a false edge, and the
+   * order, never holding the focused node, was built again on every swipe. Other roots are returned
+   * as they are.
+   */
+  @JvmStatic
+  fun currentRoot(root: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat {
+    if (root !== localRoot || !localRootChanged) {
+      return root
+    }
+    localRootChanged = false
+    // Read again in place, so that the saved order and the nodes read around the focus keep the
+    // same root.
+    val read = root.refresh()
+    if (LogUtils.shouldLog(Log.DEBUG)) {
+      Log.d(
+        LOCAL_TAG,
+        "Kept root of window ${root.windowId} read again: ${if (read) "done" else "failed"}",
+      )
+    }
+    if (!read) {
+      // The root can't be read, so the next navigation reads the window's root instead.
+      localRoot = null
     }
     return root
   }
@@ -840,6 +937,9 @@ object TraversalTreeCache {
   fun clear(reason: String) {
     generation.incrementAndGet()
     rereadWindowId = NO_WINDOW_ID
+    // Whatever threw the order away, such as a click or scroll before the app's event about it,
+    // can have changed the children of the kept root too.
+    localRootChanged = true
     localTree = null
     overLimitPivot = null
     if (strategy == null) {
@@ -847,6 +947,7 @@ object TraversalTreeCache {
     }
     root = null
     strategy = null
+    rootReadForOrder = true
     firstIgnoredChangeTime = 0L
     lastClearReason = reason
     scheduleBackgroundBuild()
@@ -882,6 +983,11 @@ object TraversalTreeCache {
         !isNonStructural(event)
     ) {
       rereadWindowId = NO_WINDOW_ID
+    }
+    localRoot?.let {
+      if (!localRootChanged && affectsWindow(event, it.windowId) && !isNonStructural(event)) {
+        localRootChanged = true
+      }
     }
     composeRoot?.let {
       if (affectsWindow(event, it.windowId)) {

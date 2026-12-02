@@ -56,6 +56,7 @@ import com.google.android.accessibility.talkback.focusmanagement.record.Accessib
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionRecord;
 import com.google.android.accessibility.talkback.macros.PassThroughTouch;
+import com.google.android.accessibility.talkback.report.ReportNotes;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.utils.LinkUtils;
 import com.google.android.accessibility.talkback.utils.LinkUtils.LinkSpan;
@@ -69,6 +70,7 @@ import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.WebInterfaceUtils;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.List;
+import java.util.Locale;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -162,6 +164,9 @@ public class FocusActor implements UserInputEventListener {
     if (currentFocus != null && pipeline != null) {
       pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
     }
+    if (currentFocus == null) {
+      noteActivation("Activate: no focused item", null, false);
+    }
     ActivatedItem item = focusManagerInternal.describeActivatedItem(currentFocus);
     boolean activated =
         (currentFocus != null
@@ -218,7 +223,9 @@ public class FocusActor implements UserInputEventListener {
         return false;
       }
       pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
-      return PassThroughTouch.tap(talkBack, bounds);
+      boolean tapped = PassThroughTouch.tap(talkBack, bounds);
+      noteActivation("Activate with a tap on the screen", focus, tapped);
+      return tapped;
     }
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
         || !gestureDetectionState.gestureDetector()) {
@@ -230,6 +237,7 @@ public class FocusActor implements UserInputEventListener {
     }
     pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
     controller.performClick();
+    noteActivation("Activate with Android's tap on the focus", focus, true);
     return true;
   }
 
@@ -244,17 +252,26 @@ public class FocusActor implements UserInputEventListener {
     pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
 
     if (globalVariables.supportClickableLinks() && tryClickLinks(node, eventId)) {
+      noteActivation("Activate a link", node, true);
       return true;
     }
 
-    if (PerformActionUtils.isNodeSupportAction(node, AccessibilityNodeInfoCompat.ACTION_CLICK)
-        && pipeline.returnFeedback(eventId, Feedback.nodeAction(node, ACTION_CLICK.getId()))) {
-      return true;
+    if (PerformActionUtils.isNodeSupportAction(node, AccessibilityNodeInfoCompat.ACTION_CLICK)) {
+      boolean clicked =
+          pipeline.returnFeedback(eventId, Feedback.nodeAction(node, ACTION_CLICK.getId()));
+      noteActivation("Activate with the click action", node, clicked);
+      if (clicked) {
+        return true;
+      }
     }
     AccessibilityNodeInfoCompat item = itemOfTextInside(node, ACTION_CLICK.getId());
-    if (item != null
-        && pipeline.returnFeedback(eventId, Feedback.nodeAction(item, ACTION_CLICK.getId()))) {
-      return true;
+    if (item != null) {
+      boolean clicked =
+          pipeline.returnFeedback(eventId, Feedback.nodeAction(item, ACTION_CLICK.getId()));
+      noteActivation("Activate with the click action of the item around the text", item, clicked);
+      if (clicked) {
+        return true;
+      }
     }
     if (gestureDetectionState.gestureDetector()) {
       TouchInteractionController controller =
@@ -262,11 +279,32 @@ public class FocusActor implements UserInputEventListener {
               AccessibilityWindowInfoUtils.getDisplayId(node.getWindow()));
       if (controller != null) {
         controller.performClick();
+        noteActivation("Activate with Android's tap on the focus, no click action", node, true);
         return true;
       }
     }
     // When none of the preceding conditions are met, the last resort is simulating click event.
-    return simulateClickOnNode(service, node);
+    boolean simulated = simulateClickOnNode(service, node);
+    noteActivation("Activate with a simulated click, no click action", node, simulated);
+    return simulated;
+  }
+
+  /**
+   * Notes for problem reports how {@code node} was activated or long pressed, and whether the app
+   * or Android took it. Notes name only the item's class and package.
+   */
+  private static void noteActivation(
+      String how, @Nullable AccessibilityNodeInfoCompat node, boolean taken) {
+    String text =
+        String.format(
+            Locale.ROOT,
+            "%s: %s in %s, %s",
+            how,
+            (node == null) ? null : node.getClassName(),
+            (node == null) ? null : node.getPackageName(),
+            taken ? "taken" : "not taken");
+    LogUtils.d(TAG, "%s", text);
+    ReportNotes.activation.add(text);
   }
 
   public boolean doubleClickCurrentFocus(EventId eventId) {
@@ -292,8 +330,16 @@ public class FocusActor implements UserInputEventListener {
     }
     node = Scripts.actionTarget(node, true);
     AccessibilityNodeInfoCompat item = itemOfTextInside(node, ACTION_LONG_CLICK.getId());
-    return pipeline.returnFeedback(
-        eventId, Feedback.nodeAction(item != null ? item : node, ACTION_LONG_CLICK.getId()));
+    AccessibilityNodeInfoCompat target = (item != null) ? item : node;
+    boolean pressed =
+        pipeline.returnFeedback(eventId, Feedback.nodeAction(target, ACTION_LONG_CLICK.getId()));
+    noteActivation(
+        PerformActionUtils.isNodeSupportAction(target, ACTION_LONG_CLICK.getId())
+            ? "Long press with the long click action"
+            : "Long press with the long click action, not listed",
+        target,
+        pressed);
+    return pressed;
   }
 
   /**

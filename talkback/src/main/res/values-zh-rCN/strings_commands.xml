@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> 个命令</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> 个命令</item>
     </plurals>
+    <string name="command_add_quick_task">添加快速任务手势</string>
+    <string name="command_choose_quick_task">选择快速任务手势</string>
+    <string name="command_no_quick_tasks">无快速任务手势</string>
+    <string name="command_remove_quick_task">从快速任务中移除</string>
 </resources>

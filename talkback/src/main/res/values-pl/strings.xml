@@ -2213,6 +2213,7 @@
     </plurals>
     <string name="title_continuous_copy">Kopiowanie ciągłe</string>
     <string name="continuous_copy_save">Zapisz</string>
+    <string name="continuous_copy_select_more">Zaznacz więcej</string>
     <string name="continuous_copy_no_focus">Żaden element nie ma fokusu</string>
     <string name="clipboard_history_select">Zaznacz</string>
     <string name="title_repeat_last_spoken_phrase_slower">Powtórz ostatnią wypowiedź wolniej</string>
@@ -2583,7 +2584,7 @@
     <string name="title_pref_volume_keys_hide_panel">Ukrywaj panel głośności</string>
     <string name="title_pref_volume_up_press">Pojedyncze naciśnięcie przycisku zwiększania głośności</string>
     <string name="title_pref_volume_down_press">Pojedyncze naciśnięcie przycisku zmniejszania głośności</string>
-    <string name="title_pref_sandfly_keyboard_double_press">Znaki podwójnego naciśnięcia</string>
+    <string name="title_pref_sandfly_keyboard_double_press">Znaki wpisywane dwukrotnym naciśnięciem</string>
     <string name="title_pref_sandfly_keyboard_double_space_period">Podwójna spacja wstawia kropkę</string>
     <string name="double_press_add">Dodaj klawisz</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
@@ -2926,4 +2927,36 @@
     <string name="ai_use_settings_model">Model wybrany w ustawieniach usługi „<xliff:g id="service" example="Claude">%1$s</xliff:g>”</string>
     <string name="live_recognition_torch">Latarka</string>
     <string name="item_detail_description">Opis</string>
+  <string name="confirm_delete">Usuń</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Usunąć <xliff:g id="count" example="1">%d</xliff:g> element?</item>
+        <item quantity="few">Usunąć wszystkie <xliff:g id="count" example="12">%d</xliff:g> elementy?</item>
+        <item quantity="many">Usunąć wszystkie <xliff:g id="count" example="12">%d</xliff:g> elementów?</item>
+        <item quantity="other">Usunąć wszystkie <xliff:g id="count" example="12">%d</xliff:g> elementu?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Usunąć <xliff:g id="count" example="1">%d</xliff:g> element?</item>
+        <item quantity="few">Usunąć <xliff:g id="count" example="3">%d</xliff:g> elementy?</item>
+        <item quantity="many">Usunąć <xliff:g id="count" example="3">%d</xliff:g> elementów?</item>
+        <item quantity="other">Usunąć <xliff:g id="count" example="3">%d</xliff:g> elementu?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Ten element</string>
+  <string name="continuous_copy_check_item_and_below">Ten element i wszystkie poniżej</string>
+  <string name="continuous_copy_check_same_type">Wszystkie elementy tego typu</string>
+  <string name="continuous_copy_check_scope">Zaznaczenie obejmuje</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Zapisz, <xliff:g id="count" example="1">%1$s</xliff:g> znak</item>
+        <item quantity="few">Zapisz, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaki</item>
+        <item quantity="many">Zapisz, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaków</item>
+        <item quantity="other">Zapisz, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaku</item>
+    </plurals>
+  <string name="continuous_copy_selected">Zaznaczono <xliff:g id="selected" example="15">%1$d</xliff:g> z <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Kopiowanie. Dotknij ekranu, aby zatrzymać.</string>
+  <string name="continuous_copy_stopped_selected">Kopiowanie zatrzymane, zaznaczono <xliff:g id="selected" example="15">%1$d</xliff:g> z <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Usunąć wszystkie zapamiętane słowa?</string>
+  <string name="shortcut_toggle_speech_dictionary">Włącz lub wyłącz słownik mowy</string>
+  <string name="speech_dictionary_now_off">Słownik mowy wyłączony</string>
+  <string name="speech_dictionary_now_on">Słownik mowy włączony</string>
+  <string name="title_pref_selector_per_app">Zapamiętuj element sterowania czytaniem w każdej aplikacji</string>
+  <string name="title_pref_speech_dictionary_on">Używaj słownika mowy</string>
 </resources>

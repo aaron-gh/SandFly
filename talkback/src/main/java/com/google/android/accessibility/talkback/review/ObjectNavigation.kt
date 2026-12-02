@@ -118,15 +118,17 @@ class ObjectNavigation(
     val start = current() ?: return
     // The window's root and reading order that swipes saved, when they hold the focused node: reading
     // the root again waits for the app, and building the order reads the whole window.
-    val root =
-      TraversalTreeCache.rootFor(start) ?: AccessibilityNodeInfoUtils.getRoot(start) ?: return
+    val savedRoot = TraversalTreeCache.rootFor(start)
+    // Whether the root was read from the window for an order built from it.
+    val rootRead = savedRoot == null || TraversalTreeCache.savedRootRead()
+    val root = savedRoot ?: AccessibilityNodeInfoUtils.getRoot(start) ?: return
     val direction =
       if (forward) TraversalStrategy.SEARCH_FOCUS_FORWARD else TraversalStrategy.SEARCH_FOCUS_BACKWARD
     val strategy =
       TraversalTreeCache.get(root, start)
         ?: TraversalStrategyUtils.getTraversalStrategy(root, FocusFinder(service), direction).also {
           if (it is OrderedTraversalStrategy && !it.missesChildren()) {
-            TraversalTreeCache.put(root, it)
+            TraversalTreeCache.put(root, it, rootRead)
           }
         }
     val takesFocus =

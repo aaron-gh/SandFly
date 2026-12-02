@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">စကားပြောနှင့် တူညီ</string>
     <string name="notification_stream_notification">အကြောင်းကြားချက် အသံအတိုးအကျယ်</string>
     <string name="notification_stream_alarm">နှိုးစက်အသံအတိုးအကျယ်</string>
+    <string name="notification_history_tile_label">အကြောင်းကြားချက် မှတ်တမ်း</string>
 </resources>

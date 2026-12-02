@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">همانند گفتار</string>
     <string name="notification_stream_notification">میزان صدای اعلان</string>
     <string name="notification_stream_alarm">صدای زنگ هشدار</string>
+    <string name="notification_history_tile_label">تاریخچه اعلان</string>
 </resources>

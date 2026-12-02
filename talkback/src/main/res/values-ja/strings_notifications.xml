@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">読み上げと同じ</string>
     <string name="notification_stream_notification">通知の音量</string>
     <string name="notification_stream_alarm">アラーム音量</string>
+    <string name="notification_history_tile_label">通知履歴</string>
 </resources>

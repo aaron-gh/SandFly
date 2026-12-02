@@ -430,4 +430,5 @@
     <string name="notification_stream_speech">Как для речи</string>
     <string name="notification_stream_notification">Громкость уведомлений</string>
     <string name="notification_stream_alarm">Громкость будильника</string>
+    <string name="notification_history_tile_label">История уведомлений</string>
 </resources>

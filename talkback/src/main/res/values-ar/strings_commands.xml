@@ -99,4 +99,8 @@
         <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> أمرًا</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> أمر</item>
     </plurals>
+    <string name="command_add_quick_task">إضافة إيماءة للمهام السريعة</string>
+    <string name="command_choose_quick_task">اختيار إيماءة للمهام السريعة</string>
+    <string name="command_no_quick_tasks">لا توجد إيماءات للمهام السريعة</string>
+    <string name="command_remove_quick_task">إزالة من المهام السريعة</string>
 </resources>

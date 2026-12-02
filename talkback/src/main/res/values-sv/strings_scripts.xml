@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Vill du slänga ändringarna?</string>
     <string name="script_code_discard">Släng</string>
     <string name="script_code_keep_editing">Fortsätt redigera</string>
+    <string name="script_clear_storage_confirm">Ta bort data som lagrats av <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_share">Dela</string>
+    <string name="script_share_failed">Det gick inte att dela skriptet</string>
 </resources>

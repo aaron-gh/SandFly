@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Continuous copy</string>
     <string name="continuous_copy_save">Save</string>
+    <string name="continuous_copy_select_more">Select more</string>
     <string name="continuous_copy_no_focus">No item has focus</string>
     <string name="clipboard_history_select">Select</string>
     <string name="title_repeat_last_spoken_phrase_slower">Repeat last spoken phrase slower</string>
@@ -3029,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Separate effects for this output</string>
     <string name="document_edge_edit_no_cursor">No cursor in this field</string>
     <string name="keycombo_record_dialog_keys">Record Enter, Backspace and Escape</string>
+  <string name="confirm_delete">Delete</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete all <xliff:g id="count" example="12">%d</xliff:g> items?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete <xliff:g id="count" example="3">%d</xliff:g> items?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">This item</string>
+  <string name="continuous_copy_check_item_and_below">This item and all below</string>
+  <string name="continuous_copy_check_same_type">All items of this type</string>
+  <string name="continuous_copy_check_scope">Check box changes</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Save, <xliff:g id="count" example="1">%1$s</xliff:g> character</item>
+        <item quantity="other">Save, <xliff:g id="count" example="1,234">%1$s</xliff:g> characters</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+  <string name="continuous_copy_started">Copying. Touch the screen to stop.</string>
+  <string name="continuous_copy_stopped_selected">Copy stopped, <xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Delete all learned words?</string>
+  <string name="shortcut_toggle_speech_dictionary">Turn speech dictionary on or off</string>
+  <string name="speech_dictionary_now_off">Speech dictionary off</string>
+  <string name="speech_dictionary_now_on">Speech dictionary on</string>
+  <string name="title_pref_selector_per_app">Remember reading control in each app</string>
+  <string name="title_pref_speech_dictionary_on">Use speech dictionary</string>
+  <string name="shortcut_zoom_in">Zoom in</string>
+  <string name="shortcut_zoom_out">Zoom out</string>
 </resources>

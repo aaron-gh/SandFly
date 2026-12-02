@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Aldaketak baztertu nahi dituzu?</string>
     <string name="script_code_discard">Baztertu</string>
     <string name="script_code_keep_editing">Jarraitu editatzen</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> scriptak gordetako datuak ezabatu nahi dituzu?</string>
+    <string name="script_share">Partekatu</string>
+    <string name="script_share_failed">Ezin izan da partekatu scripta</string>
 </resources>

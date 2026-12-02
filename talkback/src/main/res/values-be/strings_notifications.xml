@@ -430,4 +430,5 @@
     <string name="notification_stream_speech">Як для маўлення</string>
     <string name="notification_stream_notification">Гучнасць апавяшчэнняў</string>
     <string name="notification_stream_alarm">Гучнасць будзільніка</string>
+    <string name="notification_history_tile_label">Гісторыя апавяшчэнняў</string>
 </resources>

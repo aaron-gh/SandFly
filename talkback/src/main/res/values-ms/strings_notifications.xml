@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">Sama seperti pertuturan</string>
     <string name="notification_stream_notification">Kelantangan pemberitahuan</string>
     <string name="notification_stream_alarm">Kelantangan penggera</string>
+    <string name="notification_history_tile_label">Sejarah pemberitahuan</string>
 </resources>

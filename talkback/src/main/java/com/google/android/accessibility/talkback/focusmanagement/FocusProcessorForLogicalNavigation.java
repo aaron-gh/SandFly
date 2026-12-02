@@ -2752,14 +2752,102 @@ public class FocusProcessorForLogicalNavigation {
       try {
         return navigateToDefaultOrMacroGranularityTargetInternal(
             pivot, ignoreDescendantsOfPivot, navigationAction, htmlActionFailed, eventId);
+      } catch (NothingFoundUnread again) {
+        return navigateAfterReadingWindowAgain(
+            pivot, ignoreDescendantsOfPivot, navigationAction, htmlActionFailed, eventId);
       } finally {
         localOrderOff = outerOff;
       }
+    } catch (NothingFoundUnread e) {
+      if (localOrder != null) {
+        localOrder.finish();
+        localOrder = null;
+      }
+      return navigateAfterReadingWindowAgain(
+          pivot, ignoreDescendantsOfPivot, navigationAction, htmlActionFailed, eventId);
     } finally {
       if (localOrder != null) {
         localOrder.finish();
       }
       localOrder = outerLocalOrder;
+    }
+  }
+
+  /**
+   * Thrown when a move to the next or previous item found nothing after the pivot in its window,
+   * in an order worked out around the pivot or built from a root kept from an earlier navigation,
+   * before anything was done for the edge. The move is then made again after the window is read
+   * again; see {@link #navigateAfterReadingWindowAgain}.
+   */
+  private static final class NothingFoundUnread extends RuntimeException {
+    NothingFoundUnread() {
+      super("nothing found in an order not read for this move", null, false, false);
+    }
+  }
+
+  /** Whether a move is being made again after its window was read again. */
+  private boolean readingWindowAgain;
+
+  /**
+   * Whether a move that found nothing after the pivot in its window, searching {@code strategy}, is
+   * to be made again after reading the window again, before it stops at the edge: a move to the
+   * next or previous item from a native item, not already made again, whose order was worked out
+   * around the pivot or built from a root kept from an earlier navigation.
+   *
+   * <p>Such an order reads nodes from Android's node cache, which keeps an app's nodes until the
+   * app reports a change, and a launcher shows its apps screen in the window of its home screen
+   * without a window change. In One UI Home's apps screen, swipes stopped at an edge after one or
+   * two apps (report 802). Before roots were kept, each move read the root from the window, which
+   * also reads nodes below it again, and an order built from it decided the edge.
+   */
+  @VisibleForTesting
+  static boolean readsWindowAgainAtEdge(
+      boolean alreadyReadingAgain,
+      NavigationAction navigationAction,
+      boolean ignoreDescendantsOfPivot,
+      boolean webPivot,
+      @Nullable TraversalStrategy strategy) {
+    return !alreadyReadingAgain
+        && strategy != null
+        && !ignoreDescendantsOfPivot
+        && !webPivot
+        && isMoveToNextOrPreviousItem(navigationAction)
+        && !TraversalTreeCache.isReadForOrder(strategy);
+  }
+
+  /**
+   * Makes the move again after clearing the window of {@code pivot} from Android's node cache, on
+   * Android 14 and later, and from what {@link TraversalTreeCache} keeps, so that the order is built
+   * from the window as the app has it now. Its edge is then the move's.
+   */
+  private boolean navigateAfterReadingWindowAgain(
+      @NonNull AccessibilityNodeInfoCompat pivot,
+      boolean ignoreDescendantsOfPivot,
+      NavigationAction navigationAction,
+      boolean htmlActionFailed,
+      EventId eventId) {
+    int windowId = pivot.getWindowId();
+    LogUtils.d(
+        TAG, "Nothing found after the focus in window %d; reading the window again.", windowId);
+    TraversalTreeCache.forgetWindow(windowId);
+    WindowNodePrefetcher.forgetWindow(windowId);
+    if (BuildVersionUtils.isAtLeastU()) {
+      @Nullable AccessibilityNodeInfoCompat root = AccessibilityNodeInfoUtils.getRoot(pivot);
+      if (root != null && root.getWindowId() == windowId) {
+        service.clearCachedSubtree(root.unwrap());
+      }
+    }
+    pivot.refresh();
+    boolean outerOff = localOrderOff;
+    boolean outerAgain = readingWindowAgain;
+    localOrderOff = true;
+    readingWindowAgain = true;
+    try {
+      return navigateToDefaultOrMacroGranularityTargetInternal(
+          pivot, ignoreDescendantsOfPivot, navigationAction, htmlActionFailed, eventId);
+    } finally {
+      localOrderOff = outerOff;
+      readingWindowAgain = outerAgain;
     }
   }
 
@@ -2777,10 +2865,14 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * Builds the reading order of the window of {@code rootNode}, reading its nodes from the app
-   * first, and saves it for later swipes.
+   * first, and saves it for later swipes. {@code rootRead} says whether {@code rootNode} was read
+   * from the window for this order, rather than kept from an earlier navigation; see {@link
+   * TraversalTreeCache#isReadForOrder}.
    */
   private TraversalStrategy buildWindowOrder(
-      AccessibilityNodeInfoCompat rootNode, @SearchDirection int searchDirection) {
+      AccessibilityNodeInfoCompat rootNode,
+      @SearchDirection int searchDirection,
+      boolean rootRead) {
     boolean trace = LogUtils.shouldLog(Log.DEBUG);
     long buildStart = trace ? SystemClock.uptimeMillis() : 0;
     if (trace) {
@@ -2803,7 +2895,7 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     if (traversalStrategy instanceof OrderedTraversalStrategy orderedStrategy) {
-      TraversalTreeCache.put(rootNode, orderedStrategy);
+      TraversalTreeCache.put(rootNode, orderedStrategy, rootRead);
     }
     return traversalStrategy;
   }
@@ -2827,6 +2919,8 @@ public class FocusProcessorForLogicalNavigation {
     // Asking the window for its root waits for the app on every swipe, so take the root of the
     // saved reading order when that holds the pivot.
     AccessibilityNodeInfoCompat rootNode = TraversalTreeCache.rootFor(pivot);
+    // Whether the root was read from the window for the order built from it, if one is built.
+    boolean rootRead = rootNode != null && TraversalTreeCache.savedRootRead();
     // The window's root read for an order worked out around the pivot, if any.
     @Nullable AccessibilityNodeInfoCompat windowRoot = null;
     // Without a saved order, work out the next item around the pivot, as long as the answer is the
@@ -2854,8 +2948,14 @@ public class FocusProcessorForLogicalNavigation {
               LocalTraversalOrder.start(
                   pivot,
                   localRoot,
-                  // A logical direction, which always gives an ordered strategy.
-                  () -> (OrderedTraversalStrategy) buildWindowOrder(localRoot, searchDirection));
+                  // A logical direction, which always gives an ordered strategy. The root is
+                  // read again if it was kept from before a change in the window.
+                  () ->
+                      (OrderedTraversalStrategy)
+                          buildWindowOrder(
+                              TraversalTreeCache.currentRoot(localRoot),
+                              searchDirection,
+                              /* rootRead= */ false));
           if (localOrder != null) {
             rootNode = localRoot;
           }
@@ -2863,6 +2963,7 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     if (rootNode == null) {
+      rootRead = windowRoot == null;
       rootNode = windowRoot != null ? windowRoot : AccessibilityNodeInfoUtils.getRoot(pivot);
     }
     if (rootNode == null) {
@@ -2878,7 +2979,9 @@ public class FocusProcessorForLogicalNavigation {
     }
     boolean usedSavedTree = traversalStrategy != null && traversalStrategy != localOrder;
     if (traversalStrategy == null) {
-      traversalStrategy = buildWindowOrder(rootNode, searchDirection);
+      // A root kept from before a change in the window lists its children as they were then.
+      rootNode = TraversalTreeCache.currentRoot(rootNode);
+      traversalStrategy = buildWindowOrder(rootNode, searchDirection, rootRead);
     }
     return new SearchOrder(rootNode, traversalStrategy, usedSavedTree);
   }
@@ -3071,6 +3174,18 @@ public class FocusProcessorForLogicalNavigation {
             TAG, "Return and reset reachEdge, web element focus will be handled by the framework.");
       }
       return navigationResult.isFocusAvailable();
+    }
+
+    // Nothing after the pivot in its window, in an order that was not read from the window for
+    // this move: read the window again before stopping at the edge or leaving the window.
+    if (navigationResult.isEmpty()
+        && readsWindowAgainAtEdge(
+            readingWindowAgain,
+            navigationAction,
+            ignoreDescendantsOfPivot,
+            WebInterfaceUtils.supportsWebActions(pivot),
+            traversalStrategy)) {
+      throw new NothingFoundUnread();
     }
 
     if (scrollAfterFindTarget(
@@ -7735,7 +7850,7 @@ public class FocusProcessorForLogicalNavigation {
     }
     LogUtils.d(TAG, "Reading the window's order before the next swipe.");
     TraversalTreeCache.rememberPivot(focused);
-    buildWindowOrder(root, TraversalStrategy.SEARCH_FOCUS_FORWARD);
+    buildWindowOrder(root, TraversalStrategy.SEARCH_FOCUS_FORWARD, /* rootRead= */ true);
   }
 
   /** Most layers between a list and the focused node of one of its items. */

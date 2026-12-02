@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">ਬੋਲੀ ਵਾਂਗ ਹੀ</string>
     <string name="notification_stream_notification">ਸੂਚਨਾ ਵਾਲੀਅਮ</string>
     <string name="notification_stream_alarm">ਅਲਾਰਮ ਵਾਲੀਅਮ</string>
+    <string name="notification_history_tile_label">ਸੂਚਨਾ ਇਤਿਹਾਸ</string>
 </resources>

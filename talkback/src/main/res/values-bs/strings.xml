@@ -2373,6 +2373,7 @@
     </plurals>
     <string name="title_continuous_copy">Neprekidno kopiranje</string>
     <string name="continuous_copy_save">Sačuvaj</string>
+    <string name="continuous_copy_select_more">Odaberi još</string>
     <string name="continuous_copy_no_focus">Nijedna stavka nije fokusirana</string>
     <string name="clipboard_history_select">Odaberi</string>
     <string name="title_repeat_last_spoken_phrase_slower">Sporije ponavljanje posljednje izgovorene fraze</string>
@@ -3041,4 +3042,35 @@
     <string name="title_pref_speech_equalizer_output_separate">Zasebni efekti za ovaj izlaz</string>
     <string name="document_edge_edit_no_cursor">Nema kursora u ovom polju</string>
     <string name="keycombo_record_dialog_keys">Snimi Enter, Backspace i Esc</string>
+  <string name="confirm_delete">Izbriši</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Izbrisati <xliff:g id="count" example="1">%d</xliff:g> stavku?</item>
+        <item quantity="few">Izbrisati sve <xliff:g id="count" example="12">%d</xliff:g> stavke?</item>
+        <item quantity="other">Izbrisati svih <xliff:g id="count" example="12">%d</xliff:g> stavki?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Izbrisati <xliff:g id="count" example="1">%d</xliff:g> stavku?</item>
+        <item quantity="few">Izbrisati <xliff:g id="count" example="3">%d</xliff:g> stavke?</item>
+        <item quantity="other">Izbrisati <xliff:g id="count" example="3">%d</xliff:g> stavki?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Ova stavka</string>
+  <string name="continuous_copy_check_item_and_below">Ova stavka i sve ispod nje</string>
+  <string name="continuous_copy_check_same_type">Sve stavke ove vrste</string>
+  <string name="continuous_copy_check_scope">Okvir za odabir mijenja</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Sačuvaj, <xliff:g id="count" example="1">%1$s</xliff:g> znak</item>
+        <item quantity="few">Sačuvaj, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaka</item>
+        <item quantity="other">Sačuvaj, <xliff:g id="count" example="1,234">%1$s</xliff:g> znakova</item>
+    </plurals>
+  <string name="continuous_copy_selected">Odabrano: <xliff:g id="selected" example="15">%1$d</xliff:g> od <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Kopiranje. Dodirnite ekran da zaustavite.</string>
+  <string name="continuous_copy_stopped_selected">Kopiranje je zaustavljeno, odabrano: <xliff:g id="selected" example="15">%1$d</xliff:g> od <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Izbrisati sve naučene riječi?</string>
+  <string name="shortcut_toggle_speech_dictionary">Uključivanje ili isključivanje rječnika govora</string>
+  <string name="speech_dictionary_now_off">Rječnik govora je isključen</string>
+  <string name="speech_dictionary_now_on">Rječnik govora je uključen</string>
+  <string name="title_pref_selector_per_app">Zapamti kontrolu za čitanje u svakoj aplikaciji</string>
+  <string name="title_pref_speech_dictionary_on">Koristi rječnik govora</string>
+  <string name="shortcut_zoom_in">Uvećaj</string>
+  <string name="shortcut_zoom_out">Umanji</string>
 </resources>

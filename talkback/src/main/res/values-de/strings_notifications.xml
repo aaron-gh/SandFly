@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Wie Sprachausgabe</string>
     <string name="notification_stream_notification">Benachrichtigungslautstärke</string>
     <string name="notification_stream_alarm">Weckerlautstärke</string>
+    <string name="notification_history_tile_label">Benachrichtigungsverlauf</string>
 </resources>

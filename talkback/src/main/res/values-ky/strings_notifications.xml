@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Кеп менен бирдей</string>
     <string name="notification_stream_notification">Билдирменин үнү</string>
     <string name="notification_stream_alarm">Ойготкучтун үнү</string>
+    <string name="notification_history_tile_label">Билдирме таржымалы</string>
 </resources>

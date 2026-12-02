@@ -118,6 +118,7 @@ import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.Edge;
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge;
 import com.google.android.accessibility.talkback.gesture.AppGestures;
 import com.google.android.accessibility.talkback.gesture.ExploredTapDoubleTap;
+import com.google.android.accessibility.talkback.gesture.GboardPopupNotes;
 import com.google.android.accessibility.talkback.gesture.GestureController;
 import com.google.android.accessibility.talkback.gesture.NearbyItemLookup;
 import com.google.android.accessibility.talkback.gesture.SingleTapZone;
@@ -140,6 +141,7 @@ import com.google.android.accessibility.talkback.gesture.TwoFingerScrubTracker;
 import com.google.android.accessibility.talkback.gesture.TopAndBottomTap;
 import com.google.android.accessibility.talkback.gesture.TwoStrokeSwipes;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
+import com.google.android.accessibility.talkback.report.ReportNotes;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.tutorial.TutorialHooks;
 import com.google.android.accessibility.utils.input.ScrollEventInterpreter;
@@ -2082,6 +2084,7 @@ public class TouchInteractionMonitor
       // framework or by service. The Double-tap-and-hold gesture may involve not only the long
       // click but also the dragging gesture.
       // TalkBack cannot handle it till now and pass back to controller for the gesture integrity.
+      ReportNotes.activation.add("Double-tap and hold: Android's long press and drag at the focus");
       controller.performLongClickAndStartDrag();
     } else if (gestureId == GESTURE_FAKED_SPLIT_TYPING) {
       dispatchGestureToMainThread(
@@ -2665,7 +2668,9 @@ public class TouchInteractionMonitor
    * Returns the root of Gboard's window if it is the topmost window at {@code x}, {@code y} and
    * SandFly explores it itself, or null. Fetching the root waits for the keyboard's app, so an
    * input method window found to be explored by Android's touch exploration, as Gboard 18.8 and
-   * later and other keyboards are, isn't fetched again until the windows change.
+   * later and other keyboards are, isn't fetched again until the windows change. A root the
+   * keyboard didn't send in time is fetched again on the next touch, since a busy Gboard before
+   * 18.8 would otherwise lose SandFly's exploration of its popup until the windows change.
    */
   private @Nullable AccessibilityNodeInfoCompat gboardRootAt(float x, float y) {
     @Nullable AccessibilityWindowInfo window =
@@ -2675,7 +2680,14 @@ public class TouchInteractionMonitor
         || window.getId() == imeWindowExploredByAndroid) {
       return null;
     }
-    @Nullable AccessibilityNodeInfoCompat root = KeyboardExploration.gboardRootOf(window);
+    @Nullable AccessibilityNodeInfo windowRoot = window.getRoot();
+    if (windowRoot == null) {
+      return null;
+    }
+    @Nullable AccessibilityNodeInfoCompat root =
+        KeyboardExploration.isGboardPackage(windowRoot.getPackageName())
+            ? AccessibilityNodeInfoCompat.wrap(windowRoot)
+            : null;
     if (root != null && KeyboardExploration.usesTouchExploration(service, root.getPackageName())) {
       // Gboard 18.8 and later get Android's touch exploration, as other keyboards do: their hover
       // events select the characters of the popup, report them, and play the keyboard's own key
@@ -3849,6 +3861,21 @@ public class TouchInteractionMonitor
     key.getBoundsInScreen(lastExploredBounds);
     skipLookupsInLastExploredBounds = false;
     splitTappedKeyboard = false;
+  }
+
+  /**
+   * Notes Gboard's announcement {@code event} made during a touch, such as when its popup of
+   * alternative characters opens, for problem reports.
+   */
+  public void onGboardAnnouncement(AccessibilityEvent event) {
+    if (!KeyboardExploration.isGboardPackage(event.getPackageName())) {
+      return;
+    }
+    GboardPopupNotes.onAnnouncementDuringTouch(
+        KeyboardExploration.versionName(service, event.getPackageName().toString()),
+        typingMethod,
+        exploringKeyboard,
+        gboardPopup != null);
   }
 
   /** Returns the width of the window {@code node} is in, or -1 if it has none. */

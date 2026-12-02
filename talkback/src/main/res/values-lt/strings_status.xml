@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Savaitės diena</string>
     <string name="status_item_date">Data</string>
     <string name="status_item_week_number">Savaitės numeris</string>
+    <string name="status_data_ethernet">Duomenys per eternetą</string>
+    <string name="status_data_mobile">Duomenys per mobiliojo ryšio tinklą</string>
+    <string name="status_data_none">Nėra duomenų ryšio</string>
+    <string name="status_data_vpn">Duomenys per VPN</string>
+    <string name="status_data_wifi">Duomenys per „Wi-Fi“</string>
+    <string name="status_item_data_network">Duomenų tinklas</string>
 </resources>

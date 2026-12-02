@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Konuşmayla aynı</string>
     <string name="notification_stream_notification">Bildirim ses düzeyi</string>
     <string name="notification_stream_alarm">Alarm ses düzeyi</string>
+    <string name="notification_history_tile_label">Bildirim geçmişi</string>
 </resources>

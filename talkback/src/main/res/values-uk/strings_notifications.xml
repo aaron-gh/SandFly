@@ -425,4 +425,5 @@
     <string name="notification_stream_speech">Як для мовлення</string>
     <string name="notification_stream_notification">Гучність сповіщень</string>
     <string name="notification_stream_alarm">Гучність будильника</string>
+    <string name="notification_history_tile_label">Історія сповіщень</string>
 </resources>
