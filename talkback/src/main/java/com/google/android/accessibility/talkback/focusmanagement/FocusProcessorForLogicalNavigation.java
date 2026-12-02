@@ -48,7 +48,6 @@ import static com.google.android.accessibility.utils.traversal.TraversalStrategy
 import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_UP;
 
 import android.accessibilityservice.AccessibilityService;
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Point;
 import android.graphics.Rect;
@@ -68,6 +67,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.IntDef;
+import androidx.annotation.RequiresApi;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
@@ -6287,7 +6287,7 @@ public class FocusProcessorForLogicalNavigation {
    * their siblings and descendants in one request, on Android 13 and later. Returns whether the
    * request was answered.
    */
-  @SuppressLint("InlinedApi")
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
   private static boolean readChildrenAtOnce(AccessibilityNodeInfoCompat parent) {
     try {
       return parent
