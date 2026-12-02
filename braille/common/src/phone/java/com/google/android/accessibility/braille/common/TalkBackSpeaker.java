@@ -42,6 +42,14 @@ public interface TalkBackSpeaker {
 
   void speak(CharSequence text, int delayMs, SpeakOptions speakOptions);
 
+  /**
+   * Says text the braille keyboard typed into a field, as typing is echoed, before the app reports
+   * the change.
+   */
+  default void speakTyped(CharSequence text) {
+    speak(text, AnnounceType.INTERRUPT);
+  }
+
   default void speak(CharSequence text) {
     speak(text, /* delayMs= */ 0, buildSpeakOptions(AnnounceType.ENQUEUE, null));
   }

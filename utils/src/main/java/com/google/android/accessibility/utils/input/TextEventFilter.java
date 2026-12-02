@@ -149,6 +149,9 @@ public class TextEventFilter {
   private @Nullable VoiceActionDelegate voiceActionDelegate;
   private @Nullable VoiceDictationDelegate voiceDictationDelegate;
   private @Nullable BrailleInputReader brailleInputReader;
+
+  /** Text the braille keyboard said as it typed it. */
+  private @Nullable SpokenTyping brailleKeyboardSpokenTyping;
   private final EnumMap<TypingInput, Integer> keyboardEcho = new EnumMap<>(TypingInput.class);
 
   private final TextEventHistory textEventHistory;
@@ -188,6 +191,23 @@ public class TextEventFilter {
 
   public void setBrailleInputReader(@Nullable BrailleInputReader reader) {
     brailleInputReader = reader;
+  }
+
+  /** Leaves out the echo of characters that the braille keyboard said as it typed them. */
+  public void setBrailleKeyboardSpokenTyping(@Nullable SpokenTyping spokenTyping) {
+    brailleKeyboardSpokenTyping = spokenTyping;
+  }
+
+  /**
+   * Whether [addedText], added by a text change at [eventTime], was typed with the braille keyboard,
+   * which said it already. The record of it is used up.
+   */
+  public boolean isAddedTextSpokenByBrailleKeyboard(
+      @Nullable CharSequence addedText, long eventTime) {
+    return brailleKeyboardSpokenTyping != null
+        && !TextUtils.isEmpty(addedText)
+        && getTypingInput(eventTime) == TypingInput.BRAILLE_KEYBOARD
+        && brailleKeyboardSpokenTyping.consume(addedText, eventTime);
   }
 
   public void setLastKeyEventTime(long time) {

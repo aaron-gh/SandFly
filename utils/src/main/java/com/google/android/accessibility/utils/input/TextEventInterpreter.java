@@ -324,6 +324,15 @@ public class TextEventInterpreter {
       mHistory.setLastText(event.getSource(), getFieldText(event));
     }
 
+    // The braille keyboard says the characters it types itself, before the app reports them.
+    if (interpretation.getEvent() == TextEventInterpretation.TEXT_ADD
+        && !interpretation.getIsPasteAction()
+        && filter != null
+        && filter.isAddedTextSpokenByBrailleKeyboard(
+            interpretation.getAddedText(), event.getEventTime())) {
+      interpretation.setAddedText("");
+    }
+
     switch (interpretation.getEvent()) {
       case AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED:
       case TextEventInterpretation.TEXT_CLEAR:

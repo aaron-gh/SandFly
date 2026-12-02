@@ -49,4 +49,13 @@ public class BrailleCommonTalkBackSpeaker implements TalkBackSpeaker {
     }
     talkBackForBrailleCommon.speak(text, delayMs, speakOptions);
   }
+
+  @Override
+  public void speakTyped(CharSequence text) {
+    if (talkBackForBrailleCommon == null) {
+      BrailleCommonLog.e(TAG, "Instance does not init correctly.");
+      return;
+    }
+    talkBackForBrailleCommon.speakTyped(text);
+  }
 }

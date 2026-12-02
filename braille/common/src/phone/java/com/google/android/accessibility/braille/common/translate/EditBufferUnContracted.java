@@ -110,6 +110,12 @@ public class EditBufferUnContracted implements EditBuffer {
     if (!currentTranslation.equals(previousTranslation)) {
       if (BrailleCommonUtils.isTextField(imeConnection.editorInfo)
           && !BrailleCommonUtils.isPasswordField(imeConnection.editorInfo)) {
+        // Said before the field gets it, sooner than the echo of the app's report of the change.
+        if (unchanged == previousTranslation.length()
+            && imeConnection.announceType != ImeConnection.AnnounceType.SILENCE
+            && BrailleTranslateUtils.isPronounceable(result)) {
+          talkBack.speakTyped(result);
+        }
         imeConnection.inputConnection.setComposingText(currentTranslation, 1);
       } else {
         int replaced = previousTranslation.length() - unchanged;
