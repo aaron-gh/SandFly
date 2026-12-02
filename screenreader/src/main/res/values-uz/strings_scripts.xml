@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="title_pref_scripts">Skriptlar</string>
+    <string name="summary_pref_scripts">SandFly ilovalarda qanday ishlashini oʻzgartiring</string>
+    <string name="script_import">Skriptni import qilish</string>
+    <string name="script_install_label">SandFly skriptini oʻrnatish</string>
+    <string name="script_import_nothing">Oʻrnatish uchun skript fayli yoʻq.</string>
+    <string name="script_import_cannot_open">Faylni ochib boʻlmadi.</string>
+    <string name="script_import_repository">Bu havola butun repozitoriyga olib boradi. Kerakli skriptni oching, soʻng uning havolasini ulashing.</string>
+    <string name="script_import_summary">.lua fayli yoki main.lua bor .zip</string>
+    <string name="scripts_category_app">Ilova skriptlari</string>
+    <string name="scripts_category_global">Global plaginlar</string>
+    <string name="scripts_none">Hech qanday skript oʻrnatilmagan</string>
+    <string name="scripts_all_off">Barcha skriptlarni oʻchirish</string>
+    <string name="scripts_all_off_summary">Skriptlar oʻrnatilgan holda qoladi va oʻz kalitlarini saqlaydi. “Barcha skriptlarni yoqish yoki oʻchirish” ishorasi ham shuni qiladi.</string>
+    <string name="shortcut_toggle_scripts">Barcha skriptlarni yoqish yoki oʻchirish</string>
+    <string name="scripts_now_off">Skriptlar oʻchirilgan</string>
+    <string name="scripts_now_on">Skriptlar yoqilgan</string>
+    <string name="scripts_unavailable">Ushbu qurilmada skriptlar mavjud emas</string>
+    <string name="script_add_example">Namunaviy skriptni qoʻshish</string>
+    <string name="script_add_example_summary">Oʻtgan har bir ilovangiz nomini aytadi. Boshlash uchun skript.</string>
+    <string name="script_state_on">Yoniq</string>
+    <string name="script_state_off">Oʻchiq</string>
+    <string name="script_runs_in">Ishlaydigan ilovalar: <xliff:g id="apps">%1$s</xliff:g></string>
+    <string name="script_runs_everywhere">Barcha ilovalarda ishlaydi</string>
+    <string name="script_version">Versiya <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="script_author"><xliff:g id="author">%1$s</xliff:g> tomonidan</string>
+    <string name="script_install_title"><xliff:g id="name">%1$s</xliff:g> oʻrnatilsinmi?</string>
+    <string name="script_install_can">U quyidagilarni qila oladi:</string>
+    <string name="script_signed">SandFly tomonidan imzolangan.</string>
+    <string name="script_signature_changed">SandFly imzosi mos kelmaydi: imzolangandan keyin oʻzgartirilgan yoki SandFly tomonidan imzolanmagan.</string>
+    <string name="script_unsigned">SandFly tomonidan imzolanmagan.</string>
+    <string name="script_from_file">Fayldan.</string>
+    <string name="script_from_link"><xliff:g id="link">%1$s</xliff:g> havolasidan.</string>
+    <string name="script_from_source"><xliff:g id="source">%1$s</xliff:g> skript manbasidan.</string>
+    <string name="script_from_sandfly">SandFly bilan birga keladi.</string>
+    <string name="script_install_no_permissions">Ruxsat kerak emas.</string>
+    <string name="script_install_button">Oʻrnatish</string>
+    <string name="script_update_title"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="version">%2$s</xliff:g> ga yangilansinmi?</string>
+    <string name="script_update_new_permissions">Yangi ruxsatlar:</string>
+    <string name="script_update_button">Yangilash</string>
+    <string name="script_update_replaces">Bu <xliff:g id="author">%2$s</xliff:g> tomonidan yozilgan <xliff:g id="version">%1$s</xliff:g> versiyasini almashtiradi va uning maʼlumotlari hamda sozlamalarini saqlaydi.</string>
+    <string name="script_update_other_author">Yangisining muallifi boshqa: <xliff:g id="author">%1$s</xliff:g>. Faqat ishonsangiz yangilang.</string>
+    <string name="script_installed"><xliff:g id="name">%1$s</xliff:g> oʻrnatildi</string>
+    <string name="script_updated"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="version">%2$s</xliff:g> ga yangilandi</string>
+    <string name="script_import_failed">Import amalga oshmadi. <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="script_permission_sensitive"><xliff:g id="permission">%1$s</xliff:g>. Faqat ishonchli skriptlar uchun ruxsat bering.</string>
+    <string name="script_permission_screen">Ekranni oʻqish</string>
+    <string name="script_permission_actions">Bosish, aylantirish, yozish va fokusni koʻchirish</string>
+    <string name="script_permission_speech">SandFly nutqini olish va oʻzgartirish</string>
+    <string name="script_permission_passwords">Parol maydonlarini oʻqish</string>
+    <string name="script_permission_input">Imo-ishoralar, tugmalar, menyu elementlari va oʻqish boshqaruvlarini qoʻshish hamda SandFly buyruqlarini ishga tushirish</string>
+    <string name="script_permission_network">Internetdan foydalanish</string>
+    <string name="script_permission_clipboard">Buferni oʻqish va oʻzgartirish</string>
+    <string name="script_permission_notifications">Ovoz chiqarib oʻqiladigan bildirishnomalarni oʻqish va oʻzgartirish</string>
+    <string name="script_permission_events">Har bir ilovadagi barcha harakatlarni, jumladan yozishni koʻrish</string>
+    <string name="script_permission_dialogs">Har qanday ilova ustida dialog oynalarini koʻrsatish</string>
+    <string name="script_permission_java">Har bir ilovada SandFly’ning barcha ruxsatlari bilan Java kodini ishga tushirish</string>
+    <string name="script_dialog_title"><xliff:g id="script">%1$s</xliff:g>: <xliff:g id="title">%2$s</xliff:g></string>
+    <string name="script_enabled">Yoqish</string>
+    <string name="script_permissions_title">Ruxsatlar</string>
+    <string name="script_permissions_none">Yoʻq</string>
+    <string name="script_settings_category">Sozlamalar</string>
+    <string name="script_list_filter">Filtr</string>
+    <string name="script_button_off">Avval skriptni yoqing</string>
+    <string name="script_permissions_summary">Ruxsatni oʻchirish unga muhtoj qismlarni toʻxtatadi.</string>
+    <string name="script_install_permissions_note">Bularni keyinroq oʻchirib qoʻyishingiz mumkin.</string>
+    <string name="script_manage_category">Boshqaruv</string>
+    <string name="script_move_up">Oldinroq ishga tushirish</string>
+    <string name="script_move_down">Keyinroq ishga tushirish</string>
+    <string name="script_order_summary">Bir xil nutqni oʻzgartiradigan skriptlar tartibi. Avval ilova skriptlari ishlaydi.</string>
+    <string name="script_log">Jurnal</string>
+    <string name="script_log_summary">SandFly boshlanganidan beri chiqish va xatolar</string>
+    <string name="script_clear_storage">Saqlangan maʼlumotlarni oʻchirish</string>
+    <string name="script_storage_cleared">Saqlangan maʼlumotlar tozalandi</string>
+    <string name="script_remove">Oʻchirish</string>
+    <string name="script_remove_title"><xliff:g id="name">%1$s</xliff:g> olib tashlansinmi?</string>
+    <string name="script_remove_message">Uning kodini, maʼlumotlarini va sozlamalarini oʻchiradi.</string>
+    <string name="script_removed"><xliff:g id="name">%1$s</xliff:g> olib tashlandi</string>
+    <string name="script_log_empty">Jurnal boʻsh</string>
+    <string name="script_log_clear">Jurnalni tozalash</string>
+    <string name="script_log_copy">Jurnaldan nusxa koʻchirish</string>
+    <string name="script_log_copied">Jurnal nusxalandi</string>
+    <string name="script_log_entry"><xliff:g id="time">%1$s</xliff:g>, <xliff:g id="level">%2$s</xliff:g></string>
+    <string name="script_api_too_old">Skript API <xliff:g id="needed">%1$d</xliff:g> yoki undan yangisi kerak. Bu SandFly’da <xliff:g id="current">%2$d</xliff:g> bor, shuning uchun ayrim qismlari ishlamasligi mumkin.</string>
+    <string name="script_api_untested">Skript API <xliff:g id="tested">%1$d</xliff:g> gacha sinovdan oʻtgan. Bu SandFly’da <xliff:g id="current">%2$d</xliff:g> bor, shuning uchun kutilganidek ishlamasligi mumkin.</string>
+    <string name="script_state_incompatible">SandFlyning ushbu versiyasi bilan ishlamasligi mumkin</string>
+    <string name="script_api_range">Skript API <xliff:g id="min">%1$d</xliff:g> dan <xliff:g id="tested">%2$d</xliff:g> gacha</string>
+    <string name="script_compatibility_title">Moslik</string>
+    <string name="script_install_anyway">Baribir oʻrnatish</string>
+    <string name="script_update_anyway">Baribir yangilash</string>
+    <string name="script_homepage">Bosh sahifani ochish</string>
+    <string name="script_homepage_confirm_title">Bu manzil ochilsinmi?</string>
+    <string name="script_homepage_open">Ochish</string>
+    <string name="script_homepage_failed"><xliff:g id="address">%1$s</xliff:g> ni ocha oladigan ilova yoʻq</string>
+    <string name="script_turned_off"><xliff:g id="name">%1$s</xliff:g> takroriy xatolardan keyin oʻchirildi. Uning jurnalini “Skriptlar” boʻlimida koʻring.</string>
+    <string name="shortcut_inspect_item">Fokusdagi elementni tekshirish</string>
+    <string name="script_inspect_no_item">Hech bir elementda fokus yoʻq</string>
+    <string name="shortcut_copy_screen_tree">Ekran daraxtini nusxalash</string>
+    <string name="script_tree_copied"><xliff:g id="count">%1$d</xliff:g> ta element nusxalandi</string>
+    <string name="script_tree_none">Nusxa olish uchun oyna yoʻq</string>
+    <string name="script_tree_clip_label">Ekran daraxti</string>
+    <string name="summary_copy_screen_tree_menu">Skript yozish uchun ekrandagi barcha elementlarni matn sifatida nusxalash</string>
+    <string name="script_inspect_clip_label">Element tafsilotlari</string>
+    <string name="summary_inspect_item_menu">Skript va makrolar yozish uchun oxirgi fokusdagi element tafsilotlarini koʻrsatish</string>
+    <string name="script_keys_sandfly_modifier">SandFly modifikator tugmasi</string>
+    <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, keyin <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="script_commands_category">Buyruqlar</string>
+    <string name="script_commands_summary">Ishlayotgan skriptning ishoralari va tugmalari SandFly’nikidan ustun turadi. SandFly’nikini saqlash uchun skriptnikini oʻchiring.</string>
+    <string name="script_binding_gesture">Imo-ishora: <xliff:g id="gesture">%1$s</xliff:g></string>
+    <string name="script_binding_keys">Tugmalar: <xliff:g id="keys">%1$s</xliff:g></string>
+    <string name="script_binding_menu">SandFly menyusi</string>
+    <string name="script_binding_control">Oʻqish boshqaruvi</string>
+    <string name="script_binding_none">Yoʻq</string>
+    <string name="script_binding_turn_on">Yoqish</string>
+    <string name="script_binding_turn_off">Faolsizlantirish</string>
+    <string name="script_binding_restore">Standart sozlamalarni tiklash</string>
+    <string name="script_binding_restored">Standart sozlamalar tiklandi</string>
+    <string name="script_binding_perform">Imo-ishora qiling yoki tugmalarni bosing</string>
+    <string name="script_binding_perform_summary">Keyingi ishorani yoki SandFly modifikator tugmasi bilan bosilgan tugmalarni tayinlash</string>
+    <string name="script_binding_perform_message">Imo-ishora qiling yoki tugmachalarni bosing.</string>
+    <string name="script_binding_assign_title"><xliff:g id="command">%2$s</xliff:g> ga <xliff:g id="binding">%1$s</xliff:g> belgilansinmi?</string>
+    <string name="script_binding_assign">Tayinlash</string>
+    <string name="script_binding_choose_gesture">Imo-ishorani tanlash</string>
+    <string name="script_binding_type_keys">Tugmalarni kiritish</string>
+    <string name="script_binding_type_keys_summary">sf+shift+n, yoki sf+t, s kabi</string>
+    <string name="script_binding_bad_keys">Bu tugmalardan foydalanib boʻlmaydi. <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="script_install_adds">Qoʻshadi:</string>
+    <string name="script_install_command"><xliff:g id="title">%1$s</xliff:g>: <xliff:g id="bindings">%2$s</xliff:g></string>
+    <string name="script_sources">Skript manbalari</string>
+    <string name="script_sources_none">Hech qanday manba qoʻshilmagan</string>
+    <string name="script_source_add">Manba qoʻshish</string>
+    <string name="script_source_add_button">Qoʻshish</string>
+    <string name="script_source_hint">github.com/owner/repository</string>
+    <string name="script_source_invalid">GitHub, GitLab, Codeberg, Gitea yoki Bitbucketdagi ombor manzili emas.</string>
+    <string name="script_source_exists">Bu manba allaqachon qoʻshilgan.</string>
+    <string name="script_source_loading">Yuklanmoqda</string>
+    <string name="script_source_empty">Ushbu manbada skriptlar yoʻq</string>
+    <string name="script_source_failed">Skriptlarni yuklab boʻlmadi. <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="script_source_retry">Qayta urinish</string>
+    <string name="script_source_downloading"><xliff:g id="name">%1$s</xliff:g> yuklab olinmoqda</string>
+    <string name="script_source_remove">Manbani olib tashlash</string>
+    <string name="script_source_remove_title"><xliff:g id="name">%1$s</xliff:g> olib tashlansinmi?</string>
+    <string name="script_source_remove_message">Undan oʻrnatilgan skriptlar oʻrnatilgan boʻlib qoladi.</string>
+    <string name="scripts_auto_update">Skriptlarni avtomatik yangilash</string>
+    <string name="scripts_check_updates">Yangilanishlarni tekshirish</string>
+    <string name="scripts_checking_updates">Yangilanishlar tekshirilmoqda…</string>
+    <string name="scripts_updates_category">Yangilanishlar</string>
+    <string name="script_update_available"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="3.4">%2$s</xliff:g></string>
+    <plurals name="scripts_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> skript yangilandi: <xliff:g id="names" example="WhatsApp messages">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> skriptlar yangilandi: <xliff:g id="names" example="WhatsApp messages, YouTube actions">%2$s</xliff:g></item>
+    </plurals>
+    <string name="scripts_updates_to_approve">Yangilanishlar “Yangilanishlar” boʻlimida koʻrsatilgan</string>
+    <string name="scripts_update_check_failed">Baʼzi manbalarni tekshirib boʻlmadi</string>
+    <string name="scripts_up_to_date">Barcha skriptlar yangilangan</string>
+    <string name="script_keep_running">Ekran oʻchiq boʻlganda ishlashda davom etish</string>
+    <string name="script_import_not_script">.lua yoki .zip fayli emas.</string>
+    <string name="script_command_not_running">Skript bu ekranda ishlamaydi</string>
+    <string name="shortcut_copy_item_details">Element tafsilotlarini nusxalash</string>
+    <string name="item_details_copied_all">Element tafsilotlari nusxalandi</string>
+    <string name="item_details_copied">Nusxalandi</string>
+    <string name="item_details_add_rule">Bu element uchun qoida qoʻshish</string>
+    <string name="item_details_copy_all">Hammasini nusxalash</string>
+    <string name="item_details_texts">Matnlar</string>
+    <string name="item_details_types">Element turlari</string>
+    <string name="item_details_inside">Ichidagi elementlar</string>
+    <string name="item_details_script">Skriptlar uchun tafsilotlar</string>
+    <string name="item_details_app">Ilova</string>
+    <string name="script_permission_system">Orqaga yoki bosh ekranga oʻtish, bildirishnomalarni ochish, ilovalar roʻyxatini koʻrsatish, ilovalar, sozlamalar va havolalarni ochish, ilovalarga Intent yuborish, tovush balandligi, qoʻngʻiroq rejimi hamda Wi-Fi va chiroq kabi qurilma sozlamalarini oʻzgartirish, mediani boshqarish, taymer va budilniklarni belgilash, qoʻngʻiroq va xabarlarni boshlash</string>
+    <string name="script_from_code">SandFly ichida kiritilgan.</string>
+    <string name="script_code_view">Kodni koʻrish</string>
+    <string name="script_code_edit">Kodni tahrirlash</string>
+    <string name="script_code_new">Koddan yangi skript</string>
+    <string name="script_code_field">Kod</string>
+    <string name="script_code_save">Saqlash</string>
+    <string name="script_code_saved"><xliff:g id="name">%1$s</xliff:g> saqlandi</string>
+    <string name="script_code_not_saved">Skript saqlanmadi</string>
+    <string name="script_code_id_changed">Manifest id qiymati <xliff:g id="id">%1$s</xliff:g> boʻlib qolishi kerak.</string>
+    <string name="script_code_load_failed">Kodni oʻqib boʻlmadi.</string>
+    <string name="script_code_discard_title">Oʻzgarishlar bekor qilinsinmi?</string>
+    <string name="script_code_discard">Bekor qilish</string>
+    <string name="script_code_keep_editing">Tahrirlashda davom etish</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> saqlagan maʼlumotlar oʻchirilsinmi?</string>
+    <string name="script_share">Ulashish</string>
+    <string name="script_share_failed">Skriptni ulashib boʻlmadi</string>
+</resources>

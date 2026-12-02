@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_speech_category_voice"
+      android:title="@string/speech_category_voice">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue=""
+        android:key="@string/pref_tts_engine_key"
+        android:title="@string/title_pref_tts_engine" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.VoiceProfilesFragment"
+        android:key="@string/pref_voice_profiles_screen_key"
+        android:persistent="false"
+        android:title="@string/title_pref_voice_profiles" />
+    <io.github.aaron_gh.sandfly.screenreader.preference.base.SpeechRatePreference
+        android:defaultValue="@integer/pref_speech_rate_default_int"
+        android:key="@string/pref_speech_rate_seekbar_key_int"
+        android:title="@string/title_pref_sandfly_speech_rate" />
+    <ListPreference
+        android:defaultValue="0"
+        android:key="pref_speech_rate_step"
+        android:summary="%s"
+        android:title="@string/title_pref_speech_rate_step" />
+    <ListPreference
+        android:defaultValue="15"
+        android:key="@string/pref_repeat_slower_by_key"
+        android:summary="%s"
+        android:title="@string/title_pref_repeat_slower_by" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference
+        android:key="@string/pref_speech_pitch_seekbar_key_int"
+        android:persistent="false"
+        android:title="@string/title_pref_speech_pitch" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference
+        android:key="@string/pref_speech_volume_seekbar_key_int"
+        android:persistent="false"
+        android:title="@string/title_pref_speech_volume" />
+    <ListPreference
+        android:defaultValue=""
+        android:key="pref_emoji_voice_profile"
+        android:summary="%s"
+        android:title="@string/title_pref_emoji_voice" />
+    <ListPreference
+        android:defaultValue="100"
+        android:key="pref_emoji_rate"
+        android:summary="%s"
+        android:title="@string/title_pref_emoji_rate" />
+    <!-- Keys match NotificationReader. TextToSpeechSettingsFragment lists the voices. -->
+    <ListPreference
+        android:defaultValue=""
+        android:key="pref_command_feedback_voice_profile"
+        android:summary="%s"
+        android:title="@string/title_pref_command_feedback_voice" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="false"
+        android:key="pref_command_feedback_over_speech"
+        android:title="@string/title_pref_command_feedback_over_speech" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="true"
+        android:key="pref_command_feedback_queue"
+        android:title="@string/title_pref_command_feedback_queue" />
+    <!-- Keys match NotificationReader. TextToSpeechSettingsFragment lists the voices. -->
+    <ListPreference
+        android:defaultValue=""
+        android:key="pref_popup_voice_profile"
+        android:summary="%s"
+        android:title="@string/title_pref_popup_voice" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="false"
+        android:key="pref_popup_over_speech"
+        android:title="@string/title_pref_popup_over_speech" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="true"
+        android:key="pref_popup_queue"
+        android:title="@string/title_pref_popup_queue" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.SpeechEqualizerFragment"
+        android:key="pref_speech_equalizer_screen"
+        android:persistent="false"
+        android:title="@string/title_pref_speech_equalizer" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:key="@string/pref_system_tts_settings_key"
+        android:title="@string/title_pref_system_tts_settings"
+        android:summary="@string/summary_tts_settings" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_speech_category_languages"
+      android:title="@string/speech_category_languages">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_switch_languages_default"
+        android:key="@string/pref_switch_languages_key"
+        android:title="@string/title_pref_switch_languages" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_switch_dialects_default"
+        android:key="@string/pref_switch_dialects_key"
+        android:title="@string/title_pref_switch_dialects" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.LanguageVoicesFragment"
+        android:key="pref_language_voices_screen"
+        android:persistent="false"
+        android:title="@string/title_pref_language_voices" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="false"
+        android:key="pref_identify_languages_from_words"
+        android:title="@string/title_pref_identify_languages_from_words" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_speech_category_pronunciation"
+      android:title="@string/speech_category_pronunciation">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_intonation_default"
+        android:key="@string/pref_intonation_key"
+        android:summary="@string/summary_pref_intonation"
+        android:title="@string/title_pref_intonation" />
+    <ListPreference
+        android:defaultValue="@string/pref_phonetic_letters_review_mode_default"
+        android:dialogTitle="@string/title_pref_phonetic_letters_review"
+        android:entries="@array/pref_phonetic_letters_mode_entries"
+        android:entryValues="@array/pref_phonetic_letters_mode_values"
+        android:key="@string/pref_phonetic_letters_review_mode_key"
+        android:summary="%s"
+        android:title="@string/title_pref_phonetic_letters_review" />
+    <ListPreference
+        android:defaultValue="@string/pref_phonetic_letters_typing_mode_default"
+        android:dialogTitle="@string/title_pref_phonetic_letters_typing"
+        android:entries="@array/pref_phonetic_letters_mode_entries"
+        android:entryValues="@array/pref_phonetic_letters_mode_values"
+        android:key="@string/pref_phonetic_letters_typing_mode_key"
+        android:summary="%s"
+        android:title="@string/title_pref_phonetic_letters_typing" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_speak_in_phrases_default"
+        android:key="@string/pref_speak_in_phrases_key"
+        android:title="@string/title_pref_speak_in_phrases"
+        android:summary="@string/summary_pref_speak_in_phrases" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_line_breaks_as_spaces_default"
+        android:key="@string/pref_line_breaks_as_spaces_key"
+        android:title="@string/title_pref_line_breaks_as_spaces" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_speech_dictionary_on_default"
+        android:key="@string/pref_speech_dictionary_on_key"
+        android:title="@string/title_pref_speech_dictionary_on" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionaryFragment"
+        android:key="pref_speech_dictionary_screen"
+        android:persistent="false"
+        android:title="@string/title_pref_speech_dictionary" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.speechdictionary.SymbolDictionaryFragment"
+        android:key="pref_symbol_dictionary_screen"
+        android:persistent="false"
+        android:title="@string/title_pref_symbol_dictionary" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_speech_category_stopping"
+      android:title="@string/speech_category_stopping">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_touch_stops_speech_default"
+        android:key="@string/pref_touch_stops_speech_key"
+        android:title="@string/title_pref_touch_stops_speech" />
+    <ListPreference
+        android:defaultValue="@string/pref_interrupt_typing_default"
+        android:entries="@array/pref_interrupt_typing_entries"
+        android:entryValues="@array/pref_interrupt_typing_values"
+        android:key="@string/pref_interrupt_typing_key"
+        android:summary="%s"
+        android:title="@string/title_pref_interrupt_typing" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_interrupt_enter_default"
+        android:key="@string/pref_interrupt_enter_key"
+        android:title="@string/title_pref_interrupt_enter" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_proximity_default"
+        android:key="@string/pref_proximity_key"
+        android:title="@string/title_pref_cover_proximity_sensor" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_mute_speech_while_recording_default"
+        android:key="@string/pref_mute_speech_while_recording_key"
+        android:title="@string/title_pref_mute_speech_while_recording"
+        android:summary="@string/summary_pref_mute_speech_while_recording" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_speech_category_other_apps"
+      android:title="@string/speech_category_other_apps">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.speechcontrol.SpeechControlFragment"
+        android:key="pref_speech_control_screen"
+        android:title="@string/title_pref_speech_control" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+</PreferenceScreen>

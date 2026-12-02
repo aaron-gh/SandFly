@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Name of the action that pauses SandFly, in the SandFly menu, the gesture action list and the menu settings. [CHAR LIMIT=40] -->
+    <string name="title_pause_sandfly">Pause SandFly</string>
+    <!-- Summary of the SandFly menu setting that shows the Pause SandFly item. [CHAR LIMIT=NONE] -->
+    <string name="summary_pause_sandfly">Turn off speech, gestures and explore by touch until you resume SandFly</string>
+    <!-- Keyboard shortcut that pauses SandFly, or resumes it when it is paused. [CHAR LIMIT=40] -->
+    <string name="keycombo_menu_global_pause_sandfly">Pause or resume SandFly</string>
+
+    <!-- Spoken when SandFly pauses. [CHAR LIMIT=NONE] -->
+    <string name="sandfly_paused">SandFly paused</string>
+    <!-- Spoken when SandFly resumes after a pause. [CHAR LIMIT=NONE] -->
+    <string name="sandfly_resumed">SandFly resumed</string>
+
+    <!-- Title of the notification shown while SandFly is paused. [CHAR LIMIT=NONE] -->
+    <string name="notification_title_sandfly_paused">SandFly is paused</string>
+    <!-- Text of the notification shown while SandFly is paused. Tapping it resumes SandFly. [CHAR LIMIT=NONE] -->
+    <string name="notification_message_sandfly_paused">Tap to resume</string>
+    <!-- Name of the notification channel for the notification shown while SandFly is paused, in the app's notification settings. [CHAR LIMIT=40] -->
+    <string name="notification_channel_sandfly_paused">SandFly paused</string>
+
+    <!-- Title of the dialog that asks before pausing SandFly. [CHAR LIMIT=NONE] -->
+    <string name="dialog_title_pause_sandfly">Pause SandFly?</string>
+    <!-- Button in the dialog that pauses SandFly. [CHAR LIMIT=20] -->
+    <string name="dialog_button_pause_sandfly">Pause</string>
+    <!-- Message of the dialog that asks before pausing SandFly. [CHAR LIMIT=NONE] -->
+    <string name="dialog_message_pause_sandfly">While SandFly is paused, it does not speak or respond to gestures, and the screen works as if no screen reader is on.</string>
+    <!-- How to resume SandFly when it resumes at the lock screen. [CHAR LIMIT=NONE] -->
+    <string name="message_resume_keyguard">To resume, tap the SandFly is paused notification, press volume down 3 times quickly, or lock and wake the phone so the lock screen shows.</string>
+    <!-- How to resume SandFly when it resumes when the screen turns on. [CHAR LIMIT=NONE] -->
+    <string name="message_resume_screen_on">To resume, tap the SandFly is paused notification, press volume down 3 times quickly, or turn the screen off and on again.</string>
+    <!-- How to resume SandFly when it only resumes from the notification or a shortcut. [CHAR LIMIT=NONE] -->
+    <string name="message_resume_manual">To resume, tap the SandFly is paused notification or press volume down 3 times quickly.</string>
+    <!-- Added to the pause dialog when a keyboard shortcut is set for pausing and resuming SandFly. [CHAR LIMIT=NONE] -->
+    <string name="message_resume_key_combo">You can also press <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g>.</string>
+
+    <!-- Title of the setting for when SandFly resumes after a pause. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_resume_sandfly">Resume SandFly</string>
+    <!-- Setting value: SandFly resumes when the lock screen shows. [CHAR LIMIT=NONE] -->
+    <string name="value_resume_keyguard">When the lock screen shows</string>
+    <!-- Setting value: SandFly resumes when the screen turns on. [CHAR LIMIT=NONE] -->
+    <string name="value_resume_screen_on">When the screen turns on</string>
+    <!-- Setting value: SandFly resumes only from the notification or a shortcut. [CHAR LIMIT=NONE] -->
+    <string name="value_resume_manual">Only from the notification or a shortcut</string>
+    <!-- Title of the setting, in Pause and turn off, that chooses the volume key press that resumes SandFly while it is paused. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_resume_volume_key">Volume key press to resume</string>
+    <!-- Setting value of Volume key press to resume: no volume key press resumes SandFly. [CHAR LIMIT=NONE] -->
+    <string name="value_resume_volume_key_none">None</string>
+    <!-- How to resume SandFly when it resumes at the lock screen. %1$s is the volume key press, such as "volume up 2 times quickly". [CHAR LIMIT=NONE] -->
+    <string name="message_resume_keyguard_key">To resume, tap the SandFly is paused notification, press <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, or lock and wake the phone so the lock screen shows.</string>
+    <!-- How to resume SandFly when it resumes when the screen turns on. %1$s is the volume key press, such as "volume up 2 times quickly". [CHAR LIMIT=NONE] -->
+    <string name="message_resume_screen_on_key">To resume, tap the SandFly is paused notification, press <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, or turn the screen off and on again.</string>
+    <!-- How to resume SandFly when it only resumes from the notification or a shortcut. %1$s is the volume key press, such as "volume up 2 times quickly". [CHAR LIMIT=NONE] -->
+    <string name="message_resume_manual_key">To resume, tap the SandFly is paused notification or press <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <!-- How to resume SandFly when it resumes at the lock screen and no volume key press resumes it. [CHAR LIMIT=NONE] -->
+    <string name="message_resume_keyguard_no_key">To resume, tap the SandFly is paused notification, or lock and wake the phone so the lock screen shows.</string>
+    <!-- How to resume SandFly when it resumes when the screen turns on and no volume key press resumes it. [CHAR LIMIT=NONE] -->
+    <string name="message_resume_screen_on_no_key">To resume, tap the SandFly is paused notification, or turn the screen off and on again.</string>
+    <!-- How to resume SandFly when it only resumes from the notification or a shortcut and no volume key press resumes it. [CHAR LIMIT=NONE] -->
+    <string name="message_resume_manual_no_key">To resume, tap the SandFly is paused notification.</string>
+    <!-- Volume key press in the pause dialog, after "press". [CHAR LIMIT=NONE] -->
+    <string name="resume_press_volume_down_triple">volume down 3 times quickly</string>
+    <!-- Volume key press in the pause dialog, after "press". [CHAR LIMIT=NONE] -->
+    <string name="resume_press_volume_down_double">volume down 2 times quickly</string>
+    <!-- Volume key press in the pause dialog, after "press". [CHAR LIMIT=NONE] -->
+    <string name="resume_press_volume_down_long">and hold volume down</string>
+    <!-- Volume key press in the pause dialog, after "press". [CHAR LIMIT=NONE] -->
+    <string name="resume_press_volume_up_triple">volume up 3 times quickly</string>
+    <!-- Volume key press in the pause dialog, after "press". [CHAR LIMIT=NONE] -->
+    <string name="resume_press_volume_up_double">volume up 2 times quickly</string>
+    <!-- Volume key press in the pause dialog, after "press". [CHAR LIMIT=NONE] -->
+    <string name="resume_press_volume_up_long">and hold volume up</string>
+</resources>

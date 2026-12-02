@@ -12,7 +12,7 @@ import math, os, random, struct, sys, wave
 
 RATE = 48000
 
-TALKBACK = "talkback/src/main/res/raw"
+TALKBACK = "screenreader/src/main/res/raw"
 UTILS = "utils/src/main/res/raw"
 BRAILLE = "braille/common/src/phone/res/raw"
 

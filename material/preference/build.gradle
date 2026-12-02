@@ -5,7 +5,7 @@ plugins {
 apply from: "../../shared.gradle"
 
 android {
-    namespace = "com.google.android.accessibility.material.preference"
+    namespace = "io.github.aaron_gh.sandfly.material.preference"
 }
 
 dependencies {

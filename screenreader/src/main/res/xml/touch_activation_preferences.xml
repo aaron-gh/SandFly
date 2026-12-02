@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_lift_to_activate_default"
+      android:dialogTitle="@string/title_pref_lift_to_activate"
+      android:entries="@array/pref_lift_to_activate_entries"
+      android:entryValues="@array/pref_lift_to_activate_values"
+      android:key="@string/pref_lift_to_activate_key"
+      android:summary="%s"
+      android:title="@string/title_pref_lift_to_activate" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_hold_to_cancel_default"
+      android:dialogTitle="@string/title_pref_hold_to_cancel"
+      android:entries="@array/pref_hold_to_cancel_entries"
+      android:entryValues="@array/pref_hold_to_cancel_values"
+      android:key="@string/pref_hold_to_cancel_key"
+      android:summary="@string/summary_pref_hold_to_cancel"
+      android:title="@string/title_pref_hold_to_cancel" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_tap_to_activate_default"
+      android:key="@string/pref_tap_to_activate_key"
+      android:summary="@string/summary_pref_tap_to_activate"
+      android:title="@string/title_pref_tap_to_activate" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="false"
+      android:key="pref_tap_nav_bar_buttons"
+      android:title="@string/title_pref_tap_nav_bar_buttons" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="true"
+      android:dependency="pref_tap_nav_bar_buttons"
+      android:key="pref_speak_nav_bar_buttons"
+      android:title="@string/title_pref_speak_nav_bar_buttons" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_single_tap_default"
+      android:key="@string/pref_single_tap_key"
+      android:summary="@string/summary_pref_single_tap_command"
+      android:title="@string/title_pref_single_tap" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_single_tap_distance_default"
+      android:dependency="pref_single_tap"
+      android:dialogTitle="@string/title_pref_single_tap_distance"
+      android:entries="@array/pref_single_tap_distance_entries"
+      android:entryValues="@array/pref_single_tap_distance_values"
+      android:key="@string/pref_single_tap_distance_key"
+      android:summary="%s"
+      android:title="@string/title_pref_single_tap_distance" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_single_tap_within_tap_time_default"
+      android:dependency="pref_single_tap"
+      android:key="@string/pref_single_tap_within_tap_time_key"
+      android:title="@string/title_pref_single_tap_within_tap_time" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.FocusDelayPrefFragment"
+      android:key="@string/pref_touch_focus_time_out_key"
+      app:summary="%s"
+      android:title="@string/title_pref_touch_focus_timeout" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="off"
+      android:dialogTitle="@string/title_pref_lock_touch_automatically"
+      android:entries="@array/pref_lock_touch_automatically_entries"
+      android:entryValues="@array/pref_lock_touch_automatically_values"
+      android:key="@string/pref_lock_touch_automatically_key"
+      android:summary="%s"
+      android:title="@string/title_pref_lock_touch_automatically" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/locked_touch_feedback_nothing_value"
+      android:dialogTitle="@string/title_pref_locked_touch_feedback"
+      android:entries="@array/pref_locked_touch_feedback_entries"
+      android:entryValues="@array/pref_locked_touch_feedback_values"
+      android:key="@string/pref_locked_touch_feedback_key"
+      android:summary="%s"
+      android:title="@string/title_pref_locked_touch_feedback" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchFragment"
+      android:key="@string/pref_direct_touch_key"
+      android:title="@string/title_pref_direct_touch" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.doubletaptaps.DoubleTapTapsFragment"
+      android:key="@string/pref_double_tap_taps_key"
+      android:title="@string/title_pref_double_tap_taps" />
+  <io.github.aaron_gh.sandfly.screenreader.preference.base.CommandSwitchPreference
+      android:defaultValue="@bool/pref_fix_stuck_touch_exploration_default"
+      android:key="@string/pref_fix_stuck_touch_exploration_key"
+      android:title="@string/title_pref_fix_stuck_touch_exploration" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:title="@string/reset_latency_settings_title"
+      android:key="@string/pref_reset_latency_settings_key"
+      app:allowDividerBelow="true"/>
+</PreferenceScreen>

@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Μετακίνηση αριστερά</string>
   <string name="overlay_pan_right_button">Μετακίνηση δεξιά</string>
   <string name="bd_preferences_title">Συσκευή μπράιγ</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Για να χρησιμοποιήσετε τη συσκευή μπράιγ, αρχικά, ενεργοποιήστε το SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Μετάβαση στο SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Για να χρησιμοποιήσετε τη συσκευή μπράιγ, αρχικά, ενεργοποιήστε το SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Μετάβαση στο SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Για να χρησιμοποιήσετε τη συσκευή μπράιγ, αρχικά, ενεργοποιήστε το Bluetooth.</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Ενεργοποίηση Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Για χρήση της συσκευής μπράιγ, η εφαρμογή %s χρειάζεται πρόσβαση σε συσκευές σε κοντινή απόσταση</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Μετακίνηση μεταξύ στοιχείων</string>
   <string name="bd_commands_bindings_category_system_actions_title">Ενέργειες συστήματος</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Πίσω, αρχική, ειδοποιήσεις και πολλά άλλα</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Λειτουργίες SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Μενού και ρυθμίσεις του SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Λειτουργίες SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Μενού και ρυθμίσεις του SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Ρυθμίσεις μπράιγ</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Γλώσσα και ρυθμίσεις μπράιγ</string>
   <string name="bd_commands_bindings_category_text_editing_title">Επεξεργασία κειμένου</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Άνοιγμα όλων των εφαρμογών</string>
   <string name="bd_cmd_toggle_screen_search">Άνοιγμα αναζήτησης στην οθόνη</string>
   <string name="bd_cmd_edit_custom_label">Επεξεργασία προσαρμοσμένης ετικέτας</string>
-  <string name="bd_cmd_open_talkback_menu">Άνοιγμα μενού SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Άνοιγμα μενού SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Ενεργοποίηση ή απενεργοποίηση ομιλίας στο SandFly</string>
   <string name="bd_cmd_read_stop">Διακοπή ανάγνωσης</string>
-  <string name="bd_cmd_talkback_settings">Άνοιγμα ρυθμίσεων SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Άνοιγμα ρυθμίσεων SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Εναλλαγή στην επόμενη γλώσσα πληκτρολόγησης</string>
   <string name="bd_cmd_switch_to_next_output_language">Εναλλαγή στην επόμενη γλώσσα ανάγνωσης</string>
   <string name="bd_cmd_toggle_contracted_mode">Εναλλαγή μεταξύ συμπτυγμένης/μη συμπτυγμένης μορφής</string>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_text_formatting_announcement_mode_description_key"
+      android:summary="@string/title_text_formatting_announcement_mode_description"
+      android:selectable="false"/>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="@string/pref_text_formatting_announcement_mode_category_key">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+      android:title="@string/pref_text_formatting_announcement_mode_speech_and_sound" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+        android:title="@string/pref_text_formatting_announcement_mode_speech" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+        android:title="@string/pref_text_formatting_announcement_mode_sound" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+</PreferenceScreen>

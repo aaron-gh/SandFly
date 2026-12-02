@@ -1,0 +1,887 @@
+/*
+ * Copyright (C) 2023 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
+
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_NAV_PAN_DOWN;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_NAV_PAN_UP;
+
+import android.accessibilityservice.AccessibilityService;
+import android.content.Context;
+import android.content.SharedPreferences;
+import io.github.aaron_gh.sandfly.utils.output.OutputMirror;
+import android.database.ContentObserver;
+import android.os.Build.VERSION;
+import android.os.Build.VERSION_CODES;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
+import androidx.appcompat.app.AlertDialog;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.EditText;
+import androidx.annotation.VisibleForTesting;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplay.BrailleImeProvider;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.OverlayDisplay;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.CellsContentManager.Cursor;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.CellsContentManager.OnDisplayContentChangeListener;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Controller;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.DisplayerInterface;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.PersistentStorage;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
+import io.github.aaron_gh.sandfly.braille.common.BraillePreferenceUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
+import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay.CustomLabelAction;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/** Holds the business logic for the braille display feature. */
+public class BdController implements Controller {
+  private static final String TAG = "BdController";
+  private static final int ANNOUNCE_DELAY_MS =
+      200; // Delay, so that it will not be replaced by edit box focus announcement.
+  private final Context context;
+  private final SandFlyForBrailleDisplay sandFlyForBrailleDisplay;
+  private final BrailleImeProvider brailleImeProvider;
+  private final FeedbackManager feedbackManager;
+  private final OverlayDisplay overlayDisplay;
+  private final EventManager eventManager;
+  private final DisplayKeyRemapper keyRemapper;
+  // While in 'suspended' mode, we ignore any input from the display and we render a static message
+  // on the braille display; then when suspended mode gets exited, we return to normal operation.
+  private final AtomicBoolean suspended = new AtomicBoolean();
+  private final BehaviorFocus behaviorFocus = new BehaviorFocus();
+  private BehaviorDisplayer behaviorDisplayer = new BehaviorDisplayer();
+  private TranslatorManager translatorManager;
+  private CellsContentManager cellsContentManager;
+  private DisplayerInterface displayer;
+  private BehaviorIme behaviorIme;
+  private AlertDialog someBrailleCommandUnavailableDialog;
+  private boolean destroyed;
+  private final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+  /**
+   * Text from another device under remote control, shown as SandFly shows a node's text. Set as
+   * {@link OutputMirror#getBrailleSink} while a display runs.
+   */
+  private final kotlin.jvm.functions.Function1<CharSequence, kotlin.Unit> brailleSink =
+      text -> {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+          showMirroredText(text);
+        } else {
+          mainHandler.post(() -> showMirroredText(text));
+        }
+        return kotlin.Unit.INSTANCE;
+      };
+
+  public BdController(
+      Context context,
+      SandFlyForBrailleDisplay sandFlyForBrailleDisplay,
+      SandFlyForBrailleCommon sandFlyForBrailleCommon,
+      BrailleImeProvider brailleImeProvider) {
+    this.context = context;
+    this.sandFlyForBrailleDisplay = sandFlyForBrailleDisplay;
+    this.brailleImeProvider = brailleImeProvider;
+    feedbackManager = new FeedbackManager(sandFlyForBrailleCommon.getFeedBackController());
+    translatorManager = new TranslatorManager(context);
+    cellsContentManager =
+        new CellsContentManager(
+            context,
+            new ImeStatusProvider(),
+            translatorManager,
+            new CellsContentManagerDotDisplayer());
+    BehaviorNodeText behaviorNodeText = new BehaviorNodeText();
+    BehaviorScreenReader behaviorScreenReaderAction = new BehaviorScreenReader();
+    behaviorIme = new BehaviorIme();
+    eventManager =
+        new EventManager(
+            context,
+            cellsContentManager,
+            feedbackManager,
+            behaviorIme,
+            behaviorFocus,
+            behaviorScreenReaderAction,
+            behaviorNodeText,
+            behaviorDisplayer,
+            new BehaviorNavigation());
+    overlayDisplay = new OverlayDisplay(context, new OverlayDisplayCallback());
+    keyRemapper = new DisplayKeyRemapper(context);
+  }
+
+  @Override
+  public void onStart(DisplayerInterface displayer) {
+    BrailleDisplayLog.v(TAG, "onStart");
+    if (destroyed) {
+      BrailleDisplayLog.v(TAG, "Don't call after destroy");
+      return;
+    }
+    feedbackManager.emitFeedback(FeedbackManager.Type.DISPLAY_CONNECTED);
+    translatorManager.start();
+    sandFlyForBrailleDisplay.switchInputMethodToBrailleKeyboard();
+    this.displayer = displayer;
+    overlayDisplay.start(displayer.getDeviceProperties().getNumTextCells());
+    cellsContentManager.start(displayer.getDeviceProperties().getNumTextCells());
+    eventManager.onActivate();
+    OutputMirror.setBrailleSink(brailleSink);
+    DisplayKeyCapture.setDisplayActive(true);
+    if (isBrailleKeyboardActivated()) {
+      getBrailleImeForBrailleDisplay().onBrailleDisplayConnected();
+    }
+    brailleSharedPrefs().registerOnSharedPreferenceChangeListener(hideScreenKeyboardListener);
+    if (!inputMethodObserverRegistered) {
+      context
+          .getContentResolver()
+          .registerContentObserver(
+              Settings.Secure.getUriFor(Settings.Secure.DEFAULT_INPUT_METHOD),
+              /* notifyForDescendants= */ false,
+              inputMethodObserver);
+      inputMethodObserverRegistered = true;
+    }
+    updateScreenKeyboardShowMode();
+    BrailleDisplayAnalytics.getInstance(context).startDailyLogging();
+  }
+
+  @Override
+  public void onAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+    if (!isAvailable()) {
+      return;
+    }
+    if (BrailleDisplayLog.DEBUG) {
+      // The log is too long. Separate them into different lines.
+      BrailleDisplayLog.v(TAG, "Event: " + accessibilityEvent);
+      BrailleDisplayLog.v(TAG, "Node:  " + accessibilityEvent.getSource());
+    }
+    eventManager.onAccessibilityEvent(accessibilityEvent);
+  }
+
+  @Override
+  public void onBrailleInputEvent(BrailleInputEvent brailleInputEvent) {
+    BrailleDisplayLog.v(TAG, "onBrailleInputEvent: " + brailleInputEvent);
+    if (!isAvailable()) {
+      return;
+    }
+    if (DisplayKeyCapture.offer(brailleInputEvent)) {
+      return;
+    }
+    String target = keyRemapper.targetFor(brailleInputEvent, behaviorIme.acceptInput());
+    if (DisplayKeyOverrides.NONE.equals(target)) {
+      return;
+    }
+    sandFlyForBrailleDisplay.performAction(
+        ScreenReaderAction.ACCESSIBILITY_FOCUS,
+        sandFlyForBrailleDisplay.getAccessibilityFocusNode(false));
+    int assignedCommand = target == null ? -1 : DisplayKeyOverrides.commandOf(target);
+    if (shouldResumeBrailleDisplay(
+        assignedCommand >= 0 ? assignedCommand : brailleInputEvent.getCommand())) {
+      BrailleDisplayAnalytics.getInstance(context).logChangeTypingMode(/* toPhysical= */ true);
+      suspended.set(false);
+      BrailleCommonSandFlySpeaker.getInstance()
+          .speak(
+              context.getString(R.string.bd_switch_to_braille_hardware_message),
+              ANNOUNCE_DELAY_MS,
+              AnnounceType.INTERRUPT);
+      // The input is treated as resuming braille display.
+      getBrailleImeForBrailleDisplay().onBrailleDisplayConnected();
+      putAccessibilityFocusOnInputFocus();
+    } else if (target == null) {
+      eventManager.onMappedInputEvent(brailleInputEvent);
+    } else {
+      performAssignedCommand(target, brailleInputEvent.getEventTime());
+    }
+  }
+
+  /** Runs the command that the user assigned to the keys pressed. */
+  private void performAssignedCommand(String target, long eventTime) {
+    int command = DisplayKeyOverrides.commandOf(target);
+    if (command >= 0) {
+      eventManager.onMappedInputEvent(
+          new BrailleInputEvent(command, /* argument= */ 0, eventTime));
+      return;
+    }
+    if (eventManager.stopAutoScrollOrDismissTimedMessage()) {
+      return;
+    }
+    String value = DisplayKeyOverrides.screenReaderValueOf(target);
+    if (value == null || !sandFlyForBrailleDisplay.performCommand(value)) {
+      feedbackManager.emitFeedback(FeedbackManager.Type.COMMAND_FAILED);
+    }
+  }
+
+  @Override
+  public void onStop() {
+    BrailleDisplayLog.v(TAG, "onStop");
+    if (OutputMirror.getBrailleSink() == brailleSink) {
+      OutputMirror.setBrailleSink(null);
+    }
+    mainHandler.removeCallbacksAndMessages(null);
+    DisplayKeyCapture.setDisplayActive(false);
+    brailleSharedPrefs().unregisterOnSharedPreferenceChangeListener(hideScreenKeyboardListener);
+    if (inputMethodObserverRegistered) {
+      context.getContentResolver().unregisterContentObserver(inputMethodObserver);
+      inputMethodObserverRegistered = false;
+    }
+    setScreenKeyboardHidden(false);
+    if (isDisplayerReady()) {
+      feedbackManager.emitFeedback(FeedbackManager.Type.DISPLAY_DISCONNECTED);
+      if (isSomeBrailleCommandUnavailableDialogShowing()) {
+        someBrailleCommandUnavailableDialog.dismiss();
+      }
+      eventManager.onDeactivate();
+      overlayDisplay.shutdown();
+      cellsContentManager.shutdown();
+      displayer = null;
+      sandFlyForBrailleDisplay.setVoiceFeedback(true);
+      if (isBrailleKeyboardActivated()) {
+        getBrailleImeForBrailleDisplay().onBrailleDisplayDisconnected();
+      }
+    }
+    if (translatorManager != null) {
+      translatorManager.shutdown();
+    }
+    BrailleDisplayAnalytics.getInstance(context).stopDailyLogging();
+  }
+
+  // Whether this controller hid the on-screen keyboard, so that it shows it again only then.
+  private boolean screenKeyboardHidden;
+
+  private final SharedPreferences.OnSharedPreferenceChangeListener hideScreenKeyboardListener =
+      this::onBraillePreferenceChanged;
+
+  private boolean inputMethodObserverRegistered;
+
+  private final ContentObserver inputMethodObserver =
+      new ContentObserver(new Handler(Looper.getMainLooper())) {
+        @Override
+        public void onChange(boolean selfChange) {
+          updateScreenKeyboardShowMode();
+        }
+      };
+
+  private void onBraillePreferenceChanged(SharedPreferences prefs, String key) {
+    if (context.getString(R.string.pref_key_bd_hide_screen_keyboard).equals(key)) {
+      updateScreenKeyboardShowMode();
+    }
+  }
+
+  private SharedPreferences brailleSharedPrefs() {
+    return BrailleUserPreferences.getSharedPreferences(
+        context, BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME);
+  }
+
+  /**
+   * Hides the on-screen keyboard while a display is connected, if Hide the on-screen keyboard is
+   * on. The braille keyboard stays shown: typing on the display reaches text fields through it,
+   * and Android starts no input view while keyboards are hidden.
+   */
+  private void updateScreenKeyboardShowMode() {
+    setScreenKeyboardHidden(
+        displayer != null
+            && brailleSharedPrefs()
+                .getBoolean(context.getString(R.string.pref_key_bd_hide_screen_keyboard), false)
+            && !BrailleCommonUtils.isBrailleKeyboardDefault(context));
+  }
+
+  private void setScreenKeyboardHidden(boolean hidden) {
+    if (hidden == screenKeyboardHidden) {
+      return;
+    }
+    AccessibilityService service = sandFlyForBrailleDisplay.getAccessibilityService();
+    if (service == null) {
+      return;
+    }
+    try {
+      boolean changed =
+          service
+              .getSoftKeyboardController()
+              .setShowMode(
+                  hidden
+                      ? AccessibilityService.SHOW_MODE_HIDDEN
+                      : AccessibilityService.SHOW_MODE_AUTO);
+      if (changed) {
+        screenKeyboardHidden = hidden;
+      }
+    } catch (RuntimeException e) {
+      BrailleDisplayLog.w(TAG, "Cannot change the on-screen keyboard show mode: " + e);
+    }
+  }
+
+  @Override
+  public void onDestroy() {
+    onStop();
+    translatorManager = null;
+    destroyed = true;
+  }
+
+  @Override
+  public void onReadingControlSettingsChanged(CharSequence readingControlDescription) {
+    if (isAvailable()) {
+      eventManager.onReadingControlSettingsChanged(readingControlDescription.toString());
+    }
+  }
+
+  @Override
+  public void onReadingControlValueChanged() {
+    if (isAvailable()) {
+      eventManager.onReadingControlValueChanged();
+    }
+  }
+
+  /** Returns BrailleDisplayForBrailleIme . */
+  public BrailleDisplayForBrailleIme getBrailleDisplayForBrailleIme() {
+    return brailleDisplayForBrailleIme;
+  }
+
+  /** Switches braille display on or off. */
+  public void switchBrailleDisplayOnOrOff() {
+    boolean isEnable = !PersistentStorage.isConnectionEnabled(context);
+    PersistentStorage.setConnectionEnabled(context, isEnable);
+    String feedback =
+        context.getString(
+            isEnable ? R.string.bd_turn_braille_display_on : R.string.bd_turn_braille_display_off);
+    BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+  }
+
+  /** Toggles braille contracted mode. */
+  public void toggleBrailleContractedMode() {
+    boolean newContractedMode = !BrailleUserPreferences.readContractedMode(context);
+    BrailleUserPreferences.writeContractedMode(context, newContractedMode);
+
+    Code currentInputCode = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(context);
+    Code currentOutputCode = BrailleUserPreferences.readCurrentActiveOutputCodeAndCorrect(context);
+    if (currentInputCode.isSupportsContracted(context)) {
+      BrailleDisplayAnalytics.getInstance(context)
+          .logBrailleInputCodeSetting(currentInputCode, newContractedMode);
+    }
+    if (currentOutputCode.isSupportsContracted(context)) {
+      BrailleDisplayAnalytics.getInstance(context)
+          .logBrailleOutputCodeSetting(currentOutputCode, newContractedMode);
+    }
+
+    String feedback =
+        context.getString(
+            newContractedMode
+                ? R.string.bd_switch_to_contracted
+                : R.string.bd_switch_to_uncontracted);
+    BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+    displayTimedMessage(feedback);
+  }
+
+  protected void displayTimedMessage(String timedMessage) {
+    if (behaviorDisplayer.isBrailleDisplayConnected()) {
+      cellsContentManager.setTimedContent(
+          TimedMessager.Type.POPUP,
+          new CellsContent(timedMessage),
+          BrailleUserPreferences.getTimedMessageDurationInMillisecond(
+              context, timedMessage.length()));
+    }
+  }
+
+  /** Toggles braille on screen overlay. */
+  public void toggleBrailleOnScreenOverlay() {
+    boolean newOnScreenOverlayEnabled = !BrailleUserPreferences.readOnScreenOverlayEnabled(context);
+    BrailleUserPreferences.writeOnScreenOverlayEnabled(context, newOnScreenOverlayEnabled);
+
+    String feedback =
+        context.getString(
+            newOnScreenOverlayEnabled
+                ? R.string.bd_turn_braille_on_screen_overlay_on
+                : R.string.bd_turn_braille_on_screen_overlay_off);
+    BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+    displayTimedMessage(feedback);
+  }
+
+  private BrailleImeForBrailleDisplay getBrailleImeForBrailleDisplay() {
+    return brailleImeProvider.getBrailleImeForBrailleDisplay();
+  }
+
+  private void updateDisplay(ResultForDisplay result) {
+    AssembledResult assembledResult =
+        new AssembledResult.Builder(translatorManager.getInputTranslator(), result)
+            .appendHint(true)
+            .appendAction(true)
+            .build();
+    cellsContentManager.setContent(
+        assembledResult.textFieldTextClickableByteRange(),
+        assembledResult.holdingsClickableByteRange(),
+        assembledResult.actionClickableByteRange(),
+        assembledResult.textByteSelection(),
+        assembledResult.overlayTranslationResult(),
+        result.isMultiLine(),
+        result.retranslate());
+  }
+
+  private void putAccessibilityFocusOnInputFocus() {
+    AccessibilityNodeInfoCompat node =
+        sandFlyForBrailleDisplay
+            .createFocusFinder()
+            .findFocusCompat(AccessibilityNodeInfo.FOCUS_INPUT);
+    if (node != null) {
+      node.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS);
+    }
+  }
+
+  private boolean isBrailleKeyboardActivated() {
+    return getBrailleImeForBrailleDisplay() != null
+        && getBrailleImeForBrailleDisplay().isBrailleKeyboardActivated();
+  }
+
+  private boolean isSomeBrailleCommandUnavailableDialogShowing() {
+    return someBrailleCommandUnavailableDialog != null
+        && someBrailleCommandUnavailableDialog.isShowing();
+  }
+
+  /** Returns true if a field suitable for modal editing is focused. */
+  private boolean isModalFieldFocused() {
+    // Only instances of EditText with both input and accessibility focus
+    // should be edited modally.
+    AccessibilityNodeInfoCompat accessibilityFocused =
+        behaviorFocus.getAccessibilityFocusNode(false);
+    if (accessibilityFocused == null) {
+      return false;
+    }
+    return (accessibilityFocused != null
+        && accessibilityFocused.isFocused()
+        && AccessibilityNodeInfoUtils.nodeMatchesClassByType(accessibilityFocused, EditText.class));
+  }
+
+  /** Returns whether to resume braille display when keys run {@code command}. */
+  private boolean shouldResumeBrailleDisplay(int command) {
+    // In case braille display is too small to show BK in use in a row.
+    return command != CMD_NAV_PAN_UP
+        && command != CMD_NAV_PAN_DOWN
+        && isBrailleKeyboardActivated()
+        && suspended.get();
+  }
+
+  /** Whether any keyboard is onscreen. */
+  public boolean isOnscreenKeyboardActive() {
+    return sandFlyForBrailleDisplay.isOnscreenKeyboardActive();
+  }
+
+  private void showMirroredText(CharSequence text) {
+    // A display that stopped after the text was posted shows nothing.
+    if (!destroyed && isDisplayerReady()) {
+      cellsContentManager.setContent(
+          new CellsContent(text), CellsContentConsumer.Reason.NAVIGATE_TO_NEW_NODE);
+    }
+  }
+
+  private boolean isDisplayerReady() {
+    return displayer != null && displayer.isDisplayReady();
+  }
+
+  private boolean isAvailable() {
+    if (destroyed) {
+      BrailleDisplayLog.v(TAG, "Don't call after destroy");
+      return false;
+    }
+    if (!isDisplayerReady()) {
+      BrailleDisplayLog.w(TAG, "Displayer is not ready yet.");
+      return false;
+    }
+    return true;
+  }
+
+  private final BrailleDisplayForBrailleIme brailleDisplayForBrailleIme =
+      new BrailleDisplayForBrailleIme() {
+        @Override
+        public void onImeVisibilityChanged(boolean visible) {
+          if (visible && BrailleUserPreferences.readShowNavigationCommandUnavailableTip(context)) {
+            if (!isSomeBrailleCommandUnavailableDialogShowing()) {
+              someBrailleCommandUnavailableDialog =
+                  BraillePreferenceUtils.createDontShowAgainDialog(
+                      sandFlyForBrailleDisplay.getAccessibilityService(),
+                      context.getString(
+                          R.string.bd_notify_navigation_commands_unavailable_dialog_title),
+                      context.getString(
+                          R.string.bd_notify_navigation_commands_unavailable_dialog_message),
+                      (context, checked) ->
+                          BrailleUserPreferences.writeShowNavigationCommandUnavailableTip(
+                              context, !checked));
+              someBrailleCommandUnavailableDialog
+                  .getWindow()
+                  .setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
+              if (VERSION.SDK_INT >= VERSION_CODES.P) {
+                someBrailleCommandUnavailableDialog.show();
+              } else {
+                // Directly shows dialog will make Chrome hold the invalid InputConnection in
+                // Android <= O lead cannot edit on the Chrome editor. post the action is the
+                // workaround for fixing the bug without ag/3372490.
+                new Handler().post(() -> someBrailleCommandUnavailableDialog.show());
+              }
+            }
+          } else {
+            if (isSomeBrailleCommandUnavailableDialogShowing()) {
+              someBrailleCommandUnavailableDialog.dismiss();
+            }
+          }
+        }
+
+        @Override
+        public void showOnDisplay(ResultForDisplay resultForDisplay) {
+          if (!isDisplayerReady()) {
+            return;
+          }
+          updateDisplay(resultForDisplay);
+        }
+
+        @Override
+        public boolean isBrailleDisplayConnectedAndNotSuspended() {
+          if (suspended.get()) {
+            return false;
+          }
+          return isDisplayerReady();
+        }
+
+        @Override
+        public void suspendInFavorOfBrailleKeyboard() {
+          BrailleDisplayAnalytics.getInstance(context).logChangeTypingMode(/* toPhysical= */ false);
+          suspended.set(true);
+        }
+      };
+
+  private class CellsContentManagerDotDisplayer implements CellsContentManager.DotDisplayer {
+    @Override
+    public void displayDots(byte[] patterns, CharSequence text, int[] brailleToTextPositions) {
+      if (!isDisplayerReady()) {
+        return;
+      }
+      displayer.writeBrailleDots(patterns);
+      overlayDisplay.displayDots(patterns, text, brailleToTextPositions);
+    }
+  }
+
+  private class ImeStatusProvider implements CellsContentManager.ImeStatusProvider {
+
+    @Override
+    public boolean isImeOpen() {
+      return isBrailleKeyboardActivated();
+    }
+  }
+
+  private class OverlayDisplayCallback implements OverlayDisplay.Callback {
+    @Override
+    public void onInputEvent(BrailleInputEvent inputEvent) {
+      onBrailleInputEvent(inputEvent);
+    }
+  }
+
+  /** Behavior for modes: focus. */
+  public class BehaviorFocus {
+    public AccessibilityNodeInfoCompat getAccessibilityFocusNode(boolean fallbackOnRoot) {
+      return sandFlyForBrailleDisplay.getAccessibilityFocusNode(fallbackOnRoot);
+    }
+
+    public FocusFinder createFocusFinder() {
+      return sandFlyForBrailleDisplay.createFocusFinder();
+    }
+
+    /** Can perform braille key events without keyboard open. */
+    public boolean handleBrailleKeyWithoutKeyboardOpen(int keyCode) {
+      if (getBrailleImeForBrailleDisplay() != null) {
+        // To allow BARD Mobile to receive keyboard shortcuts, whenever the user is typing with a
+        // braille display.
+        // See BARD Mobile keyboard shortcuts:
+        // https://nlsbard.loc.gov/apidocs/BARDMobile.userguide.iOS.1.0.html#BrailleShortcutKeys7.3
+        return getBrailleImeForBrailleDisplay().handleBrailleKeyForBARDMobile(keyCode);
+      }
+      return false;
+    }
+
+    /** Returns whether browse mode is enabled. */
+    public boolean isBrowseMode() {
+      return sandFlyForBrailleDisplay.isBrowseMode();
+    }
+
+    /** Returns whether browse mode flag is enabled. */
+    public boolean isBrowseModeFlagEnabled() {
+      return sandFlyForBrailleDisplay.isBrowseModeFlagEnabled();
+    }
+
+    /** Launches TalkBack keyboard settings. */
+    public void launchSandFlyKeyboardSettings() {
+      sandFlyForBrailleDisplay.launchSandFlyKeyboardSettings();
+    }
+
+    /** Returns whether table navigation is enabled. */
+    public boolean isTableNavigationEnabled() {
+      return sandFlyForBrailleDisplay.isTableNavigationEnabled();
+    }
+  }
+
+  /** Behavior for modes: ime. */
+  public class BehaviorIme {
+
+    /** Whether Braille keyboard is open and accessibility focus on the editor. */
+    public boolean acceptInput() {
+      return BdController.this.isBrailleKeyboardActivated() && isModalFieldFocused();
+    }
+
+    /** Returns Whether keyboard is on screen . */
+    public boolean isOnscreenKeyboardActive() {
+      return BdController.this.isOnscreenKeyboardActive();
+    }
+
+    /** Returns on-screen keyboard name. */
+    public CharSequence getOnScreenKeyboardName() {
+      return sandFlyForBrailleDisplay.getOnScreenKeyboardName();
+    }
+
+    /** Switch the input method to braille keyboard. */
+    public boolean switchInputMethodToBrailleKeyboard() {
+      return !BrailleCommonUtils.isBrailleKeyboardDefault(context)
+          && sandFlyForBrailleDisplay.switchInputMethodToBrailleKeyboard();
+    }
+
+    /** Whether Braille keyboard is open. */
+    public boolean isBrailleKeyboardActivated() {
+      return BdController.this.isBrailleKeyboardActivated();
+    }
+
+    /** Whether using braille display as the input channel. */
+    public boolean isSuspended() {
+      return suspended.get();
+    }
+
+    public boolean sendBrailleDots(int dots) {
+      BrailleDisplayAnalytics.getInstance(context).logTypingBrailleCharacter(/* count= */ 1);
+      byte dotsInByte = (byte) (dots & 0xff);
+      return getBrailleImeForBrailleDisplay().sendBrailleDots(new BrailleCharacter(dotsInByte));
+    }
+
+    public boolean moveCursor(int toIndex) {
+      try {
+        Cursor cursor = cellsContentManager.map(toIndex);
+        if (cursor.type().equals(Cursor.Type.ACTION)) {
+          return getBrailleImeForBrailleDisplay().performImeAction(BrailleImeAction.SUBMIT_TEXT);
+        } else if (cursor.type().equals(Cursor.Type.HOLDINGS)) {
+          return getBrailleImeForBrailleDisplay().moveHoldingsCursor(cursor.position());
+        } else {
+          return getBrailleImeForBrailleDisplay().moveTextFieldCursor(cursor.position());
+        }
+      } catch (ExecutionException e) {
+        BrailleDisplayLog.w(TAG, "Move cursor failed.", e);
+        return false;
+      }
+    }
+
+    /** Performs IME actions. */
+    public boolean performImeAction(BrailleImeAction action) {
+      return getBrailleImeForBrailleDisplay().performImeAction(action);
+    }
+
+    /** Switches to next input method. */
+    public boolean switchToNextInputMethod() {
+      if (isSomeBrailleCommandUnavailableDialogShowing()) {
+        someBrailleCommandUnavailableDialog.dismiss();
+      }
+      if (isBrailleKeyboardActivated()) {
+        // Don't call the other one because we still need to well-handle holding.
+        return getBrailleImeForBrailleDisplay().performImeAction(BrailleImeAction.SWITCH_KEYBOARD);
+      } else if (isOnscreenKeyboardActive()) {
+        // Don't switch keyboards when closed. It's the system norm.
+        return sandFlyForBrailleDisplay.switchToNextInputMethod();
+      }
+      return false;
+    }
+
+    /** Tells BrailleIme to update the result on a braille display. */
+    public void triggerUpdateDisplay() {
+      getBrailleImeForBrailleDisplay().updateResultForDisplay();
+    }
+
+    /** Performs enter key action. */
+    public boolean performEnterKeyAction() {
+      return getBrailleImeForBrailleDisplay().commitHoldingsAndPerformEnterKeyAction();
+    }
+
+    /** Commits holdings. */
+    public void commitHoldings() {
+      if (isBrailleKeyboardActivated()) {
+        getBrailleImeForBrailleDisplay().commitHoldings();
+      }
+    }
+  }
+
+  /** Behavior for modes: node text. */
+  public class BehaviorNodeText {
+
+    /** Returns whether a label can be added for this {@param AccessibilityNodeInfoCompat}. */
+    public boolean supportsLabel(AccessibilityNodeInfoCompat node) {
+      return sandFlyForBrailleDisplay.supportsLabel(node);
+    }
+
+    /** Gets a defined custom label for this {@param AccessibilityNodeInfoCompat}. */
+    public CharSequence getCustomLabelText(AccessibilityNodeInfoCompat node) {
+      return sandFlyForBrailleDisplay.getCustomLabelText(node);
+    }
+
+    /** Gets the custom label that replaces the text of the node, or null. */
+    public CharSequence getReplacingLabelText(AccessibilityNodeInfoCompat node) {
+      return sandFlyForBrailleDisplay.getReplacingLabelText(node);
+    }
+
+    /** Returns whether {@param AccessibilityNodeInfoCompat node} needs a label. */
+    public boolean needsLabel(AccessibilityNodeInfoCompat node) {
+      return sandFlyForBrailleDisplay.needsLabel(node);
+    }
+
+    /**
+     * Shows custom label dialog for the {@param AccessibilityNodeInfoCompat node} to add or edit a
+     * label.
+     */
+    public boolean showLabelDialog(CustomLabelAction action, AccessibilityNodeInfoCompat node) {
+      return sandFlyForBrailleDisplay.showLabelDialog(action, node);
+    }
+
+    /** Returns the collection state. */
+    public CollectionState getCollectionState() {
+      return sandFlyForBrailleDisplay.getCollectionState();
+    }
+  }
+
+  /** Behavior for modes: screen reader. */
+  public class BehaviorScreenReader {
+    public boolean performAction(ScreenReaderAction action, Object... args) {
+      return sandFlyForBrailleDisplay.performAction(action, args);
+    }
+
+    public boolean getVoiceFeedbackEnabled() {
+      return sandFlyForBrailleDisplay.getVoiceFeedbackEnabled();
+    }
+
+    public AccessibilityService getAccessibilityService() {
+      return sandFlyForBrailleDisplay.getAccessibilityService();
+    }
+  }
+
+  /** Behavior for modes: navigation. */
+  public class BehaviorNavigation {
+    /** Pans up to previous line. */
+    public boolean panUp() {
+      return handlePanUp();
+    }
+
+    /** Pans down to next line when auto scroll is enabled. */
+    public boolean panDownWhenAutoScrollEnabled() {
+      return handlePanDown(/* isAutoScrollEnable= */ true);
+    }
+
+    /** Pans down to next line when auto scroll is disabled. */
+    public boolean panDownWhenAutoScrollDisabled() {
+      return handlePanDown(/* isAutoScrollEnable= */ false);
+    }
+
+    private boolean handlePanUp() {
+      if (cellsContentManager.panUp()) {
+        return true;
+      }
+      return sandFlyForBrailleDisplay.performAction(ScreenReaderAction.PREVIOUS_ITEM);
+    }
+
+    private boolean handlePanDown(boolean isAutoScrollEnable) {
+      if (cellsContentManager.panDown()) {
+        return true;
+      }
+      if (isAutoScrollEnable && isOnscreenKeyboardActive()) {
+        return false;
+      }
+      return sandFlyForBrailleDisplay.performAction(ScreenReaderAction.NEXT_ITEM);
+    }
+  }
+
+  /** Behavior for modes: displayer. */
+  public class BehaviorDisplayer {
+    public boolean isBrailleDisplayConnected() {
+      return getBrailleDisplayForBrailleIme().isBrailleDisplayConnectedAndNotSuspended();
+    }
+
+    public BrailleDisplayProperties getDeviceProperties() {
+      return displayer.getDeviceProperties();
+    }
+
+    public int getMaxDisplayCells() {
+      return displayer.getDeviceProperties().getNumTextCells();
+    }
+
+    public int getCurrentShowContentLength() {
+      return cellsContentManager.getCurrentShowContentLength();
+    }
+
+    public void addOnDisplayContentChangeListener(OnDisplayContentChangeListener listener) {
+      cellsContentManager.addOnDisplayContentChangeListener(listener);
+    }
+
+    public void removeOnDisplayContentChangeListener(OnDisplayContentChangeListener listener) {
+      cellsContentManager.removeOnDisplayContentChangeListener(listener);
+    }
+
+    public void toggleBrailleContractedMode() {
+      BdController.this.toggleBrailleContractedMode();
+    }
+
+    public void displayTimedMessage(String timedMessage) {
+      BdController.this.displayTimedMessage(timedMessage);
+    }
+
+    public void toggleBrailleOnScreenOverlay() {
+      BdController.this.toggleBrailleOnScreenOverlay();
+    }
+  }
+
+  @VisibleForTesting
+  void testing_setBehaviorIme(BehaviorIme behaviorIme) {
+    this.behaviorIme = behaviorIme;
+  }
+
+  @VisibleForTesting
+  void testing_setBehaviorDisplayer(BehaviorDisplayer behaviorDisplayer) {
+    this.behaviorDisplayer = behaviorDisplayer;
+  }
+
+  @VisibleForTesting
+  CellsContentManager testing_getCellsContentManager() {
+    return cellsContentManager;
+  }
+
+  @VisibleForTesting
+  void testing_setCellsContentManager(CellsContentManager cellsContentManager) {
+    this.cellsContentManager = cellsContentManager;
+  }
+}

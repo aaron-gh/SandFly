@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="talkback_service_intro">SandFly, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranı görmekte zorluk yaşayan kullanıcılar için faydalı olabilir.</string>
-  <string name="talkback_service_html_description"><![CDATA[<b>SandFly nasıl kullanılır?</b><br>• Öğeler arasında gezinmek için sağa veya sola kaydırın<br>• Bir öğeyi etkinleştirmek için iki kez dokunun<br>• Kaydırmak için iki parmağınızı sürükleyin<br><br><b>SandFly nasıl kapatılır?</b><br>1. Ayarlar\'da <b>SandFly özelliğini kullan</b>\'a dokunun. Bir dış çizgi gösterilir. Bu çizgiye iki kez dokunun.<br>2. Onay mesajında <b>Durdur</b>\'a dokunun. Bir dış çizgi görürsünüz. Bu çizgiye iki kez dokunun.]]></string>
-</resources>

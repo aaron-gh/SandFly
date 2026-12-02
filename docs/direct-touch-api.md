@@ -109,7 +109,7 @@ On Android 11 and later, also make SandFly visible to your app:
 </queries>
 ```
 
-Copy `talkback/src/main/aidl/io/github/aaron_gh/sandfly/directtouch/IDirectTouch.aidl` into your app, keeping the package `io.github.aaron_gh.sandfly.directtouch`, and bind to the service:
+Copy `screenreader/src/main/aidl/io/github/aaron_gh/sandfly/directtouch/IDirectTouch.aidl` into your app, keeping the package `io.github.aaron_gh.sandfly.directtouch`, and bind to the service:
 
 ```kotlin
 val intent =

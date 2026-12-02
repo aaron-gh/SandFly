@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="sandfly_service_description">SandFly – это программа чтения с экрана, которая помогает людям с нарушениями зрения использовать устройства Android.</string>
+  <string name="summary_custom_action">Доступно, если текущий объект поддерживает специальные действия</string>
+  <string name="new_feature_in_sandfly_title">Что нового</string>
+  <string name="reset_button_in_reset_gesture_settings_confirm_dialog">ОК</string>
+  <string name="turn_off_sandfly">Отключить</string>
+</resources>

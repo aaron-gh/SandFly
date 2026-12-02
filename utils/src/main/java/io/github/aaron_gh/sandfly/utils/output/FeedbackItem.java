@@ -1,0 +1,563 @@
+/*
+ * Copyright (C) 2013 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.utils.output;
+
+import android.text.SpannableStringBuilder;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceCompleteRunnable;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceRangeStartCallback;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceStartRunnable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+/** Represents the feedback produced by a single {@link Utterance} */
+public class FeedbackItem {
+
+  /** Flag used to prevent this FeedbackItem from being included in utterance history. */
+  public static final int FLAG_NO_HISTORY = 0x2;
+
+  /**
+   * Flag to force feedback from this item even if audio playback is active.
+   * REFERTO
+   */
+  public static final int FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE = 0x4;
+
+  /** Flag to force feedback from this item even if the microphone is active. */
+  public static final int FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE = 0x8;
+
+  /** Flag to force feedback from this item even if speech recognition/dictation is active. */
+  public static final int FLAG_FORCE_FEEDBACK_EVEN_IF_SSB_ACTIVE = 0x10;
+
+  /** Flag to force feedback from this item even if a phone call is active. */
+  public static final int FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE = 0x20;
+
+  /**
+   * All the flags to force feedback from this item, for feedback the user asked for, so that it is
+   * said even while audio plays, the microphone or dictation is active, or a call is in progress.
+   */
+  public static final int FLAG_FORCE_FEEDBACK_ALL =
+      FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
+          | FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE
+          | FLAG_FORCE_FEEDBACK_EVEN_IF_SSB_ACTIVE
+          | FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE;
+
+  /**
+   * Flag to inform the processor that completion of this item should advance continuous reading, if
+   * active.
+   */
+  public static final int FLAG_ADVANCE_CONTINUOUS_READING = 0x40;
+
+  /**
+   * Flag to inform the processor that this feedback item should have its speech ignored and have no
+   * impact on speech queues.
+   */
+  public static final int FLAG_NO_SPEECH = 0x80;
+
+  /**
+   * Flag to inform the processor that this feedback item should be skipped if duplicate utterance
+   * is on queue or currently pronouncing
+   */
+  public static final int FLAG_SKIP_DUPLICATE = 0x100;
+
+  /**
+   * Flag to inform that all utterances with the same utterance group should be cleared from
+   * utterance queue
+   */
+  public static final int FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP = 0x200;
+
+  /** Flag to inform that utterance with the same utterance group should be interrupted */
+  public static final int FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP = 0x400;
+
+  /** Flag to inform that device should not sleep during spoken feedback */
+  public static final int FLAG_NO_DEVICE_SLEEP = 0x800;
+
+  /**
+   * Flag to force feedback from this item to be generated, even while speech recognition is active
+   * or other voice assist app is playing voice feedback.
+   */
+  public static final int FLAG_FORCE_FEEDBACK = 0x1000;
+
+  /**
+   * Flag to indicate that the source of the feedback is the system volume slider panel; the two
+   * subcases are: 1) window change event caused by the volume slider panel appearing, 2) the user
+   * having adjusted one of the volume sliders in that panel.
+   */
+  public static final int FLAG_SOURCE_IS_VOLUME_CONTROL = 0x2000;
+
+  /** Flag to indicate that the aggressive chunking is applied to the feedback item. */
+  public static final int FLAG_CHUNKING_APPLIED = 0x4000;
+
+  /** Flag to indicate that the inline formatting should be applied to the feedback item. */
+  public static final int FLAG_INLINE_FORMATTING = 0x8000;
+
+  /** Flag to indicate that the speech rate is absolute, not a multiplier of the system rate. */
+  public static final int FLAG_RATE_IS_ABSOLUTE = 0x10000;
+
+  /**
+   * Flag to indicate that the feedback tells the result of a command or of a text edit, such as
+   * paste, cut, battery level and status. It can be said in a voice profile of its own, over the
+   * speech that is playing.
+   */
+  public static final int FLAG_COMMAND_FEEDBACK = 0x20000;
+
+  /**
+   * Flag to indicate that the speech is a popup, a toast. It can be said in the voice profile
+   * chosen for popups, over the speech that is playing.
+   */
+  public static final int FLAG_POPUP_FEEDBACK = 0x40000;
+
+  /**
+   * Flag to indicate that the speech says the caller of an incoming call. It can be said in the
+   * voice profile chosen for the caller.
+   */
+  public static final int FLAG_CALLER_FEEDBACK = 0x80000;
+
+  /**
+   * Flag to indicate that each capital letter marked with a {@link CapitalLetterSpan}, such as in
+   * spelled text, is said apart, so that only it has the pitch or sound for capital letters.
+   */
+  public static final int FLAG_CAPITAL_LETTERS_APART = 0x100000;
+
+  /** Unique ID defining this generated feedback */
+  private String mUtteranceId = "";
+
+  /** Ordered fragments of the feedback to be produced from a single {@link Utterance}. */
+  private List<FeedbackFragment> mFragments = new ArrayList<>();
+
+  /** Flag indicating that this FeedbackItem should be uninterruptible by new speech. */
+  private boolean isUninterruptibleByNewSpeech;
+
+  /**
+   * Flag indicating that this FeedbackItem will ignore interrupts when {@link
+   * SpeechController#interrupt} is called with the parameter interruptItemsThatCanIgnoreInterrupts
+   * set to {@code false}. Note, the interrupt will never be ignored if the parameter
+   * interruptItemsThatCanIgnoreInterrupts is {@code true} or if the parameter is not provided.
+   */
+  private boolean mCanIgnoreInterrupts;
+
+  /**
+   * Flag indicating that this FeedbackItem won't be interrupted when {@link
+   * SpeechController#interrupt} is called and the parameter interruptItemsThatCanIgnoreInterrupts
+   * is {@code true}.
+   */
+  private boolean isGloballyUninterruptible;
+
+  /** Flag indicating that this FeedbackItem will flush the global TTS queue. */
+  private boolean flushGlobalTtsQueue = true;
+
+  /** Flags defining the treatment of this FeedbackItem. */
+  private int mFlags;
+
+  /** The time (in system uptime ms) that the FeedbackItem was created. */
+  private final long mCreationTime;
+
+  private int mUtteranceGroup = SpeechController.UTTERANCE_GROUP_DEFAULT;
+
+  /**
+   * The multiple of the speech rate this item is said at, such as 0.85 for a phrase repeated
+   * slower. Copies of the item don't keep it, so the phrase is said at the usual rate when it is
+   * repeated again.
+   */
+  private float rateMultiple = 1f;
+
+  /**
+   * The text as it was given to speak, before the script speech filter, the dictionary and other
+   * speech processing, or null if it wasn't kept.
+   */
+  private @Nullable CharSequence textBeforeProcessing;
+
+  private final @Nullable EventId mEventId;
+
+  /**
+   * Returns the {@link UtteranceStartRunnable} to be fired before feedback from this item starts.
+   */
+  private @Nullable UtteranceStartRunnable mStartAction;
+
+  /**
+   * Returns the {@link UtteranceRangeStartCallback} to be invoked to update the range of utterance
+   * being spoken.
+   */
+  private @Nullable UtteranceRangeStartCallback mRangeStartCallback;
+
+  /**
+   * Returns the {@link UtteranceCompleteRunnable} to be fired when feedback from this item is
+   * complete.
+   */
+  private @Nullable UtteranceCompleteRunnable mCompletedAction;
+
+  public FeedbackItem(@Nullable EventId eventId) {
+    mCreationTime = System.currentTimeMillis();
+    mEventId = eventId;
+  }
+
+  /** Creates a new FeedbackItem by deep copying the data from the specified FeedbackItem. */
+  public FeedbackItem(FeedbackItem item) {
+    mCreationTime = System.currentTimeMillis();
+    mEventId = item.getEventId();
+    mFlags = item.getFlags();
+    mUtteranceGroup = item.getUtteranceGroup();
+    mStartAction = item.getStartAction();
+    mCompletedAction = item.getCompletedAction();
+    mRangeStartCallback = item.getRangeStartCallback();
+    textBeforeProcessing = item.getTextBeforeProcessing();
+    for (FeedbackFragment fragment : item.getFragments()) {
+      mFragments.add(new FeedbackFragment(fragment));
+    }
+  }
+
+  /**
+   * Returns the text as it was given to speak, before speech processing, or null if it wasn't
+   * kept.
+   */
+  public @Nullable CharSequence getTextBeforeProcessing() {
+    return textBeforeProcessing;
+  }
+
+  /** Sets the text as it was given to speak, before speech processing. */
+  public void setTextBeforeProcessing(@Nullable CharSequence text) {
+    textBeforeProcessing = text;
+  }
+
+  public @Nullable EventId getEventId() {
+    return mEventId;
+  }
+
+
+
+  /** @return The utterance ID for this item */
+  public String getUtteranceId() {
+    return mUtteranceId;
+  }
+
+  /**
+   * Sets the utterance ID for this item.
+   *
+   * @param id The ID to set
+   */
+  public void setUtteranceId(String id) {
+    mUtteranceId = id;
+  }
+
+  /**
+   * Retrieves the fragments for this item.
+   *
+   * @return an unmodifiable ordered {@link List} of fragments for this item
+   */
+  public List<FeedbackFragment> getFragments() {
+    return Collections.unmodifiableList(mFragments);
+  }
+
+  /**
+   * Retrieves the aggregate text from all {@link FeedbackFragment}s.
+   *
+   * @return all text contained by this item, or {@code null} if no fragments exist.
+   */
+  public @Nullable CharSequence getAggregateText() {
+    if (mFragments.isEmpty()) {
+      return null;
+    } else if (mFragments.size() == 1) {
+      return mFragments.get(0).getText();
+    }
+
+    final SpannableStringBuilder sb = new SpannableStringBuilder();
+    for (FeedbackFragment fragment : mFragments) {
+      StringBuilderUtils.appendWithSeparator(
+          sb, /* wrapSeparatorWithIdentifierSpan= */ true, fragment.getText());
+    }
+
+    return sb;
+  }
+
+  /** Retrieves the first spoken text from all {@link FeedbackFragment}s. */
+  public @Nullable CharSequence getFirstSpokenText() {
+    if (mFragments.isEmpty()) {
+      return null;
+    }
+    return mFragments.get(0).getText();
+  }
+
+  /**
+   * Adds a fragment to the end of the list of fragments for this item.
+   *
+   * @param fragment The fragment to add
+   */
+  public void addFragment(FeedbackFragment fragment) {
+    mFragments.add(fragment);
+  }
+
+  public void addFragmentAtPosition(FeedbackFragment fragment, int position) {
+    mFragments.add(position, fragment);
+  }
+
+  /**
+   * Removes the indicated fragment.
+   *
+   * @param fragment The fragment to remove
+   * @return {@code true} if removed.
+   */
+  public boolean removeFragment(FeedbackFragment fragment) {
+    return mFragments.remove(fragment);
+  }
+
+  /** Removes all {@link FeedbackFragment}s associated with this item. */
+  public void clearFragments() {
+    mFragments.clear();
+  }
+
+  /** Returns {@code true} if this item should be interrupted by new speech. */
+  public boolean isInterruptibleByNewSpeech() {
+    return !isUninterruptibleByNewSpeech;
+  }
+
+  /**
+   * Returns whether this item will ignore interrupts when {@link SpeechController#interrupt} is
+   * called with the parameter interruptItemsThatCanIgnoreInterrupts set to {@code false}.
+   *
+   * <p>Note: Items that can ignore interrupts will never ignore them if {@link
+   * SpeechController#interrupt} is called with the parameter interruptItemsThatCanIgnoreInterrupts
+   * set to true or if the parameter is not provided.
+   *
+   * @return {@code true} if this item will ignore interrupts when {@link
+   *     SpeechController#interrupt} is called with interruptItemsThatCanIgnoreInterrupts set to
+   *     false, {@code false} if the interruptItemsThatCanIgnoreInterrupts parameter does not affect
+   *     whether this item will ignore interrupts
+   */
+  public boolean canIgnoreInterrupts() {
+    return mCanIgnoreInterrupts;
+  }
+
+  /**
+   * Returns whether this item will be interrupted by {@link SpeechController#interrupt} even if the
+   * parameter interruptItemsThatCanIgnoreInterrupts is {@code true}.
+   *
+   * @return {@code true} if the feedback won't get interrupted in any case
+   */
+  public boolean isGloballyUninterruptible() {
+    return isGloballyUninterruptible;
+  }
+
+  /**
+   * Sets whether this item should be uninterruptible by new speech.
+   *
+   * @param uninterruptibleByNewSpeech {@code true} if this item should be uninterruptible by new
+   *     speech
+   */
+  public void setUninterruptibleByNewSpeech(boolean uninterruptibleByNewSpeech) {
+    isUninterruptibleByNewSpeech = uninterruptibleByNewSpeech;
+  }
+
+  /**
+   * Sets whether this item should ignore interrupts when when {@link SpeechController#interrupt} is
+   * called with the parameter interruptItemsThatCanIgnoreInterrupts set to {@code false}. Even if
+   * this item can ignore interrupts, it will never ignore interrupts based on this flag if {@link
+   * SpeechController#interrupt} is called with the parameter interruptItemsThatCanIgnoreInterrupts
+   * set to {@code true} or if the parameter is not provided.
+   *
+   * @param canIgnoreInterrupts {@code true} if this item should ignore interrupts when {@link
+   *     SpeechController#interrupt} is called with interruptItemsThatCanIgnoreInterrupts set to
+   *     false, {@code false} if the parameter interruptItemsThatCanIgnoreInterrupts should not
+   *     affect whether this item will ignore interrupts
+   */
+  public void setCanIgnoreInterrupts(boolean canIgnoreInterrupts) {
+    mCanIgnoreInterrupts = canIgnoreInterrupts;
+  }
+
+  /**
+   * Set whether this item could be interrupt by {@link SpeechController#interrupt} even if
+   * interruptItemsThatCanIgnoreInterrupts is {@code true}.
+   *
+   * @param globallyUninterruptible {@code true} if the feedback won't get interrupted in any case
+   */
+  public void setGloballyUninterruptible(boolean globallyUninterruptible) {
+    this.isGloballyUninterruptible = globallyUninterruptible;
+  }
+
+  /**
+   * Sets whether this item should interrupt the global TTS queue.
+   *
+   * @param flushGlobalTtsQueue {@code true} if this item should interrupt the global TTS queue
+   */
+  public void setFlushGlobalTtsQueue(boolean flushGlobalTtsQueue) {
+    this.flushGlobalTtsQueue = flushGlobalTtsQueue;
+  }
+
+  /**
+   * Returns {@code true} if this item should interrupt global TTS queue.
+   *
+   * <p>Note: Items should not interrupt global TTS queue if the queue mode is {@link
+   * SpeechController#QUEUE_MODE_QUEUE}.
+   */
+  public boolean shouldFlushGlobalTtsQueue() {
+    return flushGlobalTtsQueue;
+  }
+
+  /**
+   * Determines if the FeedbackItem has the given flag.
+   *
+   * @param flag The flag to check
+   * @return {@code true} if the FeedbackItem has the given flag, {@code false} otherwise
+   */
+  public boolean hasFlag(int flag) {
+    return ((mFlags & flag) == flag);
+  }
+
+  /**
+   * Adds the given flag.
+   *
+   * @param flag The flag to add
+   */
+  public void addFlag(int flag) {
+    mFlags |= flag;
+  }
+
+  /**
+   * Removes the given flag.
+   *
+   * @param flag The flag to remove
+   */
+  public void removeFlag(int flag) {
+    mFlags &= ~flag;
+  }
+
+  /** Returns the multiple of the speech rate this item is said at, 1 for the usual rate. */
+  public float getRateMultiple() {
+    return rateMultiple;
+  }
+
+  /** Sets the multiple of the speech rate this item is said at, 1 for the usual rate. */
+  public void setRateMultiple(float rateMultiple) {
+    this.rateMultiple = rateMultiple;
+  }
+
+  /** @return the {@link UtteranceStartRunnable} associated with this item */
+  public @Nullable UtteranceStartRunnable getStartAction() {
+    return mStartAction;
+  }
+
+  /** @return the {@link UtteranceRangeStartCallback} associated with this item */
+  public @Nullable UtteranceRangeStartCallback getRangeStartCallback() {
+    return mRangeStartCallback;
+  }
+
+  /** @return the {@link UtteranceCompleteRunnable} associated with this item */
+  public @Nullable UtteranceCompleteRunnable getCompletedAction() {
+    return mCompletedAction;
+  }
+
+  /**
+   * Replaces the existing start action of this item.
+   *
+   * @param action The action to set
+   */
+  public void setStartAction(@Nullable UtteranceStartRunnable action) {
+    mStartAction = action;
+  }
+
+  /**
+   * Replaces the existing {@link UtteranceRangeStartCallback} of this item.
+   *
+   * @param callback The callback to set
+   */
+  public void setRangeStartCallback(@Nullable UtteranceRangeStartCallback callback) {
+    mRangeStartCallback = callback;
+  }
+
+  /**
+   * Replaces the existing completion action of this item.
+   *
+   * @param action The action to set
+   */
+  public void setCompletedAction(@Nullable UtteranceCompleteRunnable action) {
+    mCompletedAction = action;
+  }
+
+  public void setUtteranceGroup(int utteranceGroup) {
+    mUtteranceGroup = utteranceGroup;
+  }
+
+  public int getUtteranceGroup() {
+    return mUtteranceGroup;
+  }
+
+  public long getCreationTime() {
+    return mCreationTime;
+  }
+
+  @Override
+  public String toString() {
+    return "{utteranceId:\""
+        + mUtteranceId
+        + "\", fragments:"
+        + mFragments
+        + ", uninterruptible:"
+        + isUninterruptibleByNewSpeech
+        + ", isGloballyUninterruptible:"
+        + isGloballyUninterruptible
+        + ", mCanIgnoreInterrupts:"
+        + mCanIgnoreInterrupts
+        + ", flushGlobalTtsQueue:"
+        + flushGlobalTtsQueue
+        + ", flags:"
+        + mFlags
+        + ", creationTime:"
+        + mCreationTime
+        + "}";
+  }
+
+  public int getFlags() {
+    return this.mFlags;
+  }
+
+  public static @Nullable String flagsToString(int flags) {
+    return AccessibilityEventUtils.flagsToString(flags, FeedbackItem::flagToString);
+  }
+
+  public static @Nullable String flagToString(int flag) {
+    return switch (flag) {
+      case FLAG_NO_HISTORY -> "FLAG_NO_HISTORY";
+      case FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE ->
+          "FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE";
+      case FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE ->
+          "FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE";
+      case FLAG_FORCE_FEEDBACK_EVEN_IF_SSB_ACTIVE -> "FLAG_FORCE_FEEDBACK_EVEN_IF_SSB_ACTIVE";
+      case FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE ->
+          "FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE";
+      case FLAG_ADVANCE_CONTINUOUS_READING -> "FLAG_ADVANCE_CONTINUOUS_READING";
+      case FLAG_NO_SPEECH -> "FLAG_NO_SPEECH";
+      case FLAG_SKIP_DUPLICATE -> "FLAG_SKIP_DUPLICATE";
+      case FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP ->
+          "FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP";
+      case FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP ->
+          "FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP";
+      case FLAG_NO_DEVICE_SLEEP -> "FLAG_NO_DEVICE_SLEEP";
+      case FLAG_FORCE_FEEDBACK -> "FLAG_FORCE_FEEDBACK";
+      case FLAG_SOURCE_IS_VOLUME_CONTROL -> "FLAG_SOURCE_IS_VOLUME_CONTROL";
+      case FLAG_CHUNKING_APPLIED -> "FLAG_CHUNKING_APPLIED";
+      case FLAG_INLINE_FORMATTING -> "FLAG_INLINE_FORMATTING";
+      case FLAG_RATE_IS_ABSOLUTE -> "FLAG_RATE_IS_ABSOLUTE";
+      case FLAG_COMMAND_FEEDBACK -> "FLAG_COMMAND_FEEDBACK";
+      case FLAG_POPUP_FEEDBACK -> "FLAG_POPUP_FEEDBACK";
+      case FLAG_CALLER_FEEDBACK -> "FLAG_CALLER_FEEDBACK";
+      case FLAG_CAPITAL_LETTERS_APART -> "FLAG_CAPITAL_LETTERS_APART";
+      default -> null;
+    };
+  }
+}

@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Desprazar á esquerda</string>
   <string name="overlay_pan_right_button">Desprazar á dereita</string>
   <string name="bd_preferences_title">Liña braille</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Para utilizar a liña braille, primeiro activa SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Ir a SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Para utilizar a liña braille, primeiro activa SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Ir a SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Para utilizar a liña braille, primeiro activa o Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Activar Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Para utilizar a liña braille, %s necesita acceder aos dispositivos próximos</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Desprazamento entre elementos</string>
   <string name="bd_commands_bindings_category_system_actions_title">Accións do sistema</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Atrás, inicio e notificacións, entre outras</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Funcións de SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Menús e configuración de SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Funcións de SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Menús e configuración de SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Configuración de braille</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Idioma e configuración de braille</string>
   <string name="bd_commands_bindings_category_text_editing_title">Edición de texto</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Abrir todas as aplicacións</string>
   <string name="bd_cmd_toggle_screen_search">Abrir a función Busca directa</string>
   <string name="bd_cmd_edit_custom_label">Editar etiqueta personalizada</string>
-  <string name="bd_cmd_open_talkback_menu">Abrir o menú de SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Abrir o menú de SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Activar ou desactivar a voz de SandFly</string>
   <string name="bd_cmd_read_stop">Deixar de ler</string>
-  <string name="bd_cmd_talkback_settings">Abrir a configuración de SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Abrir a configuración de SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Cambiar ao seguinte idioma de escritura</string>
   <string name="bd_cmd_switch_to_next_output_language">Cambiar ao seguinte idioma de lectura</string>
   <string name="bd_cmd_toggle_contracted_mode">Cambiar entre o modo contraído e sen contraer</string>

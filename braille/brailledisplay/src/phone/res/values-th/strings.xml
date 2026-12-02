@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">เลื่อนไปทางซ้าย</string>
   <string name="overlay_pan_right_button">เลื่อนไปทางขวา</string>
   <string name="bd_preferences_title">จอแสดงผลอักษรเบรลล์</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">หากต้องการใช้จอแสดงผลอักษรเบรลล์ ให้เปิด SandFly ก่อน</string>
-  <string name="bd_preferences_banner_talkback_off_button">ไปที่ SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">หากต้องการใช้จอแสดงผลอักษรเบรลล์ ให้เปิด SandFly ก่อน</string>
+  <string name="bd_preferences_banner_sandfly_off_button">ไปที่ SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">หากต้องการใช้จอแสดงผลอักษรเบรลล์ ให้เปิดบลูทูธก่อน</string>
   <string name="bd_preferences_banner_bluetooth_off_button">เปิดบลูทูธ</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">หากต้องการใช้จอแสดงผลอักษรเบรลล์ %s ต้องมีสิทธิ์เข้าถึงอุปกรณ์ที่อยู่ใกล้เคียง</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">การเปลี่ยนไปมาระหว่างรายการ</string>
   <string name="bd_commands_bindings_category_system_actions_title">การทำงานของระบบ</string>
   <string name="bd_commands_bindings_category_system_actions_summary">กลับ หน้าแรก การแจ้งเตือน และอื่นๆ</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">ฟีเจอร์ SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">เมนูและการตั้งค่าของ SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">ฟีเจอร์ SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">เมนูและการตั้งค่าของ SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">การตั้งค่าอักษรเบรลล์</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">ภาษาของอักษรเบรลล์และการตั้งค่า</string>
   <string name="bd_commands_bindings_category_text_editing_title">การแก้ไขข้อความ</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">เปิดแอปทั้งหมด</string>
   <string name="bd_cmd_toggle_screen_search">เปิดการค้นหาในหน้าจอ</string>
   <string name="bd_cmd_edit_custom_label">แก้ไขป้ายกำกับที่กำหนดเอง</string>
-  <string name="bd_cmd_open_talkback_menu">เปิดเมนู SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">เปิดเมนู SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">เปิดหรือปิดเสียงพูดของ SandFly</string>
   <string name="bd_cmd_read_stop">หยุดอ่าน</string>
-  <string name="bd_cmd_talkback_settings">เปิดการตั้งค่า SandFly</string>
+  <string name="bd_cmd_sandfly_settings">เปิดการตั้งค่า SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">เปลี่ยนเป็นภาษาที่พิมพ์ถัดไป</string>
   <string name="bd_cmd_switch_to_next_output_language">เปลี่ยนเป็นภาษาที่ใช้อ่านถัดไป</string>
   <string name="bd_cmd_toggle_contracted_mode">เปลี่ยนระหว่างรูปย่อและรูปเต็ม</string>

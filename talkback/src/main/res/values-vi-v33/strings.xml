@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="talkback_service_intro">SandFly cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. SandFly có thể giúp ích cho những người có khả năng đọc thông tin trên màn hình không tốt.</string>
-  <string name="talkback_service_html_description"><![CDATA[<b>Cách dùng SandFly</b><br>• Vuốt sang phải hoặc sang trái để di chuyển giữa các mục<br>• Nhấn đúp để kích hoạt một mục<br>• Kéo 2 ngón tay để cuộn<br><br><b>Cách tắt SandFly</b><br>1. Trong phần Cài đặt, hãy nhấn vào <b>Sử dụng SandFly</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.<br>2. Trên thông báo xác nhận, hãy nhấn vào <b>Dừng</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.]]></string>
-</resources>

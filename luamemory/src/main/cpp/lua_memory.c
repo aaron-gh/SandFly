@@ -60,7 +60,7 @@ static void *lua_function(const char *name) {
 }
 
 /* Puts a budget of limit bytes on the state L. Returns its handle, or 0 if it couldn't. */
-JNIEXPORT jlong JNICALL Java_com_google_android_accessibility_luamemory_LuaMemory_nativeAttach(
+JNIEXPORT jlong JNICALL Java_io_github_aaron_1gh_sandfly_luamemory_LuaMemory_nativeAttach(
     JNIEnv *env, jclass clazz, jlong state, jlong limit) {
   getallocf_fn getallocf = (getallocf_fn)lua_function("lua_getallocf");
   setallocf_fn setallocf = (setallocf_fn)lua_function("lua_setallocf");
@@ -77,7 +77,7 @@ JNIEXPORT jlong JNICALL Java_com_google_android_accessibility_luamemory_LuaMemor
 }
 
 /* Turns enforcing on or off and returns whether it was on. */
-JNIEXPORT jboolean JNICALL Java_com_google_android_accessibility_luamemory_LuaMemory_nativeSetEnforced(
+JNIEXPORT jboolean JNICALL Java_io_github_aaron_1gh_sandfly_luamemory_LuaMemory_nativeSetEnforced(
     JNIEnv *env, jclass clazz, jlong handle, jboolean enforced) {
   Budget *budget = (Budget *)(intptr_t)handle;
   if (budget == NULL) return JNI_FALSE;
@@ -87,7 +87,7 @@ JNIEXPORT jboolean JNICALL Java_com_google_android_accessibility_luamemory_LuaMe
 }
 
 /* Frees the budget, after the state was closed, which frees its memory through it. */
-JNIEXPORT void JNICALL Java_com_google_android_accessibility_luamemory_LuaMemory_nativeFree(
+JNIEXPORT void JNICALL Java_io_github_aaron_1gh_sandfly_luamemory_LuaMemory_nativeFree(
     JNIEnv *env, jclass clazz, jlong handle) {
   free((Budget *)(intptr_t)handle);
 }

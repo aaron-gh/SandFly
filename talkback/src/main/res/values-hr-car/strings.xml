@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="welcome_to_talkback_text">SandFly je čitač zaslona namijenjen osobama i situacijama u kojima je teško vidjeti zaslon. Daje govorne povratne informacije kako biste uređaj mogli upotrebljavati bez gledanja u zaslon.\n\nKad je SandFly uključen, stavka u fokusu na zaslonu izgovara se naglas.\n\nPrelaskom prstom udesno prelazite na sljedeću stavku, a prelaskom ulijevo na prethodnu.\n\nSada prijeđite prstom udesno da biste pronašli gumb Dalje.</string>
-    <string name="welcome_to_talkback_text_tts">SandFly je čitač zaslona namijenjen osobama i situacijama u kojima je teško vidjeti zaslon. Daje govorne povratne informacije kako biste uređaj mogli upotrebljavati bez gledanja u zaslon.\n\nKad je SandFly uključen, stavka u fokusu na zaslonu izgovara se naglas.\n\nPrelaskom prstom udesno prelazite na sljedeću stavku, a prelaskom ulijevo na prethodnu.\n\nSada prijeđite prstom udesno da biste pronašli gumb Dalje.</string>
-</resources>

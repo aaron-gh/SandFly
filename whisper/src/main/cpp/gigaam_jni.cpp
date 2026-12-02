@@ -23,7 +23,7 @@
 
 #include "gigaam.h"
 
-#define JNI_NAME(fn) Java_com_google_android_accessibility_whisper_GigaamNative_##fn
+#define JNI_NAME(fn) Java_io_github_aaron_1gh_sandfly_whisper_GigaamNative_##fn
 
 namespace {
 

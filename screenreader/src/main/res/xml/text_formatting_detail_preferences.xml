@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_text_formatting_announcement_mode_key"
+      android:title="@string/title_text_formatting_announcement_mode"
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TextFormattingAnnouncementModeFragment" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="@string/pref_text_formatting_option_key"
+      android:title="@string/header_text_formatting_options">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+        android:defaultValue="@bool/pref_text_formatting_option_bold_default"
+        android:key="@string/pref_text_formatting_option_bold_key"
+        android:layout="@layout/list_item_category"
+        android:title="@string/title_formatting_optoin_bold" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+        android:defaultValue="@bool/pref_text_formatting_option_italic_default"
+        android:key="@string/pref_text_formatting_option_italic_key"
+        android:layout="@layout/list_item_category"
+        android:title="@string/title_formatting_optoin_italic" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+        android:defaultValue="@bool/pref_text_formatting_option_underline_default"
+        android:key="@string/pref_text_formatting_option_underline_key"
+        android:layout="@layout/list_item_category"
+        android:title="@string/title_formatting_optoin_underline" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+        android:defaultValue="@bool/pref_text_formatting_option_strikethrough_default"
+        android:key="@string/pref_text_formatting_option_strikethrough_key"
+        android:layout="@layout/list_item_category"
+        android:title="@string/title_formatting_optoin_strikethrough" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+        android:defaultValue="@bool/pref_text_formatting_option_text_color_name_default"
+        android:key="@string/pref_text_formatting_option_text_color_name_key"
+        android:layout="@layout/list_item_category"
+        android:title="@string/title_formatting_optoin_text_color_name" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+        android:defaultValue="@bool/pref_text_formatting_option_text_color_hex_default"
+        android:key="@string/pref_text_formatting_option_text_color_hex_key"
+        android:layout="@layout/list_item_category"
+        android:title="@string/title_formatting_optoin_text_color_hex" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+        android:defaultValue="@bool/pref_text_formatting_option_text_size_default"
+        android:key="@string/pref_text_formatting_option_text_size_key"
+        android:layout="@layout/list_item_category"
+        android:title="@string/title_formatting_optoin_text_size" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+        android:defaultValue="@bool/pref_text_formatting_option_font_family_default"
+        android:key="@string/pref_text_formatting_option_font_family_key"
+        android:layout="@layout/list_item_category"
+        android:title="@string/title_formatting_optoin_font_family" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+</PreferenceScreen>

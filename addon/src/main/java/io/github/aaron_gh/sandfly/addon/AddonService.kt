@@ -28,7 +28,7 @@ import android.os.RemoteException
 import android.util.Log
 import java.io.FileDescriptor
 import java.io.PrintWriter
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrantService
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrantService
 import rikka.shizuku.Shizuku
 
 /**

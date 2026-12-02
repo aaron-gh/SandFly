@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Panorer mot venstre</string>
   <string name="overlay_pan_right_button">Panorer mot høyre</string>
   <string name="bd_preferences_title">Leselist</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">For å bruke leselist må du først slå på SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Gå til SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">For å bruke leselist må du først slå på SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Gå til SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">For å bruke leselist må du først slå på Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Slå på Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">For å bruke leselist må %s ha tilgang til enheter i nærheten</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Bevegelse mellom elementer</string>
   <string name="bd_commands_bindings_category_system_actions_title">Systemhandlinger</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Tilbake, startsiden, varsler med mer</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly-funksjoner</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly-menyer og -innstillinger</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly-funksjoner</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly-menyer og -innstillinger</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Innstillinger for punktskrift</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Språk og innstillinger for punktskrift</string>
   <string name="bd_commands_bindings_category_text_editing_title">Tekstredigering</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Åpne alle apper</string>
   <string name="bd_cmd_toggle_screen_search">Åpne skjermsøk</string>
   <string name="bd_cmd_edit_custom_label">Endre egendefinert etikett</string>
-  <string name="bd_cmd_open_talkback_menu">Åpne SandFly-menyen</string>
+  <string name="bd_cmd_open_sandfly_menu">Åpne SandFly-menyen</string>
   <string name="bd_cmd_toggle_voice_feedback">Slå SandFly-tale av eller på</string>
   <string name="bd_cmd_read_stop">Slutt å lese</string>
-  <string name="bd_cmd_talkback_settings">Åpne SandFly-innstillingene</string>
+  <string name="bd_cmd_sandfly_settings">Åpne SandFly-innstillingene</string>
   <string name="bd_cmd_switch_to_next_input_language">Bytt til det neste skriftspråket</string>
   <string name="bd_cmd_switch_to_next_output_language">Bytt til det neste lesespråket</string>
   <string name="bd_cmd_toggle_contracted_mode">Bytt mellom sammentrukket og ikke sammentrukket</string>

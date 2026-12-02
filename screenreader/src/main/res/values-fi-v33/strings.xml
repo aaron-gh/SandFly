@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="sandfly_service_intro">SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly voi auttaa, jos näytön näkemisessä on vaikeuksia.</string>
+  <string name="sandfly_service_html_description"><![CDATA[<b>SandFlyin käyttö</b><br>• Siirry kohteesta toiseen pyyhkäisemällä oikealle tai vasemmalle<br>• Aktivoi kohde kaksoisnapauttamalla<br>• Vieritä vetämällä kahta sormea<br><br><b>SandFlyin laittaminen pois päältä</b><br>1. Valitse asetuksissa <b>Käytä SandFlyia</b>. Näet reunuksen. Kaksoisnapauta sitä.<br>2. Valitse vahvistusviestistä <b>Lopeta</b>. Näet reunuksen. Kaksoisnapauta sitä.]]></string>
+</resources>

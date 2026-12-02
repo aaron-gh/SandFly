@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">التحريك لليسار</string>
   <string name="overlay_pan_right_button">التحريك لليمين</string>
   <string name="bd_preferences_title">جهاز عرض بلغة برايل</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">‏لاستخدام جهاز عرض بلغة برايل، عليك أولاً تفعيل ميزة SandFly.</string>
-  <string name="bd_preferences_banner_talkback_off_button">‏الانتقال إلى SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">‏لاستخدام جهاز عرض بلغة برايل، عليك أولاً تفعيل ميزة SandFly.</string>
+  <string name="bd_preferences_banner_sandfly_off_button">‏الانتقال إلى SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">لاستخدام جهاز عرض بلغة برايل، عليك أولاً تفعيل البلوتوث.</string>
   <string name="bd_preferences_banner_bluetooth_off_button">تفعيل البلوتوث</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">لاستخدام جهاز عرض بلغة برايل، يجب منح \"%s\" إذنًا بالوصول إلى الأجهزة المجاورة.</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">التنقّل بين العناصر</string>
   <string name="bd_commands_bindings_category_system_actions_title">إجراءات النظام</string>
   <string name="bd_commands_bindings_category_system_actions_summary">الرجوع والشاشة الرئيسية والإشعارات وغيرها</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">‏ميزات SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">قوائم SandFly وإعداداته</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">‏ميزات SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">قوائم SandFly وإعداداته</string>
   <string name="bd_commands_bindings_category_braille_settings_title">إعدادات لغة برايل</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">لغة برايل وإعداداتها</string>
   <string name="bd_commands_bindings_category_text_editing_title">تعديل النصوص</string>
@@ -238,10 +238,10 @@
   <string name="bd_cmd_global_all_apps">فتح كل التطبيقات</string>
   <string name="bd_cmd_toggle_screen_search">فتح ميزة \"بحث مباشر\"</string>
   <string name="bd_cmd_edit_custom_label">تعديل التصنيف المخصّص</string>
-  <string name="bd_cmd_open_talkback_menu">‏فتح قائمة SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">‏فتح قائمة SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">‏تفعيل كلام SandFly أو إيقافه</string>
   <string name="bd_cmd_read_stop">إيقاف القراءة</string>
-  <string name="bd_cmd_talkback_settings">‏فتح إعدادات SandFly</string>
+  <string name="bd_cmd_sandfly_settings">‏فتح إعدادات SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">التبديل إلى لغة الكتابة التالية</string>
   <string name="bd_cmd_switch_to_next_output_language">التبديل إلى لغة القراءة التالية</string>
   <string name="bd_cmd_toggle_contracted_mode">التبديل بين الطريقة المختصرة وغير المختصرة</string>

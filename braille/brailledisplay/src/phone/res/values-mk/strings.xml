@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Движете се налево</string>
   <string name="overlay_pan_right_button">Движете се надесно</string>
   <string name="bd_preferences_title">Уред за приказ на брајово писмо</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">За да користите уред за приказ на брајово писмо, прво вклучете SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Одете на SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">За да користите уред за приказ на брајово писмо, прво вклучете SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Одете на SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">За да користите уред за приказ на брајово писмо, прво вклучете Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Вклучи Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">За да користи уред за приказ на брајово писмо, на %s му треба пристап до уредите во близина</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Движење меѓу ставките</string>
   <string name="bd_commands_bindings_category_system_actions_title">Системски дејства</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Назад, почетен екран, известувања и друго</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Функции на SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Менија и поставки на SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Функции на SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Менија и поставки на SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Поставки за брајово писмо</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Брајово писмо и поставки</string>
   <string name="bd_commands_bindings_category_text_editing_title">Изменување текст</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Отворете ги сите апликации</string>
   <string name="bd_cmd_toggle_screen_search">Отворете пребарување на екранот</string>
   <string name="bd_cmd_edit_custom_label">Изменете ја приспособената етикета</string>
-  <string name="bd_cmd_open_talkback_menu">Отворете го менито на SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Отворете го менито на SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Вклучи или исклучи го говорот на SandFly</string>
   <string name="bd_cmd_read_stop">Запрете го читањето</string>
-  <string name="bd_cmd_talkback_settings">Отворете ги поставките за SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Отворете ги поставките за SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Префрлете се на следниот јазик за пишување</string>
   <string name="bd_cmd_switch_to_next_output_language">Префрлете се на следниот јазик за читање</string>
   <string name="bd_cmd_toggle_contracted_mode">Префрлајте се помеѓу скратено и нескратено</string>

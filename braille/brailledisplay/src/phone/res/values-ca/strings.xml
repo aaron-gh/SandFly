@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Desplaça a l\'esquerra</string>
   <string name="overlay_pan_right_button">Desplaça a la dreta</string>
   <string name="bd_preferences_title">Pantalla braille</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Per utilitzar la pantalla braille, primer activa SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Ves a SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Per utilitzar la pantalla braille, primer activa SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Ves a SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Per utilitzar la pantalla braille, primer activa el Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Activa el Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Per utilitzar la pantalla braille, %s necessita accés als dispositius propers</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Moure\'s pels elements</string>
   <string name="bd_commands_bindings_category_system_actions_title">Accions del sistema</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Enrere, pàgina d\'inici, notificacions i més</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Funcions de SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Menús i configuració de SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Funcions de SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Menús i configuració de SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Configuració de braille</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Idioma i configuració de braille</string>
   <string name="bd_commands_bindings_category_text_editing_title">Edició de text</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Obre totes les aplicacions</string>
   <string name="bd_cmd_toggle_screen_search">Obre la cerca en pantalla</string>
   <string name="bd_cmd_edit_custom_label">Edita l\'etiqueta personalitzada</string>
-  <string name="bd_cmd_open_talkback_menu">Obre el menú de SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Obre el menú de SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Activa o desactiva la parla de SandFly</string>
   <string name="bd_cmd_read_stop">Atura la lectura</string>
-  <string name="bd_cmd_talkback_settings">Obre la configuració de SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Obre la configuració de SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Canvia a l\'idioma d\'escriptura següent</string>
   <string name="bd_cmd_switch_to_next_output_language">Canvia a l\'idioma de lectura següent</string>
   <string name="bd_cmd_toggle_contracted_mode">Canvia entre mode contret i no contret</string>

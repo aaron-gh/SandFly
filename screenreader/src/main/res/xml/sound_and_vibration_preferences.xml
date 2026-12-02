@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_sounds_category_sounds"
+      android:title="@string/sounds_category_sounds">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_soundback_default"
+        android:key="@string/pref_soundback_key"
+        android:title="@string/title_pref_soundback" />
+    <io.github.aaron_gh.sandfly.screenreader.preference.base.PercentSeekBarPreference
+        android:dependency="@string/pref_soundback_key"
+        android:key="@string/pref_soundback_volume_seekbar_key_int"
+        android:persistent="false"
+        android:title="@string/title_pref_soundback_volume" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemesFragment"
+        android:key="pref_sound_themes"
+        android:title="@string/title_pref_sound_themes"
+        android:summary="@string/summary_pref_sound_themes" />
+    <!-- Values match ActionsAvailable. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="focus"
+        android:dialogTitle="@string/title_pref_actions_available_sound"
+        android:entries="@array/pref_actions_available_sound_entries"
+        android:entryValues="@array/pref_actions_available_sound_values"
+        android:key="pref_actions_available_sound_timing"
+        android:summary="%s"
+        android:title="@string/title_pref_actions_available_sound" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_sounds_category_vibration"
+      android:title="@string/sounds_category_vibration">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_vibration_default"
+        android:key="@string/pref_vibration_key"
+        android:title="@string/title_pref_vibration" />
+    <io.github.aaron_gh.sandfly.screenreader.preference.base.PercentSeekBarPreference
+        android:defaultValue="@integer/pref_vibration_strength_default"
+        android:dependency="@string/pref_vibration_key"
+        android:key="@string/pref_vibration_strength_key"
+        android:max="200"
+        android:title="@string/title_pref_vibration_strength" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:dependency="@string/pref_vibration_key"
+        android:entries="@array/pref_vibration_type_entries"
+        android:entryValues="@array/pref_vibration_type_values"
+        android:key="@string/pref_vibration_type_key"
+        android:summary="%s"
+        android:title="@string/title_pref_vibration_type" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.individualfeedback.IndividualFeedbackFragment"
+      android:key="pref_individual_feedback"
+      android:title="@string/title_pref_individual_feedback"
+      android:summary="@string/summary_pref_individual_feedback" />
+</PreferenceScreen>

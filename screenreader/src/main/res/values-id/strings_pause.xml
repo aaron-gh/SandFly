@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="title_pause_sandfly">Jeda SandFly</string>
+    <string name="summary_pause_sandfly">Menonaktifkan ucapan, gerakan, dan Jelajahi dengan sentuhan sampai SandFly dilanjutkan</string>
+    <string name="keycombo_menu_global_pause_sandfly">Jeda atau lanjutkan SandFly</string>
+    <string name="sandfly_paused">SandFly dijeda</string>
+    <string name="sandfly_resumed">SandFly dilanjutkan</string>
+    <string name="notification_title_sandfly_paused">SandFly dijeda</string>
+    <string name="notification_message_sandfly_paused">Ketuk untuk melanjutkan</string>
+    <string name="notification_channel_sandfly_paused">SandFly dijeda</string>
+    <string name="dialog_title_pause_sandfly">Jeda SandFly?</string>
+    <string name="dialog_button_pause_sandfly">Jeda</string>
+    <string name="dialog_message_pause_sandfly">Saat SandFly dijeda, tidak ada ucapan, gerakan tidak diproses, dan layar berfungsi seperti tanpa pembaca layar.</string>
+    <string name="message_resume_keyguard">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan tombol turunkan volume 3 kali dengan cepat, atau kunci ponsel lalu nyalakan layarnya hingga layar kunci muncul.</string>
+    <string name="message_resume_screen_on">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan tombol turunkan volume 3 kali dengan cepat, atau matikan lalu nyalakan lagi layar.</string>
+    <string name="message_resume_manual">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda” atau tekan tombol turunkan volume 3 kali dengan cepat.</string>
+    <string name="message_resume_key_combo">Anda juga dapat menekan <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g>.</string>
+    <string name="title_pref_resume_sandfly">Lanjutkan SandFly</string>
+    <string name="value_resume_keyguard">Saat layar kunci ditampilkan</string>
+    <string name="value_resume_screen_on">Saat layar menyala</string>
+    <string name="value_resume_manual">Hanya dari notifikasi atau pintasan</string>
+</resources>

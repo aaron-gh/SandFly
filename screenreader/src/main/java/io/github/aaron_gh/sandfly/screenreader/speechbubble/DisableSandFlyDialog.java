@@ -1,0 +1,84 @@
+/*
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.speechbubble;
+
+import android.content.Context;
+import android.content.DialogInterface;
+import android.view.LayoutInflater;
+import android.view.View;
+import androidx.annotation.Nullable;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+
+/** Dialog to confirm turning off TalkBack. */
+public class DisableSandFlyDialog extends BaseDialog {
+
+  /** Callback interface to handle the action of turning off TalkBack. */
+  public interface OnSandFlyDisableListener {
+    /** Called when the user confirms turning off TalkBack. */
+    void onSandFlyDisableConfirmed();
+  }
+
+  @Nullable private OnSandFlyDisableListener onSandFlyDisableListener;
+
+  /**
+   * Constructs a {@code DisableSandFlyDialog}.
+   *
+   * @param context The context.
+   */
+  public DisableSandFlyDialog(Context context) {
+    super(context, R.string.sandfly_turn_off_title, null);
+    setPositiveButtonStringRes(R.string.sandfly_turn_off_button);
+    setNegativeButtonStringRes(R.string.sandfly_keep_on_button);
+  }
+
+  /**
+   * Sets the listener to be called when the user confirms turning off TalkBack.
+   *
+   * @param listener The listener.
+   */
+  public void setOnSandFlyDisableListener(@Nullable OnSandFlyDisableListener listener) {
+    this.onSandFlyDisableListener = listener;
+  }
+
+  @Override
+  public void handleDialogClick(int buttonClicked) {
+    if (buttonClicked == DialogInterface.BUTTON_POSITIVE) {
+      if (onSandFlyDisableListener != null) {
+        onSandFlyDisableListener.onSandFlyDisableConfirmed();
+      }
+    }
+  }
+
+  @Override
+  public void handleDialogDismiss() {
+    // No specific action needed on dismiss
+  }
+
+  @Override
+  @Nullable
+  public String getMessageString() {
+    return null;
+  }
+
+  @Override
+  @Nullable
+  public View getCustomizedView(LayoutInflater inflater) {
+    // No custom view needed for this dialog
+    return null;
+  }
+}

@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Zhvendos majtas</string>
   <string name="overlay_pan_right_button">Zhvendos djathtas</string>
   <string name="bd_preferences_title">Ekrani breil</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Për të përdorur ekranin breil, fillimisht aktivizoni SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Shko te SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Për të përdorur ekranin breil, fillimisht aktivizoni SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Shko te SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Për të përdorur ekranin breil, në fillim aktivizo Bluetooth-in</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Aktivizo Bluetooth-in</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Për të përdorur ekranin breil, %s ka nevojë për qasje te pajisjet në afërsi</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Lëvizje mes artikujve</string>
   <string name="bd_commands_bindings_category_system_actions_title">Veprimet e sistemit</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Prapa, kreu, njoftimet dhe të tjera</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Veçoritë e SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Menytë dhe cilësimet e SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Veçoritë e SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Menytë dhe cilësimet e SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Cilësimet e breilit</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Gjuha dhe cilësimet e breilit</string>
   <string name="bd_commands_bindings_category_text_editing_title">Redaktimi i tekstit</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Hap të gjitha aplikacionet</string>
   <string name="bd_cmd_toggle_screen_search">Hap kërkimin e ekranit</string>
   <string name="bd_cmd_edit_custom_label">Modifiko etiketën e personalizuar</string>
-  <string name="bd_cmd_open_talkback_menu">Hap menynë e SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Hap menynë e SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Aktivizo ose çaktivizo ligjërimin e SandFly</string>
   <string name="bd_cmd_read_stop">Ndalo leximin</string>
-  <string name="bd_cmd_talkback_settings">Hap cilësimet e SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Hap cilësimet e SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Kalo te gjuha tjetër e shkrimit</string>
   <string name="bd_cmd_switch_to_next_output_language">Kalo te gjuha tjetër e leximit</string>
   <string name="bd_cmd_toggle_contracted_mode">Ndërro mes modalitetit të shkurtuar dhe të pashkurtuar</string>

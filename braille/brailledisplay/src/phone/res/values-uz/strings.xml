@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Chapga siljitish</string>
   <string name="overlay_pan_right_button">Oʻngga siljitish</string>
   <string name="bd_preferences_title">Brayl ekrani</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Brayl ekranidan foydalanish uchun SandFly funksiyasini yoqing</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly oynasiga qaytish</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Brayl ekranidan foydalanish uchun SandFly funksiyasini yoqing</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly oynasiga qaytish</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Brayl ekranidan foydalanish uchun Bluetooth aloqasini yoqing</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Bluetoothni yoqing</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Brayl ekranidan foydalanish uchun %s ilovasiga yaqin-atrofdagi qurilmalarga kirish ruxsatini bering</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Elementlar orasida harakatlanish</string>
   <string name="bd_commands_bindings_category_system_actions_title">Tizim amallari</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Orqaga, bosh sahifa, bildirishnomalar va boshqalar</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly funksiyalari</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly menyulari va sozlamalari</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly funksiyalari</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly menyulari va sozlamalari</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Brayl sozlamalari</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Brayl tili va sozlamalari</string>
   <string name="bd_commands_bindings_category_text_editing_title">Matn tahrirlash</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Barcha ilovalarni ochish</string>
   <string name="bd_cmd_toggle_screen_search">Ekrandan qidirishni ochish</string>
   <string name="bd_cmd_edit_custom_label">Maxsus yorliqni tahrirlash</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly menyusini ochish</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly menyusini ochish</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly nutqini yoqish yoki oʻchirish</string>
   <string name="bd_cmd_read_stop">Oʻqishni toʻxtat</string>
-  <string name="bd_cmd_talkback_settings">SandFly sozlamalarini ochish</string>
+  <string name="bd_cmd_sandfly_settings">SandFly sozlamalarini ochish</string>
   <string name="bd_cmd_switch_to_next_input_language">Keyingi matn kiritish tiliga oʻtish</string>
   <string name="bd_cmd_switch_to_next_output_language">Keyingi oʻqish tiliga oʻtish</string>
   <string name="bd_cmd_toggle_contracted_mode">Qisqartirish tugmasi</string>

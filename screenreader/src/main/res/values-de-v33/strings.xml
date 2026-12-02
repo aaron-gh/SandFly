@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="sandfly_service_intro">SandFly bietet gesprochenes Feedback, damit du dein Gerät nutzen kannst, ohne auf den Bildschirm sehen zu müssen. SandFly ist hilfreich, wenn Nutzer den Bildschirm schlecht oder gar nicht sehen können.</string>
+  <string name="sandfly_service_html_description"><![CDATA[<b>So verwendest du SandFly</b><br>• Wische nach rechts oder links, um zwischen Elementen zu wechseln<br>• Tippe doppelt auf ein Element, um es auszuwählen<br>• Ziehe mit zwei Fingern, um zu scrollen<br><br><b>So deaktivierst du SandFly</b><br>1. Tippe in den Einstellungen auf <b>SandFly verwenden</b>. Ein Umriss erscheint. Tippe doppelt darauf.<br>2. Tippe in der Bestätigungsnachricht auf <b>Beenden</b>. Ein Umriss erscheint. Tippe doppelt darauf.]]></string>
+</resources>

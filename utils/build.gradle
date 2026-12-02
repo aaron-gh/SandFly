@@ -18,9 +18,9 @@ dependencies {
 }
 
 android {
-    namespace = "com.google.android.accessibility.utils"
+    namespace = "io.github.aaron_gh.sandfly.utils"
     defaultConfig {
-        buildConfigField("String", "TALKBACK_APPLICATION_ID", '"' + talkbackApplicationId + '"')
+        buildConfigField("String", "SANDFLY_APPLICATION_ID", '"' + sandflyApplicationId + '"')
         buildConfigField("String", "IS_SYSTEM_PRELOAD", "\"False\"")
     }
     // Robolectric tests read the module's assets, such as the emoji names.

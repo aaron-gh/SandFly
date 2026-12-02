@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Pomeri nalevo</string>
   <string name="overlay_pan_right_button">Pomeri nadesno</string>
   <string name="bd_preferences_title">Brajev ekran</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Da biste koristili Brajev ekran, prvo uključite SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Idi u SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Da biste koristili Brajev ekran, prvo uključite SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Idi u SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Da biste koristili Brajev ekran, prvo uključite Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Uključi Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Da bi koristila Brajev ekran, aplikacija %s treba da ima pristup uređajima u blizini</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Premeštanje sa jedne stavke na drugu</string>
   <string name="bd_commands_bindings_category_system_actions_title">Sistemske radnje</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Nazad, početna stranica, obaveštenja i drugo</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly funkcije</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Meniji i podešavanja SandFly-a</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly funkcije</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Meniji i podešavanja SandFly-a</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Podešavanja Brajeve azbuke</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Jezik i podešavanja Brajeve azbuke</string>
   <string name="bd_commands_bindings_category_text_editing_title">Menjanje teksta</string>
@@ -232,10 +232,10 @@
   <string name="bd_cmd_global_all_apps">Otvorite sve aplikacije</string>
   <string name="bd_cmd_toggle_screen_search">Otvorite pretragu ekrana</string>
   <string name="bd_cmd_edit_custom_label">Izmenite prilagođenu oznaku</string>
-  <string name="bd_cmd_open_talkback_menu">Otvorite SandFly meni</string>
+  <string name="bd_cmd_open_sandfly_menu">Otvorite SandFly meni</string>
   <string name="bd_cmd_toggle_voice_feedback">Uključi ili isključi govor SandFly-a</string>
   <string name="bd_cmd_read_stop">Zaustavite čitanje</string>
-  <string name="bd_cmd_talkback_settings">Otvorite podešavanja SandFly-a</string>
+  <string name="bd_cmd_sandfly_settings">Otvorite podešavanja SandFly-a</string>
   <string name="bd_cmd_switch_to_next_input_language">Pređite na sledeći jezik za kucanje</string>
   <string name="bd_cmd_switch_to_next_output_language">Pređite na sledeći jezik za čitanje</string>
   <string name="bd_cmd_toggle_contracted_mode">Uključite/isključite skraćenice</string>

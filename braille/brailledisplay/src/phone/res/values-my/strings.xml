@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">ဘယ်သို့ရွှေ့ကြည့်ရန်</string>
   <string name="overlay_pan_right_button">ညာသို့ရွှေ့ကြည့်ရန်</string>
   <string name="bd_preferences_title">မျက်မမြင်စာဖတ်ကိရိယာ</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">မျက်မမြင်စာဖတ်ကိရိယာသုံးရန် SandFly အရင်ဖွင့်ပါ</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly သို့ သွားပါ</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">မျက်မမြင်စာဖတ်ကိရိယာသုံးရန် SandFly အရင်ဖွင့်ပါ</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly သို့ သွားပါ</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">မျက်မမြင်စာဖတ်ကိရိယာသုံးရန် ဘလူးတုသ် အရင်ဖွင့်ပါ</string>
   <string name="bd_preferences_banner_bluetooth_off_button">ဘလူးတုသ် ဖွင့်ရန်</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">မျက်မမြင်စာဖတ်ကိရိယာသုံးရန် %s က အနီးတစ်ဝိုက်ရှိစက်များကို သုံးခွင့်လိုအပ်သည်</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">တစ်ခုနှင့်တစ်ခုကြား ရွှေ့ခြင်း</string>
   <string name="bd_commands_bindings_category_system_actions_title">စနစ် လုပ်ဆောင်ချက်များ</string>
   <string name="bd_commands_bindings_category_system_actions_summary">နောက်သို့၊ ပင်မစာမျက်နှာ၊ အကြောင်းကြားချက် စသည်</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly ဝန်ဆောင်မှုများ</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly မီနူးများနှင့် ဆက်တင်များ</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly ဝန်ဆောင်မှုများ</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly မီနူးများနှင့် ဆက်တင်များ</string>
   <string name="bd_commands_bindings_category_braille_settings_title">မျက်မမြင်စာရေးစနစ် ဆက်တင်များ</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">မျက်မမြင်စာရေးစနစ် ဘာသာစကားနှင့် ဆက်တင်များ</string>
   <string name="bd_commands_bindings_category_text_editing_title">စာသား တည်းဖြတ်ခြင်း</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">အက်ပ်အားလုံး ဖွင့်ရန်</string>
   <string name="bd_cmd_toggle_screen_search">စခရင်တွင်ရှာဖွေခြင်း ဖွင့်ရန်</string>
   <string name="bd_cmd_edit_custom_label">စိတ်ကြိုက်အညွှန်း ပြင်ဆင်ရန်</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly မီနူး ဖွင့်ရန်</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly မီနူး ဖွင့်ရန်</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly စကားသံ ဖွင့် (သို့) ပိတ်ရန်</string>
   <string name="bd_cmd_read_stop">ဖတ်နေသည်ကို ရပ်ရန်</string>
-  <string name="bd_cmd_talkback_settings">SandFly ဆက်တင်များ ဖွင့်ရန်</string>
+  <string name="bd_cmd_sandfly_settings">SandFly ဆက်တင်များ ဖွင့်ရန်</string>
   <string name="bd_cmd_switch_to_next_input_language">အသုံးပြုသည့် ဘာသာစကား နောက်တစ်ခု ပြောင်းရန်</string>
   <string name="bd_cmd_switch_to_next_output_language">ဖတ်ရှုသည့် ဘာသာစကား နောက်တစ်ခု ပြောင်းရန်</string>
   <string name="bd_cmd_toggle_contracted_mode">ချုံ့ထားသည့်မုဒ်နှင့် မချုံ့ထားသည့်မုဒ်အကြား ပြောင်းရန်</string>

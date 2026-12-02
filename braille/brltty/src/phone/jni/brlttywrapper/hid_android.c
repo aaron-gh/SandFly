@@ -32,7 +32,7 @@ static jclass hidHelperClass = NULL;
 static int hidFindHelperClass(JNIEnv *env) {
   return findJavaClass(
       env, &hidHelperClass,
-      "com/google/android/accessibility/braille/brltty/BrlttyHidNativeHelper");
+      "io/github/aaron_gh/sandfly/braille/brltty/BrlttyHidNativeHelper");
 }
 
 static void hidAndroidDestroyHandle(HidHandle *handle) { free(handle); }

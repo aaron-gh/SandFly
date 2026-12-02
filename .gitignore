@@ -23,7 +23,7 @@ build/
 proguard/build/
 scripting/quickjs/.cxx/
 scripting/quickjs/build/
-talkback/build/
+screenreader/build/
 utils/build/
 whisper/.cxx/
 whisper/build/

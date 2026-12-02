@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Deplasează la stânga</string>
   <string name="overlay_pan_right_button">Deplasează la dreapta</string>
   <string name="bd_preferences_title">Afișaj Braille</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Pentru a folosi afișajul Braille, mai întâi activează SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Accesează SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Pentru a folosi afișajul Braille, mai întâi activează SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Accesează SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Pentru a folosi afișajul Braille, mai întâi activează Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Activează Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Pentru a folosi afișajul Braille, %s are nevoie de acces la dispozitivele din apropiere</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Deplasare între elemente</string>
   <string name="bd_commands_bindings_category_system_actions_title">Acțiuni asupra sistemului</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Înapoi, ecran de pornire, notificări și altele</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Funcții SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Meniurile și setările SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Funcții SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Meniurile și setările SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Setări Braille</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Limba și setările Braille</string>
   <string name="bd_commands_bindings_category_text_editing_title">Editarea textului</string>
@@ -232,10 +232,10 @@
   <string name="bd_cmd_global_all_apps">Deschide toate aplicațiile</string>
   <string name="bd_cmd_toggle_screen_search">Deschide căutarea pe ecran</string>
   <string name="bd_cmd_edit_custom_label">Editează eticheta personalizată</string>
-  <string name="bd_cmd_open_talkback_menu">Deschide meniul SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Deschide meniul SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Activează sau dezactivează vorbirea în SandFly</string>
   <string name="bd_cmd_read_stop">Oprește citirea</string>
-  <string name="bd_cmd_talkback_settings">Deschide setările SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Deschide setările SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Treci la următoarea limbă în care se introduce textul</string>
   <string name="bd_cmd_switch_to_next_output_language">Treci la următoarea limbă de lectură</string>
   <string name="bd_cmd_toggle_contracted_mode">Schimbă între contractat și necontractat</string>

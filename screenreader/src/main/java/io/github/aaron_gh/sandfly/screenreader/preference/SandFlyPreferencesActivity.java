@@ -1,0 +1,312 @@
+/*
+ * Copyright 2010 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.preference;
+
+import android.content.Intent;
+import android.os.Bundle;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentOnAttachListener;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.View;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
+import io.github.aaron_gh.sandfly.screenreader.HatsSurveyRequester;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyPreferenceFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SandFlySearchIndexablesProvider;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.util.Locale;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+/**
+ * Activity used to set TalkBack's service preferences.
+ *
+ * <p>Never change preference types. This is because of AndroidManifest.xml setting
+ * android:restoreAnyVersion="true", which supports restoring preferences from a new play-store
+ * installed talkback onto a clean device with older bundled talkback.
+ * REFERTO
+ */
+public class SandFlyPreferencesActivity extends PreferencesActivity
+    implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback,
+        FragmentOnAttachListener,
+        FragmentManager.OnBackStackChangedListener {
+
+  private static final String TAG = "PreferencesActivity";
+
+  private HatsSurveyRequester hatsSurveyRequester;
+
+  // Whether the screen before is being shown again for an intent, not for a Back.
+  private boolean poppingForIntent;
+
+  // Whether the Back that shows the screen before was noted for focus, until the change ends.
+  private boolean backNoted;
+
+  private void assignSearchFragment(Intent intent) {
+    if (SandFlySearchIndexablesProvider.isFromSearchIndexablesContract(intent)) {
+      SandFlySearchIndexablesProvider.assignToFragmentFromSearch(intent);
+    }
+  }
+
+  @Override
+  protected void onCreate(@Nullable Bundle savedInstanceState) {
+    // Must be called before super.onCreate
+    assignSearchFragment(getIntent());
+    fillDefaultFragmentNameIfNecessary();
+    getSupportFragmentManager().addFragmentOnAttachListener(this);
+    getSupportFragmentManager().addOnBackStackChangedListener(this);
+    super.onCreate(savedInstanceState);
+
+    // Check RTL.
+    boolean isLocaleRTL =
+        TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == View.LAYOUT_DIRECTION_RTL;
+    boolean isRTL =
+        getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+
+    if (isLocaleRTL && !isRTL) {
+      getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    }
+
+    // Request the HaTS.
+    if (supportHatsSurvey()) {
+      hatsSurveyRequester = new HatsSurveyRequester(this);
+      hatsSurveyRequester.requestSurvey();
+
+      HatsRequesterViewModel viewModel =
+          new ViewModelProvider(this).get(HatsRequesterViewModel.class);
+      viewModel.setHatsSurveyRequester(hatsSurveyRequester);
+    }
+  }
+
+  @Override
+  protected void onDestroy() {
+    super.onDestroy();
+    getSupportFragmentManager().removeFragmentOnAttachListener(this);
+    getSupportFragmentManager().removeOnBackStackChangedListener(this);
+  }
+
+  /**
+   * Back, the system Back gesture, the navigation bar's Back button and Navigate up show the screen
+   * before in the same window. SandFly sees only the Backs it runs, so focus would go to the first
+   * item of the screen instead of the one opened.
+   */
+  @Override
+  public void onBackStackChangeStarted(Fragment fragment, boolean pop) {
+    if (!pop || poppingForIntent || backNoted) {
+      return;
+    }
+    backNoted = true;
+    SandFlyService.onBackInOwnScreen();
+  }
+
+  @Override
+  public void onBackStackChangeCancelled() {
+    if (backNoted) {
+      backNoted = false;
+      SandFlyService.onBackCancelledInOwnScreen();
+    }
+  }
+
+  @Override
+  public void onBackStackChanged() {
+    backNoted = false;
+  }
+
+  @Override
+  public boolean onPreferenceStartFragment(PreferenceFragmentCompat caller, Preference pref) {
+    // Fall back to the default implementation in PreferenceFragmentCompat for other form factors.
+    if (!FormFactorUtils.isAndroidWear()) {
+      return false;
+    }
+
+    if (pref.getFragment() == null) {
+      return false;
+    }
+    final Fragment fragment =
+        getSupportFragmentManager()
+            .getFragmentFactory()
+            .instantiate(getClassLoader(), pref.getFragment());
+
+    // WearPreferenceFragment couldn't be restored correctly, so we start a new Activity to
+    // prevent the failure of UI restoration.
+    if (fragment instanceof SandFlyBaseFragment) {
+      Intent intent = new Intent(this, SandFlySubSettings.class);
+      intent.putExtra(FRAGMENT_NAME, pref.getFragment());
+      intent.putExtra(FRAGMENT_ARGS, pref.getExtras());
+      startActivity(intent);
+      return true;
+    }
+    return false;
+  }
+
+  @Override
+  public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+    if ((keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK)
+        && (keyEvent.getAction() == KeyEvent.ACTION_UP)
+        && (hatsSurveyRequester != null)
+        && (hatsSurveyRequester.handleBackKeyPress())) {
+      return false;
+    }
+    return super.dispatchKeyEvent(keyEvent);
+  }
+
+  @Override
+  protected void onNewIntent(Intent intent) {
+    super.onNewIntent(intent);
+    assignSearchFragment(getIntent());
+
+    String fragmentName = intent.getStringExtra(FRAGMENT_NAME);
+    PreferenceFragmentCompat fragment = getFragmentByName(fragmentName);
+    fragment.setArguments(argumentsOf(intent));
+    LogUtils.e(TAG, "onNewIntent/getContainerId()= %s", getContainerId());
+    FragmentManager manager = getSupportFragmentManager();
+    if (fragment instanceof SandFlyPreferenceFragment) {
+      // The app icon, or another intent for the main screen, while settings are open: Back from the
+      // main screen leaves settings, so nothing stays behind it, and a main screen already shown
+      // stays as it is.
+      if (manager.getBackStackEntryCount() > 0) {
+        poppingForIntent = true;
+        try {
+          manager.popBackStackImmediate(
+              manager.getBackStackEntryAt(0).getId(), FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        } finally {
+          poppingForIntent = false;
+        }
+      }
+      if (!(manager.findFragmentById(getContainerId()) instanceof SandFlyPreferenceFragment)) {
+        manager.beginTransaction().replace(getContainerId(), fragment, getFragmentTag()).commit();
+      }
+      return;
+    }
+    manager
+        .beginTransaction()
+        .replace(getContainerId(), fragment, getFragmentTag())
+        // Add root page to back-history
+        .addToBackStack(/* name= */ null)
+        .commit();
+  }
+
+  @Override
+  protected PreferenceFragmentCompat createPreferenceFragment() {
+    Intent intent = getIntent();
+    String fragmentName = null;
+    if (intent != null) {
+      fragmentName = intent.getStringExtra(FRAGMENT_NAME);
+    }
+    PreferenceFragmentCompat fragment = getFragmentByName(fragmentName);
+    fragment.setArguments(argumentsOf(intent));
+    return fragment;
+  }
+
+  /**
+   * The fragment's arguments, empty when the intent has none. The activity is exported, and screens
+   * that call requireArguments() would otherwise stop the screen reader, which shares the process.
+   */
+  private static Bundle argumentsOf(@Nullable Intent intent) {
+    Bundle bundle = intent == null ? null : intent.getBundleExtra(FRAGMENT_ARGS);
+    return bundle == null ? new Bundle() : bundle;
+  }
+
+  @Override
+  public void onAttachFragment(FragmentManager fragmentManager, Fragment fragment) {
+    if ((fragment instanceof SandFlyBaseFragment)
+        && (!(fragment instanceof SandFlyPreferenceFragment))) {
+      dismissHatsSurvey();
+    }
+  }
+
+  /**
+   * Returns the settings screen named by {@code fragmentName}, or the main one. The activity is
+   * exported, so any app can name a class: only settings screens are created, and others aren't
+   * initialized.
+   */
+  private static PreferenceFragmentCompat getFragmentByName(@Nullable String fragmentName) {
+    if (TextUtils.isEmpty(fragmentName)) {
+      return new SandFlyPreferenceFragment();
+    }
+
+    try {
+      Class<?> fragmentClass =
+          Class.forName(
+              fragmentName,
+              /* initialize= */ false,
+              SandFlyPreferencesActivity.class.getClassLoader());
+      if (PreferenceFragmentCompat.class.isAssignableFrom(fragmentClass)) {
+        return (PreferenceFragmentCompat) fragmentClass.getDeclaredConstructor().newInstance();
+      }
+      LogUtils.w(TAG, "Not a settings screen: %s", fragmentName);
+    } catch (ReflectiveOperationException | LinkageError | RuntimeException ex) {
+      LogUtils.w(TAG, "Failed to load class: %s", fragmentName);
+    }
+    return new SandFlyPreferenceFragment();
+  }
+
+  // We try to fill the default fragment name for WearPreferenceActivity to initiate it for Wear.
+  private void fillDefaultFragmentNameIfNecessary() {
+    if (!FormFactorUtils.isAndroidWear()) {
+      return;
+    }
+    Intent intent = getIntent();
+    if (intent == null) {
+      return;
+    }
+    String fragmentName = intent.getStringExtra(FRAGMENT_NAME);
+    if (TextUtils.isEmpty(fragmentName)) {
+      intent.putExtra(FRAGMENT_NAME, SandFlyPreferenceFragment.class.getCanonicalName());
+    }
+  }
+
+  @Override
+  protected boolean supportHatsSurvey() {
+    // Platform should support Hats if GMS core is available.
+    return PackageManagerUtils.hasGmsCorePackage(this);
+  }
+
+  /** Dismisses Hats survey. */
+  private void dismissHatsSurvey() {
+    if (hatsSurveyRequester != null) {
+      hatsSurveyRequester.dismissSurvey();
+      hatsSurveyRequester = null;
+    }
+  }
+
+  /**
+   * A {@link ViewModel} which encapsulates {@link HatsSurveyRequester} for use in TalkBack setting
+   * fragments.
+   */
+  public static class HatsRequesterViewModel extends ViewModel {
+    private HatsSurveyRequester hatsSurveyRequester;
+
+    public HatsSurveyRequester getHatsSurveyRequester() {
+      return hatsSurveyRequester;
+    }
+
+    public void setHatsSurveyRequester(HatsSurveyRequester hatsSurveyRequester) {
+      this.hatsSurveyRequester = hatsSurveyRequester;
+    }
+  }
+
+  /** Activity to launch TalkBack settings fragment. It is used only for wear. */
+  public static class SandFlySubSettings extends SandFlyPreferencesActivity {}
+}

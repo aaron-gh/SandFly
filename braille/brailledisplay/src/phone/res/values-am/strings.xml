@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">ወደ ግራ አንፏቅ</string>
   <string name="overlay_pan_right_button">ወደ ቀኝ አንፏቅ</string>
   <string name="bd_preferences_title">የብሬይል ማሳያ</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">የብሬይል ማሳያን ለመጠቀም መጀመሪያ SandFlyን ያብሩ</string>
-  <string name="bd_preferences_banner_talkback_off_button">ወደ SandFly ይሂዱ</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">የብሬይል ማሳያን ለመጠቀም መጀመሪያ SandFlyን ያብሩ</string>
+  <string name="bd_preferences_banner_sandfly_off_button">ወደ SandFly ይሂዱ</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">የብሬይል ማሳያን ለመጠቀም መጀመሪያ ብሉቱዝን ያብሩ</string>
   <string name="bd_preferences_banner_bluetooth_off_button">ብሉቱዝን አብራ</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">የብሬይል ማሳያን ለመጠቀም %s በአቅራቢያ ያሉ መሣሪያዎችን መድረስ ይኖርበታል</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">በንጥሎች መካከል ማንቀሳቀስ</string>
   <string name="bd_commands_bindings_category_system_actions_title">የሥርዓት እርምጃዎች</string>
   <string name="bd_commands_bindings_category_system_actions_summary">ተመለስ፣ መነሻ፣ ማሳወቂያዎች እና ሌሎችም</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">የSandFly ባህሪያት</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly ምናሌዎች እና መቼቶች</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">የSandFly ባህሪያት</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly ምናሌዎች እና መቼቶች</string>
   <string name="bd_commands_bindings_category_braille_settings_title">የብሬይል ቅንብሮች</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">የብሬይል ቋንቋ እና ቅንብሮች</string>
   <string name="bd_commands_bindings_category_text_editing_title">የጽሁፍ አርትዖት</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">ሁሉንም መተግበሪያዎችን ክፈት</string>
   <string name="bd_cmd_toggle_screen_search">የማያ ገፅ ፍለጋን ክፈት</string>
   <string name="bd_cmd_edit_custom_label">ብጁ መለያን አርትዕ አድርግ</string>
-  <string name="bd_cmd_open_talkback_menu">የSandFly ምናሌን ክፈት</string>
+  <string name="bd_cmd_open_sandfly_menu">የSandFly ምናሌን ክፈት</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly ንግግርን አብራ ወይም አጥፋ</string>
   <string name="bd_cmd_read_stop">ማንበብ አቁም</string>
-  <string name="bd_cmd_talkback_settings">የSandFly ቅንብሮችን ክፈት</string>
+  <string name="bd_cmd_sandfly_settings">የSandFly ቅንብሮችን ክፈት</string>
   <string name="bd_cmd_switch_to_next_input_language">ወደ ቀጣዩ የትየባ ቋንቋ ቀይር</string>
   <string name="bd_cmd_switch_to_next_output_language">ወደ ቀጣዩ የንባብ ቋንቋ ቀይር</string>
   <string name="bd_cmd_toggle_contracted_mode">በታመቀ እና ባልታመቀ መካከል ቀያይር</string>

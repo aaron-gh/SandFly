@@ -1,0 +1,134 @@
+/*
+ * Copyright (C) 2023 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+package io.github.aaron_gh.sandfly.screenreader.compositor.hint;
+
+import static io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils.PRUNE_EMPTY;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_DROP_DOWN_LIST;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_EDIT_TEXT;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_SEEK_CONTROL;
+
+import android.content.Context;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Provides node role hints for feedback. */
+public class NodeRoleHint {
+
+  protected final Context context;
+  protected final GlobalVariables globalVariables;
+
+  private final ClickableHint clickableHint;
+  private final LongClickableHint longClickableHint;
+
+  public NodeRoleHint(Context context, GlobalVariables globalVariables) {
+    this(
+        context,
+        globalVariables,
+        new ClickableHint(context, globalVariables),
+        new LongClickableHint(context, globalVariables));
+  }
+
+  public NodeRoleHint(
+      Context context,
+      GlobalVariables globalVariables,
+      ClickableHint clickableHint,
+      LongClickableHint longClickableHint) {
+    this.context = context;
+    this.globalVariables = globalVariables;
+    this.clickableHint = clickableHint;
+    this.longClickableHint = longClickableHint;
+  }
+
+  public ClickableHint getClickableHint() {
+    return clickableHint;
+  }
+
+  /** Returns the hint by the node role. */
+  public CharSequence getHint(AccessibilityNodeInfoCompat node) {
+    int role = Role.getRole(node);
+    return switch (role) {
+      case ROLE_DROP_DOWN_LIST -> clickableHint.getSpinnerClickableHint(node);
+      case ROLE_EDIT_TEXT ->
+          getEditTextHint(node, context, globalVariables, clickableHint, longClickableHint);
+      case ROLE_SEEK_CONTROL ->
+          getSeekBarHint(node, globalVariables, clickableHint, longClickableHint);
+      default -> getDefaultHint(node, clickableHint, longClickableHint);
+    };
+  }
+
+  private CharSequence getDefaultHint(
+      AccessibilityNodeInfoCompat node,
+      ClickableHint clickableHint,
+      LongClickableHint longClickableHint) {
+    return CompositorUtils.joinCharSequences(
+        clickableHint.getHint(node), longClickableHint.getHint(node));
+  }
+
+  /**
+   * Returns edit-text hint.
+   *
+   * <ul>
+   *   The hint is composed of below elements:
+   *   <li>1. Custom clickable hint,
+   *   <li>2. Long-clickable hint,
+   *   <li>3. Typo hint,
+   * </ul>
+   */
+  private CharSequence getEditTextHint(
+      AccessibilityNodeInfoCompat node,
+      Context context,
+      GlobalVariables globalVariables,
+      ClickableHint clickableHint,
+      LongClickableHint longClickableHint) {
+    List<CharSequence> joinList = new ArrayList<>();
+    // Prepare custom clickable hint.
+    boolean isFocused = node.isFocused();
+    if (!isFocused && node.isEditable()) {
+      joinList.add(clickableHint.getEditTextClickableHint(node));
+    }
+
+    // Prepare long-clickable hint.
+    joinList.add(longClickableHint.getHint(node));
+
+    // Prepare typo hint.
+    if (SandFlyFeatureSupport.supportTextSuggestion() && globalVariables.isTypoHintOn()) {
+      joinList.add(
+          globalVariables.getTypoHint(AccessibilityNodeInfoUtils.getTypoCount(context, node)));
+    }
+
+    return CompositorUtils.joinCharSequences(joinList, CompositorUtils.getSeparator(), PRUNE_EMPTY);
+  }
+
+  private CharSequence getSeekBarHint(
+      AccessibilityNodeInfoCompat node,
+      GlobalVariables globalVariables,
+      ClickableHint clickableHint,
+      LongClickableHint longClickableHint) {
+    if ((AccessibilityNodeInfoUtils.supportsAction(
+            node, AccessibilityNodeInfoCompat.ACTION_SCROLL_BACKWARD)
+        || AccessibilityNodeInfoUtils.supportsAction(
+            node, AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD))) {
+      return globalVariables.getGlobalAdjustableHint();
+    }
+    return getDefaultHint(node, clickableHint, longClickableHint);
+  }
+}

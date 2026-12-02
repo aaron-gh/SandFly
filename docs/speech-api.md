@@ -55,7 +55,7 @@ Apps that don't declare the permission never speak while the device is locked. T
 
 ## Binding to the service
 
-The service works on every Android version, and is the most reliable way. Copy `talkback/src/main/aidl/io/github/aaron_gh/sandfly/speech/ISpeechControl.aidl` into your app, keeping the package `io.github.aaron_gh.sandfly.speech`, then bind to it:
+The service works on every Android version, and is the most reliable way. Copy `screenreader/src/main/aidl/io/github/aaron_gh/sandfly/speech/ISpeechControl.aidl` into your app, keeping the package `io.github.aaron_gh.sandfly.speech`, then bind to it:
 
 ```kotlin
 val intent =

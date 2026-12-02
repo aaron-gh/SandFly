@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">বাওঁফালে পেন কৰক</string>
   <string name="overlay_pan_right_button">সোঁফালে পেন কৰক</string>
   <string name="bd_preferences_title">ব্ৰেইল ডিছপ্লে’</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰিবলৈ, প্ৰথমে SandFly অন কৰক</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFlyলৈ যাওক</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰিবলৈ, প্ৰথমে SandFly অন কৰক</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFlyলৈ যাওক</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰিবলৈ, প্ৰথমে ব্লুটুথ অন কৰক</string>
   <string name="bd_preferences_banner_bluetooth_off_button">ব্লুটুথ অন কৰক</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰিবলৈ, %sএ নিকটৱৰ্তী ডিভাইচসমূহ এক্সেছ কৰিব লাগিব</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">বস্তুবোৰৰ মাজত স্থানান্তৰ কৰি থকা হৈছে</string>
   <string name="bd_commands_bindings_category_system_actions_title">ছিষ্টেমৰ কাৰ্যসমূহ</string>
   <string name="bd_commands_bindings_category_system_actions_summary">উভতি যাওক, গৃহপৃষ্ঠা, জাননী আৰু অধিক</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFlyৰ সুবিধা</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFlyৰ মেনু আৰু ছেটিং</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFlyৰ সুবিধা</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFlyৰ মেনু আৰু ছেটিং</string>
   <string name="bd_commands_bindings_category_braille_settings_title">ব্ৰেইলৰ ছেটিং</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">ব্ৰেইল ভাষা আৰু ছেটিং</string>
   <string name="bd_commands_bindings_category_text_editing_title">পাঠ সম্পাদনা</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">আটাইবোৰ এপ্ খোলক</string>
   <string name="bd_cmd_toggle_screen_search">স্ক্ৰীনত কৰা সন্ধানৰ সুবিধাটো খোলক</string>
   <string name="bd_cmd_edit_custom_label">কাষ্টম লেবেল সম্পাদনা কৰক</string>
-  <string name="bd_cmd_open_talkback_menu">SandFlyৰ মেনুখন খোলক</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFlyৰ মেনুখন খোলক</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFlyৰ কথন অন অথবা অফ কৰক</string>
   <string name="bd_cmd_read_stop">পঢ়া বন্ধ কৰক</string>
-  <string name="bd_cmd_talkback_settings">SandFlyৰ ছেটিং খোলক</string>
+  <string name="bd_cmd_sandfly_settings">SandFlyৰ ছেটিং খোলক</string>
   <string name="bd_cmd_switch_to_next_input_language">টাইপ কৰাৰ পৰৱৰ্তী ভাষাটোলৈ সলনি কৰক</string>
   <string name="bd_cmd_switch_to_next_output_language">পঢ়াৰ পৰৱৰ্তী ভাষাটোলৈ সলনি কৰক</string>
   <string name="bd_cmd_toggle_contracted_mode">সংকুচিত আৰু অসংকুচিতৰ মাজত সালসলনি কৰক</string>

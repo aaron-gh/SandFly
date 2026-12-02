@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">இடப்புறம் நகர்த்து</string>
   <string name="overlay_pan_right_button">வலப்புறம் நகர்த்து</string>
   <string name="bd_preferences_title">பிரெய்ல் காட்சி</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">பிரெய்ல் காட்சியைப் பயன்படுத்த முதலில் SandFly அம்சத்தை இயக்குங்கள்</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFlyக்குச் செல்</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">பிரெய்ல் காட்சியைப் பயன்படுத்த முதலில் SandFly அம்சத்தை இயக்குங்கள்</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFlyக்குச் செல்</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">பிரெய்ல் காட்சியைப் பயன்படுத்த முதலில் புளூடூத்தை இயக்கவும்</string>
   <string name="bd_preferences_banner_bluetooth_off_button">புளூடூத்தை இயக்கு</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">பிரெய்ல் காட்சியைப் பயன்படுத்த, அருகிலுள்ள சாதனங்களுக்கான அணுகல் %sக்குத் தேவை</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">ஒவ்வொன்றுக்கும் இடையே நகர்த்துதல்</string>
   <string name="bd_commands_bindings_category_system_actions_title">சிஸ்டம் செயல்கள்</string>
   <string name="bd_commands_bindings_category_system_actions_summary">பின்செல்லுதல், முகப்பு, அறிவிப்புகள் மற்றும் பல</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly அம்சங்கள்</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly மெனுக்கள் மற்றும் அமைப்புகள்</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly அம்சங்கள்</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly மெனுக்கள் மற்றும் அமைப்புகள்</string>
   <string name="bd_commands_bindings_category_braille_settings_title">பிரெய்ல் அமைப்புகள்</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">பிரெய்ல் மொழியும் அமைப்புகளும்</string>
   <string name="bd_commands_bindings_category_text_editing_title">வார்த்தையைத் திருத்துதல்</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">அனைத்து ஆப்ஸையும் திற</string>
   <string name="bd_cmd_toggle_screen_search">திரைத் தேடல் அம்சத்தைத் திற</string>
   <string name="bd_cmd_edit_custom_label">பிரத்தியேக லேபிளைத் திருத்து</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly மெனுவைத் திற</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly மெனுவைத் திற</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly பேச்சு அம்சத்தை இயக்கு/முடக்கு</string>
   <string name="bd_cmd_read_stop">படிப்பதை நிறுத்து</string>
-  <string name="bd_cmd_talkback_settings">SandFly அமைப்புகளைத் திற</string>
+  <string name="bd_cmd_sandfly_settings">SandFly அமைப்புகளைத் திற</string>
   <string name="bd_cmd_switch_to_next_input_language">அடுத்த உள்ளிடும் மொழிக்கு மாற்று</string>
   <string name="bd_cmd_switch_to_next_output_language">வாசிப்பதற்கான அடுத்த மொழிக்கு மாற்று</string>
   <string name="bd_cmd_toggle_contracted_mode">சுருக்க வடிவ மற்றும் வழக்கமான வடிவப் பயன்முறைக்கு இடையே மாற்றும்</string>

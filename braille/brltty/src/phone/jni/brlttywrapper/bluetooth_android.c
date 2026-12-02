@@ -57,7 +57,7 @@ bluetoothAndroidSetConnection(BluetoothAndroidConnection* conn) {
 static int bthGetConnectionClass(JNIEnv *env) {
   return findJavaClass(
       env, &connectionClass,
-      "com/google/android/accessibility/braille/brltty/BluetoothConnection");
+      "io/github/aaron_gh/sandfly/braille/brltty/BluetoothConnection");
 }
 
 //////////////////////////////////////////////////////////////////////

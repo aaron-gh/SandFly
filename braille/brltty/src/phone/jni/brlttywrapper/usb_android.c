@@ -76,7 +76,7 @@ usbAndroidSetContext(jobject* context) {
 
 static int
 usbFindHelperClass (JNIEnv *env) {
-  return findJavaClass(env, &usbHelperClass, "com/google/android/accessibility/braille/brltty/UsbHelper");
+  return findJavaClass(env, &usbHelperClass, "io/github/aaron_gh/sandfly/braille/brltty/UsbHelper");
 }
 
 static jobject

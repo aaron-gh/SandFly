@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="sandfly_service_description">SandFly ialah pembaca skrin terutamanya untuk orang buta dan rabun. Aplikasi ini membolehkan interaksi dengan peranti menggunakan maklum balas yang dituturkan.</string>
+  <string name="summary_custom_action">Ditunjukkan apabila wujud tindakan tersuai untuk item semasa.</string>
+  <string name="new_feature_in_sandfly_title">Ciri baharu</string>
+  <string name="reset_button_in_reset_gesture_settings_confirm_dialog">OK</string>
+  <string name="turn_off_sandfly">Matikan</string>
+</resources>

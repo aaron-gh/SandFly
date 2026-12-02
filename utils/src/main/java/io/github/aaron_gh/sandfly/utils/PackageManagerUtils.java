@@ -1,0 +1,128 @@
+/*
+ * Copyright (C) 2011 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package io.github.aaron_gh.sandfly.utils;
+
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.PackageManager.NameNotFoundException;
+import android.os.Build;
+import android.text.TextUtils;
+import com.google.android.gms.common.ConnectionResult;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.util.Objects;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+/** Utilities for interacting with the {@link PackageManager}. */
+public class PackageManagerUtils {
+  private static final String TAG = "PackageManagerUtils";
+
+  /** Invalid version code for a package. */
+  public static final int INVALID_VERSION_CODE = -1;
+
+  /** talkback-package-name constants */
+  public static final String SANDFLY_PACKAGE = BuildConfig.SANDFLY_APPLICATION_ID;
+
+  /** TalkBack service name constant */
+  public static final String SANDFLY_SERVICE_NAME =
+      "com.google.android.marvin.talkback.TalkBackService";
+
+  private static final int MIN_GMSCORE_VERSION = 9200000; // Version should be at least V4.
+
+  /** Returns the package version code. */
+  public static long getVersionCode(Context context) {
+    return getVersionCodeCompat(context, context.getPackageName());
+  }
+
+  /**
+   * Returns the package version code or {@link #INVALID_VERSION_CODE} if the package does not
+   * exist.
+   */
+  public static long getVersionCodeCompat(Context context, @Nullable CharSequence packageName) {
+    if (TextUtils.isEmpty(packageName)) {
+      return INVALID_VERSION_CODE;
+    }
+
+    final PackageInfo packageInfo = getPackageInfo(context, packageName);
+
+    if (packageInfo == null) {
+      LogUtils.e(TAG, "Could not find package: %s", packageName);
+      return INVALID_VERSION_CODE;
+    }
+    return FeatureSupport.supportLongVersionCode()
+        ? packageInfo.getLongVersionCode()
+        : packageInfo.versionCode;
+  }
+
+  /** Returns the package version name. */
+  public static String getVersionName(Context context) {
+    if (Objects.equals(Build.FINGERPRINT, "robolectric")) {
+      return "robolectric_test";
+    }
+    return getVersionName(context, context.getPackageName());
+  }
+
+  private static @Nullable String getVersionName(Context context, CharSequence packageName) {
+    if (TextUtils.isEmpty(packageName)) {
+      return null;
+    }
+
+    final PackageInfo packageInfo = getPackageInfo(context, packageName);
+
+    if (packageInfo == null) {
+      LogUtils.e(TAG, "Could not find package: %s", packageName);
+      return null;
+    }
+
+    return packageInfo.versionName;
+  }
+
+  /** Returns {@code true} if the platform has GMS core package (aka Google Play Service). */
+  public static boolean hasGmsCorePackage(Context context) {
+    // Checks if the GMS core is available using GoogleApiAvailability instead of relying on package
+    // name checks.
+    return GoogleApiAvailabilityManager.getInstance()
+            .isGooglePlayServicesAvailable(context, MIN_GMSCORE_VERSION)
+        == ConnectionResult.SUCCESS;
+  }
+
+  /** Returns {@code true} if the package is Talkback package */
+  public static boolean isSandFlyPackage(@Nullable CharSequence packageName) {
+    return TextUtils.equals(packageName, SANDFLY_PACKAGE);
+  }
+
+  /** Returns {@code true} if the package supports help and feedback. */
+  public static boolean supportsHelpAndFeedback(Context context) {
+    return hasGmsCorePackage(context);
+  }
+
+  private static @Nullable PackageInfo getPackageInfo(Context context, CharSequence packageName) {
+    if (packageName == null) {
+      return null;
+    }
+
+    final PackageManager packageManager = context.getPackageManager();
+
+    try {
+      return packageManager.getPackageInfo(packageName.toString(), 0);
+    } catch (NameNotFoundException e) {
+      return null;
+    }
+  }
+
+  private PackageManagerUtils() {}
+}

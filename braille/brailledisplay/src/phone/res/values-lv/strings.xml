@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Pārvietot pa kreisi</string>
   <string name="overlay_pan_right_button">Pārvietot pa labi</string>
   <string name="bd_preferences_title">Braila displejs</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Lai varētu izmantot Braila displeju, vispirms ieslēdziet SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Atvērt funkciju SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Lai varētu izmantot Braila displeju, vispirms ieslēdziet SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Atvērt funkciju SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Lai varētu izmantot Braila displeju, vispirms ieslēdziet tehnoloģiju Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Ieslēgt Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Lai jūs varētu izmantot Braila displeju, lietotnei %s ir nepieciešama piekļuve tuvumā esošām ierīcēm</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Pārvietošanās pa vienumiem</string>
   <string name="bd_commands_bindings_category_system_actions_title">Sistēmas darbības</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Pārvietošanās atpakaļ, uz sākumu, paziņojumi u.c.</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly funkcijas</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly izvēlnes un iestatījumi</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly funkcijas</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly izvēlnes un iestatījumi</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Braila raksta iestatījumi</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Braille raksta valoda un iestatījumi</string>
   <string name="bd_commands_bindings_category_text_editing_title">Teksta rediģēšana</string>
@@ -232,10 +232,10 @@
   <string name="bd_cmd_global_all_apps">Atvērt sadaļu Visas lietotnes</string>
   <string name="bd_cmd_toggle_screen_search">Atvērt meklēšanu ekrānā</string>
   <string name="bd_cmd_edit_custom_label">Rediģēt pielāgotu iezīmi</string>
-  <string name="bd_cmd_open_talkback_menu">Atvērt SandFly izvēlni</string>
+  <string name="bd_cmd_open_sandfly_menu">Atvērt SandFly izvēlni</string>
   <string name="bd_cmd_toggle_voice_feedback">Ieslēgt vai izslēgt SandFly balss komentārus</string>
   <string name="bd_cmd_read_stop">Pārtraukt lasīšanu</string>
-  <string name="bd_cmd_talkback_settings">Atvērt SandFly iestatījumus</string>
+  <string name="bd_cmd_sandfly_settings">Atvērt SandFly iestatījumus</string>
   <string name="bd_cmd_switch_to_next_input_language">Pāriet uz nākamo rakstīšanas valodu</string>
   <string name="bd_cmd_switch_to_next_output_language">Pāriet uz nākamo lasīšanas valodu</string>
   <string name="bd_cmd_toggle_contracted_mode">Pārslēgt saīsināto un nesaīsināto režīmu</string>

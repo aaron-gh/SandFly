@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="talkback_service_intro">SandFly proporciona avisos de veu perquè puguis utilitzar el dispositiu sense mirar la pantalla. Pot ser útil per a persones amb dificultats per veure la pantalla.</string>
-  <string name="talkback_service_html_description"><![CDATA[<b>Com es pot utilitzar SandFly</b><br>• Llisca cap a la dreta o cap a l\'esquerra per moure\'t pels elements.<br>• Fes doble toc per activar un element.<br>• Arrossega dos dits per desplaçar-te.<br><br><b>Com es pot desactivar SandFly</b><br>1. A Configuració, toca <b>Utilitza SandFly</b>. Es mostrarà un contorn. Fes-hi doble toc.<br>2. Al missatge de confirmació, toca <b>Atura</b>. Es mostrarà un contorn. Fes-hi doble toc.]]></string>
-</resources>

@@ -1091,7 +1091,7 @@ SandFly zapisuje też własne wpisy.
 - Ostrzeżenie przy każdej czynności reguły, która nie znalazła elementu, oraz po jednym ostrzeżeniu dla każdej procedury mowy, która przekracza limit czasu.
 - Ostrzeżenie, jeśli wersje API z manifestu nie pasują do tej wersji SandFly.
 
-**Ustawienia programisty** > **Poziom rejestrowania** określa, które wpisy trafiają do dziennika systemowego z tagiem `BacktalkScript`. Mogą zawierać tekst ekranu. Dziennik skryptu zachowuje je także wtedy, gdy domyślne ustawienia pomijają je w dzienniku systemowym.
+**Ustawienia programisty** > **Poziom rejestrowania** określa, które wpisy trafiają do dziennika systemowego z tagiem `SandFlyScript`. Mogą zawierać tekst ekranu. Dziennik skryptu zachowuje je także wtedy, gdy domyślne ustawienia pomijają je w dzienniku systemowym.
 
 ### Błędy {#errors}
 

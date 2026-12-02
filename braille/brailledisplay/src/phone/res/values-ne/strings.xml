@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">बायाँतिर प्यान गर्नु…</string>
   <string name="overlay_pan_right_button">दायाँतिर प्यान गर्नु…</string>
   <string name="bd_preferences_title">ब्रेल डिस्प्ले</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">ब्रेल डिस्प्ले प्रयोग गर्नका लागि सर्वप्रथम SandFly अन गर्नुहोस्</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly मा जानुहोस्</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">ब्रेल डिस्प्ले प्रयोग गर्नका लागि सर्वप्रथम SandFly अन गर्नुहोस्</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly मा जानुहोस्</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">तपाईं ब्रेल डिस्प्ले प्रयोग गर्न चाहनुहुन्छ भने सुरुमा ब्लुटुथ अन गर्नुहोस्</string>
   <string name="bd_preferences_banner_bluetooth_off_button">ब्लुटुथ अन गर्नुहोस्</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">ब्रेल डिस्प्ले प्रयोग गर्ने प्रयोजनका लागि %s लाई नजिकैका डिभाइसहरू प्रयोग गर्ने अनुमति दिनु पर्ने हुन्छ</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">एउटा कन्टेन्टबाट अर्को कन्टेन्टमा जानुहोस्</string>
   <string name="bd_commands_bindings_category_system_actions_title">सिस्टमसम्बन्धी कारबाहीहरू</string>
   <string name="bd_commands_bindings_category_system_actions_summary">पछाडि, होम स्क्रिन, सूचना र अन्य कुराहरू</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly का सुविधाहरू</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly मेनु र सेटिङहरू</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly का सुविधाहरू</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly मेनु र सेटिङहरू</string>
   <string name="bd_commands_bindings_category_braille_settings_title">ब्रेलसम्बन्धी सेटिङ</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">ब्रेलको भाषा र सेटिङ</string>
   <string name="bd_commands_bindings_category_text_editing_title">टेक्स्ट सम्पादन</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">सबै एप खोल्नुहोस्</string>
   <string name="bd_cmd_toggle_screen_search">\"स्क्रिन खोज\" खोल्नुहोस्</string>
   <string name="bd_cmd_edit_custom_label">कस्टम लेबल सम्पादन गर्नुहोस्</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly मेनु खोल्नुहोस्</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly मेनु खोल्नुहोस्</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly स्पिच अन वा अफ गर्नुहोस्</string>
   <string name="bd_cmd_read_stop">पढ्न छाड्नुहोस्</string>
-  <string name="bd_cmd_talkback_settings">SandFly का सेटिङ खोल्नुहोस्</string>
+  <string name="bd_cmd_sandfly_settings">SandFly का सेटिङ खोल्नुहोस्</string>
   <string name="bd_cmd_switch_to_next_input_language">टाइप गर्ने अर्को भाषा प्रयोग गर्नुहोस्</string>
   <string name="bd_cmd_switch_to_next_output_language">पढ्ने अर्को भाषा प्रयोग गर्नुहोस्</string>
   <string name="bd_cmd_toggle_contracted_mode">कन्ट्र्याक्टेड र अनकन्ट्र्याक्टेड मोडहरू अदलबदल गर्नुहोस्</string>
