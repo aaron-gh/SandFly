@@ -16,7 +16,7 @@ By default, touching an item focuses it and SandFly reads it, and a double-tap a
 
 With **Touch** > **Single-tap to activate** on, a single tap on or near the focused item runs the double-tap command, and a double-tap does nothing. A finger held still there for Android's long-press time runs the double-tap-and-hold command. A second tap within **Time between one-finger taps** of the first does nothing, so a double-tap from habit runs the command once. A tap elsewhere is spoken as the finger lifts, without waiting for a second tap. It's off by default. It needs explore by touch, and isn't on TVs.
 
-- **Single-tap distance**: how far from the focused item a tap still counts: **On the item**, 0.5 cm, 1 cm, 1.5 cm or 2 cm. The default is 0.5 cm. Around an item that covers more than half of the screen, only taps on the item count.
+- **Single-tap distance**: how far from the focused item a tap still counts: **On the item**, 0.5 cm, 1 cm, 1.5 cm or 2 cm. The default is 0.5 cm. Around an item that covers more than half of the screen, only taps on the item count. A tap on another item within the distance, or on a control inside the focused item, focuses that item. Only an item you focused yourself counts, not one SandFly or the app focused, such as the first item of a new screen, and only while it still shows the same item.
 - **Single-tap only within the time between taps**: a tap counts only within **Time between one-finger taps** after the touch before it; a later tap focuses the item under the finger. It's off by default.
 
 #### Lift to activate {#touch-lift-to-activate}
