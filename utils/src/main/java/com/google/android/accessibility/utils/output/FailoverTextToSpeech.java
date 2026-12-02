@@ -3012,13 +3012,6 @@ public class FailoverTextToSpeech {
   /** Marks the utterance ID of one piece of a split utterance. */
   private static final String CHUNK_ID_SEPARATOR = "#chunk";
 
-  /**
-   * The longest text sent to the engine in one request. Engines reject text of {@link
-   * TextToSpeech#getMaxSpeechInputLength()} characters or more, and text can grow past it after
-   * {@link FeedbackProcessingUtils#splitLongText}, as when punctuation names are written in.
-   */
-  private static final int MAX_ENGINE_INPUT = TextToSpeech.getMaxSpeechInputLength() - 1;
-
   /** One queued piece of a split utterance, by its own utterance ID. */
   private record SpeechChunk(String utteranceId, int offset, boolean first, boolean last) {}
 
@@ -3053,8 +3046,9 @@ public class FailoverTextToSpeech {
    * Speaks long text as pieces of a sentence or phrase, so a later utterance can interrupt it
    * quickly. See {@link SpeechChunker}. The pieces report progress as the one original utterance:
    * see {@link #toOriginal}. The {@link #PREF_SPEAK_IN_PHRASES_KEY} setting turns this off. With
-   * it off, text longer than {@link #MAX_ENGINE_INPUT} is still sent in pieces, as engines reject
-   * it.
+   * it off, text of {@link TextToSpeech#getMaxSpeechInputLength()} characters or more is still
+   * sent in pieces, as engines reject it. Text can grow past that after {@link
+   * FeedbackProcessingUtils#splitLongText}, as when punctuation names are written in.
    */
   private int speakInChunks(
       CharSequence text, int queueMode, Bundle bundle, String utteranceId, Locale locale) {
@@ -3062,7 +3056,8 @@ public class FailoverTextToSpeech {
     List<Integer> starts =
         utteranceId != null && speaksInPhrases()
             ? SpeechChunker.chunkStarts(text, chunkLocale)
-            : SpeechChunker.limitStarts(text, chunkLocale, MAX_ENGINE_INPUT);
+            : SpeechChunker.limitStarts(
+                text, chunkLocale, TextToSpeech.getMaxSpeechInputLength() - 1);
     if (starts.size() <= 1) {
       if (utteranceId != null) {
         progressEstimator.onQueued(utteranceId, text, requestRate, ttsEngine);
