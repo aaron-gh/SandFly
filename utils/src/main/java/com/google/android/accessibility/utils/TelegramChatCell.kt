@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.utils
 
+import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 
 /**
@@ -42,6 +43,25 @@ object TelegramChatCell {
       className?.toString() in CLASS_NAMES &&
       text.isNullOrEmpty() &&
       childCount == 0
+
+  /**
+   * Whether a content change of [contentChangeTypes] from a row is the row setting its description
+   * for the focus event it sends next. The app sends the change while it fills in that event, so
+   * the change arrives first, and speaking both read the conversation twice. A change of a row
+   * that is not [accessibilityFocused], or after its focus event has been handled
+   * ([focusEventHandled]), such as for a new message, is spoken.
+   */
+  @JvmStatic
+  fun isDescriptionForFocusEvent(
+    contentChangeTypes: Int,
+    describedOnFocus: Boolean,
+    accessibilityFocused: Boolean,
+    focusEventHandled: Boolean,
+  ): Boolean =
+    contentChangeTypes == AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION &&
+      describedOnFocus &&
+      accessibilityFocused &&
+      !focusEventHandled
 
   /** A row is a view group, or a check box while chats are being selected. */
   private val CLASS_NAMES = setOf("android.view.ViewGroup", "android.widget.CheckBox")
