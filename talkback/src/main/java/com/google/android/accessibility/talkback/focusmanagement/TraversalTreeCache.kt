@@ -25,6 +25,7 @@ import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
+import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import kotlin.math.abs
@@ -38,6 +39,7 @@ import kotlin.math.abs
  */
 object TraversalTreeCache {
   private const val TAG = "BacktalkTreeCache"
+  private const val LOCAL_TAG = "BacktalkLocalOrder"
 
   /** Events that never change the nodes or their order. */
   internal const val IGNORED_EVENT_TYPES =
@@ -125,12 +127,25 @@ object TraversalTreeCache {
   private var rereadWindowId = NO_WINDOW_ID
 
   /**
-   * The root of the window whose order was last built, if every node in that order that set its
-   * own place in it moved next to a sibling. Kept when the order is thrown away, until the window
-   * shows another screen, so that navigation there can work out the next item around the focused
-   * node; see [LocalTraversalOrder].
+   * The root of a window where navigation can work out the next item around the focused node; see
+   * [LocalTraversalOrder]. Either the window's order was last built there and every node in it that
+   * set its own place moved next to a sibling, or no order has been built there since the window
+   * showed its screen and the root was read from the window ([localRootUnbuilt]). Kept when the
+   * order is thrown away, until the window shows another screen.
    */
   private var localRoot: AccessibilityNodeInfoCompat? = null
+
+  /** Whether [localRoot] was read from its window rather than kept from a whole order of it. */
+  private var localRootUnbuilt = false
+
+  /**
+   * The window where navigation always uses the whole order, until it shows another screen: its
+   * last whole order had a node that set its place other than next to a sibling, or
+   * [LocalTraversalOrder] found Jetpack Compose content there ([wholeOrderForCompose]). Compose sets
+   * the reading order of its nodes with traversal before and after across the whole window.
+   */
+  private var wholeOrderWindowId = NO_WINDOW_ID
+  private var wholeOrderForCompose = false
 
   /**
    * The nodes last read around a focused node while no order was saved, see [LocalTraversalOrder].
@@ -508,17 +523,71 @@ object TraversalTreeCache {
     firstIgnoredChangeTime = 0L
     localTree = null
     overLimitPivot = null
-    localRoot = if (strategy.movesOnlyAmongSiblings()) root else null
+    val windowId = root.windowId
+    if (strategy.movesOnlyAmongSiblings()) {
+      localRoot = root
+      localRootUnbuilt = false
+      if (wholeOrderWindowId == windowId && !wholeOrderForCompose) {
+        wholeOrderWindowId = NO_WINDOW_ID
+      }
+    } else {
+      localRoot = null
+      wholeOrderForCompose = wholeOrderForCompose && wholeOrderWindowId == windowId
+      wholeOrderWindowId = windowId
+    }
   }
 
   /**
    * The root of the window of [node], if the next item there can be worked out around the focused
    * node: in the last order built of that window, nodes set their own place only next to a sibling,
-   * and the window has shown no other screen since.
+   * or no order has been built there since the window showed its screen, and the window has shown
+   * no other screen since. In a window without an order, the root is read from the window when
+   * [readRoot], which waits for the app, and kept; otherwise there is none until a navigation reads
+   * it. Never in a window where the whole order is needed, see [wholeOrderWindowId], nor while a
+   * script can set the place of nodes in the order, which can move any node in the window.
    */
   @JvmStatic
-  fun localRootFor(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? =
-    localRoot?.takeIf { it.windowId == node.windowId }
+  @JvmOverloads
+  fun localRootFor(
+    node: AccessibilityNodeInfoCompat,
+    readRoot: Boolean = false,
+  ): AccessibilityNodeInfoCompat? {
+    val windowId = node.windowId
+    if (windowId == NO_WINDOW_ID || windowId == wholeOrderWindowId) {
+      return null
+    }
+    val kept = localRoot?.takeIf { it.windowId == windowId }
+    if (kept != null) {
+      return kept.takeUnless { localRootUnbuilt && NodeOverrides.ordersNodes() }
+    }
+    if (!readRoot || NodeOverrides.ordersNodes()) {
+      return null
+    }
+    val root =
+      AccessibilityNodeInfoUtils.getRoot(node)?.takeIf { it.windowId == windowId } ?: return null
+    localRoot = root
+    localRootUnbuilt = true
+    if (LogUtils.shouldLog(Log.DEBUG)) {
+      Log.d(LOCAL_TAG, "Window $windowId has no order yet: working out items around the focus")
+    }
+    return root
+  }
+
+  /**
+   * Has navigation in the window of [root] use the whole order until the window shows another
+   * screen, as [LocalTraversalOrder] found Jetpack Compose content there.
+   */
+  @JvmStatic
+  fun useWholeOrderForCompose(root: AccessibilityNodeInfoCompat) {
+    if (wholeOrderWindowId == root.windowId && wholeOrderForCompose) {
+      return
+    }
+    wholeOrderWindowId = root.windowId
+    wholeOrderForCompose = true
+    if (LogUtils.shouldLog(Log.DEBUG)) {
+      Log.d(LOCAL_TAG, "Window ${root.windowId} has Jetpack Compose content: whole order only")
+    }
+  }
 
   /**
    * Keeps [tree], read around a focused node, so that its nodes count as held, and later navigation
@@ -617,12 +686,19 @@ object TraversalTreeCache {
     ) {
       rereadWindowId = NO_WINDOW_ID
     }
-    localRoot?.let {
+    if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+      val windowId = event.windowId
+      localRoot?.let {
+        if (windowId == NO_WINDOW_ID || windowId == it.windowId) {
+          localRoot = null
+        }
+      }
       if (
-        type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
-          (event.windowId == NO_WINDOW_ID || event.windowId == it.windowId)
+        wholeOrderWindowId != NO_WINDOW_ID &&
+          (windowId == NO_WINDOW_ID || windowId == wholeOrderWindowId)
       ) {
-        localRoot = null
+        wholeOrderWindowId = NO_WINDOW_ID
+        wholeOrderForCompose = false
       }
     }
     overLimitPivot?.let {

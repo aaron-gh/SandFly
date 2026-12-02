@@ -2820,10 +2820,17 @@ public class FocusProcessorForLogicalNavigation {
     // Asking the window for its root waits for the app on every swipe, so take the root of the
     // saved reading order when that holds the pivot.
     AccessibilityNodeInfoCompat rootNode = TraversalTreeCache.rootFor(pivot);
+    // The window's root read for an order worked out around the pivot, if any.
+    @Nullable AccessibilityNodeInfoCompat windowRoot = null;
     // Without a saved order, work out the next item around the pivot, as long as the answer is the
-    // same as the whole order's. The root kept for that is checked to be the pivot's.
+    // same as the whole order's, as CSR does. The root kept for that is checked to be the pivot's;
+    // in a window without an order yet, it is read once and kept until the window shows another
+    // screen. Windows with Jetpack Compose content, or whose nodes set their place in the order
+    // across the window, use the whole order.
     if (rootNode == null && !localOrderOff && mayUseLocalOrder(pivot, navigationAction)) {
-      @Nullable AccessibilityNodeInfoCompat localRoot = TraversalTreeCache.localRootFor(pivot);
+      @Nullable AccessibilityNodeInfoCompat localRoot =
+          TraversalTreeCache.localRootFor(pivot, /* readRoot= */ true);
+      windowRoot = localRoot;
       if (localRoot != null) {
         TraversalTreeCache.rememberPivot(pivot);
         boolean rtl = WindowUtils.isScreenLayoutRTL(service);
@@ -2849,7 +2856,7 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     if (rootNode == null) {
-      rootNode = AccessibilityNodeInfoUtils.getRoot(pivot);
+      rootNode = windowRoot != null ? windowRoot : AccessibilityNodeInfoUtils.getRoot(pivot);
     }
     if (rootNode == null) {
       return null;

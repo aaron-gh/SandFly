@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.focusmanagement
 import android.annotation.SuppressLint
 import android.os.Build
 import android.os.SystemClock
+import android.text.TextUtils
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.VisibleForTesting
@@ -54,6 +55,9 @@ import java.util.function.Supplier
  * It answers only where the answer is the same as the whole order's. It builds the whole order with
  * [buildFull] and answers from it from then on when:
  * - a node it reads sets its place other than next to a sibling, or is in web content;
+ * - a node it reads is Jetpack Compose content, whose reading order Compose sets with traversal
+ *   before and after across the whole window; the window then uses the whole order until it shows
+ *   another screen;
  * - the search reaches the start or end of the window, where the whole order decides about other
  *   windows and wrapping around;
  * - a node is listed by two parents, or none of a node's children can be read;
@@ -64,9 +68,10 @@ import java.util.function.Supplier
  * it, as the saved whole order is.
  *
  * Nodes elsewhere in the window can also set their place next to the ones read here. This is only
- * used in a window whose whole order, last built, had none, see [TraversalTreeCache], and when the
- * whole order is built after steps were answered here, those steps are checked against it:
- * [MismatchException] is thrown if one differs, for the navigation to be done again.
+ * used in a window whose whole order, last built, had none, or that has had no whole order built
+ * since it showed its screen, see [TraversalTreeCache], and when the whole order is built after
+ * steps were answered here, those steps are checked against it: [MismatchException] is thrown if
+ * one differs, for the navigation to be done again.
  *
  * Filter logcat by the "BacktalkLocalOrder" tag in debug builds to see how often it answers.
  */
@@ -123,8 +128,15 @@ private constructor(
   /** How many nodes [tree] had read before this navigation. */
   private val readsAtStart = tree.reads()
 
-  /** Why the order could not be worked out here, and whether that was the time or node limit. */
-  private class Unsure(val reason: String, val overLimit: Boolean = false) :
+  /**
+   * Why the order could not be worked out here, and whether that was the time or node limit, or
+   * Jetpack Compose content.
+   */
+  private class Unsure(
+    val reason: String,
+    val overLimit: Boolean = false,
+    val compose: Boolean = false,
+  ) :
     RuntimeException(reason, null, /* enableSuppression= */ false, /* writableStackTrace= */ false)
 
   /**
@@ -193,6 +205,9 @@ private constructor(
   }
 
   private fun giveUp(unsure: Unsure, direction: Int) {
+    if (unsure.compose) {
+      TraversalTreeCache.useWholeOrderForCompose(root)
+    }
     unsureReason = unsure.reason
     overLimit = unsure.overLimit
     overLimitDirection = direction
@@ -341,6 +356,7 @@ private constructor(
     if (hasOrderSet(root)) {
       throw Unsure("traversal order set on the root")
     }
+    checkNotCompose(node)
     val chain = ArrayList<AccessibilityNodeInfoCompat>()
     val parentsInChain = ArrayList<AccessibilityNodeInfoCompat>()
     val orderSet = ArrayList<Boolean>()
@@ -354,6 +370,7 @@ private constructor(
       if (WebInterfaceUtils.supportsWebActions(parent)) {
         throw Unsure("web content")
       }
+      checkNotCompose(parent)
       val listed = findAmongChildren(parent, current)
       if (listed == Listed.NO) {
         throw Unsure("node not among its parent's children")
@@ -398,6 +415,7 @@ private constructor(
     for (index in 0 until parent.childCount) {
       read()
       val sibling = parent.getChild(index) ?: continue
+      checkNotCompose(sibling)
       if (sibling == child) {
         listed = true
       }
@@ -438,6 +456,7 @@ private constructor(
     val children = ArrayList<AccessibilityNodeInfoCompat>(parent.childCount + 1)
     while (iterator.hasNext()) {
       val child = iterator.next() ?: continue
+      checkNotCompose(child)
       if (child == root || child == parent) {
         throw Unsure("looped children")
       }
@@ -526,6 +545,12 @@ private constructor(
     }
   }
 
+  private fun checkNotCompose(node: AccessibilityNodeInfoCompat) {
+    if (isCompose(node)) {
+      throw Unsure("Jetpack Compose content", compose = true)
+    }
+  }
+
   /** Whether [node] sets its place in the order apart from the node tree. */
   private fun hasOrderSet(node: AccessibilityNodeInfoCompat): Boolean =
     node.traversalBefore != null || node.traversalAfter != null || NodeOverrides.order(node) != null
@@ -579,6 +604,33 @@ private constructor(
 
   companion object {
     private const val TAG = "BacktalkLocalOrder"
+
+    /** The class names of the views that hold Jetpack Compose content. */
+    private const val COMPOSE_VIEW = "androidx.compose.ui.platform.ComposeView"
+    private const val ANDROID_COMPOSE_VIEW = "androidx.compose.ui.platform.AndroidComposeView"
+
+    /**
+     * The extra data key that Jetpack Compose lists on each of its nodes, from about version 1.4,
+     * on Android 8 and later.
+     */
+    private const val COMPOSE_ID_KEY = "androidx.compose.ui.semantics.id"
+
+    /**
+     * Whether [node] is Jetpack Compose content or the view that holds it. Reads nothing from the
+     * app.
+     */
+    @JvmStatic
+    fun isCompose(node: AccessibilityNodeInfoCompat): Boolean {
+      val className = node.className
+      if (
+        className != null &&
+          (TextUtils.equals(className, COMPOSE_VIEW) ||
+            TextUtils.equals(className, ANDROID_COMPOSE_VIEW))
+      ) {
+        return true
+      }
+      return node.unwrap().availableExtraData.contains(COMPOSE_ID_KEY)
+    }
 
     /**
      * Reads a child with its siblings and some of its descendants, on Android 13 and later. Android

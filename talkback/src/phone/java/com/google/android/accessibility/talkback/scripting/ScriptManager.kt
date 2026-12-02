@@ -211,6 +211,8 @@ class ScriptManager(
   override fun rule(node: AccessibilityNodeInfoCompat, aspect: RuleAspect): NodeRule? =
     rules.resolve(node, aspect)
 
+  override fun ordersNodes(): Boolean = rules.ordersNodes
+
   override fun isHidden(node: AccessibilityNodeInfoCompat): Boolean = rules.isHidden(node)
 
   override fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean = rules.isSilenced(node)
