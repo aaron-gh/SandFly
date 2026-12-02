@@ -23,7 +23,9 @@ import androidx.preference.PreferenceGroup
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.gesture.GestureLayout
+import com.google.android.accessibility.talkback.gesture.GestureProfiles
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
+import com.google.android.accessibility.talkback.gesture.QuickTasks
 import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift
 import com.google.android.accessibility.talkback.keyboard.ArrowKeyNav
 import com.google.android.accessibility.talkback.keyboard.ArrowKeys
@@ -42,14 +44,14 @@ object CommandBindings {
    * A gesture that can run a command: its preference key in the current gesture layout and set, and
    * [baseKey], its key without either, which names it in gesture profiles and the gestures of apps.
    */
-  class GestureSlot(
+  open class GestureSlot(
     val key: String,
     val name: CharSequence,
     private val defaultValue: String,
     val baseKey: String = key,
   ) {
     /** Returns the value of the command this gesture runs. */
-    fun value(context: Context, prefs: SharedPreferences): String {
+    open fun value(context: Context, prefs: SharedPreferences): String {
       val value = prefs.getString(key, defaultValue) ?: defaultValue
       // Older values that the gesture list shows as other commands.
       return when (value) {
@@ -60,7 +62,47 @@ object CommandBindings {
         else -> value
       }
     }
+
+    /** Makes this gesture run the command [value]. */
+    open fun save(context: Context, prefs: SharedPreferences, value: String) {
+      prefs.edit().putString(key, value).apply()
+    }
   }
+
+  /**
+   * A gesture in Quick Tasks, [baseKey] without a gesture layout or set. Its value is the command
+   * it runs while Quick Tasks are on, or Unassigned while it isn't one of the Quick Tasks; saving
+   * Unassigned takes it out of them.
+   */
+  class QuickTaskSlot(baseKey: String, name: CharSequence) :
+    GestureSlot(QuickTasks.rowKey(baseKey), name, "", baseKey) {
+    override fun value(context: Context, prefs: SharedPreferences): String {
+      val value = QuickTasks.rowValue(context, prefs, key)
+      return if (value == null || value == GestureProfiles.DEFAULT_VALUE) {
+        context.getString(R.string.shortcut_value_unassigned)
+      } else {
+        value
+      }
+    }
+
+    override fun save(context: Context, prefs: SharedPreferences, value: String) {
+      QuickTasks.setRowValue(
+        context,
+        prefs,
+        key,
+        if (value == context.getString(R.string.shortcut_value_unassigned)) {
+          GestureProfiles.DEFAULT_VALUE
+        } else {
+          value
+        },
+      )
+    }
+  }
+
+  /** Returns the gestures of Gestures > Quick Tasks, in the order of [quickTaskCategories]. */
+  @JvmStatic
+  fun quickTaskSlots(categories: List<GestureCategory>): List<GestureSlot> =
+    gesturesOf(categories).map { QuickTaskSlot(it.baseKey, it.name) }
 
   /**
    * A category of the Gestures screen, such as One finger gestures, with its gestures and the
@@ -85,7 +127,8 @@ object CommandBindings {
 
   /**
    * Returns the categories of the Gestures screen that have gestures to assign, in order, as
-   * [gestures] reads them.
+   * [gestures] reads them. With [twoFingerSwipes], the two-finger swipes and 2 finger angle
+   * gestures are in them also while Handle two-finger swipes in SandFly is off.
    */
   @JvmStatic
   @JvmOverloads
@@ -93,19 +136,56 @@ object CommandBindings {
     context: Context,
     screen: PreferenceGroup,
     swipesBeforeLift: Boolean = SwipesBeforeLift.isOnByDefault(context),
+    twoFingerSwipes: Boolean = false,
   ): List<GestureCategory> {
     TalkBackPreferenceFilter(context).filterPreferences(screen)
     // The filter hides back-and-forth and angle gestures as Default has them; a gesture profile can
     // have them the other way.
+    val twoFingerAngles = context.getString(R.string.pref_category_2finger_angle_shortcuts_key)
     for (key in SwipesBeforeLift.categoryKeys(context)) {
-      screen.findPreference<Preference>(key)?.isVisible =
-        !SwipesBeforeLift.hidesCategory(context, key, swipesBeforeLift)
+      val hidden =
+        if (twoFingerSwipes && key == twoFingerAngles) swipesBeforeLift
+        else SwipesBeforeLift.hidesCategory(context, key, swipesBeforeLift)
+      screen.findPreference<Preference>(key)?.isVisible = !hidden
     }
-    return subcategories(context, screen)
+    return subcategories(context, screen, twoFingerSwipes)
   }
 
+  /**
+   * Returns the categories of Gestures > Quick Tasks, read as [gestureCategories] reads them: all
+   * but back taps, shake and fingerprint gestures, which don't reach Quick Tasks. Two-finger swipes
+   * and 2 finger angle gestures are in them also while Handle two-finger swipes in SandFly is off,
+   * as Quick Tasks take two-finger swipes while they are on.
+   */
+  @JvmStatic
+  @JvmOverloads
+  fun quickTaskCategories(
+    context: Context,
+    screen: PreferenceGroup,
+    swipesBeforeLift: Boolean = SwipesBeforeLift.isOnByDefault(context),
+  ): List<GestureCategory> {
+    val left =
+      setOf(
+        context.getString(R.string.pref_category_back_tap_key),
+        context.getString(R.string.pref_category_shake_key),
+        context.getString(R.string.pref_category_fingerprint_touch_shortcuts_key),
+      )
+    return gestureCategories(context, screen, swipesBeforeLift, twoFingerSwipes = true).filter {
+      it.key !in left
+    }
+  }
+
+  /** Returns the gestures of [categories] and the categories inside them, in order. */
+  @JvmStatic
+  fun gesturesOf(categories: List<GestureCategory>): List<GestureSlot> =
+    categories.flatMap { it.gestures + gesturesOf(it.subcategories) }
+
   // The visible categories of [group] that have gestures, themselves or in categories inside them.
-  private fun subcategories(context: Context, group: PreferenceGroup): List<GestureCategory> =
+  private fun subcategories(
+    context: Context,
+    group: PreferenceGroup,
+    twoFingerSwipes: Boolean,
+  ): List<GestureCategory> =
     (0 until group.preferenceCount)
       .mapNotNull { group.getPreference(it) as? PreferenceGroup }
       .filter { it.isVisible }
@@ -118,8 +198,8 @@ object CommandBindings {
         GestureCategory(
           category.key,
           category.title,
-          slots(context, gestures),
-          subcategories(context, category),
+          slots(context, gestures, twoFingerSwipes),
+          subcategories(context, category, twoFingerSwipes),
         )
       }
       .filter { it.gestures.isNotEmpty() || it.subcategories.isNotEmpty() }
@@ -145,14 +225,19 @@ object CommandBindings {
       0
     }
 
-  private fun slots(context: Context, preferences: List<GestureListPreference>): List<GestureSlot> {
+  private fun slots(
+    context: Context,
+    preferences: List<GestureListPreference>,
+    twoFingerSwipes: Boolean = false,
+  ): List<GestureSlot> {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val gestureSet = gestureSet(context, prefs)
     // Two-finger swipes scroll on their own while multi-finger gestures work, unless SandFly
-    // handles them.
+    // handles them, or [twoFingerSwipes] asks for them.
     val reserved =
       if (
-        FeatureSupport.isMultiFingerGestureSupported() &&
+        !twoFingerSwipes &&
+          FeatureSupport.isMultiFingerGestureSupported() &&
           !GestureLayout.handlesTwoFingerSwipes(prefs)
       ) {
         context.resources.getStringArray(R.array.pref_2finger_pass_through_shortcut_keys).toSet()

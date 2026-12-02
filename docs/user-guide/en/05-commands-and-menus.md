@@ -96,6 +96,7 @@ The command screen has these items and groups:
 - **Add to SandFly menu**: adds the command at the end of the SandFly menu. While the command is in the SandFly menu or one of its submenus, the item is **Remove from SandFly menu**, which takes it out of the SandFly menu and its submenus. Custom menus aren't changed. See [](#commands-edit-menu).
 - **Button labels**: only for **Activate confirm button** and **Activate cancel button**, the labels that the command looks for. See [](#commands-button-commands).
 - **Gestures**: the gestures that run the command. To remove one, choose it, then **Remove gesture**.
+- **Quick Tasks**: the gestures that run the command while Quick Tasks are on, with **Add Quick Tasks gesture**. To take one out of Quick Tasks, choose it, then **Remove from Quick Tasks**. See [](#gestures-quick-tasks).
 - **Arrow key navigation**: the arrow keys of arrow key navigation that run the command, with **Add arrow keys** and **Remove arrow keys**. The group is shown only with a keymap that has arrow key navigation. See [](#keyboards).
 - **Braille cells**: the braille cells that run the command in the **Default** braille commands. **Add braille cell** records a cell that you type on the SandFly braille surface. To remove a cell, choose it, then **Remove braille cell**. See [](#braille).
 - **Keyboard shortcut**: the keyboard shortcut of the command. Choose it and press the new keys. Recording a shortcut works only while SandFly is on.

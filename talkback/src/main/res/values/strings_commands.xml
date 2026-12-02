@@ -147,6 +147,14 @@
     <string name="command_choose_arrow_keys">Choose arrow keys</string>
     <!-- Button in the dialog for arrow keys of a command: the keys no longer run the command. [CHAR LIMIT=40] -->
     <string name="command_remove_arrow_keys">Remove arrow keys</string>
+    <!-- Shown under the Quick Tasks heading of a command that no gesture runs while Quick Tasks are on. "Quick Tasks" is the name of the command that starts them. [CHAR LIMIT=40] -->
+    <string name="command_no_quick_tasks">No Quick Tasks gestures</string>
+    <!-- Button that makes a gesture run the command shown while Quick Tasks are on. [CHAR LIMIT=40] -->
+    <string name="command_add_quick_task">Add Quick Tasks gesture</string>
+    <!-- Title of the list of gestures to choose from when adding a Quick Tasks gesture to a command. [CHAR LIMIT=40] -->
+    <string name="command_choose_quick_task">Choose Quick Tasks gesture</string>
+    <!-- Button in the dialog for a Quick Tasks gesture of a command: takes the gesture out of Quick Tasks. [CHAR LIMIT=40] -->
+    <string name="command_remove_quick_task">Remove from Quick Tasks</string>
     <!-- Title of the settings screen of menus the user makes, and the group of commands that open them. [CHAR LIMIT=40] -->
     <string name="title_pref_custom_menus">Custom menus</string>
     <!-- Group of commands that change the value of a setting without selecting a reading control. [CHAR LIMIT=40] -->

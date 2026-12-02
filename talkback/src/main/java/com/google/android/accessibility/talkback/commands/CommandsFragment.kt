@@ -294,6 +294,17 @@ internal fun readGestures(fragment: TalkbackBaseFragment): List<CommandBindings.
   return CommandBindings.gestures(fragment.requireContext(), fragment.preferenceScreen)
 }
 
+/**
+ * Returns the categories of Gestures > Quick Tasks, with their gestures, read from the Gestures
+ * screen as [readGestureCategories] reads them.
+ */
+internal fun readQuickTaskCategories(
+  fragment: TalkbackBaseFragment
+): List<CommandBindings.GestureCategory> {
+  fragment.addPreferencesFromResource(R.xml.gesture_preferences)
+  return CommandBindings.quickTaskCategories(fragment.requireContext(), fragment.preferenceScreen)
+}
+
 /** Returns the categories of the Gestures screen, with their gestures, as [readGestures] reads them. */
 internal fun readGestureCategories(
   fragment: TalkbackBaseFragment,
