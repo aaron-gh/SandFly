@@ -785,13 +785,15 @@ public class WordSelectionDialog extends BaseDialog {
 
   /**
    * Shows the texts Continuous copy collected, one item each, all checked; Save puts the checked
-   * ones, one per line, on the clipboard and in the clipboard history.
+   * ones, one per line, on the clipboard and in the clipboard history. {@code title} replaces the
+   * window's title when not null.
    */
   public static void showForLines(
       TalkBackService service,
       @Nullable FeedbackReturner pipeline,
       List<String> lines,
-      boolean truncated) {
+      boolean truncated,
+      @Nullable String title) {
     Collected collected = new Collected();
     collected.paragraphs.addAll(lines);
     collected.truncated = truncated;
@@ -805,6 +807,9 @@ public class WordSelectionDialog extends BaseDialog {
     dialog.currentGranularity = Granularity.LINES;
     dialog.checkedAtFirst = true;
     dialog.setPositiveButtonStringRes(R.string.continuous_copy_save);
+    if (title != null) {
+      dialog.setTitle(title);
+    }
     dialog.showDialog();
   }
 

@@ -3285,6 +3285,13 @@
     <string name="continuous_copy_save">Save</string>
     <!-- Spoken when the Continuous copy command runs while no item has accessibility focus. [CHAR LIMIT=NONE] -->
     <string name="continuous_copy_no_focus">No item has focus</string>
+    <!-- Spoken when the Continuous copy command starts collecting the texts of the items after the focused one; a touch on the screen ends the collection. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_started" tools:ignore="MissingTranslation">Copying. Touch the screen to stop.</string>
+    <!-- Title of the Continuous copy window when the user ended the collection with a touch, a key or a command before the last item; the number is how many texts it collected. [CHAR LIMIT=NONE] -->
+    <plurals name="continuous_copy_stopped" tools:ignore="MissingTranslation">
+        <item quantity="one">Copy stopped, <xliff:g id="count" example="1">%1$d</xliff:g> item</item>
+        <item quantity="other">Copy stopped, <xliff:g id="count" example="17">%1$d</xliff:g> items</item>
+    </plurals>
     <!-- Label for the command that adds the text of the focused item, or the selected text, to the end of the text on the clipboard. [CHAR_LIMIT=40] -->
     <string name="shortcut_add_to_clipboard">Add to clipboard</string>
     <!-- Title of the window, command, SandFly menu item and reading control listing the texts copied, newest first. [CHAR_LIMIT=40] -->
