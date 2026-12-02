@@ -94,13 +94,28 @@ public class TextEventInterpreter {
     public final @Nullable EventId eventId;
     public final @Nullable TextEventInterpretation interpretation;
 
+    /**
+     * Whether SandFly said the move this event reports before the app made it, so that only its
+     * speech is left out.
+     */
+    public final boolean spokenFirst;
+
     public Interpretation(
         AccessibilityEvent event,
         @Nullable EventId eventId,
         @Nullable TextEventInterpretation interpretation) {
+      this(event, eventId, interpretation, /* spokenFirst= */ false);
+    }
+
+    public Interpretation(
+        AccessibilityEvent event,
+        @Nullable EventId eventId,
+        @Nullable TextEventInterpretation interpretation,
+        boolean spokenFirst) {
       this.event = event;
       this.eventId = eventId;
       this.interpretation = interpretation;
+      this.spokenFirst = spokenFirst;
     }
   }
 
@@ -744,8 +759,8 @@ public class TextEventInterpreter {
    * framework moves through the text of an edit text, also when the field has a content
    * description, as the message fields of Signal and Messenger have.
    */
-  @VisibleForTesting
-  static @Nullable CharSequence getTraversedNodeText(@Nullable AccessibilityNodeInfoCompat node) {
+  public static @Nullable CharSequence getTraversedNodeText(
+      @Nullable AccessibilityNodeInfoCompat node) {
     if (node != null && node.isEditable()) {
       @Nullable CharSequence fieldText = AccessibilityNodeInfoUtils.getText(node);
       if (!TextUtils.isEmpty(fieldText)) {
@@ -798,8 +813,7 @@ public class TextEventInterpreter {
    * parts one at a time get it named once, as the move enters it, and nothing for the other parts,
    * which ProcessorEmojiTraversal moves over.
    */
-  @VisibleForTesting
-  static int @Nullable [] characterRange(
+  public static int @Nullable [] characterRange(
       Context context, CharSequence text, int start, int end, boolean forward) {
     int[] emoji = EmojiSpeech.emojiAround(context, text, start);
     if (emoji == null) {

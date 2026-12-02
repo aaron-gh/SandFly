@@ -132,6 +132,16 @@ public class TextEventFilter {
   /** Told after each text change is handled, spoken or dropped. */
   private @Nullable Runnable textChangeHandledListener;
 
+  /**
+   * Tells whether SandFly said the cursor move or traversal that a text selection or traversal
+   * event reports before the app made it.
+   */
+  public interface SpokenMoveFilter {
+    boolean isSpokenFirst(AccessibilityEvent event);
+  }
+
+  private @Nullable SpokenMoveFilter spokenMoveFilter;
+
   ///////////////////////////////////////////////////////////////////////////////////
   // Member variables
 
@@ -188,6 +198,20 @@ public class TextEventFilter {
     listeners.add(listener);
   }
 
+  /**
+   * Leaves out the speech of the cursor moves and traversals that {@code filter} says SandFly
+   * already said. Listeners still get them, marked {@link
+   * TextEventInterpreter.Interpretation#spokenFirst}.
+   */
+  public void setSpokenMoveFilter(@Nullable SpokenMoveFilter filter) {
+    spokenMoveFilter = filter;
+  }
+
+  /** Whether voice recognition is active, during which cursor moves are not spoken. */
+  public boolean isVoiceRecognitionActive() {
+    return voiceActionDelegate != null && voiceActionDelegate.isVoiceRecognitionActive();
+  }
+
   public void updateTextCursorTracker(AccessibilityEvent event, @Nullable EventId eventId) {
     // TODO: Has to move TextCursorTracker, together with TextEventInterpreter, to
     // pipeline. Also need to prepare a copy of TextEventInterpreter for switch-access.
@@ -210,6 +234,13 @@ public class TextEventFilter {
 
     int eventType =
         (textEventInterpreted == null) ? event.getEventType() : textEventInterpreted.getEvent();
+    // Asked of every such event, kept or dropped, so that the filter sees each move the app made.
+    boolean spokenFirst =
+        spokenMoveFilter != null
+            && (event.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED
+                || event.getEventType()
+                    == AccessibilityEvent.TYPE_VIEW_TEXT_TRAVERSED_AT_MOVEMENT_GRANULARITY)
+            && spokenMoveFilter.isSpokenFirst(event);
 
     switch (eventType) {
       case AccessibilityEvent.TYPE_VIEW_FOCUSED -> {
@@ -349,8 +380,11 @@ public class TextEventFilter {
       }
     }
 
+    if (spokenFirst) {
+      LogUtils.d(TAG, "Text event already spoken: SandFly said the move before the app made it.");
+    }
     TextEventInterpreter.Interpretation interpretation =
-        new TextEventInterpreter.Interpretation(event, eventId, textEventInterpreted);
+        new TextEventInterpreter.Interpretation(event, eventId, textEventInterpreted, spokenFirst);
     // Send interpretation to listeners.
     for (InterpretationConsumer listener : listeners) {
       listener.accept(interpretation);

@@ -387,6 +387,7 @@ import com.google.android.accessibility.utils.input.ScrollEventInterpreter;
 import com.google.android.accessibility.utils.input.SelectionEventInterpreter;
 import com.google.android.accessibility.utils.input.TextCursorTracker;
 import com.google.android.accessibility.utils.input.TextEventFilter;
+import com.google.android.accessibility.utils.input.TextEventInterpretation;
 import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput;
 import com.google.android.accessibility.utils.input.TextEventHistory;
 import com.google.android.accessibility.utils.input.TextEventInterpreter;
@@ -3927,6 +3928,33 @@ public class TalkBackService extends AccessibilityServiceCompat
     textEventFilter.setKeyboardEditSuppressor(SandFlyKeyboardHost::isKeyboardEdit);
     // The SandFly keyboard's suggestion said right after the keyboard echo of a key.
     textEventFilter.setTextChangeHandledListener(SandFlyKeyboardHost::onTextChangeHandled);
+    // Moves by character, word and paragraph through text that the app moves through are spoken
+    // before the app makes them, and the app's events for them are then not spoken again.
+    textEventFilter.setSpokenMoveFilter(directionNavigationActor::isTextMoveSpokenFirst);
+    directionNavigationActor.setTextMoveSpeaker(
+        new FrameworkTextMoves.Speaker() {
+          @Override
+          public boolean canSpeak() {
+            return !textEventFilter.isVoiceRecognitionActive();
+          }
+
+          @Override
+          public void speak(
+              AccessibilityEvent event,
+              AccessibilityNodeInfoCompat node,
+              TextEventInterpretation interpretation,
+              @Nullable EventId eventId) {
+            eventFilter.speakTextEvent(event, node, interpretation, eventId);
+          }
+
+          @Override
+          public void stop() {
+            if (speechController != null) {
+              speechController.stopUtteranceGroup(
+                  SpeechController.UTTERANCE_GROUP_TEXT_SELECTION);
+            }
+          }
+        });
     // Text changes after typing from Gboard's popup of alternative characters, for problem reports.
     textEventFilter.addListener(
         interpretation -> GboardPopupNotes.onTextEventKept(interpretation.event));

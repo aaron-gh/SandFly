@@ -24,10 +24,12 @@ import static com.google.android.accessibility.utils.monitor.InputModeTracker.IN
 import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
 
 import android.accessibilityservice.AccessibilityService;
+import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.ActorState;
 import com.google.android.accessibility.talkback.CursorGranularityManager;
 import com.google.android.accessibility.talkback.Feedback;
+import com.google.android.accessibility.talkback.FrameworkTextMoves;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.UserInterface;
@@ -193,6 +195,16 @@ public class DirectionNavigationActor implements UserInputEventListener {
 
   public void setUserInterface(UserInterface userInterface) {
     this.cursorGranularityManager.setUserInterface(userInterface);
+  }
+
+  /** Sets what speaks moves through text that the app moves through, before the app makes them. */
+  public void setTextMoveSpeaker(FrameworkTextMoves.@Nullable Speaker speaker) {
+    cursorGranularityManager.setTextMoveSpeaker(speaker);
+  }
+
+  /** Tells whether an app's text selection or traversal event reports a move already spoken. */
+  public boolean isTextMoveSpokenFirst(AccessibilityEvent event) {
+    return cursorGranularityManager.isSpokenFirst(event);
   }
 
   public void setActorState(ActorState actorState) {
@@ -370,9 +382,11 @@ public class DirectionNavigationActor implements UserInputEventListener {
     // node is not null; otherwise, it will fall back to default granularity navigation.
     setCurrentGranularityToCurrentNode(granularity, eventId);
 
-    if (isNavigatingWithMicroGranularity()) {
+    AccessibilityNodeInfoCompat currentFocus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
+    if (isNavigatingWithMicroGranularity(currentFocus)) {
       // Navigate with character, word, line, or paragraph granularity.
-      final int result = navigateWithMicroGranularity(direction, eventId);
+      final int result = navigateWithMicroGranularity(direction, currentFocus, eventId);
       if (result == CursorGranularityManager.SUCCESS) {
         inputModeTracker.setInputMode(inputMode);
         analytics.onMoveWithGranularity(granularity);
@@ -414,9 +428,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
    *   <li>{@link CursorGranularity#PARAGRAPH}
    * </ul>
    */
-  private boolean isNavigatingWithMicroGranularity() {
-    AccessibilityNodeInfoCompat currentFocus =
-        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
+  private boolean isNavigatingWithMicroGranularity(
+      @Nullable AccessibilityNodeInfoCompat currentFocus) {
     if (!cursorGranularityManager.isLockedToNodeOrEditingNode(currentFocus)) {
       return false;
     }
@@ -437,7 +450,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
    *
    * @return the result code of granularity navigation.
    */
-  private int navigateWithMicroGranularity(final int direction, EventId eventId) {
+  private int navigateWithMicroGranularity(
+      final int direction, @Nullable AccessibilityNodeInfoCompat currentFocus, EventId eventId) {
     // Convert 2-D up/down/left/right direction to linear forward/backward direction.
     @SearchDirection
     int linearDirection =
@@ -446,7 +460,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
 
     int granularityNavigationAction = logicalDirectionToNavigationAction(linearDirection);
 
-    return cursorGranularityManager.navigate(granularityNavigationAction, eventId);
+    return cursorGranularityManager.navigate(granularityNavigationAction, eventId, currentFocus);
   }
 
   private boolean navigateWithMacroOrDefaultGranularity(
