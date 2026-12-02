@@ -23,6 +23,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.os.Build;
 import android.graphics.Point;
@@ -30,6 +33,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.view.Gravity;
+import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.WindowManager.LayoutParams;
@@ -170,16 +174,29 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
   /**
    * Draws {@code window}, one of SandFly's accessibility overlays, fully transparent, so that it
-   * shows nothing above the curtain. Unlike a view's alpha, a window's alpha leaves its items
-   * visible to accessibility, so they are still read and can be touched.
+   * shows nothing above the curtain. Call it after the window is shown.
+   *
+   * <p>The window's alpha stays 1: Android treats a window with alpha 0 as not visible, so it
+   * gets no input focus and no touches. Its views' alpha stays 1 too, as accessibility skips views
+   * with alpha 0.
    */
   public static void hideOwnWindow(@Nullable Window window) {
     if (window == null) {
       return;
     }
-    LayoutParams params = window.getAttributes();
-    params.alpha = 0f;
-    window.setAttributes(params);
+    // The window's shadow is drawn outside its content's layer.
+    window.setElevation(0f);
+    hideOwnView(window.getDecorView());
+  }
+
+  /**
+   * Draws {@code view} and everything in it through a layer whose colour filter turns every pixel
+   * transparent. See {@link #hideOwnWindow}.
+   */
+  public static void hideOwnView(View view) {
+    Paint transparent = new Paint();
+    transparent.setColorFilter(new ColorMatrixColorFilter(new ColorMatrix(new float[20])));
+    view.setLayerType(View.LAYER_TYPE_HARDWARE, transparent);
   }
 
   public static boolean isDimScreenEnabled(Context context, SharedPreferences prefs) {

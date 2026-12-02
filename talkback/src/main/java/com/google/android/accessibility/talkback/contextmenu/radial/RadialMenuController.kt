@@ -32,6 +32,7 @@ import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.actor.DimScreenActor
 import com.google.android.accessibility.talkback.contextmenu.ContextMenu
 import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem
 import com.google.android.accessibility.talkback.focusmanagement.FocusFeedbackMapper
@@ -203,11 +204,11 @@ class RadialMenuController(
             WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         }
         title = service.getString(R.string.title_pref_radial_menu)
-        // Nothing drawn above the curtain; a window's alpha keeps the menu working.
-        if (actorState.dimScreen.hidesOwnWindows()) {
-          alpha = 0f
-        }
       }
+    // Nothing drawn above the curtain.
+    if (actorState.dimScreen.hidesOwnWindows()) {
+      DimScreenActor.hideOwnView(menuView)
+    }
     try {
       windowManager.addView(menuView, params)
     } catch (e: RuntimeException) {

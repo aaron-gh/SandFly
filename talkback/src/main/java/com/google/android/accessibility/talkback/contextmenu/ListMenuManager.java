@@ -545,12 +545,12 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
         });
 
     DialogUtils.setWindowTypeToDialog(alert.getWindow());
+
+    alert.show();
     // The black theme only reaches the list; the dialog around it keeps its colours.
     if (isDimming) {
       DimScreenActor.hideOwnWindow(alert.getWindow());
     }
-
-    alert.show();
     currentDialog = alert;
     menuShown++;
   }

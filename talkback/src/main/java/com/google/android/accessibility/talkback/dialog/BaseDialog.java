@@ -260,12 +260,12 @@ public abstract class BaseDialog {
     if (isSoftInputMode) {
       dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
     }
+    boolean hideWindow = false;
     if (context instanceof TalkBackService service) {
       DialogUtils.setWindowTypeToDialog(dialog.getWindow());
       // The black theme only reaches the custom view; the dialog around it keeps its colours.
-      if (isDimScreenEnabled && service.getActorState().getDimScreen().hidesOwnWindows()) {
-        DimScreenActor.hideOwnWindow(dialog.getWindow());
-      }
+      hideWindow =
+          isDimScreenEnabled && service.getActorState().getDimScreen().hidesOwnWindows();
     } else {
       LogUtils.v(
           TAG,
@@ -274,6 +274,9 @@ public abstract class BaseDialog {
     }
 
     AlertDialogUtils.safeShow(dialog);
+    if (hideWindow && dialog.isShowing()) {
+      DimScreenActor.hideOwnWindow(dialog.getWindow());
+    }
 
     registerServiceDialog(isSoftInputMode);
     return dialog;
