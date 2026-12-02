@@ -446,6 +446,13 @@ public class TouchInteractionMonitor
   private float lastExploredY;
   // When the finger of the touch went down, for the Debug log of keys explored on Gboard.
   private long touchDownTimeMs;
+  // The windows of the display, from top to bottom, for touches, and when they were read; see
+  // windows().
+  private @Nullable List<AccessibilityWindowInfo> windows;
+  private long windowsReadTimeMs;
+  // An input method window whose touches Android's touch exploration explores, so that its root
+  // isn't fetched on each finger down, or NO_WINDOW_ID.
+  private int imeWindowExploredByAndroid = NO_WINDOW_ID;
   // When the last finger of the touch lifted, from its event, in SystemClock.uptimeMillis() time.
   private long liftTimeMs;
   // Whether touch exploration was requested after the last finger lifted, and Android has not
@@ -1160,13 +1167,9 @@ public class TouchInteractionMonitor
       oneFingerSwipeInterrupted = false;
       boolean withoutGestures =
           typingMethod == FocusProcessorForTapAndTouchExploration.KEYBOARD_WITHOUT_GESTURES;
-      // Both keyboard checks below use one read of the window list, which costs an IPC call on
-      // every read (and a Knox service lookup on Samsung phones).
-      @Nullable List<AccessibilityWindowInfo> downWindows = null;
       boolean onKeyboard = false;
       if (typingMethod == FocusProcessorForTapAndTouchExploration.TAP_TO_TYPE || withoutGestures) {
-        downWindows = service.getWindowsOnDisplay(displayId);
-        onKeyboard = isOnKeyboard(downWindows, event.getX(), event.getY());
+        onKeyboard = isOnKeyboard(event.getX(), event.getY());
       }
       downOnKeyboard =
           typingMethod == FocusProcessorForTapAndTouchExploration.TAP_TO_TYPE && onKeyboard;
@@ -1175,19 +1178,8 @@ public class TouchInteractionMonitor
       long rootStartMs = SystemClock.uptimeMillis();
       gboardRoot =
           typingMethod != FocusProcessorForTapAndTouchExploration.DOUBLE_TAP
-              ? KeyboardExploration.gboardRootAt(
-                  service,
-                  downWindows != null ? downWindows : service.getWindowsOnDisplay(displayId),
-                  event.getX(),
-                  event.getY())
+              ? gboardRootAt(event.getX(), event.getY())
               : null;
-      if (gboardRoot != null
-          && KeyboardExploration.usesTouchExploration(service, gboardRoot.getPackageName())) {
-        // Gboard 18.8 and later get Android's touch exploration, as other keyboards do: their
-        // hover events select the characters of the popup, report them, and play the keyboard's
-        // own key feedback.
-        gboardRoot = null;
-      }
       if (gboardRoot != null) {
         LogUtils.d(
             LOG_TAG,
@@ -2178,13 +2170,8 @@ public class TouchInteractionMonitor
 
   /** Returns whether the keyboard is the topmost window at this point of the display. */
   private boolean isOnKeyboard(float x, float y) {
-    return isOnKeyboard(service.getWindowsOnDisplay(displayId), x, y);
-  }
-
-  /** {@link #isOnKeyboard(float, float)} with the window list of the display already read. */
-  private boolean isOnKeyboard(List<AccessibilityWindowInfo> windows, float x, float y) {
     Region region = new Region();
-    for (AccessibilityWindowInfo window : windows) {
+    for (AccessibilityWindowInfo window : windows()) {
       // The clipboard history covers the keyboard.
       if (window.getType() == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
           && !ClipboardHistoryOverlay.isOwnWindow(service, window)) {
@@ -2196,6 +2183,53 @@ public class TouchInteractionMonitor
       }
     }
     return false;
+  }
+
+  /**
+   * Returns the windows of the display, from top to bottom. They are read from Android once, and
+   * again only after they change (see {@link #onWindowsChanged}) or {@link
+   * #WINDOWS_CACHE_MAX_AGE_MS} later, so that a finger down doesn't wait for a read.
+   */
+  private List<AccessibilityWindowInfo> windows() {
+    long now = SystemClock.uptimeMillis();
+    if (windows == null || now - windowsReadTimeMs > WINDOWS_CACHE_MAX_AGE_MS) {
+      windows = service.getWindowsOnDisplay(displayId);
+      windowsReadTimeMs = now;
+    }
+    return windows;
+  }
+
+  /** Forgets the windows read for touches, when Android reports that windows changed. */
+  public void onWindowsChanged() {
+    windows = null;
+    imeWindowExploredByAndroid = NO_WINDOW_ID;
+  }
+
+  /**
+   * Returns the root of Gboard's window if it is the topmost window at {@code x}, {@code y} and
+   * SandFly explores it itself, or null. Fetching the root waits for the keyboard's app, so an
+   * input method window found to be explored by Android's touch exploration, as Gboard 18.8 and
+   * later and other keyboards are, isn't fetched again until the windows change.
+   */
+  private @Nullable AccessibilityNodeInfoCompat gboardRootAt(float x, float y) {
+    @Nullable AccessibilityWindowInfo window =
+        KeyboardExploration.topmostWindowAt(service, windows(), x, y);
+    if (window == null
+        || window.getType() != AccessibilityWindowInfo.TYPE_INPUT_METHOD
+        || window.getId() == imeWindowExploredByAndroid) {
+      return null;
+    }
+    @Nullable AccessibilityNodeInfoCompat root = KeyboardExploration.gboardRootOf(window);
+    if (root != null && KeyboardExploration.usesTouchExploration(service, root.getPackageName())) {
+      // Gboard 18.8 and later get Android's touch exploration, as other keyboards do: their hover
+      // events select the characters of the popup, report them, and play the keyboard's own key
+      // feedback.
+      root = null;
+    }
+    if (root == null) {
+      imeWindowExploredByAndroid = window.getId();
+    }
+    return root;
   }
 
   /**
@@ -3461,6 +3495,15 @@ public class TouchInteractionMonitor
     int controllerState = controller.getState();
     return controllerState != STATE_DELEGATING && controllerState != STATE_TOUCH_EXPLORING;
   }
+
+  /**
+   * How long the windows read for touches are used at most, in case Android doesn't report a
+   * change.
+   */
+  private static final long WINDOWS_CACHE_MAX_AGE_MS = 5_000;
+
+  /** No window: window IDs are not negative. */
+  private static final int NO_WINDOW_ID = -1;
 
   /** How long after the Longest one-finger tap time touch exploration of a held finger starts. */
   private static final int LONG_TAP_EXPLORE_MARGIN_MS = 20;

@@ -116,7 +116,12 @@ class TouchInteractionMonitorTest {
       tapsToType++
     }
 
-    override fun getWindowsOnDisplay(displayId: Int): List<AccessibilityWindowInfo> = displayWindows
+    var windowReads = 0
+
+    override fun getWindowsOnDisplay(displayId: Int): List<AccessibilityWindowInfo> {
+      windowReads++
+      return displayWindows
+    }
 
     override fun onGesture(accessibilityGestureEvent: AccessibilityGestureEvent): Boolean {
       threads.add(Thread.currentThread())
@@ -1013,6 +1018,47 @@ class TouchInteractionMonitorTest {
     assertEquals(2, service.tapsToType)
     assertEquals(listOf(mainThread, mainThread), reporter.requests)
     assertEquals(listOf<Int>(), service.gestures)
+  }
+
+  @Test
+  fun fingerDownsReadTheWindowsOnlyAfterTheyChange() {
+    showKeyboardAndTapToType()
+    tapAt(160f, 1200f, 0)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 60)
+    stateChangeAt(STATE_CLEAR, 70)
+    tapAt(160f, 1200f, 120)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 180)
+    stateChangeAt(STATE_CLEAR, 190)
+    runUntil(300)
+    assertEquals(1, service.windowReads)
+    assertEquals(2, service.tapsToType)
+
+    // The keyboard closes.
+    service.displayWindows =
+      listOf(window(AccessibilityWindowInfo.TYPE_APPLICATION, Rect(0, 0, 1080, 2400)))
+    monitor.onWindowsChanged()
+    tapAt(160f, 1200f, 400)
+    runUntil(1000)
+    assertEquals(2, service.windowReads)
+    assertEquals(2, service.tapsToType)
+  }
+
+  @Test
+  fun aKeyboardThatOpensIsFoundOnTheNextFingerDown() {
+    showKeyboardAndTapToType()
+    service.displayWindows =
+      listOf(window(AccessibilityWindowInfo.TYPE_APPLICATION, Rect(0, 0, 1080, 2400)))
+    tapAt(160f, 1200f, 0)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 310)
+    stateChangeAt(STATE_CLEAR, 320)
+    runUntil(500)
+    assertEquals(0, service.tapsToType)
+
+    showKeyboardAndTapToType()
+    monitor.onWindowsChanged()
+    tapAt(160f, 1200f, 600)
+    runUntil(700)
+    assertEquals(1, service.tapsToType)
   }
 
   @Test

@@ -135,6 +135,29 @@ object KeyboardExploration {
     y: Float,
   ): AccessibilityNodeInfoCompat? {
     val window = topmostWindowIn(service, windows, x, y, withOverlays = false) ?: return null
+    return gboardRootOf(window)
+  }
+
+  /**
+   * Returns the topmost window at [x], [y] in [windows], the window list of a display from top to
+   * bottom, skipping accessibility overlays other than the clipboard history.
+   */
+  @JvmStatic
+  @RequiresApi(Build.VERSION_CODES.R)
+  fun topmostWindowAt(
+    service: AccessibilityService,
+    windows: List<AccessibilityWindowInfo>,
+    x: Float,
+    y: Float,
+  ): AccessibilityWindowInfo? = topmostWindowIn(service, windows, x, y, withOverlays = false)
+
+  /**
+   * Returns the root of input method [window] if it is Gboard's, or null. Android doesn't cache a
+   * window's root, so this waits for the keyboard's app to send it.
+   */
+  @JvmStatic
+  @RequiresApi(Build.VERSION_CODES.R)
+  fun gboardRootOf(window: AccessibilityWindowInfo): AccessibilityNodeInfoCompat? {
     if (window.type != AccessibilityWindowInfo.TYPE_INPUT_METHOD) {
       return null
     }

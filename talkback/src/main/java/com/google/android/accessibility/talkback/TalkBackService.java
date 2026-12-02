@@ -1471,6 +1471,14 @@ public class TalkBackService extends AccessibilityServiceCompat
         || event.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
       setRootDirty(true);
     }
+    if ((event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+            || event.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED)
+        && FeatureSupport.supportGestureDetection()) {
+      // Touches read the window list again, such as to find the keyboard.
+      for (int i = 0; i < displayIdToTouchInteractionMonitors.size(); i++) {
+        displayIdToTouchInteractionMonitors.valueAt(i).onWindowsChanged();
+      }
+    }
     updatePasswordFocus(event);
     // Paused Backtalk drops events, except the end of a touch that started before the pause, so
     // that nothing still thinks a finger is down after resuming. Its feedback is dropped too.
