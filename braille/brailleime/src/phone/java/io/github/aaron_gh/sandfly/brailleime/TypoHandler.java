@@ -29,7 +29,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.braille.common.BrailleTypoFinder;
 import io.github.aaron_gh.sandfly.braille.common.BrailleTypoFinder.NoTypoFocusFoundException;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.SpellingSuggestion;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
@@ -42,7 +42,7 @@ public class TypoHandler {
   private static final String SEPARATOR_PERIOD = ". ";
   private static final String SPACE = " ";
   private static final int NON_INITIALIZED = -1;
-  private final TalkBackSpeaker talkBackSpeaker;
+  private final SandFlySpeaker sandFlySpeaker;
   private final Context context;
   private BrailleTypoFinder typoFinder;
   private CharSequence lastCorrectedTypo;
@@ -62,11 +62,11 @@ public class TypoHandler {
     boolean performAction(ScreenReaderAction action, Object... arg);
   }
 
-  public TypoHandler(Context context, Callback callback, TalkBackSpeaker talkBackSpeaker) {
+  public TypoHandler(Context context, Callback callback, SandFlySpeaker sandFlySpeaker) {
     this.context = context;
     this.callback = callback;
     this.typoFinder = new BrailleTypoFinder(callback.getFocusFinder());
-    this.talkBackSpeaker = talkBackSpeaker;
+    this.sandFlySpeaker = sandFlySpeaker;
     clearCorrectionCache();
   }
 
@@ -96,7 +96,7 @@ public class TypoHandler {
       }
       return false;
     }
-    talkBackSpeaker.speak(
+    sandFlySpeaker.speak(
         getSuggestionSpannableString(suggestion, getSuggestionTypeString(), indexString));
     return true;
   }
@@ -120,7 +120,7 @@ public class TypoHandler {
       }
       return false;
     }
-    talkBackSpeaker.speak(
+    sandFlySpeaker.speak(
         getSuggestionSpannableString(suggestion, getSuggestionTypeString(), indexString));
     return true;
   }

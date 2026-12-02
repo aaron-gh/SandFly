@@ -29,7 +29,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.calls.CallerAnnouncer
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationInfo
@@ -178,7 +178,7 @@ open class NotificationListService : NotificationListenerService() {
               ?.matchesInterruptionFilter()
               ?: (matchesInterruptionFilter(notification.packageName, notification.notification) ==
                 true)
-          TalkBackService.getInstance()?.onCallNotificationFromListener(
+          SandFlyService.getInstance()?.onCallNotificationFromListener(
             notification.packageName,
             notification.notification,
             dndAllowed,
@@ -265,7 +265,7 @@ open class NotificationListService : NotificationListenerService() {
      * off, which can leave another screen reader turned on then silent.
      */
     fun isNeeded(context: Context): Boolean =
-      TalkBackService.getInstance() != null &&
+      SandFlyService.getInstance() != null &&
         (NotificationList.isEnabled(context) ||
           SystemClock.uptimeMillis() < keepConnectedUntil ||
           SharedPreferencesUtils.getSharedPreferences(context).let {

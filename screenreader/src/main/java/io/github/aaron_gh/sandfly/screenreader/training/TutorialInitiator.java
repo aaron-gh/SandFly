@@ -53,7 +53,7 @@ public class TutorialInitiator {
           context, TRAINING_ID_TUTORIAL_FOR_WATCH, /* showExitBanner= */ true);
     } else if (FormFactorUtils.isAndroidTv()) {
       return TrainingActivity.createTrainingIntent(context, TRAINING_ID_TUTORIAL_FOR_TV);
-    } else if (FeatureFlagReader.enableShowTalkbackKeyboardTutorial(context)
+    } else if (FeatureFlagReader.enableShowSandFlyKeyboardTutorial(context)
         && inputDeviceMonitor.hasPhysicalKeyboard()
         && !inputDeviceMonitor.hasTouchScreen()) {
       return TutorialActivity.keyboardIntent(context);
@@ -73,11 +73,11 @@ public class TutorialInitiator {
       return TrainingActivity.createTrainingIntent(context, TRAINING_ID_TUTORIAL_FOR_WATCH);
     } else if (FormFactorUtils.isAndroidTv()) {
       return TrainingActivity.createTrainingIntent(context, TRAINING_ID_TUTORIAL_FOR_TV);
-    } else if (FeatureFlagReader.enableShowTalkbackKeyboardTutorial(context)
+    } else if (FeatureFlagReader.enableShowSandFlyKeyboardTutorial(context)
         && inputDeviceMonitor.hasPhysicalKeyboard()
         && inputDeviceMonitor.hasTouchScreen()) {
       return new Intent(context, TutorialChooserActivity.class);
-    } else if (FeatureFlagReader.enableShowTalkbackKeyboardTutorial(context)
+    } else if (FeatureFlagReader.enableShowSandFlyKeyboardTutorial(context)
         && inputDeviceMonitor.hasPhysicalKeyboard()) {
       return TutorialActivity.keyboardIntent(context);
     } else {

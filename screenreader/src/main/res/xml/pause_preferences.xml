@@ -2,12 +2,12 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="@string/pref_resume_backtalk_default"
-      android:dialogTitle="@string/title_pref_resume_backtalk"
+      android:dialogTitle="@string/title_pref_resume_sandfly"
       android:entries="@array/pref_resume_backtalk_entries"
       android:entryValues="@array/pref_resume_backtalk_values"
       android:key="@string/pref_resume_backtalk_key"
       android:summary="%s"
-      android:title="@string/title_pref_resume_backtalk"/>
+      android:title="@string/title_pref_resume_sandfly"/>
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="@string/pref_resume_volume_key_default"
       android:dialogTitle="@string/title_pref_resume_volume_key"

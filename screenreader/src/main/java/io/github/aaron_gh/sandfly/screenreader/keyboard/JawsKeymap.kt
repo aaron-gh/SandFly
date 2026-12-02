@@ -54,7 +54,7 @@ object JawsKeymap : KeymapDefaults() {
       put(R.string.keycombo_shortcut_global_notifications, sandFly(NONE, KeyEvent.KEYCODE_PAGE_DOWN))
       put(R.string.keycombo_shortcut_other_read_current_url, sandFly(NONE, KeyEvent.KEYCODE_A))
 
-      put(R.string.keycombo_shortcut_other_talkback_context_menu, sandFly(NONE, KeyEvent.KEYCODE_J))
+      put(R.string.keycombo_shortcut_other_sandfly_context_menu, sandFly(NONE, KeyEvent.KEYCODE_J))
       // JAWS's keyboard help.
       put(R.string.keycombo_shortcut_toggle_key_practice, sandFly(NONE, KeyEvent.KEYCODE_1))
       putReadingControlKeys()

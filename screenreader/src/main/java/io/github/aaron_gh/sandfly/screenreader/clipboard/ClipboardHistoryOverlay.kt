@@ -54,7 +54,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
@@ -287,7 +287,7 @@ object ClipboardHistoryOverlay {
   fun resume(focusText: String?) {
     val state = suspended ?: return
     suspended = null
-    val service = TalkBackService.getInstance() ?: return
+    val service = SandFlyService.getInstance() ?: return
     if (isShowing || ScreenMonitor.isDeviceLocked(service)) return
     val target = state.target?.takeIf { it.refresh() }
     show(service, target, state.before, state.over, state.query, focusText)
@@ -434,7 +434,7 @@ object ClipboardHistoryOverlay {
     search: String,
     focusText: String? = null,
   ): Boolean {
-    val context = ContextThemeWrapper(service, R.style.TalkBackSettings)
+    val context = ContextThemeWrapper(service, R.style.SandFlySettings)
     val padding = dp(context, PADDING_DP)
     val content =
       LinearLayout(context).apply {
@@ -848,10 +848,10 @@ object ClipboardHistoryOverlay {
     // again while the edit box's app is busy.
     PasteAttempts.start(
       0L,
-      { TalkBackService.getInstance() === service },
+      { SandFlyService.getInstance() === service },
       { pasteInto(target) },
       {
-        (service as? TalkBackService)
+        (service as? SandFlyService)
           ?.feedbackReturner
           ?.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete))
       },

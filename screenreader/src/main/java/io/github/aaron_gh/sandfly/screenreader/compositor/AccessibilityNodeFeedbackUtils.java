@@ -34,7 +34,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEvent
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.Result;
-import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.PictureInPictureItem;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
@@ -499,7 +499,7 @@ public class AccessibilityNodeFeedbackUtils {
 
   /**
    * Returns the custom label that replaces the node's text and description, or an empty text. Only
-   * a node that its resource ID names alone ({@link TalkBackLabelManager#canReplaceText}) has one;
+   * a node that its resource ID names alone ({@link SandFlyLabelManager#canReplaceText}) has one;
    * others, such as edit fields and list items, use their custom label only when they have no text.
    */
   public static CharSequence getReplacingLabelText(
@@ -508,7 +508,7 @@ public class AccessibilityNodeFeedbackUtils {
       return "";
     }
     CharSequence label = getNodeLabelText(node, imageContents);
-    return TextUtils.isEmpty(label) || !TalkBackLabelManager.canReplaceText(node) ? "" : label;
+    return TextUtils.isEmpty(label) || !SandFlyLabelManager.canReplaceText(node) ? "" : label;
   }
 
   /** Returns the node description text from the label node. */
@@ -867,7 +867,7 @@ public class AccessibilityNodeFeedbackUtils {
     // Wrap the text with user preferred locale changed using language switcher, with an exception
     // for all talkback nodes. As talkback text is always in the system language.
 
-    if (PackageManagerUtils.isTalkBackPackage(node.getPackageName())) {
+    if (PackageManagerUtils.isSandFlyPackage(node.getPackageName())) {
       return text == null ? "" : text;
     }
 

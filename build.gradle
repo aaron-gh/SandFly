@@ -11,7 +11,7 @@ apply from: 'shared.gradle'
 apply from: 'version.gradle'
 
 dependencies {
-    implementation project(':talkback')
+    implementation project(':screenreader')
     // SandFly AI, when sandfly-ai/ is checked out (see settings.gradle). SandFly finds it by name.
     if (findProject(':sandflyai') != null) {
         phoneImplementation project(':sandflyai')
@@ -51,7 +51,7 @@ android {
         }
     }
     defaultConfig {
-        applicationId = talkbackApplicationId
+        applicationId = sandflyApplicationId
         // The version code is 100000000 plus the build number. Gboard does its own touch typing,
         // which types a key when the finger slides off the keyboard, unless the screen reader's
         // package has the support_lift_to_type meta-data and a version code of at least 60105832.

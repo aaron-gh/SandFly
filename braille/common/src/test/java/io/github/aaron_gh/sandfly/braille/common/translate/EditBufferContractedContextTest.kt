@@ -26,7 +26,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedText
 import android.view.inputmethod.ExtractedTextRequest
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator
@@ -91,7 +91,7 @@ class EditBufferContractedContextTest {
     EditBufferUeb2(
       context,
       GoogleBrailleTranslator(translator, null),
-      TalkBackSpeaker { _, _, _ -> },
+      SandFlySpeaker { _, _, _ -> },
     )
 
   @Test

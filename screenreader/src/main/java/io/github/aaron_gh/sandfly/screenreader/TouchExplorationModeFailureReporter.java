@@ -7,7 +7,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import androidx.annotation.IntDef;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -32,10 +32,10 @@ public class TouchExplorationModeFailureReporter {
 
   @State private volatile int trackingTouchExplorationState = 0;
   private final AtomicInteger maxReportFailureTimes = new AtomicInteger(3);
-  private final TalkBackAnalytics talkBackAnalytics;
+  private final SandFlyAnalytics sandFlyAnalytics;
 
-  public TouchExplorationModeFailureReporter(TalkBackAnalytics talkBackAnalytics) {
-    this.talkBackAnalytics = talkBackAnalytics;
+  public TouchExplorationModeFailureReporter(SandFlyAnalytics sandFlyAnalytics) {
+    this.sandFlyAnalytics = sandFlyAnalytics;
   }
 
   private final Handler failureReportHandler =
@@ -54,7 +54,7 @@ public class TouchExplorationModeFailureReporter {
               TAG,
               "sendRequestTouchExplorationFailureLog: state=%d",
               trackingTouchExplorationState);
-          talkBackAnalytics.sendRequestTouchExplorationFailureLog(trackingTouchExplorationState);
+          sandFlyAnalytics.sendRequestTouchExplorationFailureLog(trackingTouchExplorationState);
           clear();
         }
       };

@@ -31,14 +31,14 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager.State
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings.Processor
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings.Support
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Settings for running Describe image and Describe screen on a Gemma 4 model on the phone: the
  * switch, the model, and getting the model onto the phone by download or from storage.
  */
-class OnDeviceAiFragment : TalkbackBaseFragment() {
+class OnDeviceAiFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
   private lateinit var manager: LocalModelManager
   private lateinit var enablePref: CheckBoxPreference

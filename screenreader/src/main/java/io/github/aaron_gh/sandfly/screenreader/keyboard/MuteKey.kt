@@ -23,7 +23,7 @@ import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.dictation.SandflyDictation
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.KeyboardUtils
@@ -104,7 +104,7 @@ class MuteKey(
     return Press.TAKEN
   }
 
-  private fun inCall(): Boolean = (service as? TalkBackService)?.isPhoneCallActive() == true
+  private fun inCall(): Boolean = (service as? SandFlyService)?.isPhoneCallActive() == true
 
   /** The text field with input focus while a keyboard types into it, or null. */
   private fun editingTextField(): AccessibilityNodeInfoCompat? {

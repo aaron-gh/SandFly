@@ -4,23 +4,23 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class TalkBackSharedPreferencesUtilsTest {
+class SandFlySharedPreferencesUtilsTest {
   @Test
   fun keyComboPreferencesAreRecognised() {
-    val code = TalkBackSharedPreferencesUtils.getKeyForKeyComboCode("keyboard_phone", "next")
+    val code = SandFlySharedPreferencesUtils.getKeyForKeyComboCode("keyboard_phone", "next")
     val modifier =
-      TalkBackSharedPreferencesUtils.getKeyForTriggerModifierUsed("keyboard_phone", "next", true)
+      SandFlySharedPreferencesUtils.getKeyForTriggerModifierUsed("keyboard_phone", "next", true)
     val oldModifier =
-      TalkBackSharedPreferencesUtils.getKeyForTriggerModifierUsed("keyboard_phone", "next", false)
-    assertTrue(TalkBackSharedPreferencesUtils.isKeyComboPreference(code))
-    assertTrue(TalkBackSharedPreferencesUtils.isKeyComboPreference(modifier))
-    assertTrue(TalkBackSharedPreferencesUtils.isKeyComboPreference(oldModifier))
+      SandFlySharedPreferencesUtils.getKeyForTriggerModifierUsed("keyboard_phone", "next", false)
+    assertTrue(SandFlySharedPreferencesUtils.isKeyComboPreference(code))
+    assertTrue(SandFlySharedPreferencesUtils.isKeyComboPreference(modifier))
+    assertTrue(SandFlySharedPreferencesUtils.isKeyComboPreference(oldModifier))
   }
 
   @Test
   fun otherPreferencesAreNot() {
-    assertFalse(TalkBackSharedPreferencesUtils.isKeyComboPreference("pref_shortcut_down_and_right"))
-    assertFalse(TalkBackSharedPreferencesUtils.isKeyComboPreference("pref_select_keymap"))
-    assertFalse(TalkBackSharedPreferencesUtils.isKeyComboPreference(null))
+    assertFalse(SandFlySharedPreferencesUtils.isKeyComboPreference("pref_shortcut_down_and_right"))
+    assertFalse(SandFlySharedPreferencesUtils.isKeyComboPreference("pref_select_keymap"))
+    assertFalse(SandFlySharedPreferencesUtils.isKeyComboPreference(null))
   }
 }

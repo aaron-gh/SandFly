@@ -268,6 +268,6 @@ class TwoFingerScrubTracker(
      */
     private const val TURN_FRACTION = 0.3f
 
-    private const val DEBUG_TAG = "BacktalkGesture"
+    private const val DEBUG_TAG = "SandFlyGesture"
   }
 }

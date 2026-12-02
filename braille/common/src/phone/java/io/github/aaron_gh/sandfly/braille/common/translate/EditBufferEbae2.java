@@ -20,7 +20,7 @@ import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTransla
 import static io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter.DOT6;
 
 import android.content.Context;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import java.util.HashSet;
@@ -47,8 +47,8 @@ public class EditBufferEbae2 extends EditBufferContracted {
    */
   private final Set<String> forceInitialTranslationSet = new HashSet<>();
 
-  public EditBufferEbae2(Context context, BrailleTranslator translator, TalkBackSpeaker talkBack) {
-    super(context, translator, talkBack);
+  public EditBufferEbae2(Context context, BrailleTranslator translator, SandFlySpeaker sandFly) {
+    super(context, translator, sandFly);
     fillForceDefaultTranslationSets();
   }
 

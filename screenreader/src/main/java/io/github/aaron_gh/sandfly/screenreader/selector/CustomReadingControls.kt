@@ -18,7 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.Context
 import android.content.SharedPreferences
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptReadingControl
@@ -56,7 +56,7 @@ object CustomReadingControls {
           },
           activator = {
             val action = current(context, control)
-            val service = TalkBackService.getInstance()
+            val service = SandFlyService.getInstance()
             action != null && service != null && service.performCommand(action.value)
           },
           choice = { current(context, control)?.label },

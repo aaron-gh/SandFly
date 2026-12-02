@@ -32,7 +32,7 @@ import androidx.annotation.WorkerThread
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.Executors
@@ -201,7 +201,7 @@ object ReportInbox {
 
   private fun openIntent(context: Context, reportId: String): PendingIntent {
     val intent =
-      Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+      Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, ReportThreadFragment::class.java.name)
         .putExtra(
           BasePreferencesActivity.FRAGMENT_ARGS,

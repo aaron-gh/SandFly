@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Uma kuvulwe i-SandFly, inikeza impendulo ekhulunyiwe ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. Lokhu kungaba usizo kubantu abangaboni noma ababona kancane.\n\nUkuze uzulazule usebenzisa i-SandFly:\n• Swayiphela kwesokudla noma kwesokunxele ukuze uhambe phakathi kwezinto\n• Thepha kabili ukuze wenze kusebenze into\n• Hudula iminwe emibili ukuze uskrole\n\nUkuze uvale i-SandFly:\n• Thepha iswishi. Uzobona okuveziwe. Thepha kabili iswishi.\n• Kumlayezo wokuqinisekisa, thepha okuthi KULUNGILE. Bese uthepha kabili okuthi KULUNGILE.</string>
-  <string name="talkback_service_html_description"><![CDATA[Uma i-SandFly ivuliwe, inikeza impendulo ekhulunywayo ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. I-SandFly ihloselwe izimo noma abantu abanobunzima bokubona isikrini.<br><br><b>Ungayisebenzisa kanjani i-SandFly</b><br>• Swayipha ngakwesokudla noma kwesobunxele ukuze uhambe phakathi kwezinto<br>• Thepha kabili ukuze usebenzise into<br>• Hudula iminwe emibili ukuze uskrole<br><b>Ungayivala kanjani i-SandFly</b><br>1. KumaSethingi, thepha okuthi <b>Sebenzisa i-SandFly</b>. Kuzoba nohlaka. Thepha kabili kulo.<br>2. Kumyalezo wokuqinisekisa, thepha okuthi <b>Misa</b>.Kuzoba khona uhlaka. Thepha kabili kulo.]]></string>
-  <string name="talkback_service_summary">Sebenzisa isifundi sesikrini ukuzwa izinto ezikhulunywa ngokuzwakalayo</string>
-  <string name="talkback_preferences_title">Amasethingi weSandFly</string>
+  <string name="sandfly_service_description">Uma kuvulwe i-SandFly, inikeza impendulo ekhulunyiwe ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. Lokhu kungaba usizo kubantu abangaboni noma ababona kancane.\n\nUkuze uzulazule usebenzisa i-SandFly:\n• Swayiphela kwesokudla noma kwesokunxele ukuze uhambe phakathi kwezinto\n• Thepha kabili ukuze wenze kusebenze into\n• Hudula iminwe emibili ukuze uskrole\n\nUkuze uvale i-SandFly:\n• Thepha iswishi. Uzobona okuveziwe. Thepha kabili iswishi.\n• Kumlayezo wokuqinisekisa, thepha okuthi KULUNGILE. Bese uthepha kabili okuthi KULUNGILE.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Uma i-SandFly ivuliwe, inikeza impendulo ekhulunywayo ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. I-SandFly ihloselwe izimo noma abantu abanobunzima bokubona isikrini.<br><br><b>Ungayisebenzisa kanjani i-SandFly</b><br>• Swayipha ngakwesokudla noma kwesobunxele ukuze uhambe phakathi kwezinto<br>• Thepha kabili ukuze usebenzise into<br>• Hudula iminwe emibili ukuze uskrole<br><b>Ungayivala kanjani i-SandFly</b><br>1. KumaSethingi, thepha okuthi <b>Sebenzisa i-SandFly</b>. Kuzoba nohlaka. Thepha kabili kulo.<br>2. Kumyalezo wokuqinisekisa, thepha okuthi <b>Misa</b>.Kuzoba khona uhlaka. Thepha kabili kulo.]]></string>
+  <string name="sandfly_service_summary">Sebenzisa isifundi sesikrini ukuzwa izinto ezikhulunywa ngokuzwakalayo</string>
+  <string name="sandfly_preferences_title">Amasethingi weSandFly</string>
   <string name="tts_preferences_title">Ukuguqula-umbhalo-ube-inkulumo</string>
   <string name="language_options">Izilimi</string>
   <string name="spoken_language">Ulimi olukhulunywayo</string>
   <string name="actions">Izenzo</string>
   <string name="system_actions">Izenzo zesistimu</string>
-  <string name="talkback_preferences_subtitle">Inguqulo %1$s</string>
+  <string name="sandfly_preferences_subtitle">Inguqulo %1$s</string>
   <string name="label_manager_summary_title">Phatha amalebula angokwezifiso</string>
   <string name="label_manager_package_title">Phatha amalebula we-%1$s</string>
   <string name="manage_label">Phatha ilebula</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Amasethingi athuthukisiwe</string>
   <string name="title_pref_show_exit_watermark">Bonisa imiyalelo yokuvala iSandFly</string>
   <string name="summary_pref_show_exit_watermark">Uma i-SandFly ivuleka, ibonisa ukuthi ivalwa kanjani</string>
-  <string name="talkback_exit_watermark_text">ISandFly ivuliwe. Beka iminwe emi-2 esikrinini imizuzwana emi-5 ukuze uvale. Ukuze uyeke ukubonisa lo myalezo, thepha ngeminwe emi-3 ukuze uvule imenyu yeSandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Ibonisa isibhengezo kubonisa ukuthi iSandFly ivuliwe. Ukuze uvale iSandFly, bamba iminwe emi-2 esikrinini imizuzwana emi-5. Ukuze ususe lesi sibhengezo, iya Kumasethingi eSandFly.</string>
+  <string name="sandfly_exit_watermark_text">ISandFly ivuliwe. Beka iminwe emi-2 esikrinini imizuzwana emi-5 ukuze uvale. Ukuze uyeke ukubonisa lo myalezo, thepha ngeminwe emi-3 ukuze uvule imenyu yeSandFly.</string>
+  <string name="sandfly_exit_watermark_hint_text">Ibonisa isibhengezo kubonisa ukuthi iSandFly ivuliwe. Ukuze uvale iSandFly, bamba iminwe emi-2 esikrinini imizuzwana emi-5. Ukuze ususe lesi sibhengezo, iya Kumasethingi eSandFly.</string>
   <string name="reset_gesture_settings_title">Setha kabusha amasethingi wokunyakaza</string>
   <string name="one_finger_gestures_title">umunwe o-1</string>
   <string name="one_finger_back_forth_gestures_title">umunwe o-1 emuva naphambili</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Bonisa uhlu lwamalinki</string>
   <string name="keycombo_menu_other_show_control_list">Bonisa uhlu lwezilawuli</string>
   <string name="keycombo_menu_other_show_table_list">Bonisa uhlu lwamathebula</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Bonisa imenyu ye-SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Bonisa imenyu ye-SandFly</string>
   <string name="keycombo_menu_other_custom_actions">Bonisa izenzo</string>
   <string name="keycombo_menu_other_language_options">Bonisa izilimi ezifakiwe</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Kopisha umshwana okhulunywayo wokugcina</string>
   <string name="keycombo_menu_other_open_tts_settings">Vula amasethingi okuguqula-umbhalo-ube-inkulumo</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Vula amasethingi weSandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Vula amasethingi weSandFly</string>
   <string name="keycombo_menu_other_report_issue">Thumela impendulo</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Umsindo womjikelezo wokuthayipha</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Bonisa uhlu lwezinqamuleli zekhibhodi</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Ukuhleleka kwemininingwane yento</string>
   <string name="pref_time_feedback_format_title">Ifomethi yesikhathi</string>
   <string name="title_pref_latency_reduction">Nciphisa ukubambezeleka</string>
-  <string name="talkback_latency_reduction_summary">I-SandFly iphendula ngokushesha ngemva kokuthinta isikrini</string>
+  <string name="sandfly_latency_reduction_summary">I-SandFly iphendula ngokushesha ngemva kokuthinta isikrini</string>
   <string name="summary_pref_intonation">Khuluma izinhlamvu ezisuliwe ngezwi lokuphakama okuphezulu</string>
   <string name="title_pref_brailledisplay">Isibonisi se-braille</string>
   <string name="title_pref_brailleime">Ikhibhodi ye-Braille</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Ukubambezeleka kokuthayipha</string>
   <string name="message_pref_touch_explore_latency">Ukubambezeleka okufushane kwenza SandFly ukhulume ngokushesha ngemva kokuthinta ikhibhodi.\n\nKhetha ukubambezeleka</string>
   <string name="title_pref_touch_focus_timeout">Ukubambezeleka kokugxilisa</string>
-  <string name="title_pref_talkback_gesture_detection">Singatha ukunyakazisa umzimba ku-SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Vala i-SandFly off bese uphinde uyivule ukuze usebenzise isethingi.</string>
+  <string name="title_pref_sandfly_gesture_detection">Singatha ukunyakazisa umzimba ku-SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Vala i-SandFly off bese uphinde uyivule ukuze usebenzise isethingi.</string>
   <string name="title_pref_auto_image_captioning">Izincazelo ezizenzekelayo</string>
   <string name="title_pref_gemini_settings">Amasethingi e-Gemini</string>
   <string name="title_pref_gemini_enabled">Imiyalo yezwi ye-Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Izaziso</string>
   <string name="shortcut_quick_settings">Amasethingi Asheshayo</string>
   <string name="shortcut_show_custom_actions">Bonisa izenzo zangokwezifiso</string>
-  <string name="shortcut_talkback_breakout">Vula imenyu ye-SandFly</string>
+  <string name="shortcut_sandfly_breakout">Vula imenyu ye-SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">Phumuza noma qalisa kabusha inkulumo</string>
   <string name="shortcut_toggle_voice_feedback">Vula noma vala inkulumo</string>
   <string name="shortcut_read_from_top">Funda kusukela phezulu</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Yenza kusebenze</string>
   <string name="shortcut_perform_double_click_action">Chofoza kabili</string>
   <string name="shortcut_perform_long_click_action">Thinta futhi ubambe</string>
-  <string name="talkback_menu_title">Imenyu ye-SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Okukhethwayo kwemenyu okwengeziwe kuyatholakala ngemva kokusetha noma ukuvula idivayisi yakho</string>
-  <string name="talkback_menu_title_content_description">Imenyu ye-SandFly. Swayiphela kwesokudla ukuze uhlole okungakhethwa kukho kumenyu ye-SandFly.\n\nUkuze ubuyele emuva kokokufundisa, sebenzisa iminwe engu-2 ukuze uswayiphele kwesobunxele noma kwesokudla ukusuka ekugcineni kwesikrini sakho.</string>
+  <string name="sandfly_menu_title">Imenyu ye-SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Okukhethwayo kwemenyu okwengeziwe kuyatholakala ngemva kokusetha noma ukuvula idivayisi yakho</string>
+  <string name="sandfly_menu_title_content_description">Imenyu ye-SandFly. Swayiphela kwesokudla ukuze uhlole okungakhethwa kukho kumenyu ye-SandFly.\n\nUkuze ubuyele emuva kokokufundisa, sebenzisa iminwe engu-2 ukuze uswayiphele kwesobunxele noma kwesokudla ukusuka ekugcineni kwesikrini sakho.</string>
   <string name="shortcut_show_language_options">Shintsha ulimi olukhulunyiwe</string>
   <string name="shortcut_select_next_setting">Ukulawula kokufunda okulandelayo</string>
   <string name="shortcut_select_previous_setting">Ukulawula kokufunda kwangaphambilini</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Usesho lwesikrini</string>
   <string name="title_show_voice_commands">Imiyalo yezwi</string>
   <string name="title_show_keyboard_shortcuts">Izinqamuleli zekhibhodi</string>
-  <string name="talkback_show_talkback_settings">Amasethingi weSandFly</string>
+  <string name="sandfly_show_sandfly_settings">Amasethingi weSandFly</string>
   <string name="title_show_braille_display_settings">Amasethingi esibonisi se-braille</string>
   <string name="title_granularity_default">Ukuzulazula okuzenzakalelayo</string>
   <string name="title_action_dismiss">Susa</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Fihla isibonisi ukuze isikrini sakho singabonakali kwabanye ezindaweni zomphakathi. Ngemuva kokufihla isikrini sakho, sibuyisele esimweni esivamile.</string>
   <string name="summary_control_speak_time">Shintsha ukuthi isikhathi sikhulunyelwa phezulu yini lapho uvula isikrini</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Vula uhlu lwezinqamuleli zekhibhodi</string>
-  <string name="summary_talkback_preferences">Vula amasethingi e-SandFly</string>
+  <string name="summary_sandfly_preferences">Vula amasethingi e-SandFly</string>
   <string name="summary_braile_display_preferences">Vula amasethingi esibonisi se-Braille</string>
   <string name="summary_system_actions">Iya kuwo wonke ama-app Namasethingi Asheshayo</string>
   <string name="summary_tts_settings">Vula amasethingi okuguqula-umbhalo-ube-inkulumo</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Ukubambezeleka okufushane kwenza SandFly ukhulume ngokushesha ngemva kokuthinta isikrini</string>
   <string name="message_pref_typing_method_prefix">Ukuze kube nokubambezeleka okuncane kakhulu lapho ubhala, khetha okuthi \"Cindezela umunwe ukuze ukhethe noma iyiphi inkinobho, bese uyasusa\"</string>
   <string name="message_pref_typing_method_postfix">Ungasebenzisa nokuthepha kokuhlukanisa noma nini. Ukuze wenze kanjalo, cindezela umunwe owodwa ukuze ukhethe inkinobho, bese usebenzisa omunye umunwe ukuze uthephe esikrinini.</string>
-  <string name="title_pref_talkback_speech_rate">Isivinini senkulumo</string>
+  <string name="title_pref_sandfly_speech_rate">Isivinini senkulumo</string>
   <string name="title_pref_selector_adjustable_widget_slider">Lungisa isilayida</string>
   <string name="title_pref_selector_typo_granularity">Ukulungisa amaphutha okubhala</string>
   <string name="hint_no_typo_found">Akukho ukuthayipha okutholiwe.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Sesha amalinki</string>
   <string name="screen_search_hint_type_search_controls">Sesha izilawuli</string>
   <string name="screen_search_hint_type_search_tables">Sesha amathebula</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Ishaneli yesaziso se-SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Ishaneli yesaziso se-SandFly</string>
   <string name="speech_pitch_maximum">Ukuphakama okuphezulu kwenkulumo</string>
   <string name="speech_pitch_minimum">Ukuphakama okuphansi kwenkulumo</string>
   <string name="reset_speech_rate_and_pitch">Setha kabusha izinga lenkulumo nokuphakama</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Hambisa esikrinini usebenzisa inkinobho yokuqondisa emise okwendingiliza phezulu kurimothi yakho. Ukuze ukhethe, chofoza maphakathi nenkinobho yokuqondisa ephezulu kurimothi yakho.\n\nEmgqeni wesibili kwesobunxele, unenkinobho yokubuyela emuva. Kwesokudla unenkinobho yeSilekeleli Sezwi.\n\nEmgqeni wesithathu kwesobunxele, unenkinobho yasekhaya. Kwesokudla kunenkinobho yokuthulisa.\n\nEmgqeni wesine kwesobunxele, unesinqamuleli se-YouTube. Kwesokudla kukhona isinqamuleli se-Netflix.\n\nEmgqeni ongezansi kunezinkinobho ezimbili ezincane. Inkinobho engakwesobunxele yinkinobho yamandla. Ngakwesokudla kuzovula imenyu yokufaka ye-TV yakho.\n\nIzinkinobho zevolumu zitholakala ngakwesokudla serimothi.\n\nChofoza okuthi Khetha ukuze uqhubeke.</string>
   <string name="tv_training_shortcut_step_title">Isinqamuleli se-SandFly</string>
   <string name="tv_training_shortcut_step_summary">Ukuze ufinyelele isinqamuleli se-SandFly, chofoza izinkinobho ezibheke ezansi nezasemuva ngesikhathi esifanayo futhi uzibambe phansi imizuzwana engu-3. Lokhu kuzovula noma kuvale i-SandFly.\n\nUngakwazi futhi ukufinyelela lesi sinqamuleli ngaphakathi kwamasethingi akho e-TV.\n\nChofoza okuthi Khetha ukuze uqhubeke.</string>
-  <string name="new_feature_in_talkback_title">Izakhi ezintsha ku-SandFly</string>
+  <string name="new_feature_in_sandfly_title">Izakhi ezintsha ku-SandFly</string>
   <string name="exit_tutorial_title">Uqedile ukubuyekeza?</string>
   <string name="exit_tutorial_content">Ungabuyela kokokufundisa noma nini kumasethingi e-SandFly.</string>
   <string name="exit_onboarding_content">Ungaphinde ubuyele ukuze ubuyekeze izakhi ezintsha noma nini kumasethingi e-SandFly.</string>
   <string name="keep_reviewing_tutorial_button">Gcina ubuyekeza</string>
-  <string name="welcome_to_updated_talkback_title">Siyakwamukela ku-SandFly ebuyekeziwe</string>
+  <string name="welcome_to_updated_sandfly_title">Siyakwamukela ku-SandFly ebuyekeziwe</string>
   <string name="navigation_heading">Ukuzulazula</string>
   <string name="setting_selector_heading">Izilawuli zokufunda</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Ukuze umise kancane noma udlale imidiya kuhlelo lokusebenza levidiyo noma lomculo, thepha kabili ngeminwe emi-2. Izame manje.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Thepha ukuze ufunde ukuthi uyisebenzisa kanjani i-SandFly ngokushesha ngokunyakaza okusha.</string>
   <string name="dump_node_tree_description">Isihlahla se-node siphrintwe kumalogu.</string>
   <string name="report_gesture_description">Nakhu ukunyakaza okwenziwe kamuva, sicela ubike ukuthi yikuphi ukunyakaza okungalungile nokuthi yini elindelekile.</string>
-  <string name="update_welcome_talkback_16.1">Lesi sibuyekezo seSandFly sethula usekelo lokuthi Chaza isikrini ngezilimi ezengeziwe nokunye ukuthuthukiswa kwekhwalithi okwenza kube lula nakakhulu ukusebenzisa iSandFly.\n\nUzofunda kabanzi ngalolu shintsho ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi ngesinye isikhathi kumaSethingi eSandFly &gt; Izakhi ezintsha ku-SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Lesi sibuyekezo seSandFly sethula usekelo lokuthi Chaza isikrini ngezilimi ezengeziwe nokunye ukuthuthukiswa kwekhwalithi okwenza kube lula nakakhulu ukusebenzisa iSandFly.\n\nUzofunda kabanzi ngalolu shintsho ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi ngesinye isikhathi kumasethingi eSandFly bese uya kokuthi Izakhi ezintsha ku-SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">Lesi sibuyekezo seSandFly sethula usekelo lokuthi Chaza isikrini ngezilimi ezengeziwe nokunye ukuthuthukiswa kwekhwalithi okwenza kube lula nakakhulu ukusebenzisa iSandFly.\n\nUzofunda kabanzi ngalolu shintsho ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi ngesinye isikhathi kumaSethingi eSandFly &gt; Izakhi ezintsha ku-SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Lesi sibuyekezo seSandFly sethula usekelo lokuthi Chaza isikrini ngezilimi ezengeziwe nokunye ukuthuthukiswa kwekhwalithi okwenza kube lula nakakhulu ukusebenzisa iSandFly.\n\nUzofunda kabanzi ngalolu shintsho ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi ngesinye isikhathi kumasethingi eSandFly bese uya kokuthi Izakhi ezintsha ku-SandFly.</string>
   <string name="shortcut_for_dictation_title">Isinqamuleli sokuthayipha ngezwi</string>
   <string name="shortcut_for_dictation_content">Ngenkathi usebenzisa iGboard, manje ungasebenzisa ukuthepha kabili kweminwe emibili ukuze uqale noma umise ukuthayipha ngezwi.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Imibala ingachaphazeka, ibonise ngokugqamile,
 &lt;br&gt;Kusuka &lt;font color=\"#db372d\"&gt;kokubomvu okuvuthayo&lt;/font&gt; kuya font color=\"#128937\"&gt;kumbala oluhlaza okotshani&lt;/font&gt; othambile.</string>
-  <string name="update_welcome_talkback_16.2">Lesi sibuyekezo seSandFly sethula \"Imephu esemqoka ethuthukisiwe\" entsha yamakhibhodi angokoqobo, ukusekelwa kwezimemezelo zokufometha umbhalo, kanye nokuhlelwa kabusha kwamasethingi, kanye nokunye ukuthuthukiswa okwenza iSandFly ibe lula ukuyisebenzisa.\n\nUzofunda kabanzi ngalezi zinguquko ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi kamuva kumasethingi eSandFly &gt; Izakhi ezintsha ku-SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Lesi sibuyekezo seSandFly sethula \"Imephu esemqoka ethuthukisiwe\" entsha yamakhibhodi angokoqobo, ukusekelwa kwezimemezelo zokufometha umbhalo, kanye nokuhlelwa kabusha kwamasethingi, kanye nokunye ukuthuthukiswa okwenza iSandFly ibe lula ukuyisebenzisa.\n\nUzofunda kabanzi ngalezi zinguquko ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi kamuva kumasethingi eSandFly bese Izakhi ezintsha ku-SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Lesi sibuyekezo seSandFly sethula \"Imephu esemqoka ethuthukisiwe\" entsha yamakhibhodi angokoqobo, ukusekelwa kwezimemezelo zokufometha umbhalo, kanye nokuhlelwa kabusha kwamasethingi, kanye nokunye ukuthuthukiswa okwenza iSandFly ibe lula ukuyisebenzisa.\n\nUzofunda kabanzi ngalezi zinguquko ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi kamuva kumasethingi eSandFly &gt; Izakhi ezintsha ku-SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Lesi sibuyekezo seSandFly sethula \"Imephu esemqoka ethuthukisiwe\" entsha yamakhibhodi angokoqobo, ukusekelwa kwezimemezelo zokufometha umbhalo, kanye nokuhlelwa kabusha kwamasethingi, kanye nokunye ukuthuthukiswa okwenza iSandFly ibe lula ukuyisebenzisa.\n\nUzofunda kabanzi ngalezi zinguquko ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi kamuva kumasethingi eSandFly bese Izakhi ezintsha ku-SandFly.</string>
   <string name="new_settings_layout_title">Uhlaka lwamasethingi amasha</string>
   <string name="new_settings_layout_text">Amaqembu amasethingi abuyekeziwe ukuze enze izakhi zitholakale kalula. Izigaba zamasethingi amasha nazo ziyatholakala, njengamasethingi ekhibhodi.</string>
   <string name="split_tap_everywhere_title">Thepha ngokuhlukanisa yonke indawo</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Okokufundisa kwekhibhodi</string>
   <string name="keyboard_tutorial_text">ISandFly manje ifaka Isifundo Sekhibhodi esiklanyelwe ukukusiza ufunde izinqamuleli zekhibhodi nemiyalo Yemephu esemqoka ethuthukisiwe uma usebenzisa ikhibhodi engokoqobo. Ukuze ufinyelele okokufundisa, funa lapha: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Isifundo</string>
-  <string name="welcome_to_talkback_title">Siyakwamukela ku-SandFly</string>
-  <string name="talkback_is_on">I-SandFly ivuliwe</string>
-  <string name="talkback_turn_off_description">I-SandFly ifunda okuqukethwe okusesikrinini sakho phezulu futhi ishintsha indlela ukuzulazula okusebenza ngayo kudivayisi yakho. Ukuze uyivale, thepha okuthi “Vala i-SandFly” izikhathi ezingu-2.</string>
-  <string name="turn_off_talkback">Vala i-SandFly</string>
+  <string name="welcome_to_sandfly_title">Siyakwamukela ku-SandFly</string>
+  <string name="sandfly_is_on">I-SandFly ivuliwe</string>
+  <string name="sandfly_turn_off_description">I-SandFly ifunda okuqukethwe okusesikrinini sakho phezulu futhi ishintsha indlela ukuzulazula okusebenza ngayo kudivayisi yakho. Ukuze uyivale, thepha okuthi “Vala i-SandFly” izikhathi ezingu-2.</string>
+  <string name="turn_off_sandfly">Vala i-SandFly</string>
   <string name="tap_again_to_turn_off">Thepha futhi ukuze ucishe</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">ISandFly ifunda okuqukethwe okusesikrinini sakho phezulu futhi ishintsha indlela ukuzulazula okusebenza ngayo kudivayisi yakho. Ukuze uyivale, khetha okuthi \"Vala iSandFly\" noma uyithephe izikhathi ezi-2.</string>
-  <string name="welcome_to_talkback_text">I-SandFly inikeza impendulo ekhulunywayo ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. I-SandFly ingaba wusizo kubantu abanobunzima bokubona isikrini. \n\nUma ufuna ukuvula noma ukuvala ngokushesha i-SandFly usebenzisa izinkinobho zakho zevolumu, ungasetha isinqamuleli kumasethingi we-SandFly &gt; Isinqamuleli se-SandFly.\n\nUma i-SandFly ivuliwe, into efokhasiwe kusikrini ikhulunywa ngokuzwakalayo.\n\nUkuswayiphela kwesokudla kuzoyisa entweni elandelayo, futhi ukuswayiphela kwesobunxele kuzoyisa entweni eyandulele.\n\nSwayiphela kwesokudla manje ukuze uthole inkinobho elandelayo.</string>
-  <string name="welcome_to_talkback_text_tts">I-SandFly inikeza impendulo ekhulunywayo ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. I-SandFly ingaba wusizo kubantu abanobunzima bokubona isikrini. \n\nUma ufuna ukuvula noma ukuvala ngokushesha i-SandFly usebenzisa izinkinobho zakho zevolumu, ungasetha isinqamuleli kumasethingi e-SandFly bese Isinqamuleli se-SandFly.\n\nUma i-SandFly ivuliwe, into ekugxiliswe kuyo esikrinini ikhulunywa ngokuzwakalayo.\n\nUkuswayiphela kwesokudla kuzoyisa entweni elandelayo, futhi ukuswayiphela kwesobunxele kuzoyisa entweni eyandulele.\n\nSwayiphela kwesokudla manje ukuze uthole inkinobho elandelayo.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Swayiphela esandleni sokudla njengamanje ukuze uthole inkinobho elandelayo.</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">ISandFly ifunda okuqukethwe okusesikrinini sakho phezulu futhi ishintsha indlela ukuzulazula okusebenza ngayo kudivayisi yakho. Ukuze uyivale, khetha okuthi \"Vala iSandFly\" noma uyithephe izikhathi ezi-2.</string>
+  <string name="welcome_to_sandfly_text">I-SandFly inikeza impendulo ekhulunywayo ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. I-SandFly ingaba wusizo kubantu abanobunzima bokubona isikrini. \n\nUma ufuna ukuvula noma ukuvala ngokushesha i-SandFly usebenzisa izinkinobho zakho zevolumu, ungasetha isinqamuleli kumasethingi we-SandFly &gt; Isinqamuleli se-SandFly.\n\nUma i-SandFly ivuliwe, into efokhasiwe kusikrini ikhulunywa ngokuzwakalayo.\n\nUkuswayiphela kwesokudla kuzoyisa entweni elandelayo, futhi ukuswayiphela kwesobunxele kuzoyisa entweni eyandulele.\n\nSwayiphela kwesokudla manje ukuze uthole inkinobho elandelayo.</string>
+  <string name="welcome_to_sandfly_text_tts">I-SandFly inikeza impendulo ekhulunywayo ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. I-SandFly ingaba wusizo kubantu abanobunzima bokubona isikrini. \n\nUma ufuna ukuvula noma ukuvala ngokushesha i-SandFly usebenzisa izinkinobho zakho zevolumu, ungasetha isinqamuleli kumasethingi e-SandFly bese Isinqamuleli se-SandFly.\n\nUma i-SandFly ivuliwe, into ekugxiliswe kuyo esikrinini ikhulunywa ngokuzwakalayo.\n\nUkuswayiphela kwesokudla kuzoyisa entweni elandelayo, futhi ukuswayiphela kwesobunxele kuzoyisa entweni eyandulele.\n\nSwayiphela kwesokudla manje ukuze uthole inkinobho elandelayo.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Swayiphela esandleni sokudla njengamanje ukuze uthole inkinobho elandelayo.</string>
   <string name="explore_by_touch_title">Hudula umunwe wakho ukuze uhlole</string>
   <string name="explore_by_touch_text">Ungagxila nasentweni ngokuhudula iminwe yakho ngokuvundla nesikrini.\n\nZama lokhu manje ngokuthinta isikrini bese uhudulela kwinkinobho ephansi ekhoneni elingakwesobunxele kuze kube yilapho uthola khona inkinobho elandelayo.</string>
   <string name="scrolling_title">Skrola ngokuswayiphela phezulu noma phansi ngeminwe engu-2</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Njengoba ubambili, nyusa ivolumu noma wehlise ivolumu ngokuchofoza ukhiye eceleni kwedivayisi yakho</string>
   <string name="adjusting_volume_tail">Uzozwa ivolumu yokufinyelela entsha ngemva kwemizuzwana embalwa.\n\nZama ukulungisa ivolumu yokufinyelela manje.</string>
   <string name="menus_title">Sebenzisa amamenyu nezilawuli</string>
-  <string name="menus_talkback_menu_text">Imenyu ye-SandFly ifaka phakathi amasethingi nezilawuli ongase uzidinge njalo.\n\nVula imenyu ye-SandFly manje ngokuthepha isikrini ngeminwe emi-3.</string>
-  <string name="menus_talkback_menu_text_pre_r">Imenyu ye-SandFly ifaka phakathi amasethingi nezilawuli ongase uzidinge njalo.\n\nVula imenyu ye-SandFly manje ngokuswayiphela phansi bese ngakwesokudla.</string>
+  <string name="menus_sandfly_menu_text">Imenyu ye-SandFly ifaka phakathi amasethingi nezilawuli ongase uzidinge njalo.\n\nVula imenyu ye-SandFly manje ngokuthepha isikrini ngeminwe emi-3.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Imenyu ye-SandFly ifaka phakathi amasethingi nezilawuli ongase uzidinge njalo.\n\nVula imenyu ye-SandFly manje ngokuswayiphela phansi bese ngakwesokudla.</string>
   <string name="menus_selector_text">Lezi zinqamuleli zingakusiza ukuba ushintshe amasethingi ngokushesha, njengokushintsha ukuzulazula kwakho kusukela ezinhlamvini ukuya emazwini noma ukushintsha izinga lenkulumo ye-SandFly.\n\nUkuze ushintshe izilawuli zakho zokufunda ngokushesha, swayiphela kwesobunxele ngeminwe emi-3 noma swayiphela kwesokudla ngeminwe emi-3.\n\nUngenza ngokwezifiso imenyu ye-SandFly kanye nezilawuli zakho zokufunda kamuva kumasethingi we-SandFly.</string>
   <string name="menus_selector_text_pre_r">Lezi zinqamuleli zingakusiza ukuba ushintshe amasethingi ngokushesha, njengokushintsha ukuzulazula kwakho kusukela ezinhlamvini ukuya emazwini noma ukushintsha izinga lenkulumo ye-SandFly.\n\nUkuze uzishintshe ngokushesha izilawuli zakho zokufunda, swaphela phansi bese uphinde uswayiphele phezulu.\n\nUngenza imenyu ye-SandFly ngokwezifiso kanye nezilawuli zakho zokufunda kamuva kumasethingi we-SandFly.</string>
   <string name="all_set_title">Konke kusethiwe!</string>
   <string name="all_set_text">Ulungele ukusebenzisa i-SandFly.\n\nQhubeka nokufunda ngezinye izihloko manje, noma buyekeza lolu lwazi noma kunini kumasethingi we-SandFly.</string>
-  <string name="talkback_tutorial_text">Swayiphela ngakwesokudla ukuze ukhethe isihloko. Ukuze uthole umuzwa ohamba phambili, vula i-SandFly ngaphambi kokuqalisa.</string>
+  <string name="sandfly_tutorial_text">Swayiphela ngakwesokudla ukuze ukhethe isihloko. Ukuze uthole umuzwa ohamba phambili, vula i-SandFly ngaphambi kokuqalisa.</string>
   <string name="basic_navigation_link_text">Ukuzulazula Okuyisisekelo</string>
   <string name="basic_navigation_link_subtext">Hambisa phakathi kwezinto, skrola, sebenzisa amamenyu, nokuningi</string>
   <string name="text_editing_link_text">Ukuhlela umbhalo</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Inkinobho 3</string>
   <string name="button_4">Inkinobho 4</string>
   <string name="activated_view">Kwenziwe kwasebenza i-%1$s</string>
-  <string name="talkback_inactive_title">i-SandFly ivaliwe</string>
-  <string name="talkback_inactive_warning_message">Lokhu kokufundisa kusebenza kahle kakhulu nge-SandFly evuliwe. Ungenza lolu shintsho Kumasethingi.\n\nUma uqhubeka nge-SandFly evaliwe, okunye kokufundisa kungenzeka kungasebenzi njengoba kuhlosiwe.</string>
+  <string name="sandfly_inactive_title">i-SandFly ivaliwe</string>
+  <string name="sandfly_inactive_warning_message">Lokhu kokufundisa kusebenza kahle kakhulu nge-SandFly evuliwe. Ungenza lolu shintsho Kumasethingi.\n\nUma uqhubeka nge-SandFly evaliwe, okunye kokufundisa kungenzeka kungasebenzi njengoba kuhlosiwe.</string>
   <string name="do_not_show_again_check_box">Ungakubonisi lokhu futhi</string>
-  <string name="talkback_inactive_warning_positive_button">Qhubeka noma kunjalo</string>
-  <string name="talkback_inactive_go_to_settings_button">Iya Kumasethingi</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Hlala kokokufundisa</string>
-  <string name="talkback_inactive_exit_tutorial_button">Phuma kokokufundisa</string>
-  <string name="talkback_inactive_not_now_button">Hhayi manje</string>
-  <string name="talkback_inactive_message_practice_gestures">Ukuze uphrakthize ukunyakazisa umzimba, qala uvule iSandFly</string>
-  <string name="talkback_inactive_message_image_description">Ukuzama ukuthola izincazelo zesithombe, qala ngokuvula iSandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Vala okokufundisa</string>
+  <string name="sandfly_inactive_warning_positive_button">Qhubeka noma kunjalo</string>
+  <string name="sandfly_inactive_go_to_settings_button">Iya Kumasethingi</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Hlala kokokufundisa</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Phuma kokokufundisa</string>
+  <string name="sandfly_inactive_not_now_button">Hhayi manje</string>
+  <string name="sandfly_inactive_message_practice_gestures">Ukuze uphrakthize ukunyakazisa umzimba, qala uvule iSandFly</string>
+  <string name="sandfly_inactive_message_image_description">Ukuzama ukuthola izincazelo zesithombe, qala ngokuvula iSandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Vala okokufundisa</string>
   <string name="wear_training_welcome_paragraph">Uma i-SandFly ivuliwe, into egxilile kusikrini iyakhulunywa ngokuzwakalayo.\n\nUkuswayipha kwesokudla kuya entweni elandelayo. Ukuswayipha kwesokunxele kuya entweni edlule.\n\nSwayiphela kwesokudla manje uze uthole inkinobho elandelayo.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Swayiphela phezulu noma phansi ngeminwe engu-%1$d.</string>
   <string name="wear_training_go_back_title">Iya emuva</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Swayiphela kwesokudla bese phezulu</string>
   <string name="wear_training_volume_down_title">Nciphisa ivolumu</string>
   <string name="wear_training_volume_down_text">Swayiphela kwesokudla bese uya phansi</string>
-  <string name="wear_training_open_talkback_menu_title">Vula imenyu ye-SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">Ukuze uvule amasethingi nezilawuli ongase uzidinge kaningi, swayiphela phansi bese kwesokudla</string>
+  <string name="wear_training_open_sandfly_menu_title">Vula imenyu ye-SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">Ukuze uvule amasethingi nezilawuli ongase uzidinge kaningi, swayiphela phansi bese kwesokudla</string>
   <string name="wear_training_typing_title">Ukuthayipha</string>
   <string name="wear_training_typing_text1">Ukuze uthayiphe ngekhibhodi, hambisa umunwe wakho phezu kwekhibhodi. Uma uzwa uhlamvu ofuna ukulithayipha, phakamisa umunwe wakho</string>
   <string name="wear_training_typing_text2">Ukuze ufihle ikhibhodi futhi uhlole okufakiwe, swayipha ngeminwe emibili uye phansi usuka phezulu esikrinini sakho.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Imodi yokubhrawuza esmathi</string>
   <string name="summary_smart_browse_mode">Ivula noma ivale ngokuzenzakalelayo imodi yokubhrawuza ngokusekelwe entweni okuyo. Lokhu kuvumelanisa ukugxila kokungenayo okunokugxila kweSandFly.</string>
   <string name="typing_echo_change_visual_feedback">Imisindo yekhibhodi ebonakalayo: %1$s</string>
-  <string name="talkback_turn_off_title">Vala iSandFly?</string>
-  <string name="talkback_turn_off_button">Vala</string>
-  <string name="talkback_keep_on_button">Qhubeka</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Vala iSandFly?</string>
+  <string name="sandfly_turn_off_button">Vala</string>
+  <string name="sandfly_keep_on_button">Qhubeka</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Vala</string>
-  <string name="talkback_label">ISandFly</string>
+  <string name="sandfly_label">ISandFly</string>
     <string name="title_pref_tts_engine">Injini yombhalo-kuya-inkulumo</string>
     <string name="title_pref_system_tts_settings">Izilungiselelo zesistimu zokuguqula umbhalo ube inkulumo</string>
     <string name="title_selector_vertical_navigation">Ukuzulazula okuqondile</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">Amasethingi weSandFly bese kuba Ukuzulazula</string>
     <string name="shortcut_reserved_for_vibration_watch">Igcinelwe i-Vibration Watch ngaphansi kokuthi Ukunyakaza</string>
     <string name="speech_control_ask_text">Ingasho umbhalo ngezwi lakho le-SandFly. Ungashintsha lokhu ngaphansi kokuthi Amasethingi, Inkulumo, Vumela ezinye izinhlelo zokusebenza zikhulume.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">ISandFly ivuliwe. Beka iminwe emi-2 esikrinini imizuzwana emi-5 ukuze uvale. Ukuze uyeke ukubonisa lo myalezo, vala okuthi Amasethingi weSandFly &gt; Misa isikhashana futhi uvale &gt; Bonisa imiyalelo yokuvala iSandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">ISandFly ivuliwe. Beka iminwe emi-2 esikrinini imizuzwana emi-5 ukuze uvale. Ukuze uyeke ukubonisa lo myalezo, vala okuthi Amasethingi weSandFly &gt; Misa isikhashana futhi uvale &gt; Bonisa imiyalelo yokuvala iSandFly.</string>
     <string name="tutorial_link">Amasethingi weSandFly &gt; Usizo nempendulo &gt; Okokufundisa kwe-SandFly</string>
     <string name="tutorial_link_tts">Amasethingi weSandFly bese kuba Usizo nempendulo bese kuba Okokufundisa kwe-SandFly</string>
   <string name="shortcut_add_to_clipboard">Engeza kubhodi yokunamathisela</string>

@@ -168,7 +168,7 @@ class WordCorrectionEval {
     val file =
       listOf(
           "src/phone/assets/word_lists/en_us.txt",
-          "talkback/src/phone/assets/word_lists/en_us.txt",
+          "screenreader/src/phone/assets/word_lists/en_us.txt",
         )
         .map(::File)
         .first { it.exists() }

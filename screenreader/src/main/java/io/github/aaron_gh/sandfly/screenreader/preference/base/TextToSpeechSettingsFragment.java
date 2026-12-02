@@ -13,7 +13,7 @@ import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
 import io.github.aaron_gh.sandfly.screenreader.speech.SlowerRepeat;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.notifications.VoiceChoices;
@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.IntFunction;
 
-public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
+public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
 
   private static final int[] SEEK_BAR_KEYS = {
     R.string.pref_speech_volume_seekbar_key_int,
@@ -125,7 +125,7 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
     setUpPopupVoice();
 
     boolean serviceActive =
-        TalkBackService.getServiceState() == ServiceStateListener.SERVICE_STATE_ACTIVE;
+        SandFlyService.getServiceState() == ServiceStateListener.SERVICE_STATE_ACTIVE;
     for (int keyResId : SEEK_BAR_KEYS) {
       setEnabled(requireContext(), keyResId, serviceActive);
     }
@@ -333,7 +333,7 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
       return;
     }
 
-    Intent intent = new Intent(TalkBackService.INTENT_TTS_SETTINGS);
+    Intent intent = new Intent(SandFlyService.INTENT_TTS_SETTINGS);
     if (FormFactorUtils.isAndroidTv()
         || !SettingsUtils.allowLinksOutOfSettings(requireContext())
         || !PreferenceSettingsUtils.canHandleIntent(requireContext(), intent)) {

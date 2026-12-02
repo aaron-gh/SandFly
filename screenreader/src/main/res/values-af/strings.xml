@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Wanneer SandFly aan is, verskaf dit gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. Dit kan nuttig wees vir mense wat blind of swaksiende is.\n\nNavigeer só met SandFly:\n• Swiep regs of links om tussen items te beweeg\n• Dubbeltik om ’n item te aktiveer\n• Sleep met twee vingers om te rollees\n\nSkakel SandFly só af:\n• Tik op die skakelaar. Jy sal ’n buitelyn sien. Dubbeltik op die skakelaar.\n• Tik op OK in die bevestigingboodskap. Dubbeltik dan op OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Wanneer SandFly aan is, gee dit vir jou gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. SandFly is bedoel vir situasies of mense wat sukkel om die skerm te sien.<br><br><b>Gebruik SandFly só</b><br>• Swiep regs of links om tussen items te beweeg<br>• Dubbeltik om ’n item te aktiveer<br>• Sleep 2 vingers om te rollees<br><b>Skakel SandFly só af</b><br>1. Tik op <b>Gebruik SandFly</b> in Instellings. Daar sal ’n buitelyn wees. Dubbeltik daarop.<br>2. Tik op <b>Stop</b> in die bevestigingboodskap. Daar sal ’n buitelyn wees. Dubbeltik daarop.]]></string>
-  <string name="talkback_service_summary">Gebruik ’n skermleser om items hardop gesê te hoor</string>
-  <string name="talkback_preferences_title">SandFly-instellings</string>
+  <string name="sandfly_service_description">Wanneer SandFly aan is, verskaf dit gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. Dit kan nuttig wees vir mense wat blind of swaksiende is.\n\nNavigeer só met SandFly:\n• Swiep regs of links om tussen items te beweeg\n• Dubbeltik om ’n item te aktiveer\n• Sleep met twee vingers om te rollees\n\nSkakel SandFly só af:\n• Tik op die skakelaar. Jy sal ’n buitelyn sien. Dubbeltik op die skakelaar.\n• Tik op OK in die bevestigingboodskap. Dubbeltik dan op OK.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Wanneer SandFly aan is, gee dit vir jou gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. SandFly is bedoel vir situasies of mense wat sukkel om die skerm te sien.<br><br><b>Gebruik SandFly só</b><br>• Swiep regs of links om tussen items te beweeg<br>• Dubbeltik om ’n item te aktiveer<br>• Sleep 2 vingers om te rollees<br><b>Skakel SandFly só af</b><br>1. Tik op <b>Gebruik SandFly</b> in Instellings. Daar sal ’n buitelyn wees. Dubbeltik daarop.<br>2. Tik op <b>Stop</b> in die bevestigingboodskap. Daar sal ’n buitelyn wees. Dubbeltik daarop.]]></string>
+  <string name="sandfly_service_summary">Gebruik ’n skermleser om items hardop gesê te hoor</string>
+  <string name="sandfly_preferences_title">SandFly-instellings</string>
   <string name="tts_preferences_title">Teks-na-spraak</string>
   <string name="language_options">Tale</string>
   <string name="spoken_language">Gesproke taal</string>
   <string name="actions">Handelinge</string>
   <string name="system_actions">Stelselhandelinge</string>
-  <string name="talkback_preferences_subtitle">Weergawe %1$s</string>
+  <string name="sandfly_preferences_subtitle">Weergawe %1$s</string>
   <string name="label_manager_summary_title">Bestuur gepasmaakte etikette</string>
   <string name="label_manager_package_title">Bestuur etikette vir %1$s</string>
   <string name="manage_label">Bestuur etiket</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Gevorderde instellings</string>
   <string name="title_pref_show_exit_watermark">Wys instruksies om SandFly af te skakel</string>
   <string name="summary_pref_show_exit_watermark">Wys hoe om SandFly af te skakel wanneer dit aanskakel</string>
-  <string name="talkback_exit_watermark_text">SandFly is aan. Hou 2 vingers vir 5 sekondes op die skerm om dit af te skakel. Tik met 3 vingers om die SandFly-kieslys oop te maak om op te hou om hierdie boodskap te wys.</string>
-  <string name="talkback_exit_watermark_hint_text">Wys tans banier wat aandui dat SandFly aan is. Hou 2 vingers op die skerm vir 5 sekondes om SandFly af te skakel. Gaan na SandFly-instellings om dié banier te verwyder.</string>
+  <string name="sandfly_exit_watermark_text">SandFly is aan. Hou 2 vingers vir 5 sekondes op die skerm om dit af te skakel. Tik met 3 vingers om die SandFly-kieslys oop te maak om op te hou om hierdie boodskap te wys.</string>
+  <string name="sandfly_exit_watermark_hint_text">Wys tans banier wat aandui dat SandFly aan is. Hou 2 vingers op die skerm vir 5 sekondes om SandFly af te skakel. Gaan na SandFly-instellings om dié banier te verwyder.</string>
   <string name="reset_gesture_settings_title">Stel gebaarinstellings terug</string>
   <string name="one_finger_gestures_title">1 vinger</string>
   <string name="one_finger_back_forth_gestures_title">1 vinger heen en weer</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Wys lys skakels</string>
   <string name="keycombo_menu_other_show_control_list">Wys lys kontroles</string>
   <string name="keycombo_menu_other_show_table_list">Wys lys tabelle</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Wys SandFly-kieslys</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Wys SandFly-kieslys</string>
   <string name="keycombo_menu_other_custom_actions">Wys handelinge</string>
   <string name="keycombo_menu_other_language_options">Wys geïnstalleerde tale</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Kopieer laaste gesproke frase</string>
   <string name="keycombo_menu_other_open_tts_settings">Maak teks-na-spraak-instellings oop</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Maak SandFly-instellings oop</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Maak SandFly-instellings oop</string>
   <string name="keycombo_menu_other_report_issue">Stuur terugvoer</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Siklustikeggo</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Wys kortpadsleutelslys</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Volgorde van itembesonderhede</string>
   <string name="pref_time_feedback_format_title">Tydformaat</string>
   <string name="title_pref_latency_reduction">Verminder vertraging</string>
-  <string name="talkback_latency_reduction_summary">Laat SandFly vinniger reageer nadat jy aan die skerm raak</string>
+  <string name="sandfly_latency_reduction_summary">Laat SandFly vinniger reageer nadat jy aan die skerm raak</string>
   <string name="summary_pref_intonation">Sê letters wat uitgevee word in ’n hoër stemtoon</string>
   <string name="title_pref_brailledisplay">Brailleskerm</string>
   <string name="title_pref_brailleime">Braille-sleutelbord</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Tikfokusvertraging</string>
   <string name="message_pref_touch_explore_latency">’n Korter vertraging laat SandFly gouer praat nadat jy aan die sleutelbord raak.\n\nKies ’n vertraging</string>
   <string name="title_pref_touch_focus_timeout">Fokusvertraging</string>
-  <string name="title_pref_talkback_gesture_detection">Hanteer gebare in SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Skakel SandFly af en dan weer aan om die instelling te aktiveer.</string>
+  <string name="title_pref_sandfly_gesture_detection">Hanteer gebare in SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Skakel SandFly af en dan weer aan om die instelling te aktiveer.</string>
   <string name="title_pref_auto_image_captioning">Outomatiese beskrywings</string>
   <string name="title_pref_gemini_settings">Gemini-instellings</string>
   <string name="title_pref_gemini_enabled">Gemini-stemopdragte</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Kennisgewings</string>
   <string name="shortcut_quick_settings">Kitsinstellings</string>
   <string name="shortcut_show_custom_actions">Wys gepasmaakte handelinge</string>
-  <string name="shortcut_talkback_breakout">Maak SandFly-kieslys oop</string>
+  <string name="shortcut_sandfly_breakout">Maak SandFly-kieslys oop</string>
   <string name="shortcut_pause_or_resume_feedback">Onderbreek of hervat spraak</string>
   <string name="shortcut_toggle_voice_feedback">Skakel spraak aan of af</string>
   <string name="shortcut_read_from_top">Lees van bo af</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktiveer</string>
   <string name="shortcut_perform_double_click_action">Dubbelklik</string>
   <string name="shortcut_perform_long_click_action">Raak en hou</string>
-  <string name="talkback_menu_title">SandFly-kieslys</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Meer kieslysopsies is beskikbaar na jy opstelling voltooi het of jou toestel ontsluit het</string>
-  <string name="talkback_menu_title_content_description">SandFly-kieslys. Swiep regs om opsies in die SandFly-kieslys te verken\n\nGebruik 2 vingers om links of regs van die rand van jou skerm af te swiep om terug te gaan na die tutoriaal.</string>
+  <string name="sandfly_menu_title">SandFly-kieslys</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Meer kieslysopsies is beskikbaar na jy opstelling voltooi het of jou toestel ontsluit het</string>
+  <string name="sandfly_menu_title_content_description">SandFly-kieslys. Swiep regs om opsies in die SandFly-kieslys te verken\n\nGebruik 2 vingers om links of regs van die rand van jou skerm af te swiep om terug te gaan na die tutoriaal.</string>
   <string name="shortcut_show_language_options">Verander gesproke taal</string>
   <string name="shortcut_select_next_setting">Volgende leeskontrole</string>
   <string name="shortcut_select_previous_setting">Vorige leeskontrole</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Kitsskermsoek</string>
   <string name="title_show_voice_commands">Stemopdragte</string>
   <string name="title_show_keyboard_shortcuts">Kortpadsleutels</string>
-  <string name="talkback_show_talkback_settings">SandFly-instellings</string>
+  <string name="sandfly_show_sandfly_settings">SandFly-instellings</string>
   <string name="title_show_braille_display_settings">Brailleskerm-instellings</string>
   <string name="title_granularity_default">Versteknavigasie</string>
   <string name="title_action_dismiss">Maak toe</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Versteek die skerm sodat dit nie op openbare plekke vir ander mense sigbaar is nie. Stel skerm terug na normale toestand.</string>
   <string name="summary_control_speak_time">Verander of die tyd hardop gelees word wanneer jy die skerm aanskakel</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Maak lys kortpadsleutels oop</string>
-  <string name="summary_talkback_preferences">Maak SandFly-instellings oop</string>
+  <string name="summary_sandfly_preferences">Maak SandFly-instellings oop</string>
   <string name="summary_braile_display_preferences">Maak brailleskerminstellings oop</string>
   <string name="summary_system_actions">Gaan na alle programme en Kitsinstellings</string>
   <string name="summary_tts_settings">Maak teks-na-spraak-instellings oop</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">’n Korter vertraging laat SandFly gouer praat nadat jy aan die skerm raak</string>
   <string name="message_pref_typing_method_prefix">Kies “Hou vinger om enige sleutel te kies, en lig dan op” vir die laagste vertraging wanneer jy tik.</string>
   <string name="message_pref_typing_method_postfix">Jy kan ook enige tyd verdeelde tik gebruik om te tik. Om dit te doen, moet jy een vinger hou om enige sleutel te kies, en ’n ander vinger gebruik om op die skerm te tik.</string>
-  <string name="title_pref_talkback_speech_rate">Spraaktempo</string>
+  <string name="title_pref_sandfly_speech_rate">Spraaktempo</string>
   <string name="title_pref_selector_adjustable_widget_slider">Verstel glyer</string>
   <string name="title_pref_selector_typo_granularity">Proeflees</string>
   <string name="hint_no_typo_found">Geen tikfout is gevind nie.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Deursoek skakels</string>
   <string name="screen_search_hint_type_search_controls">Deursoek kontroles</string>
   <string name="screen_search_hint_type_search_tables">Deursoek tabelle</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Die kennisgewingkanaal van SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Die kennisgewingkanaal van SandFly</string>
   <string name="speech_pitch_maximum">Hoogste spraaktoonhoogte</string>
   <string name="speech_pitch_minimum">Laagste spraaktoonhoogte</string>
   <string name="reset_speech_rate_and_pitch">Stel spraaktempo en toonhoogte terug</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Gebruik die sirkelvormige rigtingknoppie boaan jou afstandbeheerder om op die skerm rond te beweeg. Druk die middel van die rigtingknoppie boaan jou afstandbeheerder om te kies\n\nDie terugknoppie is in die tweede ry aan die linkerkant. Die stemassistentknoppie is aan die regterkant.\n\nDie tuisknoppie is in die derde ry aan die linkerkant. Die dempknoppie is aan die regterkant.\n\nDie YouTube-kortpad is in die vierde ry aan die linkerkant. Die Netflix-kortpad is aan die regterkant.\n\nDaar is twee klein knoppies in die onderste ry. Die linkerknoppie is die aan/af-skakelaar. Die regterknoppie sal jou TV se invoerkieslys oopmaak.\n\nDie volumeknoppies is aan die regterkant van die afstandbeheerder geleë.\n\nDruk Kies om voort te gaan.</string>
   <string name="tv_training_shortcut_step_title">SandFly-kortpad</string>
   <string name="tv_training_shortcut_step_summary">Druk die af- en terugknoppie tegelyk en hou hulle 3 sekondes lank in om toegang tot die SandFly-kortpad te kry. Dit sal SandFly óf aanskakel, óf afskakel.\n\nJy kan hierdie kortpad ook in jou TV-instellings kry.\n\nDruk Kies om voort te gaan.</string>
-  <string name="new_feature_in_talkback_title">Nuwe kenmerke in SandFly</string>
+  <string name="new_feature_in_sandfly_title">Nuwe kenmerke in SandFly</string>
   <string name="exit_tutorial_title">Voltooi hersiening?</string>
   <string name="exit_tutorial_content">Jy kan enige tyd in SandFly-instellings na die tutoriaal toe terugkom.</string>
   <string name="exit_onboarding_content">Jy kan enige tyd terugkom om nuwe kenmerke in SandFly-instellings na te gaan.</string>
   <string name="keep_reviewing_tutorial_button">Hou aan hersien</string>
-  <string name="welcome_to_updated_talkback_title">Welkom by die opgedateerde SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Welkom by die opgedateerde SandFly</string>
   <string name="navigation_heading">Navigasie</string>
   <string name="setting_selector_heading">Leeskontroles</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Dubbeltik met 2 vingers om media in ’n video- of musiekprogram te onderbreek of te speel. Probeer dit nou.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Tik om uit te vind hoe om SandFly vinniger met nuwe gebare te gebruik.</string>
   <string name="dump_node_tree_description">Nodusboom is na loglêers gedruk.`</string>
   <string name="report_gesture_description">Hier is gebare wat onlangs uitgevoer is. Meld asseblief aan watter gebaar verkeerd is en wat verwag word.</string>
-  <string name="update_welcome_talkback_16.1">Hierdie SandFly-opdatering stel ondersteuning vir Beskryf Skerm in meer tale en ander gehalteverbeterings bekend wat dit makliker maak om SandFly te gebruik.\n\nJy sal op die volgende paar skerms meer oor hierdie veranderinge uitvind.\n\nJy kan hierdie inligting later hersien in SandFly-instellings &gt; Nuwe kenmerke in SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Hierdie SandFly-opdatering stel ondersteuning vir Beskryf Skerm in meer tale en ander gehalteverbeterings bekend wat SandFly makliker maak om te gebruik.\n\nJy sal op die volgende paar skerms meer oor hierdie veranderinge uitvind.\n\nJy kan hierdie inligting later hersien in SandFly-instellings en dan Nuwe kenmerke in SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">Hierdie SandFly-opdatering stel ondersteuning vir Beskryf Skerm in meer tale en ander gehalteverbeterings bekend wat dit makliker maak om SandFly te gebruik.\n\nJy sal op die volgende paar skerms meer oor hierdie veranderinge uitvind.\n\nJy kan hierdie inligting later hersien in SandFly-instellings &gt; Nuwe kenmerke in SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Hierdie SandFly-opdatering stel ondersteuning vir Beskryf Skerm in meer tale en ander gehalteverbeterings bekend wat SandFly makliker maak om te gebruik.\n\nJy sal op die volgende paar skerms meer oor hierdie veranderinge uitvind.\n\nJy kan hierdie inligting later hersien in SandFly-instellings en dan Nuwe kenmerke in SandFly.</string>
   <string name="shortcut_for_dictation_title">Kortpad vir steminvoer</string>
   <string name="shortcut_for_dictation_content">Jy kan nou terwyl jy Gboard gebruik ’n dubbeltik met twee vingers gebruik om steminvoer te begin of te stop.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Kleure is helder, hulle skiet en hulle spat,
 &lt;br&gt;Van &lt;font color=\"#db372d\"&gt;helderrooi&lt;/font&gt; tot &lt;font color=\"#128937\"&gt;appelgroen&lt;/font&gt;, elke kleur is ’n skat.</string>
-  <string name="update_welcome_talkback_16.2">Hierdie SandFly-opdatering stel ’n nuwe “verbeterde sleutelkaart” vir fisiese sleutelborde, steun vir teksformateringaankondigings, en ’n herontwerpte instellingsuitleg bekend, saam met ander verbeterings om SandFly makliker te maak om te gebruik.\n\nJy sal op die volgende paar skerms meer inligting oor hierdie veranderinge kry.\n\nJy kan hierdie inligting later nagaan in SandFly-instellings &gt; Nuwe kenmerke in SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Hierdie SandFly-opdatering stel ’n nuwe “verbeterde sleutelkaart” vir fisiese sleutelborde, steun vir teksformateringaankondigings, en ’n herontwerpte instellingsuitleg bekend, saam met ander verbeterings om SandFly makliker te maak om te gebruik.\n\nJy sal op die volgende paar skerms meer inligting oor hierdie veranderinge kry.\n\nJy kan hierdie inligting later nagaan in SandFly-instellings en dan Nuwe kenmerke in SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Hierdie SandFly-opdatering stel ’n nuwe “verbeterde sleutelkaart” vir fisiese sleutelborde, steun vir teksformateringaankondigings, en ’n herontwerpte instellingsuitleg bekend, saam met ander verbeterings om SandFly makliker te maak om te gebruik.\n\nJy sal op die volgende paar skerms meer inligting oor hierdie veranderinge kry.\n\nJy kan hierdie inligting later nagaan in SandFly-instellings &gt; Nuwe kenmerke in SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Hierdie SandFly-opdatering stel ’n nuwe “verbeterde sleutelkaart” vir fisiese sleutelborde, steun vir teksformateringaankondigings, en ’n herontwerpte instellingsuitleg bekend, saam met ander verbeterings om SandFly makliker te maak om te gebruik.\n\nJy sal op die volgende paar skerms meer inligting oor hierdie veranderinge kry.\n\nJy kan hierdie inligting later nagaan in SandFly-instellings en dan Nuwe kenmerke in SandFly.</string>
   <string name="new_settings_layout_title">Nuwe instellingsuitleg</string>
   <string name="new_settings_layout_text">Instellingsgroepe is opgedateer om dit makliker te maak om kenmerke te kry. Nuwe instellingskategorieë is ook beskikbaar, soos sleutelbordinstellings.</string>
   <string name="split_tap_everywhere_title">Verdeelde tik oral</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Sleutelbordtutoriaal</string>
   <string name="keyboard_tutorial_text">SandFly sluit nou ’n sleutelbordtutoriaal in wat ontwerp is om jou te help om die kortpadsleutels en opdragte vir die verbeterde sleutelkaart te leer wanneer jy ’n fisiese sleutelbord gebruik. Navigeer na <xliff:g id="settings_path">%1$s</xliff:g> om toegang tot die tutoriaal te kry.</string>
   <string name="tutorial_entry_point_title">Tutoriaal</string>
-  <string name="welcome_to_talkback_title">Welkom by SandFly</string>
-  <string name="talkback_is_on">SandFly is aan</string>
-  <string name="talkback_turn_off_description">SandFly lees inhoud op jou skerm hardop en verander hoe navigasie op jou toestel werk. Tik 2 keer op “Skakel Talkback af” om dit af te skakel.</string>
-  <string name="turn_off_talkback">Skakel SandFly af</string>
+  <string name="welcome_to_sandfly_title">Welkom by SandFly</string>
+  <string name="sandfly_is_on">SandFly is aan</string>
+  <string name="sandfly_turn_off_description">SandFly lees inhoud op jou skerm hardop en verander hoe navigasie op jou toestel werk. Tik 2 keer op “Skakel Talkback af” om dit af te skakel.</string>
+  <string name="turn_off_sandfly">Skakel SandFly af</string>
   <string name="tap_again_to_turn_off">Tik weer om af te skakel</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly lees inhoud op jou skerm hardop en verander hoe navigasie op jou toestel werk. Kies “Skakel SandFly af” of tik 2 keer daarop om dit af te skakel.</string>
-  <string name="welcome_to_talkback_text">SandFly verskaf gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. SandFly kan nuttig wees vir mense wat sukkel om die skerm te sien. \n\nAs jy SandFly vinnig met jou volumesleutels wil aan- of afskakel, kan jy ’n kortpad opstel in SandFly-instellings &gt; SandFly-kortpad.\n\nWanneer SandFly aan is, word die fokusitem op die skerm hardop gesê.\n\nSwiep regs om na die volgende item toe te beweeg en swiep links om na die vorige item toe te beweeg.\n\nSwiep nou regs om die volgende knoppie te kry.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly verskaf gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. SandFly kan nuttig wees vir mense wat sukkel om die skerm te sien. \n\nAs jy SandFly vinnig met jou volumesleutels wil aan- of afskakel, kan jy ’n kortpad opstel in SandFly-instellings en dan SandFly-kortpad.\n\nWanneer SandFly aan is, word die fokusitem op die skerm hardop gesê.\n\nSwiep regs om na die volgende item toe te beweeg, en swiep links om na die vorige item toe te beweeg.\n\nSwiep nou regs om die volgende knoppie te kry.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Swiep nou regs om die volgende knoppie te kry</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly lees inhoud op jou skerm hardop en verander hoe navigasie op jou toestel werk. Kies “Skakel SandFly af” of tik 2 keer daarop om dit af te skakel.</string>
+  <string name="welcome_to_sandfly_text">SandFly verskaf gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. SandFly kan nuttig wees vir mense wat sukkel om die skerm te sien. \n\nAs jy SandFly vinnig met jou volumesleutels wil aan- of afskakel, kan jy ’n kortpad opstel in SandFly-instellings &gt; SandFly-kortpad.\n\nWanneer SandFly aan is, word die fokusitem op die skerm hardop gesê.\n\nSwiep regs om na die volgende item toe te beweeg en swiep links om na die vorige item toe te beweeg.\n\nSwiep nou regs om die volgende knoppie te kry.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly verskaf gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. SandFly kan nuttig wees vir mense wat sukkel om die skerm te sien. \n\nAs jy SandFly vinnig met jou volumesleutels wil aan- of afskakel, kan jy ’n kortpad opstel in SandFly-instellings en dan SandFly-kortpad.\n\nWanneer SandFly aan is, word die fokusitem op die skerm hardop gesê.\n\nSwiep regs om na die volgende item toe te beweeg, en swiep links om na die vorige item toe te beweeg.\n\nSwiep nou regs om die volgende knoppie te kry.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Swiep nou regs om die volgende knoppie te kry</string>
   <string name="explore_by_touch_title">Sleep jou vinger om te verken</string>
   <string name="explore_by_touch_text">Jy kan ook op ’n item fokus deur jou vinger oor die skerm te sleep.\n\nProbeer dit nou deur aan die skerm te raak en jou vinger na die hoek onder links te sleep totdat jy die “Volgende”-knoppie kry.</string>
   <string name="scrolling_title">Rollees deur met 2 vingers op of af te swiep</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Terwyl jy hou, druk die volume-harder- of volume-sagter-knoppie aan die kant van jou toestel</string>
   <string name="adjusting_volume_tail">Jy sal na ’n paar sekondes die nuwe toeganklikheidvolume hoor.\n\nProbeer nou om die toeganklikheidvolume te verstel.</string>
   <string name="menus_title">Gebruik kieslyste en kontroles</string>
-  <string name="menus_talkback_menu_text">Die SandFly-kieslys sluit instellings en kontroles in wat jy dalk dikwels nodig sal hê.\n\nTik met 3 vingers op die skerm om die SandFly-kieslys nou oop te maak.</string>
-  <string name="menus_talkback_menu_text_pre_r">Die SandFly-kieslys sluit instellings en kontroles in wat jy dalk dikwels nodig sal hê.\n\nSwiep af en dan regs om die SandFly-kieslys nou oop te maak.</string>
+  <string name="menus_sandfly_menu_text">Die SandFly-kieslys sluit instellings en kontroles in wat jy dalk dikwels nodig sal hê.\n\nTik met 3 vingers op die skerm om die SandFly-kieslys nou oop te maak.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Die SandFly-kieslys sluit instellings en kontroles in wat jy dalk dikwels nodig sal hê.\n\nSwiep af en dan regs om die SandFly-kieslys nou oop te maak.</string>
   <string name="menus_selector_text">Hierdie kortpaaie help jou om instellings vinnig te verander, soos om jou navigasie van karakters na woorde toe oor te skakel of SandFly se spraakkoers te verander.\n\nSwiep links of regs met 3 vingers om jou leeskontroles vinnig te verander.\n\nJy kan die SandFly-kieslys en jou leeskontroles later in SandFly-instellings pasmaak.</string>
   <string name="menus_selector_text_pre_r">Hierdie kortpaaie help jou om instellings vinnig te verander, soos om jou navigasie van karakters na woorde toe oor te skakel of SandFly se spraakkoers te verander.\n\nSwiep af en dan weer op om jou leeskontroles vinnig te verander.\n\nJy kan die SandFly-kieslys en jou leeskontroles later in SandFly-instellings pasmaak.</string>
   <string name="all_set_title">Gereed!</string>
   <string name="all_set_text">Jy is gereed om SandFly te gebruik.\n\nHou aan om meer oor ander onderwerpe uit te vind, of gaan hierdie inligting enige tyd in SandFly-instellings na.</string>
-  <string name="talkback_tutorial_text">Swiep regs om ’n onderwerp te kies. Skakel SandFly aan voor jy begin om die beste ervaring te geniet.</string>
+  <string name="sandfly_tutorial_text">Swiep regs om ’n onderwerp te kies. Skakel SandFly aan voor jy begin om die beste ervaring te geniet.</string>
   <string name="basic_navigation_link_text">Basiese navigasie</string>
   <string name="basic_navigation_link_subtext">Beweeg tussen items, rollees, gebruik kieslyste, en meer</string>
   <string name="text_editing_link_text">Teksredigering</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Knoppie 3</string>
   <string name="button_4">Knoppie 4</string>
   <string name="activated_view">Het %1$s geaktiveer</string>
-  <string name="talkback_inactive_title">SandFly is af</string>
-  <string name="talkback_inactive_warning_message">Hierdie tutoriaal werk die beste wanneer SandFly aan is. Jy kan hierdie verandering in Instellings maak.\n\nAs jy voortgaan met SandFly wat af is, sal sekere dele van die tutoriaal dalk nie werk soos bedoel nie.</string>
+  <string name="sandfly_inactive_title">SandFly is af</string>
+  <string name="sandfly_inactive_warning_message">Hierdie tutoriaal werk die beste wanneer SandFly aan is. Jy kan hierdie verandering in Instellings maak.\n\nAs jy voortgaan met SandFly wat af is, sal sekere dele van die tutoriaal dalk nie werk soos bedoel nie.</string>
   <string name="do_not_show_again_check_box">Moenie dit weer wys nie</string>
-  <string name="talkback_inactive_warning_positive_button">Gaan in elk geval voort</string>
-  <string name="talkback_inactive_go_to_settings_button">Gaan na Instellings</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Bly in tutoriaal</string>
-  <string name="talkback_inactive_exit_tutorial_button">Verlaat tutoriaal</string>
-  <string name="talkback_inactive_not_now_button">Nie nou nie</string>
-  <string name="talkback_inactive_message_practice_gestures">Skakel eers SandFly aan om gebare te oefen</string>
-  <string name="talkback_inactive_message_image_description">Skakel eers SandFly aan om prentbeskrywings te probeer kry</string>
-  <string name="talkback_inactive_close_tutorial_button">Maak tutoriaal toe</string>
+  <string name="sandfly_inactive_warning_positive_button">Gaan in elk geval voort</string>
+  <string name="sandfly_inactive_go_to_settings_button">Gaan na Instellings</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Bly in tutoriaal</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Verlaat tutoriaal</string>
+  <string name="sandfly_inactive_not_now_button">Nie nou nie</string>
+  <string name="sandfly_inactive_message_practice_gestures">Skakel eers SandFly aan om gebare te oefen</string>
+  <string name="sandfly_inactive_message_image_description">Skakel eers SandFly aan om prentbeskrywings te probeer kry</string>
+  <string name="sandfly_inactive_close_tutorial_button">Maak tutoriaal toe</string>
   <string name="wear_training_welcome_paragraph">Wanneer SandFly aan is, word die fokusitem op die skerm hardop gesê.\n\nAs jy regs swiep, gaan jy na die volgende item toe. As jy links swiep, gaan jy na die vorige item toe.\n\nSwiep nou regs om die volgende knoppie te kry.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Swiep op of af met %1$d vingers.</string>
   <string name="wear_training_go_back_title">Gaan terug</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Swiep regs en dan op</string>
   <string name="wear_training_volume_down_title">Stel volume sagter</string>
   <string name="wear_training_volume_down_text">Swiep regs en dan af</string>
-  <string name="wear_training_open_talkback_menu_title">Maak SandFly-kieslys oop</string>
-  <string name="wear_training_open_talkback_menu_text">Swiep af en dan regs om instellings en kontroles wat jy gereeld nodig het, oop te maak</string>
+  <string name="wear_training_open_sandfly_menu_title">Maak SandFly-kieslys oop</string>
+  <string name="wear_training_open_sandfly_menu_text">Swiep af en dan regs om instellings en kontroles wat jy gereeld nodig het, oop te maak</string>
   <string name="wear_training_typing_title">Tik</string>
   <string name="wear_training_typing_text1">Beweeg jou vinger oor die sleutelbord om met sleutelbord te tik. Lig jou vinger op wanneer jy die letter hoor wat jy wil tik.</string>
   <string name="wear_training_typing_text2">Swiep met 2 vingers af vanaf die bokant van jou skerm om die sleutelbord te versteek en jou invoer na te gaan.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Slimblaaimodus</string>
   <string name="summary_smart_browse_mode">Skakel blaaimodus outomaties aan of af op grond van die item waarop jy is. Dit sinkroniseer invoerfokus met SandFly-fokus.</string>
   <string name="typing_echo_change_visual_feedback">Fisiese sleutelbord-eggo: %1$s</string>
-  <string name="talkback_turn_off_title">Skakel SandFly af?</string>
-  <string name="talkback_turn_off_button">Skakel af</string>
-  <string name="talkback_keep_on_button">Hou aan</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Skakel SandFly af?</string>
+  <string name="sandfly_turn_off_button">Skakel af</string>
+  <string name="sandfly_keep_on_button">Hou aan</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Maak toe</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Teks-na-spraak-enjin</string>
     <string name="title_pref_system_tts_settings">Stelsel se teks-na-spraak-instellings</string>
     <string name="title_selector_switch_tts_engine">Spraakenjin</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly-instellings, en dan Navigasie</string>
     <string name="shortcut_reserved_for_vibration_watch">Gereserveer vir Vibration Watch onder Gebare</string>
     <string name="speech_control_ask_text">Dit kan teks in jou SandFly-stem sê. Jy kan dit verander onder Instellings, Spraak, Laat ander apps praat.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly is aan. Hou 2 vingers vir 5 sekondes op die skerm om dit af te skakel. Skakel SandFly-instellings &gt; Onderbreek en skakel af &gt; Wys instruksies om SandFly af te skakel af om op te hou om hierdie boodskap te wys.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly is aan. Hou 2 vingers vir 5 sekondes op die skerm om dit af te skakel. Skakel SandFly-instellings &gt; Onderbreek en skakel af &gt; Wys instruksies om SandFly af te skakel af om op te hou om hierdie boodskap te wys.</string>
     <string name="tutorial_link">SandFly-instellings &gt; Hulp en terugvoer &gt; SandFly-tutoriaal</string>
     <string name="tutorial_link_tts">SandFly-instellings, en dan Hulp en terugvoer, en dan SandFly-tutoriaal</string>
   <string name="shortcut_add_to_clipboard">Voeg by knipbord</string>

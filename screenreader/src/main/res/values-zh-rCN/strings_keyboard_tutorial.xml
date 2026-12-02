@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_keyboard_tutorial_text">本教程适用于“增强型按键映射”，其中包含许多新命令。如要选择此按键映射，请前往“SandFly 设置”&gt;“键盘快捷键”。\n\n按Meta + 向右键选择主题。建议先开启 SandFly 再开始。</string>
+  <string name="sandfly_keyboard_tutorial_text">本教程适用于“增强型按键映射”，其中包含许多新命令。如要选择此按键映射，请前往“SandFly 设置”&gt;“键盘快捷键”。\n\n按Meta + 向右键选择主题。建议先开启 SandFly 再开始。</string>
   <string name="basic_interaction_link_text">基本互动</string>
   <string name="basic_interaction_link_subtext">在各项内容之间移动、逐行朗读、使用菜单等</string>
   <string name="browse_mode_link_text">浏览模式</string>
@@ -11,8 +11,8 @@
   <string name="image_descriptions_link_subtext">尝试获取图片的描述</string>
   <string name="keyboard_shortcuts_link_text">练习使用键盘快捷键</string>
   <string name="keyboard_shortcuts_link_subtext">按下按键或按键组合，了解相应的功能</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_page_text">SandFly 可提供语音反馈，让您无需查看屏幕就能使用设备。对于难以看清屏幕的用户来说，SandFly 是一项非常实用的功能。SandFly 处于开启状态时，系统会将屏幕上聚焦的内容大声读出来。\n\n首先，我们来熟悉一下键盘。快捷操作按键是 Windows 键，位于左侧 Alt 键旁边。在 Apple 键盘上，它是 Command 键，位于空格键旁边。箭头键位于键盘右下角。按Meta + 向右键可移至下一项。</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_next_item_text">这是下一项。如要移至上一项，请按Meta + 向左键。\n\n当您移至按钮等互动项时，按Meta + 空格键即可启用。找到“继续”按钮，继续学习教程。</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_page_text">SandFly 可提供语音反馈，让您无需查看屏幕就能使用设备。对于难以看清屏幕的用户来说，SandFly 是一项非常实用的功能。SandFly 处于开启状态时，系统会将屏幕上聚焦的内容大声读出来。\n\n首先，我们来熟悉一下键盘。快捷操作按键是 Windows 键，位于左侧 Alt 键旁边。在 Apple 键盘上，它是 Command 键，位于空格键旁边。箭头键位于键盘右下角。按Meta + 向右键可移至下一项。</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_next_item_text">这是下一项。如要移至上一项，请按Meta + 向左键。\n\n当您移至按钮等互动项时，按Meta + 空格键即可启用。找到“继续”按钮，继续学习教程。</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_title">按字符、字词或段落朗读</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_text">有时，您可能想让系统逐字符朗读文字。\n\n如要实现此目的，可以使用朗读控件导航。按Meta + Shift + 向右键或向左键，直至听到“字符”为止。\n\n接着，按Meta + 向上键，即可将导航焦点逐字符向后移动。按Meta + 向下键，即可将导航焦点逐字符向前移动。\n\n现在就试试吧。您还可以使用Meta + Shift + 向右键或向左键，选择按字词、行或段落朗读。</string>
   <string name="keyboard_tutorial_system_navigation_page_title">系统导航</string>

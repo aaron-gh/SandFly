@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Pásztázás balra</string>
   <string name="overlay_pan_right_button">Pásztázás jobbra</string>
   <string name="bd_preferences_title">Braille-kijelző</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">A Braille-kijelző használatához előbb kapcsolja be a SandFly funkciót</string>
-  <string name="bd_preferences_banner_talkback_off_button">Ugrás a SandFly funkcióhoz</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">A Braille-kijelző használatához előbb kapcsolja be a SandFly funkciót</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Ugrás a SandFly funkcióhoz</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">A Braille-kijelző használatához előbb kapcsolja be a Bluetootht</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Bluetooth bekapcsolása</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">A Braille-kijelző használatához a(z) %s alkalmazásnak hozzáférésre van szüksége a közeli eszközökhöz</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Mozgás az elemek között</string>
   <string name="bd_commands_bindings_category_system_actions_title">Rendszerműveletek</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Vissza, kezdőlap, értesítések és egyebek</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly-funkciók</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">A SandFly menüi és beállításai</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly-funkciók</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">A SandFly menüi és beállításai</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Braille-beállítások</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Braille-nyelv és -beállítások</string>
   <string name="bd_commands_bindings_category_text_editing_title">Szövegszerkesztés</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Az összes alkalmazás képernyő megnyitása</string>
   <string name="bd_cmd_toggle_screen_search">Közvetlen keresés megnyitása</string>
   <string name="bd_cmd_edit_custom_label">Egyéni címke szerkesztése</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly-menü megnyitása</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly-menü megnyitása</string>
   <string name="bd_cmd_toggle_voice_feedback">A SandFly-beszéd be- vagy kikapcsolása</string>
   <string name="bd_cmd_read_stop">Olvasás leállítása</string>
-  <string name="bd_cmd_talkback_settings">SandFly-beállítások megnyitása</string>
+  <string name="bd_cmd_sandfly_settings">SandFly-beállítások megnyitása</string>
   <string name="bd_cmd_switch_to_next_input_language">Váltás a következő gépelési nyelvre</string>
   <string name="bd_cmd_switch_to_next_output_language">Váltás a következő olvasási nyelvre</string>
   <string name="bd_cmd_toggle_contracted_mode">Váltás a rövidített és a teljes mód között</string>

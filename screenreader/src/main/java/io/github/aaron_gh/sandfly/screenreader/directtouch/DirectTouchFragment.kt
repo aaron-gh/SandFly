@@ -35,7 +35,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.InputStream
 import java.util.concurrent.Executors
@@ -45,7 +45,7 @@ import java.util.concurrent.Executors
  * that get raw touch, and backup and restore. Each app has an action that turns direct typing on
  * or off for it, which screen reader users reach from the actions menu.
  */
-class DirectTouchFragment : TalkbackBaseFragment() {
+class DirectTouchFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
   private var appsCategory: PreferenceCategory? = null
 

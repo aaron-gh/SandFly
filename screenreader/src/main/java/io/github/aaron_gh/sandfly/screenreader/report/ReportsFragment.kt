@@ -22,13 +22,13 @@ import androidx.preference.PreferenceCategory
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 
 /**
  * Settings > Send feedback: a new report, the inbox of sent reports with their status and
  * replies, and the drafts.
  */
-class ReportsFragment : TalkbackBaseFragment() {
+class ReportsFragment : SandFlyBaseFragment() {
   private val store by lazy { ReportStore.get(requireContext()) }
   private val onChange: () -> Unit = { view?.post { if (isAdded) refresh() } }
   // The reports and drafts on screen, so that a change to them updates the rows in place, which

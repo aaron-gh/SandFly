@@ -28,13 +28,13 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager.State
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 
 /**
  * Lists the models on the phone, including downloads that were never finished, and deletes the ones
  * that the user no longer wants. Each delete asks first, because a model is a large download.
  */
-class ManageModelsFragment : TalkbackBaseFragment() {
+class ManageModelsFragment : SandFlyBaseFragment() {
   private lateinit var manager: LocalModelManager
   private var shown: List<String> = emptyList()
 

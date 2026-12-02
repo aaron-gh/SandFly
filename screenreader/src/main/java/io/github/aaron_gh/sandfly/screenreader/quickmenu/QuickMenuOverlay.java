@@ -29,7 +29,7 @@ import android.view.accessibility.AccessibilityManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.widget.SimpleOverlay;
@@ -50,7 +50,7 @@ public class QuickMenuOverlay extends SimpleOverlay {
   private ImageView leftIcon;
   private ImageView rightIcon;
   private final Runnable hideOverlay = this::hide;
-  protected @Nullable TalkBackUI talkBackUi;
+  protected @Nullable SandFlyUI sandFlyUi;
   private boolean supported = true;
 
   public QuickMenuOverlay(Context context, int layoutResId) {
@@ -64,13 +64,13 @@ public class QuickMenuOverlay extends SimpleOverlay {
   }
 
   public void show(boolean showIcon) {
-    TalkBackUI talkBackUi = this.talkBackUi;
-    if (!supported || talkBackUi == null || TextUtils.isEmpty(talkBackUi.message())) {
+    SandFlyUI sandFlyUi = this.sandFlyUi;
+    if (!supported || sandFlyUi == null || TextUtils.isEmpty(sandFlyUi.message())) {
       return;
     }
 
     setContentView(overlay);
-    settingText.setText(talkBackUi.message());
+    settingText.setText(sandFlyUi.message());
     if (showIcon) {
       leftIcon.setVisibility(View.VISIBLE);
       rightIcon.setVisibility(View.VISIBLE);
@@ -114,8 +114,8 @@ public class QuickMenuOverlay extends SimpleOverlay {
     return isVisible();
   }
 
-  public void setUI(TalkBackUI talkBackUI) {
-    this.talkBackUi = talkBackUI;
+  public void setUI(SandFlyUI sandFlyUI) {
+    this.sandFlyUi = sandFlyUI;
   }
 
   /**

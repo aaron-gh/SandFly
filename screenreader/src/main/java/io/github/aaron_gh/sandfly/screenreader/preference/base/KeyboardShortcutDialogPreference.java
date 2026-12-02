@@ -36,7 +36,7 @@ import java.lang.annotation.RetentionPolicy;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
@@ -154,8 +154,8 @@ public class KeyboardShortcutDialogPreference extends Preference
 
   static KeyComboManager getKeyComboManager(Context context) {
     KeyComboManager keyComboManager;
-    if (TalkBackService.getInstance() != null) {
-      keyComboManager = TalkBackService.getInstance().getKeyComboManager();
+    if (SandFlyService.getInstance() != null) {
+      keyComboManager = SandFlyService.getInstance().getKeyComboManager();
     } else {
       keyComboManager = KeyComboManager.create(context);
     }

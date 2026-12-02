@@ -21,11 +21,11 @@ import androidx.annotation.BoolRes
 import androidx.annotation.IdRes
 import androidx.annotation.StringRes
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut as Key
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut as Key
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
 
 /**
- * The commands that have their own item in a menu, built by TalkbackMenuProcessor, in the default
+ * The commands that have their own item in a menu, built by SandFlyMenuProcessor, in the default
  * order of the SandFly menu. Such an item can show a current state, hold a submenu or depend on the
  * focused item. Every other command gets a plain item that runs it.
  */
@@ -317,8 +317,8 @@ object MenuCommands {
     command(
       R.string.pref_show_context_menu_pause_backtalk_setting_key,
       R.bool.pref_show_context_menu_pause_backtalk_default,
-      R.string.shortcut_value_pause_backtalk,
-      R.id.pause_backtalk,
+      R.string.shortcut_value_pause_sandfly,
+      R.id.pause_sandfly,
     )
     command(
       R.string.pref_show_context_menu_turn_off_setting_key,
@@ -341,8 +341,8 @@ object MenuCommands {
     keyboard(
       R.string.pref_show_context_menu_talkback_settings_setting_key,
       R.bool.pref_show_context_menu_talkback_settings_default,
-      Key.OPEN_TALKBACK_SETTINGS,
-      R.id.talkback_settings,
+      Key.OPEN_SANDFLY_SETTINGS,
+      R.id.sandfly_settings,
     )
     keyboard(
       R.string.pref_show_context_menu_send_feedback_setting_key,

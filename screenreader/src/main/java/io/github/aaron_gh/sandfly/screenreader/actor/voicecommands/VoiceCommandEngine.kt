@@ -22,7 +22,7 @@ import android.os.Looper
 import android.view.accessibility.AccessibilityNodeInfo
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -40,7 +40,7 @@ import java.util.concurrent.TimeUnit
  * it on, the AI service. Main thread.
  */
 class VoiceCommandEngine(
-  private val service: TalkBackService,
+  private val service: SandFlyService,
   private val processor: VoiceCommandProcessor,
 ) {
   private val mainHandler = Handler(Looper.getMainLooper())

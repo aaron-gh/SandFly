@@ -2,7 +2,7 @@ package io.github.aaron_gh.sandfly.screenreader.sandflyai
 
 import android.content.Context
 import android.net.Uri
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
@@ -11,15 +11,15 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * features.
  */
 interface SandflyAiFeatures {
-    fun onServiceConnected(service: TalkBackService)
+    fun onServiceConnected(service: SandFlyService)
 
-    fun onServiceDestroyed(service: TalkBackService)
+    fun onServiceDestroyed(service: SandFlyService)
 
     /** The name of the agent command in command lists. */
     fun agentCommandLabel(context: Context): String
 
     /** Runs the agent command: records a task, or stops the recording or the running task. */
-    fun startAgent(service: TalkBackService)
+    fun startAgent(service: SandFlyService)
 
     /** The title of SandFly AI's settings screen in the main settings. */
     fun settingsTitle(context: Context): String
@@ -34,13 +34,13 @@ interface SandflyAiFeatures {
     fun commands(context: Context): Map<String, String>
 
     /** Runs the command [value] from [commands]. Returns false for any other value. */
-    fun runCommand(service: TalkBackService, value: String): Boolean
+    fun runCommand(service: SandFlyService, value: String): Boolean
 
     /**
      * The SandFly menu item for the command [value] from [commands]: its title and what it does,
      * run after the menu closes. Null leaves it out of the menu.
      */
-    fun menuItem(service: TalkBackService, value: String): Pair<CharSequence, Runnable>?
+    fun menuItem(service: SandFlyService, value: String): Pair<CharSequence, Runnable>?
 
     /**
      * Why SandFly Pro can't be used as the AI service, to say instead of sending the request, or

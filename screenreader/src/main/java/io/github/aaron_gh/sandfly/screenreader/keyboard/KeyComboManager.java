@@ -19,9 +19,9 @@ package io.github.aaron_gh.sandfly.screenreader.keyboard;
 import static android.content.res.Configuration.HARDKEYBOARDHIDDEN_NO;
 import static android.content.res.Configuration.HARDKEYBOARDHIDDEN_UNDEFINED;
 import static android.content.res.Configuration.KEYBOARDHIDDEN_YES;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.BROWSE_MODE_TURNED_OFF_BY_SMART_BROWSE_MODE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.BROWSE_MODE_TURNED_OFF_BY_USER;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.BROWSE_MODE_TURNED_OFF_ON_SERVICE_STOP;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.BROWSE_MODE_TURNED_OFF_BY_SMART_BROWSE_MODE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.BROWSE_MODE_TURNED_OFF_BY_USER;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.BROWSE_MODE_TURNED_OFF_ON_SERVICE_STOP;
 import static io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo.EXACT_MATCH;
 import static io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo.KEY_EVENT_MODIFIER_MASK;
 import static io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo.PARTIAL_MATCH;
@@ -47,13 +47,13 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.FullScreenReadActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.BrowseModeLogTrigger;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.BrowseModeLogTrigger;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
@@ -270,7 +270,7 @@ public class KeyComboManager
   private int serviceState = SERVICE_STATE_INACTIVE;
   private ServiceKeyEventListener keyEventDelegate;
   private KeyComboMapper keyComboMapper;
-  private TalkBackAnalytics analytics;
+  private SandFlyAnalytics analytics;
   private int hardwareKeyboardStatus = HARDKEYBOARDHIDDEN_UNDEFINED;
   private A11yAlertDialogWrapper updateModifierKeysDialog;
   // Whether a SandFly key that Android doesn't treat as a modifier, such as Insert, is down.
@@ -414,7 +414,7 @@ public class KeyComboManager
                     command,
                     Performance.getInstance()
                         .onKeyComboEventReceived(
-                            TalkBackPhysicalKeyboardShortcut.ACTION_UNKNOWN
+                            SandFlyPhysicalKeyboardShortcut.ACTION_UNKNOWN
                                 .getKeyboardShortcutOrdinal()));
               }
 
@@ -450,7 +450,7 @@ public class KeyComboManager
       SpeechRateAndPitchActor speechRateAndPitchActor,
       ListMenuManager menuManager,
       FullScreenReadActor fullScreenReadActor,
-      TalkBackAnalytics analytics,
+      SandFlyAnalytics analytics,
       DirectionNavigationActor.StateReader stateReader,
       BatteryMonitor batteryMonitor,
       ScreenStateMonitor.State screenState,
@@ -464,14 +464,14 @@ public class KeyComboManager
         accessibilityService.getResources().getConfiguration().hardKeyboardHidden;
     this.pipeline = pipeline;
     this.accessibilityFocusMonitor = accessibilityFocusMonitor;
-    if (accessibilityService instanceof TalkBackService talkBack) {
+    if (accessibilityService instanceof SandFlyService sandFly) {
       touchHold.setToucher(
           new KeyTouchHold.FocusToucher(
-              talkBack,
+              sandFly,
               () ->
                   accessibilityFocusMonitor.getAccessibilityFocus(
                       /* useInputFocusIfEmpty= */ false)));
-      fastSearch = new FastSearch(context, talkBack::focusItemStartingWith, this::sayNotFound);
+      fastSearch = new FastSearch(context, sandFly::focusItemStartingWith, this::sayNotFound);
     }
     keyComboMapper =
         new KeyComboMapper(
@@ -508,7 +508,7 @@ public class KeyComboManager
 
   /** Performs a keyboard action for a gesture or another input. Returns whether it worked. */
   public boolean performKeyboardAction(
-      TalkBackPhysicalKeyboardShortcut action, @Nullable EventId eventId) {
+      SandFlyPhysicalKeyboardShortcut action, @Nullable EventId eventId) {
     onKeyboardAction(action);
     if (keyComboMapper == null) {
       return false;
@@ -539,7 +539,7 @@ public class KeyComboManager
 
   @Override
   public void onServiceStateChanged(int newState) {
-    // Unfortunately, key events are lost when the TalkBackService becomes active. If a key-down
+    // Unfortunately, key events are lost when the SandFlyService becomes active. If a key-down
     // occurs that triggers TalkBack to resume, the corresponding key-up event will not be
     // sent, causing the partially-matched key history to become inconsistent.
     // The following method will cause the key history to be reset.
@@ -1329,7 +1329,7 @@ public class KeyComboManager
       return;
     }
     @Nullable
-    TalkBackPhysicalKeyboardShortcut action = Commands.keyboardActionFor(context, command);
+    SandFlyPhysicalKeyboardShortcut action = Commands.keyboardActionFor(context, command);
     if (action != null) {
       performKeyboardAction(action, eventId);
     } else if (commandPerformer != null) {
@@ -1604,8 +1604,8 @@ public class KeyComboManager
   }
 
   /** Notes a keyboard action about to run, of which Click starts editing a text field. */
-  private void onKeyboardAction(@Nullable TalkBackPhysicalKeyboardShortcut action) {
-    if (action == TalkBackPhysicalKeyboardShortcut.PERFORM_CLICK) {
+  private void onKeyboardAction(@Nullable SandFlyPhysicalKeyboardShortcut action) {
+    if (action == SandFlyPhysicalKeyboardShortcut.PERFORM_CLICK) {
       textFieldActivation.onActivated();
     }
   }
@@ -2198,7 +2198,7 @@ public class KeyComboManager
                 KeyComboModel.NO_PREFIX_KEY_CODE,
                 event.getKeyCode(),
                 /* triggerModifierUsed= */ false);
-        performKeyboardAction(TalkBackPhysicalKeyboardShortcut.PERFORM_CLICK, EVENT_ID_UNTRACKED);
+        performKeyboardAction(SandFlyPhysicalKeyboardShortcut.PERFORM_CLICK, EVENT_ID_UNTRACKED);
         performedCombo = true;
         hasPartialMatch = false;
         return true;
@@ -2342,7 +2342,7 @@ public class KeyComboManager
   }
 
   private void announcePerformedShortcutAndAction(
-      TalkBackPhysicalKeyboardShortcut action, KeyCombo keyCombo) {
+      SandFlyPhysicalKeyboardShortcut action, KeyCombo keyCombo) {
     SpannableStringBuilder gestureAndAction = new SpannableStringBuilder();
     StringBuilderUtils.appendWithSeparator(
         gestureAndAction,
@@ -2398,7 +2398,7 @@ public class KeyComboManager
             commandValue,
             Performance.getInstance()
                 .onKeyComboEventReceived(
-                    TalkBackPhysicalKeyboardShortcut.ACTION_UNKNOWN.getKeyboardShortcutOrdinal()));
+                    SandFlyPhysicalKeyboardShortcut.ACTION_UNKNOWN.getKeyboardShortcutOrdinal()));
         performedCombo = true;
         return true;
       }
@@ -2423,14 +2423,14 @@ public class KeyComboManager
         onKeyboardAction(
             commandValue != null
                 ? Commands.keyboardActionFor(context, commandValue)
-                : TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.getResources(), key));
+                : SandFlyPhysicalKeyboardShortcut.getActionFromKey(context.getResources(), key));
         if (TutorialHooks.onKeys(
             getKeyComboStringRepresentation(targetKeyCombo),
             commandValue != null
                 ? commandValue
                 : Commands.valueOfKeyboardAction(
                     context,
-                    TalkBackPhysicalKeyboardShortcut.getActionFromKey(
+                    SandFlyPhysicalKeyboardShortcut.getActionFromKey(
                         context.getResources(), key)))) {
           performedCombo = true;
           return true;
@@ -2444,13 +2444,13 @@ public class KeyComboManager
               commandValue,
               Performance.getInstance()
                   .onKeyComboEventReceived(
-                      TalkBackPhysicalKeyboardShortcut.ACTION_UNKNOWN
+                      SandFlyPhysicalKeyboardShortcut.ACTION_UNKNOWN
                           .getKeyboardShortcutOrdinal()));
           performedCombo = true;
           return true;
         }
-        TalkBackPhysicalKeyboardShortcut action =
-            TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.getResources(), key);
+        SandFlyPhysicalKeyboardShortcut action =
+            SandFlyPhysicalKeyboardShortcut.getActionFromKey(context.getResources(), key);
         // SandFly Pro's remote control takes keymap actions as the commands they run.
         if (ProHooks.interceptCommand(Commands.valueOfKeyboardAction(context, action))) {
           performedCombo = true;
@@ -2466,7 +2466,7 @@ public class KeyComboManager
         if (isKeyComboPassThroughFeatureAvailable()) {
           // If the action is the assigned KeyComboPassThroughOnce action shortcut, set the
           // state to pending so KeyComboPassThroughOnce is enabled on the next key up.
-          if (action == TalkBackPhysicalKeyboardShortcut.TOGGLE_KEY_COMBO_PASS_THROUGH_ONCE) {
+          if (action == SandFlyPhysicalKeyboardShortcut.TOGGLE_KEY_COMBO_PASS_THROUGH_ONCE) {
             setKeyComboPassThroughState(
                 KeyComboPassThroughState.PENDING_PASS_THROUGH_SHORTCUT_RELEASE);
           }
@@ -2655,7 +2655,7 @@ public class KeyComboManager
    *
    * @param performedAction the action generating from key combos.
    */
-  private void interrupt(TalkBackPhysicalKeyboardShortcut performedAction) {
+  private void interrupt(SandFlyPhysicalKeyboardShortcut performedAction) {
     if (keyComboMapper != null) {
       keyComboMapper.interruptByKeyCombo(performedAction);
     }
@@ -2693,7 +2693,7 @@ public class KeyComboManager
           && analytics != null
           && KEY_EVENT_INDEPENDENT_FUNCTIONAL_KEYS.contains(event.getKeyCode())) {
         analytics.onKeyboardShortcutUsed(
-            TalkBackPhysicalKeyboardShortcut.getActionFromInputFrameworkAction(event.getKeyCode()),
+            SandFlyPhysicalKeyboardShortcut.getActionFromInputFrameworkAction(event.getKeyCode()),
             KeyCombo.extractModifiers(getKeyComboCode(event)),
             getKeyComboCode(event));
       }
@@ -2743,7 +2743,7 @@ public class KeyComboManager
     if (currentKeysDown.isEmpty()
         && previousKeyCombo.getPrefixKeyCode() == KeyComboModel.KEY_COMBO_CODE_UNASSIGNED) {
       if (!performedCombo) {
-        interrupt(TalkBackPhysicalKeyboardShortcut.ACTION_UNKNOWN);
+        interrupt(SandFlyPhysicalKeyboardShortcut.ACTION_UNKNOWN);
       }
       // The interaction is over, reset the state.
       performedCombo = false;

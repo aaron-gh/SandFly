@@ -16,8 +16,8 @@
 
 package io.github.aaron_gh.sandfly.screenreader.menurules;
 
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_ITEM_UNKNOWN;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_TYPE_SPANNABLES;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.MENU_ITEM_UNKNOWN;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.MENU_TYPE_SPANNABLES;
 import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.BASE_CLICKABLE_SPAN;
 
 import android.content.ActivityNotFoundException;
@@ -32,11 +32,11 @@ import android.view.Menu;
 import android.view.MenuItem;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.OnContextMenuItemClickListener;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.SpannableUtils.SpannableWithOffset;
 import io.github.aaron_gh.sandfly.utils.traversal.SpannableTraversalUtils;
@@ -49,9 +49,9 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 public class LinkMenu implements NodeMenu {
 
   private static final String TAG = "LinkMenu";
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
 
-  public LinkMenu(TalkBackAnalytics analytics) {
+  public LinkMenu(SandFlyAnalytics analytics) {
     this.analytics = analytics;
   }
 
@@ -87,7 +87,7 @@ public class LinkMenu implements NodeMenu {
         }
         ContextMenuItem menuItem = null;
         if (span instanceof URLSpan) {
-          if (TalkbackFeatureSupport.skipURLSpanClick()) {
+          if (SandFlyFeatureSupport.skipURLSpanClick()) {
             continue;
           }
           // For ir-relative UrlSpans, open the link with browser directly.
@@ -113,7 +113,7 @@ public class LinkMenu implements NodeMenu {
    * for relative URLs.
    */
   private static @Nullable ContextMenuItem createMenuItemForUrlSpan(
-      Context context, int itemId, Spannable spannable, URLSpan span, TalkBackAnalytics analytics) {
+      Context context, int itemId, Spannable spannable, URLSpan span, SandFlyAnalytics analytics) {
     final String url = span.getURL();
     final int start = spannable.getSpanStart(span);
     final int end = spannable.getSpanEnd(span);
@@ -150,7 +150,7 @@ public class LinkMenu implements NodeMenu {
       int itemId,
       Spannable spannable,
       ClickableSpan clickableSpan,
-      TalkBackAnalytics analytics) {
+      SandFlyAnalytics analytics) {
     final int start = spannable.getSpanStart(clickableSpan);
     final int end = spannable.getSpanEnd(clickableSpan);
     if (start < 0 || end < 0) {
@@ -175,10 +175,10 @@ public class LinkMenu implements NodeMenu {
     final Context context;
     final URLSpan span;
     final Uri uri;
-    final TalkBackAnalytics analytics;
+    final SandFlyAnalytics analytics;
 
     public UrlSpanMenuItemClickListener(
-        Context context, URLSpan span, Uri uri, TalkBackAnalytics analytics) {
+        Context context, URLSpan span, Uri uri, SandFlyAnalytics analytics) {
       this.context = context;
       this.span = span;
       this.uri = uri;
@@ -187,7 +187,7 @@ public class LinkMenu implements NodeMenu {
 
     @Override
     public boolean onMenuItemClick(MenuItem item) {
-      if (context == null || TalkbackFeatureSupport.skipURLSpanClick()) {
+      if (context == null || SandFlyFeatureSupport.skipURLSpanClick()) {
         return false;
       }
 
@@ -218,10 +218,10 @@ public class LinkMenu implements NodeMenu {
   private static class ClickableSpanMenuItemClickListener
       implements OnContextMenuItemClickListener {
     final ClickableSpan clickableSpan;
-    final TalkBackAnalytics analytics;
+    final SandFlyAnalytics analytics;
 
     public ClickableSpanMenuItemClickListener(
-        ClickableSpan clickableSpan, TalkBackAnalytics analytics) {
+        ClickableSpan clickableSpan, SandFlyAnalytics analytics) {
       this.clickableSpan = clickableSpan;
       this.analytics = analytics;
     }

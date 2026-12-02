@@ -37,7 +37,7 @@ object ConcurrentNodeQueries {
 
   private fun eligible(node: AccessibilityNodeInfoCompat) =
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && node.windowId >= 0 &&
-      !PackageManagerUtils.isTalkBackPackage(node.packageName)
+      !PackageManagerUtils.isSandFlyPackage(node.packageName)
 
   @JvmStatic
   fun <T> readAlongsidePath(node: AccessibilityNodeInfoCompat, read: Supplier<T>): Future<T>? {
@@ -147,7 +147,7 @@ object ConcurrentNodeQueries {
   fun beginLiveRegions(events: List<AccessibilityEvent>, maxDepth: Int): LiveRegionRead {
     data class Answer(val original: AccessibilityEvent, val assertive: Boolean)
     val eligible = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) emptyList()
-      else events.filter { it.windowId >= 0 && !PackageManagerUtils.isTalkBackPackage(it.packageName) }
+      else events.filter { it.windowId >= 0 && !PackageManagerUtils.isSandFlyPackage(it.packageName) }
     val answers = ConcurrentLinkedQueue<Answer>()
     val stopped = AtomicBoolean()
     val tasks = mutableListOf<Future<*>>()

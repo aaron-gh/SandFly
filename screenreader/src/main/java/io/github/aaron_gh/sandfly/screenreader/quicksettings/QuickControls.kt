@@ -69,7 +69,7 @@ import android.telephony.TelephonyManager
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
@@ -542,7 +542,7 @@ class QuickControls(private val context: Context) {
       try {
         if (audio.getStreamVolume(stream) != value) {
           // The slider says the new volume, so the screen reader doesn't announce it again.
-          TalkBackService.getInstance()?.ignoreSelfVolumeChange(stream)
+          SandFlyService.getInstance()?.ignoreSelfVolumeChange(stream)
         }
         audio.setStreamVolume(stream, value, 0)
       } catch (e: SecurityException) {
@@ -719,7 +719,7 @@ class QuickControls(private val context: Context) {
       QuickControl.SETTINGS -> open(Intent(Settings.ACTION_SETTINGS))
       QuickControl.POWER_MENU ->
         if (
-          TalkBackService.getInstance()
+          SandFlyService.getInstance()
             ?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_POWER_DIALOG) == true
         ) {
           Change.DONE

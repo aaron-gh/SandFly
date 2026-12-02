@@ -28,7 +28,7 @@ import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_TEXT;
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_UNDEFINED;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_WINDOW_CONTENT_CHANGED;
-import static io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider.EMPTY_FEEDBACK;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH;
@@ -71,7 +71,7 @@ public final class EventTypeWindowContentChangedFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map, {@code eventFeedbackRules}.
-   * So {@link TalkBackFeedbackProvider} can populate the event feedback with the given event.
+   * So {@link SandFlyFeedbackProvider} can populate the event feedback with the given event.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param context the parent context

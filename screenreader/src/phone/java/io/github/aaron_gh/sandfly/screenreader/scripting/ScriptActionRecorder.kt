@@ -26,7 +26,7 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils
 import io.github.aaron_gh.sandfly.utils.PerformActionUtils
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
@@ -124,7 +124,7 @@ object ScriptActionRecorder {
   private fun notify(context: Context, scriptId: String, ruleIndex: Int, title: String) {
     val manager = context.getSystemService(NotificationManager::class.java) ?: return
     val open =
-      Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+      Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, ScriptRuleFragment::class.java.name)
         .putExtra(

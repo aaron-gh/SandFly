@@ -65,7 +65,7 @@ class TutorialGestureUsesTest {
   fun defaultGesturesKeepTheText() {
     val data = dataWithDefaultGestures()
     assertNull(
-        TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_talkback_text, data))
+        TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_sandfly_text, data))
   }
 
   @Test
@@ -77,7 +77,7 @@ class TutorialGestureUsesTest {
         context.getString(R.string.shortcut_value_previous),
         GestureShortcutMapping(context).getActionKeyFromGestureId(GESTURE_SWIPE_RIGHT))
     assertNull(
-        TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_talkback_text, data))
+        TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_sandfly_text, data))
     assertNull(
         TutorialGestureUses.gestureLinesIfChanged(
             context, R.string.wear_training_welcome_paragraph, data))
@@ -89,7 +89,7 @@ class TutorialGestureUsesTest {
     data.shortcuts.putGestureAction(
         GESTURE_SWIPE_RIGHT, context.getString(R.string.shortcut_value_unassigned))
     val lines =
-        TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_talkback_text, data)
+        TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_sandfly_text, data)
     assertNotNull(lines)
     assertTrue(lines!!.contains(GestureHints.gestureSettingsPath(context)))
   }
@@ -99,7 +99,7 @@ class TutorialGestureUsesTest {
     val data = ServiceData(context)
     // Before the service sends its gestures, the text shows as written.
     assertNull(
-        TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_talkback_text, data))
+        TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_sandfly_text, data))
     data.shortcuts.clear()
     data.shortcuts.putGestureAction(
         GESTURE_SWIPE_RIGHT, context.getString(R.string.shortcut_value_unassigned))
@@ -110,7 +110,7 @@ class TutorialGestureUsesTest {
   @Test
   fun textShownBeforeTheGesturesArriveIsNotRedrawnIfUnchanged() {
     val data = ServiceData(context)
-    TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_talkback_text, data)
+    TutorialGestureUses.gestureLinesIfChanged(context, R.string.welcome_to_sandfly_text, data)
     receiveDefaultGestures(data)
     assertFalse(TutorialGestureUses.anyEarlyTextReplaced(context, data))
   }

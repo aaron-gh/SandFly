@@ -29,7 +29,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEvent
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.MagnificationState;
-import io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import java.util.Map;
 import java.util.Optional;
@@ -43,7 +43,7 @@ public class MagnificationStateChangedFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules.
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param context the parent context

@@ -29,26 +29,26 @@ import static io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner.Capti
 import static io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner.CaptionNodeType.NONE;
 import static io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner.CaptionNodeType.UNLABELLED_VIEW;
 import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiFunctionUtils.GEMINI_REPEAT_OPT_IN_CONFIRMED_COUNT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GEMINI_OPT_IN_CONSENT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GEMINI_OPT_IN_DISSENT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GEMINI_OPT_IN_SHOW_DIALOG;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_CANNOT_PERFORM_WHEN_SCREEN_HIDDEN;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_CAPTION_REQUEST;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_CAPTION_REQUEST_MANUAL;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_ICON_DETECT_ABORT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_ICON_DETECT_FAIL;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_ICON_DETECT_NO_RESULT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_ICON_DETECT_SUCCEED;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_IMAGE_CAPTION_CACHE_HIT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_IMAGE_DESCRIBE_ABORT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_IMAGE_DESCRIBE_FAIL;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_IMAGE_DESCRIBE_NO_RESULT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_IMAGE_DESCRIBE_SUCCEED;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_OCR_ABORT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_OCR_PERFORM_FAIL;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_OCR_PERFORM_SUCCEED;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_OCR_PERFORM_SUCCEED_EMPTY;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.IMAGE_CAPTION_EVENT_SCREENSHOT_FAILED;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GEMINI_OPT_IN_CONSENT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GEMINI_OPT_IN_DISSENT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GEMINI_OPT_IN_SHOW_DIALOG;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_CANNOT_PERFORM_WHEN_SCREEN_HIDDEN;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_CAPTION_REQUEST;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_CAPTION_REQUEST_MANUAL;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_ICON_DETECT_ABORT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_ICON_DETECT_FAIL;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_ICON_DETECT_NO_RESULT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_ICON_DETECT_SUCCEED;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_IMAGE_CAPTION_CACHE_HIT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_IMAGE_DESCRIBE_ABORT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_IMAGE_DESCRIBE_FAIL;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_IMAGE_DESCRIBE_NO_RESULT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_IMAGE_DESCRIBE_SUCCEED;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_OCR_ABORT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_OCR_PERFORM_FAIL;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_OCR_PERFORM_SUCCEED;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_OCR_PERFORM_SUCCEED_EMPTY;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.IMAGE_CAPTION_EVENT_SCREENSHOT_FAILED;
 import static io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.Requester.MENU;
 import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionStorage.ENABLE_CACHE_MECHANISM;
 import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType.ICON_LABEL;
@@ -60,7 +60,7 @@ import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionU
 import static io.github.aaron_gh.sandfly.screenreader.imagecaption.Request.ERROR_INSUFFICIENT_STORAGE;
 import static io.github.aaron_gh.sandfly.screenreader.imagecaption.Request.ERROR_NETWORK_ERROR;
 import static io.github.aaron_gh.sandfly.screenreader.imagecaption.Request.INVALID_DURATION;
-import static io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils.getTalkBackFocusStrokeWidth;
+import static io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils.getSandFlyFocusStrokeWidth;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 import static io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK;
 import static io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_NO_DEVICE_SLEEP;
@@ -108,8 +108,8 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishRe
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiOptInDialog;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.AiQuestionDialog;
 import io.github.aaron_gh.sandfly.screenreader.dictation.SandflyDictation;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.ImageCaptionLogKeys;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.ImageCaptionLogKeys;
 import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.DownloaderFactory;
 import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.DownloadStateListener;
 import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.Requester;
@@ -137,7 +137,7 @@ import io.github.aaron_gh.sandfly.screenreader.imagecaption.Result;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ScreenshotCaptureRequest;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ScreenshotPreparation;
 import io.github.aaron_gh.sandfly.screenreader.imagedescription.ImageDescriptionProcessor;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
@@ -234,7 +234,7 @@ public class ImageCaptioner extends Handler
   private final SharedPreferences prefs;
   private final ImageCaptionStorage imageCaptionStorage;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
   private final PrimesController primesController;
   @VisibleForTesting @Nullable IconAnnotationsDetector iconAnnotationsDetector;
   private boolean iconAnnotationsDetectorStarted = false;
@@ -287,7 +287,7 @@ public class ImageCaptioner extends Handler
       ImageCaptionStorage imageCaptionStorage,
       ModuleStateManager moduleStateManager,
       AccessibilityFocusMonitor accessibilityFocusMonitor,
-      TalkBackAnalytics analytics,
+      SandFlyAnalytics analytics,
       PrimesController primesController) {
     super(Looper.myLooper());
     this.service = service;
@@ -307,7 +307,7 @@ public class ImageCaptioner extends Handler
       AccessibilityService service,
       ImageCaptionStorage imageCaptionStorage,
       AccessibilityFocusMonitor accessibilityFocusMonitor,
-      TalkBackAnalytics analytics,
+      SandFlyAnalytics analytics,
       PrimesController primesController) {
     super(Looper.myLooper());
     this.service = service;
@@ -529,7 +529,7 @@ public class ImageCaptioner extends Handler
 
   public static boolean supportsImageCaption(Context context) {
     return FeatureSupport.canTakeScreenShotByAccessibilityService()
-        && TalkbackFeatureSupport.supportDynamicFeatures();
+        && SandFlyFeatureSupport.supportDynamicFeatures();
   }
 
   /**
@@ -553,13 +553,13 @@ public class ImageCaptioner extends Handler
 
   public static boolean supportsIconDetection(Context context) {
     return FeatureSupport.canTakeScreenShotByAccessibilityService()
-        && TalkbackFeatureSupport.supportDynamicFeatures()
+        && SandFlyFeatureSupport.supportDynamicFeatures()
         && ImageCaptioner.isSupportIconDetection();
   }
 
   public static boolean supportsImageDescription(Context context) {
     return FeatureSupport.canTakeScreenShotByAccessibilityService()
-        && TalkbackFeatureSupport.supportDynamicFeatures()
+        && SandFlyFeatureSupport.supportDynamicFeatures()
         && FeatureFlagReader.enableImageDescription(context)
         && ImageDescriptionProcessor.isSupportImageDescription();
   }
@@ -1467,7 +1467,7 @@ public class ImageCaptioner extends Handler
         offsetX = imageBounds.left - nodeBounds.left;
         offsetY = imageBounds.top - nodeBounds.top;
       }
-      int focusStrokeWidth = getTalkBackFocusStrokeWidth(prefs, service.getResources());
+      int focusStrokeWidth = getSandFlyFocusStrokeWidth(prefs, service.getResources());
       cropBounds = new Rect(imageBounds);
       // The bounds are moved inward to make the focus border exclude from the cropped image.
       cropBounds.inset(focusStrokeWidth, focusStrokeWidth);
@@ -1956,7 +1956,7 @@ public class ImageCaptioner extends Handler
 
     // The list could not schedule the request, so it has dropped its requests.
     analytics.onImageCaptionEvent(
-        TalkBackAnalytics.IMAGE_CAPTION_EVENT_SCHEDULE_SCREENSHOT_CAPTURE_FAILURE);
+        SandFlyAnalytics.IMAGE_CAPTION_EVENT_SCHEDULE_SCREENSHOT_CAPTURE_FAILURE);
   }
 
   @VisibleForTesting
@@ -2668,7 +2668,7 @@ public class ImageCaptioner extends Handler
     private final Context context;
     private final SharedPreferences prefs;
     private final Pipeline.FeedbackReturner pipeline;
-    private final TalkBackAnalytics analytics;
+    private final SandFlyAnalytics analytics;
     private final ImageCaptioner imageCapitoner;
     private final DownloadStateListenerResources listenerResources;
     private final ImageCaptionPreferenceKeys preferenceKeys;
@@ -2679,7 +2679,7 @@ public class ImageCaptioner extends Handler
     ManualDownloadStateListener(
         Context context,
         Pipeline.FeedbackReturner pipeline,
-        TalkBackAnalytics analytics,
+        SandFlyAnalytics analytics,
         ImageCaptioner imageCaptioner,
         DownloadStateListenerResources listenerResources,
         ImageCaptionPreferenceKeys preferenceKeys,

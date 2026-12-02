@@ -47,7 +47,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.Flavor;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
@@ -152,9 +152,9 @@ public class DimScreenActor implements OnConfigurationChangedListener {
    * <p>Note: This function just checks API restrictions. Availability of dim/brighten screen is
    * also dependent on the current device lock state.
    *
-   * @see #isSupported(TalkBackService).
+   * @see #isSupported(SandFlyService).
    */
-  public static boolean isSupportedbyPlatform(TalkBackService service) {
+  public static boolean isSupportedbyPlatform(SandFlyService service) {
     // Screen dimming is disabled on Jasper because there is no easy way to exit this mode since
     // Talkback cannot capture volume button key presses on this platform.
     @Flavor int compositorFlavor = service.getCompositorFlavor();
@@ -165,7 +165,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
    * Decides whether to support dim and brighten screen functionality. Dim/brighten screen support
    * depends on API level and current device lock state.
    */
-  public static boolean isSupported(TalkBackService service) {
+  public static boolean isSupported(SandFlyService service) {
     if (!isSupportedbyPlatform(service)) {
       return false;
     }
@@ -208,7 +208,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   }
 
   public DimScreenActor(
-      TalkBackService service,
+      SandFlyService service,
       InitSearchScreenOverlay initSearchScreenOverlay,
       GestureShortcutMapping gestureShortcutMapping,
       DimScreenNotifier dimScreenNotifier) {
@@ -548,7 +548,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
         GestureHints.gestureInSentence(
             service,
             gestureShortcutMapping,
-            service.getString(R.string.shortcut_value_talkback_breakout));
+            service.getString(R.string.shortcut_value_sandfly_breakout));
     if (menuGesture != null) {
       return service.getString(
           R.string.screen_dimming_exit_instruction_line2,

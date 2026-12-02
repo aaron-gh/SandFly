@@ -24,7 +24,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
 import io.github.aaron_gh.sandfly.screenreader.account.AccountException
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryItem
@@ -247,7 +247,7 @@ object ItemDirectory {
     AccountDialogs.background(fragment, { ItemFiles.import(context, text) }) { result ->
       val imported = result.getOrNull()
       if (imported is ItemFiles.Result.Imported) {
-        if (imported.keyboardChanged) TalkBackService.getInstance()?.keyComboManager?.refreshKeyComboModel()
+        if (imported.keyboardChanged) SandFlyService.getInstance()?.keyComboManager?.refreshKeyComboModel()
         if (name != null) remember(prefs(context), Origin(item.kind, name, item.id, item.version, item.description))
       }
       val message =

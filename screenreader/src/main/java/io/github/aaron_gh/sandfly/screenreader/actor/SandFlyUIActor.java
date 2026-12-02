@@ -20,7 +20,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.quickmenu.QuickMenuOverlayProvider;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI;
 import io.github.aaron_gh.sandfly.screenreader.quickmenu.QuickMenuOverlay;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Collection;
@@ -31,9 +31,9 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /**
  * Controls TalkBack's UIs.
  *
- * <p>Note: Checks if new overlay can coexist with others before adding it into TalkBackActor.
+ * <p>Note: Checks if new overlay can coexist with others before adding it into SandFlyActor.
  */
-public class TalkBackUIActor {
+public class SandFlyUIActor {
 
   /** Types of TalkBack UIs. */
   public enum Type {
@@ -57,7 +57,7 @@ public class TalkBackUIActor {
   private final Context context;
   private Configuration cachedConfig;
 
-  public TalkBackUIActor(Context context) {
+  public SandFlyUIActor(Context context) {
     this.context = context;
     createOverlays(context);
   }
@@ -73,15 +73,15 @@ public class TalkBackUIActor {
    * <p>The show method always hides other overlays before showing the new overlay.
    */
   @CanIgnoreReturnValue
-  public boolean showQuickMenu(TalkBackUI talkBackUI) {
-    @Nullable QuickMenuOverlay overlay = typeToOverlay.get(talkBackUI.type());
+  public boolean showQuickMenu(SandFlyUI sandFlyUI) {
+    @Nullable QuickMenuOverlay overlay = typeToOverlay.get(sandFlyUI.type());
     if (overlay == null) {
       return false;
     }
 
     hideOtherOverlays(overlay);
-    overlay.setUI(talkBackUI);
-    overlay.show(talkBackUI.showIcon());
+    overlay.setUI(sandFlyUI);
+    overlay.show(sandFlyUI.showIcon());
     return true;
   }
 

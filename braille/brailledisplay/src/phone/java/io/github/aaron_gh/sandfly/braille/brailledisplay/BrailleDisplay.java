@@ -22,16 +22,16 @@ import android.view.accessibility.AccessibilityEvent;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.BrailleDisplayManager;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalBrailleDisplays;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
-import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForTalkBack;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForSandFly;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForBrailleDisplay;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
 /** Entry point between TalkBack and the braille display feature. */
-public class BrailleDisplay implements BrailleDisplayForTalkBack, BrailleDisplayForBrailleIme {
+public class BrailleDisplay implements BrailleDisplayForSandFly, BrailleDisplayForBrailleIme {
   private static final String TAG = "BrailleDisplay";
   private boolean isRunning;
   private BrailleDisplayManager brailleDisplayManager;
@@ -47,14 +47,14 @@ public class BrailleDisplay implements BrailleDisplayForTalkBack, BrailleDisplay
 
   public BrailleDisplay(
       AccessibilityService accessibilityService,
-      TalkBackForBrailleDisplay talkBackForBrailleDisplay,
-      TalkBackForBrailleCommon talkBackForBrailleCommon,
+      SandFlyForBrailleDisplay sandFlyForBrailleDisplay,
+      SandFlyForBrailleCommon sandFlyForBrailleCommon,
       BrailleImeProvider brailleImeProvider) {
     this.controller =
         new BdController(
             accessibilityService,
-            talkBackForBrailleDisplay,
-            talkBackForBrailleCommon,
+            sandFlyForBrailleDisplay,
+            sandFlyForBrailleCommon,
             brailleImeProvider);
     this.accessibilityService = accessibilityService;
     this.externalBrailleDisplays = new ExternalBrailleDisplays(accessibilityService, controller);
@@ -62,7 +62,7 @@ public class BrailleDisplay implements BrailleDisplayForTalkBack, BrailleDisplay
     this.brailleDisplayManager =
         new BrailleDisplayManager(
             accessibilityService, externalBrailleDisplays.brlttyController());
-    BrailleCommonTalkBackSpeaker.getInstance().initialize(talkBackForBrailleCommon);
+    BrailleCommonSandFlySpeaker.getInstance().initialize(sandFlyForBrailleCommon);
   }
 
   /** Starts braille display. */

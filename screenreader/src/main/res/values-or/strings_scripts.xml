@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">ସ୍କ୍ରିପ୍ଟ ଲେଖିବା ପାଇଁ ସ୍କ୍ରିନର ସମସ୍ତ ଆଇଟମକୁ ପାଠ ଭାବେ କପି କରିବା</string>
     <string name="script_inspect_clip_label">ଆଇଟମ୍ ବିବରଣୀ</string>
     <string name="summary_inspect_item_menu">ସ୍କ୍ରିପ୍ଟ ଓ ମାକ୍ରୋ ଲେଖିବା ପାଇଁ ଶେଷ ଫୋକସ୍ ହୋଇଥିବା ଆଇଟମର ବିବରଣୀ ଦେଖାନ୍ତୁ</string>
-    <string name="script_keys_backtalk_modifier">SandFly ମୋଡିଫାୟର୍ କି</string>
+    <string name="script_keys_sandfly_modifier">SandFly ମୋଡିଫାୟର୍ କି</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, ତାପରେ <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">ନିର୍ଦ୍ଦେଶଗୁଡ଼ିକ</string>
     <string name="script_commands_summary">ଚାଲୁଥିବା ସ୍କ୍ରିପ୍ଟର ଜେଶ୍ଚର ଓ କିଗୁଡ଼ିକ SandFlyର ଜେଶ୍ଚର ଓ କି ଠାରୁ ଅଗ୍ରାଧିକାର ପାଏ। SandFlyର ରଖିବାକୁ ସ୍କ୍ରିପ୍ଟର ବନ୍ଦ କରନ୍ତୁ।</string>

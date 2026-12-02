@@ -19,15 +19,15 @@ package io.github.aaron_gh.sandfly.braille.common.translate;
 import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.DOTS46;
 
 import android.content.Context;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 
 /** An EditBuffer for Lithuanian Braille. */
 public class EditBufferLithuanian extends EditBufferUnContracted {
   public EditBufferLithuanian(
-      Context context, BrailleTranslator brailleTranslator, TalkBackSpeaker talkBack) {
-    super(context, brailleTranslator, talkBack);
+      Context context, BrailleTranslator brailleTranslator, SandFlySpeaker sandFly) {
+    super(context, brailleTranslator, sandFly);
   }
 
   @Override

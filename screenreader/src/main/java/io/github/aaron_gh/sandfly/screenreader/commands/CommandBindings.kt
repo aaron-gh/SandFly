@@ -21,7 +21,7 @@ import android.content.SharedPreferences
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
@@ -31,7 +31,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav
 import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeys
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferenceFilter
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter
 import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptInput
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
@@ -56,7 +56,7 @@ object CommandBindings {
       // Older values that the gesture list shows as other commands.
       return when (value) {
         context.getString(R.string.shortcut_value_local_breakout) ->
-          context.getString(R.string.shortcut_value_talkback_breakout)
+          context.getString(R.string.shortcut_value_sandfly_breakout)
         context.getString(R.string.shortcut_value_editing) ->
           context.getString(R.string.shortcut_value_show_custom_actions)
         else -> value
@@ -121,7 +121,7 @@ object CommandBindings {
    */
   @JvmStatic
   fun gestures(context: Context, screen: PreferenceGroup): List<GestureSlot> {
-    TalkBackPreferenceFilter(context).filterPreferences(screen)
+    SandFlyPreferenceFilter(context).filterPreferences(screen)
     return slots(context, listPreferences(screen))
   }
 
@@ -138,7 +138,7 @@ object CommandBindings {
     swipesBeforeLift: Boolean = SwipesBeforeLift.isOnByDefault(context),
     twoFingerSwipes: Boolean = false,
   ): List<GestureCategory> {
-    TalkBackPreferenceFilter(context).filterPreferences(screen)
+    SandFlyPreferenceFilter(context).filterPreferences(screen)
     // The filter hides back-and-forth and angle gestures as Default has them; a gesture profile can
     // have them the other way.
     val twoFingerAngles = context.getString(R.string.pref_category_2finger_angle_shortcuts_key)
@@ -320,7 +320,7 @@ object CommandBindings {
   /** Returns the key combo manager of the running screen reader, or one for settings. */
   @JvmStatic
   fun keyComboManager(context: Context): KeyComboManager =
-    TalkBackService.getInstance()?.keyComboManager ?: KeyComboManager.create(context)
+    SandFlyService.getInstance()?.keyComboManager ?: KeyComboManager.create(context)
 
   /**
    * Returns the key under which [model] keeps the keyboard shortcut of [command]: the key of the

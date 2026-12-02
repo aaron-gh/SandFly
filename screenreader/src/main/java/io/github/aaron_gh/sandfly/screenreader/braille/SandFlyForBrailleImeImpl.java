@@ -20,14 +20,14 @@ import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForTalkBack;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForSandFly;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInput;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
@@ -52,18 +52,18 @@ import java.util.Set;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Implements TalkBack functionalities exposed to BrailleIme. */
-public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
+public class SandFlyForBrailleImeImpl implements SandFlyForBrailleIme {
   private final Pipeline.FeedbackReturner feedbackReturner;
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final DimScreenActor dimScreenController;
   private final ProximitySensorMonitor proximitySensorMonitor;
-  private final TalkBackPrivateMethodProvider talkBackPrivateMethodProvider;
+  private final SandFlyPrivateMethodProvider sandFlyPrivateMethodProvider;
   private final ScreenReaderActionPerformer screenReaderActionPerformer;
   private final SelectorController selectorController;
   private final SharedPreferences prefs;
 
   /** A reference to the active Braille IME if any. */
-  private @Nullable BrailleImeForTalkBack brailleImeForTalkBack;
+  private @Nullable BrailleImeForSandFly brailleImeForSandFly;
 
   private static final int LARGER_THAN_ANY_SCREEN_PX = 1 << 16;
 
@@ -71,7 +71,7 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   private boolean touchGoesToOverlayKeyboard;
 
   private final FieldSuggestionWatcher fieldSuggestionWatcher =
-      new FieldSuggestionWatcher(() -> brailleImeForTalkBack, this::findInputField);
+      new FieldSuggestionWatcher(() -> brailleImeForSandFly, this::findInputField);
 
   @VisibleForTesting
   static final Setting[] VALID_CURSOR_GRANULARITIES =
@@ -98,27 +98,27 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
           .collect(toImmutableSet());
 
   /** Provides functionality of private methods. */
-  public interface TalkBackPrivateMethodProvider {
+  public interface SandFlyPrivateMethodProvider {
     void requestTouchExploration(boolean enabled);
 
     GlobalVariables getGlobalVariables();
   }
 
-  public TalkBackForBrailleImeImpl(
-      TalkBackService service,
+  public SandFlyForBrailleImeImpl(
+      SandFlyService service,
       Pipeline.FeedbackReturner feedbackReturner,
       DimScreenActor dimScreenController,
       ProximitySensorMonitor proximitySensorMonitor,
-      TalkBackPrivateMethodProvider talkBackPrivateMethodProvider,
-      ScreenReaderActionPerformer talkBackActionPerformer,
+      SandFlyPrivateMethodProvider sandFlyPrivateMethodProvider,
+      ScreenReaderActionPerformer sandFlyActionPerformer,
       SelectorController selectorController) {
     this.prefs = SharedPreferencesUtils.getSharedPreferences(service);
     this.feedbackReturner = feedbackReturner;
     this.service = service;
     this.dimScreenController = dimScreenController;
     this.proximitySensorMonitor = proximitySensorMonitor;
-    this.talkBackPrivateMethodProvider = talkBackPrivateMethodProvider;
-    this.screenReaderActionPerformer = talkBackActionPerformer;
+    this.sandFlyPrivateMethodProvider = sandFlyPrivateMethodProvider;
+    this.screenReaderActionPerformer = sandFlyActionPerformer;
     this.selectorController = selectorController;
   }
 
@@ -214,7 +214,7 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
         if (overlayPassThroughLocked) {
           releaseOverlayPassThrough();
         }
-        talkBackPrivateMethodProvider.requestTouchExploration(!disableEbt);
+        sandFlyPrivateMethodProvider.requestTouchExploration(!disableEbt);
       }
     }
     BrailleScreenInput input = service.getBrailleScreenInput();
@@ -251,7 +251,7 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
             R.string.pref_explore_by_touch_key,
             R.bool.pref_explore_by_touch_default);
     if (ebtEnabled) {
-      talkBackPrivateMethodProvider.requestTouchExploration(true);
+      sandFlyPrivateMethodProvider.requestTouchExploration(true);
     }
   }
 
@@ -300,8 +300,8 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
 
   @Override
   public boolean setInputMethodEnabled() {
-    if (TalkBackService.getInstance() != null) {
-      return TalkBackForBrailleUtils.setBrailleKeyboardEnabled(service);
+    if (SandFlyService.getInstance() != null) {
+      return SandFlyForBrailleUtils.setBrailleKeyboardEnabled(service);
     }
     return false;
   }
@@ -313,7 +313,7 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
 
   @Override
   public ServiceStatus getServiceStatus() {
-    if (!TalkBackService.isServiceActive()) {
+    if (!SandFlyService.isServiceActive()) {
       return ServiceStatus.OFF;
     }
     return PauseController.isPaused() ? ServiceStatus.SUSPEND : ServiceStatus.ON;
@@ -382,13 +382,13 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   }
 
   @Override
-  public BrailleImeForTalkBackProvider getBrailleImeForTalkBackProvider() {
-    return () -> brailleImeForTalkBack;
+  public BrailleImeForSandFlyProvider getBrailleImeForSandFlyProvider() {
+    return () -> brailleImeForSandFly;
   }
 
   @Override
-  public void setBrailleImeForTalkBack(BrailleImeForTalkBack brailleImeForTalkBack) {
-    this.brailleImeForTalkBack = brailleImeForTalkBack;
+  public void setBrailleImeForSandFly(BrailleImeForSandFly brailleImeForSandFly) {
+    this.brailleImeForSandFly = brailleImeForSandFly;
   }
 
   @Override

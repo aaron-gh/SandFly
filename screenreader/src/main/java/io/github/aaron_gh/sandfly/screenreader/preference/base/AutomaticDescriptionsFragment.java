@@ -16,9 +16,9 @@
 
 package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GEMINI_OPT_IN_CONSENT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GEMINI_OPT_IN_DISSENT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GEMINI_OPT_IN_SHOW_DIALOG;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GEMINI_OPT_IN_CONSENT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GEMINI_OPT_IN_DISSENT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GEMINI_OPT_IN_SHOW_DIALOG;
 import static io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.Requester.SETTINGS;
 import static io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleStateManager.setLegacyUninstall;
 import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.FeatureSwitchDialogResources.IMAGE_DESCRIPTION_AICORE_OPT_IN;
@@ -47,16 +47,16 @@ import androidx.preference.Preference.OnPreferenceClickListener;
 import androidx.preference.TwoStatePreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackAnalyticsImpl;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyAnalyticsImpl;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiCoreEndpoint;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiCoreEndpoint.AiFeatureDownloadCallback;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUsePreference;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.ImageCaptionLogKeys;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.ImageCaptionLogKeys;
 import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.DownloaderFactory;
 import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.MddManager.MddNotification;
 import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.DownloadStateListener;
@@ -88,8 +88,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
 
-/** A {@link TalkbackBaseFragment} to hold a set of automatic descriptions preferences. */
-public class AutomaticDescriptionsFragment extends TalkbackBaseFragment {
+/** A {@link SandFlyBaseFragment} to hold a set of automatic descriptions preferences. */
+public class AutomaticDescriptionsFragment extends SandFlyBaseFragment {
 
   private static final String TAG = "AutomaticDescriptionsFragment";
   private final ImmutableMap<Integer, FeatureSwitchDialogResources>
@@ -100,7 +100,7 @@ public class AutomaticDescriptionsFragment extends TalkbackBaseFragment {
               R.string.pref_image_description_key,
               FeatureSwitchDialogResources.IMAGE_DESCRIPTION);
   private Context context;
-  private TalkBackAnalytics analytics;
+  private SandFlyAnalytics analytics;
   private SharedPreferences prefs;
   @Nullable private ModuleStateManager moduleStateManager;
   @Nullable private AiCoreEndpoint aiCoreEndpoint;
@@ -130,7 +130,7 @@ public class AutomaticDescriptionsFragment extends TalkbackBaseFragment {
       return;
     }
 
-    analytics = new TalkBackAnalyticsImpl(context);
+    analytics = new SandFlyAnalyticsImpl(context);
     prefs = SharedPreferencesUtils.getSharedPreferences(context);
 
     if (!LiveRecognition.isSupported(context)) {
@@ -786,7 +786,7 @@ public class AutomaticDescriptionsFragment extends TalkbackBaseFragment {
       }
 
       // Message will send to TTS directly if TalkBack is active, no need to show the toast.
-      if (!TalkBackService.isServiceActive()) {
+      if (!SandFlyService.isServiceActive()) {
         analytics.onImageCaptionEventFromSettings(logKeys.installSuccess);
         showToast(getActivity(), listenerResources.downloadSuccessfulHint);
       }
@@ -797,7 +797,7 @@ public class AutomaticDescriptionsFragment extends TalkbackBaseFragment {
       updatePreferenceSummary(
           preferences.keySet().asList(), R.string.summary_pref_auto_image_captioning_disabled);
       // Message will send to TTS directly if TalkBack is active, no need to show the toast.
-      if (!TalkBackService.isServiceActive()) {
+      if (!SandFlyService.isServiceActive()) {
         analytics.onImageCaptionEventFromSettings(logKeys.installFail);
         switch (errorCode) {
           case ERROR_NETWORK_ERROR ->

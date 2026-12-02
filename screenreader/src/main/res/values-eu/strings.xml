@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly aktibatuta dagoenean, ahozko argibideak ematen ditu gailua pantailari begiratu gabe erabili ahal izan dezazun. Besteak beste, itsuak diren edo ikusmen-arazoak dituzten erabiltzaileentzat da lagungarria.\n\nSandFly-en bidez nabigatzeko:\n• Pasatu hatza eskuinera edo ezkerrera elementu batetik bestera joateko.\n• Sakatu birritan elementu bat hura aktibatzeko.\n• Arrastatu bi hatz gora edo behera egiteko.\n\nSandFly desaktibatzeko:\n• Sakatu etengailua. Ingerada bat agertuko da. Sakatu birritan etengailua.\n• Berrespen-mezuan, sakatu Ados. Ondoren, sakatu birritan Ados.</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly aktibatuta dagoenean, ahozko argibideak ematen ditu, gailua pantailari begiratu gabe erabili ahal izan dezazun. Pantaila ikusteko zailtasuna duten pertsonentzat da aproposa SandFly, baita pantaila ikusi ezin den egoeretan edonork erabiltzeko ere.<br><br><b>SandFly erabiltzeko argibideak</b><br>• Pasatu hatza eskuinera edo ezkerrera elementu batetik bestera joateko.<br>• Sakatu birritan elementu bat hura aktibatzeko.<br>• Arrastatu 2 hatz gora eta behera egiteko.<br><b>SandFly desaktibatzeko argibideak</b><br>1. Ezarpenetan, sakatu <b>Erabili SandFly</b>. Ingerada bat agertuko da. Saka ezazu birritan.<br>2. Berrespen-mezuan, sakatu <b>Gelditu</b>. Ingerada bat agertuko da. Saka ezazu birritan.]]></string>
-  <string name="talkback_service_summary">Erabili pantaila-irakurgailu bat elementuak ozen irakurrita entzuteko</string>
-  <string name="talkback_preferences_title">SandFly-en ezarpenak</string>
+  <string name="sandfly_service_description">SandFly aktibatuta dagoenean, ahozko argibideak ematen ditu gailua pantailari begiratu gabe erabili ahal izan dezazun. Besteak beste, itsuak diren edo ikusmen-arazoak dituzten erabiltzaileentzat da lagungarria.\n\nSandFly-en bidez nabigatzeko:\n• Pasatu hatza eskuinera edo ezkerrera elementu batetik bestera joateko.\n• Sakatu birritan elementu bat hura aktibatzeko.\n• Arrastatu bi hatz gora edo behera egiteko.\n\nSandFly desaktibatzeko:\n• Sakatu etengailua. Ingerada bat agertuko da. Sakatu birritan etengailua.\n• Berrespen-mezuan, sakatu Ados. Ondoren, sakatu birritan Ados.</string>
+  <string name="sandfly_service_html_description"><![CDATA[SandFly aktibatuta dagoenean, ahozko argibideak ematen ditu, gailua pantailari begiratu gabe erabili ahal izan dezazun. Pantaila ikusteko zailtasuna duten pertsonentzat da aproposa SandFly, baita pantaila ikusi ezin den egoeretan edonork erabiltzeko ere.<br><br><b>SandFly erabiltzeko argibideak</b><br>• Pasatu hatza eskuinera edo ezkerrera elementu batetik bestera joateko.<br>• Sakatu birritan elementu bat hura aktibatzeko.<br>• Arrastatu 2 hatz gora eta behera egiteko.<br><b>SandFly desaktibatzeko argibideak</b><br>1. Ezarpenetan, sakatu <b>Erabili SandFly</b>. Ingerada bat agertuko da. Saka ezazu birritan.<br>2. Berrespen-mezuan, sakatu <b>Gelditu</b>. Ingerada bat agertuko da. Saka ezazu birritan.]]></string>
+  <string name="sandfly_service_summary">Erabili pantaila-irakurgailu bat elementuak ozen irakurrita entzuteko</string>
+  <string name="sandfly_preferences_title">SandFly-en ezarpenak</string>
   <string name="tts_preferences_title">Testua ahots bihurtzea</string>
   <string name="language_options">Hizkuntzak</string>
   <string name="spoken_language">Hitz egiteko hizkuntza</string>
   <string name="actions">Ekintzak</string>
   <string name="system_actions">Sistemaren ekintzak</string>
-  <string name="talkback_preferences_subtitle">%1$s bertsioa</string>
+  <string name="sandfly_preferences_subtitle">%1$s bertsioa</string>
   <string name="label_manager_summary_title">Kudeatu etiketa pertsonalizatuak</string>
   <string name="label_manager_package_title">Kudeatu %1$s aplikazioaren etiketak</string>
   <string name="manage_label">Kudeatu etiketa</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Ezarpen aurreratuak</string>
   <string name="title_pref_show_exit_watermark">Erakutsi SandFly desaktibatzeko argibideak</string>
   <string name="summary_pref_show_exit_watermark">SandFly aktibatzen denean, erakutsi nola desaktibatu</string>
-  <string name="talkback_exit_watermark_text">SandFly aktibatuta dago. Desaktibatzeko, eduki pantaila 2 hatzekin sakatuta 5 segundoz. Mezu hau erakusteari uzteko, sakatu pantaila 3 hatzekin SandFly-en menua ireki dadin.</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly aktibatuta dagoela adierazten duen banda-mezu bat agertzen da. SandFly desaktibatzeko, eduki pantaila 2 hatzekin sakatuta 5 segundoz. Banda-mezu hau kentzeko, joan SandFly-en ezarpenetara.</string>
+  <string name="sandfly_exit_watermark_text">SandFly aktibatuta dago. Desaktibatzeko, eduki pantaila 2 hatzekin sakatuta 5 segundoz. Mezu hau erakusteari uzteko, sakatu pantaila 3 hatzekin SandFly-en menua ireki dadin.</string>
+  <string name="sandfly_exit_watermark_hint_text">SandFly aktibatuta dagoela adierazten duen banda-mezu bat agertzen da. SandFly desaktibatzeko, eduki pantaila 2 hatzekin sakatuta 5 segundoz. Banda-mezu hau kentzeko, joan SandFly-en ezarpenetara.</string>
   <string name="reset_gesture_settings_title">Berrezarri keinuen ezarpenak</string>
   <string name="one_finger_gestures_title">Hatz bat</string>
   <string name="one_finger_back_forth_gestures_title">Hatz bat aurrera eta atzera</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Erakutsi esteken zerrenda</string>
   <string name="keycombo_menu_other_show_control_list">Erakutsi kontrolatzeko aukeren zerrenda</string>
   <string name="keycombo_menu_other_show_table_list">Erakutsi taulen zerrenda</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Erakutsi SandFly-en menua</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Erakutsi SandFly-en menua</string>
   <string name="keycombo_menu_other_custom_actions">Erakutsi ekintzak</string>
   <string name="keycombo_menu_other_language_options">Erakutsi instalatutako hizkuntzak</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Kopiatu esandako azken esaldia</string>
   <string name="keycombo_menu_other_open_tts_settings">Ireki testua ahots bihurtzeko eginbidearen ezarpenak</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Ireki SandFly-en ezarpenak</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Ireki SandFly-en ezarpenak</string>
   <string name="keycombo_menu_other_report_issue">Bidali oharrak</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Aldatu idazketa-oihartzuna</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Erakutsi lasterbideen zerrenda</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Elementuaren xehetasunen ordena</string>
   <string name="pref_time_feedback_format_title">Orduaren formatua</string>
   <string name="title_pref_latency_reduction">Murriztu atzerapena</string>
-  <string name="talkback_latency_reduction_summary">Egin SandFly-ek bizkorrago erantzutea pantaila ukitu ondoren</string>
+  <string name="sandfly_latency_reduction_summary">Egin SandFly-ek bizkorrago erantzutea pantaila ukitu ondoren</string>
   <string name="summary_pref_intonation">Irakurri ozen ezabatutako hizkiak ahots-tonu altuago bat erabilita</string>
   <string name="title_pref_brailledisplay">Braille-pantaila</string>
   <string name="title_pref_brailleime">Braille-teklatua</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Idazteko fokuratze-atzerapena</string>
   <string name="message_pref_touch_explore_latency">Atzerapena laburragoa bada, SandFly-ek lehenago hitz egiten du teklatua ukitu ondoren.\n\nAukeratu atzerapen bat</string>
   <string name="title_pref_touch_focus_timeout">Fokuratze-atzerapena</string>
-  <string name="title_pref_talkback_gesture_detection">Kudeatu SandFly-en keinuak</string>
-  <string name="toast_pref_talkback_gesture_detection">Ezarpena aktibatzeko, desaktibatu SandFly eta, gero, aktiba ezazu berriro.</string>
+  <string name="title_pref_sandfly_gesture_detection">Kudeatu SandFly-en keinuak</string>
+  <string name="toast_pref_sandfly_gesture_detection">Ezarpena aktibatzeko, desaktibatu SandFly eta, gero, aktiba ezazu berriro.</string>
   <string name="title_pref_auto_image_captioning">Azalpen automatikoak</string>
   <string name="title_pref_gemini_settings">Gemini-ren ezarpenak</string>
   <string name="title_pref_gemini_enabled">Gemini-ren ahozko aginduak</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Jakinarazpenak</string>
   <string name="shortcut_quick_settings">Ezarpen bizkorrak</string>
   <string name="shortcut_show_custom_actions">Erakutsi ekintza pertsonalizatuak</string>
-  <string name="shortcut_talkback_breakout">Ireki SandFly-en menua</string>
+  <string name="shortcut_sandfly_breakout">Ireki SandFly-en menua</string>
   <string name="shortcut_pause_or_resume_feedback">Pausatu hizketa edo berrekin iezaiozu</string>
   <string name="shortcut_toggle_voice_feedback">Aktibatu edo desaktibatu hizketa</string>
   <string name="shortcut_read_from_top">Irakurri goitik hasita</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktibatu</string>
   <string name="shortcut_perform_double_click_action">Egin klik bikoitza</string>
   <string name="shortcut_perform_long_click_action">Eduki sakatuta</string>
-  <string name="talkback_menu_title">SandFly-en menua</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Gailua konfiguratu edo desblokeatu ondoren, aukera gehiago egongo dira menuan</string>
-  <string name="talkback_menu_title_content_description">SandFly-en menua. Pasatu hatza eskuinera SandFly-en menuko aukerak arakatzeko.\n\nTutorialera itzultzeko, pasatu 2 hatz ezkerrera edo eskuinera pantailaren ertzetik.</string>
+  <string name="sandfly_menu_title">SandFly-en menua</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Gailua konfiguratu edo desblokeatu ondoren, aukera gehiago egongo dira menuan</string>
+  <string name="sandfly_menu_title_content_description">SandFly-en menua. Pasatu hatza eskuinera SandFly-en menuko aukerak arakatzeko.\n\nTutorialera itzultzeko, pasatu 2 hatz ezkerrera edo eskuinera pantailaren ertzetik.</string>
   <string name="shortcut_show_language_options">Aldatu hitz egiteko hizkuntza</string>
   <string name="shortcut_select_next_setting">Irakurketa kontrolatzeko hurrengo aukera</string>
   <string name="shortcut_select_previous_setting">Irakurketa kontrolatzeko aurreko aukera</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Bilaketa zuzena</string>
   <string name="title_show_voice_commands">Ahozko aginduak</string>
   <string name="title_show_keyboard_shortcuts">Lasterbideak</string>
-  <string name="talkback_show_talkback_settings">SandFly-en ezarpenak</string>
+  <string name="sandfly_show_sandfly_settings">SandFly-en ezarpenak</string>
   <string name="title_show_braille_display_settings">Braille-pantailaren ezarpenak</string>
   <string name="title_granularity_default">Nabigazio lehenetsia</string>
   <string name="title_action_dismiss">Baztertu</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Ezkutatu pantaila, toki publikoetan gainerakoek ez dezaten ikusi. Pantaila ezkutatu eta gero, bueltatu egoera normalera.</string>
   <string name="summary_control_speak_time">Aldatu ordua ozen irakurriko den ala ez pantaila pizten duzunean</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Ireki lasterbideen zerrenda</string>
-  <string name="summary_talkback_preferences">Ireki SandFly-en ezarpenak</string>
+  <string name="summary_sandfly_preferences">Ireki SandFly-en ezarpenak</string>
   <string name="summary_braile_display_preferences">Ireki braille-pantailaren ezarpenak</string>
   <string name="summary_system_actions">Joan aplikazio guztien aukerara, eta, ondoren, Ezarpen bizkorretara</string>
   <string name="summary_tts_settings">Ireki testua ahots bihurtzeko eginbidearen ezarpenak</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Atzerapena laburragoa bada, SandFly-ek lehenago hitz egiten du pantaila ukitu ondoren</string>
   <string name="message_pref_typing_method_prefix">Idaztean ahalik eta atzerapen txikiena izateko, aukeratu \"Tekla bat hautatzeko, eduki sakatuta hatza eta, gero, jaso ezazu\"</string>
   <string name="message_pref_typing_method_postfix">Halaber, idazteko 2 fasetan sakatzeko eginbidea erabil dezakezu. Horretarako, eduki hatz bat sakatuta edozein tekla hautatzeko eta erabili beste hatz bat pantaila sakatzeko.</string>
-  <string name="title_pref_talkback_speech_rate">Hizketaren abiadura</string>
+  <string name="title_pref_sandfly_speech_rate">Hizketaren abiadura</string>
   <string name="title_pref_selector_adjustable_widget_slider">Doitu graduatzailea</string>
   <string name="title_pref_selector_typo_granularity">Berrikuspena</string>
   <string name="hint_no_typo_found">Ez da aurkitu akats ortografikorik.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Bilatu esteketan</string>
   <string name="screen_search_hint_type_search_controls">Bilatu kontrolatzeko aukeretan</string>
   <string name="screen_search_hint_type_search_tables">Bilatu tauletan</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly-en jakinarazpenen kanala</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly-en jakinarazpenen kanala</string>
   <string name="speech_pitch_maximum">Hizkeraren tonu altuena</string>
   <string name="speech_pitch_minimum">Hizkeraren tonu baxuena</string>
   <string name="reset_speech_rate_and_pitch">Berrezarri hizketaren abiadura eta tonua</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Pantailan zehar mugitzeko, erabili urruneko kontrolagailuaren goialdean dagoen norabide-gezien biribila. Zerbait hautatzeko, sakatu norabide-gezien erdiko botoia.\n\nBigarren errenkadan, atzera egiteko botoia aurkituko duzu ezkerraldean. Eskuinekoa, berriz, Laguntzailea zerbitzuaren botoia da.\n\nHirugarren errenkadan, orri nagusira joateko botoia dago ezkerrean. Audioa desaktibatzeko botoia, aldiz, eskuinean.\n\nLaugarren errenkadan, YouTube-ren lasterbidea dago ezkerrean. Eskuinean, berriz, Netflix-ena dago.\n\nAzkeneko errenkadan, bi botoi txiki daude. Ezkerrekoa etengailua da. Eskuinekoak, berriz, telebistaren sarrera-menua irekitzen du.\n\nBolumen-botoiak kontrolagailuaren eskuineko alboan daude.\n\nAurrera egiteko, sakatu Hautatu.</string>
   <string name="tv_training_shortcut_step_title">SandFly-en lasterbidea</string>
   <string name="tv_training_shortcut_step_summary">SandFly-en lasterbidea atzitzeko, sakatu behera eta atzera egiteko botoiak aldi berean, eta eduki itzazu sakatuta 3 segundoz. Horrela, SandFly aktibatu edo desaktibatuko da.\n\nLasterbidea atzitzeko, joan telebistaren ezarpenetara.\n\nAurrera egiteko, sakatu Hautatu.</string>
-  <string name="new_feature_in_talkback_title">SandFly-en eginbide berriak</string>
+  <string name="new_feature_in_sandfly_title">SandFly-en eginbide berriak</string>
   <string name="exit_tutorial_title">Tutoriala berrikusten amaitu duzu?</string>
   <string name="exit_tutorial_content">Tutorialera itzultzeko, joan SandFly-en ezarpenetara.</string>
   <string name="exit_onboarding_content">Eginbide berriak berrikusteko, joan SandFly-en ezarpenetara.</string>
   <string name="keep_reviewing_tutorial_button">Jarraitu tutoriala berrikusten</string>
-  <string name="welcome_to_updated_talkback_title">Ongi etorri SandFly-en bertsio eguneratura</string>
+  <string name="welcome_to_updated_sandfly_title">Ongi etorri SandFly-en bertsio eguneratura</string>
   <string name="navigation_heading">Nabigazioa</string>
   <string name="setting_selector_heading">Irakurketa kontrolatzeko aukerak</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Bideo- edo musika-aplikazio batean multimedia-edukia pausatzeko edo erreproduzitzeko, sakatu birritan bi hatzekin. Proba ezazu.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Sakatu hau SandFly keinu berriekin azkarrago erabiltzeko argibideak lortzeko.</string>
   <string name="dump_node_tree_description">Nodo-zuhaitza erregistrotan antolatuta inprimatu da.</string>
   <string name="report_gesture_description">Hona hemen berriki egindako keinuak. Adierazi zein dagoen oker eta zein izan beharko litzateke zuzena.</string>
-  <string name="update_welcome_talkback_16.1">SandFly-en eguneratze honekin, Azaldu pantaila eginbiderako hizkuntza gehiago gehitu dira, baita SandFly-en erabilera errazten duten beste kalitate-hobekuntza batzuk ere.\n\nHurrengo pantailetan lortuko duzu aldaketa horiei buruzko informazio gehiago.\n\nOndoren informazioa berrikusi nahi baduzu, joan SandFly-en ezarpenak &gt; SandFly-en eginbide berriak atalera.</string>
-  <string name="update_welcome_talkback_16.1_tts">SandFly-en eguneratze honekin, Azaldu pantaila eginbiderako hizkuntza gehiago gehitu dira, baita SandFly-en erabilera errazten duten beste kalitate-hobekuntza batzuk ere.\n\nHurrengo pantailetan lortuko duzu aldaketa horiei buruzko informazio gehiago.\n\nOndoren informazioa berrikusi nahi baduzu, joan SandFly-en ezarpenetako SandFly-en eginbide berriak atalera.</string>
+  <string name="update_welcome_sandfly_16.1">SandFly-en eguneratze honekin, Azaldu pantaila eginbiderako hizkuntza gehiago gehitu dira, baita SandFly-en erabilera errazten duten beste kalitate-hobekuntza batzuk ere.\n\nHurrengo pantailetan lortuko duzu aldaketa horiei buruzko informazio gehiago.\n\nOndoren informazioa berrikusi nahi baduzu, joan SandFly-en ezarpenak &gt; SandFly-en eginbide berriak atalera.</string>
+  <string name="update_welcome_sandfly_16.1_tts">SandFly-en eguneratze honekin, Azaldu pantaila eginbiderako hizkuntza gehiago gehitu dira, baita SandFly-en erabilera errazten duten beste kalitate-hobekuntza batzuk ere.\n\nHurrengo pantailetan lortuko duzu aldaketa horiei buruzko informazio gehiago.\n\nOndoren informazioa berrikusi nahi baduzu, joan SandFly-en ezarpenetako SandFly-en eginbide berriak atalera.</string>
   <string name="shortcut_for_dictation_title">Ahozko idazketarako lasterbidea</string>
   <string name="shortcut_for_dictation_content">Gboard erabiltzen ari zarela, 2 hatzekin birritan sakatuta ahozko idazketa abiarazi edo geldiaraz dezakezu.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Koloreek zipriztin distiratsuak egiten dituzte.
 &lt;br&gt;Dela &lt;font color=\"#db372d\"&gt;gorri bizia&lt;/font&gt;, dela &lt;font color=\"#128937\"&gt;berdearen&lt;/font&gt; kulunka leuna.</string>
-  <string name="update_welcome_talkback_16.2">SandFly-en eguneratze honekin, teklatu fisikoetarako teklen mapa hobetu berri bat gehitu da, eta, aurrerantzean, testuaren formatu-iragarpenak onartuko dira. Horrez gain, ezarpenen diseinua aldatu da, eta SandFly erabiltzea errazteko beste hobekuntza batzuk egin.\n\nHurrengo pantailetan, aldaketei buruzko informazio gehiago lortuko duzu.\n\nInformazio hori geroago berrikusi nahi baduzu, joan SandFly-en ezarpenak &gt; SandFly-en eginbide berriak atalera.</string>
-  <string name="update_welcome_talkback_16.2_tts">SandFly-en eguneratze honekin, teklatu fisikoetarako teklen mapa hobetu berri bat gehitu da, eta, aurrerantzean, testuaren formatu-iragarpenak onartuko dira. Horrez gain, ezarpenen diseinua aldatu da, eta SandFly erabiltzea errazteko beste hobekuntza batzuk egin.\n\nHurrengo pantailetan, aldaketei buruzko informazio gehiago lortuko duzu.\n\nInformazio hori geroago berrikusi nahi baduzu, joan SandFly-en ezarpenak atalera eta sakatu SandFly-en eginbide berriak.</string>
+  <string name="update_welcome_sandfly_16.2">SandFly-en eguneratze honekin, teklatu fisikoetarako teklen mapa hobetu berri bat gehitu da, eta, aurrerantzean, testuaren formatu-iragarpenak onartuko dira. Horrez gain, ezarpenen diseinua aldatu da, eta SandFly erabiltzea errazteko beste hobekuntza batzuk egin.\n\nHurrengo pantailetan, aldaketei buruzko informazio gehiago lortuko duzu.\n\nInformazio hori geroago berrikusi nahi baduzu, joan SandFly-en ezarpenak &gt; SandFly-en eginbide berriak atalera.</string>
+  <string name="update_welcome_sandfly_16.2_tts">SandFly-en eguneratze honekin, teklatu fisikoetarako teklen mapa hobetu berri bat gehitu da, eta, aurrerantzean, testuaren formatu-iragarpenak onartuko dira. Horrez gain, ezarpenen diseinua aldatu da, eta SandFly erabiltzea errazteko beste hobekuntza batzuk egin.\n\nHurrengo pantailetan, aldaketei buruzko informazio gehiago lortuko duzu.\n\nInformazio hori geroago berrikusi nahi baduzu, joan SandFly-en ezarpenak atalera eta sakatu SandFly-en eginbide berriak.</string>
   <string name="new_settings_layout_title">Ezarpenen diseinu berria</string>
   <string name="new_settings_layout_text">Ezarpenen taldeak eguneratu dira, eginbideak errazago aurkitzeko. Ezarpen-kategoria berri batzuk ere badaude, hala nola teklatuaren ezarpenak.</string>
   <string name="split_tap_everywhere_title">Sakatu 2 fasetan edonon</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Teklatuari buruzko tutoriala</string>
   <string name="keyboard_tutorial_text">Orain, teklatu fisiko bat erabiltzean teklen mapa hobetuaren lasterbideak eta aginduak erabiltzen ikasteko tutorial bat dakar SandFly-ek. Tutoriala atzitzeko, joan hona: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Tutoriala</string>
-  <string name="welcome_to_talkback_title">Ongi etorri SandFly-era</string>
-  <string name="talkback_is_on">SandFly aktibatuta dago</string>
-  <string name="talkback_turn_off_description">SandFly-ek zure pantailako edukia ozen irakurtzen du, eta gailuan nabigatzeko modua aldatzen. Hura desaktibatzeko, sakatu \"Desaktibatu SandFly\" 2 aldiz.</string>
-  <string name="turn_off_talkback">Desaktibatu SandFly</string>
+  <string name="welcome_to_sandfly_title">Ongi etorri SandFly-era</string>
+  <string name="sandfly_is_on">SandFly aktibatuta dago</string>
+  <string name="sandfly_turn_off_description">SandFly-ek zure pantailako edukia ozen irakurtzen du, eta gailuan nabigatzeko modua aldatzen. Hura desaktibatzeko, sakatu \"Desaktibatu SandFly\" 2 aldiz.</string>
+  <string name="turn_off_sandfly">Desaktibatu SandFly</string>
   <string name="tap_again_to_turn_off">Desaktibatzeko, sakatu berriro</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly-ek zure pantailako edukia ozen irakurtzen du, eta gailuan nabigatzeko modua aldatzen. Desaktibatzeko, hautatu \"Desaktibatu SandFly\" edo saka ezazu 2 aldiz.</string>
-  <string name="welcome_to_talkback_text">SandFly-ek ahozko argibideak ematen ditu, gailua pantailari begiratu gabe erabili ahal izan dezazun. Pantaila ikusteko zailtasuna duten pertsonentzat da lagungarria SandFly. \n\nBolumen-botoien bidez SandFly bizkor aktibatu edo desaktibatu nahi baduzu, lasterbide bat konfigura dezakezu SandFly-en ezarpenak &gt; SandFly-en lasterbidea atalean.\n\nSandFly aktibatuta dagoenean, pantailan fokuratutako elementua ozen irakurtzen da.\n\nHatza eskuinera pasatuz gero, hurrengo elementura joango zara; ezkerrera pasatuz gero, ordea, aurrekora.\n\nPasatu hatza eskuinera Hurrengoa botoia aurkitzeko.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly-ek ahozko argibideak ematen ditu, gailua pantailari begiratu gabe erabili ahal izan dezazun. Pantaila ikusteko zailtasuna duten pertsonentzat da lagungarria SandFly. \n\nBolumen-botoien bidez SandFly bizkor aktibatu edo desaktibatu nahi baduzu, lasterbide bat konfigura dezakezu SandFly-en ezarpenetako SandFly-en lasterbidea atalean.\n\nSandFly aktibatuta dagoenean, pantailan fokuratutako elementua ozen irakurtzen da.\n\nHatza eskuinera pasatuz gero, hurrengo elementura joango zara; ezkerrera pasatuz gero, ordea, aurrekora.\n\nPasatu hatza eskuinera Hurrengoa botoia aurkitzeko.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Orain, pasatu hatza eskuinera hurrengo botoia aurkitzeko</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly-ek zure pantailako edukia ozen irakurtzen du, eta gailuan nabigatzeko modua aldatzen. Desaktibatzeko, hautatu \"Desaktibatu SandFly\" edo saka ezazu 2 aldiz.</string>
+  <string name="welcome_to_sandfly_text">SandFly-ek ahozko argibideak ematen ditu, gailua pantailari begiratu gabe erabili ahal izan dezazun. Pantaila ikusteko zailtasuna duten pertsonentzat da lagungarria SandFly. \n\nBolumen-botoien bidez SandFly bizkor aktibatu edo desaktibatu nahi baduzu, lasterbide bat konfigura dezakezu SandFly-en ezarpenak &gt; SandFly-en lasterbidea atalean.\n\nSandFly aktibatuta dagoenean, pantailan fokuratutako elementua ozen irakurtzen da.\n\nHatza eskuinera pasatuz gero, hurrengo elementura joango zara; ezkerrera pasatuz gero, ordea, aurrekora.\n\nPasatu hatza eskuinera Hurrengoa botoia aurkitzeko.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly-ek ahozko argibideak ematen ditu, gailua pantailari begiratu gabe erabili ahal izan dezazun. Pantaila ikusteko zailtasuna duten pertsonentzat da lagungarria SandFly. \n\nBolumen-botoien bidez SandFly bizkor aktibatu edo desaktibatu nahi baduzu, lasterbide bat konfigura dezakezu SandFly-en ezarpenetako SandFly-en lasterbidea atalean.\n\nSandFly aktibatuta dagoenean, pantailan fokuratutako elementua ozen irakurtzen da.\n\nHatza eskuinera pasatuz gero, hurrengo elementura joango zara; ezkerrera pasatuz gero, ordea, aurrekora.\n\nPasatu hatza eskuinera Hurrengoa botoia aurkitzeko.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Orain, pasatu hatza eskuinera hurrengo botoia aurkitzeko</string>
   <string name="explore_by_touch_title">Arakatzeko, arrastatu hatza</string>
   <string name="explore_by_touch_text">Halaber, pantailako elementu bat fokuratzeko, arrastatu hatza pantailan.\n\nEgin proba orain; horretarako, sakatu pantaila eta arrastatu hatza beheko ezkerreko izkinara Hurrengoa botoia aurkitu arte.</string>
   <string name="scrolling_title">Gora edo behera egiteko, pasatu 2 hatz gora edo behera</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Sakatuta daukazula, sakatu gailuaren alde batean dagoen bolumena igotzeko edo jaisteko botoia.</string>
   <string name="adjusting_volume_tail">Segundo batzuk igarotzean entzungo duzu erabilerraztasun-eginbideen bolumen berria.\n\nDoitu erabilerraztasun-eginbideen bolumena orain.</string>
   <string name="menus_title">Erabili menuak eta kontrolatzeko aukerak</string>
-  <string name="menus_talkback_menu_text">Agian baliagarriak izango zaizkizun ezarpenak eta kontrolatzeko aukerak daude SandFly-en menuan.\n\nIreki SandFly-en menua pantaila 3 hatzekin sakatuta.</string>
-  <string name="menus_talkback_menu_text_pre_r">Agian baliagarriak izango zaizkizun ezarpenak eta kontrolatzeko aukerak daude SandFly-en menuan.\n\nIreki SandFly-en menua hatza behera eta, gero, eskuinera pasatuta.</string>
+  <string name="menus_sandfly_menu_text">Agian baliagarriak izango zaizkizun ezarpenak eta kontrolatzeko aukerak daude SandFly-en menuan.\n\nIreki SandFly-en menua pantaila 3 hatzekin sakatuta.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Agian baliagarriak izango zaizkizun ezarpenak eta kontrolatzeko aukerak daude SandFly-en menuan.\n\nIreki SandFly-en menua hatza behera eta, gero, eskuinera pasatuta.</string>
   <string name="menus_selector_text">Lasterbide hauei esker, bizkor alda ditzakezu ezarpenak; esaterako, karakteretik karakterera beharrean hitz batetik bestera nabigatzea, SandFly-en hizketaren abiadura azkartzea edo mantsotzea, eta abar.\n\nIrakurketa kontrolatzeko aukerak bizkor aldatzearren, pasatu 3 hatz ezkerrera edo eskuinera.\n\nSandFly-en ezarpenetan pertsonaliza ditzakezu SandFly-en menua eta irakurketa kontrolatzeko aukerak.</string>
   <string name="menus_selector_text_pre_r">Lasterbide hauei esker, bizkor alda ditzakezu ezarpenak; esaterako, karakteretik karakterera beharrean hitz batetik bestera nabigatzea, SandFly-en hizketaren abiadura azkartzea edo mantsotzea, eta abar.\n\nIrakurketa kontrolatzeko aukerak bizkor aldatzearren, pasatu hatza behera eta, gero, gora berriro.\n\nSandFly-en ezarpenetan pertsonaliza ditzakezu SandFly-en menua eta irakurketa kontrolatzeko aukerak.</string>
   <string name="all_set_title">Dena prest!</string>
   <string name="all_set_text">SandFly erabiltzeko prest zaude.\n\nJarraitu beste gai batzuei buruz ikasten edo, informazio hau berrikusi nahi baduzu, joan SandFly-en ezarpenetara.</string>
-  <string name="talkback_tutorial_text">Pasatu hatza eskuinera gai bat hautatzeko. Zerbitzurik onena jasotzeko, aktibatu SandFly hasi aurretik.</string>
+  <string name="sandfly_tutorial_text">Pasatu hatza eskuinera gai bat hautatzeko. Zerbitzurik onena jasotzeko, aktibatu SandFly hasi aurretik.</string>
   <string name="basic_navigation_link_text">Oinarrizko nabigazioa</string>
   <string name="basic_navigation_link_subtext">Joan elementu batetik bestera, egin gora edo behera, erabili menuak eta beste</string>
   <string name="text_editing_link_text">Testua editatzea</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">3. botoia</string>
   <string name="button_4">4. botoia</string>
   <string name="activated_view">Aktibatu da %1$s</string>
-  <string name="talkback_inactive_title">SandFly desaktibatuta dago</string>
-  <string name="talkback_inactive_warning_message">Tutorialak SandFly aktibatuta dagoenean funtzionatzen du hoberen. Aldaketa hori egiteko, joan ezarpenetara.\n\nSandFly desaktibatuta dagoela aurrera egin nahi baduzu, baliteke tutorialaren zati batzuek ongi ez funtzionatzea.</string>
+  <string name="sandfly_inactive_title">SandFly desaktibatuta dago</string>
+  <string name="sandfly_inactive_warning_message">Tutorialak SandFly aktibatuta dagoenean funtzionatzen du hoberen. Aldaketa hori egiteko, joan ezarpenetara.\n\nSandFly desaktibatuta dagoela aurrera egin nahi baduzu, baliteke tutorialaren zati batzuek ongi ez funtzionatzea.</string>
   <string name="do_not_show_again_check_box">Ez erakutsi berriro</string>
-  <string name="talkback_inactive_warning_positive_button">Egin aurrera halere</string>
-  <string name="talkback_inactive_go_to_settings_button">Joan Ezarpenak atalera</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Gelditu tutorialean</string>
-  <string name="talkback_inactive_exit_tutorial_button">Irten tutorialetik</string>
-  <string name="talkback_inactive_not_now_button">Orain ez</string>
-  <string name="talkback_inactive_message_practice_gestures">Keinuak praktikatzeko, aktibatu SandFly</string>
-  <string name="talkback_inactive_message_image_description">Irudien azalpenak eskuratzen saiatzeko, aktibatu SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Itxi tutoriala</string>
+  <string name="sandfly_inactive_warning_positive_button">Egin aurrera halere</string>
+  <string name="sandfly_inactive_go_to_settings_button">Joan Ezarpenak atalera</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Gelditu tutorialean</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Irten tutorialetik</string>
+  <string name="sandfly_inactive_not_now_button">Orain ez</string>
+  <string name="sandfly_inactive_message_practice_gestures">Keinuak praktikatzeko, aktibatu SandFly</string>
+  <string name="sandfly_inactive_message_image_description">Irudien azalpenak eskuratzen saiatzeko, aktibatu SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Itxi tutoriala</string>
   <string name="wear_training_welcome_paragraph">SandFly aktibatuta dagoenean, pantailan fokuratutako elementua ozen irakurtzen da.\n\nHatza eskuinera pasatuz gero, hurrengo elementura joango zara. Hatza ezkerrera pasatuz gero, berriz, aurreko elementura joango zara.\n\nPasatu hatza eskuinera hurrengo botoia aurkitu arte.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Pasatu %1$d hatz gora edo behera.</string>
   <string name="wear_training_go_back_title">Atzera egin</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Pasatu hatza eskuinera eta, gero, gora</string>
   <string name="wear_training_volume_down_title">Bolumena jaitsi</string>
   <string name="wear_training_volume_down_text">Pasatu hatza eskuinera eta, gero, behera</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly-en menua ireki</string>
-  <string name="wear_training_open_talkback_menu_text">Agian maiz beharko dituzun ezarpenak eta kontrolatzeko aukerak irekitzeko, pasatu hatza behera eta, gero, eskuinera</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly-en menua ireki</string>
+  <string name="wear_training_open_sandfly_menu_text">Agian maiz beharko dituzun ezarpenak eta kontrolatzeko aukerak irekitzeko, pasatu hatza behera eta, gero, eskuinera</string>
   <string name="wear_training_typing_title">Idaztea</string>
   <string name="wear_training_typing_text1">Teklatuarekin idazteko, mugitu hatza teklatuan. Idatzi nahi duzun hizkia entzuten duzunean, jaso hatza.</string>
   <string name="wear_training_typing_text2">Teklatua ezkutatu eta idatzitakoa egiaztatzeko, pasatu 2 hatz beherantz pantailaren goialdetik.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Arakatze modu adimenduna</string>
   <string name="summary_smart_browse_mode">Arakatze modua automatikoki aktibatzen edo desaktibatzen da, fokuratuta daukazun elementuaren arabera. Horrela, idatzitakoaren fokuratzea eta SandFly-en fokuratzea sinkronizatu egiten dira.</string>
   <string name="typing_echo_change_visual_feedback">Tekla fisiko bakoitza entzuteko aukera: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly desaktibatu nahi duzu?</string>
-  <string name="talkback_turn_off_button">Desaktibatu</string>
-  <string name="talkback_keep_on_button">Mantendu aktibatuta</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">SandFly desaktibatu nahi duzu?</string>
+  <string name="sandfly_turn_off_button">Desaktibatu</string>
+  <string name="sandfly_keep_on_button">Mantendu aktibatuta</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Itxi</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Testua ahots bihurtzeko motorra</string>
     <string name="title_pref_system_tts_settings">Sistemaren testua ahots bihurtzeko ezarpenak</string>
     <string name="title_selector_switch_tts_engine">Hizketa-motorra</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly-en ezarpenak, Nabigazioa</string>
     <string name="shortcut_reserved_for_vibration_watch">Vibration Watch-erako gordeta, Keinuak atalean</string>
     <string name="speech_control_ask_text">Testua SandFly-en ahotsarekin esan dezake. Ezarpenak, Hizketa, Eman beste aplikazioei hitz egiteko baimena atalean alda dezakezu.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly aktibatuta dago. Desaktibatzeko, eduki 2 hatz pantailan 5 segundoz. Mezu hau erakusteari uzteko, desaktibatu SandFly-en ezarpenak &gt; Pausatu eta desaktibatu &gt; Erakutsi SandFly desaktibatzeko argibideak.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly aktibatuta dago. Desaktibatzeko, eduki 2 hatz pantailan 5 segundoz. Mezu hau erakusteari uzteko, desaktibatu SandFly-en ezarpenak &gt; Pausatu eta desaktibatu &gt; Erakutsi SandFly desaktibatzeko argibideak.</string>
     <string name="tutorial_link">SandFly-en ezarpenak &gt; Laguntza eta iritziak &gt; SandFly-en tutoriala</string>
     <string name="tutorial_link_tts">SandFly-en ezarpenak, Laguntza eta iritziak, SandFly-en tutoriala</string>
   <string name="shortcut_add_to_clipboard">Gehitu arbelean</string>

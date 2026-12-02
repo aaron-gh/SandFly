@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_keyboard_tutorial_text">המדריך הזה מיועד ל״מפת מקשים משופרת״, שכולל פקודות חדשות רבות. כדי לבחור בו, עוברים אל ההגדרות של SandFly &gt; מקשי קיצור.\n\nכדי לבחור נושא, לוחצים על Meta + חץ ימינה. מומלץ להפעיל את SandFly לפני שמתחילים.</string>
+  <string name="sandfly_keyboard_tutorial_text">המדריך הזה מיועד ל״מפת מקשים משופרת״, שכולל פקודות חדשות רבות. כדי לבחור בו, עוברים אל ההגדרות של SandFly &gt; מקשי קיצור.\n\nכדי לבחור נושא, לוחצים על Meta + חץ ימינה. מומלץ להפעיל את SandFly לפני שמתחילים.</string>
   <string name="basic_interaction_link_text">אינטראקציה בסיסית</string>
   <string name="basic_interaction_link_subtext">מעבר בין פריטים, קריאה לפי שורות, שימוש בתפריטים ועוד</string>
   <string name="browse_mode_link_text">מצב סמן</string>
@@ -11,8 +11,8 @@
   <string name="image_descriptions_link_subtext">קבלת תיאורים של תמונות</string>
   <string name="keyboard_shortcuts_link_text">תרגול השימוש במקשי הקיצור</string>
   <string name="keyboard_shortcuts_link_subtext">לחיצה על מקשים או על שילובים של מקשים כדי לגלות מה הם עושים</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_page_text">‏התכונה SandFly היא קורא מסך קולי שמאפשר להשתמש במכשיר בלי להביט במסך. זה יכול להועיל לאנשים שמתקשים לראות את המסך. כש-SandFly מופעל, הוא מקריא את הפריט שנמצא במיקוד במסך.\n\nקודם כל, כדאי להכיר את המקלדת. מקש הפעולה הוא מקש Windows, ליד מקש Alt השמאלי. במקלדות של Apple, זה מקש Command, ליד מקש הרווח. מקשי החיצים נמצאים בפינה הימנית התחתונה של המקלדת. כדי לעבור לפריט הבא, לוחצים על Meta + החץ ימינה.</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_next_item_text">‏זהו הפריט הבא. כדי לעבור לפריט הקודם, לוחצים על Meta + החץ שמאלה.\n\nכשעוברים לפריט אינטראקטיבי כמו כפתור, לוחצים על Meta + מקש הרווח כדי להפעיל אותו. כדי להמשיך בהדרכה, צריך ללחוץ על כפתור \"הבא\".</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_page_text">‏התכונה SandFly היא קורא מסך קולי שמאפשר להשתמש במכשיר בלי להביט במסך. זה יכול להועיל לאנשים שמתקשים לראות את המסך. כש-SandFly מופעל, הוא מקריא את הפריט שנמצא במיקוד במסך.\n\nקודם כל, כדאי להכיר את המקלדת. מקש הפעולה הוא מקש Windows, ליד מקש Alt השמאלי. במקלדות של Apple, זה מקש Command, ליד מקש הרווח. מקשי החיצים נמצאים בפינה הימנית התחתונה של המקלדת. כדי לעבור לפריט הבא, לוחצים על Meta + החץ ימינה.</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_next_item_text">‏זהו הפריט הבא. כדי לעבור לפריט הקודם, לוחצים על Meta + החץ שמאלה.\n\nכשעוברים לפריט אינטראקטיבי כמו כפתור, לוחצים על Meta + מקש הרווח כדי להפעיל אותו. כדי להמשיך בהדרכה, צריך ללחוץ על כפתור \"הבא\".</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_title">הקראה של כל תו, מילה או פסקה בנפרד</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_text">‏בנוסף, יש לך אפשרות לשמוע הקראה של טקסט, תו אחד בכל פעם.\n\nכדי לעשות זאת, אפשר להשתמש בניווט באמצעות כפתורי ההקראה. לוחצים על Meta + Shift + החץ ימינה או שמאלה עד ששומעים את המילה \"תווים\".\n\nאחר כך לוחצים על Meta + החץ למעלה כדי להזיז את ההתמקדות ברכיב הממשק אחורה לפי התווים. לוחצים על Meta + החץ למטה כדי להזיז את ההתמקדות ברכיב הממשק קדימה לפי התווים.\n\nרוצה לנסות זאת עכשיו? אפשר גם לבחור בהקראה לפי מילים, שורות או פסקאות באמצעות לחיצה על Meta + Shift + החץ ימינה או שמאלה.</string>
   <string name="keyboard_tutorial_system_navigation_page_title">ניווט במערכת</string>

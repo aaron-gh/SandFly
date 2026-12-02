@@ -47,7 +47,7 @@ import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds
 import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
 import io.github.aaron_gh.sandfly.screenreader.individualfeedback.FeedbackItem
 import io.github.aaron_gh.sandfly.screenreader.individualfeedback.SoundPreview
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.IOException
 import java.util.concurrent.ExecutorService
@@ -58,7 +58,7 @@ import java.util.concurrent.Executors
  * its place. The theme is a draft ([ARG_DRAFT]), an installed theme ([ARG_THEME]), which stays out
  * of use while it is changed, or else the theme in use. Files are copied in on a background thread.
  */
-class ThemeSoundsFragment : TalkbackBaseFragment() {
+class ThemeSoundsFragment : SandFlyBaseFragment() {
   private var draftId: String? = null
   private var themeId: String? = null
   private var closing = false

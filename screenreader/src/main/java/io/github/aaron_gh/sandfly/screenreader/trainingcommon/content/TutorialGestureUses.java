@@ -87,9 +87,9 @@ public final class TutorialGestureUses {
   private static final GestureUse NEXT_CONTROL_PRE_R =
       use(GESTURE_SWIPE_DOWN_AND_UP, R.string.shortcut_value_select_next_setting);
   private static final GestureUse MENU_3F =
-      use(GESTURE_3_FINGER_SINGLE_TAP, R.string.shortcut_value_talkback_breakout);
+      use(GESTURE_3_FINGER_SINGLE_TAP, R.string.shortcut_value_sandfly_breakout);
   private static final GestureUse MENU_PRE_R =
-      use(GESTURE_SWIPE_DOWN_AND_RIGHT, R.string.shortcut_value_talkback_breakout);
+      use(GESTURE_SWIPE_DOWN_AND_RIGHT, R.string.shortcut_value_sandfly_breakout);
   private static final GestureUse MEDIA =
       use(GESTURE_2_FINGER_DOUBLE_TAP, R.string.shortcut_value_dictate_or_media_control);
   private static final GestureUse PAUSE_SPEECH =
@@ -127,14 +127,14 @@ public final class TutorialGestureUses {
               R.string.new_shortcut_gesture_reading_menu_text,
               ImmutableList.of(PREVIOUS_CONTROL_3F, NEXT_CONTROL_3F))
           // Touch tutorial.
-          .put(R.string.welcome_to_talkback_text, ImmutableList.of(NEXT, PREVIOUS))
+          .put(R.string.welcome_to_sandfly_text, ImmutableList.of(NEXT, PREVIOUS))
           .put(R.string.scrolling_text_completed, ImmutableList.of(NEXT))
-          .put(R.string.menus_talkback_menu_text, ImmutableList.of(MENU_3F))
-          .put(R.string.menus_talkback_menu_text_pre_r, ImmutableList.of(MENU_PRE_R))
+          .put(R.string.menus_sandfly_menu_text, ImmutableList.of(MENU_3F))
+          .put(R.string.menus_sandfly_menu_text_pre_r, ImmutableList.of(MENU_PRE_R))
           .put(R.string.moving_cursor_text, ImmutableList.of(ADJUST_UP, ADJUST_DOWN))
           .put(R.string.menus_selector_text, ImmutableList.of(PREVIOUS_CONTROL_3F, NEXT_CONTROL_3F))
           .put(R.string.menus_selector_text_pre_r, ImmutableList.of(NEXT_CONTROL_PRE_R))
-          .put(R.string.talkback_tutorial_text, ImmutableList.of(NEXT))
+          .put(R.string.sandfly_tutorial_text, ImmutableList.of(NEXT))
           .put(R.string.selecting_text_text, ImmutableList.of(SELECTION_MODE))
           .put(R.string.selecting_text_text_pre_r, ImmutableList.of(MENU_PRE_R))
           .put(R.string.copy_text, ImmutableList.of(COPY))
@@ -191,13 +191,13 @@ public final class TutorialGestureUses {
           .put(R.string.container_item_exit_subtext, ImmutableList.of(NEXT_CONTAINER))
           .put(R.string.container_item_subtext_pre_r, ImmutableList.of(ADJUST_DOWN))
           .put(R.string.container_item_exit_subtext_pre_r, ImmutableList.of(ADJUST_DOWN))
-          .put(R.string.welcome_to_talkback_page_idle_announcement, ImmutableList.of(NEXT))
+          .put(R.string.welcome_to_sandfly_page_idle_announcement, ImmutableList.of(NEXT))
           .put(R.string.image_description_sample_image_content_description, ImmutableList.of(MENU_3F))
           // Watch tutorial.
           .put(R.string.wear_training_welcome_paragraph, ImmutableList.of(NEXT, PREVIOUS))
           .put(R.string.wear_training_volume_up_text, ImmutableList.of(VOLUME_UP_WATCH))
           .put(R.string.wear_training_volume_down_text, ImmutableList.of(VOLUME_DOWN_WATCH))
-          .put(R.string.wear_training_open_talkback_menu_text, ImmutableList.of(MENU_PRE_R))
+          .put(R.string.wear_training_open_sandfly_menu_text, ImmutableList.of(MENU_PRE_R))
           .buildOrThrow();
 
   /** The action that each onboarding announcement says its gesture did. */

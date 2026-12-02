@@ -53,8 +53,8 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLog
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.TalkBackSubSettings
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackGestureShortcutPreferenceFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity.SandFlySubSettings
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyGestureShortcutPreferenceFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks
@@ -981,8 +981,8 @@ class GestureTrainerActivity : AppCompatActivity() {
   private fun openSetting(key: String) {
     settingsOpened = true
     startActivity(
-      Intent(this, TalkBackSubSettings::class.java)
-        .putExtra(FRAGMENT_NAME, TalkBackGestureShortcutPreferenceFragment::class.java.name)
+      Intent(this, SandFlySubSettings::class.java)
+        .putExtra(FRAGMENT_NAME, SandFlyGestureShortcutPreferenceFragment::class.java.name)
         .putExtra(
           FRAGMENT_ARGS,
           Bundle().apply { putString(SettingsSearch.ARG_FOUND_KEY, key) },

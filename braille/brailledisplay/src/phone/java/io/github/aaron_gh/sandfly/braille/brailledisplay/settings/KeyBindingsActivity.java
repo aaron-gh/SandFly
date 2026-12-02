@@ -21,7 +21,7 @@ import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand
 import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.EDITING;
 import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.NAVIGATION;
 import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.SYSTEM_ACTIONS;
-import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.TALKBACK_FEATURES;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.SANDFLY_FEATURES;
 import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.WEB_NAVIGATION;
 import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
 
@@ -120,7 +120,7 @@ public class KeyBindingsActivity extends PreferencesActivity {
       categoryMap.put(BASIC, R.string.pref_key_bd_keybindings_basic);
       categoryMap.put(NAVIGATION, R.string.pref_key_bd_keybindings_navigation);
       categoryMap.put(SYSTEM_ACTIONS, R.string.pref_key_bd_keybindings_system_actions);
-      categoryMap.put(TALKBACK_FEATURES, R.string.pref_key_bd_keybindings_talkback_features);
+      categoryMap.put(SANDFLY_FEATURES, R.string.pref_key_bd_keybindings_talkback_features);
       categoryMap.put(BRAILLE_SETTINGS, R.string.pref_key_bd_keybindings_braille_settings);
       categoryMap.put(EDITING, R.string.pref_key_bd_keybindings_editing);
       categoryMap.put(WEB_NAVIGATION, R.string.pref_key_bd_keybindings_web_navigation);

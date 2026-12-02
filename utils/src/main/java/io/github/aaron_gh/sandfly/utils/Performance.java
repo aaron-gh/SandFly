@@ -134,7 +134,7 @@ public class Performance {
     EVENT_TYPE_FINGERPRINT_GESTURE,
     EVENT_TYPE_MOTION_EVENT_SOURCE,
     EVENT_TYPE_GESTURE_DETECTION,
-    EVENT_TYPE_TALKBACK_HINT
+    EVENT_TYPE_SANDFLY_HINT
   })
   @Retention(RetentionPolicy.SOURCE)
   public @interface EventTypeId {}
@@ -148,7 +148,7 @@ public class Performance {
   public static final int EVENT_TYPE_FINGERPRINT_GESTURE = 6;
   public static final int EVENT_TYPE_MOTION_EVENT_SOURCE = 7;
   public static final int EVENT_TYPE_GESTURE_DETECTION = 8;
-  public static final int EVENT_TYPE_TALKBACK_HINT = 9;
+  public static final int EVENT_TYPE_SANDFLY_HINT = 9;
 
   public static final ImmutableList<String> EVENT_TYPE_NAMES =
       ImmutableList.of(
@@ -166,15 +166,15 @@ public class Performance {
   /** Event sub types for hint announced by TalkBack. */
   @IntDef({
     HINT_SUB_TYPE_MAGNIFICATION,
-    HINT_SUB_TYPE_TALKBACK_ON,
+    HINT_SUB_TYPE_SANDFLY_ON,
   })
   @Retention(RetentionPolicy.SOURCE)
-  public @interface TalkBackHint {}
+  public @interface SandFlyHint {}
 
   public static final int HINT_SUB_TYPE_MAGNIFICATION = 0;
-  public static final int HINT_SUB_TYPE_TALKBACK_ON = 1;
+  public static final int HINT_SUB_TYPE_SANDFLY_ON = 1;
 
-  public static final ImmutableList<String> TALKBACK_HINT_SUB_TYPE_NAMES =
+  public static final ImmutableList<String> SANDFLY_HINT_SUB_TYPE_NAMES =
       ImmutableList.of("HINT_SUB_TYPE_MAGNIFICATION", "HINT_SUB_TYPE_TALKBACK_ON");
 
   public static final int MOTION_EVENT_DIRECTION_UNDEFINED = 0;
@@ -417,9 +417,9 @@ public class Performance {
    * @param hintSubType A subtype of the hint
    * @return An event id that can be used to track performance through later stages.
    */
-  public EventId onHintEventReceived(@TalkBackHint int hintSubType) {
+  public EventId onHintEventReceived(@SandFlyHint int hintSubType) {
     EventId eventId = hintSubTypeToEventId(hintSubType);
-    String label = TALKBACK_HINT_SUB_TYPE_NAMES.get(hintSubType);
+    String label = SANDFLY_HINT_SUB_TYPE_NAMES.get(hintSubType);
     String[] labels = {label};
 
     // Hint events could be generated before the tracker is added. So we enforce to track the event.
@@ -453,8 +453,8 @@ public class Performance {
     return new EventId(getUptime(), EVENT_TYPE_GESTURE_DETECTION, 0, displayId);
   }
 
-  public EventId hintSubTypeToEventId(@TalkBackHint int subType) {
-    return new EventId(getUptime(), EVENT_TYPE_TALKBACK_HINT, subType);
+  public EventId hintSubTypeToEventId(@SandFlyHint int subType) {
+    return new EventId(getUptime(), EVENT_TYPE_SANDFLY_HINT, subType);
   }
 
   private void logGestureDetectionDuration(int gestureId) {
@@ -557,7 +557,7 @@ public class Performance {
     long now = getTime();
     eventData.timeInlineHandled = now;
 
-    long stageLatency = now - eventData.timeReceivedAtTalkback;
+    long stageLatency = now - eventData.timeReceivedAtSandFly;
 
     // Increment the stage latency statistics for each event label.
     if (eventData.labels != null) {
@@ -592,7 +592,7 @@ public class Performance {
       return;
     }
 
-    long stageLatency = now - eventData.timeReceivedAtTalkback;
+    long stageLatency = now - eventData.timeReceivedAtSandFly;
 
     // Increment the stage latency statistics for each event label.
     if (eventData.labels != null) {
@@ -643,7 +643,7 @@ public class Performance {
       return;
     }
 
-    long stageLatency = now - eventData.timeReceivedAtTalkback;
+    long stageLatency = now - eventData.timeReceivedAtSandFly;
     // Increment the stage latency statistics for each event label.
     if (eventData.labels != null) {
       for (String label : eventData.labels) {
@@ -689,7 +689,7 @@ public class Performance {
       eventData.setFeedbackOutput(now, localCache);
       notifyLatencyTracker(latencyTracker -> latencyTracker.onFeedbackOutput(eventData));
       if (computeStatsEnabled) {
-        long stageLatency = now - eventData.timeReceivedAtTalkback;
+        long stageLatency = now - eventData.timeReceivedAtSandFly;
 
         // Increment the stage latency statistics for each event label.
         if (eventData.labels != null) {
@@ -797,7 +797,7 @@ public class Performance {
       return;
     }
 
-    long stageLatency = now - eventData.uptimeReceivedAtTalkback;
+    long stageLatency = now - eventData.uptimeReceivedAtSandFly;
     // Increment the stage latency statistics for each event label.
     if (eventData.labels != null) {
       for (String label : eventData.labels) {
@@ -1365,7 +1365,7 @@ public class Performance {
             case EVENT_TYPE_MOTION_EVENT_SOURCE ->
                 String.format(
                     Locale.getDefault(Category.FORMAT), "MOTION_EVENT_SOURCE_%d", eventSubtype);
-            case EVENT_TYPE_TALKBACK_HINT -> TALKBACK_HINT_SUB_TYPE_NAMES.get(eventSubtype);
+            case EVENT_TYPE_SANDFLY_HINT -> SANDFLY_HINT_SUB_TYPE_NAMES.get(eventSubtype);
             default -> Integer.toString(eventSubtype);
           };
       return "type:"
@@ -1556,10 +1556,10 @@ public class Performance {
     public final EventId eventId; // This EventData's key in mEventIndex.
 
     /** The timestamp retrieved from {@link System#currentTimeMillis()} when receiving the event. */
-    public final long timeReceivedAtTalkback;
+    public final long timeReceivedAtSandFly;
 
     /** The timestamp retrieved from {@link SystemClock#uptimeMillis()} when receiving the event. */
-    public final long uptimeReceivedAtTalkback;
+    public final long uptimeReceivedAtSandFly;
 
     long timeInlineHandled = -1;
 
@@ -1584,14 +1584,14 @@ public class Performance {
     private boolean localCache = false;
 
     private EventData(
-        long timeReceivedAtTalkback,
-        long uptimeReceivedAtTalkback,
+        long timeReceivedAtSandFly,
+        long uptimeReceivedAtSandFly,
         String[] labels,
         EventId eventId) {
       this.labels = labels;
       this.eventId = eventId;
-      this.timeReceivedAtTalkback = timeReceivedAtTalkback;
-      this.uptimeReceivedAtTalkback = uptimeReceivedAtTalkback;
+      this.timeReceivedAtSandFly = timeReceivedAtSandFly;
+      this.uptimeReceivedAtSandFly = uptimeReceivedAtSandFly;
     }
 
     // Synchronized because this method may be called from a separate audio handling thread.
@@ -1691,9 +1691,9 @@ public class Performance {
           + " eventId="
           + eventId
           + " uptimeReceivedAtTalkback="
-          + uptimeReceivedAtTalkback
+          + uptimeReceivedAtSandFly
           + " timeReceivedAtTalkback="
-          + timeReceivedAtTalkback
+          + timeReceivedAtSandFly
           + " mTimeFeedbackQueued="
           + timeFeedbackQueued
           + " timeFeedbackComposed="

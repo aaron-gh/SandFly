@@ -174,7 +174,7 @@ public class Role {
     ROLE_SCROLL_VIEW,
     ROLE_HORIZONTAL_SCROLL_VIEW,
     ROLE_KEYBOARD_KEY,
-    ROLE_TALKBACK_EDIT_TEXT_OVERLAY,
+    ROLE_SANDFLY_EDIT_TEXT_OVERLAY,
     ROLE_TEXT_ENTRY_KEY,
     ROLE_STAGGERED_GRID,
     ROLE_FLOATING_ACTION_BUTTON,
@@ -405,7 +405,7 @@ public class Role {
   public static final int ROLE_SCROLL_VIEW = 30;
   public static final int ROLE_HORIZONTAL_SCROLL_VIEW = 31;
   public static final int ROLE_KEYBOARD_KEY = 32;
-  public static final int ROLE_TALKBACK_EDIT_TEXT_OVERLAY = 33;
+  public static final int ROLE_SANDFLY_EDIT_TEXT_OVERLAY = 33;
   public static final int ROLE_TEXT_ENTRY_KEY = 34;
 
   // TODO: add expectations of CollectionItemInfo (here and for ROLE_GRID)
@@ -591,20 +591,20 @@ public class Role {
       "android.speech.SpeechRecognizer.VoiceDictationButton";
 
   /** Used to identify and ignore a11y overlay windows created by Talkback. */
-  public static final String TALKBACK_EDIT_TEXT_OVERLAY_CLASSNAME = "TalkbackEditTextOverlay";
+  public static final String SANDFLY_EDIT_TEXT_OVERLAY_CLASSNAME = "TalkbackEditTextOverlay";
 
   /** Used to identify lists. */
-  public static final String TALKBACK_LIST_CLASSNAME = "android.widget.listview";
+  public static final String SANDFLY_LIST_CLASSNAME = "android.widget.listview";
 
   /** Used to identify grids. */
-  public static final String TALKBACK_GRID_CLASSNAME = "android.widget.gridview";
+  public static final String SANDFLY_GRID_CLASSNAME = "android.widget.gridview";
 
   /** Used to identify staggered grids. */
-  public static final String TALKBACK_STAGGERED_GRID_CLASSNAME =
+  public static final String SANDFLY_STAGGERED_GRID_CLASSNAME =
       "androidx.recyclerview.widget.StaggeredGridLayoutManager";
 
   /** Used to identify floating action buttons. */
-  public static final String TALKBACK_FLOATING_ACTION_BUTTON_CLASSNAME =
+  public static final String SANDFLY_FLOATING_ACTION_BUTTON_CLASSNAME =
       "com.google.android.material.floatingactionbutton.FloatingActionButton";
 
   /** Used to identify non-modal alerts */
@@ -791,12 +791,12 @@ public class Role {
     // down to check Role Button.
 
     // Identifies a11y overlay added by Talkback on edit texts.
-    if (ClassLoadingCache.checkInstanceOf(className, TALKBACK_EDIT_TEXT_OVERLAY_CLASSNAME)) {
-      return ROLE_TALKBACK_EDIT_TEXT_OVERLAY;
+    if (ClassLoadingCache.checkInstanceOf(className, SANDFLY_EDIT_TEXT_OVERLAY_CLASSNAME)) {
+      return ROLE_SANDFLY_EDIT_TEXT_OVERLAY;
     }
 
     // Inheritance: View->ImageView->ImageButton->FloatingActionButton
-    if (ClassLoadingCache.checkInstanceOf(className, TALKBACK_FLOATING_ACTION_BUTTON_CLASSNAME)) {
+    if (ClassLoadingCache.checkInstanceOf(className, SANDFLY_FLOATING_ACTION_BUTTON_CLASSNAME)) {
       return ROLE_FLOATING_ACTION_BUTTON;
     }
 
@@ -945,17 +945,17 @@ public class Role {
       // Grids, staggered grids, and lists can be empty or have only a single row or a single
       // column. For these collections, we rely on the classname being set explicitly when
       // assigning a role.
-      if (ClassLoadingCache.checkInstanceOf(className, TALKBACK_LIST_CLASSNAME)) {
+      if (ClassLoadingCache.checkInstanceOf(className, SANDFLY_LIST_CLASSNAME)) {
         return ROLE_LIST;
       }
-      if (ClassLoadingCache.checkInstanceOf(className, TALKBACK_GRID_CLASSNAME)) {
+      if (ClassLoadingCache.checkInstanceOf(className, SANDFLY_GRID_CLASSNAME)) {
         return ROLE_GRID;
       }
       // Staggered grids don't always map neatly to row and column semantics (vertical staggered
       // grids only have clear columns and horizontal staggered grids only have clear rows). We
       // distinguish staggered grids from regular grids, which have both well defined rows and
       // columns.
-      if (ClassLoadingCache.checkInstanceOf(className, TALKBACK_STAGGERED_GRID_CLASSNAME)) {
+      if (ClassLoadingCache.checkInstanceOf(className, SANDFLY_STAGGERED_GRID_CLASSNAME)) {
         return ROLE_STAGGERED_GRID;
       }
 
@@ -1063,7 +1063,7 @@ public class Role {
       case ROLE_SCROLL_VIEW -> "ROLE_SCROLL_VIEW";
       case ROLE_HORIZONTAL_SCROLL_VIEW -> "ROLE_HORIZONTAL_SCROLL_VIEW";
       case ROLE_KEYBOARD_KEY -> "ROLE_KEYBOARD_KEY";
-      case ROLE_TALKBACK_EDIT_TEXT_OVERLAY -> "ROLE_TALKBACK_EDIT_TEXT_OVERLAY";
+      case ROLE_SANDFLY_EDIT_TEXT_OVERLAY -> "ROLE_TALKBACK_EDIT_TEXT_OVERLAY";
       case ROLE_TEXT_ENTRY_KEY -> "ROLE_TEXT_ENTRY_KEY";
       case ROLE_STAGGERED_GRID -> "ROLE_STAGGERED_GRID";
       case ROLE_FLOATING_ACTION_BUTTON -> "ROLE_FLOATING_ACTION_BUTTON";

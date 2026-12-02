@@ -25,8 +25,8 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocu
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut as Key
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut as Key
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.FocusFinder
@@ -51,7 +51,7 @@ class ObjectNavigation(
   private val focusMonitor: AccessibilityFocusMonitor,
 ) {
   /** Runs an object navigation keyboard action. Returns false for actions it doesn't have. */
-  fun perform(action: TalkBackPhysicalKeyboardShortcut, eventId: EventId?): Boolean {
+  fun perform(action: SandFlyPhysicalKeyboardShortcut, eventId: EventId?): Boolean {
     when (action) {
       Key.OBJECT_PARENT -> parent(eventId)
       Key.OBJECT_FIRST_CHILD -> firstChild(eventId)

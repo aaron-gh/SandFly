@@ -122,7 +122,7 @@ public final class GestureHints {
   public static String gestureSettingsPath(Context context) {
     return context.getString(
         R.string.template_settings_path,
-        context.getString(R.string.talkback_preferences_title),
+        context.getString(R.string.sandfly_preferences_title),
         context.getString(R.string.title_pref_category_manage_gestures));
   }
 

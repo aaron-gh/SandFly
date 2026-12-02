@@ -38,7 +38,7 @@ import androidx.core.content.ContextCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
@@ -125,7 +125,7 @@ class PauseController(
   init {
     // A notification left over from a service that ended while paused.
     pausedNow = false
-    notificationManager?.cancel(R.id.notification_backtalk_paused)
+    notificationManager?.cancel(R.id.notification_sandfly_paused)
   }
 
   /** Pauses, after asking first if the user has not turned the question off. */
@@ -147,7 +147,7 @@ class PauseController(
   }
 
   fun pause() {
-    if (pausedNow || !TalkBackService.isServiceActive()) {
+    if (pausedNow || !SandFlyService.isServiceActive()) {
       return
     }
     LogUtils.i(TAG, "Pausing Backtalk")
@@ -159,7 +159,7 @@ class PauseController(
       ?.performAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS)
     // Said before the pause, which drops all later feedback. Speech already handed to the speech
     // engine finishes.
-    announce(R.raw.chime_down, R.string.backtalk_paused)
+    announce(R.raw.chime_down, R.string.sandfly_paused)
     pausedNow = true
     keyUpsForKeyCombos.clear()
     keyUpsForKeyCombos.addAll(heldKeys)
@@ -190,11 +190,11 @@ class PauseController(
     keyUpsToPass.addAll(heldKeys)
     keyUpsToPass.remove(keyUpToConsume)
     unregisterReceiver()
-    notificationManager?.cancel(R.id.notification_backtalk_paused)
+    notificationManager?.cancel(R.id.notification_sandfly_paused)
     // The screen changed without Backtalk seeing it.
     TraversalTreeCache.clear("resume")
     host.onPausedChanged(false)
-    announce(R.raw.chime_up, R.string.backtalk_resumed)
+    announce(R.raw.chime_up, R.string.sandfly_resumed)
     host.onResumeAnnounced()
   }
 
@@ -205,7 +205,7 @@ class PauseController(
     heldResumeKey = NO_KEY
     pausedNow = false
     unregisterReceiver()
-    notificationManager?.cancel(R.id.notification_backtalk_paused)
+    notificationManager?.cancel(R.id.notification_sandfly_paused)
   }
 
   /**
@@ -344,7 +344,7 @@ class PauseController(
   private fun pauseKeyCombo(): KeyCombo? {
     val model = keyComboManager.keyComboModel ?: return null
     val combo =
-      model.getKeyComboForKey(service.getString(R.string.keycombo_shortcut_global_pause_backtalk))
+      model.getKeyComboForKey(service.getString(R.string.keycombo_shortcut_global_pause_sandfly))
     return combo.takeIf {
       it.keyComboCode != KeyComboModel.KEY_COMBO_CODE_UNASSIGNED.toLong()
     }
@@ -483,15 +483,15 @@ class PauseController(
     notificationManager?.createNotificationChannel(
       NotificationChannel(
         NOTIFICATION_CHANNEL,
-        service.getString(R.string.notification_channel_backtalk_paused),
+        service.getString(R.string.notification_channel_sandfly_paused),
         NotificationManager.IMPORTANCE_LOW,
       )
     )
     val notification =
       NotificationCompat.Builder(service, NOTIFICATION_CHANNEL)
         .setSmallIcon(R.drawable.quantum_gm_ic_accessibility_new_vd_theme_24)
-        .setContentTitle(service.getString(R.string.notification_title_backtalk_paused))
-        .setContentText(service.getString(R.string.notification_message_backtalk_paused))
+        .setContentTitle(service.getString(R.string.notification_title_sandfly_paused))
+        .setContentText(service.getString(R.string.notification_message_sandfly_paused))
         .setContentIntent(pendingIntent)
         .setOngoing(true)
         .setSilent(true)
@@ -500,7 +500,7 @@ class PauseController(
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
         .build()
     try {
-      notificationManager?.notify(R.id.notification_backtalk_paused, notification)
+      notificationManager?.notify(R.id.notification_sandfly_paused, notification)
     } catch (e: SecurityException) {
       // Without permission to post notifications, the other ways to resume still work.
       LogUtils.w(TAG, "Cannot show the paused notification: %s", e)

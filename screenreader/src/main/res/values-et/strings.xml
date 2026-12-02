@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Kui SandFly on sees, annab see teile suulist tagasisidet, et seadet saaks kasutada ilma ekraanikuva vaatamata. See on abiks pimedatele ja vaegnägijatele.\n\nSandFlyi abil navigeerimiseks toimige järgmiselt.\n• Üksuste vahel liikumiseks pühkige paremale või vasakule.\n• Üksuse aktiveerimiseks topeltpuudutage.\n• Kerimiseks lohistage kahe sõrmega.\n\nSandFlyi väljalülitamiseks toimige järgmiselt.\n• Puudutage lülitit. Näete kontuuri. Topeltpuudutage lülitit.\n• Puudutage kinnitussõnumis nuppu OK. Seejärel topeltpuudutage nuppu OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Kui SandFly on sisse lülitatud, annab see teile suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on mõeldud olukordadeks, kui ekraanikuva on keeruline vaadata, või inimestele, kelle jaoks ekraani kasutamine on keeruline.<br><br><b>Kuidas SandFlyi kasutada?</b><br>• Üksuste vahel liikumiseks pühkige paremale või vasakule.<br>• Üksuse aktiveerimiseks topeltpuudutage.<br>• Kerimiseks lohistage kahe sõrmega.<br><b>Kuidas SandFly välja lülitada?</b><br>1. Puudutage seadetes valikut <b>Kasuta funktsiooni SandFly</b>. Näete piirjoont. Topeltpuudutage seda.<br>2. Puudutage kinnitussõnumis nuppu <b>Peata</b>. Näete piirjoont. Topeltpuudutage seda.]]></string>
-  <string name="talkback_service_summary">Ekraanilugeja kasutamine valjult etteloetavate üksuste kuulamiseks.</string>
-  <string name="talkback_preferences_title">SandFlyi seaded</string>
+  <string name="sandfly_service_description">Kui SandFly on sees, annab see teile suulist tagasisidet, et seadet saaks kasutada ilma ekraanikuva vaatamata. See on abiks pimedatele ja vaegnägijatele.\n\nSandFlyi abil navigeerimiseks toimige järgmiselt.\n• Üksuste vahel liikumiseks pühkige paremale või vasakule.\n• Üksuse aktiveerimiseks topeltpuudutage.\n• Kerimiseks lohistage kahe sõrmega.\n\nSandFlyi väljalülitamiseks toimige järgmiselt.\n• Puudutage lülitit. Näete kontuuri. Topeltpuudutage lülitit.\n• Puudutage kinnitussõnumis nuppu OK. Seejärel topeltpuudutage nuppu OK.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Kui SandFly on sisse lülitatud, annab see teile suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on mõeldud olukordadeks, kui ekraanikuva on keeruline vaadata, või inimestele, kelle jaoks ekraani kasutamine on keeruline.<br><br><b>Kuidas SandFlyi kasutada?</b><br>• Üksuste vahel liikumiseks pühkige paremale või vasakule.<br>• Üksuse aktiveerimiseks topeltpuudutage.<br>• Kerimiseks lohistage kahe sõrmega.<br><b>Kuidas SandFly välja lülitada?</b><br>1. Puudutage seadetes valikut <b>Kasuta funktsiooni SandFly</b>. Näete piirjoont. Topeltpuudutage seda.<br>2. Puudutage kinnitussõnumis nuppu <b>Peata</b>. Näete piirjoont. Topeltpuudutage seda.]]></string>
+  <string name="sandfly_service_summary">Ekraanilugeja kasutamine valjult etteloetavate üksuste kuulamiseks.</string>
+  <string name="sandfly_preferences_title">SandFlyi seaded</string>
   <string name="tts_preferences_title">Kõnesüntees</string>
   <string name="language_options">Keeled</string>
   <string name="spoken_language">Hääle keel</string>
   <string name="actions">Toimingud</string>
   <string name="system_actions">Süsteemitoimingud</string>
-  <string name="talkback_preferences_subtitle">Versioon %1$s</string>
+  <string name="sandfly_preferences_subtitle">Versioon %1$s</string>
   <string name="label_manager_summary_title">Kohandatud siltide haldamine</string>
   <string name="label_manager_package_title">Rakenduse %1$s siltide haldamine</string>
   <string name="manage_label">Sildi haldamine</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Täpsemad seaded</string>
   <string name="title_pref_show_exit_watermark">Kuva SandFlyi väljalülitamise juhised</string>
   <string name="summary_pref_show_exit_watermark">Kui SandFly lülitub sisse, kuvatakse selle väljalülitamise juhised</string>
-  <string name="talkback_exit_watermark_text">SandFly on sisse lülitatud. Väljalülitamiseks hoidke kahte sõrme viis sekundit ekraanil. Kui te ei soovi seda teadet enam näha, puudutage kolme sõrmega, et avada SandFlyi menüü.</string>
-  <string name="talkback_exit_watermark_hint_text">Kuvatakse bänner, mis näitab, et SandFly on sisse lülitatud. SandFlyi väljalülitamiseks hoidke kahte sõrme 5 sekundit ekraanil. Selle bänneri eemaldamiseks avage SandFlyi seaded.</string>
+  <string name="sandfly_exit_watermark_text">SandFly on sisse lülitatud. Väljalülitamiseks hoidke kahte sõrme viis sekundit ekraanil. Kui te ei soovi seda teadet enam näha, puudutage kolme sõrmega, et avada SandFlyi menüü.</string>
+  <string name="sandfly_exit_watermark_hint_text">Kuvatakse bänner, mis näitab, et SandFly on sisse lülitatud. SandFlyi väljalülitamiseks hoidke kahte sõrme 5 sekundit ekraanil. Selle bänneri eemaldamiseks avage SandFlyi seaded.</string>
   <string name="reset_gesture_settings_title">Liigutuste lähtestamise seaded</string>
   <string name="one_finger_gestures_title">1 sõrm</string>
   <string name="one_finger_back_forth_gestures_title">1 sõrmega edasi-tagasi</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Kuva linkide loend</string>
   <string name="keycombo_menu_other_show_control_list">Kuva juhtelementide loend</string>
   <string name="keycombo_menu_other_show_table_list">Kuva tabelite loend</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Kuva SandFlyi menüü</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Kuva SandFlyi menüü</string>
   <string name="keycombo_menu_other_custom_actions">Kuva toimingud</string>
   <string name="keycombo_menu_other_language_options">Kuva installitud keeled</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Viimasena öeldud fraasi kopeerimine</string>
   <string name="keycombo_menu_other_open_tts_settings">Kõnesünteesi seadete avamine</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFlyi seadete avamine</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">SandFlyi seadete avamine</string>
   <string name="keycombo_menu_other_report_issue">Tagasiside saatmine</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Teksti sisestamise kaja tsükkel</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Kuva klaviatuuri otseteede loend</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Üksuse üksikasjade järjestus</string>
   <string name="pref_time_feedback_format_title">Ajavorming</string>
   <string name="title_pref_latency_reduction">Viivituse vähendamine</string>
-  <string name="talkback_latency_reduction_summary">SandFlyi reageerimise kiirendamine pärast ekraani puudutamist</string>
+  <string name="sandfly_latency_reduction_summary">SandFlyi reageerimise kiirendamine pärast ekraani puudutamist</string>
   <string name="summary_pref_intonation">Kustutatud tähed loetakse ette kõrgema tooniga</string>
   <string name="title_pref_brailledisplay">Braille ekraan</string>
   <string name="title_pref_brailleime">Braille klaviatuur</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Sisestamise fookuse viivitus</string>
   <string name="message_pref_touch_explore_latency">Lühema viivituse korral esitab SandFly kõne pärast klaviatuuri puudutamist kiiremini.\n\nValige viivitus</string>
   <string name="title_pref_touch_focus_timeout">Fookuse viivitus</string>
-  <string name="title_pref_talkback_gesture_detection">Liigutuste töötlemine SandFlyis</string>
-  <string name="toast_pref_talkback_gesture_detection">Lülitage SandFly välja ja siis uuesti sisse, et seade aktiveerida.</string>
+  <string name="title_pref_sandfly_gesture_detection">Liigutuste töötlemine SandFlyis</string>
+  <string name="toast_pref_sandfly_gesture_detection">Lülitage SandFly välja ja siis uuesti sisse, et seade aktiveerida.</string>
   <string name="title_pref_auto_image_captioning">Automaatsed kirjeldused</string>
   <string name="title_pref_gemini_settings">Gemini seaded</string>
   <string name="title_pref_gemini_enabled">Gemini häälkäsklused</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Märguanded</string>
   <string name="shortcut_quick_settings">Kiirseaded</string>
   <string name="shortcut_show_custom_actions">Kohandatud toimingute kuvamine</string>
-  <string name="shortcut_talkback_breakout">SandFlyi menüü avamine</string>
+  <string name="shortcut_sandfly_breakout">SandFlyi menüü avamine</string>
   <string name="shortcut_pause_or_resume_feedback">Kõne peatamine või jätkamine</string>
   <string name="shortcut_toggle_voice_feedback">Kõne sisse- või väljalülitamine</string>
   <string name="shortcut_read_from_top">Lugemine alates ülalt</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktiveeri</string>
   <string name="shortcut_perform_double_click_action">Topeltklikk</string>
   <string name="shortcut_perform_long_click_action">Pikalt puudutamine</string>
-  <string name="talkback_menu_title">SandFlyi menüü</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Rohkem menüüvalikuid on saadaval pärast seadistuse lõpetamist või seadme avamist.</string>
-  <string name="talkback_menu_title_content_description">SandFlyi menüü. SandFlyi menüü valikute vaatamiseks pühkige paremale.\n\nÕpetusse naasmiseks pühkige kahe sõrmega ekraani servast vasakule või paremale.</string>
+  <string name="sandfly_menu_title">SandFlyi menüü</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Rohkem menüüvalikuid on saadaval pärast seadistuse lõpetamist või seadme avamist.</string>
+  <string name="sandfly_menu_title_content_description">SandFlyi menüü. SandFlyi menüü valikute vaatamiseks pühkige paremale.\n\nÕpetusse naasmiseks pühkige kahe sõrmega ekraani servast vasakule või paremale.</string>
   <string name="shortcut_show_language_options">Kõneldava keele muutmine</string>
   <string name="shortcut_select_next_setting">Järgmine lugemise juhtelement</string>
   <string name="shortcut_select_previous_setting">Eelmine lugemise juhtelement</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Ekraaniotsing</string>
   <string name="title_show_voice_commands">Häälkäsklused</string>
   <string name="title_show_keyboard_shortcuts">Klaviatuuri otseteed</string>
-  <string name="talkback_show_talkback_settings">SandFlyi seaded</string>
+  <string name="sandfly_show_sandfly_settings">SandFlyi seaded</string>
   <string name="title_show_braille_display_settings">Braille ekraani seaded</string>
   <string name="title_granularity_default">Vaikenavigeerimine</string>
   <string name="title_action_dismiss">Loobu</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Ekraanikuva peitmine, et see poleks avalikes kohtades teistele nähtav. Pärast ekraanikuva peitmist lülitage see tavaolekusse.</string>
   <string name="summary_control_speak_time">Muutke, kas ekraani sisselülitamisel öeldakse aeg</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Klaviatuuri otseteede loendi avamine</string>
-  <string name="summary_talkback_preferences">SandFlyi seadete avamine</string>
+  <string name="summary_sandfly_preferences">SandFlyi seadete avamine</string>
   <string name="summary_braile_display_preferences">Ava Braille ekraani seaded</string>
   <string name="summary_system_actions">Tehke valikud Kõik rakendused &gt; Kiirseaded</string>
   <string name="summary_tts_settings">Kõnesünteesi seadete avamine</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Lühema viivituse korral esitab SandFly kõne pärast ekraani puudutamist kiiremini</string>
   <string name="message_pref_typing_method_prefix">Sisestamisel võimalikult lühikeseks viiteks tehke valik „Hoidke sõrme klahvi valimiseks, seejärel tõstke“.</string>
   <string name="message_pref_typing_method_postfix">Mis tahes ajal sisestamiseks võite kasutada ka jagatud puudutust. Selleks hoidke ühte sõrme all, et valida mis tahes klahv, seejärel puudutage teise sõrmega ekraani.</string>
-  <string name="title_pref_talkback_speech_rate">Kõne kiirus</string>
+  <string name="title_pref_sandfly_speech_rate">Kõne kiirus</string>
   <string name="title_pref_selector_adjustable_widget_slider">Kohandage liugurit</string>
   <string name="title_pref_selector_typo_granularity">Korrektuur</string>
   <string name="hint_no_typo_found">Ühtegi kirjaviga ei leitud.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Otsi linkidest</string>
   <string name="screen_search_hint_type_search_controls">Otsi juhtelementidest</string>
   <string name="screen_search_hint_type_search_tables">Otsi tabelitest</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFlyi märguannete kanal</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFlyi märguannete kanal</string>
   <string name="speech_pitch_maximum">Suurim kõne helikõrgus</string>
   <string name="speech_pitch_minimum">Väikseim kõne helikõrgus</string>
   <string name="reset_speech_rate_and_pitch">Rääkimiskiirus ja hääle kõrgus lähtestati</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Liikuge ekraanikuval ringi ümmarguse suunanupuga, mis asub puldi ülaosas. Valimiseks vajutage puldi ülaosas oleva suunanupu keskosa.\n\nTeise rea vasakult poolelt leiate tagasinupu. Paremal on häälabi nupp.\n\nKolmanda rea vasakult poolt leiate avakuvanupu. Paremal on vaigistamisnupp.\n\nNeljanda rea vasakult poolt leiate YouTube\'i otsetee. Paremal on Netflixi otsetee.\n\nAlumises reas on kaks väikest nuppu. Vasakpoolne nupp on toitenupp. Parempoolne nupp avab teleri sisendi menüü.\n\nHelitugevuse nupud asuvad puldi paremal küljel.\n\nJätkamiseks vajutage nuppu Vali.</string>
   <string name="tv_training_shortcut_step_title">SandFlyi otsetee</string>
   <string name="tv_training_shortcut_step_summary">SandFlyi otseteele juurdepääsemiseks vajutage korraga alla- ja tagasinuppu ning hoidke neid kolm sekundit all. See lülitab SandFlyi sisse või välja.\n\nPääsete sellele otseteele juurde ka oma teleri seadetes.\n\nJätkamiseks vajutage nuppu Vali.</string>
-  <string name="new_feature_in_talkback_title">SandFlyi uued funktsioonid</string>
+  <string name="new_feature_in_sandfly_title">SandFlyi uued funktsioonid</string>
   <string name="exit_tutorial_title">Kas olete õpetuste ülevaatamise lõpetanud?</string>
   <string name="exit_tutorial_content">SandFlyi seadetes saate nende õpetuste juurde alati tagasi tulla.</string>
   <string name="exit_onboarding_content">Saate SandFlyi seadetes uued funktsioonid alati uuesti üle vaadata.</string>
   <string name="keep_reviewing_tutorial_button">Ülevaatusega jätkamine</string>
-  <string name="welcome_to_updated_talkback_title">Tere tulemast värskendatud SandFlyi!</string>
+  <string name="welcome_to_updated_sandfly_title">Tere tulemast värskendatud SandFlyi!</string>
   <string name="navigation_heading">Navigeerimine</string>
   <string name="setting_selector_heading">Lugemise juhtelemendid</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Video- või muusikarakenduses meedia peatamiseks või esitamiseks topeltpuudutage kahe sõrmega. Proovige kohe.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Puudutage, et vaadata, kuidas SandFlyi uute liigutuste abil kiiremini kasutada.</string>
   <string name="dump_node_tree_description">Sõlmepuu on logidesse prinditud.</string>
   <string name="report_gesture_description">Siin on hiljuti tehtud liigutused. Teavitage, milline liigutus on vale ja mida liigutuselt ootate.</string>
-  <string name="update_welcome_talkback_16.1">See SandFlyi värskendus hõlmab rohkemates keeltes funktsiooni Ekraani kirjeldamine tuge ja muid kvaliteeditäiustusi, mis hõlbustavad SandFlyi kasutamist.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, leiate selle menüüst SandFlyi seaded &gt; SandFlyi uued funktsioonid.</string>
-  <string name="update_welcome_talkback_16.1_tts">See SandFlyi värskendus hõlmab rohkemates keeltes funktsiooni Ekraani kirjeldamine tuge ja muid kvaliteeditäiustusi, mis hõlbustavad SandFlyi kasutamist.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, avage menüü SandFlyi seaded ja tehke valik SandFlyi uued funktsioonid.</string>
+  <string name="update_welcome_sandfly_16.1">See SandFlyi värskendus hõlmab rohkemates keeltes funktsiooni Ekraani kirjeldamine tuge ja muid kvaliteeditäiustusi, mis hõlbustavad SandFlyi kasutamist.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, leiate selle menüüst SandFlyi seaded &gt; SandFlyi uued funktsioonid.</string>
+  <string name="update_welcome_sandfly_16.1_tts">See SandFlyi värskendus hõlmab rohkemates keeltes funktsiooni Ekraani kirjeldamine tuge ja muid kvaliteeditäiustusi, mis hõlbustavad SandFlyi kasutamist.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, avage menüü SandFlyi seaded ja tehke valik SandFlyi uued funktsioonid.</string>
   <string name="shortcut_for_dictation_title">Häälsisestuse otsetee</string>
   <string name="shortcut_for_dictation_content">Gboardi kasutades saate nüüd kasutada kahe sõrmega topeltpuudutust, et käivitada või peatada häälsisestus.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Värvid võivad pritsida, ergas kuva.
 &lt;br&gt; &lt;font color=\"#db372d\"&gt;Tulipunasest&lt;/font&gt; &lt;font color=\"#128937\"&gt;haljendava roheluse&lt;/font&gt; kerge õõtsumiseni.</string>
-  <string name="update_welcome_talkback_16.2">See SandFlyi värskendus lisab füüsiliste klaviatuuride jaoks uue täiustatud klahvitabeli, tekstivormingu teadaannete toe ja ümberkujundatud seadete paigutuse ning muid täiustusi, mis muudavad SandFlyi kasutamise lihtsamaks.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, tehke valikud SandFlyi seaded &gt; SandFlyi uued funktsioonid.</string>
-  <string name="update_welcome_talkback_16.2_tts">See SandFlyi värskendus lisab füüsiliste klaviatuuride jaoks uue täiustatud klahvitabeli, tekstivormingu teadaannete toe ja ümberkujundatud seadete paigutuse ning muid täiustusi, mis muudavad SandFlyi kasutamise lihtsamaks.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, valige SandFlyi seaded ja siis SandFlyi uued funktsioonid.</string>
+  <string name="update_welcome_sandfly_16.2">See SandFlyi värskendus lisab füüsiliste klaviatuuride jaoks uue täiustatud klahvitabeli, tekstivormingu teadaannete toe ja ümberkujundatud seadete paigutuse ning muid täiustusi, mis muudavad SandFlyi kasutamise lihtsamaks.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, tehke valikud SandFlyi seaded &gt; SandFlyi uued funktsioonid.</string>
+  <string name="update_welcome_sandfly_16.2_tts">See SandFlyi värskendus lisab füüsiliste klaviatuuride jaoks uue täiustatud klahvitabeli, tekstivormingu teadaannete toe ja ümberkujundatud seadete paigutuse ning muid täiustusi, mis muudavad SandFlyi kasutamise lihtsamaks.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, valige SandFlyi seaded ja siis SandFlyi uued funktsioonid.</string>
   <string name="new_settings_layout_title">Uus seadete paigutus</string>
   <string name="new_settings_layout_text">Seadete gruppe on värskendatud, et funktsioone oleks lihtsam leida. Saadaval on ka uued seadete kategooriad, näiteks klaviatuuriseaded.</string>
   <string name="split_tap_everywhere_title">Kõikjal jagatud puudutuse kasutamine</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Klaviatuuriõpetused</string>
   <string name="keyboard_tutorial_text">SandFly hõlmab nüüd klaviatuuriõpetusi, mis on loodud selleks, et aidata teil füüsilise klaviatuuri kasutamisel selgeks õppida täiustatud klahvitabeli klaviatuuri otseteed ja käsud. Õpetuste avamiseks tehke järgmised valikud: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Õpetused</string>
-  <string name="welcome_to_talkback_title">Tere tulemast SandFlyi</string>
-  <string name="talkback_is_on">SandFly on sisse lülitatud</string>
-  <string name="talkback_turn_off_description">SandFly loeb teie ekraani sisu ette ja muudab seda, kuidas navigeerimine teie seadmes toimib. Selle väljalülitamiseks puudutage kaks korda nuppu „Lülita SandFly välja“.</string>
-  <string name="turn_off_talkback">Lülita SandFly välja</string>
+  <string name="welcome_to_sandfly_title">Tere tulemast SandFlyi</string>
+  <string name="sandfly_is_on">SandFly on sisse lülitatud</string>
+  <string name="sandfly_turn_off_description">SandFly loeb teie ekraani sisu ette ja muudab seda, kuidas navigeerimine teie seadmes toimib. Selle väljalülitamiseks puudutage kaks korda nuppu „Lülita SandFly välja“.</string>
+  <string name="turn_off_sandfly">Lülita SandFly välja</string>
   <string name="tap_again_to_turn_off">Väljalülitamiseks puudutage uuesti</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly loeb teie ekraani sisu ette ja muudab seda, kuidas navigeerimine teie seadmes toimib. Selle väljalülitamiseks valige käsk „Lülita SandFly välja“ või puudutage seda kaks korda.</string>
-  <string name="welcome_to_talkback_text">SandFly annab suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on abiks kehva nägemisvõimega inimestele. \n\nKui soovite SandFlyi kiiresti helitugevuse klahvide abil sisse või välja lülitada, saate seadistada otsetee jaotises SandFlyi seaded &gt; SandFlyi otsetee.\n\nKui SandFly on sisse lülitatud, öeldakse ekraanil esile tõstetud üksus kuuldavalt.\n\nParemale pühkimisega liigute järgmisele üksusele ja vasakule pühkimisega eelmisele üksusele.\n\nPühkige nüüd paremale, et leida nupp Järgmine.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly annab suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on abiks kehva nägemisvõimega inimestele. \n\nKui soovite SandFlyi kiiresti helitugevuse klahvide abil sisse või välja lülitada, saate seadistada otsetee. Selleks valige SandFlyi seaded, seejärel SandFlyi otsetee.\n\nKui SandFly on sisse lülitatud, öeldakse ekraanil esile tõstetud üksus kuuldavalt.\n\nParemale pühkimisega liigute järgmisele üksusele ja vasakule pühkimisega eelmisele üksusele.\n\nPühkige nüüd paremale, et leida nupp Järgmine.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Järgmise nupu leidmiseks pühkige nüüd paremale.</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly loeb teie ekraani sisu ette ja muudab seda, kuidas navigeerimine teie seadmes toimib. Selle väljalülitamiseks valige käsk „Lülita SandFly välja“ või puudutage seda kaks korda.</string>
+  <string name="welcome_to_sandfly_text">SandFly annab suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on abiks kehva nägemisvõimega inimestele. \n\nKui soovite SandFlyi kiiresti helitugevuse klahvide abil sisse või välja lülitada, saate seadistada otsetee jaotises SandFlyi seaded &gt; SandFlyi otsetee.\n\nKui SandFly on sisse lülitatud, öeldakse ekraanil esile tõstetud üksus kuuldavalt.\n\nParemale pühkimisega liigute järgmisele üksusele ja vasakule pühkimisega eelmisele üksusele.\n\nPühkige nüüd paremale, et leida nupp Järgmine.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly annab suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on abiks kehva nägemisvõimega inimestele. \n\nKui soovite SandFlyi kiiresti helitugevuse klahvide abil sisse või välja lülitada, saate seadistada otsetee. Selleks valige SandFlyi seaded, seejärel SandFlyi otsetee.\n\nKui SandFly on sisse lülitatud, öeldakse ekraanil esile tõstetud üksus kuuldavalt.\n\nParemale pühkimisega liigute järgmisele üksusele ja vasakule pühkimisega eelmisele üksusele.\n\nPühkige nüüd paremale, et leida nupp Järgmine.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Järgmise nupu leidmiseks pühkige nüüd paremale.</string>
   <string name="explore_by_touch_title">Avastamine sõrme lohistamise abil</string>
   <string name="explore_by_touch_text">Saate üksuse esile tõsta ka nii, et lohistate sõrme üle ekraani.\n\nProovige seda kohe – puudutage ekraani ja lohistage sõrme vasaku alanurga poole, kuni leiate nupu „Järgmine“.</string>
   <string name="scrolling_title">Kerimine kahe sõrmega üles või alla pühkides</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Vajutage samal ajal seadme küljel olevat helitugevuse suurendamise või vähendamise nuppu</string>
   <string name="adjusting_volume_tail">Mõne sekundi pärast kuulete uut juurdepääsetavuse helitugevust.\n\nProovige nüüd juurdepääsetavuse helitugevust reguleerida.</string>
   <string name="menus_title">Menüüde ja juhtelementide kasutamine</string>
-  <string name="menus_talkback_menu_text">SandFlyi menüüs leiate seaded ja juhtnupud, mida teil võib tihti vaja minna.\n\nPuudutage nüüd ekraani kolme sõrmega, et avada SandFlyi menüü.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFlyi menüüst leiate seaded ja juhtelemendid, mida teil võib sageli vaja minna.\n\nSandFlyi menüü avamiseks pühkide alla ja siis paremale.</string>
+  <string name="menus_sandfly_menu_text">SandFlyi menüüs leiate seaded ja juhtnupud, mida teil võib tihti vaja minna.\n\nPuudutage nüüd ekraani kolme sõrmega, et avada SandFlyi menüü.</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFlyi menüüst leiate seaded ja juhtelemendid, mida teil võib sageli vaja minna.\n\nSandFlyi menüü avamiseks pühkide alla ja siis paremale.</string>
   <string name="menus_selector_text">Need otseteed aitavad teil kiirelt seadeid muuta, näiteks lülitada navigeerimist tähemärkidelt sõnadele või muuta SandFlyi kõne kiirust.\n\nKiirelt lugemise juhtelementide muutmiseks pühkige kolme sõrmega vasakule või paremale.\n\nSandFlyi menüüd ja lugemise juhtelemente saate SandFlyi seadetes hiljem kohandada.</string>
   <string name="menus_selector_text_pre_r">Need otseteed aitavad teil kiirelt seadeid muuta, näiteks lülitada navigeerimist tähemärkidelt sõnadele või muuta SandFlyi kõne kiirust.\n\nKiirelt lugemise juhtelementide muutmiseks pühkige alla ja siis uuesti üles.\n\nSandFlyi menüüd ja lugemise juhtelemente saate SandFlyi seadetes hiljem kohandada.</string>
   <string name="all_set_title">Ongi kõik!</string>
   <string name="all_set_text">Olete valmis SandFlyi kasutama.\n\nVõite praegu muude teemadega tutvumist jätkata, samuti saate SandFlyi seadete kaudu selle teabe igal ajal uuesti üle vaadata.</string>
-  <string name="talkback_tutorial_text">Teema valimiseks pühkige paremale. Parima kasutuskogemuse saamiseks lülitage enne alustamist sisse SandFly.</string>
+  <string name="sandfly_tutorial_text">Teema valimiseks pühkige paremale. Parima kasutuskogemuse saamiseks lülitage enne alustamist sisse SandFly.</string>
   <string name="basic_navigation_link_text">Navigeerimise põhitõed</string>
   <string name="basic_navigation_link_subtext">Üksuste vahel liikumine, kerimine, menüüde kasutamine jms</string>
   <string name="text_editing_link_text">Teksti redigeerimine</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">3. nupp</string>
   <string name="button_4">4. nupp</string>
   <string name="activated_view">Aktiveeriti %1$s</string>
-  <string name="talkback_inactive_title">SandFly on välja lülitatud</string>
-  <string name="talkback_inactive_warning_message">Need õpetused töötavad kõige paremini siis, kui SandFly on sisse lülitatud. Saate seda muuta menüüs Seaded.\n\nKui jätkate nii, et SandFly on välja lülitatud, ei pruugi osa õpetustest toimida nii nagu peaks.</string>
+  <string name="sandfly_inactive_title">SandFly on välja lülitatud</string>
+  <string name="sandfly_inactive_warning_message">Need õpetused töötavad kõige paremini siis, kui SandFly on sisse lülitatud. Saate seda muuta menüüs Seaded.\n\nKui jätkate nii, et SandFly on välja lülitatud, ei pruugi osa õpetustest toimida nii nagu peaks.</string>
   <string name="do_not_show_again_check_box">Ära seda enam näita</string>
-  <string name="talkback_inactive_warning_positive_button">Jätka ikkagi</string>
-  <string name="talkback_inactive_go_to_settings_button">Ava seaded</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Jää õpetusse</string>
-  <string name="talkback_inactive_exit_tutorial_button">Välju õpetusest</string>
-  <string name="talkback_inactive_not_now_button">Mitte praegu</string>
-  <string name="talkback_inactive_message_practice_gestures">Liigutuste harjutamiseks lülitage esmalt SandFly sisse</string>
-  <string name="talkback_inactive_message_image_description">Pildikirjelduste hankimise proovimiseks lülitage esmalt SandFly sisse</string>
-  <string name="talkback_inactive_close_tutorial_button">Sule õpetus</string>
+  <string name="sandfly_inactive_warning_positive_button">Jätka ikkagi</string>
+  <string name="sandfly_inactive_go_to_settings_button">Ava seaded</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Jää õpetusse</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Välju õpetusest</string>
+  <string name="sandfly_inactive_not_now_button">Mitte praegu</string>
+  <string name="sandfly_inactive_message_practice_gestures">Liigutuste harjutamiseks lülitage esmalt SandFly sisse</string>
+  <string name="sandfly_inactive_message_image_description">Pildikirjelduste hankimise proovimiseks lülitage esmalt SandFly sisse</string>
+  <string name="sandfly_inactive_close_tutorial_button">Sule õpetus</string>
   <string name="wear_training_welcome_paragraph">Kui SandFly on sisse lülitatud, öeldakse ekraanil esile tõstetud üksus kuuldavalt.\n\nParemale pühkimisega liigutakse järgmise üksuse juurde. Vasakule pühkimisega liigutakse eelmise üksuse juurde.\n\nJärgmise nupu leidmiseks pühkige nüüd paremale.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Pühkige %1$d sõrmega üles või alla.</string>
   <string name="wear_training_go_back_title">Tagasiliikumine</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Pühkige paremale ja siis üles</string>
   <string name="wear_training_volume_down_title">Helitugevuse vähendamine</string>
   <string name="wear_training_volume_down_text">Pühkige paremale ja siis alla</string>
-  <string name="wear_training_open_talkback_menu_title">SandFlyi menüü avamine</string>
-  <string name="wear_training_open_talkback_menu_text">Sageli kasutatavate seadete ja juhtelementide avamiseks pühkige alla ja siis paremale</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFlyi menüü avamine</string>
+  <string name="wear_training_open_sandfly_menu_text">Sageli kasutatavate seadete ja juhtelementide avamiseks pühkige alla ja siis paremale</string>
   <string name="wear_training_typing_title">Sisestamine</string>
   <string name="wear_training_typing_text1">Klaviatuuril sisestamiseks liigutage sõrme klaviatuuril. Kui kuulete tähte, mille soovite sisestada, tõstke sõrm ekraanilt.</string>
   <string name="wear_training_typing_text2">Klaviatuuri peitmiseks ja sisestatu kontrollimiseks pühkige kahe sõrmega ekraani ülaosast alla.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Nutikas sirvimisrežiim</string>
   <string name="summary_smart_browse_mode">Lülitab parasjagu aktiivse üksuse alusel sirvimisrežiimi automaatselt sisse või välja. See sünkroonib sisendfookuse SandFlyi fookusega.</string>
   <string name="typing_echo_change_visual_feedback">Füüsilise klaviatuuri kaja: %1$s</string>
-  <string name="talkback_turn_off_title">Kas lülitada SandFly välja?</string>
-  <string name="talkback_turn_off_button">Lülita välja</string>
-  <string name="talkback_keep_on_button">Hoia sisselülitatuna</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Kas lülitada SandFly välja?</string>
+  <string name="sandfly_turn_off_button">Lülita välja</string>
+  <string name="sandfly_keep_on_button">Hoia sisselülitatuna</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Sule</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Kõnesünteesi mootor</string>
     <string name="title_pref_system_tts_settings">Süsteemi kõnesünteesi seaded</string>
     <string name="title_selector_switch_tts_engine">Kõnemootor</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFlyi seaded, seejärel Navigeerimine</string>
     <string name="shortcut_reserved_for_vibration_watch">Reserveeritud funktsioonile Vibration Watch jaotises Liigutused</string>
     <string name="speech_control_ask_text">See saab teksti öelda teie SandFlyi häälega. Seda saate muuta jaotises Seaded &gt; Kõne &gt; Luba teistel rakendustel kõnet esitada.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly on sisse lülitatud. Väljalülitamiseks hoidke kahte sõrme viis sekundit ekraanil. Kui te ei soovi seda teadet enam näha, lülitage välja SandFlyi seaded &gt; Peatamine ja väljalülitamine &gt; Kuva SandFlyi väljalülitamise juhised.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly on sisse lülitatud. Väljalülitamiseks hoidke kahte sõrme viis sekundit ekraanil. Kui te ei soovi seda teadet enam näha, lülitage välja SandFlyi seaded &gt; Peatamine ja väljalülitamine &gt; Kuva SandFlyi väljalülitamise juhised.</string>
     <string name="tutorial_link">SandFlyi seaded &gt; Abi ja tagasiside &gt; SandFlyi õpetus</string>
     <string name="tutorial_link_tts">SandFlyi seaded, seejärel Abi ja tagasiside, seejärel SandFlyi õpetus</string>
   <string name="shortcut_add_to_clipboard">Lisa lõikelauale</string>

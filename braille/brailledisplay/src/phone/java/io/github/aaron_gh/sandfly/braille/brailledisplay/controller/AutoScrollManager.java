@@ -29,10 +29,10 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorDisplayer;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorNavigation;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.CellsContentManager.OnDisplayContentChangeListener;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import java.util.Locale;
 
 /**
@@ -120,13 +120,13 @@ public class AutoScrollManager {
   /** Increases auto scroll duration. */
   public void increaseDuration() {
     BrailleUserPreferences.increaseAutoScrollDuration(context);
-    BrailleCommonTalkBackSpeaker.getInstance().speak(getSpeakDuration(), AnnounceType.INTERRUPT);
+    BrailleCommonSandFlySpeaker.getInstance().speak(getSpeakDuration(), AnnounceType.INTERRUPT);
   }
 
   /** Decreases auto scroll duration. */
   public void decreaseDuration() {
     BrailleUserPreferences.decreaseAutoScrollDuration(context);
-    BrailleCommonTalkBackSpeaker.getInstance().speak(getSpeakDuration(), AnnounceType.INTERRUPT);
+    BrailleCommonSandFlySpeaker.getInstance().speak(getSpeakDuration(), AnnounceType.INTERRUPT);
   }
 
   private final Runnable runnable =

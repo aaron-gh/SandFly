@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Quan SandFly està activat, proporciona avisos de veu perquè puguis utilitzar el dispositiu sense mirar la pantalla. Això pot ser útil per a persones invidents o amb poca visió.\n\nPer navegar mitjançant SandFly:\n• Llisca cap a la dreta o cap a l\'esquerra per moure\'t pels elements.\n• Fes doble toc per activar un element.\n• Arrossega dos dits per desplaçar-te.\n\nPer desactivar SandFly:\n• Toca l\'interruptor. Veuràs un marc. Fes doble toc sobre l\'interruptor.\n• Al missatge de confirmació, toca D\'acord. A continuació, fes doble toc sobre D\'acord.</string>
-  <string name="talkback_service_html_description"><![CDATA[Quan SandFly està activat, proporciona avisos de veu perquè puguis utilitzar el dispositiu sense mirar la pantalla. SandFly està pensat per a situacions o persones amb dificultats per veure la pantalla.<br><br><b>Com es pot utilitzar SandFly</b><br>• Llisca cap a la dreta o cap a l\'esquerra per moure\'t pels elements.<br>• Fes doble toc per activar un element.<br>• Arrossega dos dits per desplaçar-te.<br><b>Com es pot desactivar SandFly</b><br>1. A Configuració, toca <b>Utilitza SandFly</b>. Es mostrarà un contorn. Fes-hi doble toc.<br>2. Al missatge de confirmació, toca <b>Atura</b>. Es mostrarà un contorn. Fes-hi doble toc.]]></string>
-  <string name="talkback_service_summary">Utilitza un lector de pantalla per escoltar els elements en veu alta</string>
-  <string name="talkback_preferences_title">Configuració de SandFly</string>
+  <string name="sandfly_service_description">Quan SandFly està activat, proporciona avisos de veu perquè puguis utilitzar el dispositiu sense mirar la pantalla. Això pot ser útil per a persones invidents o amb poca visió.\n\nPer navegar mitjançant SandFly:\n• Llisca cap a la dreta o cap a l\'esquerra per moure\'t pels elements.\n• Fes doble toc per activar un element.\n• Arrossega dos dits per desplaçar-te.\n\nPer desactivar SandFly:\n• Toca l\'interruptor. Veuràs un marc. Fes doble toc sobre l\'interruptor.\n• Al missatge de confirmació, toca D\'acord. A continuació, fes doble toc sobre D\'acord.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Quan SandFly està activat, proporciona avisos de veu perquè puguis utilitzar el dispositiu sense mirar la pantalla. SandFly està pensat per a situacions o persones amb dificultats per veure la pantalla.<br><br><b>Com es pot utilitzar SandFly</b><br>• Llisca cap a la dreta o cap a l\'esquerra per moure\'t pels elements.<br>• Fes doble toc per activar un element.<br>• Arrossega dos dits per desplaçar-te.<br><b>Com es pot desactivar SandFly</b><br>1. A Configuració, toca <b>Utilitza SandFly</b>. Es mostrarà un contorn. Fes-hi doble toc.<br>2. Al missatge de confirmació, toca <b>Atura</b>. Es mostrarà un contorn. Fes-hi doble toc.]]></string>
+  <string name="sandfly_service_summary">Utilitza un lector de pantalla per escoltar els elements en veu alta</string>
+  <string name="sandfly_preferences_title">Configuració de SandFly</string>
   <string name="tts_preferences_title">Text a parla</string>
   <string name="language_options">Idiomes</string>
   <string name="spoken_language">Idioma parlat</string>
   <string name="actions">Accions</string>
   <string name="system_actions">Accions del sistema</string>
-  <string name="talkback_preferences_subtitle">Versió %1$s</string>
+  <string name="sandfly_preferences_subtitle">Versió %1$s</string>
   <string name="label_manager_summary_title">Gestiona les etiquetes personalitzades</string>
   <string name="label_manager_package_title">Gestiona les etiquetes per a %1$s</string>
   <string name="manage_label">Gestiona l\'etiqueta</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Configuració avançada</string>
   <string name="title_pref_show_exit_watermark">Mostra les instruccions per desactivar SandFly</string>
   <string name="summary_pref_show_exit_watermark">Quan SandFly s\'activa, mostra com desactivar-lo</string>
-  <string name="talkback_exit_watermark_text">SandFly està activat. Mantén dos dits premuts a la pantalla durant 5 segons per desactivar-lo. Per deixar de mostrar aquest missatge, toca amb tres dits per obrir el menú de SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">S\'està mostrant un bàner que indica que SandFly està activat. Per desactivar SandFly, mantén dos dits sobre la pantalla durant 5 segons. Per suprimir aquest bàner, ves a la configuració de SandFly.</string>
+  <string name="sandfly_exit_watermark_text">SandFly està activat. Mantén dos dits premuts a la pantalla durant 5 segons per desactivar-lo. Per deixar de mostrar aquest missatge, toca amb tres dits per obrir el menú de SandFly.</string>
+  <string name="sandfly_exit_watermark_hint_text">S\'està mostrant un bàner que indica que SandFly està activat. Per desactivar SandFly, mantén dos dits sobre la pantalla durant 5 segons. Per suprimir aquest bàner, ves a la configuració de SandFly.</string>
   <string name="reset_gesture_settings_title">Restableix la configuració de gestos</string>
   <string name="one_finger_gestures_title">1 dit</string>
   <string name="one_finger_back_forth_gestures_title">1 dit cap endavant i cap enrere</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Mostra la llista d\'enllaços</string>
   <string name="keycombo_menu_other_show_control_list">Mostra la llista de controls</string>
   <string name="keycombo_menu_other_show_table_list">Mostra la llista de taules</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Mostra el menú de SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Mostra el menú de SandFly</string>
   <string name="keycombo_menu_other_custom_actions">Mostra les accions</string>
   <string name="keycombo_menu_other_language_options">Mostra els idiomes instal·lats</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Copia la darrera frase enunciada</string>
   <string name="keycombo_menu_other_open_tts_settings">Obre la configuració de text a parla</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Obre la configuració de SandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Obre la configuració de SandFly</string>
   <string name="keycombo_menu_other_report_issue">Envia suggeriments</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Retorn de l\'escriptura del cicle</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Mostra la llista de tecles de drecera</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Ordre dels detalls dels elements</string>
   <string name="pref_time_feedback_format_title">Format d\'hora</string>
   <string name="title_pref_latency_reduction">Redueix el retard</string>
-  <string name="talkback_latency_reduction_summary">Fes que SandFly respongui més ràpid després de tocar la pantalla</string>
+  <string name="sandfly_latency_reduction_summary">Fes que SandFly respongui més ràpid després de tocar la pantalla</string>
   <string name="summary_pref_intonation">Enuncia les lletres suprimides amb una veu més aguda</string>
   <string name="title_pref_brailledisplay">Pantalla braille</string>
   <string name="title_pref_brailleime">Teclat braille</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Retard del focus d\'escriptura</string>
   <string name="message_pref_touch_explore_latency">Amb un retard més curt, SandFly parla abans després de tocar el teclat.\n\nTria un retard</string>
   <string name="title_pref_touch_focus_timeout">Retard del focus</string>
-  <string name="title_pref_talkback_gesture_detection">Gestiona els gestos a SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Desactiva i torna a activar SandFly per activar aquesta opció de configuració.</string>
+  <string name="title_pref_sandfly_gesture_detection">Gestiona els gestos a SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Desactiva i torna a activar SandFly per activar aquesta opció de configuració.</string>
   <string name="title_pref_auto_image_captioning">Descripcions automàtiques</string>
   <string name="title_pref_gemini_settings">Configuració de Gemini</string>
   <string name="title_pref_gemini_enabled">Ordres de veu de Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Notificacions</string>
   <string name="shortcut_quick_settings">Configuració ràpida</string>
   <string name="shortcut_show_custom_actions">Mostra les accions personalitzades</string>
-  <string name="shortcut_talkback_breakout">Obre el menú de SandFly</string>
+  <string name="shortcut_sandfly_breakout">Obre el menú de SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">Posa en pausa o reprèn la parla</string>
   <string name="shortcut_toggle_voice_feedback">Activa o desactiva la parla</string>
   <string name="shortcut_read_from_top">Llegeix des de la part superior</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Activa</string>
   <string name="shortcut_perform_double_click_action">Fes doble clic</string>
   <string name="shortcut_perform_long_click_action">Mantén premut</string>
-  <string name="talkback_menu_title">Menú de SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Més opcions estaran disponibles quan acabis de configurar el dispositiu o el desbloquegis</string>
-  <string name="talkback_menu_title_content_description">Menú de SandFly. Llisca cap a la dreta per explorar les opcions del menú de SandFly.\n\nPer tornar al tutorial, utilitza 2 dits per lliscar cap a la dreta o l\'esquerra des de l\'extrem de la pantalla.</string>
+  <string name="sandfly_menu_title">Menú de SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Més opcions estaran disponibles quan acabis de configurar el dispositiu o el desbloquegis</string>
+  <string name="sandfly_menu_title_content_description">Menú de SandFly. Llisca cap a la dreta per explorar les opcions del menú de SandFly.\n\nPer tornar al tutorial, utilitza 2 dits per lliscar cap a la dreta o l\'esquerra des de l\'extrem de la pantalla.</string>
   <string name="shortcut_show_language_options">Canvia l\'idioma parlat</string>
   <string name="shortcut_select_next_setting">Control de lectura següent</string>
   <string name="shortcut_select_previous_setting">Control de lectura anterior</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Cerca en pantalla</string>
   <string name="title_show_voice_commands">Ordres de veu</string>
   <string name="title_show_keyboard_shortcuts">Tecles de drecera</string>
-  <string name="talkback_show_talkback_settings">Configuració de SandFly</string>
+  <string name="sandfly_show_sandfly_settings">Configuració de SandFly</string>
   <string name="title_show_braille_display_settings">Configuració de la pantalla braille</string>
   <string name="title_granularity_default">Navegació predeterminada</string>
   <string name="title_action_dismiss">Ignora</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Amaga la pantalla perquè altres persones no puguin veure-la quan siguis en llocs públics. Després, pots fer que torni al seu estat normal.</string>
   <string name="summary_control_speak_time">Canvia si vols que l\'hora es digui en veu alta quan activis la pantalla</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Obre la llista de tecles de drecera</string>
-  <string name="summary_talkback_preferences">Obre la configuració de SandFly</string>
+  <string name="summary_sandfly_preferences">Obre la configuració de SandFly</string>
   <string name="summary_braile_display_preferences">Obre la configuració de la pantalla braille</string>
   <string name="summary_system_actions">Ves a totes les aplicacions i a la configuració ràpida</string>
   <string name="summary_tts_settings">Obre la configuració de text a parla</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Amb un retard més curt, SandFly parla abans després de tocar la pantalla</string>
   <string name="message_pref_typing_method_prefix">Per obtenir el retard més baix en escriure, tria Mantén una tecla premuda per seleccionar-la i aixeca el dit</string>
   <string name="message_pref_typing_method_postfix">També pots utilitzar el toc dividit per escriure en qualsevol moment. Per fer-ho, mantén premut un dit per seleccionar qualsevol tecla i utilitza un altre dit per tocar la pantalla.</string>
-  <string name="title_pref_talkback_speech_rate">Velocitat de parla</string>
+  <string name="title_pref_sandfly_speech_rate">Velocitat de parla</string>
   <string name="title_pref_selector_adjustable_widget_slider">Ajusta el control lliscant</string>
   <string name="title_pref_selector_typo_granularity">Correcció</string>
   <string name="hint_no_typo_found">No s\'ha trobat cap error tipogràfic.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Cerca enllaços</string>
   <string name="screen_search_hint_type_search_controls">Cerca controls</string>
   <string name="screen_search_hint_type_search_tables">Cerca taules</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Canal de notificacions de SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Canal de notificacions de SandFly</string>
   <string name="speech_pitch_maximum">To de parla més alt</string>
   <string name="speech_pitch_minimum">To de parla més baix</string>
   <string name="reset_speech_rate_and_pitch">Restableix la velocitat i el to de la parla</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Mou-te per la pantalla amb la creu direccional en forma de cercle que es troba a la part superior del comandament. Per seleccionar un element, prem el centre de la creu direccional de la part superior del comandament.\n\nA la segona fila a l\'esquerra, hi ha el botó Enrere. A la dreta, veuràs el botó de l\'Assistent de veu.\n\nA la tercera fila a l\'esquerra, trobaràs el botó d\'inici. El botó per silenciar és a la dreta.\n\nA la quarta fila a l\'esquerra, hi ha la drecera de YouTube. A la dreta hi ha la drecera de Netflix.\n\nA l\'última fila hi ha dos botons petits. El botó esquerre és el botó d\'engegada. El dret obrirà el menú d\'entrada del televisor.\n\nEls botons de volum es troben a la part dreta del comandament.\n\nPrem Selecciona per continuar.</string>
   <string name="tv_training_shortcut_step_title">Drecera de SandFly</string>
   <string name="tv_training_shortcut_step_summary">Per accedir a la drecera de SandFly, prem el botó d\'anar avall i el botó Enrere alhora i mantén-los premuts durant 3 segons. Aquesta acció activarà o desactivarà SandFly.\n\nTambé pots accedir a aquesta drecera des de la configuració del televisor.\n\nPrem Selecciona per continuar.</string>
-  <string name="new_feature_in_talkback_title">Funcions noves a SandFly</string>
+  <string name="new_feature_in_sandfly_title">Funcions noves a SandFly</string>
   <string name="exit_tutorial_title">Has acabat la revisió?</string>
   <string name="exit_tutorial_content">Pots tornar al tutorial en qualsevol moment a la configuració de SandFly.</string>
   <string name="exit_onboarding_content">Pots tornar per revisar les funcions noves en qualsevol moment a la configuració de SandFly.</string>
   <string name="keep_reviewing_tutorial_button">Continua revisant</string>
-  <string name="welcome_to_updated_talkback_title">Et donem la benvinguda a la versió actualitzada de SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Et donem la benvinguda a la versió actualitzada de SandFly</string>
   <string name="navigation_heading">Navegació</string>
   <string name="setting_selector_heading">Controls de lectura</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Per reproduir contingut multimèdia o posar-lo en pausa en una aplicació de música o de vídeo, fes doble toc amb dos dits. Prova-ho ara.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Toca per obtenir informació sobre com pots utilitzar SandFly més ràpidament amb els gestos nous.</string>
   <string name="dump_node_tree_description">L\'arbre de nodes s\'ha imprès als registres.</string>
   <string name="report_gesture_description">Aquí s\'indiquen els gestos que has dut a terme recentment; informa del gest que no és correcte i explica què n\'esperaves.</string>
-  <string name="update_welcome_talkback_16.1">Aquesta actualització de SandFly introdueix la compatibilitat amb Descriu la pantalla en més idiomes i altres millores de qualitat que fan que sigui més fàcil d\'utilitzar.\n\nA les pantalles següents, obtindràs més informació sobre aquests canvis.\n\nPots revisar aquesta informació més tard a Configuració de SandFly &gt; Funcions noves a SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Aquesta actualització de SandFly introdueix la compatibilitat amb Descriu la pantalla en més idiomes i altres millores de qualitat que fan que sigui més fàcil d\'utilitzar.\n\nA les pantalles següents, obtindràs més informació sobre aquests canvis.\n\nPots revisar aquesta informació més tard a Configuració de SandFly i, a continuació, Funcions noves a SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">Aquesta actualització de SandFly introdueix la compatibilitat amb Descriu la pantalla en més idiomes i altres millores de qualitat que fan que sigui més fàcil d\'utilitzar.\n\nA les pantalles següents, obtindràs més informació sobre aquests canvis.\n\nPots revisar aquesta informació més tard a Configuració de SandFly &gt; Funcions noves a SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Aquesta actualització de SandFly introdueix la compatibilitat amb Descriu la pantalla en més idiomes i altres millores de qualitat que fan que sigui més fàcil d\'utilitzar.\n\nA les pantalles següents, obtindràs més informació sobre aquests canvis.\n\nPots revisar aquesta informació més tard a Configuració de SandFly i, a continuació, Funcions noves a SandFly.</string>
   <string name="shortcut_for_dictation_title">Drecera per a l\'escriptura per veu</string>
   <string name="shortcut_for_dictation_content">Mentre utilitzes Gboard, ara pots fer doble toc amb dos dits per iniciar o aturar l\'escriptura per veu.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Els colors poden ser intensos i enlluernar de valent,
 &lt;br&gt;com ara un &lt;font color=\"#db372d\"&gt;vermell radiant&lt;/font&gt; o un &lt;font color=\"#128937\"&gt;verd reconfortant&lt;/font&gt; com el d\'un bosc imponent.</string>
-  <string name="update_welcome_talkback_16.2">Aquesta actualització de SandFly introdueix un nou mapa de teclat millorat per als teclats físics, compatibilitat amb els anuncis de format de text i un disseny de la configuració renovat, juntament amb altres millores per fer que SandFly sigui més fàcil d\'utilitzar.\n\nA les pantalles següents, obtindràs més informació sobre aquests canvis.\n\nPots revisar aquesta informació més tard a Configuració de SandFly &gt; Funcions noves a SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Aquesta actualització de SandFly introdueix un nou mapa de teclat millorat per als teclats físics, compatibilitat amb els anuncis de format de text i un disseny de la configuració renovat, juntament amb altres millores per fer que SandFly sigui més fàcil d\'utilitzar.\n\nA les pantalles següents, obtindràs més informació sobre aquests canvis.\n\nPots revisar aquesta informació més tard anant a Configuració de SandFly i, a continuació, a Funcions noves a SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Aquesta actualització de SandFly introdueix un nou mapa de teclat millorat per als teclats físics, compatibilitat amb els anuncis de format de text i un disseny de la configuració renovat, juntament amb altres millores per fer que SandFly sigui més fàcil d\'utilitzar.\n\nA les pantalles següents, obtindràs més informació sobre aquests canvis.\n\nPots revisar aquesta informació més tard a Configuració de SandFly &gt; Funcions noves a SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Aquesta actualització de SandFly introdueix un nou mapa de teclat millorat per als teclats físics, compatibilitat amb els anuncis de format de text i un disseny de la configuració renovat, juntament amb altres millores per fer que SandFly sigui més fàcil d\'utilitzar.\n\nA les pantalles següents, obtindràs més informació sobre aquests canvis.\n\nPots revisar aquesta informació més tard anant a Configuració de SandFly i, a continuació, a Funcions noves a SandFly.</string>
   <string name="new_settings_layout_title">Nou disseny de la configuració</string>
   <string name="new_settings_layout_text">S\'han actualitzat els grups de configuració perquè les funcions siguin més fàcils de trobar. També hi ha disponibles categories de configuració noves, com ara la configuració del teclat.</string>
   <string name="split_tap_everywhere_title">Utilitza el toc dividit a tot arreu</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Tutorial sobre el teclat</string>
   <string name="keyboard_tutorial_text">Ara SandFly inclou un tutorial sobre el teclat dissenyat per ajudar-te a aprendre les tecles de drecera i les ordres del mapa de teclat millorat quan utilitzes un teclat físic. Per accedir al tutorial, navega fins a <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Tutorial</string>
-  <string name="welcome_to_talkback_title">Et donem la benvinguda a SandFly</string>
-  <string name="talkback_is_on">SandFly està activat</string>
-  <string name="talkback_turn_off_description">SandFly llegeix en veu alta el contingut de la pantalla i canvia el funcionament de la navegació del dispositiu. Per desactivar aquesta funció, toca dues vegades l\'opció Desactiva SandFly.</string>
-  <string name="turn_off_talkback">Desactiva SandFly</string>
+  <string name="welcome_to_sandfly_title">Et donem la benvinguda a SandFly</string>
+  <string name="sandfly_is_on">SandFly està activat</string>
+  <string name="sandfly_turn_off_description">SandFly llegeix en veu alta el contingut de la pantalla i canvia el funcionament de la navegació del dispositiu. Per desactivar aquesta funció, toca dues vegades l\'opció Desactiva SandFly.</string>
+  <string name="turn_off_sandfly">Desactiva SandFly</string>
   <string name="tap_again_to_turn_off">Torna a tocar per desactivar</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly llegeix en veu alta el contingut de la pantalla i canvia el funcionament de la navegació del dispositiu. Per desactivar-lo, selecciona Desactiva SandFly o toca-ho dues vegades.</string>
-  <string name="welcome_to_talkback_text">SandFly proporciona avisos de veu perquè puguis utilitzar el dispositiu sense mirar la pantalla. Pot ser útil per a persones amb dificultats per veure la pantalla. \n\nSi vols activar o desactivar SandFly ràpidament amb les tecles de volum, pots configurar una drecera a la configuració de SandFly &gt; Drecera de SandFly.\n\nQuan la funció SandFly està activada, l\'element enfocat en pantalla s\'anuncia en veu alta.\n\nSi llisques cap a la dreta, es passarà a l\'element següent, mentre que si ho fas cap a l\'esquerra, es passarà a l\'anterior.\n\nLlisca cap a la dreta ara mateix per anar al botó Següent.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly proporciona avisos de veu perquè puguis utilitzar el dispositiu sense mirar la pantalla. Pot ser útil per a persones amb dificultats per veure la pantalla. \n\nSi vols activar o desactivar SandFly ràpidament amb les tecles de volum, pots configurar una drecera a la configuració de SandFly i, a continuació, Drecera de SandFly.\n\nQuan la funció SandFly està activada, l\'element enfocat en pantalla s\'anuncia en veu alta.\n\nSi llisques cap a la dreta, es passarà a l\'element següent, mentre que si ho fas cap a l\'esquerra, es passarà a l\'anterior.\n\nLlisca cap a la dreta ara per trobar el botó següent.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Llisca cap a la dreta ara per trobar el botó següent</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly llegeix en veu alta el contingut de la pantalla i canvia el funcionament de la navegació del dispositiu. Per desactivar-lo, selecciona Desactiva SandFly o toca-ho dues vegades.</string>
+  <string name="welcome_to_sandfly_text">SandFly proporciona avisos de veu perquè puguis utilitzar el dispositiu sense mirar la pantalla. Pot ser útil per a persones amb dificultats per veure la pantalla. \n\nSi vols activar o desactivar SandFly ràpidament amb les tecles de volum, pots configurar una drecera a la configuració de SandFly &gt; Drecera de SandFly.\n\nQuan la funció SandFly està activada, l\'element enfocat en pantalla s\'anuncia en veu alta.\n\nSi llisques cap a la dreta, es passarà a l\'element següent, mentre que si ho fas cap a l\'esquerra, es passarà a l\'anterior.\n\nLlisca cap a la dreta ara mateix per anar al botó Següent.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly proporciona avisos de veu perquè puguis utilitzar el dispositiu sense mirar la pantalla. Pot ser útil per a persones amb dificultats per veure la pantalla. \n\nSi vols activar o desactivar SandFly ràpidament amb les tecles de volum, pots configurar una drecera a la configuració de SandFly i, a continuació, Drecera de SandFly.\n\nQuan la funció SandFly està activada, l\'element enfocat en pantalla s\'anuncia en veu alta.\n\nSi llisques cap a la dreta, es passarà a l\'element següent, mentre que si ho fas cap a l\'esquerra, es passarà a l\'anterior.\n\nLlisca cap a la dreta ara per trobar el botó següent.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Llisca cap a la dreta ara per trobar el botó següent</string>
   <string name="explore_by_touch_title">Arrossega el dit per explorar</string>
   <string name="explore_by_touch_text">També pots posar el focus en un element arrossegant el dit per la pantalla.\n\nProva-ho ara tocant la pantalla i arrossegant el dit cap a l\'extrem inferior esquerre fins que trobis el botó Següent.</string>
   <string name="scrolling_title">Desplaça\'t lliscant dos dits cap amunt o cap avall</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Mentre el mantens, prem la tecla d\'apujar o abaixar el volum que hi ha al lateral del dispositiu</string>
   <string name="adjusting_volume_tail">Sentiràs el nou volum d\'accessibilitat al cap d\'uns segons.\n\nProva d\'ajustar-lo ara.</string>
   <string name="menus_title">Utilitza els menús i controls</string>
-  <string name="menus_talkback_menu_text">El menú de SandFly inclou opcions de configuració i controls que pots necessitar sovint.\n\nObre\'l ara tocant la pantalla amb 3 dits.</string>
-  <string name="menus_talkback_menu_text_pre_r">El menú de SandFly inclou opcions de configuració i controls que pots necessitar sovint.\n\nObre\'l ara lliscant cap avall i, a continuació, cap a la dreta.</string>
+  <string name="menus_sandfly_menu_text">El menú de SandFly inclou opcions de configuració i controls que pots necessitar sovint.\n\nObre\'l ara tocant la pantalla amb 3 dits.</string>
+  <string name="menus_sandfly_menu_text_pre_r">El menú de SandFly inclou opcions de configuració i controls que pots necessitar sovint.\n\nObre\'l ara lliscant cap avall i, a continuació, cap a la dreta.</string>
   <string name="menus_selector_text">Aquestes dreceres et poden ajudar a canviar ràpidament les opcions de configuració, com ara canviar la navegació de caràcters a paraules o canviar la velocitat de parla de SandFly.\n\nPer canviar ràpidament els controls de lectura, fes lliscar 3 dits cap a l\'esquerra o cap a la dreta.\n\nPots personalitzar el menú de SandFly i els controls de lectura més endavant a la configuració de SandFly.</string>
   <string name="menus_selector_text_pre_r">Aquestes dreceres et poden ajudar a canviar ràpidament la configuració, com ara canviar la navegació de caràcters a paraules o canviar la velocitat de parla de SandFly.\n\nPer canviar ràpidament els controls de lectura, llisca cap avall i cap amunt.\n\nPots personalitzar el menú de SandFly i els controls de lectura més endavant a la configuració de SandFly.</string>
   <string name="all_set_title">Tot a punt!</string>
   <string name="all_set_text">Estàs a punt per utilitzar SandFly.\n\nObtén informació sobre altres temes ara o consulta aquesta informació a la configuració de SandFly en qualsevol moment.</string>
-  <string name="talkback_tutorial_text">Llisca cap a la dreta per seleccionar un tema. Per optimitzar l\'experiència, activa SandFly abans de començar.</string>
+  <string name="sandfly_tutorial_text">Llisca cap a la dreta per seleccionar un tema. Per optimitzar l\'experiència, activa SandFly abans de començar.</string>
   <string name="basic_navigation_link_text">Navegació bàsica</string>
   <string name="basic_navigation_link_subtext">Mou-te entre els elements, desplaça\'t, utilitza els menús i més</string>
   <string name="text_editing_link_text">Edició de text</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Botó 3</string>
   <string name="button_4">Botó 4</string>
   <string name="activated_view">%1$s activat</string>
-  <string name="talkback_inactive_title">SandFly està desactivat</string>
-  <string name="talkback_inactive_warning_message">Aquest tutorial funciona millor amb SandFly activat. Pots fer aquest canvi a Configuració.\n\nSi continues amb SandFly desactivat, pot ser que una part del tutorial no funcioni de la manera prevista.</string>
+  <string name="sandfly_inactive_title">SandFly està desactivat</string>
+  <string name="sandfly_inactive_warning_message">Aquest tutorial funciona millor amb SandFly activat. Pots fer aquest canvi a Configuració.\n\nSi continues amb SandFly desactivat, pot ser que una part del tutorial no funcioni de la manera prevista.</string>
   <string name="do_not_show_again_check_box">No ho tornis a mostrar</string>
-  <string name="talkback_inactive_warning_positive_button">Continua igualment</string>
-  <string name="talkback_inactive_go_to_settings_button">Ves a Configuració</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Queda\'t al tutorial</string>
-  <string name="talkback_inactive_exit_tutorial_button">Surt del tutorial</string>
-  <string name="talkback_inactive_not_now_button">Ara no</string>
-  <string name="talkback_inactive_message_practice_gestures">Per practicar gestos, primer activa SandFly</string>
-  <string name="talkback_inactive_message_image_description">Per provar d\'obtenir descripcions d\'imatges, primer activa SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Tanca el tutorial</string>
+  <string name="sandfly_inactive_warning_positive_button">Continua igualment</string>
+  <string name="sandfly_inactive_go_to_settings_button">Ves a Configuració</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Queda\'t al tutorial</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Surt del tutorial</string>
+  <string name="sandfly_inactive_not_now_button">Ara no</string>
+  <string name="sandfly_inactive_message_practice_gestures">Per practicar gestos, primer activa SandFly</string>
+  <string name="sandfly_inactive_message_image_description">Per provar d\'obtenir descripcions d\'imatges, primer activa SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Tanca el tutorial</string>
   <string name="wear_training_welcome_paragraph">Quan SandFly està activat, l\'element enfocat en pantalla s\'enuncia en veu alta.\n\nSi llisques cap a la dreta, vas a l\'element següent.\nSi llisques cap a l\'esquerra, vas a l\'element anterior.\n\nLlisca cap a la dreta ara fins que trobis el botó següent.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Fes lliscar %1$d dits cap amunt o cap avall</string>
   <string name="wear_training_go_back_title">Torna</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Llisca cap a la dreta i després cap amunt</string>
   <string name="wear_training_volume_down_title">Abaixa el volum</string>
   <string name="wear_training_volume_down_text">Llisca cap a la dreta i després cap avall</string>
-  <string name="wear_training_open_talkback_menu_title">Obre el menú de SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">Per obrir la configuració i els controls que pots necessitar sovint, llisca cap avall i, a continuació, cap a la dreta</string>
+  <string name="wear_training_open_sandfly_menu_title">Obre el menú de SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">Per obrir la configuració i els controls que pots necessitar sovint, llisca cap avall i, a continuació, cap a la dreta</string>
   <string name="wear_training_typing_title">Escriure</string>
   <string name="wear_training_typing_text1">Per escriure amb el teclat, mou el dit pel teclat. Quan sentis la lletra que vols escriure, aixeca el dit.</string>
   <string name="wear_training_typing_text2">Per amagar el teclat i comprovar el que has escrit, llisca cap avall amb dos dits des de la part superior de la pantalla.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Mode de navegació intel·ligent</string>
   <string name="summary_smart_browse_mode">Activa o desactiva automàticament el mode de navegació segons l\'element en què et trobis. Això sincronitza el focus d\'entrada amb el focus de SandFly.</string>
   <string name="typing_echo_change_visual_feedback">Eco del teclat físic: %1$s</string>
-  <string name="talkback_turn_off_title">Vols desactivar SandFly?</string>
-  <string name="talkback_turn_off_button">Desactiva</string>
-  <string name="talkback_keep_on_button">Mantén activat</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Vols desactivar SandFly?</string>
+  <string name="sandfly_turn_off_button">Desactiva</string>
+  <string name="sandfly_keep_on_button">Mantén activat</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Tanca</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Motor de text a parla</string>
     <string name="title_pref_system_tts_settings">Configuració de text a parla del sistema</string>
     <string name="title_selector_switch_tts_engine">Motor de veu</string>
@@ -1824,7 +1824,7 @@
     <string name="navigation_settings_link_tts">Configuració de SandFly i després Navegació</string>
     <string name="shortcut_reserved_for_vibration_watch">Reservat per a Vibration Watch a «Gestos»</string>
     <string name="speech_control_ask_text">Pot dir text amb la teva veu de SandFly. Pots canviar-ho a Configuració, Veu, Permet que altres aplicacions parlin.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly està activat. Mantén dos dits premuts a la pantalla durant 5 segons per desactivar-lo. Per deixar de mostrar aquest missatge, desactiva Configuració de SandFly &gt; Pausa i desactivació &gt; Mostra les instruccions per desactivar SandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly està activat. Mantén dos dits premuts a la pantalla durant 5 segons per desactivar-lo. Per deixar de mostrar aquest missatge, desactiva Configuració de SandFly &gt; Pausa i desactivació &gt; Mostra les instruccions per desactivar SandFly.</string>
     <string name="tutorial_link">Configuració de SandFly &gt; Ajuda i suggeriments &gt; Tutorial de SandFly</string>
     <string name="tutorial_link_tts">Configuració de SandFly, després Ajuda i suggeriments i després Tutorial de SandFly</string>
   <string name="shortcut_add_to_clipboard">Afegeix al porta-retalls</string>

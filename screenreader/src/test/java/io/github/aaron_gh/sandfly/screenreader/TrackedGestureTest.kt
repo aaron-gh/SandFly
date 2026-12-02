@@ -41,7 +41,7 @@ import android.view.MotionEvent.ACTION_POINTER_UP
 import android.view.MotionEvent.ACTION_UP
 import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityWindowInfo
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
@@ -116,7 +116,7 @@ import org.robolectric.shadows.ShadowLooper
 @Config(sdk = [34], qualifiers = "w320dp-h470dp-mdpi")
 class TrackedGestureTest {
   /** Records the gestures that reach the service. */
-  class RecordingService : TalkBackService() {
+  class RecordingService : SandFlyService() {
     val gestures = mutableListOf<Int>()
     val commands = mutableListOf<String>()
     val stationaryTouches = mutableListOf<Pair<Float, Float>>()
@@ -178,7 +178,7 @@ class TrackedGestureTest {
         controller,
         service,
         PrimesController(),
-        TouchExplorationModeFailureReporter(object : TalkBackAnalytics {}),
+        TouchExplorationModeFailureReporter(object : SandFlyAnalytics {}),
         {},
         {},
       )

@@ -1142,7 +1142,7 @@ public class AccessibilityNodeInfoUtils {
     if (accessibilityFocusable) {
       visitedNodes.clear();
       // For TalkBack labeling feature, but this may still result in focusing non-speaking nodes.
-      // We should try to narrow down the check to close to TalkBackLabelManager#needsLabel.
+      // We should try to narrow down the check to close to SandFlyLabelManager#needsLabel.
       if (node.getChildCount() == 0) {
         logShouldFocusNode(
             checkChildren, NONE, "Focus, is focusable and cannot keep search children: ", node);

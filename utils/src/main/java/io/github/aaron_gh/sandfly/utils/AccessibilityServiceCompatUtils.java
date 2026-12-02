@@ -69,22 +69,22 @@ public class AccessibilityServiceCompatUtils {
     public static final int GBOARD_MIN_VOICE_DICTATION_VERSION = 175370065;
 
     private static final String ACCESSIBILITY_SUITE_PACKAGE_NAME =
-        PackageManagerUtils.TALKBACK_PACKAGE;
+        PackageManagerUtils.SANDFLY_PACKAGE;
 
     /** The name of the TalkBack Settings Activity. */
     public static final ComponentName SETTINGS_ACTIVITY =
         new ComponentName(
-            ACCESSIBILITY_SUITE_PACKAGE_NAME, "io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity");
+            ACCESSIBILITY_SUITE_PACKAGE_NAME, "io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity");
 
     /** The name of the TalkBack service. */
-    public static final ComponentName TALKBACK_SERVICE =
+    public static final ComponentName SANDFLY_SERVICE =
         new ComponentName(
-            ACCESSIBILITY_SUITE_PACKAGE_NAME, PackageManagerUtils.TALKBACK_SERVICE_NAME);
+            ACCESSIBILITY_SUITE_PACKAGE_NAME, PackageManagerUtils.SANDFLY_SERVICE_NAME);
 
     /** The name of the TalkBack service for instrumentation test. */
-    public static final ComponentName TALKBACK_SERVICE_FOR_INSTRUMENT_TEST =
+    public static final ComponentName SANDFLY_SERVICE_FOR_INSTRUMENT_TEST =
         new ComponentName(
-            "io.github.aaron_gh.sandfly.screenreader", PackageManagerUtils.TALKBACK_SERVICE_NAME);
+            "io.github.aaron_gh.sandfly.screenreader", PackageManagerUtils.SANDFLY_SERVICE_NAME);
 
     /** The name of the Braille Ime. */
     public static final ComponentName BRAILLE_KEYBOARD =

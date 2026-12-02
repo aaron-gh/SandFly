@@ -87,7 +87,7 @@ object BrailleCommands {
       "12345" to value(R.string.shortcut_value_quick_settings),
       "2345" to value(R.string.shortcut_value_first_in_screen),
       "15" to value(R.string.shortcut_value_last_in_screen),
-      "134" to value(R.string.shortcut_value_talkback_breakout),
+      "134" to value(R.string.shortcut_value_sandfly_breakout),
     )
   }
 

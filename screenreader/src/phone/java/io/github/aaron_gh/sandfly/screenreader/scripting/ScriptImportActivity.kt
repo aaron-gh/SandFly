@@ -26,7 +26,7 @@ import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.core.content.IntentCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.ThemeLinks
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
@@ -104,7 +104,7 @@ class ScriptImportActivity : Activity() {
           failed(error)
         } else {
           startActivity(
-            Intent(context, TalkBackPreferencesActivity::class.java)
+            Intent(context, SandFlyPreferencesActivity::class.java)
               .putExtra(FRAGMENT_NAME, ScriptsFragment::class.java.name)
               .putExtra(
                 FRAGMENT_ARGS,

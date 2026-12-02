@@ -17,16 +17,16 @@
 package io.github.aaron_gh.sandfly.screenreader.updatetasks;
 
 import android.content.SharedPreferences;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.PhoneticLetterMode;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Checks and setting changes that run each time the service starts. */
-public class TalkBackUpdateHelper {
-  private final TalkBackService service;
+public class SandFlyUpdateHelper {
+  private final SandFlyService service;
   private final SharedPreferences sharedPreferences;
 
-  public TalkBackUpdateHelper(TalkBackService service) {
+  public SandFlyUpdateHelper(SandFlyService service) {
     this.service = service;
     sharedPreferences = SharedPreferencesUtils.getSharedPreferences(this.service);
   }

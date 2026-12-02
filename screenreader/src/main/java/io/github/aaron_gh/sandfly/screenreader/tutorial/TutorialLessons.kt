@@ -432,7 +432,7 @@ internal object TutorialLessons {
               actions = listOf(R.string.shortcut_value_read_from_current),
               names = listOf(R.string.shortcut_read_from_current),
               altText = R.string.sandfly_tutorial_continuous_read_from_menu,
-              altActions = listOf(R.string.shortcut_value_talkback_breakout),
+              altActions = listOf(R.string.shortcut_value_sandfly_breakout),
             ) { input, _ ->
               if (input == TutorialInput.ReadingStarted) "" else null
             },
@@ -604,9 +604,9 @@ internal object TutorialLessons {
             TutorialStep(
               R.string.sandfly_tutorial_menu_open,
               actions =
-                listOf(R.string.shortcut_value_talkback_breakout, R.string.shortcut_value_back),
+                listOf(R.string.shortcut_value_sandfly_breakout, R.string.shortcut_value_back),
               silent = true,
-              check = command(R.string.shortcut_value_talkback_breakout),
+              check = command(R.string.shortcut_value_sandfly_breakout),
             ),
             TutorialStep(
               R.string.sandfly_tutorial_menu_close,
@@ -930,9 +930,9 @@ internal object TutorialLessons {
           listOf(
             TutorialStep(
               R.string.sandfly_keyboard_tutorial_menu_open,
-              actions = listOf(R.string.shortcut_value_talkback_breakout),
+              actions = listOf(R.string.shortcut_value_sandfly_breakout),
               silent = true,
-              check = command(R.string.shortcut_value_talkback_breakout),
+              check = command(R.string.shortcut_value_sandfly_breakout),
             ),
             TutorialStep(R.string.sandfly_keyboard_tutorial_menu_close, check = windowClosed()),
           ),
@@ -1064,14 +1064,14 @@ internal object TutorialLessons {
       R.string.shortcut_value_tutorial,
       R.string.shortcut_value_practice_gestures,
       R.string.keycombo_shortcut_global_show_learn_mode_page,
-      R.string.keycombo_shortcut_other_open_talkback_settings,
+      R.string.keycombo_shortcut_other_open_sandfly_settings,
       R.string.keycombo_shortcut_other_open_tts_settings,
       R.string.keycombo_shortcut_other_report_issue,
     )
 
   /** Actions that a lesson takes in the same way, as they turn speech or SandFly off. */
   val SILENCING_ACTIONS =
-    listOf(R.string.shortcut_value_toggle_voice_feedback, R.string.shortcut_value_pause_backtalk)
+    listOf(R.string.shortcut_value_toggle_voice_feedback, R.string.shortcut_value_pause_sandfly)
 
   /** The list item that the scrolling lesson moves to. */
   const val SCROLL_TARGET = 15

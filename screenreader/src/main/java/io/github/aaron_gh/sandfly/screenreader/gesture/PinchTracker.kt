@@ -213,7 +213,7 @@ class PinchTracker(
     /** A movement that moves or turns this much more than it pinches is something else. */
     private const val GIVE_UP_FACTOR = 2f
 
-    private const val DEBUG_TAG = "BacktalkGesture"
+    private const val DEBUG_TAG = "SandFlyGesture"
 
     /** The angle of a finger around the middle, in radians. */
     private fun angle(x: Float, y: Float, middleX: Float, middleY: Float): Float =

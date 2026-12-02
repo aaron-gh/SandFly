@@ -4,7 +4,7 @@
 apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
 ext {
-    talkbackApplicationId = "io.github.aaron_gh.sandfly"
+    sandflyApplicationId = "io.github.aaron_gh.sandfly"
 }
 
 // ccache, when installed, for the CMake and ndk-build native libraries. Gradle's build cache does
@@ -42,10 +42,10 @@ android {
         }
         // We generate a build config field holding the application ID so that
         // Java code can reference it.
-        buildConfigField "String", "APPLICATION_ID", "\"" + talkbackApplicationId + "\""
+        buildConfigField "String", "APPLICATION_ID", "\"" + sandflyApplicationId + "\""
         // We generate a string resource holding the application ID so that XML
         // resources can reference it.
-        resValue "string", "app_id", talkbackApplicationId
+        resValue "string", "app_id", sandflyApplicationId
     }
     flavorDimensions = ["target"]
     productFlavors {

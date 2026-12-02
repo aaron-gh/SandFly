@@ -49,7 +49,7 @@ public final class AccessibilityEventFeedbackUtils {
      * Wrap the text with user preferred locale changed using language switcher, with an exception
      * for all talkback created events. As talkback text is always in the system language.
      */
-    if (PackageManagerUtils.isTalkBackPackage(event.getPackageName())) {
+    if (PackageManagerUtils.isSandFlyPackage(event.getPackageName())) {
       return (eventContentDescription == null) ? "" : eventContentDescription;
     }
     // Note: mUserPreferredLocale will not override any LocaleSpan that is already attached
@@ -66,7 +66,7 @@ public final class AccessibilityEventFeedbackUtils {
      * Wrap the text with user preferred locale changed using language switcher, with an exception
      * for all talkback created events. As talkback text is always in the system language.
      */
-    if (PackageManagerUtils.isTalkBackPackage(event.getPackageName())) {
+    if (PackageManagerUtils.isSandFlyPackage(event.getPackageName())) {
       return (eventText == null) ? "" : eventText;
     }
     return (eventText == null) ? "" : LocaleUtils.wrapWithLocaleSpan(eventText, locale);
@@ -95,7 +95,7 @@ public final class AccessibilityEventFeedbackUtils {
 
     // Wrap the text with user preferred locale changed using language switcher, with an exception
     // for all talkback created events. As talkback text is always in the system language.
-    if (PackageManagerUtils.isTalkBackPackage(event.getPackageName())) {
+    if (PackageManagerUtils.isSandFlyPackage(event.getPackageName())) {
       return (eventText == null) ? "" : eventText;
     }
     return (eventText == null) ? "" : LocaleUtils.wrapWithLocaleSpan(eventText, locale);

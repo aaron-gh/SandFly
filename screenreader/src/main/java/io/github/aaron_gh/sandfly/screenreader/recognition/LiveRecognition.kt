@@ -22,7 +22,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ImageQuestions
 import io.github.aaron_gh.sandfly.utils.Performance
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
@@ -51,7 +51,7 @@ object LiveRecognition {
    * [interrupt], it waits for speech that is going on, and can be stopped with the other results.
    */
   internal fun speak(text: String, interrupt: Boolean) {
-    TalkBackService.getInstance()?.speechController?.speak(text, Performance.EVENT_ID_UNTRACKED,
+    SandFlyService.getInstance()?.speechController?.speak(text, Performance.EVENT_ID_UNTRACKED,
       SpeechController.SpeakOptions.create()
         .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)
         .setUtteranceGroup(

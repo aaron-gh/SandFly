@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">向左平移</string>
   <string name="overlay_pan_right_button">向右平移</string>
   <string name="bd_preferences_title">點字顯示器</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">如要使用點字顯示器，請先開啟 SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">前往 SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">如要使用點字顯示器，請先開啟 SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">前往 SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">如要使用點字顯示器，請先開啟藍牙</string>
   <string name="bd_preferences_banner_bluetooth_off_button">開啟藍牙</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">如要使用點字顯示器，必須允許「%s」存取鄰近裝置</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">在項目間移動</string>
   <string name="bd_commands_bindings_category_system_actions_title">系統動作</string>
   <string name="bd_commands_bindings_category_system_actions_summary">返回、前往主畫面、查看通知等等</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly 功能</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly 選單與設定</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly 功能</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly 選單與設定</string>
   <string name="bd_commands_bindings_category_braille_settings_title">點字設定</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">點字語言和設定</string>
   <string name="bd_commands_bindings_category_text_editing_title">編輯文字</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">開啟所有應用程式</string>
   <string name="bd_cmd_toggle_screen_search">開啟螢幕即時搜尋</string>
   <string name="bd_cmd_edit_custom_label">編輯自訂標籤</string>
-  <string name="bd_cmd_open_talkback_menu">開啟 SandFly 選單</string>
+  <string name="bd_cmd_open_sandfly_menu">開啟 SandFly 選單</string>
   <string name="bd_cmd_toggle_voice_feedback">開啟或關閉 SandFly 語音</string>
   <string name="bd_cmd_read_stop">停止朗讀</string>
-  <string name="bd_cmd_talkback_settings">開啟 SandFly 設定</string>
+  <string name="bd_cmd_sandfly_settings">開啟 SandFly 設定</string>
   <string name="bd_cmd_switch_to_next_input_language">切換至下一種輸入語言</string>
   <string name="bd_cmd_switch_to_next_output_language">切換至下一種閱讀語言</string>
   <string name="bd_cmd_toggle_contracted_mode">切換一級和二級點字</string>

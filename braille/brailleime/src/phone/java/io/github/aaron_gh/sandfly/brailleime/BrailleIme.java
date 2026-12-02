@@ -21,7 +21,7 @@ import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.g
 import static io.github.aaron_gh.sandfly.braille.common.ImeConnection.AnnounceType.NORMAL;
 import static io.github.aaron_gh.sandfly.braille.common.ImeConnection.AnnounceType.SILENCE;
 import static io.github.aaron_gh.sandfly.brailleime.Utils.collapseNotificationPanel;
-import static io.github.aaron_gh.sandfly.brailleime.Utils.highlightTalkBackSettings;
+import static io.github.aaron_gh.sandfly.brailleime.Utils.highlightSandFlySettings;
 import static io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialState.State.INTRO;
 import static io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialState.State.NONE;
 import static io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.isAccessibilityServiceEnabled;
@@ -65,7 +65,7 @@ import android.view.inputmethod.InputMethodSubtype;
 import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
@@ -73,7 +73,7 @@ import io.github.aaron_gh.sandfly.braille.common.BrailleUtils;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection.AnnounceType;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.TouchDots;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
@@ -83,20 +83,20 @@ import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForBrailleDisplay;
-import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForTalkBack;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForSandFly;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import io.github.aaron_gh.sandfly.braille.interfaces.ImeAction;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme.ServiceStatus;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme.ServiceStatus;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import io.github.aaron_gh.sandfly.braille.translate.TranslatorFactory;
 import io.github.aaron_gh.sandfly.brailleime.BrailleImeVibrator.VibrationType;
 import io.github.aaron_gh.sandfly.brailleime.LayoutOrientator.LayoutOrientatorCallback;
 import io.github.aaron_gh.sandfly.brailleime.analytics.BrailleImeAnalytics;
 import io.github.aaron_gh.sandfly.brailleime.dialog.ContextMenuDialog;
-import io.github.aaron_gh.sandfly.brailleime.dialog.TalkBackOffDialog;
-import io.github.aaron_gh.sandfly.brailleime.dialog.TalkBackSuspendDialog;
+import io.github.aaron_gh.sandfly.brailleime.dialog.SandFlyOffDialog;
+import io.github.aaron_gh.sandfly.brailleime.dialog.SandFlySuspendDialog;
 import io.github.aaron_gh.sandfly.brailleime.dialog.TooFewTouchPointsDialog;
 import io.github.aaron_gh.sandfly.brailleime.dialog.ViewAttachedDialog;
 import io.github.aaron_gh.sandfly.brailleime.input.BrailleDisplayImeStripView;
@@ -192,11 +192,11 @@ public class BrailleIme extends InputMethodService {
   // which we furnish in the override of onCreateInputView, to take up the entire view region.
   @SuppressWarnings("NonFinalStaticField")
   @Nullable
-  private static TalkBackForBrailleIme talkBackForBrailleIme;
+  private static SandFlyForBrailleIme sandFlyForBrailleIme;
 
   @SuppressWarnings("NonFinalStaticField")
   @Nullable
-  private static TalkBackForBrailleCommon talkBackForBrailleCommon;
+  private static SandFlyForBrailleCommon sandFlyForBrailleCommon;
 
   @SuppressWarnings("NonFinalStaticField")
   @Nullable
@@ -272,10 +272,10 @@ public class BrailleIme extends InputMethodService {
         screenAwayAnnouncementPending = false;
         speakScreenAwayAnnouncement(getString(R.string.screen_away));
       };
-  private ViewAttachedDialog talkbackOffDialog;
+  private ViewAttachedDialog sandflyOffDialog;
   private ViewAttachedDialog contextMenuDialog;
   private ViewAttachedDialog tooFewTouchPointsDialog;
-  private ViewAttachedDialog talkBackSuspendDialog;
+  private ViewAttachedDialog sandFlySuspendDialog;
   private LayoutOrientator layoutOrientator;
   private EscapeReminder escapeReminder;
   private BrailleImeAnalytics brailleImeAnalytics;
@@ -311,35 +311,35 @@ public class BrailleIme extends InputMethodService {
     void onOrientationChanged(int orientation, Size screenSize);
   }
 
-  /** TalkBack invokes this to provide us with the TalkBackForBrailleIme instance. */
+  /** TalkBack invokes this to provide us with the SandFlyForBrailleIme instance. */
   public static void initialize(
       Context context,
-      TalkBackForBrailleIme talkBackForBrailleIme,
-      TalkBackForBrailleCommon talkBackForBrailleCommon,
+      SandFlyForBrailleIme sandFlyForBrailleIme,
+      SandFlyForBrailleCommon sandFlyForBrailleCommon,
       BrailleDisplayForBrailleIme brailleDisplayForBrailleIme) {
-    BrailleIme.talkBackForBrailleIme = talkBackForBrailleIme;
-    BrailleIme.talkBackForBrailleCommon = talkBackForBrailleCommon;
+    BrailleIme.sandFlyForBrailleIme = sandFlyForBrailleIme;
+    BrailleIme.sandFlyForBrailleCommon = sandFlyForBrailleCommon;
     BrailleIme.brailleDisplayForBrailleIme = brailleDisplayForBrailleIme;
     HeldOrientationTracker.start(context);
-    if (talkBackForBrailleIme != null) {
-      talkBackForBrailleIme.setBrailleImeForTalkBack(
-          instance == null ? null : instance.brailleImeForTalkBack);
+    if (sandFlyForBrailleIme != null) {
+      sandFlyForBrailleIme.setBrailleImeForSandFly(
+          instance == null ? null : instance.brailleImeForSandFly);
     }
-    if (instance != null && talkBackForBrailleCommon != null) {
+    if (instance != null && sandFlyForBrailleCommon != null) {
       instance.feedbackManager =
-          new FeedbackManager(talkBackForBrailleCommon.getFeedBackController());
+          new FeedbackManager(sandFlyForBrailleCommon.getFeedBackController());
     }
-    BrailleCommonTalkBackSpeaker.getInstance().initialize(talkBackForBrailleCommon);
-    BrailleImePreferencesActivity.initialize(talkBackForBrailleIme);
-    BrailleImeGestureCommandActivity.initialize(talkBackForBrailleIme);
+    BrailleCommonSandFlySpeaker.getInstance().initialize(sandFlyForBrailleCommon);
+    BrailleImePreferencesActivity.initialize(sandFlyForBrailleIme);
+    BrailleImeGestureCommandActivity.initialize(sandFlyForBrailleIme);
     Utils.setComponentEnabled(context, Constants.BRAILLE_KEYBOARD, true);
   }
 
   /** SandFly's sound and vibration feedback, or null before SandFly starts the keyboard. */
   static @Nullable FeedbackController feedbackController() {
-    return talkBackForBrailleCommon == null
+    return sandFlyForBrailleCommon == null
         ? null
-        : talkBackForBrailleCommon.getFeedBackController();
+        : sandFlyForBrailleCommon.getFeedBackController();
   }
 
   /** Releases what {@link #initialize} started, when TalkBack shuts down. */
@@ -352,8 +352,8 @@ public class BrailleIme extends InputMethodService {
     super.onCreate();
     instance = this;
     BrailleImeLog.d(TAG, "onCreate");
-    if (talkBackForBrailleCommon != null) {
-      feedbackManager = new FeedbackManager(talkBackForBrailleCommon.getFeedBackController());
+    if (sandFlyForBrailleCommon != null) {
+      feedbackManager = new FeedbackManager(sandFlyForBrailleCommon.getFeedBackController());
     }
     orientation = getResources().getConfiguration().orientation;
     mainHandler = new Handler();
@@ -365,10 +365,10 @@ public class BrailleIme extends InputMethodService {
     emojiSearch = new BrailleEmojiSearch(this, this::insertText);
     keyboardView = createKeyboardView();
     escapeReminder = new EscapeReminder(this, escapeReminderCallback);
-    talkbackOffDialog = new TalkBackOffDialog(this, talkBackOffDialogCallback);
+    sandflyOffDialog = new SandFlyOffDialog(this, sandFlyOffDialogCallback);
     contextMenuDialog = new ContextMenuDialog(this, contextMenuDialogCallback);
     tooFewTouchPointsDialog = new TooFewTouchPointsDialog(this, tooFewTouchPointsDialogCallback);
-    talkBackSuspendDialog = new TalkBackSuspendDialog(this, talkBackSuspendDialogCallback);
+    sandFlySuspendDialog = new SandFlySuspendDialog(this, sandFlySuspendDialogCallback);
     tutorialState = NONE;
     originalDefaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
     Thread.setDefaultUncaughtExceptionHandler(localUncaughtExceptionHandler);
@@ -391,8 +391,8 @@ public class BrailleIme extends InputMethodService {
     layoutOrientator = new LayoutOrientator(this, layoutOrientatorCallback);
     tabletHeldUpFacesAway = BrailleUserPreferences.readTabletHeldUpFacesAway(this);
 
-    if (talkBackForBrailleIme != null) {
-      talkBackForBrailleIme.setBrailleImeForTalkBack(brailleImeForTalkBack);
+    if (sandFlyForBrailleIme != null) {
+      sandFlyForBrailleIme.setBrailleImeForSandFly(brailleImeForSandFly);
     }
   }
 
@@ -425,8 +425,8 @@ public class BrailleIme extends InputMethodService {
       BrailleImeLog.d(TAG, "Held closed while the SandFly Pro agent acts.");
       return false;
     }
-    if (talkBackForBrailleIme != null) {
-      if (talkBackForBrailleIme.isContextMenuExist()) {
+    if (sandFlyForBrailleIme != null) {
+      if (sandFlyForBrailleIme.isContextMenuExist()) {
         BrailleImeLog.d(TAG, "TalkBack context menu is running.");
         // Reject the request since TalkBack context menu is showing.
         return false;
@@ -617,8 +617,8 @@ public class BrailleIme extends InputMethodService {
     BrailleImeLog.d(TAG, "onDestroy");
     instance = null;
     mainHandler.removeCallbacks(returnToPreviousKeyboardAfterFinishInput);
-    if (talkBackForBrailleIme != null) {
-      talkBackForBrailleIme.setBrailleImeForTalkBack(null);
+    if (sandFlyForBrailleIme != null) {
+      sandFlyForBrailleIme.setBrailleImeForSandFly(null);
     }
     BrailleUserPreferences.getSharedPreferences(this, BRAILLE_SHARED_PREFS_FILENAME)
         .unregisterOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener);
@@ -638,10 +638,10 @@ public class BrailleIme extends InputMethodService {
           (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
       telephonyManager.listen(phoneStateListener, PhoneStateListener.LISTEN_CALL_STATE);
     }
-    if (talkBackForBrailleIme.isVibrationFeedbackEnabled()) {
+    if (sandFlyForBrailleIme.isVibrationFeedbackEnabled()) {
       BrailleImeVibrator.getInstance(this).enable();
     }
-    talkBackForBrailleIme.resetGranularity();
+    sandFlyForBrailleIme.resetGranularity();
     if (tutorialState == NONE) {
       escapeReminder.startTimer();
     }
@@ -676,7 +676,7 @@ public class BrailleIme extends InputMethodService {
         new BrailleImeActor(
             BrailleIme.this,
             brailleImeActorCallback,
-            talkBackForBrailleIme,
+            sandFlyForBrailleIme,
             feedbackManager);
     brailleImeGestureController = new BrailleImeGestureController(BrailleIme.this, brailleImeActor);
     return true;
@@ -702,14 +702,14 @@ public class BrailleIme extends InputMethodService {
       // Defer to superclass, if it knows that our input view is not showing (this is not an error).
       return false;
     }
-    if (talkBackForBrailleIme == null
-        || talkBackForBrailleIme.getServiceStatus() == ServiceStatus.OFF) {
+    if (sandFlyForBrailleIme == null
+        || sandFlyForBrailleIme.getServiceStatus() == ServiceStatus.OFF) {
       BrailleImeLog.e(TAG, "talkBackForBrailleIme is null or Talkback is off.");
-      showTalkBackOffDialog();
+      showSandFlyOffDialog();
       return false;
-    } else if (talkBackForBrailleIme.getServiceStatus() == ServiceStatus.SUSPEND) {
+    } else if (sandFlyForBrailleIme.getServiceStatus() == ServiceStatus.SUSPEND) {
       BrailleImeLog.e(TAG, "Talkback is suspend.");
-      showTalkBackSuspendDialog();
+      showSandFlySuspendDialog();
       return false;
     }
     if (FeatureFlagReader.enableBrailleImeOnDeviceWithoutFivePointers(getApplicationContext())
@@ -725,7 +725,7 @@ public class BrailleIme extends InputMethodService {
 
   private void createViewContainerAndAddView() {
     BrailleImeLog.d(TAG, "createViewContainerAndAddView");
-    keyboardView.setWindowManager(talkBackForBrailleIme.getWindowManager());
+    keyboardView.setWindowManager(sandFlyForBrailleIme.getWindowManager());
     keyboardView.updateImeView();
     keyboardView.createViewContainer();
     if (brailleDisplayConnectedAndNotSuspended) {
@@ -757,16 +757,16 @@ public class BrailleIme extends InputMethodService {
       }
     }
     keyboardView.createAndAddTutorialView(tutorialState, tutorialCallback);
-    talkBackForBrailleIme.disableSilenceOnProximity();
+    sandFlyForBrailleIme.disableSilenceOnProximity();
   }
 
   private void activateBrailleIme() {
     BrailleImeLog.d(TAG, "activateBrailleIme");
-    if (talkBackForBrailleIme != null && isInputViewShown()) {
-      talkBackForBrailleIme.onBrailleImeActivated(
+    if (sandFlyForBrailleIme != null && isInputViewShown()) {
+      sandFlyForBrailleIme.onBrailleImeActivated(
           !brailleDisplayConnectedAndNotSuspended,
           Utils.useImeSuppliedInputWindow(),
-          // Region might be null for short time before onTalkBackResumed() is called.
+          // Region might be null for short time before onSandFlyResumed() is called.
           keyboardView.obtainImeViewRegion().orElse(null));
       if (brailleDisplayForBrailleIme != null
           && brailleDisplayConnectedAndNotSuspended
@@ -779,8 +779,8 @@ public class BrailleIme extends InputMethodService {
 
   private void deactivateBrailleIme() {
     BrailleImeLog.d(TAG, "deactivateBrailleIme");
-    if (talkBackForBrailleIme != null) {
-      talkBackForBrailleIme.onBrailleImeInactivated(Utils.useImeSuppliedInputWindow());
+    if (sandFlyForBrailleIme != null) {
+      sandFlyForBrailleIme.onBrailleImeInactivated(Utils.useImeSuppliedInputWindow());
     }
     if (brailleDisplayForBrailleIme != null
         && brailleDisplayConnectedAndNotSuspended
@@ -806,21 +806,21 @@ public class BrailleIme extends InputMethodService {
     }
   }
 
-  private void showTalkBackOffDialog() {
+  private void showSandFlyOffDialog() {
     // When screen rotates, onStartInputView is called and if there is a dialog showing, keep it
     // showing instead of adding a new one.
-    if (!talkbackOffDialog.isShowing()) {
-      brailleImeAnalytics.logTalkBackOffDialogDisplay();
-      keyboardView.showViewAttachedDialog(talkbackOffDialog);
+    if (!sandflyOffDialog.isShowing()) {
+      brailleImeAnalytics.logSandFlyOffDialogDisplay();
+      keyboardView.showViewAttachedDialog(sandflyOffDialog);
     }
   }
 
-  private void showTalkBackSuspendDialog() {
+  private void showSandFlySuspendDialog() {
     // When screen rotates, onStartInputView is called and if there is a dialog showing, keep it
     // showing instead of adding a new one.
-    if (!talkBackSuspendDialog.isShowing()) {
-      brailleImeAnalytics.logTalkBackOffDialogDisplay();
-      keyboardView.showViewAttachedDialog(talkBackSuspendDialog);
+    if (!sandFlySuspendDialog.isShowing()) {
+      brailleImeAnalytics.logSandFlyOffDialogDisplay();
+      keyboardView.showViewAttachedDialog(sandFlySuspendDialog);
     }
   }
 
@@ -844,7 +844,7 @@ public class BrailleIme extends InputMethodService {
     editBuffer =
         BrailleLanguages.createEditBuffer(
             this,
-            BrailleCommonTalkBackSpeaker.getInstance(),
+            BrailleCommonSandFlySpeaker.getInstance(),
             code,
             translatorFactory,
             contractedMode);
@@ -972,7 +972,7 @@ public class BrailleIme extends InputMethodService {
       inputConnection.performEditorAction(editorAction);
     }
     if (editorAction == EditorInfo.IME_ACTION_NEXT) {
-      BrailleCommonTalkBackSpeaker.getInstance().speak(getString(R.string.perform_action_next));
+      BrailleCommonSandFlySpeaker.getInstance().speak(getString(R.string.perform_action_next));
     } else {
       speakSubmitting();
     }
@@ -980,7 +980,7 @@ public class BrailleIme extends InputMethodService {
 
   private void speakSubmitting() {
     if (BrailleUserPreferences.readSpeakSubmitting(this)) {
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(getString(R.string.perform_action_submitting));
     }
   }
@@ -999,8 +999,8 @@ public class BrailleIme extends InputMethodService {
       boolean hideUnlessSent) {
     mainHandler.postDelayed(
         () -> {
-          if (talkBackForBrailleIme != null
-              && talkBackForBrailleIme.clickSendButton(getSendWords(editorInfo))) {
+          if (sandFlyForBrailleIme != null
+              && sandFlyForBrailleIme.clickSendButton(getSendWords(editorInfo))) {
             speakSubmitting();
             return;
           }
@@ -1019,7 +1019,7 @@ public class BrailleIme extends InputMethodService {
             inputConnection.sendKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER));
             speakSubmitting();
           } else {
-            BrailleCommonTalkBackSpeaker.getInstance()
+            BrailleCommonSandFlySpeaker.getInstance()
                 .speak(getString(R.string.perform_action_no_send_button));
           }
         },
@@ -1073,8 +1073,8 @@ public class BrailleIme extends InputMethodService {
    */
   @VisibleForTesting
   boolean switchToNextInputMethod() {
-    if (talkBackForBrailleIme != null) {
-      talkBackForBrailleIme.interruptSpeak();
+    if (sandFlyForBrailleIme != null) {
+      sandFlyForBrailleIme.interruptSpeak();
     }
     return switchToNextKeyboard();
   }
@@ -1120,10 +1120,10 @@ public class BrailleIme extends InputMethodService {
   }
 
   private void dismissDialogs() {
-    talkbackOffDialog.dismiss();
+    sandflyOffDialog.dismiss();
     contextMenuDialog.dismiss();
     tooFewTouchPointsDialog.dismiss();
-    talkBackSuspendDialog.dismiss();
+    sandFlySuspendDialog.dismiss();
   }
 
   // Starts to log keyboard session only in non tutorial mode.
@@ -1223,7 +1223,7 @@ public class BrailleIme extends InputMethodService {
     // Do not use the delay in Talkback because we want to be able to cancel it.
     calibrationAnnouncementHandler.postDelayed(
         () ->
-            BrailleCommonTalkBackSpeaker.getInstance()
+            BrailleCommonSandFlySpeaker.getInstance()
                 .speak(announcement, getRepeatAnnouncementRunnable(announcement)),
         delay);
   }
@@ -1238,9 +1238,9 @@ public class BrailleIme extends InputMethodService {
     };
   }
 
-  private boolean isTalkBackEnabled() {
+  private boolean isSandFlyEnabled() {
     return isAccessibilityServiceEnabled(
-        BrailleIme.this, Constants.TALKBACK_SERVICE.flattenToShortString());
+        BrailleIme.this, Constants.SANDFLY_SERVICE.flattenToShortString());
   }
 
   private final LayoutOrientatorCallback layoutOrientatorCallback =
@@ -1314,8 +1314,8 @@ public class BrailleIme extends InputMethodService {
               calibrationTips = getTwoStepsCalibrationAnnounceString(FingersPattern.NO_FINGERS);
             }
           } else if (isTabletop
-              && talkBackForBrailleIme != null
-              && talkBackForBrailleIme.isUsageHintEnabled()) {
+              && sandFlyForBrailleIme != null
+              && sandFlyForBrailleIme.isUsageHintEnabled()) {
             calibrationTips =
                 getString(
                     R.string.calibration_tip_announcement,
@@ -1323,15 +1323,15 @@ public class BrailleIme extends InputMethodService {
           }
           if (isFirstChangedEvent) {
             String finalCalibrationTips = calibrationTips;
-            BrailleCommonTalkBackSpeaker.getInstance().speak(layout, ANNOUNCE_DELAY_MS);
+            BrailleCommonSandFlySpeaker.getInstance().speak(layout, ANNOUNCE_DELAY_MS);
             calibrationAnnouncementHandler.postDelayed(
-                () -> BrailleCommonTalkBackSpeaker.getInstance().speak(finalCalibrationTips),
+                () -> BrailleCommonSandFlySpeaker.getInstance().speak(finalCalibrationTips),
                 ANNOUNCE_DELAY_MS);
           } else {
-            BrailleCommonTalkBackSpeaker.getInstance()
-                .speak(layout, TalkBackSpeaker.AnnounceType.INTERRUPT);
+            BrailleCommonSandFlySpeaker.getInstance()
+                .speak(layout, SandFlySpeaker.AnnounceType.INTERRUPT);
             calibrationAnnouncementHandler.removeCallbacksAndMessages(null);
-            BrailleCommonTalkBackSpeaker.getInstance()
+            BrailleCommonSandFlySpeaker.getInstance()
                 .speak(
                     calibrationTips,
                     keyboardView.inTwoStepCalibration()
@@ -1372,29 +1372,29 @@ public class BrailleIme extends InputMethodService {
         }
       };
 
-  private final BrailleImeForTalkBack brailleImeForTalkBack =
-      new BrailleImeForTalkBack() {
+  private final BrailleImeForSandFly brailleImeForSandFly =
+      new BrailleImeForSandFly() {
         @Override
-        public void onTalkBackSuspended() {
+        public void onSandFlySuspended() {
           BrailleImeLog.d(TAG, "onTalkBackSuspended");
           // We might get service state off when TalkBack turns off, but we'll handle it in
           // accessibilityServiceStatusChangeObserver.
           if (isInputViewShown()
-              && talkBackForBrailleIme.getServiceStatus() == ServiceStatus.SUSPEND) {
+              && sandFlyForBrailleIme.getServiceStatus() == ServiceStatus.SUSPEND) {
             if (keyboardView.isTutorialShown()) {
-              brailleImeAnalytics.logTutorialFinishedByTalkbackStop();
+              brailleImeAnalytics.logTutorialFinishedBySandFlyStop();
             }
             if (KeyboardUtils.areMultipleImesEnabled(BrailleIme.this)) {
               switchToNextInputMethod();
             } else {
               keyboardView.tearDown();
-              showTalkBackSuspendDialog();
+              showSandFlySuspendDialog();
             }
           }
         }
 
         @Override
-        public void onTalkBackResumed() {
+        public void onSandFlyResumed() {
           BrailleImeLog.d(TAG, "onTalkBackResumed");
           // This callback won't be triggered when service state changes from off to on because it's
           // set to null when off so we register it back in
@@ -1460,17 +1460,17 @@ public class BrailleIme extends InputMethodService {
           if (!isInputViewShown() || brailleDisplayConnectedAndNotSuspended) {
             return;
           }
-          BrailleCommonTalkBackSpeaker.getInstance()
+          BrailleCommonSandFlySpeaker.getInstance()
               .speak(
                   getResources()
                       .getQuantityString(R.plurals.field_suggestions_announcement, count, count),
-                  TalkBackSpeaker.AnnounceType.ENQUEUE);
+                  SandFlySpeaker.AnnounceType.ENQUEUE);
         }
       };
 
-  // We need this because in some situations BrailleImeForTalkBack is set to null. There is no
+  // We need this because in some situations BrailleImeForSandFly is set to null. There is no
   // callback (set when onBrailleImeActivated()) in TB for us to know it turns off or on. For
-  // example, when TalkBackOff dialog shows up, first page of tutorial or context menu shows up.
+  // example, when SandFlyOff dialog shows up, first page of tutorial or context menu shows up.
   // Note: TalkBack turns from active to suspended and suspended to resumed will not come in through
   // this callback.
   private final ContentObserver accessibilityServiceStatusChangeObserver =
@@ -1481,11 +1481,11 @@ public class BrailleIme extends InputMethodService {
           if (!isInputViewShown()) {
             return;
           }
-          if (isTalkBackEnabled()) {
+          if (isSandFlyEnabled()) {
             BrailleImeLog.d(TAG, "TalkBack becomes active.");
             // This listener is triggered before TB service is ready. Call activateIfNeeded() will
-            // get service state is off so we need to set BrailleImeForTalkBack in TB to get
-            // onTalkBackResumed() to make sure the state has been set to active.
+            // get service state is off so we need to set BrailleImeForSandFly in TB to get
+            // onSandFlyResumed() to make sure the state has been set to active.
             activateBrailleIme();
           } else {
             BrailleImeLog.d(TAG, "TalkBack becomes inactive.");
@@ -1493,7 +1493,7 @@ public class BrailleIme extends InputMethodService {
               switchToNextInputMethod();
             } else {
               keyboardView.tearDown();
-              showTalkBackOffDialog();
+              showSandFlyOffDialog();
             }
           }
         }
@@ -1695,8 +1695,8 @@ public class BrailleIme extends InputMethodService {
     }
     PortPosition position = getUprightPortPosition();
     if (position != null) {
-      BrailleCommonTalkBackSpeaker.getInstance()
-          .speak(getPortAnnouncement(position), TalkBackSpeaker.AnnounceType.INTERRUPT);
+      BrailleCommonSandFlySpeaker.getInstance()
+          .speak(getPortAnnouncement(position), SandFlySpeaker.AnnounceType.INTERRUPT);
     }
   }
 
@@ -1756,8 +1756,8 @@ public class BrailleIme extends InputMethodService {
       return;
     }
     OrientationTrace.add("say \"" + getPortAnnouncement(position) + "\"");
-    BrailleCommonTalkBackSpeaker.getInstance()
-        .speak(getPortAnnouncement(position), TalkBackSpeaker.AnnounceType.INTERRUPT);
+    BrailleCommonSandFlySpeaker.getInstance()
+        .speak(getPortAnnouncement(position), SandFlySpeaker.AnnounceType.INTERRUPT);
   }
 
   /** Locks the dots facing the way they are now in the current mode, or unlocks them. */
@@ -1779,8 +1779,8 @@ public class BrailleIme extends InputMethodService {
       announcement = getString(R.string.orientation_unlocked_announcement);
     }
     OrientationTrace.add("lock \"" + announcement + "\"");
-    BrailleCommonTalkBackSpeaker.getInstance()
-        .speak(announcement, TalkBackSpeaker.AnnounceType.INTERRUPT);
+    BrailleCommonSandFlySpeaker.getInstance()
+        .speak(announcement, SandFlySpeaker.AnnounceType.INTERRUPT);
   }
 
   /**
@@ -1814,8 +1814,8 @@ public class BrailleIme extends InputMethodService {
                 name)
             : getString(R.string.switch_to_language_announcement, name);
     if (!brailleDisplayConnectedAndNotSuspended) {
-      BrailleCommonTalkBackSpeaker.getInstance()
-          .speak(announcement, TalkBackSpeaker.AnnounceType.INTERRUPT);
+      BrailleCommonSandFlySpeaker.getInstance()
+          .speak(announcement, SandFlySpeaker.AnnounceType.INTERRUPT);
     }
   }
 
@@ -1911,11 +1911,11 @@ public class BrailleIme extends InputMethodService {
     OrientationTrace.add("say \"" + announcement + "\"");
     if (screenAwayAnnouncementFirst) {
       long waited = SystemClock.uptimeMillis() - screenAwayAnnouncementHeldAtMs;
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(announcement, (int) Math.max(0, ANNOUNCE_DELAY_MS - waited));
     } else {
-      BrailleCommonTalkBackSpeaker.getInstance()
-          .speak(announcement, TalkBackSpeaker.AnnounceType.INTERRUPT);
+      BrailleCommonSandFlySpeaker.getInstance()
+          .speak(announcement, SandFlySpeaker.AnnounceType.INTERRUPT);
     }
     screenAwayAnnouncementFirst = false;
   }
@@ -1967,10 +1967,10 @@ public class BrailleIme extends InputMethodService {
     knownPortSide = orientation;
     if (turned) {
       OrientationTrace.add("say \"" + getPortAnnouncement(heldPortPosition(orientation)) + "\"");
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(
               getPortAnnouncement(heldPortPosition(orientation)),
-              TalkBackSpeaker.AnnounceType.INTERRUPT);
+              SandFlySpeaker.AnnounceType.INTERRUPT);
     }
   }
 
@@ -2108,7 +2108,7 @@ public class BrailleIme extends InputMethodService {
             // layout mode announcement finish.
             calibrationAnnouncementHandler.postDelayed(
                 () ->
-                    BrailleCommonTalkBackSpeaker.getInstance()
+                    BrailleCommonSandFlySpeaker.getInstance()
                         .speak(
                             getTwoStepsCalibrationAnnounceString(fingersPattern),
                             getRepeatAnnouncementRunnable(
@@ -2128,12 +2128,12 @@ public class BrailleIme extends InputMethodService {
           brailleImeAnalytics.logCalibrationFailed(
               mapCalibrationToType(calibration), isCurrentTableTopMode(), isEightDotsBraille());
           calibrationAnnouncementHandler.removeCallbacksAndMessages(null);
-          BrailleCommonTalkBackSpeaker.getInstance()
+          BrailleCommonSandFlySpeaker.getInstance()
               .speak(
                   getString(R.string.calibration_fail_announcement),
-                  TalkBackSpeaker.AnnounceType.INTERRUPT);
+                  SandFlySpeaker.AnnounceType.INTERRUPT);
           if (calibration != CalibrationTriggeredType.MANUAL) {
-            BrailleCommonTalkBackSpeaker.getInstance()
+            BrailleCommonSandFlySpeaker.getInstance()
                 .speak(
                     getString(
                         R.string.calibration_fail_try_again_announcement,
@@ -2153,10 +2153,10 @@ public class BrailleIme extends InputMethodService {
                   isFirstStep
                       ? getString(reverseDot ? R.string.right_hand : R.string.left_hand)
                       : getString(reverseDot ? R.string.left_hand : R.string.right_hand));
-          BrailleCommonTalkBackSpeaker.getInstance()
+          BrailleCommonSandFlySpeaker.getInstance()
               .speak(
                   announcement,
-                  TalkBackSpeaker.AnnounceType.INTERRUPT,
+                  SandFlySpeaker.AnnounceType.INTERRUPT,
                   getRepeatAnnouncementRunnable(announcement));
         }
 
@@ -2187,11 +2187,11 @@ public class BrailleIme extends InputMethodService {
                 FeedbackManager.Type.CALIBRATION, CALIBRATION_EARCON_DELAY_MS * i);
           }
           // Wait a second for playing sound and then speak the post-action announcement.
-          BrailleCommonTalkBackSpeaker.getInstance()
+          BrailleCommonSandFlySpeaker.getInstance()
               .speak(
                   announcement,
                   ANNOUNCE_CALIBRATION_DELAY_MS,
-                  TalkBackSpeaker.AnnounceType.INTERRUPT);
+                  SandFlySpeaker.AnnounceType.INTERRUPT);
         }
 
         private boolean isEightDotCalibration(int pointersHeldCount) {
@@ -2238,7 +2238,7 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public boolean isHideScreenMode() {
-          return talkBackForBrailleIme.isHideScreenMode();
+          return sandFlyForBrailleIme.isHideScreenMode();
         }
       };
 
@@ -2249,10 +2249,10 @@ public class BrailleIme extends InputMethodService {
           BrailleImeLog.d(TAG, "onStripClicked");
           brailleDisplayConnectedAndNotSuspended = false;
           updateInputView();
-          BrailleCommonTalkBackSpeaker.getInstance()
+          BrailleCommonSandFlySpeaker.getInstance()
               .speak(
                   getString(R.string.switch_on_screen_keyboard_announcement),
-                  TalkBackSpeaker.AnnounceType.INTERRUPT);
+                  SandFlySpeaker.AnnounceType.INTERRUPT);
           keyboardView.setTableMode(isCurrentTableTopMode());
           brailleDisplayForBrailleIme.suspendInFavorOfBrailleKeyboard();
         }
@@ -2320,8 +2320,8 @@ public class BrailleIme extends InputMethodService {
 
   private ImeConnection getImeConnection() {
     AnnounceType announceType = SILENCE;
-    if (talkBackForBrailleIme != null
-        && talkBackForBrailleIme.shouldEchoBrailleCharacters(
+    if (sandFlyForBrailleIme != null
+        && sandFlyForBrailleIme.shouldEchoBrailleCharacters(
             brailleDisplayForBrailleIme.isBrailleDisplayConnectedAndNotSuspended())) {
       announceType = NORMAL;
     }
@@ -2337,12 +2337,12 @@ public class BrailleIme extends InputMethodService {
             Code newCode =
                 BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(BrailleIme.this);
             if (!brailleDisplayConnectedAndNotSuspended && !switchingBrailleTable) {
-              BrailleCommonTalkBackSpeaker.getInstance()
+              BrailleCommonSandFlySpeaker.getInstance()
                   .speak(
                       getString(
                           R.string.switch_to_language_announcement,
                           newCode.getUserFacingName(BrailleIme.this)),
-                      TalkBackSpeaker.AnnounceType.INTERRUPT);
+                      SandFlySpeaker.AnnounceType.INTERRUPT);
             }
             if (keyboardView.getBrailleInputViewDotCount()
                 != BrailleUserPreferences.getCurrentTypingLanguageType(BrailleIme.this)
@@ -2371,13 +2371,13 @@ public class BrailleIme extends InputMethodService {
               BrailleImeAnalytics.getInstance(BrailleIme.this).logContractedToggle(contractedMode);
             }
             if (!brailleDisplayConnectedAndNotSuspended && !switchingBrailleTable) {
-              BrailleCommonTalkBackSpeaker.getInstance()
+              BrailleCommonSandFlySpeaker.getInstance()
                   .speak(
                       getString(
                           contractedMode
                               ? R.string.switched_to_contracted_announcement
                               : R.string.switched_to_uncontracted_announcement),
-                      TalkBackSpeaker.AnnounceType.INTERRUPT);
+                      SandFlySpeaker.AnnounceType.INTERRUPT);
             }
             refreshEditBufferAndBrailleDisplay();
           }
@@ -2454,9 +2454,9 @@ public class BrailleIme extends InputMethodService {
         public void onAudialAnnounce(
             String announcement,
             int delayMs,
-            TalkBackSpeaker.AnnounceType announceType,
+            SandFlySpeaker.AnnounceType announceType,
             UtteranceCompleteRunnable utteranceCompleteRunnable) {
-          BrailleCommonTalkBackSpeaker.getInstance()
+          BrailleCommonSandFlySpeaker.getInstance()
               .speak(announcement, delayMs, announceType, utteranceCompleteRunnable);
         }
 
@@ -2480,7 +2480,7 @@ public class BrailleIme extends InputMethodService {
         @Override
         public void onTutorialFinished() {
           BrailleUserPreferences.setTutorialFinished(getApplicationContext());
-          talkBackForBrailleIme.restoreSilenceOnProximity();
+          sandFlyForBrailleIme.restoreSilenceOnProximity();
           brailleImeAnalytics.logTutorialFinishedByTutorialCompleted();
           reactivate(NONE);
         }
@@ -2505,7 +2505,7 @@ public class BrailleIme extends InputMethodService {
       new EscapeReminder.Callback() {
         @Override
         public void onRemind(SpeechController.UtteranceCompleteRunnable utteranceCompleteRunnable) {
-          BrailleCommonTalkBackSpeaker.getInstance()
+          BrailleCommonSandFlySpeaker.getInstance()
               .speak(
                   getString(R.string.reminder_announcement),
                   ANNOUNCE_DELAY_MS,
@@ -2518,8 +2518,8 @@ public class BrailleIme extends InputMethodService {
         }
       };
 
-  private final TalkBackOffDialog.Callback talkBackOffDialogCallback =
-      new TalkBackOffDialog.Callback() {
+  private final SandFlyOffDialog.Callback sandFlyOffDialogCallback =
+      new SandFlyOffDialog.Callback() {
         @Override
         public void onSwitchToNextIme() {
           switchToNextInputMethod();
@@ -2528,14 +2528,14 @@ public class BrailleIme extends InputMethodService {
         @Override
         public void onLaunchSettings() {
           // Highlight TalkBack item in Accessibility Settings upon arriving there (Pixel only).
-          highlightTalkBackSettings(BrailleIme.this);
+          highlightSandFlySettings(BrailleIme.this);
           // Collapse notification panel (quick settings).
           collapseNotificationPanel(BrailleIme.this);
         }
       };
 
-  private final TalkBackSuspendDialog.Callback talkBackSuspendDialogCallback =
-      new TalkBackSuspendDialog.Callback() {
+  private final SandFlySuspendDialog.Callback sandFlySuspendDialogCallback =
+      new SandFlySuspendDialog.Callback() {
         @Override
         public void onSwitchToNextIme() {
           switchToNextInputMethod();
@@ -2663,7 +2663,7 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public boolean isBrailleKeyboardActivated() {
-          return isInputViewShown() && isTalkBackEnabled();
+          return isInputViewShown() && isSandFlyEnabled();
         }
 
         @Override
@@ -2690,8 +2690,8 @@ public class BrailleIme extends InputMethodService {
   }
 
   @VisibleForTesting
-  public BrailleImeForTalkBack testing_getBrailleImeForTalkBack() {
-    return brailleImeForTalkBack;
+  public BrailleImeForSandFly testing_getBrailleImeForSandFly() {
+    return brailleImeForSandFly;
   }
 
   @VisibleForTesting
@@ -2730,8 +2730,8 @@ public class BrailleIme extends InputMethodService {
   }
 
   @VisibleForTesting
-  public void testing_setTalkBackOffDialog(TalkBackOffDialog dialog) {
-    talkbackOffDialog = dialog;
+  public void testing_setSandFlyOffDialog(SandFlyOffDialog dialog) {
+    sandflyOffDialog = dialog;
   }
 
   @VisibleForTesting

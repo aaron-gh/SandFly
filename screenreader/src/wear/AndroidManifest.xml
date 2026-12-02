@@ -20,8 +20,8 @@
             android:name="io.github.aaron_gh.sandfly.screenreader.preference.base.WearQrCodeActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false"
-            android:label="@string/talkback_preferences_title"
-            android:theme="@style/TalkBackSettings">
+            android:label="@string/sandfly_preferences_title"
+            android:theme="@style/SandFlySettings">
         </activity>
     </application>
 </manifest>

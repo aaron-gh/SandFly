@@ -39,7 +39,7 @@ import android.view.View.OnClickListener;
 import android.widget.Toast;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.speech.SlowerRepeat;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustValue;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustVolume;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.BrailleDisplay;
@@ -69,7 +69,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.Sound;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.SpeechRate;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.SystemAction;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.TriggerIntent;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.UiChange;
@@ -78,7 +78,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.UpdateSpeechOverlayLayou
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Vibration;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.WebAction;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService.ServiceFlagRequester;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService.ServiceFlagRequester;
 import io.github.aaron_gh.sandfly.screenreader.actor.AutoScrollActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.BrailleDisplayActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
@@ -96,7 +96,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.NumberAdjustor;
 import io.github.aaron_gh.sandfly.screenreader.actor.PassThroughModeActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer;
-import io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.TextEditActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.TouchLatencyAdjustor;
 import io.github.aaron_gh.sandfly.screenreader.actor.TypoNavigator;
@@ -106,14 +106,14 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.Action;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.SearchScreenNodeStrategy;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.UniversalSearchActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandActor;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.compositor.WindowContentChangeAnnouncementFilter;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
-import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.AutomaticDescriptionsFragment;
 import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
@@ -147,7 +147,7 @@ class Actors {
   // TODO: Add more actors for braille, UI-actions.
 
   private final Context context;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
   private final DimScreenActor dimmer;
   private final SpeechControllerImpl speaker;
   private final FullScreenReadActor continuousReader;
@@ -158,13 +158,13 @@ class Actors {
   private final FocusActorForTapAndTouchExploration focuserTouch;
   private final DirectionNavigationActor directionNavigator;
   private final TextEditActor editor;
-  private final TalkBackLabelManager labeler;
+  private final SandFlyLabelManager labeler;
   private final NodeActionPerformer nodeActionPerformer;
   private final SystemActionPerformer systemActionPerformer;
   private final PassThroughModeActor passThroughModeActor;
   private final LanguageActor languageSwitcher;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
-  private final TalkBackUIActor talkBackUIActor;
+  private final SandFlyUIActor sandFlyUIActor;
   private final SpeechRateAndPitchActor speechRateAndPitchActor;
   private final NumberAdjustor numberAdjustor;
   private final TypoNavigator typoNavigator;
@@ -186,7 +186,7 @@ class Actors {
 
   public Actors(
       Context context,
-      TalkBackAnalytics analytics,
+      SandFlyAnalytics analytics,
       AccessibilityFocusMonitor accessibilityFocusMonitor,
       DimScreenActor dimmer,
       SpeechControllerImpl speaker,
@@ -198,12 +198,12 @@ class Actors {
       FocusActorForTapAndTouchExploration focuserTouch,
       DirectionNavigationActor directionNavigator,
       TextEditActor editor,
-      TalkBackLabelManager labeler,
+      SandFlyLabelManager labeler,
       NodeActionPerformer nodeActionPerformer,
       SystemActionPerformer systemActionPerformer,
       LanguageActor languageSwitcher,
       @Nullable PassThroughModeActor passThroughModeActor,
-      TalkBackUIActor talkBackUIActor,
+      SandFlyUIActor sandFlyUIActor,
       SpeechRateAndPitchActor speechRateAndPitchActor,
       NumberAdjustor numberAdjustor,
       TypoNavigator typoNavigator,
@@ -236,7 +236,7 @@ class Actors {
     this.systemActionPerformer = systemActionPerformer;
     this.languageSwitcher = languageSwitcher;
     this.passThroughModeActor = passThroughModeActor;
-    this.talkBackUIActor = talkBackUIActor;
+    this.sandFlyUIActor = sandFlyUIActor;
     this.speechRateAndPitchActor = speechRateAndPitchActor;
     this.numberAdjustor = numberAdjustor;
     this.typoNavigator = typoNavigator;
@@ -489,7 +489,7 @@ class Actors {
           }
         }
         case TRIGGER_IMAGE_DESCRIPTIONS_SETTINGS -> {
-          intent = new Intent(context, TalkBackPreferencesActivity.class);
+          intent = new Intent(context, SandFlyPreferencesActivity.class);
           intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
           intent.putExtra(FRAGMENT_NAME, AutomaticDescriptionsFragment.class.getName());
         }
@@ -841,15 +841,15 @@ class Actors {
     }
 
     // TalkBack UI
-    @Nullable TalkBackUI talkBackUI = part.talkBackUI();
-    if (talkBackUI != null) {
+    @Nullable SandFlyUI sandFlyUI = part.sandFlyUI();
+    if (sandFlyUI != null) {
       success &=
-          switch (talkBackUI.action()) {
+          switch (sandFlyUI.action()) {
             case SHOW_GESTURE_OR_KEYBOARD_ACTION_UI, SHOW_SELECTOR_UI ->
-                talkBackUIActor.showQuickMenu(talkBackUI);
-            case HIDE -> talkBackUIActor.hide(talkBackUI.type());
-            case SUPPORT -> talkBackUIActor.setSupported(talkBackUI.type(), true);
-            case NOT_SUPPORT -> talkBackUIActor.setSupported(talkBackUI.type(), false);
+                sandFlyUIActor.showQuickMenu(sandFlyUI);
+            case HIDE -> sandFlyUIActor.hide(sandFlyUI.type());
+            case SUPPORT -> sandFlyUIActor.setSupported(sandFlyUI.type(), true);
+            case NOT_SUPPORT -> sandFlyUIActor.setSupported(sandFlyUI.type(), false);
           };
     }
 
@@ -937,7 +937,7 @@ class Actors {
       success &=
           switch (deviceInfo.action()) {
             case CONFIG_CHANGED ->
-                talkBackUIActor.onConfigurationChanged(deviceInfo.configuration());
+                sandFlyUIActor.onConfigurationChanged(deviceInfo.configuration());
           };
     }
 
@@ -1166,8 +1166,8 @@ class Actors {
         speaker.setOverlay(
             new TextToSpeechBubbleOverlay(
                 context,
-                R.string.talkback_speech_bubble_label,
-                R.string.talkback_menu_title,
+                R.string.sandfly_speech_bubble_label,
+                R.string.sandfly_menu_title,
                 getCloseButtonOnClickListener(),
                 getMenuButtonOnClickListener()));
       } else {
@@ -1180,16 +1180,16 @@ class Actors {
 
   public OnClickListener getCloseButtonOnClickListener() {
     return v -> {
-      TalkBackService service = TalkBackService.getInstance();
+      SandFlyService service = SandFlyService.getInstance();
       if (service != null) {
-        service.showDisableTalkBackDialog();
+        service.showDisableSandFlyDialog();
       }
     };
   }
 
   public OnClickListener getMenuButtonOnClickListener() {
     return v -> {
-      TalkBackService service = TalkBackService.getInstance();
+      SandFlyService service = SandFlyService.getInstance();
       if (service != null) {
         ListMenuManager menuManager = service.getListMenuManager();
         if (menuManager != null) {

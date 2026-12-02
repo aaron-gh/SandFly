@@ -49,7 +49,7 @@ public class KeepsAppSelectionTest {
   }
 
   @Test
-  public void selectableWebText_isSelectedByBacktalk() {
+  public void selectableWebText_isSelectedBySandFly() {
     // Current Chrome marks text on web pages selectable.
     AccessibilityNodeInfoCompat node = text(true, true);
     assertTrue(AccessibilityNodeInfoUtils.isTextSelectable(node));
@@ -57,7 +57,7 @@ public class KeepsAppSelectionTest {
   }
 
   @Test
-  public void textThatIsNotSelectable_isSelectedByBacktalk() {
+  public void textThatIsNotSelectable_isSelectedBySandFly() {
     assertFalse(AccessibilityNodeInfoUtils.keepsAppSelection(text(false, false)));
     assertFalse(AccessibilityNodeInfoUtils.keepsAppSelection(text(false, true)));
   }

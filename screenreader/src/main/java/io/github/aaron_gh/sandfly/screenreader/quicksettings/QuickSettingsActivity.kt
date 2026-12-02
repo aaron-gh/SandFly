@@ -50,9 +50,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
@@ -132,7 +132,7 @@ class QuickSettingsActivity : AppCompatActivity() {
     edit =
       button(R.string.quick_settings_edit) {
         startActivity(
-          Intent(this, TalkBackPreferencesActivity::class.java)
+          Intent(this, SandFlyPreferencesActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             .putExtra(PreferencesActivity.FRAGMENT_NAME, QuickSettingsItemsFragment::class.java.name)
         )
@@ -140,7 +140,7 @@ class QuickSettingsActivity : AppCompatActivity() {
       }
     systemQuickSettings =
       button(R.string.quick_settings_system) {
-        TalkBackService.getInstance()
+        SandFlyService.getInstance()
           ?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS)
         finish()
       }

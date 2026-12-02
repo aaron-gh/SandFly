@@ -27,9 +27,9 @@ import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Utility class for TalkBack fragments to get common functionalities. */
-public class TalkBackSettingDialogUtils {
+public class SandFlySettingDialogUtils {
 
-  private TalkBackSettingDialogUtils() {}
+  private SandFlySettingDialogUtils() {}
 
   /**
    * This is used to decide whether an alert dialog is shown to inform user the typing latency can

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Όταν το SandFly είναι ενεργοποιημένο σας παρέχει εκφωνημένα σχόλια για να μπορείτε να χρησιμοποιείτε τη συσκευή χωρίς να κοιτάτε την οθόνη. Αυτή η λειτουργία είναι χρήσιμη για άτομα με προβλήματα όρασης.\n\nΓια να πλοηγηθείτε χρησιμοποιώντας το SandFly:\n• Σύρετε προς τα δεξιά ή προς τα αριστερά για μετακίνηση μεταξύ των στοιχείων\n• Πατήστε δύο φορές για να ενεργοποιήσετε ένα στοιχείο\n• Σύρετε δύο δάκτυλα για κύλιση\n\nΓια να απενεργοποιήσετε το SandFly:\n• Πατήστε τον διακόπτη. Θα δείτε ένα περίγραμμα. Πατήστε δύο φορές τον διακόπτη.\n• Στο μήνυμα επιβεβαίωσης, πατήστε OK. Στη συνέχεια, πατήστε δύο φορές το OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Όταν το SandFly είναι ενεργό, παρέχει εκφωνημένα σχόλια για να μπορείτε να χρησιμοποιείτε τη συσκευή χωρίς να κοιτάτε την οθόνη. Το SandFly προορίζεται για περιπτώσεις όπου η παρακολούθηση της οθόνης δεν είναι δυνατή ή για άτομα που δυσκολεύονται να δουν το περιεχόμενο της οθόνης.<br><br><b>Τρόπος χρήσης του SandFly</b><br>• Σύρετε προς τα δεξιά ή τα αριστερά για μετακίνηση μεταξύ στοιχείων<br>• Κάντε διπλό πάτημα για να ενεργοποιήσετε ένα στοιχείο<br>• Σύρετε με δύο δάχτυλα για κύλιση<br><b>Τρόπος απενεργοποίησης του SandFly</b><br>1. Στις Ρυθμίσεις, πατήστε <b>Χρήση του SandFly</b>. Θα εμφανίζεται ένα περίγραμμα. Πατήστε το δύο φορές.<br>2. Στο μήνυμα επιβεβαίωσης, πατήστε <b>Διακοπή</b>. Θα εμφανίζεται ένα περίγραμμα. Πατήστε το δύο φορές.]]></string>
-  <string name="talkback_service_summary">Χρησιμοποιήστε έναν αναγνώστη οθόνης για να ακούτε την εκφώνηση των στοιχείων</string>
-  <string name="talkback_preferences_title">Ρυθμίσεις SandFly</string>
+  <string name="sandfly_service_description">Όταν το SandFly είναι ενεργοποιημένο σας παρέχει εκφωνημένα σχόλια για να μπορείτε να χρησιμοποιείτε τη συσκευή χωρίς να κοιτάτε την οθόνη. Αυτή η λειτουργία είναι χρήσιμη για άτομα με προβλήματα όρασης.\n\nΓια να πλοηγηθείτε χρησιμοποιώντας το SandFly:\n• Σύρετε προς τα δεξιά ή προς τα αριστερά για μετακίνηση μεταξύ των στοιχείων\n• Πατήστε δύο φορές για να ενεργοποιήσετε ένα στοιχείο\n• Σύρετε δύο δάκτυλα για κύλιση\n\nΓια να απενεργοποιήσετε το SandFly:\n• Πατήστε τον διακόπτη. Θα δείτε ένα περίγραμμα. Πατήστε δύο φορές τον διακόπτη.\n• Στο μήνυμα επιβεβαίωσης, πατήστε OK. Στη συνέχεια, πατήστε δύο φορές το OK.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Όταν το SandFly είναι ενεργό, παρέχει εκφωνημένα σχόλια για να μπορείτε να χρησιμοποιείτε τη συσκευή χωρίς να κοιτάτε την οθόνη. Το SandFly προορίζεται για περιπτώσεις όπου η παρακολούθηση της οθόνης δεν είναι δυνατή ή για άτομα που δυσκολεύονται να δουν το περιεχόμενο της οθόνης.<br><br><b>Τρόπος χρήσης του SandFly</b><br>• Σύρετε προς τα δεξιά ή τα αριστερά για μετακίνηση μεταξύ στοιχείων<br>• Κάντε διπλό πάτημα για να ενεργοποιήσετε ένα στοιχείο<br>• Σύρετε με δύο δάχτυλα για κύλιση<br><b>Τρόπος απενεργοποίησης του SandFly</b><br>1. Στις Ρυθμίσεις, πατήστε <b>Χρήση του SandFly</b>. Θα εμφανίζεται ένα περίγραμμα. Πατήστε το δύο φορές.<br>2. Στο μήνυμα επιβεβαίωσης, πατήστε <b>Διακοπή</b>. Θα εμφανίζεται ένα περίγραμμα. Πατήστε το δύο φορές.]]></string>
+  <string name="sandfly_service_summary">Χρησιμοποιήστε έναν αναγνώστη οθόνης για να ακούτε την εκφώνηση των στοιχείων</string>
+  <string name="sandfly_preferences_title">Ρυθμίσεις SandFly</string>
   <string name="tts_preferences_title">Κείμενο σε ομιλία</string>
   <string name="language_options">Γλώσσες</string>
   <string name="spoken_language">Γλώσσα ομιλίας</string>
   <string name="actions">Ενέργειες</string>
   <string name="system_actions">Ενέργειες συστήματος</string>
-  <string name="talkback_preferences_subtitle">Έκδοση %1$s</string>
+  <string name="sandfly_preferences_subtitle">Έκδοση %1$s</string>
   <string name="label_manager_summary_title">Διαχείριση προσαρμοσμένων ετικετών</string>
   <string name="label_manager_package_title">Διαχείριση ετικετών για %1$s</string>
   <string name="manage_label">Διαχείριση ετικέτας</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Σύνθετες ρυθμίσεις</string>
   <string name="title_pref_show_exit_watermark">Εμφάνιση οδηγιών για την απενεργοποίηση του SandFly</string>
   <string name="summary_pref_show_exit_watermark">Όταν ενεργοποιείται το SandFly, εμφάνιση του τρόπου απενεργοποίησής του</string>
-  <string name="talkback_exit_watermark_text">Το SandFly είναι ενεργό. Πατήστε με 2 δάχτυλα στην οθόνη για 5 δευτερόλεπτα για απενεργοποίηση. Για να σταματήσετε την εμφάνιση αυτού του μηνύματος, πατήστε με 3 δάχτυλα για να ανοίξετε το μενού του SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Εμφάνιση banner που υποδεικνύει ότι το SandFly είναι ενεργό. Για να απενεργοποιήσετε το SandFly, πατήστε με 2 δάχτυλα στην οθόνη για 5 δευτερόλεπτα. Για να καταργήσετε αυτό το banner, μεταβείτε στις Ρυθμίσεις του SandFly.</string>
+  <string name="sandfly_exit_watermark_text">Το SandFly είναι ενεργό. Πατήστε με 2 δάχτυλα στην οθόνη για 5 δευτερόλεπτα για απενεργοποίηση. Για να σταματήσετε την εμφάνιση αυτού του μηνύματος, πατήστε με 3 δάχτυλα για να ανοίξετε το μενού του SandFly.</string>
+  <string name="sandfly_exit_watermark_hint_text">Εμφάνιση banner που υποδεικνύει ότι το SandFly είναι ενεργό. Για να απενεργοποιήσετε το SandFly, πατήστε με 2 δάχτυλα στην οθόνη για 5 δευτερόλεπτα. Για να καταργήσετε αυτό το banner, μεταβείτε στις Ρυθμίσεις του SandFly.</string>
   <string name="reset_gesture_settings_title">Επαναφορά ρυθμίσεων κινήσεων</string>
   <string name="one_finger_gestures_title">1 δάχτυλο</string>
   <string name="one_finger_back_forth_gestures_title">1 δάχτυλο μπροστά και πίσω</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Εμφάνιση λίστας συνδέσμων</string>
   <string name="keycombo_menu_other_show_control_list">Εμφάνιση λίστας στοιχείων ελέγχου</string>
   <string name="keycombo_menu_other_show_table_list">Εμφάνιση λίστας πινάκων</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Εμφάνιση μενού SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Εμφάνιση μενού SandFly</string>
   <string name="keycombo_menu_other_custom_actions">Εμφάνιση ενεργειών</string>
   <string name="keycombo_menu_other_language_options">Εμφάνιση εγκατεστημένων γλωσσών</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Αντιγραφή τελευταίας φράσης που εκφωνήθηκε</string>
   <string name="keycombo_menu_other_open_tts_settings">Άνοιγμα ρυθμίσεων μετατροπής κειμένου σε ομιλία</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Άνοιγμα ρυθμίσεων SandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Άνοιγμα ρυθμίσεων SandFly</string>
   <string name="keycombo_menu_other_report_issue">Αποστολή σχολίων</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Εναλλαγή ηχούς πληκτρολόγησης</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Εμφάνιση λίστας συντομεύσεων πληκτρολογίου</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Σειρά λεπτομερειών στοιχείου</string>
   <string name="pref_time_feedback_format_title">Μορφή ώρας</string>
   <string name="title_pref_latency_reduction">Μείωση καθυστέρησης</string>
-  <string name="talkback_latency_reduction_summary">Πιο γρήγορη απόκριση του SandFly μετά το άγγιγμα της οθόνης</string>
+  <string name="sandfly_latency_reduction_summary">Πιο γρήγορη απόκριση του SandFly μετά το άγγιγμα της οθόνης</string>
   <string name="summary_pref_intonation">Εκφώνηση γραμμάτων που έχουν διαγραφεί σε υψηλότερο τόνο φωνής</string>
   <string name="title_pref_brailledisplay">Συσκευή μπράιγ</string>
   <string name="title_pref_brailleime">Πληκτρολόγιο μπράιγ</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Καθυστέρηση εστίασης πληκτρολόγησης</string>
   <string name="message_pref_touch_explore_latency">Με μικρότερη καθυστέρηση, το SandFly εκφωνεί νωρίτερα μετά το άγγιγμα του πληκτρολογίου.\n\nΕπιλέξτε μια καθυστέρηση</string>
   <string name="title_pref_touch_focus_timeout">Καθυστέρηση εστίασης</string>
-  <string name="title_pref_talkback_gesture_detection">Διαχείριση κινήσεων στο SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Απενεργοποιήστε και ενεργοποιήστε ξανά το SandFly για ενεργοποίηση ρύθμισης.</string>
+  <string name="title_pref_sandfly_gesture_detection">Διαχείριση κινήσεων στο SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Απενεργοποιήστε και ενεργοποιήστε ξανά το SandFly για ενεργοποίηση ρύθμισης.</string>
   <string name="title_pref_auto_image_captioning">Αυτόματες περιγραφές</string>
   <string name="title_pref_gemini_settings">Ρυθμίσεις Gemini</string>
   <string name="title_pref_gemini_enabled">Φωνητικές εντολές Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Ειδοποιήσεις</string>
   <string name="shortcut_quick_settings">Γρήγορες ρυθμίσεις</string>
   <string name="shortcut_show_custom_actions">Εμφάνιση προσαρμοσμένων ενεργειών</string>
-  <string name="shortcut_talkback_breakout">Άνοιγμα μενού SandFly</string>
+  <string name="shortcut_sandfly_breakout">Άνοιγμα μενού SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">Παύση ή συνέχιση ομιλίας</string>
   <string name="shortcut_toggle_voice_feedback">Ενεργοποίηση ή απενεργοποίηση ομιλίας</string>
   <string name="shortcut_read_from_top">Ανάγνωση από την αρχή</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Ενεργοποίηση</string>
   <string name="shortcut_perform_double_click_action">Διπλό κλικ</string>
   <string name="shortcut_perform_long_click_action">Αγγίξτε παρατεταμένα</string>
-  <string name="talkback_menu_title">Μενού SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Περισσότ. διαθέσ. επιλογές μετά από ρύθμ. ή ξεκλείδ.</string>
-  <string name="talkback_menu_title_content_description">Μενού SandFly. Σύρετε προς τα δεξιά για να εξερευνήσετε επιλογές στο μενού SandFly.\n\nΓια να επιστρέψετε στον οδηγό, σύρετε προς τα αριστερά ή προς τα δεξιά με 2 δάχτυλα από την άκρη της οθόνης.</string>
+  <string name="sandfly_menu_title">Μενού SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Περισσότ. διαθέσ. επιλογές μετά από ρύθμ. ή ξεκλείδ.</string>
+  <string name="sandfly_menu_title_content_description">Μενού SandFly. Σύρετε προς τα δεξιά για να εξερευνήσετε επιλογές στο μενού SandFly.\n\nΓια να επιστρέψετε στον οδηγό, σύρετε προς τα αριστερά ή προς τα δεξιά με 2 δάχτυλα από την άκρη της οθόνης.</string>
   <string name="shortcut_show_language_options">Αλλαγή ομιλούμενης γλώσσας</string>
   <string name="shortcut_select_next_setting">Επόμενο στοιχείο ελέγχου ανάγνωσης</string>
   <string name="shortcut_select_previous_setting">Προηγούμενο στοιχείο ελέγχου</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Αναζήτηση στην οθόνη</string>
   <string name="title_show_voice_commands">Φωνητικές εντολές</string>
   <string name="title_show_keyboard_shortcuts">Συντομεύσεις πληκτρολογίου</string>
-  <string name="talkback_show_talkback_settings">Ρυθμίσεις SandFly</string>
+  <string name="sandfly_show_sandfly_settings">Ρυθμίσεις SandFly</string>
   <string name="title_show_braille_display_settings">Ρυθμίσεις συσκευής μπράιγ</string>
   <string name="title_granularity_default">Προεπιλεγμένη πλοήγηση</string>
   <string name="title_action_dismiss">Παράβλεψη</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Αποκρύψτε την οθόνη σας, ώστε να μην είναι ορατή στους άλλους όταν είστε σε δημόσιους χώρους. Αφού αποκρύψετε την οθόνη σας, μπορείτε να την επαναφέρετε σε κανονική κατάσταση.</string>
   <string name="summary_control_speak_time">Επιλέξτε αν θα εκφωνείται η ώρα, όταν ενεργοποιείτε την οθόνη</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Άνοιγμα λίστας συντομεύσεων πληκτρολογίου</string>
-  <string name="summary_talkback_preferences">Άνοιγμα ρυθμίσεων SandFly</string>
+  <string name="summary_sandfly_preferences">Άνοιγμα ρυθμίσεων SandFly</string>
   <string name="summary_braile_display_preferences">Άνοιγμα ρυθμίσεων συσκευής μπράιγ</string>
   <string name="summary_system_actions">Μετάβαση σε όλες τις εφαρμογές και στις Γρήγορες ρυθμίσεις</string>
   <string name="summary_tts_settings">Άνοιγμα ρυθμίσεων μετατροπής κειμένου σε ομιλία</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Με μικρότερη καθυστέρηση, το SandFly εκφωνεί νωρίτερα μετά το άγγιγμα της οθόνης</string>
   <string name="message_pref_typing_method_prefix">Για τη μικρότερη καθυστέρηση κατά την πληκτρολόγηση, επιλέξτε \"Πατήστε παρατεταμένα με το δάχτυλό σας για να επιλέξετε οποιοδήποτε πλήκτρο και έπειτα σηκώστε το\"</string>
   <string name="message_pref_typing_method_postfix">Μπορείτε επίσης να χρησιμοποιήσετε τη λειτουργία διαχωρισμένου πατήματος για να πληκτρολογήσετε ανά πάσα στιγμή. Για να το κάνετε αυτό, πατήστε παρατεταμένα με το δάχτυλό σας για να επιλέξετε οποιοδήποτε πλήκτρο και χρησιμοποιήστε ένα άλλο δάχτυλο για να πατήσετε στην οθόνη.</string>
-  <string name="title_pref_talkback_speech_rate">Ταχύτητα ομιλίας</string>
+  <string name="title_pref_sandfly_speech_rate">Ταχύτητα ομιλίας</string>
   <string name="title_pref_selector_adjustable_widget_slider">Προσαρμογή ρυθμιστικού</string>
   <string name="title_pref_selector_typo_granularity">Διόρθωση</string>
   <string name="hint_no_typo_found">Δεν βρέθηκε ορθογραφικό λάθος.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Αναζήτηση στους συνδέσμους</string>
   <string name="screen_search_hint_type_search_controls">Αναζήτηση στα στοιχεία ελέγχου</string>
   <string name="screen_search_hint_type_search_tables">Αναζήτηση στους πίνακες</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Κανάλι ειδοποιήσεων του SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Κανάλι ειδοποιήσεων του SandFly</string>
   <string name="speech_pitch_maximum">Υψηλότερος τόνος ομιλίας</string>
   <string name="speech_pitch_minimum">Χαμηλότερος τόνος ομιλίας</string>
   <string name="reset_speech_rate_and_pitch">Επαναφορά ταχύτητας και τόνου ομιλίας</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Μετακινηθείτε στην οθόνη χρησιμοποιώντας το κυκλικό κουμπί κατεύθυνσης στο πάνω μέρος του τηλεχειριστηρίου. Για επιλογή, πατήστε το κέντρο του κουμπιού κατεύθυνσης στο πάνω μέρος του τηλεχειριστηρίου.\n\nΣτη δεύτερη σειρά αριστερά, έχετε το κουμπί πίσω. Στα δεξιά έχετε το Κουμπί Βοηθού.\n\nΣτην τρίτη σειρά αριστερά, έχετε το κουμπί αρχικής οθόνης. Στα δεξιά θα βρείτε το κουμπί σίγασης.\n\nΣτην τέταρτη σειρά αριστερά, έχετε τη συντόμευση του YouTube. Στα δεξιά θα βρείτε τη συντόμευση του Netflix.\n\nΣτην κάτω σειρά υπάρχουν δύο μικρά κουμπιά. Το αριστερό κουμπί είναι το κουμπί λειτουργίας. Με το δεξί ανοίγετε το μενού εισόδου της τηλεόρασης.\n\nΤα κουμπιά έντασης ήχου βρίσκονται στη δεξιά πλευρά του τηλεχειριστηρίου.\n\nΠατήστε Επιλογή για να συνεχίσετε.</string>
   <string name="tv_training_shortcut_step_title">Συντόμευση SandFly</string>
   <string name="tv_training_shortcut_step_summary">Για να αποκτήσετε πρόσβαση στη συντόμευση του SandFly, πατήστε ταυτόχρονα τα κουμπιά κάτω και πίσω και κρατήστε τα πατημένα για 3 δευτερόλεπτα. Αυτή η ενέργεια θα ενεργοποιήσει ή θα απενεργοποιήσει το SandFly.\n\nΜπορείτε επίσης να αποκτήσετε πρόσβαση σε αυτήν τη συντόμευση από τις ρυθμίσεις της τηλεόρασης.\n\nΠατήστε Επιλογή για να συνεχίσετε.</string>
-  <string name="new_feature_in_talkback_title">Νέες λειτουργίες στο SandFly</string>
+  <string name="new_feature_in_sandfly_title">Νέες λειτουργίες στο SandFly</string>
   <string name="exit_tutorial_title">Ολοκληρώσατε την ανάγνωση;</string>
   <string name="exit_tutorial_content">Μπορείτε να επιστρέψετε στον οδηγό ανά πάσα στιγμή από τις ρυθμίσεις του SandFly.</string>
   <string name="exit_onboarding_content">Μπορείτε να επανέλθετε για να ελέγξετε νέες λειτουργίες ανά πάσα στιγμή στις ρυθμίσεις του SandFly.</string>
   <string name="keep_reviewing_tutorial_button">Συνέχεια ανάγνωσης</string>
-  <string name="welcome_to_updated_talkback_title">Καλώς ορίσατε στο ενημερωμένο SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Καλώς ορίσατε στο ενημερωμένο SandFly</string>
   <string name="navigation_heading">Πλοήγηση</string>
   <string name="setting_selector_heading">Στοιχεία ελέγχου ανάγνωσης</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Για παύση ή αναπαραγωγή μέσων σε μια εφαρμογή βίντεο ή μουσικής, πατήστε δύο φορές με δύο δάχτυλα. Δοκιμάστε το τώρα.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Πατήστε για να μάθετε πώς μπορείτε να χρησιμοποιείτε το SandFly γρηγορότερα με τις νέες κινήσεις.</string>
   <string name="dump_node_tree_description">Το δέντρο κόμβου εκτυπώθηκε σε αρχεία καταγραφής.</string>
   <string name="report_gesture_description">Αυτές είναι κινήσεις που εκτελέστηκαν πρόσφατα. Αναφέρετε ποια κίνηση είναι εσφαλμένη και ποια είναι η αναμενόμενη λειτουργία.</string>
-  <string name="update_welcome_talkback_16.1">Αυτή η ενημέρωση του SandFly εισάγει υποστήριξη για τη λειτουργία Περιγραφή οθόνης σε περισσότερες γλώσσες και άλλες βελτιώσεις ποιότητας που κάνουν το SandFly πιο εύχρηστο.\n\nΣτις επόμενες οθόνες, θα μάθετε περισσότερα για αυτές τις αλλαγές.\n\nΜπορείτε να ελέγξετε αυτές τις πληροφορίες αργότερα, επιλέγοντας Ρυθμίσεις SandFly &gt; Νέες λειτουργίες στο SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Αυτή η ενημέρωση του SandFly εισάγει υποστήριξη για την Περιγραφή οθόνης σε περισσότερες γλώσσες και άλλες βελτιώσεις ποιότητας που κάνουν το SandFly πιο εύχρηστο.\n\nΣτις επόμενες οθόνες, θα μάθετε περισσότερα σχετικά με αυτές τις αλλαγές.\n\nΜπορείτε να ελέγξετε αυτές τις πληροφορίες αργότερα, επιλέγοντας Ρυθμίσεις SandFly και έπειτα Νέες λειτουργίες στο SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">Αυτή η ενημέρωση του SandFly εισάγει υποστήριξη για τη λειτουργία Περιγραφή οθόνης σε περισσότερες γλώσσες και άλλες βελτιώσεις ποιότητας που κάνουν το SandFly πιο εύχρηστο.\n\nΣτις επόμενες οθόνες, θα μάθετε περισσότερα για αυτές τις αλλαγές.\n\nΜπορείτε να ελέγξετε αυτές τις πληροφορίες αργότερα, επιλέγοντας Ρυθμίσεις SandFly &gt; Νέες λειτουργίες στο SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Αυτή η ενημέρωση του SandFly εισάγει υποστήριξη για την Περιγραφή οθόνης σε περισσότερες γλώσσες και άλλες βελτιώσεις ποιότητας που κάνουν το SandFly πιο εύχρηστο.\n\nΣτις επόμενες οθόνες, θα μάθετε περισσότερα σχετικά με αυτές τις αλλαγές.\n\nΜπορείτε να ελέγξετε αυτές τις πληροφορίες αργότερα, επιλέγοντας Ρυθμίσεις SandFly και έπειτα Νέες λειτουργίες στο SandFly.</string>
   <string name="shortcut_for_dictation_title">Συντόμευση για τη φωνητική πληκτρολόγηση</string>
   <string name="shortcut_for_dictation_content">Όταν χρησιμοποιείτε το Gboard, μπορείτε πλέον να πατήσετε δύο φορές με δύο δάχτυλα για να ξεκινήσετε ή να διακόψετε τη φωνητική πληκτρολόγηση.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Κάθε χρώμα είναι λαμπερό και ζωηρό,
 &lt;br&gt;Από το &lt;font color=\"#db372d\"&gt;κόκκινο που είναι φλογερό&lt;/font&gt; μέχρι της φύσης το &lt;font color=\"#128937\"&gt;πράσινο που είναι απαλό&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Αυτή η ενημέρωση του SandFly εισάγει μια νέα Βελτιωμένη αντιστοίχιση πλήκτρων για φυσικά πληκτρολόγια, υποστήριξη για ανακοινώσεις μορφοποίησης κειμένου και μια επανασχεδιασμένη διάταξη ρυθμίσεων, μαζί με άλλες βελτιώσεις που διευκολύνουν τη χρήση του SandFly.\n\nΣτις επόμενες οθόνες, θα μάθετε περισσότερα σχετικά με αυτές τις αλλαγές.\n\nΜπορείτε να διαβάσετε αυτές τις πληροφορίες αργότερα, μεταβαίνοντας στις Ρυθμίσεις SandFly &gt; Νέες λειτουργίες στο SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Αυτή η ενημέρωση του SandFly εισάγει μια νέα Βελτιωμένη αντιστοίχιση πλήκτρων για φυσικά πληκτρολόγια, υποστήριξη για ανακοινώσεις μορφοποίησης κειμένου και μια επανασχεδιασμένη διάταξη ρυθμίσεων, μαζί με άλλες βελτιώσεις που διευκολύνουν τη χρήση του SandFly.\n\nΣτις επόμενες οθόνες, θα μάθετε περισσότερα σχετικά με αυτές τις αλλαγές.\n\nΜπορείτε να διαβάσετε αυτές τις πληροφορίες αργότερα, μεταβαίνοντας στις Ρυθμίσεις SandFly και έπειτα στην ενότητα Νέες λειτουργίες στο SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Αυτή η ενημέρωση του SandFly εισάγει μια νέα Βελτιωμένη αντιστοίχιση πλήκτρων για φυσικά πληκτρολόγια, υποστήριξη για ανακοινώσεις μορφοποίησης κειμένου και μια επανασχεδιασμένη διάταξη ρυθμίσεων, μαζί με άλλες βελτιώσεις που διευκολύνουν τη χρήση του SandFly.\n\nΣτις επόμενες οθόνες, θα μάθετε περισσότερα σχετικά με αυτές τις αλλαγές.\n\nΜπορείτε να διαβάσετε αυτές τις πληροφορίες αργότερα, μεταβαίνοντας στις Ρυθμίσεις SandFly &gt; Νέες λειτουργίες στο SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Αυτή η ενημέρωση του SandFly εισάγει μια νέα Βελτιωμένη αντιστοίχιση πλήκτρων για φυσικά πληκτρολόγια, υποστήριξη για ανακοινώσεις μορφοποίησης κειμένου και μια επανασχεδιασμένη διάταξη ρυθμίσεων, μαζί με άλλες βελτιώσεις που διευκολύνουν τη χρήση του SandFly.\n\nΣτις επόμενες οθόνες, θα μάθετε περισσότερα σχετικά με αυτές τις αλλαγές.\n\nΜπορείτε να διαβάσετε αυτές τις πληροφορίες αργότερα, μεταβαίνοντας στις Ρυθμίσεις SandFly και έπειτα στην ενότητα Νέες λειτουργίες στο SandFly.</string>
   <string name="new_settings_layout_title">Νέα διάταξη ρυθμίσεων</string>
   <string name="new_settings_layout_text">Οι ομάδες ρυθμίσεων έχουν ενημερωθεί, για να είναι πιο εύκολη η εύρεση λειτουργιών. Είναι επίσης διαθέσιμες νέες κατηγορίες ρυθμίσεων, όπως οι ρυθμίσεις πληκτρολογίου.</string>
   <string name="split_tap_everywhere_title">Λειτουργία διαχωρισμένου πατήματος παντού</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Οδηγός πληκτρολογίου</string>
   <string name="keyboard_tutorial_text">Το SandFly περιλαμβάνει πλέον έναν Οδηγό πληκτρολογίου ο οποίος έχει σχεδιαστεί για να σας βοηθήσει να μάθετε τις συντομεύσεις και τις εντολές πληκτρολογίου για τη Βελτιωμένη αντιστοίχιση πλήκτρων όταν χρησιμοποιείτε φυσικό πληκτρολόγιο. Για να αποκτήσετε πρόσβαση στον οδηγό, μεταβείτε στην ενότητα: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Οδηγός</string>
-  <string name="welcome_to_talkback_title">Καλώς ήρθατε στο SandFly</string>
-  <string name="talkback_is_on">Το SandFly είναι ενεργό</string>
-  <string name="talkback_turn_off_description">Το SandFly εκφωνεί το περιεχόμενο στην οθόνη σας και αλλάζει τον τρόπο λειτουργίας της πλοήγησης στη συσκευή σας. Για να το απενεργοποιήσετε, πατήστε δύο φορές την Απενεργοποίηση SandFly.</string>
-  <string name="turn_off_talkback">Απενεργοποίηση του SandFly</string>
+  <string name="welcome_to_sandfly_title">Καλώς ήρθατε στο SandFly</string>
+  <string name="sandfly_is_on">Το SandFly είναι ενεργό</string>
+  <string name="sandfly_turn_off_description">Το SandFly εκφωνεί το περιεχόμενο στην οθόνη σας και αλλάζει τον τρόπο λειτουργίας της πλοήγησης στη συσκευή σας. Για να το απενεργοποιήσετε, πατήστε δύο φορές την Απενεργοποίηση SandFly.</string>
+  <string name="turn_off_sandfly">Απενεργοποίηση του SandFly</string>
   <string name="tap_again_to_turn_off">Πατήστε ξανά για απενεργοποίηση</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">Το SandFly εκφωνεί το περιεχόμενο στην οθόνη σας και αλλάζει τον τρόπο λειτουργίας της πλοήγησης στη συσκευή σας. Για να το απενεργοποιήσετε, επιλέξτε Απενεργοποίηση SandFly ή πατήστε το 2 φορές.</string>
-  <string name="welcome_to_talkback_text">Το SandFly παρέχει εκφωνημένα σχόλια για να μπορείτε να χρησιμοποιείτε τη συσκευή χωρίς να κοιτάτε την οθόνη. Το SandFly μπορεί να βοηθήσει άτομα που αντιμετωπίζουν κάποιο πρόβλημα με την παρακολούθηση του περιεχομένου της οθόνης. \n\nΑν θέλετε να ενεργοποιήσετε ή να απενεργοποιήσετε γρήγορα το SandFly χρησιμοποιώντας τα κουμπιά έντασης ήχου, μπορείτε να ρυθμίσετε μια συντόμευση στις ρυθμίσεις του SandFly &gt; Συντόμευση SandFly.\n\n΄Οταν το SandFly είναι ενεργό, εκφωνείται το στοιχείο στο οποίο έχετε εστιάσει στην οθόνη.\n\nΣύρετε δεξιά για να μεταβείτε στο επόμενο στοιχείο και σύρετε αριστερά για να μεταβείτε στο προηγούμενο στοιχείο.\n\nΣύρετε τώρα δεξιά για να βρείτε το επόμενο κουμπί.</string>
-  <string name="welcome_to_talkback_text_tts">Το SandFly παρέχει εκφωνημένα σχόλια για να μπορείτε να χρησιμοποιείτε τη συσκευή χωρίς να κοιτάτε την οθόνη. Το SandFly μπορεί να βοηθήσει άτομα που αντιμετωπίζουν κάποιο πρόβλημα με την παρακολούθηση του περιεχομένου της οθόνης. \n\nΑν θέλετε να ενεργοποιήσετε ή να απενεργοποιήσετε γρήγορα το SandFly χρησιμοποιώντας τα κουμπιά έντασης ήχου, μπορείτε να ρυθμίσετε μια συντόμευση μεταβαίνοντας στις ρυθμίσεις του SandFly και επιλέγοντας τη συντόμευση του SandFly.\n\nΌταν το SandFly είναι ενεργό, εκφωνείται το στοιχείο στο οποίο έχετε εστιάσει στην οθόνη.\n\nΣύρετε δεξιά για να μεταβείτε στο επόμενο στοιχείο και σύρετε αριστερά για να μεταβείτε στο προηγούμενο στοιχείο.\n\nΣύρετε τώρα δεξιά για να βρείτε το κουμπί Επόμενο.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Σύρετε τώρα δεξιά για να βρείτε το κουμπί Επόμενο</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">Το SandFly εκφωνεί το περιεχόμενο στην οθόνη σας και αλλάζει τον τρόπο λειτουργίας της πλοήγησης στη συσκευή σας. Για να το απενεργοποιήσετε, επιλέξτε Απενεργοποίηση SandFly ή πατήστε το 2 φορές.</string>
+  <string name="welcome_to_sandfly_text">Το SandFly παρέχει εκφωνημένα σχόλια για να μπορείτε να χρησιμοποιείτε τη συσκευή χωρίς να κοιτάτε την οθόνη. Το SandFly μπορεί να βοηθήσει άτομα που αντιμετωπίζουν κάποιο πρόβλημα με την παρακολούθηση του περιεχομένου της οθόνης. \n\nΑν θέλετε να ενεργοποιήσετε ή να απενεργοποιήσετε γρήγορα το SandFly χρησιμοποιώντας τα κουμπιά έντασης ήχου, μπορείτε να ρυθμίσετε μια συντόμευση στις ρυθμίσεις του SandFly &gt; Συντόμευση SandFly.\n\n΄Οταν το SandFly είναι ενεργό, εκφωνείται το στοιχείο στο οποίο έχετε εστιάσει στην οθόνη.\n\nΣύρετε δεξιά για να μεταβείτε στο επόμενο στοιχείο και σύρετε αριστερά για να μεταβείτε στο προηγούμενο στοιχείο.\n\nΣύρετε τώρα δεξιά για να βρείτε το επόμενο κουμπί.</string>
+  <string name="welcome_to_sandfly_text_tts">Το SandFly παρέχει εκφωνημένα σχόλια για να μπορείτε να χρησιμοποιείτε τη συσκευή χωρίς να κοιτάτε την οθόνη. Το SandFly μπορεί να βοηθήσει άτομα που αντιμετωπίζουν κάποιο πρόβλημα με την παρακολούθηση του περιεχομένου της οθόνης. \n\nΑν θέλετε να ενεργοποιήσετε ή να απενεργοποιήσετε γρήγορα το SandFly χρησιμοποιώντας τα κουμπιά έντασης ήχου, μπορείτε να ρυθμίσετε μια συντόμευση μεταβαίνοντας στις ρυθμίσεις του SandFly και επιλέγοντας τη συντόμευση του SandFly.\n\nΌταν το SandFly είναι ενεργό, εκφωνείται το στοιχείο στο οποίο έχετε εστιάσει στην οθόνη.\n\nΣύρετε δεξιά για να μεταβείτε στο επόμενο στοιχείο και σύρετε αριστερά για να μεταβείτε στο προηγούμενο στοιχείο.\n\nΣύρετε τώρα δεξιά για να βρείτε το κουμπί Επόμενο.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Σύρετε τώρα δεξιά για να βρείτε το κουμπί Επόμενο</string>
   <string name="explore_by_touch_title">Σύρετε το δάχτυλό σας για εξερεύνηση</string>
   <string name="explore_by_touch_text">Μπορείτε επίσης να εστιάσετε σε κάποιο στοιχείο σύροντας το δάχτυλό σας κατά πλάτος της οθόνης.\n\nΔοκιμάστε το τώρα, αγγίζοντας την οθόνη και σύροντας προς την κάτω αριστερή γωνία, μέχρι να βρείτε το κουμπί Επόμενο.</string>
   <string name="scrolling_title">Κάντε κύλιση σύροντας προς τα πάνω ή προς τα κάτω με δύο δάχτυλα</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Ενώ πατάτε παρατεταμένα, πατήστε το κουμπί αύξησης ή μείωσης έντασης ήχου στην πλευρά της συσκευής.</string>
   <string name="adjusting_volume_tail">Θα ακούσετε τη νέα ένταση ήχου προσβασιμότητας μετά από μερικά δευτερόλεπτα.\n\nΔοκιμάστε να προσαρμόσετε τώρα την ένταση ήχου προσβασιμότητας.</string>
   <string name="menus_title">Χρησιμοποιήστε μενού και στοιχεία ελέγχου</string>
-  <string name="menus_talkback_menu_text">Το μενού του SandFly περιλαμβάνει ρυθμίσεις και στοιχεία ελέγχου που ενδέχεται να χρειάζεστε συχνά.\n\nΑνοίξτε τώρα το μενού του SandFly πατώντας στην οθόνη με τρία δάχτυλα.</string>
-  <string name="menus_talkback_menu_text_pre_r">Το μενού του SandFly περιλαμβάνει ρυθμίσεις και στοιχεία ελέγχου που ενδέχεται να χρειάζεστε συχνά.\n\nΑνοίξτε τώρα το μενού του SandFly σύροντας προς τα κάτω και έπειτα προς τα δεξιά.</string>
+  <string name="menus_sandfly_menu_text">Το μενού του SandFly περιλαμβάνει ρυθμίσεις και στοιχεία ελέγχου που ενδέχεται να χρειάζεστε συχνά.\n\nΑνοίξτε τώρα το μενού του SandFly πατώντας στην οθόνη με τρία δάχτυλα.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Το μενού του SandFly περιλαμβάνει ρυθμίσεις και στοιχεία ελέγχου που ενδέχεται να χρειάζεστε συχνά.\n\nΑνοίξτε τώρα το μενού του SandFly σύροντας προς τα κάτω και έπειτα προς τα δεξιά.</string>
   <string name="menus_selector_text">Αυτές οι συντομεύσεις μπορούν να σας βοηθήσουν για γρήγορη εναλλαγή ρυθμίσεων, όπως για εναλλαγή της πλοήγησης από χαρακτήρες σε λέξεις ή για αλλαγή της ταχύτητας ομιλίας του SandFly.\n\nΓια να αλλάξετε γρήγορα τα στοιχεία ελέγχου ανάγνωσης, σύρετε προς τα αριστερά ή προς τα δεξιά με τρία δάχτυλα.\n\nΑργότερα, θα μπορείτε να προσαρμόσετε το μενού και τα στοιχεία ελέγχου ανάγνωσης του SandFly από τις ρυθμίσεις του.</string>
   <string name="menus_selector_text_pre_r">Αυτές οι συντομεύσεις μπορούν να σας βοηθήσουν για γρήγορη εναλλαγή ρυθμίσεων, όπως για εναλλαγή της πλοήγησης από χαρακτήρες σε λέξεις ή για αλλαγή της ταχύτητας ομιλίας του SandFly.\n\nΓια να αλλάξετε γρήγορα τα στοιχεία ελέγχου ανάγνωσης, σύρετε προς τα κάτω και έπειτα προς τα επάνω.\n\nΑργότερα, θα μπορείτε να προσαρμόσετε το μενού και τα στοιχεία ελέγχου ανάγνωσης του SandFly από τις ρυθμίσεις του.</string>
   <string name="all_set_title">Όλα έτοιμα!</string>
   <string name="all_set_text">Είστε έτοιμοι να χρησιμοποιήσετε το SandFly.\n\nΣυνεχίστε να μαθαίνετε για άλλα θέματα ή διαβάστε αυτές τις πληροφορίες ανά πάσα στιγμή στις ρυθμίσεις του SandFly.</string>
-  <string name="talkback_tutorial_text">Σύρετε προς τα δεξιά για να επιλέξετε ένα θέμα. Για την καλύτερη δυνατή εμπειρία, ενεργοποιήστε το SandFly πριν ξεκινήσετε.</string>
+  <string name="sandfly_tutorial_text">Σύρετε προς τα δεξιά για να επιλέξετε ένα θέμα. Για την καλύτερη δυνατή εμπειρία, ενεργοποιήστε το SandFly πριν ξεκινήσετε.</string>
   <string name="basic_navigation_link_text">Βασική πλοήγηση</string>
   <string name="basic_navigation_link_subtext">Μετακινηθείτε μεταξύ στοιχείων, κάντε κύλιση, χρησιμοποιήστε μενού και πολλά άλλα</string>
   <string name="text_editing_link_text">Επεξεργασία κειμένου</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Κουμπί 3</string>
   <string name="button_4">Κουμπί 4</string>
   <string name="activated_view">Ενεργοποιήθηκε: %1$s</string>
-  <string name="talkback_inactive_title">Το SandFly είναι απενεργοποιημένο</string>
-  <string name="talkback_inactive_warning_message">Αυτός ο οδηγός λειτουργεί καλύτερα με ενεργό το SandFly. Μπορείτε να κάνετε αυτή την αλλαγή στις Ρυθμίσεις.\n\nΑν συνεχίσετε χωρίς να ενεργοποιήσετε το SandFly, ορισμένα τμήματα του οδηγού μπορεί να μην λειτουργούν με τον αναμενόμενο τρόπο.</string>
+  <string name="sandfly_inactive_title">Το SandFly είναι απενεργοποιημένο</string>
+  <string name="sandfly_inactive_warning_message">Αυτός ο οδηγός λειτουργεί καλύτερα με ενεργό το SandFly. Μπορείτε να κάνετε αυτή την αλλαγή στις Ρυθμίσεις.\n\nΑν συνεχίσετε χωρίς να ενεργοποιήσετε το SandFly, ορισμένα τμήματα του οδηγού μπορεί να μην λειτουργούν με τον αναμενόμενο τρόπο.</string>
   <string name="do_not_show_again_check_box">Να μην εμφανιστεί ξανά</string>
-  <string name="talkback_inactive_warning_positive_button">Συνέχεια ούτως ή άλλως</string>
-  <string name="talkback_inactive_go_to_settings_button">Μετάβαση στις Ρυθμίσεις</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Παραμονή στον οδηγό</string>
-  <string name="talkback_inactive_exit_tutorial_button">Έξοδος από τον οδηγό</string>
-  <string name="talkback_inactive_not_now_button">Όχι τώρα</string>
-  <string name="talkback_inactive_message_practice_gestures">Για να εξασκηθείτε στις κινήσεις, ενεργοποιήστε πρώτα το SandFly</string>
-  <string name="talkback_inactive_message_image_description">Για να δοκιμάσετε να λάβετε περιγραφές εικόνων, ενεργοποιήστε πρώτα το SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Κλείσιμο οδηγού</string>
+  <string name="sandfly_inactive_warning_positive_button">Συνέχεια ούτως ή άλλως</string>
+  <string name="sandfly_inactive_go_to_settings_button">Μετάβαση στις Ρυθμίσεις</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Παραμονή στον οδηγό</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Έξοδος από τον οδηγό</string>
+  <string name="sandfly_inactive_not_now_button">Όχι τώρα</string>
+  <string name="sandfly_inactive_message_practice_gestures">Για να εξασκηθείτε στις κινήσεις, ενεργοποιήστε πρώτα το SandFly</string>
+  <string name="sandfly_inactive_message_image_description">Για να δοκιμάσετε να λάβετε περιγραφές εικόνων, ενεργοποιήστε πρώτα το SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Κλείσιμο οδηγού</string>
   <string name="wear_training_welcome_paragraph">Όταν το SandFly είναι ενεργό, εκφωνείται το στοιχείο στο οποίο έχετε εστιάσει στην οθόνη.\n\nΣύρετε δεξιά για να μεταβείτε στο επόμενο στοιχείο. Σύρετε αριστερά για να μεταβείτε στο προηγούμενο στοιχείο.\n\nΣύρετε τώρα δεξιά μέχρι να βρείτε το επόμενο κουμπί.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Σύρετε προς τα επάνω ή προς τα κάτω με %1$d δάχτυλα.</string>
   <string name="wear_training_go_back_title">Επιστροφή</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Σύρετε προς τα δεξιά και μετά προς τα επάνω</string>
   <string name="wear_training_volume_down_title">Μείωση έντασης ήχου</string>
   <string name="wear_training_volume_down_text">Σύρετε προς τα δεξιά και μετά προς τα κάτω</string>
-  <string name="wear_training_open_talkback_menu_title">Άνοιγμα μενού SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">Για να ανοίξετε ρυθμίσεις και στοιχεία ελέγχου που ίσως χρειάζεστε συχνά, σύρετε προς τα κάτω και έπειτα δεξιά</string>
+  <string name="wear_training_open_sandfly_menu_title">Άνοιγμα μενού SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">Για να ανοίξετε ρυθμίσεις και στοιχεία ελέγχου που ίσως χρειάζεστε συχνά, σύρετε προς τα κάτω και έπειτα δεξιά</string>
   <string name="wear_training_typing_title">Πληκτρολόγηση</string>
   <string name="wear_training_typing_text1">Για εισαγωγή κειμένου με πληκτρολόγιο, μετακινήστε το δάχτυλό σας κατά μήκος των πλήκτρων. Όταν ακούσετε το επιθυμητό γράμμα, σηκώστε το δάχτυλο.</string>
   <string name="wear_training_typing_text2">Για να αποκρύψετε το πληκτρολόγιο και να ελέγξετε τα στοιχεία που έχετε εισαγάγει, σύρετε προς τα κάτω από το επάνω μέρος της οθόνης με 2 δάχτυλα.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Έξυπνη λειτουργία περιήγησης</string>
   <string name="summary_smart_browse_mode">Ενεργοποιεί ή απενεργοποιεί αυτόματα τη λειτουργία περιήγησης με βάση το στοιχείο στο οποίο βρίσκεστε. Αυτή η επιλογή συγχρονίζει την εστίαση εισόδου με την εστίαση του SandFly.</string>
   <string name="typing_echo_change_visual_feedback">Ηχώ φυσικού πληκτρολογίου: %1$s</string>
-  <string name="talkback_turn_off_title">Να απενεργοποιηθεί το SandFly;</string>
-  <string name="talkback_turn_off_button">Απενεργοποίηση</string>
-  <string name="talkback_keep_on_button">Διατήρηση ενεργοποίησης</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Να απενεργοποιηθεί το SandFly;</string>
+  <string name="sandfly_turn_off_button">Απενεργοποίηση</string>
+  <string name="sandfly_keep_on_button">Διατήρηση ενεργοποίησης</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Κλείσιμο</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Μηχανή κειμένου σε ομιλία</string>
     <string name="title_pref_system_tts_settings">Ρυθμίσεις κειμένου σε ομιλία του συστήματος</string>
     <string name="title_selector_switch_tts_engine">Μηχανή ομιλίας</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">Ρυθμίσεις SandFly και έπειτα Πλοήγηση</string>
     <string name="shortcut_reserved_for_vibration_watch">Δεσμευμένη για το Vibration Watch στις «Κινήσεις»</string>
     <string name="speech_control_ask_text">Μπορεί να εκφωνεί κείμενο με τη φωνή του SandFly. Μπορείτε να το αλλάξετε στις Ρυθμίσεις, Ομιλία, Εκφώνηση από άλλες εφαρμογές.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">Το SandFly είναι ενεργό. Πατήστε με 2 δάχτυλα στην οθόνη για 5 δευτερόλεπτα για απενεργοποίηση. Για να σταματήσετε την εμφάνιση αυτού του μηνύματος, απενεργοποιήστε την επιλογή Ρυθμίσεις SandFly &gt; Παύση και απενεργοποίηση &gt; Εμφάνιση οδηγιών για την απενεργοποίηση του SandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">Το SandFly είναι ενεργό. Πατήστε με 2 δάχτυλα στην οθόνη για 5 δευτερόλεπτα για απενεργοποίηση. Για να σταματήσετε την εμφάνιση αυτού του μηνύματος, απενεργοποιήστε την επιλογή Ρυθμίσεις SandFly &gt; Παύση και απενεργοποίηση &gt; Εμφάνιση οδηγιών για την απενεργοποίηση του SandFly.</string>
     <string name="tutorial_link">Ρυθμίσεις SandFly &gt; Βοήθεια και σχόλια &gt; Οδηγός SandFly</string>
     <string name="tutorial_link_tts">Ρυθμίσεις SandFly, έπειτα Βοήθεια και σχόλια, έπειτα Οδηγός SandFly</string>
   <string name="shortcut_add_to_clipboard">Προσθήκη στο πρόχειρο</string>

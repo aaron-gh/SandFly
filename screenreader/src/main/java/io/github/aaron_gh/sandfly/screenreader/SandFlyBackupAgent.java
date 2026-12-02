@@ -19,4 +19,4 @@ package io.github.aaron_gh.sandfly.screenreader;
 import android.app.backup.BackupAgentHelper;
 
 /** Persists TalkBack preferences to the cloud. */
-public class TalkBackBackupAgent extends BackupAgentHelper {}
+public class SandFlyBackupAgent extends BackupAgentHelper {}

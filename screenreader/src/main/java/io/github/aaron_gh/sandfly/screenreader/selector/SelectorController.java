@@ -33,9 +33,9 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.ServiceFlag.Actio
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.ServiceFlag.Action.ENABLE_FLAG;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency.LatencyAction.TOUCH_FOCUS_LATENCY_ACTION;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency.LatencyAction.TYPING_FOCUS_LATENCY_ACTION;
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.SELECTOR_ITEM_ACTION_OVERLAY;
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.SELECTOR_MENU_ITEM_OVERLAY_MULTI_FINGER;
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.SELECTOR_MENU_ITEM_OVERLAY_SINGLE_FINGER;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.SELECTOR_ITEM_ACTION_OVERLAY;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.SELECTOR_MENU_ITEM_OVERLAY_MULTI_FINGER;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.SELECTOR_MENU_ITEM_OVERLAY_SINGLE_FINGER;
 import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo.RESTORED_LAST_FOCUS;
 import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo.SCREEN_STATE_CHANGE;
 import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo.TOUCH_EXPLORATION;
@@ -82,20 +82,20 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.SpeechRate.Action;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI.Item;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI.Item;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerCommands;
 import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerNavigator;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKeyboardHost;
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder;
 import io.github.aaron_gh.sandfly.screenreader.UserInterface.UserInputEventListener;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
@@ -794,7 +794,7 @@ public class SelectorController implements UserInputEventListener {
   private final @Nullable PageScroller pageScroller;
   private final ActorState actorState;
   private final NodeMenuRuleCreator nodeMenuCreator;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
   private final SharedPreferences prefs;
   private final GestureShortcutMapping gestureMapping;
   @NonNull private final Compositor.TextComposer compositor;
@@ -983,7 +983,7 @@ public class SelectorController implements UserInputEventListener {
       @NonNull ActorState actorState,
       @NonNull AccessibilityFocusMonitor accessibilityFocusMonitor,
       @NonNull NodeMenuRuleCreator nodeMenuCreator,
-      @NonNull TalkBackAnalytics analytics,
+      @NonNull SandFlyAnalytics analytics,
       @NonNull GestureShortcutMapping gestureMapping,
       @NonNull Compositor.TextComposer compositor,
       @NonNull SelectorEventNotifier selectorEventNotifier,
@@ -1829,7 +1829,7 @@ public class SelectorController implements UserInputEventListener {
       // Keep current Search settings if it is screen restore focus. Assumption that search settings
       // is just set after screen search overlay is hidden.
       return focusActionInfo.initialFocusType != RESTORED_LAST_FOCUS
-          || !actorState.getFocusHistory().focusOnTalkBackUiBeforeWindowTransition()
+          || !actorState.getFocusHistory().focusOnSandFlyUiBeforeWindowTransition()
           || getCurrentSetting(context, prefs) != GRANULARITY_SEARCH;
     }
 
@@ -3063,7 +3063,7 @@ public class SelectorController implements UserInputEventListener {
         return;
       }
       case PUNCTUATION -> {
-        cycleSpeakPunctuationVerbosity(eventId, TalkBackAnalytics.TYPE_SELECTOR, isNext);
+        cycleSpeakPunctuationVerbosity(eventId, SandFlyAnalytics.TYPE_SELECTOR, isNext);
         return;
       }
       case EMOJI -> {
@@ -3309,7 +3309,7 @@ public class SelectorController implements UserInputEventListener {
     }
     if (setting == Setting.AI_ACTIONS) {
       AiActions.Action action = AiActions.current(context);
-      TalkBackService service = TalkBackService.getInstance();
+      SandFlyService service = SandFlyService.getInstance();
       if (action == null || service == null) {
         return false;
       }
@@ -3953,7 +3953,7 @@ public class SelectorController implements UserInputEventListener {
             prefs, res, R.string.pref_formatting_inline_key, R.bool.pref_formatting_inline_default);
     boolean toggleTextFormatting = !textFormattingOn;
     analytics.onManuallyChangeSetting(
-        res.getString(R.string.pref_formatting_inline_key), TalkBackAnalytics.TYPE_SELECTOR);
+        res.getString(R.string.pref_formatting_inline_key), SandFlyAnalytics.TYPE_SELECTOR);
     SharedPreferencesUtils.putBooleanPref(
         prefs, res, R.string.pref_formatting_inline_key, toggleTextFormatting);
     announceSetting(
@@ -3993,7 +3993,7 @@ public class SelectorController implements UserInputEventListener {
         SharedPreferencesUtils.getBooleanPref(
             prefs, res, R.string.pref_use_audio_focus_key, R.bool.pref_use_audio_focus_default);
     analytics.onManuallyChangeSetting(
-        res.getString(R.string.pref_use_audio_focus_key), TalkBackAnalytics.TYPE_SELECTOR);
+        res.getString(R.string.pref_use_audio_focus_key), SandFlyAnalytics.TYPE_SELECTOR);
     SharedPreferencesUtils.putBooleanPref(
         prefs, res, R.string.pref_use_audio_focus_key, !audioFocusOn);
     announceSetting(
@@ -4076,7 +4076,7 @@ public class SelectorController implements UserInputEventListener {
                       : R.string.template_accessibility_volume_change_increase,
                   percent);
           announceSetting(lastChangeAccessibilityEventId, displayText, getAdjustSelectedSettingGestures());
-          TalkBackUI.Item item =
+          SandFlyUI.Item item =
               value < prevValue
                   ? Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE
                   : Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE;
@@ -4104,7 +4104,7 @@ public class SelectorController implements UserInputEventListener {
               context.getString(
                   R.string.tb_template_percent, String.valueOf(accessibilityVolumePercent())));
       announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
-      TalkBackUI.Item item =
+      SandFlyUI.Item item =
           decreaseVolume
               ? Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM
               : Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM;
@@ -4307,7 +4307,7 @@ public class SelectorController implements UserInputEventListener {
 
   private void switchTellingTimeOnOrOff(EventId eventId) {
     analytics.onManuallyChangeSetting(
-        context.getString(R.string.pref_speak_time_key), TalkBackAnalytics.TYPE_SELECTOR);
+        context.getString(R.string.pref_speak_time_key), SandFlyAnalytics.TYPE_SELECTOR);
 
     boolean switchedValue =
         !SharedPreferencesUtils.getBooleanPref(
@@ -4636,7 +4636,7 @@ public class SelectorController implements UserInputEventListener {
   }
 
   private void showQuickMenuActionOverlay(
-      EventId eventId, CharSequence message, TalkBackUI.Item item) {
+      EventId eventId, CharSequence message, SandFlyUI.Item item) {
     if (actorState.getDimScreen().isDimmingEnabled()) {
       // No need to show the UI when the screen is dimming.
       return;

@@ -44,7 +44,7 @@ public class InputMethodMonitor {
     this.service = service;
   }
 
-  /** Hook for when the {@link TalkBackService} is resumed. */
+  /** Hook for when the {@link SandFlyService} is resumed. */
   public void onResumeInfrastructure() {
     service
         .getContentResolver()
@@ -55,7 +55,7 @@ public class InputMethodMonitor {
     updateActiveInputMethod();
   }
 
-  /** Hook for when the {@link TalkBackService} is suspended. */
+  /** Hook for when the {@link SandFlyService} is suspended. */
   public void onSuspendInfrastructure() {
     service.getContentResolver().unregisterContentObserver(contentObserver);
   }

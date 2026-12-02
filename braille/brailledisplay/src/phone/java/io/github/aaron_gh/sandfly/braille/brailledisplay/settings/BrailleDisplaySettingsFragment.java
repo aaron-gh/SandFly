@@ -62,7 +62,7 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib.Utils;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.settings.ConnectionDeviceActionButtonView.ActionButton;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BraillePreferenceUtils;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.settings.BrailleLanguagesActivity;
@@ -248,9 +248,9 @@ import androidx.preference.PreferenceFragmentCompat;
     OnPreferenceClickListener bannerButtonClickListener = null;
     if (!serviceEnabled) {
       bannerMessage =
-          getResources().getString(R.string.bd_preferences_banner_talkback_off_subtitle);
+          getResources().getString(R.string.bd_preferences_banner_sandfly_off_subtitle);
       bannerButtonText =
-          getResources().getString(R.string.bd_preferences_banner_talkback_off_button);
+          getResources().getString(R.string.bd_preferences_banner_sandfly_off_button);
       bannerButtonClickListener =
           v -> {
             Utils.launchAccessibilitySettings(getContext(), controllingService);
@@ -872,7 +872,7 @@ import androidx.preference.PreferenceFragmentCompat;
           if (!scannedDevicesCache.contains(device)
               && PersistentStorage.getRememberedDevices(getContext()).stream()
                   .noneMatch(pair -> pair.second.equals(device.address()))) {
-            BrailleCommonTalkBackSpeaker.getInstance()
+            BrailleCommonSandFlySpeaker.getInstance()
                 .speak(getString(R.string.bd_new_device_found_announcement));
           }
           // Cache scanned devices for finding new added device next time.

@@ -36,7 +36,7 @@ import androidx.preference.PreferenceFragmentCompat;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteDialogPreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity.SandFlySubSettings;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
@@ -108,7 +108,7 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
       dialogFragment.show(fragment.getParentFragmentManager(), preference.getKey());
       return;
     }
-    Intent intent = new Intent(fragment.getContext(), TalkBackSubSettings.class);
+    Intent intent = new Intent(fragment.getContext(), SandFlySubSettings.class);
     intent.putExtra(FRAGMENT_NAME, GesturePreferenceFragmentCompat.class.getCanonicalName());
     intent.putExtra(
         FRAGMENT_ARGS, GesturePreferenceFragmentCompat.createBundleForFragmentArguments(preference));
@@ -200,7 +200,7 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     // returns "TALKBACK_BREAKOUT" if targetText is "LOCAL_BREAKOUT"
     if (TextUtils.equals(
         targetValue, getContext().getString(R.string.shortcut_value_local_breakout))) {
-      return getContext().getString(R.string.shortcut_value_talkback_breakout);
+      return getContext().getString(R.string.shortcut_value_sandfly_breakout);
     }
     // returns "SHOW_CUSTOM_ACTIONS" if targetText is "EDITING"
     if (TextUtils.equals(targetValue, getContext().getString(R.string.shortcut_value_editing))) {

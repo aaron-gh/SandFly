@@ -25,7 +25,7 @@ import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Actio
 import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.TOUCH_NOTHING;
 import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.TOUCH_START;
 import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.TOUCH_UNFOCUSED_NODE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GESTURE_LIFT_TO_TYPE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GESTURE_LIFT_TO_TYPE;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_INPUT_DESCRIBE_NODE;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
@@ -46,7 +46,7 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.radial.RadialMenuController;
 import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchRegions;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
@@ -289,13 +289,13 @@ public class FocusProcessorForTapAndTouchExploration {
   // The item a tap activates when the touch ends, found by that touch exploration.
   @Nullable private AccessibilityNodeInfoCompat tapToActivateNode;
   private final Context context;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
   private final boolean splitTapEverywhere;
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // Contstructor methods
 
-  public FocusProcessorForTapAndTouchExploration(Context context, TalkBackAnalytics analytics) {
+  public FocusProcessorForTapAndTouchExploration(Context context, SandFlyAnalytics analytics) {
     this.context = context;
     this.analytics = analytics;
     this.splitTapEverywhere =

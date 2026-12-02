@@ -32,7 +32,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager.State
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 
 /**
@@ -159,7 +159,7 @@ class ModelDownloadService : Service() {
     PendingIntent.getActivity(
       this,
       0,
-      Intent(this, TalkBackPreferencesActivity::class.java)
+      Intent(this, SandFlyPreferencesActivity::class.java)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, OnDeviceAiFragment::class.java.name)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
       PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,

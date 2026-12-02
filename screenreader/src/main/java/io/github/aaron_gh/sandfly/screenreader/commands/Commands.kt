@@ -31,8 +31,8 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.NavigationGestureActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.Zoom
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut as Key
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut as Key
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerCommands
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.TileCommands
@@ -44,7 +44,7 @@ import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHostFactory
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlCommands
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLists
 import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SettingsUtils
@@ -79,8 +79,8 @@ object Commands {
   class Command(
     val value: String,
     val label: String,
-    val keyboardAction: TalkBackPhysicalKeyboardShortcut?,
-    val secondKeyboardAction: TalkBackPhysicalKeyboardShortcut? = null,
+    val keyboardAction: SandFlyPhysicalKeyboardShortcut?,
+    val secondKeyboardAction: SandFlyPhysicalKeyboardShortcut? = null,
   ) {
     /** Returns the key under which the key combo model keeps this command's keyboard shortcut. */
     fun keyboardKey(context: Context): String =
@@ -97,12 +97,12 @@ object Commands {
 
   /** Returns the value of the command performed by the keyboard [action]. */
   @JvmStatic
-  fun keyboardValue(context: Context, action: TalkBackPhysicalKeyboardShortcut): String =
+  fun keyboardValue(context: Context, action: SandFlyPhysicalKeyboardShortcut): String =
     KEYBOARD_PREFIX + action.getKey(context.resources)
 
   /** Returns the keyboard action that the command saved as [value] runs, or null. */
   @JvmStatic
-  fun keyboardActionOf(context: Context, value: String?): TalkBackPhysicalKeyboardShortcut? {
+  fun keyboardActionOf(context: Context, value: String?): SandFlyPhysicalKeyboardShortcut? {
     if (value == null || !value.startsWith(KEYBOARD_PREFIX)) {
       return null
     }
@@ -111,21 +111,21 @@ object Commands {
       return Key.OPEN_MANAGE_KEYBOARD_SHORTCUTS
     }
     val action =
-      TalkBackPhysicalKeyboardShortcut.getActionFromKey(
+      SandFlyPhysicalKeyboardShortcut.getActionFromKey(
         context.resources,
         value.substring(KEYBOARD_PREFIX.length),
       )
     return if (action == Key.ACTION_UNKNOWN) null else action
   }
 
-  @Volatile private var keyboardActions: Map<String, TalkBackPhysicalKeyboardShortcut>? = null
+  @Volatile private var keyboardActions: Map<String, SandFlyPhysicalKeyboardShortcut>? = null
 
   /**
    * Returns the keyboard action that runs the command saved as [value], whether the command has a
    * keyboard action of its own or only the keyboard code performs it, or null.
    */
   @JvmStatic
-  fun keyboardActionFor(context: Context, value: String): TalkBackPhysicalKeyboardShortcut? {
+  fun keyboardActionFor(context: Context, value: String): SandFlyPhysicalKeyboardShortcut? {
     keyboardActionOf(context, value)?.let {
       return it
     }
@@ -139,14 +139,14 @@ object Commands {
     return actions[value]
   }
 
-  @Volatile private var actionValues: Map<TalkBackPhysicalKeyboardShortcut, String>? = null
+  @Volatile private var actionValues: Map<SandFlyPhysicalKeyboardShortcut, String>? = null
 
   /**
    * Returns the value of the command that the keyboard [action] runs: the command that has it as
    * its keyboard action or second keyboard action, otherwise the keyboard action's own command.
    */
   @JvmStatic
-  fun valueOfKeyboardAction(context: Context, action: TalkBackPhysicalKeyboardShortcut): String {
+  fun valueOfKeyboardAction(context: Context, action: SandFlyPhysicalKeyboardShortcut): String {
     val values =
       actionValues
         ?: categoriesWithoutApps(context)
@@ -318,7 +318,7 @@ object Commands {
         return it.label
       }
     }
-    val action = TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)
+    val action = SandFlyPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)
     return if (action == Key.ACTION_UNKNOWN) null else action.getDescription(context.resources)
   }
 
@@ -382,7 +382,7 @@ object Commands {
     private fun gesture(
       @StringRes valueRes: Int,
       @StringRes labelRes: Int,
-      keyboard: TalkBackPhysicalKeyboardShortcut? = null,
+      keyboard: SandFlyPhysicalKeyboardShortcut? = null,
       available: Boolean = true,
     ) {
       if (available) {
@@ -391,7 +391,7 @@ object Commands {
     }
 
     /** Adds a command only the keyboard code performs. */
-    private fun keyboard(action: TalkBackPhysicalKeyboardShortcut, available: Boolean = true) {
+    private fun keyboard(action: SandFlyPhysicalKeyboardShortcut, available: Boolean = true) {
       if (available) {
         commands.add(
           Command(
@@ -560,8 +560,8 @@ object Commands {
         gesture(R.string.shortcut_value_text_entities, R.string.title_text_entities)
         gesture(R.string.shortcut_value_label, R.string.title_labeling_show_or_hide_controls)
         gesture(
-          R.string.shortcut_value_talkback_breakout,
-          R.string.shortcut_talkback_breakout,
+          R.string.shortcut_value_sandfly_breakout,
+          R.string.shortcut_sandfly_breakout,
           Key.SHOW_GLOBAL_CONTEXT_MENU,
         )
         gesture(
@@ -1095,7 +1095,7 @@ object Commands {
           R.string.shortcut_value_voice_commands,
           R.string.shortcut_voice_commands,
           Key.OPEN_VOICE_COMMANDS,
-          available = TalkbackFeatureSupport.supportSpeechRecognize(),
+          available = SandFlyFeatureSupport.supportSpeechRecognize(),
         )
       }
 
@@ -1292,9 +1292,9 @@ object Commands {
     private fun sandFly() =
       category(R.string.commands_category_sandfly) {
         gesture(
-          R.string.shortcut_value_pause_backtalk,
-          R.string.title_pause_backtalk,
-          Key.PAUSE_OR_RESUME_BACKTALK,
+          R.string.shortcut_value_pause_sandfly,
+          R.string.title_pause_sandfly,
+          Key.PAUSE_OR_RESUME_SANDFLY,
         )
         gesture(
           R.string.shortcut_value_show_hide_screen,
@@ -1361,8 +1361,8 @@ object Commands {
         gesture(R.string.shortcut_value_toggle_scripts, R.string.shortcut_toggle_scripts)
         gesture(R.string.shortcut_value_script_commands, R.string.shortcut_script_commands)
         gesture(R.string.shortcut_value_verbosity_settings, R.string.title_pref_selector_verbosity)
-        gesture(R.string.shortcut_value_turn_off_sandfly, R.string.turn_off_talkback)
-        keyboard(Key.OPEN_TALKBACK_SETTINGS)
+        gesture(R.string.shortcut_value_turn_off_sandfly, R.string.turn_off_sandfly)
+        keyboard(Key.OPEN_SANDFLY_SETTINGS)
         keyboard(Key.OPEN_MANAGE_KEYBOARD_SHORTCUTS)
         gesture(R.string.shortcut_value_tutorial, R.string.shortcut_tutorial, Key.SHOW_TUTORIAL)
         gesture(
@@ -1558,7 +1558,7 @@ object Commands {
   }
 
   /** The second keyboard actions of keyboard actions, which do the same with other keys. */
-  private val SECOND_KEYS: Map<TalkBackPhysicalKeyboardShortcut?, TalkBackPhysicalKeyboardShortcut> =
+  private val SECOND_KEYS: Map<SandFlyPhysicalKeyboardShortcut?, SandFlyPhysicalKeyboardShortcut> =
     mapOf(
       Key.NAVIGATE_NEXT_PARAGRAPH to Key.NAVIGATE_NEXT_PARAGRAPH_EXTRA,
       Key.NAVIGATE_PREVIOUS_PARAGRAPH to Key.NAVIGATE_PREVIOUS_PARAGRAPH_EXTRA,
@@ -1567,7 +1567,7 @@ object Commands {
     )
 
   /** The keyboard actions that move to the same items as navigation gesture actions. */
-  private val NAVIGATION_KEYS: Map<String, TalkBackPhysicalKeyboardShortcut> =
+  private val NAVIGATION_KEYS: Map<String, SandFlyPhysicalKeyboardShortcut> =
     buildMap {
       fun pair(name: String, keyName: String = name) {
         put("NEXT_$name", Key.valueOf("NAVIGATE_NEXT_$keyName"))

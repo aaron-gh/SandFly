@@ -23,12 +23,12 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import androidx.preference.Preference;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Touch: how touching the screen focuses and activates items. */
-public class TouchActivationFragment extends TalkBackLatencyReductionPreferenceFragment {
+public class TouchActivationFragment extends SandFlyLatencyReductionPreferenceFragment {
 
   public TouchActivationFragment() {
     super(R.xml.touch_activation_preferences, R.string.title_pref_touch);
@@ -86,7 +86,7 @@ public class TouchActivationFragment extends TalkBackLatencyReductionPreferenceF
       return;
     }
     boolean touchExploration =
-        TalkBackService.isServiceActive()
+        SandFlyService.isServiceActive()
             ? isTouchExplorationEnabled(context.getContentResolver())
             : SharedPreferencesUtils.getBooleanPref(
                 SharedPreferencesUtils.getSharedPreferences(context),

@@ -83,7 +83,7 @@ public class NodeMenuRuleProcessor implements NodeMenuProvider {
    * @param itemOrder The itemOrder to decide which rule for the node with which to populate the
    *     menu.
    */
-  public void prepareTalkbackMenuForNode(
+  public void prepareSandFlyMenuForNode(
       ContextMenu menu, AccessibilityNodeInfoCompat node, int itemId, int titleId, int itemOrder) {
     if (node == null) {
       return;

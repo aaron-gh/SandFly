@@ -271,7 +271,7 @@ public final class NodePathDescription {
   private static boolean canReadAhead(AccessibilityNodeInfoCompat node) {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         && node.getWindowId() >= 0
-        && !PackageManagerUtils.isTalkBackPackage(node.getPackageName());
+        && !PackageManagerUtils.isSandFlyPackage(node.getPackageName());
   }
 
   /**

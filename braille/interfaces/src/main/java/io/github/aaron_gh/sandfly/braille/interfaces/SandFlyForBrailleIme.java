@@ -24,12 +24,12 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
 
 /** Exposes some TalkBack behavior to BrailleIme. */
-public interface TalkBackForBrailleIme {
+public interface SandFlyForBrailleIme {
 
   /** Returns the callback of BrailleIme to TalkBack. */
-  interface BrailleImeForTalkBackProvider {
+  interface BrailleImeForSandFlyProvider {
     /** A reference to the active Braille IME if any. */
-    BrailleImeForTalkBack getBrailleImeForTalkBack();
+    BrailleImeForSandFly getBrailleImeForSandFly();
   }
 
   /** TalkBack service status. */
@@ -116,10 +116,10 @@ public interface TalkBackForBrailleIme {
   void resetGranularity();
 
   /** Provides BrailleIme callback provider to TalkBack. */
-  BrailleImeForTalkBackProvider getBrailleImeForTalkBackProvider();
+  BrailleImeForSandFlyProvider getBrailleImeForSandFlyProvider();
 
   /** Sets BrailleIme callback provider. */
-  void setBrailleImeForTalkBack(BrailleImeForTalkBack brailleImeForTalkBack);
+  void setBrailleImeForSandFly(BrailleImeForSandFly brailleImeForSandFly);
 
   /** Creates {@link FocusFinder} instance. */
   FocusFinder createFocusFinder();

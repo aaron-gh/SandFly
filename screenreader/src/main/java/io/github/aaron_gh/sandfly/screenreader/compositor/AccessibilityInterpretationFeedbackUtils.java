@@ -73,7 +73,7 @@ public final class AccessibilityInterpretationFeedbackUtils {
      * Wrap the text with user preferred locale changed using language switcher, with an exception
      * for all talkback created events. As talkback text is always in the system language.
      */
-    if (PackageManagerUtils.isTalkBackPackage(interpretation.getPackageName())) {
+    if (PackageManagerUtils.isSandFlyPackage(interpretation.getPackageName())) {
       return traversedText;
     }
     return (traversedText == null) ? "" : LocaleUtils.wrapWithLocaleSpan(traversedText, locale);

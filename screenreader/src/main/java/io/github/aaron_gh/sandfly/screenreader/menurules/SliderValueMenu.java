@@ -23,7 +23,7 @@ import android.view.Menu;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.SliderSteps;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
@@ -77,8 +77,8 @@ public class SliderValueMenu implements NodeMenu {
     item.setOnMenuItemClickListener(
         menuItem -> {
           // The window is an accessibility overlay only when it is made from the service.
-          @Nullable TalkBackService service = TalkBackService.getInstance();
-          Context dialogContext = (context instanceof TalkBackService || service == null) ? context : service;
+          @Nullable SandFlyService service = SandFlyService.getInstance();
+          Context dialogContext = (context instanceof SandFlyService || service == null) ? context : service;
           // The range may have changed since the menu was made.
           if (node.refresh() && accept(dialogContext, node)) {
             new SliderValueDialog(dialogContext, pipeline, node).show();

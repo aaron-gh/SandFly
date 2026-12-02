@@ -259,10 +259,10 @@ public class TrainingFragment extends Fragment {
     }
 
     View view = content.createView(inflater, container, getContext(), data);
-    content.setRequestDisableTalkBack(
+    content.setRequestDisableSandFly(
         () -> {
           try {
-            ((TrainingActivity) getActivity()).onRequestDisableTalkBack();
+            ((TrainingActivity) getActivity()).onRequestDisableSandFly();
           } catch (InterruptedException e) {
             throw new VerifyException(e);
           }

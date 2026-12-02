@@ -89,7 +89,7 @@ public class TvTutorialInitiator {
       return null;
     }
 
-    return TrainingConfig.builder(R.string.talkback_tutorial_title)
+    return TrainingConfig.builder(R.string.training_tutorial_title)
         .addPages(
             getDefaultPageBuilders(context, vendorConfig)
                 .values()

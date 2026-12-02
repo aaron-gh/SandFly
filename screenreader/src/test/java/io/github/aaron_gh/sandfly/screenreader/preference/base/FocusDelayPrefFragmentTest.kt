@@ -21,7 +21,7 @@ import android.os.Looper
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
@@ -43,7 +43,7 @@ import org.robolectric.shadows.ShadowDialog
 class FocusDelayPrefFragmentTest {
   private val context = RuntimeEnvironment.getApplication()
   private val prefs by lazy { SharedPreferencesUtils.getSharedPreferences(context) }
-  private var controller: ActivityController<TalkBackPreferencesActivity.TalkBackSubSettings>? = null
+  private var controller: ActivityController<SandFlyPreferencesActivity.SandFlySubSettings>? = null
 
   @After
   fun tearDown() {
@@ -94,9 +94,9 @@ class FocusDelayPrefFragmentTest {
 
     FormFactorUtils.initialize(context)
     val intent =
-      Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+      Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, TouchActivationFragment::class.java.name)
-    controller = Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent).setup()
+    controller = Robolectric.buildActivity(SandFlyPreferencesActivity.SandFlySubSettings::class.java, intent).setup()
     shadowOf(Looper.getMainLooper()).idle()
     val touchFragment = controller!!.get().supportFragmentManager.fragments.filterIsInstance<TouchActivationFragment>().single()
     val singleTap = touchFragment.findPreference<Preference>(context.getString(R.string.pref_single_tap_key))!!
@@ -109,9 +109,9 @@ class FocusDelayPrefFragmentTest {
   private fun launchFocusDelayFragment(): FocusDelayPrefFragment {
     FormFactorUtils.initialize(context)
     val intent =
-      Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+      Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, FocusDelayPrefFragment::class.java.name)
-    controller = Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent).setup()
+    controller = Robolectric.buildActivity(SandFlyPreferencesActivity.SandFlySubSettings::class.java, intent).setup()
     shadowOf(Looper.getMainLooper()).idle()
     return controller!!.get().supportFragmentManager.fragments.filterIsInstance<FocusDelayPrefFragment>().single()
   }

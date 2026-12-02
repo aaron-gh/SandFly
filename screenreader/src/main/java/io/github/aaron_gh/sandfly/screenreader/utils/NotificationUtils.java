@@ -39,7 +39,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /** Utility class for notification */
 public class NotificationUtils {
 
-  private static final String TALKBACK_CHANNEL_ID = "TalkBackChannel";
+  private static final String SANDFLY_CHANNEL_ID = "TalkBackChannel";
 
   /**
    * Sets up {@link NotificationChannel} for TalkBack notifications.
@@ -52,11 +52,11 @@ public class NotificationUtils {
           (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
       NotificationChannel notificationChannel =
           new NotificationChannel(
-              TALKBACK_CHANNEL_ID,
-              context.getString(R.string.talkback_notification_channel_name),
+              SANDFLY_CHANNEL_ID,
+              context.getString(R.string.sandfly_notification_channel_name),
               NotificationManager.IMPORTANCE_HIGH);
       notificationChannel.setDescription(
-          context.getString(R.string.talkback_notification_channel_description));
+          context.getString(R.string.sandfly_notification_channel_description));
       notificationChannel.setSound(null, null);
       notificationManager.createNotificationChannel(notificationChannel);
     }
@@ -109,7 +109,7 @@ public class NotificationUtils {
   /** Retrieves default {@link NotificationCompat.Builder} for Android Accessibility Suite. */
   public static NotificationCompat.Builder createDefaultNotificationBuilder(Context context) {
     setupNotificationChannel(context);
-    return new NotificationCompat.Builder(context, TALKBACK_CHANNEL_ID)
+    return new NotificationCompat.Builder(context, SANDFLY_CHANNEL_ID)
         .setSmallIcon(R.drawable.quantum_gm_ic_accessibility_new_vd_theme_24);
   }
 
@@ -150,7 +150,7 @@ public class NotificationUtils {
     @Nullable NotificationChannel channel =
         notificationManager == null
             ? null
-            : notificationManager.getNotificationChannel(TALKBACK_CHANNEL_ID);
+            : notificationManager.getNotificationChannel(SANDFLY_CHANNEL_ID);
     // A channel not created yet is created with high importance with the first notification.
     return channel == null || channel.getImportance() != NotificationManager.IMPORTANCE_NONE;
   }

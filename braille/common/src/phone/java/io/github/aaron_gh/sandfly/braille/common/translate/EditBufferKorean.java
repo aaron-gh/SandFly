@@ -58,7 +58,7 @@ import io.github.aaron_gh.sandfly.braille.common.BrailleCommonLog;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 import io.github.aaron_gh.sandfly.braille.common.R;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
@@ -71,15 +71,15 @@ import java.util.Objects;
 public class EditBufferKorean extends EditBufferUnContracted {
   private static final String TAG = "EditBufferKorean";
   private final Context context;
-  private final TalkBackSpeaker talkBack;
+  private final SandFlySpeaker sandFly;
   private final HashMap<String, String> previousResultMap;
   private boolean numericMode = false;
 
   public EditBufferKorean(
-      Context context, BrailleTranslator brailleTranslator, TalkBackSpeaker talkBack) {
-    super(context, brailleTranslator, talkBack);
+      Context context, BrailleTranslator brailleTranslator, SandFlySpeaker sandFly) {
+    super(context, brailleTranslator, sandFly);
     this.context = context;
-    this.talkBack = talkBack;
+    this.sandFly = sandFly;
     this.previousResultMap = new HashMap<>();
     loadCompletedHangul(context);
   }
@@ -93,7 +93,7 @@ public class EditBufferKorean extends EditBufferUnContracted {
       BrailleCommonLog.d(TAG, "numericMode = true by getNumeric().equals(brailleCharacter)");
     }
     String speak = getSpeakableAnnouncement(brailleCharacter);
-    talkBack.speak(speak, TalkBackSpeaker.AnnounceType.INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH);
+    sandFly.speak(speak, SandFlySpeaker.AnnounceType.INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH);
     String result = getAppendResult(brailleCharacter);
     String input = "";
     if (!TextUtils.isEmpty(result)) {
@@ -126,9 +126,9 @@ public class EditBufferKorean extends EditBufferUnContracted {
     holdings.remove(holdings.size() - 1);
     String speak = getSpeakableAnnouncement(deleted);
     if (!TextUtils.isEmpty(speak)) {
-      talkBack.speak(
+      sandFly.speak(
           context.getString(R.string.read_out_deleted, speak),
-          TalkBackSpeaker.AnnounceType.INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH);
+          SandFlySpeaker.AnnounceType.INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH);
     }
     if (!holdings.isEmpty()) {
       BrailleCharacter b = holdings.get(holdings.size() - 1);

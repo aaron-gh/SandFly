@@ -33,7 +33,7 @@ import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity;
 import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils;
 import io.github.aaron_gh.sandfly.screenreader.training.OnboardingInitiator;
@@ -82,7 +82,7 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
         }
       };
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final TelephonyManager telephonyManager;
   private final boolean supportTelephony;
   private final List<CallStateChangedListener> callStateChangedListeners = new ArrayList<>();
@@ -90,7 +90,7 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
   private int lastCallState;
   @VisibleForTesting boolean isStarted;
 
-  public CallStateMonitor(TalkBackService context) {
+  public CallStateMonitor(SandFlyService context) {
     service = context;
     supportTelephony =
         service.getPackageManager().hasSystemFeature(PackageManager.FEATURE_TELEPHONY);
@@ -99,7 +99,7 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
 
   @Override
   public void onReceiveIntent(Intent intent) {
-    if (!TalkBackService.isServiceActive()) {
+    if (!SandFlyService.isServiceActive()) {
       LogUtils.w(TAG, "Service not initialized during " + "broadcast.");
       return;
     }
@@ -172,7 +172,7 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
 
   /**
    * Requests phone permission for TalkBack. It shows a dialog UI when {@link
-   * TalkBackService#resumeInfrastructure()} is called or TalkBack tutorial is finished at the first
+   * SandFlyService#resumeInfrastructure()} is called or TalkBack tutorial is finished at the first
    * time.
    *
    * @param prefs Shared preferences from which to obtain the value

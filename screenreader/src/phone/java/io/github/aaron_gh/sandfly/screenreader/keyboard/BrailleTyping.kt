@@ -23,7 +23,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils
 import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer
@@ -53,7 +53,7 @@ internal class BrailleTyping(
   /** Makes the edit buffer of the braille table in use, or null. Replaced in tests. */
   private val createBuffer: (Context) -> EditBuffer? = ::defaultBuffer,
   /** The edit buffer's speech. Replaced in tests. */
-  private val speaker: TalkBackSpeaker = HostSpeaker,
+  private val speaker: SandFlySpeaker = HostSpeaker,
 ) {
   private val keys = BrailleKeys()
 
@@ -132,7 +132,7 @@ internal class BrailleTyping(
         speaker.speak(
           if (built == 0) context.getString(R.string.braille_input_no_dots)
           else BrailleTranslateUtils.getDotsText(context.resources, cell(built)),
-          TalkBackSpeaker.AnnounceType.INTERRUPT,
+          SandFlySpeaker.AnnounceType.INTERRUPT,
         )
       }
       return true
@@ -155,7 +155,7 @@ internal class BrailleTyping(
         if (keys.clearPending()) {
           speaker.speak(
             context.getString(R.string.braille_input_no_dots),
-            TalkBackSpeaker.AnnounceType.INTERRUPT,
+            SandFlySpeaker.AnnounceType.INTERRUPT,
           )
           return true
         }
@@ -241,7 +241,7 @@ internal class BrailleTyping(
   }
 
   /** Speaks through SandFly, as the braille keyboard's speech does. */
-  private object HostSpeaker : TalkBackSpeaker {
+  private object HostSpeaker : SandFlySpeaker {
     override fun speak(text: CharSequence, delayMs: Int, speakOptions: SpeakOptions) {
       SandFlyKeyboardHost.speak(text, delayMs, speakOptions)
     }

@@ -20,7 +20,7 @@ import android.util.Log
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
- * Whether gesture recognition is logged, with the BacktalkGesture tag: when Developer settings >
+ * Whether gesture recognition is logged, with the SandFlyGesture tag: when Developer settings >
  * Log output level is Debug or Verbose, so that a problem report's log shows how a user's gestures
  * were recognized. The published builds are debug builds, so BuildConfig.DEBUG can't decide it.
  */

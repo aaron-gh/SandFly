@@ -32,15 +32,15 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.TwoStatePreference;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.HatsRequesterViewModel;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity.HatsRequesterViewModel;
 import io.github.aaron_gh.sandfly.screenreader.HatsSurveyRequester;
 import io.github.aaron_gh.sandfly.screenreader.HelpAndFeedbackUtils;
 import io.github.aaron_gh.sandfly.screenreader.NotificationActivity;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.distribution.Distribution;
 import io.github.aaron_gh.sandfly.screenreader.backup.SettingsBackup;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackExitController;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyExitController;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.PreferenceActionHelper.WebPage;
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
@@ -62,20 +62,20 @@ import io.github.aaron_gh.sandfly.utils.monitor.InputDeviceMonitor;
 import java.util.Optional;
 
 /** Fragment that holds the preference of Talkback settings. */
-public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
+public class SandFlyPreferenceFragment extends SandFlyBaseFragment {
   private Context context;
   private SharedPreferences prefs;
   private SettingsMetricStore settingsMetricStore;
 
   private Optional<HatsSurveyRequester> hatsSurveyRequester;
 
-  public TalkBackPreferenceFragment() {
+  public SandFlyPreferenceFragment() {
     super(R.xml.preferences);
   }
 
   @Override
   public CharSequence getTitle() {
-    return getText(R.string.talkback_preferences_title);
+    return getText(R.string.sandfly_preferences_title);
   }
 
   /**
@@ -195,7 +195,7 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     updateTtsOverlay();
 
     // Disable watermark when user enters TalkBack settings.
-    disableTalkBackExitWatermark();
+    disableSandFlyExitWatermark();
   }
 
   @Override
@@ -312,14 +312,14 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     }
   }
 
-  private void disableTalkBackExitWatermark() {
-    TalkBackService service = TalkBackService.getInstance();
+  private void disableSandFlyExitWatermark() {
+    SandFlyService service = SandFlyService.getInstance();
     if (service == null) {
       return;
     }
-    TalkBackExitController talkBackExitController = service.getTalkBackExitController();
-    if (talkBackExitController != null && talkBackExitController.isTalkBackExitWatermarkShown()) {
-      talkBackExitController.disableTalkBackExitWatermark(service);
+    SandFlyExitController sandFlyExitController = service.getSandFlyExitController();
+    if (sandFlyExitController != null && sandFlyExitController.isSandFlyExitWatermarkShown()) {
+      sandFlyExitController.disableSandFlyExitWatermark(service);
     }
   }
 

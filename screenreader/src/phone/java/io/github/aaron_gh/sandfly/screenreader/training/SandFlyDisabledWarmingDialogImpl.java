@@ -25,14 +25,14 @@ import android.view.View;
 import android.widget.CheckBox;
 import android.widget.TextView;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.TalkBackDisabledWarmingDialog;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.SandFlyDisabledWarmingDialog;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingUtils;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import java.util.List;
 import java.util.function.Consumer;
 
 /** Provides the warming dialog shown in the tutorial page when TalkBack is disabled. */
-public class TalkBackDisabledWarmingDialogImpl implements TalkBackDisabledWarmingDialog {
+public class SandFlyDisabledWarmingDialogImpl implements SandFlyDisabledWarmingDialog {
 
   @Override
   public void show(FragmentActivity fragmentActivity, Consumer<Boolean> checkBoxConsumer) {
@@ -44,23 +44,23 @@ public class TalkBackDisabledWarmingDialogImpl implements TalkBackDisabledWarmin
     doNotShowAgainCheckBox.setOnCheckedChangeListener(
         (buttonView, isChecked) -> checkBoxConsumer.accept(isChecked));
     TextView contentTextView = root.findViewById(R.id.dialog_content);
-    contentTextView.setText(R.string.talkback_inactive_warning_message);
+    contentTextView.setText(R.string.sandfly_inactive_warning_message);
 
     A11yAlertDialogWrapper.materialDialogBuilder(
             fragmentActivity, fragmentActivity.getSupportFragmentManager())
         .setView(root)
-        .setTitle(R.string.talkback_inactive_title)
+        .setTitle(R.string.sandfly_inactive_title)
         .setCancelable(true)
         .setNegativeButton(
-            R.string.talkback_inactive_go_to_settings_button,
-            (dialog, which) -> lunchTalkBackSettingsIfAvailable(fragmentActivity))
-        .setPositiveButton(R.string.talkback_inactive_warning_positive_button, null)
+            R.string.sandfly_inactive_go_to_settings_button,
+            (dialog, which) -> lunchSandFlySettingsIfAvailable(fragmentActivity))
+        .setPositiveButton(R.string.sandfly_inactive_warning_positive_button, null)
         .create()
         .show();
   }
 
-  private void lunchTalkBackSettingsIfAvailable(FragmentActivity fragmentActivity) {
-    Intent intent = TrainingUtils.getAccessibilitySettingsAndHighLightTalkBackIntent();
+  private void lunchSandFlySettingsIfAvailable(FragmentActivity fragmentActivity) {
+    Intent intent = TrainingUtils.getAccessibilitySettingsAndHighLightSandFlyIntent();
     PackageManager pm = fragmentActivity.getPackageManager();
     List<ResolveInfo> activities = pm.queryIntentActivities(intent, 0);
     if (!activities.isEmpty()) {

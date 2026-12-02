@@ -23,7 +23,7 @@ import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsIndex
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 
@@ -220,7 +220,7 @@ class SettingsProfileFragment : NotificationCodeFragment(R.string.title_pref_set
       if (!isAdded || said == null) return@startEditing
       listView?.announceForAccessibility(said)
       if (SettingsProfiles.editing() == profile.id) {
-        startActivity(Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java))
+        startActivity(Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java))
       }
     }
   }

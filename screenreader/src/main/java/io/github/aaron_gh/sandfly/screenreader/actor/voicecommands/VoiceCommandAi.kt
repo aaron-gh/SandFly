@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.actor.voicecommands
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import org.json.JSONException
 import org.json.JSONObject
@@ -131,7 +131,7 @@ object VoiceCommandAi {
 
   /** The texts of the visible items in the active window, from the top. Off the main thread. */
   @JvmStatic
-  fun screenItems(service: TalkBackService): List<String> {
+  fun screenItems(service: SandFlyService): List<String> {
     val window =
       service.windows.firstOrNull { it.isActive && it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY }
         ?: return emptyList()

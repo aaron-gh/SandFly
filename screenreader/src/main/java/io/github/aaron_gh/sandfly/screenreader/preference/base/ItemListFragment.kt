@@ -49,7 +49,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
  * and is hidden while none of them is in the list. The other settings are listed under Options.
  */
 abstract class ItemListFragment(xmlResId: Int) :
-  TalkbackBaseFragment(xmlResId), SettingsSearch.FoundKey {
+  SandFlyBaseFragment(xmlResId), SettingsSearch.FoundKey {
 
   /** The setting that keeps the order of the items. */
   protected abstract val orderKey: String

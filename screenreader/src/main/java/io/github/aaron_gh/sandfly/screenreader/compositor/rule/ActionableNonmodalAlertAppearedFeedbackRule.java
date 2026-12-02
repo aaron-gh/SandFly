@@ -45,7 +45,7 @@ public final class ActionableNonmodalAlertAppearedFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules.
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param context the parent context

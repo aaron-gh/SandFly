@@ -33,7 +33,7 @@ import androidx.preference.PreferenceDataStore
 import androidx.preference.TwoStatePreference
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender.Result
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper
@@ -43,7 +43,7 @@ import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper
  * in a draft, until the report is sent or the draft deleted, so a report can be finished later. The
  * email address and the two switches are kept for every report.
  */
-class ProblemReportFragment : TalkbackBaseFragment(R.xml.problem_report_preferences) {
+class ProblemReportFragment : SandFlyBaseFragment(R.xml.problem_report_preferences) {
   private lateinit var type: ListPreference
   private lateinit var area: ListPreference
   private lateinit var title: EditTextPreference

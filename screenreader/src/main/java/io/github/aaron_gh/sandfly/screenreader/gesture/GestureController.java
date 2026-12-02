@@ -65,7 +65,7 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition.
 import static io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer.GLOBAL_ACTION_ACCESSIBILITY_BUTTON;
 import static io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer.GLOBAL_ACTION_ACCESSIBILITY_BUTTON_CHOOSER;
 import static io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer.GLOBAL_ACTION_KEYCODE_HEADSETHOOK;
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.GESTURE_OR_KEYBOARD_ACTION_OVERLAY;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.GESTURE_OR_KEYBOARD_ACTION_OVERLAY;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.BRAILLE_COMMAND_PROFILE;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.CONTEXT;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.CUSTOM_ACTION;
@@ -109,8 +109,8 @@ import io.github.aaron_gh.sandfly.screenreader.report.AiResponseReport;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.GeminiRequest;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI.Item;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI.Item;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.TriggerIntent.Action;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
@@ -118,13 +118,13 @@ import io.github.aaron_gh.sandfly.screenreader.commands.AppGestureFragment;
 import io.github.aaron_gh.sandfly.screenreader.commands.GestureListFragment;
 import io.github.aaron_gh.sandfly.screenreader.commands.ButtonCommands;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.ContinuousCopy;
 import io.github.aaron_gh.sandfly.screenreader.actor.DocumentEdgeEdit;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageSharer;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles;
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus;
 import io.github.aaron_gh.sandfly.screenreader.commands.MenuCommands;
@@ -140,7 +140,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
 import io.github.aaron_gh.sandfly.screenreader.blackberry.BlackBerryMode;
 import io.github.aaron_gh.sandfly.screenreader.blackberry.BlackBerryModeDialog;
-import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping.TalkbackAction;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping.SandFlyAction;
 import io.github.aaron_gh.sandfly.screenreader.interpreters.AccessibilityFocusInterpreter;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecorder;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner;
@@ -249,7 +249,7 @@ public class GestureController {
   ////////////////////////////////////////////////////////////////////////////////////////////////
   // Member variables
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final Pipeline.FeedbackReturner pipeline;
   private final ActorState actorState;
   private final ListMenuManager menuManager;
@@ -257,7 +257,7 @@ public class GestureController {
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
   private final AccessibilityFocusInterpreter accessibilityFocusInterpreter;
   private final GestureShortcutMapping gestureShortcutMapping;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
   private final VolumeMonitor volumeMonitor;
   private final BatteryMonitor batteryMonitor;
   private final StatusReader statusReader;
@@ -294,7 +294,7 @@ public class GestureController {
   // Constructor methods
 
   public GestureController(
-      TalkBackService service,
+      SandFlyService service,
       Pipeline.FeedbackReturner pipeline,
       ActorState actorState,
       ListMenuManager menuManager,
@@ -302,7 +302,7 @@ public class GestureController {
       AccessibilityFocusMonitor accessibilityFocusMonitor,
       AccessibilityFocusInterpreter accessibilityFocusInterpreter,
       GestureShortcutMapping gestureShortcutMapping,
-      TalkBackAnalytics analytics,
+      SandFlyAnalytics analytics,
       VolumeMonitor volumeMonitor,
       BatteryMonitor batteryMonitor,
       StatusReader statusReader,
@@ -678,7 +678,7 @@ public class GestureController {
     if (defaultItemNavigation) selectorController.applyPendingSwitchForDefaultNavigation();
     else selectorController.applyPendingSwitch();
     Performance.getInstance().onPerformAction(eventId, action);
-    TalkbackAction actionEvent = gestureShortcutMapping.getActionEvent(action);
+    SandFlyAction actionEvent = gestureShortcutMapping.getActionEvent(action);
     if (actionEvent != null) {
       analytics.onShortcutActionEvent(actionEvent);
     }
@@ -1101,7 +1101,7 @@ public class GestureController {
       result =
           pipeline.returnFeedback(
               eventId, Feedback.systemAction(GLOBAL_ACTION_ACCESSIBILITY_ALL_APPS));
-    } else if (action.equals(service.getString(R.string.shortcut_value_talkback_breakout))) {
+    } else if (action.equals(service.getString(R.string.shortcut_value_sandfly_breakout))) {
       result = menuManager.showMenu(CONTEXT, eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_local_breakout))) {
       result = menuManager.showMenu(CONTEXT, eventId);
@@ -1124,7 +1124,7 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_next_voice_profile))) {
       selectorController.changeVoiceProfile(eventId, /* isNext= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_turn_off_sandfly))) {
-      service.showDisableTalkBackDialog();
+      service.showDisableSandFlyDialog();
       result = true;
     } else if (action.equals(service.getString(R.string.shortcut_value_gesture_profiles))) {
       result = menuManager.showMenu(GESTURE_PROFILE, eventId, R.string.no_gesture_profiles);
@@ -1228,9 +1228,9 @@ public class GestureController {
       if (DebugProperties.includeScreenshotWithTreeDebug(service)) {
         SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
         int color =
-            FocusIndicatorUtils.getTalkBackFocusColor(service, prefs, service.getResources());
+            FocusIndicatorUtils.getSandFlyFocusColor(service, prefs, service.getResources());
         float strokeWidth =
-            FocusIndicatorUtils.getTalkBackFocusStrokeWidth(prefs, service.getResources());
+            FocusIndicatorUtils.getSandFlyFocusStrokeWidth(prefs, service.getResources());
         focusIndicatorSpec = new TreeDebugRenderer.FocusIndicatorSpec(color, strokeWidth);
       }
       TreeDebug.logNodeTreesOnAllDisplaysAndWriteScreenshot(service, focusIndicatorSpec);
@@ -1334,7 +1334,7 @@ public class GestureController {
               on
                   ? R.string.focus_text_inside_items_now_on
                   : R.string.focus_text_inside_items_now_off));
-    } else if (action.equals(service.getString(R.string.shortcut_value_pause_backtalk))) {
+    } else if (action.equals(service.getString(R.string.shortcut_value_pause_sandfly))) {
       if (service.getPauseController() != null) {
         service.getPauseController().requestPause();
       }
@@ -1680,7 +1680,7 @@ public class GestureController {
               R.string.pref_speak_time_key,
               R.bool.pref_tell_time_default);
       analytics.onManuallyChangeSetting(
-          service.getString(R.string.pref_speak_time_key), TalkBackAnalytics.TYPE_GESTURE);
+          service.getString(R.string.pref_speak_time_key), SandFlyAnalytics.TYPE_GESTURE);
       SharedPreferencesUtils.putBooleanPref(
           prefs, service.getResources(), R.string.pref_speak_time_key, !enabledTellTime);
       pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete));
@@ -1694,7 +1694,7 @@ public class GestureController {
               R.bool.pref_formatting_inline_default);
       boolean toggleTextFormatting = !enabledTextFormatting;
       analytics.onManuallyChangeSetting(
-          service.getString(R.string.pref_formatting_inline_key), TalkBackAnalytics.TYPE_GESTURE);
+          service.getString(R.string.pref_formatting_inline_key), SandFlyAnalytics.TYPE_GESTURE);
       SharedPreferencesUtils.putBooleanPref(
           prefs, service.getResources(), R.string.pref_formatting_inline_key, toggleTextFormatting);
       pipeline.returnFeedback(
@@ -1885,8 +1885,8 @@ public class GestureController {
     } else if (FeatureFlagReader.enableSpeechRateKeyboard(service)
         && action.equals(service.getString(R.string.shortcut_value_speech_rate_increase))) {
       selectorController.changeSpeechRate(eventId, true);
-    } else if (action.equals(service.getString(R.string.shortcut_long_press_talkback_exit))) {
-      service.requestDisableTalkBackByTalkBackExitBanner();
+    } else if (action.equals(service.getString(R.string.shortcut_long_press_sandfly_exit))) {
+      service.requestDisableSandFlyBySandFlyExitBanner();
     }
 
     if (!result) {
@@ -2568,7 +2568,7 @@ public class GestureController {
                       ? R.string.template_accessibility_volume_change_decrease
                       : R.string.template_accessibility_volume_change_increase,
                   percent);
-          TalkBackUI.Item item =
+          SandFlyUI.Item item =
               value < prevValue
                   ? Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE
                   : Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE;
@@ -2592,7 +2592,7 @@ public class GestureController {
               decrease
                   ? R.string.template_volume_change_minimum
                   : R.string.template_volume_change_maximum);
-      TalkBackUI.Item item =
+      SandFlyUI.Item item =
           decrease
               ? Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM
               : Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM;
@@ -2655,7 +2655,7 @@ public class GestureController {
   }
 
   private void announceChangedAccessibilityVolume(
-      EventId eventId, String volumeText, TalkBackUI.Item item) {
+      EventId eventId, String volumeText, SandFlyUI.Item item) {
     pipeline.returnFeedback(
         eventId,
         Feedback.speech(
@@ -2669,8 +2669,8 @@ public class GestureController {
 
     pipeline.returnFeedback(
         eventId,
-        Feedback.talkBackUI(
-            TalkBackUI.Action.SHOW_GESTURE_OR_KEYBOARD_ACTION_UI,
+        Feedback.sandFlyUI(
+            SandFlyUI.Action.SHOW_GESTURE_OR_KEYBOARD_ACTION_UI,
             GESTURE_OR_KEYBOARD_ACTION_OVERLAY,
             volumeText,
             /* showIcon= */ false,

@@ -29,7 +29,7 @@ import android.telecom.CallAudioState
 import android.telecom.InCallService
 import android.util.Log
 import androidx.annotation.RequiresApi
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.pause.PauseController
 import io.github.aaron_gh.sandfly.screenreader.speakerphone.SpeakerphonePolicy.Route
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -83,7 +83,7 @@ class SpeakerphoneInCallService : InCallService() {
 
   private val applyReading = Runnable {
     val nearEar = pendingNearEar ?: return@Runnable
-    if (!TalkBackService.isServiceActive() || PauseController.isPaused()) {
+    if (!SandFlyService.isServiceActive() || PauseController.isPaused()) {
       // Forget the reading, so the next one switches once Backtalk is back.
       pendingNearEar = null
       return@Runnable

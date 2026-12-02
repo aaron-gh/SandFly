@@ -182,7 +182,7 @@ public class FeedbackController {
 
   /** Starts and stops vibrations in order, off the main thread. Theme vibrations use it too. */
   static final Executor VIBRATION_EXECUTOR =
-      Executors.newSingleThreadExecutor(runnable -> new Thread(runnable, "BacktalkVibration"));
+      Executors.newSingleThreadExecutor(runnable -> new Thread(runnable, "SandFlyVibration"));
 
   private final @NonNull HashMap<Integer, Long> resIdToLastPlayUptimeMillisec = new HashMap<>();
 
@@ -1049,7 +1049,7 @@ public class FeedbackController {
             5,
             TimeUnit.SECONDS,
             new LinkedBlockingQueue<>(),
-            runnable -> new Thread(runnable, "BacktalkSoundDecoder"));
+            runnable -> new Thread(runnable, "SandFlySoundDecoder"));
     decoder.allowCoreThreadTimeOut(true);
     return decoder;
   }

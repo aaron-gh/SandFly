@@ -25,8 +25,8 @@ import android.view.KeyEvent;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 import io.github.aaron_gh.sandfly.braille.common.R;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
@@ -48,16 +48,16 @@ public class EditBufferUeb2WithPartial implements EditBuffer {
   private final Context context;
   private final BrailleTranslator translator;
   private final BrailleWord holdings = new BrailleWord();
-  private final TalkBackSpeaker talkBack;
+  private final SandFlySpeaker sandFly;
 
   private static final int DELETE_WORD_MAX = 50;
   private int holdingPosition = NO_CURSOR;
 
   public EditBufferUeb2WithPartial(
-      Context context, BrailleTranslator ueb2Translator, TalkBackSpeaker talkBack) {
+      Context context, BrailleTranslator ueb2Translator, SandFlySpeaker sandFly) {
     this.context = context;
     this.translator = ueb2Translator;
-    this.talkBack = talkBack;
+    this.sandFly = sandFly;
   }
 
   @Override
@@ -245,11 +245,11 @@ public class EditBufferUeb2WithPartial implements EditBuffer {
 
   private void speak(String text) {
     String speakText = SpeechCleanupUtils.cleanUp(context, text).toString();
-    talkBack.speak(speakText, AnnounceType.INTERRUPT);
+    sandFly.speak(speakText, AnnounceType.INTERRUPT);
   }
 
   private void speakDelete(String text) {
     String speakText = SpeechCleanupUtils.cleanUp(context, text).toString();
-    talkBack.speak(context.getString(R.string.read_out_deleted, speakText), AnnounceType.INTERRUPT);
+    sandFly.speak(context.getString(R.string.read_out_deleted, speakText), AnnounceType.INTERRUPT);
   }
 }

@@ -24,7 +24,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Role
 import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator
@@ -181,7 +181,7 @@ object ControlSounds {
       className(node).contains("TabView") ||
       Role.getRole(parent) == Role.ROLE_TAB_BAR ||
       (parent?.let { className(it) } ?: "").contains("TabLayout") ||
-      isTabDescription(node.roleDescription, TalkBackService.getInstance())
+      isTabDescription(node.roleDescription, SandFlyService.getInstance())
 
   /**
    * Whether [description] is the role description of a tab. Compose, and apps such as Instagram,

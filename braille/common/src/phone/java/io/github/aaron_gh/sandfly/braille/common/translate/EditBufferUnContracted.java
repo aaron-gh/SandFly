@@ -29,7 +29,7 @@ import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 import io.github.aaron_gh.sandfly.braille.common.R;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
@@ -70,7 +70,7 @@ public class EditBufferUnContracted implements EditBuffer {
   private static final String TAG = "EditBufferCommon";
   private static final int DELETE_WORD_MAX = 50;
   private static final int TYPED_INTO_FIELD_THAT_HIDES_TEXT_MAX = 100;
-  private final TalkBackSpeaker talkBack;
+  private final SandFlySpeaker sandFly;
   private final BrailleTranslator translator;
   private final Context context;
   protected final BrailleWord holdings = new BrailleWord();
@@ -81,10 +81,10 @@ public class EditBufferUnContracted implements EditBuffer {
   private final StringBuilder typedIntoFieldThatHidesText = new StringBuilder();
 
   protected EditBufferUnContracted(
-      Context context, BrailleTranslator ueb1Translator, TalkBackSpeaker talkBack) {
+      Context context, BrailleTranslator ueb1Translator, SandFlySpeaker sandFly) {
     this.context = context;
     this.translator = ueb1Translator;
-    this.talkBack = talkBack;
+    this.sandFly = sandFly;
   }
 
   @CanIgnoreReturnValue
@@ -114,7 +114,7 @@ public class EditBufferUnContracted implements EditBuffer {
         if (unchanged == previousTranslation.length()
             && imeConnection.announceType != ImeConnection.AnnounceType.SILENCE
             && BrailleTranslateUtils.isPronounceable(result)) {
-          talkBack.speakTyped(result);
+          sandFly.speakTyped(result);
         }
         imeConnection.inputConnection.setComposingText(currentTranslation, 1);
       } else {
@@ -137,7 +137,7 @@ public class EditBufferUnContracted implements EditBuffer {
         textToSpeak = BrailleTranslateUtils.getDotsText(context.getResources(), brailleCharacter);
       }
       if (EditBufferUtils.shouldEmitPerCharacterFeedback(imeConnection)) {
-        talkBack.speak(textToSpeak, TalkBackSpeaker.AnnounceType.INTERRUPT);
+        sandFly.speak(textToSpeak, SandFlySpeaker.AnnounceType.INTERRUPT);
       }
       result = textToSpeak;
     }
@@ -214,7 +214,7 @@ public class EditBufferUnContracted implements EditBuffer {
     }
     // SILENCE when character echo is off in the keyboard echo settings.
     if (imeConnection.announceType != ImeConnection.AnnounceType.SILENCE) {
-      talkBack.speak(committed, TalkBackSpeaker.AnnounceType.INTERRUPT);
+      sandFly.speak(committed, SandFlySpeaker.AnnounceType.INTERRUPT);
     }
   }
 
@@ -241,7 +241,7 @@ public class EditBufferUnContracted implements EditBuffer {
       commit(imeConnection);
       imeConnection.inputConnection.commitText("\n", 1);
     } else {
-      EditBufferUtils.speak(context, talkBack, context.getString(R.string.new_line_not_supported));
+      EditBufferUtils.speak(context, sandFly, context.getString(R.string.new_line_not_supported));
     }
   }
 
@@ -274,12 +274,12 @@ public class EditBufferUnContracted implements EditBuffer {
         new HiddenFieldEcho.Listener() {
           @Override
           public void onDeleted(String deleted) {
-            EditBufferUtils.speakDelete(context, talkBack, deleted);
+            EditBufferUtils.speakDelete(context, sandFly, deleted);
           }
 
           @Override
           public void onChanged(CharSequence now) {
-            talkBack.speak(now, TalkBackSpeaker.AnnounceType.INTERRUPT);
+            sandFly.speak(now, SandFlySpeaker.AnnounceType.INTERRUPT);
           }
         });
   }
@@ -429,7 +429,7 @@ public class EditBufferUnContracted implements EditBuffer {
       if (TextUtils.isEmpty(textToSpeak)) {
         textToSpeak = BrailleTranslateUtils.getDotsText(context.getResources(), brailleCharacter);
       }
-      EditBufferUtils.speakDelete(context, talkBack, textToSpeak);
+      EditBufferUtils.speakDelete(context, sandFly, textToSpeak);
     } else {
       // Otherwise, remove the terminal root, and forward a deletion press to the Editor.
       if (!holdings.isEmpty()) {
@@ -457,7 +457,7 @@ public class EditBufferUnContracted implements EditBuffer {
     }
     String deleted = typedIntoFieldThatHidesText.substring(length - 1);
     typedIntoFieldThatHidesText.setLength(length - 1);
-    EditBufferUtils.speakDelete(context, talkBack, deleted);
+    EditBufferUtils.speakDelete(context, sandFly, deleted);
   }
 
   /**

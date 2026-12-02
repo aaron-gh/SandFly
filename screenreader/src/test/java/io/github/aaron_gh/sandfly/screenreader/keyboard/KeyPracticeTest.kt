@@ -119,14 +119,14 @@ class KeyPracticeTest {
   }
 
   private fun toggleValue() =
-    Commands.keyboardValue(context, TalkBackPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE)
+    Commands.keyboardValue(context, SandFlyPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE)
 
   /** A key's name as shortcuts are spoken, which Robolectric gives as its number. */
   private fun name(keyCode: Int) =
     KeyEvent.keyCodeToString(keyCode).removePrefix("KEYCODE_").replace('_', ' ')
 
   /** The name of the command of the keyboard [action]. */
-  private fun command(action: TalkBackPhysicalKeyboardShortcut): String =
+  private fun command(action: SandFlyPhysicalKeyboardShortcut): String =
     Commands.label(context, Commands.valueOfKeyboardAction(context, action))!!
 
   private fun practiceOn() {
@@ -157,7 +157,7 @@ class KeyPracticeTest {
     assertTrue(down(KeyEvent.KEYCODE_SHIFT_RIGHT, rightShift))
     assertEquals(
       "Right Shift, SandFly key, " +
-        command(TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT_DEFAULT),
+        command(SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_DEFAULT),
       spoken.last(),
     )
     // With a letter: its shortcut.
@@ -166,7 +166,7 @@ class KeyPracticeTest {
       "Right Shift + " +
         name(KeyEvent.KEYCODE_J) +
         ", " +
-        command(TalkBackPhysicalKeyboardShortcut.SELECT_PREVIOUS_READING_MENU),
+        command(SandFlyPhysicalKeyboardShortcut.SELECT_PREVIOUS_READING_MENU),
       spoken.last(),
     )
     assertTrue(up(KeyEvent.KEYCODE_J, rightShift))
@@ -223,7 +223,7 @@ class KeyPracticeTest {
     assertTrue(down(KeyEvent.KEYCODE_ALT_LEFT, alt))
     assertEquals(
       "Alt twice, " +
-        command(TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)),
+        command(SandFlyPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)),
       spoken.last(),
     )
     assertTrue(up(KeyEvent.KEYCODE_ALT_LEFT))
@@ -240,7 +240,7 @@ class KeyPracticeTest {
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(KeyPresses.HOLD_MS + 100))
     assertEquals(
       "Alt + Shift held, " +
-        command(TalkBackPhysicalKeyboardShortcut.SELECT_NEXT_READING_MENU),
+        command(SandFlyPhysicalKeyboardShortcut.SELECT_NEXT_READING_MENU),
       spoken.last(),
     )
     up(KeyEvent.KEYCODE_SHIFT_LEFT, alt)
@@ -283,7 +283,7 @@ class KeyPracticeTest {
     assertEquals(
       manager.getKeyComboStringRepresentation(sequence) +
         ", " +
-        command(TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)),
+        command(SandFlyPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)),
       spoken.last(),
     )
     up(sequence.keyCode, meta)

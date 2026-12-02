@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Când este activată, aplicația SandFly oferă feedback rostit, astfel încât să-ți poți folosi dispozitivul fără a privi ecranul. Poate fi utilă persoanelor nevăzătoare sau cu vedere slabă.\n\nPentru a naviga folosind SandFly:\n• glisează la dreapta sau la stânga pentru a trece de la un element la altul; \n• atinge de două ori pentru a activa un element;\n• trage cu două degete pentru a derula.\n\nPentru a dezactiva SandFly:\n• atinge comutatorul. Va apărea un contur. Atinge de două ori comutatorul.\n• pe mesajul de confirmare, atinge OK. Apoi atinge de două ori OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Când funcția SandFly este activată, oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția SandFly este destinată situațiilor sau utilizatorilor cu dificultăți în a vedea ecranul.<br><br><b>Cum se folosește SandFly</b><br>• Glisează spre dreapta sau spre stânga pentru a trece de la un element la altul<br>• Atinge de două ori pentru a activa un element<br>• Trage cu două degete pentru a derula<br><b>Cum se dezactivează SandFly</b><br>1. În Setări, atinge <b>Folosește SandFly</b>. Va apărea un contur. Atinge-l de două ori.<br>2. În mesajul de confirmare, atinge <b>Oprește</b>. Va apărea un contur. Atinge-l de două ori.]]></string>
-  <string name="talkback_service_summary">Folosește un cititor de ecran pentru a auzi elementele rostite cu voce tare</string>
-  <string name="talkback_preferences_title">Setări SandFly</string>
+  <string name="sandfly_service_description">Când este activată, aplicația SandFly oferă feedback rostit, astfel încât să-ți poți folosi dispozitivul fără a privi ecranul. Poate fi utilă persoanelor nevăzătoare sau cu vedere slabă.\n\nPentru a naviga folosind SandFly:\n• glisează la dreapta sau la stânga pentru a trece de la un element la altul; \n• atinge de două ori pentru a activa un element;\n• trage cu două degete pentru a derula.\n\nPentru a dezactiva SandFly:\n• atinge comutatorul. Va apărea un contur. Atinge de două ori comutatorul.\n• pe mesajul de confirmare, atinge OK. Apoi atinge de două ori OK.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Când funcția SandFly este activată, oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția SandFly este destinată situațiilor sau utilizatorilor cu dificultăți în a vedea ecranul.<br><br><b>Cum se folosește SandFly</b><br>• Glisează spre dreapta sau spre stânga pentru a trece de la un element la altul<br>• Atinge de două ori pentru a activa un element<br>• Trage cu două degete pentru a derula<br><b>Cum se dezactivează SandFly</b><br>1. În Setări, atinge <b>Folosește SandFly</b>. Va apărea un contur. Atinge-l de două ori.<br>2. În mesajul de confirmare, atinge <b>Oprește</b>. Va apărea un contur. Atinge-l de două ori.]]></string>
+  <string name="sandfly_service_summary">Folosește un cititor de ecran pentru a auzi elementele rostite cu voce tare</string>
+  <string name="sandfly_preferences_title">Setări SandFly</string>
   <string name="tts_preferences_title">Redarea vocală a textului</string>
   <string name="language_options">Limbi</string>
   <string name="spoken_language">Limba vorbită</string>
   <string name="actions">Acțiuni</string>
   <string name="system_actions">Acțiuni asupra sistemului</string>
-  <string name="talkback_preferences_subtitle">Versiunea %1$s</string>
+  <string name="sandfly_preferences_subtitle">Versiunea %1$s</string>
   <string name="label_manager_summary_title">Gestionează etichetele personalizate</string>
   <string name="label_manager_package_title">Gestionează etichete pentru %1$s</string>
   <string name="manage_label">Gestionează eticheta</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Setări avansate</string>
   <string name="title_pref_show_exit_watermark">Afișează instrucțiunile pentru dezactivarea SandFly</string>
   <string name="summary_pref_show_exit_watermark">Când SandFly pornește, se afișează cum poate fi dezactivat</string>
-  <string name="talkback_exit_watermark_text">SandFly este activat. Apasă lung ecranul cu două degete timp de 5 secunde pentru a-l dezactiva. Pentru a nu mai afișa acest mesaj, atinge cu trei degete pentru a deschide meniul SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Se afișează un banner care indică faptul că SandFly este activat. Pentru a dezactiva SandFly, apasă ecranul cu două degete timp de 5 secunde. Pentru a elimina bannerul, accesează Setările SandFly.</string>
+  <string name="sandfly_exit_watermark_text">SandFly este activat. Apasă lung ecranul cu două degete timp de 5 secunde pentru a-l dezactiva. Pentru a nu mai afișa acest mesaj, atinge cu trei degete pentru a deschide meniul SandFly.</string>
+  <string name="sandfly_exit_watermark_hint_text">Se afișează un banner care indică faptul că SandFly este activat. Pentru a dezactiva SandFly, apasă ecranul cu două degete timp de 5 secunde. Pentru a elimina bannerul, accesează Setările SandFly.</string>
   <string name="reset_gesture_settings_title">Setările de resetare a gesturilor</string>
   <string name="one_finger_gestures_title">Cu un deget</string>
   <string name="one_finger_back_forth_gestures_title">Cu un deget înainte și înapoi</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Afișează lista de linkuri</string>
   <string name="keycombo_menu_other_show_control_list">Afișează lista de comenzi</string>
   <string name="keycombo_menu_other_show_table_list">Afișează lista de tabele</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Afișați meniul SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Afișați meniul SandFly</string>
   <string name="keycombo_menu_other_custom_actions">Afișează acțiunile</string>
   <string name="keycombo_menu_other_language_options">Afișează limbile instalate</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Copiază ultima expresie rostită</string>
   <string name="keycombo_menu_other_open_tts_settings">Deschide setările redării vocale a textului</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Deschide setările SandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Deschide setările SandFly</string>
   <string name="keycombo_menu_other_report_issue">Trimite feedback</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Repetă ecoul la tastare</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Afișează lista de comenzi rapide de la tastatură</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Ordinea detaliilor articolului</string>
   <string name="pref_time_feedback_format_title">Formatul orei</string>
   <string name="title_pref_latency_reduction">Redu decalajul</string>
-  <string name="talkback_latency_reduction_summary">Faceți SandFly să răspundă mai rapid după ce atingeți ecranul</string>
+  <string name="sandfly_latency_reduction_summary">Faceți SandFly să răspundă mai rapid după ce atingeți ecranul</string>
   <string name="summary_pref_intonation">Rostește literele șterse pe un ton mai înalt</string>
   <string name="title_pref_brailledisplay">Afișaj Braille</string>
   <string name="title_pref_brailleime">Tastatura Braille</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Decalajul focalizării pentru introducerea textului</string>
   <string name="message_pref_touch_explore_latency">O întârziere mai scurtă face ca SandFly să vorbească mai devreme după ce atingeți tastatura.\n\nAlegeți o întârziere</string>
   <string name="title_pref_touch_focus_timeout">Decalajul focalizării</string>
-  <string name="title_pref_talkback_gesture_detection">Gestionează gesturile în SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Dezactivează, apoi reactivează SandFly pentru a activa setarea.</string>
+  <string name="title_pref_sandfly_gesture_detection">Gestionează gesturile în SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Dezactivează, apoi reactivează SandFly pentru a activa setarea.</string>
   <string name="title_pref_auto_image_captioning">Descrieri automate</string>
   <string name="title_pref_gemini_settings">Setări pentru Gemini</string>
   <string name="title_pref_gemini_enabled">Comenzi vocale Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Notificări</string>
   <string name="shortcut_quick_settings">Setări rapide</string>
   <string name="shortcut_show_custom_actions">Afișează acțiuni personalizate</string>
-  <string name="shortcut_talkback_breakout">Deschide meniul SandFly</string>
+  <string name="shortcut_sandfly_breakout">Deschide meniul SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">Întrerupe sau reia vorbirea</string>
   <string name="shortcut_toggle_voice_feedback">Activează sau dezactivează vorbirea</string>
   <string name="shortcut_read_from_top">Citește de sus</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Activează</string>
   <string name="shortcut_perform_double_click_action">Dă dublu clic</string>
   <string name="shortcut_perform_long_click_action">Atinge lung</string>
-  <string name="talkback_menu_title">Meniul SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Mai multe opțiuni de meniu sunt disponibile după ce finalizezi configurarea sau deblochezi dispozitivul</string>
-  <string name="talkback_menu_title_content_description">Meniul SandFly. Glisează spre dreapta pentru a explora opțiunile din meniul SandFly.\n\nPentru a reveni la tutorial, glisează spre stânga sau spre dreapta cu două degete dinspre marginea ecranului.</string>
+  <string name="sandfly_menu_title">Meniul SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Mai multe opțiuni de meniu sunt disponibile după ce finalizezi configurarea sau deblochezi dispozitivul</string>
+  <string name="sandfly_menu_title_content_description">Meniul SandFly. Glisează spre dreapta pentru a explora opțiunile din meniul SandFly.\n\nPentru a reveni la tutorial, glisează spre stânga sau spre dreapta cu două degete dinspre marginea ecranului.</string>
   <string name="shortcut_show_language_options">Schimbă limba vorbită</string>
   <string name="shortcut_select_next_setting">Următoarea comandă pentru citire</string>
   <string name="shortcut_select_previous_setting">Comanda pentru citire anterioară</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Căutare pe ecran</string>
   <string name="title_show_voice_commands">Comenzi vocale</string>
   <string name="title_show_keyboard_shortcuts">Comenzi rapide de la tastatură</string>
-  <string name="talkback_show_talkback_settings">Setări SandFly</string>
+  <string name="sandfly_show_sandfly_settings">Setări SandFly</string>
   <string name="title_show_braille_display_settings">Setări pentru afișajul Braille</string>
   <string name="title_granularity_default">Navigare prestabilită</string>
   <string name="title_action_dismiss">Închide</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Ascunde ecranul, astfel încât să nu fie vizibil pentru alte persoane în locurile publice. După ascunderea ecranului, adu-l înapoi în starea normală.</string>
   <string name="summary_control_speak_time">Schimbă opțiunea de rostire a orei cu voce tare când activezi ecranul</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Deschide lista de comenzi rapide de la tastatură</string>
-  <string name="summary_talkback_preferences">Deschide setările SandFly</string>
+  <string name="summary_sandfly_preferences">Deschide setările SandFly</string>
   <string name="summary_braile_display_preferences">Deschide setările afișajului Braille</string>
   <string name="summary_system_actions">Accesează Toate aplicațiile &gt; Setări rapide</string>
   <string name="summary_tts_settings">Deschide setările redării vocale a textului</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">O întârziere mai scurtă face ca SandFly să vorbească mai devreme după ce atingeți ecranul</string>
   <string name="message_pref_typing_method_prefix">Pentru cea mai mică întârziere la tastare, alege opțiunea Ține apăsat pentru a selecta orice tastă, apoi ridică degetul</string>
   <string name="message_pref_typing_method_postfix">Poți folosi oricând atingerea ramificată pentru a tasta. Pentru a face acest lucru, ține apăsat cu un deget pentru a selecta orice tastă și folosește alt deget pentru a atinge ecranul.</string>
-  <string name="title_pref_talkback_speech_rate">Viteza vorbirii</string>
+  <string name="title_pref_sandfly_speech_rate">Viteza vorbirii</string>
   <string name="title_pref_selector_adjustable_widget_slider">Ajustează glisorul</string>
   <string name="title_pref_selector_typo_granularity">Verificare</string>
   <string name="hint_no_typo_found">Nu s-a găsit nicio greșeală de ortografie.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Caută linkuri</string>
   <string name="screen_search_hint_type_search_controls">Caută comenzi</string>
   <string name="screen_search_hint_type_search_tables">Caută tabele</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Canalul de notificări al funcției SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Canalul de notificări al funcției SandFly</string>
   <string name="speech_pitch_maximum">Tonalitatea cea mai înaltă a vorbirii</string>
   <string name="speech_pitch_minimum">Tonalitatea cea mai joasă a vorbirii</string>
   <string name="reset_speech_rate_and_pitch">Resetează viteza și tonalitatea vorbirii</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Deplasează-te pe ecran folosind butonul direcțional rotund din partea de sus a telecomenzii. Pentru selectare, apasă pe centrul butonului direcțional din partea de sus a telecomenzii.\n\nPe cel de-al doilea rând în stânga se găsește butonul Înapoi. În dreapta se află butonul Asistentului vocal.\n\nPe cel de-al treilea rând în stânga se găsește butonul ecran de pornire. În dreapta se află butonul de dezactivare a sunetului.\n\nPe cel de-al patrulea rând în stânga se află comanda rapidă pentru YouTube. În dreapta se găsește comanda rapidă pentru Netflix.\n\nPe rândul de jos se găsesc două butoane mici. Butonul din stânga este butonul de pornire. Cel din dreapta deschide meniul de intrare al televizorului.\n\nButoanele de volum se găsesc în partea dreaptă a telecomenzii.\n\nApasă pe Selectează pentru a continua.</string>
   <string name="tv_training_shortcut_step_title">Comanda rapidă pentru SandFly</string>
   <string name="tv_training_shortcut_step_summary">Ca să accesezi comanda rapidă pentru SandFly, apasă simultan butoanele Jos și Înapoi și ține-le apăsate timp de trei secunde. Astfel, se va activa sau dezactiva SandFly.\n\nPoți accesa comanda rapidă și din setările televizorului.\n\nApasă pe Selectează pentru a continua.</string>
-  <string name="new_feature_in_talkback_title">Funcții noi în SandFly</string>
+  <string name="new_feature_in_sandfly_title">Funcții noi în SandFly</string>
   <string name="exit_tutorial_title">Ai finalizat examinarea?</string>
   <string name="exit_tutorial_content">Poți reveni oricând la tutorial din setările SandFly.</string>
   <string name="exit_onboarding_content">Poți să revii oricând pentru a vedea funcțiile noi din setările SandFly.</string>
   <string name="keep_reviewing_tutorial_button">Continuă examinarea</string>
-  <string name="welcome_to_updated_talkback_title">Bun venit la versiunea SandFly actualizată</string>
+  <string name="welcome_to_updated_sandfly_title">Bun venit la versiunea SandFly actualizată</string>
   <string name="navigation_heading">Navigare</string>
   <string name="setting_selector_heading">Comenzi pentru citire</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Ca să întrerupi sau să redai elemente media într-o aplicație video sau de muzică, atinge de două ori cu două degete. Încearcă acum.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Atinge ca să afli cum să folosești SandFly mai repede cu noile gesturi.</string>
   <string name="dump_node_tree_description">Arborele a fost înregistrat în jurnale.</string>
   <string name="report_gesture_description">Acestea sunt gesturile făcute recent. Raportează gesturile incorecte și ce se așteaptă.</string>
-  <string name="update_welcome_talkback_16.1">Această actualizare pentru SandFly introduce compatibilitatea cu funcția Descrie ecranul în mai multe limbi și alte îmbunătățiri ale calității care facilitează folosirea funcției SandFly.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly &gt; Funcții noi în SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Această actualizare pentru SandFly introduce compatibilitatea cu funcția Descrie ecranul în mai multe limbi și alte îmbunătățiri ale calității care facilitează folosirea funcției SandFly.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly, apoi Funcții noi în SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">Această actualizare pentru SandFly introduce compatibilitatea cu funcția Descrie ecranul în mai multe limbi și alte îmbunătățiri ale calității care facilitează folosirea funcției SandFly.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly &gt; Funcții noi în SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Această actualizare pentru SandFly introduce compatibilitatea cu funcția Descrie ecranul în mai multe limbi și alte îmbunătățiri ale calității care facilitează folosirea funcției SandFly.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly, apoi Funcții noi în SandFly.</string>
   <string name="shortcut_for_dictation_title">Comandă rapidă pentru tastarea vocală</string>
   <string name="shortcut_for_dictation_content">Când folosești Gboard, poți să atingi de două ori cu două degete ca să pornești sau să oprești tastarea vocală.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Culorile pot fi explozive, o imagine vie,
 &lt;br&gt;De la &lt;font color=\"#db372d\"&gt;roșu aprins&lt;/font&gt; la &lt;font color=\"#128937\"&gt;verde crud&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Această actualizare pentru SandFly aduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face SandFly mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly &gt; Funcții noi în SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Această actualizare pentru SandFly introduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face SandFly mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly, apoi Funcții noi în SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Această actualizare pentru SandFly aduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face SandFly mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly &gt; Funcții noi în SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Această actualizare pentru SandFly introduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face SandFly mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly, apoi Funcții noi în SandFly.</string>
   <string name="new_settings_layout_title">Noul aspect al setărilor</string>
   <string name="new_settings_layout_text">Grupurile de setări au fost actualizate pentru a face funcțiile mai ușor de găsit. Sunt disponibile și categorii noi de setări, cum ar fi setările pentru tastatură.</string>
   <string name="split_tap_everywhere_title">Atinge ramificat oriunde</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Tutorial pentru tastatură</string>
   <string name="keyboard_tutorial_text">SandFly include acum un Tutorial pentru tastatură, creat pentru a te ajuta să înveți comenzile rapide de la tastatură și comenzile pentru configurarea de taste îmbunătățită când folosești o tastatură fizică. Pentru a accesa tutorialul, navighează la: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Tutorial</string>
-  <string name="welcome_to_talkback_title">Bun venit la SandFly</string>
-  <string name="talkback_is_on">SandFly este activat</string>
-  <string name="talkback_turn_off_description">SandFly citește cu voce tare conținutul de pe ecran și schimbă modul în care funcționează navigarea pe dispozitiv. Pentru a dezactiva funcția, atinge de două ori butonul Dezactivează SandFly.</string>
-  <string name="turn_off_talkback">Dezactivează SandFly</string>
+  <string name="welcome_to_sandfly_title">Bun venit la SandFly</string>
+  <string name="sandfly_is_on">SandFly este activat</string>
+  <string name="sandfly_turn_off_description">SandFly citește cu voce tare conținutul de pe ecran și schimbă modul în care funcționează navigarea pe dispozitiv. Pentru a dezactiva funcția, atinge de două ori butonul Dezactivează SandFly.</string>
+  <string name="turn_off_sandfly">Dezactivează SandFly</string>
   <string name="tap_again_to_turn_off">Atinge din nou pentru a dezactiva</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly citește cu voce tare conținutul de pe ecran și schimbă modul în care funcționează navigarea pe dispozitiv. Pentru a dezactiva funcția, selectează Dezactivează SandFly sau atinge de două ori.</string>
-  <string name="welcome_to_talkback_text">SandFly oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția le poate fi utilă utilizatorilor cu dificultăți în a vedea ecranul. \n\nDacă vrei să activezi sau să dezactivezi rapid SandFly folosind butoanele de volum, poți să creezi o comandă rapidă în Setări SandFly &gt; Comandă rapidă pentru SandFly.\n\nCând SandFly este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element, iar dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul următor.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția le poate fi utilă utilizatorilor cu dificultăți în a vedea ecranul. \n\nDacă vrei să activezi sau să dezactivezi rapid SandFly folosind butoanele de volum, poți să creezi o comandă rapidă în Setări SandFly, apoi Comandă rapidă pentru SandFly.\n\nCând SandFly este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element, iar dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul următor.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Glisează spre dreapta acum pentru a găsi butonul următor</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly citește cu voce tare conținutul de pe ecran și schimbă modul în care funcționează navigarea pe dispozitiv. Pentru a dezactiva funcția, selectează Dezactivează SandFly sau atinge de două ori.</string>
+  <string name="welcome_to_sandfly_text">SandFly oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția le poate fi utilă utilizatorilor cu dificultăți în a vedea ecranul. \n\nDacă vrei să activezi sau să dezactivezi rapid SandFly folosind butoanele de volum, poți să creezi o comandă rapidă în Setări SandFly &gt; Comandă rapidă pentru SandFly.\n\nCând SandFly este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element, iar dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul următor.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția le poate fi utilă utilizatorilor cu dificultăți în a vedea ecranul. \n\nDacă vrei să activezi sau să dezactivezi rapid SandFly folosind butoanele de volum, poți să creezi o comandă rapidă în Setări SandFly, apoi Comandă rapidă pentru SandFly.\n\nCând SandFly este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element, iar dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul următor.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Glisează spre dreapta acum pentru a găsi butonul următor</string>
   <string name="explore_by_touch_title">Trage cu degetul pentru a explora</string>
   <string name="explore_by_touch_text">Poți focaliza pe un element dacă tragi cu degetul pe ecran.\n\nÎncearcă acum această acțiune atingând ecranul și trăgând spre colțul din stânga jos până când apare butonul Înainte.</string>
   <string name="scrolling_title">Derulează glisând în sus sau în jos cu două degete</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">menține apăsat și apasă butonul de creștere a volumului sau butonul de reducere a volumului de pe partea laterală a dispozitivului.</string>
   <string name="adjusting_volume_tail">După câteva secunde vei auzi noul volum pentru accesibilitate.\n\nÎncearcă să ajustezi volumul pentru accesibilitate acum.</string>
   <string name="menus_title">Folosește meniuri și comenzi</string>
-  <string name="menus_talkback_menu_text">Meniul SandFly conține setări și opțiuni de care este posibil să ai nevoie frecvent.\n\nDeschide acum meniul SandFly atingând ecranul cu trei degete.</string>
-  <string name="menus_talkback_menu_text_pre_r">Meniul SandFly conține setări și opțiuni de care este posibil să ai nevoie frecvent.\n\nDeschide acum meniul SandFly glisând în jos, apoi la dreapta.</string>
+  <string name="menus_sandfly_menu_text">Meniul SandFly conține setări și opțiuni de care este posibil să ai nevoie frecvent.\n\nDeschide acum meniul SandFly atingând ecranul cu trei degete.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Meniul SandFly conține setări și opțiuni de care este posibil să ai nevoie frecvent.\n\nDeschide acum meniul SandFly glisând în jos, apoi la dreapta.</string>
   <string name="menus_selector_text">Aceste comenzi rapide te pot ajuta să modifici rapid setările, de exemplu să schimbi navigarea de la caractere la cuvinte sau să schimbi ritmul vorbirii din SandFly.\n\nCa să schimbi rapid comenzile pentru citire, glisează spre stânga sau dreapta cu trei degete.\n\nPoți personaliza meniul SandFly și comenzile pentru citire din setările SandFly.</string>
   <string name="menus_selector_text_pre_r">Aceste comenzi rapide te pot ajuta să modifici rapid setările, de exemplu să schimbi navigarea de la caractere la cuvinte sau să schimbi ritmul vorbirii din SandFly.\n\nCa să schimbi rapid comenzile pentru citire, glisează în jos și apoi în sus.\n\nPoți personaliza meniul SandFly și comenzile pentru citire mai târziu din setările SandFly.</string>
   <string name="all_set_title">Gata!</string>
   <string name="all_set_text">Ești gata să folosești SandFly.\n\nAflă în continuare despre alte subiecte acum sau examinează oricând aceste informații din setările SandFly.</string>
-  <string name="talkback_tutorial_text">Glisează la dreapta pentru a selecta un subiect. Pentru o experiență optimă, activează SandFly înainte să începi.</string>
+  <string name="sandfly_tutorial_text">Glisează la dreapta pentru a selecta un subiect. Pentru o experiență optimă, activează SandFly înainte să începi.</string>
   <string name="basic_navigation_link_text">Navigarea de bază</string>
   <string name="basic_navigation_link_subtext">Parcurge pe rând elementele, derulează, folosește meniuri și altele</string>
   <string name="text_editing_link_text">Editarea textului</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Buton 3</string>
   <string name="button_4">Buton 4</string>
   <string name="activated_view">Ai activat %1$s</string>
-  <string name="talkback_inactive_title">SandFly este dezactivat</string>
-  <string name="talkback_inactive_warning_message">Acest tutorial funcționează cel mai bine cu SandFly activat. Poți face modificarea în Setări.\n\nDacă continui cu SandFly dezactivat, este posibil ca o parte din tutorial să nu funcționeze conform așteptărilor.</string>
+  <string name="sandfly_inactive_title">SandFly este dezactivat</string>
+  <string name="sandfly_inactive_warning_message">Acest tutorial funcționează cel mai bine cu SandFly activat. Poți face modificarea în Setări.\n\nDacă continui cu SandFly dezactivat, este posibil ca o parte din tutorial să nu funcționeze conform așteptărilor.</string>
   <string name="do_not_show_again_check_box">Nu mai afișa acest mesaj</string>
-  <string name="talkback_inactive_warning_positive_button">Continuă oricum</string>
-  <string name="talkback_inactive_go_to_settings_button">Accesează Setările</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Continuă tutorialul</string>
-  <string name="talkback_inactive_exit_tutorial_button">Părăsește tutorialul</string>
-  <string name="talkback_inactive_not_now_button">Nu acum</string>
-  <string name="talkback_inactive_message_practice_gestures">Ca să exersezi gesturile, activează întâi SandFly</string>
-  <string name="talkback_inactive_message_image_description">Ca să încerci să obții descrieri ale imaginilor, activează mai întâi SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Închide tutorialul</string>
+  <string name="sandfly_inactive_warning_positive_button">Continuă oricum</string>
+  <string name="sandfly_inactive_go_to_settings_button">Accesează Setările</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Continuă tutorialul</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Părăsește tutorialul</string>
+  <string name="sandfly_inactive_not_now_button">Nu acum</string>
+  <string name="sandfly_inactive_message_practice_gestures">Ca să exersezi gesturile, activează întâi SandFly</string>
+  <string name="sandfly_inactive_message_image_description">Ca să încerci să obții descrieri ale imaginilor, activează mai întâi SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Închide tutorialul</string>
   <string name="wear_training_welcome_paragraph">Când SandFly este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element. Dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul Înainte.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Glisează în sus sau în jos cu %1$d degete.</string>
   <string name="wear_training_go_back_title">Înapoi</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Glisează spre dreapta, apoi în sus</string>
   <string name="wear_training_volume_down_title">Micșorează volumul</string>
   <string name="wear_training_volume_down_text">Glisează spre dreapta, apoi în jos</string>
-  <string name="wear_training_open_talkback_menu_title">Deschide meniul SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">Pentru a deschide setările și comenzile de care ai nevoie frecvent, glisează în jos, apoi la dreapta</string>
+  <string name="wear_training_open_sandfly_menu_title">Deschide meniul SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">Pentru a deschide setările și comenzile de care ai nevoie frecvent, glisează în jos, apoi la dreapta</string>
   <string name="wear_training_typing_title">Cum să introduci text</string>
   <string name="wear_training_typing_text1">Pentru a introduce text de la tastatură, deplasează degetul deasupra tastaturii. Când auzi litera pe care vrei să o introduci, ridică degetul.</string>
   <string name="wear_training_typing_text2">Ca să ascunzi tastatura și să verifici textul introdus, glisează în jos cu două degete din partea de sus a ecranului.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Modul de navigare inteligentă</string>
   <string name="summary_smart_browse_mode">Activează sau dezactivează automat modul de navigare în funcție de elementul focalizat. Astfel, focalizarea pe intrare se sincronizează cu focalizarea SandFly.</string>
   <string name="typing_echo_change_visual_feedback">Rostirea tastelor fizice: %1$s</string>
-  <string name="talkback_turn_off_title">Dezactivezi SandFly?</string>
-  <string name="talkback_turn_off_button">Dezactivează</string>
-  <string name="talkback_keep_on_button">Menține activat</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Dezactivezi SandFly?</string>
+  <string name="sandfly_turn_off_button">Dezactivează</string>
+  <string name="sandfly_keep_on_button">Menține activat</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Închide</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Motor de transformare text în vorbire</string>
     <string name="title_pref_system_tts_settings">Setările sistemului pentru redarea vocală a textului</string>
     <string name="title_selector_vertical_navigation">Navigare pe verticală</string>
@@ -1824,7 +1824,7 @@
     <string name="navigation_settings_link_tts">Setări SandFly, apoi Navigare</string>
     <string name="shortcut_reserved_for_vibration_watch">Rezervat pentru Vibration Watch în Gesturi</string>
     <string name="speech_control_ask_text">Poate rosti text cu vocea SandFly. Poți schimba acest lucru în Setări, Vorbire, Lasă alte aplicații să vorbească.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly este activat. Apasă lung ecranul cu două degete timp de 5 secunde pentru a-l dezactiva. Pentru a nu mai afișa acest mesaj, dezactivează Setări SandFly &gt; Întrerupere și dezactivare &gt; Afișează instrucțiunile pentru dezactivarea SandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly este activat. Apasă lung ecranul cu două degete timp de 5 secunde pentru a-l dezactiva. Pentru a nu mai afișa acest mesaj, dezactivează Setări SandFly &gt; Întrerupere și dezactivare &gt; Afișează instrucțiunile pentru dezactivarea SandFly.</string>
     <string name="tutorial_link">Setări SandFly &gt; Ajutor și feedback &gt; Tutorial SandFly</string>
     <string name="tutorial_link_tts">Setări SandFly, apoi Ajutor și feedback, apoi Tutorial SandFly</string>
   <string name="shortcut_add_to_clipboard">Adaugă în clipboard</string>

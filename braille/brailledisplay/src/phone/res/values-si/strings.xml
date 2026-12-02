@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">වමට පෑන් කරන්න</string>
   <string name="overlay_pan_right_button">දකුණට පෑන් කරන්න</string>
   <string name="bd_preferences_title">බ්‍රේල් සංදර්ශකය</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">බ්‍රේල් සංදර්ශකය භාවිත කිරීමට, පළමුව SandFly ක්‍රියාත්මක කරන්න</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly වෙත යන්න</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">බ්‍රේල් සංදර්ශකය භාවිත කිරීමට, පළමුව SandFly ක්‍රියාත්මක කරන්න</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly වෙත යන්න</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">බ්‍රේල් සංදර්ශකය භාවිත කිරීමට, පළමුව බ්ලූටූත් ක්‍රියාත්මක කරන්න</string>
   <string name="bd_preferences_banner_bluetooth_off_button">බ්ලූටූත් ක්‍රියාත්මක කරන්න</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">බ්‍රේල් සංදර්ශකය භාවිත කිරීමට, %s හට අවට උපාංගවලට ප්‍රවේශය අවශ්‍යයි</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">අයිතම අතර ගමන් කිරීම</string>
   <string name="bd_commands_bindings_category_system_actions_title">පද්ධති ක්‍රියා</string>
   <string name="bd_commands_bindings_category_system_actions_summary">ආපසු, නිවහන, දැනුම්දීම් සහ තවත් දේ</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly විශේෂාංග</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly මෙනු සහ සැකසුම්</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly විශේෂාංග</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly මෙනු සහ සැකසුම්</string>
   <string name="bd_commands_bindings_category_braille_settings_title">බ්‍රේල් සැකසීම්</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">බ්‍රේල් භාෂාව සහ සැකසීම්</string>
   <string name="bd_commands_bindings_category_text_editing_title">පෙළ සංස්කරණය</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">සියලු යෙදුම් විවෘත කරන්න</string>
   <string name="bd_cmd_toggle_screen_search">තිර සෙවීම විවෘත කරන්න</string>
   <string name="bd_cmd_edit_custom_label">අභිරුචි ලේබලය සංස්කරණය කරන්න</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly මෙනුව විවෘත කරන්න</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly මෙනුව විවෘත කරන්න</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly කථාව ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරන්න</string>
   <string name="bd_cmd_read_stop">කියවීම නවත්වන්න</string>
-  <string name="bd_cmd_talkback_settings">SandFly සැකසීම් විවෘත කරන්න</string>
+  <string name="bd_cmd_sandfly_settings">SandFly සැකසීම් විවෘත කරන්න</string>
   <string name="bd_cmd_switch_to_next_input_language">මීළඟ ටයිප් කිරීමේ භාෂාවට මාරු වන්න</string>
   <string name="bd_cmd_switch_to_next_output_language">මීළඟ කියවීමේ භාෂාවට මාරු වන්න</string>
   <string name="bd_cmd_toggle_contracted_mode">ගිවිසුම්ගත සහ ගිවිසුම්ගත නොවන අතර මාරු වන්න</string>

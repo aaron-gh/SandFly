@@ -70,10 +70,10 @@ class ComposeExitBanner : ExitBanner() {
 
   @Composable
   private fun ExitBanner() {
-    val talkBackOnString = stringResource(R.string.turn_off_talkback)
-    val tapTalkBackAgainString = stringResource(R.string.tap_again_to_turn_off)
+    val sandFlyOnString = stringResource(R.string.turn_off_sandfly)
+    val tapSandFlyAgainString = stringResource(R.string.tap_again_to_turn_off)
 
-    var displayedText by rememberSaveable { mutableStateOf(talkBackOnString) }
+    var displayedText by rememberSaveable { mutableStateOf(sandFlyOnString) }
     var lastHoverEnterTimestamp by remember { mutableLongStateOf(0L) }
 
     Box(
@@ -92,7 +92,7 @@ class ComposeExitBanner : ExitBanner() {
     ) {
       Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-          text = stringResource(R.string.talkback_on),
+          text = stringResource(R.string.sandfly_on),
           style =
             MaterialTheme.typography.bodyMedium.copy(
               textAlign = TextAlign.Center,
@@ -117,7 +117,7 @@ class ComposeExitBanner : ExitBanner() {
                     val timeDifference = currentTime - lastHoverEnterTimestamp
                     if (timeDifference < TAP_TIMEOUT_MS && lastHoverEnterTimestamp != 0L) {
                       // If the time difference is less than the threshold
-                      displayedText = tapTalkBackAgainString
+                      displayedText = tapSandFlyAgainString
                       clickListener.onClick(/* v= */ null)
                     }
                   }
@@ -130,7 +130,7 @@ class ComposeExitBanner : ExitBanner() {
               contentColor = MaterialTheme.colorScheme.onErrorContainer,
             ),
           onClick = {
-            displayedText = tapTalkBackAgainString
+            displayedText = tapSandFlyAgainString
             clickListener.onClick(/* v= */ null)
           },
         ) {

@@ -15,9 +15,9 @@
  */
 package io.github.aaron_gh.sandfly.screenreader;
 
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_LOCKSCREEN;
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_SHUTDOWN;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_WELCOME_TO_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyExitController.SandFlyMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_LOCKSCREEN;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyExitController.SandFlyMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_SHUTDOWN;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_WELCOME_TO_SANDFLY;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS;
 
@@ -67,7 +67,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  *       welcome-to-TalkBack,
  * </ul>
  */
-public class TalkBackExitController implements AccessibilityEventListener, ScreenChangedListener {
+public class SandFlyExitController implements AccessibilityEventListener, ScreenChangedListener {
 
   /** Interfaces to get training state for talkback automatic turn-off. */
   public interface TrainingState {
@@ -79,22 +79,22 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
   }
 
   /**
-   * TalkBack mis-triggering recovery type and event. See TalkBackMistriggeringRecoveryEnums. And
+   * TalkBack mis-triggering recovery type and event. See SandFlyMistriggeringRecoveryEnums. And
    * the enum ordinal should match the proto enums.
    */
-  public enum TalkBackMistriggeringRecoveryType {
+  public enum SandFlyMistriggeringRecoveryType {
     TYPE_UNSPECIFIED(0),
-    TYPE_TALKBACK_EXIT_BANNER(1),
+    TYPE_SANDFLY_EXIT_BANNER(1),
     TYPE_AUTOMATIC_TURNOFF_LOCKSCREEN(2),
     TYPE_AUTOMATIC_TURNOFF_SHUTDOWN(3),
     TYPE_ACCESSIBILITY_SHORTCUT(4),
-    TYPE_TALKBACK_EXIT_WATERMARK(5),
-    EVENT_SHOW_TALKBACK_EXIT_WATERMARK(6),
+    TYPE_SANDFLY_EXIT_WATERMARK(5),
+    EVENT_SHOW_SANDFLY_EXIT_WATERMARK(6),
     ;
 
     private final int index;
 
-    TalkBackMistriggeringRecoveryType(int index) {
+    SandFlyMistriggeringRecoveryType(int index) {
       this.index = index;
     }
 
@@ -105,12 +105,12 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
 
   private TrainingState trainingState;
 
-  private static final String TAG = "TalkBackExitController";
+  private static final String TAG = "SandFlyExitController";
   private static final String EXIT_BUTTON_RES_NAME =
       "com.google.android.marvin.talkback:id/training_exit_talkback_button";
   private static final long TAP_TIMEOUT_MS = ViewConfiguration.getJumpTapTimeout();
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final Pipeline.FeedbackReturner pipeline;
   private ActorState actorState;
 
@@ -120,9 +120,9 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
   private AccessibilityNodeInfo targetNode = null;
 
   /** TalkBack-exit watermark on screen. */
-  private @Nullable View talkbackExitWatermark;
+  private @Nullable View sandflyExitWatermark;
 
-  public TalkBackExitController(TalkBackService service, Pipeline.FeedbackReturner pipeline) {
+  public SandFlyExitController(SandFlyService service, Pipeline.FeedbackReturner pipeline) {
     this.service = service;
     this.pipeline = pipeline;
   }
@@ -163,7 +163,7 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
       return;
     }
     LogUtils.d(TAG, "onShutDown: ");
-    turnOffTalkBackIfTutorialActive(TYPE_AUTOMATIC_TURNOFF_SHUTDOWN.getIndex());
+    turnOffSandFlyIfTutorialActive(TYPE_AUTOMATIC_TURNOFF_SHUTDOWN.getIndex());
   }
 
   @Override
@@ -181,7 +181,7 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
         lastPerformedSystemAction);
     // The device is locked and no system action performed since TalkBack is on.
     if (isDeviceLocked && lastPerformedSystemAction == 0) {
-      turnOffTalkBackIfTutorialActive(TYPE_AUTOMATIC_TURNOFF_LOCKSCREEN.getIndex());
+      turnOffSandFlyIfTutorialActive(TYPE_AUTOMATIC_TURNOFF_LOCKSCREEN.getIndex());
     }
   }
 
@@ -199,13 +199,13 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
    * showing 1 min.
    */
   @SuppressLint("InflateParams")
-  public void showTalkBackExitWatermark() {
-    if (talkbackExitWatermark != null) {
+  public void showSandFlyExitWatermark() {
+    if (sandflyExitWatermark != null) {
       return;
     }
 
     LayoutInflater inflater = LayoutInflater.from(service);
-    talkbackExitWatermark = inflater.inflate(R.layout.talkback_exit_watermark, /* root= */ null);
+    sandflyExitWatermark = inflater.inflate(R.layout.sandfly_exit_watermark, /* root= */ null);
     // The banner says to tap with 3 fingers for the Backtalk menu. If that gesture does something
     // else, it names the setting that hides the banner instead.
     GestureShortcutMapping mapping = service.getGestureShortcutMapping();
@@ -214,9 +214,9 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
             service,
             mapping,
             AccessibilityService.GESTURE_3_FINGER_SINGLE_TAP,
-            service.getString(R.string.shortcut_value_talkback_breakout))) {
-      TextView text = talkbackExitWatermark.findViewById(R.id.talkback_exit_watermark_text);
-      text.setText(R.string.talkback_exit_watermark_text_no_menu_gesture);
+            service.getString(R.string.shortcut_value_sandfly_breakout))) {
+      TextView text = sandflyExitWatermark.findViewById(R.id.sandfly_exit_watermark_text);
+      text.setText(R.string.sandfly_exit_watermark_text_no_menu_gesture);
     }
 
     WindowManager wm = (WindowManager) service.getSystemService(Context.WINDOW_SERVICE);
@@ -232,10 +232,10 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
 
     // Prevent crash when IpcClient disconnected.
     try {
-      wm.addView(talkbackExitWatermark, parameters);
+      wm.addView(sandflyExitWatermark, parameters);
     } catch (WindowManager.BadTokenException e) {
       LogUtils.e(TAG, "showTalkBackExitWatermark: " + e);
-      talkbackExitWatermark = null;
+      sandflyExitWatermark = null;
       return;
     }
 
@@ -246,7 +246,7 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
     pipeline.returnFeedback(
         EVENT_ID_UNTRACKED,
         Feedback.speech(
-            service.getString(R.string.talkback_exit_watermark_hint_text),
+            service.getString(R.string.sandfly_exit_watermark_hint_text),
             SpeakOptions.create()
                 .setQueueMode(QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS)
                 .setFlags(
@@ -255,25 +255,25 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
   }
 
   /** Hides TalkBack-exit watermark. */
-  public void hideTalkBackExitWatermark() {
-    if (talkbackExitWatermark == null) {
+  public void hideSandFlyExitWatermark() {
+    if (sandflyExitWatermark == null) {
       return;
     }
     WindowManager wm = (WindowManager) service.getSystemService(Context.WINDOW_SERVICE);
-    wm.removeView(talkbackExitWatermark);
-    talkbackExitWatermark = null;
+    wm.removeView(sandflyExitWatermark);
+    sandflyExitWatermark = null;
   }
 
   /** Returns {@code true} if TalkBack-exit watermark is shown. */
-  public boolean isTalkBackExitWatermarkShown() {
-    return talkbackExitWatermark != null;
+  public boolean isSandFlyExitWatermarkShown() {
+    return sandflyExitWatermark != null;
   }
 
   /**
    * Disable TalkBack-exit watermark settings and hide the UI, unless the user has set the switch
    * in Pause and turn off.
    */
-  public void disableTalkBackExitWatermark(Context context) {
+  public void disableSandFlyExitWatermark(Context context) {
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
     if (prefs.getBoolean(context.getString(R.string.pref_show_exit_watermark_user_set_key), false)) {
       return;
@@ -285,7 +285,7 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
         false);
   }
 
-  private void turnOffTalkBackIfTutorialActive(int recoveryType) {
+  private void turnOffSandFlyIfTutorialActive(int recoveryType) {
     boolean trainingRecentActive = trainingState.isTrainingRecentActive();
     PageId currentPageId = trainingState.getCurrentPageId();
     LogUtils.w(
@@ -295,8 +295,8 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
         currentPageId.ordinal());
     if (!service.hasTrainingFinishedByUser()
         && trainingRecentActive
-        && currentPageId == PAGE_ID_WELCOME_TO_TALKBACK) {
-      service.requestDisableTalkBack(recoveryType);
+        && currentPageId == PAGE_ID_WELCOME_TO_SANDFLY) {
+      service.requestDisableSandFly(recoveryType);
     }
   }
 }

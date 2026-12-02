@@ -32,7 +32,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.EventState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
@@ -144,7 +144,7 @@ public class FullScreenReadActor {
   @SuppressWarnings("deprecation")
   public FullScreenReadActor(
       AccessibilityFocusMonitor accessibilityFocusMonitor,
-      TalkBackService service,
+      SandFlyService service,
       SpeechController speechController,
       ScreenStateMonitor.State screenState) {
     if (accessibilityFocusMonitor == null) {

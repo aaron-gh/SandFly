@@ -16,8 +16,8 @@
 
 package io.github.aaron_gh.sandfly.screenreader.menurules;
 
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_TYPE_LABELING;
-import static io.github.aaron_gh.sandfly.screenreader.contextmenu.TalkbackMenuProcessor.ORDER_LABELS;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.MENU_TYPE_LABELING;
+import static io.github.aaron_gh.sandfly.screenreader.contextmenu.SandFlyMenuProcessor.ORDER_LABELS;
 
 import android.content.Context;
 import android.view.Menu;
@@ -25,7 +25,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelDialogManager;
@@ -38,11 +38,11 @@ import java.util.List;
 class RuleUnlabeledNode extends NodeMenuRule {
 
   private final Pipeline.FeedbackReturner pipeline;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
   private final ActorState actorState;
 
   public RuleUnlabeledNode(
-      Pipeline.FeedbackReturner pipeline, ActorState actorState, TalkBackAnalytics analytics) {
+      Pipeline.FeedbackReturner pipeline, ActorState actorState, SandFlyAnalytics analytics) {
     super(
         R.string.pref_show_context_menu_labeling_setting_key,
         R.bool.pref_show_context_menu_labeling_default);

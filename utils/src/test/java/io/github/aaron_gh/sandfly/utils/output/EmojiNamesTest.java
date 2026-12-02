@@ -196,7 +196,7 @@ public class EmojiNamesTest {
   }
 
   @Test
-  public void languagesBacktalkIsNotTranslatedInto() throws IOException {
+  public void languagesSandFlyIsNotTranslatedInto() throws IOException {
     assertEquals(Arrays.asList("👍🏽=bys bawd i fyny: arlliw croen canolog"), found(read("cy"), "👍🏽"));
     assertEquals(Arrays.asList("👍=dole gumba juu"), found(read("sw"), "👍"));
   }

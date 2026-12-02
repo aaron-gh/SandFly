@@ -23,7 +23,7 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -282,7 +282,7 @@ public class NewKeyComboModel implements KeyComboModel {
           /* triggerModifierUsed= */ true);
     }
 
-    if (key.equals(context.getString(R.string.keycombo_shortcut_other_talkback_context_menu))) {
+    if (key.equals(context.getString(R.string.keycombo_shortcut_other_sandfly_context_menu))) {
       return new KeyCombo(
           KeyEvent.META_CTRL_ON,
           NO_PREFIX_KEY_CODE,
@@ -1262,9 +1262,9 @@ public class NewKeyComboModel implements KeyComboModel {
               /* triggerModifierUsed= */ true);
         }
       }
-      if (FeatureFlagReader.enableOpenTalkbackSettingsKeyboard(context)) {
+      if (FeatureFlagReader.enableOpenSandFlySettingsKeyboard(context)) {
         if (key.equals(
-            context.getString(R.string.keycombo_shortcut_other_open_talkback_settings))) {
+            context.getString(R.string.keycombo_shortcut_other_open_sandfly_settings))) {
           return new KeyCombo(
               KeyComboModel.NO_MODIFIER,
               KeyEvent.KEYCODE_O,
@@ -1315,7 +1315,7 @@ public class NewKeyComboModel implements KeyComboModel {
     }
 
     if (FeatureFlagReader.enableOpenVoiceCommands(context)
-        && TalkbackFeatureSupport.supportSpeechRecognize()
+        && SandFlyFeatureSupport.supportSpeechRecognize()
         && key.equals(context.getString(R.string.keycombo_shortcut_other_open_voice_commands))) {
       return new KeyCombo(
           KeyComboModel.NO_MODIFIER,
@@ -1409,7 +1409,7 @@ public class NewKeyComboModel implements KeyComboModel {
     addKeyCombo(context.getString(R.string.keycombo_shortcut_perform_long_click));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_other_read_from_top));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_other_read_from_cursor_item));
-    addKeyCombo(context.getString(R.string.keycombo_shortcut_other_talkback_context_menu));
+    addKeyCombo(context.getString(R.string.keycombo_shortcut_other_sandfly_context_menu));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_other_custom_actions));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_other_language_options));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_other_toggle_search));
@@ -1502,7 +1502,7 @@ public class NewKeyComboModel implements KeyComboModel {
     addKeyCombo(context.getString(R.string.keycombo_shortcut_other_copy_last_spoken_phrase));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_other_repeat_last_spoken_phrase));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_global_hide_or_show_screen));
-    addKeyCombo(context.getString(R.string.keycombo_shortcut_global_pause_backtalk));
+    addKeyCombo(context.getString(R.string.keycombo_shortcut_global_pause_sandfly));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_other_voice_profiles));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_global_previous_voice_profile));
     addKeyCombo(context.getString(R.string.keycombo_shortcut_global_next_voice_profile));
@@ -1568,8 +1568,8 @@ public class NewKeyComboModel implements KeyComboModel {
     if (FeatureFlagReader.enableResetSpeechSettingsKeyboard(context)) {
       addKeyCombo(context.getString(R.string.keycombo_shortcut_global_reset_speech_settings));
     }
-    if (FeatureFlagReader.enableOpenTalkbackSettingsKeyboard(context)) {
-      addKeyCombo(context.getString(R.string.keycombo_shortcut_other_open_talkback_settings));
+    if (FeatureFlagReader.enableOpenSandFlySettingsKeyboard(context)) {
+      addKeyCombo(context.getString(R.string.keycombo_shortcut_other_open_sandfly_settings));
     }
     if (FeatureFlagReader.enableShowKeyboardShortcutsDialog(context)) {
       addKeyCombo(
@@ -1625,7 +1625,7 @@ public class NewKeyComboModel implements KeyComboModel {
       addKeyCombo(context.getString(R.string.keycombo_shortcut_global_refocus_current_node));
     }
     if (FeatureFlagReader.enableOpenVoiceCommands(context)
-        && TalkbackFeatureSupport.supportSpeechRecognize()) {
+        && SandFlyFeatureSupport.supportSpeechRecognize()) {
       addKeyCombo(context.getString(R.string.keycombo_shortcut_other_open_voice_commands));
     }
 

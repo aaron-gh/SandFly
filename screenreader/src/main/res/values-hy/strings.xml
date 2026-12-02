@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Երբ SandFly-ը միացված է, ձեզ կտրամադրվի ձայնային ուղեկցում, որպեսզի կարողանաք սարքն օգտագործել առանց էկրանին նայելու։ Սա կարող է օգտակար լինել տեսողական խնդիրներ ունեցող մարդկանց համար։\n\nԻնչպես օգտվել SandFly-ից\n• Մատը սահեցրեք աջ կամ ձախ՝ մի տարրից մյուսին անցնելու համար\n• Կրկնակի հպեք որևէ տարրի՝ այն ակտիվացնելու համար\n• Քաշեք երկու մատով՝ ոլորելու համար\n\nԻնչպես անջատել SandFly-ը\n• Հպեք փոխանջատիչին։ Դուք կտեսնեք եզրագիծ։ Կրկնակի հպեք փոխանջատիչին։\n• Հաստատման հաղորդագրության վրա հպեք «Հաստատել»։ Այնուհետև կրկնակի հպեք «Հաստատել»։</string>
-  <string name="talkback_service_html_description"><![CDATA[Երբ SandFly-ը միացված է, ձեզ կտրամադրվի ձայնային ուղեկցում, որպեսզի կարողանաք օգտագործել ձեր սարքն առանց էկրանին նայելու։ SandFly-ը նախատեսված է այն մարդկանց համար, որոնք դժվարանում են տեսնել էկրանը, ինչպես նաև այն իրավիճակների համար, երբ էկրանը չի երևում։<br><br><b>Ինչպես օգտվել SandFly-ից</b><br>• Մատը սահեցրեք աջ կամ ձախ՝ մի տարրից մյուսին անցնելու համար<br>• Կրկնակի հպեք որևէ տարրի՝ այն ակտիվացնելու համար<br>• Քաշեք երկու մատով՝ ոլորելու համար<br><b>Ինչպես անջատել SandFly-ը</b><br>1. Կարգավորումներում հպեք <b>Օգտագործել SandFly-ը</b>։ Դուք կտեսնեք եզրագիծ։ Կրկնակի հպեք դրան։<br>2. Հաստատման հաղորդագրության վրա հպեք <b>Կանգնեցնել</b>։ Դուք կտեսնեք եզրագիծ։ Կրկնակի հպեք դրան։]]></string>
-  <string name="talkback_service_summary">Օգտագործեք էկրանի ընթերցիչ, որը բարձրաձայն հնչեցնում է ցուցադրված տարրերը</string>
-  <string name="talkback_preferences_title">SandFly-ի կարգավորումներ</string>
+  <string name="sandfly_service_description">Երբ SandFly-ը միացված է, ձեզ կտրամադրվի ձայնային ուղեկցում, որպեսզի կարողանաք սարքն օգտագործել առանց էկրանին նայելու։ Սա կարող է օգտակար լինել տեսողական խնդիրներ ունեցող մարդկանց համար։\n\nԻնչպես օգտվել SandFly-ից\n• Մատը սահեցրեք աջ կամ ձախ՝ մի տարրից մյուսին անցնելու համար\n• Կրկնակի հպեք որևէ տարրի՝ այն ակտիվացնելու համար\n• Քաշեք երկու մատով՝ ոլորելու համար\n\nԻնչպես անջատել SandFly-ը\n• Հպեք փոխանջատիչին։ Դուք կտեսնեք եզրագիծ։ Կրկնակի հպեք փոխանջատիչին։\n• Հաստատման հաղորդագրության վրա հպեք «Հաստատել»։ Այնուհետև կրկնակի հպեք «Հաստատել»։</string>
+  <string name="sandfly_service_html_description"><![CDATA[Երբ SandFly-ը միացված է, ձեզ կտրամադրվի ձայնային ուղեկցում, որպեսզի կարողանաք օգտագործել ձեր սարքն առանց էկրանին նայելու։ SandFly-ը նախատեսված է այն մարդկանց համար, որոնք դժվարանում են տեսնել էկրանը, ինչպես նաև այն իրավիճակների համար, երբ էկրանը չի երևում։<br><br><b>Ինչպես օգտվել SandFly-ից</b><br>• Մատը սահեցրեք աջ կամ ձախ՝ մի տարրից մյուսին անցնելու համար<br>• Կրկնակի հպեք որևէ տարրի՝ այն ակտիվացնելու համար<br>• Քաշեք երկու մատով՝ ոլորելու համար<br><b>Ինչպես անջատել SandFly-ը</b><br>1. Կարգավորումներում հպեք <b>Օգտագործել SandFly-ը</b>։ Դուք կտեսնեք եզրագիծ։ Կրկնակի հպեք դրան։<br>2. Հաստատման հաղորդագրության վրա հպեք <b>Կանգնեցնել</b>։ Դուք կտեսնեք եզրագիծ։ Կրկնակի հպեք դրան։]]></string>
+  <string name="sandfly_service_summary">Օգտագործեք էկրանի ընթերցիչ, որը բարձրաձայն հնչեցնում է ցուցադրված տարրերը</string>
+  <string name="sandfly_preferences_title">SandFly-ի կարգավորումներ</string>
   <string name="tts_preferences_title">Տեքստի հնչեցում</string>
   <string name="language_options">Լեզուներ</string>
   <string name="spoken_language">Հնչեցման լեզուն</string>
   <string name="actions">Գործողություններ</string>
   <string name="system_actions">Համակարգային գործողություններ</string>
-  <string name="talkback_preferences_subtitle">Տարբերակ` %1$s</string>
+  <string name="sandfly_preferences_subtitle">Տարբերակ` %1$s</string>
   <string name="label_manager_summary_title">Հատուկ պիտակների կառավարում</string>
   <string name="label_manager_package_title">Կառավարեք պիտակները %1$s-ի համար</string>
   <string name="manage_label">Կառավարել պիտակը</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Լրացուցիչ կարգավորումներ</string>
   <string name="title_pref_show_exit_watermark">Ցույց տալ SandFly-ն անջատելու ցուցումները</string>
   <string name="summary_pref_show_exit_watermark">SandFly-ը միանալիս ցույց է տալիս, թե ինչպես այն անջատել</string>
-  <string name="talkback_exit_watermark_text">SandFly-ը միացված է։ Այն անջատելու համար 2 մատը 5 վայրկյան հպած պահեք էկրանին։ Այս հաղորդագրությունն անջատելու համար երեք մատով հպեք էկրանին, որպեսզի SandFly-ի ընտրացանկը բացվի։</string>
-  <string name="talkback_exit_watermark_hint_text">Ցուցադրվում է ազդերիզ, որը մատնանշում է, որ SandFly-ը միացված է։ SandFly-ն անջատելու համար 2 մատը 5 վայրկյան պահեք էկրանին։ Այս ազդերիզը հեռացնելու համար անցեք SandFly-ի կարգավորումներ։</string>
+  <string name="sandfly_exit_watermark_text">SandFly-ը միացված է։ Այն անջատելու համար 2 մատը 5 վայրկյան հպած պահեք էկրանին։ Այս հաղորդագրությունն անջատելու համար երեք մատով հպեք էկրանին, որպեսզի SandFly-ի ընտրացանկը բացվի։</string>
+  <string name="sandfly_exit_watermark_hint_text">Ցուցադրվում է ազդերիզ, որը մատնանշում է, որ SandFly-ը միացված է։ SandFly-ն անջատելու համար 2 մատը 5 վայրկյան պահեք էկրանին։ Այս ազդերիզը հեռացնելու համար անցեք SandFly-ի կարգավորումներ։</string>
   <string name="reset_gesture_settings_title">Զրոյացնել ժեստերի կարգավորումները</string>
   <string name="one_finger_gestures_title">Մեկ մատով ժեստեր</string>
   <string name="one_finger_back_forth_gestures_title">Մեկ մատով հետ ու առաջ ժեստեր</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Ցույց տալ հղումների ցանկը</string>
   <string name="keycombo_menu_other_show_control_list">Ցույց տալ կարգավորումների ցանկը</string>
   <string name="keycombo_menu_other_show_table_list">Ցույց տալ աղյուսակների ցանկը</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Ցուցադրել SandFly-ի ընտրացանկը</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Ցուցադրել SandFly-ի ընտրացանկը</string>
   <string name="keycombo_menu_other_custom_actions">Ցույց տալ գործողությունները</string>
   <string name="keycombo_menu_other_language_options">Ցույց տալ տեղադրված լեզուները</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Պատճենել վերջին հնչեցված արտահայտությունը</string>
   <string name="keycombo_menu_other_open_tts_settings">Բացել տեքստի հնչեցման կարգավորումները</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Բացել SandFly-ի կարգավորումները</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Բացել SandFly-ի կարգավորումները</string>
   <string name="keycombo_menu_other_report_issue">Կարծիք հայտնել</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Կրկնել մուտքագրվող տեքստի հնչյունավորումը</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Ցույց տալ ստեղնային դյուրանցումների ցանկը</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Տարրի մանրամասների կարգը</string>
   <string name="pref_time_feedback_format_title">Ժամանակի ձևաչափ</string>
   <string name="title_pref_latency_reduction">Նվազեցնել հապաղումը</string>
-  <string name="talkback_latency_reduction_summary">SandFly-ն ավելի արագ է արձագանքում էկրանին հպվելուց հետո</string>
+  <string name="sandfly_latency_reduction_summary">SandFly-ն ավելի արագ է արձագանքում էկրանին հպվելուց հետո</string>
   <string name="summary_pref_intonation">Բարձր ձայնով հնչեցնել տառերի ջնջումը</string>
   <string name="title_pref_brailledisplay">Բրայլյան էկրան</string>
   <string name="title_pref_brailleime">Բրայլյան ստեղնաշար</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Մուտքագրման ընթացքում տարրի ընտրության հապաղում</string>
   <string name="message_pref_touch_explore_latency">Որքան կարճ է ուշացումը, այնքան ավելի շուտ է SandFly-ը խոսում ստեղնաշարին հպվելուց հետո։\n\nԸնտրեք ուշացումը</string>
   <string name="title_pref_touch_focus_timeout">Տարրի ընտրության հապաղում</string>
-  <string name="title_pref_talkback_gesture_detection">Միացնել ժեստերի հայտնաբերումը SandFly-ում</string>
-  <string name="toast_pref_talkback_gesture_detection">Կարգավորումն ակտիվացնելու համար անջատեք SandFly-ը և նորից միացրեք։</string>
+  <string name="title_pref_sandfly_gesture_detection">Միացնել ժեստերի հայտնաբերումը SandFly-ում</string>
+  <string name="toast_pref_sandfly_gesture_detection">Կարգավորումն ակտիվացնելու համար անջատեք SandFly-ը և նորից միացրեք։</string>
   <string name="title_pref_auto_image_captioning">Ավտոմատ նկարագրություններ</string>
   <string name="title_pref_gemini_settings">Gemini-ի կարգավորումներ</string>
   <string name="title_pref_gemini_enabled">Gemini ձայնային հրամաններ</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Ծանուցումներ</string>
   <string name="shortcut_quick_settings">Արագ կարգավորումներ</string>
   <string name="shortcut_show_custom_actions">Ցույց տալ հատուկ գործողությունները</string>
-  <string name="shortcut_talkback_breakout">Բացել SandFly-ի ընտրացանկը</string>
+  <string name="shortcut_sandfly_breakout">Բացել SandFly-ի ընտրացանկը</string>
   <string name="shortcut_pause_or_resume_feedback">Դադարեցնել կամ վերսկսել հնչեցումը</string>
   <string name="shortcut_toggle_voice_feedback">Միացնել կամ անջատել հնչեցումը</string>
   <string name="shortcut_read_from_top">Կարդալ վերևից</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Ակտիվացնել</string>
   <string name="shortcut_perform_double_click_action">Երկու անգամ սեղմել</string>
   <string name="shortcut_perform_long_click_action">Հպել և պահել</string>
-  <string name="talkback_menu_title">SandFly-ի ընտրացանկ</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Այլ պարամետրեր հասանելի կլինեն, երբ ավարտեք կարգավորումը կամ ապակողպեք սարքը</string>
-  <string name="talkback_menu_title_content_description">SandFly-ի ընտրացանկ։ Մատը սահեցրեք աջ՝ SandFly-ի ընտրացանկում տարբերակներ տեսնելու համար։\n\nՈւղեցույցին վերադառնալու համար 2 մատն էկրանի եզրից սահեցրեք ձախ կամ աջ։</string>
+  <string name="sandfly_menu_title">SandFly-ի ընտրացանկ</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Այլ պարամետրեր հասանելի կլինեն, երբ ավարտեք կարգավորումը կամ ապակողպեք սարքը</string>
+  <string name="sandfly_menu_title_content_description">SandFly-ի ընտրացանկ։ Մատը սահեցրեք աջ՝ SandFly-ի ընտրացանկում տարբերակներ տեսնելու համար։\n\nՈւղեցույցին վերադառնալու համար 2 մատն էկրանի եզրից սահեցրեք ձախ կամ աջ։</string>
   <string name="shortcut_show_language_options">Փոխել հնչեցման լեզուն</string>
   <string name="shortcut_select_next_setting">Ընթերցման կառավարման հաջորդ տարրը</string>
   <string name="shortcut_select_previous_setting">Ընթերցման կառավարման նախորդ տարրը</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Որոնում էկրանին</string>
   <string name="title_show_voice_commands">Ձայնային կառավարում</string>
   <string name="title_show_keyboard_shortcuts">Ստեղնային դյուրանցումներ</string>
-  <string name="talkback_show_talkback_settings">SandFly-ի կարգավորումներ</string>
+  <string name="sandfly_show_sandfly_settings">SandFly-ի կարգավորումներ</string>
   <string name="title_show_braille_display_settings">Բրայլյան էկրանի կարգավորումներ</string>
   <string name="title_granularity_default">Կանխադրված նավիգացիա</string>
   <string name="title_action_dismiss">Փակել</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Թաքցնում է էկրանը, որպեսզի այն տեսանելի չլինի կողմնակի անձանց՝ հանրային վայրերում։ Էկրանը թաքցնելուց հետո վերադարձնում է այն սովորական վիճակի։</string>
   <string name="summary_control_speak_time">Ընտրեք՝ արդյոք ուզում եք լսել ժամանակը, երբ միացնում եք էկրանը</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Բացել ստեղնային դյուրանցումների ցանկը</string>
-  <string name="summary_talkback_preferences">Բացել SandFly-ի կարգավորումները</string>
+  <string name="summary_sandfly_preferences">Բացել SandFly-ի կարգավորումները</string>
   <string name="summary_braile_display_preferences">Բացել բրայլյան էկրանի կարգավորումները</string>
   <string name="summary_system_actions">Անցնել բոլոր հավելվածներին և արագ կարգավորումներին</string>
   <string name="summary_tts_settings">Բացեք տեքստի հնչեցման կարգավորումները</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Ավելի կարճ ուշացումը ստիպում է SandFly-ին ավելի շուտ խոսել էկրանին հպվելուց հետո</string>
   <string name="message_pref_typing_method_prefix">Մուտքագրման ժամանակ հապաղումը նվազագույնի հասցնելու համար ընտրեք «Սեղմած պահել ցանկացած ստեղն, ապա բաց թողնել»</string>
   <string name="message_pref_typing_method_postfix">Դուք նաև ցանկացած ժամանակ կարող եք օգտագործել տրոհված հպումը՝ տեքստ մուտքագրելու համար։ Մեկ մատը սեղմած պահեք ցանկացած ստեղնի վրա և մյուս մատով հպեք էկրանին։</string>
-  <string name="title_pref_talkback_speech_rate">Խոսքի արագությունը</string>
+  <string name="title_pref_sandfly_speech_rate">Խոսքի արագությունը</string>
   <string name="title_pref_selector_adjustable_widget_slider">Սահիչի կարգավորում</string>
   <string name="title_pref_selector_typo_granularity">Սրբագրում</string>
   <string name="hint_no_typo_found">Տառասխալ չի գտնվել։</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Որոնում հղումներում</string>
   <string name="screen_search_hint_type_search_controls">Որոնում կառավարման տարրերում</string>
   <string name="screen_search_hint_type_search_tables">Որոնում աղյուսակներում</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly-ի ծանուցումների կապուղին</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly-ի ծանուցումների կապուղին</string>
   <string name="speech_pitch_maximum">Խոսքի բարձր մակարդակ</string>
   <string name="speech_pitch_minimum">Խոսքի ցածր մակարդակը</string>
   <string name="reset_speech_rate_and_pitch">Զրոյացնել խոսքի արագությունը և բարձրությունը</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Էկրանով շարժվելու համար օգտագործեք հեռակառավարման վահանակի վերևում գտնվող նավիգացիայի կլոր կոճակը։ Ընտրելու համար սեղմեք նավիգացիայի կոճակի կենտրոնի վրա։\n\nՁախ կողմից երկրորդ շարքում գտնվում է «Հետ» կոճակը։ Աջ կողմում՝ ձայնային Օգնականի կոճակը։\n\nՁախ կողմից երրորդ շարքում գլխավոր էկրանի կոճակն է։ Աջ կողմում ձայնի անջատման կոճակն է։\n\nՁախ կողմից չորրորդ շարքում YouTube-ի դյուրանցումն է։ Աջ կողմում գտնվում է Netflix-ի դյուրանցումը։\n\nՆերքևի շարքում կան երկու փոքր կոճակներ։ Ձախը սնուցման կոճակն է։ Աջը բացում է հեռուստացույցի ներածման ընտրացանկը։\n\nՁայնի ուժգնության կոճակները գտնվում են հեռակառավարման վահանակի աջ կողմում։\n\nՇարունակելու համար սեղմեք «Ընտրել»։</string>
   <string name="tv_training_shortcut_step_title">SandFly-ի դյուրանցում</string>
   <string name="tv_training_shortcut_step_summary">SandFly-ի դյուրանցումը բացելու համար միաժամանակ սեղմեք «Ներքև» և «Հետ» կոճակները և 3 վայրկյան սեղմած պահեք։ Դրա արդյունքում SandFly-ը կմիանա կամ կանջատվի։\n\nԱյս դյուրանցումը կարող եք բացել նաև ձեր հեռուստացույցի կարգավորումներում։\n\nՇարունակելու համար սեղմեք «Ընտրել»։</string>
-  <string name="new_feature_in_talkback_title">Նոր գործառույթներ SandFly-ում</string>
+  <string name="new_feature_in_sandfly_title">Նոր գործառույթներ SandFly-ում</string>
   <string name="exit_tutorial_title">Ավարտե՞լ եք դիտարկումը</string>
   <string name="exit_tutorial_content">Ցանկացած ժամանակ կարող եք նորից բացել ուղեցույցը՝ անցնելով SandFly-ի կարգավորումներ։</string>
   <string name="exit_onboarding_content">Դուք ցանկացած ժամանակ կարող եք վերադառնալ և տեսնել նոր գործառույթները SandFly-ի կարգավորումներում։</string>
   <string name="keep_reviewing_tutorial_button">Շարունակել դիտարկումը</string>
-  <string name="welcome_to_updated_talkback_title">Ներկայացնում ենք թարմացված SandFly-ը</string>
+  <string name="welcome_to_updated_sandfly_title">Ներկայացնում ենք թարմացված SandFly-ը</string>
   <string name="navigation_heading">Նավիգացիա</string>
   <string name="setting_selector_heading">Ընթերցման կառավարման տարրեր</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Տեսանյութերի կամ երաժշտական որևէ հավելվածում մեդիա բովանդակություն նվագարկելու կամ նվագարկումը դադարեցնելու համար երկու մատով կրկնակի հպեք։ Փորձեք հիմա։</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Հպեք՝ իմանալու, թե ինչպես ավելի արագ օգտագործել SandFly-ը նոր ժեստերի օգնությամբ։</string>
   <string name="dump_node_tree_description">Հանգույցի ծառը տպվել է մատյանում։</string>
   <string name="report_gesture_description">Սրանք վերջերս արված ժեստերն են։ Խնդրում ենք հայտնել, թե որ ժեստն է սխալ և ինչ գործողություն էիք ակնկալում։</string>
-  <string name="update_welcome_talkback_16.1">SandFly-ի այս թարմացման մեջ «Նկարագրել էկրանը» գործառույթն աջակցում է ավելի շատ լեզուներ։ Բացի այդ՝ կատարվել են որակի այլ բարելավումներ, որոնց շնորհիվ SandFly-ից օգտվելն ավելի հեշտ է դարձել։\n\nՓոփոխությունների մասին ավելի մանրամասն կիմանաք հաջորդ մի քանի էկրաններից։\n\nԱյս տեղեկություններին կարող եք ավելի ուշ ծանոթանալ՝ անցնելով SandFly-ի կարգավորումներ &gt; Նոր գործառույթներ SandFly-ում։</string>
-  <string name="update_welcome_talkback_16.1_tts">SandFly-ի այս թարմացման մեջ «Նկարագրել էկրանը» գործառույթն աջակցում է ավելի շատ լեզուներ։ Բացի այդ՝ կատարվել են որակի այլ բարելավումներ, որոնց շնորհիվ SandFly-ից օգտվելն ավելի հեշտ է դարձել։\n\nՓոփոխությունների մասին ավելի մանրամասն կիմանաք հաջորդ մի քանի էկրաններից։\n\nԱյս տեղեկություններին կարող եք ավելի ուշ ծանոթանալ՝ անցնելով SandFly-ի կարգավորումներ, ապա՝ Նոր գործառույթներ SandFly-ում։</string>
+  <string name="update_welcome_sandfly_16.1">SandFly-ի այս թարմացման մեջ «Նկարագրել էկրանը» գործառույթն աջակցում է ավելի շատ լեզուներ։ Բացի այդ՝ կատարվել են որակի այլ բարելավումներ, որոնց շնորհիվ SandFly-ից օգտվելն ավելի հեշտ է դարձել։\n\nՓոփոխությունների մասին ավելի մանրամասն կիմանաք հաջորդ մի քանի էկրաններից։\n\nԱյս տեղեկություններին կարող եք ավելի ուշ ծանոթանալ՝ անցնելով SandFly-ի կարգավորումներ &gt; Նոր գործառույթներ SandFly-ում։</string>
+  <string name="update_welcome_sandfly_16.1_tts">SandFly-ի այս թարմացման մեջ «Նկարագրել էկրանը» գործառույթն աջակցում է ավելի շատ լեզուներ։ Բացի այդ՝ կատարվել են որակի այլ բարելավումներ, որոնց շնորհիվ SandFly-ից օգտվելն ավելի հեշտ է դարձել։\n\nՓոփոխությունների մասին ավելի մանրամասն կիմանաք հաջորդ մի քանի էկրաններից։\n\nԱյս տեղեկություններին կարող եք ավելի ուշ ծանոթանալ՝ անցնելով SandFly-ի կարգավորումներ, ապա՝ Նոր գործառույթներ SandFly-ում։</string>
   <string name="shortcut_for_dictation_title">Դյուրանցում ձայնային մուտքագրման համար</string>
   <string name="shortcut_for_dictation_content">Gboard-ն օգտագործելիս դուք կարող եք սկսել կամ դադարեցնել ձայնային մուտքագրումը՝ երկու մատով կրկնակի հպելով էկրանին։
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Գույները կարող են լինել շատ տարբեր,
 &lt;br&gt;&lt;font color=\"#6aa84f\"&gt;Խոտականաչից&lt;/font&gt; մինչև վառ &lt;font color=\"#ff0000\"&gt;կարմիր&lt;/font&gt;։</string>
-  <string name="update_welcome_talkback_16.2">SandFly-ի այս թարմացման մեջ ֆիզիկական ստեղնաշարերի համար ավելացվել է «Ստեղների ընդլայնված շարվածք», տեքստի ձևաչափման մասին ծանուցումների աջակցում, ինչպես նաև ձևափոխվել է կարգավորումների դասավորությունը։ Բացի այդ, կատարվել են այլ բարելավումներ, որոնց շնորհիվ SandFly-ի օգտագործումն ավելի է հեշտացել։\n\nՓոփոխությունների մասին ավելի մանրամասն կիմանաք հաջորդ մի քանի էկրաններում։\n\nԱյս տեղեկություններին կարող եք ավելի ուշ ծանոթանալ՝ անցնելով SandFly-ի կարգավորումներ &gt; Նոր գործառույթներ SandFly-ում։</string>
-  <string name="update_welcome_talkback_16.2_tts">SandFly-ի այս թարմացման մեջ ֆիզիկական ստեղնաշարերի համար ավելացվել է «Ստեղների ընդլայնված շարվածք», տեքստի ձևաչափման մասին ծանուցումների աջակցում, ինչպես նաև ձևափոխվել է կարգավորումների դասավորությունը։ Բացի այդ, կատարվել են այլ բարելավումներ, որոնց շնորհիվ SandFly-ի օգտագործումն ավելի է հեշտացել։\n\nՓոփոխությունների մասին ավելի մանրամասն կիմանաք հաջորդ մի քանի էկրաններում։\n\nԱյս տեղեկություններին կարող եք ավելի ուշ ծանոթանալ՝ անցնելով SandFly-ի կարգավորումներ, ապա Նոր գործառույթներ SandFly-ում։</string>
+  <string name="update_welcome_sandfly_16.2">SandFly-ի այս թարմացման մեջ ֆիզիկական ստեղնաշարերի համար ավելացվել է «Ստեղների ընդլայնված շարվածք», տեքստի ձևաչափման մասին ծանուցումների աջակցում, ինչպես նաև ձևափոխվել է կարգավորումների դասավորությունը։ Բացի այդ, կատարվել են այլ բարելավումներ, որոնց շնորհիվ SandFly-ի օգտագործումն ավելի է հեշտացել։\n\nՓոփոխությունների մասին ավելի մանրամասն կիմանաք հաջորդ մի քանի էկրաններում։\n\nԱյս տեղեկություններին կարող եք ավելի ուշ ծանոթանալ՝ անցնելով SandFly-ի կարգավորումներ &gt; Նոր գործառույթներ SandFly-ում։</string>
+  <string name="update_welcome_sandfly_16.2_tts">SandFly-ի այս թարմացման մեջ ֆիզիկական ստեղնաշարերի համար ավելացվել է «Ստեղների ընդլայնված շարվածք», տեքստի ձևաչափման մասին ծանուցումների աջակցում, ինչպես նաև ձևափոխվել է կարգավորումների դասավորությունը։ Բացի այդ, կատարվել են այլ բարելավումներ, որոնց շնորհիվ SandFly-ի օգտագործումն ավելի է հեշտացել։\n\nՓոփոխությունների մասին ավելի մանրամասն կիմանաք հաջորդ մի քանի էկրաններում։\n\nԱյս տեղեկություններին կարող եք ավելի ուշ ծանոթանալ՝ անցնելով SandFly-ի կարգավորումներ, ապա Նոր գործառույթներ SandFly-ում։</string>
   <string name="new_settings_layout_title">Կարգավորումների նոր դասավորություն</string>
   <string name="new_settings_layout_text">Կարգավորումների խմբերը թարմացվել են՝ հեշտացնելով գործառույթների որոնումը։ Հասանելի են նաև կարգավորումների նոր կատեգորիաներ, օրինակ՝ ստեղնաշարի կարգավորումները։</string>
   <string name="split_tap_everywhere_title">Կրկնակի հպում ամենուր</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Ստեղնաշարի ուղեցույց</string>
   <string name="keyboard_tutorial_text">SandFly-ն այժմ ներառում է ստեղնաշարի ուղեցույց, որը նախատեսված է ֆիզիկական ստեղնաշարի միջոցով ստեղների ընդլայնված շարվածքի ստեղնային դյուրանցումներն ու հրամանները սովորելու համար։ Ուղեցույցը բացելու համար անցեք <xliff:g id="settings_path">%1$s</xliff:g>։</string>
   <string name="tutorial_entry_point_title">Ուղեցույց</string>
-  <string name="welcome_to_talkback_title">Ներկայացնում ենք SandFly-ը</string>
-  <string name="talkback_is_on">SandFly միացված է</string>
-  <string name="talkback_turn_off_description">SandFly-ը բարձրաձայն կարդում է էկրանի տեքստը և փոխում է ձեր սարքում նավիգացիայի աշխատանքի եղանակը։ Այն անջատելու համար կրկնակի հպեք «Անջատել SandFly-ը» կոճակին։</string>
-  <string name="turn_off_talkback">Անջատել SandFly-ը</string>
+  <string name="welcome_to_sandfly_title">Ներկայացնում ենք SandFly-ը</string>
+  <string name="sandfly_is_on">SandFly միացված է</string>
+  <string name="sandfly_turn_off_description">SandFly-ը բարձրաձայն կարդում է էկրանի տեքստը և փոխում է ձեր սարքում նավիգացիայի աշխատանքի եղանակը։ Այն անջատելու համար կրկնակի հպեք «Անջատել SandFly-ը» կոճակին։</string>
+  <string name="turn_off_sandfly">Անջատել SandFly-ը</string>
   <string name="tap_again_to_turn_off">Նորից հպեք անջատելու համար</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly-ը բարձրաձայն կարդում է էկրանի տեքստը և փոխում է ձեր սարքում նավիգացիայի աշխատանքի եղանակը։ Այն անջատելու համար ընտրեք «Անջատել SandFly-ը» կամ սեղմեք 2 անգամ։</string>
-  <string name="welcome_to_talkback_text">SandFly-ը տրամադրում է ձայնային ուղեկցում, որպեսզի կարողանաք օգտագործել ձեր սարքն առանց էկրանին նայելու։ SandFly-ը կարող է օգտակար լինել այն մարդանց համար, որոնք էկրանը տեսնելու հետ կապված դժվարություններ ունեն։ \n\nԵթե ուզում եք ձայնի ուժգնության կոճակների օգնությամբ արագ միացնել կամ անջատել SandFly-ը, կարող եք կարգավորել դյուրանցում՝ անցնելով SandFly-ի կարգավորումներ &gt; SandFly-ի դյուրանցում։\n\nԵրբ SandFly-ը միացված է, էկրանին նշված տարրը բարձրաձայն արտասանվում է։\n\nԵթե մատն աջ սահեցնեք, կանցնեք հաջորդ տարրին, իսկ ձախ սահեցնելու դեպքում՝ նախորդ տարրին։\n\nԱյժմ մատը սահեցրեք աջ՝ հաջորդ կոճակը գտնելու համար։</string>
-  <string name="welcome_to_talkback_text_tts">SandFly-ը տրամադրում է ձայնային ուղեկցում, որպեսզի կարողանաք օգտագործել ձեր սարքն առանց էկրանին նայելու։ SandFly-ը կարող է օգտակար լինել այն մարդանց համար, որոնք էկրանը տեսնելու հետ կապված դժվարություններ ունեն։ \n\nԵթե ուզում եք ձայնի ուժգնության կոճակների օգնությամբ արագ միացնել կամ անջատել SandFly-ը, կարող եք կարգավորել դյուրանցում՝ անցնելով SandFly-ի կարգավորումներ, ապա SandFly-ի դյուրանցում։\n\nԵրբ SandFly-ը միացված է, էկրանին նշված տարրը բարձրաձայն արտասանվում է։\n\nԵթե մատն աջ սահեցնեք, կանցնեք հաջորդ տարրին, իսկ ձախ սահեցնելու դեպքում՝ նախորդ տարրին։\n\nԱյժմ մատը սահեցրեք աջ՝ հաջորդ կոճակը գտնելու համար։</string>
-  <string name="welcome_to_talkback_page_idle_announcement">«Հաջորդը» կոճակն ընտրելու համար էկրանի վրա թերթեք աջ</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly-ը բարձրաձայն կարդում է էկրանի տեքստը և փոխում է ձեր սարքում նավիգացիայի աշխատանքի եղանակը։ Այն անջատելու համար ընտրեք «Անջատել SandFly-ը» կամ սեղմեք 2 անգամ։</string>
+  <string name="welcome_to_sandfly_text">SandFly-ը տրամադրում է ձայնային ուղեկցում, որպեսզի կարողանաք օգտագործել ձեր սարքն առանց էկրանին նայելու։ SandFly-ը կարող է օգտակար լինել այն մարդանց համար, որոնք էկրանը տեսնելու հետ կապված դժվարություններ ունեն։ \n\nԵթե ուզում եք ձայնի ուժգնության կոճակների օգնությամբ արագ միացնել կամ անջատել SandFly-ը, կարող եք կարգավորել դյուրանցում՝ անցնելով SandFly-ի կարգավորումներ &gt; SandFly-ի դյուրանցում։\n\nԵրբ SandFly-ը միացված է, էկրանին նշված տարրը բարձրաձայն արտասանվում է։\n\nԵթե մատն աջ սահեցնեք, կանցնեք հաջորդ տարրին, իսկ ձախ սահեցնելու դեպքում՝ նախորդ տարրին։\n\nԱյժմ մատը սահեցրեք աջ՝ հաջորդ կոճակը գտնելու համար։</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly-ը տրամադրում է ձայնային ուղեկցում, որպեսզի կարողանաք օգտագործել ձեր սարքն առանց էկրանին նայելու։ SandFly-ը կարող է օգտակար լինել այն մարդանց համար, որոնք էկրանը տեսնելու հետ կապված դժվարություններ ունեն։ \n\nԵթե ուզում եք ձայնի ուժգնության կոճակների օգնությամբ արագ միացնել կամ անջատել SandFly-ը, կարող եք կարգավորել դյուրանցում՝ անցնելով SandFly-ի կարգավորումներ, ապա SandFly-ի դյուրանցում։\n\nԵրբ SandFly-ը միացված է, էկրանին նշված տարրը բարձրաձայն արտասանվում է։\n\nԵթե մատն աջ սահեցնեք, կանցնեք հաջորդ տարրին, իսկ ձախ սահեցնելու դեպքում՝ նախորդ տարրին։\n\nԱյժմ մատը սահեցրեք աջ՝ հաջորդ կոճակը գտնելու համար։</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">«Հաջորդը» կոճակն ընտրելու համար էկրանի վրա թերթեք աջ</string>
   <string name="explore_by_touch_title">Մատը քաշեք էկրանով՝ ուսումնասիրելու համար</string>
   <string name="explore_by_touch_text">Կարող եք նաև տարրը նշել՝ մատը էկրանի երկայնքով քաշելու միջոցով։\n\nԱյժմ փորձեք անել դա՝ հպելով էկրանին և քաշելով դեպի ներքևի ձախ անկյունը, մինչև կգտնեք հաջորդ կոճակը։</string>
   <string name="scrolling_title">Երկու մատը սահեցրեք վերև կամ ներքև՝ էջը ոլորելու համար</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Մատը չհեռացնելով՝ սեղմեք ձայնի բարձրացման կամ իջեցման կոճակը՝ ձեր սարքի կողային հատվածում</string>
   <string name="adjusting_volume_tail">Մի քանի վայրկյանից կլսեք հատուկ գործառույթների ձայնի ուժգնությունը։\n\nՓորձեք կարգավորել հատուկ գործառույթների ձայնի ուժգնությունը հիմա։</string>
   <string name="menus_title">Ընտրացանկերի և կարգավորումների օգտագործում</string>
-  <string name="menus_talkback_menu_text">SandFly-ի ընտրացանկը ներառում է այնպիսի կարգավորումներ ու կառավարման տարրեր, որոնցից գուցե հաճախ օգտվեք։\n\nԱյժմ բացեք SandFly-ի ընտրացանկը՝ երեք մատով հպելով էկրանին։</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly-ի ընտրացանկը ներառում է այնպիսի կարգավորումներ ու կառավարման տարրեր, որոնցից գուցե հաճախ օգտվեք։\n\nԱյժմ բացեք SandFly-ի ընտրացանկը՝ մատը սահեցնելով ներքև, ապա աջ։</string>
+  <string name="menus_sandfly_menu_text">SandFly-ի ընտրացանկը ներառում է այնպիսի կարգավորումներ ու կառավարման տարրեր, որոնցից գուցե հաճախ օգտվեք։\n\nԱյժմ բացեք SandFly-ի ընտրացանկը՝ երեք մատով հպելով էկրանին։</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly-ի ընտրացանկը ներառում է այնպիսի կարգավորումներ ու կառավարման տարրեր, որոնցից գուցե հաճախ օգտվեք։\n\nԱյժմ բացեք SandFly-ի ընտրացանկը՝ մատը սահեցնելով ներքև, ապա աջ։</string>
   <string name="menus_selector_text">Այս դյուրանցումների օգնությամբ դուք կարող եք արագ փոփոխել կարգավորումները (օր․՝ նավիգացիան նիշերից դարձնել բառերով կամ փոխել SandFly-ի խոսքի արագությունը)։\n\nԸնթերցման կառավարման տարրերն արագ փոխելու համար երեք մատը սահեցրեք ձախ կամ աջ։\n\nԴուք կարող եք անհատականացնել SandFly-ի ընտրացանկը և կառավարման տարրերը SandFly-ի կարգավորումներում։</string>
   <string name="menus_selector_text_pre_r">Այս դյուրանցումների օգնությամբ դուք կարող եք արագ փոփոխել կարգավորումները (օր․՝ նավիգացիան նիշերից դարձնել բառերով կամ փոխել SandFly-ի խոսքի արագությունը)։\n\nԸնթերցման կառավարման տարրերն արագ փոխելու համար մատը սահեցրեք ներքև, ապա վերև։\n\nԴուք կարող եք անհատականացնել SandFly-ի ընտրացանկը և կառավարման տարրերը SandFly-ի կարգավորումներում։</string>
   <string name="all_set_title">Պատրաստ է</string>
   <string name="all_set_text">Այժմ դուք գիտեք, թե ինչպես օգտվել SandFly-ից։\n\nՀիմա կարող եք ծանոթանալ նաև այլ թեմաների։ Բացի այդ, ցանկացած ժամանակ կարող եք վերընթերցել այս տեղեկությունները SandFly-ի կարգավորումներում։</string>
-  <string name="talkback_tutorial_text">Մատը սահեցրեք աջ՝ որևէ թեմա ընտրելու համար։ Լավագույն արդյունքի համար սկսելուց առաջ միացրեք SandFly-ը։</string>
+  <string name="sandfly_tutorial_text">Մատը սահեցրեք աջ՝ որևէ թեմա ընտրելու համար։ Լավագույն արդյունքի համար սկսելուց առաջ միացրեք SandFly-ը։</string>
   <string name="basic_navigation_link_text">Հիմնական նավիգացիա</string>
   <string name="basic_navigation_link_subtext">Անցեք մի տարրից մյուսին, ոլորեք, օգտագործեք ընտրացանկեր և ավելին</string>
   <string name="text_editing_link_text">Տեքստի խմբագրում</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Կոճակ 3</string>
   <string name="button_4">Կոճակ 4</string>
   <string name="activated_view">Հետևյալ տարրն ակտիվացվեց՝ %1$s</string>
-  <string name="talkback_inactive_title">SandFly-ն անջատված է</string>
-  <string name="talkback_inactive_warning_message">Այս ուղեցույցը լավագույնս աշխատում է, երբ SandFly-ը միացված է։ Կարգավորումներում կարող եք կատարել այս փոփոխությունը։\n\nԵթե շարունակեք SandFly-ն անջատած վիճակում, ուղեցույցի որոշ հատվածներ կարող են նախատեսվածի պես չաշխատել։</string>
+  <string name="sandfly_inactive_title">SandFly-ն անջատված է</string>
+  <string name="sandfly_inactive_warning_message">Այս ուղեցույցը լավագույնս աշխատում է, երբ SandFly-ը միացված է։ Կարգավորումներում կարող եք կատարել այս փոփոխությունը։\n\nԵթե շարունակեք SandFly-ն անջատած վիճակում, ուղեցույցի որոշ հատվածներ կարող են նախատեսվածի պես չաշխատել։</string>
   <string name="do_not_show_again_check_box">Այլևս ցույց չտալ</string>
-  <string name="talkback_inactive_warning_positive_button">Շարունակել</string>
-  <string name="talkback_inactive_go_to_settings_button">Անցնել Կարգավորումներ</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Մնալ ուղեցույցում</string>
-  <string name="talkback_inactive_exit_tutorial_button">Դուրս գալ ուղեցույցից</string>
-  <string name="talkback_inactive_not_now_button">Ոչ հիմա</string>
-  <string name="talkback_inactive_message_practice_gestures">Ժեստերը փորձելու համար միացրեք SandFly-ը</string>
-  <string name="talkback_inactive_message_image_description">Պատկերների նկարագրություններ ստանալու համար նախ միացրեք SandFly-ը</string>
-  <string name="talkback_inactive_close_tutorial_button">Փակել ուղեցույցը</string>
+  <string name="sandfly_inactive_warning_positive_button">Շարունակել</string>
+  <string name="sandfly_inactive_go_to_settings_button">Անցնել Կարգավորումներ</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Մնալ ուղեցույցում</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Դուրս գալ ուղեցույցից</string>
+  <string name="sandfly_inactive_not_now_button">Ոչ հիմա</string>
+  <string name="sandfly_inactive_message_practice_gestures">Ժեստերը փորձելու համար միացրեք SandFly-ը</string>
+  <string name="sandfly_inactive_message_image_description">Պատկերների նկարագրություններ ստանալու համար նախ միացրեք SandFly-ը</string>
+  <string name="sandfly_inactive_close_tutorial_button">Փակել ուղեցույցը</string>
   <string name="wear_training_welcome_paragraph">Երբ SandFly-ը միացված է, այն հնչեցնում է միջերեսի ձեր ընտրած տարրերը։\n\nԹերթեք աջ՝ հաջորդ տարրին անցնելու համար։ Նախորդ տարրին վերադառնալու համար թերթեք ձախ։\n\nԹերթեք աջ հիմա՝ մինչև կգտնեք «Առաջ» կոճակը։</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Սահեցրեք %1$d մատը վերև կամ ներքև։</string>
   <string name="wear_training_go_back_title">Հետ գնալ</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Մատը սահեցրեք աջ, ապա վերև</string>
   <string name="wear_training_volume_down_title">Ձայնի իջեցում</string>
   <string name="wear_training_volume_down_text">Մատը սահեցրեք աջ, ապա ներքև</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly-ի ընտրացանկի բացում</string>
-  <string name="wear_training_open_talkback_menu_text">Ձեր հաճախ օգտագործվող կարգավորումներն ու կառավարման տարրերը բացելու համար սահեցրեք ներքև, ապա աջ</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly-ի ընտրացանկի բացում</string>
+  <string name="wear_training_open_sandfly_menu_text">Ձեր հաճախ օգտագործվող կարգավորումներն ու կառավարման տարրերը բացելու համար սահեցրեք ներքև, ապա աջ</string>
   <string name="wear_training_typing_title">Մուտքագրում</string>
   <string name="wear_training_typing_text1">Մուտքագրելու համար մատները սահեցրեք ստեղնաշարի վրայով։ Երբ լսեք այն տառը, որն ուզում եք մուտքագրել, բարձրացրեք մատը։</string>
   <string name="wear_training_typing_text2">Ստեղնաշարը թաքցնելու և ձեր ներածումը ստուգելու համար 2 մատը սահեցրեք էկրանի վերևից։</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Խելացի դիտարկման ռեժիմ</string>
   <string name="summary_smart_browse_mode">Ավտոմատ միացնում/անջատում է դիտարկման ռեժիմը՝ հիմնվելով ձեր կողմից օգտագործվող տարրի վրա։ Ներածման ժամանակ տարրի ընտրությունը համաժամացվում է SandFly-ի ժամանակ տարրի ընտրության հետ։</string>
   <string name="typing_echo_change_visual_feedback">Ֆիզիկական ստեղնաշարի արձագանք՝ %1$s</string>
-  <string name="talkback_turn_off_title">Անջատե՞լ SandFly-ը</string>
-  <string name="talkback_turn_off_button">Անջատել</string>
-  <string name="talkback_keep_on_button">Թողնել միացված</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Անջատե՞լ SandFly-ը</string>
+  <string name="sandfly_turn_off_button">Անջատել</string>
+  <string name="sandfly_keep_on_button">Թողնել միացված</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Փակել</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Տեքստի հնչեցման համակարգ</string>
     <string name="title_pref_system_tts_settings">Տեքստի հնչեցման համակարգային կարգավորումներ</string>
     <string name="title_selector_vertical_navigation">Ուղղահայաց նավիգացիա</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly-ի կարգավորումներ, ապա Նավիգացիա</string>
     <string name="shortcut_reserved_for_vibration_watch">Պահված է Vibration Watch-ի համար «Ժեստեր» բաժնում</string>
     <string name="speech_control_ask_text">Այն կարող է տեքստ հնչեցնել SandFly-ի ձեր ձայնով։ Դա կարող եք փոխել «Կարգավորումներ» › «Խոսք» › «Թույլատրել այլ հավելվածներին հնչեցնել» բաժնում։</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly-ը միացված է։ Այն անջատելու համար 2 մատը 5 վայրկյան հպած պահեք էկրանին։ Այս հաղորդագրությունն այլևս չցուցադրելու համար անջատեք SandFly-ի կարգավորումներ &gt; Դադարեցում և անջատում &gt; Ցույց տալ SandFly-ն անջատելու ցուցումները։</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly-ը միացված է։ Այն անջատելու համար 2 մատը 5 վայրկյան հպած պահեք էկրանին։ Այս հաղորդագրությունն այլևս չցուցադրելու համար անջատեք SandFly-ի կարգավորումներ &gt; Դադարեցում և անջատում &gt; Ցույց տալ SandFly-ն անջատելու ցուցումները։</string>
     <string name="tutorial_link">SandFly-ի կարգավորումներ &gt; Օգնություն և հետադարձ կապ &gt; SandFly-ի ուղեցույց</string>
     <string name="tutorial_link_tts">SandFly-ի կարգավորումներ, ապա Օգնություն և հետադարձ կապ, հետո SandFly-ի ուղեցույց</string>
   <string name="shortcut_add_to_clipboard">Ավելացնել սեղմատախտակին</string>

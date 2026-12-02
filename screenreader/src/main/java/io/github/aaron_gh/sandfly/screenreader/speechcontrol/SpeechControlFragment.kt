@@ -24,7 +24,7 @@ import androidx.preference.CheckBoxPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
@@ -32,7 +32,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
  * that the user answered for, each of which can be allowed or not, and, for an app that declares
  * it can, allowed while the device is locked.
  */
-class SpeechControlFragment : TalkbackBaseFragment() {
+class SpeechControlFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
 
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_speech_control)

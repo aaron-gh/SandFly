@@ -37,7 +37,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyText
 import io.github.aaron_gh.sandfly.screenreader.keyboard.NewKeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.BrailleDictionary
@@ -425,8 +425,8 @@ object ItemFiles {
     Commands.valueOfShortcutKey(key)?.let {
       return it
     }
-    val action = TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)
-    if (action == TalkBackPhysicalKeyboardShortcut.ACTION_UNKNOWN) return null
+    val action = SandFlyPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)
+    if (action == SandFlyPhysicalKeyboardShortcut.ACTION_UNKNOWN) return null
     return Commands.valueOfKeyboardAction(context, action)
   }
 

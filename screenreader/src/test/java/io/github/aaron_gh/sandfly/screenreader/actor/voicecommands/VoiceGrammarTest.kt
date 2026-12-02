@@ -411,7 +411,7 @@ class VoiceGrammarTest {
 
     private fun arrays(folder: String): Map<String, List<String>> {
       val file =
-        listOf("src/main/res/$folder/strings_voice_commands_sandfly.xml", "talkback/src/main/res/$folder/strings_voice_commands_sandfly.xml")
+        listOf("src/main/res/$folder/strings_voice_commands_sandfly.xml", "screenreader/src/main/res/$folder/strings_voice_commands_sandfly.xml")
           .map(::File)
           .first { it.exists() }
       val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)

@@ -21,7 +21,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectory
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectoryFragment
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
@@ -30,7 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.preference.base.KeyboardShortcutDialogPreference
 import io.github.aaron_gh.sandfly.utils.SettingsUtils
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
@@ -135,7 +135,7 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
     val keyCategory = screen.category(R.string.title_pref_manage_keyboard_shortcuts)
     keyCategory.action(getString(R.string.app_keys_add)) { recordKeys() }.apply {
       // Recording keys needs the screen reader's key events.
-      isEnabled = TalkBackService.isServiceActive()
+      isEnabled = SandFlyService.isServiceActive()
     }
     val manager = CommandBindings.keyComboManager(requireContext())
     for ((name, value) in keys) {
@@ -277,7 +277,7 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
         return false
       }
       context.startActivity(
-        Intent(context, TalkBackPreferencesActivity::class.java)
+        Intent(context, SandFlyPreferencesActivity::class.java)
           .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
           .putExtra(BasePreferencesActivity.FRAGMENT_NAME, AppGestureFragment::class.java.name)
           .putExtra(

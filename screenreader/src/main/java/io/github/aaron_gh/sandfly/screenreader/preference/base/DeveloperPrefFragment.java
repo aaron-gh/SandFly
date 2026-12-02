@@ -37,7 +37,7 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.TwoStatePreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
@@ -50,7 +50,7 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Fragment holding a set of developer preferences. */
-public class DeveloperPrefFragment extends TalkbackBaseFragment {
+public class DeveloperPrefFragment extends SandFlyBaseFragment {
 
   private static final String TAG = "DeveloperPrefFragment";
   private String versionInfo;
@@ -244,7 +244,7 @@ public class DeveloperPrefFragment extends TalkbackBaseFragment {
               // Turning it on or off only takes effect when Backtalk restarts.
               Toast.makeText(
                       getContext(),
-                      R.string.toast_pref_talkback_gesture_detection,
+                      R.string.toast_pref_sandfly_gesture_detection,
                       Toast.LENGTH_LONG)
                   .show();
               return true;
@@ -324,7 +324,7 @@ public class DeveloperPrefFragment extends TalkbackBaseFragment {
                 : packageInfo.versionCode;
         versionInfo =
             getString(
-                R.string.talkback_preferences_subtitle,
+                R.string.sandfly_preferences_subtitle,
                 packageInfo.versionName + " (" + versionCode + ")");
       }
     } catch (NameNotFoundException e) {
@@ -348,8 +348,8 @@ public class DeveloperPrefFragment extends TalkbackBaseFragment {
     updateDumpA11yEventPreferenceSummary();
 
     // Monitor the touch-explore system-setting.
-    @Nullable TalkBackService talkBackService = TalkBackService.getInstance();
-    if (talkBackService == null || !talkBackService.supportsTouchScreen()) {
+    @Nullable SandFlyService sandFlyService = SandFlyService.getInstance();
+    if (sandFlyService == null || !sandFlyService.supportsTouchScreen()) {
       return;
     }
 
@@ -441,7 +441,7 @@ public class DeveloperPrefFragment extends TalkbackBaseFragment {
     boolean reflectedState = prefTouchExploration.isChecked();
     // Touch exploration that the command turned off for now leaves the setting as it is.
     boolean actualState =
-        TalkBackService.isServiceActive() && !TalkBackService.isTouchExplorationOffByCommand()
+        SandFlyService.isServiceActive() && !SandFlyService.isTouchExplorationOffByCommand()
             ? isTouchExplorationEnabled(resolver)
             : requestedState;
 
@@ -495,13 +495,13 @@ public class DeveloperPrefFragment extends TalkbackBaseFragment {
 
     // If TalkBack is inactive, we should immediately reflect the change in
     // "requested" state.
-    if (!TalkBackService.isServiceActive()) {
+    if (!SandFlyService.isServiceActive()) {
       return true;
     }
 
-    TalkBackService talkBackService = TalkBackService.getInstance();
-    if (requestedState && talkBackService != null && talkBackService.shouldShowTutorial()) {
-      talkBackService.showTutorial();
+    SandFlyService sandFlyService = SandFlyService.getInstance();
+    if (requestedState && sandFlyService != null && sandFlyService.shouldShowTutorial()) {
+      sandFlyService.showTutorial();
     }
 
     // If accessibility is on, we should wait for the "actual" state to

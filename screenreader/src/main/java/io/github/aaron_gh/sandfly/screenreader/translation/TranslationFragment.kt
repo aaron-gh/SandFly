@@ -37,7 +37,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUsePreference
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 import java.util.Locale
@@ -46,7 +46,7 @@ import java.util.Locale
  * Translation settings: the service, the languages, the service's API key or address, the
  * languages downloaded for on-device translation, and how translations are spoken.
  */
-class TranslationFragment : TalkbackBaseFragment(R.xml.translation_preferences) {
+class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
   private lateinit var prefs: SharedPreferences
   private val onDevice: OnDeviceTranslation? by lazy { OnDeviceTranslations.get() }
   private var downloaded: Set<String> = emptySet()

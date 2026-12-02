@@ -32,7 +32,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.account.SandflyAccount
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.Executors
@@ -201,7 +201,7 @@ object DirectoryInbox {
 
   private fun open(context: Context, tag: String, fragment: String, arguments: Bundle.() -> Unit): PendingIntent {
     val intent =
-      Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+      Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, fragment)
         .putExtra(BasePreferencesActivity.FRAGMENT_ARGS, Bundle().apply(arguments))
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

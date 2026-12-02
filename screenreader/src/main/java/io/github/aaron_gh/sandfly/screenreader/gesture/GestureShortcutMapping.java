@@ -106,7 +106,7 @@ import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkBackSharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlySharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GestureShortcutProvider;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
@@ -163,7 +163,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   private static final int NUMBER_OF_GESTURE_SET = 2;
 
   /** List all of supported gestures. */
-  private enum TalkBackGesture {
+  private enum SandFlyGesture {
     SWIPE_UP(
         AccessibilityService.GESTURE_SWIPE_UP,
         SINGLE_FINGER,
@@ -2595,11 +2595,11 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.pref_shortcut_fingerprint_right_key,
         R.string.pref_shortcut_fingerprint_right_default);
 
-    TalkBackGesture(int gestureId, @GestureType int gestureType, int keyId, int defaultActionId) {
+    SandFlyGesture(int gestureId, @GestureType int gestureType, int keyId, int defaultActionId) {
       this(gestureId, gestureType, RTL_UNRELATED, keyId, defaultActionId);
     }
 
-    TalkBackGesture(
+    SandFlyGesture(
         int gestureId,
         @GestureType int gestureType,
         @RTLType int rtlType,
@@ -2628,7 +2628,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   }
 
   /** All supported actions. */
-  public enum TalkbackAction {
+  public enum SandFlyAction {
     UNASSIGNED_ACTION(-1, -1),
     // Basic navigation.
     PERFORM_CLICK(
@@ -2749,7 +2749,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_value_show_language_options, R.string.shortcut_show_language_options),
     VOICE_PROFILES(R.string.shortcut_value_voice_profiles, R.string.shortcut_voice_profiles),
     GESTURE_PROFILES(R.string.shortcut_value_gesture_profiles, R.string.shortcut_gesture_profiles),
-    TURN_OFF_SANDFLY(R.string.shortcut_value_turn_off_sandfly, R.string.turn_off_talkback),
+    TURN_OFF_SANDFLY(R.string.shortcut_value_turn_off_sandfly, R.string.turn_off_sandfly),
     PREVIOUS_GESTURE_PROFILE(
         R.string.shortcut_value_previous_gesture_profile,
         R.string.shortcut_previous_gesture_profile),
@@ -2773,8 +2773,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_value_next_voice_profile, R.string.shortcut_next_voice_profile),
 
     // Menu control.
-    TALKBACK_BREAKOUT(
-        R.string.shortcut_value_talkback_breakout, R.string.shortcut_talkback_breakout),
+    SANDFLY_BREAKOUT(
+        R.string.shortcut_value_sandfly_breakout, R.string.shortcut_sandfly_breakout),
     SELECT_PREVIOUS_SETTING(
         R.string.shortcut_value_select_previous_setting, R.string.shortcut_select_previous_setting),
     SELECT_NEXT_SETTING(
@@ -2867,7 +2867,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     SHOW_HIDE_SCREEN(R.string.shortcut_value_show_hide_screen, R.string.title_show_hide_screen),
     TOGGLE_KEEP_SCREEN_ON(
         R.string.shortcut_value_toggle_keep_screen_on, R.string.shortcut_toggle_keep_screen_on),
-    PAUSE_BACKTALK(R.string.shortcut_value_pause_backtalk, R.string.title_pause_backtalk),
+    PAUSE_SANDFLY(R.string.shortcut_value_pause_sandfly, R.string.title_pause_sandfly),
     PASS_THROUGH_NEXT_GESTURE(
         R.string.shortcut_value_pass_through_next_gesture, R.string.shortcut_pass_through_next),
     TOGGLE_DIRECT_TOUCH_APP(
@@ -2943,7 +2943,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     @StringRes final int actionKeyResId;
     @StringRes final int actionNameResId;
 
-    TalkbackAction(@StringRes int actionKeyResId, @StringRes int actionNameResId) {
+    SandFlyAction(@StringRes int actionKeyResId, @StringRes int actionNameResId) {
       this.actionKeyResId = actionKeyResId;
       this.actionNameResId = actionNameResId;
     }
@@ -2971,7 +2971,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   // Member variables
 
   protected String actionUnassigned;
-  protected String actionTalkbackContextMenu;
+  protected String actionSandFlyContextMenu;
   protected String actionNextReadingMenuSetting;
   protected String actionReadingMenuUp;
   protected String actionReadingMenuDown;
@@ -3008,7 +3008,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
    */
   private final OnSharedPreferenceChangeListener sharedPreferenceChangeListener =
       (prefs, key) -> {
-        if (TalkBackSharedPreferencesUtils.isKeyComboPreference(key)
+        if (SandFlySharedPreferencesUtils.isKeyComboPreference(key)
             || SettingsProfiles.isWriting()) {
           return;
         }
@@ -3037,7 +3037,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     this.context = context;
     actionGestureUnsupported = context.getString(R.string.shortcut_value_unsupported);
     actionUnassigned = context.getString(R.string.shortcut_value_unassigned);
-    actionTalkbackContextMenu = context.getString(R.string.shortcut_value_talkback_breakout);
+    actionSandFlyContextMenu = context.getString(R.string.shortcut_value_sandfly_breakout);
     actionNextReadingMenuSetting = context.getString(R.string.shortcut_value_select_next_setting);
     actionReadingMenuUp =
         context.getString(R.string.shortcut_value_selected_setting_previous_action);
@@ -3131,7 +3131,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   @Override
   @Nullable
   public CharSequence nodeMenuShortcut() {
-    return getGestureFromActionKey(actionTalkbackContextMenu);
+    return getGestureFromActionKey(actionSandFlyContextMenu);
   }
 
   @Override
@@ -3241,7 +3241,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
 
   private void loadGestureKeys() {
     Map<Integer, String> keys = new HashMap<>();
-    for (TalkBackGesture gesture : TalkBackGesture.values()) {
+    for (SandFlyGesture gesture : SandFlyGesture.values()) {
       // Fingerprint gesture IDs are numbered apart from the others.
       if (gesture.gestureType == FINGERPRINT || skipGestureForRTL(gesture)) {
         continue;
@@ -3300,7 +3300,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     }
 
     GestureCollector gestureCollector = actionToGesture.get(currentGestureSet).get(action);
-    TalkBackGesture gesture = gestureCollector.getPrioritizedGesture();
+    SandFlyGesture gesture = gestureCollector.getPrioritizedGesture();
     if (gesture == null) {
       LogUtils.w(
           TAG, "The Action is loaded in the mapping table, but no suitable gesture be found.");
@@ -3348,7 +3348,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         .get(currentGestureSet)
         .forEach(
             (action, gestureCollector) -> {
-              TalkBackGesture gesture = gestureCollector.getPrioritizedGesture();
+              SandFlyGesture gesture = gestureCollector.getPrioritizedGesture();
               if (gesture == null) {
                 return;
               }
@@ -3396,7 +3396,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
       HashMap<Integer, String> gestureIdToActionKeyMap = new HashMap<>();
       HashMap<String, GestureCollector> actionToGestureMap = new HashMap<>();
       // Load TalkBack gestures.
-      for (TalkBackGesture gesture : TalkBackGesture.values()) {
+      for (SandFlyGesture gesture : SandFlyGesture.values()) {
         // For some gestures, we have different behavior if the device is RTL. Skip the value of
         // non-RTL if it's RTL, and vice versa.
         if (skipGestureForRTL(gesture)) {
@@ -3408,8 +3408,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
           // Android 11 still sends the one-finger double tap gestures while the Actions reading
           // control asks for them, so they need an action, but no gesture name or setting.
           if (FeatureSupport.doesServiceHandleDoubleTap()
-              && (gesture == TalkBackGesture.ONE_FINGER_DOUBLE_TAP
-                  || gesture == TalkBackGesture.ONE_FINGER_DOUBLE_TAP_AND_HOLD)) {
+              && (gesture == SandFlyGesture.ONE_FINGER_DOUBLE_TAP
+                  || gesture == SandFlyGesture.ONE_FINGER_DOUBLE_TAP_AND_HOLD)) {
             String baseKey = context.getString(gesture.keyId);
             String keyId = getPrefKeyWithGestureSet(GestureLayout.key(prefs, baseKey), index);
             gestureIdToActionKeyMap.put(
@@ -3458,7 +3458,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         String keyId = getPrefKeyWithGestureSet(GestureLayout.key(prefs, baseKey), index);
         String action = prefs.getString(keyId, defaultAction);
         // When diagnosis-mode is on, override a gesture to dump node-tree to logs.
-        if ((gesture == TalkBackGesture.FOUR_FINGER_SINGLE_TAP)
+        if ((gesture == SandFlyGesture.FOUR_FINGER_SINGLE_TAP)
             && PreferencesActivityUtils.isDiagnosisModeOn(prefs, context.getResources())) {
           action = context.getString(R.string.shortcut_value_print_node_tree);
         }
@@ -3512,7 +3512,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
    */
   public static java.util.Set<String> twoFingerSwipeKeys(Context context) {
     java.util.Set<String> keys = new java.util.HashSet<>();
-    for (TalkBackGesture gesture : TalkBackGesture.values()) {
+    for (SandFlyGesture gesture : SandFlyGesture.values()) {
       // Fingerprint gesture IDs are numbered apart from the others.
       if (gesture.gestureType != FINGERPRINT
           && (isTwoFingerSwipe(gesture)
@@ -3523,14 +3523,14 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     return keys;
   }
 
-  private static boolean isTwoFingerSwipe(TalkBackGesture gesture) {
-    return gesture == TalkBackGesture.TWO_FINGER_SWIPE_UP
-        || gesture == TalkBackGesture.TWO_FINGER_SWIPE_DOWN
-        || gesture == TalkBackGesture.TWO_FINGER_SWIPE_LEFT
-        || gesture == TalkBackGesture.TWO_FINGER_SWIPE_RIGHT;
+  private static boolean isTwoFingerSwipe(SandFlyGesture gesture) {
+    return gesture == SandFlyGesture.TWO_FINGER_SWIPE_UP
+        || gesture == SandFlyGesture.TWO_FINGER_SWIPE_DOWN
+        || gesture == SandFlyGesture.TWO_FINGER_SWIPE_LEFT
+        || gesture == SandFlyGesture.TWO_FINGER_SWIPE_RIGHT;
   }
 
-  private boolean skipGestureForRTL(TalkBackGesture gesture) {
+  private boolean skipGestureForRTL(SandFlyGesture gesture) {
     if (gesture.rtlType == RTL_UNRELATED) {
       return false;
     }
@@ -3561,7 +3561,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
 
   /** Returns the corresponding action resource Id of action key. */
   public static String getActionString(Context context, String actionKeyString) {
-    for (TalkbackAction action : TalkbackAction.values()) {
+    for (SandFlyAction action : SandFlyAction.values()) {
       if (action.actionKeyResId != -1
           && TextUtils.equals(context.getString(action.actionKeyResId), actionKeyString)) {
         return context.getString(action.actionNameResId);
@@ -3625,7 +3625,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   @Nullable
   public static String getGestureBaseKey(Context context, int gestureId, boolean fingerprint) {
     boolean rtl = WindowUtils.isScreenLayoutRTL(context);
-    for (TalkBackGesture gesture : TalkBackGesture.values()) {
+    for (SandFlyGesture gesture : SandFlyGesture.values()) {
       if (gesture.gestureId != gestureId || (gesture.gestureType == FINGERPRINT) != fingerprint) {
         continue;
       }
@@ -3639,8 +3639,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
 
   /** Returns the corresponding TalkBack action null when undefined. */
   @Nullable
-  public TalkbackAction getActionEvent(String actionKeyString) {
-    for (TalkbackAction action : TalkbackAction.values()) {
+  public SandFlyAction getActionEvent(String actionKeyString) {
+    for (SandFlyAction action : SandFlyAction.values()) {
       if (action.actionKeyResId != -1
           && TextUtils.equals(context.getString(action.actionKeyResId), actionKeyString)) {
         return action;
@@ -4662,14 +4662,14 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
 
   /** Keeps different kind of gestures for a TalkBack action, and prioritizes gestures. */
   private static class GestureCollector {
-    List<TalkBackGesture> defaultGestures = new ArrayList<>();
-    List<TalkBackGesture> customizedGestures = new ArrayList<>();
+    List<SandFlyGesture> defaultGestures = new ArrayList<>();
+    List<SandFlyGesture> customizedGestures = new ArrayList<>();
 
-    void addDefaultGesture(TalkBackGesture gesture) {
+    void addDefaultGesture(SandFlyGesture gesture) {
       defaultGestures.add(gesture);
     }
 
-    void addCustomizedGesture(TalkBackGesture gesture) {
+    void addCustomizedGesture(SandFlyGesture gesture) {
       customizedGestures.add(gesture);
     }
 
@@ -4678,7 +4678,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
      * in the collector.
      */
     @Nullable
-    TalkBackGesture getPrioritizedGesture() {
+    SandFlyGesture getPrioritizedGesture() {
       // Priority : default multi-finger gesture -> default single-finger gesture -> customized
       // multi-finger gesture -> customized single-finger gesture -> fingerprint.
       if (!defaultGestures.isEmpty()) {
@@ -4696,12 +4696,12 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   }
 
   /**
-   * Comparator for {@link TalkBackGesture}. Will sort gestures by following order: Multi-finger
+   * Comparator for {@link SandFlyGesture}. Will sort gestures by following order: Multi-finger
    * gesture > Single-finger gesture > Fingerprint.
    */
-  private static class GestureComparator implements Comparator<TalkBackGesture> {
+  private static class GestureComparator implements Comparator<SandFlyGesture> {
     @Override
-    public int compare(TalkBackGesture g1, TalkBackGesture g2) {
+    public int compare(SandFlyGesture g1, SandFlyGesture g2) {
       return Integer.compare(g1.gestureType, g2.gestureType);
     }
   }

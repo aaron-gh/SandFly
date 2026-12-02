@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly açık olduğunda, cihazınızı ekrana bakmadan kullanabilmeniz için size sesli geri bildirimler sağlar. Bu özellik, görme engelli veya gözleri az gören kullanıcılar için yararlı olabilir.\n\nSandFly\'i kullanarak gezinirken:\n• Öğeler arasında hareket etmek için sağa veya sola kaydırın\n• Bir öğeyi etkinleştirmek için iki kez dokunun\n• Kaydırmak için iki parmağınızı sürükleyin\n\nSandFly\'i kapatmak için:\n• Anahtara dokunun. Bir dış çizgi görürsünüz. Anahtara iki kez dokunun.\n• Onay mesajında Tamam\'a dokunun. Ardından, Tamam\'a iki kez dokunun.</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly açık olduğunda, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranın zor görüldüğü durumlar veya ekranı görmekte zorluk yaşayan kullanıcılar için tasarlanmıştır.<br><br><b>SandFly nasıl kullanılır?</b><br>• Öğeler arasında gezinmek için sağa veya sola kaydırın<br>• Bir öğeyi etkinleştirmek için iki kez dokunun<br>• Kaydırmak için iki parmağınızı sürükleyin<br><b>SandFly nasıl kapatılır?</b><br>1. Ayarlar\'da <b>SandFly özelliğini kullan</b>\'a dokunun. Bir dış çizgi gösterilir. Bu çizgiye iki kez dokunun.<br>2. Onay mesajında <b>Durdur</b>\'a dokunun. Bir dış çizgi görürsünüz. Bu çizgiye iki kez dokunun.]]></string>
-  <string name="talkback_service_summary">Öğelerin sesli okunmasını duymak için ekran okuyucu kullanın</string>
-  <string name="talkback_preferences_title">SandFly ayarları</string>
+  <string name="sandfly_service_description">SandFly açık olduğunda, cihazınızı ekrana bakmadan kullanabilmeniz için size sesli geri bildirimler sağlar. Bu özellik, görme engelli veya gözleri az gören kullanıcılar için yararlı olabilir.\n\nSandFly\'i kullanarak gezinirken:\n• Öğeler arasında hareket etmek için sağa veya sola kaydırın\n• Bir öğeyi etkinleştirmek için iki kez dokunun\n• Kaydırmak için iki parmağınızı sürükleyin\n\nSandFly\'i kapatmak için:\n• Anahtara dokunun. Bir dış çizgi görürsünüz. Anahtara iki kez dokunun.\n• Onay mesajında Tamam\'a dokunun. Ardından, Tamam\'a iki kez dokunun.</string>
+  <string name="sandfly_service_html_description"><![CDATA[SandFly açık olduğunda, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranın zor görüldüğü durumlar veya ekranı görmekte zorluk yaşayan kullanıcılar için tasarlanmıştır.<br><br><b>SandFly nasıl kullanılır?</b><br>• Öğeler arasında gezinmek için sağa veya sola kaydırın<br>• Bir öğeyi etkinleştirmek için iki kez dokunun<br>• Kaydırmak için iki parmağınızı sürükleyin<br><b>SandFly nasıl kapatılır?</b><br>1. Ayarlar\'da <b>SandFly özelliğini kullan</b>\'a dokunun. Bir dış çizgi gösterilir. Bu çizgiye iki kez dokunun.<br>2. Onay mesajında <b>Durdur</b>\'a dokunun. Bir dış çizgi görürsünüz. Bu çizgiye iki kez dokunun.]]></string>
+  <string name="sandfly_service_summary">Öğelerin sesli okunmasını duymak için ekran okuyucu kullanın</string>
+  <string name="sandfly_preferences_title">SandFly ayarları</string>
   <string name="tts_preferences_title">Metin okuma</string>
   <string name="language_options">Diller</string>
   <string name="spoken_language">Konuşma dili</string>
   <string name="actions">İşlemler</string>
   <string name="system_actions">Sistem işlemleri</string>
-  <string name="talkback_preferences_subtitle">Sürüm %1$s</string>
+  <string name="sandfly_preferences_subtitle">Sürüm %1$s</string>
   <string name="label_manager_summary_title">Özel etiketleri yönetin</string>
   <string name="label_manager_package_title">%1$s için Etiketleri Yönetin</string>
   <string name="manage_label">Etiketi yönet</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Gelişmiş ayarlar</string>
   <string name="title_pref_show_exit_watermark">SandFly\'i kapatma talimatlarını göster</string>
   <string name="summary_pref_show_exit_watermark">SandFly açıldığında nasıl kapatılacağı gösterilir</string>
-  <string name="talkback_exit_watermark_text">SandFly açık. Kapatmak için iki parmağınızı ekranda 5 saniye basılı tutun. Bu mesajın artık gösterilmemesi için 3 parmağınızla dokunarak SandFly menüsünü açın.</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly\'in açık olduğunu belirten banner gösteriliyor. SandFly\'i kapatmak için 2 parmağınızı ekranda 5 saniye basılı tutun. Bu banner\'ı kaldırmak için SandFly Ayarları\'na gidin.</string>
+  <string name="sandfly_exit_watermark_text">SandFly açık. Kapatmak için iki parmağınızı ekranda 5 saniye basılı tutun. Bu mesajın artık gösterilmemesi için 3 parmağınızla dokunarak SandFly menüsünü açın.</string>
+  <string name="sandfly_exit_watermark_hint_text">SandFly\'in açık olduğunu belirten banner gösteriliyor. SandFly\'i kapatmak için 2 parmağınızı ekranda 5 saniye basılı tutun. Bu banner\'ı kaldırmak için SandFly Ayarları\'na gidin.</string>
   <string name="reset_gesture_settings_title">Hareket ayarlarını sıfırlama</string>
   <string name="one_finger_gestures_title">1 parmak</string>
   <string name="one_finger_back_forth_gestures_title">1 parmakla yapılan ileri ve geri hareketler</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Bağlantı listesini göster</string>
   <string name="keycombo_menu_other_show_control_list">Kontrol listesini göster</string>
   <string name="keycombo_menu_other_show_table_list">Tablo listesini göster</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly menüsünü göster</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">SandFly menüsünü göster</string>
   <string name="keycombo_menu_other_custom_actions">İşlemleri göster</string>
   <string name="keycombo_menu_other_language_options">Yüklü dilleri göster</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Son söylenen ifadeyi kopyala</string>
   <string name="keycombo_menu_other_open_tts_settings">Metin okuma ayarlarını aç</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly ayarlarını aç</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">SandFly ayarlarını aç</string>
   <string name="keycombo_menu_other_report_issue">Geri bildirim gönder</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Yazma yankısı seviyeleri rasında geçiş yap</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Klavye kısayolları listesini göster</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Öğe ayrıntılarının sırası</string>
   <string name="pref_time_feedback_format_title">Saat biçimi</string>
   <string name="title_pref_latency_reduction">Gecikmeyi azalt</string>
-  <string name="talkback_latency_reduction_summary">Ekrana dokunduktan sonra SandFly\'nin daha hızlı yanıt vermesini sağlayın</string>
+  <string name="sandfly_latency_reduction_summary">Ekrana dokunduktan sonra SandFly\'nin daha hızlı yanıt vermesini sağlayın</string>
   <string name="summary_pref_intonation">Silinen harfleri daha ince bir sesle oku</string>
   <string name="title_pref_brailledisplay">Braille ekran</string>
   <string name="title_pref_brailleime">Braille klavye</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Yazma odağı gecikmesi</string>
   <string name="message_pref_touch_explore_latency">Daha kısa bir gecikme, klavyeye dokunduktan sonra SandFly\'nin daha erken konuşmasını sağlar.\n\nBir gecikme seçin</string>
   <string name="title_pref_touch_focus_timeout">Odaklanma gecikmesi</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly\'teki hareketleri işleme</string>
-  <string name="toast_pref_talkback_gesture_detection">Ayarı etkinleştirmek için SandFly\'i kapatıp tekrar açın.</string>
+  <string name="title_pref_sandfly_gesture_detection">SandFly\'teki hareketleri işleme</string>
+  <string name="toast_pref_sandfly_gesture_detection">Ayarı etkinleştirmek için SandFly\'i kapatıp tekrar açın.</string>
   <string name="title_pref_auto_image_captioning">Otomatik açıklamalar</string>
   <string name="title_pref_gemini_settings">Gemini ayarları</string>
   <string name="title_pref_gemini_enabled">Gemini sesli komutlar</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Bildirimler</string>
   <string name="shortcut_quick_settings">Hızlı Ayarlar</string>
   <string name="shortcut_show_custom_actions">Özel işlemleri göster</string>
-  <string name="shortcut_talkback_breakout">SandFly menüsünü aç</string>
+  <string name="shortcut_sandfly_breakout">SandFly menüsünü aç</string>
   <string name="shortcut_pause_or_resume_feedback">Konuşmayı duraklat veya devam ettir</string>
   <string name="shortcut_toggle_voice_feedback">Sesi etkinleştir veya devre dışı bırak</string>
   <string name="shortcut_read_from_top">Ekranın başından başlayarak oku</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Etkinleştir</string>
   <string name="shortcut_perform_double_click_action">Çift tıklama</string>
   <string name="shortcut_perform_long_click_action">Dokunup basılı tut</string>
-  <string name="talkback_menu_title">SandFly menüsü</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Kurulumu tamamladıktan veya cihazınızın kilidini açtıktan sonra daha fazla menü seçeneği sunulur</string>
-  <string name="talkback_menu_title_content_description">SandFly menüsü. SandFly menüsündeki seçenekleri keşfetmek için sağa kaydırın.\n\nEğitime geri dönmek için 2 parmağınızı kullanarak ekranınızın kenarından sola veya sağa doğru kaydırın.</string>
+  <string name="sandfly_menu_title">SandFly menüsü</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Kurulumu tamamladıktan veya cihazınızın kilidini açtıktan sonra daha fazla menü seçeneği sunulur</string>
+  <string name="sandfly_menu_title_content_description">SandFly menüsü. SandFly menüsündeki seçenekleri keşfetmek için sağa kaydırın.\n\nEğitime geri dönmek için 2 parmağınızı kullanarak ekranınızın kenarından sola veya sağa doğru kaydırın.</string>
   <string name="shortcut_show_language_options">Konuşma dilini değiştir</string>
   <string name="shortcut_select_next_setting">Sonraki okuma kontrolü</string>
   <string name="shortcut_select_previous_setting">Önceki okuma kontrolü</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Ekranda ara</string>
   <string name="title_show_voice_commands">Sesli komutlar</string>
   <string name="title_show_keyboard_shortcuts">Klavye kısayolları</string>
-  <string name="talkback_show_talkback_settings">SandFly ayarları</string>
+  <string name="sandfly_show_sandfly_settings">SandFly ayarları</string>
   <string name="title_show_braille_display_settings">Braille ekran ayarları</string>
   <string name="title_granularity_default">Varsayılan gezinme</string>
   <string name="title_action_dismiss">Kapat</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Herkese açık yerlerde başkalarının ekranınızı görememesi için ekranı gizler. Ekranınızı gizledikten sonra normal durumuna döndürür.</string>
   <string name="summary_control_speak_time">Ekranı açtığınızda saatin söylenip söylenmeyeceği ayarını değiştirin</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Klavye kısayolları listesini açar</string>
-  <string name="summary_talkback_preferences">SandFly ayarlarını açar</string>
+  <string name="summary_sandfly_preferences">SandFly ayarlarını açar</string>
   <string name="summary_braile_display_preferences">Braille ekran ayarlarını açar</string>
   <string name="summary_system_actions">Tüm uygulamalara ve Hızlı Ayarlar\'a gidin</string>
   <string name="summary_tts_settings">Metin okuma ayarlarını açar</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Daha kısa bir gecikme, ekrana dokunduktan sonra SandFly\'nin daha erken konuşmasını sağlar</string>
   <string name="message_pref_typing_method_prefix">Yazarken gecikmenin en az olmasını sağlamak üzere \"Herhangi bir tuşu seçmek için önce basılı tutup sonra parmağınızı kaldırın\" seçeneğini belirleyin.</string>
   <string name="message_pref_typing_method_postfix">Dilediğiniz zaman bölünmüş dokunma özelliğini kullanarak da yazabilirsiniz. Bunu yapmak için bir parmağınızla herhangi bir tuşu seçip diğer parmağınızla ekrana dokunun.</string>
-  <string name="title_pref_talkback_speech_rate">Konuşma hızı</string>
+  <string name="title_pref_sandfly_speech_rate">Konuşma hızı</string>
   <string name="title_pref_selector_adjustable_widget_slider">Kaydırma çubuğunu ayarla</string>
   <string name="title_pref_selector_typo_granularity">Gözden geçir</string>
   <string name="hint_no_typo_found">Yazım hatası bulunamadı.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Bağlantılarda ara</string>
   <string name="screen_search_hint_type_search_controls">Kontrollerde ara</string>
   <string name="screen_search_hint_type_search_tables">Tablolarda ara</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly\'in Bildirim Kanalı</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly\'in Bildirim Kanalı</string>
   <string name="speech_pitch_maximum">En yüksek ses tonu</string>
   <string name="speech_pitch_minimum">En düşük ses tonu</string>
   <string name="reset_speech_rate_and_pitch">Konuşma hızını ve ses tonunu sıfırlayın</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Uzaktan kumandanızın üst tarafındaki yuvarlak biçimli yön tuşlarını kullanarak ekranda gezinin. Seçmek için uzaktan kumandanızın üst tarafındaki yön tuşlarının ortasına basın.\n\nİkinci satırın sol tarafında geri düğmesi bulunur. Sesli Asistan düğmesi sağdadır.\n\nÜçüncü satırın sol tarafında ana sayfa düğmesi bulunur. Mikrofonu kapatma düğmesi sağdadır.\n\nDördüncü satırın sol tarafında YouTube kısayolu bulunur. Netflix kısayolu sağdadır.\n\nAlt satırda iki küçük düğme bulunur. Soldaki, güç düğmesidir. Sağdaki, televizyonunuzun giriş menüsünü açar.\n\nSes düğmeleri uzaktan kumandanın sağ tarafındadır.\n\nDevam etmek için seç düğmesine basın.</string>
   <string name="tv_training_shortcut_step_title">SandFly kısayolu</string>
   <string name="tv_training_shortcut_step_summary">SandFly kısayoluna erişmek için aşağı ve geri düğmelerini aynı anda 3 saniye basılı tutun. Bunu yaptığınızda SandFly açılır veya kapanır.\n\nBu kısayola televizyonunuzun ayarlarından da erişebilirsiniz.\n\nDevam etmek için seç düğmesine basın.</string>
-  <string name="new_feature_in_talkback_title">SandFly\'teki yeni özellikler</string>
+  <string name="new_feature_in_sandfly_title">SandFly\'teki yeni özellikler</string>
   <string name="exit_tutorial_title">İncelemeyi bitirdiniz mi?</string>
   <string name="exit_tutorial_content">Eğiticiye istediğiniz zaman SandFly ayarlarından geri dönebilirsiniz.</string>
   <string name="exit_onboarding_content">Yeni özellikleri incelemek için dilediğiniz zaman SandFly ayarlarına geri dönebilirsiniz.</string>
   <string name="keep_reviewing_tutorial_button">İncelemeye devam et</string>
-  <string name="welcome_to_updated_talkback_title">Güncellenen SandFly\'e hoş geldiniz</string>
+  <string name="welcome_to_updated_sandfly_title">Güncellenen SandFly\'e hoş geldiniz</string>
   <string name="navigation_heading">Gezinme</string>
   <string name="setting_selector_heading">Okuma kontrolleri</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Bir video veya müzik uygulamasında medyayı duraklatmak veya çalmak için 2 parmağınızla ekrana iki kez dokunun. Şimdi deneyin.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Yeni hareketlerle SandFly\'i nasıl daha hızlı kullanabileceğinizi öğrenmek için .dokununun</string>
   <string name="dump_node_tree_description">Düğüm ağacı günlüklere yazdırıldı.</string>
   <string name="report_gesture_description">Son gerçekleştirilen hareketler aşağıda verilmiştir. Lütfen hangi hareketin yanlış olduğunu ve hareketten ne beklendiğini bildirin.</string>
-  <string name="update_welcome_talkback_16.1">Bu SandFly güncellemesiyle birlikte, \"Ekranı açıklama\" özelliği artık daha fazla dilde destekleniyor, ayrıca SandFly\'in kullanımını kolaylaştıran diğer kalite iyileştirmeleri de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarları &gt; SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
-  <string name="update_welcome_talkback_16.1_tts">Bu SandFly güncellemesiyle birlikte, \"Ekranı açıklama\" özelliği artık daha fazla dilde destekleniyor, ayrıca SandFly\'in kullanımını kolaylaştıran diğer kalite iyileştirmeleri de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarlarından SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
+  <string name="update_welcome_sandfly_16.1">Bu SandFly güncellemesiyle birlikte, \"Ekranı açıklama\" özelliği artık daha fazla dilde destekleniyor, ayrıca SandFly\'in kullanımını kolaylaştıran diğer kalite iyileştirmeleri de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarları &gt; SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Bu SandFly güncellemesiyle birlikte, \"Ekranı açıklama\" özelliği artık daha fazla dilde destekleniyor, ayrıca SandFly\'in kullanımını kolaylaştıran diğer kalite iyileştirmeleri de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarlarından SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
   <string name="shortcut_for_dictation_title">Sesle yazma kısayolu</string>
   <string name="shortcut_for_dictation_content">Gboard\'u kullanırken artık iki parmağınızla iki kez dokunarak sesle yazmayı başlatabilir veya durdurabilirsiniz.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Çeşit çeşit renkler şölen havası verir,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;Ateş kırmızısından&lt;/font&gt; &lt;font color=\"#128937\"&gt;koyu yeşile&lt;/font&gt; kadar değişiklik gösterir.</string>
-  <string name="update_welcome_talkback_16.2">Bu SandFly güncellemesiyle birlikte, fiziksel klavyeler için yeni \"Gelişmiş tuş eşleme\", metin biçimlendirme duyuruları desteği ve yeniden tasarlanmış ayarlar düzeni gibi özelliklerin yanı sıra SandFly\'in kullanımını kolaylaştıran diğer iyileştirmeler de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarları &gt; SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
-  <string name="update_welcome_talkback_16.2_tts">Bu SandFly güncellemesiyle birlikte, fiziksel klavyeler için yeni \"Gelişmiş tuş eşleme\", metin biçimlendirme duyuruları desteği ve yeniden tasarlanmış ayarlar düzeni gibi özelliklerin yanı sıra SandFly\'in kullanımını kolaylaştıran diğer iyileştirmeler de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarlarında SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
+  <string name="update_welcome_sandfly_16.2">Bu SandFly güncellemesiyle birlikte, fiziksel klavyeler için yeni \"Gelişmiş tuş eşleme\", metin biçimlendirme duyuruları desteği ve yeniden tasarlanmış ayarlar düzeni gibi özelliklerin yanı sıra SandFly\'in kullanımını kolaylaştıran diğer iyileştirmeler de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarları &gt; SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Bu SandFly güncellemesiyle birlikte, fiziksel klavyeler için yeni \"Gelişmiş tuş eşleme\", metin biçimlendirme duyuruları desteği ve yeniden tasarlanmış ayarlar düzeni gibi özelliklerin yanı sıra SandFly\'in kullanımını kolaylaştıran diğer iyileştirmeler de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarlarında SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
   <string name="new_settings_layout_title">Yeni ayarlar düzeni</string>
   <string name="new_settings_layout_text">Ayar grupları, özelliklerin daha kolay bulunabileceği şekilde güncellendi. Ayrıca, klavye ayarları gibi yeni ayar kategorileri de sunuldu.</string>
   <string name="split_tap_everywhere_title">Bölünmüş dokunma özelliğini istediğiniz yerde kullanın</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Klavye eğitimi</string>
   <string name="keyboard_tutorial_text">SandFly\'te artık fiziksel klavye kullanırken \"Gelişmiş tuş eşleme\" özelliğinin klavye kısayollarını ve komutlarını öğrenmenize yardımcı olmak için tasarlanmış bir Klavye Eğitimi bulunuyor. Eğitime erişmek için <xliff:g id="settings_path">%1$s</xliff:g> bölümüne gidin.</string>
   <string name="tutorial_entry_point_title">Eğitim</string>
-  <string name="welcome_to_talkback_title">SandFly\'e hoş geldiniz</string>
-  <string name="talkback_is_on">SandFly açık</string>
-  <string name="talkback_turn_off_description">SandFly, ekranınızdaki içeriği sesli okur ve cihazınızda gezinme şeklinizi değiştirir. Bu özelliği kapatmak için \"SandFly\'i kapat\" seçeneğine 2 kere dokunun.</string>
-  <string name="turn_off_talkback">SandFly\'i kapat</string>
+  <string name="welcome_to_sandfly_title">SandFly\'e hoş geldiniz</string>
+  <string name="sandfly_is_on">SandFly açık</string>
+  <string name="sandfly_turn_off_description">SandFly, ekranınızdaki içeriği sesli okur ve cihazınızda gezinme şeklinizi değiştirir. Bu özelliği kapatmak için \"SandFly\'i kapat\" seçeneğine 2 kere dokunun.</string>
+  <string name="turn_off_sandfly">SandFly\'i kapat</string>
   <string name="tap_again_to_turn_off">Devre dışı bırakmak için tekrar dokunun</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly, ekranınızdaki içeriği sesli okur ve cihazınızda gezinme şeklinizi değiştirir. Bu özelliği kapatmak için \"SandFly\'i kapat\"ı seçin veya 2 kez dokunun.</string>
-  <string name="welcome_to_talkback_text">SandFly, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranı görmekte zorluk yaşayan kullanıcılar için faydalı olabilir. \n\nSes seviyesi tuşlarını kullanarak SandFly\'i hızlıca açmak veya kapatmak istiyorsanız SandFly ayarları &gt; SandFly kısayolu bölümünden kısayol oluşturabilirsiniz.\n\nSandFly açıkken ekranda odaklanılan öğe sesli olarak söylenir.\n\nSağa kaydırmak sonraki öğeye, sola kaydırmak önceki öğeye gitmenizi sağlar.\n\nSonraki düğmesini bulmak için şimdi sağa kaydırın.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranı görmekte zorluk yaşayan kullanıcılar için faydalı olabilir. \n\nSes seviyesi tuşlarını kullanarak SandFly\'i hızlıca açmak veya kapatmak istiyorsanız SandFly ayarlarında kısayol oluşturabilirsiniz.\n\nSandFly açıkken ekranda odaklanılan öğe sesli olarak söylenir.\n\nSağa kaydırmak sonraki öğeye, sola kaydırmak önceki öğeye gitmenizi sağlar.\n\nSonraki düğmesini bulmak için şimdi sağa kaydırın.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Hemen sağa kaydırarak Sonraki düğmesini bulun</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly, ekranınızdaki içeriği sesli okur ve cihazınızda gezinme şeklinizi değiştirir. Bu özelliği kapatmak için \"SandFly\'i kapat\"ı seçin veya 2 kez dokunun.</string>
+  <string name="welcome_to_sandfly_text">SandFly, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranı görmekte zorluk yaşayan kullanıcılar için faydalı olabilir. \n\nSes seviyesi tuşlarını kullanarak SandFly\'i hızlıca açmak veya kapatmak istiyorsanız SandFly ayarları &gt; SandFly kısayolu bölümünden kısayol oluşturabilirsiniz.\n\nSandFly açıkken ekranda odaklanılan öğe sesli olarak söylenir.\n\nSağa kaydırmak sonraki öğeye, sola kaydırmak önceki öğeye gitmenizi sağlar.\n\nSonraki düğmesini bulmak için şimdi sağa kaydırın.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranı görmekte zorluk yaşayan kullanıcılar için faydalı olabilir. \n\nSes seviyesi tuşlarını kullanarak SandFly\'i hızlıca açmak veya kapatmak istiyorsanız SandFly ayarlarında kısayol oluşturabilirsiniz.\n\nSandFly açıkken ekranda odaklanılan öğe sesli olarak söylenir.\n\nSağa kaydırmak sonraki öğeye, sola kaydırmak önceki öğeye gitmenizi sağlar.\n\nSonraki düğmesini bulmak için şimdi sağa kaydırın.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Hemen sağa kaydırarak Sonraki düğmesini bulun</string>
   <string name="explore_by_touch_title">Keşfetmek için parmağınızı sürükleyin</string>
   <string name="explore_by_touch_text">Parmağınızı ekran boyunca sürükleyerek de bir öğeye odaklanabilirsiniz.\n\nBu hareketi şimdi ekrana dokunup \"Sonraki\" düğmesini bulana kadar parmağınızı sol alt köşeye doğru sürükleyerek deneyin.</string>
   <string name="scrolling_title">İki parmağınızla yukarı veya aşağı kaydırın</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Parmağınızı ekranda tutarken cihazınızın yan tarafındaki sesi artırma veya sesi azaltma tuşuna basın</string>
   <string name="adjusting_volume_tail">Birkaç saniye sonra yeni erişilebilirlik ses düzeyini duyarsınız.\n\nErişilebilirlik ses düzeyini şimdi ayarlamayı deneyin.</string>
   <string name="menus_title">Menüleri ve kontrolleri kullanın</string>
-  <string name="menus_talkback_menu_text">SandFly menüsünde sık ihtiyaç duyabileceğiniz ayarlar ve kontroller yer alır.\n\nŞimdi 3 parmağınızla ekrana dokunarak SandFly menüsünü açın.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly menüsünde sık ihtiyaç duyabileceğiniz ayarlar ve kontroller yer alır.\n\nŞimdi aşağıya, ardından sağa kaydırarak SandFly menüsünü açın.</string>
+  <string name="menus_sandfly_menu_text">SandFly menüsünde sık ihtiyaç duyabileceğiniz ayarlar ve kontroller yer alır.\n\nŞimdi 3 parmağınızla ekrana dokunarak SandFly menüsünü açın.</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly menüsünde sık ihtiyaç duyabileceğiniz ayarlar ve kontroller yer alır.\n\nŞimdi aşağıya, ardından sağa kaydırarak SandFly menüsünü açın.</string>
   <string name="menus_selector_text">Bu kısayollar, gezinme tercihinizi karakter yerine kelime bazında yapmak veya SandFly\'in konuşma hızını değiştirmek gibi ayarları hızlıca değiştirmenize yardımcı olabilir.\n\nOkuma kontrollerinizi hızlıca değiştirmek için 3 parmağınızla sola veya sağa kaydırın.\n\nSandFly menüsünü ve okuma kontrollerinizi daha sonra SandFly ayarlarında özelleştirebilirsiniz.</string>
   <string name="menus_selector_text_pre_r">Bu kısayollar, gezinme tercihinizi karakter yerine kelime bazında yapmak veya SandFly\'in konuşma hızını değiştirmek gibi ayarları hızlıca değiştirmenize yardımcı olabilir.\n\nOkuma kontrollerinizi hızlıca değiştirmek için aşağıya, sonra tekrar yukarıya kaydırın.\n\nSandFly menüsünü ve okuma kontrollerinizi daha sonra SandFly ayarlarında özelleştirebilirsiniz.</string>
   <string name="all_set_title">Hepsi bu kadar.</string>
   <string name="all_set_text">SandFly\'i kullanmaya hazırsınız.\n\nDiğer konularla ilgili bilgi almaya devam edebilir veya bu bilgileri SandFly ayarlarında istediğiniz zaman inceleyebilirsiniz.</string>
-  <string name="talkback_tutorial_text">Konu seçmek için sağa kaydırın. En iyi deneyim için başlamadan önce SandFly\'i açın.</string>
+  <string name="sandfly_tutorial_text">Konu seçmek için sağa kaydırın. En iyi deneyim için başlamadan önce SandFly\'i açın.</string>
   <string name="basic_navigation_link_text">Temel gezinme</string>
   <string name="basic_navigation_link_subtext">Öğeler arasında geçiş yapın, kaydırın, menüleri kullanın ve daha fazlasını yapın</string>
   <string name="text_editing_link_text">Metin düzenleme</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Düğme 3</string>
   <string name="button_4">Düğme 4</string>
   <string name="activated_view">%1$s etkinleştirildi</string>
-  <string name="talkback_inactive_title">SandFly kapalı</string>
-  <string name="talkback_inactive_warning_message">Bu eğitici içerik SandFly etkin olduğunda daha iyi çalışır. Bu değişikliği Ayarlar\'da yapabilirsiniz.\n\nSandFly kapalı olarak devam ederseniz eğitici içeriğin bazı kısımları beklendiği şekilde çalışmayabilir.</string>
+  <string name="sandfly_inactive_title">SandFly kapalı</string>
+  <string name="sandfly_inactive_warning_message">Bu eğitici içerik SandFly etkin olduğunda daha iyi çalışır. Bu değişikliği Ayarlar\'da yapabilirsiniz.\n\nSandFly kapalı olarak devam ederseniz eğitici içeriğin bazı kısımları beklendiği şekilde çalışmayabilir.</string>
   <string name="do_not_show_again_check_box">Bunu bir daha gösterme</string>
-  <string name="talkback_inactive_warning_positive_button">Yine de devam et</string>
-  <string name="talkback_inactive_go_to_settings_button">Ayarlar\'a git</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Eğitimde kal</string>
-  <string name="talkback_inactive_exit_tutorial_button">Eğitimden çık</string>
-  <string name="talkback_inactive_not_now_button">Şimdi değil</string>
-  <string name="talkback_inactive_message_practice_gestures">Hareketlerle ilgili alıştırma yapmak için önce SandFly\'i etkinleştirin.</string>
-  <string name="talkback_inactive_message_image_description">Resim açıklamalarını almayı denemek için önce SandFly\'i açın</string>
-  <string name="talkback_inactive_close_tutorial_button">Eğitimi kapat</string>
+  <string name="sandfly_inactive_warning_positive_button">Yine de devam et</string>
+  <string name="sandfly_inactive_go_to_settings_button">Ayarlar\'a git</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Eğitimde kal</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Eğitimden çık</string>
+  <string name="sandfly_inactive_not_now_button">Şimdi değil</string>
+  <string name="sandfly_inactive_message_practice_gestures">Hareketlerle ilgili alıştırma yapmak için önce SandFly\'i etkinleştirin.</string>
+  <string name="sandfly_inactive_message_image_description">Resim açıklamalarını almayı denemek için önce SandFly\'i açın</string>
+  <string name="sandfly_inactive_close_tutorial_button">Eğitimi kapat</string>
   <string name="wear_training_welcome_paragraph">SandFly etkinken ekranda odaklanılan öğe sesli olarak söylenir.\n\nSağa kaydırma sonraki öğeye, sola kaydırmak önceki öğeye götürür.\n\nSonraki düğmesini bulana kadar sağa kaydırın.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">%1$d parmağınızla yukarı veya aşağı kaydırın.</string>
   <string name="wear_training_go_back_title">Geri dön</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Sağa ve ardından yukarı kaydırın</string>
   <string name="wear_training_volume_down_title">Sesi azalt</string>
   <string name="wear_training_volume_down_text">Sağa ve ardından aşağı kaydırın</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly menüsünü aç</string>
-  <string name="wear_training_open_talkback_menu_text">Sık kullanabileceğiniz ayarları ve kontrolleri açmak için aşağıya, ardından sağa kaydırın</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly menüsünü aç</string>
+  <string name="wear_training_open_sandfly_menu_text">Sık kullanabileceğiniz ayarları ve kontrolleri açmak için aşağıya, ardından sağa kaydırın</string>
   <string name="wear_training_typing_title">Yazın</string>
   <string name="wear_training_typing_text1">Klavyeyle yazmak için parmağınızı klavye üzerinde hareket ettirin. Yazmak istediğiniz harfi duyduğunuzda parmağınızı kaldırın.</string>
   <string name="wear_training_typing_text2">Klavyeyi gizlemek ve girişinizi kontrol etmek için 2 parmağınızla ekranın üst kısmından aşağı doğru kaydırın.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Akıllı tarayıcı modu</string>
   <string name="summary_smart_browse_mode">Tarayıcı modunu, bulunduğunuz öğeye göre otomatik olarak açar veya kapatır. Bu işlem, giriş odağını SandFly odağıyla senkronize eder.</string>
   <string name="typing_echo_change_visual_feedback">Fiziksel klavye yankısı: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly kapatılsın mı?</string>
-  <string name="talkback_turn_off_button">Kapat</string>
-  <string name="talkback_keep_on_button">Açık tut</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">SandFly kapatılsın mı?</string>
+  <string name="sandfly_turn_off_button">Kapat</string>
+  <string name="sandfly_keep_on_button">Açık tut</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Kapat</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Metinden konuşmaya motoru</string>
     <string name="title_pref_system_tts_settings">Sistem metin-konuşma ayarları</string>
     <string name="title_selector_vertical_navigation">Dikey gezinme</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly ayarları, ardından Gezinme</string>
     <string name="shortcut_reserved_for_vibration_watch">Hareketler bölümünde Vibration Watch için ayrıldı</string>
     <string name="speech_control_ask_text">Metni SandFly sesinizle söyleyebilir. Bunu Ayarlar, Konuşma, Diğer uygulamaların konuşmasına izin ver bölümünden değiştirebilirsiniz.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly açık. Kapatmak için iki parmağınızı ekranda 5 saniye basılı tutun. Bu mesajın artık gösterilmemesi için SandFly ayarları &gt; Duraklatma ve kapatma &gt; SandFly\'i kapatma talimatlarını göster seçeneğini kapatın.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly açık. Kapatmak için iki parmağınızı ekranda 5 saniye basılı tutun. Bu mesajın artık gösterilmemesi için SandFly ayarları &gt; Duraklatma ve kapatma &gt; SandFly\'i kapatma talimatlarını göster seçeneğini kapatın.</string>
     <string name="tutorial_link">SandFly ayarları &gt; Yardım ve geri bildirim &gt; SandFly eğitimi</string>
     <string name="tutorial_link_tts">SandFly ayarları, ardından Yardım ve geri bildirim, ardından SandFly eğitimi</string>
   <string name="shortcut_add_to_clipboard">Panoya ekle</string>

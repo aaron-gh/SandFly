@@ -95,12 +95,12 @@ class KeyboardTutorialKeysTest {
     val path =
         context.getString(
             R.string.template_settings_path,
-            context.getString(R.string.talkback_preferences_title),
+            context.getString(R.string.sandfly_preferences_title),
             context.getString(R.string.title_pref_manage_keyboard_shortcuts))
     assertEquals(
         context.getString(R.string.template_action_and_gesture, title(next), path),
         KeyboardTutorialKeys.linesIfChanged(
-            context, R.string.keyboard_tutorial_welcome_to_talkback_page_text, data))
+            context, R.string.keyboard_tutorial_welcome_to_sandfly_page_text, data))
   }
 
   @Test

@@ -16,7 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.menurules;
 
-import static io.github.aaron_gh.sandfly.screenreader.contextmenu.TalkbackMenuProcessor.ORDER_IMAGE_CAPTION;
+import static io.github.aaron_gh.sandfly.screenreader.contextmenu.SandFlyMenuProcessor.ORDER_IMAGE_CAPTION;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
@@ -30,7 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiResultOutput;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiFunctionUtils;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.AbstractOnContextMenuItemClickListener;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
@@ -44,10 +44,10 @@ import java.util.List;
 public class RuleImageCaption extends NodeMenuRule {
   private final Pipeline.FeedbackReturner pipeline;
   private final ActorState actorState;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
 
   public RuleImageCaption(
-      Pipeline.FeedbackReturner pipeline, ActorState actorState, TalkBackAnalytics analytics) {
+      Pipeline.FeedbackReturner pipeline, ActorState actorState, SandFlyAnalytics analytics) {
     super(
         R.string.pref_show_context_menu_image_caption_setting_key,
         R.bool.pref_show_context_menu_image_caption_default);
@@ -110,7 +110,7 @@ public class RuleImageCaption extends NodeMenuRule {
         ActorState actorState,
         AccessibilityNodeInfoCompat node,
         Pipeline.FeedbackReturner pipeline,
-        TalkBackAnalytics analytics) {
+        SandFlyAnalytics analytics) {
       super(node, pipeline, analytics);
       this.context = context;
       this.actorState = actorState;

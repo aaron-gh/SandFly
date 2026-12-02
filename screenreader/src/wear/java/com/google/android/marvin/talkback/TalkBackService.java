@@ -27,9 +27,9 @@ import java.util.List;
 import kotlin.Unit;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-/** Wear-specific changes to TalkBackService. */
-public class TalkBackService extends io.github.aaron_gh.sandfly.screenreader.TalkBackService {
-  private static final String TAG = "TalkBackServiceWear";
+/** Wear-specific changes to SandFlyService. */
+public class TalkBackService extends io.github.aaron_gh.sandfly.screenreader.SandFlyService {
+  private static final String TAG = "SandFlyServiceWear";
   private static final int NUM_STEM_BUTTONS_REQUIRED = 3;
   private static final boolean SUPPORT_VOLUME_CHANGE_BY_WEAR_KEY = false;
   private @Nullable Pair<Integer, Integer> volumeButtons;
@@ -54,7 +54,7 @@ public class TalkBackService extends io.github.aaron_gh.sandfly.screenreader.Tal
   }
 
   @Override
-  protected void onTalkbackInitialized(Pipeline pipeline) {
+  protected void onSandFlyInitialized(Pipeline pipeline) {
     if (FeatureFlagReader.supportRsbScrolling(this)
         && FeatureSupport.supportMotionEventSources()
         && FeatureSupport.supportsRotaryEncoder()) {

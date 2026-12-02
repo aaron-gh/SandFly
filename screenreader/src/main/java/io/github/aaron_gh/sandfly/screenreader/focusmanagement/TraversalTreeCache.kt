@@ -43,11 +43,11 @@ import kotlin.math.abs
  * screen that has not changed does not ask the app for every node again. Any event that can change
  * that window throws the order away, the same way the framework's own node cache is kept current.
  *
- * Filter logcat by the "BacktalkTreeCache" tag in debug builds to see how often the order is reused.
+ * Filter logcat by the "SandFlyTreeCache" tag in debug builds to see how often the order is reused.
  */
 object TraversalTreeCache {
-  private const val TAG = "BacktalkTreeCache"
-  private const val LOCAL_TAG = "BacktalkLocalOrder"
+  private const val TAG = "SandFlyTreeCache"
+  private const val LOCAL_TAG = "SandFlyLocalOrder"
 
   /** Events that never change the nodes or their order. */
   internal const val IGNORED_EVENT_TYPES =
@@ -239,7 +239,7 @@ object TraversalTreeCache {
   @VisibleForTesting
   internal var newBackgroundExecutor: () -> ExecutorService = {
     Executors.newSingleThreadExecutor { runnable ->
-      Thread(runnable, "BacktalkOrderBuild").apply { isDaemon = true }
+      Thread(runnable, "SandFlyOrderBuild").apply { isDaemon = true }
     }
   }
   private var backgroundBuilding = false

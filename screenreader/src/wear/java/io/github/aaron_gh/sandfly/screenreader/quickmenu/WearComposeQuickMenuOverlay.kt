@@ -20,7 +20,7 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.confirmationDialogCurvedText
 import io.github.aaron_gh.sandfly.material.theme.AccessibilitySuiteTheme
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI
 import io.github.aaron_gh.sandfly.screenreader.R
 import kotlinx.coroutines.delay
 
@@ -34,14 +34,14 @@ class WearComposeQuickMenuOverlay(context: Context) :
   private var supportedCase: Boolean = false
   private var isVisible = false
 
-  override fun setUI(talkBackUI: TalkBackUI?) {
-    supportedCase = talkBackUI != null && talkBackUI.item() in supportedTalkBackUiItem
-    super.setUI(talkBackUI)
+  override fun setUI(sandFlyUI: SandFlyUI?) {
+    supportedCase = sandFlyUI != null && sandFlyUI.item() in supportedSandFlyUiItem
+    super.setUI(sandFlyUI)
   }
 
   override fun show(showIcon: Boolean) {
-    val talkBackUI = this.talkBackUi
-    if (supportedCase && talkBackUI != null) {
+    val sandFlyUI = this.sandFlyUi
+    if (supportedCase && sandFlyUI != null) {
       val composeContentView =
         ComposeView(context).apply {
           setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
@@ -49,7 +49,7 @@ class WearComposeQuickMenuOverlay(context: Context) :
             AccessibilitySuiteTheme {
               AppScaffold(timeText = {}) {
                 ScreenScaffold {
-                  A11yVolumeConfirmationDialog(visible = isVisible, talkBackUI = talkBackUI) {
+                  A11yVolumeConfirmationDialog(visible = isVisible, sandFlyUI = sandFlyUI) {
                     hide()
                   }
                 }
@@ -82,12 +82,12 @@ class WearComposeQuickMenuOverlay(context: Context) :
   }
 
   companion object {
-    val supportedTalkBackUiItem =
+    val supportedSandFlyUiItem =
       setOf(
-        TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE,
-        TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE,
-        TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM,
-        TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM,
+        SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE,
+        SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE,
+        SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM,
+        SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM,
       )
   }
 }
@@ -95,12 +95,12 @@ class WearComposeQuickMenuOverlay(context: Context) :
 @Composable
 fun A11yVolumeConfirmationDialog(
   visible: Boolean,
-  talkBackUI: TalkBackUI,
+  sandFlyUI: SandFlyUI,
   onDismissListener: () -> Unit,
 ) {
 
-  val iconResId = talkBackUI.toIcon()
-  val curvedTextResId = talkBackUI.toCurvedText()
+  val iconResId = sandFlyUI.toIcon()
+  val curvedTextResId = sandFlyUI.toCurvedText()
   val curvedText = stringResource(curvedTextResId)
   val curvedTextStyle = ConfirmationDialogDefaults.curvedTextStyle
   val currentOnDismissListener by rememberUpdatedState(onDismissListener)
@@ -112,7 +112,7 @@ fun A11yVolumeConfirmationDialog(
       containsText = true,
       containsControls = false,
     ) ?: ConfirmationDialogDefaults.DurationMillis
-  LaunchedEffect(visible, talkBackUI) {
+  LaunchedEffect(visible, sandFlyUI) {
     if (visible) {
       delay(a11yDurationMillis)
       currentOnDismissListener()
@@ -131,18 +131,18 @@ fun A11yVolumeConfirmationDialog(
   }
 }
 
-private fun TalkBackUI.toIcon(): Int {
+private fun SandFlyUI.toIcon(): Int {
   return when (item()) {
-    TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE -> {
+    SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE -> {
       R.drawable.volume_down_24px
     }
-    TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE -> {
+    SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE -> {
       R.drawable.volume_up_24px
     }
-    TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM -> {
+    SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM -> {
       R.drawable.volume_up_24px
     }
-    TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM -> {
+    SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM -> {
       R.drawable.volume_mute_24px
     }
     else -> {
@@ -151,18 +151,18 @@ private fun TalkBackUI.toIcon(): Int {
   }
 }
 
-private fun TalkBackUI.toCurvedText(): Int {
+private fun SandFlyUI.toCurvedText(): Int {
   return when (item()) {
-    TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE -> {
+    SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE -> {
       R.string.template_volume_change_volume_down_curved_text
     }
-    TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE -> {
+    SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE -> {
       R.string.template_volume_change_volume_up_curved_text
     }
-    TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM -> {
+    SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM -> {
       R.string.template_volume_change_maximum
     }
-    TalkBackUI.Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM -> {
+    SandFlyUI.Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM -> {
       R.string.template_volume_change_minimum
     }
     else -> {

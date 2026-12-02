@@ -87,7 +87,7 @@ object VoiceOverKeymap : KeymapDefaults() {
       put(R.string.keycombo_shortcut_global_home, vo(NONE, KeyEvent.KEYCODE_H))
       put(R.string.keycombo_shortcut_global_recents, vo(SHIFT, KeyEvent.KEYCODE_H))
       put(R.string.keycombo_shortcut_global_notifications, vo(NONE, KeyEvent.KEYCODE_N))
-      put(R.string.keycombo_shortcut_other_talkback_context_menu, vo(SHIFT, KeyEvent.KEYCODE_M))
+      put(R.string.keycombo_shortcut_other_sandfly_context_menu, vo(SHIFT, KeyEvent.KEYCODE_M))
       put(R.string.keycombo_shortcut_other_language_options, vo(SHIFT, KeyEvent.KEYCODE_L))
 
       // Speech.
@@ -139,7 +139,7 @@ object VoiceOverKeymap : KeymapDefaults() {
       )
       put(R.string.keycombo_shortcut_other_read_link_url, sequence(KeyEvent.KEYCODE_R, KeyEvent.KEYCODE_L))
       put(
-        R.string.keycombo_shortcut_other_open_talkback_settings,
+        R.string.keycombo_shortcut_other_open_sandfly_settings,
         sequence(KeyEvent.KEYCODE_O, KeyEvent.KEYCODE_S),
       )
       put(

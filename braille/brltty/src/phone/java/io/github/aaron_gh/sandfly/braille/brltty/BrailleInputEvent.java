@@ -246,7 +246,7 @@ public class BrailleInputEvent implements Parcelable {
   public static final int CMD_EDIT_CUSTOM_LABEL = 117;
 
   /** Keyboard command: Open TalkBack menu. */
-  public static final int CMD_OPEN_TALKBACK_MENU = 118;
+  public static final int CMD_OPEN_SANDFLY_MENU = 118;
 
   /** Keyboard command: Switch to next input language. */
   public static final int CMD_SWITCH_TO_NEXT_INPUT_LANGUAGE = 119;
@@ -258,7 +258,7 @@ public class BrailleInputEvent implements Parcelable {
   public static final int CMD_BRAILLE_DISPLAY_SETTINGS = 121;
 
   /** Keyboard command: Navigate TalkBack settings. */
-  public static final int CMD_TALKBACK_SETTINGS = 122;
+  public static final int CMD_SANDFLY_SETTINGS = 122;
 
   /** Keyboard command: Turn off braille display. */
   public static final int CMD_TURN_OFF_BRAILLE_DISPLAY = 123;

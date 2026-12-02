@@ -13,15 +13,15 @@ import android.widget.Button;
 import android.widget.TextView;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.text.HtmlCompat;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackKeyboardShortcutPreferenceFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyKeyboardShortcutPreferenceFragment;
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity;
 import java.util.Locale;
 
 /** Activity shows notifications for user how to switch to Default keymap. */
 // TODO: b/370662049 - Remove this activity after the new keymap is fully launched.
-public class TalkBackKeymapChangesActivity extends BasePreferencesActivity {
+public class SandFlyKeymapChangesActivity extends BasePreferencesActivity {
 
   @VisibleForTesting
   static final Uri HYPERLINK_DEFAULT_KEYMAP_HELP_PAGE =
@@ -30,7 +30,7 @@ public class TalkBackKeymapChangesActivity extends BasePreferencesActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    setContentView(R.layout.activity_talkback_keymap_changes);
+    setContentView(R.layout.activity_sandfly_keymap_changes);
     SpannableStringBuilder content =
         new SpannableStringBuilder(
             HtmlCompat.fromHtml(
@@ -53,11 +53,11 @@ public class TalkBackKeymapChangesActivity extends BasePreferencesActivity {
     openSettings.setOnClickListener(
         v -> {
           Intent intent =
-              new Intent(TalkBackKeymapChangesActivity.this, TalkBackPreferencesActivity.class);
+              new Intent(SandFlyKeymapChangesActivity.this, SandFlyPreferencesActivity.class);
           intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
           intent.putExtra(
-              FRAGMENT_NAME, TalkBackKeyboardShortcutPreferenceFragment.class.getName());
-          TalkBackKeymapChangesActivity.this.startActivity(intent);
+              FRAGMENT_NAME, SandFlyKeyboardShortcutPreferenceFragment.class.getName());
+          SandFlyKeymapChangesActivity.this.startActivity(intent);
         });
   }
 }

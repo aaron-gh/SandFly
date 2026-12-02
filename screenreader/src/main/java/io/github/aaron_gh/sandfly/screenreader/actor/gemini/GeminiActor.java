@@ -31,9 +31,9 @@ import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.F
 import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason.ERROR_RESPONSE;
 import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason.STOP;
 import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.screenqa.ErrorMessagesKt.getErrorMessage;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GeminiFeedbackType.GEMINI_FEEDBACK_NONE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GeminiFeedbackType.GEMINI_FEEDBACK_THUMBS_DOWN;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GeminiFeedbackType.GEMINI_FEEDBACK_THUMBS_UP;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GeminiFeedbackType.GEMINI_FEEDBACK_NONE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GeminiFeedbackType.GEMINI_FEEDBACK_THUMBS_DOWN;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GeminiFeedbackType.GEMINI_FEEDBACK_THUMBS_UP;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 import static java.util.concurrent.TimeUnit.SECONDS;
 
@@ -57,7 +57,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.ScreenOverviewResult;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.PrimesController;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiCoreEndpoint.AiFeatureDownloadCallback;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiCommand.CommonRequest;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiCommand.ScreenOverview;
@@ -69,9 +69,9 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewRes
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.BottomSheetResultOverlay;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.CaptionResultDialog;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GeminiChatEntry;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GeminiDescription;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GeminiChatEntry;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GeminiDescription;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.Result;
@@ -178,7 +178,7 @@ public class GeminiActor {
   private final GeminiEndpoint geminiEndpoint;
   private final AiCoreEndpoint aiCoreEndpoint;
   private Pipeline.FeedbackReturner pipeline;
-  private TalkBackAnalytics analytics;
+  private SandFlyAnalytics analytics;
   private final PrimesController primesController;
   // Record the start time of Gemini request, with which TalkBack can measure the latency when the
   // Gemini response is received.
@@ -259,8 +259,8 @@ public class GeminiActor {
       };
 
   public GeminiActor(
-      TalkBackService service,
-      TalkBackAnalytics analytics,
+      SandFlyService service,
+      SandFlyAnalytics analytics,
       PrimesController primesController,
       GeminiEndpoint geminiEndpoint,
       AiCoreEndpoint aiCoreEndpoint) {
@@ -300,7 +300,7 @@ public class GeminiActor {
     }
     requestIdMap.put(requestId, /* isServerSide= */ true);
     analytics.onGeminiEvent(
-        TalkBackAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
+        SandFlyAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
     startTime = SystemClock.uptimeMillis();
     GeminiResponseListener responseListener =
         new GeminiResponseListener() {
@@ -372,7 +372,7 @@ public class GeminiActor {
     }
     requestIdMap.put(requestId, /* isServerSide= */ true);
     analytics.onGeminiEvent(
-        TalkBackAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
+        SandFlyAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
     startTime = SystemClock.uptimeMillis();
     var responseListener =
         new GeminiResponseCallback<OverviewResponse>() {
@@ -429,18 +429,18 @@ public class GeminiActor {
             switch (finishReason) {
               case STOP ->
                   analytics.onGeminiEvent(
-                      TalkBackAnalytics.GEMINI_SUCCESS,
+                      SandFlyAnalytics.GEMINI_SUCCESS,
                       /* serverSide= */ true,
                       /* manualRequest= */ true);
               case ERROR_PARSING_RESULT ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_FAIL_TO_PARSE_RESPONSE, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_PARSE_RESPONSE, /* serverSide= */ true);
               case ERROR_RESPONSE ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_PROTOCOL_ERROR, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_PROTOCOL_ERROR, /* serverSide= */ true);
               case ERROR_BLOCKED ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_CONTENT_BLOCKED, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_CONTENT_BLOCKED, /* serverSide= */ true);
               case ERROR_NOT_FINISHED -> {
                 //  Do nothing.
               }
@@ -459,28 +459,28 @@ public class GeminiActor {
             switch (errorReason) {
               case UNSUPPORTED ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, /* serverSide= */ true);
               case DISABLED ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_USER_NOT_OPT_IN, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_USER_NOT_OPT_IN, /* serverSide= */ true);
               case NETWORK_ERROR ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_NETWORK_UNAVAILABLE, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_NETWORK_UNAVAILABLE, /* serverSide= */ true);
               case NO_IMAGE ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_NO_SCREENSHOT_PROVIDED, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_NO_SCREENSHOT_PROVIDED, /* serverSide= */ true);
               case BITMAP_COMPRESSION_FAIL ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_FAIL_TO_ENCODE_PICTURE, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_ENCODE_PICTURE, /* serverSide= */ true);
               case EMPTY_PROMPT ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_COMMAND_NOT_PROVIDED, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_COMMAND_NOT_PROVIDED, /* serverSide= */ true);
               case FEATURE_DOWNLOADING -> {
                 // Do nothing
               }
               case JOB_CANCELLED ->
                   analytics.onGeminiFailEvent(
-                      TalkBackAnalytics.GEMINI_FAIL_USER_ABORT, /* serverSide= */ true);
+                      SandFlyAnalytics.GEMINI_FAIL_USER_ABORT, /* serverSide= */ true);
             }
             progressTonePlayer.stop();
             String text =
@@ -494,7 +494,7 @@ public class GeminiActor {
         };
 
     analytics.onGeminiEvent(
-        TalkBackAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
+        SandFlyAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
     if (geminiEndpoint.createRequestGeminiCommand(
         new CommonRequest(action, text, imageBytes, /* manualTrigger= */ true, responseListener))) {
       progressTonePlayer.stop();
@@ -546,7 +546,7 @@ public class GeminiActor {
     }
     requestIdMap.put(requestId, /* isServerSide= */ false);
     analytics.onGeminiEvent(
-        TalkBackAnalytics.GEMINI_REQUEST, /* serverSide= */ false, manualTrigger);
+        SandFlyAnalytics.GEMINI_REQUEST, /* serverSide= */ false, manualTrigger);
     if (!aiCoreEndpoint.hasAiCore()) {
       handleImageCaptionErrorResponse(requestId, UNSUPPORTED, manualTrigger);
       return;
@@ -731,7 +731,7 @@ public class GeminiActor {
     switch (finishReason) {
       case STOP -> {
         analytics.onGeminiEvent(
-            TalkBackAnalytics.GEMINI_SUCCESS, isServerSideRequest(requestId), manualTrigger);
+            SandFlyAnalytics.GEMINI_SUCCESS, isServerSideRequest(requestId), manualTrigger);
         responseImageCaptionResult(
             requestId, text, /* isSuccess= */ true, STOP, /* errorReason= */ null, manualTrigger);
         PrimesController.TimerAction action = GEMINI_RESPONSE_LATENCY;
@@ -743,7 +743,7 @@ public class GeminiActor {
       }
       case ERROR_PARSING_RESULT -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_FAIL_TO_PARSE_RESPONSE, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_PARSE_RESPONSE, isServerSideRequest(requestId));
         responseImageCaptionResult(
             requestId,
             R.string.gemini_error_parsing_result,
@@ -753,7 +753,7 @@ public class GeminiActor {
       }
       case ERROR_RESPONSE -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_PROTOCOL_ERROR, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_PROTOCOL_ERROR, isServerSideRequest(requestId));
         // The text says what went wrong, when the endpoint knows.
         responseImageCaptionResult(
             requestId,
@@ -765,7 +765,7 @@ public class GeminiActor {
       }
       case ERROR_BLOCKED -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_CONTENT_BLOCKED, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_CONTENT_BLOCKED, isServerSideRequest(requestId));
         responseImageCaptionResult(
             requestId,
             R.string.gemini_block_message,
@@ -790,7 +790,7 @@ public class GeminiActor {
     switch (errorReason) {
       case UNSUPPORTED -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, isServerSideRequest(requestId));
         responseImageCaptionResult(
             requestId,
             R.string.ai_service_not_set_up,
@@ -800,7 +800,7 @@ public class GeminiActor {
       }
       case DISABLED -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_USER_NOT_OPT_IN, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_USER_NOT_OPT_IN, isServerSideRequest(requestId));
         responseImageCaptionResult(
             requestId,
             R.string.summary_pref_gemini_support_disabled,
@@ -810,7 +810,7 @@ public class GeminiActor {
       }
       case NETWORK_ERROR -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_NETWORK_UNAVAILABLE, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_NETWORK_UNAVAILABLE, isServerSideRequest(requestId));
         responseImageCaptionResult(
             requestId,
             R.string.gemini_network_error,
@@ -820,7 +820,7 @@ public class GeminiActor {
       }
       case NO_IMAGE -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_NO_SCREENSHOT_PROVIDED, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_NO_SCREENSHOT_PROVIDED, isServerSideRequest(requestId));
         responseImageCaptionResult(
             requestId,
             R.string.gemini_screenshot_unavailable,
@@ -830,7 +830,7 @@ public class GeminiActor {
       }
       case BITMAP_COMPRESSION_FAIL -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_FAIL_TO_ENCODE_PICTURE, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_ENCODE_PICTURE, isServerSideRequest(requestId));
         responseImageCaptionResult(
             requestId,
             R.string.gemini_screenshot_unavailable,
@@ -840,7 +840,7 @@ public class GeminiActor {
       }
       case EMPTY_PROMPT -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_COMMAND_NOT_PROVIDED, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_COMMAND_NOT_PROVIDED, isServerSideRequest(requestId));
         responseImageCaptionResult(
             requestId,
             context.getString(
@@ -852,7 +852,7 @@ public class GeminiActor {
       }
       case FEATURE_DOWNLOADING -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, isServerSideRequest(requestId));
+            SandFlyAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, isServerSideRequest(requestId));
         if (featureSizeInBytes > 0
             && downloadedSizeInBytes >= 0
             && (featureSizeInBytes >= downloadedSizeInBytes)) {
@@ -879,7 +879,7 @@ public class GeminiActor {
       }
       case JOB_CANCELLED ->
           analytics.onGeminiFailEvent(
-              TalkBackAnalytics.GEMINI_FAIL_USER_ABORT, isServerSideRequest(requestId));
+              SandFlyAnalytics.GEMINI_FAIL_USER_ABORT, isServerSideRequest(requestId));
     }
     progressTonePlayer.stop();
   }
@@ -890,22 +890,22 @@ public class GeminiActor {
     switch (finishReason) {
       case STOP -> {
         analytics.onGeminiEvent(
-            TalkBackAnalytics.GEMINI_SUCCESS, /* serverSide= */ true, /* manualRequest= */ true);
+            SandFlyAnalytics.GEMINI_SUCCESS, /* serverSide= */ true, /* manualRequest= */ true);
         responseScreenOverviewResult(requestId, response);
       }
       case ERROR_PARSING_RESULT -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_FAIL_TO_PARSE_RESPONSE, /* serverSide= */ true);
+            SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_PARSE_RESPONSE, /* serverSide= */ true);
         responseScreenOverviewResult(requestId, response);
       }
       case ERROR_RESPONSE -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_PROTOCOL_ERROR, /* serverSide= */ true);
+            SandFlyAnalytics.GEMINI_FAIL_PROTOCOL_ERROR, /* serverSide= */ true);
         responseScreenOverviewResult(requestId, response);
       }
       case ERROR_BLOCKED -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_CONTENT_BLOCKED, /* serverSide= */ true);
+            SandFlyAnalytics.GEMINI_FAIL_CONTENT_BLOCKED, /* serverSide= */ true);
         responseScreenOverviewResult(requestId, response);
       }
       case ERROR_NOT_FINISHED -> {
@@ -933,32 +933,32 @@ public class GeminiActor {
     switch (errorReason) {
       case UNSUPPORTED -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, /* serverSide= */ true);
+            SandFlyAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, /* serverSide= */ true);
         responseScreenOverviewResult(requestId, new OverviewResponse.Error(errorReason, null));
       }
       case DISABLED -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_USER_NOT_OPT_IN, /* serverSide= */ true);
+            SandFlyAnalytics.GEMINI_FAIL_USER_NOT_OPT_IN, /* serverSide= */ true);
         responseScreenOverviewResult(requestId, new OverviewResponse.Error(errorReason, null));
       }
       case NETWORK_ERROR -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_NETWORK_UNAVAILABLE, /* serverSide= */ true);
+            SandFlyAnalytics.GEMINI_FAIL_NETWORK_UNAVAILABLE, /* serverSide= */ true);
         responseScreenOverviewResult(requestId, new OverviewResponse.Error(errorReason, null));
       }
       case NO_IMAGE -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_NO_SCREENSHOT_PROVIDED, /* serverSide= */ true);
+            SandFlyAnalytics.GEMINI_FAIL_NO_SCREENSHOT_PROVIDED, /* serverSide= */ true);
         responseScreenOverviewResult(requestId, new OverviewResponse.Error(errorReason, null));
       }
       case BITMAP_COMPRESSION_FAIL -> {
         analytics.onGeminiFailEvent(
-            TalkBackAnalytics.GEMINI_FAIL_FAIL_TO_ENCODE_PICTURE, /* serverSide= */ true);
+            SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_ENCODE_PICTURE, /* serverSide= */ true);
         responseScreenOverviewResult(requestId, new OverviewResponse.Error(errorReason, null));
       }
       case JOB_CANCELLED ->
           analytics.onGeminiFailEvent(
-              TalkBackAnalytics.GEMINI_FAIL_USER_ABORT, /* serverSide= */ true);
+              SandFlyAnalytics.GEMINI_FAIL_USER_ABORT, /* serverSide= */ true);
       default -> {}
     }
     progressTonePlayer.stop();

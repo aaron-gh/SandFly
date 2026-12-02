@@ -22,7 +22,7 @@ import android.view.KeyEvent
 import androidx.annotation.StringRes
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -272,9 +272,9 @@ class FastSearch(
     @JvmStatic
     fun itemText(
       node: AccessibilityNodeInfoCompat,
-      labelManager: TalkBackLabelManager?,
+      labelManager: SandFlyLabelManager?,
     ): CharSequence? {
-      val own = TalkBackLabelManager.getNodeText(node, labelManager)
+      val own = SandFlyLabelManager.getNodeText(node, labelManager)
       if (!own.isNullOrEmpty()) return own
       var visited = 0
       fun inside(parent: AccessibilityNodeInfoCompat, depth: Int): CharSequence? {
@@ -287,7 +287,7 @@ class FastSearch(
           ) {
             continue
           }
-          val text = TalkBackLabelManager.getNodeText(child, labelManager)
+          val text = SandFlyLabelManager.getNodeText(child, labelManager)
           if (!text.isNullOrEmpty()) return text
           inside(child, depth + 1)?.let {
             return it
@@ -302,7 +302,7 @@ class FastSearch(
     @JvmStatic
     fun itemFilter(
       codePoint: Int,
-      labelManager: TalkBackLabelManager?,
+      labelManager: SandFlyLabelManager?,
     ): Filter<AccessibilityNodeInfoCompat> =
       Filter.node { node ->
         node != null &&

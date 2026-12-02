@@ -66,7 +66,7 @@ import androidx.core.content.edit
 import androidx.lifecycle.LiveData
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration
@@ -190,7 +190,7 @@ class LiveRecognitionActivity : ComponentActivity() {
   private val runningCheck = object : Runnable {
     override fun run() {
       if (!resumed || enabled.isEmpty()) return
-      if (!TalkBackService.isServiceActive() || PauseController.isPaused()) {
+      if (!SandFlyService.isServiceActive() || PauseController.isPaused()) {
         stopRecognition()
         return
       }
@@ -450,7 +450,7 @@ class LiveRecognitionActivity : ComponentActivity() {
     if (changed) {
       announcements.forget(SOURCE_AI)
       pendingResults.remove(SOURCE_AI)
-      TalkBackService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
+      SandFlyService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
       updateModelQuestion()
     }
     LogUtils.d(TAG, "Question, %d characters", value.length)
@@ -500,7 +500,7 @@ class LiveRecognitionActivity : ComponentActivity() {
       return
     }
     // Results that are being spoken would be recorded with the question.
-    TalkBackService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
+    SandFlyService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
     dictating = true
     // The callback is called at once, with null, when recording can't start.
     val started = SandflyDictation.listen { text ->
@@ -525,7 +525,7 @@ class LiveRecognitionActivity : ComponentActivity() {
   internal fun stopAndFinish() { stopRecognition(); finish() }
 
   internal fun skipResult() {
-    TalkBackService.getInstance()?.speechController?.interrupt(false)
+    SandFlyService.getInstance()?.speechController?.interrupt(false)
     speakPendingResult(ignoreRecentInput = true)
   }
 
@@ -548,7 +548,7 @@ class LiveRecognitionActivity : ComponentActivity() {
     if (light && !lightModes) manualTorch = null
     lightModes = light
     lightTone.stop()
-    TalkBackService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
+    SandFlyService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
     describer?.close()
     describer = null
     bridge = null
@@ -794,7 +794,7 @@ class LiveRecognitionActivity : ComponentActivity() {
       ProgressTonePlayer(
         DefaultProgressToneProvider(),
         { tone ->
-          TalkBackService.getInstance()
+          SandFlyService.getInstance()
             ?.feedbackReturner
             ?.returnFeedback(Performance.EVENT_ID_UNTRACKED, tone.tone)
         },
@@ -972,7 +972,7 @@ class LiveRecognitionActivity : ComponentActivity() {
     if (!resumed || enabled.isEmpty() || PauseController.isPaused() || pendingResults.isEmpty()) return
     // They would be recorded with the question.
     if (dictating) return
-    val speech = TalkBackService.getInstance()?.speechController ?: return
+    val speech = SandFlyService.getInstance()?.speechController ?: return
     // Keep at most the latest result per source while the user navigates. Never build a speech backlog.
     if (speech.isSpeaking || (!ignoreRecentInput && RecentUserInput.isRecent())) {
       LogUtils.v(TAG, "Result waits: speaking=%s", speech.isSpeaking)

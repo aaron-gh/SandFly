@@ -16,35 +16,35 @@
 
 package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackService.INTENT_TALKBACK_ENABLED;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_BUTTON_CLOSE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_SECTION_ONBOARDING;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_SECTION_TUTORIAL;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_SECTION_TUTORIAL_BASIC_NAVIGATION;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_SECTION_TUTORIAL_EVERYDAY_TASKS;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_SECTION_TUTORIAL_PRACTICE_GESTURES;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_SECTION_TUTORIAL_READING_NAVIGATION;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_SECTION_TUTORIAL_TEXT_EDITING;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_SECTION_TUTORIAL_VOICE_COMMAND;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyService.INTENT_SANDFLY_ENABLED;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_BUTTON_CLOSE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_SECTION_ONBOARDING;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_SECTION_TUTORIAL;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_SECTION_TUTORIAL_BASIC_NAVIGATION;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_SECTION_TUTORIAL_EVERYDAY_TASKS;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_SECTION_TUTORIAL_PRACTICE_GESTURES;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_SECTION_TUTORIAL_READING_NAVIGATION;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_SECTION_TUTORIAL_TEXT_EDITING;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_SECTION_TUTORIAL_VOICE_COMMAND;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_TRAINING_PAGE_ID;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_DOWNLOAD_ICON_DETECTION;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_DOWNLOAD_IMAGE_DESCRIPTION;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_NOTIFY_HAS_TRAINING_BANNER;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_REQUEST_AVAILABLE_FEATURES;
-import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_REQUEST_DISABLE_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_REQUEST_DISABLE_SANDFLY;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_REQUEST_GESTURES;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_TRAINING_FINISH;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_TRAINING_PAGE_SWITCHED;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_FINISHED;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity.TalkBackEnabledReceiver.TALKBACK_ENABLED_INTENT_FILTER;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity.SandFlyEnabledReceiver.SANDFLY_ENABLED_INTENT_FILTER;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_SANDFLY;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_FOR_MULTIFINGER_GESTURES;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_SANDFLY;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingMetricStore.Type.ONBOARDING;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingMetricStore.Type.TUTORIAL;
-import static io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.TALKBACK_SERVICE;
-import static io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.TALKBACK_SERVICE_FOR_INSTRUMENT_TEST;
-import static io.github.aaron_gh.sandfly.utils.PackageManagerUtils.TALKBACK_PACKAGE;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.SANDFLY_SERVICE;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.SANDFLY_SERVICE_FOR_INSTRUMENT_TEST;
+import static io.github.aaron_gh.sandfly.utils.PackageManagerUtils.SANDFLY_PACKAGE;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -74,7 +74,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TrainingSectionId;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TrainingSectionId;
 import io.github.aaron_gh.sandfly.screenreader.ipc.IpcService;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.NavigationListener;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
@@ -129,8 +129,8 @@ public class TrainingActivity extends FragmentActivity
       TrainingActivityInterfaceInjector.getInstance();
   private TrainingSectionLogger trainingSectionLogger;
 
-  private TalkBackEnabledReceiver talkBackEnabledReceiver;
-  private boolean talkbackEnabledReceiverRegistered;
+  private SandFlyEnabledReceiver sandFlyEnabledReceiver;
+  private boolean sandflyEnabledReceiverRegistered;
 
   private static class NavigationController implements NavigationListener, SwipeDismissListener {
     final PageController pageController;
@@ -262,9 +262,9 @@ public class TrainingActivity extends FragmentActivity
   // how many times user enter this section.
   private final ImmutableMap<Integer, Integer> docPageToMetric =
       ImmutableMap.<Integer, Integer>builder()
-          .put(R.string.talkback_tutorial_title, TRAINING_SECTION_TUTORIAL)
-          .put(R.string.new_feature_in_talkback_title, TRAINING_SECTION_ONBOARDING)
-          .put(R.string.welcome_to_talkback_title, TRAINING_SECTION_TUTORIAL_BASIC_NAVIGATION)
+          .put(R.string.training_tutorial_title, TRAINING_SECTION_TUTORIAL)
+          .put(R.string.new_feature_in_sandfly_title, TRAINING_SECTION_ONBOARDING)
+          .put(R.string.welcome_to_sandfly_title, TRAINING_SECTION_TUTORIAL_BASIC_NAVIGATION)
           .put(R.string.using_text_boxes_title, TRAINING_SECTION_TUTORIAL_TEXT_EDITING)
           .put(R.string.read_by_character_title, TRAINING_SECTION_TUTORIAL_READING_NAVIGATION)
           .put(R.string.voice_commands_title, TRAINING_SECTION_TUTORIAL_VOICE_COMMAND)
@@ -403,7 +403,7 @@ public class TrainingActivity extends FragmentActivity
       }
     }
 
-    // Passes a page ID to TalkBackService.
+    // Passes a page ID to SandFlyService.
     passPageIdToService(targetPage.getPageId());
   }
 
@@ -457,8 +457,8 @@ public class TrainingActivity extends FragmentActivity
     }
 
     initialize(getIntent());
-    talkBackEnabledReceiver =
-        new TalkBackEnabledReceiver(
+    sandFlyEnabledReceiver =
+        new SandFlyEnabledReceiver(
             () -> {
               ipcClient.bindService();
               requestAvailableFeatures();
@@ -486,7 +486,7 @@ public class TrainingActivity extends FragmentActivity
     if (ipcClient != null) {
       ipcClient.bindService();
     }
-    registerTalkBackEnabledReceiver();
+    registerSandFlyEnabledReceiver();
   }
 
   @Override
@@ -497,7 +497,7 @@ public class TrainingActivity extends FragmentActivity
     if (ipcClient != null) {
       ipcClient.unbindService();
     }
-    unregisterTalkBackEnabledReceiver();
+    unregisterSandFlyEnabledReceiver();
   }
 
   View wrapWithSwipeHandler(View root) {
@@ -526,7 +526,7 @@ public class TrainingActivity extends FragmentActivity
     // problem.
     intent.putExtra(TrainingActivity.EXTRA_TRAINING, training);
     intent.putExtra(EXTRA_TRAINING_SHOW_EXIT_BANNER, showExitBanner);
-    intent.setPackage(TALKBACK_PACKAGE);
+    intent.setPackage(SANDFLY_PACKAGE);
     return intent;
   }
 
@@ -542,11 +542,11 @@ public class TrainingActivity extends FragmentActivity
     return currentPage == null ? null : currentPage.getPageId();
   }
 
-  public static boolean isTalkBackEnabled(Context context) {
+  public static boolean isSandFlyEnabled(Context context) {
     return AccessibilityServiceCompatUtils.isAccessibilityServiceEnabled(
-            context, TALKBACK_SERVICE.flattenToShortString())
+            context, SANDFLY_SERVICE.flattenToShortString())
         || AccessibilityServiceCompatUtils.isAccessibilityServiceEnabled(
-            context, TALKBACK_SERVICE_FOR_INSTRUMENT_TEST.flattenToShortString());
+            context, SANDFLY_SERVICE_FOR_INSTRUMENT_TEST.flattenToShortString());
   }
 
   /** Passes the current page ID to TalkBack. */
@@ -576,8 +576,8 @@ public class TrainingActivity extends FragmentActivity
    * Requests TalkBack disable services from tutorial. And it will also request disabling tutorial
    * UI at the same time.
    */
-  public void onRequestDisableTalkBack() throws InterruptedException {
-    sendMessageToService(Message.obtain(null, MSG_REQUEST_DISABLE_TALKBACK));
+  public void onRequestDisableSandFly() throws InterruptedException {
+    sendMessageToService(Message.obtain(null, MSG_REQUEST_DISABLE_SANDFLY));
     new Handler().postDelayed(() -> finishOnAbort(false), 1000);
   }
 
@@ -610,13 +610,13 @@ public class TrainingActivity extends FragmentActivity
 
   /** Initializes activity. */
   private void initialize(Intent intent) {
-    // We don't use TalkBackService.getInstance here because 1. It's bad to expose TalkBack
+    // We don't use SandFlyService.getInstance here because 1. It's bad to expose TalkBack
     // service itself through a global method. 2. When the TrainingActivity is running on a
     // separate process, it's not applicable to access TalkBack's identifiers which is running on
     // another process.
-    if (!isTalkBackEnabled(this)) {
+    if (!isSandFlyEnabled(this)) {
       // Shows a warning dialog if TalkBack is off.
-      showTalkBackIsOffWarningDialogIfNecessary();
+      showSandFlyIsOffWarningDialogIfNecessary();
     }
 
     @Nullable TrainingConfig training = getTrainingFromIntent(intent);
@@ -638,7 +638,7 @@ public class TrainingActivity extends FragmentActivity
                 notifyHasTrainingBanner(showExitBanner);
                 requestGesturesFromService();
                 requestAvailableFeatures();
-                unregisterTalkBackEnabledReceiver();
+                unregisterSandFlyEnabledReceiver();
               });
       ipcClient.setGesturesListener(this::redrawPageForChangedShortcuts);
     }
@@ -665,7 +665,7 @@ public class TrainingActivity extends FragmentActivity
   @Override
   public void onIpcServerDestroyed() {
     LogUtils.w(TAG, "Server destroyed.");
-    registerTalkBackEnabledReceiver();
+    registerSandFlyEnabledReceiver();
   }
 
   @Nullable
@@ -765,7 +765,7 @@ public class TrainingActivity extends FragmentActivity
     //  ViewCompat.setAccessibilityPaneTitle(findViewById(R.id.training_root), pageTitle);
   }
 
-  private void showTalkBackIsOffWarningDialogIfNecessary() {
+  private void showSandFlyIsOffWarningDialogIfNecessary() {
     if (isOnboarding() || !SettingsUtils.allowLinksOutOfSettings(this)) {
       // Dialog only needed for tutorial.
       return;
@@ -774,13 +774,13 @@ public class TrainingActivity extends FragmentActivity
         SharedPreferencesUtils.getSharedPreferences(getApplicationContext());
     boolean doNotShowAgain =
         sharedPreferences.getBoolean(
-            getString(R.string.accessibility_tutorial_talkback_is_off_dialog_do_not_show_again),
+            getString(R.string.accessibility_tutorial_sandfly_is_off_dialog_do_not_show_again),
             false);
     if (doNotShowAgain) {
       return;
     }
     trainingActivityInterfaceInjector
-        .provideTalkBackDisabledWarmingDialog()
+        .provideSandFlyDisabledWarmingDialog()
         .show(
             this,
             checked ->
@@ -789,7 +789,7 @@ public class TrainingActivity extends FragmentActivity
                     .putBoolean(
                         getString(
                             R.string
-                                .accessibility_tutorial_talkback_is_off_dialog_do_not_show_again),
+                                .accessibility_tutorial_sandfly_is_off_dialog_do_not_show_again),
                         checked)
                     .apply());
   }
@@ -820,8 +820,8 @@ public class TrainingActivity extends FragmentActivity
     if (trainingId == null) {
       return false;
     }
-    return trainingId == TRAINING_ID_ON_BOARDING_TALKBACK
-        || trainingId == TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_TALKBACK
+    return trainingId == TRAINING_ID_ON_BOARDING_SANDFLY
+        || trainingId == TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_SANDFLY
         || trainingId == TRAINING_ID_ON_BOARDING_FOR_MULTIFINGER_GESTURES;
   }
 
@@ -883,49 +883,49 @@ public class TrainingActivity extends FragmentActivity
    */
   private void sendMessageToService(Message message) {
     // Do not send the data to the IpcService if TalkBack is not enabled.
-    if (!isTalkBackEnabled(getApplicationContext()) || ipcClient == null) {
+    if (!isSandFlyEnabled(getApplicationContext()) || ipcClient == null) {
       return;
     }
     ipcClient.sendMessage(message);
   }
 
-  private void registerTalkBackEnabledReceiver() {
-    if (!isTalkBackEnabled(getApplicationContext())) {
+  private void registerSandFlyEnabledReceiver() {
+    if (!isSandFlyEnabled(getApplicationContext())) {
       ContextCompat.registerReceiver(
           this,
-          talkBackEnabledReceiver,
-          TALKBACK_ENABLED_INTENT_FILTER,
+          sandFlyEnabledReceiver,
+          SANDFLY_ENABLED_INTENT_FILTER,
           ContextCompat.RECEIVER_EXPORTED);
-      talkbackEnabledReceiverRegistered = true;
+      sandflyEnabledReceiverRegistered = true;
     }
   }
 
-  private void unregisterTalkBackEnabledReceiver() {
-    if (talkbackEnabledReceiverRegistered) {
-      unregisterReceiver(talkBackEnabledReceiver);
-      talkbackEnabledReceiverRegistered = false;
+  private void unregisterSandFlyEnabledReceiver() {
+    if (sandflyEnabledReceiverRegistered) {
+      unregisterReceiver(sandFlyEnabledReceiver);
+      sandflyEnabledReceiverRegistered = false;
     }
   }
 
   /** Receiver receives TalkBack enabled status event. */
-  public static class TalkBackEnabledReceiver extends BroadcastReceiver {
-    static final IntentFilter TALKBACK_ENABLED_INTENT_FILTER =
-        new IntentFilter(INTENT_TALKBACK_ENABLED);
+  public static class SandFlyEnabledReceiver extends BroadcastReceiver {
+    static final IntentFilter SANDFLY_ENABLED_INTENT_FILTER =
+        new IntentFilter(INTENT_SANDFLY_ENABLED);
 
     /** Callback for notifying client the event has received. */
     interface Callback {
-      void onTalkBackEnabled();
+      void onSandFlyEnabled();
     }
 
     private final Callback callback;
 
-    TalkBackEnabledReceiver(Callback callback) {
+    SandFlyEnabledReceiver(Callback callback) {
       this.callback = callback;
     }
 
     @Override
     public void onReceive(Context context, Intent intent) {
-      callback.onTalkBackEnabled();
+      callback.onSandFlyEnabled();
     }
   }
 

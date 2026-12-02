@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Wakati SandFly imewashwa, hutoa maelezo yanayotamkwa ili uweze kutumia kifaa chako bila kuangalia skrini. Hali hii inaweza kuwasaidia vipofu au watu wenye uwezo mdogo wa kuona.\n\nIli utumie SandFly:\n•  Telezesha kidole kulia au kushoto ili usogeze kati ya vipengee.\n•  Gusa mara mbili ili uwashe kipengee\n•  Buruta vidole viwili ili usogeze\n\nIli uzime SandFly:\n•  Gusa swichi. Utaona mstari.  Gusa swichi mara mbili.\n•  Kwenye ujumbe wa kuthibitisha, gusa SAWA. Kisha gusa SAWA mara mbili.</string>
-  <string name="talkback_service_html_description"><![CDATA[Ukiwasha kipengele cha SandFly, hutoa maelezo yanayotamkwa ili uweze kutumia kifaa chako bila kuangalia skrini. Kipengele cha SandFly kinakusudiwa kutumiwa katika hali au na watu walio na matatizo ya kuona maudhui kwenye skrini.<br><br><b>Jinsi ya kutumia kipengele cha SandFly</b><br>• Telezesha kidole kulia au kushoto ili upitie vipengee<br>• Gusa mara mbili ili uwashe kipengee<br>• Buruta vidole viwili ili usogeze<br><b>Jinsi ya kuzima kipengele cha SandFly</b><br>1. Kwenye Mipangilio, gusa <b>Tumia SandFly</b>. Utaona mstari. Gusa mara mbili.<br>2. Kwenye ujumbe wa kuthibitisha, gusa <b>Sitisha</b>. Utaona mstari. Gusa mara mbili.]]></string>
-  <string name="talkback_service_summary">Tumia kisoma skrini ili usikie vipengee vikitamkwa kwa sauti</string>
-  <string name="talkback_preferences_title">Mipangilio ya SandFly</string>
+  <string name="sandfly_service_description">Wakati SandFly imewashwa, hutoa maelezo yanayotamkwa ili uweze kutumia kifaa chako bila kuangalia skrini. Hali hii inaweza kuwasaidia vipofu au watu wenye uwezo mdogo wa kuona.\n\nIli utumie SandFly:\n•  Telezesha kidole kulia au kushoto ili usogeze kati ya vipengee.\n•  Gusa mara mbili ili uwashe kipengee\n•  Buruta vidole viwili ili usogeze\n\nIli uzime SandFly:\n•  Gusa swichi. Utaona mstari.  Gusa swichi mara mbili.\n•  Kwenye ujumbe wa kuthibitisha, gusa SAWA. Kisha gusa SAWA mara mbili.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Ukiwasha kipengele cha SandFly, hutoa maelezo yanayotamkwa ili uweze kutumia kifaa chako bila kuangalia skrini. Kipengele cha SandFly kinakusudiwa kutumiwa katika hali au na watu walio na matatizo ya kuona maudhui kwenye skrini.<br><br><b>Jinsi ya kutumia kipengele cha SandFly</b><br>• Telezesha kidole kulia au kushoto ili upitie vipengee<br>• Gusa mara mbili ili uwashe kipengee<br>• Buruta vidole viwili ili usogeze<br><b>Jinsi ya kuzima kipengele cha SandFly</b><br>1. Kwenye Mipangilio, gusa <b>Tumia SandFly</b>. Utaona mstari. Gusa mara mbili.<br>2. Kwenye ujumbe wa kuthibitisha, gusa <b>Sitisha</b>. Utaona mstari. Gusa mara mbili.]]></string>
+  <string name="sandfly_service_summary">Tumia kisoma skrini ili usikie vipengee vikitamkwa kwa sauti</string>
+  <string name="sandfly_preferences_title">Mipangilio ya SandFly</string>
   <string name="tts_preferences_title">Kusoma maandishi kwa sauti</string>
   <string name="language_options">Lugha</string>
   <string name="spoken_language">Lugha inayozungumzwa</string>
   <string name="actions">Vitendo</string>
   <string name="system_actions">Vitendo vya mfumo</string>
-  <string name="talkback_preferences_subtitle">Toleo la %1$s</string>
+  <string name="sandfly_preferences_subtitle">Toleo la %1$s</string>
   <string name="label_manager_summary_title">Dhibiti lebo maalumu</string>
   <string name="label_manager_package_title">Simamia Lebo za %1$s</string>
   <string name="manage_label">Dhibiti lebo</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Mipangilio ya kina</string>
   <string name="title_pref_show_exit_watermark">Onyesha maagizo ya kuzima SandFly</string>
   <string name="summary_pref_show_exit_watermark">SandFly inapowashwa, huonyesha jinsi ya kuizima</string>
-  <string name="talkback_exit_watermark_text">Umewasha SandFly. Shikilia skrini kwa sekunde 5 ukitumia vidole 2 ili uizime. Ili uache kuonyesha ujumbe huu, gusa ukitumia vidole 3 ili ufungue menyu ya SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Inaonyesha bango linaloashiria kuwa umewasha kipengele cha SandFly. Shikilia vidole 2 kwenye skrini kwa sekunde 5 ili uzime kipengele cha SandFly. Nenda kwenye Mipangilio ya SandFly ili uondoe bango hili.</string>
+  <string name="sandfly_exit_watermark_text">Umewasha SandFly. Shikilia skrini kwa sekunde 5 ukitumia vidole 2 ili uizime. Ili uache kuonyesha ujumbe huu, gusa ukitumia vidole 3 ili ufungue menyu ya SandFly.</string>
+  <string name="sandfly_exit_watermark_hint_text">Inaonyesha bango linaloashiria kuwa umewasha kipengele cha SandFly. Shikilia vidole 2 kwenye skrini kwa sekunde 5 ili uzime kipengele cha SandFly. Nenda kwenye Mipangilio ya SandFly ili uondoe bango hili.</string>
   <string name="reset_gesture_settings_title">Badilisha mipangilio ya ishara</string>
   <string name="one_finger_gestures_title">Kidole kimoja</string>
   <string name="one_finger_back_forth_gestures_title">Ishara za kidole kimoja za nyuma na mbele</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Onyesha orodha ya viungo</string>
   <string name="keycombo_menu_other_show_control_list">Onyesha orodha ya vidhibiti</string>
   <string name="keycombo_menu_other_show_table_list">Onyesha orodha ya majedwali</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Onyesha Menyu ya SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Onyesha Menyu ya SandFly</string>
   <string name="keycombo_menu_other_custom_actions">Onyesha vitendo</string>
   <string name="keycombo_menu_other_language_options">Onyesha lugha zilizosakinishwa</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Nakili kauli ya mwisho iliyotamkwa</string>
   <string name="keycombo_menu_other_open_tts_settings">Fungua mipangilio ya kusoma maandishi kwa sauti</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Fungua mipangilio ya SandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Fungua mipangilio ya SandFly</string>
   <string name="keycombo_menu_other_report_issue">Tuma maoni</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Badili kati ya sauti za kuandika</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Onyesha orodha mikato ya kibodi</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Mpangilio wa maelezo ya kipengee</string>
   <string name="pref_time_feedback_format_title">Mfumo wa saa</string>
   <string name="title_pref_latency_reduction">Punguza muda wa kusubiri</string>
-  <string name="talkback_latency_reduction_summary">Hufanya SandFly ijibu haraka baada ya kugusa skrini</string>
+  <string name="sandfly_latency_reduction_summary">Hufanya SandFly ijibu haraka baada ya kugusa skrini</string>
   <string name="summary_pref_intonation">Tamka herufi zilizofutwa kwa sauti kali zaidi</string>
   <string name="title_pref_brailledisplay">Skrini ya nukta nundu</string>
   <string name="title_pref_brailleime">Kibodi ya nukta nundu</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Muda wa kusubiri kabla ya kuandika</string>
   <string name="message_pref_touch_explore_latency">Kukawia kwa muda mfupi zaidi hufanya SandFly kuongea haraka baada ya kugusa kibodi.\n\nChagua kuchelewa</string>
   <string name="title_pref_touch_focus_timeout">Muda wa kusubiri kabla ya kutekeleza</string>
-  <string name="title_pref_talkback_gesture_detection">Shughulikia ishara katika SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Zima kisha uwashe tena SandFly ili kuweka mipangilio.</string>
+  <string name="title_pref_sandfly_gesture_detection">Shughulikia ishara katika SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Zima kisha uwashe tena SandFly ili kuweka mipangilio.</string>
   <string name="title_pref_auto_image_captioning">Maelezo ya kiotomatiki</string>
   <string name="title_pref_gemini_settings">Mipangilio ya Gemini</string>
   <string name="title_pref_gemini_enabled">Amri za sauti za Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Arifa</string>
   <string name="shortcut_quick_settings">Mipangilio ya Haraka</string>
   <string name="shortcut_show_custom_actions">Onyesha vitendo maalum</string>
-  <string name="shortcut_talkback_breakout">Fungua menyu ya SandFly</string>
+  <string name="shortcut_sandfly_breakout">Fungua menyu ya SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">Simamisha au uendeleze matamshi</string>
   <string name="shortcut_toggle_voice_feedback">Washa au uzime matamshi</string>
   <string name="shortcut_read_from_top">Soma kutoka juu</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Washa</string>
   <string name="shortcut_perform_double_click_action">Bofya mara mbili</string>
   <string name="shortcut_perform_long_click_action">Gusa na ushikilie</string>
-  <string name="talkback_menu_title">Menyu ya SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Chaguo zaidi za menyu zinapatikana ukimaliza kuweka mipangilio au kufungua kifaa chako</string>
-  <string name="talkback_menu_title_content_description">Menyu ya SandFly. Telezesha kidole kulia ili ugundue chaguo katika menyu ya SandFly.\n\nIli urudi kwenye mafunzo, tumia vidole 2 kutelezesha kushoto au kulia kutoka kwenye ukingo wa skrini yako.</string>
+  <string name="sandfly_menu_title">Menyu ya SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Chaguo zaidi za menyu zinapatikana ukimaliza kuweka mipangilio au kufungua kifaa chako</string>
+  <string name="sandfly_menu_title_content_description">Menyu ya SandFly. Telezesha kidole kulia ili ugundue chaguo katika menyu ya SandFly.\n\nIli urudi kwenye mafunzo, tumia vidole 2 kutelezesha kushoto au kulia kutoka kwenye ukingo wa skrini yako.</string>
   <string name="shortcut_show_language_options">Badilisha lugha inayotamkwa</string>
   <string name="shortcut_select_next_setting">Kidhibiti kinachofuata cha kusoma</string>
   <string name="shortcut_select_previous_setting">Kidhibiti kilichotangulia cha kusoma</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Utafutaji kwenye skrini</string>
   <string name="title_show_voice_commands">Amri za sauti</string>
   <string name="title_show_keyboard_shortcuts">Mikato ya kibodi</string>
-  <string name="talkback_show_talkback_settings">Mipangilio ya SandFly</string>
+  <string name="sandfly_show_sandfly_settings">Mipangilio ya SandFly</string>
   <string name="title_show_braille_display_settings">Mipangilio ya skrini ya nukta nundu</string>
   <string name="title_granularity_default">Usogezaji chaguomsingi</string>
   <string name="title_action_dismiss">Ondoa</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Ficha skrini yako ili isionekane kwa wengine ukiwa katika maeneo ya umma. Baada ya kuficha skrini yako, irejeshe katika hali ya kawaida.</string>
   <string name="summary_control_speak_time">Badilisha iwapo ungependa wakati utamkwe kwa sauti unapowasha skrini</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Fungua orodha ya mikato ya kibodi</string>
-  <string name="summary_talkback_preferences">Fungua mipangilio ya SandFly</string>
+  <string name="summary_sandfly_preferences">Fungua mipangilio ya SandFly</string>
   <string name="summary_braile_display_preferences">Fungua mipangilio ya skrini ya nukta nundu</string>
   <string name="summary_system_actions">Nenda kwenye Mipangilio ya Haraka na programu zote</string>
   <string name="summary_tts_settings">Fungua mipangilio ya kusoma maandishi kwa sauti</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Kucheleweshwa kwa muda mfupi hufanya SandFly kuongea haraka baada ya kugusa skrini</string>
   <string name="message_pref_typing_method_prefix">Ili utumie ucheleweshaji wa kiwango cha chini zaidi unapoandika, chagua \"Shikilia kwa kidole ili uteue kitufe chochote, kisha uinue\"</string>
   <string name="message_pref_typing_method_postfix">Unaweza pia kutumia mguso wa kugawa ili uandike wakati wowote. Ili ufanye hivi, shikilia kwa kidole kimoja ili uchague kitufe chochote na utumie kidole kingine kugusa skrini.</string>
-  <string name="title_pref_talkback_speech_rate">Kasi ya kutamka</string>
+  <string name="title_pref_sandfly_speech_rate">Kasi ya kutamka</string>
   <string name="title_pref_selector_adjustable_widget_slider">Rekebisha kitelezi</string>
   <string name="title_pref_selector_typo_granularity">Hakiki</string>
   <string name="hint_no_typo_found">Haikupata kosa la tahajia.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Tafuta kwenye viungo</string>
   <string name="screen_search_hint_type_search_controls">Tafuta kwenye vidhibiti</string>
   <string name="screen_search_hint_type_search_tables">Tafuta kwenye majedwali</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Kituo cha Arifa cha SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Kituo cha Arifa cha SandFly</string>
   <string name="speech_pitch_maximum">Kiimbo cha matamshi cha juu zaidi</string>
   <string name="speech_pitch_minimum">Kiimbo cha matamshi cha chini zaidi</string>
   <string name="reset_speech_rate_and_pitch">Weka upya kiwango na kasi ya kutamka</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Sogeza kwenye skrini ukitumia kitufe cha kuelekeza chenye umbo la mduara, kilicho upande wa juu wa kidhibiti chako cha mbali. Ili uchague, bonyeza katikati mwa kitufe cha kuelekeza kilichopo upande wa juu wa kidhibiti chako cha mbali.\n\nKwenye safu mlalo ya pili upande wa kushoto, kuna kitufe cha kurudi nyuma. Kwenye upande wa kulia kuna kitufe cha Maagizo ya sauti.\n\nKatika safu mlalo ya tatu kwenye upande wa kushoto, kuna kitufe cha ukurasa wa mwanzo. Kwenye upande wa kulia kuna kitufe cha kuzima sauti.\n\nKatika safu mlalo ya nne kwenye upande wa kushoto, kuna kitufe cha njia ya mkato ya YouTube. Kwenye upande wa kulia kuna kitufe cha njia ya mkato ya Netflix.\n\nKatika safu mlalo ya mwisho kuna vitufe viwili vidogo. Kitufe cha kushoto ni cha kuwasha/kuzima. Kitufe cha kulia kitafungua menyu ya kuingiza data kwenye TV.\n\nVitufe vya sauti vinapatikana upande wa kulia wa kidhibiti cha mbali.\n\nBonyeza Chagua ili uendelee.</string>
   <string name="tv_training_shortcut_step_title">Njia ya mkato ya SandFly</string>
   <string name="tv_training_shortcut_step_summary">Ili ufikie njia ya mkato ya SandFly, bonyeza na ushikilie kwa pamoja kitufe cha chini na cha kurudi nyuma, kwa sekunde 3. Hatua hii itawasha au kuzima SandFly.\n\nUnaweza pia kufikia njia hii ya mkato katika mipangilio ya TV yako.\n\nBonyeza Chagua ili uendelee.</string>
-  <string name="new_feature_in_talkback_title">Vipengele vipya kwenye SandFly</string>
+  <string name="new_feature_in_sandfly_title">Vipengele vipya kwenye SandFly</string>
   <string name="exit_tutorial_title">Je, umekamilisha kupitia?</string>
   <string name="exit_tutorial_content">Unaweza kuendelea na mafunzo wakati wowote katika mipangilio ya SandFly.</string>
   <string name="exit_onboarding_content">Unaweza kurejea wakati wowote ili ukague vipengele vipya katika mipangilio ya SandFly.</string>
   <string name="keep_reviewing_tutorial_button">Endelea kupitia</string>
-  <string name="welcome_to_updated_talkback_title">Karibu kwenye toleo jipya la SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Karibu kwenye toleo jipya la SandFly</string>
   <string name="navigation_heading">Usogezaji</string>
   <string name="setting_selector_heading">Vidhibiti vya kusoma</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Ili usimamishe au ucheze maudhui katika programu ya video au muziki, gusa mara mbili ukitumia vidole viwili. Ijaribu sasa.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Gusa ili upate maelezo kuhusu jinsi ya kutumia SandFly haraka ukitumia ishara mpya.</string>
   <string name="dump_node_tree_description">Mfumo wa data wa ngazi umechapishwa kwenye kumbukumbu.</string>
   <string name="report_gesture_description">Hizi ni ishara zilizotekelezwa hivi majuzi, tafadhali ripoti ishara isiyo sahihi na ishara inayotarajiwa.</string>
-  <string name="update_welcome_talkback_16.1">Sasisho hili la SandFly linakuwezesha utumie kipengele cha Toa maelezo kuhusu skrini katika lugha zaidi pamoja na maboresho mengine yanayofanya SandFly iwe rahisi kuitumia.\n\nUtapata maelezo zaidi kuhusu mabadiliko haya katika skrini chache zinazofuata.\n\nUnaweza kusoma maelezo haya baadaye katika mipangilio ya SandFly &gt; Vipengele vipya kwenye SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Sasisho hili la SandFly linakuwezesha utumie kipengele cha Toa maelezo kuhusu skrini katika lugha zaidi pamoja na maboresho mengine yanayofanya SandFly iwe rahisi kuitumia.\n\nUtapata maelezo zaidi kuhusu mabadiliko haya katika skrini chache zinazofuata.\n\nUnaweza kusoma maelezo haya baadaye katika mipangilio ya SandFly kisha Vipengele vipya kwenye SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">Sasisho hili la SandFly linakuwezesha utumie kipengele cha Toa maelezo kuhusu skrini katika lugha zaidi pamoja na maboresho mengine yanayofanya SandFly iwe rahisi kuitumia.\n\nUtapata maelezo zaidi kuhusu mabadiliko haya katika skrini chache zinazofuata.\n\nUnaweza kusoma maelezo haya baadaye katika mipangilio ya SandFly &gt; Vipengele vipya kwenye SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Sasisho hili la SandFly linakuwezesha utumie kipengele cha Toa maelezo kuhusu skrini katika lugha zaidi pamoja na maboresho mengine yanayofanya SandFly iwe rahisi kuitumia.\n\nUtapata maelezo zaidi kuhusu mabadiliko haya katika skrini chache zinazofuata.\n\nUnaweza kusoma maelezo haya baadaye katika mipangilio ya SandFly kisha Vipengele vipya kwenye SandFly.</string>
   <string name="shortcut_for_dictation_title">Njia ya mkato ya kuandika kwa kutamka</string>
   <string name="shortcut_for_dictation_content">Sasa unaweza kugusa mara mbili ukitumia vidole viwili ili uanze au uache kuandika kwa kutamka unapotumia Gboard.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Rangi zinaweza kuonyesha mwonekano angavu,
 &lt;br&gt;Kuanzia&lt;font color=\"#db372d\"&gt;nyekundu inayowaka&lt;/font&gt; hadi utulivu wa &lt;font color=\"#128937\"&gt;kijani kibichi&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Sasisho hili la SandFly linakuletea \"Ramani mpya ya vitufe iliyoboreshwa\" ya kibodi halisi, usaidizi wa matangazo ya muundo wa maandishi na mipangilio iliyobuniwa upya, pamoja na maboresho mengine ili kurahisisha utumiaji wa SandFly.\n\nUtapata maelezo zaidi kuhusu mabadiliko haya kwenye skrini chache zinazofuata.\n\nUnaweza kukagua maelezo haya baadaye katika mipangilio ya SandFly &gt; Vipengele vipya kwenye SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Sasisho hili la SandFly linakuletea \"Ramani mpya ya vitufe iliyoboreshwa\" ya kibodi halisi, usaidizi wa matangazo ya muundo wa maandishi na mipangilio iliyobuniwa upya, pamoja na maboresho mengine ili kurahisisha utumiaji wa SandFly.\n\nUtapata maelezo zaidi kuhusu mabadiliko haya kwenye skrini chache zinazofuata.\n\nUnaweza kukagua maelezo haya baadaye katika mipangilio ya SandFly kisha Vipengele vipya kwenye SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Sasisho hili la SandFly linakuletea \"Ramani mpya ya vitufe iliyoboreshwa\" ya kibodi halisi, usaidizi wa matangazo ya muundo wa maandishi na mipangilio iliyobuniwa upya, pamoja na maboresho mengine ili kurahisisha utumiaji wa SandFly.\n\nUtapata maelezo zaidi kuhusu mabadiliko haya kwenye skrini chache zinazofuata.\n\nUnaweza kukagua maelezo haya baadaye katika mipangilio ya SandFly &gt; Vipengele vipya kwenye SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Sasisho hili la SandFly linakuletea \"Ramani mpya ya vitufe iliyoboreshwa\" ya kibodi halisi, usaidizi wa matangazo ya muundo wa maandishi na mipangilio iliyobuniwa upya, pamoja na maboresho mengine ili kurahisisha utumiaji wa SandFly.\n\nUtapata maelezo zaidi kuhusu mabadiliko haya kwenye skrini chache zinazofuata.\n\nUnaweza kukagua maelezo haya baadaye katika mipangilio ya SandFly kisha Vipengele vipya kwenye SandFly.</string>
   <string name="new_settings_layout_title">Muundo mpya wa mipangilio</string>
   <string name="new_settings_layout_text">Vikundi vya mipangilio vimesasishwa ili kurahisisha kupata vipengele. Unaweza pia kupata aina mpya za mipangilio, kama vile mipangilio ya kibodi.</string>
   <string name="split_tap_everywhere_title">Mguso wa kugawa kila mahali</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Mafunzo ya kibodi</string>
   <string name="keyboard_tutorial_text">SandFly sasa inajumuisha Mafunzo ya Kibodi yaliyobuniwa ili kukusaidia ujifunze mikato ya kibodi na amri za Ramani ya vitufe iliyoboreshwa unapotumia kibodi halisi. Ili ufikie mafunzo, nenda kwenye: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Mafunzo</string>
-  <string name="welcome_to_talkback_title">Karibu kwenye SandFly</string>
-  <string name="talkback_is_on">SandFly imewashwa</string>
-  <string name="talkback_turn_off_description">SandFly husoma maudhui kwenye skrini yako kwa sauti na kubadilisha jinsi uelekezaji hufanya kazi kwenye kifaa chako. Ili uizime, gusa “Zima SandFly” mara mbili.</string>
-  <string name="turn_off_talkback">Zima SandFly</string>
+  <string name="welcome_to_sandfly_title">Karibu kwenye SandFly</string>
+  <string name="sandfly_is_on">SandFly imewashwa</string>
+  <string name="sandfly_turn_off_description">SandFly husoma maudhui kwenye skrini yako kwa sauti na kubadilisha jinsi uelekezaji hufanya kazi kwenye kifaa chako. Ili uizime, gusa “Zima SandFly” mara mbili.</string>
+  <string name="turn_off_sandfly">Zima SandFly</string>
   <string name="tap_again_to_turn_off">Gusa tena ili uzime</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly husoma maudhui kwenye skrini yako kwa sauti na kubadilisha jinsi usogezaji hufanya kazi kwenye kifaa chako. Ili uizime, chagua \"Zima SandFly\" au uiguse mara 2.</string>
-  <string name="welcome_to_talkback_text">Kipengele cha SandFly hutoa maelezo yanayotamkwa ili uweze kutumia kifaa chako bila kuangalia skrini. Kipengele cha SandFly kinaweza kuwasaidia watu walio na matatizo ya kuona skrini. \n\nKama ungependa kuwasha au kuzima kipengele cha SandFly ukitumia vitufe vya sauti, unaweza kuweka njia ya mkato katika mipangilio ya SandFly &gt; Njia ya mkato ya SandFly.\n\nKipengele cha SandFly kikiwashwa, kipengee kinachoangaziwa kwenye skrini hutamkwa kwa sauti.\n\nUkitelezesha kidole kulia utaenda kwenye kipengee kinachofuata na ukitelezesha kidole kushoto utaenda kwenye kipengee kilichotangulia.\n\nTelezesha kidole kulia sasa ili upate kitufe kinachofuata.</string>
-  <string name="welcome_to_talkback_text_tts">Kipengele cha SandFly hutoa maelezo yanayotamkwa ili uweze kutumia kifaa chako bila kuangalia skrini. Kipengele cha SandFly kinaweza kuwasaidia watu walio na matatizo ya kuona skrini. \n\nKama ungependa kuwasha au kuzima kipengele cha SandFly ukitumia vitufe vya sauti, unaweza kuteua njia ya mkato katika mipangilio ya SandFly kisha Njia ya mkato ya SandFly.\n\nUkiwasha kipengele cha SandFly, maudhui yanayoangaziwa kwenye skrini hutamkwa kwa sauti.\n\nUkitelezesha kidole kulia, utakwenda kwenye kipengee kinachofuata na ukitelezesha kidole kushoto utakwenda kwenye kipengee kilichotangulia.\n\nTelezesha kidole kulia sasa ili upate kitufe kinachofuata.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Telezesha kidole kulia sasa ili upate kitufe kinachofuata</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly husoma maudhui kwenye skrini yako kwa sauti na kubadilisha jinsi usogezaji hufanya kazi kwenye kifaa chako. Ili uizime, chagua \"Zima SandFly\" au uiguse mara 2.</string>
+  <string name="welcome_to_sandfly_text">Kipengele cha SandFly hutoa maelezo yanayotamkwa ili uweze kutumia kifaa chako bila kuangalia skrini. Kipengele cha SandFly kinaweza kuwasaidia watu walio na matatizo ya kuona skrini. \n\nKama ungependa kuwasha au kuzima kipengele cha SandFly ukitumia vitufe vya sauti, unaweza kuweka njia ya mkato katika mipangilio ya SandFly &gt; Njia ya mkato ya SandFly.\n\nKipengele cha SandFly kikiwashwa, kipengee kinachoangaziwa kwenye skrini hutamkwa kwa sauti.\n\nUkitelezesha kidole kulia utaenda kwenye kipengee kinachofuata na ukitelezesha kidole kushoto utaenda kwenye kipengee kilichotangulia.\n\nTelezesha kidole kulia sasa ili upate kitufe kinachofuata.</string>
+  <string name="welcome_to_sandfly_text_tts">Kipengele cha SandFly hutoa maelezo yanayotamkwa ili uweze kutumia kifaa chako bila kuangalia skrini. Kipengele cha SandFly kinaweza kuwasaidia watu walio na matatizo ya kuona skrini. \n\nKama ungependa kuwasha au kuzima kipengele cha SandFly ukitumia vitufe vya sauti, unaweza kuteua njia ya mkato katika mipangilio ya SandFly kisha Njia ya mkato ya SandFly.\n\nUkiwasha kipengele cha SandFly, maudhui yanayoangaziwa kwenye skrini hutamkwa kwa sauti.\n\nUkitelezesha kidole kulia, utakwenda kwenye kipengee kinachofuata na ukitelezesha kidole kushoto utakwenda kwenye kipengee kilichotangulia.\n\nTelezesha kidole kulia sasa ili upate kitufe kinachofuata.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Telezesha kidole kulia sasa ili upate kitufe kinachofuata</string>
   <string name="explore_by_touch_title">Buruta kidole chako ili ugundue</string>
   <string name="explore_by_touch_text">Unaweza pia kuangazia kipengee kwa kuburuta kidole chako kwenye skrini.\n\nJaribu kufanya hivyo sasa kwa kugusa skrini na kuburuta kuelekea kona ya chini kushoto hadi utakapopata kitufe cha \"Inayofuata\".</string>
   <string name="scrolling_title">Kusogeza kwa kutelezesha vidole 2 juu au chini</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Ukiwa umeshikilia, bonyeza kitufe cha kuongeza au kupunguza sauti kilicho pembeni mwa kifaa chako</string>
   <string name="adjusting_volume_tail">Utasikia kiwango kipya cha sauti ya ufikivu baada ya sekunde chache.\n\nJaribu kurekebisha kiwango cha sauti ya ufikivu sasa.</string>
   <string name="menus_title">Kutumia menyu na vidhibiti</string>
-  <string name="menus_talkback_menu_text">Menyu ya SandFly inajumuisha mipangilio na vidhibiti unavyoweza kuhitaji mara kwa mara.\n\nFungua menyu ya SandFly sasa kwa kugusa skrini kwa vidole vitatu.</string>
-  <string name="menus_talkback_menu_text_pre_r">Menyu ya SandFly inajumuisha mipangilio na vidhibiti unavyoweza kuhitaji mara kwa mara.\n\nFungua menyu ya SandFly sasa kwa kutelezesha kidole chini kisha kulia.</string>
+  <string name="menus_sandfly_menu_text">Menyu ya SandFly inajumuisha mipangilio na vidhibiti unavyoweza kuhitaji mara kwa mara.\n\nFungua menyu ya SandFly sasa kwa kugusa skrini kwa vidole vitatu.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Menyu ya SandFly inajumuisha mipangilio na vidhibiti unavyoweza kuhitaji mara kwa mara.\n\nFungua menyu ya SandFly sasa kwa kutelezesha kidole chini kisha kulia.</string>
   <string name="menus_selector_text">Njia hizi za mkato zinaweza kukusaidia kubadilisha mipangilio kwa haraka, kama vile kubadilisha usogezaji wako kutoka herufi hadi maneno au kubadilisha kasi ya kutamka ya SandFly.\n\nIli ubadilishe vidhibiti vyako vya kusoma kwa haraka, telezesha vidole vitatu kushoto au utelezeshe vidole vitatu kulia.\n\nUnaweza kuweka mapendeleo ya menyu ya SandFly na vidhibiti vyako vya kusoma baadaye katika mipangilio ya SandFly.</string>
   <string name="menus_selector_text_pre_r">Njia hizi za mkato zinaweza kukusaidia kubadilisha mipangilio kwa haraka, kama vile kubadilisha usogezaji wako kutoka herufi kuwa maneno au kubadilisha kasi ya kutamka ya SandFly.\n\nIli ubadilishe vidhibiti vyako vya kusoma kwa haraka, telezesha kidole chini kisha juu tena.\n\nUnaweza kuweka mapendeleo ya menyu ya SandFly na vidhibiti vyako vya kusoma baadaye katika mipangilio ya SandFly.</string>
   <string name="all_set_title">Tayari!</string>
   <string name="all_set_text">Uko tayari kutumia SandFly.\n\nEndelea kujifunza kuhusu mada nyingine sasa, au usome maelezo haya katika mipangilio ya SandFly wakati wowote.</string>
-  <string name="talkback_tutorial_text">Telezesha kidole kulia ili uchague mada. Ili upate hali bora ya utumiaji, washa kipengele cha SandFly kabla uanze.</string>
+  <string name="sandfly_tutorial_text">Telezesha kidole kulia ili uchague mada. Ili upate hali bora ya utumiaji, washa kipengele cha SandFly kabla uanze.</string>
   <string name="basic_navigation_link_text">Usogezaji wa msingi</string>
   <string name="basic_navigation_link_subtext">Kubadili kati ya vipengee, kusogeza, kutumia menyu na zaidi</string>
   <string name="text_editing_link_text">Kuhariri maandishi</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Kitufe cha tatu</string>
   <string name="button_4">Kitufe cha nne</string>
   <string name="activated_view">Umewasha %1$s</string>
-  <string name="talkback_inactive_title">SandFly imezimwa</string>
-  <string name="talkback_inactive_warning_message">Mafunzo haya hufanya kazi vizuri zaidi ukiwasha SandFly. Unaweza kufanya mabadiliko haya katika Mipangilio.\n\nUkiendelea bila kuwasha SandFly, huenda baadhi ya mafunzo yasifanye kazi kama inavyokusudiwa.</string>
+  <string name="sandfly_inactive_title">SandFly imezimwa</string>
+  <string name="sandfly_inactive_warning_message">Mafunzo haya hufanya kazi vizuri zaidi ukiwasha SandFly. Unaweza kufanya mabadiliko haya katika Mipangilio.\n\nUkiendelea bila kuwasha SandFly, huenda baadhi ya mafunzo yasifanye kazi kama inavyokusudiwa.</string>
   <string name="do_not_show_again_check_box">Usionyeshe kidirisha hiki tena</string>
-  <string name="talkback_inactive_warning_positive_button">Endelea tu</string>
-  <string name="talkback_inactive_go_to_settings_button">Nenda kwenye Mipangilio</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Endelea na mafunzo</string>
-  <string name="talkback_inactive_exit_tutorial_button">Funga mafunzo</string>
-  <string name="talkback_inactive_not_now_button">Si sasa</string>
-  <string name="talkback_inactive_message_practice_gestures">Ili ujifunze kutumia miguso, washa SandFly kwanza</string>
-  <string name="talkback_inactive_message_image_description">Ili ujaribu kupata maelezo kuhusu picha, washa SandFly kwanza</string>
-  <string name="talkback_inactive_close_tutorial_button">Funga mafunzo</string>
+  <string name="sandfly_inactive_warning_positive_button">Endelea tu</string>
+  <string name="sandfly_inactive_go_to_settings_button">Nenda kwenye Mipangilio</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Endelea na mafunzo</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Funga mafunzo</string>
+  <string name="sandfly_inactive_not_now_button">Si sasa</string>
+  <string name="sandfly_inactive_message_practice_gestures">Ili ujifunze kutumia miguso, washa SandFly kwanza</string>
+  <string name="sandfly_inactive_message_image_description">Ili ujaribu kupata maelezo kuhusu picha, washa SandFly kwanza</string>
+  <string name="sandfly_inactive_close_tutorial_button">Funga mafunzo</string>
   <string name="wear_training_welcome_paragraph">Ukiwasha SandFly, kipengee unachoangazia kwenye skrini kitatamkwa kwa sauti.\n\nUkitelezesha kidole kulia, utakwenda kwenye kipengee kinachofuata. Ukitelezesha kidole kushoto, utakwenda kwenye kipengee kilichotangulia.\n\nTelezesha kidole kulia sasa hadi upate kitufe kinachofuata.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Telezesha vidole %1$d juu au chini.</string>
   <string name="wear_training_go_back_title">Rudi nyuma</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Telezesha kidole kulia kisha juu</string>
   <string name="wear_training_volume_down_title">Punguza sauti</string>
   <string name="wear_training_volume_down_text">Telezesha kidole kulia kisha chini</string>
-  <string name="wear_training_open_talkback_menu_title">Fungua menyu ya SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">Ili ufungue mipangilio na vidhibiti unavyoweza kuhitaji mara kwa mara, telezesha chini kisha kulia</string>
+  <string name="wear_training_open_sandfly_menu_title">Fungua menyu ya SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">Ili ufungue mipangilio na vidhibiti unavyoweza kuhitaji mara kwa mara, telezesha chini kisha kulia</string>
   <string name="wear_training_typing_title">Kuandika</string>
   <string name="wear_training_typing_text1">Ili uandike ukitumia kibodi, sogeza kidole chako kwenye kibodi. Ukisikia herufi unayotaka kuandika, inua kidole chako.</string>
   <string name="wear_training_typing_text2">Ili ufiche kibodi na ukague kitu ulichoandika, telezesha vidole 2 chini kuanzia sehemu ya juu ya skrini yako.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Hali mahiri ya kuvinjari</string>
   <string name="summary_smart_browse_mode">Huwasha au kuzima kiotomatiki hali ya kuvinjari kulingana na kipengee unachoangazia. Hali hii husawazisha kipengee unachoangazia na kipengee kinachoangaziwa na SandFly.</string>
   <string name="typing_echo_change_visual_feedback">Mwangwi wa kibodi halisi: %1$s</string>
-  <string name="talkback_turn_off_title">Ungependa kuzima SandFly?</string>
-  <string name="talkback_turn_off_button">Zima</string>
-  <string name="talkback_keep_on_button">Usizime</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Ungependa kuzima SandFly?</string>
+  <string name="sandfly_turn_off_button">Zima</string>
+  <string name="sandfly_keep_on_button">Usizime</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Funga</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Injini ya kusoma maandishi kwa sauti</string>
     <string name="title_pref_system_tts_settings">Mipangilio ya mfumo ya kusoma maandishi kwa sauti</string>
     <string name="title_selector_vertical_navigation">Usogezaji wima</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">Mipangilio ya SandFly kisha Usogezaji</string>
     <string name="shortcut_reserved_for_vibration_watch">Imetengewa Vibration Watch katika Ishara</string>
     <string name="speech_control_ask_text">Inaweza kutamka maandishi kwa sauti yako ya SandFly. Unaweza kubadilisha hali hii katika Mipangilio, Matamshi, Ruhusu programu zingine zizungumze.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">Umewasha SandFly. Shikilia skrini kwa sekunde 5 ukitumia vidole 2 ili uizime. Ili uache kuonyesha ujumbe huu, zima Mipangilio ya SandFly &gt; Sitisha na uzime &gt; Onyesha maagizo ya kuzima SandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">Umewasha SandFly. Shikilia skrini kwa sekunde 5 ukitumia vidole 2 ili uizime. Ili uache kuonyesha ujumbe huu, zima Mipangilio ya SandFly &gt; Sitisha na uzime &gt; Onyesha maagizo ya kuzima SandFly.</string>
     <string name="tutorial_link">Mipangilio ya SandFly &gt; Usaidizi na maoni &gt; Mafunzo ya SandFly</string>
     <string name="tutorial_link_tts">Mipangilio ya SandFly kisha Usaidizi na maoni kisha Mafunzo ya SandFly</string>
   <string name="shortcut_add_to_clipboard">Ongeza kwenye ubao wa kunakili</string>

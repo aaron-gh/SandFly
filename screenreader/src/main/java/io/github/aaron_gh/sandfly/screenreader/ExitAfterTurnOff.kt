@@ -86,7 +86,7 @@ object ExitAfterTurnOff {
 
   private fun exitIfUnused() {
     val app = application ?: return
-    if (TalkBackService.getInstance() != null) {
+    if (SandFlyService.getInstance() != null) {
       cancel()
       return
     }

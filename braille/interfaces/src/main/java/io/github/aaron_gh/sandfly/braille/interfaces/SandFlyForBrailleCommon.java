@@ -20,7 +20,7 @@ import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 
 /** Exposes some TalkBack behavior to BrailleCommon. */
-public interface TalkBackForBrailleCommon {
+public interface SandFlyForBrailleCommon {
   /** TalkBack provides the ability to speak an announcement. */
   void speak(CharSequence charSequence, int delayMs, SpeakOptions speakOptions);
 

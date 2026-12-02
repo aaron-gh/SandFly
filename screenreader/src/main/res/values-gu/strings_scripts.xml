@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">સ્ક્રિપ્ટ લખવા માટે સ્ક્રીન પરની બધી આઇટમ ટેક્સ્ટ તરીકે કૉપિ કરવી</string>
     <string name="script_inspect_clip_label">આઇટમની વિગતો</string>
     <string name="summary_inspect_item_menu">સ્ક્રિપ્ટ અને મેક્રો લખવા માટે છેલ્લે ફોકસ થયેલી આઇટમની વિગતો બતાવવી</string>
-    <string name="script_keys_backtalk_modifier">SandFly મૉડિફાયર</string>
+    <string name="script_keys_sandfly_modifier">SandFly મૉડિફાયર</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, પછી <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">આદેશો</string>
     <string name="script_commands_summary">ચાલતી સ્ક્રિપ્ટના સંકેતો અને કી SandFlyના સંકેતો અને કી કરતાં પહેલા આવે છે. SandFlyનો સંકેત કે કી જાળવી રાખવા માટે, સ્ક્રિપ્ટનો સંકેત કે કી બંધ કરો.</string>

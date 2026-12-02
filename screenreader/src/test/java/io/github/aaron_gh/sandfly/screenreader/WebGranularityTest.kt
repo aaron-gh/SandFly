@@ -62,7 +62,7 @@ class WebGranularityTest {
 
   @Test
   fun aWebElementWithoutGranularitiesIsMovedThroughBySandFly() {
-    assertTrue(GranularityTraversal.shouldHandleGranularityTraversalInTalkback(labelledLink()))
+    assertTrue(GranularityTraversal.shouldHandleGranularityTraversalInSandFly(labelledLink()))
   }
 
   @Test
@@ -95,7 +95,7 @@ class WebGranularityTest {
       unwrap().isTextSelectable = true
       movementGranularities = chromeGranularities
     }
-    assertFalse(GranularityTraversal.shouldHandleGranularityTraversalInTalkback(paragraph))
+    assertFalse(GranularityTraversal.shouldHandleGranularityTraversalInSandFly(paragraph))
   }
 
   @Test
@@ -104,7 +104,7 @@ class WebGranularityTest {
       text = "Rockstar showed the map"
       unwrap().isTextSelectable = true
     }
-    assertTrue(GranularityTraversal.shouldHandleGranularityTraversalInTalkback(paragraph))
+    assertTrue(GranularityTraversal.shouldHandleGranularityTraversalInSandFly(paragraph))
   }
 
   @Test
@@ -114,12 +114,12 @@ class WebGranularityTest {
       isEditable = true
       contentDescription = "Search"
     }
-    assertFalse(GranularityTraversal.shouldHandleGranularityTraversalInTalkback(field))
+    assertFalse(GranularityTraversal.shouldHandleGranularityTraversalInSandFly(field))
   }
 
   @Test
   fun aWebElementWithoutTextIsNotMovedThrough() {
-    assertFalse(GranularityTraversal.shouldHandleGranularityTraversalInTalkback(webNode {}))
+    assertFalse(GranularityTraversal.shouldHandleGranularityTraversalInSandFly(webNode {}))
   }
 
   /** A paragraph Chromium clips to a viewport from 200 to 1800, unclipped from top to bottom. */

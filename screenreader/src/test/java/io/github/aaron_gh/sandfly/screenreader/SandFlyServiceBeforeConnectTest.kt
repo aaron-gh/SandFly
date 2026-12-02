@@ -25,11 +25,11 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
-class TalkBackServiceBeforeConnectTest {
+class SandFlyServiceBeforeConnectTest {
   @Test
   fun noExitControllerBeforeTheServiceIsConnected() {
-    val service = Robolectric.buildService(TalkBackService::class.java).create().get()
+    val service = Robolectric.buildService(SandFlyService::class.java).create().get()
 
-    assertNull(service.talkBackExitController)
+    assertNull(service.sandFlyExitController)
   }
 }

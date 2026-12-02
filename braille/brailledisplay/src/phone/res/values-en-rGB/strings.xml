@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Pan left</string>
   <string name="overlay_pan_right_button">Pan right</string>
   <string name="bd_preferences_title">Braille display</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">To use braille display, first turn on SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Go to SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">To use braille display, first turn on SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Go to SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">To use braille display, first turn on Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Turn on Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">To use braille display, %s needs access to nearby devices</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Moving between items</string>
   <string name="bd_commands_bindings_category_system_actions_title">System actions</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Back, home, notifications and more</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly features</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly menus and settings</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly features</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly menus and settings</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Braille settings</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Braille language and settings</string>
   <string name="bd_commands_bindings_category_text_editing_title">Text editing</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Open all apps</string>
   <string name="bd_cmd_toggle_screen_search">Open screen search</string>
   <string name="bd_cmd_edit_custom_label">Edit custom label</string>
-  <string name="bd_cmd_open_talkback_menu">Open SandFly menu</string>
+  <string name="bd_cmd_open_sandfly_menu">Open SandFly menu</string>
   <string name="bd_cmd_toggle_voice_feedback">Turn SandFly speech on or off</string>
   <string name="bd_cmd_read_stop">Stop reading</string>
-  <string name="bd_cmd_talkback_settings">Open SandFly settings</string>
+  <string name="bd_cmd_sandfly_settings">Open SandFly settings</string>
   <string name="bd_cmd_switch_to_next_input_language">Switch to the next typing language</string>
   <string name="bd_cmd_switch_to_next_output_language">Switch to the next reading language</string>
   <string name="bd_cmd_toggle_contracted_mode">Switch between contracted and uncontracted</string>

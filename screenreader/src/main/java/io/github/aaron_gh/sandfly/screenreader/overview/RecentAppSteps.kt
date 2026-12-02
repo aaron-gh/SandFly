@@ -24,7 +24,7 @@ import android.os.SystemClock
 import androidx.annotation.StringRes
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
@@ -123,7 +123,7 @@ object RecentAppSteps {
       if (current != sequence) return@load
       when {
         // SandFly was turned off or suspended while the tasks were read.
-        TalkBackService.getInstance() == null || !TalkBackService.isServiceActive() -> end()
+        SandFlyService.getInstance() == null || !SandFlyService.isServiceActive() -> end()
         isLocked(service) -> end()
         SystemClock.uptimeMillis() - readSince > PreviousApp.READ_LIMIT_MS -> {
           end()
@@ -215,8 +215,8 @@ object RecentAppSteps {
     service.getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
   private fun speak(text: CharSequence) {
-    val talkBack = TalkBackService.getInstance() ?: return
-    talkBack.feedbackReturner?.returnFeedback(
+    val sandFly = SandFlyService.getInstance() ?: return
+    sandFly.feedbackReturner?.returnFeedback(
       EVENT_ID_UNTRACKED,
       Feedback.speech(
         text,
@@ -229,10 +229,10 @@ object RecentAppSteps {
   }
 
   private fun say(@StringRes text: Int) {
-    val talkBack = TalkBackService.getInstance() ?: return
-    talkBack.feedbackReturner?.returnFeedback(
+    val sandFly = SandFlyService.getInstance() ?: return
+    sandFly.feedbackReturner?.returnFeedback(
       EVENT_ID_UNTRACKED,
-      Feedback.requestedSpeech(talkBack.getString(text)),
+      Feedback.requestedSpeech(sandFly.getString(text)),
     )
   }
 }

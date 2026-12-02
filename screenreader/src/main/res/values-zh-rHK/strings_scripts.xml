@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">將螢幕上的所有項目複製為文字，用於編寫腳本</string>
     <string name="script_inspect_clip_label">項目詳細資料</string>
     <string name="summary_inspect_item_menu">顯示最後聚焦項目的詳細資料，用於編寫腳本和巨集</string>
-    <string name="script_keys_backtalk_modifier">SandFly 輔助鍵</string>
+    <string name="script_keys_sandfly_modifier">SandFly 輔助鍵</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>，然後<xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">命令</string>
     <string name="script_commands_summary">執行中腳本的手勢和按鍵優先於 SandFly 的手勢和按鍵。關閉腳本的項目即可保留 SandFly 的設定。</string>

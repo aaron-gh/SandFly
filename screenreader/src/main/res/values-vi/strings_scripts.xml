@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">Sao chép tất cả các mục trên màn hình dưới dạng văn bản, để viết tập lệnh</string>
     <string name="script_inspect_clip_label">Chi tiết mục</string>
     <string name="summary_inspect_item_menu">Hiện chi tiết của mục bạn vừa chọn, để viết tập lệnh và macro</string>
-    <string name="script_keys_backtalk_modifier">Phím bổ trợ SandFly</string>
+    <string name="script_keys_sandfly_modifier">Phím bổ trợ SandFly</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, rồi <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Lệnh</string>
     <string name="script_commands_summary">Cử chỉ và phím của tập lệnh đang chạy được ưu tiên hơn của SandFly. Hãy tắt một cử chỉ hoặc phím để giữ cử chỉ hoặc phím của SandFly.</string>

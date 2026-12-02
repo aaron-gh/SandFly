@@ -32,8 +32,8 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
-/** A {@link TalkbackBaseFragment} to hold the Gemini feature preferences. */
-public class GeminiSettingsFragment extends TalkbackBaseFragment {
+/** A {@link SandFlyBaseFragment} to hold the Gemini feature preferences. */
+public class GeminiSettingsFragment extends SandFlyBaseFragment {
 
   private static final String TAG = "GeminiSettingsFragment";
   private Context context;

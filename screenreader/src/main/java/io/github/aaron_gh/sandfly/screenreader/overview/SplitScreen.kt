@@ -24,7 +24,7 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.KeyboardUtils
@@ -171,7 +171,7 @@ class SplitScreen(private val service: AccessibilityService) {
      */
     @JvmStatic
     fun isInUnfocusedApp(node: AccessibilityNodeInfoCompat): Boolean {
-      val service = TalkBackService.getInstance() ?: return false
+      val service = SandFlyService.getInstance() ?: return false
       val window = node.window ?: return false
       return window.type == TYPE_APP &&
         !window.isFocused &&

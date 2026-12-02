@@ -98,10 +98,10 @@ class CustomLabelReplacementTest {
 
   @Test
   fun aLabelReplacesTheTextAndDescriptionOfAControl() {
-    assertEquals("Send now", TalkBackLabelManager.getNodeText(node(send, text = "Send"), labels))
+    assertEquals("Send now", SandFlyLabelManager.getNodeText(node(send, text = "Send"), labels))
     assertEquals(
       "Send now",
-      TalkBackLabelManager.getNodeText(node(send, description = "Send message"), labels),
+      SandFlyLabelManager.getNodeText(node(send, description = "Send message"), labels),
     )
     assertEquals(
       "Send now",
@@ -115,18 +115,18 @@ class CustomLabelReplacementTest {
   @Test
   fun anEditFieldKeepsItsText() {
     val field = node(message, text = "Hello", editable = true)
-    assertEquals("Hello", TalkBackLabelManager.getNodeText(field, labels).toString())
+    assertEquals("Hello", SandFlyLabelManager.getNodeText(field, labels).toString())
     assertEquals(
       "",
       AccessibilityNodeFeedbackUtils.getReplacingLabelText(field, ImageContents(labels, null)),
     )
-    assertEquals("Message", TalkBackLabelManager.getNodeText(node(message, editable = true), labels))
+    assertEquals("Message", SandFlyLabelManager.getNodeText(node(message, editable = true), labels))
   }
 
   @Test
   fun controlsWithoutALabelKeepTheirText() {
     val other = node("com.example:id/other", text = "Other")
-    assertEquals("Other", TalkBackLabelManager.getNodeText(other, labels).toString())
+    assertEquals("Other", SandFlyLabelManager.getNodeText(other, labels).toString())
     assertEquals(
       "",
       AccessibilityNodeFeedbackUtils.getReplacingLabelText(other, ImageContents(labels, null)),
@@ -135,17 +135,17 @@ class CustomLabelReplacementTest {
 
   @Test
   fun labelledControlsCanBeRelabelledButNotEditFieldsOrAndroidIds() {
-    assertTrue(TalkBackLabelManager.canReplaceText(node(send, text = "Send")))
-    assertFalse(TalkBackLabelManager.canReplaceText(node(message, text = "Hello", editable = true)))
-    assertFalse(TalkBackLabelManager.canReplaceText(node(title, text = "Wi-Fi")))
-    assertFalse(TalkBackLabelManager.canReplaceText(node(null, text = "Send")))
+    assertTrue(SandFlyLabelManager.canReplaceText(node(send, text = "Send")))
+    assertFalse(SandFlyLabelManager.canReplaceText(node(message, text = "Hello", editable = true)))
+    assertFalse(SandFlyLabelManager.canReplaceText(node(title, text = "Wi-Fi")))
+    assertFalse(SandFlyLabelManager.canReplaceText(node(null, text = "Send")))
   }
 
   @Test
   fun aLabelOnAnAndroidIdOnlyFillsIn() {
-    assertEquals("Wi-Fi", TalkBackLabelManager.getNodeText(node(title, text = "Wi-Fi"), labels).toString())
+    assertEquals("Wi-Fi", SandFlyLabelManager.getNodeText(node(title, text = "Wi-Fi"), labels).toString())
     assertEquals("", AccessibilityNodeFeedbackUtils.getReplacingLabelText(node(title, text = "Wi-Fi"), ImageContents(labels, null)))
-    assertEquals("Name", TalkBackLabelManager.getNodeText(node(title), labels))
+    assertEquals("Name", SandFlyLabelManager.getNodeText(node(title), labels))
   }
 
   @Test
@@ -154,8 +154,8 @@ class CustomLabelReplacementTest {
       info(row, text = "Anna").apply {
         collectionItemInfo = AccessibilityNodeInfo.CollectionItemInfo(0, 1, 0, 1, false)
       }
-    assertFalse(TalkBackLabelManager.canReplaceText(sealed(item)))
-    assertEquals("Anna", TalkBackLabelManager.getNodeText(AccessibilityNodeInfoCompat.wrap(item), labels).toString())
+    assertFalse(SandFlyLabelManager.canReplaceText(sealed(item)))
+    assertEquals("Anna", SandFlyLabelManager.getNodeText(AccessibilityNodeInfoCompat.wrap(item), labels).toString())
 
     val parent = AccessibilityNodeInfo().apply {
       setSource(View(RuntimeEnvironment.getApplication()))
@@ -163,20 +163,20 @@ class CustomLabelReplacementTest {
     }
     val child = info(send, text = "Send")
     shadowOf(parent).addChild(child)
-    assertFalse(TalkBackLabelManager.canReplaceText(sealed(child)))
-    assertEquals("Send", TalkBackLabelManager.getNodeText(AccessibilityNodeInfoCompat.wrap(child), labels).toString())
+    assertFalse(SandFlyLabelManager.canReplaceText(sealed(child)))
+    assertEquals("Send", SandFlyLabelManager.getNodeText(AccessibilityNodeInfoCompat.wrap(child), labels).toString())
   }
 
   @Test
   fun aLabelOfAResourceIdSharedInTheWindowOnlyFillsIn() {
-    assertFalse(TalkBackLabelManager.canReplaceText(repeated(row, "Anna", 2)))
-    assertEquals("Anna", TalkBackLabelManager.getNodeText(repeated(row, "Anna", 2), labels).toString())
+    assertFalse(SandFlyLabelManager.canReplaceText(repeated(row, "Anna", 2)))
+    assertEquals("Anna", SandFlyLabelManager.getNodeText(repeated(row, "Anna", 2), labels).toString())
     assertEquals(
       "",
       AccessibilityNodeFeedbackUtils.getReplacingLabelText(repeated(row, "Anna", 2), ImageContents(labels, null)),
     )
-    assertTrue(TalkBackLabelManager.canReplaceText(repeated(row, "Anna", 1)))
-    assertEquals("Chat", TalkBackLabelManager.getNodeText(repeated(row, "Anna", 1), labels))
+    assertTrue(SandFlyLabelManager.canReplaceText(repeated(row, "Anna", 1)))
+    assertEquals("Chat", SandFlyLabelManager.getNodeText(repeated(row, "Anna", 1), labels))
   }
 
   @Test

@@ -34,15 +34,15 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.TypingMethod;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferenceFilter;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter;
 import io.github.aaron_gh.sandfly.screenreader.speech.SpeechCacheController;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Fragment to customize latency related preferences. */
-public class TalkBackLatencyReductionPreferenceFragment extends TalkbackBaseFragment {
-  private static final String TAG = "TalkBackLatencyReductionPreferenceFragment";
+public class SandFlyLatencyReductionPreferenceFragment extends SandFlyBaseFragment {
+  private static final String TAG = "SandFlyLatencyReductionPreferenceFragment";
 
   private Context context;
   private SharedPreferences prefs;
@@ -50,12 +50,12 @@ public class TalkBackLatencyReductionPreferenceFragment extends TalkbackBaseFrag
   private final int xmlResId;
   private final int titleResId;
 
-  public TalkBackLatencyReductionPreferenceFragment() {
+  public SandFlyLatencyReductionPreferenceFragment() {
     this(R.xml.touch_activation_preferences, R.string.title_pref_touch);
   }
 
   /** A screen with some of the delay settings, which this class keeps up to date. */
-  protected TalkBackLatencyReductionPreferenceFragment(int xmlResId, int titleResId) {
+  protected SandFlyLatencyReductionPreferenceFragment(int xmlResId, int titleResId) {
     super(xmlResId);
     this.xmlResId = xmlResId;
     this.titleResId = titleResId;
@@ -247,9 +247,9 @@ public class TalkBackLatencyReductionPreferenceFragment extends TalkbackBaseFrag
 
   /** Updates preference, including UI, by KeyComboModel. */
   private void updatePreference(boolean reset) {
-    TalkBackPreferenceFilter talkBackPreferenceFilter =
-        new TalkBackPreferenceFilter(getActivity().getApplicationContext());
-    talkBackPreferenceFilter.filterPreferences(getPreferenceScreen());
+    SandFlyPreferenceFilter sandFlyPreferenceFilter =
+        new SandFlyPreferenceFilter(getActivity().getApplicationContext());
+    sandFlyPreferenceFilter.filterPreferences(getPreferenceScreen());
 
     Preference resetTypeLatencyPreferenceScreen =
         (Preference) findPreference(getString(R.string.pref_reset_latency_settings_key));

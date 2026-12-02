@@ -18,7 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 import static androidx.core.content.res.ResourcesCompat.ID_NULL;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate.ALWAYS_SHOW;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity.isTalkBackEnabled;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity.isSandFlyEnabled;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageContentConfig.UNKNOWN_RESOURCE_ID;
 import static io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_NAME;
 
@@ -36,10 +36,10 @@ import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.NavigationPrefFragment;
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackKeyboardShortcutPreferenceFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyKeyboardShortcutPreferenceFragment;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.TextFormattingDetailFragment;
 import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
@@ -66,7 +66,7 @@ import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TextWithNu
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Tip;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.WholeScreenText;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.Consumer;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
@@ -111,7 +111,7 @@ public abstract class PageConfig {
   public enum PageAndContentPredicate {
     ALWAYS_SHOW(serviceData -> true),
     ALWAYS_NOT_SHOW(serviceData -> false),
-    TALKBACK_ON(serviceData -> isTalkBackEnabled(serviceData.getContext())),
+    SANDFLY_ON(serviceData -> isSandFlyEnabled(serviceData.getContext())),
     GESTURE_CHANGED(ServiceData::isAnyGestureChanged),
     ACCESSIBILITY_SERVICE_TOGGLE_VIA_SHORTCUT(
         (data) ->
@@ -141,15 +141,15 @@ public abstract class PageConfig {
         (data) ->
             FeatureFlagReader.enableTextFormattingSummary(data.getContext())
                 || FeatureFlagReader.enableTextFormattingInline(data.getContext())),
-    SUPPORT_TALKBACK_EXIT_WATERMARK(
-        (data) -> TalkbackFeatureSupport.supportTalkBackExitBanner(data.getContext())),
+    SUPPORT_SANDFLY_EXIT_WATERMARK(
+        (data) -> SandFlyFeatureSupport.supportSandFlyExitBanner(data.getContext())),
     SUPPORT_GOOGLE_PLAY((data) -> PackageManagerUtils.hasGmsCorePackage(data.getContext())),
     SUPPORT_SPLIT_TAP_EVERYWHERE((data) -> FeatureSupport.supportSplitTapEverywhere()),
     SANDFLY_PRO((data) -> SandflyAi.isAvailable()),
     SUPPORT_KEYBOARD_ENHANCED_KEYMAP(
         (data) -> FeatureFlagReader.enableNewKeymap(data.getContext())),
     SUPPORT_KEYBOARD_TUTORIAL(
-        (data) -> FeatureFlagReader.enableShowTalkbackKeyboardTutorial(data.getContext()));
+        (data) -> FeatureFlagReader.enableShowSandFlyKeyboardTutorial(data.getContext()));
 
     @Immutable
     private interface ImmutablePredicate extends Predicate<ServiceData> {}
@@ -166,23 +166,23 @@ public abstract class PageConfig {
   }
 
   /** Link type. */
-  @IntDef({TYPE_TALKBACK_SETTINGS, TYPE_BRAILLE_DISPLAY_SETTINGS, TYPE_TALKBACK_TUTORIAL})
+  @IntDef({TYPE_SANDFLY_SETTINGS, TYPE_BRAILLE_DISPLAY_SETTINGS, TYPE_SANDFLY_TUTORIAL})
   @Retention(RetentionPolicy.SOURCE)
   public @interface LinkType {}
 
-  public static final int TYPE_TALKBACK_SETTINGS = 1;
+  public static final int TYPE_SANDFLY_SETTINGS = 1;
   public static final int TYPE_BRAILLE_DISPLAY_SETTINGS = 2;
-  public static final int TYPE_TALKBACK_TUTORIAL = 3;
+  public static final int TYPE_SANDFLY_TUTORIAL = 3;
 
   /** Defines link information that are created intents to link to the specific settings page. */
   public enum LinkInfo {
-    TEXT_FORMATTING_OPTIONS(TextFormattingDetailFragment.class.getName(), TYPE_TALKBACK_SETTINGS),
+    TEXT_FORMATTING_OPTIONS(TextFormattingDetailFragment.class.getName(), TYPE_SANDFLY_SETTINGS),
     KEYBOARD_SHORTCUT(
-        TalkBackKeyboardShortcutPreferenceFragment.class.getName(), TYPE_TALKBACK_SETTINGS),
+        SandFlyKeyboardShortcutPreferenceFragment.class.getName(), TYPE_SANDFLY_SETTINGS),
     BRAILLE_DISPLAY(
         "io.github.aaron_gh.sandfly.braille.brailledisplay.settings.BrailleDisplaySettingsFragment",
         TYPE_BRAILLE_DISPLAY_SETTINGS),
-    NAVIGATION_SETTINGS(NavigationPrefFragment.class.getName(), TYPE_TALKBACK_SETTINGS),
+    NAVIGATION_SETTINGS(NavigationPrefFragment.class.getName(), TYPE_SANDFLY_SETTINGS),
     TUTORIAL();
 
     private final String fragmentName;
@@ -197,14 +197,14 @@ public abstract class PageConfig {
     /** Creates an intent to link to TalkBack tutorial. */
     LinkInfo() {
       this.fragmentName = null;
-      this.type = TYPE_TALKBACK_TUTORIAL;
+      this.type = TYPE_SANDFLY_TUTORIAL;
     }
 
     @Nullable
     public Intent createIntent(Context context) {
       switch (type) {
-        case TYPE_TALKBACK_SETTINGS -> {
-          Intent intent = new Intent(context, TalkBackPreferencesActivity.class);
+        case TYPE_SANDFLY_SETTINGS -> {
+          Intent intent = new Intent(context, SandFlyPreferencesActivity.class);
           intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
           intent.putExtra(FRAGMENT_NAME, fragmentName);
           return intent;
@@ -213,7 +213,7 @@ public abstract class PageConfig {
           // TODO: b/450199420 - supports link to braille display settings.
           return null;
         }
-        case TYPE_TALKBACK_TUTORIAL -> {
+        case TYPE_SANDFLY_TUTORIAL -> {
           return TutorialInitiator.createTutorialIntent(context);
         }
         default -> {
@@ -229,9 +229,9 @@ public abstract class PageConfig {
     PAGE_ID_UNKNOWN,
     PAGE_ID_FINISHED,
     // For multi-finger gestures.
-    PAGE_ID_WELCOME_TO_UPDATED_TALKBACK_FOR_MULTIFINGER_GESTURES,
+    PAGE_ID_WELCOME_TO_UPDATED_SANDFLY_FOR_MULTIFINGER_GESTURES,
     // For TalkBack tutorial.
-    PAGE_ID_WELCOME_TO_TALKBACK,
+    PAGE_ID_WELCOME_TO_SANDFLY,
     PAGE_ID_EXPLORE_BY_TOUCH,
     PAGE_ID_SCROLLING,
     PAGE_ID_GESTURES_PAGE_FOR_GESTURE_NAVIGATION_USER,
@@ -303,7 +303,7 @@ public abstract class PageConfig {
 
     // For TalkBack Keyboard tutorial.
     PAGE_ID_KEYBOARD_TUTORIAL_INDEX,
-    PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_TALKBACK,
+    PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_SANDFLY,
     PAGE_ID_KEYBOARD_TUTORIAL_CHARS_WORDS_PARAGRAPHS,
     PAGE_ID_KEYBOARD_TUTORIAL_SYSTEM_NAVIGATION,
     PAGE_ID_KEYBOARD_TUTORIAL_SPEECH_SETTINGS,
@@ -326,12 +326,12 @@ public abstract class PageConfig {
     PAGE_ID_KEYBOARD_TUTORIAL_NAVIGATE_BY_SCREEN_SEARCH,
 
     // For Watch.
-    PAGE_ID_WELCOME_TO_TALKBACK_WATCH,
+    PAGE_ID_WELCOME_TO_SANDFLY_WATCH,
     PAGE_ID_WATCH_SCROLLING,
     PAGE_ID_WATCH_GO_BACK,
     PAGE_ID_WATCH_VOLUME_UP,
     PAGE_ID_WATCH_VOLUME_DOWN,
-    PAGE_ID_WATCH_OPEN_TALKBACK_MENU,
+    PAGE_ID_WATCH_OPEN_SANDFLY_MENU,
     PAGE_ID_WATCH_TYPING,
     PAGE_ID_WATCH_END_TUTORIAL,
     // For TV.
@@ -342,7 +342,7 @@ public abstract class PageConfig {
     // For XR.
     PAGE_ID_XR_PRACTICE_MOVING_FOCUS,
     PAGE_ID_XR_UNDERSTANDING_SYSTEM_NAVIGATION,
-    PAGE_ID_XR_OPENING_THE_TALKBACK_MENU,
+    PAGE_ID_XR_OPENING_THE_SANDFLY_MENU,
     PAGE_ID_XR_USING_READING_CONTROLS,
     PAGE_ID_XR_ADJUSTING_VOLUME_AND_MUTING_SPEECH,
     PAGE_ID_XR_USING_EXPLORE_MODE,

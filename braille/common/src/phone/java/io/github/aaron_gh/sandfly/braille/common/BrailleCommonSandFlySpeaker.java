@@ -17,45 +17,45 @@
 package io.github.aaron_gh.sandfly.braille.common;
 
 import androidx.annotation.Nullable;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 
 /** Speaker provides announce abilities based on TalkBack. */
-public class BrailleCommonTalkBackSpeaker implements TalkBackSpeaker {
-  private static final String TAG = "BrailleCommonTalkBackSpeaker";
+public class BrailleCommonSandFlySpeaker implements SandFlySpeaker {
+  private static final String TAG = "BrailleCommonSandFlySpeaker";
 
   @SuppressWarnings("NonFinalStaticField")
-  private static BrailleCommonTalkBackSpeaker instance;
+  private static BrailleCommonSandFlySpeaker instance;
 
-  @Nullable private TalkBackForBrailleCommon talkBackForBrailleCommon;
+  @Nullable private SandFlyForBrailleCommon sandFlyForBrailleCommon;
 
   /** Get the static singleton instance, creating it if necessary. */
-  public static BrailleCommonTalkBackSpeaker getInstance() {
+  public static BrailleCommonSandFlySpeaker getInstance() {
     if (instance == null) {
-      instance = new BrailleCommonTalkBackSpeaker();
+      instance = new BrailleCommonSandFlySpeaker();
     }
     return instance;
   }
 
-  public void initialize(TalkBackForBrailleCommon talkBackForBrailleCommon) {
-    this.talkBackForBrailleCommon = talkBackForBrailleCommon;
+  public void initialize(SandFlyForBrailleCommon sandFlyForBrailleCommon) {
+    this.sandFlyForBrailleCommon = sandFlyForBrailleCommon;
   }
 
   @Override
   public void speak(CharSequence text, int delayMs, SpeakOptions speakOptions) {
-    if (talkBackForBrailleCommon == null) {
+    if (sandFlyForBrailleCommon == null) {
       BrailleCommonLog.e(TAG, "Instance does not init correctly.");
       return;
     }
-    talkBackForBrailleCommon.speak(text, delayMs, speakOptions);
+    sandFlyForBrailleCommon.speak(text, delayMs, speakOptions);
   }
 
   @Override
   public void speakTyped(CharSequence text) {
-    if (talkBackForBrailleCommon == null) {
+    if (sandFlyForBrailleCommon == null) {
       BrailleCommonLog.e(TAG, "Instance does not init correctly.");
       return;
     }
-    talkBackForBrailleCommon.speakTyped(text);
+    sandFlyForBrailleCommon.speakTyped(text);
   }
 }

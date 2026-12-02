@@ -26,8 +26,8 @@ import android.view.inputmethod.InputConnection;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 import io.github.aaron_gh.sandfly.braille.common.R;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 
 /** Utils for translation of Braille. */
@@ -64,15 +64,15 @@ public class EditBufferUtils {
   }
 
   /** Speaks cleaned up text. */
-  public static void speak(Context context, TalkBackSpeaker talkBackSpeaker, String text) {
+  public static void speak(Context context, SandFlySpeaker sandFlySpeaker, String text) {
     String speakText = SpeechCleanupUtils.cleanUp(context, text).toString();
-    talkBackSpeaker.speak(speakText, AnnounceType.INTERRUPT);
+    sandFlySpeaker.speak(speakText, AnnounceType.INTERRUPT);
   }
 
   /** Speaks cleaned up deleted text. */
-  public static void speakDelete(Context context, TalkBackSpeaker talkBackSpeaker, String text) {
+  public static void speakDelete(Context context, SandFlySpeaker sandFlySpeaker, String text) {
     String speakText = SpeechCleanupUtils.cleanUp(context, text).toString();
-    talkBackSpeaker.speak(
+    sandFlySpeaker.speak(
         context.getString(R.string.read_out_deleted, speakText), AnnounceType.INTERRUPT);
   }
 

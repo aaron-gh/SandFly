@@ -16,8 +16,8 @@
 
 package io.github.aaron_gh.sandfly.screenreader.training;
 
-import static io.github.aaron_gh.sandfly.screenreader.training.OnboardingConfigs.getTalkBackOnBoardingForSettings;
-import static io.github.aaron_gh.sandfly.screenreader.training.OnboardingConfigs.getTalkBackOnBoardingForUpdated;
+import static io.github.aaron_gh.sandfly.screenreader.training.OnboardingConfigs.getSandFlyOnBoardingForSettings;
+import static io.github.aaron_gh.sandfly.screenreader.training.OnboardingConfigs.getSandFlyOnBoardingForUpdated;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
@@ -34,9 +34,9 @@ public final class TrainingConfigMapperImpl implements TrainingConfigMapper {
   @Nullable
   public TrainingConfig getTraining(TrainingId trainingId, @Nullable Context context) {
     return switch (trainingId) {
-      case TRAINING_ID_ON_BOARDING_TALKBACK -> getTalkBackOnBoardingForSettings();
-      case TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_TALKBACK ->
-          getTalkBackOnBoardingForUpdated();
+      case TRAINING_ID_ON_BOARDING_SANDFLY -> getSandFlyOnBoardingForSettings();
+      case TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_SANDFLY ->
+          getSandFlyOnBoardingForUpdated();
       case TRAINING_ID_ON_BOARDING_FOR_MULTIFINGER_GESTURES ->
           OnboardingConfigs.ON_BOARDING_FOR_MULTIFINGER_GESTURES;
       case TRAINING_ID_FIRST_RUN_TUTORIAL -> TutorialConfigUtils.getFirstRunTutorial(context);

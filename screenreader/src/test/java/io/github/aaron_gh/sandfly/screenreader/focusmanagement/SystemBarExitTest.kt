@@ -17,7 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.view.accessibility.AccessibilityWindowInfo
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
@@ -40,12 +40,12 @@ import org.robolectric.util.ReflectionHelpers
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class SystemBarExitTest {
-  private lateinit var service: TalkBackService
+  private lateinit var service: SandFlyService
   private lateinit var processor: FocusProcessorForLogicalNavigation
 
   @Before
   fun setUp() {
-    service = Robolectric.buildService(TalkBackService::class.java).get()
+    service = Robolectric.buildService(SandFlyService::class.java).get()
     FormFactorUtils.initialize(service)
     processor =
       FocusProcessorForLogicalNavigation(

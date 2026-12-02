@@ -30,10 +30,10 @@ import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
-import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
@@ -99,12 +99,12 @@ object MacroRunner {
   fun runCommand(value: String): Boolean {
     if (value == Macros.STOP_COMMAND) {
       // While steps are recorded, it ends the recording on the macro's screen.
-      TalkBackService.getInstance()?.let { if (MacroRecorder.openMacro(it)) return true }
+      SandFlyService.getInstance()?.let { if (MacroRecorder.openMacro(it)) return true }
       stop()
       return true
     }
     if (value == Macros.RECORD_COMMAND) {
-      return TalkBackService.getInstance()?.let { MacroRecorder.recordOrStop(it) } ?: false
+      return SandFlyService.getInstance()?.let { MacroRecorder.recordOrStop(it) } ?: false
     }
     val id = Macros.idOf(value) ?: return false
     return run(id)
@@ -117,7 +117,7 @@ object MacroRunner {
   @JvmStatic
   @JvmOverloads
   fun run(id: String, sayNotMet: Boolean = false, onDone: ((Boolean) -> Unit)? = null): Boolean {
-    val service = TalkBackService.getInstance() ?: return false
+    val service = SandFlyService.getInstance() ?: return false
     val macro = Macros.find(SharedPreferencesUtils.getSharedPreferences(service), id) ?: return false
     start(service, macro, sayNotMet, onDone)
     return true
@@ -130,7 +130,7 @@ object MacroRunner {
    */
   @JvmStatic
   fun runSteps(steps: List<Macros.Step>, quiet: Boolean, onDone: (Boolean) -> Unit): Boolean {
-    val service = TalkBackService.getInstance() ?: return false
+    val service = SandFlyService.getInstance() ?: return false
     start(service, Macros.Macro(UNSAVED_ID, "", steps), sayNotMet = false, onDone, quiet)
     return true
   }
@@ -142,7 +142,7 @@ object MacroRunner {
   @JvmStatic
   @JvmOverloads
   fun runMacro(macro: Macros.Macro, values: Map<String, String> = emptyMap()): Boolean {
-    val service = TalkBackService.getInstance() ?: return false
+    val service = SandFlyService.getInstance() ?: return false
     start(service, macro, sayNotMet = false, onDone = null, values = values)
     return true
   }
@@ -171,7 +171,7 @@ object MacroRunner {
     )
 
   private fun start(
-    service: TalkBackService,
+    service: SandFlyService,
     macro: Macros.Macro,
     sayNotMet: Boolean,
     onDone: ((Boolean) -> Unit)?,
@@ -193,7 +193,7 @@ object MacroRunner {
 
   /** One run of [macro]. Its callbacks on the main handler are posted with the run as token. */
   private class Run(
-    val service: TalkBackService,
+    val service: SandFlyService,
     val macro: Macros.Macro,
     private var onDone: ((Boolean) -> Unit)?,
     private val quiet: Boolean = false,
@@ -384,7 +384,7 @@ object MacroRunner {
     @Volatile private var searchHandler: Handler? = null
 
     private val active: Boolean
-      get() = !finished && current === this && TalkBackService.getInstance() === service
+      get() = !finished && current === this && SandFlyService.getInstance() === service
 
     fun later(delayMs: Long, block: () -> Unit) {
       mainHandler.postAtTime({ ifActive(block) }, this, SystemClock.uptimeMillis() + delayMs)
@@ -863,7 +863,7 @@ object MacroRunner {
       return sequenceOf<() -> CharSequence?>(
           { Scripts.ruleLabel(node) },
           { ScreenElements.label(node) },
-          { TalkBackLabelManager.getNodeText(node, labelManager) },
+          { SandFlyLabelManager.getNodeText(node, labelManager) },
           { node.hintText },
         )
         .map { it() }
@@ -915,7 +915,7 @@ object MacroRunner {
       finish()
       if (current === this) current = null
       // A run that was stopped, as by another, says nothing.
-      if (wasActive && TalkBackService.getInstance() === service) {
+      if (wasActive && SandFlyService.getInstance() === service) {
         onDone?.let { callback ->
           onDone = null
           callback(!failed)
@@ -970,7 +970,7 @@ object MacroRunner {
    * The item a step that finds items by [label] in [field], a regular expression for [regex],
    * finds on screen now, or null. For [MacroRecorder], which checks that it finds the item pressed.
    */
-  internal fun firstItem(service: TalkBackService, label: String, regex: Boolean, field: Macros.Field?): AccessibilityNodeInfo? =
+  internal fun firstItem(service: SandFlyService, label: String, regex: Boolean, field: Macros.Field?): AccessibilityNodeInfo? =
     findItem(service, LabelMatch(label, regex), field = field)
 
   /**
@@ -979,7 +979,7 @@ object MacroRunner {
    * first, then from the top window down. SandFly's own overlays are left out.
    */
   private fun findItem(
-    service: TalkBackService,
+    service: SandFlyService,
     label: LabelMatch,
     kind: Macros.Kind? = null,
     anyMatch: Boolean = false,
@@ -1062,7 +1062,7 @@ object MacroRunner {
    * [SHOWN_IN_ACTIONS_REUSE_MS]. The time the tests take in other apps is noted for problem reports.
    */
   @JvmStatic
-  fun shownInActions(service: TalkBackService, item: Any?, macros: List<Macros.Macro>): List<Macros.Macro> {
+  fun shownInActions(service: SandFlyService, item: Any?, macros: List<Macros.Macro>): List<Macros.Macro> {
     val timing = ConditionTiming()
     val shown =
       shownInActionsCache.get(item, macros, SystemClock.uptimeMillis()) { test ->
@@ -1087,7 +1087,7 @@ object MacroRunner {
   }
 
   /** Returns whether the macro condition test [test] is met. Called on the search thread. */
-  private fun check(service: TalkBackService, test: Macros.Test, values: Map<String, String>): Boolean =
+  private fun check(service: SandFlyService, test: Macros.Test, values: Map<String, String>): Boolean =
     when (test) {
       is Macros.ValueIs -> {
         val value = values[test.name].orEmpty()
@@ -1114,7 +1114,7 @@ object MacroRunner {
     }
 
   /** The package of the app in the active window, or of the top app window when none is active. */
-  private fun activePackage(service: TalkBackService): CharSequence? {
+  private fun activePackage(service: SandFlyService): CharSequence? {
     val windows = service.windows
     val window =
       windows.firstOrNull { it.isActive && it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
@@ -1224,7 +1224,7 @@ object MacroRunner {
    * The largest visible item that can do [action], a scroll, in the active window, or else in the
    * top window that has one. SandFly's own overlays and the keyboard are left out.
    */
-  private fun largestList(service: TalkBackService, action: Int): AccessibilityNodeInfo? {
+  private fun largestList(service: SandFlyService, action: Int): AccessibilityNodeInfo? {
     val roots =
       service.windows
         .filter { it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY && it.type != AccessibilityWindowInfo.TYPE_INPUT_METHOD }

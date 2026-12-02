@@ -19,7 +19,7 @@ import android.content.Context
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
@@ -41,11 +41,11 @@ class BrailleCellAssigner(private val fragment: Fragment, private val onChanged:
 
   /** Whether cells can be recorded: SandFly shows the braille surface they are typed on. */
   val canRecord: Boolean
-    get() = TalkBackService.isServiceActive()
+    get() = SandFlyService.isServiceActive()
 
   /** Shows the braille surface, and gives the cell typed on it to [then]. */
   fun record(then: (String) -> Unit) {
-    val input = TalkBackService.getInstance()?.brailleScreenInput
+    val input = SandFlyService.getInstance()?.brailleScreenInput
     val shown =
       input != null &&
         input.recordCell { cell -> if (cell != null && fragment.isAdded) then(cell) }

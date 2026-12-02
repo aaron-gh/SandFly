@@ -16,7 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.utils;
 
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.GESTURE_OR_KEYBOARD_ACTION_OVERLAY;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.GESTURE_OR_KEYBOARD_ACTION_OVERLAY;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -410,13 +410,13 @@ public class VerbosityPreferences {
             context.getString(R.string.typing_echo_change, keyboardEchoEntries.get(newIndex))));
     pipeline.returnFeedback(
         eventId,
-        Feedback.talkBackUI(
-            Feedback.TalkBackUI.Action.SHOW_GESTURE_OR_KEYBOARD_ACTION_UI,
+        Feedback.sandFlyUI(
+            Feedback.SandFlyUI.Action.SHOW_GESTURE_OR_KEYBOARD_ACTION_UI,
             GESTURE_OR_KEYBOARD_ACTION_OVERLAY,
             context.getString(
                 R.string.typing_echo_change_visual_feedback, keyboardEchoEntries.get(newIndex)),
             /* showIcon= */ false,
-            Feedback.TalkBackUI.Item.ITEM_UNSPECIFIED));
+            Feedback.SandFlyUI.Item.ITEM_UNSPECIFIED));
     return true;
   }
 }

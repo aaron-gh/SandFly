@@ -77,7 +77,7 @@ public class GranularityIteratorEmojiTest {
   }
 
   @Test
-  public void emojiAreWordsWhenBacktalkNamesThem() {
+  public void emojiAreWordsWhenSandFlyNamesThem() {
     EmojiSpeech.setMode(context, EmojiSpeech.MODE_NAMES);
     List<String> expected = Arrays.asList("hi", "👍🏽", "there", "👨‍👩‍👧", "😀", "😀", "ok");
     assertEquals(expected, wordsForward());

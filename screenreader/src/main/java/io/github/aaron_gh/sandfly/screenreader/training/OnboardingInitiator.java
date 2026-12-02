@@ -16,9 +16,9 @@
 
 package io.github.aaron_gh.sandfly.screenreader.training;
 
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_SANDFLY;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_FOR_MULTIFINGER_GESTURES;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_SANDFLY;
 
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -160,13 +160,13 @@ public class OnboardingInitiator {
   /** Returns an intent to start onboarding for settings. */
   public static Intent createOnboardingIntentForSettings(Context context) {
     return TrainingActivity.createTrainingIntent(
-        context, TRAINING_ID_ON_BOARDING_TALKBACK, /* showExitBanner= */ false);
+        context, TRAINING_ID_ON_BOARDING_SANDFLY, /* showExitBanner= */ false);
   }
 
   /** Returns an intent to start onboarding. */
   public static Intent createOnboardingIntent(Context context, boolean showExitBanner) {
     return TrainingActivity.createTrainingIntent(
-        context, TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_TALKBACK, showExitBanner);
+        context, TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_SANDFLY, showExitBanner);
   }
 
   /** Sets the preference of showing new feature pages and removes legacy of preferences. */

@@ -28,7 +28,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 import org.junit.Assert.assertEquals
@@ -63,7 +63,7 @@ class ScriptBuilderScreensTest {
 
   private fun open(intent: Intent): PreferenceFragmentCompat {
     val activity =
-      Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent).setup().get()
+      Robolectric.buildActivity(SandFlyPreferencesActivity.SandFlySubSettings::class.java, intent).setup().get()
     activities += activity
     idle()
     return activity.supportFragmentManager.findFragmentById(io.github.aaron_gh.sandfly.utils.R.id.preference_root)
@@ -72,7 +72,7 @@ class ScriptBuilderScreensTest {
 
   private fun open(fragment: Class<*>, args: Bundle): PreferenceFragmentCompat =
     open(
-      Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+      Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, fragment.name)
         .putExtra(BasePreferencesActivity.FRAGMENT_ARGS, args)
     )

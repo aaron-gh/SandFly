@@ -13,16 +13,16 @@ import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelDialogManager;
-import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager;
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackKeyboardShortcutPreferenceFragment;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyKeyboardShortcutPreferenceFragment;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
@@ -35,23 +35,23 @@ import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Implements TalkBack functionalities exposed to BrailleDisplay. */
-public class TalkBackForBrailleDisplayImpl implements TalkBackForBrailleDisplay {
-  private TalkBackService service;
+public class SandFlyForBrailleDisplayImpl implements SandFlyForBrailleDisplay {
+  private SandFlyService service;
   private Pipeline.FeedbackReturner feedbackReturner;
   private SpeechControllerImpl speechController;
-  private TalkBackLabelManager labelManager;
+  private SandFlyLabelManager labelManager;
   private ScreenReaderActionPerformer screenReaderActionPerformer;
 
-  public TalkBackForBrailleDisplayImpl(
-      TalkBackService service,
+  public SandFlyForBrailleDisplayImpl(
+      SandFlyService service,
       Pipeline.FeedbackReturner feedbackReturner,
-      ScreenReaderActionPerformer talkBackActionPerformer,
+      ScreenReaderActionPerformer sandFlyActionPerformer,
       SpeechControllerImpl speechController) {
     this.service = service;
     this.feedbackReturner = feedbackReturner;
     this.speechController = speechController;
     this.labelManager = service.getLabelManager();
-    this.screenReaderActionPerformer = talkBackActionPerformer;
+    this.screenReaderActionPerformer = sandFlyActionPerformer;
   }
 
   @Override
@@ -79,25 +79,25 @@ public class TalkBackForBrailleDisplayImpl implements TalkBackForBrailleDisplay 
 
   @Override
   public AccessibilityNodeInfoCompat getAccessibilityFocusNode(boolean fallbackOnRoot) {
-    return FocusFinder.getAccessibilityFocusNode(TalkBackService.getInstance(), fallbackOnRoot);
+    return FocusFinder.getAccessibilityFocusNode(SandFlyService.getInstance(), fallbackOnRoot);
   }
 
   @Override
   public FocusFinder createFocusFinder() {
-    return new FocusFinder(TalkBackService.getInstance());
+    return new FocusFinder(SandFlyService.getInstance());
   }
 
   @Override
   public boolean showLabelDialog(CustomLabelAction action, AccessibilityNodeInfoCompat node) {
     if (action == CustomLabelAction.ADD_LABEL) {
       return LabelDialogManager.addLabel(
-          TalkBackService.getInstance(),
+          SandFlyService.getInstance(),
           node.getViewIdResourceName(),
           /* needToRestoreFocus= */ true,
           feedbackReturner);
     } else if (action == CustomLabelAction.EDIT_LABEL) {
       return LabelDialogManager.editLabel(
-          TalkBackService.getInstance(),
+          SandFlyService.getInstance(),
           labelManager.getLabelForViewIdFromCache(node.getViewIdResourceName()).getId(),
           /* needToRestoreFocus= */ true,
           feedbackReturner);
@@ -116,7 +116,7 @@ public class TalkBackForBrailleDisplayImpl implements TalkBackForBrailleDisplay 
 
   @Override
   public @Nullable String getReplacingLabelText(AccessibilityNodeInfoCompat node) {
-    return TalkBackLabelManager.getReplacingLabel(node, labelManager);
+    return SandFlyLabelManager.getReplacingLabel(node, labelManager);
   }
 
   @Override
@@ -136,26 +136,26 @@ public class TalkBackForBrailleDisplayImpl implements TalkBackForBrailleDisplay 
 
   @Override
   public boolean isBrowseMode() {
-    return TalkBackService.getInstance().getKeyComboManager().isBrowseModeEnabled();
+    return SandFlyService.getInstance().getKeyComboManager().isBrowseModeEnabled();
   }
 
   @Override
   public boolean isBrowseModeFlagEnabled() {
-    return FeatureFlagReader.enableBrowseMode(TalkBackService.getInstance());
+    return FeatureFlagReader.enableBrowseMode(SandFlyService.getInstance());
   }
 
   @Override
-  public void launchTalkBackKeyboardSettings() {
-    Intent intent = new Intent(service, TalkBackPreferencesActivity.class);
+  public void launchSandFlyKeyboardSettings() {
+    Intent intent = new Intent(service, SandFlyPreferencesActivity.class);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-    intent.putExtra(FRAGMENT_NAME, TalkBackKeyboardShortcutPreferenceFragment.class.getName());
+    intent.putExtra(FRAGMENT_NAME, SandFlyKeyboardShortcutPreferenceFragment.class.getName());
     service.startActivity(intent);
   }
 
   @Override
   public boolean isTableNavigationEnabled() {
     return FeatureFlagReader.enableRowAndColumnOneGranularity(service)
-        && TalkBackService.getInstance()
+        && SandFlyService.getInstance()
             .getActorState()
             .getDirectionNavigation()
             .hasNavigableTableContent();
@@ -171,7 +171,7 @@ public class TalkBackForBrailleDisplayImpl implements TalkBackForBrailleDisplay 
   @CanIgnoreReturnValue
   @Override
   public boolean switchInputMethodToBrailleKeyboard() {
-    TalkBackForBrailleUtils.setBrailleKeyboardEnabled(service);
+    SandFlyForBrailleUtils.setBrailleKeyboardEnabled(service);
     if (FeatureSupport.supportSwitchToInputMethod()) {
       return service
           .getSoftKeyboardController()

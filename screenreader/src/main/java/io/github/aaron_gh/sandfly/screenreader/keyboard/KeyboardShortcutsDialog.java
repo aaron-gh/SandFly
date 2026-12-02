@@ -251,7 +251,7 @@ public class KeyboardShortcutsDialog extends BaseDialog {
                   : command.getLabel();
           commands.add(new ItemData(commandName, keyComboString));
         }
-        @Nullable TalkBackPhysicalKeyboardShortcut second = command.getSecondKeyboardAction();
+        @Nullable SandFlyPhysicalKeyboardShortcut second = command.getSecondKeyboardAction();
         if (second == null) {
           continue;
         }

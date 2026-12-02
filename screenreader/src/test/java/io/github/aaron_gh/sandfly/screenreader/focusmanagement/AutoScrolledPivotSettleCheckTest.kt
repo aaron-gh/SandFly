@@ -26,7 +26,7 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState
 import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory
@@ -58,7 +58,7 @@ import org.robolectric.util.ReflectionHelpers
 @Config(sdk = [35])
 class AutoScrolledPivotSettleCheckTest {
   private lateinit var processor: FocusProcessorForLogicalNavigation
-  private lateinit var service: TalkBackService
+  private lateinit var service: SandFlyService
   private val feedback = ArrayList<Feedback>()
   private var nextId = 1L
   private var focusedNode: AccessibilityNodeInfoCompat? = null
@@ -112,7 +112,7 @@ class AutoScrolledPivotSettleCheckTest {
 
   @Before
   fun setUp() {
-    service = Robolectric.buildService(TalkBackService::class.java).get()
+    service = Robolectric.buildService(SandFlyService::class.java).get()
     FormFactorUtils.initialize(service)
     val monitor =
       object : AccessibilityFocusMonitor(service, null, null) {

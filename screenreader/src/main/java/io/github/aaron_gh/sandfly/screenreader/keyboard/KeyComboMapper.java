@@ -41,7 +41,7 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.UniversalSearch.A
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.UniversalSearch.Action.SHOW_TABLE_LIST;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.UniversalSearch.Action.TOGGLE_SEARCH;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition.Action.START_LISTENING_IF_SCREEN_NOT_LOCKED;
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.SELECTOR_ITEM_ACTION_OVERLAY;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.SELECTOR_ITEM_ACTION_OVERLAY;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.CONTEXT;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.CUSTOM_ACTION;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.LANGUAGE;
@@ -67,19 +67,19 @@ import android.text.TextUtils;
 import android.util.Patterns;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportsFragment;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.FullScreenReadActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CollectionStateFeedbackUtils;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
@@ -94,7 +94,7 @@ import io.github.aaron_gh.sandfly.screenreader.review.ObjectNavigation;
 import io.github.aaron_gh.sandfly.screenreader.review.ScreenReview;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackKeyboardShortcutPreferenceFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyKeyboardShortcutPreferenceFragment;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.AnnounceType;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialActivity;
@@ -195,17 +195,17 @@ public class KeyComboMapper {
    * @param action the keyboard shortcut generating from key combos.
    */
   @CanIgnoreReturnValue
-  boolean performKeyComboAction(TalkBackPhysicalKeyboardShortcut action, EventId eventId) {
+  boolean performKeyComboAction(SandFlyPhysicalKeyboardShortcut action, EventId eventId) {
     boolean result = true;
     if (objectNavigation.perform(action, eventId)) {
       return true;
     }
     // Clicks go where the review cursor is while it's on, as a computer's clicks go to the mouse.
     if (screenReview.isCursorOn()) {
-      if (action == TalkBackPhysicalKeyboardShortcut.PERFORM_CLICK) {
-        action = TalkBackPhysicalKeyboardShortcut.REVIEW_CLICK;
-      } else if (action == TalkBackPhysicalKeyboardShortcut.PERFORM_LONG_CLICK) {
-        action = TalkBackPhysicalKeyboardShortcut.REVIEW_LONG_CLICK;
+      if (action == SandFlyPhysicalKeyboardShortcut.PERFORM_CLICK) {
+        action = SandFlyPhysicalKeyboardShortcut.REVIEW_CLICK;
+      } else if (action == SandFlyPhysicalKeyboardShortcut.PERFORM_LONG_CLICK) {
+        action = SandFlyPhysicalKeyboardShortcut.REVIEW_LONG_CLICK;
       }
     }
     if (screenReview.perform(action)) {
@@ -677,16 +677,16 @@ public class KeyComboMapper {
       case REFRESH -> result = pullToRefresh.refresh(eventId);
       case TOGGLE_PASS_KEYS_TO_APP -> {
         KeyComboManager keyComboManager =
-            TalkBackService.getInstance() == null
+            SandFlyService.getInstance() == null
                 ? null
-                : TalkBackService.getInstance().getKeyComboManager();
+                : SandFlyService.getInstance().getKeyComboManager();
         result = keyComboManager != null && keyComboManager.togglePassKeysToApp();
       }
       case TOGGLE_KEYBOARD_INPUT -> {
         KeyComboManager keyComboManager =
-            TalkBackService.getInstance() == null
+            SandFlyService.getInstance() == null
                 ? null
-                : TalkBackService.getInstance().getKeyComboManager();
+                : SandFlyService.getInstance().getKeyComboManager();
         result = keyComboManager != null;
         if (keyComboManager != null) {
           keyComboManager.toggleKeyboardInput();
@@ -694,9 +694,9 @@ public class KeyComboMapper {
       }
       case TOGGLE_KEY_PRACTICE -> {
         KeyComboManager keyComboManager =
-            TalkBackService.getInstance() == null
+            SandFlyService.getInstance() == null
                 ? null
-                : TalkBackService.getInstance().getKeyComboManager();
+                : SandFlyService.getInstance().getKeyComboManager();
         result = keyComboManager != null;
         if (keyComboManager != null) {
           keyComboManager.toggleKeyPractice();
@@ -704,9 +704,9 @@ public class KeyComboMapper {
       }
       case TOUCH_HOLD_FOCUS -> {
         KeyComboManager keyComboManager =
-            TalkBackService.getInstance() == null
+            SandFlyService.getInstance() == null
                 ? null
-                : TalkBackService.getInstance().getKeyComboManager();
+                : SandFlyService.getInstance().getKeyComboManager();
         result = keyComboManager != null;
         if (keyComboManager != null) {
           keyComboManager.toggleTouchHold();
@@ -714,9 +714,9 @@ public class KeyComboMapper {
       }
       case TOGGLE_BROWSE_MODE_EXTRA -> {
         KeyComboManager keyComboManager =
-            TalkBackService.getInstance() == null
+            SandFlyService.getInstance() == null
                 ? null
-                : TalkBackService.getInstance().getKeyComboManager();
+                : SandFlyService.getInstance().getKeyComboManager();
         result = keyComboManager != null && keyComboManager.toggleBrowseModeByUser();
       }
       case OPEN_MANAGE_KEYBOARD_SHORTCUTS -> {
@@ -724,9 +724,9 @@ public class KeyComboMapper {
           openManageKeyboardShortcuts();
         }
       }
-      case OPEN_TALKBACK_SETTINGS -> {
+      case OPEN_SANDFLY_SETTINGS -> {
         if (SettingsUtils.allowLinksOutOfSettings(accessibilityService.getApplicationContext())) {
-          openTalkBackSettings();
+          openSandFlySettings();
         }
       }
       case COPY_LAST_SPOKEN_PHRASE ->
@@ -737,9 +737,9 @@ public class KeyComboMapper {
           result =
               pipeline.returnFeedback(
                   eventId, Feedback.part().setSpeech(Feedback.Speech.create(REPEAT_LAST)));
-      case PAUSE_OR_RESUME_BACKTALK -> {
+      case PAUSE_OR_RESUME_SANDFLY -> {
         // While paused, the pause controller sees the shortcut first and resumes.
-        TalkBackService service = TalkBackService.getInstance();
+        SandFlyService service = SandFlyService.getInstance();
         if (service != null && service.getPauseController() != null) {
           service.getPauseController().toggle();
         }
@@ -892,7 +892,7 @@ public class KeyComboMapper {
       case REPORT_ISSUE -> reportIssue();
       case CYCLE_PUNCTUATION_VERBOSITY ->
           selectorController.cycleSpeakPunctuationVerbosity(
-              eventId, TalkBackAnalytics.TYPE_KEYBOARD);
+              eventId, SandFlyAnalytics.TYPE_KEYBOARD);
       case CYCLE_TYPING_ECHO ->
           result =
               VerbosityPreferences.cycleKeyboardTypingEcho(accessibilityService, pipeline, eventId);
@@ -919,15 +919,15 @@ public class KeyComboMapper {
    *
    * @param performedAction the action generating from key combos.
    */
-  void interruptByKeyCombo(TalkBackPhysicalKeyboardShortcut performedAction) {
+  void interruptByKeyCombo(SandFlyPhysicalKeyboardShortcut performedAction) {
     if (performedAction
-            == TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT_DEFAULT /* next in default keymap */
-        || performedAction == TalkBackPhysicalKeyboardShortcut.NAVIGATE_PREVIOUS_DEFAULT
+            == SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_DEFAULT /* next in default keymap */
+        || performedAction == SandFlyPhysicalKeyboardShortcut.NAVIGATE_PREVIOUS_DEFAULT
         /* previous in default keymap */
         || performedAction
-            == TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT /* next in classic keymap */
+            == SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT /* next in classic keymap */
         || performedAction
-            == TalkBackPhysicalKeyboardShortcut
+            == SandFlyPhysicalKeyboardShortcut
                 .NAVIGATE_PREVIOUS /* previous in classic keymap */) {
       return;
     }
@@ -988,20 +988,20 @@ public class KeyComboMapper {
   }
 
   private void openManageKeyboardShortcuts() {
-    Intent intent = new Intent(accessibilityService, TalkBackPreferencesActivity.class);
+    Intent intent = new Intent(accessibilityService, SandFlyPreferencesActivity.class);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-    intent.putExtra(FRAGMENT_NAME, TalkBackKeyboardShortcutPreferenceFragment.class.getName());
+    intent.putExtra(FRAGMENT_NAME, SandFlyKeyboardShortcutPreferenceFragment.class.getName());
     accessibilityService.startActivity(intent);
   }
 
-  private void openTalkBackSettings() {
-    Intent intent = new Intent(accessibilityService, TalkBackPreferencesActivity.class);
+  private void openSandFlySettings() {
+    Intent intent = new Intent(accessibilityService, SandFlyPreferencesActivity.class);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     accessibilityService.startActivity(intent);
   }
 
   private void openTtsSettings() {
-    Intent intent = new Intent(TalkBackService.INTENT_TTS_SETTINGS);
+    Intent intent = new Intent(SandFlyService.INTENT_TTS_SETTINGS);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     accessibilityService.startActivity(intent);
   }
@@ -1021,7 +1021,7 @@ public class KeyComboMapper {
     if (!SettingsUtils.allowLinksOutOfSettings(accessibilityService.getApplicationContext())) {
       return;
     }
-    Intent intent = new Intent(accessibilityService, TalkBackPreferencesActivity.class);
+    Intent intent = new Intent(accessibilityService, SandFlyPreferencesActivity.class);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
     intent.putExtra(FRAGMENT_NAME, ReportsFragment.class.getName());
     accessibilityService.startActivity(intent);

@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.braille.common.translate;
 import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.DOTS46;
 
 import android.content.Context;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 
@@ -27,8 +27,8 @@ import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 public class EditBufferSpanish extends EditBufferUnContracted {
 
   public EditBufferSpanish(
-      Context context, BrailleTranslator spanishTranslator, TalkBackSpeaker talkBack) {
-    super(context, spanishTranslator, talkBack);
+      Context context, BrailleTranslator spanishTranslator, SandFlySpeaker sandFly) {
+    super(context, spanishTranslator, sandFly);
   }
 
   @Override

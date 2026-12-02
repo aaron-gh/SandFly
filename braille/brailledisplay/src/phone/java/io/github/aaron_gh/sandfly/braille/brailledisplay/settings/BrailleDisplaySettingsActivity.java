@@ -43,6 +43,6 @@ public class BrailleDisplaySettingsActivity extends PreferencesActivity {
   @Override
   protected PreferenceFragmentCompat createPreferenceFragment() {
     return new BrailleDisplaySettingsFragment(
-        AccessibilityServiceCompatUtils.Constants.TALKBACK_SERVICE);
+        AccessibilityServiceCompatUtils.Constants.SANDFLY_SERVICE);
   }
 }

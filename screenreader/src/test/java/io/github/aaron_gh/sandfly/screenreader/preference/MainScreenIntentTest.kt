@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.preference
 import android.content.Intent
 import android.os.Looper
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SelectorMenuFragment
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackPreferenceFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyPreferenceFragment
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.R
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -43,7 +43,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class MainScreenIntentTest {
   private val context = RuntimeEnvironment.getApplication()
-  private lateinit var controller: ActivityController<TalkBackPreferencesActivity.TalkBackSubSettings>
+  private lateinit var controller: ActivityController<SandFlyPreferencesActivity.SandFlySubSettings>
 
   @Before
   fun setUp() {
@@ -58,7 +58,7 @@ class MainScreenIntentTest {
   }
 
   private fun intent(fragmentName: String? = null): Intent =
-    Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java).apply {
+    Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java).apply {
       fragmentName?.let { putExtra(BasePreferencesActivity.FRAGMENT_NAME, it) }
     }
 
@@ -70,10 +70,10 @@ class MainScreenIntentTest {
   @Test
   fun appIconOnTheMainScreenKeepsIt() {
     controller =
-      Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent())
+      Robolectric.buildActivity(SandFlyPreferencesActivity.SandFlySubSettings::class.java, intent())
         .setup()
     val main = shown()
-    assertTrue(main is TalkBackPreferenceFragment)
+    assertTrue(main is SandFlyPreferenceFragment)
 
     controller.newIntent(intent())
     shadowOf(Looper.getMainLooper()).idle()
@@ -86,7 +86,7 @@ class MainScreenIntentTest {
   fun appIconOnAnotherScreenShowsTheMainScreenWithNothingBehindIt() {
     controller =
       Robolectric.buildActivity(
-          TalkBackPreferencesActivity.TalkBackSubSettings::class.java,
+          SandFlyPreferencesActivity.SandFlySubSettings::class.java,
           intent(SelectorMenuFragment::class.java.name),
         )
         .setup()
@@ -94,14 +94,14 @@ class MainScreenIntentTest {
     controller.newIntent(intent())
     shadowOf(Looper.getMainLooper()).idle()
 
-    assertTrue(shown() is TalkBackPreferenceFragment)
+    assertTrue(shown() is SandFlyPreferenceFragment)
     assertEquals(0, backStack())
   }
 
   @Test
   fun anotherScreenOpensOverTheOneShown() {
     controller =
-      Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent())
+      Robolectric.buildActivity(SandFlyPreferencesActivity.SandFlySubSettings::class.java, intent())
         .setup()
 
     controller.newIntent(intent(SelectorMenuFragment::class.java.name))

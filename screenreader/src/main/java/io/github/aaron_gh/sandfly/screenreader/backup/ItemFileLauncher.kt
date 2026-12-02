@@ -26,7 +26,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import java.io.IOException
 import java.util.concurrent.LinkedBlockingQueue
@@ -88,7 +88,7 @@ constructor(
       mainHandler.post {
         if (result is ItemFiles.Result.Imported && result.keyboardChanged) {
           // The keyboard shortcuts are read once, when the key combo model is built.
-          TalkBackService.getInstance()?.keyComboManager?.refreshKeyComboModel()
+          SandFlyService.getInstance()?.keyComboManager?.refreshKeyComboModel()
         }
         val activity = fragment.activity
         if (result is ItemFiles.Result.Imported && result.problems.isNotEmpty() && fragment.isAdded && activity != null) {

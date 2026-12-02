@@ -42,7 +42,7 @@ import androidx.core.content.ContextCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
@@ -94,7 +94,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     STATE_CHANGE_FILTER.addAction(Intent.ACTION_USER_PRESENT);
   }
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final FeedbackReturner pipeline;
   private final TelevisionNavigationController televisionNavigationController;
   private final AudioManager audioManager;
@@ -176,7 +176,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
       CallStateMonitor callStateMonitor,
       DisplayMonitor displayMonitor,
       @Nullable StatusReader statusReader,
-      TalkBackService service) {
+      SandFlyService service) {
     if (menuManager == null) {
       throw new IllegalStateException();
     }
@@ -212,7 +212,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
                     && ((PowerManager) service.getSystemService(Context.POWER_SERVICE))
                         .isInteractive()
                     && enabledTellingTime
-                    && TalkBackService.isServiceActive()
+                    && SandFlyService.isServiceActive()
                     && !PauseController.isPaused()
                     && isIdle(),
             () -> speakForDisplayOn(EVENT_ID_UNTRACKED, /* allowRecovery= */ false));
@@ -249,7 +249,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     }
     // The screen state is kept while SandFly is suspended too, so that it is right when SandFly
     // resumes.
-    if (!TalkBackService.isServiceActive()) {
+    if (!SandFlyService.isServiceActive()) {
       if (Intent.ACTION_SCREEN_ON.equals(action)) {
         isInteractive = true;
       } else if (Intent.ACTION_SCREEN_OFF.equals(action)) {
@@ -405,9 +405,9 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     float soundVolume = -1;
     if (!isWatch && ringerMode == AudioManager.RINGER_MODE_NORMAL) {
       // Gets the volume of SandFly's sounds, which use the speech volume.
-      final float talkbackVolume =
+      final float sandflyVolume =
           getStreamVolume(FailoverTextToSpeech.getSpeechAudioStream(service));
-      if ((talkbackVolume > 0)
+      if ((sandflyVolume > 0)
           && (audioManager.isWiredHeadsetOn() || audioManager.isBluetoothA2dpOn())) {
         // TODO: refactor the following lines.
         // Play the ringer beep on the default (music) stream to avoid
@@ -415,7 +415,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
         // interruption of music on JB). Adjust playback volume to
         // compensate for music volume.
         final float ringVolume = getStreamVolume(AudioManager.STREAM_RING);
-        soundVolume = Math.min(1.0f, (ringVolume / talkbackVolume));
+        soundVolume = Math.min(1.0f, (ringVolume / sandflyVolume));
       } else {
         soundVolume = 1.0f;
       }
@@ -520,12 +520,12 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
   private void handleScreenOn(EventId eventId) {
     if (!isWatch && ringerMode == AudioManager.RINGER_MODE_NORMAL) {
       final float volume;
-      final float talkbackVolume =
+      final float sandflyVolume =
           getStreamVolume(FailoverTextToSpeech.getSpeechAudioStream(service));
-      if ((talkbackVolume > 0)
+      if ((sandflyVolume > 0)
           && (audioManager.isWiredHeadsetOn() || audioManager.isBluetoothA2dpOn())) {
         final float ringVolume = getStreamVolume(AudioManager.STREAM_RING);
-        volume = Math.min(1.0f, (ringVolume / talkbackVolume));
+        volume = Math.min(1.0f, (ringVolume / sandflyVolume));
       } else {
         volume = 1.0f;
       }

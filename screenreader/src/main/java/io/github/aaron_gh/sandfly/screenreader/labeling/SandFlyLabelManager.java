@@ -35,7 +35,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  *
  * <p>The former requires to keep track of the most recent accessibility focus event.
  */
-public abstract class TalkBackLabelManager implements LabelManager, AccessibilityEventListener {
+public abstract class SandFlyLabelManager implements LabelManager, AccessibilityEventListener {
   private boolean hasFocusedEventText = false;
 
   @Override
@@ -138,7 +138,7 @@ public abstract class TalkBackLabelManager implements LabelManager, Accessibilit
    * @return The node text.
    */
   public static @Nullable CharSequence getNodeText(
-      AccessibilityNodeInfoCompat node, TalkBackLabelManager labelManager) {
+      AccessibilityNodeInfoCompat node, SandFlyLabelManager labelManager) {
     @Nullable Label label =
         (labelManager != null && labelManager.isInitialized())
             ? labelManager.getLabelForViewIdFromCache(node.getViewIdResourceName())

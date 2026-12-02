@@ -27,7 +27,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
@@ -40,7 +40,7 @@ import io.github.aaron_gh.sandfly.utils.output.HapticPatternParser
  * users reach from the actions menu, that plays the sound or vibration so the user can tell which
  * one it is. Changing a switch plays nothing.
  */
-class IndividualFeedbackFragment : TalkbackBaseFragment() {
+class IndividualFeedbackFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
   private val soundPreview = SoundPreview()
   // The vibrator playing a preview, so that leaving the screen stops it like a sound preview.

@@ -49,7 +49,7 @@ import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUtils;
 import io.github.aaron_gh.sandfly.braille.common.Constants.BrailleType;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtilsUeb;
@@ -1472,7 +1472,7 @@ public class TutorialView extends FrameLayout implements OrientationSensitive {
     void onAudialAnnounce(
         String announcement,
         int delayMs,
-        TalkBackSpeaker.AnnounceType announceType,
+        SandFlySpeaker.AnnounceType announceType,
         UtteranceCompleteRunnable utteranceCompleteRunnable);
 
     void onPlaySound(FeedbackManager.Type type);
@@ -1724,7 +1724,7 @@ public class TutorialView extends FrameLayout implements OrientationSensitive {
       tutorialCallback.onAudialAnnounce(
           textToSpeak,
           delayMs,
-          TalkBackSpeaker.AnnounceType.INTERRUPT,
+          SandFlySpeaker.AnnounceType.INTERRUPT,
           /* utteranceCompleteRunnable= */ null);
       numberOfInteractionsPerState++;
     }
@@ -1740,7 +1740,7 @@ public class TutorialView extends FrameLayout implements OrientationSensitive {
     tutorialCallback.onAudialAnnounce(
         textToSpeak,
         delayMs,
-        TalkBackSpeaker.AnnounceType.INTERRUPT,
+        SandFlySpeaker.AnnounceType.INTERRUPT,
         status -> {
           // When incoming speech uses {@link SpeechController.QUEUE_MODE_INTERRUPT}, the
           // sequence is
@@ -1964,7 +1964,7 @@ public class TutorialView extends FrameLayout implements OrientationSensitive {
           tutorialCallback.onAudialAnnounce(
               getResources().getString(R.string.finish_tutorial_announcement),
               0,
-              TalkBackSpeaker.AnnounceType.INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH,
+              SandFlySpeaker.AnnounceType.INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH,
               null);
           tutorialCallback.onTutorialFinished();
         }

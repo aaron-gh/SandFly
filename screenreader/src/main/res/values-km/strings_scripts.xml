@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">ចម្លងធាតុទាំងអស់នៅលើអេក្រង់ជាអត្ថបទ សម្រាប់សរសេរស្គ្រីប</string>
     <string name="script_inspect_clip_label">ព័ត៌មានលម្អិតអំពីធាតុ</string>
     <string name="summary_inspect_item_menu">បង្ហាញព័ត៌មានលម្អិតនៃធាតុដែលបានផ្ដោតចុងក្រោយ សម្រាប់សរសេរស្គ្រីប និងម៉ាក្រូ</string>
-    <string name="script_keys_backtalk_modifier">គ្រាប់ចុចកែប្រែ SandFly</string>
+    <string name="script_keys_sandfly_modifier">គ្រាប់ចុចកែប្រែ SandFly</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g> បន្ទាប់មក <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">ពាក្យបញ្ជា</string>
     <string name="script_commands_summary">ចលនា និងគ្រាប់ចុចរបស់ស្គ្រីបដែលកំពុងដំណើរការ មានអាទិភាពលើរបស់ SandFly។ បិទរបស់ស្គ្រីប ដើម្បីរក្សារបស់ SandFly។</string>

@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv;
 /**
  * Contains constant string keys used in the vendor JSON config.
  *
- * <p>An example config with explanatory comments can be found in talkback_tutorial_config.json.
+ * <p>An example config with explanatory comments can be found in sandfly_tutorial_config.json.
  */
 final class JsonKeywords {
   static final String ENABLED = "enabled";

@@ -26,7 +26,7 @@ import androidx.annotation.WorkerThread
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
@@ -428,7 +428,7 @@ object SettingsProfiles {
         val keyboard = writes.keys.any { it.contains("keycombo") || it.contains("keymap") }
         mainHandler.post {
           writesInProgress.decrementAndGet()
-          TalkBackService.getInstance()?.onSettingsProfilesApplied(keyboard)
+          SandFlyService.getInstance()?.onSettingsProfilesApplied(keyboard)
         }
       }
     }

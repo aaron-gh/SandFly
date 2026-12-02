@@ -24,7 +24,7 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.E
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.PASTE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.SELECT_ALL;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.START_SELECT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_TYPE_EDIT_OPTIONS;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.MENU_TYPE_EDIT_OPTIONS;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
@@ -36,9 +36,9 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.AbstractOnContextMenuItemClickListener;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
@@ -56,14 +56,14 @@ public class EditingAndSelectingMenu implements NodeMenu {
   private final Pipeline.FeedbackReturner pipeline;
   private final ActorState actorState;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
-  TalkBackAnalytics analytics;
+  SandFlyAnalytics analytics;
   private final boolean isAndroidWear;
 
   public EditingAndSelectingMenu(
       Pipeline.FeedbackReturner pipeline,
       ActorState actorState,
       AccessibilityFocusMonitor accessibilityFocusMonitor,
-      TalkBackAnalytics analytics) {
+      SandFlyAnalytics analytics) {
     this.pipeline = pipeline;
     this.actorState = actorState;
     this.accessibilityFocusMonitor = accessibilityFocusMonitor;
@@ -263,7 +263,7 @@ public class EditingAndSelectingMenu implements NodeMenu {
     public EditingMenuItemClickListener(
         AccessibilityNodeInfoCompat node,
         Pipeline.FeedbackReturner pipeline,
-        TalkBackAnalytics analytics) {
+        SandFlyAnalytics analytics) {
       super(node, pipeline, analytics);
     }
 
@@ -295,7 +295,7 @@ public class EditingAndSelectingMenu implements NodeMenu {
             && !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(node))) {
           result = pipeline.returnFeedback(eventId, Feedback.edit(node, SELECT_ALL));
         } else if (itemId == R.id.edittext_breakout_granular_editing) {
-          TalkBackService service = TalkBackService.getInstance();
+          SandFlyService service = SandFlyService.getInstance();
           result = service != null && GranularEditing.open(service, node);
         } else if (itemId == R.id.edittext_breakout_start_selection_mode) {
           result = pipeline.returnFeedback(eventId, Feedback.edit(node, START_SELECT));

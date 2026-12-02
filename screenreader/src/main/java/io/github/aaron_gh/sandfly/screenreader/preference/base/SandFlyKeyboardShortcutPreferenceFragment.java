@@ -34,8 +34,8 @@ import androidx.preference.PreferenceScreen;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService.TalkbackServiceStateNotifier.TalkBackServiceStateChangeListener;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService.SandFlyServiceStateNotifier.SandFlyServiceStateChangeListener;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectory;
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectoryFragment;
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher;
@@ -55,9 +55,9 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.Keymap;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.NewKeyComboModel;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey;
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferenceFilter;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter;
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
@@ -74,8 +74,8 @@ import kotlin.Unit;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Panel holding a set of keyboard shortcut preferences. */
-public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFragment {
-  private static final String TAG = "TalkBackKeyboardShortcutPreferenceFragment";
+public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragment {
+  private static final String TAG = "SandFlyKeyboardShortcutPreferenceFragment";
   // android.content.res.Resources.ID_NULL was introduced in API 29, but the min SDK version of
   // TalkBack is API 26. For compatibility, define a constant here instead of using ID_NULL.
   private static final int RESOURCE_ID_NULL = 0;
@@ -92,7 +92,7 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
             return Unit.INSTANCE;
           });
 
-  public TalkBackKeyboardShortcutPreferenceFragment() {
+  public SandFlyKeyboardShortcutPreferenceFragment() {
     super(R.xml.new_key_combo_preferences);
   }
 
@@ -104,8 +104,8 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    TalkBackService.TalkbackServiceStateNotifier.getInstance()
-        .registerTalkBackServiceStateChangeListener(serviceStateChangeListener);
+    SandFlyService.SandFlyServiceStateNotifier.getInstance()
+        .registerSandFlyServiceStateChangeListener(serviceStateChangeListener);
   }
 
   /** Updates fragment whenever their values change. */
@@ -168,8 +168,8 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
 
   /** Turns keyboard practice on while SandFly is active, if it isn't on already. */
   static void startKeyPractice() {
-    TalkBackService service = TalkBackService.getInstance();
-    if (service != null && TalkBackService.isServiceActive()) {
+    SandFlyService service = SandFlyService.getInstance();
+    if (service != null && SandFlyService.isServiceActive()) {
       KeyComboManager keyComboManager = service.getKeyComboManager();
       if (keyComboManager != null && !keyComboManager.isKeyPracticeOn()) {
         keyComboManager.toggleKeyPractice();
@@ -240,11 +240,11 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
   }
 
   private KeyComboManager getKeyComboManager() {
-    TalkBackService talkBackService = TalkBackService.getInstance();
+    SandFlyService sandFlyService = SandFlyService.getInstance();
 
-    return talkBackService == null
+    return sandFlyService == null
         ? KeyComboManager.create(getActivity())
-        : talkBackService.getKeyComboManager();
+        : sandFlyService.getKeyComboManager();
   }
 
   private String getKeymapName(String keymap) {
@@ -265,8 +265,8 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
   public void onDestroy() {
     super.onDestroy();
     prefs.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
-    TalkBackService.TalkbackServiceStateNotifier.getInstance()
-        .unregisterTalkBackServiceStateChangeListener(serviceStateChangeListener);
+    SandFlyService.SandFlyServiceStateNotifier.getInstance()
+        .unregisterSandFlyServiceStateChangeListener(serviceStateChangeListener);
   }
 
   @Override
@@ -303,12 +303,12 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
 
   /** Updates preference, including UI, by KeyComboModel. */
   private void updatePreference() {
-    // By default, the preference filter is applied in TalkbackBaseFragment which is only performed
+    // By default, the preference filter is applied in SandFlyBaseFragment which is only performed
     // 1st time the fragment created. Keyboard shortcut preference group can change between default
     // key map and new key map, so need to redo the filter when the preference changed.
-    TalkBackPreferenceFilter talkBackPreferenceFilter =
-        new TalkBackPreferenceFilter(getActivity().getApplicationContext());
-    talkBackPreferenceFilter.filterPreferences(getPreferenceScreen());
+    SandFlyPreferenceFilter sandFlyPreferenceFilter =
+        new SandFlyPreferenceFilter(getActivity().getApplicationContext());
+    sandFlyPreferenceFilter.filterPreferences(getPreferenceScreen());
 
     updateSelectKeymapPreferenceWithAvailableKeymaps();
     // The keymap's actions come after its other settings, which the SandFly key goes between.
@@ -495,7 +495,7 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
         addShortcutPreference(
             context, group, key, command.getLabel(), browseModeOnlyCommands, browseModeTitle);
         // A second key of the command, such as P for Next paragraph in the NVDA keymap.
-        @Nullable TalkBackPhysicalKeyboardShortcut second = command.getSecondKeyboardAction();
+        @Nullable SandFlyPhysicalKeyboardShortcut second = command.getSecondKeyboardAction();
         if (second != null) {
           String secondKey = second.getKey(context.getResources());
           if (model.getKeyComboMap().containsKey(secondKey) && findPreference(secondKey) == null) {
@@ -842,13 +842,13 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
   }
 
   private boolean isServiceActive() {
-    return TalkBackService.isServiceActive();
+    return SandFlyService.isServiceActive();
   }
 
-  /** Enabled or disabled the dialog preference if the state of TalkbackService is changed. */
-  TalkBackService.TalkbackServiceStateNotifier.TalkBackServiceStateChangeListener
+  /** Enabled or disabled the dialog preference if the state of SandFlyService is changed. */
+  SandFlyService.SandFlyServiceStateNotifier.SandFlyServiceStateChangeListener
       serviceStateChangeListener =
-          new TalkBackServiceStateChangeListener() {
+          new SandFlyServiceStateChangeListener() {
             @Override
             public void onServiceStateChange(boolean isServiceActive) {
               resetKeymapPreference.setEnabled(isServiceActive);

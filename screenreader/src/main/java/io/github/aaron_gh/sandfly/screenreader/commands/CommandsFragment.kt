@@ -35,7 +35,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
@@ -45,7 +45,7 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * Commands: a search field, which stays at the top, then one entry per category of commands, or
  * the commands whose names have the words typed in the field.
  */
-class CommandsFragment : TalkbackBaseFragment() {
+class CommandsFragment : SandFlyBaseFragment() {
 
   override fun getTitle(): CharSequence = getString(R.string.title_pref_commands)
 
@@ -210,7 +210,7 @@ class CommandsFragment : TalkbackBaseFragment() {
 }
 
 /** The commands of one category, each with the gestures and keyboard shortcut that run it. */
-class CommandCategoryFragment : TalkbackBaseFragment() {
+class CommandCategoryFragment : SandFlyBaseFragment() {
 
   private val categoryTitle: Int
     get() = arguments?.getInt(ARG_CATEGORY) ?: 0
@@ -289,7 +289,7 @@ class CommandCategoryFragment : TalkbackBaseFragment() {
  * Returns the gestures that can be assigned, read from the Gestures screen, which [fragment] shows
  * only until it sets its own screen.
  */
-internal fun readGestures(fragment: TalkbackBaseFragment): List<CommandBindings.GestureSlot> {
+internal fun readGestures(fragment: SandFlyBaseFragment): List<CommandBindings.GestureSlot> {
   fragment.addPreferencesFromResource(R.xml.gesture_preferences)
   return CommandBindings.gestures(fragment.requireContext(), fragment.preferenceScreen)
 }
@@ -299,7 +299,7 @@ internal fun readGestures(fragment: TalkbackBaseFragment): List<CommandBindings.
  * screen as [readGestureCategories] reads them.
  */
 internal fun readQuickTaskCategories(
-  fragment: TalkbackBaseFragment
+  fragment: SandFlyBaseFragment
 ): List<CommandBindings.GestureCategory> {
   fragment.addPreferencesFromResource(R.xml.gesture_preferences)
   return CommandBindings.quickTaskCategories(fragment.requireContext(), fragment.preferenceScreen)
@@ -307,7 +307,7 @@ internal fun readQuickTaskCategories(
 
 /** Returns the categories of the Gestures screen, with their gestures, as [readGestures] reads them. */
 internal fun readGestureCategories(
-  fragment: TalkbackBaseFragment,
+  fragment: SandFlyBaseFragment,
   swipesBeforeLift: Boolean = SwipesBeforeLift.isOnByDefault(fragment.requireContext()),
 ): List<CommandBindings.GestureCategory> {
   fragment.addPreferencesFromResource(R.xml.gesture_preferences)

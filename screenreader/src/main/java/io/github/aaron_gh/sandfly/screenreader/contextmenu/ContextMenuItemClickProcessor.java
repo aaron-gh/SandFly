@@ -26,7 +26,7 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.REP
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.SPELL_SAVED;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.UniversalSearch.Action.TOGGLE_SEARCH;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition.Action.START_LISTENING;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TYPE_CONTEXT_MENU;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TYPE_CONTEXT_MENU;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 import static io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME;
 
@@ -36,13 +36,13 @@ import android.text.TextUtils;
 import android.view.MenuItem;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.TriggerIntent.Action;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.menurules.CustomActionMenu;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.TextToSpeechSettingsFragment;
 import io.github.aaron_gh.sandfly.screenreader.dialog.WordSelectionDialog;
@@ -59,13 +59,13 @@ public class ContextMenuItemClickProcessor {
 
   private static final String TAG = "ContextMenuItemClickProcessor";
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final Pipeline.FeedbackReturner pipeline;
   private final SharedPreferences prefs;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
 
   public ContextMenuItemClickProcessor(
-      TalkBackService service, Pipeline.FeedbackReturner pipeline, TalkBackAnalytics analytics) {
+      SandFlyService service, Pipeline.FeedbackReturner pipeline, SandFlyAnalytics analytics) {
     this.service = service;
     this.pipeline = pipeline;
     prefs = SharedPreferencesUtils.getSharedPreferences(service);
@@ -98,12 +98,12 @@ public class ContextMenuItemClickProcessor {
         || (itemId == R.id.audio_ducking)
         || (itemId == R.id.sound_feedback)
         || (itemId == R.id.vibration_feedback)
-        || (itemId == R.id.talkback_settings)
+        || (itemId == R.id.sandfly_settings)
         || (itemId == R.id.send_feedback)
         || (itemId == R.id.tts_settings)
         || (itemId == R.id.enable_dimming)
         || (itemId == R.id.disable_dimming)
-        || (itemId == R.id.pause_backtalk)
+        || (itemId == R.id.pause_sandfly)
         || (itemId == R.id.turn_off_sandfly)
         || (itemId == R.id.enable_telling_time)
         || (itemId == R.id.disable_telling_time)
@@ -156,7 +156,7 @@ public class ContextMenuItemClickProcessor {
           R.string.vibration_feedback_state,
           R.string.pref_vibration_key,
           R.bool.pref_vibration_default);
-    } else if (itemId == R.id.talkback_settings) {
+    } else if (itemId == R.id.sandfly_settings) {
       final Intent settingsIntent = createSettingsIntent();
       service.startActivity(settingsIntent);
     } else if (itemId == R.id.send_feedback) {
@@ -171,12 +171,12 @@ public class ContextMenuItemClickProcessor {
       pipeline.returnFeedback(eventId, Feedback.dimScreen(DIM));
     } else if (itemId == R.id.disable_dimming) {
       pipeline.returnFeedback(eventId, Feedback.dimScreen(BRIGHTEN));
-    } else if (itemId == R.id.pause_backtalk) {
+    } else if (itemId == R.id.pause_sandfly) {
       if (service.getPauseController() != null) {
         service.getPauseController().requestPause();
       }
     } else if (itemId == R.id.turn_off_sandfly) {
-      service.showDisableTalkBackDialog();
+      service.showDisableSandFlyDialog();
     } else if (itemId == R.id.screen_search) {
       pipeline.returnFeedback(eventId, Feedback.universalSearch(TOGGLE_SEARCH));
     } else if (itemId == R.id.voice_commands) {
@@ -207,7 +207,7 @@ public class ContextMenuItemClickProcessor {
 
   @VisibleForTesting
   protected Intent createSettingsIntent() {
-    final Intent settingsIntent = new Intent(service, TalkBackPreferencesActivity.class);
+    final Intent settingsIntent = new Intent(service, SandFlyPreferencesActivity.class);
     settingsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     settingsIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
     return settingsIntent;

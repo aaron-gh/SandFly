@@ -175,13 +175,13 @@
             android:exported="false"
             android:label="@string/live_recognition_title"
             android:launchMode="singleTop"
-            android:theme="@style/TalkBackSettings" />
+            android:theme="@style/SandFlySettings" />
 
         <activity
             android:name="io.github.aaron_gh.sandfly.screenreader.recognition.PictureDescriptionActivity"
             android:exported="false"
             android:label="@string/title_take_picture_and_describe"
-            android:theme="@style/TalkBackSettings" />
+            android:theme="@style/SandFlySettings" />
 
         <!-- Keeps the on-device model download running and shows its progress. -->
         <service
@@ -240,9 +240,9 @@
             android:icon="@drawable/icon"
             android:name="com.google.android.marvin.talkback.TalkBackService"
             android:exported="true"
-            android:label="@string/talkback_title"
+            android:label="@string/sandfly_title"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:settingsActivity="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity"
+            android:settingsActivity="io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity"
             android:directBootAware="true">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -316,13 +316,13 @@
 
         <!-- TalkBack Preferences -->
         <activity
-            android:name="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
-            android:label="@string/talkback_preferences_title"
+            android:label="@string/sandfly_preferences_title"
             android:launchMode="singleTop"
             android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.SettingsAffinity"
-            android:theme="@style/TalkBackSettings"
+            android:theme="@style/SandFlySettings"
             tools:ignore="ExportedActivity" >
             <intent-filter>
                 <category android:name="android.accessibilityservice.SERVICE_SETTINGS" />
@@ -334,11 +334,11 @@
              no other way in. Phones and watches ignore it. -->
         <activity-alias
             android:name="com.google.android.accessibility.talkback.preference.TvSettingsLauncher"
-            android:targetActivity="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity"
+            android:targetActivity="io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity"
             android:banner="@drawable/tv_banner"
             android:exported="true"
             android:icon="@drawable/icon"
-            android:label="@string/talkback_preferences_title">
+            android:label="@string/sandfly_preferences_title">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
@@ -350,10 +350,10 @@
              their names from before the package rename, which launchers store. -->
         <activity-alias
             android:name="com.google.android.accessibility.talkback.preference.SettingsLauncher"
-            android:targetActivity="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity"
+            android:targetActivity="io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity"
             android:exported="true"
             android:icon="@drawable/icon"
-            android:label="@string/talkback_title">
+            android:label="@string/sandfly_title">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -378,17 +378,17 @@
         <activity
             android:name="io.github.aaron_gh.sandfly.screenreader.soundthemes.ThemeDraftActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
-            android:label="@string/talkback_preferences_title"
+            android:label="@string/sandfly_preferences_title"
             android:exported="false"
-            android:theme="@style/TalkBackSettings" />
+            android:theme="@style/SandFlySettings" />
 
         <!-- TalkBack subsettings Preferences -->
         <activity
-            android:name="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity$TalkBackSubSettings"
+            android:name="io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity$SandFlySubSettings"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false"
-            android:label="@string/talkback_preferences_title"
-            android:theme="@style/TalkBackSettings">
+            android:label="@string/sandfly_preferences_title"
+            android:theme="@style/SandFlySettings">
         </activity>
 
         <!-- TalkBack permission request activity proxy -->
@@ -426,7 +426,7 @@
             android:exported="false"
             android:label="@string/title_pref_user_guide"
             android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.SettingsAffinity"
-            android:theme="@style/TalkBackSettings" />
+            android:theme="@style/SandFlySettings" />
 
         <!-- To choose SandFly's or VoiceOver's gestures the first time SandFly starts. -->
         <activity
@@ -593,7 +593,7 @@
         <service
             android:name="com.google.android.accessibility.talkback.notificationlist.NotificationListService"
             android:exported="true"
-            android:label="@string/talkback_title"
+            android:label="@string/sandfly_title"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
@@ -606,7 +606,7 @@
             android:exported="false"
             android:label="@string/label_manager_summary_title"
             android:launchMode="singleTop"
-            android:theme="@style/TalkBackSettings"
+            android:theme="@style/SandFlySettings"
             android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.SettingsAffinity" >
         </activity>
 
@@ -616,7 +616,7 @@
             android:exported="false"
             android:label="@string/manage_label"
             android:launchMode="singleTop"
-            android:theme="@style/TalkBackSettings"
+            android:theme="@style/SandFlySettings"
             android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.SettingsAffinity" />
 
         <!-- Notification Activity used periodically to inform the user of changes -->
@@ -632,11 +632,11 @@
         </activity>
 
         <activity
-            android:name="io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackKeymapChangesActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKeymapChangesActivity"
             android:exported="true"
             android:label="@string/keycombo_keymap_changes_instruction_title"
             android:launchMode="singleTop"
-            android:theme="@style/TalkBackSettings">
+            android:theme="@style/SandFlySettings">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
             </intent-filter>

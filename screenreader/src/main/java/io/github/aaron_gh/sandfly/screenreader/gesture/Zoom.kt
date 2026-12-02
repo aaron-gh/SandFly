@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.gesture
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.gestures.GestureUtils
@@ -148,7 +148,7 @@ object Zoom {
    */
   @JvmStatic
   fun zoom(
-    service: TalkBackService,
+    service: SandFlyService,
     focus: AccessibilityNodeInfoCompat?,
     zoomIn: Boolean,
   ): Boolean {

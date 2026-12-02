@@ -1816,8 +1816,8 @@ public class FailoverTextToSpeech {
   /**
    * Stops all speech that originated from TalkBack at once. No utterance callbacks will be sent.
    */
-  public void stopFromTalkBack() {
-    stopFromTalkBack(/* holdForPause= */ false);
+  public void stopFromSandFly() {
+    stopFromSandFly(/* holdForPause= */ false);
   }
 
   /**
@@ -1828,7 +1828,7 @@ public class FailoverTextToSpeech {
    *     engine goes on making it, so that a pause can carry on from where it stopped. Otherwise the
    *     engine stops at once, and has stopped by the time the next speech is given to it.
    */
-  public void stopFromTalkBack(boolean holdForPause) {
+  public void stopFromSandFly(boolean holdForPause) {
     speechGeneration.incrementAndGet();
     emojiVoice.stop();
     stopLanguageVoices();
@@ -2484,7 +2484,7 @@ public class FailoverTextToSpeech {
     }
     if (tts != null && isStartingVoiceProfileEngine()) {
       // Speech waits for the new engine, so nothing more is said in the old voice.
-      stopFromTalkBack();
+      stopFromSandFly();
     }
     if (tts != null && tempTts == null) {
       synchronized (ttsLock) {
@@ -5648,8 +5648,8 @@ public class FailoverTextToSpeech {
       switch (msg.what) {
         case MSG_INITIALIZED -> parent.handleTtsInitialized(msg.arg1, msg.arg2);
         case MSG_UTTERANCE_STARTED -> {
-          long talkbackDelay = SystemClock.uptimeMillis() - msg.getWhen();
-          parent.handleUtteranceStarted((String) msg.obj, talkbackDelay);
+          long sandflyDelay = SystemClock.uptimeMillis() - msg.getWhen();
+          parent.handleUtteranceStarted((String) msg.obj, sandflyDelay);
         }
         case MSG_UTTERANCE_COMPLETED -> {
           Pair<String, Boolean> data = (Pair<String, Boolean>) msg.obj;

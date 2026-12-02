@@ -98,15 +98,15 @@ public final class WearTutorialInitiator {
     }
   }
 
-  public static final PageConfig.Builder WELCOME_TO_TALKBACK_WATCH_PAGE =
+  public static final PageConfig.Builder WELCOME_TO_SANDFLY_WATCH_PAGE =
       PageConfig.builder(
-              PageId.PAGE_ID_WELCOME_TO_TALKBACK_WATCH, R.string.welcome_to_talkback_title)
+              PageId.PAGE_ID_WELCOME_TO_SANDFLY_WATCH, R.string.welcome_to_sandfly_title)
           .hidePageNumber()
           .addExitBanner(SUPPORT_EXIT_BANNER)
           .addText(R.string.wear_training_welcome_paragraph)
           .setNavigationButtons(ImmutableList.of(BUTTON_TYPE_NEXT, BUTTON_TYPE_EXIT))
           .setIdleAnnouncement(
-              R.string.welcome_to_talkback_page_idle_announcement,
+              R.string.welcome_to_sandfly_page_idle_announcement,
               (int) WEAR_DEFAULT_ANNOUNCEMENT_INITIAL_DELAY.toMillis(),
               (int) WEAR_DEFAULT_ANNOUNCEMENT_REPEATED_DELAY.toMillis());
 
@@ -120,12 +120,12 @@ public final class WearTutorialInitiator {
           .hidePageNumber()
           .addText(R.string.wear_training_volume_down_text);
 
-  public static final PageConfig.Builder OPEN_TALKBACK_MENU_WATCH_PAGE =
+  public static final PageConfig.Builder OPEN_SANDFLY_MENU_WATCH_PAGE =
       PageConfig.builder(
-              PageId.PAGE_ID_WATCH_OPEN_TALKBACK_MENU,
-              R.string.wear_training_open_talkback_menu_title)
+              PageId.PAGE_ID_WATCH_OPEN_SANDFLY_MENU,
+              R.string.wear_training_open_sandfly_menu_title)
           .hidePageNumber()
-          .addText(R.string.wear_training_open_talkback_menu_text);
+          .addText(R.string.wear_training_open_sandfly_menu_text);
 
   public static final PageConfig.Builder typingPage =
       PageConfig.builder(PageId.PAGE_ID_WATCH_TYPING, R.string.wear_training_typing_title)
@@ -151,13 +151,13 @@ public final class WearTutorialInitiator {
   private static ImmutableList<PageConfig.Builder> createWearPageConfigList(Context context) {
     ImmutableList.Builder<PageConfig.Builder> builder = ImmutableList.builder();
     builder.add(
-        WELCOME_TO_TALKBACK_WATCH_PAGE,
+        WELCOME_TO_SANDFLY_WATCH_PAGE,
         getWearScrollingPage(context),
         getWearGoBackPage(context)
             .setTrainingSwipeDismissListener(new GoBackTutorialSwipeDismissListener()),
         VOLUME_UP_WATCH_PAGE,
         VOLUME_DOWN_WATCH_PAGE,
-        OPEN_TALKBACK_MENU_WATCH_PAGE);
+        OPEN_SANDFLY_MENU_WATCH_PAGE);
     if (isUsingGboard(context)) {
       builder.add(typingPage);
     }
@@ -183,14 +183,14 @@ public final class WearTutorialInitiator {
   }
 
   public static TrainingConfig createTutorialForWatch(Context context) {
-    return TrainingConfig.builder(R.string.welcome_to_talkback_title)
+    return TrainingConfig.builder(R.string.welcome_to_sandfly_title)
         .setPages(createWearPageConfigList(context))
         .setButtons(ImmutableList.of(BUTTON_TYPE_NEXT))
         .build();
   }
 
   static PageConfig.Builder getWearScrollingPage(Context context) {
-    return PageConfig.builder(PageId.PAGE_ID_WATCH_SCROLLING, R.string.talkback_preferences_title)
+    return PageConfig.builder(PageId.PAGE_ID_WATCH_SCROLLING, R.string.sandfly_preferences_title)
         .hidePageNumber()
         .addText(context.getString(R.string.wear_training_scroll_text, 2))
         .addList(R.array.tutorial_scrolling_item_titles, R.array.tutorial_scrolling_item_summaries);

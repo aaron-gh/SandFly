@@ -20,7 +20,7 @@
     android:layout_height="fill_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:theme="@style/TalkBackSettings"
+    android:theme="@style/SandFlySettings"
     android:paddingStart="@dimen/label_dialog_padding"
     android:paddingEnd="@dimen/label_dialog_padding">
 

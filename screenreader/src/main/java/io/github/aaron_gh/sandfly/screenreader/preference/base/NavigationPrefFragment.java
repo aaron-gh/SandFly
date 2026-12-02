@@ -27,7 +27,7 @@ import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Settings for where focus goes as the user moves through the screen. */
-public class NavigationPrefFragment extends TalkbackBaseFragment {
+public class NavigationPrefFragment extends SandFlyBaseFragment {
 
   /** Shows Wrap around in reading controls following Wrap around while it isn't set. */
   private final OnSharedPreferenceChangeListener wrapListener =

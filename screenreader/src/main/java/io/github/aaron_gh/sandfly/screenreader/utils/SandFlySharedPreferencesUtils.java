@@ -3,8 +3,8 @@ package io.github.aaron_gh.sandfly.screenreader.utils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Utility methods for interacting with {@link SharedPreferences} objects in TalkBack. */
-public final class TalkBackSharedPreferencesUtils {
-  private static final String TAG = "TalkBackSharedPreferencesUtils";
+public final class SandFlySharedPreferencesUtils {
+  private static final String TAG = "SandFlySharedPreferencesUtils";
 
   private static final String PREFIX_CONCATENATOR = "|";
 
@@ -39,5 +39,5 @@ public final class TalkBackSharedPreferencesUtils {
     }
   }
 
-  private TalkBackSharedPreferencesUtils() {}
+  private SandFlySharedPreferencesUtils() {}
 }

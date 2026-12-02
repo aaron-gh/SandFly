@@ -60,7 +60,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  *
  * <p>Note: This class is only for Phone.
  */
-public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
+public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
   private static final String TAG = "GesturePreferenceFragmentCompat";
 
   private static final String GESTURE_TITLE = "GESTURE_TITLE";

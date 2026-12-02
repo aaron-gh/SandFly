@@ -194,7 +194,7 @@ class ScriptRuntime(
     call.permission?.let(::requirePermission)
     // Otherwise a script could keep Backtalk's settings from being used, or turn its own
     // permissions back on there.
-    apiCheck(call.permission !in REFUSED_IN_BACKTALK || !manager.inBacktalk) {
+    apiCheck(call.permission !in REFUSED_IN_SANDFLY || !manager.inSandFly) {
       "Scripts can't use ${call.permission?.key} on SandFly's own screens"
     }
     // An empty Lua table is encoded as [].
@@ -230,7 +230,7 @@ class ScriptRuntime(
       }
     }
     on("speak", SPEECH) { args ->
-      val interrupt = args.optBoolean("interrupt") && !manager.inBacktalk
+      val interrupt = args.optBoolean("interrupt") && !manager.inSandFly
       if (args.optBoolean("wait")) {
         promise { settle ->
           manager.feedback.speak(args.text("text"), interrupt, voice(args)) { settle(true, it) }
@@ -239,10 +239,10 @@ class ScriptRuntime(
         manager.feedback.speak(args.text("text"), interrupt, voice(args))
       }
     }
-    on("speech.stop", SPEECH) { if (!manager.inBacktalk) manager.feedback.stopSpeech() }
+    on("speech.stop", SPEECH) { if (!manager.inSandFly) manager.feedback.stopSpeech() }
     on("speech.isSpeaking") { manager.feedback.services.isSpeaking() }
     on("feedback.mute", SPEECH) { args ->
-      apiCheck(!manager.inBacktalk) { "Scripts can't mute SandFly on its own screens" }
+      apiCheck(!manager.inSandFly) { "Scripts can't mute SandFly on its own screens" }
       val ms = args.optDouble("ms", Double.NaN)
       apiCheck(ms.isFinite() && ms > 0) {
         "sf.feedback.mute needs a time in milliseconds, up to ${OutputMute.MAX_MS}"
@@ -269,7 +269,7 @@ class ScriptRuntime(
     }
     on("commands.list") { commandList() }
     on("commands.run", INPUT) { args ->
-      apiCheck(!manager.inBacktalk) { "Scripts can't run commands on SandFly's own screens" }
+      apiCheck(!manager.inSandFly) { "Scripts can't run commands on SandFly's own screens" }
       val value = args.optString("id")
       apiCheck(isKnownCommand(value)) {
         "Unknown command $value. sf.commands.list() gives the commands."
@@ -281,7 +281,7 @@ class ScriptRuntime(
     }
     // The permissions a macro needs are those of its steps, checked below.
     on("macros.run") { args ->
-      apiCheck(!manager.inBacktalk) { "Scripts can't run macros on SandFly's own screens" }
+      apiCheck(!manager.inSandFly) { "Scripts can't run macros on SandFly's own screens" }
       val path = args.optString("file")
       apiCheck(path.isNotEmpty() && !path.startsWith("/")) { "macros.run needs a path in the script" }
       val file = store.file(id, path)
@@ -327,7 +327,7 @@ class ScriptRuntime(
     on("node.labeledBy", SCREEN) { nodes.labeledBy(handle(it)) }
     on("node.labelFor", SCREEN) { nodes.labelFor(handle(it)) }
     on("touch.lock", ACTIONS) { args ->
-      apiCheck(!manager.inBacktalk) { "Scripts can't lock touch on SandFly's own screens" }
+      apiCheck(!manager.inSandFly) { "Scripts can't lock touch on SandFly's own screens" }
       val ms = args.optDouble("ms", Double.NaN)
       apiCheck(ms.isFinite() && ms > 0) {
         "sf.touch.lock needs a time in milliseconds, up to ${TouchLock.MAX_SCRIPT_MS}"
@@ -851,7 +851,7 @@ class ScriptRuntime(
       ?: ScriptLog.Level.INFO
 
   companion object {
-    private val REFUSED_IN_BACKTALK = setOf(SCREEN, ACTIONS, SYSTEM, DIALOGS)
+    private val REFUSED_IN_SANDFLY = setOf(SCREEN, ACTIONS, SYSTEM, DIALOGS)
     const val LOAD_LIMIT_MS = 2000L
     const val CALL_LIMIT_MS = 2000L
     private const val MEMORY_LIMIT = 32L * 1024 * 1024

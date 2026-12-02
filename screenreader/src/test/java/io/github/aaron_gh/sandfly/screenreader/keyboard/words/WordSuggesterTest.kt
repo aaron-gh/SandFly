@@ -249,7 +249,7 @@ class WordSuggesterTest {
     private fun Class<*>.listFile(name: String): WordList {
       val language = WordLanguage.entries.first { it.fileName == name }
       val file =
-        listOf("src/phone/assets/word_lists/$name", "talkback/src/phone/assets/word_lists/$name")
+        listOf("src/phone/assets/word_lists/$name", "screenreader/src/phone/assets/word_lists/$name")
           .map(::File)
           .first { it.exists() }
       return file.bufferedReader().use { WordList.read(it, language) }

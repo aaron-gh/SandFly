@@ -38,7 +38,7 @@ import androidx.recyclerview.widget.RecyclerView
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.TalkBackSubSettings
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity.SandFlySubSettings
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
@@ -391,7 +391,7 @@ object SettingsSearch {
     val args = Bundle(entry.args)
     entry.key?.let { args.putString(ARG_FOUND_KEY, it) }
     fragment.startActivity(
-      Intent(fragment.requireContext(), TalkBackSubSettings::class.java)
+      Intent(fragment.requireContext(), SandFlySubSettings::class.java)
         .putExtra(FRAGMENT_NAME, entry.screen)
         .putExtra(FRAGMENT_ARGS, args)
     )

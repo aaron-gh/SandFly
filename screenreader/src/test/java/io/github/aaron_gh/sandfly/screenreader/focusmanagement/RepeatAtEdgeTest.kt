@@ -21,7 +21,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
 import io.github.aaron_gh.sandfly.utils.Filter
@@ -49,7 +49,7 @@ import org.robolectric.util.ReflectionHelpers
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class RepeatAtEdgeTest {
-  private lateinit var service: TalkBackService
+  private lateinit var service: SandFlyService
   private lateinit var processor: FocusProcessorForLogicalNavigation
   private val focused =
     AccessibilityNodeInfoCompat(AccessibilityNodeInfo.obtain()).apply { isVisibleToUser = true }
@@ -57,7 +57,7 @@ class RepeatAtEdgeTest {
 
   @Before
   fun setUp() {
-    service = Robolectric.buildService(TalkBackService::class.java).get()
+    service = Robolectric.buildService(SandFlyService::class.java).get()
     FormFactorUtils.initialize(service)
     val monitor =
       object : AccessibilityFocusMonitor(service, null, null) {

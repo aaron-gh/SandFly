@@ -41,8 +41,8 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService.GestureDetectionState;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService.GestureDetectionState;
 import io.github.aaron_gh.sandfly.screenreader.UserInterface.UserInputEventListener;
 import io.github.aaron_gh.sandfly.screenreader.WebActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.helper.FocusActorHelper;
@@ -213,17 +213,17 @@ public class FocusActor implements UserInputEventListener {
       return false;
     }
     int displayId = AccessibilityWindowInfoUtils.getDisplayId(focus.getWindow());
-    if (service instanceof TalkBackService talkBack
+    if (service instanceof SandFlyService sandFly
         && PassThroughTouch.isSupported()
         && displayId == Display.DEFAULT_DISPLAY
-        && !PassThroughTouch.isLockedElsewhere(talkBack)) {
+        && !PassThroughTouch.isLockedElsewhere(sandFly)) {
       Rect bounds = new Rect();
       focus.getBoundsInScreen(bounds);
-      if (PassThroughTouch.visibleCentre(talkBack, bounds) == null) {
+      if (PassThroughTouch.visibleCentre(sandFly, bounds) == null) {
         return false;
       }
       pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
-      boolean tapped = PassThroughTouch.tap(talkBack, bounds);
+      boolean tapped = PassThroughTouch.tap(sandFly, bounds);
       noteActivation("Activate with a tap on the screen", focus, tapped);
       return tapped;
     }

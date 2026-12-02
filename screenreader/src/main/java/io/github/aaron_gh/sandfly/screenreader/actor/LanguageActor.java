@@ -24,7 +24,7 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService.SpeechLanguage;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService.SpeechLanguage;
 import io.github.aaron_gh.sandfly.utils.StringUtils;
 import io.github.aaron_gh.sandfly.utils.ValueSteps;
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
@@ -106,26 +106,26 @@ public class LanguageActor {
     // sub applications in TTS. Once configured, voices (and subsequently languages) will be the
     // superset of both applications. If tts configured, we'll need to ensure that the
     // languages are filtered by application. Otherwise, we'll default to the original logic.
-    Set<Locale> languagesAvailableTalkback = actorState.getSpeechState().getLanguages("TALKBACK");
+    Set<Locale> languagesAvailableSandFly = actorState.getSpeechState().getLanguages("TALKBACK");
     Set<Locale> languagesAvailableSelectToSpeak =
-        (languagesAvailableTalkback != null)
+        (languagesAvailableSandFly != null)
             ? null
             : actorState.getSpeechState().getLanguages("SELECT_TO_SPEAK");
 
     // If both are null, we are not tts configured, so use the original method instead.
-    if (languagesAvailableTalkback == null && languagesAvailableSelectToSpeak == null) {
-      languagesAvailableTalkback = actorState.getSpeechState().getLanguages();
+    if (languagesAvailableSandFly == null && languagesAvailableSelectToSpeak == null) {
+      languagesAvailableSandFly = actorState.getSpeechState().getLanguages();
     }
 
-    if (languagesAvailableTalkback == null) {
+    if (languagesAvailableSandFly == null) {
       return false;
     }
     // The item is "Reset" means using system language.
-    languagesAvailableTalkback.add(null);
+    languagesAvailableSandFly.add(null);
 
-    LogUtils.v(TAG, "Installed languages: " + languagesAvailableTalkback);
-    if (languagesAvailableTalkback.size() >= 3) {
-      installLanguages = languagesAvailableTalkback;
+    LogUtils.v(TAG, "Installed languages: " + languagesAvailableSandFly);
+    if (languagesAvailableSandFly.size() >= 3) {
+      installLanguages = languagesAvailableSandFly;
       return true;
     }
 

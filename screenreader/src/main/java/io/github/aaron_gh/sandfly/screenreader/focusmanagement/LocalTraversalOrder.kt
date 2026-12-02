@@ -74,7 +74,7 @@ import java.util.function.Supplier
  * steps were answered here, those steps are checked against it: [MismatchException] is thrown if
  * one differs, for the navigation to be done again.
  *
- * Filter logcat by the "BacktalkLocalOrder" tag in debug builds to see how often it answers.
+ * Filter logcat by the "SandFlyLocalOrder" tag in debug builds to see how often it answers.
  */
 class LocalTraversalOrder
 private constructor(
@@ -604,7 +604,7 @@ private constructor(
   }
 
   companion object {
-    private const val TAG = "BacktalkLocalOrder"
+    private const val TAG = "SandFlyLocalOrder"
 
     /** The class names of the views that hold Jetpack Compose content. */
     private const val COMPOSE_VIEW = "androidx.compose.ui.platform.ComposeView"

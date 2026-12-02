@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.keyboard;
 import android.content.Context;
 import android.content.SharedPreferences;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkBackSharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlySharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,10 +41,10 @@ public class KeyComboPersister {
     prefs
         .edit()
         .putLong(
-            TalkBackSharedPreferencesUtils.getKeyForKeyComboCode(this.keyPrefix, key),
+            SandFlySharedPreferencesUtils.getKeyForKeyComboCode(this.keyPrefix, key),
             keyCombo.getKeyComboCode())
         .putBoolean(
-            TalkBackSharedPreferencesUtils.getKeyForTriggerModifierUsed(
+            SandFlySharedPreferencesUtils.getKeyForTriggerModifierUsed(
                 this.keyPrefix, key, FeatureFlagReader.enableBrowseMode(context)),
             keyCombo.isTriggerModifierUsed())
         .apply();
@@ -53,22 +53,22 @@ public class KeyComboPersister {
   public void remove(String key) {
     prefs
         .edit()
-        .remove(TalkBackSharedPreferencesUtils.getKeyForKeyComboCode(this.keyPrefix, key))
+        .remove(SandFlySharedPreferencesUtils.getKeyForKeyComboCode(this.keyPrefix, key))
         .remove(
-            TalkBackSharedPreferencesUtils.getKeyForTriggerModifierUsed(
+            SandFlySharedPreferencesUtils.getKeyForTriggerModifierUsed(
                 this.keyPrefix, key, FeatureFlagReader.enableBrowseMode(context)))
         .apply();
   }
 
   public boolean contains(String key) {
     return prefs.contains(
-        TalkBackSharedPreferencesUtils.getKeyForKeyComboCode(this.keyPrefix, key));
+        SandFlySharedPreferencesUtils.getKeyForKeyComboCode(this.keyPrefix, key));
   }
 
   /** Returns the saved keys that start with {@code start}. */
   public List<String> keysStartingWith(String start) {
-    String codeSuffix = TalkBackSharedPreferencesUtils.getKeyForKeyComboCode(null, "");
-    String keyStart = TalkBackSharedPreferencesUtils.getKeyForKeyComboCode(keyPrefix, start);
+    String codeSuffix = SandFlySharedPreferencesUtils.getKeyForKeyComboCode(null, "");
+    String keyStart = SandFlySharedPreferencesUtils.getKeyForKeyComboCode(keyPrefix, start);
     keyStart = keyStart.substring(0, keyStart.length() - codeSuffix.length());
     List<String> keys = new ArrayList<>();
     for (String prefKey : prefs.getAll().keySet()) {
@@ -88,13 +88,13 @@ public class KeyComboPersister {
 
   public Long getKeyComboCode(String key) {
     return prefs.getLong(
-        TalkBackSharedPreferencesUtils.getKeyForKeyComboCode(this.keyPrefix, key),
+        SandFlySharedPreferencesUtils.getKeyForKeyComboCode(this.keyPrefix, key),
         KeyComboModel.KEY_COMBO_CODE_UNASSIGNED);
   }
 
   private boolean getTriggerModifierUsed(String key) {
     return prefs.getBoolean(
-        TalkBackSharedPreferencesUtils.getKeyForTriggerModifierUsed(
+        SandFlySharedPreferencesUtils.getKeyForTriggerModifierUsed(
             this.keyPrefix, key, FeatureFlagReader.enableBrowseMode(context)),
         true);
   }

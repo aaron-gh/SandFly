@@ -24,7 +24,7 @@ import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -97,7 +97,7 @@ class MessageEnterKeys(private val context: Context) {
     // A Send button drawn by the app, such as blindGram's for a voice message being recorded, may
     // not take the accessibility click: it is tapped instead.
     val bounds = Rect().also(button::getBoundsInScreen)
-    val tapped = service is TalkBackService && PassThroughTouch.tap(service, bounds)
+    val tapped = service is SandFlyService && PassThroughTouch.tap(service, bounds)
     LogUtils.e(TAG, "Send key tapped the Send button on screen in %s: %s", packageName, tapped)
     return tapped
   }

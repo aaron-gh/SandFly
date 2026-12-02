@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">Kopiere alle elementer på skjermen som tekst, for å skrive skript</string>
     <string name="script_inspect_clip_label">Elementdetaljer</string>
     <string name="summary_inspect_item_menu">Vis detaljer om elementet som sist var i fokus, for å skrive skript og makroer</string>
-    <string name="script_keys_backtalk_modifier">SandFly-modifikatortast</string>
+    <string name="script_keys_sandfly_modifier">SandFly-modifikatortast</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, deretter <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Kommandoer</string>
     <string name="script_commands_summary">Bevegelser og taster i et kjørende skript går foran SandFlys. Slå av skriptets for å beholde SandFlys.</string>

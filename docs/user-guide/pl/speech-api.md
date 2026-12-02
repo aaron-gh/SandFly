@@ -55,7 +55,7 @@ Aplikacje bez tej deklaracji nie mogą odczytywać tekstu na ekranie blokady. Li
 
 ## Połączenie z usługą {#binding-to-the-service}
 
-To najbardziej niezawodna metoda i działa we wszystkich wersjach Androida obsługiwanych przez SandFly. Skopiuj plik `talkback/src/main/aidl/io/github/aaron_gh/sandfly/speech/ISpeechControl.aidl` do aplikacji, zachowując pakiet `io.github.aaron_gh.sandfly.speech`. Połącz się z usługą:
+To najbardziej niezawodna metoda i działa we wszystkich wersjach Androida obsługiwanych przez SandFly. Skopiuj plik `screenreader/src/main/aidl/io/github/aaron_gh/sandfly/speech/ISpeechControl.aidl` do aplikacji, zachowując pakiet `io.github.aaron_gh.sandfly.speech`. Połącz się z usługą:
 
 ```kotlin
 val intent =

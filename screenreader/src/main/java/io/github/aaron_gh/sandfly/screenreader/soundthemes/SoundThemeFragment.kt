@@ -32,7 +32,7 @@ import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferen
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.IOException
 import java.util.concurrent.ExecutorService
@@ -43,7 +43,7 @@ import java.util.concurrent.Executors
  * describing, saving, uploading or removing it. The settings and sounds of a theme that isn't in use
  * are changed in the theme, and the theme in use stays as it is.
  */
-class SoundThemeFragment : TalkbackBaseFragment() {
+class SoundThemeFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
   private var themeId = ""
   private val executor: ExecutorService = Executors.newSingleThreadExecutor()

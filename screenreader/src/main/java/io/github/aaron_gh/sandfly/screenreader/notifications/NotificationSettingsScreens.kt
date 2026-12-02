@@ -36,7 +36,7 @@ import androidx.preference.Preference
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationList
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
 import java.util.Calendar
@@ -124,7 +124,7 @@ internal object NotificationChoices {
  * shows formats and times, and connects the notification listener when a setting needs it.
  */
 abstract class NotificationXmlFragment(@XmlRes xml: Int, @StringRes private val title: Int) :
-  TalkbackBaseFragment(xml) {
+  SandFlyBaseFragment(xml) {
   protected lateinit var prefs: SharedPreferences
 
   private val listener =

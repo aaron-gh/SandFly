@@ -27,7 +27,7 @@ import java.util.Properties;
  *
  * <p>To use: create a Properties file called debug.properties on the host machine that conforms to
  * the Java Properties spec, then adb push the file to the location
- * /data/data/TALKBACK_PACKAGE/files/debug.properties, where TALKBACK_PACKAGE is the package name of
+ * /data/data/SANDFLY_PACKAGE/files/debug.properties, where SANDFLY_PACKAGE is the package name of
  * the TalkBack app.
  */
 public class DebugProperties {

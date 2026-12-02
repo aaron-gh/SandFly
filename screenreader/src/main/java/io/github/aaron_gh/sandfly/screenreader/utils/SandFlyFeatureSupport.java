@@ -23,8 +23,8 @@ import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 
 /** Methods to check whether to support talkback features. */
-public class TalkbackFeatureSupport {
-  private TalkbackFeatureSupport() {}
+public class SandFlyFeatureSupport {
+  private SandFlyFeatureSupport() {}
 
   /** Returns {@code true} if devices support text suggestion feature. */
   public static boolean supportTextSuggestion() {
@@ -74,7 +74,7 @@ public class TalkbackFeatureSupport {
     return FormFactorUtils.isAndroidWear();
   }
 
-  public static boolean supportTalkBackExitBanner(Context context) {
+  public static boolean supportSandFlyExitBanner(Context context) {
     if (FormFactorUtils.isAndroidWear()
         || FormFactorUtils.isAndroidTv()
         || FormFactorUtils.isAndroidAuto()

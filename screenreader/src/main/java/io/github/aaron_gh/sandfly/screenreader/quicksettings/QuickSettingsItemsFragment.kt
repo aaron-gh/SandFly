@@ -29,7 +29,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
@@ -41,7 +41,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
  * down and Remove accessibility actions, which a double tap also offers. Add control, Add app tile
  * and Add system tile list what isn't in the panel yet.
  */
-class QuickSettingsItemsFragment : TalkbackBaseFragment() {
+class QuickSettingsItemsFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
   private lateinit var controls: QuickControls
   private var appTiles: Map<ComponentName, AppTile> = emptyMap()

@@ -49,7 +49,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
@@ -108,7 +108,7 @@ class ActionRow(context: Context) : Preference(context) {
   }
 }
 
-abstract class NotificationCodeFragment(@StringRes private val title: Int) : TalkbackBaseFragment() {
+abstract class NotificationCodeFragment(@StringRes private val title: Int) : SandFlyBaseFragment() {
   protected lateinit var prefs: SharedPreferences
   protected val settings: NotificationSettings
     get() = NotificationSettings.read(prefs)

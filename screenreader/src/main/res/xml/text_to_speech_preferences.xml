@@ -15,7 +15,7 @@
     <io.github.aaron_gh.sandfly.screenreader.preference.base.SpeechRatePreference
         android:defaultValue="@integer/pref_speech_rate_default_int"
         android:key="@string/pref_speech_rate_seekbar_key_int"
-        android:title="@string/title_pref_talkback_speech_rate" />
+        android:title="@string/title_pref_sandfly_speech_rate" />
     <ListPreference
         android:defaultValue="0"
         android:key="pref_speech_rate_step"

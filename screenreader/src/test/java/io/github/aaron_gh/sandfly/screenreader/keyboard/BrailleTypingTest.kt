@@ -25,7 +25,7 @@ import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker
 import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo
@@ -107,7 +107,7 @@ class BrailleTypingTest {
     val connection = BaseInputConnection(View(context), true)
     val info = EditorInfo().apply { inputType = InputType.TYPE_CLASS_TEXT }
     val speaker =
-      object : TalkBackSpeaker {
+      object : SandFlySpeaker {
         override fun speak(text: CharSequence, delayMs: Int, speakOptions: SpeakOptions) {
           said += text.toString()
         }

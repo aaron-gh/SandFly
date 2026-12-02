@@ -20,7 +20,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiFailure
@@ -395,7 +395,7 @@ class Translator(context: Context) {
         SpeechController.SpeakOptions.create()
           .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
           .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL or FeedbackItem.FLAG_NO_HISTORY)
-      TalkBackService.getInstance()?.speechController?.speak(message, EVENT_ID_UNTRACKED, options)
+      SandFlyService.getInstance()?.speechController?.speak(message, EVENT_ID_UNTRACKED, options)
     }
   }
 }

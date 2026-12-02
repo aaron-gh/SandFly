@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Keď je aplikácia SandFly zapnutá, poskytuje hovorenú spätnú väzbu, aby ste mohli používať zariadenie bez pozerania na obrazovku. Môže to byť užitočné pre nevidiacich alebo slabozrakých.\n\nNavigácia pomocou aplikácie SandFly:\n• potiahnutím doľava alebo doprava prechádzate medzi položkami,\n• dvojitým klepnutím položku aktivujete,\n• zobrazenie posuniete presunutím dvoch prstov.\n\nPostup zapnutia aplikácie SandFly:\n• klepnite na prepínač. Zobrazí sa obrys. Dvakrát klepnite na prepínač.\n• V správe s potvrdením klepnite na OK. Potom dvakrát klepnite na OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Keď je funkcia SandFly zapnutá, poskytuje hovorenú spätnú väzbu, aby ste mohli zariadenie ovládať aj bez pozerania na obrazovku. Funkcia SandFly je určená pre ľudí, ktorí majú ťažkosti s pozeraním na obrazovku.<br><br><b>Ako funkciu SandFly používať</b><br>• Potiahnutím doprava alebo doľava prechádzajte medzi položkami.<br>• Dvojitým klepnutím aktivujte položku<br>• Posúvajte obsah ťahaním dvoma prstami.<br><b>Ako funkciu SandFly vypnúť</b><br>1. Klepnite v Nastaveniach na <b>Použiť funkciu SandFly</b>. Zobrazí sa obrys. Dvakrát naň klepnite.<br>2. Prejdite na potvrdzovaciu správu a klepnite na <b>Ukončiť</b>. Zobrazí sa obrys. Dvakrát naň klepnite.]]></string>
-  <string name="talkback_service_summary">Používajte čítačku obrazovky, ktorá prečíta položky nahlas</string>
-  <string name="talkback_preferences_title">Nastavenia aplikácie SandFly</string>
+  <string name="sandfly_service_description">Keď je aplikácia SandFly zapnutá, poskytuje hovorenú spätnú väzbu, aby ste mohli používať zariadenie bez pozerania na obrazovku. Môže to byť užitočné pre nevidiacich alebo slabozrakých.\n\nNavigácia pomocou aplikácie SandFly:\n• potiahnutím doľava alebo doprava prechádzate medzi položkami,\n• dvojitým klepnutím položku aktivujete,\n• zobrazenie posuniete presunutím dvoch prstov.\n\nPostup zapnutia aplikácie SandFly:\n• klepnite na prepínač. Zobrazí sa obrys. Dvakrát klepnite na prepínač.\n• V správe s potvrdením klepnite na OK. Potom dvakrát klepnite na OK.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Keď je funkcia SandFly zapnutá, poskytuje hovorenú spätnú väzbu, aby ste mohli zariadenie ovládať aj bez pozerania na obrazovku. Funkcia SandFly je určená pre ľudí, ktorí majú ťažkosti s pozeraním na obrazovku.<br><br><b>Ako funkciu SandFly používať</b><br>• Potiahnutím doprava alebo doľava prechádzajte medzi položkami.<br>• Dvojitým klepnutím aktivujte položku<br>• Posúvajte obsah ťahaním dvoma prstami.<br><b>Ako funkciu SandFly vypnúť</b><br>1. Klepnite v Nastaveniach na <b>Použiť funkciu SandFly</b>. Zobrazí sa obrys. Dvakrát naň klepnite.<br>2. Prejdite na potvrdzovaciu správu a klepnite na <b>Ukončiť</b>. Zobrazí sa obrys. Dvakrát naň klepnite.]]></string>
+  <string name="sandfly_service_summary">Používajte čítačku obrazovky, ktorá prečíta položky nahlas</string>
+  <string name="sandfly_preferences_title">Nastavenia aplikácie SandFly</string>
   <string name="tts_preferences_title">Prevod textu na reč</string>
   <string name="language_options">Jazyky</string>
   <string name="spoken_language">Hovorený jazyk</string>
   <string name="actions">Akcie</string>
   <string name="system_actions">Systémové akcie</string>
-  <string name="talkback_preferences_subtitle">Verzia %1$s</string>
+  <string name="sandfly_preferences_subtitle">Verzia %1$s</string>
   <string name="label_manager_summary_title">Správa vlastných štítkov</string>
   <string name="label_manager_package_title">Správa štítkov aplikácie %1$s</string>
   <string name="manage_label">Spravovať štítok</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Rozšírené nastavenia</string>
   <string name="title_pref_show_exit_watermark">Zobrazovať pokyny, ako vypnúť SandFly</string>
   <string name="summary_pref_show_exit_watermark">Keď sa SandFly zapne, zobrazí sa, ako ho vypnúť</string>
-  <string name="talkback_exit_watermark_text">Aplikácia SandFly je zapnutá. Ak ju chcete vypnúť, pridržte päť sekúnd dva prsty na obrazovke. Zobrazovanie tejto správy zastavíte v ponuke SandFly, ktorú otvoríte klepnutím troma prstami.</string>
-  <string name="talkback_exit_watermark_hint_text">Zobrazuje sa banner s informáciou, že aplikácia SandFly je zapnutá. Ak chcete SandFly vypnúť, pridržte päť sekúnd dva prsty na obrazovke. Ak chcete tento banner odstrániť, prejdite do nastavení aplikácie SandFly.</string>
+  <string name="sandfly_exit_watermark_text">Aplikácia SandFly je zapnutá. Ak ju chcete vypnúť, pridržte päť sekúnd dva prsty na obrazovke. Zobrazovanie tejto správy zastavíte v ponuke SandFly, ktorú otvoríte klepnutím troma prstami.</string>
+  <string name="sandfly_exit_watermark_hint_text">Zobrazuje sa banner s informáciou, že aplikácia SandFly je zapnutá. Ak chcete SandFly vypnúť, pridržte päť sekúnd dva prsty na obrazovke. Ak chcete tento banner odstrániť, prejdite do nastavení aplikácie SandFly.</string>
   <string name="reset_gesture_settings_title">Resetovať nastavenia gest</string>
   <string name="one_finger_gestures_title">1 prst</string>
   <string name="one_finger_back_forth_gestures_title">1 prst tam a späť</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Zobraziť zoznam odkazov</string>
   <string name="keycombo_menu_other_show_control_list">Zobraziť zoznam ovládacích prvkov</string>
   <string name="keycombo_menu_other_show_table_list">Zobraziť zoznam tabuliek</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Zobraziť ponuku SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Zobraziť ponuku SandFly</string>
   <string name="keycombo_menu_other_custom_actions">Zobraziť akcie</string>
   <string name="keycombo_menu_other_language_options">Zobraziť nainštalované jazyky</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Skopírovať poslednú vyslovenú frázu</string>
   <string name="keycombo_menu_other_open_tts_settings">Otvoriť nastavenia prevodu textu na reč</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Otvoriť nastavenia aplikácie SandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Otvoriť nastavenia aplikácie SandFly</string>
   <string name="keycombo_menu_other_report_issue">Odoslať spätnú väzbu</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Cyklovať zvukovú odozvu pri písaní</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Zobraziť zoznam klávesových skratiek</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Poradie podrobností položky</string>
   <string name="pref_time_feedback_format_title">Formát času</string>
   <string name="title_pref_latency_reduction">Zníženie oneskorenia</string>
-  <string name="talkback_latency_reduction_summary">SandFly reaguje rýchlejšie po dotyku obrazovky</string>
+  <string name="sandfly_latency_reduction_summary">SandFly reaguje rýchlejšie po dotyku obrazovky</string>
   <string name="summary_pref_intonation">Vyslovovať odstránené písmená vyšším hlasom</string>
   <string name="title_pref_brailledisplay">Braillovský displej</string>
   <string name="title_pref_brailleime">Braillovská klávesnica</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Oneskorenie označovania pri písaní</string>
   <string name="message_pref_touch_explore_latency">Kratšie oneskorenie spôsobí, že SandFly začne hovoriť skôr, keď sa dotknete klávesnice.\n\nVyberte oneskorenie</string>
   <string name="title_pref_touch_focus_timeout">Oneskorenie označovania</string>
-  <string name="title_pref_talkback_gesture_detection">Správa gest v aplikácii SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Ak chcete dané nastavenie aktivovať, vypnite a znova zapnite SandFly.</string>
+  <string name="title_pref_sandfly_gesture_detection">Správa gest v aplikácii SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Ak chcete dané nastavenie aktivovať, vypnite a znova zapnite SandFly.</string>
   <string name="title_pref_auto_image_captioning">Automatické opisy</string>
   <string name="title_pref_gemini_settings">Nastavenia Gemini</string>
   <string name="title_pref_gemini_enabled">Hlasové príkazy Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Upozornenia</string>
   <string name="shortcut_quick_settings">Rýchle nastavenia</string>
   <string name="shortcut_show_custom_actions">Zobraziť vlastné akcie</string>
-  <string name="shortcut_talkback_breakout">Otvoriť ponuku SandFly</string>
+  <string name="shortcut_sandfly_breakout">Otvoriť ponuku SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">Pozastaviť alebo obnoviť reč</string>
   <string name="shortcut_toggle_voice_feedback">Zapnúť alebo vypnúť reč</string>
   <string name="shortcut_read_from_top">Čítať zhora</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktivovať</string>
   <string name="shortcut_perform_double_click_action">Dvakrát kliknúť</string>
   <string name="shortcut_perform_long_click_action">Pridržať</string>
-  <string name="talkback_menu_title">Ponuka SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Po dokončení nastavenia alebo odomknutí zariadenia sú k dispozícii ďalšie možnosti ponuky</string>
-  <string name="talkback_menu_title_content_description">Ponuka SandFly. Potiahnutím doprava preskúmate možnosti v ponuke SandFly.\n\nK návodu sa vrátite potiahnutím dvoma prstami doľava alebo doprava od okraja obrazovky.</string>
+  <string name="sandfly_menu_title">Ponuka SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Po dokončení nastavenia alebo odomknutí zariadenia sú k dispozícii ďalšie možnosti ponuky</string>
+  <string name="sandfly_menu_title_content_description">Ponuka SandFly. Potiahnutím doprava preskúmate možnosti v ponuke SandFly.\n\nK návodu sa vrátite potiahnutím dvoma prstami doľava alebo doprava od okraja obrazovky.</string>
   <string name="shortcut_show_language_options">Zmeniť hovorený jazyk</string>
   <string name="shortcut_select_next_setting">Ďalší ovládací prvok čítania</string>
   <string name="shortcut_select_previous_setting">Predchádzajúci ovládací prvok čítania</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Priame vyhľadávanie</string>
   <string name="title_show_voice_commands">Hlasové príkazy</string>
   <string name="title_show_keyboard_shortcuts">Klávesové skratky</string>
-  <string name="talkback_show_talkback_settings">Nastavenia aplikácie SandFly</string>
+  <string name="sandfly_show_sandfly_settings">Nastavenia aplikácie SandFly</string>
   <string name="title_show_braille_display_settings">Nastavenia braillovského displeja</string>
   <string name="title_granularity_default">Predvolená navigácia</string>
   <string name="title_action_dismiss">Odmietnuť</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Skrytie obrazovky, aby ju na verejných miestach nevideli ostatní. Po skrytí obrazovky ju môžete vrátiť do bežného stavu.</string>
   <string name="summary_control_speak_time">Vyberte, či sa bude hlásiť čas, keď zapnete obrazovku</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Otvoriť zoznam klávesových skratiek</string>
-  <string name="summary_talkback_preferences">Otvorenie nastavení aplikácie SandFly</string>
+  <string name="summary_sandfly_preferences">Otvorenie nastavení aplikácie SandFly</string>
   <string name="summary_braile_display_preferences">Otvoriť nastavenia braillovského displeja</string>
   <string name="summary_system_actions">Prejsť do všetkých aplikácií a rýchlych nastavení</string>
   <string name="summary_tts_settings">Otvorenie nastavení prevodu textu na reč</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Kratšie oneskorenie spôsobí, že SandFly začne hovoriť skôr, keď sa dotknete obrazovky</string>
   <string name="message_pref_typing_method_prefix">Ak chcete zaistiť čo najkratšie oneskorenie pri písaní, vyberte „Pridržaním prsta vyberte kláves, potom ho zdvihnite“</string>
   <string name="message_pref_typing_method_postfix">Písať môžete kedykoľvek aj pomocou rozdeleného klepnutia. Ak to chcete urobiť, vyberte ľubovoľný kláves, pridržte na ňom prst a iným prstom klepnite na obrazovku.</string>
-  <string name="title_pref_talkback_speech_rate">Rýchlosť reči</string>
+  <string name="title_pref_sandfly_speech_rate">Rýchlosť reči</string>
   <string name="title_pref_selector_adjustable_widget_slider">Upraviť posúvač</string>
   <string name="title_pref_selector_typo_granularity">Jazyková korektúra</string>
   <string name="hint_no_typo_found">Nenašiel sa žiadny preklep.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Vyhľadajte odkazy</string>
   <string name="screen_search_hint_type_search_controls">Vyhľadajte ovládacie prvky</string>
   <string name="screen_search_hint_type_search_tables">Vyhľadajte tabuľky</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Kanál upozornení funkcie SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Kanál upozornení funkcie SandFly</string>
   <string name="speech_pitch_maximum">Najvyšší hlas</string>
   <string name="speech_pitch_minimum">Najnižší hlas</string>
   <string name="reset_speech_rate_and_pitch">Obnovenie rýchlosti reči a výšky hlasu</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Po obrazovke sa môžete pohybovať pomocou kruhového tlačidla so šípkami v hornej časti diaľkového ovládania. Ak chcete niektorú položku vybrať, stlačte stred tlačidla so šípkami v hornej časti diaľkového ovládania.\n\nV druhom rade vľavo je tlačidlo Späť. Napravo je tlačidlo hlasového Asistenta.\n\nV treťom rade vľavo je tlačidlo plochy. Napravo je tlačidlo na vypnutie zvuku.\n\nV štvrtom rade vľavo je skratka aktivujúca YouTube. Napravo je skratka aktivujúca Netflix.\n\nv dolnom rade sú dve malé tlačidlá. Ľavé je vypínač. Pravým otvoríte ponuku vstupu televízora.\n\nTlačidlá hlasitosti sú na pravej strane diaľkového ovládania.\n\nPokračujte stlačením tlačidla Vybrať.</string>
   <string name="tv_training_shortcut_step_title">Skratka aktivujúca SandFly</string>
   <string name="tv_training_shortcut_step_summary">Ak chcete získať prístup k skratke aktivujúcej SandFly, stlačte tlačidlo so šípkou nadol súčasne s tlačidlom Späť a tri sekundy ich držte. Týmto SandFly zapnete alebo vypnete.\n\nK tejto skratke máte prístup aj v nastaveniach televízora.\n\nPokračujte stlačením tlačidla Vybrať.</string>
-  <string name="new_feature_in_talkback_title">Nové funkcie v aplikácii SandFly</string>
+  <string name="new_feature_in_sandfly_title">Nové funkcie v aplikácii SandFly</string>
   <string name="exit_tutorial_title">Je kontrola dokončená?</string>
   <string name="exit_tutorial_content">K návodu sa môžete kedykoľvek vrátiť v nastaveniach aplikácie SandFly.</string>
   <string name="exit_onboarding_content">K novým funkciám sa môžete kedykoľvek vrátiť v nastaveniach aplikácie SandFly.</string>
   <string name="keep_reviewing_tutorial_button">Pokračovať v kontrole</string>
-  <string name="welcome_to_updated_talkback_title">Vitajte v aktualizovanej aplikácii SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Vitajte v aktualizovanej aplikácii SandFly</string>
   <string name="navigation_heading">Navigácia</string>
   <string name="setting_selector_heading">Ovládanie čítania</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Ak chcete vo videoaplikácii alebo v hudobnej aplikácii pozastaviť alebo spustiť prehrávanie médií, dvakrát klepnite dvoma prstami. Vyskúšajte to.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Klepnutím zistíte, ako vám nové gestá urýchlia používanie aplikácie SandFly.</string>
   <string name="dump_node_tree_description">Strom uzlov bol vytlačený do denníkov.</string>
   <string name="report_gesture_description">Tu sú nedávno vykonané gestá. Nahláste, ktoré je nesprávne, a čo ste očakávali.</string>
-  <string name="update_welcome_talkback_16.1">V rámci tejto aktualizácie aplikácie SandFly je teraz k dispozícii podpora funkcie Opísať obrazovku vo viacerých jazykoch a ďalšie zlepšenia kvality uľahčujúce používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nTieto informácie si môžete neskôr pozrieť v sekcii Nastavenia aplikácie SandFly &gt; Nové funkcie v aplikácii SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">V rámci tejto aktualizácie aplikácie SandFly je teraz k dispozícii podpora funkcie Opísať obrazovku vo viacerých jazykoch a ďalšie zlepšenia kvality uľahčujúce používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nAk si budete chcieť tieto informácie pozrieť neskôr, prejdite do sekcie Nastavenia aplikácie SandFly a vyberte Nové funkcie v aplikácii SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">V rámci tejto aktualizácie aplikácie SandFly je teraz k dispozícii podpora funkcie Opísať obrazovku vo viacerých jazykoch a ďalšie zlepšenia kvality uľahčujúce používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nTieto informácie si môžete neskôr pozrieť v sekcii Nastavenia aplikácie SandFly &gt; Nové funkcie v aplikácii SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">V rámci tejto aktualizácie aplikácie SandFly je teraz k dispozícii podpora funkcie Opísať obrazovku vo viacerých jazykoch a ďalšie zlepšenia kvality uľahčujúce používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nAk si budete chcieť tieto informácie pozrieť neskôr, prejdite do sekcie Nastavenia aplikácie SandFly a vyberte Nové funkcie v aplikácii SandFly.</string>
   <string name="shortcut_for_dictation_title">Skratka pre hlasové zadávanie</string>
   <string name="shortcut_for_dictation_content">Keď používate klávesnicu Gboard, môžete teraz dvojitým klepnutím dvoma prstami spustiť alebo zastaviť hlasové zadávanie.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Farby dokážu zaplniť a oživiť obrazovku
 &lt;br&gt;v odtieňoch od &lt;font color=\"#db372d\"&gt;ohnivočervenej&lt;/font&gt; až po &lt;font color=\"#128937\"&gt;jemnú sýtozelenú&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Po tejto aktualizácii aplikácie SandFly máte k dispozícii novú zlepšenú mapu klávesov pre fyzické klávesnice, podporu oznamovania formátu textu a prepracované rozloženie nastavení spolu s ďalšími zlepšeniami, ktoré uľahčujú používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nTieto informácie si môžete neskôr pozrieť v sekcii Nastavenia aplikácie SandFly &gt; Nové funkcie v aplikácii SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Po tejto aktualizácii aplikácie SandFly máte k dispozícii novú zlepšenú mapu klávesov pre fyzické klávesnice, podporu oznamovania formátu textu a prepracované rozloženie nastavení spolu s ďalšími zlepšeniami, ktoré uľahčujú používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nTieto informácie si môžete neskôr pozrieť tak, že prejdete v aplikácii SandFly do nastavení a vyberiete Nové funkcie v aplikácii SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Po tejto aktualizácii aplikácie SandFly máte k dispozícii novú zlepšenú mapu klávesov pre fyzické klávesnice, podporu oznamovania formátu textu a prepracované rozloženie nastavení spolu s ďalšími zlepšeniami, ktoré uľahčujú používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nTieto informácie si môžete neskôr pozrieť v sekcii Nastavenia aplikácie SandFly &gt; Nové funkcie v aplikácii SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Po tejto aktualizácii aplikácie SandFly máte k dispozícii novú zlepšenú mapu klávesov pre fyzické klávesnice, podporu oznamovania formátu textu a prepracované rozloženie nastavení spolu s ďalšími zlepšeniami, ktoré uľahčujú používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nTieto informácie si môžete neskôr pozrieť tak, že prejdete v aplikácii SandFly do nastavení a vyberiete Nové funkcie v aplikácii SandFly.</string>
   <string name="new_settings_layout_title">Nové rozloženie nastavení</string>
   <string name="new_settings_layout_text">Skupiny nastavení boli aktualizované, aby sa funkcie dali ľahšie nájsť. K dispozícii sú aj nové kategórie nastavení, napríklad nastavenia klávesnice.</string>
   <string name="split_tap_everywhere_title">Rozdelené klepnutie všade</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Návod na používanie klávesnice</string>
   <string name="keyboard_tutorial_text">V aplikácii SandFly teraz nájdete návod na používanie klávesnice, pomocou ktorého sa môžete naučiť klávesové skratky a príkazy zlepšenej mapy klávesov pri používaní fyzickej klávesnice. Ak chcete získať prístup k návodu, prejdite do sekcie <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Návod</string>
-  <string name="welcome_to_talkback_title">Vitajte v aplikácii SandFly</string>
-  <string name="talkback_is_on">Aplikácia SandFly je zapnutá</string>
-  <string name="talkback_turn_off_description">SandFly predčítava obsah obrazovky a mení, ako navigácia funguje vo vašom zariadení. Ak chcete túto funkciu vypnúť, klepnite dvakrát na Vypnúť SandFly.</string>
-  <string name="turn_off_talkback">Vypnúť SandFly</string>
+  <string name="welcome_to_sandfly_title">Vitajte v aplikácii SandFly</string>
+  <string name="sandfly_is_on">Aplikácia SandFly je zapnutá</string>
+  <string name="sandfly_turn_off_description">SandFly predčítava obsah obrazovky a mení, ako navigácia funguje vo vašom zariadení. Ak chcete túto funkciu vypnúť, klepnite dvakrát na Vypnúť SandFly.</string>
+  <string name="turn_off_sandfly">Vypnúť SandFly</string>
   <string name="tap_again_to_turn_off">Vypnete opätovným klepnutím</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly predčítava obsah obrazovky a mení, ako navigácia funguje vo vašom zariadení. Ak to chcete vypnúť, vyberte položku Vypnúť SandFly alebo na ňu dvakrát klepnite.</string>
-  <string name="welcome_to_talkback_text">SandFly poskytuje hovorenú spätnú väzbu, pomocou ktorej môžete zariadenie ovládať aj bez pozerania sa na obrazovku. Aplikácia môže byť užitočná pre ľudí, ktorí dobre nevidia na obrazovku. \n\nAk ju chcete rýchlo zapnúť alebo vypnúť pomocou tlačidiel hlasitosti, môžete nastaviť skratku v sekcii Nastavenia aplikácie SandFly &gt; Skratka aktivujúca SandFly.\n\nKeď je aplikácia SandFly zapnutá, označená položka na obrazovke sa vysloví nahlas.\n\nPotiahnutím doprava prejdete na ďalšiu položku a potiahnutím doľava na predchádzajúcu.\n\nPotiahnite teraz doprava a nájdite tlačidlo Ďalej.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly poskytuje hovorenú spätnú väzbu, pomocou ktorej môžete zariadenie ovládať aj bez pozerania sa na obrazovku. Aplikácia môže byť užitočná pre ľudí, ktorí nevidia dobre obrazovku. \n\nAk ju chcete rýchlo zapnúť alebo vypnúť pomocou tlačidiel hlasitosti, môžete nastaviť skratku v sekcii Nastavenia aplikácie SandFly &gt; Skratka aplikácie SandFly.\n\nKeď je aplikácia SandFly zapnutá, označená položka na obrazovke je vyslovená nahlas.\n\nPotiahnutím doprava prejdete na ďalšiu položku a potiahnutím doľava na predchádzajúcu.\n\nPotiahnite teraz doprava a nájdite tak ďalšie tlačidlo.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Potiahnutím doprava vyhľadáte tlačidlo Ďalej.</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly predčítava obsah obrazovky a mení, ako navigácia funguje vo vašom zariadení. Ak to chcete vypnúť, vyberte položku Vypnúť SandFly alebo na ňu dvakrát klepnite.</string>
+  <string name="welcome_to_sandfly_text">SandFly poskytuje hovorenú spätnú väzbu, pomocou ktorej môžete zariadenie ovládať aj bez pozerania sa na obrazovku. Aplikácia môže byť užitočná pre ľudí, ktorí dobre nevidia na obrazovku. \n\nAk ju chcete rýchlo zapnúť alebo vypnúť pomocou tlačidiel hlasitosti, môžete nastaviť skratku v sekcii Nastavenia aplikácie SandFly &gt; Skratka aktivujúca SandFly.\n\nKeď je aplikácia SandFly zapnutá, označená položka na obrazovke sa vysloví nahlas.\n\nPotiahnutím doprava prejdete na ďalšiu položku a potiahnutím doľava na predchádzajúcu.\n\nPotiahnite teraz doprava a nájdite tlačidlo Ďalej.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly poskytuje hovorenú spätnú väzbu, pomocou ktorej môžete zariadenie ovládať aj bez pozerania sa na obrazovku. Aplikácia môže byť užitočná pre ľudí, ktorí nevidia dobre obrazovku. \n\nAk ju chcete rýchlo zapnúť alebo vypnúť pomocou tlačidiel hlasitosti, môžete nastaviť skratku v sekcii Nastavenia aplikácie SandFly &gt; Skratka aplikácie SandFly.\n\nKeď je aplikácia SandFly zapnutá, označená položka na obrazovke je vyslovená nahlas.\n\nPotiahnutím doprava prejdete na ďalšiu položku a potiahnutím doľava na predchádzajúcu.\n\nPotiahnite teraz doprava a nájdite tak ďalšie tlačidlo.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Potiahnutím doprava vyhľadáte tlačidlo Ďalej.</string>
   <string name="explore_by_touch_title">Prieskum presunutím prsta</string>
   <string name="explore_by_touch_text">Položku môžete označiť aj presunutím prsta po obrazovke.\n\nVyskúšajte to teraz klepnutím na obrazovku a presúvaním prsta smerom k ľavému dolnému rohu, dokým nenájdete tlačidlo Ďalej.</string>
   <string name="scrolling_title">Posun potiahnutím dvoma prstami nahor alebo nadol</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">pritom stlačte klávesy na zvýšenie a zníženie hlasitosti na bočnej strane zariadenia.</string>
   <string name="adjusting_volume_tail">O niekoľko sekúnd sa ozve nová hlasitosť dostupnosti.\n\nSkúste hlasitosť upraviť teraz.</string>
   <string name="menus_title">Používanie ponúk a ovládaní</string>
-  <string name="menus_talkback_menu_text">Ponuka SandFly zahŕňa nastavenia a ovládanie, ktoré môžete potrebovať pravidelne.\n\nOtvorte teraz ponuku SandFly klepnutím troma prstami na obrazovku.</string>
-  <string name="menus_talkback_menu_text_pre_r">Ponuka SandFly zahŕňa nastavenia a ovládanie, ktoré môžete potrebovať pravidelne.\n\nOtvorte teraz ponuku SandFly potiahnutím nadol a potom doprava.</string>
+  <string name="menus_sandfly_menu_text">Ponuka SandFly zahŕňa nastavenia a ovládanie, ktoré môžete potrebovať pravidelne.\n\nOtvorte teraz ponuku SandFly klepnutím troma prstami na obrazovku.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Ponuka SandFly zahŕňa nastavenia a ovládanie, ktoré môžete potrebovať pravidelne.\n\nOtvorte teraz ponuku SandFly potiahnutím nadol a potom doprava.</string>
   <string name="menus_selector_text">Tieto skratky vám môžu pomôcť rýchlo meniť nastavenia, napríklad prepnúť navigáciu zo znakov na slová alebo zmeniť rýchlosť reči aplikácie SandFly.\n\nAk chcete rýchlo zmeniť ovládanie čítania, potiahnite troma prstami doľava alebo doprava.\n\nPonuku SandFly a ovládanie čítania si môžete prispôsobiť neskôr v jej nastaveniach.</string>
   <string name="menus_selector_text_pre_r">Tieto skratky vám môžu pomôcť rýchlo meniť nastavenia, napríklad prepnúť navigáciu zo znakov na slová alebo zmeniť rýchlosť reči aplikácie SandFly.\n\nAk chcete rýchlo zmeniť ovládanie čítania, potiahnite nadol a potom nahor.\n\nPonuku SandFly a ovládanie čítania si môžete prispôsobiť neskôr v jej nastaveniach.</string>
   <string name="all_set_title">Hotovo</string>
   <string name="all_set_text">SandFly môžete začať používať.\n\nPrečítajte si viac o ďalších témach alebo tieto informácie kedykoľvek skontrolujte v nastaveniach aplikácie SandFly.</string>
-  <string name="talkback_tutorial_text">Potiahnutím doprava vyberte tému. Ak chcete získať najlepšie prostredie, pred začatím zapnite funkciu SandFly.</string>
+  <string name="sandfly_tutorial_text">Potiahnutím doprava vyberte tému. Ak chcete získať najlepšie prostredie, pred začatím zapnite funkciu SandFly.</string>
   <string name="basic_navigation_link_text">Základná navigácia</string>
   <string name="basic_navigation_link_subtext">Prechádzajte medzi položkami, posúvajte sa, používajte ponuky a viac</string>
   <string name="text_editing_link_text">Úprava textu</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">3. tlačidlo</string>
   <string name="button_4">4. tlačidlo</string>
   <string name="activated_view">Aktivované %1$s</string>
-  <string name="talkback_inactive_title">Funkcia SandFly je vypnutá</string>
-  <string name="talkback_inactive_warning_message">Tento návod funguje najlepšie pri zapnutej aplikácii SandFly. Túto zmenu môžete vykonať v Nastaveniach.\n\nAk budete pokračovať s vypnutou aplikáciou SandFly, niektoré časti návodu nemusia fungovať podľa očakávaní.</string>
+  <string name="sandfly_inactive_title">Funkcia SandFly je vypnutá</string>
+  <string name="sandfly_inactive_warning_message">Tento návod funguje najlepšie pri zapnutej aplikácii SandFly. Túto zmenu môžete vykonať v Nastaveniach.\n\nAk budete pokračovať s vypnutou aplikáciou SandFly, niektoré časti návodu nemusia fungovať podľa očakávaní.</string>
   <string name="do_not_show_again_check_box">Nabudúce nezobrazovať</string>
-  <string name="talkback_inactive_warning_positive_button">Aj tak pokračovať</string>
-  <string name="talkback_inactive_go_to_settings_button">Prejsť do Nastavení</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Zostať v návode</string>
-  <string name="talkback_inactive_exit_tutorial_button">Ukončiť návod</string>
-  <string name="talkback_inactive_not_now_button">Teraz nie</string>
-  <string name="talkback_inactive_message_practice_gestures">Ak chcete precvičovať gestá, najprv zapnite SandFly</string>
-  <string name="talkback_inactive_message_image_description">Ak chcete získať opisy obrázkov, zapnite SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Zavrieť návod</string>
+  <string name="sandfly_inactive_warning_positive_button">Aj tak pokračovať</string>
+  <string name="sandfly_inactive_go_to_settings_button">Prejsť do Nastavení</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Zostať v návode</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Ukončiť návod</string>
+  <string name="sandfly_inactive_not_now_button">Teraz nie</string>
+  <string name="sandfly_inactive_message_practice_gestures">Ak chcete precvičovať gestá, najprv zapnite SandFly</string>
+  <string name="sandfly_inactive_message_image_description">Ak chcete získať opisy obrázkov, zapnite SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Zavrieť návod</string>
   <string name="wear_training_welcome_paragraph">Keď je aplikácia SandFly zapnutá, nahlas vysloví zameranú položku na obrazovke.\n\nPotiahnutím doprava prejdete na nasledujúcu položku. Potiahnutím doľava prejdete na predchádzajúcu položku.\n\nTeraz potiahnite doprava, kým nenájdete ďalšie tlačidlo.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Potiahnite %1$d prstami nahor alebo nadol</string>
   <string name="wear_training_go_back_title">Prejdenie späť</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Potiahnite doprava a potom nahor</string>
   <string name="wear_training_volume_down_title">Zníženie hlasitosti</string>
   <string name="wear_training_volume_down_text">Potiahnite doprava a potom nadol</string>
-  <string name="wear_training_open_talkback_menu_title">Otvorenie ponuky SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">Ak chcete otvoriť nastavenia a ovládacie prvky, ktoré často používate, potiahnite nadol a doprava</string>
+  <string name="wear_training_open_sandfly_menu_title">Otvorenie ponuky SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">Ak chcete otvoriť nastavenia a ovládacie prvky, ktoré často používate, potiahnite nadol a doprava</string>
   <string name="wear_training_typing_title">Písanie</string>
   <string name="wear_training_typing_text1">Ak chcete písať pomocou klávesnice, pohybujte po nej prstom. Keď začujete písmeno, ktoré chcete napísať, zdvihnite prst.</string>
   <string name="wear_training_typing_text2">Ak chcete skryť klávesnicu a skontrolovať vstup, potiahnite dvoma prstami zhora obrazovky nadol.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Inteligentný režim prehliadania</string>
   <string name="summary_smart_browse_mode">Automaticky zapína alebo vypína režim prehliadania na základe položky, v ktorej sa nachádzate. Týmto sa synchronizuje označenie vstupu pomocou označovania aplikácie SandFly.</string>
   <string name="typing_echo_change_visual_feedback">Zvuky fyzickej klávesnice: %1$s</string>
-  <string name="talkback_turn_off_title">Chcete SandFly vypnúť?</string>
-  <string name="talkback_turn_off_button">Vypnúť</string>
-  <string name="talkback_keep_on_button">Nechať zapnuté</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Chcete SandFly vypnúť?</string>
+  <string name="sandfly_turn_off_button">Vypnúť</string>
+  <string name="sandfly_keep_on_button">Nechať zapnuté</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Zavrieť</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Nástroj na prevod textu na reč</string>
     <string name="title_pref_system_tts_settings">Systémové nastavenia prevodu textu na reč</string>
     <string name="title_selector_vertical_navigation">Vertikálna navigácia</string>
@@ -1828,7 +1828,7 @@
     <string name="navigation_settings_link_tts">Nastavenia aplikácie SandFly a potom Navigácia</string>
     <string name="shortcut_reserved_for_vibration_watch">Vyhradené pre Vibration Watch v sekcii „Gestá“</string>
     <string name="speech_control_ask_text">Môže vyslovovať text hlasom SandFly. Môžete to zmeniť v sekcii Nastavenia, Reč, Povoliť ostatným aplikáciám hovoriť.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">Aplikácia SandFly je zapnutá. Ak ju chcete vypnúť, pridržte päť sekúnd dva prsty na obrazovke. Ak chcete zastaviť zobrazovanie tejto správy, vypnite Nastavenia aplikácie SandFly &gt; Pozastavenie a vypnutie &gt; Zobrazovať pokyny, ako vypnúť SandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">Aplikácia SandFly je zapnutá. Ak ju chcete vypnúť, pridržte päť sekúnd dva prsty na obrazovke. Ak chcete zastaviť zobrazovanie tejto správy, vypnite Nastavenia aplikácie SandFly &gt; Pozastavenie a vypnutie &gt; Zobrazovať pokyny, ako vypnúť SandFly.</string>
     <string name="tutorial_link">Nastavenia aplikácie SandFly &gt; Pomocník a spätná väzba &gt; Návod k aplikácii SandFly</string>
     <string name="tutorial_link_tts">Nastavenia aplikácie SandFly, potom Pomocník a spätná väzba a potom Návod k aplikácii SandFly</string>
   <string name="shortcut_add_to_clipboard">Pridať do schránky</string>

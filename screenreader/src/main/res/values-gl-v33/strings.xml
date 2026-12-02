@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="talkback_service_intro">SandFly ofréceche comentarios de voz para que poidas usar o dispositivo sen mirar a pantalla. Esta función pode ser útil para as persoas que teñen dificultades para ver a pantalla.</string>
-  <string name="talkback_service_html_description"><![CDATA[<b>Como se utiliza SandFly?</b><br>• Pasa o dedo cara á dereita ou cara á esquerda para ir dun elemento a outro.<br>• Toca dúas veces un elemento para activalo.<br>• Arrastra dous dedos para desprazarte.<br><br><b>Como se desactiva SandFly?</b><br>1. En Configuración, toca <b>Utilizar SandFly</b>. Aparecerá un recadro. Tócao dúas veces.<br>2. Na mensaxe de confirmación, toca <b>Deter</b>. Aparecerá un recadro. Tócao dúas veces.]]></string>
+  <string name="sandfly_service_intro">SandFly ofréceche comentarios de voz para que poidas usar o dispositivo sen mirar a pantalla. Esta función pode ser útil para as persoas que teñen dificultades para ver a pantalla.</string>
+  <string name="sandfly_service_html_description"><![CDATA[<b>Como se utiliza SandFly?</b><br>• Pasa o dedo cara á dereita ou cara á esquerda para ir dun elemento a outro.<br>• Toca dúas veces un elemento para activalo.<br>• Arrastra dous dedos para desprazarte.<br><br><b>Como se desactiva SandFly?</b><br>1. En Configuración, toca <b>Utilizar SandFly</b>. Aparecerá un recadro. Tócao dúas veces.<br>2. Na mensaxe de confirmación, toca <b>Deter</b>. Aparecerá un recadro. Tócao dúas veces.]]></string>
 </resources>

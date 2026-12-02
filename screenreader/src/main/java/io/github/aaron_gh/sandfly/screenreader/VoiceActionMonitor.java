@@ -60,7 +60,7 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
   // The waiting time to ensure "Talkback on" is read out.
   protected static final int WAITING_INITIAL_ANNOUNCEMENT_FINISHED_MS = 2000;
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final MediaRecorderMonitor mediaRecorderMonitor;
   private final AudioPlaybackMonitor audioPlaybackMonitor;
   private final CallStateMonitor callStateMonitor;
@@ -115,7 +115,7 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
             mainHandler.removeCallbacks(interruptForVoiceInput);
             mainHandler.postDelayed(interruptForVoiceInput, VOICE_INPUT_SETTLE_MS);
           } else if (heldRecording.isQuiet()) {
-            interruptTalkBackAudio(MEDIA_RECORDER);
+            interruptSandFlyAudio(MEDIA_RECORDER);
           }
         }
 
@@ -131,7 +131,7 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
     if (isHeadphoneOn() || !isListeningForVoice()) {
       return;
     }
-    interruptTalkBackAudio(MEDIA_RECORDER);
+    interruptSandFlyAudio(MEDIA_RECORDER);
     // A voice profile's engine reading a notification isn't SandFly's speech.
     NotificationReader.onVoiceInputStarted();
   }
@@ -153,7 +153,7 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
                   TAG,
                   "AudioPlaybackStateChangedListener: interruptTalkBackAudio (config=%s)",
                   config);
-              interruptTalkBackAudio(AUDIO_PLAYBACK);
+              interruptSandFlyAudio(AUDIO_PLAYBACK);
               break;
             }
           };
@@ -161,12 +161,12 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
   private final CallStateMonitor.CallStateChangedListener callStateChangedListener =
       (oldState, newState) -> {
         if (newState == TelephonyManager.CALL_STATE_OFFHOOK) {
-          interruptTalkBackAudio(CALL_STATE);
+          interruptSandFlyAudio(CALL_STATE);
         }
       };
 
   public VoiceActionMonitor(
-      TalkBackService service,
+      SandFlyService service,
       CallStateMonitor callStateMonitor,
       SpeechStateMonitor speechStateMonitor) {
     this.service = service;
@@ -311,7 +311,7 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
     return mediaRecorderMonitor.isMicrophoneActive() || speechStateMonitor.isListening();
   }
 
-  private void interruptTalkBackAudio(@VoiceActionSource int source) {
+  private void interruptSandFlyAudio(@VoiceActionSource int source) {
     LogUtils.d(
         TAG, "Interrupt TalkBack audio. voice action source=%s", voiceActionSourceToString(source));
     service.interruptAllFeedback(false /* stopTtsSpeechCompletely */);

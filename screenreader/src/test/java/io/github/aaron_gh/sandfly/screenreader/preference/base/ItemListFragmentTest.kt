@@ -23,7 +23,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
@@ -46,7 +46,7 @@ import org.robolectric.shadows.ShadowDialog
 @Config(sdk = [35])
 class ItemListFragmentTest {
   private val context = RuntimeEnvironment.getApplication()
-  private lateinit var controller: ActivityController<TalkBackPreferencesActivity.TalkBackSubSettings>
+  private lateinit var controller: ActivityController<SandFlyPreferencesActivity.SandFlySubSettings>
   private lateinit var fragment: ItemListFragment
   private val order = ItemOrder.READING_CONTROLS_KEY
   private val textEntities by lazy { context.getString(R.string.pref_selector_text_entities_key) }
@@ -61,9 +61,9 @@ class ItemListFragmentTest {
 
   private fun open(fragmentClass: Class<out ItemListFragment>) {
     val intent =
-      Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+      Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, fragmentClass.name)
-    controller = Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent).setup()
+    controller = Robolectric.buildActivity(SandFlyPreferencesActivity.SandFlySubSettings::class.java, intent).setup()
     fragment = controller.get().supportFragmentManager.findFragmentById(io.github.aaron_gh.sandfly.utils.R.id.preference_root) as ItemListFragment
   }
 

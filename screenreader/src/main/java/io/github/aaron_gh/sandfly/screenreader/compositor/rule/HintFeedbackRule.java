@@ -22,7 +22,7 @@ import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterp
 import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_SCREEN;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_SELECTOR;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_TEXT_SUGGESTION;
-import static io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider.EMPTY_FEEDBACK;
 import static io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.ACTIONS;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE;
 
@@ -51,7 +51,7 @@ public final class HintFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can populate the event feedback with the given event.
+   * SandFlyFeedbackProvider} can populate the event feedback with the given event.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param context the parent context

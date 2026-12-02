@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly-г асаасан үед аман тайлбар хийдэг бөгөөд ингэснээр та төхөөрөмжөө дэлгэц рүү нь харалгүйгээр ашиглах боломжтой. Энэ нь хараагүй болон хараа муутай хүмүүст туслах зорилготой юм.\n\nSandFly-г ашиглан шилжихийн тулд :\n•  Зүйлүүдийн хооронд шилжихийн тулд баруун эсвэл зүүн тийш шударна уу\n•  Зүйлийг идэвхжүүлэхийн тулд хоёр товшино уу\n•  Гүйлгэхийн тулд хоёр хуруугаа чирнэ үү\n\nSandFly-г унтраахын тулд:\n•  Сэлгүүрийг товшино уу. Та гадна хүрээ харах бөгөөд сэлгүүрийг хоёр товшино уу.\n• Баталгаажуулах мессежийн ОК сонголтыг товшоод дараа нь тус сонголтыг хоёр товшино уу.</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly асаалттай үед аман тайлбар хийдэг бөгөөд ингэснээр та төхөөрөмжөө дэлгэц рүү нь харалгүйгээр ашиглах боломжтой. SandFly нь дэлгэцийг харахад хүндрэлтэй нөхцөл байдал эсвэл хүмүүст зориулагдсан.<br><br><b>SandFly-г хэрхэн ашиглах вэ?</b><br>• Зүйлүүдийн хооронд шилжихийн тулд баруун эсвэл зүүн тийш шударна уу<br>• Зүйлийг идэвхжүүлэхийн тулд хоёр товшино уу<br>• Гүйлгэхийн тулд 2 хуруугаа чирнэ үү<br><b>SandFly-г хэрхэн унтраах вэ?</b><br>1. Тохиргоонд <b>SandFly-г ашиглахыг</b> товшино уу. Гадна хүрээ харагдана. Үүнийг хоёр товшино уу.<br>2. Баталгаажуулах мессеж дээрх <b>Зогсоох</b> дээр товшино уу. Гадна хүрээ харагдана. Үүнийг хоёр товшино уу.]]></string>
-  <string name="talkback_service_summary">Зүйлсийг чангаар уншихыг сонсохын тулд дэлгэц уншигч ашиглана уу</string>
-  <string name="talkback_preferences_title">SandFly-н тохиргоо</string>
+  <string name="sandfly_service_description">SandFly-г асаасан үед аман тайлбар хийдэг бөгөөд ингэснээр та төхөөрөмжөө дэлгэц рүү нь харалгүйгээр ашиглах боломжтой. Энэ нь хараагүй болон хараа муутай хүмүүст туслах зорилготой юм.\n\nSandFly-г ашиглан шилжихийн тулд :\n•  Зүйлүүдийн хооронд шилжихийн тулд баруун эсвэл зүүн тийш шударна уу\n•  Зүйлийг идэвхжүүлэхийн тулд хоёр товшино уу\n•  Гүйлгэхийн тулд хоёр хуруугаа чирнэ үү\n\nSandFly-г унтраахын тулд:\n•  Сэлгүүрийг товшино уу. Та гадна хүрээ харах бөгөөд сэлгүүрийг хоёр товшино уу.\n• Баталгаажуулах мессежийн ОК сонголтыг товшоод дараа нь тус сонголтыг хоёр товшино уу.</string>
+  <string name="sandfly_service_html_description"><![CDATA[SandFly асаалттай үед аман тайлбар хийдэг бөгөөд ингэснээр та төхөөрөмжөө дэлгэц рүү нь харалгүйгээр ашиглах боломжтой. SandFly нь дэлгэцийг харахад хүндрэлтэй нөхцөл байдал эсвэл хүмүүст зориулагдсан.<br><br><b>SandFly-г хэрхэн ашиглах вэ?</b><br>• Зүйлүүдийн хооронд шилжихийн тулд баруун эсвэл зүүн тийш шударна уу<br>• Зүйлийг идэвхжүүлэхийн тулд хоёр товшино уу<br>• Гүйлгэхийн тулд 2 хуруугаа чирнэ үү<br><b>SandFly-г хэрхэн унтраах вэ?</b><br>1. Тохиргоонд <b>SandFly-г ашиглахыг</b> товшино уу. Гадна хүрээ харагдана. Үүнийг хоёр товшино уу.<br>2. Баталгаажуулах мессеж дээрх <b>Зогсоох</b> дээр товшино уу. Гадна хүрээ харагдана. Үүнийг хоёр товшино уу.]]></string>
+  <string name="sandfly_service_summary">Зүйлсийг чангаар уншихыг сонсохын тулд дэлгэц уншигч ашиглана уу</string>
+  <string name="sandfly_preferences_title">SandFly-н тохиргоо</string>
   <string name="tts_preferences_title">Бичвэрийг ярианд хувиргах</string>
   <string name="language_options">Хэл</string>
   <string name="spoken_language">Ярианы хэл</string>
   <string name="actions">Үйлдлүүд</string>
   <string name="system_actions">Системийн үйлдлүүд</string>
-  <string name="talkback_preferences_subtitle">Хувилбар %1$s</string>
+  <string name="sandfly_preferences_subtitle">Хувилбар %1$s</string>
   <string name="label_manager_summary_title">Захиалгат шошгуудыг удирдах</string>
   <string name="label_manager_package_title">%1$s-н шошгыг удирдах</string>
   <string name="manage_label">Шошгыг удирдах</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Дэвшилтэт тохиргоо</string>
   <string name="title_pref_show_exit_watermark">SandFly-г унтраах зааварчилгааг харуулна уу</string>
   <string name="summary_pref_show_exit_watermark">SandFly асахад түүнийг хэрхэн унтраахыг харуулна</string>
-  <string name="talkback_exit_watermark_text">SandFly асаалттай байна. Унтраахын тулд дэлгэц дээр 2 хуруугаараа 5 секундийн турш удаан дарна уу. Үүнийг харуулахыг зогсоохын тулд 3 хуруугаараа товшиж SandFly цэсийг нээнэ үү.</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly-г асаалттайг заах баннерыг харуулж байна. SandFly-г унтраахын тулд 5 секундийн турш дэлгэц дээр 2 хуруугаараа удаан дарна уу. Энэ баннерыг хасахын тулд SandFly-н Тохиргоо руу очно уу.</string>
+  <string name="sandfly_exit_watermark_text">SandFly асаалттай байна. Унтраахын тулд дэлгэц дээр 2 хуруугаараа 5 секундийн турш удаан дарна уу. Үүнийг харуулахыг зогсоохын тулд 3 хуруугаараа товшиж SandFly цэсийг нээнэ үү.</string>
+  <string name="sandfly_exit_watermark_hint_text">SandFly-г асаалттайг заах баннерыг харуулж байна. SandFly-г унтраахын тулд 5 секундийн турш дэлгэц дээр 2 хуруугаараа удаан дарна уу. Энэ баннерыг хасахын тулд SandFly-н Тохиргоо руу очно уу.</string>
   <string name="reset_gesture_settings_title">Зангааны тохиргоог шинэчлэх</string>
   <string name="one_finger_gestures_title">1 хурууны</string>
   <string name="one_finger_back_forth_gestures_title">1 хурууны урагш хойш</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Холбоосны жагсаалтыг харуулах</string>
   <string name="keycombo_menu_other_show_control_list">Тохиргооны жагсаалтыг харуулах</string>
   <string name="keycombo_menu_other_show_table_list">Хүснэгтийн жагсаалтыг харуулах</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly цэсийг харуулах</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">SandFly цэсийг харуулах</string>
   <string name="keycombo_menu_other_custom_actions">Үйлдлийг харуулах</string>
   <string name="keycombo_menu_other_language_options">Суулгасан хэлийг харуулах</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Сүүлд хэлсэн хэллэгийг хуулах</string>
   <string name="keycombo_menu_other_open_tts_settings">Бичвэрийг ярианд хувиргах тохиргоог нээх</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly-н тохиргоог нээх</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">SandFly-н тохиргоог нээх</string>
   <string name="keycombo_menu_other_report_issue">Санал хүсэлт илгээх</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Шивэх цуурайн түвшнийг сэлгэх</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Гарын товчлолын жагсаалтыг харуулна уу</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Зүйлийн дэлгэрэнгүйн дараалал</string>
   <string name="pref_time_feedback_format_title">Цагийн формат</string>
   <string name="title_pref_latency_reduction">Саатлыг багасгах</string>
-  <string name="talkback_latency_reduction_summary">Дэлгэцэнд хүрсний дараа SandFly илүү хурдан хариу үйлдэл үзүүлнэ</string>
+  <string name="sandfly_latency_reduction_summary">Дэлгэцэнд хүрсний дараа SandFly илүү хурдан хариу үйлдэл үзүүлнэ</string>
   <string name="summary_pref_intonation">Устгасан үсгийг илүү дээд өнгөтэй дуу хоолойгоор уншина</string>
   <string name="title_pref_brailledisplay">Брайл дэлгэц</string>
   <string name="title_pref_brailleime">Брайл гар</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Шивэх сонголтын саатал</string>
   <string name="message_pref_touch_explore_latency">Саатал богино байх тусам гарт хүрсний дараа SandFly эрт ярина.\n\nСаатал сонгоно уу</string>
   <string name="title_pref_touch_focus_timeout">Фокусын саатал</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly-д зангаануудыг зохицуулах</string>
-  <string name="toast_pref_talkback_gesture_detection">Уг тохиргоог идэвхжүүлэх бол SandFly-г унтраагаад, дараа нь дахин асаана уу.</string>
+  <string name="title_pref_sandfly_gesture_detection">SandFly-д зангаануудыг зохицуулах</string>
+  <string name="toast_pref_sandfly_gesture_detection">Уг тохиргоог идэвхжүүлэх бол SandFly-г унтраагаад, дараа нь дахин асаана уу.</string>
   <string name="title_pref_auto_image_captioning">Автомат тайлбарууд</string>
   <string name="title_pref_gemini_settings">Gemini-н тохиргоо</string>
   <string name="title_pref_gemini_enabled">Gemini дуут тушаалууд</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Мэдэгдлүүд</string>
   <string name="shortcut_quick_settings">Шуурхай тохиргоо</string>
   <string name="shortcut_show_custom_actions">Захиалгат үйлдлийг харуулах</string>
-  <string name="shortcut_talkback_breakout">SandFly цэсийг нээх</string>
+  <string name="shortcut_sandfly_breakout">SandFly цэсийг нээх</string>
   <string name="shortcut_pause_or_resume_feedback">Яриаг түр зогсоох эсвэл үргэлжлүүлэх</string>
   <string name="shortcut_toggle_voice_feedback">Яриаг асаах эсвэл унтраах</string>
   <string name="shortcut_read_from_top">Дээрээс унших</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Идэвхжүүлэх</string>
   <string name="shortcut_perform_double_click_action">2 товших</string>
   <string name="shortcut_perform_long_click_action">Хүрээд удаан дарах</string>
-  <string name="talkback_menu_title">SandFly цэс</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Тохируулаад эсвэл төхөөрөмжийн түгжээг тайлж цэсийн бусад сонголтыг ав</string>
-  <string name="talkback_menu_title_content_description">SandFly цэс. SandFly цэсийн сонголтуудыг судлахын тулд баруун тийш шударна уу.\n\nЗаавар луу буцахын тулд дэлгэцийнхээ ирмэгээс зүүн эсвэл баруун тийш шудрахад 2 хуруугаа ашиглана уу.</string>
+  <string name="sandfly_menu_title">SandFly цэс</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Тохируулаад эсвэл төхөөрөмжийн түгжээг тайлж цэсийн бусад сонголтыг ав</string>
+  <string name="sandfly_menu_title_content_description">SandFly цэс. SandFly цэсийн сонголтуудыг судлахын тулд баруун тийш шударна уу.\n\nЗаавар луу буцахын тулд дэлгэцийнхээ ирмэгээс зүүн эсвэл баруун тийш шудрахад 2 хуруугаа ашиглана уу.</string>
   <string name="shortcut_show_language_options">Ярианы хэлийг өөрчлөх</string>
   <string name="shortcut_select_next_setting">Дараагийн уншилтын хяналт</string>
   <string name="shortcut_select_previous_setting">Өмнөх уншилтын хяналт</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Дэлгэцийн хайлт</string>
   <string name="title_show_voice_commands">Дуут тушаал</string>
   <string name="title_show_keyboard_shortcuts">Гарын товчлол</string>
-  <string name="talkback_show_talkback_settings">SandFly-н тохиргоо</string>
+  <string name="sandfly_show_sandfly_settings">SandFly-н тохиргоо</string>
   <string name="title_show_braille_display_settings">Брайл дэлгэцийн тохиргоо</string>
   <string name="title_granularity_default">Өгөгдмөл навигац</string>
   <string name="title_action_dismiss">Хаах</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Дэлгэцийг нууснаар таны дэлгэц олон нийтийн газарт бусдад харагдахгүй. Дэлгэцээ нуусны дараа үүнийг хэвийн төлөвт буцаана уу.</string>
   <string name="summary_control_speak_time">Дэлгэцийг асаахад цаг хэд болж байгааг чангаар хэлэх эсэхийг өөрчилнө үү</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Гарын товчлолыг нээнэ үү</string>
-  <string name="summary_talkback_preferences">SandFly-н тохиргоог нээх</string>
+  <string name="summary_sandfly_preferences">SandFly-н тохиргоог нээх</string>
   <string name="summary_braile_display_preferences">Брайл дэлгэцийн тохиргоог нээ</string>
   <string name="summary_system_actions">Бүх апп болон Шуурхай тохиргоонд очих</string>
   <string name="summary_tts_settings">Бичвэрийг ярианд хувиргах тохиргоог нээнэ үү</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Саатал богино байх тусам дэлгэцэнд хүрсний дараа SandFly эрт ярина</string>
   <string name="message_pref_typing_method_prefix">Шивэх үеийн саатлыг багасгахын тулд \"Дурын товчийг сонгохын тулд хуруугаараа дараад, авах\"-ыг сонгоно уу</string>
   <string name="message_pref_typing_method_postfix">Та мөн хүссэн үедээ шивэхийн тулд тусдаа товшилтыг ашиглах боломжтой. Үүнийг хийхийн тулд нэг хуруугаараа удаан дарж дурын товчийг сонгоод, нөгөө хуруугаараа дэлгэц дээр товшино уу.</string>
-  <string name="title_pref_talkback_speech_rate">Ярианы хурд</string>
+  <string name="title_pref_sandfly_speech_rate">Ярианы хурд</string>
   <string name="title_pref_selector_adjustable_widget_slider">Гулсуулагчийг тохируулах</string>
   <string name="title_pref_selector_typo_granularity">Хяналтын уншилт</string>
   <string name="hint_no_typo_found">Ямар ч алдаатай бичсэн үг байхгүй.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Холбоосноос хайх</string>
   <string name="screen_search_hint_type_search_controls">Тохиргооноос хайх</string>
   <string name="screen_search_hint_type_search_tables">Хүснэгтээс хайх</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly-н мэдэгдлийн суваг</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly-н мэдэгдлийн суваг</string>
   <string name="speech_pitch_maximum">Ярианы хамгийн дээд өнгө</string>
   <string name="speech_pitch_minimum">Ярианы хамгийн доод өнгө</string>
   <string name="reset_speech_rate_and_pitch">Ярианы хурд, өнгийг шинэчилнэ үү</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Удирдлагынхаа дээд талд байх дугуй хэлбэртэй чиглэлийн товчийг ашиглан дэлгэцийн эргэн тойронд очно уу. Сонгохын тулд удирдлагынхаа дээд талд байх чиглэлийн товчийн голд дарна уу.\n\nЗүүн талын хоёр дахь мөрд буцах товч байна. Баруун талд Дуут туслахын товч байна.\n\nЗүүн талын гурав дахь мөрд нүүр хуудасны товч байна. Баруун талд дууг хаах товч байна.\n\nЗүүн талын дөрөв дэх мөрд YouTube-н товчлол байна. Баруун талд Netflix-н товчлол байна.\n\nДоод талын мөрд хоёр жижиг товч байна. Зүүн талынх нь асаах/унтраах товч юм. Баруун талынх нь таны ТВ-ийн оролтын цэсийг нээнэ.\n\nДууны түвшний товчлуурууд нь удирдлагын баруун талд байрладаг.\n\nҮргэлжлүүлэхийн тулд Сонгохыг дарна уу.</string>
   <string name="tv_training_shortcut_step_title">SandFly-н товчлол</string>
   <string name="tv_training_shortcut_step_summary">SandFly-н товчлолд хандахын тулд доош болон буцах товчийг 3 секундийн турш зэрэг удаан дарна уу. Энэ нь SandFly-г асаана эсвэл унтраана.\n\nТа мөн энэ товчлолд ТВ-ийнхээ тохиргооноос хандах боломжтой.\n\nҮргэлжлүүлэхийн тулд Сонгохыг дарна уу.</string>
-  <string name="new_feature_in_talkback_title">SandFly-н шинэ онцлогууд</string>
+  <string name="new_feature_in_sandfly_title">SandFly-н шинэ онцлогууд</string>
   <string name="exit_tutorial_title">Хянаж дууссан уу?</string>
   <string name="exit_tutorial_content">Та SandFly-н тохиргоонд практик хичээл рүү хүссэн үедээ буцаж очих боломжтой.</string>
   <string name="exit_onboarding_content">Та SandFly-н тохиргоонд шинэ онцлогуудыг хянахаар хүссэн үедээ буцаж ирэх боломжтой.</string>
   <string name="keep_reviewing_tutorial_button">Үргэлжлүүлэн хянах</string>
-  <string name="welcome_to_updated_talkback_title">Шинэчилсэн SandFly-д тавтай морилно уу</string>
+  <string name="welcome_to_updated_sandfly_title">Шинэчилсэн SandFly-д тавтай морилно уу</string>
   <string name="navigation_heading">Навигац</string>
   <string name="setting_selector_heading">Уншилтын хяналт</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Видео эсвэл хөгжмийн аппад медиаг түр зогсоох эсвэл тоглуулахын тулд 2 хуруугаараа хоёр товшино уу. Одоо туршиж үзнэ үү.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">SandFly-г шинэ зангаануудаар хэрхэн илүү хурдан ашиглах талаар мэдэж авахын тулд товшино уу.</string>
   <string name="dump_node_tree_description">Зангилааны модыг логт хэвлэсэн.</string>
   <string name="report_gesture_description">Эдгээр нь саяхан гүйцэтгэсэн зангаанууд бөгөөд аль зангаа нь буруу болох хэрхэн гүйцэтгэх ёстойг мэдээлнэ үү.</string>
-  <string name="update_welcome_talkback_16.1">SandFly-н энэ шинэчлэлт нь илүү олон хэлээр Дэлгэцийг тайлбарлах тусламж, SandFly-г ашиглахад хялбар болгох чанарын бусад сайжруулалтыг танилцуулж байна.\n\nТа эдгээр өөрчлөлтийн талаар дараагийн хэдэн дэлгэцээс нэмэлт мэдээлэл авна.\n\nТа энэ мэдээллийг дараа нь SandFly-н тохиргоо &gt; SandFly-н шинэ онцлогуудаас хянах боломжтой.</string>
-  <string name="update_welcome_talkback_16.1_tts">SandFly-н энэ шинэчлэлт нь илүү олон хэлээр Дэлгэцийг тайлбарлах тусламж, SandFly-г ашиглахад хялбар болгох чанарын бусад сайжруулалтыг танилцуулж байна.\n\nТа эдгээр өөрчлөлтийн талаар дараагийн хэдэн дэлгэцээс нэмэлт мэдээлэл авна.\n\nТа энэ мэдээллийг дараа нь SandFly-н тохиргооноос, тэгээд SandFly-н шинэ онцлогуудаас хянах боломжтой.</string>
+  <string name="update_welcome_sandfly_16.1">SandFly-н энэ шинэчлэлт нь илүү олон хэлээр Дэлгэцийг тайлбарлах тусламж, SandFly-г ашиглахад хялбар болгох чанарын бусад сайжруулалтыг танилцуулж байна.\n\nТа эдгээр өөрчлөлтийн талаар дараагийн хэдэн дэлгэцээс нэмэлт мэдээлэл авна.\n\nТа энэ мэдээллийг дараа нь SandFly-н тохиргоо &gt; SandFly-н шинэ онцлогуудаас хянах боломжтой.</string>
+  <string name="update_welcome_sandfly_16.1_tts">SandFly-н энэ шинэчлэлт нь илүү олон хэлээр Дэлгэцийг тайлбарлах тусламж, SandFly-г ашиглахад хялбар болгох чанарын бусад сайжруулалтыг танилцуулж байна.\n\nТа эдгээр өөрчлөлтийн талаар дараагийн хэдэн дэлгэцээс нэмэлт мэдээлэл авна.\n\nТа энэ мэдээллийг дараа нь SandFly-н тохиргооноос, тэгээд SandFly-н шинэ онцлогуудаас хянах боломжтой.</string>
   <string name="shortcut_for_dictation_title">Дуу хоолойгоор бичих товчлол</string>
   <string name="shortcut_for_dictation_content">Та Gboard-г ашиглаж байхдаа дуу хоолойгоор бичихийг эхлүүлэх, зогсоохын тулд хоёр хуруугаараа хоёр товшихыг ашиглах боломжтой боллоо.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Өнгө цацрах хурц, тод дэлгэц
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;Гал улаанаас&lt;/font&gt; салхинд аяар найгах &lt;font color=\"#128937\"&gt;өтгөн өвстэй тал шиг ногоон&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">SandFly-н энэ шинэчлэлт SandFly-г ашиглахад илүү хялбар болгох бусад сайжруулалтын хамтаар биет гарт зориулсан шинэ \"Сайжруулсан гарын зураг\", текстийн форматын мэдэгдлийн тусламж, тохиргооны дахин загварчилсан бүдүүвчийг танилцуулж байна.\n\nТа эдгээр өөрчлөлтийн талаар дараагийн хэдэн дэлгэцээс нэмэлт мэдээлэл авна.\n\nТа дараа нь энэ мэдээллийг SandFly-н тохиргоо &gt; SandFly-н шинэ онцлогуудаас хянах боломжтой.</string>
-  <string name="update_welcome_talkback_16.2_tts">SandFly-н энэ шинэчлэлт SandFly-г ашиглахад илүү хялбар болгох бусад сайжруулалтын хамтаар биет гарт зориулсан шинэ \"Сайжруулсан гарын зураг\", текстийн форматын мэдэгдлийн тусламж, тохиргооны дахин загварчилсан бүдүүвчийг танилцуулж байна.\n\nТа эдгээр өөрчлөлтийн талаар дараагийн хэдэн дэлгэцээс нэмэлт мэдээлэл авна.\n\nТа дараа нь энэ мэдээллийг SandFly-н тохиргоо, тэгээд SandFly-н шинэ онцлогуудаас хянах боломжтой.</string>
+  <string name="update_welcome_sandfly_16.2">SandFly-н энэ шинэчлэлт SandFly-г ашиглахад илүү хялбар болгох бусад сайжруулалтын хамтаар биет гарт зориулсан шинэ \"Сайжруулсан гарын зураг\", текстийн форматын мэдэгдлийн тусламж, тохиргооны дахин загварчилсан бүдүүвчийг танилцуулж байна.\n\nТа эдгээр өөрчлөлтийн талаар дараагийн хэдэн дэлгэцээс нэмэлт мэдээлэл авна.\n\nТа дараа нь энэ мэдээллийг SandFly-н тохиргоо &gt; SandFly-н шинэ онцлогуудаас хянах боломжтой.</string>
+  <string name="update_welcome_sandfly_16.2_tts">SandFly-н энэ шинэчлэлт SandFly-г ашиглахад илүү хялбар болгох бусад сайжруулалтын хамтаар биет гарт зориулсан шинэ \"Сайжруулсан гарын зураг\", текстийн форматын мэдэгдлийн тусламж, тохиргооны дахин загварчилсан бүдүүвчийг танилцуулж байна.\n\nТа эдгээр өөрчлөлтийн талаар дараагийн хэдэн дэлгэцээс нэмэлт мэдээлэл авна.\n\nТа дараа нь энэ мэдээллийг SandFly-н тохиргоо, тэгээд SandFly-н шинэ онцлогуудаас хянах боломжтой.</string>
   <string name="new_settings_layout_title">Тохиргооны шинэ бүдүүвч</string>
   <string name="new_settings_layout_text">Онцлогуудыг олоход илүү хялбар болгохын тулд тохиргооны бүлгүүдийг шинэчилсэн байна. Мөн гарын тохиргоо зэрэг тохиргооны шинэ ангиллыг ашиглах боломжтой.</string>
   <string name="split_tap_everywhere_title">Бүх хэсэгт тусад нь товших</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Гарын заавар</string>
   <string name="keyboard_tutorial_text">SandFly-д одоо биет гарыг ашиглах үед танд Сайжруулсан гарын зургийн гарын товчлол, тушаалыг сурахад туслахаар зориулалттай Гарын заавар багтсан. Зааварт хандахын тулд дараах руу шилжинэ үү: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Заавар</string>
-  <string name="welcome_to_talkback_title">SandFly-д тавтай морилно уу</string>
-  <string name="talkback_is_on">SandFly асаалттай байна</string>
-  <string name="talkback_turn_off_description">SandFly таны дэлгэцийн контентыг чангаар унших бөгөөд таны төхөөрөмжид навигац хэрхэн ажилладаг болохыг өөрчилнө. Үүнийг унтраахын тулд “SandFly-г унтраах”-ыг 2 удаа товшино уу.</string>
-  <string name="turn_off_talkback">SandFly-г унтраах</string>
+  <string name="welcome_to_sandfly_title">SandFly-д тавтай морилно уу</string>
+  <string name="sandfly_is_on">SandFly асаалттай байна</string>
+  <string name="sandfly_turn_off_description">SandFly таны дэлгэцийн контентыг чангаар унших бөгөөд таны төхөөрөмжид навигац хэрхэн ажилладаг болохыг өөрчилнө. Үүнийг унтраахын тулд “SandFly-г унтраах”-ыг 2 удаа товшино уу.</string>
+  <string name="turn_off_sandfly">SandFly-г унтраах</string>
   <string name="tap_again_to_turn_off">Унтраахын тулд дахин товшино уу</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly таны дэлгэц дээрх контентыг чангаар унших бөгөөд таны төхөөрөмж дээр навигац хэрхэн ажиллахыг өөрчилнө. Үүнийг унтраахын тулд \"SandFly-г унтраах\"-ыг сонгох эсвэл 2 удаа товшино уу.</string>
-  <string name="welcome_to_talkback_text">SandFly нь яриагаар өгөх санал өгдөг бөгөөд ингэснээр та төхөөрөмжөө дэлгэц рүү нь харалгүйгээр ашиглах боломжтой. SandFly нь дэлгэцийг харахад хүндрэлтэй хүмүүст хэрэгтэй байж болно. \n\nХэрэв та SandFly-г дууны түвшний товчнуудаа ашиглан шуурхай асаах эсвэл унтраахыг хүсвэл товчлолоо SandFly-н тохиргоо &gt; SandFly-н товчлолд тохируулах боломжтой.\n\nSandFly асаалттай үед дэлгэцэд сонгосон зүйлийг чангаар уншина.\n\nБаруун тийш шударснаар дараагийн зүйл рүү шилжих бөгөөд харин зүүн тийш шударснаар өмнөх зүйл рүү шилжинэ.\n\nДараагийн товчлуурыг олохын тулд яг одоо шударна уу.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly нь аман тайлбар хийдэг бөгөөд ингэснээр та төхөөрөмжөө дэлгэц рүү нь харалгүйгээр ашиглах боломжтой. SandFly нь дэлгэцийг харахад хүндрэлтэй хүмүүст хэрэгтэй байж болно. \n\nХэрэв та SandFly-г дууны түвшний товчнуудаа ашиглан шуурхай асаах эсвэл унтраахыг хүсвэл товчлолоо SandFly-н тохиргоо, дараа нь SandFly-н товчлолд тохируулах боломжтой.\n\nSandFly асаалттай үед дэлгэцэд сонгосон зүйлийг чангаар уншина.\n\nБаруун тийш шударснаар дараагийн зүйл рүү шилжих бөгөөд харин зүүн тийш шударснаар өмнөх зүйл рүү шилжинэ.\n\nДараагийн товчлуурыг олохын тулд яг одоо шударна уу.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Дараагийн товчлуурыг олохын тулд одоо баруун тийш шударна уу</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly таны дэлгэц дээрх контентыг чангаар унших бөгөөд таны төхөөрөмж дээр навигац хэрхэн ажиллахыг өөрчилнө. Үүнийг унтраахын тулд \"SandFly-г унтраах\"-ыг сонгох эсвэл 2 удаа товшино уу.</string>
+  <string name="welcome_to_sandfly_text">SandFly нь яриагаар өгөх санал өгдөг бөгөөд ингэснээр та төхөөрөмжөө дэлгэц рүү нь харалгүйгээр ашиглах боломжтой. SandFly нь дэлгэцийг харахад хүндрэлтэй хүмүүст хэрэгтэй байж болно. \n\nХэрэв та SandFly-г дууны түвшний товчнуудаа ашиглан шуурхай асаах эсвэл унтраахыг хүсвэл товчлолоо SandFly-н тохиргоо &gt; SandFly-н товчлолд тохируулах боломжтой.\n\nSandFly асаалттай үед дэлгэцэд сонгосон зүйлийг чангаар уншина.\n\nБаруун тийш шударснаар дараагийн зүйл рүү шилжих бөгөөд харин зүүн тийш шударснаар өмнөх зүйл рүү шилжинэ.\n\nДараагийн товчлуурыг олохын тулд яг одоо шударна уу.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly нь аман тайлбар хийдэг бөгөөд ингэснээр та төхөөрөмжөө дэлгэц рүү нь харалгүйгээр ашиглах боломжтой. SandFly нь дэлгэцийг харахад хүндрэлтэй хүмүүст хэрэгтэй байж болно. \n\nХэрэв та SandFly-г дууны түвшний товчнуудаа ашиглан шуурхай асаах эсвэл унтраахыг хүсвэл товчлолоо SandFly-н тохиргоо, дараа нь SandFly-н товчлолд тохируулах боломжтой.\n\nSandFly асаалттай үед дэлгэцэд сонгосон зүйлийг чангаар уншина.\n\nБаруун тийш шударснаар дараагийн зүйл рүү шилжих бөгөөд харин зүүн тийш шударснаар өмнөх зүйл рүү шилжинэ.\n\nДараагийн товчлуурыг олохын тулд яг одоо шударна уу.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Дараагийн товчлуурыг олохын тулд одоо баруун тийш шударна уу</string>
   <string name="explore_by_touch_title">Судлахын тулд хуруугаа чирэх</string>
   <string name="explore_by_touch_text">Та мөн дэлгэц дээр хуруугаа чирснээр зүйлийг сонгох боломжтой.\n\nҮүнийг одоо туршиж үзэхийн тулд дэлгэцэд хүрч, дараах гэсэн товчлуурыг олох хүртлээ зүүн доод талын булан руу чирнэ үү.</string>
   <string name="scrolling_title">2 хуруугаараа дээш эсвэл доош шударснаар гүйлгэх</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Удаан дарж байхдаа төхөөрөмжийнхөө хажуу талд байх дууны түвшнийг нэмэх эсвэл дууны түвшнийг багасгах товчлуурыг дарна уу</string>
   <string name="adjusting_volume_tail">Та хэдэн секундийн дараа хандалтын шинэ дууны түвшнийг сонсоно.\n\nХандалтын дууны түвшнийг одоо тохируулж үзнэ үү.</string>
   <string name="menus_title">Цэс болон тохиргоог ашиглах</string>
-  <string name="menus_talkback_menu_text">SandFly цэсэд танд тогтмол хэрэгтэй байж болох тохиргоо болон хяналт багтсан байдаг.\n\n3 хуруугаараа дэлгэц дээр товшиж, SandFly цэсийг одоо нээнэ үү.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly цэсэд танд тогтмол хэрэгтэй байж болох тохиргоо болон хяналт багтсан байдаг.\n\nДоош, дараа нь баруун тийш шударч, SandFly цэсийг одоо нээнэ үү.</string>
+  <string name="menus_sandfly_menu_text">SandFly цэсэд танд тогтмол хэрэгтэй байж болох тохиргоо болон хяналт багтсан байдаг.\n\n3 хуруугаараа дэлгэц дээр товшиж, SandFly цэсийг одоо нээнэ үү.</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly цэсэд танд тогтмол хэрэгтэй байж болох тохиргоо болон хяналт багтсан байдаг.\n\nДоош, дараа нь баруун тийш шударч, SandFly цэсийг одоо нээнэ үү.</string>
   <string name="menus_selector_text">Эдгээр товчлол нь танд навигацаа тэмдэгтээс үг рүү сэлгэх эсвэл SandFly-н ярианы хурдыг өөрчлөх зэрэг тохиргоог шуурхай өөрчлөхөд тусална.\n\nУншилтын хяналтаа шуурхай өөрчлөхийн тулд 3 хуруугаараа зүүн тийш шудрах эсвэл 3 хуруугаараа баруун тийш шударна уу.\n\nТа дараа нь SandFly-н тохиргоо хэсэгт SandFly цэс болон уншилтын хяналтаа өөрчлөх боломжтой.</string>
   <string name="menus_selector_text_pre_r">Эдгээр товчлол нь танд навигацаа тэмдэгтээс үг рүү сэлгэх эсвэл SandFly-н ярианы хурдыг өөрчлөх зэрэг тохиргоог шуурхай өөрчлөхөд тусална.\n\nУншилтын хяналтаа шуурхай өөрчлөхийн тулд доош, дараа нь арагш шударна уу.\n\nТа дараа нь SandFly-н тохиргоо хэсэгт SandFly цэс болон уншилтын хяналтаа өөрчлөх боломжтой.</string>
   <string name="all_set_title">Тохируулж дууслаа!</string>
   <string name="all_set_text">Та SandFly-г ашиглахад бэлэн боллоо.\n\nБусад сэдвийн талаар одоо үргэлжлүүлэн сурах эсвэл энэ мэдээллийг SandFly-н тохиргоонд хүссэн үедээ хянаарай.</string>
-  <string name="talkback_tutorial_text">Сэдэв сонгохын тулд баруун тийш шударна уу. Шилдэг хэрэглээг авах бол эхлүүлэхээсээ өмнө SandFly-г асаана уу.</string>
+  <string name="sandfly_tutorial_text">Сэдэв сонгохын тулд баруун тийш шударна уу. Шилдэг хэрэглээг авах бол эхлүүлэхээсээ өмнө SandFly-г асаана уу.</string>
   <string name="basic_navigation_link_text">Үндсэн навигац</string>
   <string name="basic_navigation_link_subtext">Зүйлүүдийн хооронд шилжих, гүйлгэх, цэс ашиглах болон бусад</string>
   <string name="text_editing_link_text">Текст засах</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Товчлуур 3</string>
   <string name="button_4">Товчлуур 4</string>
   <string name="activated_view">Идэвхжүүлсэн %1$s</string>
-  <string name="talkback_inactive_title">SandFly унтраалттай байна</string>
-  <string name="talkback_inactive_warning_message">Энэ заавар SandFly-г асаалттайгаар хамгийн сайн ажилладаг. Та энэ өөрчлөлтийг Тохиргоонд хийх боломжтой.\n\nХэрэв та SandFly-г унтраалттайгаар үргэлжлүүлбэл зарим заавар зориулалтын дагуу ажиллахгүй байж магадгүй.</string>
+  <string name="sandfly_inactive_title">SandFly унтраалттай байна</string>
+  <string name="sandfly_inactive_warning_message">Энэ заавар SandFly-г асаалттайгаар хамгийн сайн ажилладаг. Та энэ өөрчлөлтийг Тохиргоонд хийх боломжтой.\n\nХэрэв та SandFly-г унтраалттайгаар үргэлжлүүлбэл зарим заавар зориулалтын дагуу ажиллахгүй байж магадгүй.</string>
   <string name="do_not_show_again_check_box">Үүнийг дахиж бүү харуул</string>
-  <string name="talkback_inactive_warning_positive_button">Ямартай ч үргэлжлүүлэх</string>
-  <string name="talkback_inactive_go_to_settings_button">Тохиргоо руу очих</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Зааварт үлдэх</string>
-  <string name="talkback_inactive_exit_tutorial_button">Заавраас гарах</string>
-  <string name="talkback_inactive_not_now_button">Одоо биш</string>
-  <string name="talkback_inactive_message_practice_gestures">Зангааг давтахын тулд эхлээд SandFly-г асаана уу</string>
-  <string name="talkback_inactive_message_image_description">Зургийн тайлбарыг авахаар оролдохын тулд эхлээд SandFly-г асаана уу</string>
-  <string name="talkback_inactive_close_tutorial_button">Зааврыг хаах</string>
+  <string name="sandfly_inactive_warning_positive_button">Ямартай ч үргэлжлүүлэх</string>
+  <string name="sandfly_inactive_go_to_settings_button">Тохиргоо руу очих</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Зааварт үлдэх</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Заавраас гарах</string>
+  <string name="sandfly_inactive_not_now_button">Одоо биш</string>
+  <string name="sandfly_inactive_message_practice_gestures">Зангааг давтахын тулд эхлээд SandFly-г асаана уу</string>
+  <string name="sandfly_inactive_message_image_description">Зургийн тайлбарыг авахаар оролдохын тулд эхлээд SandFly-г асаана уу</string>
+  <string name="sandfly_inactive_close_tutorial_button">Зааврыг хаах</string>
   <string name="wear_training_welcome_paragraph">SandFly асаалттай үед дэлгэц дээрх сонгосон зүйлийг чанга уншина.\n\nБаруун тийш шударснаар дараагийн зүйл рүү шилжинэ. Зүүн тийш шударснаар өмнөх зүйл рүү шилжинэ.\n\nДараах товчлуурыг олох хүртлээ одоо баруун тийш шударна уу.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">%1$d хуруугаараа дээш эсвэл доош шударна уу.</string>
   <string name="wear_training_go_back_title">Буцах</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Баруун, дараа нь дээш шударна уу</string>
   <string name="wear_training_volume_down_title">Дууны түвшнийг багасгах</string>
   <string name="wear_training_volume_down_text">Баруун, дараа нь доош шударна уу</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly цэсийг нээх</string>
-  <string name="wear_training_open_talkback_menu_text">Тохиргоо болон тохируулгын сонголт нээхийн тулд та ихэнхдээ доош, дараа нь баруун тийш шудрах шаардлагатай байж магадгүй</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly цэсийг нээх</string>
+  <string name="wear_training_open_sandfly_menu_text">Тохиргоо болон тохируулгын сонголт нээхийн тулд та ихэнхдээ доош, дараа нь баруун тийш шудрах шаардлагатай байж магадгүй</string>
   <string name="wear_training_typing_title">Бичиж байна</string>
   <string name="wear_training_typing_text1">Гар ашиглаж бичихийн тулд хуруугаа гар дээгүүр хөдөлгөнө үү. Бичихийг хүссэн үсгийг сонсох үедээ хуруугаа өргөнө үү.</string>
   <string name="wear_training_typing_text2">Гарыг нууж, оруулсан мэдээллээ шалгахын тулд 2 хуруугаараа дэлгэцийнхээ дээд талаас доош шударна уу.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Ухаалаг үзэх горим</string>
   <string name="summary_smart_browse_mode">Таны ашиглаж буй зүйлд тулгуурлан үзэх горимыг автоматаар асааж, унтраадаг. Энэ нь оруулсан мэдээллийн сонголтыг SandFly-н сонголттой синк хийдэг.</string>
   <string name="typing_echo_change_visual_feedback">Биет гарын чимээ: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly-г унтраах уу?</string>
-  <string name="talkback_turn_off_button">Унтраах</string>
-  <string name="talkback_keep_on_button">Асаалттай байлгах</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">SandFly-г унтраах уу?</string>
+  <string name="sandfly_turn_off_button">Унтраах</string>
+  <string name="sandfly_keep_on_button">Асаалттай байлгах</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Хаах</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Текстээс ярианы хөдөлгүүр</string>
     <string name="title_pref_system_tts_settings">Системийн текстээс ярианы тохиргоо</string>
     <string name="title_selector_vertical_navigation">Босоо навигаци</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly-н тохиргоо, дараа нь Навигац</string>
     <string name="shortcut_reserved_for_vibration_watch">«Зангаа» хэсэгт Vibration Watch-д нөөцөлсөн</string>
     <string name="speech_control_ask_text">Энэ нь таны SandFly-н дуу хоолойгоор текст уншуулж чадна. Үүнийг «Тохиргоо», «Яриа», «Бусад аппад ярихыг зөвшөөрөх» хэсгээс өөрчилж болно.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly асаалттай байна. Унтраахын тулд дэлгэц дээр 2 хуруугаараа 5 секундийн турш удаан дарна уу. Энэ мессежийг харуулахыг зогсоохын тулд SandFly-н тохиргоо &gt; Түр зогсоох ба унтраах &gt; SandFly-г унтраах зааварчилгааг харуулна уу гэснийг унтраана уу.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly асаалттай байна. Унтраахын тулд дэлгэц дээр 2 хуруугаараа 5 секундийн турш удаан дарна уу. Энэ мессежийг харуулахыг зогсоохын тулд SandFly-н тохиргоо &gt; Түр зогсоох ба унтраах &gt; SandFly-г унтраах зааварчилгааг харуулна уу гэснийг унтраана уу.</string>
     <string name="tutorial_link">SandFly-н тохиргоо &gt; Тусламж, санал хүсэлт &gt; SandFly-н заавар</string>
     <string name="tutorial_link_tts">SandFly-н тохиргоо, дараа нь Тусламж, санал хүсэлт, тэгээд SandFly-н заавар</string>
   <string name="shortcut_add_to_clipboard">Санах ойд нэмэх</string>

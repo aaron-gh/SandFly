@@ -63,7 +63,7 @@ import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonLog;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
@@ -163,8 +163,8 @@ public class EditBufferKorean2 extends EditBufferContracted {
   private boolean deleteWord = false;
 
   public EditBufferKorean2(
-      Context context, BrailleTranslator translator, TalkBackSpeaker talkBack) {
-    super(context, new Korean2BrailleTranslator(translator), talkBack);
+      Context context, BrailleTranslator translator, SandFlySpeaker sandFly) {
+    super(context, new Korean2BrailleTranslator(translator), sandFly);
     koreanContext = context;
     ((Korean2BrailleTranslator) this.translator).setExceptionalCase(exceptionalCase);
     previousResultMap.clear();

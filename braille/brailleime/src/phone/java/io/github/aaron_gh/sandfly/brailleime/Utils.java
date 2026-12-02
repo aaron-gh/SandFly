@@ -399,14 +399,14 @@ public class Utils {
   }
 
   /** Highlights TalkBack item in Accessibility Settings upon arriving there (Pixel only). */
-  public static void highlightTalkBackSettings(Context context) {
+  public static void highlightSandFlySettings(Context context) {
     Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
     intent.addFlags(
         Intent.FLAG_ACTIVITY_NEW_TASK
             | Intent.FLAG_ACTIVITY_CLEAR_TASK
             | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
     // Highlight TalkBack item in Accessibility Settings upon arriving there (Pixel only).
-    PreferenceSettingsUtils.attachSettingsHighlightBundle(intent, Constants.TALKBACK_SERVICE);
+    PreferenceSettingsUtils.attachSettingsHighlightBundle(intent, Constants.SANDFLY_SERVICE);
     context.startActivity(intent);
   }
 

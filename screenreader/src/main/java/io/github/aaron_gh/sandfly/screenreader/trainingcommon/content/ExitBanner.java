@@ -15,7 +15,7 @@
  */
 package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content;
 
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_BUTTON_TURN_OFF_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_BUTTON_TURN_OFF_SANDFLY;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -40,11 +40,11 @@ import io.github.aaron_gh.sandfly.utils.monitor.InputDeviceMonitor;
 public class ExitBanner extends PageContentConfig {
 
   /** Interface for tutorial activity to request disabling TalkBack. */
-  public interface RequestDisableTalkBack {
-    void onRequestDisableTalkBack();
+  public interface RequestDisableSandFly {
+    void onRequestDisableSandFly();
   }
 
-  private RequestDisableTalkBack requestDisableTalkBack;
+  private RequestDisableSandFly requestDisableSandFly;
 
   private TrainingMetricStore metricStore;
 
@@ -90,22 +90,22 @@ public class ExitBanner extends PageContentConfig {
       LayoutInflater inflater, ViewGroup container, Context context, ServiceData data) {
     firstTapPerformed = false;
     View view = inflater.inflate(R.layout.training_exit_banner, container, false);
-    Button exitButton = view.findViewById(R.id.training_exit_talkback_button);
-    TextView descriptionText = view.findViewById(R.id.talkback_description_text);
+    Button exitButton = view.findViewById(R.id.training_exit_sandfly_button);
+    TextView descriptionText = view.findViewById(R.id.sandfly_description_text);
 
     InputDeviceMonitor monitor =
         (this.inputDeviceMonitor != null)
             ? this.inputDeviceMonitor
             : new InputDeviceMonitor(context);
 
-    if (FeatureFlagReader.enableShowTalkbackKeyboardTutorial(context)
+    if (FeatureFlagReader.enableShowSandFlyKeyboardTutorial(context)
         && monitor.hasPointingDevice()
         && monitor.hasTouchScreen()) {
-      descriptionText.setText(R.string.talkback_turn_off_description_pointer_and_touch);
+      descriptionText.setText(R.string.sandfly_turn_off_description_pointer_and_touch);
       exitButton.setOnTouchListener(mouseTouchListener);
       // TODO: b/442630049 Consider new string for non-touch devices.
     } else {
-      descriptionText.setText(R.string.talkback_turn_off_description);
+      descriptionText.setText(R.string.sandfly_turn_off_description);
     }
 
     exitButton.setLongClickable(false);
@@ -113,8 +113,8 @@ public class ExitBanner extends PageContentConfig {
     return view;
   }
 
-  public void setRequestDisableTalkBack(RequestDisableTalkBack callback) {
-    requestDisableTalkBack = callback;
+  public void setRequestDisableSandFly(RequestDisableSandFly callback) {
+    requestDisableSandFly = callback;
   }
 
   public void setMetricStore(TrainingMetricStore metricStore) {
@@ -123,10 +123,10 @@ public class ExitBanner extends PageContentConfig {
 
   private void performExit() {
     if (metricStore != null) {
-      metricStore.onTutorialEvent(TRAINING_BUTTON_TURN_OFF_TALKBACK);
+      metricStore.onTutorialEvent(TRAINING_BUTTON_TURN_OFF_SANDFLY);
     }
-    if (requestDisableTalkBack != null) {
-      requestDisableTalkBack.onRequestDisableTalkBack();
+    if (requestDisableSandFly != null) {
+      requestDisableSandFly.onRequestDisableSandFly();
     }
   }
 }

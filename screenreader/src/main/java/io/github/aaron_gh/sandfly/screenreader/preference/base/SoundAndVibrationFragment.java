@@ -53,7 +53,7 @@ import kotlin.Unit;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Fragment to display sound and vibration settings. */
-public class SoundAndVibrationFragment extends TalkbackBaseFragment {
+public class SoundAndVibrationFragment extends SandFlyBaseFragment {
   private static final int PERCENT_MIN = 5;
   private static final int PERCENT_STEP = 5;
 

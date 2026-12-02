@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Geser ke kiri</string>
   <string name="overlay_pan_right_button">Geser ke kanan</string>
   <string name="bd_preferences_title">Penampil braille</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Untuk menggunakan penampil braille, aktifkan SandFly terlebih dahulu</string>
-  <string name="bd_preferences_banner_talkback_off_button">Buka SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Untuk menggunakan penampil braille, aktifkan SandFly terlebih dahulu</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Buka SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Untuk menggunakan penampil braille, aktifkan Bluetooth terlebih dahulu</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Aktifkan Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Untuk menggunakan penampil braille, %s memerlukan akses ke perangkat di sekitar</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Berpindah antar-item</string>
   <string name="bd_commands_bindings_category_system_actions_title">Tindakan sistem</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Kembali, layar utama, notifikasi, dan lainnya</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Fitur SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Menu dan setelan SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Fitur SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Menu dan setelan SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Setelan braille</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Bahasa dan setelan braille</string>
   <string name="bd_commands_bindings_category_text_editing_title">Pengeditan teks</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Buka semua aplikasi</string>
   <string name="bd_cmd_toggle_screen_search">Buka penelusuran layar</string>
   <string name="bd_cmd_edit_custom_label">Edit label khusus</string>
-  <string name="bd_cmd_open_talkback_menu">Buka menu SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Buka menu SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Aktifkan atau nonaktifkan ucapan SandFly</string>
   <string name="bd_cmd_read_stop">Berhenti membaca</string>
-  <string name="bd_cmd_talkback_settings">Buka setelan SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Buka setelan SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Beralih ke bahasa pengetikan berikutnya</string>
   <string name="bd_cmd_switch_to_next_output_language">Beralih ke bahasa pembacaan berikutnya</string>
   <string name="bd_cmd_toggle_contracted_mode">Beralih antara singkat dan tidak singkat</string>

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">როცა SandFly ჩართულია, ის გახმოვანებულ უკუკავშირს უზრუნველყოფს, რათა მოწყობილობის გამოყენება ეკრანის დანახვის გარეშე შეძლოთ. ეს ფუნქცია დაეხმარება ისეთ ადამიანებს, ვინც უსინათლოა ან დაბალი მხედველობის პრობლემები აწუხებთ.\n\nSandFly-ის გამოყენებით ნავიგაციის მიზნით:\n• გადაფურცლეთ მარცხნივ ან მარჯვნივ ერთეულებს შორის გადასაადგილებლად\n• ორჯერ შეეხეთ ერთეულის გასააქტიურებლად\n• გადაადგილებისთვის აშვების გარეშე ერთდროულად გაასრიალეთ ორი თითი ეკრანზე\n\nSandFly-ის გამოსართავად:\n• შეეხეთ გადამრთველს, რომლის შემდეგაც მწვანე კონტურს დაინახავთ. ორმაგად შეეხეთ გადამრთველს.\n• დადასტურების შეტყობინების გამოჩენისას შეეხეთ ვარიანტს „კარგი“. შემდეგ ორჯერ შეეხეთ „კარგი“-ს.</string>
-  <string name="talkback_service_html_description"><![CDATA[როდესაც SandFly ჩართულია, ის გაწვდით გახმოვანებულ უკუკავშირს, რათა მოწყობილობის გამოყენება ეკრანზე ყურების გარეშე შეძლოთ. SandFly განკუთვნილია ისეთი სიტუაციებისთვის, ან ისეთი ადამიანებისთვის, რომლებსაც ეკრანის ყურება უჭირთ.<br><br><b>SandFly-ის გამოყენების წესი</b><br>• გადაფურცლეთ მარჯვნივ ან მარცხნივ ერთი ერთეულიდან მეორეზე გადასასვლელად<br>• შეეხეთ ორმაგად ერთეულის გასააქტიურებლად<br>• ჩაავლეთ 2 თითით გადასაადგილებლად<br><b>SandFly-ის გამორთვის წესი</b><br>1. პარამეტრებში შეეხეთ <b>SandFly-ის გამოყენებას</b>. დაინახავთ კონტურს. ორმაგად შეეხეთ მას.<br>2. დადასტურების შეტყობინებაში შეხებით აირჩიეთ <b>გაჩერება</b>. დაინახავთ კონტურს. ორმაგად შეეხეთ მას.]]></string>
-  <string name="talkback_service_summary">გამოიყენეთ ეკრანის წამკითხველი, რომელიც საშუალებას გაძლევთ, მოისმინოთ ხმამაღლა წარმოთქმული</string>
-  <string name="talkback_preferences_title">SandFly-ის პარამეტრები</string>
+  <string name="sandfly_service_description">როცა SandFly ჩართულია, ის გახმოვანებულ უკუკავშირს უზრუნველყოფს, რათა მოწყობილობის გამოყენება ეკრანის დანახვის გარეშე შეძლოთ. ეს ფუნქცია დაეხმარება ისეთ ადამიანებს, ვინც უსინათლოა ან დაბალი მხედველობის პრობლემები აწუხებთ.\n\nSandFly-ის გამოყენებით ნავიგაციის მიზნით:\n• გადაფურცლეთ მარცხნივ ან მარჯვნივ ერთეულებს შორის გადასაადგილებლად\n• ორჯერ შეეხეთ ერთეულის გასააქტიურებლად\n• გადაადგილებისთვის აშვების გარეშე ერთდროულად გაასრიალეთ ორი თითი ეკრანზე\n\nSandFly-ის გამოსართავად:\n• შეეხეთ გადამრთველს, რომლის შემდეგაც მწვანე კონტურს დაინახავთ. ორმაგად შეეხეთ გადამრთველს.\n• დადასტურების შეტყობინების გამოჩენისას შეეხეთ ვარიანტს „კარგი“. შემდეგ ორჯერ შეეხეთ „კარგი“-ს.</string>
+  <string name="sandfly_service_html_description"><![CDATA[როდესაც SandFly ჩართულია, ის გაწვდით გახმოვანებულ უკუკავშირს, რათა მოწყობილობის გამოყენება ეკრანზე ყურების გარეშე შეძლოთ. SandFly განკუთვნილია ისეთი სიტუაციებისთვის, ან ისეთი ადამიანებისთვის, რომლებსაც ეკრანის ყურება უჭირთ.<br><br><b>SandFly-ის გამოყენების წესი</b><br>• გადაფურცლეთ მარჯვნივ ან მარცხნივ ერთი ერთეულიდან მეორეზე გადასასვლელად<br>• შეეხეთ ორმაგად ერთეულის გასააქტიურებლად<br>• ჩაავლეთ 2 თითით გადასაადგილებლად<br><b>SandFly-ის გამორთვის წესი</b><br>1. პარამეტრებში შეეხეთ <b>SandFly-ის გამოყენებას</b>. დაინახავთ კონტურს. ორმაგად შეეხეთ მას.<br>2. დადასტურების შეტყობინებაში შეხებით აირჩიეთ <b>გაჩერება</b>. დაინახავთ კონტურს. ორმაგად შეეხეთ მას.]]></string>
+  <string name="sandfly_service_summary">გამოიყენეთ ეკრანის წამკითხველი, რომელიც საშუალებას გაძლევთ, მოისმინოთ ხმამაღლა წარმოთქმული</string>
+  <string name="sandfly_preferences_title">SandFly-ის პარამეტრები</string>
   <string name="tts_preferences_title">ტექსტის გახმოვანება</string>
   <string name="language_options">ენები</string>
   <string name="spoken_language">გახმოვანების ენა</string>
   <string name="actions">მოქმედებები</string>
   <string name="system_actions">სისტემის მოქმედებები</string>
-  <string name="talkback_preferences_subtitle">ვერსია %1$s</string>
+  <string name="sandfly_preferences_subtitle">ვერსია %1$s</string>
   <string name="label_manager_summary_title">მორგებული ლეიბლების მართვა</string>
   <string name="label_manager_package_title">%1$s-ის ლეიბლების მართვა</string>
   <string name="manage_label">ლეიბლის მართვა</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">გაფართოებული პარამეტრები</string>
   <string name="title_pref_show_exit_watermark">SandFly-ის გამორთვის ინსტრუქციების ჩვენება</string>
   <string name="summary_pref_show_exit_watermark">SandFly-ის ჩართვისას ნაჩვენებია, როგორ გამოირთვება</string>
-  <string name="talkback_exit_watermark_text">SandFly ჩართულია. გამოსართავად ეკრანზე ხუთი წამის განმავლობაში დააჭირეთ ორი თითით. ამ შეტყობინების ჩვენების შესაწყვეტად შეეხეთ ეკრანს სამი თითით, რომ გახსნათ SandFly-ის მენიუ.</string>
-  <string name="talkback_exit_watermark_hint_text">ნაჩვენებია ბანერი, რომელიც აჩვენებს, რომ SandFly ჩართულია. SandFly-ის გამოსართავად ეკრანზე დაიჭირეთ ორი თითი ხუთი წამის განმავლობაში. ამ ბანერის ამოსაშლელად გადადით SandFly-ის პარამეტრებზე.</string>
+  <string name="sandfly_exit_watermark_text">SandFly ჩართულია. გამოსართავად ეკრანზე ხუთი წამის განმავლობაში დააჭირეთ ორი თითით. ამ შეტყობინების ჩვენების შესაწყვეტად შეეხეთ ეკრანს სამი თითით, რომ გახსნათ SandFly-ის მენიუ.</string>
+  <string name="sandfly_exit_watermark_hint_text">ნაჩვენებია ბანერი, რომელიც აჩვენებს, რომ SandFly ჩართულია. SandFly-ის გამოსართავად ეკრანზე დაიჭირეთ ორი თითი ხუთი წამის განმავლობაში. ამ ბანერის ამოსაშლელად გადადით SandFly-ის პარამეტრებზე.</string>
   <string name="reset_gesture_settings_title">ჟესტების პარამეტრების გადაყენება</string>
   <string name="one_finger_gestures_title">1 თითი</string>
   <string name="one_finger_back_forth_gestures_title">1 თითი წინ და უკან</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">ბმულების სიის ჩვენება</string>
   <string name="keycombo_menu_other_show_control_list">მართვის საშუალებების სიის ჩვენება</string>
   <string name="keycombo_menu_other_show_table_list">ცხრილების სიის ჩვენება</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly-ის მენიუს ჩვენება</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">SandFly-ის მენიუს ჩვენება</string>
   <string name="keycombo_menu_other_custom_actions">ქმედებების ჩვენება</string>
   <string name="keycombo_menu_other_language_options">დაინსტალირებული ენების ჩვენება</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">ბოლო წარმოთქმული ფრაზის კოპირება</string>
   <string name="keycombo_menu_other_open_tts_settings">ტექსტის გახმოვანების პარამეტრების გახსნა</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly-ის პარამეტრების გახსნა</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">SandFly-ის პარამეტრების გახსნა</string>
   <string name="keycombo_menu_other_report_issue">გამოხმაურების გაგზავნა</string>
   <string name="keycombo_menu_other_cycle_typing_echo">ციკლის აკრეფის ექო</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">კლავიატურის მალსახმობების სიის ჩვენება</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">ელემენტის დეტალების თანმიმდევრობა</string>
   <string name="pref_time_feedback_format_title">დროის ფორმატი</string>
   <string name="title_pref_latency_reduction">დაყოვნების შემცირება</string>
-  <string name="talkback_latency_reduction_summary">SandFly უფრო სწრაფად რეაგირებს ეკრანზე შეხების შემდეგ</string>
+  <string name="sandfly_latency_reduction_summary">SandFly უფრო სწრაფად რეაგირებს ეკრანზე შეხების შემდეგ</string>
   <string name="summary_pref_intonation">ამოშლილი ასობგერები უფრო მაღალი რეგისტრის ხმით</string>
   <string name="title_pref_brailledisplay">ბრაილის ეკრანი</string>
   <string name="title_pref_brailleime">ბრაილის კლავიატურა</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">აკრეფის ფოკუსის დაყოვნება</string>
   <string name="message_pref_touch_explore_latency">მოკლე დაყოვნებისას SandFly კლავიატურაზე შეხების შემდეგ უფრო ადრე იწყებს საუბარს.\n\nაირჩიეთ დაყოვნება</string>
   <string name="title_pref_touch_focus_timeout">ფოკუსის დაყოვნება</string>
-  <string name="title_pref_talkback_gesture_detection">ჟესტების გაშიფვრა SandFly-ში</string>
-  <string name="toast_pref_talkback_gesture_detection">გამორთეთ და შემდეგ ისევ ჩართეთ SandFly პარამეტრის გასააქტიურებლად.</string>
+  <string name="title_pref_sandfly_gesture_detection">ჟესტების გაშიფვრა SandFly-ში</string>
+  <string name="toast_pref_sandfly_gesture_detection">გამორთეთ და შემდეგ ისევ ჩართეთ SandFly პარამეტრის გასააქტიურებლად.</string>
   <string name="title_pref_auto_image_captioning">სურათებისა და ეკრანის აღწერილობები</string>
   <string name="title_pref_gemini_settings">Gemini-ს პარამეტრები</string>
   <string name="title_pref_gemini_enabled">Gemini ხმოვანი ბრძანებები</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">შეტყობინებები</string>
   <string name="shortcut_quick_settings">სწრაფი პარამეტრები</string>
   <string name="shortcut_show_custom_actions">მორგებული ქმედებების ჩვენება</string>
-  <string name="shortcut_talkback_breakout">SandFly-ის მენიუს გახსნა</string>
+  <string name="shortcut_sandfly_breakout">SandFly-ის მენიუს გახსნა</string>
   <string name="shortcut_pause_or_resume_feedback">მეტყველების დაპაუზება ან განახლება</string>
   <string name="shortcut_toggle_voice_feedback">მეტყველების ჩართვა და გამორთვა</string>
   <string name="shortcut_read_from_top">წაკითხვა თავიდან</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">გააქტიურება</string>
   <string name="shortcut_perform_double_click_action">ორმაგი დაწკაპუნება</string>
   <string name="shortcut_perform_long_click_action">შეეხეთ ხანგრძლივად</string>
-  <string name="talkback_menu_title">SandFly-ის მენიუ</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">მეტი მენიუს ვარიანტი დაყენებისას ან განბლოკვისას</string>
-  <string name="talkback_menu_title_content_description">SandFly-ის მენიუ. გადაფურცლეთ მარჯვნივ SandFly-ის მენიუს ვარიანტების გასაცნობად.\n\nსახელმძღვანელოზე დასაბრუნებლად გამოიყენეთ 2 თითი ეკრანის კიდიდან მარცხნივ ან მარჯვნივ გადასაფურცვლად.</string>
+  <string name="sandfly_menu_title">SandFly-ის მენიუ</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">მეტი მენიუს ვარიანტი დაყენებისას ან განბლოკვისას</string>
+  <string name="sandfly_menu_title_content_description">SandFly-ის მენიუ. გადაფურცლეთ მარჯვნივ SandFly-ის მენიუს ვარიანტების გასაცნობად.\n\nსახელმძღვანელოზე დასაბრუნებლად გამოიყენეთ 2 თითი ეკრანის კიდიდან მარცხნივ ან მარჯვნივ გადასაფურცვლად.</string>
   <string name="shortcut_show_language_options">გახმოვანების ენის შეცვლა</string>
   <string name="shortcut_select_next_setting">წაკითხვის მართვის შემდეგი საშუალება</string>
   <string name="shortcut_select_previous_setting">წაკითხვის მართვის წინა საშუალება</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">ეკრანზე ძიება</string>
   <string name="title_show_voice_commands">ხმოვანი ბრძანებები</string>
   <string name="title_show_keyboard_shortcuts">კლავიატურის მალსახმობები</string>
-  <string name="talkback_show_talkback_settings">SandFly-ის პარამეტრები</string>
+  <string name="sandfly_show_sandfly_settings">SandFly-ის პარამეტრები</string>
   <string name="title_show_braille_display_settings">ბრაილის ეკრანის პარამეტრები</string>
   <string name="title_granularity_default">ნაგულისხმევი ნავიგაცია</string>
   <string name="title_action_dismiss">დახურვა</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">გამოსახულების დამალვა, რათა ეკრანი არ იყოს სხვებისთვის საჯაროდ ხილული. დამალვის შემდეგ ეკრანი ჩვეულ მდგომარეობაში დაბრუნდება.</string>
   <string name="summary_control_speak_time">ეკრანის ჩართვისას დროის ხმამაღლა წარმოთქმის პარამეტრის შეცვლა</string>
   <string name="summary_show_keyboard_shortcuts_preferences">კლავიატურის მალსახმობების სიის გახსნა</string>
-  <string name="summary_talkback_preferences">SandFly-ის პარამეტრების გახსნა</string>
+  <string name="summary_sandfly_preferences">SandFly-ის პარამეტრების გახსნა</string>
   <string name="summary_braile_display_preferences">ბრაილის ეკრანის პარამეტრების გახსნა</string>
   <string name="summary_system_actions">ყველა აპზე და სწრაფ პარამეტრებზე გადასვლა</string>
   <string name="summary_tts_settings">ტექსტის გახმოვანების პარამეტრების გახსნა</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">მოკლე დაყოვნებისას SandFly ეკრანზე შეხების შემდეგ უფრო ადრე იწყებს საუბარს</string>
   <string name="message_pref_typing_method_prefix">აკრეფის დროს მინიმალური დაყოვნებისთვის აირჩიეთ „გეჭიროთ თითი რომელიმე კლავიშის ასარჩევად და შემდეგ აუშვით“</string>
   <string name="message_pref_typing_method_postfix">ასევე, ტექსტის ნებისმიერ დროს ასაკრეფად შეგიძლიათ გამოიყენოთ გაყოფილი შეხება. საამისოდ გეჭიროთ ერთი თითი ნებისმიერი კლავიშის ასარჩევად და გამოიყენეთ მეორე თითი ეკრანზე შეხებისთვის.</string>
-  <string name="title_pref_talkback_speech_rate">მეტყველების ტემპი</string>
+  <string name="title_pref_sandfly_speech_rate">მეტყველების ტემპი</string>
   <string name="title_pref_selector_adjustable_widget_slider">დაარეგულირეთ სლაიდერი</string>
   <string name="title_pref_selector_typo_granularity">კორექტურა</string>
   <string name="hint_no_typo_found">მცდაბეჭდილი ვერ მოიძებნა.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">ბმულებში ძიება</string>
   <string name="screen_search_hint_type_search_controls">მართვის ერთეულებში ძიება</string>
   <string name="screen_search_hint_type_search_tables">ცხრილებში ძიება</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly-ის შეტყობინების არხი</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly-ის შეტყობინების არხი</string>
   <string name="speech_pitch_maximum">მეტყველების უმაღლესი ტონი</string>
   <string name="speech_pitch_minimum">მეტყველების უდაბლესი ტონი</string>
   <string name="reset_speech_rate_and_pitch">მეტყველების ტემპისა და ტონის გადაყენება</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">იმოძრავეთ ეკრანის ირგვლივ თქვენი დისტანციური მართვის პულტის ზედა ნაწილში არსებული წრის ფორმის მიმართულების ღილაკის გამოყენებით. ასარჩევად დააჭირეთ მიმართულების ღილაკის ცენტრს, თქვენი დისტანციური მართვის პულტის ზედა ნაწილში.\n\nმარცხნივ მეორე რიგში გაქვთ უკანა ღილაკი. მარჯვნივ გაქვთ ხმოვანი ასისტენტის ღილაკი.\n\nმესამე რიგში, მარცხნივ გაქვთ მთავარ ეკრანზე გადასვლის ღილაკი. მარჯვნივ არის დადუმების ღილაკი.\n\nმეოთხე რიგში, მარცხნივ გაქვთ YouTube მალსახმობი. მარჯვნივ არის Netflix მალსახმობი.\n\nქვედა რიგში არის ორი პატარა ღილაკი. მარცხენა ღილაკი არის ჩართვის ღილაკი. მარჯვნივ გაიხსნება თქვენი ტელევიზორის შეყვანის მენიუ.\n\nხმის ღილაკები განთავსებულია დისტანციური მართვის პულტის მარჯვენა მხარეს.\n\nგასაგრძელებლად დააჭირეთ არჩევას.</string>
   <string name="tv_training_shortcut_step_title">SandFly მალსახმობი</string>
   <string name="tv_training_shortcut_step_summary">SandFly მალსახმობზე წვდომისთვის ერთდროულად დააჭირეთ ქვედა და უკანა ღილაკებს 3 წამის განმავლობაში. ეს ან ჩართავს, ან გამორთავს SandFly-ს.\n\nამ მალსახმობზე წვდომა, ასევე, შეგიძლიათ ტელევიზორის პარამეტრებიდან.\n\nგასაგრძელებლად დააჭირეთ არჩევას.</string>
-  <string name="new_feature_in_talkback_title">SandFly-ის ახალი ფუნქციები</string>
+  <string name="new_feature_in_sandfly_title">SandFly-ის ახალი ფუნქციები</string>
   <string name="exit_tutorial_title">დასრულდეს გადახედვა?</string>
   <string name="exit_tutorial_content">სახელმძღვანელოზე დაბრუნებას ნებისმიერ დროს შეძლებთ SandFly-ის პარამეტრებიდან.</string>
   <string name="exit_onboarding_content">შეგიძლიათ დაბრუნდეთ და ნებისმიერ დროს მიმოიხილოთ ახალი ფუნქციები SandFly-ის პარამეტრებში.</string>
   <string name="keep_reviewing_tutorial_button">გადახედვის გაგრძელება</string>
-  <string name="welcome_to_updated_talkback_title">წარმოგიდგენთ განახლებულ SandFly-ს</string>
+  <string name="welcome_to_updated_sandfly_title">წარმოგიდგენთ განახლებულ SandFly-ს</string>
   <string name="navigation_heading">ნავიგაცია</string>
   <string name="setting_selector_heading">წაკითხვის მართვის საშუალებები</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">ვიდეო ან მუსიკალურ აპში მედია-ფაილის დასაკრავად/დასაპაუზებლად, ორმაგად შეეხეთ 2 თითით. ცადეთ ახლავე.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">შეეხეთ და შეიყტყვეთ მეტი SandFly-ის ახალი ჟესტების გამოყენების შესახებ.</string>
   <string name="dump_node_tree_description">კვანძების იერარქია დაიბეჭდა ჟურნალებში.</string>
   <string name="report_gesture_description">აქ ნაჩვენებია ახლახან შესრულებული ჟესტები. გთხოვთ, მოხსენებაში მიუთითოთ, თუ რომელი ჟესტია არასწორი და რა უნდა იყოს მის ნაცვლად.</string>
-  <string name="update_welcome_talkback_16.1">SandFly-ის ამ განახლებაში წარმოგიდგენთ ეკრანის აღწერის მხარდაჭერას კიდევ უფრო მეტ ენაზე და ხარისხის სხვა გაუმჯობესებებს, რომლებიც მის გამოყენებას ამარტივებს.\n\nამ ცვლილებების შესახებ მეტს შეიტყობთ შემდეგ ეკრანებზე.\n\nმ ინფორმაციის მოგვიანებით მიმოხილვისთვის გადადით SandFly-ის პარამეტრებში &gt; SandFly-ის ახალ ფუნქციებში.</string>
-  <string name="update_welcome_talkback_16.1_tts">SandFly-ის ამ განახლებაში წარმოგიდგენთ ეკრანის აღწერის მხარდაჭერას კიდევ უფრო მეტ ენაზე და ხარისხის სხვა გაუმჯობესებებს, რომლებიც SandFly-ის გამოყენებას ამარტივებს.\n\nამ ცვლილებების შესახებ მეტს შეიტყობთ შემდეგ ეკრანებზე.\n\nამ ინფორმაციის მოგვიანებით მიმოხილვისთვის გადადით SandFly-ის პარამეტრებში და შემდეგ SandFly-ის ახალ ფუნქციებში.</string>
+  <string name="update_welcome_sandfly_16.1">SandFly-ის ამ განახლებაში წარმოგიდგენთ ეკრანის აღწერის მხარდაჭერას კიდევ უფრო მეტ ენაზე და ხარისხის სხვა გაუმჯობესებებს, რომლებიც მის გამოყენებას ამარტივებს.\n\nამ ცვლილებების შესახებ მეტს შეიტყობთ შემდეგ ეკრანებზე.\n\nმ ინფორმაციის მოგვიანებით მიმოხილვისთვის გადადით SandFly-ის პარამეტრებში &gt; SandFly-ის ახალ ფუნქციებში.</string>
+  <string name="update_welcome_sandfly_16.1_tts">SandFly-ის ამ განახლებაში წარმოგიდგენთ ეკრანის აღწერის მხარდაჭერას კიდევ უფრო მეტ ენაზე და ხარისხის სხვა გაუმჯობესებებს, რომლებიც SandFly-ის გამოყენებას ამარტივებს.\n\nამ ცვლილებების შესახებ მეტს შეიტყობთ შემდეგ ეკრანებზე.\n\nამ ინფორმაციის მოგვიანებით მიმოხილვისთვის გადადით SandFly-ის პარამეტრებში და შემდეგ SandFly-ის ახალ ფუნქციებში.</string>
   <string name="shortcut_for_dictation_title">ხმოვანი აკრეფის მალსახმობი</string>
   <string name="shortcut_for_dictation_content">Gboard-ით სარგებლობისას ხმოვანი აკრეფის დასაწყებად ან გასაჩერებლად შეგიძლიათ ორმაგად შეეხოთ ეკრანს ორი თითით.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;ფერები ათასგვარი შეიძლება იყოს,
 &lt;br&gt;როგორც &lt;font color=\"#db372d\"&gt;ცეცხლოვანი წითელი&lt;/font&gt;, ისე &lt;font color=\"#128937\"&gt;ხასხასა მწვანე&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">SandFly-ის ამ განახლებაში წარმოდგენილია ახალი „გაუმჯობესებული კლავიშთა განლაგება“ ფიზიკური კლავიატურებისთვის, ტექსტის დაფორმატების შესახებ განცხადებების მხარდაჭერა და პარამეტრების განახლებული განლაგება, ასევე, სხვა გაუმჯობესებები, რომლებიც SandFly-ის გამოყენებას უფრო მარტივს ხდის.\n\nამ ცვლილებების შესახებ მეტს შეიტყობთ მომდევნო რამდენიმე ეკრანზე.\n\nამ ინფორმაციის გადახედვას მოგვიანებით შეძლებთ შემდეგ სექციაში: SandFly-ის პარამეტრები &gt; SandFly-ის ახალი ფუნქციები.</string>
-  <string name="update_welcome_talkback_16.2_tts">SandFly-ის ამ განახლებაში წარმოდგენილია ახალი „გაუმჯობესებული კლავიშთა განლაგება“ ფიზიკური კლავიატურებისთვის, ტექსტის დაფორმატების შესახებ განცხადებების მხარდაჭერა და პარამეტრების განახლებული განლაგება, ასევე, სხვა გაუმჯობესებები, რომლებიც SandFly-ის გამოყენებას ამარტივებს.\n\nამ ცვლილებების შესახებ მეტს შეიტყობთ შემდეგ ეკრანებზე.\n\nამ ინფორმაციის მიმოხილვა მოგვიანებით შეგიძლიათ აქ: SandFly-ის პარამეტრები &gt; SandFly-ის ახალი ფუნქციები.</string>
+  <string name="update_welcome_sandfly_16.2">SandFly-ის ამ განახლებაში წარმოდგენილია ახალი „გაუმჯობესებული კლავიშთა განლაგება“ ფიზიკური კლავიატურებისთვის, ტექსტის დაფორმატების შესახებ განცხადებების მხარდაჭერა და პარამეტრების განახლებული განლაგება, ასევე, სხვა გაუმჯობესებები, რომლებიც SandFly-ის გამოყენებას უფრო მარტივს ხდის.\n\nამ ცვლილებების შესახებ მეტს შეიტყობთ მომდევნო რამდენიმე ეკრანზე.\n\nამ ინფორმაციის გადახედვას მოგვიანებით შეძლებთ შემდეგ სექციაში: SandFly-ის პარამეტრები &gt; SandFly-ის ახალი ფუნქციები.</string>
+  <string name="update_welcome_sandfly_16.2_tts">SandFly-ის ამ განახლებაში წარმოდგენილია ახალი „გაუმჯობესებული კლავიშთა განლაგება“ ფიზიკური კლავიატურებისთვის, ტექსტის დაფორმატების შესახებ განცხადებების მხარდაჭერა და პარამეტრების განახლებული განლაგება, ასევე, სხვა გაუმჯობესებები, რომლებიც SandFly-ის გამოყენებას ამარტივებს.\n\nამ ცვლილებების შესახებ მეტს შეიტყობთ შემდეგ ეკრანებზე.\n\nამ ინფორმაციის მიმოხილვა მოგვიანებით შეგიძლიათ აქ: SandFly-ის პარამეტრები &gt; SandFly-ის ახალი ფუნქციები.</string>
   <string name="new_settings_layout_title">პარამეტრების ახალი განლაგება</string>
   <string name="new_settings_layout_text">პარამეტრების ჯგუფები განახლდა, რათა ფუნქციების პოვნა უფრო მარტივი გახდეს. ასევე, ხელმისაწვდომია პარამეტრების ახალი კატეგორიები, როგორიცაა კლავიატურის პარამეტრები.</string>
   <string name="split_tap_everywhere_title">გაყოფილი შეხება ყველგან</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">კლავიატურის სახელმძღვანელო</string>
   <string name="keyboard_tutorial_text">SandFly-ს ახლა აქვს კლავიატურის სახელმძღვანელო, რომელიც შექმნილია იმისთვის, რომ დაგეხმაროთ კლავიატურის მალსახმობებისა და ბრძანებების სწავლაში გაუმჯობესებული კლავიშთა განლაგებისთვის ფიზიკური კლავიატურის გამოყენებისას. სახელმძღვანელოზე წვდომისთვის გადადით: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">სახელმძღვანელო</string>
-  <string name="welcome_to_talkback_title">მოგესალმებით SandFly-ზე!</string>
-  <string name="talkback_is_on">SandFly ჩართულია</string>
-  <string name="talkback_turn_off_description">SandFly კითხულობს თქვენს ეკრანზე გამოტანილ კონტენტს ხმამაღლა და ცვლის ნავიგაციის მუშაობის პრინციპს თქვენს მოწყობილობაზე. მის გამოსართავად 2-ჯერ შეეხეთ „SandFly-ის გამორთვას“.</string>
-  <string name="turn_off_talkback">SandFly-ის გამორთვა</string>
+  <string name="welcome_to_sandfly_title">მოგესალმებით SandFly-ზე!</string>
+  <string name="sandfly_is_on">SandFly ჩართულია</string>
+  <string name="sandfly_turn_off_description">SandFly კითხულობს თქვენს ეკრანზე გამოტანილ კონტენტს ხმამაღლა და ცვლის ნავიგაციის მუშაობის პრინციპს თქვენს მოწყობილობაზე. მის გამოსართავად 2-ჯერ შეეხეთ „SandFly-ის გამორთვას“.</string>
+  <string name="turn_off_sandfly">SandFly-ის გამორთვა</string>
   <string name="tap_again_to_turn_off">გამოსართავად შეეხეთ ხელახლა</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly კითხულობს თქვენს ეკრანზე გამოტანილ კონტენტს ხმამაღლა და ცვლის ნავიგაციის მუშაობის პრინციპს თქვენს მოწყობილობაზე. გამოსართავად აირჩიეთ „SandFly-ის გამორთვა“ ან ორჯერ შეეხეთ.</string>
-  <string name="welcome_to_talkback_text">SandFly გაწვდით გახმოვანებულ უკუკავშირს, რათა მოწყობილობის გამოყენება ეკრანის ყურების გარეშე შეძლოთ. SandFly, შესაძლოა, გამოადგეთ ადამიანებს, რომლებსაც ეკრანის ყურება უჭირთ. \n\nთუ გსურთ, სწრაფად ჩართოთ ან გამორთოთ SandFly ხმის ღილაკების გამოყენებით, დააყენეთ მალსახმობი SandFly-ის პარამეტრებში &gt; SandFly-ის მალსახმობი.\n\nროცა SandFly ჩართულია, ეკრანზე არჩეული ერთეული გახმოვანდება.\n\nმარჯვნივ გადაფურცვლით შეძლებთ მომდევნო ერთეულზე გადასვლას, მარცხნივ გადაფურცვლით კი წინა ერთეულს დაუბრუნდებით.\n\nგადაფურცლეთ მარჯვნივ ღილაკის „შემდეგ“ სანახავად.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly გაწვდით გახმოვანებულ უკუკავშირს, რათა მოწყობილობის გამოყენება ეკრანის ყურების გარეშე შეძლოთ. SandFly ეხმარება მხედველობის პრობლემების მქონე ადამიანებს, რომლებსაც ეკრანის ყურება უჭირთ. \n\nთუ გსურთ, სწრაფად ჩართოთ ან გამორთოთ SandFly ხმის ღილაკების გამოყენებით, დააყენეთ მალსახმობი SandFly-ის პარამეტრებში, შემდეგ SandFly-ის მალსახმობში.\n\nროცა SandFly ჩართულია, ეკრანზე არჩეული ერთეული გახმოვანდება.\n\nმარჯვნივ გადაფურცვლით შეძლებთ მომდევნო ერთეულზე გადასვლას, მარცხნივ გადაფურცვლით კი წინა ერთეულს დაუბრუნდებით.\n\nგადაფურცლეთ მარჯვნივ ღილაკის „შემდეგ“ სანახავად.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">გადაფურცლეთ მარჯვნივ ღილაკის „შემდეგ“ სანახავად.</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly კითხულობს თქვენს ეკრანზე გამოტანილ კონტენტს ხმამაღლა და ცვლის ნავიგაციის მუშაობის პრინციპს თქვენს მოწყობილობაზე. გამოსართავად აირჩიეთ „SandFly-ის გამორთვა“ ან ორჯერ შეეხეთ.</string>
+  <string name="welcome_to_sandfly_text">SandFly გაწვდით გახმოვანებულ უკუკავშირს, რათა მოწყობილობის გამოყენება ეკრანის ყურების გარეშე შეძლოთ. SandFly, შესაძლოა, გამოადგეთ ადამიანებს, რომლებსაც ეკრანის ყურება უჭირთ. \n\nთუ გსურთ, სწრაფად ჩართოთ ან გამორთოთ SandFly ხმის ღილაკების გამოყენებით, დააყენეთ მალსახმობი SandFly-ის პარამეტრებში &gt; SandFly-ის მალსახმობი.\n\nროცა SandFly ჩართულია, ეკრანზე არჩეული ერთეული გახმოვანდება.\n\nმარჯვნივ გადაფურცვლით შეძლებთ მომდევნო ერთეულზე გადასვლას, მარცხნივ გადაფურცვლით კი წინა ერთეულს დაუბრუნდებით.\n\nგადაფურცლეთ მარჯვნივ ღილაკის „შემდეგ“ სანახავად.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly გაწვდით გახმოვანებულ უკუკავშირს, რათა მოწყობილობის გამოყენება ეკრანის ყურების გარეშე შეძლოთ. SandFly ეხმარება მხედველობის პრობლემების მქონე ადამიანებს, რომლებსაც ეკრანის ყურება უჭირთ. \n\nთუ გსურთ, სწრაფად ჩართოთ ან გამორთოთ SandFly ხმის ღილაკების გამოყენებით, დააყენეთ მალსახმობი SandFly-ის პარამეტრებში, შემდეგ SandFly-ის მალსახმობში.\n\nროცა SandFly ჩართულია, ეკრანზე არჩეული ერთეული გახმოვანდება.\n\nმარჯვნივ გადაფურცვლით შეძლებთ მომდევნო ერთეულზე გადასვლას, მარცხნივ გადაფურცვლით კი წინა ერთეულს დაუბრუნდებით.\n\nგადაფურცლეთ მარჯვნივ ღილაკის „შემდეგ“ სანახავად.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">გადაფურცლეთ მარჯვნივ ღილაკის „შემდეგ“ სანახავად.</string>
   <string name="explore_by_touch_title">გასაცნობად ჩაავლეთ თითი</string>
   <string name="explore_by_touch_text">შეგიძლიათ რომელიმე ერთეულის ფოკუსში მოქცევა ეკრანის თითით გადაფურცვლით.\n\nსცადეთ ახლა და შეეხეთ ეკრანს, გადაფურცლეთ ქვევით, მარცხენა კუთხის მიმართულებით და იპოვეთ ღილაკი „შემდეგ“.</string>
   <string name="scrolling_title">გადაადგილეთ ზემოთ ან ქვემოთ ორი თითით</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">დაყოვნებასთან ერთად დააჭირეთ თქვენი მოწყობილობის გვერდზე არსებულ ხმის აწევის ან დაწევის კლავიშს</string>
   <string name="adjusting_volume_tail">რამდენიმე წამის შემდეგ გაიგებთ მარტივი წვდომის ახალ ხმას.\n\nსცადეთ მარტივი წვდომის ხმის რეგულირება ახლა.</string>
   <string name="menus_title">გამოიყენეთ მენიუები და მართვის საშუალებები</string>
-  <string name="menus_talkback_menu_text">SandFly-ის მენიუ მოიცავს პარამეტრებს და მართვის ელემენტებს, რომლებსაც ხშირად იყენებთ.\n\nგახსენით SandFly-ის მენიუ ეკრანზე სამი თითის შეხებით.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly-ის მენიუ მოიცავს პარამეტრებს და მართვის საშუალებებს, რომლებსაც ხშირად იყენებთ.\n\nგადაფურცლეთ ქვევით და შემდეგ მარჯვნივ და გახსენით SandFly-ის მენიუ.</string>
+  <string name="menus_sandfly_menu_text">SandFly-ის მენიუ მოიცავს პარამეტრებს და მართვის ელემენტებს, რომლებსაც ხშირად იყენებთ.\n\nგახსენით SandFly-ის მენიუ ეკრანზე სამი თითის შეხებით.</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly-ის მენიუ მოიცავს პარამეტრებს და მართვის საშუალებებს, რომლებსაც ხშირად იყენებთ.\n\nგადაფურცლეთ ქვევით და შემდეგ მარჯვნივ და გახსენით SandFly-ის მენიუ.</string>
   <string name="menus_selector_text">ეს მალსახმობები დაგეხმარებათ, სწრაფად შეცვალოთ პარამეტრები, მაგალითად, შეძლებთ სიმბოლოებიდან ნავიგაციით სიტყვებზე გადასვლას ან SandFly-ის მეტყველების სიჩქარის შეცვლას.\n\nგადაფურცლეთ მარცხნივ ან მარჯვნივ 3 თითით წაკითხვის მართვის საშუალებების სწრაფად შესაცვლელად.\n\nSandFly-ის მენიუს და წაკითხვის მართვის საშუალებების პარამეტრების დაყენება მოგვიანებით SandFly-ის პარამეტრებიდან შეგიძლიათ.</string>
   <string name="menus_selector_text_pre_r">ეს მალსახმობები დაგეხმარებათ, სწრაფად შეცვალოთ პარამეტრები, მაგალითად, შეძლებთ სიმბოლოებიდან ნავიგაციით სიტყვებზე გადასვლას ან SandFly-ის მეტყველების სიჩქარის შეცვლას.\n\nწაკითხვის მართვის საშუალებების სწრაფად შესაცვლელად თითით გადაფურცლეთ ჯერ ქვევით, შემდეგ კი ზევით.\n\nSandFly-ის მენიუს და წაკითხვის მართვის საშუალებების პარამეტრების დაყენება მოგვიანებით SandFly-ის პარამეტრებიდან შეგიძლიათ.</string>
   <string name="all_set_title">მზადაა!</string>
   <string name="all_set_text">ახლა უკვე შეგიძლიათ SandFly-ის გამოყენება.\n\nშეიტყვეთ სხვა თემების შესახებ ახლა, ან გადახედეთ ამ ინფორმაციას ნებისმიერ დროს SandFly-ის პარამეტრებში.</string>
-  <string name="talkback_tutorial_text">თემის ასარჩევად მარჯვნივ გადაფურცლეთ. საუკეთესო გამოცდილების მისაღებად, დაწყებამდე ჩართეთ SandFly.</string>
+  <string name="sandfly_tutorial_text">თემის ასარჩევად მარჯვნივ გადაფურცლეთ. საუკეთესო გამოცდილების მისაღებად, დაწყებამდე ჩართეთ SandFly.</string>
   <string name="basic_navigation_link_text">ძირითადი ნავიგაცია</string>
   <string name="basic_navigation_link_subtext">გადაადგილდით ერთეულებს შორის, გადაინაცვლეთ, გამოიყენეთ მენიუები და შეასრულეთ სხვა მოქმედებები</string>
   <string name="text_editing_link_text">ტექსტის რედაქტირება</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">ღილაკი 3</string>
   <string name="button_4">ღილაკი 4</string>
   <string name="activated_view">გააქტიურებულია %1$s</string>
-  <string name="talkback_inactive_title">SandFly გამორთულია</string>
-  <string name="talkback_inactive_warning_message">სახელმძღვანელოდან საუკეთესო შედეგის მისაღებად ჩართული უნდა გქონდეთ SandFly. ამ ცვლილების შეტანა პარამეტრებიდან შეგიძლიათ.\n\nთუ გააგრძელებთ გამორთული SandFly ფუნქციით, სახელმძღვანელოს გარკვეულმა ნაწილმა შესაძლოა სათანადოდ ვერ იმუშაოს.</string>
+  <string name="sandfly_inactive_title">SandFly გამორთულია</string>
+  <string name="sandfly_inactive_warning_message">სახელმძღვანელოდან საუკეთესო შედეგის მისაღებად ჩართული უნდა გქონდეთ SandFly. ამ ცვლილების შეტანა პარამეტრებიდან შეგიძლიათ.\n\nთუ გააგრძელებთ გამორთული SandFly ფუნქციით, სახელმძღვანელოს გარკვეულმა ნაწილმა შესაძლოა სათანადოდ ვერ იმუშაოს.</string>
   <string name="do_not_show_again_check_box">ეს აღარ მაჩვენო</string>
-  <string name="talkback_inactive_warning_positive_button">მაინც გაგრძელება</string>
-  <string name="talkback_inactive_go_to_settings_button">პარამეტრებზე გადასვლა</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">სახელმძღვანელოზე დარჩენა</string>
-  <string name="talkback_inactive_exit_tutorial_button">სახელმძღვანელოდან გასვლა</string>
-  <string name="talkback_inactive_not_now_button">ახლა არა</string>
-  <string name="talkback_inactive_message_practice_gestures">ჟესტების გამოყენებაში სავარჯიშოდ ჩართეთ SandFly ფუნქცია</string>
-  <string name="talkback_inactive_message_image_description">სურათის აღწერების მისაღებად ჩართეთ SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">სახელმძღვანელოს დახურვა</string>
+  <string name="sandfly_inactive_warning_positive_button">მაინც გაგრძელება</string>
+  <string name="sandfly_inactive_go_to_settings_button">პარამეტრებზე გადასვლა</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">სახელმძღვანელოზე დარჩენა</string>
+  <string name="sandfly_inactive_exit_tutorial_button">სახელმძღვანელოდან გასვლა</string>
+  <string name="sandfly_inactive_not_now_button">ახლა არა</string>
+  <string name="sandfly_inactive_message_practice_gestures">ჟესტების გამოყენებაში სავარჯიშოდ ჩართეთ SandFly ფუნქცია</string>
+  <string name="sandfly_inactive_message_image_description">სურათის აღწერების მისაღებად ჩართეთ SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">სახელმძღვანელოს დახურვა</string>
   <string name="wear_training_welcome_paragraph">როდესაც SandFly ჩართულია, ეკრანზე ფოკუსში მოქცეული ერთეული ხმამაღლა წარმოითქმება.\n\nმარჯვნივ გადაფურცვლით გადახვალთ მომდევნო ერთეულზე. მარცხნივ გადაფურცვლით გადახვალთ წინა ერთეულზე.\n\nახლა გადაფურცლეთ მარჯვნივ, სანამ მომდევნო ღილაკს არ იპოვით.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">გადაფურცლეთ ზემოთ ან ქვემოთ %1$d თითით.</string>
   <string name="wear_training_go_back_title">უკან დაბრუნება</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">გადაფურცლეთ მარჯვნივ და შემდეგ ზემოთ</string>
   <string name="wear_training_volume_down_title">ხმის დაწევა</string>
   <string name="wear_training_volume_down_text">გადაფურცლეთ მარჯვნივ და შემდეგ ქვემოთ</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly-ის მენიუს გახსნა</string>
-  <string name="wear_training_open_talkback_menu_text">იმ პარამეტრებისა და მართვის საშუალებების გასახსნელად, რომლებიც ხშირად შეიძლება დაგჭირდეთ, გადაფურცლეთ ქვემოთ და შემდეგ მარჯვნივ</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly-ის მენიუს გახსნა</string>
+  <string name="wear_training_open_sandfly_menu_text">იმ პარამეტრებისა და მართვის საშუალებების გასახსნელად, რომლებიც ხშირად შეიძლება დაგჭირდეთ, გადაფურცლეთ ქვემოთ და შემდეგ მარჯვნივ</string>
   <string name="wear_training_typing_title">აკრეფა</string>
   <string name="wear_training_typing_text1">კლავიატურით ასაკრეფად, კლავიატურაზე გადაატარეთ თითი. როდესაც გაიგონებთ ასოს, რომლის აკრეფაც გსურთ, აწიეთ თითი.</string>
   <string name="wear_training_typing_text2">კლავიატურის დასამალად და შეყვანილი ტექსტის შესამოწმებლად, ეკრანის ზედა ნაწილიდან ორი თითით გადაფურცლეთ ქვემოთ.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">გონიერი დათვალიერების რეჟიმი</string>
   <string name="summary_smart_browse_mode">ავტომატურად ჩართავს ან გამორთავს დათვალიერების რეჟიმს იმ ერთეულის მიხედვით, რომელზეც ხართ. ეს ასინქრონებს შენატანის ფოკუსს SandFly-ის ფოკუსთან.</string>
   <string name="typing_echo_change_visual_feedback">ფიზიკური კლავიატურის ექო: %1$s</string>
-  <string name="talkback_turn_off_title">გამორთე SandFly?</string>
-  <string name="talkback_turn_off_button">გამორთვა</string>
-  <string name="talkback_keep_on_button">დარჩეს ჩართული</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">გამორთე SandFly?</string>
+  <string name="sandfly_turn_off_button">გამორთვა</string>
+  <string name="sandfly_keep_on_button">დარჩეს ჩართული</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">დახურვა</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">ტექსტის გახმოვანების სისტემა</string>
     <string name="title_pref_system_tts_settings">სისტემის ტექსტის გახმოვანების პარამეტრები</string>
     <string name="title_selector_vertical_navigation">ვერტიკალური ნავიგაცია</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly-ის პარამეტრები, შემდეგ ნავიგაცია</string>
     <string name="shortcut_reserved_for_vibration_watch">დაჯავშნილია Vibration Watch-ისთვის განყოფილებაში „ჟესტები“</string>
     <string name="speech_control_ask_text">მას შეუძლია ტექსტის წარმოთქმა თქვენი SandFly-ის ხმით. ამის შეცვლა შეგიძლიათ აქ: „პარამეტრები“, „მეტყველება“, „სხვა აპებისთვის საუბრის დაშვება“.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly ჩართულია. გამოსართავად ეკრანზე ხუთი წამის განმავლობაში დააჭირეთ ორი თითით. ამ შეტყობინების ჩვენების შესაწყვეტად გამორთეთ: SandFly-ის პარამეტრები &gt; პაუზა და გამორთვა &gt; SandFly-ის გამორთვის ინსტრუქციების ჩვენება.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly ჩართულია. გამოსართავად ეკრანზე ხუთი წამის განმავლობაში დააჭირეთ ორი თითით. ამ შეტყობინების ჩვენების შესაწყვეტად გამორთეთ: SandFly-ის პარამეტრები &gt; პაუზა და გამორთვა &gt; SandFly-ის გამორთვის ინსტრუქციების ჩვენება.</string>
     <string name="tutorial_link">SandFly-ის პარამეტრები &gt; დახმარება და გამოხმაურება &gt; SandFly-ის სახელმძღვანელო</string>
     <string name="tutorial_link_tts">SandFly-ის პარამეტრები, შემდეგ დახმარება და გამოხმაურება, შემდეგ SandFly-ის სახელმძღვანელო</string>
   <string name="shortcut_add_to_clipboard">ბუფერში დამატება</string>

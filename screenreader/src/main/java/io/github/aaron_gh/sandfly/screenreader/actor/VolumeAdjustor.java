@@ -25,7 +25,7 @@ import android.media.AudioManager;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustVolume.StreamType;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 
 /**
@@ -79,7 +79,7 @@ public class VolumeAdjustor {
         || (!decrease && currentVolume >= maxVolume)) {
       return false;
     }
-    @Nullable TalkBackService service = TalkBackService.getInstance();
+    @Nullable SandFlyService service = SandFlyService.getInstance();
     if (service != null) {
       service.markOwnVolumeChange();
     }

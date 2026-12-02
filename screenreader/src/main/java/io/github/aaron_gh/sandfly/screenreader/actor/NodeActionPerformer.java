@@ -44,7 +44,7 @@ public class NodeActionPerformer {
   private static final ExecutorService keyClicks =
       Executors.newSingleThreadExecutor(
           runnable -> {
-            Thread thread = new Thread(runnable, "BacktalkKeyClicks");
+            Thread thread = new Thread(runnable, "SandFlyKeyClicks");
             thread.setDaemon(true);
             return thread;
           });

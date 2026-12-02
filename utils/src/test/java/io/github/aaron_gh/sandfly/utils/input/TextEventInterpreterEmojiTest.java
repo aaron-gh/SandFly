@@ -54,7 +54,7 @@ public class TextEventInterpreterEmojiTest {
   }
 
   @Test
-  public void wholeEmojiWhenBacktalkSpeaksThem() {
+  public void wholeEmojiWhenSandFlySpeaksThem() {
     for (String mode : new String[] {EmojiSpeech.MODE_NAMES, EmojiSpeech.MODE_NONE}) {
       EmojiSpeech.setMode(context, mode);
       // An app that moves by whole emoji, as text views do.

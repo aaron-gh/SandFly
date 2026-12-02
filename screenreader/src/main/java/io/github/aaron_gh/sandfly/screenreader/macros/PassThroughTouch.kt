@@ -31,7 +31,7 @@ import androidx.annotation.ChecksSdkIntAtLeast
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -73,7 +73,7 @@ object PassThroughTouch {
 
   /** Whether a feature other than these touches holds the pass-through lock. */
   @JvmStatic
-  fun isLockedElsewhere(service: TalkBackService): Boolean {
+  fun isLockedElsewhere(service: SandFlyService): Boolean {
     if (holds > 0 || service.feedbackReturner == null) return false
     return service.actorState?.passThroughModeState?.isLocked == true
   }
@@ -83,7 +83,7 @@ object PassThroughTouch {
    * screen.
    */
   @JvmStatic
-  fun visibleCentre(service: TalkBackService, bounds: Rect): PointF? {
+  fun visibleCentre(service: SandFlyService, bounds: Rect): PointF? {
     if (bounds.isEmpty) return null
     val size = ScreenUtils.getRealScreenSize(service)
     val visible = Rect(bounds)
@@ -100,7 +100,7 @@ object PassThroughTouch {
    * pass-through lock.
    */
   @JvmStatic
-  fun tap(service: TalkBackService, bounds: Rect): Boolean {
+  fun tap(service: SandFlyService, bounds: Rect): Boolean {
     if (!isSupported() || isLockedElsewhere(service)) return false
     val centre = visibleCentre(service, bounds) ?: return false
     val tap =
@@ -122,7 +122,7 @@ object PassThroughTouch {
    * performed. Returns false, without calling [done], when it can't start, as [perform] does.
    */
   internal fun performGesture(
-    service: TalkBackService,
+    service: SandFlyService,
     gesture: GestureDescription,
     done: (Boolean) -> Unit,
   ): Boolean {
@@ -162,7 +162,7 @@ object PassThroughTouch {
   }
 
   /** Takes the pass-through lock over the whole screen for a touch, or shares it. */
-  private fun acquire(service: TalkBackService, pipeline: Pipeline.FeedbackReturner) {
+  private fun acquire(service: SandFlyService, pipeline: Pipeline.FeedbackReturner) {
     if (holds == 0) {
       val size = ScreenUtils.getRealScreenSize(service)
       pipeline.returnFeedback(
@@ -188,7 +188,7 @@ object PassThroughTouch {
    * start: before Android 11, with no pipeline or while another feature holds the pass-through lock.
    */
   internal fun perform(
-    service: TalkBackService,
+    service: SandFlyService,
     segments: List<TouchSegment>,
     stopped: () -> Boolean,
     done: (Boolean) -> Unit,
@@ -209,7 +209,7 @@ object PassThroughTouch {
    * [perform] does.
    */
   internal fun hold(
-    service: TalkBackService,
+    service: SandFlyService,
     point: PointF,
     stopped: () -> Boolean,
     done: (Boolean) -> Unit,
@@ -263,7 +263,7 @@ object PassThroughTouch {
    * where it is and calls [done]. Needs Android 11 and the pipeline, which the callers check.
    */
   private fun performParts(
-    service: TalkBackService,
+    service: SandFlyService,
     part: (Int) -> TouchSegment?,
     stopped: () -> Boolean,
     done: (Boolean) -> Unit,

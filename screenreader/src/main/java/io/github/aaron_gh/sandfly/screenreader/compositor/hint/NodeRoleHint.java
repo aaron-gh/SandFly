@@ -24,7 +24,7 @@ import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
 import java.util.ArrayList;
@@ -110,7 +110,7 @@ public class NodeRoleHint {
     joinList.add(longClickableHint.getHint(node));
 
     // Prepare typo hint.
-    if (TalkbackFeatureSupport.supportTextSuggestion() && globalVariables.isTypoHintOn()) {
+    if (SandFlyFeatureSupport.supportTextSuggestion() && globalVariables.isTypoHintOn()) {
       joinList.add(
           globalVariables.getTypoHint(AccessibilityNodeInfoUtils.getTypoCount(context, node)));
     }

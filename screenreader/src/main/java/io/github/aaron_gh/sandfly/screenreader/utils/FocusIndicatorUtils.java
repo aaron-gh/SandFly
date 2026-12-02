@@ -50,8 +50,8 @@ public class FocusIndicatorUtils {
       setAccessibilityFocusAppearance(service, 0, Color.TRANSPARENT);
       return;
     }
-    int borderWidth = getTalkBackFocusStrokeWidth(prefs, res);
-    int borderColor = getTalkBackFocusColor(service, prefs, res);
+    int borderWidth = getSandFlyFocusStrokeWidth(prefs, res);
+    int borderColor = getSandFlyFocusColor(service, prefs, res);
     setAccessibilityFocusAppearance(service, borderWidth, borderColor);
   }
 
@@ -119,7 +119,7 @@ public class FocusIndicatorUtils {
    * @param prefs Shared preferences from which to obtain the value
    * @param res Resources from which to obtain the key and default value
    */
-  public static int getTalkBackFocusStrokeWidth(SharedPreferences prefs, Resources res) {
+  public static int getSandFlyFocusStrokeWidth(SharedPreferences prefs, Resources res) {
     boolean isThickBorder = prefs.getBoolean(res.getString(R.string.pref_thick_border_key), false);
     int borderWidth =
         isThickBorder
@@ -136,7 +136,7 @@ public class FocusIndicatorUtils {
    * @param res Resources from which to obtain the key and default value
    */
   @ColorInt
-  public static int getTalkBackFocusColor(Context context, SharedPreferences prefs, Resources res) {
+  public static int getSandFlyFocusColor(Context context, SharedPreferences prefs, Resources res) {
     int borderColor =
         prefs.getInt(
             res.getString(R.string.pref_border_color_key),

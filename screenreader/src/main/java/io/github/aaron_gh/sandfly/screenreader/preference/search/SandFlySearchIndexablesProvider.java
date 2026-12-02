@@ -19,9 +19,9 @@ package io.github.aaron_gh.sandfly.screenreader.preference.search;
 import android.content.Intent;
 
 /** Template of Search in Settings. */
-public final class TalkBackSearchIndexablesProvider {
+public final class SandFlySearchIndexablesProvider {
 
-  private TalkBackSearchIndexablesProvider() {}
+  private SandFlySearchIndexablesProvider() {}
 
   public static void assignToFragmentFromSearch(Intent intent) {}
 

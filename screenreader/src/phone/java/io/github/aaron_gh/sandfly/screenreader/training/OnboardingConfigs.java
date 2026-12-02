@@ -60,10 +60,10 @@ final class OnboardingConfigs {
 
   ////////////////////////////////////////////////////////////////////////////////////////////////
   // Pages
-  static final PageConfig.Builder welcomeToUpdatedTalkBackForMultiFingerGestures =
+  static final PageConfig.Builder welcomeToUpdatedSandFlyForMultiFingerGestures =
       PageConfig.builder(
-              PageId.PAGE_ID_WELCOME_TO_UPDATED_TALKBACK_FOR_MULTIFINGER_GESTURES,
-              R.string.welcome_to_updated_talkback_title)
+              PageId.PAGE_ID_WELCOME_TO_UPDATED_SANDFLY_FOR_MULTIFINGER_GESTURES,
+              R.string.welcome_to_updated_sandfly_title)
           .addText(R.string.welcome_to_android11_text)
           .addNote(R.string.new_shortcut_gesture_note, PageAndContentPredicate.GESTURE_CHANGED)
           .addTextWithIcon(
@@ -175,10 +175,10 @@ final class OnboardingConfigs {
 
   // For TB 16.2
   static final PageConfig.Builder updateWelcome =
-      PageConfig.builder(PAGE_ID_UPDATE_WELCOME, R.string.welcome_to_updated_talkback_title)
+      PageConfig.builder(PAGE_ID_UPDATE_WELCOME, R.string.welcome_to_updated_sandfly_title)
           .addExitBanner(SUPPORT_EXIT_BANNER)
           .addTextWithTtsSpan(
-              R.string.update_welcome_talkback_16_2, R.string.update_welcome_talkback_16_2_tts);
+              R.string.update_welcome_sandfly_16_2, R.string.update_welcome_sandfly_16_2_tts);
 
   static final PageConfig.Builder newSettingsLayout =
       PageConfig.builder(PAGE_ID_NEW_SETTINGS_LAYOUT, R.string.new_settings_layout_title)
@@ -246,25 +246,25 @@ final class OnboardingConfigs {
               ImmutableList.of(TUTORIAL));
 
   // Training
-  static TrainingConfig getTalkBackOnBoardingForSettings() {
+  static TrainingConfig getSandFlyOnBoardingForSettings() {
     return constructOnBoardingConfigBuilder()
         .setSupportNavigateUpArrow(true)
         .setExitButtonOnlyShowOnLastPage(true)
         .build();
   }
 
-  static TrainingConfig getTalkBackOnBoardingForUpdated() {
+  static TrainingConfig getSandFlyOnBoardingForUpdated() {
     return constructOnBoardingConfigBuilder().build();
   }
 
   static final TrainingConfig ON_BOARDING_FOR_MULTIFINGER_GESTURES =
-      TrainingConfig.builder(R.string.welcome_to_updated_talkback_title)
-          .setPages(ImmutableList.of(welcomeToUpdatedTalkBackForMultiFingerGestures))
+      TrainingConfig.builder(R.string.welcome_to_updated_sandfly_title)
+          .setPages(ImmutableList.of(welcomeToUpdatedSandFlyForMultiFingerGestures))
           .setButtons(ImmutableList.of(BUTTON_TYPE_EXIT))
           .build();
 
   private static TrainingConfig.Builder constructOnBoardingConfigBuilder() {
-    return TrainingConfig.builder(R.string.new_feature_in_talkback_title)
+    return TrainingConfig.builder(R.string.new_feature_in_sandfly_title)
         .setPages(
             ImmutableList.of(sandflyGestures, sandflyKeyboards, sandflyVoice, sandflyCommands))
         .addPageEndOfSection(sandflySpeech)

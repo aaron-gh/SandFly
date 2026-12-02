@@ -102,7 +102,7 @@ import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_TA
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_TABLE_PREVIOUS;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_TABLE_ROW_NEXT;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_TABLE_ROW_PREVIOUS;
-import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_TALKBACK_SETTINGS;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_SANDFLY_SETTINGS;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_TOGGLE_BROWSE_MODE;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_TOGGLE_VOICE_FEEDBACK;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_TURN_OFF_BRAILLE_DISPLAY;
@@ -144,10 +144,10 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.PersistentStor
 import io.github.aaron_gh.sandfly.braille.brailledisplay.settings.BrailleDisplaySettingsActivity;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.settings.KeyBindingsActivity;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
@@ -316,7 +316,7 @@ class DefaultConsumer implements EventConsumer {
             loggingHandler.sendMessageDelayed(
                 loggingHandler.obtainMessage(OUTPUT), LOG_LANGUAGE_CHANGE_DELAY_MS);
             BrailleUserPreferences.writeSwitchContactedCount(context);
-            BrailleCommonTalkBackSpeaker.getInstance()
+            BrailleCommonSandFlySpeaker.getInstance()
                 .speak(
                     getSwitchLanguageAnnounceText(
                         context.getString(
@@ -337,7 +337,7 @@ class DefaultConsumer implements EventConsumer {
             loggingHandler.sendMessageDelayed(
                 loggingHandler.obtainMessage(INPUT), LOG_LANGUAGE_CHANGE_DELAY_MS);
             BrailleUserPreferences.writeSwitchContactedCount(context);
-            BrailleCommonTalkBackSpeaker.getInstance()
+            BrailleCommonSandFlySpeaker.getInstance()
                 .speak(
                     getSwitchLanguageAnnounceText(
                         context.getString(
@@ -361,7 +361,7 @@ class DefaultConsumer implements EventConsumer {
                       ? R.string.bd_voice_feedback_unmute
                       : R.string.bd_voice_feedback_mute));
         }
-        case CMD_TALKBACK_SETTINGS -> success = startTalkBackSettingsActivity();
+        case CMD_SANDFLY_SETTINGS -> success = startSandFlySettingsActivity();
         case CMD_STOP_READING ->
             success = behaviorScreenReaderAction.performAction(ScreenReaderAction.STOP_READING);
         case CMD_TOGGLE_BROWSE_MODE -> {
@@ -876,7 +876,7 @@ class DefaultConsumer implements EventConsumer {
     return true;
   }
 
-  private boolean startTalkBackSettingsActivity() {
+  private boolean startSandFlySettingsActivity() {
     Intent intent = new Intent();
     intent.setComponent(Constants.SETTINGS_ACTIVITY);
     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -963,7 +963,7 @@ class DefaultConsumer implements EventConsumer {
             .setMessage(R.string.bd_enhanced_keymap_dialog_message)
             .setPositiveButton(
                 R.string.bd_enhanced_keymap_dialog_positive_button,
-                (dialog, which) -> behaviorFocus.launchTalkBackKeyboardSettings())
+                (dialog, which) -> behaviorFocus.launchSandFlyKeyboardSettings())
             .setNegativeButton(R.string.bd_bt_cancel_button, null)
             .create();
     browseModeDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);

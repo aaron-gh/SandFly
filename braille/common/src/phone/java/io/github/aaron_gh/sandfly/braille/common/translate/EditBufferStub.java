@@ -20,7 +20,7 @@ import android.content.Context;
 import android.view.KeyEvent;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
@@ -33,7 +33,7 @@ public class EditBufferStub implements EditBuffer {
   private static final int DELETE_WORD_MAX = 50;
   private final BrailleTranslator translator;
 
-  public EditBufferStub(Context context, BrailleTranslator translator, TalkBackSpeaker talkBack) {
+  public EditBufferStub(Context context, BrailleTranslator translator, SandFlySpeaker sandFly) {
     this.translator = translator;
   }
 

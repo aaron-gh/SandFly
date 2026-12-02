@@ -25,7 +25,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityEventFeed
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
-import io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
@@ -44,7 +44,7 @@ public class ScrollPositionFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules.
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param context the parent context

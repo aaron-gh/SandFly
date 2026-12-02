@@ -26,7 +26,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender;
 import io.github.aaron_gh.sandfly.screenreader.migration.SettingsImporter;
 import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground;
 import io.github.aaron_gh.sandfly.screenreader.training.PageConfigMapperImpl;
-import io.github.aaron_gh.sandfly.screenreader.training.TalkBackDisabledWarmingDialogImpl;
+import io.github.aaron_gh.sandfly.screenreader.training.SandFlyDisabledWarmingDialogImpl;
 import io.github.aaron_gh.sandfly.screenreader.training.TrainingConfigMapperImpl;
 import io.github.aaron_gh.sandfly.screenreader.training.TrainingSectionLoggerImpl;
 import io.github.aaron_gh.sandfly.screenreader.training.content.TutorialContentSupplierImpl;
@@ -38,7 +38,7 @@ import io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelper;
 import io.github.aaron_gh.sandfly.utils.preference.SettingsHelp;
 
 /** A top level Application for TalkBack. */
-public class TalkBackApplication extends Application {
+public class SandFlyApplication extends Application {
 
   @Override
   public void onCreate() {
@@ -70,7 +70,7 @@ public class TalkBackApplication extends Application {
         new TrainingConfigMapperImpl(),
         new PageConfigMapperImpl(),
         TrainingSectionLoggerImpl::new,
-        TalkBackDisabledWarmingDialogImpl::new);
+        SandFlyDisabledWarmingDialogImpl::new);
     TutorialContentInterfaceInjector.initialize(new TutorialContentSupplierImpl());
     ScreenReaderCommands.Provider.set(BrailleDisplayCommands.INSTANCE);
     // The Help action of settings screens opens their section of the user guide.

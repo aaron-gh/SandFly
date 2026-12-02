@@ -20,7 +20,7 @@ import android.util.Log
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 object ScriptLog {
-  const val TAG = "BacktalkScript"
+  const val TAG = "SandFlyScript"
   private const val MAX_ENTRIES = 300
   private const val MAX_MESSAGE_CHARS = 4000
 

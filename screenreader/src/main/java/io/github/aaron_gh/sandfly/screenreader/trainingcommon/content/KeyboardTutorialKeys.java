@@ -23,7 +23,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TutorialShortcuts;
 import com.google.common.collect.ImmutableList;
@@ -56,9 +56,9 @@ final class KeyboardTutorialKeys {
 
   private static final ImmutableMap<Integer, ImmutableList<Integer>> KEYS =
       ImmutableMap.<Integer, ImmutableList<Integer>>builder()
-          .put(R.string.keyboard_tutorial_welcome_to_talkback_page_text, ImmutableList.of(NEXT))
+          .put(R.string.keyboard_tutorial_welcome_to_sandfly_page_text, ImmutableList.of(NEXT))
           .put(
-              R.string.keyboard_tutorial_welcome_to_talkback_next_item_text,
+              R.string.keyboard_tutorial_welcome_to_sandfly_next_item_text,
               ImmutableList.of(PREVIOUS, CLICK))
           .put(
               R.string.keyboard_tutorial_chars_words_paragraphs_page_text,
@@ -83,7 +83,7 @@ final class KeyboardTutorialKeys {
           .put(
               R.string.keyboard_tutorial_more_keyboard_shortcuts_page_text,
               ImmutableList.of(
-                  R.string.keycombo_shortcut_other_talkback_context_menu,
+                  R.string.keycombo_shortcut_other_sandfly_context_menu,
                   SHORTCUTS_LIST,
                   R.string.keycombo_shortcut_global_show_learn_mode_page))
           .put(
@@ -181,7 +181,7 @@ final class KeyboardTutorialKeys {
         keysText =
             context.getString(
                 R.string.template_settings_path,
-                context.getString(R.string.talkback_preferences_title),
+                context.getString(R.string.sandfly_preferences_title),
                 context.getString(R.string.title_pref_manage_keyboard_shortcuts));
       }
       if (lines.length() > 0) {
@@ -212,8 +212,8 @@ final class KeyboardTutorialKeys {
   static @Nullable String title(Context context, String key) {
     // The navigation shortcuts are saved with "_default" after the names the list knows.
     String listKey = key.endsWith("_default") ? key.substring(0, key.length() - 8) : key;
-    TalkBackPhysicalKeyboardShortcut shortcut =
-        TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.getResources(), listKey);
+    SandFlyPhysicalKeyboardShortcut shortcut =
+        SandFlyPhysicalKeyboardShortcut.getActionFromKey(context.getResources(), listKey);
     return shortcut == null ? null : shortcut.getDescription(context.getResources());
   }
 }

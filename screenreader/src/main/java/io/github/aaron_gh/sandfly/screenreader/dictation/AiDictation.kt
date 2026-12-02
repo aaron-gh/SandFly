@@ -31,7 +31,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.SILENCE
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.UNSILENCE
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiApiKey
@@ -64,7 +64,7 @@ import java.util.concurrent.Executors
  * Rambler (Gemini API) text arrives cleaned up already.
  */
 class AiDictation(
-  private val service: TalkBackService,
+  private val service: SandFlyService,
   private val pipeline: Pipeline.FeedbackReturner,
 ) {
   private enum class Phase {

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Quando SandFly è attivo, la funzione di lettura vocale ti consente di utilizzare il tuo dispositivo senza guardare lo schermo. Ciò può essere utile per gli utenti ciechi o ipovedenti.\n\nPer navigare utilizzando SandFly:\n• Scorri verso destra o sinistra per spostarti tra gli elementi\n• Tocca due volte per attivare un elemento\n• Trascina due dita per scorrere\n\nPer disattivare SandFly:\n• Tocca il sensore. Verrà visualizzato un contorno. Tocca due volte il sensore.\n• Tocca OK sul messaggio di conferma. Quindi tocca due volte OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Quando è attivo, SandFly fornisce una funzione di lettura vocale per permetterti di usare il dispositivo senza guardare lo schermo. SandFly è pensato per situazioni o persone con difficoltà a visualizzare lo schermo.<br><br><b>Come usare SandFly</b><br>• Scorri verso destra o sinistra per spostarti tra gli elementi<br>• Tocca due volte per attivare un elemento<br>• Trascina due dita per scorrere<br><b>Come disattivare SandFly</b><br>1. In Impostazioni, tocca <b>Usa SandFly</b>. Vedrai un contorno. Toccalo due volte.<br>2. Tocca <b>Interrompi</b> nel messaggio di conferma. Verrà visualizzato un contorno. Toccalo due volte.]]></string>
-  <string name="talkback_service_summary">Utilizza uno screen reader per ascoltare gli elementi letti ad alta voce</string>
-  <string name="talkback_preferences_title">Impostazioni di SandFly</string>
+  <string name="sandfly_service_description">Quando SandFly è attivo, la funzione di lettura vocale ti consente di utilizzare il tuo dispositivo senza guardare lo schermo. Ciò può essere utile per gli utenti ciechi o ipovedenti.\n\nPer navigare utilizzando SandFly:\n• Scorri verso destra o sinistra per spostarti tra gli elementi\n• Tocca due volte per attivare un elemento\n• Trascina due dita per scorrere\n\nPer disattivare SandFly:\n• Tocca il sensore. Verrà visualizzato un contorno. Tocca due volte il sensore.\n• Tocca OK sul messaggio di conferma. Quindi tocca due volte OK.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Quando è attivo, SandFly fornisce una funzione di lettura vocale per permetterti di usare il dispositivo senza guardare lo schermo. SandFly è pensato per situazioni o persone con difficoltà a visualizzare lo schermo.<br><br><b>Come usare SandFly</b><br>• Scorri verso destra o sinistra per spostarti tra gli elementi<br>• Tocca due volte per attivare un elemento<br>• Trascina due dita per scorrere<br><b>Come disattivare SandFly</b><br>1. In Impostazioni, tocca <b>Usa SandFly</b>. Vedrai un contorno. Toccalo due volte.<br>2. Tocca <b>Interrompi</b> nel messaggio di conferma. Verrà visualizzato un contorno. Toccalo due volte.]]></string>
+  <string name="sandfly_service_summary">Utilizza uno screen reader per ascoltare gli elementi letti ad alta voce</string>
+  <string name="sandfly_preferences_title">Impostazioni di SandFly</string>
   <string name="tts_preferences_title">Sintesi vocale</string>
   <string name="language_options">Lingue</string>
   <string name="spoken_language">Lingua parlata</string>
   <string name="actions">Azioni</string>
   <string name="system_actions">Azioni di sistema</string>
-  <string name="talkback_preferences_subtitle">Versione %1$s</string>
+  <string name="sandfly_preferences_subtitle">Versione %1$s</string>
   <string name="label_manager_summary_title">Gestisci etichette personalizzate</string>
   <string name="label_manager_package_title">Gestisci etichette di %1$s</string>
   <string name="manage_label">Gestisci l\'etichetta</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Impostazioni avanzate</string>
   <string name="title_pref_show_exit_watermark">Mostra le istruzioni per disattivare SandFly</string>
   <string name="summary_pref_show_exit_watermark">Quando SandFly si accende, mostra come spegnerlo</string>
-  <string name="talkback_exit_watermark_text">SandFly attivato. Per disattivarlo, tieni premute due dita sullo schermo per 5 secondi. Se non vuoi più visualizzare questo messaggio, tocca con tre dita per aprire il menu SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Visualizzazione del banner che indica che SandFly è attivo. Per disattivare SandFly, tieni premuto lo schermo con 2 dita per 5 secondi. Per rimuovere questo banner, vai alle impostazioni di SandFly.</string>
+  <string name="sandfly_exit_watermark_text">SandFly attivato. Per disattivarlo, tieni premute due dita sullo schermo per 5 secondi. Se non vuoi più visualizzare questo messaggio, tocca con tre dita per aprire il menu SandFly.</string>
+  <string name="sandfly_exit_watermark_hint_text">Visualizzazione del banner che indica che SandFly è attivo. Per disattivare SandFly, tieni premuto lo schermo con 2 dita per 5 secondi. Per rimuovere questo banner, vai alle impostazioni di SandFly.</string>
   <string name="reset_gesture_settings_title">Ripristina le impostazioni dei gesti</string>
   <string name="one_finger_gestures_title">1 dito</string>
   <string name="one_finger_back_forth_gestures_title">1 dito, avanti e indietro</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Mostra elenco link</string>
   <string name="keycombo_menu_other_show_control_list">Mostra elenco controlli</string>
   <string name="keycombo_menu_other_show_table_list">Mostra elenco tabelle</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Mostra il menu SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Mostra il menu SandFly</string>
   <string name="keycombo_menu_other_custom_actions">Mostra azioni</string>
   <string name="keycombo_menu_other_language_options">Mostra le lingue installate</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Copia l\'ultima frase pronunciata</string>
   <string name="keycombo_menu_other_open_tts_settings">Apri le impostazioni di sintesi vocale</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Apri le impostazioni di SandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Apri le impostazioni di SandFly</string>
   <string name="keycombo_menu_other_report_issue">Invia feedback</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Imposta eco digitazione a rotazione</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Mostra l\'elenco delle scorciatoie da tastiera</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Ordine dei dettagli dell\'elemento</string>
   <string name="pref_time_feedback_format_title">Formato ora</string>
   <string name="title_pref_latency_reduction">Riduci il ritardo</string>
-  <string name="talkback_latency_reduction_summary">Fai in modo che SandFly risponda più velocemente dopo aver toccato lo schermo</string>
+  <string name="sandfly_latency_reduction_summary">Fai in modo che SandFly risponda più velocemente dopo aver toccato lo schermo</string>
   <string name="summary_pref_intonation">Le lettere eliminate vengono lette con una voce dal tono più alto</string>
   <string name="title_pref_brailledisplay">Display braille</string>
   <string name="title_pref_brailleime">Tastiera braille</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Ritardo di selezione della digitazione</string>
   <string name="message_pref_touch_explore_latency">Un ritardo più breve fa parlare SandFly prima dopo che tocchi la tastiera.\n\nScegli un ritardo</string>
   <string name="title_pref_touch_focus_timeout">Ritardo di selezione</string>
-  <string name="title_pref_talkback_gesture_detection">Gestisci i gesti in SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Disattiva e riattiva SandFly per attivare l\'impostazione.</string>
+  <string name="title_pref_sandfly_gesture_detection">Gestisci i gesti in SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Disattiva e riattiva SandFly per attivare l\'impostazione.</string>
   <string name="title_pref_auto_image_captioning">Descrizioni automatiche</string>
   <string name="title_pref_gemini_settings">Impostazioni di Gemini</string>
   <string name="title_pref_gemini_enabled">Comandi vocali Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Notifiche</string>
   <string name="shortcut_quick_settings">Impostazioni rapide</string>
   <string name="shortcut_show_custom_actions">Mostra azioni personalizzate</string>
-  <string name="shortcut_talkback_breakout">Apri il menu SandFly</string>
+  <string name="shortcut_sandfly_breakout">Apri il menu SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">Metti in pausa o riprendi la funzione di lettura vocale</string>
   <string name="shortcut_toggle_voice_feedback">Attiva o disattiva feedback vocale</string>
   <string name="shortcut_read_from_top">Leggi dall\'alto</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Attiva</string>
   <string name="shortcut_perform_double_click_action">Doppio clic</string>
   <string name="shortcut_perform_long_click_action">Tocca e tieni premuto</string>
-  <string name="talkback_menu_title">Menu SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Dopo aver completato la configurazione o sbloccato il dispositivo, saranno disponibili altre opzioni di menu</string>
-  <string name="talkback_menu_title_content_description">Menu SandFly. Scorri verso destra per esplorare le opzioni nel menu SandFly.\n\nPer tornare al tutorial, usa 2 dita per scorrere a sinistra o a destra dal bordo dello schermo.</string>
+  <string name="sandfly_menu_title">Menu SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Dopo aver completato la configurazione o sbloccato il dispositivo, saranno disponibili altre opzioni di menu</string>
+  <string name="sandfly_menu_title_content_description">Menu SandFly. Scorri verso destra per esplorare le opzioni nel menu SandFly.\n\nPer tornare al tutorial, usa 2 dita per scorrere a sinistra o a destra dal bordo dello schermo.</string>
   <string name="shortcut_show_language_options">Cambia lingua parlata</string>
   <string name="shortcut_select_next_setting">Controllo di lettura successivo</string>
   <string name="shortcut_select_previous_setting">Controllo di lettura precedente</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Ricerca sullo schermo</string>
   <string name="title_show_voice_commands">Comandi vocali</string>
   <string name="title_show_keyboard_shortcuts">Scorciatoie da tastiera</string>
-  <string name="talkback_show_talkback_settings">Impostazioni di SandFly</string>
+  <string name="sandfly_show_sandfly_settings">Impostazioni di SandFly</string>
   <string name="title_show_braille_display_settings">Impostazioni display braille</string>
   <string name="title_granularity_default">Navigazione predefinita</string>
   <string name="title_action_dismiss">Ignora</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Nascondi il display in modo che lo schermo non sia visibile ad altri in luoghi pubblici. Deseleziona per tornare allo stato normale</string>
   <string name="summary_control_speak_time">Scegli se l\'ora deve essere letta ad alta voce quando attivi lo schermo</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Apri elenco di scorciatoie da tastiera</string>
-  <string name="summary_talkback_preferences">Apri le impostazioni di SandFly</string>
+  <string name="summary_sandfly_preferences">Apri le impostazioni di SandFly</string>
   <string name="summary_braile_display_preferences">Apri le impostazioni del display braille</string>
   <string name="summary_system_actions">Vai a tutte le app e alle Impostazioni rapide</string>
   <string name="summary_tts_settings">Apri le impostazioni di sintesi vocale</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Un ritardo più breve fa sì che SandFly parli prima dopo aver toccato lo schermo</string>
   <string name="message_pref_typing_method_prefix">Per il ritardo minimo durante la digitazione, scegli \"Tieni premuto il dito per selezionare un tasto, poi solleva\"</string>
   <string name="message_pref_typing_method_postfix">Puoi anche usare il tocco diviso per digitare in qualsiasi momento. Per farlo, tieni premuto un dito per selezionare un tasto e usa un altro dito per toccare lo schermo.</string>
-  <string name="title_pref_talkback_speech_rate">Velocità del parlato</string>
+  <string name="title_pref_sandfly_speech_rate">Velocità del parlato</string>
   <string name="title_pref_selector_adjustable_widget_slider">Regola il cursore</string>
   <string name="title_pref_selector_typo_granularity">Correttore automatico</string>
   <string name="hint_no_typo_found">Nessun errore ortografico trovato.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Cerca link</string>
   <string name="screen_search_hint_type_search_controls">Cerca controlli</string>
   <string name="screen_search_hint_type_search_tables">Cerca tabelle</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Il canale di notifica di SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Il canale di notifica di SandFly</string>
   <string name="speech_pitch_maximum">Tono di voce più alto</string>
   <string name="speech_pitch_minimum">Tono di voce più basso</string>
   <string name="reset_speech_rate_and_pitch">Reimposta velocità del parlato e tono della voce</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Spostati sullo schermo utilizzando il tasto direzionale circolare nella parte superiore del telecomando. Per selezionare, premi il centro del tasto direzionale nella parte superiore del telecomando.\n\nNella seconda fila a sinistra è presente il tasto Indietro. A destra trovi il tasto Assistente Google.\n\nNella terza fila a sinistra è presente il tasto Home. A destra trovi il tasto di disattivazione audio.\n\nNella quarta fila a sinistra è presente il tasto scorciatoia per YouTube. A destra trovi il tasto scorciatoia per Netflix.\n\nNella fila inferiore sono presenti due piccoli tasti. Quello a sinistra è il tasto di accensione. Quello a destra apre il menu dell\'ingresso della TV.\n\nI tasti del volume si trovano sul lato destro del telecomando.\n\nPremi Seleziona per continuare.</string>
   <string name="tv_training_shortcut_step_title">Scorciatoia SandFly</string>
   <string name="tv_training_shortcut_step_summary">Per accedere alla scorciatoia per SandFly, premi contemporaneamente i tasti Giù e Indietro e tienili premuti per 3 secondi. Verrà attivata o disattivata la funzionalità SandFly.\n\nPuoi accedere a questa scorciatoia anche nelle impostazioni della TV.\n\nPremi Seleziona per continuare.</string>
-  <string name="new_feature_in_talkback_title">Nuove funzionalità in SandFly</string>
+  <string name="new_feature_in_sandfly_title">Nuove funzionalità in SandFly</string>
   <string name="exit_tutorial_title">Hai completato il tutorial?</string>
   <string name="exit_tutorial_content">Puoi aprire nuovamente il tutorial in qualsiasi momento dalle impostazioni di SandFly.</string>
   <string name="exit_onboarding_content">Puoi rivedere le nuove funzionalità in qualsiasi momento nelle impostazioni di SandFly.</string>
   <string name="keep_reviewing_tutorial_button">Continua il tutorial</string>
-  <string name="welcome_to_updated_talkback_title">Ti diamo il benvenuto nella versione aggiornata di SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Ti diamo il benvenuto nella versione aggiornata di SandFly</string>
   <string name="navigation_heading">Navigazione</string>
   <string name="setting_selector_heading">Controlli di lettura</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Per mettere in pausa o riprodurre contenuti multimediali in un\'app di video o musica, tocca due volte con 2 dita. Prova ora.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Tocca per scoprire come usare SandFly più rapidamente con i nuovi gesti.</string>
   <string name="dump_node_tree_description">La struttura ad albero dei nodi è stata stampata nei log.</string>
   <string name="report_gesture_description">Ecco i gesti eseguiti di recente. Segnala il gesto sbagliato e come dovrebbe essere.</string>
-  <string name="update_welcome_talkback_16.1">Questo aggiornamento di SandFly introduce il supporto per \"Descrivi la schermata\" in più lingue e altri miglioramenti della qualità che rendono SandFly più facile da usare.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento nelle impostazioni di SandFly &gt; Nuove funzionalità in SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Questo aggiornamento di SandFly introduce il supporto per \"Descrivi la schermata\" in più lingue e altri miglioramenti della qualità che rendono SandFly più facile da usare.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento nelle impostazioni di SandFly e poi in Nuove funzionalità in SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">Questo aggiornamento di SandFly introduce il supporto per \"Descrivi la schermata\" in più lingue e altri miglioramenti della qualità che rendono SandFly più facile da usare.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento nelle impostazioni di SandFly &gt; Nuove funzionalità in SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Questo aggiornamento di SandFly introduce il supporto per \"Descrivi la schermata\" in più lingue e altri miglioramenti della qualità che rendono SandFly più facile da usare.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento nelle impostazioni di SandFly e poi in Nuove funzionalità in SandFly.</string>
   <string name="shortcut_for_dictation_title">Scorciatoia per la digitazione vocale</string>
   <string name="shortcut_for_dictation_content">Mentre usi Gboard, puoi toccare due volte con due dita per avviare o interrompere la digitazione vocale.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Un colore può risaltare ed essere sgargiante,
 &lt;br&gt;Dal &lt;font color=\"#db372d\"&gt;rosso fuoco&lt;/font&gt; al &lt;font color=\"#128937\"&gt;verde elegante&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Questo aggiornamento di SandFly introduce una nuova \"Mappa dei tasti avanzata\" per le tastiere fisiche, il supporto per gli annunci di formattazione del testo e un layout delle impostazioni riprogettato, insieme ad altri miglioramenti per semplificare l\'utilizzo di SandFly.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento in Impostazioni di SandFly &gt; Nuove funzionalità in SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Questo aggiornamento di SandFly introduce una nuova \"Mappa dei tasti avanzata\" per le tastiere fisiche, il supporto per gli annunci di formattazione del testo e un layout delle impostazioni riprogettato, insieme ad altri miglioramenti per semplificare l\'utilizzo di SandFly.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento in Impostazioni di SandFly e poi in Nuove funzionalità in SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Questo aggiornamento di SandFly introduce una nuova \"Mappa dei tasti avanzata\" per le tastiere fisiche, il supporto per gli annunci di formattazione del testo e un layout delle impostazioni riprogettato, insieme ad altri miglioramenti per semplificare l\'utilizzo di SandFly.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento in Impostazioni di SandFly &gt; Nuove funzionalità in SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Questo aggiornamento di SandFly introduce una nuova \"Mappa dei tasti avanzata\" per le tastiere fisiche, il supporto per gli annunci di formattazione del testo e un layout delle impostazioni riprogettato, insieme ad altri miglioramenti per semplificare l\'utilizzo di SandFly.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento in Impostazioni di SandFly e poi in Nuove funzionalità in SandFly.</string>
   <string name="new_settings_layout_title">Nuovo layout delle impostazioni</string>
   <string name="new_settings_layout_text">I gruppi di impostazioni sono stati aggiornati per semplificare la ricerca delle funzionalità. Sono disponibili anche nuove categorie di impostazioni, ad esempio le impostazioni della tastiera.</string>
   <string name="split_tap_everywhere_title">Tocco diviso ovunque</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Tutorial sulla tastiera</string>
   <string name="keyboard_tutorial_text">SandFly ora include un tutorial sulla tastiera progettato per aiutarti a imparare le scorciatoie da tastiera e i comandi per la Mappa dei tasti avanzata quando usi una tastiera fisica. Per accedere al tutorial, vai a: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Tutorial</string>
-  <string name="welcome_to_talkback_title">Ti diamo il benvenuto in SandFly</string>
-  <string name="talkback_is_on">Funzionalità SandFly attiva</string>
-  <string name="talkback_turn_off_description">SandFly legge i contenuti sullo schermo e cambia il modo in cui ti sposti tra gli elementi sul tuo dispositivo. Per disattivare questa funzionalità, tocca 2 volte \"Disattiva SandFly\".</string>
-  <string name="turn_off_talkback">Disattiva SandFly</string>
+  <string name="welcome_to_sandfly_title">Ti diamo il benvenuto in SandFly</string>
+  <string name="sandfly_is_on">Funzionalità SandFly attiva</string>
+  <string name="sandfly_turn_off_description">SandFly legge i contenuti sullo schermo e cambia il modo in cui ti sposti tra gli elementi sul tuo dispositivo. Per disattivare questa funzionalità, tocca 2 volte \"Disattiva SandFly\".</string>
+  <string name="turn_off_sandfly">Disattiva SandFly</string>
   <string name="tap_again_to_turn_off">Tocca di nuovo per disattivare</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly ti legge i contenuti sullo schermo e cambia il modo in cui ti sposti tra gli elementi sul tuo dispositivo. Per disattivare questa funzionalità, seleziona \"Disattiva SandFly\" o toccala 2 volte.</string>
-  <string name="welcome_to_talkback_text">Utile per chi ha difficoltà a vedere lo schermo, SandFly fornisce una funzione di lettura vocale per permetterti di usare il dispositivo senza guardare il display. \n\nSe vuoi attivare o disattivare rapidamente SandFly usando i tasti del volume, puoi impostare una scorciatoia in Impostazioni di SandFly &gt; Scorciatoia SandFly.\n\nQuando la funzionalità SandFly è attiva, l\'elemento selezionato sullo schermo viene letto ad alta voce.\n\nSe scorri verso destra puoi passare all\'elemento successivo, se invece scorri verso sinistra puoi passare all\'elemento precedente.\n\nOra scorri verso destra per trovare il pulsante Avanti.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly fornisce una funzione di lettura vocale per permetterti di usare il dispositivo senza guardare lo schermo. SandFly può essere utile a chi ha difficoltà a vedere lo schermo. \n\nSe vuoi attivare o disattivare rapidamente SandFly usando i tasti del volume, puoi impostare una scorciatoia in Impostazioni di SandFly e poi Scorciatoia SandFly.\n\nQuando la funzionalità SandFly è attiva, l\'elemento attivo sullo schermo viene letto ad alta voce.\n\nSe scorri verso destra puoi passare all\'elemento successivo, se invece scorri verso sinistra puoi passare a quello precedente.\n\nOra scorri verso destra per trovare il pulsante Avanti.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Ora scorri verso destra per trovare il pulsante Avanti</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly ti legge i contenuti sullo schermo e cambia il modo in cui ti sposti tra gli elementi sul tuo dispositivo. Per disattivare questa funzionalità, seleziona \"Disattiva SandFly\" o toccala 2 volte.</string>
+  <string name="welcome_to_sandfly_text">Utile per chi ha difficoltà a vedere lo schermo, SandFly fornisce una funzione di lettura vocale per permetterti di usare il dispositivo senza guardare il display. \n\nSe vuoi attivare o disattivare rapidamente SandFly usando i tasti del volume, puoi impostare una scorciatoia in Impostazioni di SandFly &gt; Scorciatoia SandFly.\n\nQuando la funzionalità SandFly è attiva, l\'elemento selezionato sullo schermo viene letto ad alta voce.\n\nSe scorri verso destra puoi passare all\'elemento successivo, se invece scorri verso sinistra puoi passare all\'elemento precedente.\n\nOra scorri verso destra per trovare il pulsante Avanti.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly fornisce una funzione di lettura vocale per permetterti di usare il dispositivo senza guardare lo schermo. SandFly può essere utile a chi ha difficoltà a vedere lo schermo. \n\nSe vuoi attivare o disattivare rapidamente SandFly usando i tasti del volume, puoi impostare una scorciatoia in Impostazioni di SandFly e poi Scorciatoia SandFly.\n\nQuando la funzionalità SandFly è attiva, l\'elemento attivo sullo schermo viene letto ad alta voce.\n\nSe scorri verso destra puoi passare all\'elemento successivo, se invece scorri verso sinistra puoi passare a quello precedente.\n\nOra scorri verso destra per trovare il pulsante Avanti.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Ora scorri verso destra per trovare il pulsante Avanti</string>
   <string name="explore_by_touch_title">Trascinare il dito per esplorare</string>
   <string name="explore_by_touch_text">Puoi anche impostare lo stato attivo su un elemento trascinando il dito sullo schermo.\n\nProva subito questo gesto toccando lo schermo e trascinando verso l\'angolo in basso a sinistra finché non trovi il pulsante Avanti.</string>
   <string name="scrolling_title">Fare scorrere la schermata verso l\'alto o verso il basso con 2 dita</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Mentre tieni premuto, premi il tasto Alza il volume o Abbassa il volume sul lato del tuo dispositivo</string>
   <string name="adjusting_volume_tail">Dopo pochi secondo sentirai il nuovo volume accessibilità.\n\nOra prova a regolare il volume accessibilità.</string>
   <string name="menus_title">Utilizzare il menu e i controlli</string>
-  <string name="menus_talkback_menu_text">Il menu SandFly include impostazioni e controlli che ti potrebbero servire spesso.\n\nApri subito il menu SandFly toccando lo schermo con 3 dita.</string>
-  <string name="menus_talkback_menu_text_pre_r">Il menu SandFly include impostazioni e controlli che ti potrebbero servire spesso.\n\nApri subito il menu SandFly scorrendo verso il basso e poi verso destra.</string>
+  <string name="menus_sandfly_menu_text">Il menu SandFly include impostazioni e controlli che ti potrebbero servire spesso.\n\nApri subito il menu SandFly toccando lo schermo con 3 dita.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Il menu SandFly include impostazioni e controlli che ti potrebbero servire spesso.\n\nApri subito il menu SandFly scorrendo verso il basso e poi verso destra.</string>
   <string name="menus_selector_text">Queste scorciatoie possono aiutarti a modificare rapidamente le impostazioni, ad esempio per passare dalla navigazione per caratteri a quella per parole o cambiare la velocità della voce di SandFly.\n\nPer cambiare rapidamente i controlli di lettura, scorri con 3 dita verso sinistra o verso destra.\n\nPuoi personalizzare il menu SandFly e i controlli di lettura in un secondo momento dalle impostazioni di SandFly.</string>
   <string name="menus_selector_text_pre_r">Queste scorciatoie possono aiutarti a modificare rapidamente le impostazioni, ad esempio per passare dalla navigazione per caratteri a quella per parole o cambiare la velocità della voce di SandFly.\n\nPer cambiare rapidamente i controlli di lettura, scorri verso il basso e poi di nuovo verso l\'alto.\n\nPuoi personalizzare il menu SandFly e i controlli di lettura in un secondo momento dalle impostazioni di SandFly.</string>
   <string name="all_set_title">Finito.</string>
   <string name="all_set_text">Adesso puoi utilizzare SandFly.\n\nOra puoi continuare a scoprire nuovi argomenti o rileggere queste informazioni in qualsiasi momento dalle impostazioni di SandFly.</string>
-  <string name="talkback_tutorial_text">Scorri verso destra per selezionare un argomento. Per un\'esperienza ottimale, attiva SandFly prima di iniziare.</string>
+  <string name="sandfly_tutorial_text">Scorri verso destra per selezionare un argomento. Per un\'esperienza ottimale, attiva SandFly prima di iniziare.</string>
   <string name="basic_navigation_link_text">Navigazione di base</string>
   <string name="basic_navigation_link_subtext">Spostati tra gli elementi, scorri, utilizza i menu e molto altro</string>
   <string name="text_editing_link_text">Modifica del testo</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Pulsante 3</string>
   <string name="button_4">Pulsante 4</string>
   <string name="activated_view">Elemento attivato: %1$s</string>
-  <string name="talkback_inactive_title">SandFly è disattivato</string>
-  <string name="talkback_inactive_warning_message">Il tutorial offre i migliori risultati con SandFly attivato. Puoi apportare questa modifica nelle Impostazioni.\n\nSe continui con SandFly disattivato, parte del tutorial potrebbe non funzionare come previsto.</string>
+  <string name="sandfly_inactive_title">SandFly è disattivato</string>
+  <string name="sandfly_inactive_warning_message">Il tutorial offre i migliori risultati con SandFly attivato. Puoi apportare questa modifica nelle Impostazioni.\n\nSe continui con SandFly disattivato, parte del tutorial potrebbe non funzionare come previsto.</string>
   <string name="do_not_show_again_check_box">Non mostrare più</string>
-  <string name="talkback_inactive_warning_positive_button">Continua comunque</string>
-  <string name="talkback_inactive_go_to_settings_button">Vai alle Impostazioni</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Rimani nel tutorial</string>
-  <string name="talkback_inactive_exit_tutorial_button">Esci dal tutorial</string>
-  <string name="talkback_inactive_not_now_button">Non ora</string>
-  <string name="talkback_inactive_message_practice_gestures">Per esercitarti con i gesti, attiva prima SandFly</string>
-  <string name="talkback_inactive_message_image_description">Per provare a chiedere le descrizioni delle immagini, attiva prima SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Chiudi il tutorial</string>
+  <string name="sandfly_inactive_warning_positive_button">Continua comunque</string>
+  <string name="sandfly_inactive_go_to_settings_button">Vai alle Impostazioni</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Rimani nel tutorial</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Esci dal tutorial</string>
+  <string name="sandfly_inactive_not_now_button">Non ora</string>
+  <string name="sandfly_inactive_message_practice_gestures">Per esercitarti con i gesti, attiva prima SandFly</string>
+  <string name="sandfly_inactive_message_image_description">Per provare a chiedere le descrizioni delle immagini, attiva prima SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Chiudi il tutorial</string>
   <string name="wear_training_welcome_paragraph">Quando SandFly è attivo, l’elemento selezionato sullo schermo viene letto ad alta voce.\n\nScorrendo verso destra si passa all’elemento successivo; scorrendo verso sinistra si torna a quello precedente.\n\nScorri ora verso destra finché non trovi il pulsante Avanti.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Scorri verso l\'alto o verso il basso con %1$d dita</string>
   <string name="wear_training_go_back_title">Indietro</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Scorri a destra e poi verso l\'alto</string>
   <string name="wear_training_volume_down_title">Abbassa il volume</string>
   <string name="wear_training_volume_down_text">Scorri a destra e poi verso il basso</string>
-  <string name="wear_training_open_talkback_menu_title">Apri il menu SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">Per aprire le impostazioni e i controlli che potrebbero servirti spesso, scorri verso il basso e poi verso destra</string>
+  <string name="wear_training_open_sandfly_menu_title">Apri il menu SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">Per aprire le impostazioni e i controlli che potrebbero servirti spesso, scorri verso il basso e poi verso destra</string>
   <string name="wear_training_typing_title">Digitazione</string>
   <string name="wear_training_typing_text1">Per digitare con la tastiera, sposta il dito sulla tastiera. Quando senti il nome della lettera che vuoi digitare, solleva il dito.</string>
   <string name="wear_training_typing_text2">Per nascondere la tastiera e controllare l\'input, scorri verso il basso con 2 dita dalla parte superiore dello schermo.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Modalità navigazione intelligente</string>
   <string name="summary_smart_browse_mode">Attiva o disattiva automaticamente la modalità navigazione in base all\'elemento selezionato. Sincronizza la selezione dell\'input con la selezione di SandFly</string>
   <string name="typing_echo_change_visual_feedback">Eco tastiera fisica: %1$s</string>
-  <string name="talkback_turn_off_title">Vuoi disattivare SandFly?</string>
-  <string name="talkback_turn_off_button">Disattiva</string>
-  <string name="talkback_keep_on_button">Mantieni attiva</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Vuoi disattivare SandFly?</string>
+  <string name="sandfly_turn_off_button">Disattiva</string>
+  <string name="sandfly_keep_on_button">Mantieni attiva</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Chiudi</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Motore di sintesi vocale</string>
     <string name="title_pref_system_tts_settings">Impostazioni di sintesi vocale del sistema</string>
     <string name="title_selector_vertical_navigation">Navigazione verticale</string>
@@ -1824,7 +1824,7 @@
     <string name="navigation_settings_link_tts">Impostazioni di SandFly, poi Navigazione</string>
     <string name="shortcut_reserved_for_vibration_watch">Riservato a Vibration Watch in \"Gesti\"</string>
     <string name="speech_control_ask_text">Può pronunciare testo con la voce di SandFly. Puoi modificare questa opzione in Impostazioni, Voce, Lascia parlare le altre app.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly attivato. Per disattivarlo, tieni premute due dita sullo schermo per 5 secondi. Se non vuoi più visualizzare questo messaggio, disattiva Impostazioni di SandFly &gt; Pausa e disattivazione &gt; Mostra le istruzioni per disattivare SandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly attivato. Per disattivarlo, tieni premute due dita sullo schermo per 5 secondi. Se non vuoi più visualizzare questo messaggio, disattiva Impostazioni di SandFly &gt; Pausa e disattivazione &gt; Mostra le istruzioni per disattivare SandFly.</string>
     <string name="tutorial_link">Impostazioni di SandFly &gt; Guida e feedback &gt; Tutorial di SandFly</string>
     <string name="tutorial_link_tts">Impostazioni di SandFly, poi Guida e feedback, poi Tutorial di SandFly</string>
   <string name="shortcut_add_to_clipboard">Aggiungi agli appunti</string>

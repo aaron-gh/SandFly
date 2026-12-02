@@ -411,7 +411,7 @@ object ScriptInput {
   fun keysTitle(context: Context, keys: Keys): String {
     val modifier =
       if (keys.plain) emptyList()
-      else listOf(context.getString(R.string.script_keys_backtalk_modifier))
+      else listOf(context.getString(R.string.script_keys_sandfly_modifier))
     val first = (modifier + stepTitle(keys)).joinToString("+")
     val next = keys.next ?: return first
     return context.getString(R.string.script_keys_then, first, stepTitle(next).joinToString("+"))

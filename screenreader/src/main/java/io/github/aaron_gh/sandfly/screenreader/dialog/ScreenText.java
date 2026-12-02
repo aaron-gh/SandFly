@@ -31,7 +31,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.DefaultProgressToneProvider;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressTonePlayer;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -96,7 +96,7 @@ final class ScreenText {
    * Collects the text of every window on screen. Runs off the main thread, as does every method of
    * the returned session.
    */
-  static Session collect(TalkBackService service, @Nullable FeedbackReturner pipeline) {
+  static Session collect(SandFlyService service, @Nullable FeedbackReturner pipeline) {
     @Nullable AccessibilityNodeInfoCompat list = pipeline == null ? null : findList(service);
     Walk walk = new Walk(list);
 
@@ -275,7 +275,7 @@ final class ScreenText {
    * it has none.
    */
   @Nullable
-  private static AccessibilityNodeInfoCompat findList(TalkBackService service) {
+  private static AccessibilityNodeInfoCompat findList(SandFlyService service) {
     AccessibilityNodeInfo activeRoot = service.getRootInActiveWindow();
     if (activeRoot == null) {
       return null;

@@ -27,7 +27,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SheetsGrid;
@@ -171,7 +171,7 @@ public class SheetsEditMenu implements NodeMenu {
         && type != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
       return;
     }
-    @Nullable AccessibilityService service = TalkBackService.getInstance();
+    @Nullable AccessibilityService service = SandFlyService.getInstance();
     @Nullable AccessibilityNodeInfo root = service == null ? null : service.getRootInActiveWindow();
     if (service == null
         || SystemClock.uptimeMillis() > watchUntil
@@ -215,7 +215,7 @@ public class SheetsEditMenu implements NodeMenu {
   }
 
   private static @Nullable AccessibilityNodeInfo sheetsRoot() {
-    @Nullable AccessibilityService service = TalkBackService.getInstance();
+    @Nullable AccessibilityService service = SandFlyService.getInstance();
     @Nullable AccessibilityNodeInfo root = service == null ? null : service.getRootInActiveWindow();
     return root != null && TextUtils.equals(root.getPackageName(), SheetsGrid.PACKAGE) ? root : null;
   }

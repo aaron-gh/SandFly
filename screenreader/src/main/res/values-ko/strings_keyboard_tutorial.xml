@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_keyboard_tutorial_text">이 튜토리얼은 새 명령이 많이 포함된 \'향상된 키맵\'에 관한 것입니다. 키맵을 선택하려면 SandFly 설정 &gt; 단축키(으)로 이동하세요.\n\nMeta + 오른쪽 화살표를 눌러 주제를 선택하세요. 시작하기 전에 SandFly를 켜 두는 것이 좋습니다.</string>
+  <string name="sandfly_keyboard_tutorial_text">이 튜토리얼은 새 명령이 많이 포함된 \'향상된 키맵\'에 관한 것입니다. 키맵을 선택하려면 SandFly 설정 &gt; 단축키(으)로 이동하세요.\n\nMeta + 오른쪽 화살표를 눌러 주제를 선택하세요. 시작하기 전에 SandFly를 켜 두는 것이 좋습니다.</string>
   <string name="basic_interaction_link_text">기본 상호작용</string>
   <string name="basic_interaction_link_subtext">항목 간 이동, 줄 단위로 읽기, 메뉴 사용 등</string>
   <string name="browse_mode_link_text">탐색 모드</string>
@@ -11,8 +11,8 @@
   <string name="image_descriptions_link_subtext">이미지 설명 사용해 보기</string>
   <string name="keyboard_shortcuts_link_text">단축키 연습</string>
   <string name="keyboard_shortcuts_link_subtext">키와 키 조합을 누르고 기능 알아보기</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_page_text">SandFly에서 음성 피드백을 제공하므로 화면을 보지 않고 기기를 사용할 수 있습니다. SandFly는 화면을 보기 어려운 사용자에게 도움을 줄 수 있습니다. SandFly가 켜져 있으면 화면에서 포커스가 설정된 항목을 음성으로 들을 수 있습니다.\n\n먼저 키보드에 익숙해져 보세요. 작업 키는 Windows 키이며 왼쪽 Alt 키 옆에 있습니다. Apple 키보드에서는 스페이스 바 옆에 있는 Command 키입니다. 화살표 키는 키보드 오른쪽 하단에 있습니다. 다음 항목으로 이동하려면 Meta + 오른쪽 화살표를 누르세요.</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_next_item_text">다음 항목으로 이동했습니다. 이전 항목으로 이동하려면 Meta + 왼쪽 화살표를 누르세요.\n\n버튼과 같은 대화형 항목으로 이동한 후 활성화하려면 Meta + 스페이스바를 누르세요. 이제 \'다음\' 버튼을 찾아 튜토리얼을 계속 진행하세요.</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_page_text">SandFly에서 음성 피드백을 제공하므로 화면을 보지 않고 기기를 사용할 수 있습니다. SandFly는 화면을 보기 어려운 사용자에게 도움을 줄 수 있습니다. SandFly가 켜져 있으면 화면에서 포커스가 설정된 항목을 음성으로 들을 수 있습니다.\n\n먼저 키보드에 익숙해져 보세요. 작업 키는 Windows 키이며 왼쪽 Alt 키 옆에 있습니다. Apple 키보드에서는 스페이스 바 옆에 있는 Command 키입니다. 화살표 키는 키보드 오른쪽 하단에 있습니다. 다음 항목으로 이동하려면 Meta + 오른쪽 화살표를 누르세요.</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_next_item_text">다음 항목으로 이동했습니다. 이전 항목으로 이동하려면 Meta + 왼쪽 화살표를 누르세요.\n\n버튼과 같은 대화형 항목으로 이동한 후 활성화하려면 Meta + 스페이스바를 누르세요. 이제 \'다음\' 버튼을 찾아 튜토리얼을 계속 진행하세요.</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_title">글자, 단어, 단락 단위로 읽기</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_text">한 번에 한 글자만 듣고 싶을 때도 있습니다.\n\n이렇게 하려면 읽기 제어 설정 탐색을 사용하면 됩니다. \'글자\'라는 소리가 들릴 때까지 Meta + Shift + 오른쪽 또는 왼쪽 화살표를 누릅니다.\n\n그런 다음 Meta + 위쪽 화살표를 눌러 탐색 포커스를 한 글자씩 뒤로 옮깁니다. Meta + 아래쪽 화살표를 눌러 탐색 포커스를 한 글자씩 앞으로 옮길 수도 있습니다.\n\n지금 해 보세요. Meta + Shift + 오른쪽 또는 왼쪽 화살표를 사용하여 단어, 줄 또는 단락 단위로 읽도록 선택할 수도 있습니다.</string>
   <string name="keyboard_tutorial_system_navigation_page_title">시스템 탐색</string>

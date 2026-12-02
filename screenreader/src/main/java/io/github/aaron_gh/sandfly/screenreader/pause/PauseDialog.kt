@@ -29,13 +29,13 @@ class PauseDialog(context: Context, private val onConfirm: () -> Unit) :
   FirstTimeUseDialog(
     context,
     /* showDialogPreference= */ R.string.pref_show_pause_confirmation_dialog,
-    /* dialogTitleResId= */ R.string.dialog_title_pause_backtalk,
-    /* dialogMainMessageResId= */ R.string.dialog_message_pause_backtalk,
+    /* dialogTitleResId= */ R.string.dialog_title_pause_sandfly,
+    /* dialogMainMessageResId= */ R.string.dialog_message_pause_sandfly,
     /* checkboxTextResId= */ R.string.always_show_warning_checkbox,
   ) {
 
   init {
-    setPositiveButtonStringRes(R.string.dialog_button_pause_backtalk)
+    setPositiveButtonStringRes(R.string.dialog_button_pause_sandfly)
   }
 
   override fun handleDialogClick(buttonClicked: Int) {
@@ -47,7 +47,7 @@ class PauseDialog(context: Context, private val onConfirm: () -> Unit) :
 
   /** Shows the dialog, ending with [howToResume]. */
   fun show(howToResume: String) {
-    setMainMessage(context.getString(R.string.dialog_message_pause_backtalk) + "\n\n" + howToResume)
+    setMainMessage(context.getString(R.string.dialog_message_pause_sandfly) + "\n\n" + howToResume)
     showDialog()
   }
 }

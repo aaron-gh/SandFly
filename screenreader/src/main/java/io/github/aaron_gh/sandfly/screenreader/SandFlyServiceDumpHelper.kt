@@ -30,7 +30,7 @@ constructor(
   }
 }
 
-object TalkBackServiceDumpHelper {
+object SandFlyServiceDumpHelper {
   /** Run through the [dumpComponents] if its condition match the given [argsSet]. */
   @JvmStatic
   fun dump(dumpLogger: Logger, argsSet: Set<String>, dumpComponents: List<DumpComponent>) {

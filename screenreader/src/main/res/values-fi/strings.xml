@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Päällä ollessaan SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. Tästä on hyötyä esimerkiksi sokeille tai heikkonäköisille käyttäjille.\n\nNavigointi SandFlylla:\n• Siirry kohteesta toiseen pyyhkäisemällä oikealle tai vasemmalle.\n• Aktivoi kohde kaksoisnapauttamalla.\n• Vieritä vetämällä kahta sormea.\n\nSandFlyn poistaminen käytöstä:\n• Napauta valitsinta, niin näet reunuksen. Kaksoisnapauta valitsinta.\n• Valitse vahvistusviestistä OK, ja kaksoisnapauta sitten OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Päällä ollessaan SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly on tarkoitettu tilanteisiin, joissa näyttö on vaikea nähdä, tai ihmisille, joilla on vaikeuksia nähdä näyttö.<br><br><b>SandFlyn käyttö</b><br>• Siirry kohteesta toiseen pyyhkäisemällä oikealle tai vasemmalle<br>• Aktivoi kohde kaksoisnapauttamalla<br>• Vieritä vetämällä kahdella sormella<br><b>SandFlyn laittaminen pois päältä</b><br>1. Valitse asetuksissa <b>Käytä SandFlyta</b>. Näet reunuksen. Kaksoisnapauta sitä.<br>2. Valitse vahvistusviestistä <b>Lopeta</b>. Näet reunuksen. Kaksoisnapauta sitä.]]></string>
-  <string name="talkback_service_summary">Kuuntele kohteita ääneen luettuina näytönlukuohjelman avulla</string>
-  <string name="talkback_preferences_title">SandFly-asetukset</string>
+  <string name="sandfly_service_description">Päällä ollessaan SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. Tästä on hyötyä esimerkiksi sokeille tai heikkonäköisille käyttäjille.\n\nNavigointi SandFlylla:\n• Siirry kohteesta toiseen pyyhkäisemällä oikealle tai vasemmalle.\n• Aktivoi kohde kaksoisnapauttamalla.\n• Vieritä vetämällä kahta sormea.\n\nSandFlyn poistaminen käytöstä:\n• Napauta valitsinta, niin näet reunuksen. Kaksoisnapauta valitsinta.\n• Valitse vahvistusviestistä OK, ja kaksoisnapauta sitten OK.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Päällä ollessaan SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly on tarkoitettu tilanteisiin, joissa näyttö on vaikea nähdä, tai ihmisille, joilla on vaikeuksia nähdä näyttö.<br><br><b>SandFlyn käyttö</b><br>• Siirry kohteesta toiseen pyyhkäisemällä oikealle tai vasemmalle<br>• Aktivoi kohde kaksoisnapauttamalla<br>• Vieritä vetämällä kahdella sormella<br><b>SandFlyn laittaminen pois päältä</b><br>1. Valitse asetuksissa <b>Käytä SandFlyta</b>. Näet reunuksen. Kaksoisnapauta sitä.<br>2. Valitse vahvistusviestistä <b>Lopeta</b>. Näet reunuksen. Kaksoisnapauta sitä.]]></string>
+  <string name="sandfly_service_summary">Kuuntele kohteita ääneen luettuina näytönlukuohjelman avulla</string>
+  <string name="sandfly_preferences_title">SandFly-asetukset</string>
   <string name="tts_preferences_title">Tekstistä puheeksi</string>
   <string name="language_options">Kielet</string>
   <string name="spoken_language">Puheen kieli</string>
   <string name="actions">Toiminnot</string>
   <string name="system_actions">Järjestelmän toiminnot</string>
-  <string name="talkback_preferences_subtitle">Versio %1$s</string>
+  <string name="sandfly_preferences_subtitle">Versio %1$s</string>
   <string name="label_manager_summary_title">Ylläpidä omia tunnisteita</string>
   <string name="label_manager_package_title">Hallinnoi sovelluksen %1$s tunnisteita</string>
   <string name="manage_label">Muuta tunnistetta</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Lisäasetukset</string>
   <string name="title_pref_show_exit_watermark">Näytä ohjeet SandFlyn laittamiseen pois päältä</string>
   <string name="summary_pref_show_exit_watermark">Kun SandFly laitetaan päälle, näytä, miten sen saa pois päältä</string>
-  <string name="talkback_exit_watermark_text">SandFly päällä. Laita se pois päältä painamalla näyttöä kahdella sormella viiden sekunnin ajan. Jos et halua enää nähdä viestiä, avaa SandFly-valikko napauttamalla kolmella sormella.</string>
-  <string name="talkback_exit_watermark_hint_text">Banneri näkyvillä, SandFly on päällä. Laita SandFly pois päältä painamalla näyttöä kahdella sormella viiden sekunnin ajan. Voit poistaa bannerin SandFly-asetuksista.</string>
+  <string name="sandfly_exit_watermark_text">SandFly päällä. Laita se pois päältä painamalla näyttöä kahdella sormella viiden sekunnin ajan. Jos et halua enää nähdä viestiä, avaa SandFly-valikko napauttamalla kolmella sormella.</string>
+  <string name="sandfly_exit_watermark_hint_text">Banneri näkyvillä, SandFly on päällä. Laita SandFly pois päältä painamalla näyttöä kahdella sormella viiden sekunnin ajan. Voit poistaa bannerin SandFly-asetuksista.</string>
   <string name="reset_gesture_settings_title">Nollaa eleasetukset</string>
   <string name="one_finger_gestures_title">1 sormi</string>
   <string name="one_finger_back_forth_gestures_title">1 sormen edestakainen ele</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Näytä linkkilista</string>
   <string name="keycombo_menu_other_show_control_list">Näytä ohjainlista</string>
   <string name="keycombo_menu_other_show_table_list">Näytä taulukkolista</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Näytä SandFly-valikko</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Näytä SandFly-valikko</string>
   <string name="keycombo_menu_other_custom_actions">Näytä toimintoja</string>
   <string name="keycombo_menu_other_language_options">Näytä asennetut kielet</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Kopioi viimeksi sanottu lause</string>
   <string name="keycombo_menu_other_open_tts_settings">Avaa Tekstistä puheeksi ‑asetukset</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Avaa SandFly-asetukset</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Avaa SandFly-asetukset</string>
   <string name="keycombo_menu_other_report_issue">Lähetä palautetta</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Ota kirjoituksen kaiku käyttöön tai poista se käytöstä</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Näytä pikanäppäinlista</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Kohteen tietojen järjestys</string>
   <string name="pref_time_feedback_format_title">Ajan esitystapa</string>
   <string name="title_pref_latency_reduction">Lyhennä viivettä</string>
-  <string name="talkback_latency_reduction_summary">Nopeuta SandFlyn reagointia, kun kosketat näyttöä</string>
+  <string name="sandfly_latency_reduction_summary">Nopeuta SandFlyn reagointia, kun kosketat näyttöä</string>
   <string name="summary_pref_intonation">Sano poistetut kirjaimet korkeammalla äänellä</string>
   <string name="title_pref_brailledisplay">Pistekirjoitusnäyttö</string>
   <string name="title_pref_brailleime">Pistekirjoitusnäppäimistö</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Kirjoittamisen valinnan viive</string>
   <string name="message_pref_touch_explore_latency">Lyhyempi viive saa SandFlyn puhumaan nopeammin näppäimistön koskettamisen jälkeen.\n\nValitse viive</string>
   <string name="title_pref_touch_focus_timeout">Valinnan viive</string>
-  <string name="title_pref_talkback_gesture_detection">Eleiden käsittely SandFlyssa</string>
-  <string name="toast_pref_talkback_gesture_detection">Aktivoi asetus laittamalla SandFly pois päältä ja takaisin päälle.</string>
+  <string name="title_pref_sandfly_gesture_detection">Eleiden käsittely SandFlyssa</string>
+  <string name="toast_pref_sandfly_gesture_detection">Aktivoi asetus laittamalla SandFly pois päältä ja takaisin päälle.</string>
   <string name="title_pref_auto_image_captioning">Automaattiset kuvaukset</string>
   <string name="title_pref_gemini_settings">Gemini-asetukset</string>
   <string name="title_pref_gemini_enabled">Gemini-äänikomennot</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Ilmoitukset</string>
   <string name="shortcut_quick_settings">Pika-asetukset</string>
   <string name="shortcut_show_custom_actions">Näytä omat toiminnot</string>
-  <string name="shortcut_talkback_breakout">Avaa SandFly-valikko</string>
+  <string name="shortcut_sandfly_breakout">Avaa SandFly-valikko</string>
   <string name="shortcut_pause_or_resume_feedback">Keskeytä puhe tai jatka sitä</string>
   <string name="shortcut_toggle_voice_feedback">Laita puhe päälle tai pois päältä</string>
   <string name="shortcut_read_from_top">Lue alusta alkaen</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktivoi</string>
   <string name="shortcut_perform_double_click_action">Kaksoisklikkaa</string>
   <string name="shortcut_perform_long_click_action">Kosketa pitkään</string>
-  <string name="talkback_menu_title">SandFly-valikko</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Saat lisää vaihtoehtoja, kun laite on otettu käyttöön tai lukitus avattu</string>
-  <string name="talkback_menu_title_content_description">SandFly-valikko. Tutki SandFly-valikon vaihtoehtoja pyyhkäisemällä oikealle.\n\nJos haluat palata ohjeeseen, pyyhkäise näytön reunasta vasemmalle tai oikealle kahdella sormella.</string>
+  <string name="sandfly_menu_title">SandFly-valikko</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Saat lisää vaihtoehtoja, kun laite on otettu käyttöön tai lukitus avattu</string>
+  <string name="sandfly_menu_title_content_description">SandFly-valikko. Tutki SandFly-valikon vaihtoehtoja pyyhkäisemällä oikealle.\n\nJos haluat palata ohjeeseen, pyyhkäise näytön reunasta vasemmalle tai oikealle kahdella sormella.</string>
   <string name="shortcut_show_language_options">Vaihda puheen kieltä</string>
   <string name="shortcut_select_next_setting">Seuraava lukuasetus</string>
   <string name="shortcut_select_previous_setting">Edellinen lukuasetus</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Näyttöhaku</string>
   <string name="title_show_voice_commands">Äänikomennot</string>
   <string name="title_show_keyboard_shortcuts">Pikanäppäimet</string>
-  <string name="talkback_show_talkback_settings">SandFly-asetukset</string>
+  <string name="sandfly_show_sandfly_settings">SandFly-asetukset</string>
   <string name="title_show_braille_display_settings">Pistekirjoitusnäytön asetukset</string>
   <string name="title_granularity_default">Oletusnavigointi</string>
   <string name="title_action_dismiss">Ohita</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Piilota näyttö, jotta muut eivät voi nähdä sitä julkisilla paikoilla. Kun olet piilottanut näytön, palauta se normaalitilaan.</string>
   <string name="summary_control_speak_time">Valitse, sanotaanko aika ääneen, kun laitat näytön päälle</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Avaa pikanäppäinlista</string>
-  <string name="summary_talkback_preferences">Avaa SandFly-asetukset</string>
+  <string name="summary_sandfly_preferences">Avaa SandFly-asetukset</string>
   <string name="summary_braile_display_preferences">Avaa pistekirjoitusnäytön asetukset</string>
   <string name="summary_system_actions">Avaa \"Kaikki sovellukset\" ja \"Pika-asetukset\"</string>
   <string name="summary_tts_settings">Avaa Tekstistä puheeksi ‑asetukset</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Lyhyempi viive saa SandFlyn puhumaan nopeammin näytön koskettamisen jälkeen</string>
   <string name="message_pref_typing_method_prefix">Jos haluat mahdollisimman vähän viivettä kirjoittamiseen, valitse \"Valitse painike painamalla sormella ja nosta sitten sormesi\"</string>
   <string name="message_pref_typing_method_postfix">Voit myös kirjoittaa milloin tahansa käyttämällä jaettua napautusta. Voit tehdä tämän valitsemalla painikkeen painamalla sormella ja napauttamalla näyttöä toisella sormella.</string>
-  <string name="title_pref_talkback_speech_rate">Puhenopeus</string>
+  <string name="title_pref_sandfly_speech_rate">Puhenopeus</string>
   <string name="title_pref_selector_adjustable_widget_slider">Siirrä liukusäädintä</string>
   <string name="title_pref_selector_typo_granularity">Oikoluku</string>
   <string name="hint_no_typo_found">Kirjoitusvirheitä ei löytynyt.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Hae linkkejä</string>
   <string name="screen_search_hint_type_search_controls">Hakuasetukset</string>
   <string name="screen_search_hint_type_search_tables">Hae taulukoita</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFlyn ilmoituskanava</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFlyn ilmoituskanava</string>
   <string name="speech_pitch_maximum">Korkein puheen äänenkorkeus</string>
   <string name="speech_pitch_minimum">Matalin puheen äänenkorkeus</string>
   <string name="reset_speech_rate_and_pitch">Nollaa puhenopeus ja äänenkorkeus</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Siirry näytöllä kaukosäätimen yläosassa olevan pyöreän suuntanäppäimen avulla. Valitse kohde painamalla kaukosäätimen yläosassa olevan suuntanäppäimen keskikohtaa.\n\nTakaisin-painike on toisella rivillä vasemmalla. Oikealla puolella on Assistant-painike.\n\nAloitusnäyttöpainike on kolmannella rivillä vasemmalla. Oikealla puolella on mykistyspainike.\n\nYouTube-pikanäppäin on neljännellä rivillä vasemmalla. Oikealla puolella on Netflix-pikanäppäin.\n\nAlimmalla rivillä on kaksi pientä painiketta. Vasemmalla on virtapainike. Oikeanpuoleisella painikkeella avataan television tuloliitäntävalikko.\n\nÄänenvoimakkuuspainikkeet ovat kaukosäätimen oikealla sivulla.\n\nJatka painamalla Valitse.</string>
   <string name="tv_training_shortcut_step_title">SandFly-pikanäppäimet</string>
   <string name="tv_training_shortcut_step_summary">Voit käyttää SandFlyta nopeasti painamalla alas‑ ja takaisin-painikkeita samaan aikaan kolmen sekunnin ajan. Tämä laittaa SandFlyn päälle tai pois päältä.\n\nVoit käyttää pikakomentoa myös television asetuksista.\n\nJatka painamalla Valitse.</string>
-  <string name="new_feature_in_talkback_title">SandFlyn uudet ominaisuudet</string>
+  <string name="new_feature_in_sandfly_title">SandFlyn uudet ominaisuudet</string>
   <string name="exit_tutorial_title">Oletko valmis?</string>
   <string name="exit_tutorial_content">Voit palata ohjeisiin milloin tahansa SandFly-asetuksissa.</string>
   <string name="exit_onboarding_content">Voit milloin tahansa palata SandFly-asetuksiin tarkistamaan uudet ominaisuudet.</string>
   <string name="keep_reviewing_tutorial_button">Jatka ohjeiden parissa</string>
-  <string name="welcome_to_updated_talkback_title">Tervetuloa uuteen SandFlyhin</string>
+  <string name="welcome_to_updated_sandfly_title">Tervetuloa uuteen SandFlyhin</string>
   <string name="navigation_heading">Siirtyminen</string>
   <string name="setting_selector_heading">Lukuasetukset</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Voit keskeyttää video- tai musiikkisovelluksen median toiston tai jatkaa sitä kaksoisnapauttamalla kahdella sormella. Kokeile nyt.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Napauta, niin näet ohjeet SandFlyn nopeampaan käyttöön uusilla eleillä.</string>
   <string name="dump_node_tree_description">Solmupuu on lisätty lokeihin.</string>
   <string name="report_gesture_description">Tässä on viime aikoina tehdyt eleet. Ilmoita, mikä ele on väärä ja mitä odotit sen sijaan.</string>
-  <string name="update_welcome_talkback_16.1">Tämä SandFly-päivitys tuo tuen Kuvaile näyttöä ‑ominaisuudelle useammilla kielillä sekä muita laadunparannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin siirtymällä SandFly-asetuksiin &gt; SandFlyn uudet ominaisuudet.</string>
-  <string name="update_welcome_talkback_16.1_tts">Tämä SandFly-päivitys tuo tukea Kuvaile näyttöä ‑ominaisuudelle useammilla kielillä sekä muita laadunparannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin siirtymällä SandFly-asetuksiin ja valitsemalla SandFlyn uudet ominaisuudet.</string>
+  <string name="update_welcome_sandfly_16.1">Tämä SandFly-päivitys tuo tuen Kuvaile näyttöä ‑ominaisuudelle useammilla kielillä sekä muita laadunparannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin siirtymällä SandFly-asetuksiin &gt; SandFlyn uudet ominaisuudet.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Tämä SandFly-päivitys tuo tukea Kuvaile näyttöä ‑ominaisuudelle useammilla kielillä sekä muita laadunparannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin siirtymällä SandFly-asetuksiin ja valitsemalla SandFlyn uudet ominaisuudet.</string>
   <string name="shortcut_for_dictation_title">Puhekirjoituksen pikanäppäin</string>
   <string name="shortcut_for_dictation_content">Kun käytät Gboardia, voit aloittaa tai lopettaa puhekirjoituksen kaksoisnapauttamalla kahdella sormella.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Värien takana voi piillä tietty merkitys. Varoittavana hehkuu joskus 
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;punainen&lt;/font&gt;, ammattimaisuutta edustaa usein &lt;font color=\"#128937\"&gt;sininen&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Tämä SandFly-päivitys tuo fyysisille näppäimistöille uuden \"Parannettu näppäinkartta\" ‑ominaisuuden, tuen tekstin muotoiluilmoituksille ja uudelleensuunnitellun asettelun asetuksissa sekä muita parannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin valitsemalla SandFly-asetukset &gt; SandFlyn uudet ominaisuudet.</string>
-  <string name="update_welcome_talkback_16.2_tts">Tämä SandFly-päivitys tuo uuden \"Parannettu näppäinkartta\" ‑asetuksen fyysisille näppäimistöille, tuen tekstin muotoiluilmoituksille ja uudelleensuunnitellun asettelun asetuksissa sekä muita parannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin valitsemalla SandFly-asetukset ja sitten SandFlyn uudet ominaisuudet.</string>
+  <string name="update_welcome_sandfly_16.2">Tämä SandFly-päivitys tuo fyysisille näppäimistöille uuden \"Parannettu näppäinkartta\" ‑ominaisuuden, tuen tekstin muotoiluilmoituksille ja uudelleensuunnitellun asettelun asetuksissa sekä muita parannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin valitsemalla SandFly-asetukset &gt; SandFlyn uudet ominaisuudet.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Tämä SandFly-päivitys tuo uuden \"Parannettu näppäinkartta\" ‑asetuksen fyysisille näppäimistöille, tuen tekstin muotoiluilmoituksille ja uudelleensuunnitellun asettelun asetuksissa sekä muita parannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin valitsemalla SandFly-asetukset ja sitten SandFlyn uudet ominaisuudet.</string>
   <string name="new_settings_layout_title">Uusi asetusten asettelu</string>
   <string name="new_settings_layout_text">Asetusryhmät on päivitetty, jotta ominaisuudet löytyvät helpommin. Saatavilla on myös uusia asetuskategorioita, kuten näppäimistöasetukset.</string>
   <string name="split_tap_everywhere_title">Jaettu napautus kaikkialla</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Näppäimistöohje</string>
   <string name="keyboard_tutorial_text">SandFlyssa on nyt näppäimistöohje, jonka avulla voit oppia fyysisen näppäimistön parannetun näppäinkartan pikanäppäimet ja komennot. Pääset ohjeeseen siirtymällä kohtaan <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Ohje</string>
-  <string name="welcome_to_talkback_title">Tervetuloa käyttämään SandFlyta</string>
-  <string name="talkback_is_on">SandFly on päällä</string>
-  <string name="talkback_turn_off_description">SandFly lukee näytölläsi olevan sisällön ääneen ja muuttaa navigoinnin toimintaa laitteellasi. Voit laittaa sen pois päältä napauttamalla “Laita SandFly pois päältä” kaksi kertaa.</string>
-  <string name="turn_off_talkback">Laita SandFly pois päältä</string>
+  <string name="welcome_to_sandfly_title">Tervetuloa käyttämään SandFlyta</string>
+  <string name="sandfly_is_on">SandFly on päällä</string>
+  <string name="sandfly_turn_off_description">SandFly lukee näytölläsi olevan sisällön ääneen ja muuttaa navigoinnin toimintaa laitteellasi. Voit laittaa sen pois päältä napauttamalla “Laita SandFly pois päältä” kaksi kertaa.</string>
+  <string name="turn_off_sandfly">Laita SandFly pois päältä</string>
   <string name="tap_again_to_turn_off">Laita se pois päältä napauttamalla uudelleen</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly lukee näytölläsi olevan sisällön ääneen ja muuttaa navigoinnin toimintaa laitteellasi. Laita se pois päältä valitsemalla \"Laita SandFly pois päältä\" tai napauttamalla sitä kaksi kertaa.</string>
-  <string name="welcome_to_talkback_text">SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly voi auttaa, jos näytön näkemisessä on vaikeuksia. \n\nJos haluat laittaa SandFlyn päälle tai pois päältä nopeasti äänenvoimakkuuspainikkeilla, voit ottaa pikanäppäimen käyttöön SandFly-asetuksissa &gt; SandFly-pikanäppäimet.\n\nKun SandFly on päällä, näytöllä korostettu kohde sanotaan ääneen.\n\nPyyhkäisemällä oikealle siirryt seuraavaan kohteeseen ja pyyhkäisemällä vasemmalle siirryt edelliseen.\n\nPyyhkäise oikealle löytääksesi Seuraava-painikkeen.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly voi auttaa, jos näytön näkemisessä on vaikeuksia. \n\nJos haluat laittaa SandFlyn päälle tai pois päältä nopeasti äänenvoimakkuuspainikkeilla, voit ottaa pikanäppäimen käyttöön SandFly-asetuksissa &gt; SandFly-pikanäppäimet.\n\nKun SandFly on päällä, näytöllä korostettu kohde sanotaan ääneen.\n\nPyyhkäisemällä oikealle siirryt seuraavaan kohteeseen ja pyyhkäisemällä vasemmalle siirryt edelliseen.\n\nPyyhkäise oikealle löytääksesi Seuraava-painikkeen.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Pyyhkäise oikealle löytääksesi Seuraava-painikkeen</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly lukee näytölläsi olevan sisällön ääneen ja muuttaa navigoinnin toimintaa laitteellasi. Laita se pois päältä valitsemalla \"Laita SandFly pois päältä\" tai napauttamalla sitä kaksi kertaa.</string>
+  <string name="welcome_to_sandfly_text">SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly voi auttaa, jos näytön näkemisessä on vaikeuksia. \n\nJos haluat laittaa SandFlyn päälle tai pois päältä nopeasti äänenvoimakkuuspainikkeilla, voit ottaa pikanäppäimen käyttöön SandFly-asetuksissa &gt; SandFly-pikanäppäimet.\n\nKun SandFly on päällä, näytöllä korostettu kohde sanotaan ääneen.\n\nPyyhkäisemällä oikealle siirryt seuraavaan kohteeseen ja pyyhkäisemällä vasemmalle siirryt edelliseen.\n\nPyyhkäise oikealle löytääksesi Seuraava-painikkeen.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly voi auttaa, jos näytön näkemisessä on vaikeuksia. \n\nJos haluat laittaa SandFlyn päälle tai pois päältä nopeasti äänenvoimakkuuspainikkeilla, voit ottaa pikanäppäimen käyttöön SandFly-asetuksissa &gt; SandFly-pikanäppäimet.\n\nKun SandFly on päällä, näytöllä korostettu kohde sanotaan ääneen.\n\nPyyhkäisemällä oikealle siirryt seuraavaan kohteeseen ja pyyhkäisemällä vasemmalle siirryt edelliseen.\n\nPyyhkäise oikealle löytääksesi Seuraava-painikkeen.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Pyyhkäise oikealle löytääksesi Seuraava-painikkeen</string>
   <string name="explore_by_touch_title">Tutustu vetämällä sormellasi</string>
   <string name="explore_by_touch_text">Voit myös korostaa kohteen vetämällä sormeasi näytön poikki.\n\nKokeile nyt koskettamalla näyttöä ja vetämällä kohti vasenta alakulmaa, kunnes löydät Seuraava-painikkeen.</string>
   <string name="scrolling_title">Vieritä pyyhkäisemällä ylös tai alas kahdella sormella</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Samalla kun pidät sormea näytöllä, paina laitteen sivusta löytyvää äänenvoimakkuuden lisäys- tai vähennyspainiketta</string>
   <string name="adjusting_volume_tail">Kuulet saavutettavuuden uuden äänen voimakkuuden muutaman sekunnin jälkeen.\n\nKokeile nyt säätää saavutettavuuden äänenvoimakkuutta.</string>
   <string name="menus_title">Valikoiden ja säätimien käyttö</string>
-  <string name="menus_talkback_menu_text">SandFly-valikosta löydät asetukset ja säätimet, joita saatat tarvita usein.\n\nAvaa nyt SandFly-valikko napauttamalla näyttöä kolmella sormella.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly-valikosta löydät asetukset ja säätimet, joita saatat tarvita usein.\n\nAvaa nyt SandFly-valikko pyyhkäisemällä alas ja sitten oikealle.</string>
+  <string name="menus_sandfly_menu_text">SandFly-valikosta löydät asetukset ja säätimet, joita saatat tarvita usein.\n\nAvaa nyt SandFly-valikko napauttamalla näyttöä kolmella sormella.</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly-valikosta löydät asetukset ja säätimet, joita saatat tarvita usein.\n\nAvaa nyt SandFly-valikko pyyhkäisemällä alas ja sitten oikealle.</string>
   <string name="menus_selector_text">Näillä pikanäppäimillä voit muuttaa asetuksia nopeasti, esimerkiksi vaihtaa navigoinnin merkeistä sanoihin tai muuttaa SandFlyn puhenopeutta.\n\nVoit vaihtaa lukuasetuksia nopeasti pyyhkäisemällä kolmella sormella oikealle tai vasemmalle.\n\nVoit muokata SandFly-valikkoa ja lukuasetuksia myöhemmin SandFly-asetuksista.</string>
   <string name="menus_selector_text_pre_r">Näillä pikanäppäimillä voit muuttaa asetuksia nopeasti, esimerkiksi vaihtaa navigoinnin merkeistä sanoihin tai muuttaa SandFlyn puhenopeutta.\n\nVoit vaihtaa lukuasetuksia nopeasti pyyhkäisemällä alas ja sitten ylös.\n\nVoit muokata SandFly-valikkoa ja lukuasetuksia myöhemmin SandFly-asetuksista.</string>
   <string name="all_set_title">Valmista tuli</string>
   <string name="all_set_text">Olet valmis käyttämään SandFlyta.\n\nVoit tutustua muihin aiheisiin nyt tai katsoa nämä tiedot milloin tahansa SandFly-asetuksista.</string>
-  <string name="talkback_tutorial_text">Valitse aihe pyyhkäisemällä oikealle. Saat parhaan kokemuksen, kun laitat SandFlyn päälle ennen kuin aloitat.</string>
+  <string name="sandfly_tutorial_text">Valitse aihe pyyhkäisemällä oikealle. Saat parhaan kokemuksen, kun laitat SandFlyn päälle ennen kuin aloitat.</string>
   <string name="basic_navigation_link_text">Perusnavigointi</string>
   <string name="basic_navigation_link_subtext">Siirry kohteesta toiseen, vieritä, käytä valikkoja ym.</string>
   <string name="text_editing_link_text">Tekstin muokkaaminen</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Painike 3</string>
   <string name="button_4">Painike 4</string>
   <string name="activated_view">Aktivoitu %1$s</string>
-  <string name="talkback_inactive_title">SandFly on pois päältä</string>
-  <string name="talkback_inactive_warning_message">Tämä ohje toimii parhaiten, kun SandFly on päällä. Voit laittaa sen päälle asetuksista.\n\nJos jatkat laittamatta SandFlyta päälle, ohje ei välttämättä toimi oikein.</string>
+  <string name="sandfly_inactive_title">SandFly on pois päältä</string>
+  <string name="sandfly_inactive_warning_message">Tämä ohje toimii parhaiten, kun SandFly on päällä. Voit laittaa sen päälle asetuksista.\n\nJos jatkat laittamatta SandFlyta päälle, ohje ei välttämättä toimi oikein.</string>
   <string name="do_not_show_again_check_box">Älä näytä tätä uudelleen</string>
-  <string name="talkback_inactive_warning_positive_button">Jatka silti</string>
-  <string name="talkback_inactive_go_to_settings_button">Avaa Asetukset</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Jatka ohjeessa</string>
-  <string name="talkback_inactive_exit_tutorial_button">Sulje ohje</string>
-  <string name="talkback_inactive_not_now_button">Ei nyt</string>
-  <string name="talkback_inactive_message_practice_gestures">Jos haluat harjoitella eleitä, laita SandFly päälle</string>
-  <string name="talkback_inactive_message_image_description">Laita SandFly päälle, niin voit kokeilla kuvien kuvauksia</string>
-  <string name="talkback_inactive_close_tutorial_button">Sulje ohje</string>
+  <string name="sandfly_inactive_warning_positive_button">Jatka silti</string>
+  <string name="sandfly_inactive_go_to_settings_button">Avaa Asetukset</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Jatka ohjeessa</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Sulje ohje</string>
+  <string name="sandfly_inactive_not_now_button">Ei nyt</string>
+  <string name="sandfly_inactive_message_practice_gestures">Jos haluat harjoitella eleitä, laita SandFly päälle</string>
+  <string name="sandfly_inactive_message_image_description">Laita SandFly päälle, niin voit kokeilla kuvien kuvauksia</string>
+  <string name="sandfly_inactive_close_tutorial_button">Sulje ohje</string>
   <string name="wear_training_welcome_paragraph">Kun SandFly on päällä, näytöllä korostettu kohde sanotaan ääneen.\n\nVoit siirtyä seuraavaan kohteeseen pyyhkäisemällä oikealle. Pääset takaisin edelliseen kohteeseen pyyhkäisemällä vasemmalle.\n\nSiirry nyt seuraavaan painikkeeseen pyyhkäisemällä oikealle.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Pyyhkäise ylös tai alas %1$d sormella.</string>
   <string name="wear_training_go_back_title">Takaisin palaaminen</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Pyyhkäise oikealle ja ylös</string>
   <string name="wear_training_volume_down_title">Äänenvoimakkuuden vähentäminen</string>
   <string name="wear_training_volume_down_text">Pyyhkäise oikealle ja alas</string>
-  <string name="wear_training_open_talkback_menu_title">Avaa SandFly-valikko</string>
-  <string name="wear_training_open_talkback_menu_text">Voit avata usein tarvitsemasi asetukset ja ohjaimet pyyhkäisemällä alas ja sitten oikealle</string>
+  <string name="wear_training_open_sandfly_menu_title">Avaa SandFly-valikko</string>
+  <string name="wear_training_open_sandfly_menu_text">Voit avata usein tarvitsemasi asetukset ja ohjaimet pyyhkäisemällä alas ja sitten oikealle</string>
   <string name="wear_training_typing_title">Kirjoittaminen</string>
   <string name="wear_training_typing_text1">Jos haluat kirjoittaa näppäimistöllä, siirrä sormeasi näppäimistöllä. Kun kuulet haluamasi kirjaimen, nosta sormesi.</string>
   <string name="wear_training_typing_text2">Jos haluat piilottaa näppäimistön ja tarkistaa syötteen, pyyhkäise näytön yläreunasta alas kahdella sormella.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Älykäs selaustila</string>
   <string name="summary_smart_browse_mode">Laita selaustila automaattisesti päälle tai pois päältä sen mukaan, mikä kohde on valittuna. Tämä synkronoi syötekohdistuksen SandFly-kohdistuksen kanssa.</string>
   <string name="typing_echo_change_visual_feedback">Sano fyysisen näppäimistön painetut näppäimet: %1$s</string>
-  <string name="talkback_turn_off_title">Laitetaanko SandFly pois päältä?</string>
-  <string name="talkback_turn_off_button">Laita pois päältä</string>
-  <string name="talkback_keep_on_button">Pidä päällä</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Laitetaanko SandFly pois päältä?</string>
+  <string name="sandfly_turn_off_button">Laita pois päältä</string>
+  <string name="sandfly_keep_on_button">Pidä päällä</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Sulje</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Tekstistä puheeksi ‑moottori</string>
     <string name="title_pref_system_tts_settings">Järjestelmän Tekstistä puheeksi ‑asetukset</string>
     <string name="title_selector_switch_tts_engine">Puhemoottori</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly-asetukset, sitten Navigointi</string>
     <string name="shortcut_reserved_for_vibration_watch">Varattu Vibration Watchille kohdassa Eleet</string>
     <string name="speech_control_ask_text">Se voi sanoa tekstiä SandFlyn äänellä. Voit muuttaa tätä kohdassa Asetukset &gt; Puhe &gt; Salli muiden sovellusten puhua.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly päällä. Laita se pois päältä painamalla näyttöä kahdella sormella viiden sekunnin ajan. Jos et halua enää nähdä viestiä, laita pois päältä SandFly-asetukset &gt; Keskeytys ja sammutus &gt; Näytä ohjeet SandFlyn laittamiseen pois päältä.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly päällä. Laita se pois päältä painamalla näyttöä kahdella sormella viiden sekunnin ajan. Jos et halua enää nähdä viestiä, laita pois päältä SandFly-asetukset &gt; Keskeytys ja sammutus &gt; Näytä ohjeet SandFlyn laittamiseen pois päältä.</string>
     <string name="tutorial_link">SandFly-asetukset &gt; Ohjeet ja palaute &gt; SandFly-opetusohjelma</string>
     <string name="tutorial_link_tts">SandFly-asetukset, sitten Ohjeet ja palaute, sitten SandFly-opetusohjelma</string>
   <string name="shortcut_add_to_clipboard">Lisää leikepöydälle</string>

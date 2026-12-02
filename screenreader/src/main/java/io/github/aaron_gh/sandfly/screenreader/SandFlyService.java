@@ -20,14 +20,14 @@ import static android.accessibilityservice.AccessibilityServiceInfo.FLAG_SERVICE
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.RENEW_ENSURE_FOCUS;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.DISABLE_PASSTHROUGH;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.INVALIDATE_FREQUENT_CONTENT_CHANGE_CACHE;
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackExitController.TalkBackMistriggeringRecoveryType.EVENT_SHOW_TALKBACK_EXIT_WATERMARK;
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_ACCESSIBILITY_SHORTCUT;
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_TALKBACK_EXIT_BANNER;
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_TALKBACK_EXIT_WATERMARK;
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackServiceDumpHelperKt.getConditionDefault;
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackServiceDumpHelperKt.getConditionDefaultVerboseOnly;
-import static io.github.aaron_gh.sandfly.screenreader.TalkBackServiceDumpHelperKt.getConditionGivenArgs;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GESTURE_SPLIT_TAP;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyExitController.SandFlyMistriggeringRecoveryType.EVENT_SHOW_SANDFLY_EXIT_WATERMARK;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyExitController.SandFlyMistriggeringRecoveryType.TYPE_ACCESSIBILITY_SHORTCUT;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyExitController.SandFlyMistriggeringRecoveryType.TYPE_SANDFLY_EXIT_BANNER;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyExitController.SandFlyMistriggeringRecoveryType.TYPE_SANDFLY_EXIT_WATERMARK;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyServiceDumpHelperKt.getConditionDefault;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyServiceDumpHelperKt.getConditionDefaultVerboseOnly;
+import static io.github.aaron_gh.sandfly.screenreader.SandFlyServiceDumpHelperKt.getConditionGivenArgs;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.GESTURE_SPLIT_TAP;
 import static io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.Requester.ONBOARDING;
 import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType.ICON_LABEL;
 import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION;
@@ -41,7 +41,7 @@ import static io.github.aaron_gh.sandfly.screenreader.speech.SpeechCacheControll
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_FINISHED;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_UNKNOWN;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_UPDATE_WELCOME;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_WELCOME_TO_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_WELCOME_TO_SANDFLY;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.UNKNOWN_PAGE_INDEX;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 import static io.github.aaron_gh.sandfly.utils.gestures.GestureAnalyticsEvent.EVENT_DOUBLE_TAP_SLOP_OVER_RANGE;
@@ -107,15 +107,15 @@ import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInput;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplay;
-import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForTalkBack;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForSandFly;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme.BrailleImeForTalkBackProvider;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme.BrailleImeForSandFlyProvider;
 import io.github.aaron_gh.sandfly.brailleime.BrailleIme;
 import io.github.aaron_gh.sandfly.material.flags.MaterialFlags;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.DeviceInfo.Action;
 import io.github.aaron_gh.sandfly.screenreader.PrimesController.TimerAction;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackExitController.TrainingState;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyExitController.TrainingState;
 import io.github.aaron_gh.sandfly.screenreader.actor.AutoScrollActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.BrailleDisplayActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.ContinuousCopy;
@@ -137,7 +137,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.NumberAdjustor;
 import io.github.aaron_gh.sandfly.screenreader.actor.PassThroughModeActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer;
-import io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.TextEditActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.TouchLatencyAdjustor;
 import io.github.aaron_gh.sandfly.screenreader.actor.TypoNavigator;
@@ -153,15 +153,15 @@ import io.github.aaron_gh.sandfly.screenreader.actor.search.UniversalSearchActor
 import io.github.aaron_gh.sandfly.screenreader.actor.search.UniversalSearchManager;
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandProcessor;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.PeriodicDataProvider;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.PeriodicDataProvider;
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter;
 import io.github.aaron_gh.sandfly.screenreader.audio.AccessibilityAudioWatcher;
 import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles;
 import io.github.aaron_gh.sandfly.screenreader.braille.BrailleHelper;
-import io.github.aaron_gh.sandfly.screenreader.braille.TalkBackForBrailleCommonImpl;
-import io.github.aaron_gh.sandfly.screenreader.braille.TalkBackForBrailleDisplayImpl;
-import io.github.aaron_gh.sandfly.screenreader.braille.TalkBackForBrailleImeImpl;
-import io.github.aaron_gh.sandfly.screenreader.braille.TalkBackForBrailleImeImpl.TalkBackPrivateMethodProvider;
+import io.github.aaron_gh.sandfly.screenreader.braille.SandFlyForBrailleCommonImpl;
+import io.github.aaron_gh.sandfly.screenreader.braille.SandFlyForBrailleDisplayImpl;
+import io.github.aaron_gh.sandfly.screenreader.braille.SandFlyForBrailleImeImpl;
+import io.github.aaron_gh.sandfly.screenreader.braille.SandFlyForBrailleImeImpl.SandFlyPrivateMethodProvider;
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands;
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotifications;
 import io.github.aaron_gh.sandfly.screenreader.calls.CallerAnnouncer;
@@ -186,7 +186,7 @@ import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchController
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.KeyboardWindowSounds;
 import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchSettings;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor;
-import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor.TalkBackListener;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor.SandFlyListener;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.PhoneticLetterMode;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorEmojiTraversal;
@@ -265,7 +265,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey;
 import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings;
 import io.github.aaron_gh.sandfly.screenreader.labeling.CustomLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.labeling.StoragelessLabelManager;
-import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.logging.EventLatencyLogger;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecorder;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner;
@@ -315,7 +315,7 @@ import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes;
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.ThemeFeedback;
 import io.github.aaron_gh.sandfly.screenreader.speech.SpeechCacheController;
 import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
-import io.github.aaron_gh.sandfly.screenreader.speechbubble.DisableTalkBackDialog;
+import io.github.aaron_gh.sandfly.screenreader.speechbubble.DisableSandFlyDialog;
 import io.github.aaron_gh.sandfly.screenreader.migration.AppIdHandOver;
 import io.github.aaron_gh.sandfly.screenreader.speechcontrol.KeyboardSpeech;
 import io.github.aaron_gh.sandfly.screenreader.speechcontrol.SpeechControl;
@@ -338,13 +338,13 @@ import io.github.aaron_gh.sandfly.screenreader.report.EnterKeyLog;
 import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog;
 import io.github.aaron_gh.sandfly.screenreader.translation.AutomaticTranslation;
 import io.github.aaron_gh.sandfly.screenreader.translation.WordLanguageGuesser;
-import io.github.aaron_gh.sandfly.screenreader.updatetasks.TalkBackUpdateHelper;
+import io.github.aaron_gh.sandfly.screenreader.updatetasks.SandFlyUpdateHelper;
 import io.github.aaron_gh.sandfly.screenreader.utils.DiagnosticOverlayControllerImpl;
 import io.github.aaron_gh.sandfly.screenreader.utils.ExperimentalUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.SpeechRecognizerPerformer;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
@@ -451,7 +451,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** An {@link AccessibilityService} that provides spoken, haptic, and audible feedback. */
-public class TalkBackService extends AccessibilityServiceCompat
+public class SandFlyService extends AccessibilityServiceCompat
     implements Thread.UncaughtExceptionHandler, SpeechController.Delegate {
   /** Shortcut Menu, which turns accessibility services on and off from the shortcut. */
   private static final String SHORTCUT_MENU_PACKAGE = "io.github.aaron_gh.shortcutmenu";
@@ -461,9 +461,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       implements IpcService.IpcClientCallback, TrainingState {
 
     public boolean hasTrainingPageSwitched;
-    public boolean hasRequestDisableTalkBackFromMistrigger;
+    public boolean hasRequestDisableSandFlyFromMistrigger;
 
-    private final TalkBackService talkBackService;
+    private final SandFlyService sandFlyService;
     private ServerOnDestroyListener serverOnDestroyListener;
 
     private PageId currentPageId = PAGE_ID_UNKNOWN;
@@ -480,8 +480,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     /** Training is recent active within the specified IPC disconnected timeout. */
     private static final int TRAINING_ACTIVE_DISCONNECTED_TIMEOUT_MS = 1000;
 
-    IpcClientCallbackImpl(TalkBackService talkBackService) {
-      this.talkBackService = talkBackService;
+    IpcClientCallbackImpl(SandFlyService sandFlyService) {
+      this.sandFlyService = sandFlyService;
     }
 
     public void notifyServerOnDestroyIfNecessary() {
@@ -507,7 +507,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     public void onClientConnected(ServerOnDestroyListener serverOnDestroyListener) {
       this.serverOnDestroyListener = serverOnDestroyListener;
       clientDisconnectedTimeStamp = 0;
-      @Nullable GestureController gestureController = talkBackService.gestureController;
+      @Nullable GestureController gestureController = sandFlyService.gestureController;
       if (gestureController != null) {
         gestureController.onTrainingOpen(/* open= */ true);
       }
@@ -517,7 +517,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     public void onClientDisconnected() {
       clearServerOnDestroyListener();
       clientDisconnectedTimeStamp = System.currentTimeMillis();
-      @Nullable GestureController gestureController = talkBackService.gestureController;
+      @Nullable GestureController gestureController = sandFlyService.gestureController;
       if (gestureController != null) {
         gestureController.onTrainingOpen(/* open= */ false);
       }
@@ -527,7 +527,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       // activity initiated from TalkBack settings will not have TalkBack-exit banner in training
       // and TalkBack-exit watermark.
       if (hasExitBanner && !hasTrainingFinished) {
-        talkBackService.updateTalkBackExitWatermark();
+        sandFlyService.updateSandFlyExitWatermark();
       }
     }
 
@@ -546,7 +546,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
       Bundle data = new Bundle();
       actionKeyToGestureText.forEach(data::putString);
-      TutorialShortcuts.put(data, mapping, talkBackService.keyComboManager);
+      TutorialShortcuts.put(data, mapping, sandFlyService.keyComboManager);
       data.putBoolean(EXTRA_IS_ANY_GESTURE_CHANGED, GestureController.isAnyGestureChanged(context));
       // The mapping listens to preference changes until unbound.
       mapping.onUnbind();
@@ -555,11 +555,11 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     @Override
     public void onPageSwitched(PageId pageId) {
-      @Nullable GestureController gestureController = talkBackService.gestureController;
+      @Nullable GestureController gestureController = sandFlyService.gestureController;
       if (gestureController != null) {
         @Nullable PageConfig pageConfig =
             PageConfig.getPage(
-                pageId, /* context= */ talkBackService, /* vendorPageIndex= */ UNKNOWN_PAGE_INDEX);
+                pageId, /* context= */ sandFlyService, /* vendorPageIndex= */ UNKNOWN_PAGE_INDEX);
         if (pageConfig == null) {
           gestureController.setCaptureGestureIdToAnnouncements(
               /* captureGestureIdToAnnouncements= */ ImmutableMap.of(),
@@ -580,10 +580,10 @@ public class TalkBackService extends AccessibilityServiceCompat
         setCurrentPageId(pageId);
       }
 
-      if (pageId == PAGE_ID_WELCOME_TO_TALKBACK || pageId == PAGE_ID_UPDATE_WELCOME) {
-        talkBackService.registerTalkBackExitEventListener();
+      if (pageId == PAGE_ID_WELCOME_TO_SANDFLY || pageId == PAGE_ID_UPDATE_WELCOME) {
+        sandFlyService.registerSandFlyExitEventListener();
       } else {
-        talkBackService.unregisterTalkBackExitEventListener();
+        sandFlyService.unregisterSandFlyExitEventListener();
       }
 
       setCaptureTrainingCombos(pageId == PageId.PAGE_ID_PRACTICE_KEYBOARD_GESTURES);
@@ -592,18 +592,18 @@ public class TalkBackService extends AccessibilityServiceCompat
     @Override
     public void onTrainingFinish() {
       hasTrainingFinished = true;
-      talkBackService.setTrainingFinished(hasTrainingFinished);
-      @Nullable GestureController gestureController = talkBackService.gestureController;
+      sandFlyService.setTrainingFinished(hasTrainingFinished);
+      @Nullable GestureController gestureController = sandFlyService.gestureController;
       if (gestureController != null) {
         gestureController.onTrainingOpen(/* open= */ false);
       }
       setCaptureTrainingCombos(false);
 
       // Request permissions after TalkBack tutorial is finished.
-      if (!NotificationUtils.hasPostNotificationPermission(talkBackService)) {
+      if (!NotificationUtils.hasPostNotificationPermission(sandFlyService)) {
         // Post notification permission.
         NotificationUtils.requestPostNotificationPermissionIfNeeded(
-            talkBackService,
+            sandFlyService,
             new BroadcastReceiver() {
               @Override
               public void onReceive(Context context, Intent intent) {
@@ -618,16 +618,16 @@ public class TalkBackService extends AccessibilityServiceCompat
             });
       }
       // Phone permission.
-      @Nullable CallStateMonitor callStateMonitor = talkBackService.callStateMonitor;
-      @Nullable SharedPreferences prefs = talkBackService.prefs;
+      @Nullable CallStateMonitor callStateMonitor = sandFlyService.callStateMonitor;
+      @Nullable SharedPreferences prefs = sandFlyService.prefs;
       if (callStateMonitor != null && prefs != null) {
         callStateMonitor.requestPhonePermissionIfNeeded(prefs);
       }
     }
 
     @Override
-    public void onRequestDisableTalkBack() {
-      talkBackService.requestDisableTalkBack(TYPE_TALKBACK_EXIT_BANNER.getIndex());
+    public void onRequestDisableSandFly() {
+      sandFlyService.requestDisableSandFly(TYPE_SANDFLY_EXIT_BANNER.getIndex());
     }
 
     @Override
@@ -635,16 +635,16 @@ public class TalkBackService extends AccessibilityServiceCompat
       Bundle data = new Bundle();
       data.putBoolean(
           EXTRA_IS_ICON_DETECTION_UNAVAILABLE,
-          talkBackService.getImageCaptioner().needDownloadDialog(ICON_LABEL, ONBOARDING));
+          sandFlyService.getImageCaptioner().needDownloadDialog(ICON_LABEL, ONBOARDING));
       data.putBoolean(
           EXTRA_IS_IMAGE_DESCRIPTION_UNAVAILABLE,
-          talkBackService.getImageCaptioner().needDownloadDialog(IMAGE_DESCRIPTION, ONBOARDING));
+          sandFlyService.getImageCaptioner().needDownloadDialog(IMAGE_DESCRIPTION, ONBOARDING));
       return data;
     }
 
     @Override
     public void onRequestDownloadLibrary(CaptionType type) {
-      talkBackService.imageCaptioner.showDownloadDialogOrAnnounceState(type, ONBOARDING);
+      sandFlyService.imageCaptioner.showDownloadDialogOrAnnounceState(type, ONBOARDING);
     }
 
     @Override
@@ -653,7 +653,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
 
     private void setCaptureTrainingCombos(boolean captureTrainingCombos) {
-      @Nullable KeyComboManager keyComboManager = talkBackService.keyComboManager;
+      @Nullable KeyComboManager keyComboManager = sandFlyService.keyComboManager;
       if (keyComboManager != null) {
         keyComboManager.setCaptureTrainingCombos(captureTrainingCombos);
       }
@@ -664,7 +664,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   public class SpeechLanguage {
     /** Gets the current speech language. */
     public @Nullable Locale getCurrentLanguage() {
-      return TalkBackService.this.getUserPreferredLocale();
+      return SandFlyService.this.getUserPreferredLocale();
     }
 
     /**
@@ -673,7 +673,7 @@ public class TalkBackService extends AccessibilityServiceCompat
      * @param speechLanguage null is using the system language.
      */
     public void setCurrentLanguage(@Nullable Locale speechLanguage) {
-      TalkBackService.this.setUserPreferredLocale(speechLanguage);
+      SandFlyService.this.setUserPreferredLocale(speechLanguage);
     }
   }
 
@@ -720,7 +720,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   public static final String INTENT_TTS_TV_SETTINGS = "android.settings.TTS_SETTINGS";
 
   /** Intent to notify talkback was enabled. */
-  public static final String INTENT_TALKBACK_ENABLED =
+  public static final String INTENT_SANDFLY_ENABLED =
       "com.google.android.accessibility.talkback.ENABLED";
 
   /** Default interactive UI timeout in milliseconds. */
@@ -732,12 +732,12 @@ public class TalkBackService extends AccessibilityServiceCompat
   private static final long TURN_OFF_WAIT_PERIOD_MS = 1000;
 
   /** An active instance of TalkBack. */
-  private static volatile @Nullable TalkBackService instance = null;
+  private static volatile @Nullable SandFlyService instance = null;
 
   /* Call setAnimationScale with this value will disable animation. */
   private static final float ANIMATION_OFF = 0;
 
-  private static final String TAG = "TalkBackService";
+  private static final String TAG = "SandFlyService";
 
   private static final boolean IS_DEBUG_BUILD =
       "eng".equals(Build.TYPE) || "userdebug".equals(Build.TYPE);
@@ -808,7 +808,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   private ListMenuManager menuManager;
 
   /** Manager for detecting missing labels and handling custom labels. */
-  private TalkBackLabelManager labelManager;
+  private SandFlyLabelManager labelManager;
 
   /** Manager for the screen search feature. */
   private UniversalSearchManager universalSearchManager;
@@ -844,7 +844,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   private TelevisionDPadManager televisionDPadManager;
 
   /** The analytics instance, used for sending data to Google Analytics. */
-  private TalkBackAnalyticsImpl analytics;
+  private SandFlyAnalyticsImpl analytics;
 
   /** The instance handle tts events for logging needed. */
   private TtsLogger ttsLogger;
@@ -928,8 +928,8 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** The app of the last window that came up, for the turn-off log. */
   private @Nullable CharSequence lastWindowPackage;
 
-  private final DisableTalkBackCompleteAction disableTalkBackCompleteAction =
-      new DisableTalkBackCompleteAction();
+  private final DisableSandFlyCompleteAction disableSandFlyCompleteAction =
+      new DisableSandFlyCompleteAction();
 
   // Focus logic
   private AccessibilityFocusMonitor accessibilityFocusMonitor;
@@ -957,15 +957,15 @@ public class TalkBackService extends AccessibilityServiceCompat
   private final SpokenTyping brailleKeyboardSpokenTyping = new SpokenTyping();
 
   private BrailleDisplay brailleDisplay;
-  private BrailleImeForTalkBackProvider brailleImeForTalkBackProvider;
-  private @Nullable TalkBackForBrailleImeImpl talkBackForBrailleIme;
+  private BrailleImeForSandFlyProvider brailleImeForSandFlyProvider;
+  private @Nullable SandFlyForBrailleImeImpl sandFlyForBrailleIme;
 
   private GestureShortcutMapping gestureShortcutMapping;
   private NodeMenuRuleProcessor nodeMenuRuleProcessor;
   private PrimesController primesController;
   private SpeechLanguage speechLanguage;
   private ImageCaptioner imageCaptioner;
-  private TalkBackExitController talkBackExitController;
+  private SandFlyExitController sandFlyExitController;
 
   private @Nullable SpeechCacheController speechCacheController;
   private @Nullable Boolean useServiceGestureDetection;
@@ -1039,7 +1039,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   private EventLatencyLogger eventLatencyLogger;
 
   private UserInterface userInterface;
-  private DisableTalkBackDialog disableTalkbackDialog;
+  private DisableSandFlyDialog disableSandFlyDialog;
 
   private Configuration lastConfiguration;
 
@@ -1051,7 +1051,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     ContextCompat.registerReceiver(this, bootReceiver, BootReceiver.getFilter(), RECEIVER_EXPORTED);
     super.onCreate();
 
-    this.setTheme(R.style.TalkbackBaseTheme);
+    this.setTheme(R.style.SandFlyBaseTheme);
 
     instance = this;
     setServiceState(ServiceStateListener.SERVICE_STATE_INACTIVE);
@@ -1061,7 +1061,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     Thread.setDefaultUncaughtExceptionHandler(this);
     Performance.setEventMasksForLoggingAccessibilityAttributes(EVENTS_TO_LOG_ATTRIBUTES);
 
-    disableTalkbackDialog = new DisableTalkBackDialog(this);
+    disableSandFlyDialog = new DisableSandFlyDialog(this);
     inflateDumpComponents(new ArrayList<>());
   }
 
@@ -1121,12 +1121,12 @@ public class TalkBackService extends AccessibilityServiceCompat
     final long turningOffTime = SystemClock.uptimeMillis();
     cancelContinuousCopy();
     interruptAllFeedback(/* stopTtsSpeechCompletely= */ false);
-    storeTalkBackUserUsage();
+    storeSandFlyUserUsage();
     if (pipeline != null) {
-      pipeline.onUnbind(calculateFinalAnnouncementVolume(), disableTalkBackCompleteAction);
+      pipeline.onUnbind(calculateFinalAnnouncementVolume(), disableSandFlyCompleteAction);
     } else {
       // Nothing can say the last speech before the pipeline exists.
-      disableTalkBackCompleteAction.run(SpeechController.STATUS_NOT_SPOKEN);
+      disableSandFlyCompleteAction.run(SpeechController.STATUS_NOT_SPOKEN);
     }
     if (gestureShortcutMapping != null) {
       gestureShortcutMapping.onUnbind();
@@ -1135,13 +1135,13 @@ public class TalkBackService extends AccessibilityServiceCompat
       ringerModeAndScreenMonitor.stopMonitoring(this);
       ringerModeAndScreenMonitor.clearListeners();
     }
-    synchronized (disableTalkBackCompleteAction) {
+    synchronized (disableSandFlyCompleteAction) {
       // Checked before waiting: the last speech can end before this, as it does at once while
       // SandFly is paused, and waiting would then miss its notification.
-      while (!disableTalkBackCompleteAction.isDone
+      while (!disableSandFlyCompleteAction.isDone
           && SystemClock.uptimeMillis() - turningOffTime <= TURN_OFF_TIMEOUT_MS) {
         try {
-          disableTalkBackCompleteAction.wait(TURN_OFF_WAIT_PERIOD_MS);
+          disableSandFlyCompleteAction.wait(TURN_OFF_WAIT_PERIOD_MS);
         } catch (InterruptedException e) {
           // Do nothing
         }
@@ -1169,7 +1169,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       eventLatencyLogger.destroy();
     }
 
-    if (shouldUseTalkbackGestureDetection()) {
+    if (shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
     }
 
@@ -1316,7 +1316,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public void onConfigurationChanged(Configuration newConfig) {
-    this.getTheme().applyStyle(R.style.TalkbackBaseTheme, /* force= */ true);
+    this.getTheme().applyStyle(R.style.SandFlyBaseTheme, /* force= */ true);
 
     // onConfigurationChanged may be called before TalkBack initialization. To avoid crash, each
     // listener should checks the instance is null or not.
@@ -1501,11 +1501,11 @@ public class TalkBackService extends AccessibilityServiceCompat
         && event.getEventType() != AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
       return;
     }
-    if (talkBackForBrailleIme != null && talkBackForBrailleIme.isTouchOfOverlayKeyboard(event)) {
+    if (sandFlyForBrailleIme != null && sandFlyForBrailleIme.isTouchOfOverlayKeyboard(event)) {
       return;
     }
-    if (talkBackForBrailleIme != null) {
-      talkBackForBrailleIme.onAccessibilityEvent(event);
+    if (sandFlyForBrailleIme != null) {
+      sandFlyForBrailleIme.onAccessibilityEvent(event);
     }
     // The quick settings panel is using the system's quick settings for the user, who doesn't need
     // to hear them open and close. Notifications that arrive meanwhile are still read.
@@ -1669,7 +1669,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
       // TODO: Could move the logic of TOUCH_INTERACTION related event handling out of
-      // TalkBackService, and concentrated in a dedicated module such as ?
+      // SandFlyService, and concentrated in a dedicated module such as ?
       isTouchInteracting = true;
       stopContinuousCopy();
       if (globalVariables != null) {
@@ -1688,7 +1688,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       NotificationReader.onTouchEnded();
     } else if (eventType == AccessibilityEvent.TYPE_GESTURE_DETECTION_START
         && FeatureSupport.supportGestureDetection()
-        && shouldUseTalkbackGestureDetection()
+        && shouldUseSandFlyGestureDetection()
         && displayIdToTouchInteractionMonitors.get(event.getDisplayId()) != null) {
       // Android sends this only while it detects gestures itself. Whether a service detects
       // gestures is one value per display, and another screen reader that turns off after SandFly
@@ -2111,18 +2111,18 @@ public class TalkBackService extends AccessibilityServiceCompat
       return true;
     }
     if (keyAction == KeyEvent.ACTION_DOWN) {
-      boolean handleVolumeKeyInTalkBack =
+      boolean handleVolumeKeyInSandFly =
           isTouchInteracting
               || triggerModifierPressed
               || isBrailleImeTouchInteracting()
               || pipeline.getActorState().getContinuousRead().isActive();
       switch (keyCode) {
         case KeyEvent.KEYCODE_VOLUME_DOWN -> {
-          passThroughThisKey = !handleVolumeKeyInTalkBack;
+          passThroughThisKey = !handleVolumeKeyInSandFly;
           volumeDownKeyPressedInPassThroughWindow = passThroughThisKey;
         }
         case KeyEvent.KEYCODE_VOLUME_UP -> {
-          passThroughThisKey = !handleVolumeKeyInTalkBack;
+          passThroughThisKey = !handleVolumeKeyInSandFly;
           volumeUpKeyPressedInPassThroughWindow = passThroughThisKey;
         }
         default -> {}
@@ -2460,7 +2460,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   private boolean isBrailleImeTouchInteracting() {
-    return getBrailleImeForTalkBack() != null && getBrailleImeForTalkBack().isTouchInteracting();
+    return getBrailleImeForSandFly() != null && getBrailleImeForSandFly().isTouchInteracting();
   }
 
   /**
@@ -2701,7 +2701,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     return pipeline.getActorState();
   }
 
-  public TalkBackLabelManager getLabelManager() {
+  public SandFlyLabelManager getLabelManager() {
     if (labelManager == null) {
       throw new IllegalStateException("mLabelManager has not been initialized");
     }
@@ -2709,7 +2709,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     return labelManager;
   }
 
-  public TalkBackAnalyticsImpl getAnalytics() {
+  public SandFlyAnalyticsImpl getAnalytics() {
     if (analytics == null) {
       throw new IllegalStateException("mAnalytics has not been initialized");
     }
@@ -2757,14 +2757,14 @@ public class TalkBackService extends AccessibilityServiceCompat
    * Returns the controller of the exit watermark, or null before the service is connected. Settings
    * screens can resume in that time, such as when they are opened as Backtalk restarts.
    */
-  public @Nullable TalkBackExitController getTalkBackExitController() {
-    if (talkBackExitController == null) {
+  public @Nullable SandFlyExitController getSandFlyExitController() {
+    if (sandFlyExitController == null) {
       if (pipeline == null) {
         return null;
       }
-      talkBackExitController = new TalkBackExitController(this, pipeline.getFeedbackReturner());
+      sandFlyExitController = new SandFlyExitController(this, pipeline.getFeedbackReturner());
     }
-    return talkBackExitController;
+    return sandFlyExitController;
   }
 
   @VisibleForTesting
@@ -2849,23 +2849,23 @@ public class TalkBackService extends AccessibilityServiceCompat
     // TTS voice policies so that the latter can have assistant voices without affecting the former.
     // The code below ensures that logic relying on getVoices is compatible before and after the TTS
     // configuration is submitted.
-    @Nullable Set<Voice> talkbackVoices = getSpeechController().getVoices("TALKBACK");
+    @Nullable Set<Voice> sandflyVoices = getSpeechController().getVoices("TALKBACK");
 
     // Case: tts successfully calls getVoices(ttsid) and no voices found
-    if (talkbackVoices != null && talkbackVoices.isEmpty()) {
+    if (sandflyVoices != null && sandflyVoices.isEmpty()) {
       @Nullable Set<Voice> s2sVoices = getSpeechController().getVoices("SELECT_TO_SPEAK");
       // Case: tts successfully calls getVoices(ttsid) and no voices found, must not be configured
       // as a tts sub application yet, use original logic
       if (s2sVoices != null && s2sVoices.isEmpty()) {
-        talkbackVoices = getSpeechController().getVoices();
+        sandflyVoices = getSpeechController().getVoices();
       }
     }
 
-    if (localeName == null || talkbackVoices == null) {
+    if (localeName == null || sandflyVoices == null) {
       return null;
     }
     Optional<Voice> result =
-        talkbackVoices.stream()
+        sandflyVoices.stream()
             .filter(
                 voice -> {
                   Set<String> features = voice.getFeatures();
@@ -2975,8 +2975,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     AppGestures.setSystemUiActive(this::isSystemUiActive);
     TraversalTreeCache.startBackgroundBuilds(getPackageName());
     QuickTasks.setTwoFingerSwipesListener(this::onQuickTasksTakeTwoFingerSwipes);
-    EventId talkbackOnEventId =
-        Performance.getInstance().onHintEventReceived(Performance.HINT_SUB_TYPE_TALKBACK_ON);
+    EventId sandflyOnEventId =
+        Performance.getInstance().onHintEventReceived(Performance.HINT_SUB_TYPE_SANDFLY_ON);
 
     LogUtils.v(TAG, "System bound to service.");
     primesController = new PrimesController();
@@ -3019,7 +3019,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     resumeInfrastructure();
 
     // Handle any update actions.
-    new TalkBackUpdateHelper(this).checkUpdate();
+    new SandFlyUpdateHelper(this).checkUpdate();
     Distribution.onServiceConnected(this);
     ReportInbox.startFollowing(this);
     DirectoryInbox.startFollowing(this);
@@ -3032,7 +3032,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Turns Backtalk under its old app ID off, before this one says it is on.
     AppIdHandOver.onServiceConnected(this, this::refreshGestureDetection);
 
-    compositor.handleEvent(Compositor.EVENT_SPOKEN_FEEDBACK_ON, talkbackOnEventId);
+    compositor.handleEvent(Compositor.EVENT_SPOKEN_FEEDBACK_ON, sandflyOnEventId);
 
     // Hides the screen after announcing that TalkBack is on, so "Screen hidden" is spoken second.
     dimScreenController.resume();
@@ -3089,7 +3089,7 @@ public class TalkBackService extends AccessibilityServiceCompat
         if (!OnboardingInitiator.showOnboardingIfNecessary(this)
             && OnboardingInitiator.hasOnboardingForNewFeaturesBeenShown(prefs, this)
             && !prefs.getBoolean(PREF_HAS_ONBOARDING_FINISHED, false)) {
-          updateTalkBackExitWatermark();
+          updateSandFlyExitWatermark();
         }
       }
     }
@@ -3098,15 +3098,15 @@ public class TalkBackService extends AccessibilityServiceCompat
       setFirstTimeUser(false);
     }
 
-    updateTalkBackEnabledCount();
+    updateSandFlyEnabledCount();
 
     // Service gesture detection.
-    if (shouldUseTalkbackGestureDetection()) {
+    if (shouldUseSandFlyGestureDetection()) {
       registerGestureDetection();
       setSupportClickableLinks(true);
     }
 
-    Intent intent = new Intent(INTENT_TALKBACK_ENABLED);
+    Intent intent = new Intent(INTENT_SANDFLY_ENABLED);
     intent.setPackage(getPackageName());
     sendBroadcast(intent);
 
@@ -3122,7 +3122,7 @@ public class TalkBackService extends AccessibilityServiceCompat
    * initialized.
    */
   public static int getServiceState() {
-    final TalkBackService service = getInstance();
+    final SandFlyService service = getInstance();
     if (service == null) {
       return ServiceStateListener.SERVICE_STATE_INACTIVE;
     }
@@ -3131,7 +3131,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
-   * Whether the current TalkBackService instance is running and initialized. This method is useful
+   * Whether the current SandFlyService instance is running and initialized. This method is useful
    * for testing because it can be overridden by mocks.
    */
   public boolean isInstanceActive() {
@@ -3144,7 +3144,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /** Returns the active TalkBack instance, or {@code null} if not available. */
-  public static @Nullable TalkBackService getInstance() {
+  public static @Nullable SandFlyService getInstance() {
     return instance;
   }
 
@@ -3154,7 +3154,7 @@ public class TalkBackService extends AccessibilityServiceCompat
    * main thread before the screen changes.
    */
   public static void onBackInOwnScreen() {
-    TalkBackService service = instance;
+    SandFlyService service = instance;
     if (service != null && service.focuser != null) {
       service.focuser.onBackInApp();
     }
@@ -3162,7 +3162,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** Ends a Back noted by {@link #onBackInOwnScreen}, given up before it ran. */
   public static void onBackCancelledInOwnScreen() {
-    TalkBackService service = instance;
+    SandFlyService service = instance;
     if (service != null && service.focuser != null) {
       service.focuser.onBackCancelled();
     }
@@ -3305,7 +3305,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     // TODO: Make pipeline run Compositor, which returns speech feedback, no callback.
 
     analytics =
-        new TalkBackAnalyticsImpl(
+        new SandFlyAnalyticsImpl(
             this,
             new PeriodicDataProvider() {
               @Override
@@ -3383,7 +3383,7 @@ public class TalkBackService extends AccessibilityServiceCompat
             screenStateMonitor.state,
             focusHistory,
             accessibilityFocusMonitor,
-            this::shouldUseTalkbackGestureDetection,
+            this::shouldUseSandFlyGestureDetection,
             globalVariables);
 
     userInterface = new UserInterface();
@@ -3549,7 +3549,7 @@ public class TalkBackService extends AccessibilityServiceCompat
                 new SystemActionPerformer(this),
                 languageActor,
                 passThroughModeActor,
-                new TalkBackUIActor(this),
+                new SandFlyUIActor(this),
                 speechRateAndPitchActor,
                 numberAdjustor,
                 new TypoNavigator(this, editor, accessibilityFocusMonitor, textCursorTracker),
@@ -4025,7 +4025,7 @@ public class TalkBackService extends AccessibilityServiceCompat
         });
     textEventFilter.setBrailleInputReader(
         () -> {
-          BrailleImeForTalkBack brailleIme = getBrailleImeForTalkBack();
+          BrailleImeForSandFly brailleIme = getBrailleImeForSandFly();
           if (brailleIme == null) {
             return null;
           }
@@ -4152,13 +4152,13 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     ipcClientCallback = new IpcClientCallbackImpl(this);
 
-    talkBackExitController = new TalkBackExitController(this, pipeline.getFeedbackReturner());
+    sandFlyExitController = new SandFlyExitController(this, pipeline.getFeedbackReturner());
     if (!hasTrainingFinishedByUser()
         || !OnboardingInitiator.hasOnboardingForNewFeaturesBeenShown(prefs, this)) {
       if (FeatureFlagReader.allowAutomaticTurnOff(this)) {
-        talkBackExitController.setActorState(pipeline.getActorState());
-        talkBackExitController.setTrainingState(ipcClientCallback);
-        ringerModeAndScreenMonitor.addScreenChangedListener(talkBackExitController);
+        sandFlyExitController.setActorState(pipeline.getActorState());
+        sandFlyExitController.setTrainingState(ipcClientCallback);
+        ringerModeAndScreenMonitor.addScreenChangedListener(sandFlyExitController);
       }
     }
 
@@ -4190,34 +4190,34 @@ public class TalkBackService extends AccessibilityServiceCompat
             selectorController,
             focusFinder);
 
-    TalkBackForBrailleCommon talkBackForBrailleCommon =
-        new TalkBackForBrailleCommonImpl(
+    SandFlyForBrailleCommon sandFlyForBrailleCommon =
+        new SandFlyForBrailleCommonImpl(
             this, pipeline.getFeedbackReturner(), brailleKeyboardSpokenTyping);
 
     brailleDisplay =
         new BrailleDisplay(
             this,
-            new TalkBackForBrailleDisplayImpl(
+            new SandFlyForBrailleDisplayImpl(
                 this,
                 pipeline.getFeedbackReturner(),
                 screenReaderActionPerformer,
                 speechController),
-            talkBackForBrailleCommon,
+            sandFlyForBrailleCommon,
             () ->
-                getBrailleImeForTalkBack() == null
+                getBrailleImeForSandFly() == null
                     ? null
-                    : getBrailleImeForTalkBack().getBrailleImeForBrailleDisplay());
+                    : getBrailleImeForSandFly().getBrailleImeForBrailleDisplay());
 
     HandwritingKeyboardHost.setFeedback(pipeline.getFeedbackReturner());
     SandFlyKeyboardHost.setFeedback(pipeline.getFeedbackReturner());
     TutorialHooks.setFeedback(pipeline.getFeedbackReturner());
-    talkBackForBrailleIme =
-        new TalkBackForBrailleImeImpl(
+    sandFlyForBrailleIme =
+        new SandFlyForBrailleImeImpl(
             this,
             pipeline.getFeedbackReturner(),
             dimScreenController,
             proximitySensorMonitor,
-            new TalkBackPrivateMethodProvider() {
+            new SandFlyPrivateMethodProvider() {
               @Override
               public void requestTouchExploration(boolean enabled) {
                 // TouchInteractionMonitor implements a callback from Android 13, so it cannot even
@@ -4241,21 +4241,21 @@ public class TalkBackService extends AccessibilityServiceCompat
             },
             screenReaderActionPerformer,
             selectorController);
-    brailleImeForTalkBackProvider = talkBackForBrailleIme.getBrailleImeForTalkBackProvider();
+    brailleImeForSandFlyProvider = sandFlyForBrailleIme.getBrailleImeForSandFlyProvider();
 
-    BrailleIme.initialize(this, talkBackForBrailleIme, talkBackForBrailleCommon, brailleDisplay);
+    BrailleIme.initialize(this, sandFlyForBrailleIme, sandFlyForBrailleCommon, brailleDisplay);
     speechController.getFailoverTts().addListener(ttsLogger);
-    analytics.onTalkBackServiceStarted();
+    analytics.onSandFlyServiceStarted();
     if (FeatureFlagReader.logEventBasedLatency(getBaseContext())) {
       eventLatencyLogger = new EventLatencyLogger(primesController, getApplicationContext(), prefs);
     }
 
-    onTalkbackInitialized(pipeline);
-    TalkbackServiceStateNotifier.getInstance().notifyTalkBackServiceStateChanged(true);
+    onSandFlyInitialized(pipeline);
+    SandFlyServiceStateNotifier.getInstance().notifySandFlyServiceStateChanged(true);
   }
 
   /** Called after the initialization is done. */
-  protected void onTalkbackInitialized(Pipeline pipeline) {}
+  protected void onSandFlyInitialized(Pipeline pipeline) {}
 
   /** Callback that is invoked after a {@link TelevisionNavigationController} has been set up. */
   protected void onTelevisionNavigationControllerInitialized(
@@ -4295,27 +4295,27 @@ public class TalkBackService extends AccessibilityServiceCompat
       new DimScreenNotifier() {
         @Override
         public void onScreenDim() {
-          if (getBrailleImeForTalkBack() != null) {
-            getBrailleImeForTalkBack().onScreenDim();
+          if (getBrailleImeForSandFly() != null) {
+            getBrailleImeForSandFly().onScreenDim();
           }
         }
 
         @Override
         public void onScreenBright() {
-          if (getBrailleImeForTalkBack() != null) {
-            getBrailleImeForTalkBack().onScreenBright();
+          if (getBrailleImeForSandFly() != null) {
+            getBrailleImeForSandFly().onScreenBright();
           }
         }
       };
 
-  private BrailleImeForTalkBack getBrailleImeForTalkBack() {
-    return brailleImeForTalkBackProvider.getBrailleImeForTalkBack();
+  private BrailleImeForSandFly getBrailleImeForSandFly() {
+    return brailleImeForSandFlyProvider.getBrailleImeForSandFly();
   }
 
   private boolean isBrailleKeyboardActivated() {
-    return getBrailleImeForTalkBack() == null
+    return getBrailleImeForSandFly() == null
         ? false
-        : getBrailleImeForTalkBack().isBrailleKeyboardActivated();
+        : getBrailleImeForSandFly().isBrailleKeyboardActivated();
   }
 
   /**
@@ -4364,9 +4364,9 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** Whether the braille keyboard takes touches on the screen, not typing from a display. */
   public boolean isOnScreenBrailleKeyboardShown() {
-    BrailleImeForTalkBack brailleIme = getBrailleImeForTalkBack();
+    BrailleImeForSandFly brailleIme = getBrailleImeForSandFly();
     return brailleIme != null
-        && brailleIme.getBrailleTyping() == BrailleImeForTalkBack.BrailleTyping.ON_SCREEN;
+        && brailleIme.getBrailleTyping() == BrailleImeForSandFly.BrailleTyping.ON_SCREEN;
   }
 
   /** Runs Dictate from the braille keyboard. Does nothing while SandFly is off. */
@@ -4381,8 +4381,8 @@ public class TalkBackService extends AccessibilityServiceCompat
    * use, after the braille being typed, and returns whether it did.
    */
   public boolean typeWithBrailleKeyboard(CharSequence text) {
-    BrailleImeForTalkBack brailleIme =
-        brailleImeForTalkBackProvider == null ? null : getBrailleImeForTalkBack();
+    BrailleImeForSandFly brailleIme =
+        brailleImeForSandFlyProvider == null ? null : getBrailleImeForSandFly();
     return brailleIme != null && brailleIme.commitText(text);
   }
 
@@ -4477,7 +4477,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (info == null) {
       LogUtils.e(TAG, "Fail to get service flag!");
     } else {
-      info.flags |= ExperimentalUtils.getAdditionalTalkBackServiceFlags();
+      info.flags |= ExperimentalUtils.getAdditionalSandFlyServiceFlags();
       if (FeatureSupport.isMultiFingerGestureSupported()) {
         info.flags |= AccessibilityServiceInfo.FLAG_REQUEST_MULTI_FINGER_GESTURES;
         if (GestureLayout.handlesTwoFingerSwipes(prefs)) {
@@ -4656,10 +4656,10 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     inputFocusInterpreter.initLastEditableFocusForGlobalVariables();
 
-    gestureDetectionFeatureFlag = FeatureFlagReader.useTalkbackGestureDetection(this);
+    gestureDetectionFeatureFlag = FeatureFlagReader.useSandFlyGestureDetection(this);
 
-    if (getBrailleImeForTalkBack() != null) {
-      getBrailleImeForTalkBack().onTalkBackResumed();
+    if (getBrailleImeForSandFly() != null) {
+      getBrailleImeForSandFly().onSandFlyResumed();
     }
     brailleDisplay.start();
 
@@ -4808,10 +4808,10 @@ public class TalkBackService extends AccessibilityServiceCompat
       requestServiceFlag(AccessibilityServiceInfo.FLAG_REQUEST_FINGERPRINT_GESTURES, false);
     }
 
-    TalkbackServiceStateNotifier.getInstance().notifyTalkBackServiceStateChanged(false);
+    SandFlyServiceStateNotifier.getInstance().notifySandFlyServiceStateChanged(false);
 
-    if (getBrailleImeForTalkBack() != null) {
-      getBrailleImeForTalkBack().onTalkBackSuspended();
+    if (getBrailleImeForSandFly() != null) {
+      getBrailleImeForSandFly().onSandFlySuspended();
     }
     brailleDisplay.stop();
     if (eventLatencyLogger != null) {
@@ -4919,7 +4919,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       speechController.getFailoverTts().removeListener(ttsLogger);
     }
     if (analytics != null) {
-      analytics.onTalkBackServiceStopped();
+      analytics.onSandFlyServiceStopped();
     }
     BrailleIme.shutdown();
   }
@@ -5291,7 +5291,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Where SandFly recognizes gestures, the touch monitor runs single taps near the focused item;
     // otherwise a tap on the focused item clicks it.
     accessibilityFocusInterpreter.setSingleTapEnabled(
-        useSingleTap && !shouldUseTalkbackGestureDetection());
+        useSingleTap && !shouldUseSandFlyGestureDetection());
     accessibilityFocusInterpreter.setTypingMethod(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,
@@ -5741,15 +5741,15 @@ public class TalkBackService extends AccessibilityServiceCompat
     boolean showExitWatermark =
         getBooleanPref(
             R.string.pref_show_exit_watermark_key, R.bool.pref_show_exit_watermark_default);
-    TalkBackExitController talkBackExitController = getTalkBackExitController();
-    if (talkBackExitController == null) {
+    SandFlyExitController sandFlyExitController = getSandFlyExitController();
+    if (sandFlyExitController == null) {
       // Not connected yet.
-    } else if (showExitWatermark && TalkbackFeatureSupport.supportTalkBackExitBanner(this)) {
-      if (!talkBackExitController.isTalkBackExitWatermarkShown()
+    } else if (showExitWatermark && SandFlyFeatureSupport.supportSandFlyExitBanner(this)) {
+      if (!sandFlyExitController.isSandFlyExitWatermarkShown()
           && TextUtils.equals(key, getString(R.string.pref_show_exit_watermark_key))) {
         // Show watermark that respects user settings.
-        talkBackExitController.showTalkBackExitWatermark();
-        analytics.sendMistriggerAndAliveTimeLog(EVENT_SHOW_TALKBACK_EXIT_WATERMARK.getIndex());
+        sandFlyExitController.showSandFlyExitWatermark();
+        analytics.sendMistriggerAndAliveTimeLog(EVENT_SHOW_SANDFLY_EXIT_WATERMARK.getIndex());
       } else if ((SharedPreferencesUtils.getFloatFromStringPref(
                   prefs,
                   getResources(),
@@ -5760,11 +5760,11 @@ public class TalkBackService extends AccessibilityServiceCompat
           || prefs.getBoolean(getString(R.string.has_training_page_switched), false))) {
         // Disable watermark if we assume the user is genuine user by
         // TalkBack preferences. It helps genuine user skip unnecessary watermark UI.
-        talkBackExitController.disableTalkBackExitWatermark(this);
+        sandFlyExitController.disableSandFlyExitWatermark(this);
       }
-    } else if (talkBackExitController.isTalkBackExitWatermarkShown()) {
+    } else if (sandFlyExitController.isSandFlyExitWatermarkShown()) {
       // Hide watermark UI that by user preference.
-      updateTalkBackExitWatermark();
+      updateSandFlyExitWatermark();
     }
 
     boolean enabledTellTime =
@@ -5896,7 +5896,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** Whether the Turn explore by touch on or off command has touch exploration off now. */
   public static boolean isTouchExplorationOffByCommand() {
-    TalkBackService service = getInstance();
+    SandFlyService service = getInstance();
     return service != null && service.touchExplorationOffByCommand;
   }
 
@@ -5942,13 +5942,13 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (scriptHost != null) {
       scriptHost.onPausedChanged(paused);
     }
-    BrailleImeForTalkBack brailleIme = getBrailleImeForTalkBack();
+    BrailleImeForSandFly brailleIme = getBrailleImeForSandFly();
     if (brailleIme != null) {
       // The braille keyboard closes while paused, as it did while TalkBack was suspended.
       if (paused) {
-        brailleIme.onTalkBackSuspended();
+        brailleIme.onSandFlySuspended();
       } else {
-        brailleIme.onTalkBackResumed();
+        brailleIme.onSandFlyResumed();
       }
     }
   }
@@ -6002,7 +6002,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     if ((flags & AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE)
             == AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE
         && newValue
-        && shouldUseTalkbackGestureDetection()) {
+        && shouldUseSandFlyGestureDetection()) {
       // Modifies the explore-by-touch flag will invalidate the gesture detection from the service
       // side. Here is the workaround to re-configure the gesture detection.
       unregisterGestureDetection();
@@ -6088,17 +6088,17 @@ public class TalkBackService extends AccessibilityServiceCompat
    *   <li>Hide watermark if user performs any TalkBack action on TalkBack menu when it shows,
    * </ul>
    */
-  void updateTalkBackExitWatermark() {
-    if (!TalkbackFeatureSupport.supportTalkBackExitBanner(this)) {
+  void updateSandFlyExitWatermark() {
+    if (!SandFlyFeatureSupport.supportSandFlyExitBanner(this)) {
       return;
     }
     // Show or hide by preference.
     if (getBooleanPref(
         R.string.pref_show_exit_watermark_key, R.bool.pref_show_exit_watermark_default)) {
-      talkBackExitController.showTalkBackExitWatermark();
-      analytics.sendMistriggerAndAliveTimeLog(EVENT_SHOW_TALKBACK_EXIT_WATERMARK.getIndex());
+      sandFlyExitController.showSandFlyExitWatermark();
+      analytics.sendMistriggerAndAliveTimeLog(EVENT_SHOW_SANDFLY_EXIT_WATERMARK.getIndex());
     } else {
-      talkBackExitController.hideTalkBackExitWatermark();
+      sandFlyExitController.hideSandFlyExitWatermark();
     }
   }
 
@@ -6106,20 +6106,20 @@ public class TalkBackService extends AccessibilityServiceCompat
     return prefs.getBoolean(PREF_HAS_TRAINING_FINISHED, false);
   }
 
-  private void updateTalkBackEnabledCount() {
-    String enabledCountKey = getString(R.string.talkback_enabled_count);
+  private void updateSandFlyEnabledCount() {
+    String enabledCountKey = getString(R.string.sandfly_enabled_count);
     int enabledCount = prefs.getInt(enabledCountKey, 0) + 1;
     prefs.edit().putInt(enabledCountKey, enabledCount).apply();
   }
 
   /** Stores TalkBack user usage when service is on unbind. */
-  private void storeTalkBackUserUsage() {
+  private void storeSandFlyUserUsage() {
     if (ipcClientCallback == null) {
       return;
     }
     // Log if TalkBack is off during training by accessibility shortcut.
     if (ipcClientCallback.isTrainingRecentActive()
-        && !ipcClientCallback.hasRequestDisableTalkBackFromMistrigger) {
+        && !ipcClientCallback.hasRequestDisableSandFlyFromMistrigger) {
       analytics.sendMistriggerAndAliveTimeLog(TYPE_ACCESSIBILITY_SHORTCUT.getIndex());
     }
 
@@ -6128,7 +6128,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     prefs
         .edit()
-        .putLong(getString(R.string.talkback_off_timestamp), System.currentTimeMillis())
+        .putLong(getString(R.string.sandfly_off_timestamp), System.currentTimeMillis())
         .apply();
   }
 
@@ -6136,16 +6136,16 @@ public class TalkBackService extends AccessibilityServiceCompat
    * User requests to disable TalkBack by two-finger press and long hold for 5 secs. When TalkBack
    * restarts next time, it will show tutorial again.
    */
-  public void requestDisableTalkBackByTalkBackExitBanner() {
-    if (!talkBackExitController.isTalkBackExitWatermarkShown()) {
+  public void requestDisableSandFlyBySandFlyExitBanner() {
+    if (!sandFlyExitController.isSandFlyExitWatermarkShown()) {
       return;
     }
-    requestDisableTalkBack(TYPE_TALKBACK_EXIT_WATERMARK.getIndex());
+    requestDisableSandFly(TYPE_SANDFLY_EXIT_WATERMARK.getIndex());
   }
 
-  public void showDisableTalkBackDialog() {
-    disableTalkbackDialog.setOnTalkBackDisableListener(this::turnOff);
-    disableTalkbackDialog.showDialog();
+  public void showDisableSandFlyDialog() {
+    disableSandFlyDialog.setOnSandFlyDisableListener(this::turnOff);
+    disableSandFlyDialog.showDialog();
   }
 
   /** Turns SandFly off, after giving touch handling back to Android. */
@@ -6166,7 +6166,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   private boolean releaseTouchHandling() {
     // Android returns no service info once it has disconnected the service.
     boolean connected = getServiceInfo() != null;
-    if (shouldUseTalkbackGestureDetection()) {
+    if (shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
     }
     if (connected && VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -6188,9 +6188,9 @@ public class TalkBackService extends AccessibilityServiceCompat
    *
    * @param type that turns off TalkBack
    */
-  void requestDisableTalkBack(int type) {
+  void requestDisableSandFly(int type) {
     LogUtils.d(TAG, "mis-triggering: requestDisableTalkBack  type=%d", type);
-    ipcClientCallback.hasRequestDisableTalkBackFromMistrigger = true;
+    ipcClientCallback.hasRequestDisableSandFlyFromMistrigger = true;
     analytics.sendMistriggerAndAliveTimeLog(type);
     setTrainingFinished(false);
     turnOff();
@@ -6233,8 +6233,8 @@ public class TalkBackService extends AccessibilityServiceCompat
         // Skip reloadPreferences to avoid the additional of Talkback re-configuration for some
         // settings changes.
         if (getString(R.string.pref_previous_global_window_animation_scale_key).equals(key)
-            || getString(R.string.talkback_enabled_count).equals(key)
-            || getString(R.string.talkback_off_timestamp).equals(key)
+            || getString(R.string.sandfly_enabled_count).equals(key)
+            || getString(R.string.sandfly_off_timestamp).equals(key)
             || PREF_HAS_TRAINING_FINISHED.equals(key)
             || PREF_HAS_ONBOARDING_FINISHED.equals(key)
             || DirectTouchSettings.PREF_SEEN.equals(key)) {
@@ -6455,8 +6455,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (shouldLogAliveTime()) {
       analytics.sendAliveTimeLog();
     }
-    if (talkBackExitController != null) {
-      talkBackExitController.onShutDown();
+    if (sandFlyExitController != null) {
+      sandFlyExitController.onShutDown();
     }
   }
 
@@ -6465,7 +6465,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     // individually so ignore the case mis-trigger has logged.
     return ipcClientCallback != null
         && !ipcClientCallback.isTrainingRecentActive()
-        && !ipcClientCallback.hasRequestDisableTalkBackFromMistrigger;
+        && !ipcClientCallback.hasRequestDisableSandFlyFromMistrigger;
   }
 
   @Override
@@ -6494,7 +6494,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
   }
 
-  public void setTestingListener(TalkBackListener testingListener) {
+  public void setTestingListener(SandFlyListener testingListener) {
     accessibilityEventProcessor.setTestingListener(testingListener);
   }
 
@@ -6502,15 +6502,15 @@ public class TalkBackService extends AccessibilityServiceCompat
     return inputModeTracker;
   }
 
-  public void registerTalkBackExitEventListener() {
-    if (talkBackExitController != null) {
-      addEventListener(talkBackExitController);
+  public void registerSandFlyExitEventListener() {
+    if (sandFlyExitController != null) {
+      addEventListener(sandFlyExitController);
     }
   }
 
-  public void unregisterTalkBackExitEventListener() {
-    if (talkBackExitController != null) {
-      postRemoveEventListener(talkBackExitController);
+  public void unregisterSandFlyExitEventListener() {
+    if (sandFlyExitController != null) {
+      postRemoveEventListener(sandFlyExitController);
     }
   }
 
@@ -6520,54 +6520,54 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /** Runnable to run after announcing "TalkBack off". */
-  private static final class DisableTalkBackCompleteAction implements UtteranceCompleteRunnable {
+  private static final class DisableSandFlyCompleteAction implements UtteranceCompleteRunnable {
     boolean isDone = false;
 
     @Override
     public void run(int status) {
-      synchronized (DisableTalkBackCompleteAction.this) {
+      synchronized (DisableSandFlyCompleteAction.this) {
         isDone = true;
-        DisableTalkBackCompleteAction.this.notifyAll();
+        DisableSandFlyCompleteAction.this.notifyAll();
       }
     }
   }
 
   /** Notifier notifies when TalkBack state changed. */
-  public static class TalkbackServiceStateNotifier {
-    private final Set<TalkBackServiceStateChangeListener> serviceStateChangeListeners;
-    private static TalkbackServiceStateNotifier serviceStateChangeNotifier;
+  public static class SandFlyServiceStateNotifier {
+    private final Set<SandFlyServiceStateChangeListener> serviceStateChangeListeners;
+    private static SandFlyServiceStateNotifier serviceStateChangeNotifier;
 
-    public static TalkbackServiceStateNotifier getInstance() {
+    public static SandFlyServiceStateNotifier getInstance() {
       if (serviceStateChangeNotifier == null) {
-        serviceStateChangeNotifier = new TalkbackServiceStateNotifier();
+        serviceStateChangeNotifier = new SandFlyServiceStateNotifier();
       }
       return serviceStateChangeNotifier;
     }
 
-    private TalkbackServiceStateNotifier() {
+    private SandFlyServiceStateNotifier() {
       serviceStateChangeListeners = ConcurrentHashMap.newKeySet();
     }
 
-    private void notifyTalkBackServiceStateChanged(boolean enabled) {
-      for (TalkBackServiceStateChangeListener serviceStateChangeListener :
+    private void notifySandFlyServiceStateChanged(boolean enabled) {
+      for (SandFlyServiceStateChangeListener serviceStateChangeListener :
           serviceStateChangeListeners) {
         serviceStateChangeListener.onServiceStateChange(enabled);
       }
     }
 
-    public void registerTalkBackServiceStateChangeListener(
-        TalkBackServiceStateChangeListener listener) {
+    public void registerSandFlyServiceStateChangeListener(
+        SandFlyServiceStateChangeListener listener) {
       serviceStateChangeListeners.add(listener);
     }
 
-    public void unregisterTalkBackServiceStateChangeListener(
-        TalkBackServiceStateChangeListener listener) {
+    public void unregisterSandFlyServiceStateChangeListener(
+        SandFlyServiceStateChangeListener listener) {
       serviceStateChangeListeners.remove(listener);
     }
 
-    /** Notifies TalkBackService state changed events. */
-    public interface TalkBackServiceStateChangeListener {
-      /** Callbacks when TalkBackService state changed. */
+    /** Notifies SandFlyService state changed events. */
+    public interface SandFlyServiceStateChangeListener {
+      /** Callbacks when SandFlyService state changed. */
       void onServiceStateChange(boolean isServiceActive);
     }
   }
@@ -6592,14 +6592,14 @@ public class TalkBackService extends AccessibilityServiceCompat
   private void onQuickTasksTakeTwoFingerSwipes(boolean taking) {
     if (prefs == null
         || !FeatureSupport.isMultiFingerGestureSupported()
-        || shouldUseTalkbackGestureDetection()
+        || shouldUseSandFlyGestureDetection()
         || GestureLayout.handlesTwoFingerSwipes(prefs)) {
       return;
     }
     requestServiceFlag(AccessibilityServiceInfo.FLAG_REQUEST_2_FINGER_PASSTHROUGH, !taking);
   }
 
-  protected boolean shouldUseTalkbackGestureDetection() {
+  protected boolean shouldUseSandFlyGestureDetection() {
     if (!FeatureSupport.supportGestureDetection()) {
       return false;
     }
@@ -6750,7 +6750,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     // has gesture detection already is skipped first.
     if (displayIdToTouchInteractionMonitors.get(displayId) != null
         || !isServiceActive()
-        || !shouldUseTalkbackGestureDetection()) {
+        || !shouldUseSandFlyGestureDetection()) {
       return;
     }
     DisplayManager displayManager = getSystemService(DisplayManager.class);
@@ -6766,7 +6766,7 @@ public class TalkBackService extends AccessibilityServiceCompat
    * when another accessibility service is turned off.
    */
   private void refreshGestureDetection() {
-    if (isServiceActive() && shouldUseTalkbackGestureDetection()) {
+    if (isServiceActive() && shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
       registerGestureDetection();
     }
@@ -6939,7 +6939,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     Set<String> argsSet = new HashSet<>(Arrays.asList(args));
     Logger dumpLogger = (format, formatArgs) -> writer.println(String.format(format, formatArgs));
 
-    TalkBackServiceDumpHelper.dump(dumpLogger, argsSet, dumpComponents);
+    SandFlyServiceDumpHelper.dump(dumpLogger, argsSet, dumpComponents);
   }
 
   private void dumpGestureMapping(Logger dumpLogger) {
@@ -6956,15 +6956,15 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   private void dumpSpeechController(Logger dumpLogger) {
     if (speechController != null) {
-      Set<Locale> talkbackLanguages = speechController.state.getLanguages("TALKBACK");
+      Set<Locale> sandflyLanguages = speechController.state.getLanguages("TALKBACK");
       Set<Locale> selectToSpeakLanguages =
-          (talkbackLanguages != null)
+          (sandflyLanguages != null)
               ? null
               : speechController.state.getLanguages("SELECT_TO_SPEAK");
-      if (talkbackLanguages == null && selectToSpeakLanguages == null) {
-        talkbackLanguages = speechController.state.getLanguages();
+      if (sandflyLanguages == null && selectToSpeakLanguages == null) {
+        sandflyLanguages = speechController.state.getLanguages();
       }
-      speechController.dump(dumpLogger, talkbackLanguages);
+      speechController.dump(dumpLogger, sandflyLanguages);
     }
   }
 
@@ -7005,7 +7005,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     dumpLogger.log(
         String.format(
             "  %s=%b",
-            res.getString(R.string.title_pref_talkback_gesture_detection),
+            res.getString(R.string.title_pref_sandfly_gesture_detection),
             SharedPreferencesUtils.getBooleanPref(
                 prefs,
                 res,

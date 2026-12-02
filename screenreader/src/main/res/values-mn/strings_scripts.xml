@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">Скрипт бичихэд зориулж дэлгэц дээрх бүх зүйлийг текст хэлбэрээр хуулах</string>
     <string name="script_inspect_clip_label">Зүйлийн дэлгэрэнгүй</string>
     <string name="summary_inspect_item_menu">Скрипт болон макро бичихэд зориулж сүүлд байсан зүйлийн дэлгэрэнгүйг харуулах</string>
-    <string name="script_keys_backtalk_modifier">SandFly өөрчлөгч товч</string>
+    <string name="script_keys_sandfly_modifier">SandFly өөрчлөгч товч</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, дараа нь <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Тушаалууд</string>
     <string name="script_commands_summary">Ажиллаж буй скриптийн зангаа, товчлуурууд SandFly-н зангаа, товчлууруудаас давуу эрхтэй. SandFly-н зангаа эсвэл товчийг үлдээхийн тулд скриптийнхийг унтраана уу.</string>

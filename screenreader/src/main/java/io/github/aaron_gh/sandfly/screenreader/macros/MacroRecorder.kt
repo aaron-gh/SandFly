@@ -33,9 +33,9 @@ import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.PerformActionUtils
@@ -168,7 +168,7 @@ object MacroRecorder {
    * The Record a macro command: makes a macro named after the time and records its steps from the
    * screen in front, or, while recording, opens the macro, which ends the recording.
    */
-  fun recordOrStop(service: TalkBackService): Boolean {
+  fun recordOrStop(service: SandFlyService): Boolean {
     if (openMacro(service)) return true
     val prefs = SharedPreferencesUtils.getSharedPreferences(service)
     val time = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date())
@@ -208,7 +208,7 @@ object MacroRecorder {
   }
 
   @JvmStatic
-  fun onAccessibilityEvent(service: TalkBackService, event: AccessibilityEvent) {
+  fun onAccessibilityEvent(service: SandFlyService, event: AccessibilityEvent) {
     val current = session ?: return
     when (event.eventType) {
       AccessibilityEvent.TYPE_TOUCH_INTERACTION_START -> {
@@ -231,7 +231,7 @@ object MacroRecorder {
     }
   }
 
-  private fun onWindow(service: TalkBackService, current: Session, event: AccessibilityEvent) {
+  private fun onWindow(service: SandFlyService, current: Session, event: AccessibilityEvent) {
     val pkg = event.packageName?.toString() ?: return
     if (pkg == current.ownPkg || pkg == current.imePkg || pkg == MacroRecording.SYSTEM_UI) return
     if (!current.started) {
@@ -264,7 +264,7 @@ object MacroRecorder {
     val current = session ?: return
     if (action != AccessibilityNodeInfo.ACTION_CLICK && action != AccessibilityNodeInfo.ACTION_LONG_CLICK) return
     if (isIgnored(current, node.packageName, node.unwrap())) return
-    current.aboutToPress = node to TalkBackService.getInstance()?.let { labelFinding(it, node) }
+    current.aboutToPress = node to SandFlyService.getInstance()?.let { labelFinding(it, node) }
   }
 
   private fun onAction(node: AccessibilityNodeInfoCompat, action: Int) {
@@ -314,7 +314,7 @@ object MacroRecorder {
     if (!current.started) begin(current, pkg)
     val checked = current.aboutToPress?.takeIf { fromSandFly && it.first == node }
     current.aboutToPress = null
-    val label = (if (checked != null) checked.second else TalkBackService.getInstance()?.let { labelFinding(it, node) }) ?: labelOf(node)
+    val label = (if (checked != null) checked.second else SandFlyService.getInstance()?.let { labelFinding(it, node) }) ?: labelOf(node)
     val bounds = Rect().also { node.getBoundsInScreen(it) }
     // A switch or check box, or one in the row pressed, and whether it was on before the press.
     // The app has turned it already when it reports a press by touch.
@@ -463,7 +463,7 @@ object MacroRecorder {
   private fun checkPending() {
     val current = session ?: return
     if (current.pending.isEmpty()) return
-    val service = TalkBackService.getInstance()
+    val service = SandFlyService.getInstance()
     val labels =
       current.actions
         .filterIsInstance<MacroRecording.Press>()
@@ -502,7 +502,7 @@ object MacroRecorder {
    * around it, is checked; null when there is none.
    */
   @Suppress("DEPRECATION")
-  private fun checkedState(service: TalkBackService, label: String, field: Macros.Field?): Boolean? {
+  private fun checkedState(service: SandFlyService, label: String, field: Macros.Field?): Boolean? {
     val found = MacroRunner.firstItem(service, label, regex = true, field = field) ?: return null
     if (found.isCheckable) return found.isChecked
     var around: AccessibilityNodeInfo? = found.parent
@@ -519,7 +519,7 @@ object MacroRecorder {
    * the step does when it runs on this screen: such as a switch's description, when the row's
    * title has the same text. Null when none of them does.
    */
-  private fun labelFinding(service: TalkBackService, node: AccessibilityNodeInfoCompat): Pair<String, Macros.Field?>? {
+  private fun labelFinding(service: SandFlyService, node: AccessibilityNodeInfoCompat): Pair<String, Macros.Field?>? {
     val target = pressTarget(node.unwrap())
     return try {
       labelChoices(node).firstOrNull { (label, field) ->
@@ -561,7 +561,7 @@ object MacroRecorder {
   }
 
   /** The keys of [labels] that an item on screen has, as an Item on screen test finds them. */
-  private fun shownLabels(service: TalkBackService, presses: List<Pair<String, Macros.Field?>>): Set<String> {
+  private fun shownLabels(service: SandFlyService, presses: List<Pair<String, Macros.Field?>>): Set<String> {
     val labels = presses.mapNotNull { (label, field) -> Macros.compilePattern(label)?.let { Triple(label, field, it) } }
     if (labels.isEmpty()) return emptySet()
     val found = HashSet<String>()
@@ -705,7 +705,7 @@ object MacroRecorder {
       .toSet()
 
   private fun macroIntent(context: Context, macroId: String): Intent =
-    Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+    Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
       // A task this opened before is brought to the front without the new intent unless it is cleared.
       .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
       .putExtra(BasePreferencesActivity.FRAGMENT_NAME, MacroFragment::class.java.name)

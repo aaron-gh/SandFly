@@ -18,7 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.compositor.rule;
 import static android.view.View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE;
 import static android.view.View.ACCESSIBILITY_LIVE_REGION_NONE;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_VIEW_SELECTED;
-import static io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider.EMPTY_FEEDBACK;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH;
@@ -32,7 +32,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEvent
 import io.github.aaron_gh.sandfly.screenreader.compositor.EarconFeedbackUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
-import io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
@@ -54,7 +54,7 @@ public final class EventTypeViewSelectedFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules.
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param globalVariables the global compositor variables

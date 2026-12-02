@@ -19,11 +19,11 @@ package io.github.aaron_gh.sandfly.screenreader.utils;
 import io.github.aaron_gh.sandfly.screenreader.R;
 
 /** Factory utility class to create material styles for Talkback. */
-public final class TalkbackStylesFactory {
+public final class SandFlyStylesFactory {
 
   public static int getKeyboardShortcutsDialogStyle() {
     return R.style.A11yAlertDialogTheme;
   }
 
-  private TalkbackStylesFactory() {}
+  private SandFlyStylesFactory() {}
 }

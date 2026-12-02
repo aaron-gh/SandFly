@@ -30,7 +30,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 
 /** Fragment to customize focus latency. */
-public class FocusDelayPrefFragment extends TalkbackBaseFragment {
+public class FocusDelayPrefFragment extends SandFlyBaseFragment {
   /** Tracks whether single-tap activation was automatically enabled for a short Focus delay. */
   public static final String PREF_SINGLE_TAP_AUTO_ENABLED = "pref_single_tap_auto_enabled";
 

@@ -23,9 +23,9 @@ import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.PeriodicLogSender;
 import io.github.aaron_gh.sandfly.screenreader.TouchExplorationModeFailureReporter.State;
-import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping.TalkbackAction;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping.SandFlyAction;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingMetricStore.TrainingMetric;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
@@ -35,7 +35,7 @@ import java.time.Duration;
 import java.util.List;
 
 /** A base class to declare constants and callback functions defined for Analytics. */
-public interface TalkBackAnalytics extends OnSharedPreferenceChangeListener {
+public interface SandFlyAnalytics extends OnSharedPreferenceChangeListener {
   /** These constants of user action type. */
   int TYPE_UNKNOWN = 0;
 
@@ -240,7 +240,7 @@ public interface TalkBackAnalytics extends OnSharedPreferenceChangeListener {
   int VOICE_COMMAND_TYPE_READ_FROM_TOP = 21;
   int VOICE_COMMAND_TYPE_COPY_LAST_UTTERANCE = 22;
   int VOICE_COMMAND_TYPE_QUICK_SETTING = 23;
-  int VOICE_COMMAND_TYPE_TALKBACK_SETTING = 24;
+  int VOICE_COMMAND_TYPE_SANDFLY_SETTING = 24;
   int VOICE_COMMAND_TYPE_COPY = 25;
   int VOICE_COMMAND_TYPE_PASTE = 26;
   int VOICE_COMMAND_TYPE_CUT = 27;
@@ -282,7 +282,7 @@ public interface TalkBackAnalytics extends OnSharedPreferenceChangeListener {
     VOICE_COMMAND_TYPE_READ_FROM_TOP,
     VOICE_COMMAND_TYPE_COPY_LAST_UTTERANCE,
     VOICE_COMMAND_TYPE_QUICK_SETTING,
-    VOICE_COMMAND_TYPE_TALKBACK_SETTING,
+    VOICE_COMMAND_TYPE_SANDFLY_SETTING,
     VOICE_COMMAND_TYPE_COPY,
     VOICE_COMMAND_TYPE_PASTE,
     VOICE_COMMAND_TYPE_CUT,
@@ -324,9 +324,9 @@ public interface TalkBackAnalytics extends OnSharedPreferenceChangeListener {
   @Override
   default void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {}
 
-  default void onTalkBackServiceStarted() {}
+  default void onSandFlyServiceStarted() {}
 
-  default void onTalkBackServiceStopped() {}
+  default void onSandFlyServiceStopped() {}
 
   default void onTtsInitialized(String ttsPackageName) {}
 
@@ -371,7 +371,7 @@ public interface TalkBackAnalytics extends OnSharedPreferenceChangeListener {
   default void onMagnificationUsed(int mode) {}
 
   default void onKeyboardShortcutUsed(
-      TalkBackPhysicalKeyboardShortcut keyboardShortcut, int triggerModifier, long keyComboCode) {}
+      SandFlyPhysicalKeyboardShortcut keyboardShortcut, int triggerModifier, long keyComboCode) {}
 
   default void onKeymapTypeUsed(KeyComboModel keyComboModel) {}
 
@@ -533,7 +533,7 @@ public interface TalkBackAnalytics extends OnSharedPreferenceChangeListener {
 
   default void onGeminiAiCoreDialogAction(@AiCoreDialogActionId int event) {}
 
-  default void onShortcutActionEvent(TalkbackAction shortcut) {}
+  default void onShortcutActionEvent(SandFlyAction shortcut) {}
 
   int TRAINING_SECTION_ONBOARDING = 1;
   int TRAINING_SECTION_TUTORIAL = 2;
@@ -546,7 +546,7 @@ public interface TalkBackAnalytics extends OnSharedPreferenceChangeListener {
   int TRAINING_BUTTON_NEXT = 9;
   int TRAINING_BUTTON_PREVIOUS = 10;
   int TRAINING_BUTTON_CLOSE = 11;
-  int TRAINING_BUTTON_TURN_OFF_TALKBACK = 12;
+  int TRAINING_BUTTON_TURN_OFF_SANDFLY = 12;
   int TRAINING_SECTION_TUTORIAL_WEAR = 13;
 
   /** Defines events of training sections. */
@@ -564,7 +564,7 @@ public interface TalkBackAnalytics extends OnSharedPreferenceChangeListener {
     TRAINING_BUTTON_NEXT,
     TRAINING_BUTTON_PREVIOUS,
     TRAINING_BUTTON_CLOSE,
-    TRAINING_BUTTON_TURN_OFF_TALKBACK,
+    TRAINING_BUTTON_TURN_OFF_SANDFLY,
 
     // Wear specific events
     TRAINING_SECTION_TUTORIAL_WEAR,

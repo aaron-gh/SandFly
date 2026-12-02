@@ -30,7 +30,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.NotUnderstoodPhrases
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
@@ -321,7 +321,7 @@ object SettingsBackup {
     if (imported) {
       // The keyboard shortcuts are read once, when the key combo model is built.
       Handler(Looper.getMainLooper()).post {
-        TalkBackService.getInstance()?.keyComboManager?.refreshKeyComboModel()
+        SandFlyService.getInstance()?.keyComboManager?.refreshKeyComboModel()
       }
     }
     toast(context, if (imported) R.string.settings_import_done else R.string.settings_import_failed)

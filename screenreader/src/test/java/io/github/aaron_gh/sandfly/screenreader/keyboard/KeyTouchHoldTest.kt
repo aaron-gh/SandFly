@@ -132,10 +132,10 @@ class KeyTouchHoldTest {
   }
 
   private fun touchHoldValue() =
-    Commands.keyboardValue(context, TalkBackPhysicalKeyboardShortcut.TOUCH_HOLD_FOCUS)
+    Commands.keyboardValue(context, SandFlyPhysicalKeyboardShortcut.TOUCH_HOLD_FOCUS)
 
   private fun practiceValue() =
-    Commands.keyboardValue(context, TalkBackPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE)
+    Commands.keyboardValue(context, SandFlyPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE)
 
   private fun latch() {
     pressSandFlyV()

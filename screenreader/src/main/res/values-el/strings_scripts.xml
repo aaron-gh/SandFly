@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">Αντιγραφή όλων των στοιχείων της οθόνης ως κείμενο, για τη σύνταξη σεναρίων</string>
     <string name="script_inspect_clip_label">Λεπτομέρειες στοιχείου</string>
     <string name="summary_inspect_item_menu">Εμφάνιση λεπτομερειών του στοιχείου στο οποίο βρισκόσασταν, για τη σύνταξη σεναρίων και μακροεντολών</string>
-    <string name="script_keys_backtalk_modifier">Πλήκτρο τροποποίησης SandFly</string>
+    <string name="script_keys_sandfly_modifier">Πλήκτρο τροποποίησης SandFly</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, μετά <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Εντολές</string>
     <string name="script_commands_summary">Οι κινήσεις και τα πλήκτρα ενός σεναρίου που εκτελείται έχουν προτεραιότητα έναντι αυτών του SandFly. Απενεργοποιήστε ένα για να διατηρήσετε αυτό του SandFly.</string>

@@ -59,7 +59,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * request classes to return results from processing activities on different threads.
  */
 // TODO: Most public methods in this class should support optional callbacks.
-public class CustomLabelManager extends TalkBackLabelManager {
+public class CustomLabelManager extends SandFlyLabelManager {
 
   private static final String TAG = "CustomLabelManager";
 

@@ -22,7 +22,7 @@ import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds
 /**
  * The vibration that goes with each sound. Every sound has its own vibration, and it plays even
  * when sound feedback is off, so each action can be told apart by touch alone. The patterns are in
- * vibration_backtalk.xml.
+ * vibration_sandfly.xml.
  */
 object SoundVibrations {
   /** The name of the switch that turns off the vibration of a sound, by its resource name. */

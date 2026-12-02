@@ -49,12 +49,12 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.SnackbarParser;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.BrailleKeyBindingUtils;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleDisplay.CustomLabelAction;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay.CustomLabelAction;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.ClassLoadingCache;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -223,7 +223,7 @@ public class EventManager implements EventConsumer {
       if (handleGlobalCommands(event)) {
         return true;
       }
-      if (handleTalkBackCommands(event)) {
+      if (handleSandFlyCommands(event)) {
         return true;
       }
       if (handleGeneralCommands(event)) {
@@ -427,7 +427,7 @@ public class EventManager implements EventConsumer {
   }
 
   /** Handles the commands related to TalkBack. */
-  private boolean handleTalkBackCommands(BrailleInputEvent event) {
+  private boolean handleSandFlyCommands(BrailleInputEvent event) {
     boolean success = false;
     AccessibilityNodeInfoCompat node;
     switch (event.getCommand()) {
@@ -446,8 +446,8 @@ public class EventManager implements EventConsumer {
               node);
         }
       }
-      case BrailleInputEvent.CMD_OPEN_TALKBACK_MENU ->
-          success = behaviorScreenReader.performAction(ScreenReaderAction.OPEN_TALKBACK_MENU);
+      case BrailleInputEvent.CMD_OPEN_SANDFLY_MENU ->
+          success = behaviorScreenReader.performAction(ScreenReaderAction.OPEN_SANDFLY_MENU);
       case BrailleInputEvent.CMD_PLAY_PAUSE_MEDIA ->
           success = behaviorScreenReader.performAction(ScreenReaderAction.PLAY_PAUSE_MEDIA);
       default -> {
@@ -592,7 +592,7 @@ public class EventManager implements EventConsumer {
       return false;
     }
     String commandDescription = supportedCommand.getCommandDescription(context.getResources());
-    BrailleCommonTalkBackSpeaker.getInstance().speak(commandDescription, AnnounceType.INTERRUPT);
+    BrailleCommonSandFlySpeaker.getInstance().speak(commandDescription, AnnounceType.INTERRUPT);
     behaviorDisplayer.displayTimedMessage(commandDescription);
     return true;
   }
@@ -611,11 +611,11 @@ public class EventManager implements EventConsumer {
       return;
     }
     if (currentlyActive) {
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(context.getString(R.string.bd_learning_mode_instructions), AnnounceType.INTERRUPT);
       return;
     }
-    BrailleCommonTalkBackSpeaker.getInstance()
+    BrailleCommonSandFlySpeaker.getInstance()
         .speak(context.getString(R.string.bd_learning_mode_outro_message), AnnounceType.INTERRUPT);
   }
 }

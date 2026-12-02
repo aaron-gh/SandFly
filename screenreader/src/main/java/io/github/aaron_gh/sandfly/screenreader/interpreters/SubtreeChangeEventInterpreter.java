@@ -27,7 +27,7 @@ import androidx.core.view.accessibility.AccessibilityEventCompat;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation.ID;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.Supplier;
@@ -82,7 +82,7 @@ public class SubtreeChangeEventInterpreter
     this.displayMonitor = displayMonitor;
 
     maskEventType =
-        TalkbackFeatureSupport.supportMultipleAutoScroll()
+        SandFlyFeatureSupport.supportMultipleAutoScroll()
             ? AccessibilityEvent.TYPE_VIEW_SCROLLED | AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
             : AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED;
   }
@@ -155,7 +155,7 @@ public class SubtreeChangeEventInterpreter
    * extended, we don't change the delay time while receiving other events types.
    */
   private void extendSubtreeChangedDelayMsIfNeeded(AccessibilityEvent event) {
-    if (TalkbackFeatureSupport.supportMultipleAutoScroll()
+    if (SandFlyFeatureSupport.supportMultipleAutoScroll()
         && scrollActorState.get() != null
         && (event.getEventType() & AccessibilityEvent.TYPE_VIEW_SCROLLED) != 0) {
       subtreeChangedDelayMs = LONG_SUBTREE_CHANGED_DELAY_MS;

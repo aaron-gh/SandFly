@@ -615,19 +615,19 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
   }
 
   public void onUnbind(
-      float finalAnnouncementVolume, UtteranceCompleteRunnable disableTalkBackCompleteAction) {
+      float finalAnnouncementVolume, UtteranceCompleteRunnable disableSandFlyCompleteAction) {
     cancelAllDelays();
     actors.prepareForOnUnbind(finalAnnouncementVolume);
     // Prepares for the last speech EVENT_SPOKEN_FEEDBACK_DISABLED.
     compositor.handleEventWithCompletionHandler(
         Compositor.EVENT_SPOKEN_FEEDBACK_DISABLED,
         Performance.EVENT_ID_UNTRACKED,
-        disableTalkBackCompleteAction);
+        disableSandFlyCompleteAction);
     if (PauseController.isPaused() || speechController.isMute() || OutputMute.isSpeechMuted()) {
       // The last speech is dropped while SandFly is paused, voice feedback is off or a script
       // mutes speech, so nothing would complete it, and the service would wait for it until its
       // time limit.
-      disableTalkBackCompleteAction.run(SpeechController.STATUS_NOT_SPOKEN);
+      disableSandFlyCompleteAction.run(SpeechController.STATUS_NOT_SPOKEN);
     }
     // Mute and should not generate any speech after it.
     actors.onUnbind();

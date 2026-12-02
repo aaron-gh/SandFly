@@ -48,7 +48,7 @@ public class IpcService extends Service {
   public static final int MSG_ON_CLIENT_CONNECTED = 3;
   public static final int MSG_ON_CLIENT_DISCONNECTED = 4;
   public static final int MSG_SERVER_DESTROYED = 5;
-  public static final int MSG_REQUEST_DISABLE_TALKBACK = 6;
+  public static final int MSG_REQUEST_DISABLE_SANDFLY = 6;
   public static final int MSG_REQUEST_AVAILABLE_FEATURES = 7;
   public static final String EXTRA_IS_ICON_DETECTION_UNAVAILABLE = "is_icon_detection_unavailable";
   public static final String EXTRA_IS_IMAGE_DESCRIPTION_UNAVAILABLE =
@@ -125,12 +125,12 @@ public class IpcService extends Service {
                   }
                   sClientCallback.onClientDisconnected();
                 }
-                case MSG_REQUEST_DISABLE_TALKBACK -> {
+                case MSG_REQUEST_DISABLE_SANDFLY -> {
                   if (sClientCallback == null) {
                     LogUtils.w(TAG, "clientCallback is null.");
                     return;
                   }
-                  sClientCallback.onRequestDisableTalkBack();
+                  sClientCallback.onRequestDisableSandFly();
                 }
                 case MSG_REQUEST_AVAILABLE_FEATURES -> {
                   {
@@ -234,7 +234,7 @@ public class IpcService extends Service {
     void onClientDisconnected();
 
     /** Invoked to request disabling TalkBack when user click TalkBack-exit shortcut. */
-    void onRequestDisableTalkBack();
+    void onRequestDisableSandFly();
 
     /**
      * Invoked to check if dynamic features have been downloaded.

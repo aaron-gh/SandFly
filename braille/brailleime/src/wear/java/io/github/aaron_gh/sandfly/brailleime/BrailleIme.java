@@ -18,16 +18,16 @@ package io.github.aaron_gh.sandfly.brailleime;
 
 import android.content.Context;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme;
 
 /** A stub implementation of BrailleIme. */
 public class BrailleIme {
 
   public static void initialize(
       Context context,
-      TalkBackForBrailleIme talkBackForBrailleIme,
-      TalkBackForBrailleCommon talkBackForBrailleCommon,
+      SandFlyForBrailleIme sandFlyForBrailleIme,
+      SandFlyForBrailleCommon sandFlyForBrailleCommon,
       BrailleDisplayForBrailleIme brailleDisplayForBrailleIme) {
     // Stub
   }

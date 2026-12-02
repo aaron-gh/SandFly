@@ -20,7 +20,7 @@ import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 
 /** Exposes some BrailleDisplay behavior to TalkBack. */
-public interface BrailleDisplayForTalkBack {
+public interface BrailleDisplayForSandFly {
   /** Starts braille display. */
   void start();
 

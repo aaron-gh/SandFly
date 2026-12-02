@@ -32,7 +32,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 
 /**
@@ -67,7 +67,7 @@ class ItemDetailsActivity : AppCompatActivity() {
               setText(R.string.item_details_add_rule)
               setOnClickListener {
                 startActivity(
-                  Intent(this@ItemDetailsActivity, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+                  Intent(this@ItemDetailsActivity, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
                     .putExtra(BasePreferencesActivity.FRAGMENT_NAME, RULE_SCREEN)
                 )
                 finish()

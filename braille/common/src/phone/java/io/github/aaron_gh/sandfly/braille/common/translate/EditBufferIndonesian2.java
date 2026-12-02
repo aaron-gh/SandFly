@@ -20,7 +20,7 @@ import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTransla
 import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.DOTS3456;
 
 import android.content.Context;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import java.util.Map;
@@ -32,8 +32,8 @@ import java.util.Map;
 public class EditBufferIndonesian2 extends EditBufferContracted {
 
   public EditBufferIndonesian2(
-      Context context, BrailleTranslator translator, TalkBackSpeaker talkBack) {
-    super(context, translator, talkBack);
+      Context context, BrailleTranslator translator, SandFlySpeaker sandFly) {
+    super(context, translator, sandFly);
   }
 
   @Override

@@ -25,7 +25,7 @@ import android.content.Context;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
-import io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -46,7 +46,7 @@ public final class ServiceStateChangedFeedbackRules {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules.
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param context the parent context
@@ -59,7 +59,7 @@ public final class ServiceStateChangedFeedbackRules {
         EVENT_SPOKEN_FEEDBACK_ON,
         (eventOptions) ->
             EventFeedback.builder()
-                .setTtsOutput(Optional.of(context.getString(R.string.talkback_on)))
+                .setTtsOutput(Optional.of(context.getString(R.string.sandfly_on)))
                 .setQueueMode(QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH)
                 .setForceFeedbackEvenIfAudioPlaybackActive(true)
                 .setForceFeedbackEvenIfMicrophoneActive(true)
@@ -69,7 +69,7 @@ public final class ServiceStateChangedFeedbackRules {
         EVENT_SPOKEN_FEEDBACK_DISABLED,
         (eventOptions) ->
             EventFeedback.builder()
-                .setTtsOutput(Optional.of(context.getString(R.string.talkback_disabled)))
+                .setTtsOutput(Optional.of(context.getString(R.string.sandfly_disabled)))
                 .setQueueMode(QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH)
                 .setForceFeedbackEvenIfAudioPlaybackActive(true)
                 .setForceFeedbackEvenIfMicrophoneActive(true)

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly සක්‍රීය කර ඇති විට, ඔබේ උපාංගයේ තිරය බලන්නේ නැතිව එය භාවිත කිරීමට කථන ප්‍රතිපෝෂණය ලබා දේ. මෙය අන්ධ හෝ අඩු පෙනුම ඇති පුද්ගලයින්ට උපකාරී විය හැකි ය.\n\nSandFly භාවිත කර සංචාලන කිරීමට:\n• අයිතම අතර යාමට වමට හෝ දකුණට ස්වයිප් කරන්න\n• අයිතමයක් සක්‍රීය කිරීමට දෙපාරක් තට්ටු කරන්න\n• අනුචලන කිරීමට ඇඟිලි දෙකක් අඳින්න\n\nSandFly අක්‍රිය කරන්න:\n• ස්විචයට තට්ටු කරන්න. කොළ පාට මායිමක් ඔබට දැක ගන්න පුළුවනි. ස්විචයට දෙපාරක් තට්ටු කරන්න.\n• තහවුරු කිරීමේ පණිවුඩය මත, හරි තට්ටු කරන්න. ඉන් පසු දෙපාරක් හරි තට්ටු කරන්න.</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly ක්‍රියාත්මක විට, ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස ඔබට කථන ප්‍රතිපෝෂණයක් ලබා දෙයි. තිරය බැලීමට දුෂ්කරතාවක් ඇති අවස්ථා හෝ පුද්ගලයින් සඳහා SandFly මගින් අදහස් කරනු ලැබේ.<br><br><b>SandFly භාවිත කරන ආකාරය</b><br>• අයිතම අතර යාමට දකුණට හෝ වමට ස්වයිප් කරන්න<br>• අයිතමයක් සක්‍රිය කිරීමට දෙවරක් තට්ටු කරන්න<br>• අනුචලනය කිරීමට ඇඟිලි 2කින් අදින්න<br><b>SandFly ක්‍රියා විරහිත කරන ආකාරය</b><br>1. සැකසීම් තුළ, <b>SandFly භාවිතා කරන්න</b> තට්ටු කරන්න. දළ සටහනක් තිබෙනු ඇත. එය දෙවරක් තට්ටු කරන්න.<br>2. තහවුරු කිරීමේ පණිවිඩය මත, <b>නවත්වන්න</b> මත තට්ටු කරන්න. දළ සටහනක් තිබෙනු ඇත. එය දෙවරක් තට්ටු කරන්න.]]></string>
-  <string name="talkback_service_summary">ශබ්ද නඟා කථා කරන අයිතම ඇසීමට තිර කියවනයක් භාවිතා කරන්න</string>
-  <string name="talkback_preferences_title">SandFly සැකසීම්</string>
+  <string name="sandfly_service_description">SandFly සක්‍රීය කර ඇති විට, ඔබේ උපාංගයේ තිරය බලන්නේ නැතිව එය භාවිත කිරීමට කථන ප්‍රතිපෝෂණය ලබා දේ. මෙය අන්ධ හෝ අඩු පෙනුම ඇති පුද්ගලයින්ට උපකාරී විය හැකි ය.\n\nSandFly භාවිත කර සංචාලන කිරීමට:\n• අයිතම අතර යාමට වමට හෝ දකුණට ස්වයිප් කරන්න\n• අයිතමයක් සක්‍රීය කිරීමට දෙපාරක් තට්ටු කරන්න\n• අනුචලන කිරීමට ඇඟිලි දෙකක් අඳින්න\n\nSandFly අක්‍රිය කරන්න:\n• ස්විචයට තට්ටු කරන්න. කොළ පාට මායිමක් ඔබට දැක ගන්න පුළුවනි. ස්විචයට දෙපාරක් තට්ටු කරන්න.\n• තහවුරු කිරීමේ පණිවුඩය මත, හරි තට්ටු කරන්න. ඉන් පසු දෙපාරක් හරි තට්ටු කරන්න.</string>
+  <string name="sandfly_service_html_description"><![CDATA[SandFly ක්‍රියාත්මක විට, ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස ඔබට කථන ප්‍රතිපෝෂණයක් ලබා දෙයි. තිරය බැලීමට දුෂ්කරතාවක් ඇති අවස්ථා හෝ පුද්ගලයින් සඳහා SandFly මගින් අදහස් කරනු ලැබේ.<br><br><b>SandFly භාවිත කරන ආකාරය</b><br>• අයිතම අතර යාමට දකුණට හෝ වමට ස්වයිප් කරන්න<br>• අයිතමයක් සක්‍රිය කිරීමට දෙවරක් තට්ටු කරන්න<br>• අනුචලනය කිරීමට ඇඟිලි 2කින් අදින්න<br><b>SandFly ක්‍රියා විරහිත කරන ආකාරය</b><br>1. සැකසීම් තුළ, <b>SandFly භාවිතා කරන්න</b> තට්ටු කරන්න. දළ සටහනක් තිබෙනු ඇත. එය දෙවරක් තට්ටු කරන්න.<br>2. තහවුරු කිරීමේ පණිවිඩය මත, <b>නවත්වන්න</b> මත තට්ටු කරන්න. දළ සටහනක් තිබෙනු ඇත. එය දෙවරක් තට්ටු කරන්න.]]></string>
+  <string name="sandfly_service_summary">ශබ්ද නඟා කථා කරන අයිතම ඇසීමට තිර කියවනයක් භාවිතා කරන්න</string>
+  <string name="sandfly_preferences_title">SandFly සැකසීම්</string>
   <string name="tts_preferences_title">පෙළ-සිට-කථනය</string>
   <string name="language_options">භාෂා</string>
   <string name="spoken_language">කථන භාෂාව</string>
   <string name="actions">ක්‍රියා</string>
   <string name="system_actions">පද්ධති ක්‍රියා</string>
-  <string name="talkback_preferences_subtitle">අනුවාදය %1$s</string>
+  <string name="sandfly_preferences_subtitle">අනුවාදය %1$s</string>
   <string name="label_manager_summary_title">අභිරුචි ලේබල් කළමනාකරණය කරන්න</string>
   <string name="label_manager_package_title">%1$s සඳහා ලේබල් කළමනාකරණය කරන්න</string>
   <string name="manage_label">ලේබලය කළමනාකරණය කරන්න</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">උසස් සැකසීම්</string>
   <string name="title_pref_show_exit_watermark">SandFly ක්‍රියාවිරහිත කිරීම සඳහා උපදෙස් පෙන්වන්න</string>
   <string name="summary_pref_show_exit_watermark">SandFly ක්‍රියාත්මක වන විට, එය අක්‍රිය කරන ආකාරය පෙන්වයි</string>
-  <string name="talkback_exit_watermark_text">SandFly ක්‍රියාත්මකයි. ක්‍රියාවිරහිත කිරීමට ඇඟිලි 2ක් තිරය මත තත්පර 5ක් අල්ලාගෙන සිටින්න. මෙම පණිවිඩය පෙන්වීම නැවැත්වීමට, SandFly මෙනුව විවෘත කිරීමට ඇඟිලි 3කින් තට්ටු කරන්න.</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly ක්‍රියාත්මක බව දැක්වෙන බැනරය පෙන්වමින්. SandFly ක්‍රියා විරහිත කිරීමට, තිරය මත ඇඟිලි 2ක් තත්පර 5ක් ඔබාගෙන සිටින්න. මෙම බැනරය ඉවත් කිරීමට, SandFly සැකසීම් වෙත යන්න.</string>
+  <string name="sandfly_exit_watermark_text">SandFly ක්‍රියාත්මකයි. ක්‍රියාවිරහිත කිරීමට ඇඟිලි 2ක් තිරය මත තත්පර 5ක් අල්ලාගෙන සිටින්න. මෙම පණිවිඩය පෙන්වීම නැවැත්වීමට, SandFly මෙනුව විවෘත කිරීමට ඇඟිලි 3කින් තට්ටු කරන්න.</string>
+  <string name="sandfly_exit_watermark_hint_text">SandFly ක්‍රියාත්මක බව දැක්වෙන බැනරය පෙන්වමින්. SandFly ක්‍රියා විරහිත කිරීමට, තිරය මත ඇඟිලි 2ක් තත්පර 5ක් ඔබාගෙන සිටින්න. මෙම බැනරය ඉවත් කිරීමට, SandFly සැකසීම් වෙත යන්න.</string>
   <string name="reset_gesture_settings_title">ඉංගිත සැකසීම් යළි සකසන්න</string>
   <string name="one_finger_gestures_title">ඇඟිලි 1</string>
   <string name="one_finger_back_forth_gestures_title">ඉදිරියට සහ පසුපසට ඇඟිලි 1</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">සබැඳි ලැයිස්තුව පෙන්වන්න</string>
   <string name="keycombo_menu_other_show_control_list">පාලන ලැයිස්තුව පෙන්වන්න</string>
   <string name="keycombo_menu_other_show_table_list">වගු ලැයිස්තුව පෙන්වන්න</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly මෙනුව පෙන්වන්න</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">SandFly මෙනුව පෙන්වන්න</string>
   <string name="keycombo_menu_other_custom_actions">ක්‍රියා පෙන්වන්න</string>
   <string name="keycombo_menu_other_language_options">ස්ථාපනය කළ භාෂා පෙන්වන්න</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">අවසන් වරට කථනය කළ වැකිකඩ පිටපත් කරන්න</string>
   <string name="keycombo_menu_other_open_tts_settings">පෙළ-සිට-කථනයට සැකසීම් විවෘත කරන්න</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly සැකසීම් විවෘත කරන්න</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">SandFly සැකසීම් විවෘත කරන්න</string>
   <string name="keycombo_menu_other_report_issue">ප්‍රතිපෝෂණය යවන්න</string>
   <string name="keycombo_menu_other_cycle_typing_echo">චක්‍ර ටයිප් කිරීමේ දෝංකාරය</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">යතුරුපුවරු කෙටිමං ලැයිස්තුව පෙන්වන්න</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">අයිතමයේ විස්තර අනුපිළිවෙල</string>
   <string name="pref_time_feedback_format_title">වේලා ආකෘතිය</string>
   <string name="title_pref_latency_reduction">ප්‍රමාදය අඩු කරන්න</string>
-  <string name="talkback_latency_reduction_summary">ඔබ තිරය ස්පර්ශ කළ පසු SandFly ප්‍රතිචාර දැක්වීම වේගවත් කරන්න</string>
+  <string name="sandfly_latency_reduction_summary">ඔබ තිරය ස්පර්ශ කළ පසු SandFly ප්‍රතිචාර දැක්වීම වේගවත් කරන්න</string>
   <string name="summary_pref_intonation">මකන ලද අකුරු ඉහළ තාරතාවක කටහඬකින් කියන්න</string>
   <string name="title_pref_brailledisplay">බ්‍රේල් සංදර්ශකය</string>
   <string name="title_pref_brailleime">බ්‍රේල් යතුරු පුවරුව</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">ටයිප් කිරීම නාභිගත කිරීමේ ප්‍රමාදය</string>
   <string name="message_pref_touch_explore_latency">ප්‍රමාදය කෙටි නම්, ඔබ යතුරු පුවරුව ස්පර්ශ කළ පසු SandFly ඉක්මනින් කථා කරයි.\n\nප්‍රමාදයක් තෝරන්න</string>
   <string name="title_pref_touch_focus_timeout">නාභිගත කිරීමේ ප්‍රමාදය</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly හි ඉංගිත හසුරුවන්න</string>
-  <string name="toast_pref_talkback_gesture_detection">සැකසීම සක්‍රිය කිරීමට SandFly ක්‍රියාවිරහිත කර නැවත ක්‍රියාත්මක කරන්න.</string>
+  <string name="title_pref_sandfly_gesture_detection">SandFly හි ඉංගිත හසුරුවන්න</string>
+  <string name="toast_pref_sandfly_gesture_detection">සැකසීම සක්‍රිය කිරීමට SandFly ක්‍රියාවිරහිත කර නැවත ක්‍රියාත්මක කරන්න.</string>
   <string name="title_pref_auto_image_captioning">ස්වයංක්‍රීය විස්තර</string>
   <string name="title_pref_gemini_settings">Gemini සැකසීම්</string>
   <string name="title_pref_gemini_enabled">Gemini හඬ විධාන</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">දැනුම්දීම්</string>
   <string name="shortcut_quick_settings">ඉක්මන් සැකසීම්</string>
   <string name="shortcut_show_custom_actions">අභිරුචි ක්‍රියා පෙන්වන්න</string>
-  <string name="shortcut_talkback_breakout">SandFly මෙනුව විවෘත කරන්න</string>
+  <string name="shortcut_sandfly_breakout">SandFly මෙනුව විවෘත කරන්න</string>
   <string name="shortcut_pause_or_resume_feedback">කථනය විරාම කරන්න හෝ නැවත පටන් ගන්න</string>
   <string name="shortcut_toggle_voice_feedback">කථනය ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරන්න</string>
   <string name="shortcut_read_from_top">මුදුනෙහි සිට කියවන්න</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">ක්‍රියාත්මක කරන්න</string>
   <string name="shortcut_perform_double_click_action">දෙවරක් ක්ලික් කරන්න</string>
   <string name="shortcut_perform_long_click_action">ස්පර්ශ කර අල්ලාගෙන සිටින්න</string>
-  <string name="talkback_menu_title">SandFly මෙනුව</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">ඔබ පිහිටුවීම අවසන් කළ පසු හෝ ඔබේ උපාංගය අගුළු හැරීමෙන් පසු තවත් මෙනු විකල්ප තිබේ</string>
-  <string name="talkback_menu_title_content_description">SandFly මෙනුව. SandFly මෙනුවේ විකල්ප ගවේෂණ කිරීමට දකුණට ස්වයිප් කරන්න.\n\nනිබන්ධනය වෙත ආපසු යාමට, ඔබේ තිරයේ කෙළවරේ සිට වමට හෝ දකුණට ස්වයිප් කිරීමට ඇඟිලි 2 ක් භාවිත කරන්න.</string>
+  <string name="sandfly_menu_title">SandFly මෙනුව</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">ඔබ පිහිටුවීම අවසන් කළ පසු හෝ ඔබේ උපාංගය අගුළු හැරීමෙන් පසු තවත් මෙනු විකල්ප තිබේ</string>
+  <string name="sandfly_menu_title_content_description">SandFly මෙනුව. SandFly මෙනුවේ විකල්ප ගවේෂණ කිරීමට දකුණට ස්වයිප් කරන්න.\n\nනිබන්ධනය වෙත ආපසු යාමට, ඔබේ තිරයේ කෙළවරේ සිට වමට හෝ දකුණට ස්වයිප් කිරීමට ඇඟිලි 2 ක් භාවිත කරන්න.</string>
   <string name="shortcut_show_language_options">කථන භාෂාව වෙනස් කරන්න</string>
   <string name="shortcut_select_next_setting">ඊළඟ කියවීම් පාලනය</string>
   <string name="shortcut_select_previous_setting">පෙර කියවීම් පාලනය</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">තිර සෙවීම</string>
   <string name="title_show_voice_commands">හඬ විධාන</string>
   <string name="title_show_keyboard_shortcuts">යතුරු පුවරු කෙටිමං</string>
-  <string name="talkback_show_talkback_settings">SandFly සැකසීම්</string>
+  <string name="sandfly_show_sandfly_settings">SandFly සැකසීම්</string>
   <string name="title_show_braille_display_settings">බ්‍රේල් සංදර්ශක සැකසීම්</string>
   <string name="title_granularity_default">පෙරනිමි සංචාලනය</string>
   <string name="title_action_dismiss">ඉවත ලන්න</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">පොදු ස්ථානවල සිටින විට ඔබේ තිරය වෙනත් අයට දෘශ්‍යමාන නොවීමට සඟවන්න. ඔබගේ තිරය සැඟවීමෙන් පසු සාමාන්‍ය තත්ත්වයට ආපසු යන්න.</string>
   <string name="summary_control_speak_time">ඔබ තිරය ක්‍රියාත්මක කරන විට වේලාව ශබ්ද නඟා කථා කරන්නේ ද යන්න වෙනස් කරන්න</string>
   <string name="summary_show_keyboard_shortcuts_preferences">යතුරුපුවරු කෙටිමං ලැයිස්තුව විවෘත කරන්න</string>
-  <string name="summary_talkback_preferences">SandFly සැකසීම් විවෘත කරන්න</string>
+  <string name="summary_sandfly_preferences">SandFly සැකසීම් විවෘත කරන්න</string>
   <string name="summary_braile_display_preferences">බ්‍රේල් සංදර්ශක සැකසීම් විවෘත කරන්න</string>
   <string name="summary_system_actions">සියලු යෙදුම් සහ ඉක්මන් සැකසීම් වෙත යන්න</string>
   <string name="summary_tts_settings">පෙළ-සිට-කථනයට සැකසීම් විවෘත කරන්න</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">ප්‍රමාදය කෙටි නම්, ඔබ තිරය ස්පර්ශ කළ පසු SandFly ඉක්මනින් කථා කරයි</string>
   <string name="message_pref_typing_method_prefix">ටයිප් කිරීමේ දී අවම ප්‍රමාදය සඳහා, \"ඕනෑම යතුරක් තේරීමට ඇඟිල්ල අල්ලාගෙන, පසුව ඔසවන්න\" තෝරා ගන්න</string>
   <string name="message_pref_typing_method_postfix">ඔබට ඕනෑම වේලාවක ටයිප් කිරීමට තට්ටු කිරීම-බෙදීම භාවිතා කළ හැක. මෙය සිදු කිරීම සඳහා, ඕනෑම යතුරක් තේරීමට එක් ඇඟිල්ලක් අල්ලාගෙන, තිරය මත තට්ටු කිරීමට තවත් ඇඟිල්ලක් භාවිතා කරන්න.</string>
-  <string name="title_pref_talkback_speech_rate">කථන ශීඝ්‍රතාව</string>
+  <string name="title_pref_sandfly_speech_rate">කථන ශීඝ්‍රතාව</string>
   <string name="title_pref_selector_adjustable_widget_slider">ස්ලයිඩරය සීරුමාරු කරන්න</string>
   <string name="title_pref_selector_typo_granularity">සෝදුපත් බැලීම</string>
   <string name="hint_no_typo_found">මුද්‍රණ දෝෂයක් හමු නොවිණි.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">සබැඳි සොයන්න</string>
   <string name="screen_search_hint_type_search_controls">පාලන සොයන්න</string>
   <string name="screen_search_hint_type_search_tables">වගු සොයන්න</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly හි දැනුම්දීමේ නාලිකාව</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly හි දැනුම්දීමේ නාලිකාව</string>
   <string name="speech_pitch_maximum">ඉහළම කථන තාරතාව</string>
   <string name="speech_pitch_minimum">අඩුම කථන තාරතාව</string>
   <string name="reset_speech_rate_and_pitch">කථන වේගය සහ අන්තරාලය නැවත සකසන්න</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">ඔබේ දුරස්ථ පාලකයෙහි ඉහළින් ඇති කව හැඩැති දිශානුගත බොත්තම භාවිතා කර තිරය වටා යන්න. තේරීම සඳහා, ඔබේ දුරස්ථ පාලකයෙහි ඉහළින් ඇති දිශානුගත බොත්තමේ මැද ඔබන්න.\n\nවමට ඇති දෙවෙනි පේළිය තුළ, ඔබට ආපසු බොත්තම තිබේ. දකුණට ඔබට සහයක බොත්තම තිබේ.\n\nවමට ඇති තෙවෙනි පේළිය තුළ, ඔබට මුල් පිටු බොත්තම තිබේ. දකුණට නිහඬ බොත්තම තිබේ.\n\nවමට ඇති සිවුවෙනි පේළිය තුළ, ඔබට YouTube කෙටිමඟ තිබේ. දකුණට Netflix කෙටිමඟ තිබේ.\n\nපහළ පේළිය තුළ, කුඩා බොත්තම් දෙකක් තිබේ. වම් බොත්තම බල බොත්තම වෙයි. දකුණට ඇති එක ඔබේ රූපවාහිනියේ ආදාන මෙනුව විවෘත කරයි.\n\nහඬ පරිමා බොත්තම් දුරස්ථ පාලකයේ දකුණු පැත්තේ පිහිටා ඇත.\n\nඉදිරියට යාමට තෝරන්න ඔබන්න.</string>
   <string name="tv_training_shortcut_step_title">SandFly කෙටිමඟ</string>
   <string name="tv_training_shortcut_step_summary">SandFly කෙටිමඟට ප්‍රවේශ වීමට, තත්පර 3කට පහළ සහ ආපසු බොත්තම් එක වර ඔබා ගෙන සිටින්න. මෙය SandFly ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරයි.\n\nඔබට ඔබේ රූපවාහිනී සැකසීම් තුළ ද මෙම කෙටිමඟට ප්‍රවේශ විය හැක.\n\nඉදිරියට යාමට තෝරන්න ඔබන්න.</string>
-  <string name="new_feature_in_talkback_title">SandFly හි නව විශේෂාංග</string>
+  <string name="new_feature_in_sandfly_title">SandFly හි නව විශේෂාංග</string>
   <string name="exit_tutorial_title">සමාලෝචනය අවසන් කළා ද?</string>
   <string name="exit_tutorial_content">ඔබට SandFly සැකසීම් තුළ ඕනෑම වේලාවක නිබන්ධනය වෙත ආපසු පැමිණිය හැක.</string>
   <string name="exit_onboarding_content">ඔබට SandFly සැකසීම් තුළ ඕනෑම වේලාවක නව විශේෂාංග සමාලෝචනය කිරීමට ආපසු පැමිණිය හැක.</string>
   <string name="keep_reviewing_tutorial_button">දිගටම සමාලෝචනය කරන්න</string>
-  <string name="welcome_to_updated_talkback_title">යාවත්කාලීන කළ SandFly වෙත සාදරයෙන් පිළිගනිමු</string>
+  <string name="welcome_to_updated_sandfly_title">යාවත්කාලීන කළ SandFly වෙත සාදරයෙන් පිළිගනිමු</string>
   <string name="navigation_heading">සංචාලනය</string>
   <string name="setting_selector_heading">කියවීම් පාලන</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">වීඩියෝ හෝ සංගීත යෙදුමක මාධ්‍ය විරාම කිරීමට හෝ වාදනය කිරීමට, ඇඟිලි 2කින් දෙවරක් තට්ටු කරන්න. දැන් එය උත්සාහ කරන්න.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">නව ඉංගිත සමඟ SandFly වඩා වේගයෙන් භාවිතා කරන්නේ කෙසේදැයි දැන ගැනීමට තට්ටු කරන්න.</string>
   <string name="dump_node_tree_description">නෝඩ රුක ලොග සඳහා මුද්‍රණය කර ඇත.</string>
   <string name="report_gesture_description">මේ මෑතකදී සිදු කරන ලද ඉංගිත වේ, කරුණාකර කුමන ඉංගිතය වැරදිද යන්න සහ අපේක්ෂා කරන්නේ කුමක්ද යන්න වාර්තා කරන්න.</string>
-  <string name="update_welcome_talkback_16.1">මෙම SandFly යාවත්කාලීනය මඟින් තවත් භාෂාවලින් \"තිරය විස්තර කරන්න\" සඳහා සහය සහ SandFly භාවිතය පහසු කරන අනෙකුත් ගුණාත්මක වැඩි දියුණු කිරීම් හඳුන්වා දෙයි.\n\nඔබට මෙම වෙනස්කම් පිළිබඳව ඉදිරි තිර කිහිපය තුළ වැඩිදුර දැන ගත හැක.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම් &gt; SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
-  <string name="update_welcome_talkback_16.1_tts">මෙම SandFly යාවත්කාලීනය මඟින් තවත් භාෂාවලින් \"තිරය විස්තර කරන්න\" සඳහා සහය සහ SandFly භාවිතය පහසු කරන අනෙකුත් ගුණාත්මක වැඩි දියුණු කිරීම් හඳුන්වා දෙයි.\n\nඔබට මෙම වෙනස්කම් පිළිබඳව ඉදිරි තිර කිහිපය තුළ වැඩිදුර දැන ගත හැක.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම්, ඉන්පසු SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
+  <string name="update_welcome_sandfly_16.1">මෙම SandFly යාවත්කාලීනය මඟින් තවත් භාෂාවලින් \"තිරය විස්තර කරන්න\" සඳහා සහය සහ SandFly භාවිතය පහසු කරන අනෙකුත් ගුණාත්මක වැඩි දියුණු කිරීම් හඳුන්වා දෙයි.\n\nඔබට මෙම වෙනස්කම් පිළිබඳව ඉදිරි තිර කිහිපය තුළ වැඩිදුර දැන ගත හැක.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම් &gt; SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
+  <string name="update_welcome_sandfly_16.1_tts">මෙම SandFly යාවත්කාලීනය මඟින් තවත් භාෂාවලින් \"තිරය විස්තර කරන්න\" සඳහා සහය සහ SandFly භාවිතය පහසු කරන අනෙකුත් ගුණාත්මක වැඩි දියුණු කිරීම් හඳුන්වා දෙයි.\n\nඔබට මෙම වෙනස්කම් පිළිබඳව ඉදිරි තිර කිහිපය තුළ වැඩිදුර දැන ගත හැක.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම්, ඉන්පසු SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
   <string name="shortcut_for_dictation_title">හඬ ටයිප් කිරීම සඳහා කෙටිමඟ</string>
   <string name="shortcut_for_dictation_content">Gboard භාවිත කරන අතරතුර, ඔබට දැන් හඬ ටයිප් කිරීම ආරම්භ කිරීමට හෝ නැවැත්වීමට ඇඟිලි දෙකකින් දෙවරක්-තට්ටු කළ හැක.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;වර්ණ විසිරී යා හැක, විචිත්‍රවත් සංදර්ශකයක්,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;දැවෙන රතු පැහැයේ&lt;/font&gt; සිට &lt;font color=\"#128937\"&gt;සෘජු කොළ පැහැයේ&lt;/font&gt; මෘදු ආන්ද්‍යෝලනය දක්වා.</string>
-  <string name="update_welcome_talkback_16.2">මෙම SandFly යාවත්කාලීනය භෞතික යතුරුපුවරු සඳහා නව \"වැඩි දියුණු කළ යතුරු සිතියමක්\", පෙළ ආකෘතිකරණ නිවේදන සඳහා සහය සහ SandFly භාවිතය පහසු කිරීම සඳහා වෙනත් වැඩි දියුණු කිරීම් සමග නැවත සැලසුම් කළ සැකසීම් පිරිසැලසුමක් හඳුන්වා දෙයි.\n\nඔබ ඉදිරි තිර කිහිපය තුළ මෙම වෙනස්කම් ගැන වැඩිදුර ඉගෙන ගනු ඇත.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම් &gt; SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
-  <string name="update_welcome_talkback_16.2_tts">මෙම SandFly යාවත්කාලීනය භෞතික යතුරුපුවරු සඳහා නව \"වැඩි දියුණු කළ යතුරු සිතියමක්\", පෙළ ආකෘතිකරණ නිවේදන සඳහා සහය සහ SandFly භාවිතය පහසු කිරීම සඳහා වෙනත් වැඩි දියුණු කිරීම් සමග නැවත සැලසුම් කළ සැකසීම් පිරිසැලසුමක් හඳුන්වා දෙයි.\n\nඔබ ඉදිරි තිර කිහිපය තුළ මෙම වෙනස්කම් ගැන වැඩිදුර ඉගෙන ගනු ඇත.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම්, ඉන්පසු SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
+  <string name="update_welcome_sandfly_16.2">මෙම SandFly යාවත්කාලීනය භෞතික යතුරුපුවරු සඳහා නව \"වැඩි දියුණු කළ යතුරු සිතියමක්\", පෙළ ආකෘතිකරණ නිවේදන සඳහා සහය සහ SandFly භාවිතය පහසු කිරීම සඳහා වෙනත් වැඩි දියුණු කිරීම් සමග නැවත සැලසුම් කළ සැකසීම් පිරිසැලසුමක් හඳුන්වා දෙයි.\n\nඔබ ඉදිරි තිර කිහිපය තුළ මෙම වෙනස්කම් ගැන වැඩිදුර ඉගෙන ගනු ඇත.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම් &gt; SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
+  <string name="update_welcome_sandfly_16.2_tts">මෙම SandFly යාවත්කාලීනය භෞතික යතුරුපුවරු සඳහා නව \"වැඩි දියුණු කළ යතුරු සිතියමක්\", පෙළ ආකෘතිකරණ නිවේදන සඳහා සහය සහ SandFly භාවිතය පහසු කිරීම සඳහා වෙනත් වැඩි දියුණු කිරීම් සමග නැවත සැලසුම් කළ සැකසීම් පිරිසැලසුමක් හඳුන්වා දෙයි.\n\nඔබ ඉදිරි තිර කිහිපය තුළ මෙම වෙනස්කම් ගැන වැඩිදුර ඉගෙන ගනු ඇත.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම්, ඉන්පසු SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
   <string name="new_settings_layout_title">නව සැකසීම් පිරිසැලසුම</string>
   <string name="new_settings_layout_text">විශේෂාංග සොයා ගැනීම පහසු කිරීමට සැකසීම් සමූහ යාවත්කාලීන කර ඇත. යතුරු පුවරු සැකසීම් වැනි නව සැකසීම් ප්‍රවර්ග ද තිබේ.</string>
   <string name="split_tap_everywhere_title">සෑම තැනකම බෙදීම්-තට්ටු කරන්න</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">යතුරු පුවරු නිබන්ධනය</string>
   <string name="keyboard_tutorial_text">භෞතික යතුරුපුවරුවක් භාවිතා කරන විට වැඩි දියුණු කළ යතුරු සිතියම සඳහා යතුරුපුවරු කෙටිමං සහ විධාන ඉගෙන ගැනීමට ඔබට උදවු කිරීමට සැලසුම් කර ඇති යතුරුපුවරු නිබන්ධනයක් SandFly හි දැන් ඇතුළත් වේ. නිබන්ධනයට ප්‍රවේශ වීමට, සංචාලනය කරන්න: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">නිබන්ධනය</string>
-  <string name="welcome_to_talkback_title">SandFly වෙත සාදරයෙන් පිළිගනිමු</string>
-  <string name="talkback_is_on">SandFly ක්‍රියාත්මකයි</string>
-  <string name="talkback_turn_off_description">SandFly ඔබේ තිරයේ අන්තර්ගතය ශබ්ද නඟා කියවන අතර ඔබේ උපාංගයෙහි සංචාලනය ක්‍රියා කරන ආකාරය වෙනස් කරයි. එය ක්‍රියාවිරහිත කිරීම සඳහා, “SandFly ක්‍රියාවිරහිත කරන්න” 2 වරක් තට්ටු කරන්න.</string>
-  <string name="turn_off_talkback">SandFly ක්‍රියාවිරහිත කරන්න</string>
+  <string name="welcome_to_sandfly_title">SandFly වෙත සාදරයෙන් පිළිගනිමු</string>
+  <string name="sandfly_is_on">SandFly ක්‍රියාත්මකයි</string>
+  <string name="sandfly_turn_off_description">SandFly ඔබේ තිරයේ අන්තර්ගතය ශබ්ද නඟා කියවන අතර ඔබේ උපාංගයෙහි සංචාලනය ක්‍රියා කරන ආකාරය වෙනස් කරයි. එය ක්‍රියාවිරහිත කිරීම සඳහා, “SandFly ක්‍රියාවිරහිත කරන්න” 2 වරක් තට්ටු කරන්න.</string>
+  <string name="turn_off_sandfly">SandFly ක්‍රියාවිරහිත කරන්න</string>
   <string name="tap_again_to_turn_off">ක්‍රියා විරහිත කිරීමට නැවත තට්ටු කරන්න</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly ඔබේ තිරයේ අන්තර්ගතය ශබ්ද නඟා කියවන අතර ඔබේ උපාංගයෙහි සංචාලනය ක්‍රියා කරන ආකාරය වෙනස් කරයි. එය ක්‍රියාවිරහිත කිරීමට, \"SandFly ක්‍රියාවිරහිත කරන්න\" තෝරන්න හෝ එය 2 වරක් තට්ටු කරන්න.</string>
-  <string name="welcome_to_talkback_text">SandFly ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස කථන ප්‍රතිපෝෂණය ලබා දෙයි. SandFly තිරය බැලීමට දුෂ්කර පුද්ගලයන් සඳහා ප්‍රයෝජනවත් විය හැක. \n\nඔබට ඉක්මනින් ඔබේ හඬ පරිමා යතුරු භාවිතයෙන් SandFly ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කිරීමට අවශ්‍ය නම්, ඔබට SandFly සැකසීම් &gt; SandFly කෙටිමඟ තුළ කෙටිමඟක් පිහිටුවිය හැක.\n\nSandFly ක්‍රියාත්මක විට, තිරයෙහි නාභිගත කළ අයිතමය ශබ්ද නගා කථනය කරයි.\n\nදකුණට ස්වයිප් කිරීම මීළඟ අයිතමයට ද, වමට ස්වයිප් කිරීම පෙර අයිතමයට ද ගමන් කරනු ඇත.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස කථන ප්‍රතිපෝෂණය ලබා දෙයි. SandFly තිරය බැලීමට දුෂ්කර පුද්ගලයන් සඳහා ප්‍රයෝජනවත් විය හැක. \n\nඔබට ඉක්මනින් ඔබේ හඬ පරිමා යතුරු භාවිතයෙන් SandFly ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කිරීමට අවශ්‍ය නම්, ඔබට SandFly සැකසීම් ඉන්පසු SandFly කෙටිමඟ තුළ කෙටිමඟක් පිහිටුවිය හැක.\n\nSandFly ක්‍රියාත්මක විට, තිරයෙහි නාභිගත කළ අයිතමය ශබ්ද නගා කථනය කරයි.\n\nදකුණට ස්වයිප් කිරීම මීළඟ අයිතමයට ද, වමට ස්වයිප් කිරීම පෙර අයිතමයට ද ගමන් කරනු ඇත.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">මීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly ඔබේ තිරයේ අන්තර්ගතය ශබ්ද නඟා කියවන අතර ඔබේ උපාංගයෙහි සංචාලනය ක්‍රියා කරන ආකාරය වෙනස් කරයි. එය ක්‍රියාවිරහිත කිරීමට, \"SandFly ක්‍රියාවිරහිත කරන්න\" තෝරන්න හෝ එය 2 වරක් තට්ටු කරන්න.</string>
+  <string name="welcome_to_sandfly_text">SandFly ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස කථන ප්‍රතිපෝෂණය ලබා දෙයි. SandFly තිරය බැලීමට දුෂ්කර පුද්ගලයන් සඳහා ප්‍රයෝජනවත් විය හැක. \n\nඔබට ඉක්මනින් ඔබේ හඬ පරිමා යතුරු භාවිතයෙන් SandFly ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කිරීමට අවශ්‍ය නම්, ඔබට SandFly සැකසීම් &gt; SandFly කෙටිමඟ තුළ කෙටිමඟක් පිහිටුවිය හැක.\n\nSandFly ක්‍රියාත්මක විට, තිරයෙහි නාභිගත කළ අයිතමය ශබ්ද නගා කථනය කරයි.\n\nදකුණට ස්වයිප් කිරීම මීළඟ අයිතමයට ද, වමට ස්වයිප් කිරීම පෙර අයිතමයට ද ගමන් කරනු ඇත.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස කථන ප්‍රතිපෝෂණය ලබා දෙයි. SandFly තිරය බැලීමට දුෂ්කර පුද්ගලයන් සඳහා ප්‍රයෝජනවත් විය හැක. \n\nඔබට ඉක්මනින් ඔබේ හඬ පරිමා යතුරු භාවිතයෙන් SandFly ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කිරීමට අවශ්‍ය නම්, ඔබට SandFly සැකසීම් ඉන්පසු SandFly කෙටිමඟ තුළ කෙටිමඟක් පිහිටුවිය හැක.\n\nSandFly ක්‍රියාත්මක විට, තිරයෙහි නාභිගත කළ අයිතමය ශබ්ද නගා කථනය කරයි.\n\nදකුණට ස්වයිප් කිරීම මීළඟ අයිතමයට ද, වමට ස්වයිප් කිරීම පෙර අයිතමයට ද ගමන් කරනු ඇත.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">මීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න</string>
   <string name="explore_by_touch_title">ගවේෂණය කිරීමට ඔබේ ඇඟිල්ල අදින්න</string>
   <string name="explore_by_touch_text">ඔබේ ඇඟිල්ල තිරය හරහා ඇදගෙන යාමෙන් ඔබට අයිතමයක් කෙරෙහි අවධානය යොමු කළ හැක.\n\nඔබ මීළඟ බොත්තම සොයා ගන්නා තෙක් තිරය ස්පර්ශ කර පහළ වම් කෙළවරට ඇදගෙන යාමෙන් මෙය දැන් උත්සාහ කරන්න.</string>
   <string name="scrolling_title">ඇඟිලි 2කින් ඉහළට හෝ පහළට ස්වයිප් කිරීමෙන් අනුචලනය කරන්න</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">ඔබාගෙන සිටින අතරේ, ඔබේ උපාංගයෙහි පැත්තේ ඇති හඬ පරිමාව අඩු හෝ හඬ පරිමාව වැඩි යතුර ඔබන්න</string>
   <string name="adjusting_volume_tail">තත්පර කිහිපයකට පසු ඔබට නව ප්‍රවේශ්‍යතා හඬ පරිමාව ඇසෙනු ඇත.\n\nදැන් ප්‍රවේශ්‍යතා හඬ පරිමාව ගැළපුම් කිරීමට උත්සාහ කරන්න.</string>
   <string name="menus_title">මෙනු සහ පාලන භාවිතා කරන්න</string>
-  <string name="menus_talkback_menu_text">SandFly මෙනුවේ ඔබට නිතරම අවශ්‍ය විය හැකි සැකසීම් සහ පාලනයන් ඇතුළත් වේ.\n\nඇඟිලි 3කින් තිරය තට්ටු කිරීමෙන් දැන් SandFly මෙනුව විවෘත කරන්න.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly මෙනුවේ ඔබට නිතරම අවශ්‍ය විය හැකි සැකසීම් සහ පාලනයන් ඇතුළත් වේ.\n\nපහළට අනතුරුව දකුණට ස්වයිප් කිරීමෙන් දැන් SandFly මෙනුව විවෘත කරන්න.</string>
+  <string name="menus_sandfly_menu_text">SandFly මෙනුවේ ඔබට නිතරම අවශ්‍ය විය හැකි සැකසීම් සහ පාලනයන් ඇතුළත් වේ.\n\nඇඟිලි 3කින් තිරය තට්ටු කිරීමෙන් දැන් SandFly මෙනුව විවෘත කරන්න.</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly මෙනුවේ ඔබට නිතරම අවශ්‍ය විය හැකි සැකසීම් සහ පාලනයන් ඇතුළත් වේ.\n\nපහළට අනතුරුව දකුණට ස්වයිප් කිරීමෙන් දැන් SandFly මෙනුව විවෘත කරන්න.</string>
   <string name="menus_selector_text">මෙම කෙටි මං ඔබගේ සංචාලනය අනුලකුණුවලින් වචනවලට මාරු කිරීම හෝ SandFly හි කථන වේගය වෙනස් කිරීම වැනි සැකසීම් ඉක්මනින් වෙනස් කිරීමට ඔබට උපකාරී වේ.\n\nඔබේ කියවීම් පාලන ඉක්මනින් වෙනස් කිරීමට, ඇඟිලි 3කින් වමට ස්වයිප් කරන්න හෝ ඇඟිලි 3කින් දකුණට ස්වයිප් කරන්න.\n\nඔබට SandFly මෙනුව සහ ඔබේ කියවීම් පාලන පසුව SandFly සැකසීම් තුළ අභිරුචිකරණය කළ හැකිය.</string>
   <string name="menus_selector_text_pre_r">මෙම කෙටි මං ඔබගේ සංචාලනය අනුලකුණුවලින් වචනවලට මාරු කිරීම හෝ SandFly හි කථන වේගය වෙනස් කිරීම වැනි සැකසීම් ඉක්මනින් වෙනස් කිරීමට ඔබට උපකාරී වේ.\n\nඔබේ කියවීම් පාලන ඉක්මනින් වෙනස් කිරීමට, පහළට සහ අනතුරුව ආපසු ඉහළට ස්වයිප් කරන්න.\n\nඔබට SandFly මෙනුව සහ ඔබේ කියවීම් පාලන පසුව SandFly සැකසීම් තුළ අභිරුචිකරණය කළ හැකිය.</string>
   <string name="all_set_title">සියල්ල සූදානම්!</string>
   <string name="all_set_text">ඔබ SandFly භාවිත කිරීමට සූදානම්ය.\n\nදැන් වෙනත් මාතෘකා ගැන ඉගෙන ගැනීම දිගටම කර ගෙන යන්න, නැතහොත් ඕනෑම වේලාවක මෙම තොරතුරු SandFly සැකසීම් තුළ සමාලෝචනය කරන්න.</string>
-  <string name="talkback_tutorial_text">මාතෘකාවක් තේරීමට දකුණට ස්වයිප් කරන්න. හොඳම අත්දැකීම සඳහා, ආරම්භ කිරීමට පෙර SandFly ක්‍රියාත්මක කරන්න.</string>
+  <string name="sandfly_tutorial_text">මාතෘකාවක් තේරීමට දකුණට ස්වයිප් කරන්න. හොඳම අත්දැකීම සඳහා, ආරම්භ කිරීමට පෙර SandFly ක්‍රියාත්මක කරන්න.</string>
   <string name="basic_navigation_link_text">මූලික සංචාලනය</string>
   <string name="basic_navigation_link_subtext">අයිතම අතර යන්න, අනුචලනය කරන්න, මෙනු භාවිත කරන්න සහ තවත් දේවල්</string>
   <string name="text_editing_link_text">පෙළ සංස්කරණය</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">බොත්තම 3</string>
   <string name="button_4">බොත්තම 4</string>
   <string name="activated_view">%1$s සක්‍රිය කරන ලදි</string>
-  <string name="talkback_inactive_title">SandFly ක්‍රියාවිරහිතයි</string>
-  <string name="talkback_inactive_warning_message">මෙම නිබන්ධනය SandFly ක්‍රියාත්මක වීමත් සමග වඩාත් හොඳින් ක්‍රියා කරයි. ඔබට මෙම වෙනස සැකසීම් තුළ සිදු කළ හැක.\n\nඔබ SandFly ක්‍රියාවිරහිතව දිගටම කරගෙන ගියහොත්, සමහර නිබන්ධන බලාපොරොත්තු වූ පරිදි ක්‍රියා නොකරනු ඇත.</string>
+  <string name="sandfly_inactive_title">SandFly ක්‍රියාවිරහිතයි</string>
+  <string name="sandfly_inactive_warning_message">මෙම නිබන්ධනය SandFly ක්‍රියාත්මක වීමත් සමග වඩාත් හොඳින් ක්‍රියා කරයි. ඔබට මෙම වෙනස සැකසීම් තුළ සිදු කළ හැක.\n\nඔබ SandFly ක්‍රියාවිරහිතව දිගටම කරගෙන ගියහොත්, සමහර නිබන්ධන බලාපොරොත්තු වූ පරිදි ක්‍රියා නොකරනු ඇත.</string>
   <string name="do_not_show_again_check_box">නැවත මෙය නොපෙන්වන්න</string>
-  <string name="talkback_inactive_warning_positive_button">කෙසේ වෙතත් දිගටම කරගෙන යන්න</string>
-  <string name="talkback_inactive_go_to_settings_button">සැකසීම් වෙත යන්න</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">නිබන්ධනය තුළ සිටින්න</string>
-  <string name="talkback_inactive_exit_tutorial_button">නිබන්ධනයෙන් පිටවන්න</string>
-  <string name="talkback_inactive_not_now_button">දැන් නොවේ</string>
-  <string name="talkback_inactive_message_practice_gestures">ඉංගිත පුහුණු කිරීමට, පළමුව SandFly ක්‍රියාත්මක කරන්න</string>
-  <string name="talkback_inactive_message_image_description">රූප විස්තර ලබා ගැනීමට උත්සාහ කිරීමට, පළමුව SandFly ක්‍රියාත්මක කරන්න</string>
-  <string name="talkback_inactive_close_tutorial_button">නිබන්ධනය වසන්න</string>
+  <string name="sandfly_inactive_warning_positive_button">කෙසේ වෙතත් දිගටම කරගෙන යන්න</string>
+  <string name="sandfly_inactive_go_to_settings_button">සැකසීම් වෙත යන්න</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">නිබන්ධනය තුළ සිටින්න</string>
+  <string name="sandfly_inactive_exit_tutorial_button">නිබන්ධනයෙන් පිටවන්න</string>
+  <string name="sandfly_inactive_not_now_button">දැන් නොවේ</string>
+  <string name="sandfly_inactive_message_practice_gestures">ඉංගිත පුහුණු කිරීමට, පළමුව SandFly ක්‍රියාත්මක කරන්න</string>
+  <string name="sandfly_inactive_message_image_description">රූප විස්තර ලබා ගැනීමට උත්සාහ කිරීමට, පළමුව SandFly ක්‍රියාත්මක කරන්න</string>
+  <string name="sandfly_inactive_close_tutorial_button">නිබන්ධනය වසන්න</string>
   <string name="wear_training_welcome_paragraph">SandFly සක්‍රීය වූ විට, තිරය මත නාභිගත කළ අයිතමය ශබ්ද නඟා කථා කරනු ලැබේ.\n\nදකුණට ස්වයිප් කිරීමෙන් මීළඟ අයිතමයට යයි. වමට ස්වයිප් කිරීමෙන් පෙර අයිතමයට යයි.\n\nමීළඟ බොත්තම හමු වන තෙක් දැන් දකුණට ස්වයිප් කරන්න.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">ඇඟිලි %1$dකින් ඉහළට හෝ පහළට ස්වයිප් කරන්න.</string>
   <string name="wear_training_go_back_title">ආපසු යන්න</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">දකුණට සහ පසුව ඉහළට ස්වයිප් කරන්න</string>
   <string name="wear_training_volume_down_title">ශබ්දය අඩු කරන්න</string>
   <string name="wear_training_volume_down_text">දකුණට සහ පසුව පහළට ස්වයිප් කරන්න</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly මෙනුව විවෘත කරන්න</string>
-  <string name="wear_training_open_talkback_menu_text">ඔබට නිතර අවශ්‍ය විය හැකි සැකසීම් සහ පාලන විවෘත කිරීමට, පහළට සහ පසුව දකුණට ස්වයිප් කරන්න</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly මෙනුව විවෘත කරන්න</string>
+  <string name="wear_training_open_sandfly_menu_text">ඔබට නිතර අවශ්‍ය විය හැකි සැකසීම් සහ පාලන විවෘත කිරීමට, පහළට සහ පසුව දකුණට ස්වයිප් කරන්න</string>
   <string name="wear_training_typing_title">ටයිප් කරමින්</string>
   <string name="wear_training_typing_text1">යතුරු පුවරුව භාවිතයෙන් ටයිප් කිරීමට, යතුරු පුවරුව හරහා ඔබේ ඇඟිල්ල ගෙන යන්න. ඔබට ටයිප් කිරීමට අවශ්‍ය අකුර ඇසෙන විට, ඔබේ ඇඟිල්ල ඔසවන්න.</string>
   <string name="wear_training_typing_text2">යතුරු පුවරුව සැඟවීමට සහ ඔබේ ආදානය පරීක්ෂා කිරීමට, ඇඟිලි 2කින් ඔබේ තිරයේ ඉහළ සිට පහළට ස්වයිප් කරන්න.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">ස්මාර්ට් බ්‍රවුස් මාදිලිය</string>
   <string name="summary_smart_browse_mode">ඔබ සිටින අයිතමය මත පදනම්ව බ්‍රව්සරය මාදිලිය ස්වයංක්‍රීයව ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරයි. මෙය ආදාන නාභිගත කිරීම SandFly නාභිගත කිරීම සමග සමමුහුර්ත කරයි.</string>
   <string name="typing_echo_change_visual_feedback">භෞතික යතුරුපුවරු දෝංකාරය: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly ක්‍රියාවිරහිත කරන්න ද?</string>
-  <string name="talkback_turn_off_button">ක්‍රියාවිරහිත කරන්න</string>
-  <string name="talkback_keep_on_button">ක්‍රියාත්මක කර තබන්න</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">SandFly ක්‍රියාවිරහිත කරන්න ද?</string>
+  <string name="sandfly_turn_off_button">ක්‍රියාවිරහිත කරන්න</string>
+  <string name="sandfly_keep_on_button">ක්‍රියාත්මක කර තබන්න</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">වසන්න</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">පෙළ සිට කථන එන්ජිම</string>
     <string name="title_pref_system_tts_settings">පද්ධති පෙළ සිට කථන සිටුවම්</string>
     <string name="title_selector_vertical_navigation">සිරස් සංචාලනය</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly සැකසීම්, ඉන්පසු සංචාලනය</string>
     <string name="shortcut_reserved_for_vibration_watch">“ඉංගිත” යටතේ Vibration Watch සඳහා වෙන් කර ඇත</string>
     <string name="speech_control_ask_text">එයට ඔබේ SandFly හඬින් පෙළ කිව හැක. ඔබට මෙය “සැකසීම්” > “කථනය” > “වෙනත් යෙදුම්වලට කතා කිරීමට ඉඩ දෙන්න” යටතේ වෙනස් කළ හැක.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly ක්‍රියාත්මකයි. ක්‍රියාවිරහිත කිරීමට ඇඟිලි 2ක් තිරය මත තත්පර 5ක් අල්ලාගෙන සිටින්න. මෙම පණිවිඩය පෙන්වීම නැවැත්වීමට, SandFly සැකසීම් &gt; විරාම කිරීම සහ අක්‍රිය කිරීම &gt; SandFly ක්‍රියාවිරහිත කිරීම සඳහා උපදෙස් පෙන්වන්න ක්‍රියාවිරහිත කරන්න.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly ක්‍රියාත්මකයි. ක්‍රියාවිරහිත කිරීමට ඇඟිලි 2ක් තිරය මත තත්පර 5ක් අල්ලාගෙන සිටින්න. මෙම පණිවිඩය පෙන්වීම නැවැත්වීමට, SandFly සැකසීම් &gt; විරාම කිරීම සහ අක්‍රිය කිරීම &gt; SandFly ක්‍රියාවිරහිත කිරීම සඳහා උපදෙස් පෙන්වන්න ක්‍රියාවිරහිත කරන්න.</string>
     <string name="tutorial_link">SandFly සැකසීම් > උදවු සහ ප්‍රතිපෝෂණ > SandFly නිබන්ධනය</string>
     <string name="tutorial_link_tts">SandFly සැකසීම්, ඉන්පසු උදවු සහ ප්‍රතිපෝෂණ, ඉන්පසු SandFly නිබන්ධනය</string>
   <string name="shortcut_add_to_clipboard">පසුරු පුවරුවට එක් කරන්න</string>

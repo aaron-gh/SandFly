@@ -51,7 +51,7 @@ import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.PrimesController;
 import io.github.aaron_gh.sandfly.screenreader.PrimesController.TimerAction;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.TvNavigation;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
@@ -102,7 +102,7 @@ public class TelevisionNavigationController implements ServiceKeyEventListener {
   // The four arrow buttons move the seek control and the select button exits seek control mode.
   private static final int MODE_SEEK_CONTROL = 1;
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
   private final InputMethodMonitor inputMethodMonitor;
   private final PrimesController primesController;
@@ -148,7 +148,7 @@ public class TelevisionNavigationController implements ServiceKeyEventListener {
           KeyEvent.KEYCODE_SEARCH);
 
   public TelevisionNavigationController(
-      @NonNull TalkBackService service,
+      @NonNull SandFlyService service,
       @NonNull AccessibilityFocusMonitor accessibilityFocusMonitor,
       @NonNull InputMethodMonitor inputMethodMonitor,
       @NonNull PrimesController primesController,

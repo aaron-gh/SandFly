@@ -24,7 +24,7 @@ import android.widget.Toast;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.userguide.UserGuideActivity;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 
@@ -58,7 +58,7 @@ public class HelpFragment extends AdvancedSettingFragment {
       } else {
         keyPractice.setOnPreferenceClickListener(
             clicked -> {
-              TalkBackKeyboardShortcutPreferenceFragment.startKeyPractice();
+              SandFlyKeyboardShortcutPreferenceFragment.startKeyPractice();
               return true;
             });
       }
@@ -73,7 +73,7 @@ public class HelpFragment extends AdvancedSettingFragment {
     // Keyboard practice runs in SandFly, so it can only turn on while SandFly is on.
     Preference keyPractice = findPreference(KEY_PRACTICE_KEY);
     if (keyPractice != null) {
-      keyPractice.setEnabled(TalkBackService.isServiceActive());
+      keyPractice.setEnabled(SandFlyService.isServiceActive());
     }
   }
 

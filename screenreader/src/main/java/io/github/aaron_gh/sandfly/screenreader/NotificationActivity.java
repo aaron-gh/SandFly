@@ -123,7 +123,7 @@ public class NotificationActivity extends FragmentActivity {
     final String url = extras.getString(EXTRA_STRING_WEB_URL_ID, null);
 
     final CharSequence dialogTitle =
-        (titleRes != -1) ? getString(titleRes) : getString(R.string.talkback_title);
+        (titleRes != -1) ? getString(titleRes) : getString(R.string.sandfly_title);
     final CharSequence dialogMessage = (messageRes != -1) ? getString(messageRes) : null;
     final CharSequence acceptButtonText =
         (buttonRes != -1) ? getString(buttonRes) : getString(android.R.string.ok);

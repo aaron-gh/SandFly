@@ -2136,7 +2136,7 @@ public class SpeechControllerImpl implements SpeechController {
       failoverTts.stopAll();
     } else {
       // Stop TTS audio from TalkBack.
-      failoverTts.stopFromTalkBack(holdForPause);
+      failoverTts.stopFromSandFly(holdForPause);
     }
   }
 
@@ -2193,7 +2193,7 @@ public class SpeechControllerImpl implements SpeechController {
     currentFragmentIterator = null;
     // Stopped before the next item starts, which would otherwise queue behind it.
     stopCommandVoice(/* includingOverSpeech= */ false);
-    failoverTts.stopFromTalkBack();
+    failoverTts.stopFromSandFly();
     if (!feedbackQueue.isEmpty()) {
       speakNextItem();
     } else {
@@ -2250,7 +2250,7 @@ public class SpeechControllerImpl implements SpeechController {
   @Override
   public void pause() {
     if (FormFactorUtils.isAndroidXr() && !requestPause) {
-      failoverTts.stopFromTalkBack(/* holdForPause= */ true);
+      failoverTts.stopFromSandFly(/* holdForPause= */ true);
     }
     long delta = SystemClock.uptimeMillis() - feedbackSavedTime;
     // The savedFeedbackQueue was copied for the last interrupted speech content. If the delta
@@ -2259,7 +2259,7 @@ public class SpeechControllerImpl implements SpeechController {
     if (savedFeedbackQueue != null && delta <= SAVED_FEEDBACK_FOR_PAUSE_TIME) {
       currentFeedbackItem = null;
       requestPause = true;
-      failoverTts.stopFromTalkBack(/* holdForPause= */ true);
+      failoverTts.stopFromSandFly(/* holdForPause= */ true);
       // Low-latency speech held at the touch stays held, to carry on mid-word when resumed.
       failoverTts.keepHeldSpeech();
     }
@@ -2763,7 +2763,7 @@ public class SpeechControllerImpl implements SpeechController {
     if (flush) {
       // The speech engine would have stopped what SandFly is saying, and its emoji and language
       // voices, before saying this: the old speech must not play on under the command voice.
-      failoverTts.stopFromTalkBack();
+      failoverTts.stopFromSandFly();
     }
     if (holds) {
       failoverTts.holdScreenForOtherVoice(utteranceId);

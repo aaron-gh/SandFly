@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Տեղաշարժել ձախ</string>
   <string name="overlay_pan_right_button">Տեղաշարժել աջ</string>
   <string name="bd_preferences_title">Բրայլյան էկրան</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Բրայլյան էկրանն օգտագործելու համար նախ միացրեք SandFly-ը</string>
-  <string name="bd_preferences_banner_talkback_off_button">Անցնել SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Բրայլյան էկրանն օգտագործելու համար նախ միացրեք SandFly-ը</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Անցնել SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Բրայլյան էկրանն օգտագործելու համար նախ միացրեք Bluetooth-ը</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Միացնել Bluetooth-ը</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Բրայլյան էկրանն օգտագործելու համար %s հավելվածին անհրաժեշտ է մոտակա սարքերը տեսնելու թույլտվություն</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Անցում տարրերի միջև</string>
   <string name="bd_commands_bindings_category_system_actions_title">Համակարգային գործողություններ</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Հետ գնալ, հիմնական էկրան, ծանուցումներ և այլն</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly-ի գործառույթներ</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly-ի ընտրացանկերը և կարգավորումները</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly-ի գործառույթներ</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly-ի ընտրացանկերը և կարգավորումները</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Բրայլյան կարգավորումներ</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Բրայլյան գրերի լեզու և կարգավորումներ</string>
   <string name="bd_commands_bindings_category_text_editing_title">Տեքստի խմբագրում</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Բացել բոլոր հավելվածների ցանկը</string>
   <string name="bd_cmd_toggle_screen_search">Բացել էկրանից որոնումը</string>
   <string name="bd_cmd_edit_custom_label">Փոփոխել հատուկ պիտակը</string>
-  <string name="bd_cmd_open_talkback_menu">Բացել SandFly-ի ընտրացանկը</string>
+  <string name="bd_cmd_open_sandfly_menu">Բացել SandFly-ի ընտրացանկը</string>
   <string name="bd_cmd_toggle_voice_feedback">Միացնել/անջատել SandFly-ի խոսքը</string>
   <string name="bd_cmd_read_stop">Կանգնեցնել ընթերցումը</string>
-  <string name="bd_cmd_talkback_settings">Բացել SandFly-ի կարգավորումները</string>
+  <string name="bd_cmd_sandfly_settings">Բացել SandFly-ի կարգավորումները</string>
   <string name="bd_cmd_switch_to_next_input_language">Անցնել մուտքագրման հաջորդ լեզվին</string>
   <string name="bd_cmd_switch_to_next_output_language">Անցնել ընթերցման հաջորդ լեզվին</string>
   <string name="bd_cmd_toggle_contracted_mode">Միացնել/անջատել կրճատված ռեժիմը</string>

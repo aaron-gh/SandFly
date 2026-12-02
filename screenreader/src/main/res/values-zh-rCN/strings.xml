@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">开启 SandFly 后，它会为您提供语音反馈，以便您在使用设备时不用看着屏幕。对于盲人和低视力人士而言，这项功能非常实用。\n\n若要使用 SandFly 进行导航，请执行以下操作：\n• 左右滑动以在各项内容之间进行移动\n• 双击以激活某项内容\n• 拖动双指以进行滚动\n\n若要关闭 SandFly，请执行以下操作：\n• 单击开关，您会看到一个外框，双击开关。\n• 在出现确认消息时，单击“确定”，然后再双击“确定”。</string>
-  <string name="talkback_service_html_description"><![CDATA[处于开启状态时，SandFly 会提供语音反馈，这样您无需看屏幕即可使用设备。SandFly 适用于不便查看屏幕的情况或难以看清屏幕的用户。<br><br><b>如何使用 SandFly</b><br>• 左右滑动可在各项内容之间移动<br>• 双击可激活某项内容<br>• 用双指拖动可滚动页面<br><b>如何关闭 SandFly</b><br>1. 在“设置”中，单击<b>使用 SandFly</b>。您会看到一个外框。双击。<br>2. 当确认消息出现时，单击<b>停止</b>。您会看到一个外框。双击。]]></string>
-  <string name="talkback_service_summary">通过屏幕阅读器让系统大声朗读内容</string>
-  <string name="talkback_preferences_title">SandFly 设置</string>
+  <string name="sandfly_service_description">开启 SandFly 后，它会为您提供语音反馈，以便您在使用设备时不用看着屏幕。对于盲人和低视力人士而言，这项功能非常实用。\n\n若要使用 SandFly 进行导航，请执行以下操作：\n• 左右滑动以在各项内容之间进行移动\n• 双击以激活某项内容\n• 拖动双指以进行滚动\n\n若要关闭 SandFly，请执行以下操作：\n• 单击开关，您会看到一个外框，双击开关。\n• 在出现确认消息时，单击“确定”，然后再双击“确定”。</string>
+  <string name="sandfly_service_html_description"><![CDATA[处于开启状态时，SandFly 会提供语音反馈，这样您无需看屏幕即可使用设备。SandFly 适用于不便查看屏幕的情况或难以看清屏幕的用户。<br><br><b>如何使用 SandFly</b><br>• 左右滑动可在各项内容之间移动<br>• 双击可激活某项内容<br>• 用双指拖动可滚动页面<br><b>如何关闭 SandFly</b><br>1. 在“设置”中，单击<b>使用 SandFly</b>。您会看到一个外框。双击。<br>2. 当确认消息出现时，单击<b>停止</b>。您会看到一个外框。双击。]]></string>
+  <string name="sandfly_service_summary">通过屏幕阅读器让系统大声朗读内容</string>
+  <string name="sandfly_preferences_title">SandFly 设置</string>
   <string name="tts_preferences_title">文字转语音</string>
   <string name="language_options">语言</string>
   <string name="spoken_language">使用的语言</string>
   <string name="actions">操作</string>
   <string name="system_actions">系统操作</string>
-  <string name="talkback_preferences_subtitle">版本 %1$s</string>
+  <string name="sandfly_preferences_subtitle">版本 %1$s</string>
   <string name="label_manager_summary_title">管理自定义标签</string>
   <string name="label_manager_package_title">管理 %1$s 的标签</string>
   <string name="manage_label">管理标签</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">高级设置</string>
   <string name="title_pref_show_exit_watermark">显示 SandFly 关闭说明</string>
   <string name="summary_pref_show_exit_watermark">开启 SandFly 时显示关闭方法</string>
-  <string name="talkback_exit_watermark_text">SandFly 已开启。双指长按屏幕 5 秒即可将其关闭。如要停止显示此消息，请用三指单击以打开 SandFly 菜单。</string>
-  <string name="talkback_exit_watermark_hint_text">显示一条表明 SandFly 已开启的横幅。若要关闭 SandFly，请用双指长按屏幕 5 秒。若要移除此横幅，请前往 SandFly 设置。</string>
+  <string name="sandfly_exit_watermark_text">SandFly 已开启。双指长按屏幕 5 秒即可将其关闭。如要停止显示此消息，请用三指单击以打开 SandFly 菜单。</string>
+  <string name="sandfly_exit_watermark_hint_text">显示一条表明 SandFly 已开启的横幅。若要关闭 SandFly，请用双指长按屏幕 5 秒。若要移除此横幅，请前往 SandFly 设置。</string>
   <string name="reset_gesture_settings_title">重置手势设置</string>
   <string name="one_finger_gestures_title">单指</string>
   <string name="one_finger_back_forth_gestures_title">单指来回</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">显示链接列表</string>
   <string name="keycombo_menu_other_show_control_list">显示控件列表</string>
   <string name="keycombo_menu_other_show_table_list">显示表格列表</string>
-  <string name="keycombo_menu_other_talkback_context_menu">显示 SandFly 菜单</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">显示 SandFly 菜单</string>
   <string name="keycombo_menu_other_custom_actions">显示操作</string>
   <string name="keycombo_menu_other_language_options">显示已安装的语言</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">复制最后说出的词组</string>
   <string name="keycombo_menu_other_open_tts_settings">打开文字转语音设置</string>
-  <string name="keycombo_menu_other_open_talkback_settings">开启 SandFly 设置</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">开启 SandFly 设置</string>
   <string name="keycombo_menu_other_report_issue">发送反馈</string>
   <string name="keycombo_menu_other_cycle_typing_echo">循环输入语音提示</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">显示键盘快捷键列表</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">元素描述顺序</string>
   <string name="pref_time_feedback_format_title">时间格式</string>
   <string name="title_pref_latency_reduction">缩短延迟时间</string>
-  <string name="talkback_latency_reduction_summary">让 SandFly 在你触摸屏幕后更快响应</string>
+  <string name="sandfly_latency_reduction_summary">让 SandFly 在你触摸屏幕后更快响应</string>
   <string name="summary_pref_intonation">以较高的音调读出删除的字母</string>
   <string name="title_pref_brailledisplay">盲文显示屏</string>
   <string name="title_pref_brailleime">盲文键盘</string>
@@ -314,8 +314,8 @@
   <string name="title_pref_typing_long_tap_duration">输入时“长按”操作的延迟时间</string>
   <string name="title_pref_touch_explore_timeout">输入焦点延迟</string>
   <string name="title_pref_touch_focus_timeout">焦点延迟</string>
-  <string name="title_pref_talkback_gesture_detection">在 SandFly 中处理手势</string>
-  <string name="toast_pref_talkback_gesture_detection">请关闭 SandFly，然后再次开启，即可激活此设置。</string>
+  <string name="title_pref_sandfly_gesture_detection">在 SandFly 中处理手势</string>
+  <string name="toast_pref_sandfly_gesture_detection">请关闭 SandFly，然后再次开启，即可激活此设置。</string>
   <string name="title_pref_auto_image_captioning">自动描述</string>
   <string name="title_pref_gemini_settings">Gemini 设置</string>
   <string name="title_pref_gemini_enabled">Gemini 语音指令</string>
@@ -380,7 +380,7 @@
   <string name="shortcut_notifications">通知</string>
   <string name="shortcut_quick_settings">快捷设置</string>
   <string name="shortcut_show_custom_actions">显示自定义操作</string>
-  <string name="shortcut_talkback_breakout">打开 SandFly 菜单</string>
+  <string name="shortcut_sandfly_breakout">打开 SandFly 菜单</string>
   <string name="shortcut_pause_or_resume_feedback">暂停或继续播报语音</string>
   <string name="shortcut_toggle_voice_feedback">开启或关闭语音功能</string>
   <string name="shortcut_read_from_top">从顶部开始朗读</string>
@@ -395,10 +395,10 @@
   <string name="shortcut_perform_click_action">激活</string>
   <string name="shortcut_perform_double_click_action">双击</string>
   <string name="shortcut_perform_long_click_action">长按</string>
-  <string name="talkback_menu_title">SandFly 菜单</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">完成设置或解锁设备后，将有更多菜单选项可供使用</string>
-  <string name="talkback_menu_title_content_description">SandFly 菜单。右滑即可探索 SandFly 菜单中的选项。\n\n若要返回到教程，请使用双指从屏幕边缘左右滑动。</string>
+  <string name="sandfly_menu_title">SandFly 菜单</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">完成设置或解锁设备后，将有更多菜单选项可供使用</string>
+  <string name="sandfly_menu_title_content_description">SandFly 菜单。右滑即可探索 SandFly 菜单中的选项。\n\n若要返回到教程，请使用双指从屏幕边缘左右滑动。</string>
   <string name="shortcut_show_language_options">更改使用的语言</string>
   <string name="shortcut_select_next_setting">下一个朗读控件</string>
   <string name="shortcut_select_previous_setting">上一个朗读控件</string>
@@ -476,7 +476,7 @@
   <string name="title_show_screen_search">屏幕搜索</string>
   <string name="title_show_voice_commands">语音指令</string>
   <string name="title_show_keyboard_shortcuts">键盘快捷键</string>
-  <string name="talkback_show_talkback_settings">SandFly 设置</string>
+  <string name="sandfly_show_sandfly_settings">SandFly 设置</string>
   <string name="title_show_braille_display_settings">盲文显示屏设置</string>
   <string name="title_granularity_default">默认导航</string>
   <string name="title_action_dismiss">关闭</string>
@@ -503,7 +503,7 @@
   <string name="summary_show_hide_screen">隐藏屏幕内容，这样在公共场合时，他人便无法看到您的屏幕画面。如果已隐藏屏幕内容，则可将其恢复为正常状态。</string>
   <string name="summary_control_speak_time">更改是否在您开启屏幕时播报时间</string>
   <string name="summary_show_keyboard_shortcuts_preferences">打开键盘快捷键列表</string>
-  <string name="summary_talkback_preferences">打开 SandFly 设置</string>
+  <string name="summary_sandfly_preferences">打开 SandFly 设置</string>
   <string name="summary_braile_display_preferences">打开盲文显示屏设置</string>
   <string name="summary_system_actions">依次转到“所有应用”和“快捷设置”部分</string>
   <string name="summary_tts_settings">打开文字转语音设置</string>
@@ -777,7 +777,7 @@
   <string name="message_pref_touch_focus_latency">延迟越短，SandFly 在您触摸屏幕后就会越快开始朗读</string>
   <string name="message_pref_typing_method_prefix">如需尽可能缩短输入延迟时间，请选择“用手指长按要选择的任意键，然后松开手指”</string>
   <string name="message_pref_typing_method_postfix">您也可以随时使用分开点击功能进行输入。操作方法是：用单指长按要选择的任意键，然后用另一根手指单击屏幕。</string>
-  <string name="title_pref_talkback_speech_rate">语速</string>
+  <string name="title_pref_sandfly_speech_rate">语速</string>
   <string name="title_pref_selector_adjustable_widget_slider">调整滑块</string>
   <string name="title_pref_selector_typo_granularity">校对</string>
   <string name="hint_no_typo_found">没有发现拼写错误。</string>
@@ -818,8 +818,8 @@
   <string name="screen_search_hint_type_search_links">在链接中搜索</string>
   <string name="screen_search_hint_type_search_controls">在控件中搜索</string>
   <string name="screen_search_hint_type_search_tables">在表格中搜索</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly 的通知渠道</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly 的通知渠道</string>
   <string name="speech_pitch_maximum">最高音调</string>
   <string name="speech_pitch_minimum">最低音调</string>
   <string name="reset_speech_rate_and_pitch">重置语速和音调</string>
@@ -859,12 +859,12 @@
   <string name="tv_training_remote_step_summary">您可以使用遥控器顶部的圆形方向按钮，在屏幕上到处移动。如要选择项目，请按遥控器顶部方向按钮的中心。\n\n在左边的第二排中，您会找到返回按钮。在右边，您会找到语音助理按钮。\n\n在左边的第三排中，您会找到主屏幕按钮。右边是静音按钮。\n\n在左边的第四排中，您会找到 YouTube 快捷键。右边是 Netflix 快捷键。\n\n在最后一排中，有两个小按钮。左边是电源按钮。按右边按钮会打开电视的输入源菜单。\n\n音量按钮位于遥控器的右侧。\n\n按“选择”按钮即可继续。</string>
   <string name="tv_training_shortcut_step_title">SandFly 快捷方式</string>
   <string name="tv_training_shortcut_step_summary">要通过快捷键使用 SandFly，请同时长按向下按钮和返回按钮，并保持 3 秒。此操作会开启或关闭 SandFly。\n\n您还可以在电视设置中找到此快捷方式。\n\n按“选择”按钮即可继续。</string>
-  <string name="new_feature_in_talkback_title">SandFly 中的新功能</string>
+  <string name="new_feature_in_sandfly_title">SandFly 中的新功能</string>
   <string name="exit_tutorial_title">已查看完毕？</string>
   <string name="exit_tutorial_content">您可以随时在 SandFly 设置中返回本教程。</string>
   <string name="exit_onboarding_content">您随时可以回到 SandFly 设置中查看新功能。</string>
   <string name="keep_reviewing_tutorial_button">继续查看</string>
-  <string name="welcome_to_updated_talkback_title">欢迎使用新版 SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">欢迎使用新版 SandFly</string>
   <string name="navigation_heading">导航</string>
   <string name="setting_selector_heading">朗读控件</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">如需在视频或音乐应用中暂停或播放媒体，请用双指双击。现在就试试看吧。</string>
@@ -887,8 +887,8 @@
   <string name="new_gesture_notification_content">点击即可了解如何通过新手势更快速地使用 SandFly。</string>
   <string name="dump_node_tree_description">系统已将节点树打印到日志中。</string>
   <string name="report_gesture_description">这些是您最近做过的手势，请报告出错的手势以及该手势应执行的操作。</string>
-  <string name="update_welcome_talkback_16.1">此 SandFly 更新引入了以下改进：将“描述屏幕内容”功能扩展到更多语言；进行了其他质量优化，让 SandFly 用起来更简单。\n\n接下来的几个界面将为您详细介绍这些更改。\n\n之后，您可以依次前往“SandFly 设置”&gt;“SandFly 中的新功能”，查看这些信息。</string>
-  <string name="update_welcome_talkback_16.1_tts">此 SandFly 更新引入了以下改进：将“描述屏幕内容”功能扩展到更多语言；进行了其他质量优化，让 SandFly 用起来更简单。\n\n接下来的几个界面将为您详细介绍这些更改。\n\n之后，您可以依次前往“SandFly 设置”和“SandFly 中的新功能”，查看这些信息。</string>
+  <string name="update_welcome_sandfly_16.1">此 SandFly 更新引入了以下改进：将“描述屏幕内容”功能扩展到更多语言；进行了其他质量优化，让 SandFly 用起来更简单。\n\n接下来的几个界面将为您详细介绍这些更改。\n\n之后，您可以依次前往“SandFly 设置”&gt;“SandFly 中的新功能”，查看这些信息。</string>
+  <string name="update_welcome_sandfly_16.1_tts">此 SandFly 更新引入了以下改进：将“描述屏幕内容”功能扩展到更多语言；进行了其他质量优化，让 SandFly 用起来更简单。\n\n接下来的几个界面将为您详细介绍这些更改。\n\n之后，您可以依次前往“SandFly 设置”和“SandFly 中的新功能”，查看这些信息。</string>
   <string name="shortcut_for_dictation_title">“语音输入”快捷方式</string>
   <string name="shortcut_for_dictation_content">使用 Gboard 时，您现在只需用双指双击，即可开始或停止语音输入。
 &lt;br&gt;
@@ -912,8 +912,8 @@
 &lt;br&gt;
 &lt;br&gt;颜色可以缤纷多彩，呈现生动活泼的画面；
 &lt;br&gt;从&lt;font color=\"#db372d\"&gt;火红&lt;/font&gt;到&lt;font color=\"#128937\"&gt;翠绿&lt;/font&gt;，色彩变化万千。</string>
-  <string name="update_welcome_talkback_16.2">本次 SandFly 更新带来了以下改进：为实体键盘新增了“增强型按键映射”；支持播报文字格式；重新设计了设置界面布局；还有其他多项改进，让 SandFly 更易于使用。\n\n接下来的几个画面将详细介绍这些变化。\n\n此后如需查看这些信息，可以依次前往“SandFly 设置”&gt;“SandFly 中的新功能”。</string>
-  <string name="update_welcome_talkback_16.2_tts">本次 SandFly 更新带来了以下改进：为实体键盘新增了“增强型按键映射”；支持播报文字格式；重新设计了设置界面布局；还有其他多项改进，让 SandFly 更易于使用。\n\n接下来的几个画面将详细介绍这些变化。\n\n此后如需查看这些信息，可以依次前往“SandFly 设置”和“SandFly 中的新功能”。</string>
+  <string name="update_welcome_sandfly_16.2">本次 SandFly 更新带来了以下改进：为实体键盘新增了“增强型按键映射”；支持播报文字格式；重新设计了设置界面布局；还有其他多项改进，让 SandFly 更易于使用。\n\n接下来的几个画面将详细介绍这些变化。\n\n此后如需查看这些信息，可以依次前往“SandFly 设置”&gt;“SandFly 中的新功能”。</string>
+  <string name="update_welcome_sandfly_16.2_tts">本次 SandFly 更新带来了以下改进：为实体键盘新增了“增强型按键映射”；支持播报文字格式；重新设计了设置界面布局；还有其他多项改进，让 SandFly 更易于使用。\n\n接下来的几个画面将详细介绍这些变化。\n\n此后如需查看这些信息，可以依次前往“SandFly 设置”和“SandFly 中的新功能”。</string>
   <string name="new_settings_layout_title">新的设置界面布局</string>
   <string name="new_settings_layout_text">更新了设置群组，更便于找到所需功能。还增加了新的设置类别，例如键盘设置。</string>
   <string name="split_tap_everywhere_title">任何位置都能分开点击</string>
@@ -927,15 +927,15 @@
   <string name="keyboard_tutorial_title">键盘教程</string>
   <string name="keyboard_tutorial_text">SandFly 现在提供了键盘教程，介绍如何使用实体键盘的增强型按键映射的键盘快捷键和命令。如需访问该教程，请依次前往：<xliff:g id="settings_path">%1$s</xliff:g>。</string>
   <string name="tutorial_entry_point_title">教程</string>
-  <string name="welcome_to_talkback_title">欢迎使用 SandFly</string>
-  <string name="talkback_is_on">SandFly 已开启</string>
-  <string name="talkback_turn_off_description">SandFly 会大声朗读屏幕上显示的内容，并改变导航功能在设备上的运作方式。如需关闭此功能，请点击“关闭 SandFly”两次。</string>
-  <string name="turn_off_talkback">关闭 SandFly</string>
+  <string name="welcome_to_sandfly_title">欢迎使用 SandFly</string>
+  <string name="sandfly_is_on">SandFly 已开启</string>
+  <string name="sandfly_turn_off_description">SandFly 会大声朗读屏幕上显示的内容，并改变导航功能在设备上的运作方式。如需关闭此功能，请点击“关闭 SandFly”两次。</string>
+  <string name="turn_off_sandfly">关闭 SandFly</string>
   <string name="tap_again_to_turn_off">再次点击即可关闭</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly 会大声朗读屏幕上的内容，并改变导航功能在设备上的运作方式。如需关闭该功能，请选择“关闭 SandFly”或点击该功能两次。</string>
-  <string name="welcome_to_talkback_text">SandFly 会提供语音反馈，让您无需看屏幕即可使用设备。SandFly 可为难以看清屏幕的用户提供实用性帮助。\n\n如果您想使用音量键快速开启或关闭 SandFly，可以依次前往“SandFly 设置”&gt;“SandFly 快捷方式”，并设置快捷方式。\n\nSandFly 处于开启状态时，系统会将屏幕上聚焦的内容大声读出来。\n\n右滑会移至下一项内容，左滑会移至上一项内容。\n\n现在，请右滑，找到“下一页”按钮。</string>
-  <string name="welcome_to_talkback_text_tts">SandFly 会提供语音反馈，让您无需看屏幕即可使用设备。SandFly 对于不便查看屏幕或难以看清屏幕的用户而言非常实用。\n\n如果您想使用音量键快速开启或关闭 SandFly，可以依次前往“SandFly 设置”&gt;“SandFly 快捷键”设置快捷键。\n\nSandFly 处于开启状态时，会将屏幕上聚焦的项大声读出来。\n\n右滑会移至下一项内容，左滑会移至上一项内容。\n\n现在，请右滑，找到“下一项”按钮。</string>
-  <string name="welcome_to_talkback_page_idle_announcement">立即右滑找到“继续”按钮</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly 会大声朗读屏幕上的内容，并改变导航功能在设备上的运作方式。如需关闭该功能，请选择“关闭 SandFly”或点击该功能两次。</string>
+  <string name="welcome_to_sandfly_text">SandFly 会提供语音反馈，让您无需看屏幕即可使用设备。SandFly 可为难以看清屏幕的用户提供实用性帮助。\n\n如果您想使用音量键快速开启或关闭 SandFly，可以依次前往“SandFly 设置”&gt;“SandFly 快捷方式”，并设置快捷方式。\n\nSandFly 处于开启状态时，系统会将屏幕上聚焦的内容大声读出来。\n\n右滑会移至下一项内容，左滑会移至上一项内容。\n\n现在，请右滑，找到“下一页”按钮。</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly 会提供语音反馈，让您无需看屏幕即可使用设备。SandFly 对于不便查看屏幕或难以看清屏幕的用户而言非常实用。\n\n如果您想使用音量键快速开启或关闭 SandFly，可以依次前往“SandFly 设置”&gt;“SandFly 快捷键”设置快捷键。\n\nSandFly 处于开启状态时，会将屏幕上聚焦的项大声读出来。\n\n右滑会移至下一项内容，左滑会移至上一项内容。\n\n现在，请右滑，找到“下一项”按钮。</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">立即右滑找到“继续”按钮</string>
   <string name="explore_by_touch_title">拖动手指，探索精彩</string>
   <string name="explore_by_touch_text">您还可以在屏幕上拖动手指，将焦点移到某个项目上。\n\n现在就试试吧：轻触屏幕，向左下角拖动手指，直到您找到“继续”按钮为止。</string>
   <string name="scrolling_title">用双指上下滑动即可滚动页面</string>
@@ -956,13 +956,13 @@
   <string name="adjusting_volume_second_instruction">在长按屏幕同时，按设备侧面的音量调高或调低键</string>
   <string name="adjusting_volume_tail">几秒之后，您会听到调节后的无障碍功能音量。\n\n现在可尝试调节无障碍功能音量。</string>
   <string name="menus_title">使用菜单和控件</string>
-  <string name="menus_talkback_menu_text">SandFly 菜单包含您可能经常会用到的设置和控件。\n\n现在，请三指单击屏幕，打开 SandFly 菜单。</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly 菜单包含您可能经常会用到的设置和控件。\n\n现在，请先向下后向右滑动，打开 SandFly 菜单。</string>
+  <string name="menus_sandfly_menu_text">SandFly 菜单包含您可能经常会用到的设置和控件。\n\n现在，请三指单击屏幕，打开 SandFly 菜单。</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly 菜单包含您可能经常会用到的设置和控件。\n\n现在，请先向下后向右滑动，打开 SandFly 菜单。</string>
   <string name="menus_selector_text">这些快捷方式有助于您快速更改设置，例如从按字符导航切换为按字词导航，或更改 SandFly 的语速。\n\n如要快速更改朗读控件，请用三指左右滑动。\n\n您日后可以在 SandFly 设置中自定义 SandFly 菜单和朗读控件。</string>
   <string name="menus_selector_text_pre_r">这些快捷方式有助于您快速更改设置，例如从按字符导航切换为按字词导航，或更改 SandFly 的语速。\n\n如要快速更改朗读控件，请先向下后向上滑动。\n\n您日后可以在 SandFly 设置中自定义 SandFly 菜单和朗读控件。</string>
   <string name="all_set_title">大功告成！</string>
   <string name="all_set_text">您可以使用 SandFly 了。\n\n现在，您可以继续了解其他主题，也可以随时在 SandFly 设置中复习本教程。</string>
-  <string name="talkback_tutorial_text">右滑，选择一个主题。为了获得最佳体验，在开始使用之前请先开启 SandFly。</string>
+  <string name="sandfly_tutorial_text">右滑，选择一个主题。为了获得最佳体验，在开始使用之前请先开启 SandFly。</string>
   <string name="basic_navigation_link_text">基本导航</string>
   <string name="basic_navigation_link_subtext">在各项内容之间移动、滚动、使用菜单等</string>
   <string name="text_editing_link_text">文本编辑</string>
@@ -1093,17 +1093,17 @@
   <string name="button_3">按钮 3</string>
   <string name="button_4">按钮 4</string>
   <string name="activated_view">已启用%1$s</string>
-  <string name="talkback_inactive_title">SandFly 处于关闭状态</string>
-  <string name="talkback_inactive_warning_message">开启 SandFly 后，此教程的效果最佳。您可以在“设置”中进行此更改。\n\n如果 SandFly 继续保持关闭状态，某些教程内容的运行效果可能不如预期。</string>
+  <string name="sandfly_inactive_title">SandFly 处于关闭状态</string>
+  <string name="sandfly_inactive_warning_message">开启 SandFly 后，此教程的效果最佳。您可以在“设置”中进行此更改。\n\n如果 SandFly 继续保持关闭状态，某些教程内容的运行效果可能不如预期。</string>
   <string name="do_not_show_again_check_box">不再显示</string>
-  <string name="talkback_inactive_warning_positive_button">仍然继续</string>
-  <string name="talkback_inactive_go_to_settings_button">前往“设置”</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">继续学习教程</string>
-  <string name="talkback_inactive_exit_tutorial_button">退出教程</string>
-  <string name="talkback_inactive_not_now_button">以后再说</string>
-  <string name="talkback_inactive_message_practice_gestures">若要练习手势，请先开启 SandFly</string>
-  <string name="talkback_inactive_message_image_description">若要尝试获取图片描述，请先开启 SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">关闭教程</string>
+  <string name="sandfly_inactive_warning_positive_button">仍然继续</string>
+  <string name="sandfly_inactive_go_to_settings_button">前往“设置”</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">继续学习教程</string>
+  <string name="sandfly_inactive_exit_tutorial_button">退出教程</string>
+  <string name="sandfly_inactive_not_now_button">以后再说</string>
+  <string name="sandfly_inactive_message_practice_gestures">若要练习手势，请先开启 SandFly</string>
+  <string name="sandfly_inactive_message_image_description">若要尝试获取图片描述，请先开启 SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">关闭教程</string>
   <string name="wear_training_welcome_paragraph">开启 SandFly 后，它会朗读屏幕上聚焦的项。\n\n右滑可以移至下一项；左滑可以移至上一项。\n\n现在，请右滑，直到找到“继续”按钮。</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">用 %1$d 根手指上下滑动。</string>
   <string name="wear_training_go_back_title">返回</string>
@@ -1114,8 +1114,8 @@
   <string name="wear_training_volume_up_text">向右再上滑</string>
   <string name="wear_training_volume_down_title">调低音量</string>
   <string name="wear_training_volume_down_text">向右然后下滑</string>
-  <string name="wear_training_open_talkback_menu_title">打开 SandFly 菜单</string>
-  <string name="wear_training_open_talkback_menu_text">若要打开您可能经常使用的设置和控件，请先向下后向右滑动</string>
+  <string name="wear_training_open_sandfly_menu_title">打开 SandFly 菜单</string>
+  <string name="wear_training_open_sandfly_menu_text">若要打开您可能经常使用的设置和控件，请先向下后向右滑动</string>
   <string name="wear_training_typing_title">输入</string>
   <string name="wear_training_typing_text1">若要使用键盘输入内容，请在键盘上移动手指。当听到想要输入的字母时，松开手指。</string>
   <string name="wear_training_typing_text2">如需隐藏键盘并检查输入内容，请用双指从屏幕顶部下滑。</string>
@@ -1300,12 +1300,12 @@
   <string name="title_smart_browse_mode">智能浏览模式</string>
   <string name="summary_smart_browse_mode">根据当前所在的项目自动开启或关闭浏览模式。系统还会自动同步输入焦点与 SandFly 焦点。</string>
   <string name="typing_echo_change_visual_feedback">实体键盘语音提示：%1$s</string>
-  <string name="talkback_turn_off_title">要关闭 SandFly 吗？</string>
-  <string name="talkback_turn_off_button">关闭</string>
-  <string name="talkback_keep_on_button">保持开启状态</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">要关闭 SandFly 吗？</string>
+  <string name="sandfly_turn_off_button">关闭</string>
+  <string name="sandfly_keep_on_button">保持开启状态</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">关闭</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
 
 
     <!--The human-readable name of this service. Do not translate. -->
@@ -2380,7 +2380,7 @@
     <string name="navigation_settings_link_tts">“SandFly 设置”和“导航”</string>
     <string name="shortcut_reserved_for_vibration_watch">已在“手势”中为 Vibration Watch 保留</string>
     <string name="speech_control_ask_text">它可以用你的 SandFly 语音朗读文本。你可以依次前往“设置”、“语音”和“允许其他应用朗读”更改此项。</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly 已开启。双指长按屏幕 5 秒即可将其关闭。如要停止显示此消息，请关闭“SandFly 设置”&gt;“暂停和关闭”&gt;“显示 SandFly 关闭说明”。</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly 已开启。双指长按屏幕 5 秒即可将其关闭。如要停止显示此消息，请关闭“SandFly 设置”&gt;“暂停和关闭”&gt;“显示 SandFly 关闭说明”。</string>
     <string name="tutorial_link">“SandFly 设置”&gt;“帮助和反馈”&gt;“SandFly 教程”</string>
     <string name="tutorial_link_tts">“SandFly 设置”、“帮助和反馈”和“SandFly 教程”</string>
   <string name="shortcut_add_to_clipboard">添加到剪贴板</string>

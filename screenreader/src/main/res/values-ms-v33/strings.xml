@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="talkback_service_intro">SandFly menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti anda tanpa melihat skrin. SandFly dapat membantu orang yang mengalami kesukaran melihat skrin.</string>
-  <string name="talkback_service_html_description"><![CDATA[<b>Cara menggunakan SandFly</b><br>• Leret ke kanan atau ke kiri untuk beralih antara item<br>• Ketik dua kali untuk mengaktifkan item<br>• Seret 2 jari untuk menatal skrin<br><br><b>Cara mematikan SandFly</b><br>1. Dalam Tetapan, ketik <b>Gunakan SandFly</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.<br>2. Pada mesej pengesahan, ketik <b>Berhenti</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.]]></string>
+  <string name="sandfly_service_intro">SandFly menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti anda tanpa melihat skrin. SandFly dapat membantu orang yang mengalami kesukaran melihat skrin.</string>
+  <string name="sandfly_service_html_description"><![CDATA[<b>Cara menggunakan SandFly</b><br>• Leret ke kanan atau ke kiri untuk beralih antara item<br>• Ketik dua kali untuk mengaktifkan item<br>• Seret 2 jari untuk menatal skrin<br><br><b>Cara mematikan SandFly</b><br>1. Dalam Tetapan, ketik <b>Gunakan SandFly</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.<br>2. Pada mesej pengesahan, ketik <b>Berhenti</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.]]></string>
 </resources>

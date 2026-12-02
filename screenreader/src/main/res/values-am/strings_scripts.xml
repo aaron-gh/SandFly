@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">ስክሪፕቶችን ለመጻፍ በማያ ገፅ ላይ ያሉ ሁሉንም ንጥሎች እንደ ጽሑፍ ቅዳ</string>
     <string name="script_inspect_clip_label">የንጥል ዝርዝሮች</string>
     <string name="summary_inspect_item_menu">ስክሪፕቶችን እና ማክሮዎችን ለመጻፍ፣ ላይ የነበሩበትን ንጥል ዝርዝሮች አሳይ</string>
-    <string name="script_keys_backtalk_modifier">የSandFly መቀየሪያ</string>
+    <string name="script_keys_sandfly_modifier">የSandFly መቀየሪያ</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>፣ ከዚያ <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">ትዕዛዞች</string>
     <string name="script_commands_summary">የሚሠራ ስክሪፕት የእጅ ምልክቶች እና ቁልፎች ከSandFly በፊት ይመጣሉ። የSandFlyን ለማቆየት አንዱን ያጥፉ።</string>

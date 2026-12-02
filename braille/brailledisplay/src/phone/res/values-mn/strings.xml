@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Зүүн тийш чиглүүл</string>
   <string name="overlay_pan_right_button">Баруун тийш чиглүүл</string>
   <string name="bd_preferences_title">Брайл дэлгэц</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Брайл дэлгэц ашиглахын тулд эхлээд SandFly-г асаана уу</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly руу очих</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Брайл дэлгэц ашиглахын тулд эхлээд SandFly-г асаана уу</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly руу очих</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Брайл дэлгэц ашиглахын тулд эхлээд Bluetooth-г асаана уу</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Bluetooth-г асаах</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Брайл дэлгэцийг ашиглахын тулд %s ойролцоох төхөөрөмжүүдэд хандах шаардлагатай</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Зүйлс хооронд шилжих</string>
   <string name="bd_commands_bindings_category_system_actions_title">Системийн үйлдлүүд</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Буцах, нүүр, мэдэгдэл болон бусад</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly-н онцлогууд</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly цэс болон тохиргоо</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly-н онцлогууд</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly цэс болон тохиргоо</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Брайлын тохиргоо</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Брайлын хэл болон тохиргоо</string>
   <string name="bd_commands_bindings_category_text_editing_title">Текст засах</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Бүх аппыг нээ</string>
   <string name="bd_cmd_toggle_screen_search">Дэлгэцийн хайлтыг нээх</string>
   <string name="bd_cmd_edit_custom_label">Захиалгат шошгыг зас</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly цэсийг нээ</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly цэсийг нээ</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly-н яриаг асаах болон унтраах</string>
   <string name="bd_cmd_read_stop">Уншихыг зогсоох</string>
-  <string name="bd_cmd_talkback_settings">SandFly-н тохиргоог нээх</string>
+  <string name="bd_cmd_sandfly_settings">SandFly-н тохиргоог нээх</string>
   <string name="bd_cmd_switch_to_next_input_language">Дараагийн бичих хэл рүү сэлгэх</string>
   <string name="bd_cmd_switch_to_next_output_language">Дараагийн унших хэл рүү сэлгэх</string>
   <string name="bd_cmd_toggle_contracted_mode">Гэрээт болон гэрээгүй хооронд шилжих</string>

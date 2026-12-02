@@ -18,7 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.preference.base;
 import io.github.aaron_gh.sandfly.screenreader.R;
 
 /** Panel holding a set of text formatting details preferences. */
-public class TextFormattingDetailFragment extends TalkbackBaseFragment {
+public class TextFormattingDetailFragment extends SandFlyBaseFragment {
 
   public TextFormattingDetailFragment() {
     super(R.xml.text_formatting_detail_preferences);

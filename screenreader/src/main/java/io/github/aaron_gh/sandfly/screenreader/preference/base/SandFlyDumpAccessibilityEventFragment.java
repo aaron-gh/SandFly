@@ -37,7 +37,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Fragment used to display TalkBack's dump events preferences. */
-public class TalkBackDumpAccessibilityEventFragment extends TalkbackBaseFragment {
+public class SandFlyDumpAccessibilityEventFragment extends SandFlyBaseFragment {
 
   private final List<EventDumperSwitchPreference> switchPreferences = new ArrayList<>();
 

@@ -162,10 +162,10 @@ object KeyboardPhoneSingleKeyKeymap : KeymapDefaults() {
       put(R.string.keycombo_shortcut_global_home, plain(SHIFT, KeyEvent.KEYCODE_DEL))
       put(R.string.keycombo_shortcut_global_notifications, plain(NONE, KeyEvent.KEYCODE_N))
       put(R.string.keycombo_shortcut_global_recents, plain(SHIFT, KeyEvent.KEYCODE_N))
-      put(R.string.keycombo_shortcut_other_talkback_context_menu, plain(NONE, KeyEvent.KEYCODE_M))
+      put(R.string.keycombo_shortcut_other_sandfly_context_menu, plain(NONE, KeyEvent.KEYCODE_M))
       put(R.string.keycombo_shortcut_other_custom_actions, plain(SHIFT, KeyEvent.KEYCODE_M))
       put(R.string.keycombo_shortcut_other_toggle_search, plain(NONE, KeyEvent.KEYCODE_S))
-      put(R.string.keycombo_shortcut_other_open_talkback_settings, plain(SHIFT, KeyEvent.KEYCODE_S))
+      put(R.string.keycombo_shortcut_other_open_sandfly_settings, plain(SHIFT, KeyEvent.KEYCODE_S))
 
       // Reading.
       put(R.string.keycombo_shortcut_other_read_from_cursor_item, plain(NONE, KeyEvent.KEYCODE_R))

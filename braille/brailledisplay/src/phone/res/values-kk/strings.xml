@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Солға бұру</string>
   <string name="overlay_pan_right_button">Оңға бұру</string>
   <string name="bd_preferences_title">Брайль дисплейі</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Брайль дисплейін пайдалану үшін алдымен SandFly функциясын қосыңыз</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly функциясына өту</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Брайль дисплейін пайдалану үшін алдымен SandFly функциясын қосыңыз</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly функциясына өту</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Брайль дисплейін пайдалану үшін алдымен Bluetooth-ты қосыңыз</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Bluetooth-ты қосу</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Брайль дисплейін пайдалану үшін %s қолданбасына маңайдағы құрылғыларды пайдалану рұқсаты керек</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Элементтер арасында жылжу</string>
   <string name="bd_commands_bindings_category_system_actions_title">Жүйе әрекеттері</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Артқа, негізгі экран, хабарландырулар және басқалар</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly функциялары</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly мәзірлері мен параметрлері</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly функциялары</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly мәзірлері мен параметрлері</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Брайль параметрлері</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Брайль тілі және параметрлері</string>
   <string name="bd_commands_bindings_category_text_editing_title">Мәтін өңдеу</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Барлық қолданбаны ашу</string>
   <string name="bd_cmd_toggle_screen_search">Экраннан іздеу функциясын ашу</string>
   <string name="bd_cmd_edit_custom_label">Арнаулы белгіні өзгерту</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly мәзірін ашу</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly мәзірін ашу</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly-тің дыбыстауын қосу не өшіру</string>
   <string name="bd_cmd_read_stop">Оқуды тоқтату</string>
-  <string name="bd_cmd_talkback_settings">SandFly параметрлерін ашу</string>
+  <string name="bd_cmd_sandfly_settings">SandFly параметрлерін ашу</string>
   <string name="bd_cmd_switch_to_next_input_language">Келесі теру тіліне ауысу</string>
   <string name="bd_cmd_switch_to_next_output_language">Келесі оқу тіліне ауысу</string>
   <string name="bd_cmd_toggle_contracted_mode">Қысқартылған және қысқартылмаған қаріп арасында ауысу</string>

@@ -53,7 +53,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
@@ -988,7 +988,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   public CharSequence getGestureStringForNodeActions() {
     if (inputModeTracker.getInputMode() == INPUT_MODE_KEYBOARD) {
       @Nullable CharSequence keyCombo =
-          getKeyComboStringRepresentation(R.string.keycombo_shortcut_other_talkback_context_menu);
+          getKeyComboStringRepresentation(R.string.keycombo_shortcut_other_sandfly_context_menu);
       if (!TextUtils.isEmpty(keyCombo)) {
         return keyCombo;
       }
@@ -1215,7 +1215,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
       case GLOBAL_ENABLE_USAGE_HINT -> getUsageHintEnabled();
       case GLOBAL_HAS_READING_MENU_ACTION_SETTING ->
           selectorController != null && selectorController.isSettingAvailable(Setting.ACTIONS);
-      case GLOBAL_SUPPORT_TEXT_SUGGESTION -> TalkbackFeatureSupport.supportTextSuggestion();
+      case GLOBAL_SUPPORT_TEXT_SUGGESTION -> SandFlyFeatureSupport.supportTextSuggestion();
       // Windows
       case WINDOWS_IS_SPLIT_SCREEN_MODE -> isSplitScreenMode();
       // Focus

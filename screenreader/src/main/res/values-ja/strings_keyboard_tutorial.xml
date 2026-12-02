@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_keyboard_tutorial_text">このチュートリアルは、多数の新しいコマンドを含む [拡張キーマップ] 向けです。キーマップを選択するには、[SandFly の設定] &gt; [キーボード ショートカット] に移動します。\n\nAction + 右矢印を押してトピックを選択します。始める前に SandFly をオンにしておくことをおすすめします。</string>
+  <string name="sandfly_keyboard_tutorial_text">このチュートリアルは、多数の新しいコマンドを含む [拡張キーマップ] 向けです。キーマップを選択するには、[SandFly の設定] &gt; [キーボード ショートカット] に移動します。\n\nAction + 右矢印を押してトピックを選択します。始める前に SandFly をオンにしておくことをおすすめします。</string>
   <string name="basic_interaction_link_text">基本的な操作</string>
   <string name="basic_interaction_link_subtext">項目間の移動、行単位の読み上げ、メニューの使用などを行えます</string>
   <string name="browse_mode_link_text">ブラウズモード</string>
@@ -11,8 +11,8 @@
   <string name="image_descriptions_link_subtext">画像の説明を聞いてみる</string>
   <string name="keyboard_shortcuts_link_text">キーボード ショートカットの練習</string>
   <string name="keyboard_shortcuts_link_subtext">キーを押したり、キーを組み合わせて押したりして、その機能を確認しましょう</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_page_text">SandFly から音声フィードバックが出力されるので、画面を見ずにデバイスを使用できます。SandFly は目の不自由な方に役立つ機能です。SandFly が ON の場合、画面上のフォーカスのある項目が読み上げられます。\n\nまず、キーボードに慣れましょう。Action キーは Windows キーで、左の Alt キーの隣にあります。Apple のキーボードでは、スペースバーの隣にある command キーです。矢印キーはキーボードの右下にあります。Action+右矢印キーを押すと、次の項目に移動します。</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_next_item_text">これが次の項目です。前の項目に戻るには、Action+左矢印キーを押します。\n\nボタンなどの操作可能な項目に移動した場合は、Action+Space キーを押すとその項目が有効になります。[次へ] ボタンを見つけて、チュートリアルを続けましょう。</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_page_text">SandFly から音声フィードバックが出力されるので、画面を見ずにデバイスを使用できます。SandFly は目の不自由な方に役立つ機能です。SandFly が ON の場合、画面上のフォーカスのある項目が読み上げられます。\n\nまず、キーボードに慣れましょう。Action キーは Windows キーで、左の Alt キーの隣にあります。Apple のキーボードでは、スペースバーの隣にある command キーです。矢印キーはキーボードの右下にあります。Action+右矢印キーを押すと、次の項目に移動します。</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_next_item_text">これが次の項目です。前の項目に戻るには、Action+左矢印キーを押します。\n\nボタンなどの操作可能な項目に移動した場合は、Action+Space キーを押すとその項目が有効になります。[次へ] ボタンを見つけて、チュートリアルを続けましょう。</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_title">文字単位、単語単位、段落単位での読み上げ</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_text">1 文字ずつテキストを読み上げることもできます。\n\nこの機能には、読み上げコントロールのナビゲーションを使用できます。「文字」という音声が流れるまで、Action+Shift+右矢印または左矢印キーを押します。\n\n次に、Action+上矢印キーを押すと、操作フォーカスが前の文字に戻ります。Action+下矢印キーを押すと、操作フォーカスが次の文字に移動します。\n\nでは、やってみましょう。Action+Shift+右矢印または左矢印キーを使用して、単語単位、行単位、段落単位での読み上げに切り替えることもできます。</string>
   <string name="keyboard_tutorial_system_navigation_page_title">システム ナビゲーション</string>

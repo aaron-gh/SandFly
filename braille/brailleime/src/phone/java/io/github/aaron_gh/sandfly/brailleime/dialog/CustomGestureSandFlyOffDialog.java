@@ -7,7 +7,7 @@ import io.github.aaron_gh.sandfly.brailleime.R;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 
 /** Custom braille keyboard when TalkBack is off dialog. */
-public class CustomGestureTalkBackOffDialog extends CommonDialog {
+public class CustomGestureSandFlyOffDialog extends CommonDialog {
 
   /** A callback to notify its client. */
   public interface ButtonClickListener {
@@ -17,7 +17,7 @@ public class CustomGestureTalkBackOffDialog extends CommonDialog {
   private final Context context;
   private final ButtonClickListener callback;
 
-  public CustomGestureTalkBackOffDialog(Context context, ButtonClickListener callback) {
+  public CustomGestureSandFlyOffDialog(Context context, ButtonClickListener callback) {
     this.context = context;
     this.callback = callback;
   }
@@ -27,10 +27,10 @@ public class CustomGestureTalkBackOffDialog extends CommonDialog {
     A11yAlertDialogWrapper.Builder dialogBuilder =
         A11yAlertDialogWrapper.materialDialogBuilder(
                 new ContextThemeWrapper(context, R.style.A11yAlertDialogCustomViewTheme))
-            .setTitle(R.string.talkback_off_custom_gestures_dialog_title)
-            .setMessage(R.string.talkback_off_custom_gestures_dialog_message)
+            .setTitle(R.string.sandfly_off_custom_gestures_dialog_title)
+            .setMessage(R.string.sandfly_off_custom_gestures_dialog_message)
             .setPositiveButton(
-                R.string.talkback_off_custom_gestures_dialog_positive_button,
+                R.string.sandfly_off_custom_gestures_dialog_positive_button,
                 (dialogInterface, i) -> callback.onLaunchSettings())
             .setNegativeButton(android.R.string.cancel, null);
     return dialogBuilder.create().getDialog();

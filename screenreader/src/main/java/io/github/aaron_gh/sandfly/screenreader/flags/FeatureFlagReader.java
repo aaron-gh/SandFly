@@ -117,7 +117,7 @@ public final class FeatureFlagReader {
     return false;
   }
 
-  public static boolean enableOpenTalkbackSettingsKeyboard(Context context) {
+  public static boolean enableOpenSandFlySettingsKeyboard(Context context) {
     return true;
   }
 
@@ -173,7 +173,7 @@ public final class FeatureFlagReader {
     return true;
   }
 
-  public static boolean enableShowTalkbackKeyboardTutorial(Context context) {
+  public static boolean enableShowSandFlyKeyboardTutorial(Context context) {
     return true;
   }
 
@@ -329,7 +329,7 @@ public final class FeatureFlagReader {
     return true;
   }
 
-  public static boolean useTalkbackGestureDetection(Context context) {
+  public static boolean useSandFlyGestureDetection(Context context) {
     return true;
   }
 

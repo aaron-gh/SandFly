@@ -64,7 +64,7 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
@@ -398,7 +398,7 @@ public final class BrailleHelper implements ScreenReaderActionPerformer {
         return feedbackReturner.returnFeedback(
             Performance.EVENT_ID_UNTRACKED, Feedback.speech(TOGGLE_VOICE_FEEDBACK));
       }
-      case OPEN_TALKBACK_MENU -> {
+      case OPEN_SANDFLY_MENU -> {
         return menuManager.showMenu(CONTEXT, EVENT_ID_UNTRACKED);
       }
       case STOP_READING -> {
@@ -566,7 +566,7 @@ public final class BrailleHelper implements ScreenReaderActionPerformer {
   }
 
   private boolean toggleBrowseMode() {
-    KeyComboManager manager = TalkBackService.getInstance().getKeyComboManager();
+    KeyComboManager manager = SandFlyService.getInstance().getKeyComboManager();
     boolean isBrowseMode = manager.isBrowseModeEnabled();
     // When the user explicitly toggles browse mode, make the speech feedback interruptive.
     manager.setBrowseModeEnabled(!isBrowseMode);

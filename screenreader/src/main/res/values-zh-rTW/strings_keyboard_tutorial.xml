@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_keyboard_tutorial_text">本教學適用於「強化版按鍵對應配置」，其中包含許多新指令。如要選擇此按鍵配置，請前往「SandFly 設定」&gt;「鍵盤快速鍵」。\n\n按下Meta + 向右鍵選擇主題。建議先開啟 SandFly 再開始。</string>
+  <string name="sandfly_keyboard_tutorial_text">本教學適用於「強化版按鍵對應配置」，其中包含許多新指令。如要選擇此按鍵配置，請前往「SandFly 設定」&gt;「鍵盤快速鍵」。\n\n按下Meta + 向右鍵選擇主題。建議先開啟 SandFly 再開始。</string>
   <string name="basic_interaction_link_text">基本操作</string>
   <string name="basic_interaction_link_subtext">在項目間移動、逐行朗讀、使用選單等等</string>
   <string name="browse_mode_link_text">瀏覽模式</string>
@@ -11,8 +11,8 @@
   <string name="image_descriptions_link_subtext">取得圖片描述</string>
   <string name="keyboard_shortcuts_link_text">練習使用鍵盤快速鍵</string>
   <string name="keyboard_shortcuts_link_subtext">按下按鍵和按鍵組合即可瞭解其功能</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_page_text">SandFly 提供互動朗讀功能，因此不必看螢幕就能使用裝置。如果使用者無法看清楚螢幕，SandFly 就能派上用場。SandFly 開啟時，系統會朗讀畫面焦點所在項目。\n\n我們先熟悉鍵盤。快捷操作鍵是 Windows 鍵，位於左側 Alt 鍵旁邊。在 Apple 鍵盤上，快捷操作鍵是 Command 鍵，位於空格鍵旁邊。箭頭鍵位於鍵盤右下方。按下Meta + 向右鍵，即可移至下一個項目。</string>
-  <string name="keyboard_tutorial_welcome_to_talkback_next_item_text">這是下一個項目。如要移至上一個項目，請按下Meta + 向左鍵。\n\n移至按鈕等互動式項目時，按下Meta + 空格鍵即可啟用。找到「下一步」按鈕，繼續教學課程。</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_page_text">SandFly 提供互動朗讀功能，因此不必看螢幕就能使用裝置。如果使用者無法看清楚螢幕，SandFly 就能派上用場。SandFly 開啟時，系統會朗讀畫面焦點所在項目。\n\n我們先熟悉鍵盤。快捷操作鍵是 Windows 鍵，位於左側 Alt 鍵旁邊。在 Apple 鍵盤上，快捷操作鍵是 Command 鍵，位於空格鍵旁邊。箭頭鍵位於鍵盤右下方。按下Meta + 向右鍵，即可移至下一個項目。</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_next_item_text">這是下一個項目。如要移至上一個項目，請按下Meta + 向左鍵。\n\n移至按鈕等互動式項目時，按下Meta + 空格鍵即可啟用。找到「下一步」按鈕，繼續教學課程。</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_title">按「字元」、「字詞」或「段落」讀出文字</string>
   <string name="keyboard_tutorial_chars_words_paragraphs_page_text">有時你或許會想讓系統以字元為單位大聲朗讀文字。\n\n如要這麼做，可以使用朗讀控制項的瀏覽功能。按下Meta + Shift + 向右鍵或向左鍵，直到聽見「字元」為止。\n\n接著，按下Meta + 向上鍵，即可將瀏覽焦點向後移一個字元。按下Meta + 向下鍵，即可將瀏覽焦點向前移一個字元。\n\n現在就試試看吧！你也可以使用Meta + Shift + 向右鍵或向左鍵，選擇要讓系統逐字詞、逐行或逐段讀出文字。</string>
   <string name="keyboard_tutorial_system_navigation_page_title">系統瀏覽</string>

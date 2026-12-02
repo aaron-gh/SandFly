@@ -60,7 +60,7 @@ class CodeSettingTitlesTest {
       .putString(VoiceProfiles.key("3", VoiceProfiles.NAME), "Reading")
       .commit()
     assertEquals(
-      context.getString(R.string.title_pref_talkback_speech_rate) to
+      context.getString(R.string.title_pref_sandfly_speech_rate) to
         listOf("Speech", "Voice profiles", "Reading"),
       CodeSettingTitles.of(context, VoiceProfiles.key("3", VoiceProfiles.RATE), screens),
     )

@@ -35,7 +35,7 @@ import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.MagnificationState;
@@ -69,7 +69,7 @@ public class ProcessorMagnification implements AccessibilityEventListener {
   private final @Nullable MagnificationController magnificationController;
   private final GlobalVariables globalVariables;
   private final Compositor compositor;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
 
   /** Magnification bounds for testing. */
   private Rect testMagBounds = null;
@@ -85,7 +85,7 @@ public class ProcessorMagnification implements AccessibilityEventListener {
       MagnificationController magnificationController,
       GlobalVariables globalVariables,
       Compositor compositor,
-      TalkBackAnalytics analytics,
+      SandFlyAnalytics analytics,
       boolean supportWindowMagnification) {
     this.magnificationController = magnificationController;
     this.globalVariables = globalVariables;

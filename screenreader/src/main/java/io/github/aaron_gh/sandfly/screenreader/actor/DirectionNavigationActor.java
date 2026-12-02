@@ -37,7 +37,7 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.UserInterface;
 import io.github.aaron_gh.sandfly.screenreader.UserInterface.UserInputEventListener;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.UniversalSearchActor;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
@@ -132,7 +132,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
 
   private final AccessibilityService service;
   private final InputModeTracker inputModeTracker;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
   private final CursorGranularityManager cursorGranularityManager;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
   private Pipeline.FeedbackReturner pipeline;
@@ -162,7 +162,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
   public DirectionNavigationActor(
       InputModeTracker inputModeTracker,
       GlobalVariables globalVariables,
-      TalkBackAnalytics analytics,
+      SandFlyAnalytics analytics,
       AccessibilityService service,
       FocusFinder focusFinder,
       ProcessorPhoneticLetters processorPhoneticLetters,
@@ -695,12 +695,12 @@ public class DirectionNavigationActor implements UserInputEventListener {
     cursorGranularityManager.followTo(node, granularity, direction, eventId);
   }
 
-  // Usage: GestureController, Selector, TalkBackService.mKeyComboListener.onComboPerformed()
+  // Usage: GestureController, Selector, SandFlyService.mKeyComboListener.onComboPerformed()
   public boolean nextGranularity(EventId eventId) {
     return adjustGranularity(/* direction= */ 1, eventId);
   }
 
-  // Usage: GestureController, Selector, TalkBackService.mKeyComboListener.onComboPerformed()
+  // Usage: GestureController, Selector, SandFlyService.mKeyComboListener.onComboPerformed()
   public boolean previousGranularity(EventId eventId) {
     return adjustGranularity(/* direction= */ -1, eventId);
   }
@@ -769,7 +769,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
     return cursorGranularityManager.setCurrentGranularityAt(current, granularity, eventId);
   }
 
-  // Usage: ProcessorVolumeStream, RuleGranularity, TalkBackService
+  // Usage: ProcessorVolumeStream, RuleGranularity, SandFlyService
   public CursorGranularity getGranularityAt(AccessibilityNodeInfoCompat node) {
     if (cursorGranularityManager.isLockedToNodeOrEditingNode(node)) {
       return cursorGranularityManager.getCurrentGranularity();

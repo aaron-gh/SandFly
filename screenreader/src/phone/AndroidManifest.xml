@@ -71,7 +71,7 @@
              battery savers that stop background apps leave SandFly running. -->
         <service
             android:name="com.google.android.accessibility.talkback.wallpaper.SandFlyWallpaperService"
-            android:label="@string/talkback_title"
+            android:label="@string/sandfly_title"
             android:exported="true"
             android:permission="android.permission.BIND_WALLPAPER">
             <intent-filter>

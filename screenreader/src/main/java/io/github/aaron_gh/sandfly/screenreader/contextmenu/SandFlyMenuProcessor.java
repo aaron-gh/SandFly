@@ -30,7 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
@@ -70,9 +70,9 @@ import kotlin.Pair;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Configure dynamic menu items on the talkback context menu. */
-public class TalkbackMenuProcessor {
+public class SandFlyMenuProcessor {
 
-  private static final String TAG = "TalkbackMenuProcessor";
+  private static final String TAG = "SandFlyMenuProcessor";
 
   /*
    * Talkback context menu items order
@@ -88,7 +88,7 @@ public class TalkbackMenuProcessor {
    * ORDER_VIBRATION_FEEDBACK = 18;
    * ORDER_SCREEN_SEARCH = 19;
    * ORDER_VOICE_COMMANDS = 21;
-   * ORDER_TALKBACK_SETTINGS = 22;
+   * ORDER_SANDFLY_SETTINGS = 22;
    * ORDER_TTS_SETTINGS = 23;
    * ORDER_BRAILLE_DISPLAY_SETTINGS = 25;
    */
@@ -112,14 +112,14 @@ public class TalkbackMenuProcessor {
   // Shares Verbosity's order.
   private static final int ORDER_KEYBOARD_ECHO = 13;
   private static final int ORDER_SHOW_HIDE_SCREEN = 20;
-  private static final int ORDER_PAUSE_BACKTALK = 21;
+  private static final int ORDER_PAUSE_SANDFLY = 21;
   private static final int ORDER_SYSTEM_ACTIONS = 24;
   private static final int ORDER_INSPECT_ITEM = 26;
   private static final int ORDER_COPY_ITEM_DETAILS = ORDER_INSPECT_ITEM;
   private static final int ORDER_COPY_SCREEN_TREE = ORDER_INSPECT_ITEM;
   private static final int ORDER_TELL_TIME = 27;
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final ActorState actorState;
   private final Pipeline.FeedbackReturner pipeline;
   private final NodeMenuRuleProcessor nodeMenuRuleProcessor;
@@ -128,9 +128,9 @@ public class TalkbackMenuProcessor {
   private final Set<String> wantedShowKeys = new HashSet<>();
   private final Set<Integer> wantedItemIds = new HashSet<>();
 
-  // TODO: Reduces dependency on TalkBackService to dependency on Context.
-  public TalkbackMenuProcessor(
-      TalkBackService service,
+  // TODO: Reduces dependency on SandFlyService to dependency on Context.
+  public SandFlyMenuProcessor(
+      SandFlyService service,
       ActorState actorState,
       Pipeline.FeedbackReturner pipeline,
       NodeMenuRuleProcessor nodeMenuRuleProcessor,
@@ -245,7 +245,7 @@ public class TalkbackMenuProcessor {
     // Show/hide screen
     addDimOrBrightenScreen(menu);
     // Pause Backtalk
-    addPauseBacktalk(menu);
+    addPauseSandFly(menu);
     addTurnOff(menu);
     // Tell time
     addTellingTimeActionMenu(menu, prefs);
@@ -298,11 +298,11 @@ public class TalkbackMenuProcessor {
 
     setMenuItemShowsDialog(
         menu,
-        R.id.pause_backtalk,
+        R.id.pause_sandfly,
         prefs.getBoolean(service.getString(R.string.pref_show_pause_confirmation_dialog), true));
     // Pause once the menu has closed, so closing it does not move focus or speak after the pause.
-    setMenuItemDeferredType(menu, R.id.pause_backtalk, DeferredType.WINDOWS_STABLE);
-    setSkipRefocusAndWindowAnnounce(menu, R.id.pause_backtalk, true);
+    setMenuItemDeferredType(menu, R.id.pause_sandfly, DeferredType.WINDOWS_STABLE);
+    setSkipRefocusAndWindowAnnounce(menu, R.id.pause_sandfly, true);
 
     // The confirmation shows once the menu has closed.
     setMenuItemShowsDialog(menu, R.id.turn_off_sandfly, true);
@@ -466,7 +466,7 @@ public class TalkbackMenuProcessor {
     if (ScreenMonitor.isDeviceLocked(service)
         || !SettingsUtils.allowLinksOutOfSettings(service)
         || !showMenuItem(R.string.pref_show_context_menu_talkback_settings_setting_key)) {
-      menu.removeItem(R.id.talkback_settings);
+      menu.removeItem(R.id.sandfly_settings);
     }
 
     // The history can hold private text, so it isn't shown on the lock screen.
@@ -594,7 +594,7 @@ public class TalkbackMenuProcessor {
       return;
     }
     AccessibilityNodeInfoCompat node = currentNode;
-    nodeMenuRuleProcessor.prepareTalkbackMenuForNode(menu, node, itemId, titleId, itemOrder);
+    nodeMenuRuleProcessor.prepareSandFlyMenuForNode(menu, node, itemId, titleId, itemOrder);
   }
 
   private void addLanguageMenuIfValid(ContextMenu menu) {
@@ -830,8 +830,8 @@ public class TalkbackMenuProcessor {
     }
   }
 
-  private void addPauseBacktalk(ContextMenu menu) {
-    menu.removeItem(R.id.pause_backtalk);
+  private void addPauseSandFly(ContextMenu menu) {
+    menu.removeItem(R.id.pause_sandfly);
 
     // A watch has no volume keys or keyboard to resume with, and the paused notification needs a
     // permission watches rarely grant, so pausing could leave the user without a screen reader. On
@@ -844,7 +844,7 @@ public class TalkbackMenuProcessor {
     }
 
     menu.add(
-        /* groupId= */ 0, R.id.pause_backtalk, ORDER_PAUSE_BACKTALK, R.string.title_pause_backtalk);
+        /* groupId= */ 0, R.id.pause_sandfly, ORDER_PAUSE_SANDFLY, R.string.title_pause_sandfly);
   }
 
   private void addTurnOff(ContextMenu menu) {
@@ -854,7 +854,7 @@ public class TalkbackMenuProcessor {
     }
     // Shares Pause SandFly's order, and is added after it.
     menu.add(
-        /* groupId= */ 0, R.id.turn_off_sandfly, ORDER_PAUSE_BACKTALK, R.string.turn_off_talkback);
+        /* groupId= */ 0, R.id.turn_off_sandfly, ORDER_PAUSE_SANDFLY, R.string.turn_off_sandfly);
   }
 
   private void addTellingTimeActionMenu(ContextMenu menu, SharedPreferences prefs) {

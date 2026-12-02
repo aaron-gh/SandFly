@@ -22,7 +22,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
 import io.github.aaron_gh.sandfly.utils.Filter
@@ -53,7 +53,7 @@ import org.robolectric.util.ReflectionHelpers
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class WebNavigationFirstTest {
-  private lateinit var service: TalkBackService
+  private lateinit var service: SandFlyService
   private lateinit var processor: FocusProcessorForLogicalNavigation
   /** What the navigation asked of the app, in order. */
   private val requests = ArrayList<String>()
@@ -89,7 +89,7 @@ class WebNavigationFirstTest {
 
   @Before
   fun setUp() {
-    service = Robolectric.buildService(TalkBackService::class.java).get()
+    service = Robolectric.buildService(SandFlyService::class.java).get()
     FormFactorUtils.initialize(service)
     TraversalTreeCache.clear("test")
     processor = processor(monitor = null)

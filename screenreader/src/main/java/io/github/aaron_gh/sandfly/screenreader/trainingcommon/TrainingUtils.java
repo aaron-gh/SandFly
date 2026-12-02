@@ -42,14 +42,14 @@ public class TrainingUtils {
   }
 
   /** Gets the Accessibility Settings intent and highlight on TalkBack. */
-  public static Intent getAccessibilitySettingsAndHighLightTalkBackIntent() {
+  public static Intent getAccessibilitySettingsAndHighLightSandFlyIntent() {
     Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
     intent.addFlags(
         Intent.FLAG_ACTIVITY_NEW_TASK
             | Intent.FLAG_ACTIVITY_CLEAR_TASK
             | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
     PreferenceSettingsUtils.attachSettingsHighlightBundle(
-        intent, AccessibilityServiceCompatUtils.Constants.TALKBACK_SERVICE);
+        intent, AccessibilityServiceCompatUtils.Constants.SANDFLY_SERVICE);
     return intent;
   }
 }

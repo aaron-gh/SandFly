@@ -54,10 +54,10 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class GranularityTraversal {
   /**
    * Granularities supported within talkback if the conditions in {@link
-   * GranularityTraversal#shouldHandleGranularityTraversalInTalkback(AccessibilityNodeInfoCompat)}
+   * GranularityTraversal#shouldHandleGranularityTraversalInSandFly(AccessibilityNodeInfoCompat)}
    * are satisfied. The text has no layout here, so a line is the text between two line breaks.
    */
-  static final int TALKBACK_SUPPORTED_GRANULARITIES =
+  static final int SANDFLY_SUPPORTED_GRANULARITIES =
       AccessibilityNodeInfo.MOVEMENT_GRANULARITY_CHARACTER
           | AccessibilityNodeInfo.MOVEMENT_GRANULARITY_WORD
           | AccessibilityNodeInfo.MOVEMENT_GRANULARITY_LINE
@@ -138,7 +138,7 @@ public final class GranularityTraversal {
    *   <li>View with selectable text that aren't edit texts.
    * </ul>
    */
-  static boolean shouldHandleGranularityTraversalInTalkback(AccessibilityNodeInfoCompat node) {
+  static boolean shouldHandleGranularityTraversalInSandFly(AccessibilityNodeInfoCompat node) {
 
     if (WebInterfaceUtils.isWebContainer(node)) {
       // The browser moves through the web text it gives movement granularities to. Chrome marks
@@ -215,7 +215,7 @@ public final class GranularityTraversal {
    *
    * @param forward {@code true} if move has to be in the forward direction.
    */
-  public static boolean shouldHandleLineGranularityTraversalInTalkback(
+  public static boolean shouldHandleLineGranularityTraversalInSandFly(
       AccessibilityNodeInfoCompat node, boolean forward) {
     // WebViews and non-EditText are handled by the framework.
     if (WebInterfaceUtils.isWebContainer(node) || Role.getRole(node) != Role.ROLE_EDIT_TEXT) {
@@ -548,7 +548,7 @@ public final class GranularityTraversal {
    * what {@link #traverseAtGranularity} moves over, or else what the framework moves over.
    */
   static CharSequence getTraversedText(AccessibilityNodeInfoCompat node) {
-    if (shouldHandleGranularityTraversalInTalkback(node)) {
+    if (shouldHandleGranularityTraversalInSandFly(node)) {
       return getIterableTextForAccessibility(node);
     }
     CharSequence text = AccessibilityNodeInfoUtils.getText(node);
@@ -568,8 +568,8 @@ public final class GranularityTraversal {
     CharSequence traversedText =
         TextEventInterpreter.getSubsequenceWithSpans(
             text, Math.min(fromIndex, toIndex), Math.max(fromIndex, toIndex));
-    // No current case where isTalkbackPackage would be true, but just kept it for safety.
-    boolean isTalkbackPackage = PackageManagerUtils.isTalkBackPackage(node.getPackageName());
+    // No current case where isSandFlyPackage would be true, but just kept it for safety.
+    boolean isSandFlyPackage = PackageManagerUtils.isSandFlyPackage(node.getPackageName());
     boolean isCharacterGranularity = (granularity == CursorGranularity.CHARACTER.value);
     if (pipelineReceiver.isPresent()) {
       // The user can choose to hear the phonetic word with or in place of the letter.
@@ -577,7 +577,7 @@ public final class GranularityTraversal {
           isCharacterGranularity
               ? processorPhoneticLetters
                   .getPhoneticInPlaceOfLetter(
-                      isTalkbackPackage, traversedText, /* typing= */ false)
+                      isSandFlyPackage, traversedText, /* typing= */ false)
                   .orElse(traversedText)
               : traversedText;
       CopySelection.Change change =
@@ -593,7 +593,7 @@ public final class GranularityTraversal {
 
     if (isCharacterGranularity) {
       processorPhoneticLetters.speakPhoneticLetterForTraversedText(
-          isTalkbackPackage, traversedText.toString(), eventId);
+          isSandFlyPackage, traversedText.toString(), eventId);
     }
   }
 }

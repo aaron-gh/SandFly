@@ -23,7 +23,7 @@ dependencyResolutionManagement {
 
 rootProject.name = 'sandfly'
 
-include ':talkback'
+include ':screenreader'
 include ':utils'
 include ':proguard'
 include ':whisper'

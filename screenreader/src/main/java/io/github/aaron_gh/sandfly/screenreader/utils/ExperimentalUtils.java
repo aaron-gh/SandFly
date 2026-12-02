@@ -7,7 +7,7 @@ public final class ExperimentalUtils {
     return false;
   }
 
-  public static int getAdditionalTalkBackServiceFlags() {
+  public static int getAdditionalSandFlyServiceFlags() {
     // No flags in stable.
     return 0;
   }

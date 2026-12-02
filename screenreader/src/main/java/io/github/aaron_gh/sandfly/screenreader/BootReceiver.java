@@ -28,7 +28,7 @@ public class BootReceiver extends BroadcastReceiver {
 
   @Override
   public void onReceive(Context context, Intent intent) {
-    TalkBackService service = TalkBackService.getInstance();
+    SandFlyService service = SandFlyService.getInstance();
     if (service == null) {
       return;
     }

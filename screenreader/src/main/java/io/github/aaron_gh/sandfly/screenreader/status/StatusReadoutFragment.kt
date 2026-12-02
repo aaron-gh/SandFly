@@ -24,7 +24,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.preference.CheckBoxPreference
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
 import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
@@ -34,7 +34,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
  * Chooses which items the status gesture speaks, and their order. Each item has Move up and Move
  * down accessibility actions, which screen reader users reach from the actions menu.
  */
-class StatusReadoutFragment : TalkbackBaseFragment() {
+class StatusReadoutFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
 
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_status_readout)

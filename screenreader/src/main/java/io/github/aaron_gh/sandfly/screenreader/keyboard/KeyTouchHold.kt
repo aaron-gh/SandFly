@@ -22,7 +22,7 @@ import android.view.Display
 import android.view.KeyEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -205,7 +205,7 @@ class KeyTouchHold(private val context: Context, private val speaker: (String) -
    * in the app's window, which is checked every [ITEM_CHECK_MS].
    */
   class FocusToucher(
-    private val service: TalkBackService,
+    private val service: SandFlyService,
     private val focus: () -> AccessibilityNodeInfoCompat?,
   ) : Toucher {
     override fun start(stopped: () -> Boolean, ended: () -> Unit): Start {

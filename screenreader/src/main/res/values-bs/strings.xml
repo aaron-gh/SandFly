@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Kada je uključen, SandFly pruža izgovorene povratne informacije tako da možete koristiti uređaj bez gledanja u ekran. To je korisno za slijepe ili slabovidne osobe.\n\nZa kretanje putem aplikacije SandFly:\n• Prevucite desno ili lijevo za prebacivanje s jedne stavke na drugu.\n• Dodirnite dvaput da aktivirate stavku.\n• Prevucite s dva prsta za listanje.\n\nDa isključite aplikaciju SandFly:\n• Dodirnite prekidač. Vidjet ćete konturu. Dodirnite dvaput prekidač.\n• Dodirnite Uredu na poruci za potvrdu, a zatim dvaput dodirnite Uredu.</string>
-  <string name="talkback_service_html_description"><![CDATA[Kada je uključen, SandFly daje povratne govorne informacije da možete koristiti uređaj bez gledanja u ekran. SandFly je namijenjen za situacije ili osobe koje imaju poteškoće s gledanjem sadržaja ekrana.<br><br><b>Kako koristiti SandFly</b><br>• Prevucite udesno ili ulijevo da se krećete između stavki<br>• Dodirnite dvaput da aktivirate stavku<br>• Prevucite s 2 prsta da kližete<br><b>Kako isključiti SandFly</b><br>1. U Postavkama dodirnite <b>Koristi SandFly</b>. Pojavit će se kontura. Dodirnite je dvaput.<br>2. Na poruci za potvrdu dodirnite <b>Zaustavi</b>. Pojavit će se kontura. Dodirnite je dvaput.]]></string>
-  <string name="talkback_service_summary">Koristite čitač ekrana da čujete naglas izgovorene stavke</string>
-  <string name="talkback_preferences_title">Postavke SandFlya</string>
+  <string name="sandfly_service_description">Kada je uključen, SandFly pruža izgovorene povratne informacije tako da možete koristiti uređaj bez gledanja u ekran. To je korisno za slijepe ili slabovidne osobe.\n\nZa kretanje putem aplikacije SandFly:\n• Prevucite desno ili lijevo za prebacivanje s jedne stavke na drugu.\n• Dodirnite dvaput da aktivirate stavku.\n• Prevucite s dva prsta za listanje.\n\nDa isključite aplikaciju SandFly:\n• Dodirnite prekidač. Vidjet ćete konturu. Dodirnite dvaput prekidač.\n• Dodirnite Uredu na poruci za potvrdu, a zatim dvaput dodirnite Uredu.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Kada je uključen, SandFly daje povratne govorne informacije da možete koristiti uređaj bez gledanja u ekran. SandFly je namijenjen za situacije ili osobe koje imaju poteškoće s gledanjem sadržaja ekrana.<br><br><b>Kako koristiti SandFly</b><br>• Prevucite udesno ili ulijevo da se krećete između stavki<br>• Dodirnite dvaput da aktivirate stavku<br>• Prevucite s 2 prsta da kližete<br><b>Kako isključiti SandFly</b><br>1. U Postavkama dodirnite <b>Koristi SandFly</b>. Pojavit će se kontura. Dodirnite je dvaput.<br>2. Na poruci za potvrdu dodirnite <b>Zaustavi</b>. Pojavit će se kontura. Dodirnite je dvaput.]]></string>
+  <string name="sandfly_service_summary">Koristite čitač ekrana da čujete naglas izgovorene stavke</string>
+  <string name="sandfly_preferences_title">Postavke SandFlya</string>
   <string name="tts_preferences_title">Pretvaranje teksta u govor</string>
   <string name="language_options">Jezici</string>
   <string name="spoken_language">Jezik govora</string>
   <string name="actions">Radnje</string>
   <string name="system_actions">Radnje sistema</string>
-  <string name="talkback_preferences_subtitle">Verzija %1$s</string>
+  <string name="sandfly_preferences_subtitle">Verzija %1$s</string>
   <string name="label_manager_summary_title">Upravljajte prilagođenim oznakama</string>
   <string name="label_manager_package_title">Upravljaj oznakama za %1$s</string>
   <string name="manage_label">Upravljanje oznakom</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Napredne postavke</string>
   <string name="title_pref_show_exit_watermark">Prikaži uputstva za isključivanje SandFlya</string>
   <string name="summary_pref_show_exit_watermark">Kada se SandFly uključi, prikazuje se kako ga isključiti</string>
-  <string name="talkback_exit_watermark_text">SandFly je uključen. Zadržite 2 prsta na ekranu 5 sekundi da ga isključite. Da zaustavite prikazivanje ove poruke, dodirnite s 3 prsta da otvorite meni SandFlya.</string>
-  <string name="talkback_exit_watermark_hint_text">Prikazivanje banera koji pokazuje da je SandFly uključen. Da isključite SandFly, zadržite 2 prsta na ekranu 5 sekundi. Da uklonite ovaj baner, idite u Postavke SandFlya.</string>
+  <string name="sandfly_exit_watermark_text">SandFly je uključen. Zadržite 2 prsta na ekranu 5 sekundi da ga isključite. Da zaustavite prikazivanje ove poruke, dodirnite s 3 prsta da otvorite meni SandFlya.</string>
+  <string name="sandfly_exit_watermark_hint_text">Prikazivanje banera koji pokazuje da je SandFly uključen. Da isključite SandFly, zadržite 2 prsta na ekranu 5 sekundi. Da uklonite ovaj baner, idite u Postavke SandFlya.</string>
   <string name="reset_gesture_settings_title">Vraćanje postavki pokreta na zadano</string>
   <string name="one_finger_gestures_title">1 prst</string>
   <string name="one_finger_back_forth_gestures_title">Pokreti naprijed i nazad jednim prstom</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Prikaz liste linkova</string>
   <string name="keycombo_menu_other_show_control_list">Prikaz liste kontrola</string>
   <string name="keycombo_menu_other_show_table_list">Prikaz liste tabela</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Prikaži meni SandFlya</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Prikaži meni SandFlya</string>
   <string name="keycombo_menu_other_custom_actions">Prikaz radnji</string>
   <string name="keycombo_menu_other_language_options">Prikaži instalirane jezike</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Kopiranje posljednje izgovorene fraze</string>
   <string name="keycombo_menu_other_open_tts_settings">Otvaranje postavki za pretvaranje teksta u govor</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Otvorite postavke SandFlya</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Otvorite postavke SandFlya</string>
   <string name="keycombo_menu_other_report_issue">Slanje povratnih informacija</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Kružni eho pisanja</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Prikaz liste prečica na tastaturi</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Redoslijed detalja stavke</string>
   <string name="pref_time_feedback_format_title">Format vremena</string>
   <string name="title_pref_latency_reduction">Smanji kašnjenje</string>
-  <string name="talkback_latency_reduction_summary">Brža reakcija SandFlya nakon dodira ekrana</string>
+  <string name="sandfly_latency_reduction_summary">Brža reakcija SandFlya nakon dodira ekrana</string>
   <string name="summary_pref_intonation">Izgovaranje izbrisanih slova u višem tonalitetu</string>
   <string name="title_pref_brailledisplay">Brailleov ekran</string>
   <string name="title_pref_brailleime">Tastatura s Braillevim pismom</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Kašnjenje fokusa pisanja</string>
   <string name="message_pref_touch_explore_latency">Uz kraće kašnjenje SandFly brže počinje govoriti nakon dodira tastature.\n\nOdaberite kašnjenje</string>
   <string name="title_pref_touch_focus_timeout">Kašnjenje fokusa</string>
-  <string name="title_pref_talkback_gesture_detection">Upravljajte pokretima u SandFlyu</string>
-  <string name="toast_pref_talkback_gesture_detection">Isključite SandFly, a zatim ga uključite da aktivirate postavku.</string>
+  <string name="title_pref_sandfly_gesture_detection">Upravljajte pokretima u SandFlyu</string>
+  <string name="toast_pref_sandfly_gesture_detection">Isključite SandFly, a zatim ga uključite da aktivirate postavku.</string>
   <string name="title_pref_auto_image_captioning">Automatski opisi</string>
   <string name="title_pref_gemini_settings">Postavke Geminija</string>
   <string name="title_pref_gemini_enabled">Glasovne komande za Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Obavještenja</string>
   <string name="shortcut_quick_settings">Brze postavke</string>
   <string name="shortcut_show_custom_actions">Prikaz prilagođenih radnji</string>
-  <string name="shortcut_talkback_breakout">Otvaranje menija SandFlya</string>
+  <string name="shortcut_sandfly_breakout">Otvaranje menija SandFlya</string>
   <string name="shortcut_pause_or_resume_feedback">Pauziranje ili nastavak govora</string>
   <string name="shortcut_toggle_voice_feedback">Uključivanje ili isključivanje govora</string>
   <string name="shortcut_read_from_top">Čitanje od vrha</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktiviraj</string>
   <string name="shortcut_perform_double_click_action">Dvostruki klik</string>
   <string name="shortcut_perform_long_click_action">Dodir i držanje pritiska</string>
-  <string name="talkback_menu_title">Meni SandFlya</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Više opcija menija će biti dostupno nakon što postavite ili otključate uređaj</string>
-  <string name="talkback_menu_title_content_description">Meni SandFlya. Prevucite udesno da istražite opcije u meniju SandFlya.\n\nDa se vratite u vodič, s 2 prsta prevucite ulijevo ili udesno s ruba ekrana.</string>
+  <string name="sandfly_menu_title">Meni SandFlya</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Više opcija menija će biti dostupno nakon što postavite ili otključate uređaj</string>
+  <string name="sandfly_menu_title_content_description">Meni SandFlya. Prevucite udesno da istražite opcije u meniju SandFlya.\n\nDa se vratite u vodič, s 2 prsta prevucite ulijevo ili udesno s ruba ekrana.</string>
   <string name="shortcut_show_language_options">Mijenjanje jezika govora</string>
   <string name="shortcut_select_next_setting">Sljedeća kontrola za čitanje</string>
   <string name="shortcut_select_previous_setting">Prethodna kontrola za čitanje</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Pretraživanje ekrana</string>
   <string name="title_show_voice_commands">Glasovne komande</string>
   <string name="title_show_keyboard_shortcuts">Prečice na tastaturi</string>
-  <string name="talkback_show_talkback_settings">Postavke SandFlya</string>
+  <string name="sandfly_show_sandfly_settings">Postavke SandFlya</string>
   <string name="title_show_braille_display_settings">Postavke Brailleovog ekrana</string>
   <string name="title_granularity_default">Zadana navigacija</string>
   <string name="title_action_dismiss">Odbaci</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Sakrivanje ekrana tako da nije vidljiv drugim osobama na javnim mjestima. Nakon sakrivanja ekrana, vraća se u normalno stanje.</string>
   <string name="summary_control_speak_time">Promijenite hoće li se vrijeme govoriti naglas kada uključite ekran</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Otvaranje liste prečica na tastaturi</string>
-  <string name="summary_talkback_preferences">Otvaranje postavki SandFlya</string>
+  <string name="summary_sandfly_preferences">Otvaranje postavki SandFlya</string>
   <string name="summary_braile_display_preferences">Otvaranje postavki Brailleovog ekrana</string>
   <string name="summary_system_actions">Idite u sve aplikacije i Brze postavke</string>
   <string name="summary_tts_settings">Otvaranje postavki za pretvaranje teksta u govor</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Uz kraće kašnjenje SandFly brže počinje govoriti nakon dodira ekrana</string>
   <string name="message_pref_typing_method_prefix">Za najmanje kašnjenje prilikom pisanja, odaberite \"Zadržite prst da odaberete bilo koju tipku, a zatim ga podignite\"</string>
   <string name="message_pref_typing_method_postfix">Također možete koristiti podijeljeni dodir da pišete bilo kada. Da ovo uradite, držite jednim prstom da odaberete tipku, a drugim prstom dodirnite ekran.</string>
-  <string name="title_pref_talkback_speech_rate">Brzina govora</string>
+  <string name="title_pref_sandfly_speech_rate">Brzina govora</string>
   <string name="title_pref_selector_adjustable_widget_slider">Podesite klizač</string>
   <string name="title_pref_selector_typo_granularity">Lektura</string>
   <string name="hint_no_typo_found">Nije pronađena nijedna pravopisna greška.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Pretražite linkove</string>
   <string name="screen_search_hint_type_search_controls">Pretražite kontrole</string>
   <string name="screen_search_hint_type_search_tables">Pretražite tabele</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Kanal obavještenja za SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Kanal obavještenja za SandFly</string>
   <string name="speech_pitch_maximum">Govor najvišim glasom</string>
   <string name="speech_pitch_minimum">Govor najdubljim glasom</string>
   <string name="reset_speech_rate_and_pitch">Vraćanje brzine govora i visine glasa na zadano</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Krećite se po ekranu pomoću dugmeta za smjer u obliku kruga na vrhu daljinskog upravljača. Za odabir, pritisnite centar dugmeta za smjer na vrhu daljinskog upravljača.\n\nU drugom redu lijevo je dugme za nazad. Na desnoj strani je dugme Glasovnog asistenta.\n\nU trećem redu lijevo je dugme za početni ekran. Desno je dugme za isključivanje zvuka.\n\nU četvrtom redu lijevo je prečica za YouTube. Desno je prečica za Netflix.\n\nU donjem redu nalaze se dva mala dugmeta. Lijevo dugme je dugme za uključivanje. Desno će otvoriti meni TV ulaza.\n\nDugmad za jačinu zvuka se nalaze s desne strane daljinskog upravljača.\n\nPritisnite Odaberi da nastavite.</string>
   <string name="tv_training_shortcut_step_title">Prečica za SandFly</string>
   <string name="tv_training_shortcut_step_summary">Da pristupite prečici za SandFly, istovremeno pritisnite dugmad za dolje i nazad i držite ih pritisnutim 3 sekunde. Ovim će se uključiti ili isključiti SandFly.\n\nOvoj prečici možete pristupiti i unutar postavki TV-a.\n\nPritisnite Odaberi da nastavite.</string>
-  <string name="new_feature_in_talkback_title">Nove funkcije u SandFlyu</string>
+  <string name="new_feature_in_sandfly_title">Nove funkcije u SandFlyu</string>
   <string name="exit_tutorial_title">Završiti pregled?</string>
   <string name="exit_tutorial_content">Možete se vratiti u vodič bilo kada u postavkama SandFlya.</string>
   <string name="exit_onboarding_content">Možete se vratiti da pregledate nove funkcije bilo kada u postavkama SandFlya.</string>
   <string name="keep_reviewing_tutorial_button">Nastavi s pregledom</string>
-  <string name="welcome_to_updated_talkback_title">Dobro došli u ažurirani SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Dobro došli u ažurirani SandFly</string>
   <string name="navigation_heading">Navigacija</string>
   <string name="setting_selector_heading">Kontrole za čitanje</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Da pauzirate ili reproducirate medijske fajlove u aplikaciji za videozapise ili muziku, dodirnite dvaput s 2 prsta. Isprobajte sada.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Dodirnite da saznate kako brže koristiti SandFly pomoću novih pokreta.</string>
   <string name="dump_node_tree_description">Stablo s čvorovima je odštampano u zapisnike.</string>
   <string name="report_gesture_description">Ovo su nedavno izvršeni pokreti. Prijavite koji je pokret pogrešan i šta se očekuje.</string>
-  <string name="update_welcome_talkback_16.1">Ovo ažuriranje SandFlya uvodi podršku za Opisivanje ekrana na više jezika i druga poboljšanja kvaliteta koja olakšavaju korištenje SandFlya.\n\nSaznat ćete više o ovim promjenama na nekoliko sljedećih ekrana.\n\nDa kasnije pregledate ove informacije, idite u Postavke SandFlya &gt; Nove funkcije u SandFlyu.</string>
-  <string name="update_welcome_talkback_16.1_tts">Ovo ažuriranje SandFlya uvodi podršku za Opisivanje ekrana na više jezika i druga poboljšanja kvaliteta koja olakšavaju korištenje SandFlya.\n\nSaznat ćete više o ovim promjenama na nekoliko sljedećih ekrana.\n\nDa kasnije pregledate ove informacije, idite u Postavke SandFlya, a zatim Nove funkcije u SandFlyu.</string>
+  <string name="update_welcome_sandfly_16.1">Ovo ažuriranje SandFlya uvodi podršku za Opisivanje ekrana na više jezika i druga poboljšanja kvaliteta koja olakšavaju korištenje SandFlya.\n\nSaznat ćete više o ovim promjenama na nekoliko sljedećih ekrana.\n\nDa kasnije pregledate ove informacije, idite u Postavke SandFlya &gt; Nove funkcije u SandFlyu.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Ovo ažuriranje SandFlya uvodi podršku za Opisivanje ekrana na više jezika i druga poboljšanja kvaliteta koja olakšavaju korištenje SandFlya.\n\nSaznat ćete više o ovim promjenama na nekoliko sljedećih ekrana.\n\nDa kasnije pregledate ove informacije, idite u Postavke SandFlya, a zatim Nove funkcije u SandFlyu.</string>
   <string name="shortcut_for_dictation_title">Prečica za pisanje govorom</string>
   <string name="shortcut_for_dictation_content">Dok koristite Gboard tastaturu, sada možete dvaput dodirnuti s dva prsta da pokrenete ili zaustavite pisanje govorom.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Boje iskaču živahno s ekrana,
 &lt;br&gt;od &lt;font color=\"#db372d\"&gt;vatrenocrvene&lt;/font&gt; do &lt;font color=\"#128937\"&gt;raskošne zelene&lt;/font&gt;, pune elana.</string>
-  <string name="update_welcome_talkback_16.2">Ovo ažuriranje SandFlya uvodi novi \"Poboljšani raspored tipki\" za fizičke tastature, podršku za obavještenja o formatiranju teksta i redizajnirani raspored postavki, zajedno s drugim poboljšanjima koja olakšavaju korištenje SandFlya.\n\nNa sljedećih nekoliko ekrana ćete saznati više o ovim promjenama.\n\nMožete pregledati ove informacije kasnije odlaskom u Postavke SandFlya &gt; Nove funkcije u SandFlyu.</string>
-  <string name="update_welcome_talkback_16.2_tts">Ovo ažuriranje SandFlya uvodi novi \"Poboljšani raspored tipki\" za fizičke tastature, podršku za obavještenja o formatiranju teksta i redizajnirani raspored postavki, zajedno s drugim poboljšanjima koja olakšavaju korištenje SandFlya.\n\nNa sljedećih nekoliko ekrana ćete saznati više o ovim promjenama.\n\nMožete pregledati ove informacije kasnije odlaskom u Postavke SandFlya, a zatim Nove funkcije u SandFlyu.</string>
+  <string name="update_welcome_sandfly_16.2">Ovo ažuriranje SandFlya uvodi novi \"Poboljšani raspored tipki\" za fizičke tastature, podršku za obavještenja o formatiranju teksta i redizajnirani raspored postavki, zajedno s drugim poboljšanjima koja olakšavaju korištenje SandFlya.\n\nNa sljedećih nekoliko ekrana ćete saznati više o ovim promjenama.\n\nMožete pregledati ove informacije kasnije odlaskom u Postavke SandFlya &gt; Nove funkcije u SandFlyu.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Ovo ažuriranje SandFlya uvodi novi \"Poboljšani raspored tipki\" za fizičke tastature, podršku za obavještenja o formatiranju teksta i redizajnirani raspored postavki, zajedno s drugim poboljšanjima koja olakšavaju korištenje SandFlya.\n\nNa sljedećih nekoliko ekrana ćete saznati više o ovim promjenama.\n\nMožete pregledati ove informacije kasnije odlaskom u Postavke SandFlya, a zatim Nove funkcije u SandFlyu.</string>
   <string name="new_settings_layout_title">Novi raspored postavki</string>
   <string name="new_settings_layout_text">Grupe postavki su ažurirane radi lakšeg pronalaženja funkcija. Dostupne su i nove kategorije postavki, kao što su postavke tastature.</string>
   <string name="split_tap_everywhere_title">Podijeljeni dodir svugdje</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Vodič za tastaturu</string>
   <string name="keyboard_tutorial_text">SandFly sada uključuje vodič za tastaturu koji je osmišljen da vam pomogne da naučite prečice na tastaturi i komande za poboljšani raspored tipki kada koristite fizičku tastaturu. Da pristupite vodiču, idite u <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Vodič</string>
-  <string name="welcome_to_talkback_title">Dobro došli u SandFly</string>
-  <string name="talkback_is_on">SandFly je uključen</string>
-  <string name="talkback_turn_off_description">SandFly naglas čita sadržaj na ekranu i mijenja način funkcioniranja kretanja na uređaju. Da ga isključite, dvaput dodirnite \"Isključi SandFly\".</string>
-  <string name="turn_off_talkback">Isključi SandFly</string>
+  <string name="welcome_to_sandfly_title">Dobro došli u SandFly</string>
+  <string name="sandfly_is_on">SandFly je uključen</string>
+  <string name="sandfly_turn_off_description">SandFly naglas čita sadržaj na ekranu i mijenja način funkcioniranja kretanja na uređaju. Da ga isključite, dvaput dodirnite \"Isključi SandFly\".</string>
+  <string name="turn_off_sandfly">Isključi SandFly</string>
   <string name="tap_again_to_turn_off">Dodirnite ponovo da ga isključite</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly naglas čita sadržaj na ekranu i mijenja način na koji se krećete na uređaju. Da ga isključite, odaberite \"Isključi SandFly\" ili ga dodirnite 2 puta.</string>
-  <string name="welcome_to_talkback_text">SandFly pruža govorne povratne informacije da možete koristiti uređaj bez gledanja u ekran. SandFly može biti koristan osobama koje imaju poteškoće da vide sadržaj ekrana. \n\nAko želite brzo uključiti ili isključiti SandFly pomoću tipki za jačinu zvuka, možete postaviti prečicu u Postavke SandFlya &gt; Prečica za SandFly.\n\nKada je SandFly uključen, fokusirana stavka na ekranu se izgovara naglas.\n\nPrevlačenjem udesno prelazite na sljedeću stavku, a prevlačenjem ulijevo na prethodnu.\n\nPrevucite udesno sada da pronađete dugme Naprijed.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly pruža govorne povratne informacije da možete koristiti uređaj bez gledanja u ekran. SandFly može biti koristan osobama koje imaju poteškoće s gledanjem sadržaja ekrana. \n\nAko želite brzo uključiti ili isključiti SandFly pomoću tipki za jačinu zvuka, možete postaviti prečicu odlaskom u Postavke SandFlya, a zatim odabirom Prečica za SandFly.\n\nKada je SandFly uključen, fokusirana stavka na ekranu se izgovara naglas.\n\nPrevlačenjem udesno prelazite na sljedeću stavku, a prevlačenjem ulijevo na prethodnu.\n\nPrevucite udesno sada da pronađete sljedeće dugme.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Prevucite udesno sada da pronađete sljedeće dugme</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly naglas čita sadržaj na ekranu i mijenja način na koji se krećete na uređaju. Da ga isključite, odaberite \"Isključi SandFly\" ili ga dodirnite 2 puta.</string>
+  <string name="welcome_to_sandfly_text">SandFly pruža govorne povratne informacije da možete koristiti uređaj bez gledanja u ekran. SandFly može biti koristan osobama koje imaju poteškoće da vide sadržaj ekrana. \n\nAko želite brzo uključiti ili isključiti SandFly pomoću tipki za jačinu zvuka, možete postaviti prečicu u Postavke SandFlya &gt; Prečica za SandFly.\n\nKada je SandFly uključen, fokusirana stavka na ekranu se izgovara naglas.\n\nPrevlačenjem udesno prelazite na sljedeću stavku, a prevlačenjem ulijevo na prethodnu.\n\nPrevucite udesno sada da pronađete dugme Naprijed.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly pruža govorne povratne informacije da možete koristiti uređaj bez gledanja u ekran. SandFly može biti koristan osobama koje imaju poteškoće s gledanjem sadržaja ekrana. \n\nAko želite brzo uključiti ili isključiti SandFly pomoću tipki za jačinu zvuka, možete postaviti prečicu odlaskom u Postavke SandFlya, a zatim odabirom Prečica za SandFly.\n\nKada je SandFly uključen, fokusirana stavka na ekranu se izgovara naglas.\n\nPrevlačenjem udesno prelazite na sljedeću stavku, a prevlačenjem ulijevo na prethodnu.\n\nPrevucite udesno sada da pronađete sljedeće dugme.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Prevucite udesno sada da pronađete sljedeće dugme</string>
   <string name="explore_by_touch_title">Prevucite prstom da istražite</string>
   <string name="explore_by_touch_text">Također možete fokusirati stavku prevlačenjem prsta preko ekrana.\n\nIsprobajte to sada dodirivanjem ekrana i prevlačenjem prema donjem lijevom uglu dok ne pronađete dugme Naprijed.</string>
   <string name="scrolling_title">Kliznite prevlačenjem nagore ili nadolje s 2 prsta</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Dok držite pritisnite dugme za pojačavanje ili stišavanje zvuka na bočnoj strani ekrana</string>
   <string name="adjusting_volume_tail">Nakon nekoliko sekundi čut ćete novu jačinu zvuka za pristupačnost.\n\nIsprobajte podešavanje jačine zvuka za pristupačnost sada.</string>
   <string name="menus_title">Koristite menije i kontrole</string>
-  <string name="menus_talkback_menu_text">Meni SandFlya uključuje postavke i kontrole koje vam mogu često trebati.\n\nOtvorite meni SandFlya dodirivanjem ekrana s 3 prsta.</string>
-  <string name="menus_talkback_menu_text_pre_r">Meni SandFlya uključuje postavke i kontrole koje vam mogu često trebati.\n\nOtvorite meni SandFlya sada prevlačenjem nadolje, a zatim udesno.</string>
+  <string name="menus_sandfly_menu_text">Meni SandFlya uključuje postavke i kontrole koje vam mogu često trebati.\n\nOtvorite meni SandFlya dodirivanjem ekrana s 3 prsta.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Meni SandFlya uključuje postavke i kontrole koje vam mogu često trebati.\n\nOtvorite meni SandFlya sada prevlačenjem nadolje, a zatim udesno.</string>
   <string name="menus_selector_text">Ove prečice vam mogu pomoći da brzo promijenite postavke, poput prebacivanja navigacije sa znakova na riječi ili promjene brzine govora SandFlya.\n\nDa brzo promijenite kontrole čitanja, prevucite ulijevo ili udesno s 3 prsta.\n\nKasnije u postavkama SandFlya možete prilagoditi meni SandFlya i kontrole čitanja.</string>
   <string name="menus_selector_text_pre_r">Ove prečice vam mogu pomoći da brzo promijenite postavke, poput prebacivanja navigacije sa znakova na riječi ili promjene brzine govora SandFlya.\n\nDa brzo promijenite kontrole čitanja, prevucite nadolje, a zatim unazad nagore.\n\nKasnije u postavkama SandFlya možete prilagoditi meni SandFlya i kontrole čitanja.</string>
   <string name="all_set_title">Sve je spremno!</string>
   <string name="all_set_text">Spremni ste koristiti SandFly.\n\nNastavite se sada informirati o drugim temama ili pregledajte ove informacije bilo kada u postavkama SandFlya.</string>
-  <string name="talkback_tutorial_text">Prevucite udesno da odaberete temu. Za najbolje iskustvo uključite SandFly prije nego što započnete.</string>
+  <string name="sandfly_tutorial_text">Prevucite udesno da odaberete temu. Za najbolje iskustvo uključite SandFly prije nego što započnete.</string>
   <string name="basic_navigation_link_text">Osnovna navigacija</string>
   <string name="basic_navigation_link_subtext">Prebacujte s jedne stavke na drugu, kližite, koristite menije i drugo</string>
   <string name="text_editing_link_text">Uređivanje teksta</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">3. dugme</string>
   <string name="button_4">4. dugme</string>
   <string name="activated_view">%1$s: aktivirano</string>
-  <string name="talkback_inactive_title">SandFly je isključen</string>
-  <string name="talkback_inactive_warning_message">Vodič najbolje funkcionira s uključenim SandFlyom. To možete promijeniti u Postavkama.\n\nAko nastavite s isključenim SandFlyom, određeni dijelovi vodiča možda neće funkcionirati kako je predviđeno.</string>
+  <string name="sandfly_inactive_title">SandFly je isključen</string>
+  <string name="sandfly_inactive_warning_message">Vodič najbolje funkcionira s uključenim SandFlyom. To možete promijeniti u Postavkama.\n\nAko nastavite s isključenim SandFlyom, određeni dijelovi vodiča možda neće funkcionirati kako je predviđeno.</string>
   <string name="do_not_show_again_check_box">Ne prikazuj ponovo</string>
-  <string name="talkback_inactive_warning_positive_button">Ipak nastavi</string>
-  <string name="talkback_inactive_go_to_settings_button">Idi u Postavke</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Ostani u vodiču</string>
-  <string name="talkback_inactive_exit_tutorial_button">Napusti vodič</string>
-  <string name="talkback_inactive_not_now_button">Ne sada</string>
-  <string name="talkback_inactive_message_practice_gestures">Da vježbate pokrete, prvo uključite SandFly</string>
-  <string name="talkback_inactive_message_image_description">Da pokušate preuzeti opise slika, prvo uključite SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Zatvori vodič</string>
+  <string name="sandfly_inactive_warning_positive_button">Ipak nastavi</string>
+  <string name="sandfly_inactive_go_to_settings_button">Idi u Postavke</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Ostani u vodiču</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Napusti vodič</string>
+  <string name="sandfly_inactive_not_now_button">Ne sada</string>
+  <string name="sandfly_inactive_message_practice_gestures">Da vježbate pokrete, prvo uključite SandFly</string>
+  <string name="sandfly_inactive_message_image_description">Da pokušate preuzeti opise slika, prvo uključite SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Zatvori vodič</string>
   <string name="wear_training_welcome_paragraph">Kada je SandFly uključen, fokusirana stavka na ekranu se čita naglas.\n\nPrevlačenjem udesno prelazite na sljedeću stavku. Prevlačenjem ulijevo prelazite na prethodnu stavku.\n\nPrevucite udesno sada da pronađete sljedeće dugme.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Prevucite nagore ili nadolje s %1$d prsta.</string>
   <string name="wear_training_go_back_title">Vratite se</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Prevucite udesno pa nagore</string>
   <string name="wear_training_volume_down_title">Smanjite jačinu zvuka</string>
   <string name="wear_training_volume_down_text">Prevucite udesno pa nadolje</string>
-  <string name="wear_training_open_talkback_menu_title">Otvorite meni SandFlya</string>
-  <string name="wear_training_open_talkback_menu_text">Da otvorite postavke i kontrole koje vam često mogu biti potrebne, prevucite nadolje, a zatim udesno</string>
+  <string name="wear_training_open_sandfly_menu_title">Otvorite meni SandFlya</string>
+  <string name="wear_training_open_sandfly_menu_text">Da otvorite postavke i kontrole koje vam često mogu biti potrebne, prevucite nadolje, a zatim udesno</string>
   <string name="wear_training_typing_title">Pisanje</string>
   <string name="wear_training_typing_text1">Da pišete tastaturom, pređite prstom preko tastature. Kada čujete slovo koje želite napisati, podignite prst.</string>
   <string name="wear_training_typing_text2">Da sakrijete tastaturu i provjerite unos, prevucite nadolje s vrha ekrana s 2 prsta.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Pametni način rada za pregledanje</string>
   <string name="summary_smart_browse_mode">Automatski uključuje ili isključuje način rada za pregledanje na osnovu stavke na kojoj se nalazite. Ovo sinhronizira fokus unosa s fokusom SandFlya.</string>
   <string name="typing_echo_change_visual_feedback">Eho fizičke tastature: %1$s</string>
-  <string name="talkback_turn_off_title">Isključiti SandFly?</string>
-  <string name="talkback_turn_off_button">Isključi</string>
-  <string name="talkback_keep_on_button">Ostavi uključeno</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Isključiti SandFly?</string>
+  <string name="sandfly_turn_off_button">Isključi</string>
+  <string name="sandfly_keep_on_button">Ostavi uključeno</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Zatvori</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Mehanizam za pretvaranje teksta u govor</string>
     <string name="title_pref_system_tts_settings">Sistemske postavke pretvaranja teksta u govor</string>
     <string name="title_selector_switch_tts_engine">Govorni mehanizam</string>
@@ -1824,7 +1824,7 @@
     <string name="navigation_settings_link_tts">„Postavke SandFlya“, zatim „Navigacija“</string>
     <string name="shortcut_reserved_for_vibration_watch">Rezervirano za Vibration Watch u odjeljku „Pokreti“</string>
     <string name="speech_control_ask_text">Aplikacija može izgovarati tekst glasom SandFlya. Ovo možete promijeniti u odjeljku „Postavke“, „Govor“, „Dozvoli drugim aplikacijama da govore“.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly je uključen. Zadržite 2 prsta na ekranu 5 sekundi da ga isključite. Da zaustavite prikazivanje ove poruke, isključite „Postavke SandFlya &gt; Pauziranje i isključivanje &gt; Prikaži uputstva za isključivanje SandFlya“.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly je uključen. Zadržite 2 prsta na ekranu 5 sekundi da ga isključite. Da zaustavite prikazivanje ove poruke, isključite „Postavke SandFlya &gt; Pauziranje i isključivanje &gt; Prikaži uputstva za isključivanje SandFlya“.</string>
     <string name="tutorial_link">Postavke SandFlya &gt; Pomoć i povratne informacije &gt; Vodič za SandFly</string>
     <string name="tutorial_link_tts">„Postavke SandFlya“, zatim „Pomoć i povratne informacije“, zatim „Vodič za SandFly“</string>
   <string name="shortcut_add_to_clipboard">Dodaj u međuspremnik</string>

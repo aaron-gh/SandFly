@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly yoniqligida ekranga qaramasdan qurilmangizdan uni oʻqib eshittirib foydalanish mumkin. Bu koʻr va koʻrish qobiliyati past foydalanuvchilar uchun foydali.\n\nSandFly yordamida harakatlantirish uchun:\n• Elementlar orasida harakatlanish uchun oʻngga yoki chapga suring\n• Elementni faollashtirish uchun ikki marta bosing\n• Aylantirish uchun ikkita barmoq bilan torting\n\nSandFly funksiyasini faolsizlantirish uchun:\n•  Kalit tugmani bosing. Hoshiya chiqadi. Kalit tugmani ikki marta bosing.\n• Tasdiqlash xabarida OK tugmasini bosing. Keyin OK tugmasini ikki marta bosing.</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly yoqilganda qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly ekranni xira koʻruvchilar uchun moʻljallangan.<br><br><b>SandFly bilan qanday ishlanadi</b><br>• Elementlarga oʻtish uchun oʻng yoki chapga suring<br>• Elementni faollashtirish uchun ikki marta bosing<br>• Varaqlash uchun 2 ta barmoq bilan suring<br><b>SandFly qanday oʻchiriladi</b><br>1. Sozlamalarida <b>SandFly ishlatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga ikki marta bosing.<br>2. Tasdiqlash xabaridagi <b>Toʻxtatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga bosing.]]></string>
-  <string name="talkback_service_summary">Elementlarni skrin-rider yordamida ovoz chiqarib eshitish</string>
-  <string name="talkback_preferences_title">SandFly sozlamalari</string>
+  <string name="sandfly_service_description">SandFly yoniqligida ekranga qaramasdan qurilmangizdan uni oʻqib eshittirib foydalanish mumkin. Bu koʻr va koʻrish qobiliyati past foydalanuvchilar uchun foydali.\n\nSandFly yordamida harakatlantirish uchun:\n• Elementlar orasida harakatlanish uchun oʻngga yoki chapga suring\n• Elementni faollashtirish uchun ikki marta bosing\n• Aylantirish uchun ikkita barmoq bilan torting\n\nSandFly funksiyasini faolsizlantirish uchun:\n•  Kalit tugmani bosing. Hoshiya chiqadi. Kalit tugmani ikki marta bosing.\n• Tasdiqlash xabarida OK tugmasini bosing. Keyin OK tugmasini ikki marta bosing.</string>
+  <string name="sandfly_service_html_description"><![CDATA[SandFly yoqilganda qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly ekranni xira koʻruvchilar uchun moʻljallangan.<br><br><b>SandFly bilan qanday ishlanadi</b><br>• Elementlarga oʻtish uchun oʻng yoki chapga suring<br>• Elementni faollashtirish uchun ikki marta bosing<br>• Varaqlash uchun 2 ta barmoq bilan suring<br><b>SandFly qanday oʻchiriladi</b><br>1. Sozlamalarida <b>SandFly ishlatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga ikki marta bosing.<br>2. Tasdiqlash xabaridagi <b>Toʻxtatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga bosing.]]></string>
+  <string name="sandfly_service_summary">Elementlarni skrin-rider yordamida ovoz chiqarib eshitish</string>
+  <string name="sandfly_preferences_title">SandFly sozlamalari</string>
   <string name="tts_preferences_title">Matndan nutqqa</string>
   <string name="language_options">Tillar</string>
   <string name="spoken_language">Nutq tili</string>
   <string name="actions">Amallar</string>
   <string name="system_actions">Tizim amallari</string>
-  <string name="talkback_preferences_subtitle">%1$s versiya</string>
+  <string name="sandfly_preferences_subtitle">%1$s versiya</string>
   <string name="label_manager_summary_title">Maxsus yorliqlarni boshqarish</string>
   <string name="label_manager_package_title">%1$s yorliqlarini boshqarish</string>
   <string name="manage_label">Yorliqni boshqarish</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Kengaytirilgan sozlamalar</string>
   <string name="title_pref_show_exit_watermark">SandFly qulayligini faolsizlantirish tartibi</string>
   <string name="summary_pref_show_exit_watermark">SandFly yoqilganda, uni qanday oʻchirish koʻrsatiladi</string>
-  <string name="talkback_exit_watermark_text">SandFly yoqildi. Faolsizlantirish uchun ekranda 2 ta barmoq bilan 5 soniya bosib turing. Bu xabar chiqmasligi uchun 3 ta barmoq bilan SandFly menyusini bosing.</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly yoniqligini anglatuvchi ekranni koʻrsatish. SandFly faolsizlanishi uchun 2 ta barmogʻingizni ekranga 5 soniya bosib turing Bu ekranni olib tashlash uchun SandFly sozlamalariga kiring.</string>
+  <string name="sandfly_exit_watermark_text">SandFly yoqildi. Faolsizlantirish uchun ekranda 2 ta barmoq bilan 5 soniya bosib turing. Bu xabar chiqmasligi uchun 3 ta barmoq bilan SandFly menyusini bosing.</string>
+  <string name="sandfly_exit_watermark_hint_text">SandFly yoniqligini anglatuvchi ekranni koʻrsatish. SandFly faolsizlanishi uchun 2 ta barmogʻingizni ekranga 5 soniya bosib turing Bu ekranni olib tashlash uchun SandFly sozlamalariga kiring.</string>
   <string name="reset_gesture_settings_title">Ishora sozlamalarini tiklash</string>
   <string name="one_finger_gestures_title">1 barmoq</string>
   <string name="one_finger_back_forth_gestures_title">1 barmoq bilan oldinga-orqaga</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Havolalar roʻyxatini chiqarish</string>
   <string name="keycombo_menu_other_show_control_list">Tugmalar roʻyxatini chiqarish</string>
   <string name="keycombo_menu_other_show_table_list">Jadvallar roʻyxatini chiqarish</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly menyusini koʻrsatish</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">SandFly menyusini koʻrsatish</string>
   <string name="keycombo_menu_other_custom_actions">Amallarni koʻrsatish</string>
   <string name="keycombo_menu_other_language_options">Oʻrnatilgan tillarni koʻrsatish</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Oxirgi iborani nusxalash</string>
   <string name="keycombo_menu_other_open_tts_settings">Nutq sintezatori sozlamalarini ochish</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly sozlamalarini ochish</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">SandFly sozlamalarini ochish</string>
   <string name="keycombo_menu_other_report_issue">Fikr-mulohaza yuborish</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Terishda aytilish turini almashtirish</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Tezkor tugmalar roʻyxatini chiqarish</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Element tafsilotlari tartibi</string>
   <string name="pref_time_feedback_format_title">Vaqt formati</string>
   <string name="title_pref_latency_reduction">Kechikishni kamaytirish</string>
-  <string name="talkback_latency_reduction_summary">Ekranga tegingandan keyin SandFly tezroq javob beradi</string>
+  <string name="sandfly_latency_reduction_summary">Ekranga tegingandan keyin SandFly tezroq javob beradi</string>
   <string name="summary_pref_intonation">Oʻchirib tashlangan harflarni baland ovozda aytish</string>
   <string name="title_pref_brailledisplay">Brayl ekrani</string>
   <string name="title_pref_brailleime">Brayl klaviaturasi</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Matn kiritishdagi fokusda kechikish</string>
   <string name="message_pref_touch_explore_latency">Kechikish qanchalik qisqa boʻlsa, klaviaturaga tekkaningizdan keyin SandFly shunchalik tez gapiradi.\n\nKechikishni tanlang</string>
   <string name="title_pref_touch_focus_timeout">Fokus kechikishi</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly| funksiyasida imo-ishoralarni aniqlashni yoqish</string>
-  <string name="toast_pref_talkback_gesture_detection">Oʻzgarishlar kuchga kirishi uchun SandFly funksiyasini qayta ishga tushiring.</string>
+  <string name="title_pref_sandfly_gesture_detection">SandFly| funksiyasida imo-ishoralarni aniqlashni yoqish</string>
+  <string name="toast_pref_sandfly_gesture_detection">Oʻzgarishlar kuchga kirishi uchun SandFly funksiyasini qayta ishga tushiring.</string>
   <string name="title_pref_auto_image_captioning">Avtomatik tavsiflar</string>
   <string name="title_pref_gemini_settings">Gemini sozlamalari</string>
   <string name="title_pref_gemini_enabled">Gemini ovozli buyruqlari</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Bildirishnomalar</string>
   <string name="shortcut_quick_settings">Tezkor sozlamalar</string>
   <string name="shortcut_show_custom_actions">Maxsus amallarni chiqarish</string>
-  <string name="shortcut_talkback_breakout">SandFly menyusini ochish</string>
+  <string name="shortcut_sandfly_breakout">SandFly menyusini ochish</string>
   <string name="shortcut_pause_or_resume_feedback">Nutqni pauza qilish yoki davom ettirish</string>
   <string name="shortcut_toggle_voice_feedback">Nutqni yoqish yoki oʻchirish</string>
   <string name="shortcut_read_from_top">Boshidan boshlab oʻqish</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Faollashtirish</string>
   <string name="shortcut_perform_double_click_action">Ikki marta bosish</string>
   <string name="shortcut_perform_long_click_action">Bosib turish</string>
-  <string name="talkback_menu_title">SandFly menyusi</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Boshqa menyu opsiyalari sozlash yakunlangach yoki qurilmangiz ochilgach ishlaydi</string>
-  <string name="talkback_menu_title_content_description">SandFly menyusi. SandFly menyusini varaqlash uchun oʻngga suring.\n\nDarslikka qaytish uchun 2 ta barmoq bilan ekran chetidan chapga yoki oʻngga suring.</string>
+  <string name="sandfly_menu_title">SandFly menyusi</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Boshqa menyu opsiyalari sozlash yakunlangach yoki qurilmangiz ochilgach ishlaydi</string>
+  <string name="sandfly_menu_title_content_description">SandFly menyusi. SandFly menyusini varaqlash uchun oʻngga suring.\n\nDarslikka qaytish uchun 2 ta barmoq bilan ekran chetidan chapga yoki oʻngga suring.</string>
   <string name="shortcut_show_language_options">Nutq tilini almashtirish</string>
   <string name="shortcut_select_next_setting">Keyingi oʻqish boshqaruvi elementi</string>
   <string name="shortcut_select_previous_setting">Avvalgi oʻqish boshqaruvi elementi</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Ekrandan qidirish</string>
   <string name="title_show_voice_commands">Ovozli buyruqlar</string>
   <string name="title_show_keyboard_shortcuts">Tezkor tugmalar</string>
-  <string name="talkback_show_talkback_settings">SandFly sozlamalari</string>
+  <string name="sandfly_show_sandfly_settings">SandFly sozlamalari</string>
   <string name="title_show_braille_display_settings">Brayl ekrani sozlamalari</string>
   <string name="title_granularity_default">Standart navigatsiya</string>
   <string name="title_action_dismiss">Yopish</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Jamoat joylarida ekrandagi kontent boshqalarga koʻrinmasligi uchun uni berkiting. Ekran berkitilgandan keyin normal holatga qaytaring.</string>
   <string name="summary_control_speak_time">Ekran yoqilganda vaqt baland ovozda aytilishini sozlash</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Tezkor tugmalar roʻyxatini ochish</string>
-  <string name="summary_talkback_preferences">SandFly sozlamalarini ochish</string>
+  <string name="summary_sandfly_preferences">SandFly sozlamalarini ochish</string>
   <string name="summary_braile_display_preferences">Brayl ekrani sozlamalarini ochish</string>
   <string name="summary_system_actions">Barcha ilovalar va tezkor sozlamalarga oʻtish</string>
   <string name="summary_tts_settings">Nutq sintezatori sozlamalarini ochish</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Kechikish qanchalik qisqa boʻlsa, ekranga tekkaningizdan keyin SandFly shunchalik tez gapiradi</string>
   <string name="message_pref_typing_method_prefix">Matn yozishda eng kam kechikish uchun “Biror tugmani tanlash uchun barmoq bilan bosib, keyin koʻtarish” bandini tanlang</string>
   <string name="message_pref_typing_method_postfix">Shuningdek, istalgan payt yozish uchun ajratib bosish imkoniyatini ishlatish mumkin. Buning uchun istalgan tugmani tanlagani bitta barmogʻingizni bosib turib, boshqa barmoq bilan ekranga tegining.</string>
-  <string name="title_pref_talkback_speech_rate">Nutq tezligi</string>
+  <string name="title_pref_sandfly_speech_rate">Nutq tezligi</string>
   <string name="title_pref_selector_adjustable_widget_slider">Slayderni sozlash</string>
   <string name="title_pref_selector_typo_granularity">Tuzatish</string>
   <string name="hint_no_typo_found">Imloviy xato topilmadi.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Havolalar ichidan qidirish</string>
   <string name="screen_search_hint_type_search_controls">Qidiruv boshqaruv elementlari</string>
   <string name="screen_search_hint_type_search_tables">Jadvallarni qidirish</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly bildirishnomalar kanali</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly bildirishnomalar kanali</string>
   <string name="speech_pitch_maximum">Eng yuqori nutq ohangi</string>
   <string name="speech_pitch_minimum">Eng past nutq ohangi</string>
   <string name="reset_speech_rate_and_pitch">Nutq tezligi va oraliqni asliga qaytarish</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Ekran boʻylab harakatlanish uchun pultning yuqori qismidagi dumaloq tugmadan foydalaning. Ekrandagi obyektlarni tanlash uchun yoʻnalish tugmasining oʻrta qismini bosing.\n\nChapdagi ikkinchi qatorda “Orqaga” tugmasi joylashgan. Oʻng tomonda esa Assistent tugmasi joylashgan.\n\nUchinchi qatordagi chapda bosh ekran tugmasi bor. Oʻngda ovozsiz qilish tugmasi bor.\n\nChapdagi toʻrtinchi qatorda YouTube tugmasi joylashgan. Oʻng tomonda esa Netflix tugmasi joylashgan.\n\nShuningdek, pastki qatorda ikkita kichik tugma bor. Chapda quvvat tugmasi joylashgan. Oʻng tugma televizorning manba menyusini ochadi.\n\nTovush tugmalari pultning oʻng tomonida joylashgan.\n\nDavom etish uchun Tanlash tugmasini bosing.</string>
   <string name="tv_training_shortcut_step_title">SandFly yorligʻi</string>
   <string name="tv_training_shortcut_step_summary">SandFly menyusini ochish uchun Pastga va Orqaga tugmalarini bir vaqtning oʻzida 3 soniya bosib turing. Bu SandFly funksiyasini yoqadi yoki oʻchiradi.\n\nShuningdek, bu tugma orqali televizor Sozlamalarini ham ochish mumkin.\n\nDavom etish uchun Tanlash tugmasini bosing.</string>
-  <string name="new_feature_in_talkback_title">SandFlydagi yangi xususiyatlar</string>
+  <string name="new_feature_in_sandfly_title">SandFlydagi yangi xususiyatlar</string>
   <string name="exit_tutorial_title">Qarab chiqdingizmi?</string>
   <string name="exit_tutorial_content">Darslikka SandFly sozlamalari orqali istalgan vaqtda qaytish mumkin.</string>
   <string name="exit_onboarding_content">Istalgan vaqtda SandFly sozlamalarida yangi funksiyalarni koʻrib chiqishingiz mumkin.</string>
   <string name="keep_reviewing_tutorial_button">Davom etish</string>
-  <string name="welcome_to_updated_talkback_title">Yangilangan SandFly xizmatiga xush kelibsiz</string>
+  <string name="welcome_to_updated_sandfly_title">Yangilangan SandFly xizmatiga xush kelibsiz</string>
   <string name="navigation_heading">Navigatsiya</string>
   <string name="setting_selector_heading">Oʻqish boshqaruvi</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Video yoki musiqa ilovasida mediani pauza qilish yoki ijro etish uchun ikki barmoq bilan ikki marta bosing. Hoziroq sinang.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Yangi ishoralar bilan SandFlyni tezroq ishlatish haqida batafsil axborot olish uchun bosing.</string>
   <string name="dump_node_tree_description">Tugunlar daraxti jurnalga chop etildi.</string>
   <string name="report_gesture_description">Quyida oxirgi bajarilgan ishoralar keltirilgan, qaysi biri xato va yaxshi ishlamagani haqida xabar qiling.</string>
-  <string name="update_welcome_talkback_16.1">Bu SandFly yangilanishida qoʻshimcha tillarda “Ekranni tavsiflash” funksiyasi, shuningdek, SandFly funksiyasidan foydalanishni oson qiladigan boshqa tuzatishlar kiritildi.\n\nBu oʻzgarishlar haqida keyingi ekranlarda batafsil bilib olasiz.\n\nBu axborotni keyinroq SandFly sozlamalari &gt; SandFlydagi yangi xususiyatlar ruknida tekshirish mumkin.</string>
-  <string name="update_welcome_talkback_16.1_tts">Bu SandFly yangilanishida qoʻshimcha tillarda “Ekranni tavsiflash” funksiyasi, shuningdek, SandFly funksiyasidan foydalanishni oson qiladigan boshqa tuzatishlar kiritildi.\n\nBu oʻzgarishlar haqida keyingi ekranlarda batafsil bilib olasiz.\n\nBu axborotni keyinroq SandFly sozlamalari, keyin SandFlydagi yangi xususiyatlar ruknida tekshirish mumkin.</string>
+  <string name="update_welcome_sandfly_16.1">Bu SandFly yangilanishida qoʻshimcha tillarda “Ekranni tavsiflash” funksiyasi, shuningdek, SandFly funksiyasidan foydalanishni oson qiladigan boshqa tuzatishlar kiritildi.\n\nBu oʻzgarishlar haqida keyingi ekranlarda batafsil bilib olasiz.\n\nBu axborotni keyinroq SandFly sozlamalari &gt; SandFlydagi yangi xususiyatlar ruknida tekshirish mumkin.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Bu SandFly yangilanishida qoʻshimcha tillarda “Ekranni tavsiflash” funksiyasi, shuningdek, SandFly funksiyasidan foydalanishni oson qiladigan boshqa tuzatishlar kiritildi.\n\nBu oʻzgarishlar haqida keyingi ekranlarda batafsil bilib olasiz.\n\nBu axborotni keyinroq SandFly sozlamalari, keyin SandFlydagi yangi xususiyatlar ruknida tekshirish mumkin.</string>
   <string name="shortcut_for_dictation_title">Ovoz bilan yozish uchun yorliq</string>
   <string name="shortcut_for_dictation_content">Gboard ishlatishda ovozli buyruq yozishni boshlash yoki toʻxtatish uchun ikki barmoq bilan ikki marta bosishingiz mumkin.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Ranglar sachrashi mumkin, yorqin displey,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;Olovrangdan&lt;/font&gt; tortib, to &lt;font color=\"#128937\"&gt;yam-yashil&lt;/font&gt; ranggacha.</string>
-  <string name="update_welcome_talkback_16.2">Bu SandFly yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda SandFly ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq SandFly sozlamalari &gt; SandFlydagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
-  <string name="update_welcome_talkback_16.2_tts">Bu SandFly yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda SandFly ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq SandFly sozlamalari, keyin SandFlydagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
+  <string name="update_welcome_sandfly_16.2">Bu SandFly yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda SandFly ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq SandFly sozlamalari &gt; SandFlydagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Bu SandFly yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda SandFly ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq SandFly sozlamalari, keyin SandFlydagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
   <string name="new_settings_layout_title">Sozlamalar yangi maketi</string>
   <string name="new_settings_layout_text">Funksiyalarni oson topish uchun sozlamalar guruhlari yangilandi. Klaviatura sozlamalari kabi yangi sozlamalar turkumlari ham mavjud.</string>
   <string name="split_tap_everywhere_title">Hamma joyda ajratib bosish</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Klaviatura qoʻllanmasi</string>
   <string name="keyboard_tutorial_text">SandFly tarkibida endi jismoniy klaviatura ishlatishda Kengaytirilgan klaviatura terilmasi uchun klaviatura tezkor tugmalari va buyruqlarini oʻrganishga yordam beradigan Klaviatura qoʻllanmasi mavjud. Qoʻllanmani quyidagi sahifa orqali ochish mumkin: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Darslik</string>
-  <string name="welcome_to_talkback_title">SandFly xizmatiga xush kelibsiz</string>
-  <string name="talkback_is_on">SandFly yoniq</string>
-  <string name="talkback_turn_off_description">SandFly ekraningizdagi kontentni ovoz chiqarib oʻqiydi va qurilmangizda navigatsiya ishlashini oʻzgartiradi. Faolsizlantirish uchun \"SandFlyni faolsizlantirish\" tugmasini 2 marta bosing.</string>
-  <string name="turn_off_talkback">SandFly ni oʻchirish</string>
+  <string name="welcome_to_sandfly_title">SandFly xizmatiga xush kelibsiz</string>
+  <string name="sandfly_is_on">SandFly yoniq</string>
+  <string name="sandfly_turn_off_description">SandFly ekraningizdagi kontentni ovoz chiqarib oʻqiydi va qurilmangizda navigatsiya ishlashini oʻzgartiradi. Faolsizlantirish uchun \"SandFlyni faolsizlantirish\" tugmasini 2 marta bosing.</string>
+  <string name="turn_off_sandfly">SandFly ni oʻchirish</string>
   <string name="tap_again_to_turn_off">Oʻchirish uchun yana bosing</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly ekraningizdagi kontentni ovoz chiqarib oʻqiydi va qurilmangizda navigatsiya ishlashini oʻzgartiradi. Faolsizlantirish uchun “SandFlyni faolsizlantirish” bandini tanlang yoki ikki marta bosing.</string>
-  <string name="welcome_to_talkback_text">SandFly qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly — ekranni xira koʻruvchilar uchun foydali. \n\nTovush tugmalari yordamida SandFly funksiyasini tezda yoqmoqchi yoki oʻchirmoqchi boʻlsangiz, SandFly sozlamalari &gt; SandFly buyrugʻi orqali buyruqni sozlang.\n\nSandFly yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga, chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring</string>
-  <string name="welcome_to_talkback_text_tts">SandFly qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly — ekranni xira koʻruvchilar uchun foydali. \n\nTovush tugmalari yordamida SandFly funksiyasini tezda yoqmoqchi yoki oʻchirmoqchi boʻlsangiz, SandFly sozlamalari &gt; SandFly buyrugʻi orqali buyruqni sozlang.\n\nSandFly yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga, chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Keyingi tugmani topish uchun oʻngga suring</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly ekraningizdagi kontentni ovoz chiqarib oʻqiydi va qurilmangizda navigatsiya ishlashini oʻzgartiradi. Faolsizlantirish uchun “SandFlyni faolsizlantirish” bandini tanlang yoki ikki marta bosing.</string>
+  <string name="welcome_to_sandfly_text">SandFly qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly — ekranni xira koʻruvchilar uchun foydali. \n\nTovush tugmalari yordamida SandFly funksiyasini tezda yoqmoqchi yoki oʻchirmoqchi boʻlsangiz, SandFly sozlamalari &gt; SandFly buyrugʻi orqali buyruqni sozlang.\n\nSandFly yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga, chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly — ekranni xira koʻruvchilar uchun foydali. \n\nTovush tugmalari yordamida SandFly funksiyasini tezda yoqmoqchi yoki oʻchirmoqchi boʻlsangiz, SandFly sozlamalari &gt; SandFly buyrugʻi orqali buyruqni sozlang.\n\nSandFly yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga, chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Keyingi tugmani topish uchun oʻngga suring</string>
   <string name="explore_by_touch_title">Kezish uchun barmoq bilan suring</string>
   <string name="explore_by_touch_text">Ekranda kerakli element topgunga qadar barmoqni sekin surish ham mumkin.\n\nKeyingi tugmani topgunga qadar ekranga teginib, quyi chap burchak tomonga suring.</string>
   <string name="scrolling_title">Sahifani varaqlash uchun 2 barmoq bilan tepaga yoki pastga suring</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Bosib turib, qurilma yon tomonidagi tovushni balandlatish yoki pasaytirish tugmasini bosing</string>
   <string name="adjusting_volume_tail">Bir-ikki soniyadan keyin yangi qulayliklar tovushi eshitiladi.\n\nQulayliklar tovushini hoziroq rostlab koʻring.</string>
   <string name="menus_title">Menyu va boshqaruv elementlaridan foydalaning</string>
-  <string name="menus_talkback_menu_text">SandFly menyusida zaruriy sozlamalar va boshqaruv elementlari jamlangan.\n\nEkranga 3 ta barmoq bilan teginish orqali SandFly menyusini ochish mumkin.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly menyusida zaruriy sozlamalar va boshqaruv elementlari jamlangan.\n\nPastga, keyin oʻngga surish orqali SandFly menyusini ochish mumkin.</string>
+  <string name="menus_sandfly_menu_text">SandFly menyusida zaruriy sozlamalar va boshqaruv elementlari jamlangan.\n\nEkranga 3 ta barmoq bilan teginish orqali SandFly menyusini ochish mumkin.</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly menyusida zaruriy sozlamalar va boshqaruv elementlari jamlangan.\n\nPastga, keyin oʻngga surish orqali SandFly menyusini ochish mumkin.</string>
   <string name="menus_selector_text">Bu ishoralar navigatsiyani belgilardan soʻzlarga almashtirish yoki SandFly nutq tezligini belgilash kabi sozlamalarni tezkor oʻzgartirishga yordam beradi.\n\nOʻqish boshqaruvini tezkor oʻzgartirish uchun 3 barmoq bilan chapga suring yoki 3 barmoq bilan oʻngga suring.\n\nKeyinroq SandFly sozlamalari orqali SandFly menyusi va oʻqish boshqaruvini moslashtirishingiz mumkin.</string>
   <string name="menus_selector_text_pre_r">Bu ishoralar navigatsiyani belgilardan soʻzlarga almashtirish yoki SandFly nutq tezligini belgilash kabi sozlamalarni tezkor oʻzgartirishga yordam beradi.\n\nOʻqish boshqaruvini tezkor oʻzgartirish uchun pastga, keyin tepaga suring.\n\nKeyinroq SandFly sozlamalari orqali SandFly menyusi va oʻqish boshqaruvini moslashtirishingiz mumkin.</string>
   <string name="all_set_title">Hammasi tayyor!</string>
   <string name="all_set_text">Endi bemalol SandFly xizmatidan foydalanishingiz mumkin.\n\nIstalgan vaqtda SandFly sozlamalari orqali quyidagi qoʻshimcha mavzularni oʻrganish mumkin.</string>
-  <string name="talkback_tutorial_text">Kerakli mavzuni tanlash uchun oʻngga suring. Eng yaxshi natijalarni olish uchun avval SandFly funksiyasini yoqing.</string>
+  <string name="sandfly_tutorial_text">Kerakli mavzuni tanlash uchun oʻngga suring. Eng yaxshi natijalarni olish uchun avval SandFly funksiyasini yoqing.</string>
   <string name="basic_navigation_link_text">Asosiy navigatsiya</string>
   <string name="basic_navigation_link_subtext">Elementlarni varaqlash, menyudan foydalanish va boshqa amallar</string>
   <string name="text_editing_link_text">Matn tahrirlash</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Tugma 3</string>
   <string name="button_4">Tugma 4</string>
   <string name="activated_view">%1$s faollashtirildi</string>
-  <string name="talkback_inactive_title">SandFly oʻchiq</string>
-  <string name="talkback_inactive_warning_message">Mazkur darslik SandFly yoniqligida yaxshi ishlaydi. Buni Sozlamalar orqali oʻzgartirish mumkin.\n\nSandFly yoqilmagan holatda davom ettirilsa, darslik kutilganidek ishlamasligi mumkin.</string>
+  <string name="sandfly_inactive_title">SandFly oʻchiq</string>
+  <string name="sandfly_inactive_warning_message">Mazkur darslik SandFly yoniqligida yaxshi ishlaydi. Buni Sozlamalar orqali oʻzgartirish mumkin.\n\nSandFly yoqilmagan holatda davom ettirilsa, darslik kutilganidek ishlamasligi mumkin.</string>
   <string name="do_not_show_again_check_box">Bu xabar boshqa chiqmasin</string>
-  <string name="talkback_inactive_warning_positive_button">Muntazam davom ettirish</string>
-  <string name="talkback_inactive_go_to_settings_button">Sozlamalarni ochish</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Yopilmasin</string>
-  <string name="talkback_inactive_exit_tutorial_button">Saboqlardan chiqish</string>
-  <string name="talkback_inactive_not_now_button">Hozir emas</string>
-  <string name="talkback_inactive_message_practice_gestures">Ishoralarni mashq qilish uchun SandFly qulayligini yoqing</string>
-  <string name="talkback_inactive_message_image_description">Rasm tavsiflarini olishga urinishdan oldin SandFly funksiyasini yoqing</string>
-  <string name="talkback_inactive_close_tutorial_button">Qoʻllanmani yopish</string>
+  <string name="sandfly_inactive_warning_positive_button">Muntazam davom ettirish</string>
+  <string name="sandfly_inactive_go_to_settings_button">Sozlamalarni ochish</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Yopilmasin</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Saboqlardan chiqish</string>
+  <string name="sandfly_inactive_not_now_button">Hozir emas</string>
+  <string name="sandfly_inactive_message_practice_gestures">Ishoralarni mashq qilish uchun SandFly qulayligini yoqing</string>
+  <string name="sandfly_inactive_message_image_description">Rasm tavsiflarini olishga urinishdan oldin SandFly funksiyasini yoqing</string>
+  <string name="sandfly_inactive_close_tutorial_button">Qoʻllanmani yopish</string>
   <string name="wear_training_welcome_paragraph">SandFly yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga oʻtiladi.Chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">%1$d barmoq bilan yuqoriga yoki pastga suring.</string>
   <string name="wear_training_go_back_title">Orqaga</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Oʻngga, keyin yuqoriga suring</string>
   <string name="wear_training_volume_down_title">Tovushni pastlatish</string>
   <string name="wear_training_volume_down_text">Oʻngga, keyin pastga suring</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly menyusini ochish</string>
-  <string name="wear_training_open_talkback_menu_text">Tez-tez ishlatiladigan sozlamalar va boshqaruv elementlarini ochish uchun avval pastga, keyin esa oʻngga suring.</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly menyusini ochish</string>
+  <string name="wear_training_open_sandfly_menu_text">Tez-tez ishlatiladigan sozlamalar va boshqaruv elementlarini ochish uchun avval pastga, keyin esa oʻngga suring.</string>
   <string name="wear_training_typing_title">Yozish</string>
   <string name="wear_training_typing_text1">Klaviatura bilan yozish uchun barmogʻingizni klaviatura boʻylab harakatlantiring. Kerakli harfni eshitganda barmoqni oling.</string>
   <string name="wear_training_typing_text2">Klaviaturani berkitish va kiritilgan maʼlumotlarni tekshirish uchun ekraningiz yuqori qismidan 2 ta barmoq bilan pastga suring.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Smart kezish rejimi</string>
   <string name="summary_smart_browse_mode">Joriy element asosida kezish rejimini avtomatik yoqadi va faolsizlantiradi. Bunda kursor fokusi SandFly fokusi bilan sinxronlanadi.</string>
   <string name="typing_echo_change_visual_feedback">Jismoniy klaviatura aks sadosi: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly oʻchirilsinmi?</string>
-  <string name="talkback_turn_off_button">Faolsizlantirish</string>
-  <string name="talkback_keep_on_button">Yoniq qolsin</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">SandFly oʻchirilsinmi?</string>
+  <string name="sandfly_turn_off_button">Faolsizlantirish</string>
+  <string name="sandfly_keep_on_button">Yoniq qolsin</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Yopish</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Matnni nutqqa uzatish mexanizmi</string>
     <string name="title_pref_system_tts_settings">Tizim matndan nutqqa oʻtish sozlamalari</string>
     <string name="title_selector_vertical_navigation">Vertikal navigatsiya</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly sozlamalari, keyin Navigatsiya</string>
     <string name="shortcut_reserved_for_vibration_watch">“Imo-ishoralar” boʻlimida Vibration Watch uchun zaxiralangan</string>
     <string name="speech_control_ask_text">U matnni SandFly ovozingiz bilan aytishi mumkin. Buni “Sozlamalar”, “Nutq”, “Boshqa ilovalarga gapirishga ruxsat berish” boʻlimida oʻzgartirishingiz mumkin.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly yoqildi. Faolsizlantirish uchun ekranda 2 ta barmoq bilan 5 soniya bosib turing. Bu xabar chiqmasligi uchun SandFly sozlamalari &gt; Pauza va oʻchirish &gt; SandFly qulayligini faolsizlantirish tartibi sozlamasini oʻchiring.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly yoqildi. Faolsizlantirish uchun ekranda 2 ta barmoq bilan 5 soniya bosib turing. Bu xabar chiqmasligi uchun SandFly sozlamalari &gt; Pauza va oʻchirish &gt; SandFly qulayligini faolsizlantirish tartibi sozlamasini oʻchiring.</string>
     <string name="tutorial_link">SandFly sozlamalari &gt; Yordam/fikr-mulohaza &gt; SandFly darsligi</string>
     <string name="tutorial_link_tts">SandFly sozlamalari, keyin Yordam/fikr-mulohaza, keyin SandFly darsligi</string>
   <string name="shortcut_add_to_clipboard">Klipbordga qoʻshish</string>

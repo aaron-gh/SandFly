@@ -347,7 +347,7 @@ class KeyPractice(
       val shortcutValue = Commands.valueOfShortcutKey(key)
       val action =
         if (shortcutValue == null) {
-          TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)
+          SandFlyPhysicalKeyboardShortcut.getActionFromKey(context.resources, key)
         } else {
           null
         }
@@ -359,7 +359,7 @@ class KeyPractice(
         } else {
           name
         }
-      val toggle = action == TalkBackPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE
+      val toggle = action == SandFlyPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE
       return Found(combo, shown, toggle || turnsOff(value))
     }
     return null
@@ -368,7 +368,7 @@ class KeyPractice(
   /** Whether the command saved as [value] is Turn keyboard practice on or off. */
   private fun turnsOff(value: String): Boolean =
     Commands.keyboardActionOf(context, value) ==
-      TalkBackPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE
+      SandFlyPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE
 
   private fun label(value: String): String? =
     labels.getOrPut(value) { Commands.label(context, value) }

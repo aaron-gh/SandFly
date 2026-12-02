@@ -30,7 +30,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 import java.io.IOException
@@ -41,7 +41,7 @@ import java.util.concurrent.Executors
  * model, and for [AiProvider.OTHER] its address. Once it is set up, it can be chosen as the AI
  * service.
  */
-class AiProviderFragment : TalkbackBaseFragment() {
+class AiProviderFragment : SandFlyBaseFragment() {
   private val provider: AiProvider by lazy {
     AiProvider.of(arguments?.getString(ARG_PROVIDER)) ?: AiProvider.OTHER
   }

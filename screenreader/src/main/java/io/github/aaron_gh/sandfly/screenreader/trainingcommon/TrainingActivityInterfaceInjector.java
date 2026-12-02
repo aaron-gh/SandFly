@@ -20,7 +20,7 @@ import android.app.Application;
 import android.content.Context;
 import androidx.fragment.app.FragmentActivity;
 import androidx.annotation.Nullable;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId;
 import java.util.function.Consumer;
@@ -50,7 +50,7 @@ public class TrainingActivityInterfaceInjector {
   }
 
   /**
-   * An interface for logging {@link TalkBackAnalytics.TrainingSectionId} events in an activity
+   * An interface for logging {@link SandFlyAnalytics.TrainingSectionId} events in an activity
    * session.
    */
   public interface TrainingSectionLogger {
@@ -59,7 +59,7 @@ public class TrainingActivityInterfaceInjector {
   }
 
   /** An interface to show a warming dialog when TalkBack is off. */
-  public interface TalkBackDisabledWarmingDialog {
+  public interface SandFlyDisabledWarmingDialog {
     /** Shows the warming dialog when TalkBack is disabled. */
     void show(FragmentActivity fragmentActivity, Consumer<Boolean> checkChangedConsumer);
   }
@@ -72,13 +72,13 @@ public class TrainingActivityInterfaceInjector {
       TrainingConfigMapper trainingConfigMapper,
       PageConfigMapper pageConfigMapper,
       Function<TrainingMetricStore, TrainingSectionLogger> trainingSectionLoggerSupplier,
-      Supplier<TalkBackDisabledWarmingDialog> talkBackDisabledWarmingDialogSupplier) {
+      Supplier<SandFlyDisabledWarmingDialog> sandFlyDisabledWarmingDialogSupplier) {
     trainingActivityInterfaceInjector =
         new TrainingActivityInterfaceInjector(
             trainingConfigMapper,
             pageConfigMapper,
             trainingSectionLoggerSupplier,
-            talkBackDisabledWarmingDialogSupplier);
+            sandFlyDisabledWarmingDialogSupplier);
   }
 
   public static TrainingActivityInterfaceInjector getInstance() {
@@ -92,17 +92,17 @@ public class TrainingActivityInterfaceInjector {
   private final TrainingConfigMapper trainingConfigMapper;
   private final PageConfigMapper pageConfigMapper;
   private final Function<TrainingMetricStore, TrainingSectionLogger> trainingSectionLoggerSupplier;
-  private final Supplier<TalkBackDisabledWarmingDialog> talkBackDisabledWarmingDialogSupplier;
+  private final Supplier<SandFlyDisabledWarmingDialog> sandFlyDisabledWarmingDialogSupplier;
 
   private TrainingActivityInterfaceInjector(
       TrainingConfigMapper trainingConfigMapper,
       PageConfigMapper pageConfigMapper,
       Function<TrainingMetricStore, TrainingSectionLogger> trainingSectionLoggerSupplier,
-      Supplier<TalkBackDisabledWarmingDialog> talkBackDisabledWarmingDialogSupplier) {
+      Supplier<SandFlyDisabledWarmingDialog> sandFlyDisabledWarmingDialogSupplier) {
     this.pageConfigMapper = pageConfigMapper;
     this.trainingConfigMapper = trainingConfigMapper;
     this.trainingSectionLoggerSupplier = trainingSectionLoggerSupplier;
-    this.talkBackDisabledWarmingDialogSupplier = talkBackDisabledWarmingDialogSupplier;
+    this.sandFlyDisabledWarmingDialogSupplier = sandFlyDisabledWarmingDialogSupplier;
   }
 
   @Nullable
@@ -119,7 +119,7 @@ public class TrainingActivityInterfaceInjector {
     return trainingSectionLoggerSupplier.apply(trainingMetricStore);
   }
 
-  TalkBackDisabledWarmingDialog provideTalkBackDisabledWarmingDialog() {
-    return talkBackDisabledWarmingDialogSupplier.get();
+  SandFlyDisabledWarmingDialog provideSandFlyDisabledWarmingDialog() {
+    return sandFlyDisabledWarmingDialogSupplier.get();
   }
 }

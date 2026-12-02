@@ -31,7 +31,7 @@ import android.view.inputmethod.InputConnection;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 import io.github.aaron_gh.sandfly.braille.common.R;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
@@ -52,7 +52,7 @@ public abstract class EditBufferContracted implements EditBuffer {
   private final Context context;
   protected final BrailleTranslator translator;
   private final BrailleWord holdings = new BrailleWord();
-  private final TalkBackSpeaker talkBack;
+  private final SandFlySpeaker sandFly;
   /**
    * Mapping for initial braille characters. Defines the single braille character translation
    * without any context or relationship with other braille characters.
@@ -67,10 +67,10 @@ public abstract class EditBufferContracted implements EditBuffer {
   private int holdingPosition = NO_CURSOR;
 
   public EditBufferContracted(
-      Context context, BrailleTranslator translator, TalkBackSpeaker talkBack) {
+      Context context, BrailleTranslator translator, SandFlySpeaker sandFly) {
     this.context = context;
     this.translator = translator;
-    this.talkBack = talkBack;
+    this.sandFly = sandFly;
     fillTranslatorMaps(initialCharacterTranslationMap, nonInitialCharacterTranslationMap);
   }
 
@@ -87,7 +87,7 @@ public abstract class EditBufferContracted implements EditBuffer {
     if (EditBufferUtils.shouldEmitPerCharacterFeedback(imeConnection)) {
       result =
           hideTextForPasswordIfNecessary(imeConnection, result, /* brailleCharacterLength= */ 1);
-      EditBufferUtils.speak(context, talkBack, result);
+      EditBufferUtils.speak(context, sandFly, result);
     }
     return result;
   }
@@ -102,7 +102,7 @@ public abstract class EditBufferContracted implements EditBuffer {
     if (EditBufferUtils.isMultiLineField(imeConnection.editorInfo.inputType)) {
       clearHoldingsAndSendToEditor(imeConnection, /* ignoreHoldingsPosition= */ false, NEW_LINE);
     } else {
-      EditBufferUtils.speak(context, talkBack, context.getString(R.string.new_line_not_supported));
+      EditBufferUtils.speak(context, sandFly, context.getString(R.string.new_line_not_supported));
     }
   }
 
@@ -122,7 +122,7 @@ public abstract class EditBufferContracted implements EditBuffer {
       holdingPosition = NO_CURSOR;
     }
     result = hideTextForPasswordIfNecessary(imeConnection, result, /* brailleCharacterLength= */ 1);
-    EditBufferUtils.speakDelete(context, talkBack, result);
+    EditBufferUtils.speakDelete(context, sandFly, result);
   }
 
   @Override
@@ -141,7 +141,7 @@ public abstract class EditBufferContracted implements EditBuffer {
       holdingPosition = NO_CURSOR;
     }
     result = hideTextForPasswordIfNecessary(imeConnection, result, /* brailleCharacterLength= */ 1);
-    EditBufferUtils.speakDelete(context, talkBack, result);
+    EditBufferUtils.speakDelete(context, sandFly, result);
   }
 
   @Override
@@ -154,7 +154,7 @@ public abstract class EditBufferContracted implements EditBuffer {
       }
       String deletedWord = TextUtils.join(DELIMITER, holdingsStringBuilder.build());
       deletedWord = hideTextForPasswordIfNecessary(imeConnection, deletedWord, holdings.size());
-      EditBufferUtils.speakDelete(context, talkBack, deletedWord);
+      EditBufferUtils.speakDelete(context, sandFly, deletedWord);
       holdingPosition = NO_CURSOR;
       holdings.clear();
     } else {
@@ -204,7 +204,7 @@ public abstract class EditBufferContracted implements EditBuffer {
       announcement =
           hideTextForPasswordIfNecessary(
               imeConnection, announcement, /* brailleCharacterLength= */ end - start);
-      EditBufferUtils.speak(context, talkBack, announcement);
+      EditBufferUtils.speak(context, sandFly, announcement);
     } else {
       int oldPosition = EditBufferUtils.getCursorPosition(imeConnection.inputConnection);
       commit(imeConnection);

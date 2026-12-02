@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Kai „SandFly“ įjungta, ekranas skaitomas balsu, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. Tai gali būti naudinga akliems ar sutrikusio regėjimo žmonėms.\n\nJei norite naršyti naudodami „SandFly“, atlikite toliau nurodytus veiksmus.\n• Perbraukite dešinėn arba kairėn, kad pereitumėte nuo vieno elemento prie kito.\n• Dukart palieskite, kad suaktyvintumėte elementą.\n• Slinkite vilkdami dviem pirštais.\n\nJei norite išjungti „SandFly“, atlikite toliau nurodytus veiksmus.\n• Palieskite jungiklį. Bus pateiktas kontūras. Dukart palieskite jungiklį.\n• Patvirtinimo pranešime palieskite „Gerai“. Tada dukart palieskite „Gerai“.</string>
-  <string name="talkback_service_html_description"><![CDATA[Kai „SandFly“ įjungta, ekranas skaitomas balsu, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. „SandFly“ skirta naudoti esant tokioms situacijoms, kai sudėtinga matyti ekraną, arba regos sutrikimų turintiems žmonėms.<br><br><b>Kaip naudoti „SandFly“</b><br>• Perbraukite dešinėn arba kairėn, kad pereitumėte nuo vieno elemento prie kito.<br>• Dukart palieskite, kad suaktyvintumėte elementą.<br>• Slinkite vilkdami dviem pirštais.<br><b>Kaip išjungti „SandFly“</b><br>1. Nustatymuose palieskite <b>Naudoti „SandFly“</b>. Pasirodys kraštinė. Dukart palieskite ją.<br>2. Patvirtinimo pranešime palieskite <b>Sustabdyti</b>. Pasirodys kraštinė. Dukart palieskite ją.]]></string>
-  <string name="talkback_service_summary">Naudokite ekrano skaitytuvą, kad išgirstumėte garsiai ištariamus elementus</string>
-  <string name="talkback_preferences_title">„SandFly“ nustatymai</string>
+  <string name="sandfly_service_description">Kai „SandFly“ įjungta, ekranas skaitomas balsu, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. Tai gali būti naudinga akliems ar sutrikusio regėjimo žmonėms.\n\nJei norite naršyti naudodami „SandFly“, atlikite toliau nurodytus veiksmus.\n• Perbraukite dešinėn arba kairėn, kad pereitumėte nuo vieno elemento prie kito.\n• Dukart palieskite, kad suaktyvintumėte elementą.\n• Slinkite vilkdami dviem pirštais.\n\nJei norite išjungti „SandFly“, atlikite toliau nurodytus veiksmus.\n• Palieskite jungiklį. Bus pateiktas kontūras. Dukart palieskite jungiklį.\n• Patvirtinimo pranešime palieskite „Gerai“. Tada dukart palieskite „Gerai“.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Kai „SandFly“ įjungta, ekranas skaitomas balsu, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. „SandFly“ skirta naudoti esant tokioms situacijoms, kai sudėtinga matyti ekraną, arba regos sutrikimų turintiems žmonėms.<br><br><b>Kaip naudoti „SandFly“</b><br>• Perbraukite dešinėn arba kairėn, kad pereitumėte nuo vieno elemento prie kito.<br>• Dukart palieskite, kad suaktyvintumėte elementą.<br>• Slinkite vilkdami dviem pirštais.<br><b>Kaip išjungti „SandFly“</b><br>1. Nustatymuose palieskite <b>Naudoti „SandFly“</b>. Pasirodys kraštinė. Dukart palieskite ją.<br>2. Patvirtinimo pranešime palieskite <b>Sustabdyti</b>. Pasirodys kraštinė. Dukart palieskite ją.]]></string>
+  <string name="sandfly_service_summary">Naudokite ekrano skaitytuvą, kad išgirstumėte garsiai ištariamus elementus</string>
+  <string name="sandfly_preferences_title">„SandFly“ nustatymai</string>
   <string name="tts_preferences_title">Tekstas į kalbą</string>
   <string name="language_options">Kalbos</string>
   <string name="spoken_language">Kalba, kuria kalbama</string>
   <string name="actions">Veiksmai</string>
   <string name="system_actions">Sistemos veiksmai</string>
-  <string name="talkback_preferences_subtitle">%1$s versija</string>
+  <string name="sandfly_preferences_subtitle">%1$s versija</string>
   <string name="label_manager_summary_title">Tinkintų etikečių tvarkymas</string>
   <string name="label_manager_package_title">Tvarkykite „%1$s“ etiketes</string>
   <string name="manage_label">Tvarkyti etiketę</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Išplėstiniai nustatymai</string>
   <string name="title_pref_show_exit_watermark">Rodyti „SandFly“ išjungimo instrukcijas</string>
   <string name="summary_pref_show_exit_watermark">Kai SandFly įsijungia, rodoma, kaip jį išjungti</string>
-  <string name="talkback_exit_watermark_text">„SandFly“ įjungta. Penkias sekundes laikykite du pirštus ant ekrano, kad išjungtumėte. Jei norite, kad šis pranešimas nebebūtų rodomas, palieskite trimis pirštais, kad atidarytumėte „SandFly“ meniu.</string>
-  <string name="talkback_exit_watermark_hint_text">Rodoma reklamjuostė, nurodanti, kad „SandFly“ įjungta. Jei norite išjungti „SandFly“, penkias sekundes palaikykite du pirštus ant ekrano. Jei norite pašalinti šią reklamjuostę, eikite į „SandFly“ nustatymų skiltį.</string>
+  <string name="sandfly_exit_watermark_text">„SandFly“ įjungta. Penkias sekundes laikykite du pirštus ant ekrano, kad išjungtumėte. Jei norite, kad šis pranešimas nebebūtų rodomas, palieskite trimis pirštais, kad atidarytumėte „SandFly“ meniu.</string>
+  <string name="sandfly_exit_watermark_hint_text">Rodoma reklamjuostė, nurodanti, kad „SandFly“ įjungta. Jei norite išjungti „SandFly“, penkias sekundes palaikykite du pirštus ant ekrano. Jei norite pašalinti šią reklamjuostę, eikite į „SandFly“ nustatymų skiltį.</string>
   <string name="reset_gesture_settings_title">Gestų nustatymas iš naujo</string>
   <string name="one_finger_gestures_title">Vienas pirštas</string>
   <string name="one_finger_back_forth_gestures_title">Vienas pirštas atgal ir pirmyn</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Rodyti nuorodų sąrašą</string>
   <string name="keycombo_menu_other_show_control_list">Rodyti valdiklių sąrašą</string>
   <string name="keycombo_menu_other_show_table_list">Rodyti lentelių sąrašą</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Rodyti SandFly meniu</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Rodyti SandFly meniu</string>
   <string name="keycombo_menu_other_custom_actions">Rodyti veiksmus</string>
   <string name="keycombo_menu_other_language_options">Rodyti įdiegtas kalbas</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Kopijuoti paskutinę ištartą frazę</string>
   <string name="keycombo_menu_other_open_tts_settings">Atidaryti teksto į kalbą nustatymus</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Atidaryti „SandFly“ nustatymus</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Atidaryti „SandFly“ nustatymus</string>
   <string name="keycombo_menu_other_report_issue">Siųsti atsiliepimą</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Perjungti teksto vedimo aidą</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Rodyti sparčiųjų klavišų sąrašą</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Elemento išsamios informacijos tvarka</string>
   <string name="pref_time_feedback_format_title">Laiko formatas</string>
   <string name="title_pref_latency_reduction">Sumažinti delsą</string>
-  <string name="talkback_latency_reduction_summary">SandFly greičiau reaguoja palietus ekraną</string>
+  <string name="sandfly_latency_reduction_summary">SandFly greičiau reaguoja palietus ekraną</string>
   <string name="summary_pref_intonation">Ištrintas raides tarti aukštesniu balso tonu</string>
   <string name="title_pref_brailledisplay">Brailio rašmenų ekranas</string>
   <string name="title_pref_brailleime">Brailio rašmenų klaviatūra</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Teksto vedimo fokusavimo delsa</string>
   <string name="message_pref_touch_explore_latency">Trumpesnė delsa priverčia SandFly kalbėti greičiau, kai paliečiate klaviatūrą.\n\nPasirinkite delsą</string>
   <string name="title_pref_touch_focus_timeout">Fokusavimo delsa</string>
-  <string name="title_pref_talkback_gesture_detection">Gestų apdorojimas naudojant „SandFly“</string>
-  <string name="toast_pref_talkback_gesture_detection">Išjunkite, tada vėl įjunkite „SandFly“, kad suaktyvintumėte nustatymą.</string>
+  <string name="title_pref_sandfly_gesture_detection">Gestų apdorojimas naudojant „SandFly“</string>
+  <string name="toast_pref_sandfly_gesture_detection">Išjunkite, tada vėl įjunkite „SandFly“, kad suaktyvintumėte nustatymą.</string>
   <string name="title_pref_auto_image_captioning">Automatiniai aprašai</string>
   <string name="title_pref_gemini_settings">„Gemini“ nustatymai</string>
   <string name="title_pref_gemini_enabled">Gemini balso komandos</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Pranešimai</string>
   <string name="shortcut_quick_settings">Spartieji nustatymai</string>
   <string name="shortcut_show_custom_actions">Rodyti tinkintus veiksmus</string>
-  <string name="shortcut_talkback_breakout">Atidaryti „SandFly“ meniu</string>
+  <string name="shortcut_sandfly_breakout">Atidaryti „SandFly“ meniu</string>
   <string name="shortcut_pause_or_resume_feedback">Pristabdyti arba atnaujinti kalbą</string>
   <string name="shortcut_toggle_voice_feedback">Įjungti arba išjungti kalbą</string>
   <string name="shortcut_read_from_top">Skaityti nuo viršaus</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Suaktyvinti</string>
   <string name="shortcut_perform_double_click_action">Dukart spustelėti</string>
   <string name="shortcut_perform_long_click_action">Palieskite ir palaikykite</string>
-  <string name="talkback_menu_title">„SandFly“ meniu</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Daugiau meniu parinkčių bus pasiekiama, kai baigsite sąranką arba atrakinsite įrenginį</string>
-  <string name="talkback_menu_title_content_description">„SandFly“ meniu. Perbraukite dešinėn, jei norite naršyti parinktis „SandFly“ meniu.\n\nJei norite grįžti į mokomąją medžiagą, dviem pirštais perbraukite kairėn arba dešinėn iš ekrano krašto.</string>
+  <string name="sandfly_menu_title">„SandFly“ meniu</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Daugiau meniu parinkčių bus pasiekiama, kai baigsite sąranką arba atrakinsite įrenginį</string>
+  <string name="sandfly_menu_title_content_description">„SandFly“ meniu. Perbraukite dešinėn, jei norite naršyti parinktis „SandFly“ meniu.\n\nJei norite grįžti į mokomąją medžiagą, dviem pirštais perbraukite kairėn arba dešinėn iš ekrano krašto.</string>
   <string name="shortcut_show_language_options">Keisti kalbą, kuria kalbama</string>
   <string name="shortcut_select_next_setting">Kitas skaitymo valdiklis</string>
   <string name="shortcut_select_previous_setting">Ankstesnis skaitymo valdiklis</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Paieška ekrane</string>
   <string name="title_show_voice_commands">Komandos balsu</string>
   <string name="title_show_keyboard_shortcuts">Spartieji klavišai</string>
-  <string name="talkback_show_talkback_settings">„SandFly“ nustatymai</string>
+  <string name="sandfly_show_sandfly_settings">„SandFly“ nustatymai</string>
   <string name="title_show_braille_display_settings">Brailio rašmenų ekrano nustatymai</string>
   <string name="title_granularity_default">Numatytasis naršymas</string>
   <string name="title_action_dismiss">Atsisakyti</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Slėpkite pateiktį, kad ekrano nematytų kiti viešose vietose. Paslėpę ekraną, grąžinkite įprastą būseną.</string>
   <string name="summary_control_speak_time">Pakeiskite, ar laikas bus sakomas garsiai, kai įjungsite ekraną</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Atidaryti sparčiųjų klavišų sąrašą</string>
-  <string name="summary_talkback_preferences">Atidarykite „SandFly“ nustatymus</string>
+  <string name="summary_sandfly_preferences">Atidarykite „SandFly“ nustatymus</string>
   <string name="summary_braile_display_preferences">Atidaryti Brailio rašmenų ekrano nustatymus</string>
   <string name="summary_system_actions">Eiti į skiltis „Visos programos“ ir „Spartieji nustatymai“</string>
   <string name="summary_tts_settings">Atidarykite teksto į kalbą nustatymus</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Trumpesnė delsa priverčia SandFly kalbėti greičiau, kai paliečiate ekraną</string>
   <string name="message_pref_typing_method_prefix">Jei norite, kad vedant tekstą būtų mažiausias vėlavimas, pasirinkite „Laikydami pirštą pasirinkite bet kurį klavišą, tada pakelkite pirštą“</string>
   <string name="message_pref_typing_method_postfix">Taip pat galite bet kada naudoti dvigubą palietimą, kad galėtumėte rašyti. Kad tai atliktumėte, laikykite vieną pirštą, kad pasirinktumėte bet kurį klavišą, ir palieskite ekraną kitu pirštu.</string>
-  <string name="title_pref_talkback_speech_rate">Kalbėjimo sparta</string>
+  <string name="title_pref_sandfly_speech_rate">Kalbėjimo sparta</string>
   <string name="title_pref_selector_adjustable_widget_slider">Koreguoti šliaužiklį</string>
   <string name="title_pref_selector_typo_granularity">Korektūra</string>
   <string name="hint_no_typo_found">Nerasta rašybos klaidų.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Ieškokite nuorodų</string>
   <string name="screen_search_hint_type_search_controls">Ieškokite valdiklių</string>
   <string name="screen_search_hint_type_search_tables">Ieškokite lentelių</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">„SandFly“ pranešimų kanalas</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">„SandFly“ pranešimų kanalas</string>
   <string name="speech_pitch_maximum">Aukščiausias kalbos tonas</string>
   <string name="speech_pitch_minimum">Žemiausias kalbos tonas</string>
   <string name="reset_speech_rate_and_pitch">Iš naujo nustatyti kalbėjimo greitį ir toną</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Judėkite ekrane naudodami apvalų valdymo mygtukų pultą nuotolinio valdymo pultelio viršuje. Jei norite pasirinkti, paspauskite nuotolinio valdymo pultelio viršuje esančio valdymo mygtuko pulto centre.\n\nAntroje eilutėje kairėje yra grįžimo mygtukas. Dešinėje yra pagalbos balsu mygtukas.\n\nTrečioje eilutėje kairėje yra pagrindinio ekrano mygtukas. Dešinėje yra nutildymo mygtukas.\n\nKetvirtoje eilutėje kairėje yra „YouTube“ spartusis klavišas. Dešinėje yra „Netflix“ spartusis klavišas.\n\nApatinėje eilutėje yra du nedideli mygtukai. Kairysis mygtukas yra maitinimo mygtukas. Dešiniuoju mygtuku atidaromas TV įvesčių meniu.\n\nGarsumo mygtukai yra nuotolinio valdymo pultelio dešinėje.\n\nPaspauskite „Pasirinkti“ ir tęskite.</string>
   <string name="tv_training_shortcut_step_title">„SandFly“ spartusis klavišas</string>
   <string name="tv_training_shortcut_step_summary">Jei norite pasiekti „SandFly“ spartųjį klavišą, tuo pačiu metu paspauskite ir tris sekundes palaikykite mygtuką žemyn ir grįžimo mygtuką. Taip įjungsite arba išjungsite „SandFly“.\n\nŠį spartųjį klavišą galite pasiekti ir TV nustatymuose.\n\nPaspauskite „Pasirinkti“ ir tęskite.</string>
-  <string name="new_feature_in_talkback_title">Naujos „SandFly“ funkcijos</string>
+  <string name="new_feature_in_sandfly_title">Naujos „SandFly“ funkcijos</string>
   <string name="exit_tutorial_title">Baigėte peržiūrėti?</string>
   <string name="exit_tutorial_content">Galite bet kada pasiekti mokymo programą „SandFly“ nustatymuose.</string>
   <string name="exit_onboarding_content">Galite bet kada grįžti ir peržiūrėti naujas funkcijas „SandFly“ nustatymuose.</string>
   <string name="keep_reviewing_tutorial_button">Žiūrėti toliau</string>
-  <string name="welcome_to_updated_talkback_title">Sveiki, tai – atnaujinta „SandFly“</string>
+  <string name="welcome_to_updated_sandfly_title">Sveiki, tai – atnaujinta „SandFly“</string>
   <string name="navigation_heading">Naršymas</string>
   <string name="setting_selector_heading">Skaitymo valdikliai</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Jei norite pristabdyti arba leisti mediją vaizdo įrašų ar muzikos programoje, dukart palieskite dviem pirštais. Išbandykite dabar.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Palieskite, kad sužinotumėte, kaip sparčiau naudoti „SandFly“ naudojant naujus gestus.</string>
   <string name="dump_node_tree_description">Mazgų medis pateiktas žurnaluose.</string>
   <string name="report_gesture_description">Čia pateikti neseniai atlikti gestai. Praneškite, kuris gestas netinkamas ir koks buvo numatytas.</string>
-  <string name="update_welcome_talkback_16.1">Šiame „SandFly“ atnaujinime pristatomas funkcijos „Aprašyti ekraną“ palaikymas daugiau kalbų ir kiti kokybės patobulinimai, palengvinantys „SandFly“ naudojimą.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly nustatymai“ &gt; „Naujos SandFly funkcijos“.</string>
-  <string name="update_welcome_talkback_16.1_tts">Šiame „SandFly“ atnaujinime pristatomas funkcijos „Aprašyti ekraną“ palaikymas daugiau kalbų ir kiti kokybės patobulinimai, palengvinantys „SandFly“ naudojimą.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly nustatymai“, tada – „Naujos SandFly funkcijos“.</string>
+  <string name="update_welcome_sandfly_16.1">Šiame „SandFly“ atnaujinime pristatomas funkcijos „Aprašyti ekraną“ palaikymas daugiau kalbų ir kiti kokybės patobulinimai, palengvinantys „SandFly“ naudojimą.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly nustatymai“ &gt; „Naujos SandFly funkcijos“.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Šiame „SandFly“ atnaujinime pristatomas funkcijos „Aprašyti ekraną“ palaikymas daugiau kalbų ir kiti kokybės patobulinimai, palengvinantys „SandFly“ naudojimą.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly nustatymai“, tada – „Naujos SandFly funkcijos“.</string>
   <string name="shortcut_for_dictation_title">Spartusis rašymo balsu klavišas</string>
   <string name="shortcut_for_dictation_content">Naudodami „Gboard“ dabar galite dukart palietę ekraną dviem pirštais pradėti arba sustabdyti rašymą balsu.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Štai visa spalvų paletė –
 &lt;br&gt;Nuo &lt;font color=\"#db372d\"&gt;ryškiai raudonos&lt;/font&gt; iki &lt;font color=\"#128937\"&gt;raminančiai žalios&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Šiame „SandFly“ atnaujinime pristatoma nauja fizinių klaviatūrų „Patobulinta klavišų schema“, teksto formatavimo pranešimų palaikymas ir pertvarkytas nustatymų išdėstymas, taip pat kiti patobulinimai, kad būtų lengviau naudoti „SandFly“.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly“ nustatymai“ &gt; „Naujos „SandFly“ funkcijos“.</string>
-  <string name="update_welcome_talkback_16.2_tts">Šiame „SandFly“ atnaujinime pristatoma nauja fizinių klaviatūrų „Patobulinta klavišų schema“, teksto formatavimo pranešimų palaikymas ir pertvarkytas nustatymų išdėstymas, taip pat kiti patobulinimai, kad būtų lengviau naudoti „SandFly“.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly“ nustatymai“, tada – „Naujos „SandFly“ funkcijos“.</string>
+  <string name="update_welcome_sandfly_16.2">Šiame „SandFly“ atnaujinime pristatoma nauja fizinių klaviatūrų „Patobulinta klavišų schema“, teksto formatavimo pranešimų palaikymas ir pertvarkytas nustatymų išdėstymas, taip pat kiti patobulinimai, kad būtų lengviau naudoti „SandFly“.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly“ nustatymai“ &gt; „Naujos „SandFly“ funkcijos“.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Šiame „SandFly“ atnaujinime pristatoma nauja fizinių klaviatūrų „Patobulinta klavišų schema“, teksto formatavimo pranešimų palaikymas ir pertvarkytas nustatymų išdėstymas, taip pat kiti patobulinimai, kad būtų lengviau naudoti „SandFly“.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly“ nustatymai“, tada – „Naujos „SandFly“ funkcijos“.</string>
   <string name="new_settings_layout_title">Naujas nustatymų išdėstymas</string>
   <string name="new_settings_layout_text">Nustatymų grupės atnaujintos, kad būtų lengviau rasti funkcijas. Taip pat pasiekiamos naujos nustatymų kategorijos, pvz., klaviatūros nustatymai.</string>
   <string name="split_tap_everywhere_title">Dvigubas palietimas visur</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Klaviatūros mokomoji medžiaga</string>
   <string name="keyboard_tutorial_text">Dabar „SandFly“ apima klaviatūros mokomąją medžiagą, skirtą padėti išmokti patobulintos klavišų schemos sparčiuosius klavišus ir komandas naudojant fizinę klaviatūrą. Jei norite pasiekti mokomąją medžiagą, eikite adresu <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Mokymo programa</string>
-  <string name="welcome_to_talkback_title">Sveiki, tai – „SandFly“</string>
-  <string name="talkback_is_on">„SandFly“ funkcija įjungta</string>
-  <string name="talkback_turn_off_description">„SandFly“ garsiai skaito ekrane rodomą turinį ir pakeičia naršymo metodą įrenginyje. Jei norite išjungti, du kartus palieskite „Išjungti „SandFly“.</string>
-  <string name="turn_off_talkback">Išjungti „SandFly“</string>
+  <string name="welcome_to_sandfly_title">Sveiki, tai – „SandFly“</string>
+  <string name="sandfly_is_on">„SandFly“ funkcija įjungta</string>
+  <string name="sandfly_turn_off_description">„SandFly“ garsiai skaito ekrane rodomą turinį ir pakeičia naršymo metodą įrenginyje. Jei norite išjungti, du kartus palieskite „Išjungti „SandFly“.</string>
+  <string name="turn_off_sandfly">Išjungti „SandFly“</string>
   <string name="tap_again_to_turn_off">Jei norite išjungti, palieskite dar kartą</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">„SandFly“ garsiai skaito ekrane rodomą turinį ir pakeičia naršymo metodą įrenginyje. Jei norite išjungti, pasirinkite „Išjungti „SandFly“ arba du kartus palieskite.</string>
-  <string name="welcome_to_talkback_text">Naudojant „SandFly“ teikiama ekrano skaitymo balsu funkcija, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. „SandFly“ gali būti naudinga žmonėms, kuriems sudėtinga matyti ekraną. \n\nJei norite greitai įjungti ar išjungti „SandFly“ naudodami garsumo klavišus, „SandFly“ nustatymuose galite nustatyti spartųjį klavišą &gt; „SandFly“ spartusis klavišas.\n\nKai „SandFly“ įjungta, paryškintas ekrano elementas perskaitomas garsiai.\n\nPerbraukus dešinėn pereinama prie kito elemento, o perbraukus kairėn – grįžtama prie ankstesniojo.\n\nPerbraukite dešinėn dabar, kad surastumėte mygtuką „Kitas“.</string>
-  <string name="welcome_to_talkback_text_tts">Naudojant „SandFly“ teikiama ekrano skaitymo balsu funkcija, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. „SandFly“ gali būti naudinga žmonėms, kuriems sudėtinga matyti ekraną. \n\nJei norite greitai įjungti ar išjungti „SandFly“ naudodami garsumo klavišus, „SandFly“ nustatymuose galite nustatyti spartųjį klavišą, tada pasirinkti „SandFly“ spartusis klavišas“.\n\nKai „SandFly“ įjungta, paryškintas ekrano elementas perskaitomas garsiai.\n\nPerbraukus dešinėn pereinama prie kito elemento, o perbraukus kairėn – grįžtama prie ankstesniojo.\n\nPerbraukite dešinėn dabar, kad surastumėte mygtuką „Kitas“.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Perbraukite dešinėn dabar, kad surastumėte kitą mygtuką</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">„SandFly“ garsiai skaito ekrane rodomą turinį ir pakeičia naršymo metodą įrenginyje. Jei norite išjungti, pasirinkite „Išjungti „SandFly“ arba du kartus palieskite.</string>
+  <string name="welcome_to_sandfly_text">Naudojant „SandFly“ teikiama ekrano skaitymo balsu funkcija, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. „SandFly“ gali būti naudinga žmonėms, kuriems sudėtinga matyti ekraną. \n\nJei norite greitai įjungti ar išjungti „SandFly“ naudodami garsumo klavišus, „SandFly“ nustatymuose galite nustatyti spartųjį klavišą &gt; „SandFly“ spartusis klavišas.\n\nKai „SandFly“ įjungta, paryškintas ekrano elementas perskaitomas garsiai.\n\nPerbraukus dešinėn pereinama prie kito elemento, o perbraukus kairėn – grįžtama prie ankstesniojo.\n\nPerbraukite dešinėn dabar, kad surastumėte mygtuką „Kitas“.</string>
+  <string name="welcome_to_sandfly_text_tts">Naudojant „SandFly“ teikiama ekrano skaitymo balsu funkcija, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. „SandFly“ gali būti naudinga žmonėms, kuriems sudėtinga matyti ekraną. \n\nJei norite greitai įjungti ar išjungti „SandFly“ naudodami garsumo klavišus, „SandFly“ nustatymuose galite nustatyti spartųjį klavišą, tada pasirinkti „SandFly“ spartusis klavišas“.\n\nKai „SandFly“ įjungta, paryškintas ekrano elementas perskaitomas garsiai.\n\nPerbraukus dešinėn pereinama prie kito elemento, o perbraukus kairėn – grįžtama prie ankstesniojo.\n\nPerbraukite dešinėn dabar, kad surastumėte mygtuką „Kitas“.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Perbraukite dešinėn dabar, kad surastumėte kitą mygtuką</string>
   <string name="explore_by_touch_title">Naršymas velkant pirštu</string>
   <string name="explore_by_touch_text">Elementą taip pat galite paryškinti vilkdami pirštu ekranu.\n\nIšbandykite dabar – palieskite ekraną ir vilkite link apatinio kairiojo kampo, kol surasite mygtuką „Kitas“.</string>
   <string name="scrolling_title">Slinkimas perbraukiant aukštyn arba žemyn dviem pirštais</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Laikydami paspauskite garsumo padidinimo arba sumažinimo mygtuką įrenginio šone</string>
   <string name="adjusting_volume_tail">Po kelių sekundžių išgirsite naują pritaikomumo garsumą.\n\nDabar bandykite koreguoti pritaikomumo garsumą.</string>
   <string name="menus_title">Meniu ir valdiklių naudojimas</string>
-  <string name="menus_talkback_menu_text">„SandFly“ meniu pateikiami nustatymai ir valdikliai, kurių gali dažnai prireikti.\n\nAtidarykite „SandFly“ meniu dabar paliesdami ekraną trimis pirštais.</string>
-  <string name="menus_talkback_menu_text_pre_r">„SandFly“ meniu pateikiami nustatymai ir valdikliai, kurių gali dažnai prireikti.\n\nAtidarykite „SandFly“ meniu dabar perbraukdami žemyn, tada dešinėn.</string>
+  <string name="menus_sandfly_menu_text">„SandFly“ meniu pateikiami nustatymai ir valdikliai, kurių gali dažnai prireikti.\n\nAtidarykite „SandFly“ meniu dabar paliesdami ekraną trimis pirštais.</string>
+  <string name="menus_sandfly_menu_text_pre_r">„SandFly“ meniu pateikiami nustatymai ir valdikliai, kurių gali dažnai prireikti.\n\nAtidarykite „SandFly“ meniu dabar perbraukdami žemyn, tada dešinėn.</string>
   <string name="menus_selector_text">Naudodami šiuos sparčiuosius klavišus galite sparčiai keisti nustatymus, pvz., perjungti naršymą iš simbolių į žodžius arba pakeisti „SandFly“ kalbėjimo spartą.\n\nKad greitai pakeistumėte skaitymo valdiklius, perbraukite į kairę arba į dešinę trimis pirštais.\n\nGalėsite vėliau tinkinti „SandFly“ meniu ir skaitymo valdiklius „SandFly“ nustatymų skiltyje.</string>
   <string name="menus_selector_text_pre_r">Naudodami šiuos sparčiuosius klavišus galite sparčiai keisti nustatymus, pvz., perjungti naršymą iš simbolių į žodžius arba pakeisti „SandFly“ kalbėjimo spartą.\n\nKad greitai pakeistumėte skaitymo valdiklius, perbraukite žemyn, tada vėl aukštyn.\n\nGalėsite vėliau tinkinti „SandFly“ meniu ir skaitymo valdiklius „SandFly“ nustatymų skiltyje.</string>
   <string name="all_set_title">Paruošta!</string>
   <string name="all_set_text">Esate pasiruošę naudoti „SandFly“.\n\nToliau ieškokite daugiau informacijos kitomis temomis dabar arba peržiūrėkite šią informaciją bet kuriuo metu „SandFly“ nustatymų skiltyje.</string>
-  <string name="talkback_tutorial_text">Perbraukite dešinėn, kad pasirinktumėte temą. Kad galėtumėte patogiau naudoti funkcijas, prieš pradėdami įjunkite „SandFly“.</string>
+  <string name="sandfly_tutorial_text">Perbraukite dešinėn, kad pasirinktumėte temą. Kad galėtumėte patogiau naudoti funkcijas, prieš pradėdami įjunkite „SandFly“.</string>
   <string name="basic_navigation_link_text">Paprastas naršymas</string>
   <string name="basic_navigation_link_subtext">Pereikite nuo vieno elemento prie kito, slinkite, naudokite meniu ir daugiau</string>
   <string name="text_editing_link_text">Teksto redagavimas</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">3 mygtukas</string>
   <string name="button_4">4 mygtukas</string>
   <string name="activated_view">Suaktyvinta: %1$s</string>
-  <string name="talkback_inactive_title">„SandFly“ išjungta</string>
-  <string name="talkback_inactive_warning_message">Ši mokomoji medžiaga geriausiai veikia įjungus „SandFly“. Šį pakeitimą galite atlikti nustatymuose.\n\nJei tęsite išjungę „SandFly“, dalis mokomosios medžiagos gali neveikti, kaip numatyta.</string>
+  <string name="sandfly_inactive_title">„SandFly“ išjungta</string>
+  <string name="sandfly_inactive_warning_message">Ši mokomoji medžiaga geriausiai veikia įjungus „SandFly“. Šį pakeitimą galite atlikti nustatymuose.\n\nJei tęsite išjungę „SandFly“, dalis mokomosios medžiagos gali neveikti, kaip numatyta.</string>
   <string name="do_not_show_again_check_box">Daugiau neberodyti</string>
-  <string name="talkback_inactive_warning_positive_button">Vis tiek tęsti</string>
-  <string name="talkback_inactive_go_to_settings_button">Eiti į nustatymus</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Likti mokymo programoje</string>
-  <string name="talkback_inactive_exit_tutorial_button">Išjungti mokymo programą</string>
-  <string name="talkback_inactive_not_now_button">Ne dabar</string>
-  <string name="talkback_inactive_message_practice_gestures">Jei norite pasipraktikuoti naudoti gestus, pirmiausia įjunkite „SandFly“</string>
-  <string name="talkback_inactive_message_image_description">Jei norite pabandyti gauti vaizdų aprašus, pirmiausia įjunkite „SandFly“</string>
-  <string name="talkback_inactive_close_tutorial_button">Uždaryti mokomąją medžiagą</string>
+  <string name="sandfly_inactive_warning_positive_button">Vis tiek tęsti</string>
+  <string name="sandfly_inactive_go_to_settings_button">Eiti į nustatymus</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Likti mokymo programoje</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Išjungti mokymo programą</string>
+  <string name="sandfly_inactive_not_now_button">Ne dabar</string>
+  <string name="sandfly_inactive_message_practice_gestures">Jei norite pasipraktikuoti naudoti gestus, pirmiausia įjunkite „SandFly“</string>
+  <string name="sandfly_inactive_message_image_description">Jei norite pabandyti gauti vaizdų aprašus, pirmiausia įjunkite „SandFly“</string>
+  <string name="sandfly_inactive_close_tutorial_button">Uždaryti mokomąją medžiagą</string>
   <string name="wear_training_welcome_paragraph">Kai „SandFly“ įjungta, paryškintas elementas ekrane ištariamas garsiai.\n\nPerbraukę dešinėn pereisite prie kito elemento. Perbraukę kairėn pereisite prie ankstesnio elemento.\n\nPerbraukite dešinėn dabar, kad surastumėte kitą mygtuką.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Perbraukite aukštyn arba žemyn %1$d pirštais.</string>
   <string name="wear_training_go_back_title">Grįžimas</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Perbraukite dešinėn, tada aukštyn</string>
   <string name="wear_training_volume_down_title">Garsumo sumažinimas</string>
   <string name="wear_training_volume_down_text">Perbraukite dešinėn, tada žemyn</string>
-  <string name="wear_training_open_talkback_menu_title">„SandFly“ meniu atidarymas</string>
-  <string name="wear_training_open_talkback_menu_text">Kad atidarytumėte nustatymus ir valdiklius, kurių gali dažnai prireikti, slinkite žemyn ir į dešinę</string>
+  <string name="wear_training_open_sandfly_menu_title">„SandFly“ meniu atidarymas</string>
+  <string name="wear_training_open_sandfly_menu_text">Kad atidarytumėte nustatymus ir valdiklius, kurių gali dažnai prireikti, slinkite žemyn ir į dešinę</string>
   <string name="wear_training_typing_title">Vedamas tekstas</string>
   <string name="wear_training_typing_text1">Jei norite vesti tekstą klaviatūra, veskite pirštu per klaviatūrą. Kai išgirsite norimą įvesti raidę, pakelkite pirštą.</string>
   <string name="wear_training_typing_text2">Jei norite paslėpti klaviatūrą ir patikrinti įvestį, perbraukite žemyn nuo ekrano viršaus dviem pirštais.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Išmanusis naršymo režimas</string>
   <string name="summary_smart_browse_mode">Naršymo režimas automatiškai įjungiamas arba išjungiamas atsižvelgiant į elementą, kuriame esate. Tai sinchronizuoja įvesties paryškinimą su „SandFly“ paryškinimu.</string>
   <string name="typing_echo_change_visual_feedback">Fizinės klaviatūros aidas: %1$s</string>
-  <string name="talkback_turn_off_title">Išjungti „SandFly“?</string>
-  <string name="talkback_turn_off_button">Išjungti</string>
-  <string name="talkback_keep_on_button">Palikti įjungtą</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Išjungti „SandFly“?</string>
+  <string name="sandfly_turn_off_button">Išjungti</string>
+  <string name="sandfly_keep_on_button">Palikti įjungtą</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Uždaryti</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Teksto į kalbą variklis</string>
     <string name="title_pref_system_tts_settings">Sistemos teksto į kalbą nustatymai</string>
     <string name="title_selector_vertical_navigation">Vertikali navigacija</string>
@@ -1828,7 +1828,7 @@
     <string name="navigation_settings_link_tts">„SandFly“ nustatymai, tada – „Naršymas“</string>
     <string name="shortcut_reserved_for_vibration_watch">Rezervuota „Vibration Watch“ skiltyje „Gestai“</string>
     <string name="speech_control_ask_text">Ji gali sakyti tekstą jūsų SandFly balsu. Tai galite pakeisti skiltyje „Nustatymai“ &gt; „Kalba“ &gt; „Leisti kitoms programoms kalbėti“.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">„SandFly“ įjungta. Penkias sekundes laikykite du pirštus ant ekrano, kad išjungtumėte. Jei norite, kad šis pranešimas nebebūtų rodomas, išjunkite nustatymą „Rodyti „SandFly“ išjungimo instrukcijas“ skiltyje „SandFly“ nustatymai &gt; „Pristabdymas ir išjungimas“.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">„SandFly“ įjungta. Penkias sekundes laikykite du pirštus ant ekrano, kad išjungtumėte. Jei norite, kad šis pranešimas nebebūtų rodomas, išjunkite nustatymą „Rodyti „SandFly“ išjungimo instrukcijas“ skiltyje „SandFly“ nustatymai &gt; „Pristabdymas ir išjungimas“.</string>
     <string name="tutorial_link">„SandFly“ nustatymai &gt; „Pagalba ir atsiliepimai“ &gt; „SandFly mokymo programa“</string>
     <string name="tutorial_link_tts">„SandFly“ nustatymai, tada – „Pagalba ir atsiliepimai“, tada – „SandFly mokymo programa“</string>
   <string name="shortcut_add_to_clipboard">Pridėti prie iškarpinės</string>

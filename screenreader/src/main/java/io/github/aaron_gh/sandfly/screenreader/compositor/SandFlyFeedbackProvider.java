@@ -67,16 +67,16 @@ import java.util.function.Function;
  * Provides {@link EventFeedback} by the event feedback rule. And the event feedback rules are
  * implemented in Android programming language.
  */
-public class TalkBackFeedbackProvider implements EventFeedbackProvider {
+public class SandFlyFeedbackProvider implements EventFeedbackProvider {
 
-  private static final String TAG = "TalkBackFeedbackProvider";
+  private static final String TAG = "SandFlyFeedbackProvider";
 
   public static final EventFeedback EMPTY_FEEDBACK = EventFeedback.builder().build();
 
   private final Map<Integer, Function<HandleEventOptions, EventFeedback>> feedbackRules =
       new HashMap<>();
 
-  TalkBackFeedbackProvider(
+  SandFlyFeedbackProvider(
       @Flavor int flavor,
       Context context,
       ImageContents imageContents,
@@ -95,7 +95,7 @@ public class TalkBackFeedbackProvider implements EventFeedbackProvider {
   }
 
   @VisibleForTesting
-  TalkBackFeedbackProvider(Map<Integer, Function<HandleEventOptions, EventFeedback>> rules) {
+  SandFlyFeedbackProvider(Map<Integer, Function<HandleEventOptions, EventFeedback>> rules) {
     feedbackRules.putAll(rules);
   }
 

@@ -24,12 +24,12 @@ import androidx.preference.CheckBoxPreference
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.directtouch.AppEntry
 import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchApps
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.concurrent.Executors
 
 /** The apps with a check box each, for Double tap taps the screen. */
-class DoubleTapTapsFragment : TalkbackBaseFragment() {
+class DoubleTapTapsFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
 
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_double_tap_taps)

@@ -36,7 +36,7 @@ import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceManager
 import androidx.preference.TwoStatePreference
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProviderPreferences
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandFragment
@@ -56,20 +56,20 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.SpellingSettings
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationList
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationXmlFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.SpokenSchedules
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferenceFilter
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter
 import io.github.aaron_gh.sandfly.screenreader.preference.base.AutomaticDescriptionsFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.BrailleFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
 import io.github.aaron_gh.sandfly.screenreader.preference.base.ItemListFragment
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackPreferenceFragment
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyPreferenceFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
 import io.github.aaron_gh.sandfly.screenreader.selector.AiActions
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationFragment
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationSettings
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils
@@ -214,8 +214,8 @@ object SettingsIndex {
     manager.preferenceDataStore = NoStorage(SharedPreferencesUtils.getSharedPreferences(context))
     val entries = mutableListOf<Entry>()
     val unavailable = unavailableKeys(context)
-    val filter = TalkBackPreferenceFilter(context)
-    val root = TalkBackPreferenceFragment::class.java.name
+    val filter = SandFlyPreferenceFilter(context)
+    val root = SandFlyPreferenceFragment::class.java.name
     val visited = mutableSetOf(root)
     val queue = ArrayDeque<Screen>()
     queue += Screen(root, R.xml.preferences, emptyList(), Bundle())
@@ -373,8 +373,8 @@ object SettingsIndex {
     if (fragment == CommandMenuFragment::class.java.name) R.xml.context_menu_preferences
     else try {
       val type = Class.forName(fragment, false, SettingsIndex::class.java.classLoader)
-      if (TalkbackBaseFragment::class.java.isAssignableFrom(type)) {
-        (type.getDeclaredConstructor().newInstance() as TalkbackBaseFragment).xmlResId.takeIf { it > 0 }
+      if (SandFlyBaseFragment::class.java.isAssignableFrom(type)) {
+        (type.getDeclaredConstructor().newInstance() as SandFlyBaseFragment).xmlResId.takeIf { it > 0 }
       } else {
         null
       }
@@ -391,7 +391,7 @@ object SettingsIndex {
 
   /**
    * Keys of the preferences that the screens' fragments hide on this device, besides those that
-   * [TalkBackPreferenceFilter] removes. Keep in step with the fragments named.
+   * [SandFlyPreferenceFilter] removes. Keep in step with the fragments named.
    */
   private fun unavailableKeys(context: Context): Set<String> {
     val keys = mutableSetOf<String>()
@@ -405,7 +405,7 @@ object SettingsIndex {
     val tv = FormFactorUtils.isAndroidTv()
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
 
-    // TalkBackPreferenceFragment: the survey shows only while one is offered.
+    // SandFlyPreferenceFragment: the survey shows only while one is offered.
     hideIf(true, R.string.pref_survey_setting_entry_point_key)
     hideIf(!BrailleFragment.isSupported(context), "pref_braille_screen")
     hideIf(Distribution.IS_PLAY, "pref_updates_screen")
@@ -439,7 +439,7 @@ object SettingsIndex {
 
     // AdvancedSettingFragment and SettingsBackup.
     hideIf(
-      !TalkbackFeatureSupport.supportTalkBackExitBanner(context),
+      !SandFlyFeatureSupport.supportSandFlyExitBanner(context),
       R.string.pref_show_exit_watermark_key,
     )
     hideIf(wear || tv, "pref_practice_gestures_help")
@@ -452,7 +452,7 @@ object SettingsIndex {
     hideIf(
       tv ||
         !SettingsUtils.allowLinksOutOfSettings(context) ||
-        !PreferenceSettingsUtils.canHandleIntent(context, Intent(TalkBackService.INTENT_TTS_SETTINGS)),
+        !PreferenceSettingsUtils.canHandleIntent(context, Intent(SandFlyService.INTENT_TTS_SETTINGS)),
       R.string.pref_system_tts_settings_key,
     )
     hideIf(wear, "pref_speech_equalizer_screen")
@@ -582,7 +582,7 @@ object SettingsIndex {
       R.string.pref_multiple_gesture_set_key,
     )
 
-    // TalkBackGestureShortcutPreferenceFragment.
+    // SandFlyGestureShortcutPreferenceFragment.
     hideIf(
       !GestureShortcutMapping.isGestureSetEnabled(
         context,

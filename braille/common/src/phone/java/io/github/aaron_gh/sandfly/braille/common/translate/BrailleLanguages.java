@@ -22,7 +22,7 @@ import android.content.Context;
 import androidx.annotation.StringRes;
 import androidx.core.content.res.ResourcesCompat;
 import io.github.aaron_gh.sandfly.braille.common.R;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import io.github.aaron_gh.sandfly.braille.translate.TranslatorFactory;
 import java.util.ArrayList;
@@ -107,12 +107,12 @@ public class BrailleLanguages {
    */
   public static EditBuffer createEditBuffer(
       Context context,
-      TalkBackSpeaker talkBack,
+      SandFlySpeaker sandFly,
       Code code,
       TranslatorFactory translatorFactory,
       boolean contractedMode) {
     BrailleTranslator translator = translatorFactory.create(context, code.name(), contractedMode);
-    return code.createEditBuffer(context, talkBack, translator, contractedMode);
+    return code.createEditBuffer(context, sandFly, translator, contractedMode);
   }
 
   /** Retrieves a {@link List<Code>} contains all available translator {@link Code}. */
@@ -181,13 +181,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferCommonContracted(context, translator, talkBack);
+          return new EditBufferCommonContracted(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     ARABIC(
@@ -198,13 +198,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferArabic2(context, translator, talkBack);
+          return new EditBufferArabic2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     ARABIC_COMP8(
@@ -220,10 +220,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferBulgarian(context, translator, talkBack);
+        return new EditBufferBulgarian(context, translator, sandFly);
       }
     },
     BULGARIAN_COMP8(
@@ -244,10 +244,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferCatalan(context, translator, talkBack);
+        return new EditBufferCatalan(context, translator, sandFly);
       }
     },
     CHINESE_CHINA_CURRENT_WITH_TONES(
@@ -283,10 +283,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferCroatian(context, translator, talkBack);
+        return new EditBufferCroatian(context, translator, sandFly);
       }
     },
     CROATIAN_COMP8(
@@ -312,13 +312,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferDanish2(context, translator, talkBack);
+          return new EditBufferDanish2(context, translator, sandFly);
         }
-        return new EditBufferDanish(context, translator, talkBack);
+        return new EditBufferDanish(context, translator, sandFly);
       }
     },
     DANISH_8(
@@ -329,13 +329,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferDanish2(context, translator, talkBack);
+          return new EditBufferDanish2(context, translator, sandFly);
         }
-        return new EditBufferDanish(context, translator, talkBack);
+        return new EditBufferDanish(context, translator, sandFly);
       }
     },
     DANISH_COMP8(
@@ -351,10 +351,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferDutch(context, translator, talkBack);
+        return new EditBufferDutch(context, translator, sandFly);
       }
     },
     DUTCH_COMP8(
@@ -375,13 +375,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferUeb2(context, translator, talkBack);
+          return new EditBufferUeb2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     EN_UK(
@@ -392,13 +392,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferBritish2(context, translator, talkBack);
+          return new EditBufferBritish2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     EN_US_EBAE(
@@ -409,13 +409,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferEbae2(context, translator, talkBack);
+          return new EditBufferEbae2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     EN_NABCC(
@@ -431,10 +431,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferEnComp6(context, translator, talkBack);
+        return new EditBufferEnComp6(context, translator, sandFly);
       }
     },
     ESTONIAN(
@@ -460,13 +460,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferFrench2(context, translator, talkBack);
+          return new EditBufferFrench2(context, translator, sandFly);
         }
-        return new EditBufferFrench(context, translator, talkBack);
+        return new EditBufferFrench(context, translator, sandFly);
       }
     },
     FRENCH_COMP8(
@@ -482,10 +482,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferGreek(context, translator, talkBack);
+        return new EditBufferGreek(context, translator, sandFly);
       }
     },
     GREEK_INTERNATIONAL(
@@ -501,13 +501,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferGerman2(context, translator, talkBack);
+          return new EditBufferGerman2(context, translator, sandFly);
         }
-        return new EditBufferGerman(context, translator, talkBack);
+        return new EditBufferGerman(context, translator, sandFly);
       }
     },
     GERMAN_COMP8(
@@ -543,13 +543,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferHungarian2(context, translator, talkBack);
+          return new EditBufferHungarian2(context, translator, sandFly);
         }
-        return new EditBufferHungarian(context, translator, talkBack);
+        return new EditBufferHungarian(context, translator, sandFly);
       }
     },
     HUNGARIAN_COMP8(
@@ -575,13 +575,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferIndonesian2(context, translator, talkBack);
+          return new EditBufferIndonesian2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     ITALIAN_COMP6(
@@ -592,10 +592,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferItalian(context, translator, talkBack);
+        return new EditBufferItalian(context, translator, sandFly);
       }
     },
     ITALIAN_COMP8(
@@ -633,13 +633,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferKorean2(context, translator, talkBack);
+          return new EditBufferKorean2(context, translator, sandFly);
         }
-        return new EditBufferKorean(context, translator, talkBack);
+        return new EditBufferKorean(context, translator, sandFly);
       }
     },
     // There are 3 kinds of Kurdish, each of them has different locale. It should be central Kurdish
@@ -657,10 +657,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferLatvian(context, translator, talkBack);
+        return new EditBufferLatvian(context, translator, sandFly);
       }
     },
     LITHUANIAN(
@@ -671,10 +671,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferLithuanian(context, translator, talkBack);
+        return new EditBufferLithuanian(context, translator, sandFly);
       }
     },
     LITHUANIAN_8(
@@ -715,13 +715,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferNorwegian2(context, translator, talkBack);
+          return new EditBufferNorwegian2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     NORWEGIAN_8_NO(
@@ -762,10 +762,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferPolish(context, translator, talkBack);
+        return new EditBufferPolish(context, translator, sandFly);
       }
     },
     POLISH_COMP8(
@@ -781,13 +781,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferPortuguese2(context, translator, talkBack);
+          return new EditBufferPortuguese2(context, translator, sandFly);
         }
-        return new EditBufferPortuguese(context, translator, talkBack);
+        return new EditBufferPortuguese(context, translator, sandFly);
       }
     },
     PORTUGUESE_COMP8(
@@ -818,10 +818,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferRussian(context, translator, talkBack);
+        return new EditBufferRussian(context, translator, sandFly);
       }
     },
     RUSSIAN_DETAILED(
@@ -832,10 +832,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferRussian(context, translator, talkBack);
+        return new EditBufferRussian(context, translator, sandFly);
       }
     },
     RUSSIAN_COMP8(
@@ -851,10 +851,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferSerbian(context, translator, talkBack);
+        return new EditBufferSerbian(context, translator, sandFly);
       }
     },
     SINDHI_IN(
@@ -880,13 +880,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferSpanish2(context, translator, talkBack);
+          return new EditBufferSpanish2(context, translator, sandFly);
         }
-        return new EditBufferSpanish(context, translator, talkBack);
+        return new EditBufferSpanish(context, translator, sandFly);
       }
     },
     SPANISH_COMP8(
@@ -902,13 +902,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferSwedish2(context, translator, talkBack);
+          return new EditBufferSwedish2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     SWEDEN_8(
@@ -944,13 +944,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferTurkish2(context, translator, talkBack);
+          return new EditBufferTurkish2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     TURKISH_COMP8(
@@ -966,11 +966,11 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         // Based on Russian.
-        return new EditBufferRussian(context, translator, talkBack);
+        return new EditBufferRussian(context, translator, sandFly);
       }
     },
     UKRAINIAN_COMP8(
@@ -986,10 +986,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferUnicodeBraille(context, translator, talkBack);
+        return new EditBufferUnicodeBraille(context, translator, sandFly);
       }
     },
     UNICODE_BRAILLE_8(
@@ -1000,10 +1000,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferUnicodeBraille(context, translator, talkBack);
+        return new EditBufferUnicodeBraille(context, translator, sandFly);
       }
     },
     URDU(
@@ -1014,13 +1014,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferUrdu2(context, translator, talkBack);
+          return new EditBufferUrdu2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     VIETNAMESE(
@@ -1031,13 +1031,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferVietnamese2(context, translator, talkBack);
+          return new EditBufferVietnamese2(context, translator, sandFly);
         }
-        return new EditBufferVietnamese(context, translator, talkBack);
+        return new EditBufferVietnamese(context, translator, sandFly);
       }
     },
     VIETNAMESE_COMP8(
@@ -1053,13 +1053,13 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
         if (contractedMode) {
-          return new EditBufferWelsh2(context, translator, talkBack);
+          return new EditBufferWelsh2(context, translator, sandFly);
         }
-        return new EditBufferUnContracted(context, translator, talkBack);
+        return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
     STUB(
@@ -1070,10 +1070,10 @@ public class BrailleLanguages {
       @Override
       EditBuffer createEditBuffer(
           Context context,
-          TalkBackSpeaker talkBack,
+          SandFlySpeaker sandFly,
           BrailleTranslator translator,
           boolean contractedMode) {
-        return new EditBufferStub(context, translator, talkBack);
+        return new EditBufferStub(context, translator, sandFly);
       }
     };
     // LINT.ThenChange(
@@ -1115,10 +1115,10 @@ public class BrailleLanguages {
 
     EditBuffer createEditBuffer(
         Context context,
-        TalkBackSpeaker talkBack,
+        SandFlySpeaker sandFly,
         BrailleTranslator translator,
         boolean contractedMode) {
-      return new EditBufferUnContracted(context, translator, talkBack);
+      return new EditBufferUnContracted(context, translator, sandFly);
     }
 
     public Locale getLocale() {

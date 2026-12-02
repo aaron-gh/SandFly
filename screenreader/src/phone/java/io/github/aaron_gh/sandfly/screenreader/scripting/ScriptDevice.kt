@@ -29,7 +29,7 @@ import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import org.json.JSONArray
@@ -109,7 +109,7 @@ class ScriptDevice(private val context: Context) {
     val stream = stream(args)
     val level =
       args.optInt("level").coerceIn(minVolume(audio, stream), audio.getStreamMaxVolume(stream))
-    TalkBackService.getInstance()?.markOwnVolumeChange()
+    SandFlyService.getInstance()?.markOwnVolumeChange()
     permitted { audio.setStreamVolume(stream, level, 0) }
   }
 

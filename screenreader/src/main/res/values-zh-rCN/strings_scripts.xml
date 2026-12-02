@@ -205,7 +205,7 @@
     <string name="summary_inspect_item_menu">显示你所在项目的详情，用于编写脚本和宏</string>
 
     <!-- In a script's keyboard shortcut, the key SandFly's shortcuts are pressed with. [CHAR LIMIT=40] -->
-    <string name="script_keys_backtalk_modifier">SandFly 修饰键</string>
+    <string name="script_keys_sandfly_modifier">SandFly 修饰键</string>
     <!-- Keys pressed one after the other, such as "SandFly modifier+T, then S". [CHAR LIMIT=NONE] -->
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>，然后 <xliff:g id="second">%2$s</xliff:g></string>
     <!-- Heading of the gestures, keys, menu items and reading controls a script adds. [CHAR LIMIT=40] -->

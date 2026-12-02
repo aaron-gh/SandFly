@@ -25,25 +25,25 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
 
 /** Dialog to confirm turning off TalkBack. */
-public class DisableTalkBackDialog extends BaseDialog {
+public class DisableSandFlyDialog extends BaseDialog {
 
   /** Callback interface to handle the action of turning off TalkBack. */
-  public interface OnTalkBackDisableListener {
+  public interface OnSandFlyDisableListener {
     /** Called when the user confirms turning off TalkBack. */
-    void onTalkBackDisableConfirmed();
+    void onSandFlyDisableConfirmed();
   }
 
-  @Nullable private OnTalkBackDisableListener onTalkBackDisableListener;
+  @Nullable private OnSandFlyDisableListener onSandFlyDisableListener;
 
   /**
-   * Constructs a {@code DisableTalkBackDialog}.
+   * Constructs a {@code DisableSandFlyDialog}.
    *
    * @param context The context.
    */
-  public DisableTalkBackDialog(Context context) {
-    super(context, R.string.talkback_turn_off_title, null);
-    setPositiveButtonStringRes(R.string.talkback_turn_off_button);
-    setNegativeButtonStringRes(R.string.talkback_keep_on_button);
+  public DisableSandFlyDialog(Context context) {
+    super(context, R.string.sandfly_turn_off_title, null);
+    setPositiveButtonStringRes(R.string.sandfly_turn_off_button);
+    setNegativeButtonStringRes(R.string.sandfly_keep_on_button);
   }
 
   /**
@@ -51,15 +51,15 @@ public class DisableTalkBackDialog extends BaseDialog {
    *
    * @param listener The listener.
    */
-  public void setOnTalkBackDisableListener(@Nullable OnTalkBackDisableListener listener) {
-    this.onTalkBackDisableListener = listener;
+  public void setOnSandFlyDisableListener(@Nullable OnSandFlyDisableListener listener) {
+    this.onSandFlyDisableListener = listener;
   }
 
   @Override
   public void handleDialogClick(int buttonClicked) {
     if (buttonClicked == DialogInterface.BUTTON_POSITIVE) {
-      if (onTalkBackDisableListener != null) {
-        onTalkBackDisableListener.onTalkBackDisableConfirmed();
+      if (onSandFlyDisableListener != null) {
+        onSandFlyDisableListener.onSandFlyDisableConfirmed();
       }
     }
   }

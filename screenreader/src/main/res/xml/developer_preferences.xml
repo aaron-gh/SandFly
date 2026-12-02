@@ -16,7 +16,7 @@
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_talkback_gesture_detection_default"
       android:key="@string/pref_talkback_gesture_detection_key"
-      android:title="@string/title_pref_talkback_gesture_detection"/>
+      android:title="@string/title_pref_sandfly_gesture_detection"/>
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="false"
       android:key="@string/pref_on_device_ai_ignore_memory_limits_key"
@@ -57,5 +57,5 @@
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_dump_a11y_event_key"
       android:title="@string/title_pref_dump_a11y_event"
-      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackDumpAccessibilityEventFragment" />
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyDumpAccessibilityEventFragment" />
 </PreferenceScreen>

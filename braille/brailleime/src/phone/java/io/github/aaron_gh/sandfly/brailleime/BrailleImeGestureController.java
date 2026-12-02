@@ -17,10 +17,10 @@
 package io.github.aaron_gh.sandfly.brailleime;
 
 import android.content.Context;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.brailleime.BrailleImeVibrator.VibrationType;
@@ -83,7 +83,7 @@ public class BrailleImeGestureController {
           pendingCell.isEmpty()
               ? context.getString(R.string.braille_cell_no_dots)
               : BrailleTranslateUtils.getDotsText(context.getResources(), pendingCell);
-      BrailleCommonTalkBackSpeaker.getInstance().speak(dots, TalkBackSpeaker.AnnounceType.INTERRUPT);
+      BrailleCommonSandFlySpeaker.getInstance().speak(dots, SandFlySpeaker.AnnounceType.INTERRUPT);
       return null;
     }
     return typeCell(brailleChar);
@@ -127,10 +127,10 @@ public class BrailleImeGestureController {
       if (action == BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM) {
         BrailleImeVibrator.getInstance(context)
             .vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
-        BrailleCommonTalkBackSpeaker.getInstance()
+        BrailleCommonSandFlySpeaker.getInstance()
             .speak(
                 context.getString(R.string.braille_cell_no_dots),
-                TalkBackSpeaker.AnnounceType.INTERRUPT);
+                SandFlySpeaker.AnnounceType.INTERRUPT);
         return true;
       }
       typeCell(cell);

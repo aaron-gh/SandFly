@@ -21,7 +21,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import java.util.ArrayList;
@@ -50,7 +50,7 @@ public class RuleAction extends NodeMenuRule {
       Pipeline.FeedbackReturner pipeline,
       ActorState actorState,
       AccessibilityFocusMonitor accessibilityFocusMonitor,
-      TalkBackAnalytics analytics) {
+      SandFlyAnalytics analytics) {
     super(
         R.string.pref_show_context_menu_custom_action_setting_key,
         R.bool.pref_show_context_menu_custom_action_default);

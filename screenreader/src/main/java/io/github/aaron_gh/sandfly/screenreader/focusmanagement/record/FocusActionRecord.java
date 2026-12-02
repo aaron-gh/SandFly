@@ -542,7 +542,7 @@ public class FocusActionRecord {
   private static boolean canReadPathInBackground(AccessibilityNodeInfoCompat node) {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         && node.getWindowId() >= 0
-        && !PackageManagerUtils.isTalkBackPackage(node.getPackageName());
+        && !PackageManagerUtils.isSandFlyPackage(node.getPackageName());
   }
 
   // Path reads may themselves use the independent query workers, so they have a separate pool.

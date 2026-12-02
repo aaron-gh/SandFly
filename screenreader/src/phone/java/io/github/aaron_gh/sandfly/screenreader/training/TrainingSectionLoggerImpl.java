@@ -17,7 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.training;
 
 import androidx.annotation.Nullable;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.TrainingSectionLogger;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig;
@@ -26,7 +26,7 @@ import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingMetricStor
 // TODO: Move specific handset logging logic in TrainingActivity#logEnterPages to
 //  TrainingSectionLoggerImpl in overlay/handset.
 /**
- * A logger for {@link TalkBackAnalytics.TrainingSectionId} events in an activity session on
+ * A logger for {@link SandFlyAnalytics.TrainingSectionId} events in an activity session on
  * Handset.
  */
 public class TrainingSectionLoggerImpl implements TrainingSectionLogger {

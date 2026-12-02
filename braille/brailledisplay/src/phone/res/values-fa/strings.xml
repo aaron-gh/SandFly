@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">حرکت دادن به چپ</string>
   <string name="overlay_pan_right_button">حرکت دادن به راست</string>
   <string name="bd_preferences_title">نمایشگر بریل</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">‏برای استفاده از نمایشگر بریل، ابتدا SandFly را روشن کنید</string>
-  <string name="bd_preferences_banner_talkback_off_button">‏رفتن به SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">‏برای استفاده از نمایشگر بریل، ابتدا SandFly را روشن کنید</string>
+  <string name="bd_preferences_banner_sandfly_off_button">‏رفتن به SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">برای استفاده از نمایشگر بریل، ابتدا بلوتوث را روشن کنید</string>
   <string name="bd_preferences_banner_bluetooth_off_button">روشن کردن بلوتوث</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">برای استفاده از نمایشگر بریل، %s نیاز دارد به دستگاه‌های اطراف دسترسی داشته باشد</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">حرکت کردن بین موارد</string>
   <string name="bd_commands_bindings_category_system_actions_title">کنش‌های سیستم</string>
   <string name="bd_commands_bindings_category_system_actions_summary">برگشتنن، صفحه اصلی، اعلان‌ها، و غیره</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">‏ویژگی‌های SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">منوها و تنظیمات SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">‏ویژگی‌های SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">منوها و تنظیمات SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">تنظیمات بریل</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">زبان و تنظیمات بریل</string>
   <string name="bd_commands_bindings_category_text_editing_title">ویرایش نوشتار</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">باز کردن همه برنامه‌ها</string>
   <string name="bd_cmd_toggle_screen_search">باز کردن جستجوی صفحه</string>
   <string name="bd_cmd_edit_custom_label">ویرایش برچسب سفارشی</string>
-  <string name="bd_cmd_open_talkback_menu">‏باز کردن منو SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">‏باز کردن منو SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">‏روشن یا خاموش کردن گفتار SandFly</string>
   <string name="bd_cmd_read_stop">توقف خواندن</string>
-  <string name="bd_cmd_talkback_settings">‏باز کردن تنظیمات SandFly</string>
+  <string name="bd_cmd_sandfly_settings">‏باز کردن تنظیمات SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">رفتن به زبان تایپ بعدی</string>
   <string name="bd_cmd_switch_to_next_output_language">رفتن به زبان خواندن بعدی</string>
   <string name="bd_cmd_toggle_contracted_mode">جابه‌جایی بین اختصاری و غیراختصاری</string>

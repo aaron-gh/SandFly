@@ -52,7 +52,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.Performance
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer
@@ -396,7 +396,7 @@ class PictureDescriptionActivity : ComponentActivity() {
     val instruction = PictureFraming.decide(text, width, height)
     if (instruction == FramingInstruction.HOLD_STILL && steady.isSteady(now)) {
       val use = capture ?: return
-      TalkBackService.getInstance()
+      SandFlyService.getInstance()
         ?.feedbackReturner
         ?.returnFeedback(Performance.EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete))
       captureNow(use)
@@ -533,7 +533,7 @@ class PictureDescriptionActivity : ComponentActivity() {
         picture.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
         handler.postDelayed(
           {
-            TalkBackService.getInstance()
+            SandFlyService.getInstance()
               ?.performCommand(getString(R.string.shortcut_value_describe_image))
           },
           DESCRIBE_DELAY_MS,

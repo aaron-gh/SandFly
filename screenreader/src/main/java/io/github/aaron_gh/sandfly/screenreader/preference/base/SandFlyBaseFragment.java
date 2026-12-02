@@ -24,22 +24,22 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferenceFilter;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter;
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesFragment;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Panel holding a set of base fragment for preferences. */
-public abstract class TalkbackBaseFragment extends BasePreferencesFragment {
+public abstract class SandFlyBaseFragment extends BasePreferencesFragment {
   private static final int INVALID_VALUE = -1;
 
   private final int xmlResId;
 
-  public TalkbackBaseFragment() {
+  public SandFlyBaseFragment() {
     xmlResId = INVALID_VALUE;
   }
 
-  public TalkbackBaseFragment(int xmlResId) {
+  public SandFlyBaseFragment(int xmlResId) {
     this.xmlResId = xmlResId;
   }
 
@@ -70,8 +70,8 @@ public abstract class TalkbackBaseFragment extends BasePreferencesFragment {
       if (context == null) {
         return;
       }
-      TalkBackPreferenceFilter talkBackPreferenceFilter = new TalkBackPreferenceFilter(context);
-      talkBackPreferenceFilter.filterPreferences(getPreferenceScreen());
+      SandFlyPreferenceFilter sandFlyPreferenceFilter = new SandFlyPreferenceFilter(context);
+      sandFlyPreferenceFilter.filterPreferences(getPreferenceScreen());
     }
   }
 

@@ -16,8 +16,8 @@
 
 package io.github.aaron_gh.sandfly.screenreader.menurules;
 
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_TYPE_TEXT_FORMATTING;
-import static io.github.aaron_gh.sandfly.screenreader.contextmenu.TalkbackMenuProcessor.ORDER_TEXT_FORMATTING;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.MENU_TYPE_TEXT_FORMATTING;
+import static io.github.aaron_gh.sandfly.screenreader.contextmenu.SandFlyMenuProcessor.ORDER_TEXT_FORMATTING;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
@@ -28,7 +28,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.OnContextMenuItemClickListener;
@@ -45,9 +45,9 @@ import java.util.List;
 public class RuleTextFormatting extends NodeMenuRule {
   private static final String TAG = "RuleTextFormatting";
   private final Pipeline.FeedbackReturner pipeline;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
 
-  public RuleTextFormatting(Pipeline.FeedbackReturner pipeline, TalkBackAnalytics analytics) {
+  public RuleTextFormatting(Pipeline.FeedbackReturner pipeline, SandFlyAnalytics analytics) {
     super(
         R.string.pref_show_context_menu_text_formatting_setting_key,
         R.bool.pref_show_context_menu_text_formatting_default);
@@ -97,13 +97,13 @@ public class RuleTextFormatting extends NodeMenuRule {
       implements OnContextMenuItemClickListener {
     final Context context;
     final AccessibilityNodeInfoCompat node;
-    final TalkBackAnalytics analytics;
+    final SandFlyAnalytics analytics;
     final Pipeline.FeedbackReturner pipeline;
 
     public TextFormattingMenuItemClickListener(
         Context context,
         AccessibilityNodeInfoCompat node,
-        TalkBackAnalytics analytics,
+        SandFlyAnalytics analytics,
         Pipeline.FeedbackReturner pipeline) {
       this.context = context;
       this.node = node;

@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /** Keyboard shortcut wrapper wraps the key and KeyboardShortcut ordinal together. */
-public enum TalkBackPhysicalKeyboardShortcut {
+public enum SandFlyPhysicalKeyboardShortcut {
   ACTION_UNKNOWN(
       /* KeyboardShortcut.KEYBOARD_SHORTCUT_UNKNOWN */ 75, -1, R.string.gesture_name_unknown),
   NAVIGATE_NEXT(
@@ -84,7 +84,7 @@ public enum TalkBackPhysicalKeyboardShortcut {
       /* KeyboardShortcut.KEYBOARD_SHORTCUT_NOTIFICATIONS */ 17,
       R.string.keycombo_shortcut_global_notifications,
       R.string.keycombo_menu_global_notifications),
-  PAUSE_OR_RESUME_TALKBACK(
+  PAUSE_OR_RESUME_FEEDBACK(
       /* KeyboardShortcut.KEYBOARD_SHORTCUT_PAUSE_OR_RESUME_TALKBACK */ 18,
       -1 /* ?? */,
       R.string.shortcut_pause_or_resume_feedback),
@@ -99,8 +99,8 @@ public enum TalkBackPhysicalKeyboardShortcut {
       R.string.keycombo_menu_other_read_from_cursor_item),
   SHOW_GLOBAL_CONTEXT_MENU(
       /* KeyboardShortcut.KEYBOARD_SHORTCUT_SHOW_GLOBAL_CONTEXT_MENU */ 21,
-      R.string.keycombo_shortcut_other_talkback_context_menu,
-      R.string.keycombo_menu_other_talkback_context_menu),
+      R.string.keycombo_shortcut_other_sandfly_context_menu,
+      R.string.keycombo_menu_other_sandfly_context_menu),
   SHOW_LOCAL_CONTEXT_MENU(
       /* KeyboardShortcut.KEYBOARD_SHORTCUT_SHOW_LOCAL_CONTEXT_MENU */ 22,
       -1 /* ?? */,
@@ -303,10 +303,10 @@ public enum TalkBackPhysicalKeyboardShortcut {
       /* KeyboardShortcut.KEYBOARD_SHORTCUT_OPEN_MANAGE_KEYBOARD_SHORTCUTS */ 66,
       R.string.keycombo_shortcut_open_manage_keyboard_shortcuts,
       R.string.keycombo_menu_other_open_keyboard_shortcuts),
-  OPEN_TALKBACK_SETTINGS(
-      /* KeyboardShortcut.KEYBOARD_SHORTCUT_OPEN_TALKBACK_SETTINGS */ 67,
-      R.string.keycombo_shortcut_other_open_talkback_settings,
-      R.string.keycombo_menu_other_open_talkback_settings),
+  OPEN_SANDFLY_SETTINGS(
+      /* KeyboardShortcut.KEYBOARD_SHORTCUT_OPEN_SANDFLY_SETTINGS */ 67,
+      R.string.keycombo_shortcut_other_open_sandfly_settings,
+      R.string.keycombo_menu_other_open_sandfly_settings),
   // Navigation in default keymap.
   NAVIGATE_NEXT_DEFAULT(
       /* KeyboardShortcut.KEYBOARD_SHORTCUT_NAVIGATE_TO_NEXT_ITEM_DEFAULT */ 68,
@@ -346,10 +346,10 @@ public enum TalkBackPhysicalKeyboardShortcut {
       R.string.keycombo_shortcut_global_hide_or_show_screen,
       R.string.keycombo_menu_global_hide_or_show_screen),
   // Backtalk: an ordinal well past Google's, which only analytics and performance logs use.
-  PAUSE_OR_RESUME_BACKTALK(
-      /* KEYBOARD_SHORTCUT_PAUSE_OR_RESUME_BACKTALK */ 1001,
-      R.string.keycombo_shortcut_global_pause_backtalk,
-      R.string.keycombo_menu_global_pause_backtalk),
+  PAUSE_OR_RESUME_SANDFLY(
+      /* KEYBOARD_SHORTCUT_PAUSE_OR_RESUME_SANDFLY */ 1001,
+      R.string.keycombo_shortcut_global_pause_sandfly,
+      R.string.keycombo_menu_global_pause_sandfly),
   NAVIGATE_NEXT_ROW(
       /* KeyboardShortcut.KEYBOARD_SHORTCUT_NAVIGATE_TO_NEXT_ROW */ 78,
       R.string.keycombo_shortcut_navigate_next_row,
@@ -767,13 +767,13 @@ public enum TalkBackPhysicalKeyboardShortcut {
       R.string.keycombo_shortcut_touch_hold_focus,
       R.string.keycombo_menu_touch_hold_focus);
 
-  private static Map<String, TalkBackPhysicalKeyboardShortcut> keyShortcutMap;
-  private static Map<Integer, TalkBackPhysicalKeyboardShortcut> ordinalShortcutMap;
+  private static Map<String, SandFlyPhysicalKeyboardShortcut> keyShortcutMap;
+  private static Map<Integer, SandFlyPhysicalKeyboardShortcut> ordinalShortcutMap;
   private final int keyboardShortcutOrdinal;
   @StringRes private final int keyStrRes;
   @StringRes private final int descriptionStrRes;
 
-  TalkBackPhysicalKeyboardShortcut(
+  SandFlyPhysicalKeyboardShortcut(
       int keyboardShortcutOrdinal, @StringRes int keyStrRes, @StringRes int descriptionStrRes) {
     this.keyboardShortcutOrdinal = keyboardShortcutOrdinal;
     this.keyStrRes = keyStrRes;
@@ -802,29 +802,29 @@ public enum TalkBackPhysicalKeyboardShortcut {
     return resources.getString(descriptionStrRes);
   }
 
-  /** Obtains {@link TalkBackPhysicalKeyboardShortcut} from key. */
-  public static TalkBackPhysicalKeyboardShortcut getActionFromKey(Resources resources, String key) {
+  /** Obtains {@link SandFlyPhysicalKeyboardShortcut} from key. */
+  public static SandFlyPhysicalKeyboardShortcut getActionFromKey(Resources resources, String key) {
     if (keyShortcutMap == null) {
       keyShortcutMap = new HashMap<>();
-      for (TalkBackPhysicalKeyboardShortcut talkBackPhysicalKeyboardShortcut :
-          TalkBackPhysicalKeyboardShortcut.values()) {
+      for (SandFlyPhysicalKeyboardShortcut sandFlyPhysicalKeyboardShortcut :
+          SandFlyPhysicalKeyboardShortcut.values()) {
         keyShortcutMap.put(
-            talkBackPhysicalKeyboardShortcut.getKey(resources), talkBackPhysicalKeyboardShortcut);
+            sandFlyPhysicalKeyboardShortcut.getKey(resources), sandFlyPhysicalKeyboardShortcut);
       }
     }
     return nullToUnknown(keyShortcutMap.get(key));
   }
 
-  /** Obtains {@link TalkBackPhysicalKeyboardShortcut} from keyboard shortcut ordinal. */
-  public static TalkBackPhysicalKeyboardShortcut getActionFromKeyboardShortcutOrdinal(
+  /** Obtains {@link SandFlyPhysicalKeyboardShortcut} from keyboard shortcut ordinal. */
+  public static SandFlyPhysicalKeyboardShortcut getActionFromKeyboardShortcutOrdinal(
       int keyboardShortcutOrdinal) {
     if (ordinalShortcutMap == null) {
       ordinalShortcutMap = new HashMap<>();
-      for (TalkBackPhysicalKeyboardShortcut talkBackPhysicalKeyboardShortcut :
-          TalkBackPhysicalKeyboardShortcut.values()) {
+      for (SandFlyPhysicalKeyboardShortcut sandFlyPhysicalKeyboardShortcut :
+          SandFlyPhysicalKeyboardShortcut.values()) {
         ordinalShortcutMap.put(
-            talkBackPhysicalKeyboardShortcut.keyboardShortcutOrdinal,
-            talkBackPhysicalKeyboardShortcut);
+            sandFlyPhysicalKeyboardShortcut.keyboardShortcutOrdinal,
+            sandFlyPhysicalKeyboardShortcut);
       }
     }
     return nullToUnknown(ordinalShortcutMap.get(keyboardShortcutOrdinal));
@@ -835,7 +835,7 @@ public enum TalkBackPhysicalKeyboardShortcut {
    * rather than handled by any key maps. This is a method handles the mapping since these actions
    * would not go through into any {@link KeyComboModel}.
    */
-  public static TalkBackPhysicalKeyboardShortcut getActionFromInputFrameworkAction(int keyCode) {
+  public static SandFlyPhysicalKeyboardShortcut getActionFromInputFrameworkAction(int keyCode) {
     switch (keyCode) {
       case KeyEvent.KEYCODE_DPAD_UP -> {
         return INPUT_FRAMEWORK_NAVIGATE_UP;
@@ -857,8 +857,8 @@ public enum TalkBackPhysicalKeyboardShortcut {
     return ACTION_UNKNOWN;
   }
 
-  private static TalkBackPhysicalKeyboardShortcut nullToUnknown(
-      TalkBackPhysicalKeyboardShortcut shortcut) {
+  private static SandFlyPhysicalKeyboardShortcut nullToUnknown(
+      SandFlyPhysicalKeyboardShortcut shortcut) {
     return shortcut == null ? ACTION_UNKNOWN : shortcut;
   }
 }

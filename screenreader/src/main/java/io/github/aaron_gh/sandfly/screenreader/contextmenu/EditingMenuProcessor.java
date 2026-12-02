@@ -18,7 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.contextmenu;
 
 import android.view.Menu;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem.DeferredType;
 
 /** Fills the menu of text editing commands. */
@@ -40,7 +40,7 @@ public final class EditingMenuProcessor {
 
   private EditingMenuProcessor() {}
 
-  public static void prepareEditingMenu(TalkBackService service, ContextMenu menu) {
+  public static void prepareEditingMenu(SandFlyService service, ContextMenu menu) {
     for (int[] entry : ITEMS) {
       ContextMenuItem item =
           ContextMenu.createMenuItem(

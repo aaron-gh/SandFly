@@ -19,7 +19,7 @@ import android.os.Bundle;
 import io.github.aaron_gh.sandfly.screenreader.R;
 
 /** Panel holding a set of navigation menu preferences. */
-public class NavigationMenuFragment extends TalkbackBaseFragment {
+public class NavigationMenuFragment extends SandFlyBaseFragment {
 
   // Prevents from runtime exception that will occur in some cases during state restore if the
   // no-argument constructor is not available.

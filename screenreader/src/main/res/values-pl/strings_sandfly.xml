@@ -304,22 +304,22 @@
   <string name="summary_pref_on_device_ai_ignore_memory_limits">Pozwala wybrać model wymagający więcej pamięci RAM, niż ma telefon, i wczytać go bez sprawdzania ilości wolnej pamięci. Służy do testowania, co się stanie, gdy Android zatrzyma model.</string>
   <string name="on_device_ai_not_enough_memory">Za mało wolnej pamięci RAM dla modelu %1$s. Zamknij niektóre aplikacje lub wybierz mniejszy model w ustawieniach AI na urządzeniu.</string>
   <string name="on_device_ai_stopped">Model %1$s został zatrzymany, prawdopodobnie z powodu braku pamięci RAM. W ustawieniach AI na urządzeniu wybierz mniejszy model.</string>
-  <string name="title_pause_backtalk">Wstrzymaj SandFly</string>
-  <string name="summary_pause_backtalk">Wyłącz mowę, gesty i czytanie dotykiem do czasu wznowienia SandFly</string>
-  <string name="keycombo_menu_global_pause_backtalk">Wstrzymaj lub wznów SandFly</string>
-  <string name="backtalk_paused">Wstrzymano działanie SandFly</string>
-  <string name="backtalk_resumed">Wznowiono działanie SandFly</string>
-  <string name="notification_title_backtalk_paused">SandFly jest wstrzymany</string>
-  <string name="notification_message_backtalk_paused">Kliknij, aby wznowić</string>
-  <string name="notification_channel_backtalk_paused">Wstrzymanie SandFly</string>
-  <string name="dialog_title_pause_backtalk">Wstrzymać SandFly?</string>
-  <string name="dialog_button_pause_backtalk">Wstrzymaj</string>
-  <string name="dialog_message_pause_backtalk">Po wstrzymaniu SandFly nie odczytuje treści ani nie reaguje na gesty. Ekran obsługuje się tak, jak przy wyłączonym czytniku ekranu.</string>
+  <string name="title_pause_sandfly">Wstrzymaj SandFly</string>
+  <string name="summary_pause_sandfly">Wyłącz mowę, gesty i czytanie dotykiem do czasu wznowienia SandFly</string>
+  <string name="keycombo_menu_global_pause_sandfly">Wstrzymaj lub wznów SandFly</string>
+  <string name="sandfly_paused">Wstrzymano działanie SandFly</string>
+  <string name="sandfly_resumed">Wznowiono działanie SandFly</string>
+  <string name="notification_title_sandfly_paused">SandFly jest wstrzymany</string>
+  <string name="notification_message_sandfly_paused">Kliknij, aby wznowić</string>
+  <string name="notification_channel_sandfly_paused">Wstrzymanie SandFly</string>
+  <string name="dialog_title_pause_sandfly">Wstrzymać SandFly?</string>
+  <string name="dialog_button_pause_sandfly">Wstrzymaj</string>
+  <string name="dialog_message_pause_sandfly">Po wstrzymaniu SandFly nie odczytuje treści ani nie reaguje na gesty. Ekran obsługuje się tak, jak przy wyłączonym czytniku ekranu.</string>
   <string name="message_resume_keyguard">Aby wznowić SandFly, kliknij powiadomienie „SandFly jest wstrzymany”, szybko naciśnij 3 razy przycisk zmniejszania głośności lub zablokuj i wybudź telefon, aby pojawił się ekran blokady.</string>
   <string name="message_resume_screen_on">Aby wznowić SandFly, kliknij powiadomienie „SandFly jest wstrzymany”, szybko naciśnij 3 razy przycisk zmniejszania głośności lub wyłącz i ponownie włącz ekran.</string>
   <string name="message_resume_manual">Aby wznowić SandFly, kliknij powiadomienie „SandFly jest wstrzymany” lub szybko naciśnij 3 razy przycisk zmniejszania głośności.</string>
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="message_resume_key_combo">Możesz też nacisnąć <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g>.</string>
-  <string name="title_pref_resume_backtalk">Wznawianie SandFly</string>
+  <string name="title_pref_resume_sandfly">Wznawianie SandFly</string>
   <string name="value_resume_keyguard">Po wyświetleniu ekranu blokady</string>
   <string name="value_resume_screen_on">Po włączeniu ekranu</string>
   <string name="value_resume_manual">Tylko przez powiadomienie lub skrót</string>
@@ -425,7 +425,7 @@
     <string name="summary_copy_screen_tree_menu">Kopiuj wszystkie elementy ekranu jako tekst na potrzeby tworzenia skryptów</string>
   <string name="script_inspect_clip_label">Szczegóły elementu</string>
     <string name="summary_inspect_item_menu">Pokazuje szczegóły elementu, na którym był fokus, na potrzeby tworzenia skryptów i makr</string>
-  <string name="script_keys_backtalk_modifier">Klawisz modyfikujący SandFly</string>
+  <string name="script_keys_sandfly_modifier">Klawisz modyfikujący SandFly</string>
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, a następnie <xliff:g id="second">%2$s</xliff:g></string>
   <string name="script_commands_category">Polecenia</string>
   <string name="script_commands_summary">Gesty i skróty klawiszowe działającego skryptu mają pierwszeństwo przed przypisaniami SandFly. Wyłącz wybrane przypisanie skryptu, aby używać polecenia SandFly.</string>

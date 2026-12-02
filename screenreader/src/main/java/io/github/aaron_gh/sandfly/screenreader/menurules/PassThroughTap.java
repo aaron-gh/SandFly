@@ -29,7 +29,7 @@ import android.util.DisplayMetrics;
 import android.view.ViewConfiguration;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Taps the screen as a finger would, through the pass-through region, for app controls. */
@@ -48,7 +48,7 @@ final class PassThroughTap {
 
   /** Taps the screen at ([x], [y]). Returns whether the tap was sent. */
   boolean tap(int x, int y) {
-    @Nullable AccessibilityService service = TalkBackService.getInstance();
+    @Nullable AccessibilityService service = SandFlyService.getInstance();
     if (service == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
       return false;
     }

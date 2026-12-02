@@ -20,7 +20,7 @@ import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationB
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate.ACCESSIBILITY_SERVICE_TOGGLE_VIA_SHORTCUT;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate.SUPPORT_EXIT_BANNER;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate.SUPPORT_GOOGLE_PLAY;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate.TALKBACK_ON;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate.SANDFLY_ON;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_ADDITIONAL_TIPS_CHECKING_NOTIFICATIONS;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_ADDITIONAL_TIPS_LOOKOUT;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_ADDITIONAL_TIPS_MAKING_CALLS;
@@ -63,7 +63,7 @@ import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_KEYBOARD_TUTORIAL_SYSTEM_NAVIGATION;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_KEYBOARD_TUTORIAL_TABLES;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_KEYBOARD_TUTORIAL_VOICE_COMMANDS;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_SANDFLY;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_MENUS;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_MENUS_PRE_R;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_MOVING_CURSOR;
@@ -86,7 +86,7 @@ import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_TYPO_CORRECTION_PRE_R;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_USING_TEXT_BOXES;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_VOICE_COMMANDS;
-import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_WELCOME_TO_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_WELCOME_TO_SANDFLY;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageButton.PageButtonAction.OPEN_LOOKOUT_PAGE;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageButton.PageButtonAction.OPEN_READING_MODE_PAGE;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageButton.PageButtonAction.OPEN_TYPING_PREFERENCE_PAGE;
@@ -131,13 +131,13 @@ final class TutorialConfigUtils {
   static PageConfig.Builder getInitialPageBuilder(PageId pageId) {
     return switch (pageId) {
       // TODO: b/435665925 - Modify the exit banner for the keyboard tutorial.
-      case PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_TALKBACK ->
+      case PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_SANDFLY ->
           PageConfig.builder(
-                  PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_TALKBACK, R.string.welcome_to_talkback_title)
+                  PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_SANDFLY, R.string.welcome_to_sandfly_title)
               .setOnlyOneFocus(true)
               .addExitBanner(SUPPORT_EXIT_BANNER)
-              .addText(R.string.keyboard_tutorial_welcome_to_talkback_page_text)
-              .addText(R.string.keyboard_tutorial_welcome_to_talkback_next_item_text);
+              .addText(R.string.keyboard_tutorial_welcome_to_sandfly_page_text)
+              .addText(R.string.keyboard_tutorial_welcome_to_sandfly_next_item_text);
       case PAGE_ID_KEYBOARD_TUTORIAL_CHARS_WORDS_PARAGRAPHS ->
           PageConfig.builder(
                   PAGE_ID_KEYBOARD_TUTORIAL_CHARS_WORDS_PARAGRAPHS,
@@ -177,10 +177,10 @@ final class TutorialConfigUtils {
                   R.string.image_descriptions_link_text,
                   R.string.image_descriptions_link_subtext,
                   R.drawable.ic_imagesmode_googblue_24dp,
-                  TALKBACK_ON,
+                  SANDFLY_ON,
                   context ->
-                      showTalkBackInactiveDialog(
-                          context, R.string.talkback_inactive_message_image_description),
+                      showSandFlyInactiveDialog(
+                          context, R.string.sandfly_inactive_message_image_description),
                   R.string.keyboard_tutorial_image_description_page_title)
               .addLink(
                   R.string.voice_commands_link_text,
@@ -317,16 +317,16 @@ final class TutorialConfigUtils {
               .addButton(R.string.screen_search_action_button_2_text)
               .addButton(R.string.screen_search_action_button_3_text);
 
-      case PAGE_ID_WELCOME_TO_TALKBACK ->
-          PageConfig.builder(PAGE_ID_WELCOME_TO_TALKBACK, R.string.welcome_to_talkback_title)
+      case PAGE_ID_WELCOME_TO_SANDFLY ->
+          PageConfig.builder(PAGE_ID_WELCOME_TO_SANDFLY, R.string.welcome_to_sandfly_title)
               .setOnlyOneFocus(true)
               .setIdleAnnouncement(
-                  R.string.welcome_to_talkback_page_idle_announcement,
+                  R.string.welcome_to_sandfly_page_idle_announcement,
                   DEFAULT_ANNOUNCEMENT_INITIAL_DELAY_MS,
                   DEFAULT_ANNOUNCEMENT_REPEATED_DELAY_MS)
               .addExitBanner(SUPPORT_EXIT_BANNER)
               .addTextWithTtsSpan(
-                  R.string.welcome_to_talkback_text, R.string.welcome_to_talkback_text_tts);
+                  R.string.welcome_to_sandfly_text, R.string.welcome_to_sandfly_text_tts);
       case PAGE_ID_EXPLORE_BY_TOUCH ->
           PageConfig.builder(PAGE_ID_EXPLORE_BY_TOUCH, R.string.explore_by_touch_title)
               .addText(R.string.explore_by_touch_text);
@@ -368,14 +368,14 @@ final class TutorialConfigUtils {
               .addText(R.string.adjusting_volume_tail);
       case PAGE_ID_MENUS ->
           PageConfig.builder(PageId.PAGE_ID_MENUS, R.string.menus_title)
-              .addHeading(R.string.talkback_menu_title)
-              .addText(R.string.menus_talkback_menu_text)
+              .addHeading(R.string.sandfly_menu_title)
+              .addText(R.string.menus_sandfly_menu_text)
               .addHeading(R.string.setting_selector_heading)
               .addText(R.string.menus_selector_text);
       case PAGE_ID_MENUS_PRE_R ->
           PageConfig.builder(PAGE_ID_MENUS_PRE_R, R.string.menus_title)
-              .addHeading(R.string.talkback_menu_title)
-              .addText(R.string.menus_talkback_menu_text_pre_r)
+              .addHeading(R.string.sandfly_menu_title)
+              .addText(R.string.menus_sandfly_menu_text_pre_r)
               .addHeading(R.string.setting_selector_heading)
               .addText(R.string.menus_selector_text_pre_r);
       case PAGE_ID_TUTORIAL_FINISHED ->
@@ -410,19 +410,19 @@ final class TutorialConfigUtils {
                   R.string.practice_gestures_link_text,
                   R.string.practice_gestures_link_subtext,
                   R.drawable.ic_gesture_googblue_24dp,
-                  TALKBACK_ON,
+                  SANDFLY_ON,
                   context ->
-                      showTalkBackInactiveDialog(
-                          context, R.string.talkback_inactive_message_practice_gestures),
+                      showSandFlyInactiveDialog(
+                          context, R.string.sandfly_inactive_message_practice_gestures),
                   R.string.practice_gestures_title);
       case PAGE_ID_TUTORIAL_INDEX ->
-          PageConfig.builder(PAGE_ID_TUTORIAL_INDEX, R.string.talkback_tutorial_title)
-              .addText(R.string.talkback_tutorial_text)
+          PageConfig.builder(PAGE_ID_TUTORIAL_INDEX, R.string.training_tutorial_title)
+              .addText(R.string.sandfly_tutorial_text)
               .addLink(
                   R.string.basic_navigation_link_text,
                   R.string.basic_navigation_link_subtext,
                   R.drawable.ic_navigation_googblue_24dp,
-                  R.string.welcome_to_talkback_title)
+                  R.string.welcome_to_sandfly_title)
               .addLink(
                   R.string.text_editing_link_text,
                   R.string.text_editing_link_subtext,
@@ -437,10 +437,10 @@ final class TutorialConfigUtils {
                   R.string.image_description_link_text,
                   R.string.image_description_link_subtext,
                   R.drawable.ic_imagesmode_googblue_24dp,
-                  TALKBACK_ON,
+                  SANDFLY_ON,
                   context ->
-                      showTalkBackInactiveDialog(
-                          context, R.string.talkback_inactive_message_image_description),
+                      showSandFlyInactiveDialog(
+                          context, R.string.sandfly_inactive_message_image_description),
                   R.string.image_description_playground_title)
               .addLink(
                   R.string.voice_commands_link_text,
@@ -461,19 +461,19 @@ final class TutorialConfigUtils {
                   R.string.practice_gestures_link_text,
                   R.string.practice_gestures_link_subtext,
                   R.drawable.ic_gesture_googblue_24dp,
-                  TALKBACK_ON,
+                  SANDFLY_ON,
                   context ->
-                      showTalkBackInactiveDialog(
-                          context, R.string.talkback_inactive_message_practice_gestures),
+                      showSandFlyInactiveDialog(
+                          context, R.string.sandfly_inactive_message_practice_gestures),
                   R.string.practice_gestures_title);
       case PAGE_ID_KEYBOARD_TUTORIAL_INDEX ->
-          PageConfig.builder(PAGE_ID_KEYBOARD_TUTORIAL_INDEX, R.string.talkback_tutorial_title)
-              .addText(R.string.talkback_keyboard_tutorial_text)
+          PageConfig.builder(PAGE_ID_KEYBOARD_TUTORIAL_INDEX, R.string.training_tutorial_title)
+              .addText(R.string.sandfly_keyboard_tutorial_text)
               .addLink(
                   R.string.basic_interaction_link_text,
                   R.string.basic_interaction_link_subtext,
                   R.drawable.ic_navigation_googblue_24dp,
-                  R.string.welcome_to_talkback_title)
+                  R.string.welcome_to_sandfly_title)
               .addLink(
                   R.string.browse_mode_link_text,
                   R.string.browse_mode_link_subtext,
@@ -488,10 +488,10 @@ final class TutorialConfigUtils {
                   R.string.image_descriptions_link_text,
                   R.string.image_descriptions_link_subtext,
                   R.drawable.ic_imagesmode_googblue_24dp,
-                  TALKBACK_ON,
+                  SANDFLY_ON,
                   context ->
-                      showTalkBackInactiveDialog(
-                          context, R.string.talkback_inactive_message_image_description),
+                      showSandFlyInactiveDialog(
+                          context, R.string.sandfly_inactive_message_image_description),
                   R.string.keyboard_tutorial_image_description_page_title)
               .addLink(
                   R.string.voice_commands_link_text,
@@ -741,10 +741,10 @@ final class TutorialConfigUtils {
     };
   }
 
-  private static void showTalkBackInactiveDialog(Context context, @StringRes int messageRes) {
+  private static void showSandFlyInactiveDialog(Context context, @StringRes int messageRes) {
     A11yAlertDialogWrapper.Builder dialogBuilder =
         A11yAlertDialogWrapper.materialDialogBuilder(context)
-            .setTitle(R.string.talkback_inactive_title)
+            .setTitle(R.string.sandfly_inactive_title)
             .setMessage(messageRes)
             .setCancelable(true)
             .setOnCancelListener(null);
@@ -752,23 +752,23 @@ final class TutorialConfigUtils {
       dialogBuilder =
           dialogBuilder
               .setPositiveButton(
-                  R.string.talkback_inactive_go_to_settings_button,
+                  R.string.sandfly_inactive_go_to_settings_button,
                   (dialog, which) ->
                       context.startActivity(
-                          TrainingUtils.getAccessibilitySettingsAndHighLightTalkBackIntent()))
-              .setNegativeButton(R.string.talkback_inactive_not_now_button, null);
+                          TrainingUtils.getAccessibilitySettingsAndHighLightSandFlyIntent()))
+              .setNegativeButton(R.string.sandfly_inactive_not_now_button, null);
     } else {
       dialogBuilder =
           dialogBuilder
               .setPositiveButton(
-                  R.string.talkback_inactive_exit_tutorial_button,
+                  R.string.sandfly_inactive_exit_tutorial_button,
                   (dialog, which) -> {
                     if (context instanceof Activity activity) {
                       // Leave the tutorial.
                       activity.finish();
                     }
                   })
-              .setNegativeButton(R.string.talkback_inactive_stay_in_tutorial_button, null);
+              .setNegativeButton(R.string.sandfly_inactive_stay_in_tutorial_button, null);
     }
     dialogBuilder.create().show();
   }
@@ -781,7 +781,7 @@ final class TutorialConfigUtils {
     boolean multiFingerGestureSupported = FeatureSupport.isMultiFingerGestureSupported();
     boolean duringSetupWizard = !SettingsUtils.allowLinksOutOfSettings(context);
     List<PageConfig.Builder> pages = new ArrayList<>();
-    pages.add(getInitialPageBuilder(PAGE_ID_WELCOME_TO_TALKBACK));
+    pages.add(getInitialPageBuilder(PAGE_ID_WELCOME_TO_SANDFLY));
     pages.add(getInitialPageBuilder(PAGE_ID_EXPLORE_BY_TOUCH));
     pages.add(getInitialPageBuilder(PAGE_ID_SCROLLING));
     if (!duringSetupWizard) {
@@ -797,7 +797,7 @@ final class TutorialConfigUtils {
             : getInitialPageBuilder(PAGE_ID_MENUS_PRE_R));
     pages.add(getInitialPageBuilder(PAGE_ID_BASIC_TYPING_TEXT));
     TrainingConfig.Builder builder =
-        TrainingConfig.builder(R.string.welcome_to_talkback_title)
+        TrainingConfig.builder(R.string.welcome_to_sandfly_title)
             .addPages(pages.toArray(new PageConfig.Builder[0]))
             .addPage(
                 getInitialPageBuilder(PAGE_ID_TUTORIAL_FINISHED),
@@ -884,9 +884,9 @@ final class TutorialConfigUtils {
 
   static TrainingConfig getFirstRunKeyboardTutorial(Context context) {
     TrainingConfig.Builder builder =
-        TrainingConfig.builder(R.string.welcome_to_talkback_title)
+        TrainingConfig.builder(R.string.welcome_to_sandfly_title)
             .addPages(
-                getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_TALKBACK),
+                getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_SANDFLY),
                 getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_CHARS_WORDS_PARAGRAPHS),
                 getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_SYSTEM_NAVIGATION),
                 getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_SPEECH_SETTINGS),
@@ -906,11 +906,11 @@ final class TutorialConfigUtils {
   static TrainingConfig getKeyboardTutorial(Context context) {
     // Keyboard tutorial index page.
     TrainingConfig.Builder builder =
-        TrainingConfig.builder(R.string.talkback_tutorial_title)
+        TrainingConfig.builder(R.string.training_tutorial_title)
             .addPageWithoutNumberAndNavigationBar(
                 getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_INDEX))
             .addPages(
-                getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_TALKBACK),
+                getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_SANDFLY),
                 getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_CHARS_WORDS_PARAGRAPHS),
                 getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_SYSTEM_NAVIGATION),
                 getInitialPageBuilder(PAGE_ID_KEYBOARD_TUTORIAL_SPEECH_SETTINGS))
@@ -972,11 +972,11 @@ final class TutorialConfigUtils {
     boolean multiFingerGestureSupported = FeatureSupport.isMultiFingerGestureSupported();
     boolean imageCaptioningSupported = ImageCaptioner.supportsImageCaption(context);
     TrainingConfig.Builder builder =
-        TrainingConfig.builder(R.string.talkback_tutorial_title)
+        TrainingConfig.builder(R.string.training_tutorial_title)
             .addPageWithoutNumberAndNavigationBar(getInitialPageBuilder(PAGE_ID_TUTORIAL_INDEX));
     List<PageConfig.Builder> pages = new ArrayList<>();
     // Basic navigation pages
-    pages.add(getInitialPageBuilder(PAGE_ID_WELCOME_TO_TALKBACK));
+    pages.add(getInitialPageBuilder(PAGE_ID_WELCOME_TO_SANDFLY));
     pages.add(getInitialPageBuilder(PAGE_ID_EXPLORE_BY_TOUCH));
     pages.add(getInitialPageBuilder(PAGE_ID_SCROLLING));
     pages.add(

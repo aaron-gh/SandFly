@@ -46,8 +46,8 @@ import io.github.aaron_gh.sandfly.braille.common.BrailleUtils;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.TouchDots;
 import io.github.aaron_gh.sandfly.braille.common.settings.BrailleLanguagesActivity;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme.ServiceStatus;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme.ServiceStatus;
 import io.github.aaron_gh.sandfly.brailleime.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.brailleime.R;
 import io.github.aaron_gh.sandfly.brailleime.Utils;
@@ -69,20 +69,20 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
   private static final String KEYBOARD_ICON_TOKEN = "KEYBOARD_ICON";
   private PreferenceFragmentCompat preferenceFragmentCompat;
 
-  private static TalkBackForBrailleIme talkBackForBrailleIme;
+  private static SandFlyForBrailleIme sandFlyForBrailleIme;
 
-  /** TalkBack invokes this to provide us with the TalkBackForBrailleIme instance. */
-  public static void initialize(TalkBackForBrailleIme talkBackForBrailleIme) {
-    BrailleImePreferencesActivity.talkBackForBrailleIme = talkBackForBrailleIme;
+  /** TalkBack invokes this to provide us with the SandFlyForBrailleIme instance. */
+  public static void initialize(SandFlyForBrailleIme sandFlyForBrailleIme) {
+    BrailleImePreferencesActivity.sandFlyForBrailleIme = sandFlyForBrailleIme;
   }
 
   @Override
   public boolean onOptionsItemSelected(MenuItem item) {
     if (item.getItemId() == android.R.id.home) {
-      Intent startTalkBackSettings = new Intent();
-      startTalkBackSettings.setComponent(Constants.SETTINGS_ACTIVITY);
-      startTalkBackSettings.addFlags(Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP);
-      startActivity(startTalkBackSettings);
+      Intent startSandFlySettings = new Intent();
+      startSandFlySettings.setComponent(Constants.SETTINGS_ACTIVITY);
+      startSandFlySettings.addFlags(Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP);
+      startActivity(startSandFlySettings);
       finish();
       return true;
     }
@@ -119,7 +119,7 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
   /** Panel holding a set of developer preferences. */
     public static class BrailleImePrefFragment extends PreferenceFragmentCompat {
     private static final String SANDFLY_SETTINGS_ACTIVITY =
-        "io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity";
+        "io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity";
     private static final String CUSTOM_CHARACTERS_FRAGMENT =
         "io.github.aaron_gh.sandfly.screenreader.braille.CustomBrailleCharactersFragment";
     private Preference brailleGradePreference;
@@ -541,7 +541,7 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
                       : R.string.use_brailleime_pref_button_case_ime_disabled_settings),
               (dialogInterface, i) -> {
                 Utils.setComponentEnabled(this, Constants.BRAILLE_KEYBOARD, true);
-                if (supportEnableIme() && talkBackForBrailleIme.setInputMethodEnabled()) {
+                if (supportEnableIme() && sandFlyForBrailleIme.setInputMethodEnabled()) {
                   ((BrailleImePrefFragment) getSupportFragmentManager().findFragmentByTag(TAG))
                       .configurePrefs();
                   return;
@@ -574,8 +574,8 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
 
   private boolean supportEnableIme() {
     return FeatureSupport.supportEnableDisableIme()
-        && talkBackForBrailleIme != null
-        && talkBackForBrailleIme.getServiceStatus() != ServiceStatus.OFF;
+        && sandFlyForBrailleIme != null
+        && sandFlyForBrailleIme.getServiceStatus() != ServiceStatus.OFF;
   }
 
   @VisibleForTesting

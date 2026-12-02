@@ -34,8 +34,8 @@ import io.github.aaron_gh.sandfly.screenreader.Interpretation
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.PrimesController
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackAnalyticsImpl
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyAnalyticsImpl
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiCoreEndpoint
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason
@@ -131,7 +131,7 @@ class ImageCaptionerRequestsTest {
     // Screenshots start at once, so that only the requests' own times decide what runs. The wait
     // for the focus indicator to disappear has its own test.
     ScreenshotCaptureRequestAccess.setHiddenFocusRedrawMs(0)
-    // TalkBackService does this when it starts.
+    // SandFlyService does this when it starts.
     FormFactorUtils.initialize(context)
     service = Robolectric.setupService(FakeScreenshotService::class.java)
     focusMonitor = FocusMonitor(service)
@@ -147,7 +147,7 @@ class ImageCaptionerRequestsTest {
           DownloaderFactory.legacy(service.application),
         ),
         focusMonitor,
-        TalkBackAnalyticsImpl(context),
+        SandFlyAnalyticsImpl(context),
         PrimesController(),
       )
     captioner.setPipeline(pipeline)
@@ -171,14 +171,14 @@ class ImageCaptionerRequestsTest {
 
   /** ImageCaptioner asks the actor state whether the phone has AICore, which it does not. */
   private fun actorStateWithoutAiCore(): ActorState {
-    val talkBack = TalkBackService()
+    val sandFly = SandFlyService()
     ContextWrapper::class
       .java
       .getDeclaredMethod("attachBaseContext", Context::class.java)
       .apply { isAccessible = true }
-      .invoke(talkBack, context)
+      .invoke(sandFly, context)
     val aiCore = AiCoreEndpoint(context)
-    val gemini = GeminiActor(talkBack, TalkBackAnalyticsImpl(context), PrimesController(), aiCore, aiCore)
+    val gemini = GeminiActor(sandFly, SandFlyAnalyticsImpl(context), PrimesController(), aiCore, aiCore)
     return ActorState(
       ActorStateWritable(
         null,
@@ -292,7 +292,7 @@ class ImageCaptionerRequestsTest {
     focusMonitor.focus = node
     // Its image description never answers, so the caption waits for it.
     captioner.imageDescriptionProcessor =
-      ImageDescriptionProcessor(context, TalkBackAnalyticsImpl(context))
+      ImageDescriptionProcessor(context, SandFlyAnalyticsImpl(context))
     captioner.caption(node, /* isUserRequested= */ true) // A
     idle()
     takeScreenshot(service.callbacks[0])
@@ -463,7 +463,7 @@ class ImageCaptionerRequestsTest {
     focusMonitor.focus = node
     // Its image description never answers, so the caption keeps the screenshot.
     captioner.imageDescriptionProcessor =
-      ImageDescriptionProcessor(context, TalkBackAnalyticsImpl(context))
+      ImageDescriptionProcessor(context, SandFlyAnalyticsImpl(context))
     runPreparationsAtOnce = false
     captioner.caption(node, /* isUserRequested= */ true)
     idle()

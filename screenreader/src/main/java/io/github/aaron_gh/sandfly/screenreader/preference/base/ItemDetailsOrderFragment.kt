@@ -33,7 +33,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.ItemDetailsOrder
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
-class ItemDetailsOrderFragment : TalkbackBaseFragment() {
+class ItemDetailsOrderFragment : SandFlyBaseFragment() {
   private lateinit var details: MutableList<ItemDetail>
   private val adapter = DetailsAdapter()
 

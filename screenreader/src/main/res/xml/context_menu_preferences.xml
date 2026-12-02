@@ -287,15 +287,15 @@
             android:defaultValue="@bool/pref_show_context_menu_pause_backtalk_default"
             android:key="@string/pref_show_context_menu_pause_backtalk_setting_key"
             android:order="20"
-            android:title="@string/title_pause_backtalk"
+            android:title="@string/title_pause_sandfly"
             app:singleLineTitle="false"
-            android:summary="@string/summary_pause_backtalk"/>
+            android:summary="@string/summary_pause_sandfly"/>
         <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
             android:layout="@layout/listitem_2texts"
             android:defaultValue="@bool/pref_show_context_menu_turn_off_default"
             android:key="@string/pref_show_context_menu_turn_off_setting_key"
             android:order="20"
-            android:title="@string/turn_off_talkback"
+            android:title="@string/turn_off_sandfly"
             app:singleLineTitle="false"/>
         <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
             android:layout="@layout/listitem_2texts"
@@ -345,9 +345,9 @@
             android:defaultValue="@bool/pref_show_context_menu_talkback_settings_default"
             android:key="@string/pref_show_context_menu_talkback_settings_setting_key"
             android:order="23"
-            android:title="@string/talkback_show_talkback_settings"
+            android:title="@string/sandfly_show_sandfly_settings"
             app:singleLineTitle="false"
-            android:summary="@string/summary_talkback_preferences"/>
+            android:summary="@string/summary_sandfly_preferences"/>
         <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
             android:layout="@layout/listitem_2texts"
             android:defaultValue="@bool/pref_show_context_menu_clipboard_history_default"

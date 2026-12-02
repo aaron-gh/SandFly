@@ -20,7 +20,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
@@ -38,7 +38,7 @@ class HandOverReceiver : BroadcastReceiver() {
     if (context.packageName != AppIdMove.OLD_PACKAGE || !isSandFlyOn(context)) {
       return
     }
-    val service = TalkBackService.getInstance()
+    val service = SandFlyService.getInstance()
     if (service == null) {
       LogUtils.i(TAG, "SandFly is on, and Backtalk Aaron is already off")
       return

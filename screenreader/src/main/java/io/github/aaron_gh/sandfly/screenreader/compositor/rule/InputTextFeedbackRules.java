@@ -87,7 +87,7 @@ public final class InputTextFeedbackRules {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules.
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param context the parent context
@@ -186,7 +186,7 @@ public final class InputTextFeedbackRules {
         isCutAction
             ? Optional.empty()
             : processorPhoneticLetters.getPhoneticInPlaceOfLetter(
-                event != null && PackageManagerUtils.isTalkBackPackage(event.getPackageName()),
+                event != null && PackageManagerUtils.isSandFlyPackage(event.getPackageName()),
                 textEventInterpretation.getRemovedText(),
                 /* typing= */ true);
     CharSequence changedText =
@@ -234,7 +234,7 @@ public final class InputTextFeedbackRules {
   }
 
   /**
-   * What is said for [addedText], typed into a field, when no word ends with it. [inTalkBack] is
+   * What is said for [addedText], typed into a field, when no word ends with it. [inSandFly] is
    * whether the field is in SandFly's own app.
    */
   public static CharSequence typedTextSpeech(
@@ -242,11 +242,11 @@ public final class InputTextFeedbackRules {
       GlobalVariables globalVariables,
       ProcessorPhoneticLetters processorPhoneticLetters,
       CharSequence addedText,
-      boolean inTalkBack) {
+      boolean inSandFly) {
     // The user can choose to hear the phonetic word with or in place of a letter they type.
     Optional<CharSequence> phoneticInPlaceOfLetter =
         processorPhoneticLetters.getPhoneticInPlaceOfLetter(
-            inTalkBack, addedText, /* typing= */ true);
+            inSandFly, addedText, /* typing= */ true);
     if (phoneticInPlaceOfLetter.isPresent()) {
       return phoneticInPlaceOfLetter.get();
     }
@@ -315,7 +315,7 @@ public final class InputTextFeedbackRules {
               globalVariables,
               processorPhoneticLetters,
               textEventInterpretation.getAddedText(),
-              event != null && PackageManagerUtils.isTalkBackPackage(event.getPackageName()));
+              event != null && PackageManagerUtils.isSandFlyPackage(event.getPackageName()));
     }
     CharSequence notifyMaxLengthReachedState =
         AccessibilityNodeFeedbackUtils.notifyMaxLengthReachedStateText(

@@ -25,7 +25,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationFailure.Kind
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
@@ -43,7 +43,7 @@ import java.util.Locale
  * Done again right after, it translates the same text again rather than the translation, so that a
  * change of language in between takes effect.
  */
-class TranslateCommand(private val service: TalkBackService) {
+class TranslateCommand(private val service: SandFlyService) {
   private val prefs = SharedPreferencesUtils.getSharedPreferences(service)
   private var translator: Translator? = null
 

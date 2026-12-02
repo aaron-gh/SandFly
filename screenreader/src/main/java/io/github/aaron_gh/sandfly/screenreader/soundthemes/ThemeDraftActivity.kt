@@ -3,10 +3,10 @@ package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.annotation.SuppressLint
 import android.view.MenuItem
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 
 /** Keeps legacy Back keys and Navigate up on the draft fragment's confirmation path. */
-class ThemeDraftActivity : TalkBackPreferencesActivity.TalkBackSubSettings() {
+class ThemeDraftActivity : SandFlyPreferencesActivity.SandFlySubSettings() {
   // BasePreferencesActivity finishes directly for legacy Back. Delegate to AndroidX instead;
   // modern system gestures already use this dispatcher. Calling super would discard
   // the draft immediately, before its confirmation callback could run.

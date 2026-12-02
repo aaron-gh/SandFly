@@ -37,7 +37,7 @@ import io.github.aaron_gh.sandfly.screenreader.Interpretation.ManualScroll;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.actor.FocusManagerInternal;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityFocusEventInterpretation;
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityFocusEventInterpreter;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
@@ -175,7 +175,7 @@ public class AccessibilityFocusInterpreter
       AccessibilityFocusMonitor accessibilityFocusMonitor,
       ScreenStateMonitor.State screenState,
       TouchMonitor touchMonitor,
-      TalkBackAnalytics analytics) {
+      SandFlyAnalytics analytics) {
     this.context = context;
     this.accessibilityFocusMonitor = accessibilityFocusMonitor;
     this.screenState = screenState;

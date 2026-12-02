@@ -18,7 +18,7 @@
     <item name="viewpager_menu" type="id"/>
     <item name="seekbar_menu" type="id"/>
     <item name="granularity_menu" type="id"/>
-    <item name="talkback_menu_listview" type="id"/>
+    <item name="sandfly_menu_listview" type="id"/>
     <item name="image_caption_menu" type="id"/>
     <item name="summarize_view_menu" type="id"/>
     <item name="typo_suggestions_menu" type="id"/>

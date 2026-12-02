@@ -16,7 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.compositor;
 
-import static io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider.EMPTY_FEEDBACK;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS;
@@ -302,7 +302,7 @@ public class Compositor {
   private EventFeedbackProvider parseTreeFeedbackProvider;
 
   /** Provides the event feedback outputs from Compositor-java. */
-  private final EventFeedbackProvider talkbackFeedbackProvider;
+  private final EventFeedbackProvider sandflyFeedbackProvider;
 
   private final GlobalVariables globalVariables;
   private final ClickFeedback clickFeedback;
@@ -358,8 +358,8 @@ public class Compositor {
               ParseTreeCreator.createParseTree(context, variablesFactory, flavor),
               variablesFactory);
     }
-    talkbackFeedbackProvider =
-        new TalkBackFeedbackProvider(
+    sandflyFeedbackProvider =
+        new SandFlyFeedbackProvider(
             flavor,
             context,
             imageContents,
@@ -463,7 +463,7 @@ public class Compositor {
       AccessibilityEvent event, @Nullable EventId eventId, EventInterpretation eventInterpreted) {
 
     @Event int eventType = eventInterpreted.getEvent();
-    if (!USE_LEGACY_COMPOSITOR_JSON && !talkbackFeedbackProvider.hasFeedbackRule(eventType)) {
+    if (!USE_LEGACY_COMPOSITOR_JSON && !sandflyFeedbackProvider.hasFeedbackRule(eventType)) {
       // Nothing is given for it, such as for a key's hover exit as it is typed. Reading its source
       // would wait for an app that is often busy then.
       return;
@@ -922,7 +922,7 @@ public class Compositor {
    * @return eventFeedback
    */
   private EventFeedback getEventFeedback(int event, HandleEventOptions options) {
-    EventFeedback eventFeedback = talkbackFeedbackProvider.buildEventFeedback(event, options);
+    EventFeedback eventFeedback = sandflyFeedbackProvider.buildEventFeedback(event, options);
     if (eventFeedback.equals(EMPTY_FEEDBACK) && USE_LEGACY_COMPOSITOR_JSON) {
       eventFeedback = parseTreeFeedbackProvider.buildEventFeedback(event, options);
     }

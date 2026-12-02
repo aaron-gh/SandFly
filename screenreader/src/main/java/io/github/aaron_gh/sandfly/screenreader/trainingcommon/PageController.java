@@ -16,8 +16,8 @@
 
 package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_BUTTON_NEXT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_BUTTON_PREVIOUS;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_BUTTON_NEXT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.TRAINING_BUTTON_PREVIOUS;
 
 import android.content.Context;
 import android.util.Pair;

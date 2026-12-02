@@ -23,8 +23,8 @@ import androidx.preference.PreferenceGroup
 import androidx.preference.TwoStatePreference
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferenceFilter
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
@@ -32,7 +32,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
  * Reading controls > Handwriting letters: the letter that "Write the letter of a reading control"
  * takes for each reading control, listed in the order of the Reading controls screen.
  */
-class ReadingControlLettersFragment : TalkbackBaseFragment() {
+class ReadingControlLettersFragment : SandFlyBaseFragment() {
   private val prefs by lazy { SharedPreferencesUtils.getSharedPreferences(requireContext()) }
 
   override fun getTitle(): CharSequence = getString(R.string.title_pref_reading_control_letters)
@@ -47,7 +47,7 @@ class ReadingControlLettersFragment : TalkbackBaseFragment() {
     val controls = preferenceScreen
     val screen = preferenceManager.createPreferenceScreen(context)
     // Without the controls that the Reading controls screen hides on this device.
-    TalkBackPreferenceFilter(context).filterPreferences(controls)
+    SandFlyPreferenceFilter(context).filterPreferences(controls)
     val settings = SelectorController.SELECTOR_SETTINGS.associateBy { getString(it.prefKeyResId) }
     for (control in switches(controls)) {
       val setting = settings[control.key] ?: continue

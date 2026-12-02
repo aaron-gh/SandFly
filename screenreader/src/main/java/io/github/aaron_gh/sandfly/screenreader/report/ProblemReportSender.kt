@@ -80,7 +80,7 @@ object ProblemReportSender {
    */
   internal const val GESTURE_LOG_LINES = 2_000
   internal const val MAX_GESTURE_LOG = 60_000
-  private const val GESTURE_TAG = "BacktalkGesture"
+  private const val GESTURE_TAG = "SandFlyGesture"
   private const val MAX_GESTURE_LINE = 1_000
 
   /**

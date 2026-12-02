@@ -24,7 +24,7 @@ import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
@@ -121,7 +121,7 @@ class WaitingMovesBatchTest {
 
   @Before
   fun setUp() {
-    val service = Robolectric.buildService(TalkBackService::class.java).get()
+    val service = Robolectric.buildService(SandFlyService::class.java).get()
     FormFactorUtils.initialize(service)
     TraversalTreeCache.clear("test")
     val monitor =

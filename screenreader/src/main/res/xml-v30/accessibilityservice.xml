@@ -9,10 +9,10 @@
     android:canRetrieveWindowContent="true"
     android:canRequestFingerprintGestures="true"
     android:canTakeScreenshot="true"
-    android:summary="@string/talkback_service_summary"
+    android:summary="@string/sandfly_service_summary"
     android:notificationTimeout="0"
     android:interactiveUiTimeout="10000"
-    android:animatedImageDrawable="@drawable/talkback_intro"
+    android:animatedImageDrawable="@drawable/sandfly_intro"
     android:canPerformGestures="true"
-    android:htmlDescription="@string/talkback_service_html_description"
-    android:settingsActivity="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity" />
+    android:htmlDescription="@string/sandfly_service_html_description"
+    android:settingsActivity="io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity" />

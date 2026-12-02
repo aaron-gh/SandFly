@@ -3,7 +3,7 @@
 
 A context model gives the probability of a word after the word before it (a
 bigram model with backoff to single words). Its words are those of a keyboard
-word list (talkback/src/phone/assets/word_lists/<language>.txt), by line
+word list (screenreader/src/phone/assets/word_lists/<language>.txt), by line
 number, so that SandFly finds them in the list it has read; the file holds the
 list's SHA-256 to make sure they match.
 

@@ -164,13 +164,13 @@ object KeyboardPhoneOneHandedKeymap : KeymapDefaults() {
         KeyEvent.KEYCODE_N,
       )
       heldPair(
-        R.string.keycombo_shortcut_other_talkback_context_menu,
+        R.string.keycombo_shortcut_other_sandfly_context_menu,
         R.string.keycombo_shortcut_other_custom_actions,
         KeyEvent.KEYCODE_M,
       )
       heldPair(
         R.string.keycombo_shortcut_other_toggle_search,
-        R.string.keycombo_shortcut_other_open_talkback_settings,
+        R.string.keycombo_shortcut_other_open_sandfly_settings,
         KeyEvent.KEYCODE_S,
       )
 

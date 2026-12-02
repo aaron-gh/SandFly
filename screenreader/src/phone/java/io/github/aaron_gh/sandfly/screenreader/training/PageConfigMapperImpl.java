@@ -31,9 +31,9 @@ public final class PageConfigMapperImpl implements PageConfigMapper {
   @Nullable
   public PageConfig getPage(PageId pageId, Context context, int vendorPageIndex) {
     switch (pageId) {
-      case PAGE_ID_WELCOME_TO_UPDATED_TALKBACK_FOR_MULTIFINGER_GESTURES:
-        return OnboardingConfigs.welcomeToUpdatedTalkBackForMultiFingerGestures.build();
-      case PAGE_ID_WELCOME_TO_TALKBACK:
+      case PAGE_ID_WELCOME_TO_UPDATED_SANDFLY_FOR_MULTIFINGER_GESTURES:
+        return OnboardingConfigs.welcomeToUpdatedSandFlyForMultiFingerGestures.build();
+      case PAGE_ID_WELCOME_TO_SANDFLY:
       case PAGE_ID_EXPLORE_BY_TOUCH:
       case PAGE_ID_SCROLLING:
       case PAGE_ID_GESTURES_PAGE_FOR_GESTURE_NAVIGATION_USER:
@@ -78,7 +78,7 @@ public final class PageConfigMapperImpl implements PageConfigMapper {
       case PAGE_ID_ADDITIONAL_TIPS_READING_WEB_EMAILS:
       case PAGE_ID_ADDITIONAL_TIPS_LOOKOUT:
       case PAGE_ID_ADDITIONAL_TIPS_CHECKING_NOTIFICATIONS:
-      case PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_TALKBACK:
+      case PAGE_ID_KEYBOARD_TUTORIAL_WELCOME_TO_SANDFLY:
       case PAGE_ID_KEYBOARD_TUTORIAL_CHARS_WORDS_PARAGRAPHS:
       case PAGE_ID_KEYBOARD_TUTORIAL_SYSTEM_NAVIGATION:
       case PAGE_ID_KEYBOARD_TUTORIAL_SPEECH_SETTINGS:

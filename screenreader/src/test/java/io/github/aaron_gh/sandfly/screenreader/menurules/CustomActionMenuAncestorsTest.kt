@@ -146,7 +146,7 @@ class CustomActionMenuAncestorsTest {
     override fun onKeys(
       modifiers: Int,
       keyCode: Int,
-      withBacktalkModifier: Boolean,
+      withSandFlyModifier: Boolean,
       repeated: Boolean,
       fallback: Runnable,
     ): Boolean = false

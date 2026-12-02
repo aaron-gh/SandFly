@@ -48,7 +48,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * Voices by language: the languages the user reads, each said with SandFly default's voice for it
  * or a voice profile, and the language of each script that several of them are written in.
  */
-public class LanguageVoicesFragment extends TalkbackBaseFragment {
+public class LanguageVoicesFragment extends SandFlyBaseFragment {
 
   /** How long the installed engines have to list their languages. */
   private static final long ENGINE_LANGUAGES_WAIT_MS = 4000;

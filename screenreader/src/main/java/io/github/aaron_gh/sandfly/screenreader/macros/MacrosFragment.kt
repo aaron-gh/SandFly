@@ -26,7 +26,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectory
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectoryFragment
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
@@ -550,8 +550,8 @@ class MacroFragment : MacroEditorFragment() {
    */
   private fun startRecording(created: Boolean = false) {
     val macro = macro() ?: return
-    if (TalkBackService.getInstance() == null) {
-      toast(R.string.talkback_inactive_title)
+    if (SandFlyService.getInstance() == null) {
+      toast(R.string.sandfly_inactive_title)
       return
     }
     val context = requireContext()
@@ -612,8 +612,8 @@ class MacroFragment : MacroEditorFragment() {
   }
 
   private fun runNow() {
-    if (TalkBackService.getInstance() == null) {
-      toast(R.string.talkback_inactive_title)
+    if (SandFlyService.getInstance() == null) {
+      toast(R.string.sandfly_inactive_title)
       return
     }
     MacroRunner.run(macroId, sayNotMet = true)

@@ -43,8 +43,8 @@
 
   <Preference
       app:key="@string/pref_key_bd_keybindings_talkback_features"
-      app:title="@string/bd_commands_bindings_category_talkback_features_title"
-      app:summary="@string/bd_commands_bindings_category_talkback_features_summary"
+      app:title="@string/bd_commands_bindings_category_sandfly_features_title"
+      app:summary="@string/bd_commands_bindings_category_sandfly_features_summary"
       app:icon="@drawable/gs_chat_bubble_vd_theme_24"
       app:layout="@layout/braille_common_category" />
 

@@ -30,7 +30,7 @@ import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.DisplayUtils;
@@ -44,8 +44,8 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
 /**
  * This is a base class to handle show, dismiss and click events from dialogs. If the context is
- * from {@link TalkBackService}, sets window type to accessibility overlay, registers and
- * unregisters to {@link TalkBackService} for screen monitor and restores focus.
+ * from {@link SandFlyService}, sets window type to accessibility overlay, registers and
+ * unregisters to {@link SandFlyService} for screen monitor and restores focus.
  */
 public abstract class BaseDialog {
   private static final String TAG = BaseDialog.class.getSimpleName();
@@ -203,7 +203,7 @@ public abstract class BaseDialog {
     LayoutInflater inflater;
     // Support multi-display
     final Context displayContext =
-        (context instanceof TalkBackService service)
+        (context instanceof SandFlyService service)
             ? DisplayUtils.getDisplayContextByWindow(
                 service, AccessibilityServiceCompatUtils.getActiveWidow(service))
             : context;
@@ -219,7 +219,7 @@ public abstract class BaseDialog {
               new ContextThemeWrapper(displayContext, R.style.A11yAlertDialogCustomViewTheme));
       inflater =
           LayoutInflater.from(
-              new ContextThemeWrapper(displayContext, R.style.TalkbackMaterialDialogTheme));
+              new ContextThemeWrapper(displayContext, R.style.SandFlyMaterialDialogTheme));
     }
     dialogBuilder = dialogBuilder.setOnDismissListener(onDismissListener).setCancelable(true);
 
@@ -261,7 +261,7 @@ public abstract class BaseDialog {
       dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
     }
     boolean hideWindow = false;
-    if (context instanceof TalkBackService service) {
+    if (context instanceof SandFlyService service) {
       DialogUtils.setWindowTypeToDialog(dialog.getWindow());
       // The black theme only reaches the custom view; the dialog around it keeps its colours.
       hideWindow =
@@ -300,8 +300,8 @@ public abstract class BaseDialog {
 
   /** Registers screen monitor for dialog. When the screen turns off, cancel dialog. */
   private void registerServiceDialog(boolean isSoftInputMode) {
-    if (context instanceof TalkBackService) {
-      ((TalkBackService) context).registerDialog(dialog, isSoftInputMode);
+    if (context instanceof SandFlyService) {
+      ((SandFlyService) context).registerDialog(dialog, isSoftInputMode);
     }
   }
 
@@ -309,8 +309,8 @@ public abstract class BaseDialog {
    * Unregisters screen monitor for dialog and restores focus if needToRestoreFocus is {@code true}.
    */
   private void unregisterServiceDialog() {
-    if (context instanceof TalkBackService) {
-      ((TalkBackService) context).unregisterDialog(dialog);
+    if (context instanceof SandFlyService) {
+      ((SandFlyService) context).unregisterDialog(dialog);
     }
   }
 
@@ -327,7 +327,7 @@ public abstract class BaseDialog {
     if ((buttonClicked == DialogInterface.BUTTON_POSITIVE
             || buttonClicked == DialogInterface.BUTTON_NEUTRAL
             || buttonClicked == DialogInterface.BUTTON_NEGATIVE)
-        && context instanceof TalkBackService
+        && context instanceof SandFlyService
         && needToRestoreFocus
         && pipeline != null) {
       pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.focus(RESTORE_ON_NEXT_WINDOW));

@@ -48,7 +48,7 @@ class ScreenAnnouncementsTest {
   }
 
   @Test
-  fun byDefaultBacktalkSaysWhatItAlwaysHas() {
+  fun byDefaultSandFlySaysWhatItAlwaysHas() {
     val prefs = FakeSharedPreferences()
     assertTrue(ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SAY_SCREEN_OFF))
     assertTrue(

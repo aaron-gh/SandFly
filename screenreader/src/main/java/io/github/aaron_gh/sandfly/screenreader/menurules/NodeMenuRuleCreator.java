@@ -22,7 +22,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import java.util.Arrays;
@@ -73,7 +73,7 @@ public class NodeMenuRuleCreator {
       Pipeline.FeedbackReturner pipeline,
       ActorState actorState,
       AccessibilityFocusMonitor accessibilityFocusMonitor,
-      TalkBackAnalytics analytics) {
+      SandFlyAnalytics analytics) {
     ruleUnlabeledNode = new RuleUnlabeledNode(pipeline, actorState, analytics);
     ruleAction = new RuleAction(pipeline, actorState, accessibilityFocusMonitor, analytics);
     ruleTextEntities = new RuleTextEntities(pipeline);

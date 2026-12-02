@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_on">SandFly ativado</string>
-  <string name="talkback_disabled">SandFly desativado</string>
+  <string name="sandfly_on">SandFly ativado</string>
+  <string name="sandfly_disabled">SandFly desativado</string>
   <string name="notification_type_beginning_of_field">Início do campo</string>
   <string name="notification_type_end_of_field">Fim do campo</string>
   <string name="notification_type_selection_mode_on">Modo de seleção ativado</string>

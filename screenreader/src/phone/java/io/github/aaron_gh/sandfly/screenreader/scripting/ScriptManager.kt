@@ -78,15 +78,15 @@ class ScriptManager(
       },
       back = { service.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK) },
       touchHold = { node ->
-        val talkBack = service as? io.github.aaron_gh.sandfly.screenreader.TalkBackService
-        if (talkBack == null) {
+        val sandFly = service as? io.github.aaron_gh.sandfly.screenreader.SandFlyService
+        if (sandFly == null) {
           false
         } else {
           val bounds = android.graphics.Rect().also(node::getBoundsInScreen)
           val latch = java.util.concurrent.CountDownLatch(1)
           var performed = false
           mainHandler.post {
-            io.github.aaron_gh.sandfly.screenreader.macros.TouchHold.perform(talkBack, bounds, io.github.aaron_gh.sandfly.screenreader.macros.TouchHold.DEFAULT_HOLD_MS) {
+            io.github.aaron_gh.sandfly.screenreader.macros.TouchHold.perform(sandFly, bounds, io.github.aaron_gh.sandfly.screenreader.macros.TouchHold.DEFAULT_HOLD_MS) {
               performed = it
               latch.countDown()
             }
@@ -183,7 +183,7 @@ class ScriptManager(
   }
 
   override fun rewriteEventSpeech(event: AccessibilityEvent, speech: CharSequence): CharSequence? {
-    if (activation.inBacktalk) {
+    if (activation.inSandFly) {
       return null
     }
     val packageName = event.packageName?.toString()
@@ -203,7 +203,7 @@ class ScriptManager(
   }
 
   override fun filterSpeech(speech: CharSequence): CharSequence? =
-    if (!activation.inBacktalk && speechHooks.hasListeners("speech")) {
+    if (!activation.inSandFly && speechHooks.hasListeners("speech")) {
       speechHooks.rewrite("speech", speech.toString()) { JSONObject.NULL }
     } else {
       null
@@ -227,26 +227,26 @@ class ScriptManager(
   }
 
   override fun bindsGesture(name: String): Boolean =
-    !activation.inBacktalk && bindings.gestures.containsKey(name)
+    !activation.inSandFly && bindings.gestures.containsKey(name)
 
   override fun onGesture(name: String, fallback: Runnable): Boolean =
-    !activation.inBacktalk &&
+    !activation.inSandFly &&
       bindings.gestures[name]?.also { runCommand(it, "gesture", fallback = fallback) } != null
 
   override fun onKeys(
     modifiers: Int,
     keyCode: Int,
-    withBacktalkModifier: Boolean,
+    withSandFlyModifier: Boolean,
     repeated: Boolean,
     fallback: Runnable,
   ): Boolean {
-    if (activation.inBacktalk) {
+    if (activation.inSandFly) {
       return false
     }
     val pressed = ScriptInput.Keys(modifiers, keyCode)
     val plain = pressed.copy(plain = true)
     // A held key's repeats go where its press went: to the script's command, or on to the app.
-    if (repeated && !withBacktalkModifier) {
+    if (repeated && !withSandFlyModifier) {
       val taken = takenPlainKeys?.takeIf { it.first == plain } ?: return false
       taken.second?.let { runCommand(it, "keys") }
       return true
@@ -264,18 +264,18 @@ class ScriptManager(
     if (prefix != null) {
       current.keys[prefix.copy(next = pressed)]?.let { runCommand(it, "keys") }
         ?: feedback.playSound(R.raw.complete)
-      takenPlainKeys = (plain to null).takeUnless { withBacktalkModifier }
+      takenPlainKeys = (plain to null).takeUnless { withSandFlyModifier }
       return true
     }
-    val keys = if (withBacktalkModifier) pressed else plain
+    val keys = if (withSandFlyModifier) pressed else plain
     val bound = current.keys[keys]
     val isLayer = keys in current.layers
     // Typing in an edit field always reaches the field.
-    if ((bound == null && !isLayer) || (!withBacktalkModifier && isTyping())) {
+    if ((bound == null && !isLayer) || (!withSandFlyModifier && isTyping())) {
       return false
     }
     if (bound != null) {
-      if (withBacktalkModifier) {
+      if (withSandFlyModifier) {
         runCommand(bound, "keys", fallback = fallback)
         return true
       }
@@ -284,7 +284,7 @@ class ScriptManager(
     layer = keys
     layerTime = SystemClock.uptimeMillis()
     feedback.playSound(R.raw.tick)
-    takenPlainKeys = (plain to null).takeUnless { withBacktalkModifier }
+    takenPlainKeys = (plain to null).takeUnless { withSandFlyModifier }
     return true
   }
 
@@ -328,7 +328,7 @@ class ScriptManager(
 
   override fun runScriptCommand(value: String): Boolean {
     activation.refresh()
-    if (activation.inBacktalk) {
+    if (activation.inSandFly) {
       return false
     }
     val script = store.onDemandScriptOf(value)
@@ -413,7 +413,7 @@ class ScriptManager(
   // Not on the lock screen: when the screen turns on, the windows can still show the app that was
   // in front when it was locked, and its script then passes the keys of the lock screen.
   override fun passesAllKeys(): Boolean =
-    keyPassers.isNotEmpty() && !activation.inBacktalk && !ScreenMonitor.isDeviceLocked(service)
+    keyPassers.isNotEmpty() && !activation.inSandFly && !ScreenMonitor.isDeviceLocked(service)
 
   override fun stopPassingAllKeys() = keyPassers.clear()
 
@@ -423,7 +423,7 @@ class ScriptManager(
   }
 
   override fun itemActions(node: AccessibilityNodeInfoCompat): List<ScriptItemAction> =
-    if (activation.inBacktalk) emptyList() else actions.of(node, rules)
+    if (activation.inSandFly) emptyList() else actions.of(node, rules)
 
   override fun toggleAll(): Boolean {
     store.allOff = !store.allOff
@@ -482,8 +482,8 @@ class ScriptManager(
     get() = closed
 
   /** Whether a Backtalk screen is in front, where scripts can't read, act or show anything. */
-  val inBacktalk: Boolean
-    get() = activation.inBacktalk
+  val inSandFly: Boolean
+    get() = activation.inSandFly
 
   fun focusedNode(): AccessibilityNodeInfoCompat? =
     service
@@ -510,7 +510,7 @@ class ScriptManager(
     OutputMute.releaseOwner(id, "script error")
     TouchLock.releaseOwner(id, "script error")
     // Calls are refused on Backtalk's own screens, which is no fault of the script.
-    if (activation.inBacktalk && !interrupted) {
+    if (activation.inSandFly && !interrupted) {
       return
     }
     if (!errors.tooMany(id, interrupted) || store.find(id)?.enabled != true) {
@@ -709,7 +709,7 @@ class ScriptManager(
             ready.countDown()
             Looper.loop()
           },
-          "BacktalkScripts",
+          "SandFlyScripts",
           THREAD_STACK_BYTES,
         )
         .apply {

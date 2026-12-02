@@ -3,10 +3,10 @@ package io.github.aaron_gh.sandfly.screenreader.braille;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.rule.InputTextFeedbackRules;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
@@ -20,16 +20,16 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 
 /** Implements TalkBack functionalities exposed to BrailleCommon. */
-public class TalkBackForBrailleCommonImpl implements TalkBackForBrailleCommon {
+public class SandFlyForBrailleCommonImpl implements SandFlyForBrailleCommon {
   private final Pipeline.FeedbackReturner feedbackReturner;
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final SpokenTyping spokenTyping;
 
-  public TalkBackForBrailleCommonImpl(
-      TalkBackService talkBackService,
+  public SandFlyForBrailleCommonImpl(
+      SandFlyService sandFlyService,
       Pipeline.FeedbackReturner feedbackReturner,
       SpokenTyping spokenTyping) {
-    this.service = talkBackService;
+    this.service = sandFlyService;
     this.feedbackReturner = feedbackReturner;
     this.spokenTyping = spokenTyping;
   }
@@ -53,7 +53,7 @@ public class TalkBackForBrailleCommonImpl implements TalkBackForBrailleCommon {
         SpeechCleanupUtils.cleanUp(
             service,
             InputTextFeedbackRules.typedTextSpeech(
-                service, globalVariables, phoneticLetters, text, /* inTalkBack= */ false));
+                service, globalVariables, phoneticLetters, text, /* inSandFly= */ false));
     if (TextUtils.isEmpty(say)) {
       return;
     }

@@ -31,8 +31,8 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationXmlFragment
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackGestureShortcutPreferenceFragment
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackPreferenceFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyGestureShortcutPreferenceFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyPreferenceFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.TextToSpeechSettingsFragment
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationFragment
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationSettings
@@ -64,7 +64,7 @@ class SettingsIndexTest {
   fun setUp() {
     val app = RuntimeEnvironment.getApplication()
     FormFactorUtils.initialize(app)
-    context = ContextThemeWrapper(app, R.style.TalkBackSettings)
+    context = ContextThemeWrapper(app, R.style.SandFlySettings)
     entries = SettingsIndex.build(context)
   }
 
@@ -127,13 +127,13 @@ class SettingsIndexTest {
   fun mainScreenEntriesHaveNoPath() {
     val speech = entries.first { it.key == context.getString(R.string.pref_tts_settings_key) }
     assertEquals(emptyList<String>(), speech.path)
-    assertEquals(TalkBackPreferenceFragment::class.java.name, speech.screen)
+    assertEquals(SandFlyPreferenceFragment::class.java.name, speech.screen)
   }
 
   @Test
   fun gesturesAreFoundWithoutTheCommandsTheyRun() {
     val gestures =
-      entries.filter { it.screen == TalkBackGestureShortcutPreferenceFragment::class.java.name }
+      entries.filter { it.screen == SandFlyGestureShortcutPreferenceFragment::class.java.name }
     assertTrue(gestures.size > 20)
     val gestureKeys = context.resources.getStringArray(R.array.pref_shortcut_keys).toSet()
     val found = gestures.filter { it.key in gestureKeys }

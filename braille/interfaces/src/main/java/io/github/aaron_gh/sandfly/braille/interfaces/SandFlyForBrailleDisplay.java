@@ -24,7 +24,7 @@ import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
 /** Exposes some TalkBack behavior to BrailleDisplay. */
-public interface TalkBackForBrailleDisplay {
+public interface SandFlyForBrailleDisplay {
   /** Obtains the AccessibilityService. */
   AccessibilityService getAccessibilityService();
 
@@ -69,7 +69,7 @@ public interface TalkBackForBrailleDisplay {
   boolean isBrowseModeFlagEnabled();
 
   /** Launches TalkBack keyboard settings. */
-  void launchTalkBackKeyboardSettings();
+  void launchSandFlyKeyboardSettings();
 
   /** Returns whether table navigation is enabled. */
   boolean isTableNavigationEnabled();

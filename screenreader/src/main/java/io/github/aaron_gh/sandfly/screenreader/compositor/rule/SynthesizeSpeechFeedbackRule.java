@@ -19,7 +19,7 @@ import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVEN
 
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
-import io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Map;
@@ -40,7 +40,7 @@ public final class SynthesizeSpeechFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules.
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param roleDescriptionExtractor the node role description extractor

@@ -20,7 +20,7 @@ import android.graphics.Rect
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.LynxCards
 import io.github.aaron_gh.sandfly.utils.monitor.CollectionState
@@ -51,7 +51,7 @@ class LynxCardsTest {
   @Before
   fun setUp() {
     LynxCards.clear()
-    val service = Robolectric.buildService(TalkBackService::class.java).get()
+    val service = Robolectric.buildService(SandFlyService::class.java).get()
     globalVariables = GlobalVariables(service, InputModeTracker(), CollectionState(), null)
   }
 

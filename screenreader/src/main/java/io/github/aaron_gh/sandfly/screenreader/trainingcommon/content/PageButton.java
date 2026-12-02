@@ -30,7 +30,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingMethodPrefFragment;
 import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
@@ -147,7 +147,7 @@ public class PageButton extends PageContentConfig {
   }
 
   private static void openTypingPreference(Context context) {
-    final Intent intent = new Intent(context, TalkBackPreferencesActivity.class);
+    final Intent intent = new Intent(context, SandFlyPreferencesActivity.class);
     intent.putExtra(PreferencesActivity.FRAGMENT_NAME, TypingMethodPrefFragment.class.getName());
     intent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
     context.startActivity(intent);

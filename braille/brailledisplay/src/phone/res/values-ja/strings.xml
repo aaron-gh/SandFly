@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">左へ移動</string>
   <string name="overlay_pan_right_button">右へ移動</string>
   <string name="bd_preferences_title">点字ディスプレイ</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">点字ディスプレイを使用するには、まず SandFly を ON にしてください</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly に移動</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">点字ディスプレイを使用するには、まず SandFly を ON にしてください</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly に移動</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">点字ディスプレイを使用するには、まず Bluetooth を ON にしてください</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Bluetooth を ON にする</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">点字ディスプレイを使用するには、%s に付近のデバイスへのアクセスを許可する必要があります</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">項目間の移動</string>
   <string name="bd_commands_bindings_category_system_actions_title">システム操作</string>
   <string name="bd_commands_bindings_category_system_actions_summary">戻る、ホーム、通知など</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly の機能</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly のメニューと設定</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly の機能</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly のメニューと設定</string>
   <string name="bd_commands_bindings_category_braille_settings_title">点字の設定</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">点字の言語と設定</string>
   <string name="bd_commands_bindings_category_text_editing_title">テキスト編集</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">すべてのアプリを開く</string>
   <string name="bd_cmd_toggle_screen_search">画面検索を開く</string>
   <string name="bd_cmd_edit_custom_label">カスタムラベルを編集する</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly メニューを開く</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly メニューを開く</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly の読み上げの ON / OFF を切り替える</string>
   <string name="bd_cmd_read_stop">読み上げを停止</string>
-  <string name="bd_cmd_talkback_settings">SandFly の設定を開く</string>
+  <string name="bd_cmd_sandfly_settings">SandFly の設定を開く</string>
   <string name="bd_cmd_switch_to_next_input_language">次の入力言語に切り替える</string>
   <string name="bd_cmd_switch_to_next_output_language">次の読み上げ言語に切り替える</string>
   <string name="bd_cmd_toggle_contracted_mode">縮約形 / 非縮約形を切り替える</string>

@@ -130,7 +130,7 @@ class ScriptActivation(private val service: AccessibilityService) {
    * them.
    */
   @Volatile
-  var inBacktalk = false
+  var inSandFly = false
     private set
 
   fun wants(script: InstalledScript): Boolean =
@@ -149,7 +149,7 @@ class ScriptActivation(private val service: AccessibilityService) {
         it.isActive && it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
       } ?: windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_APPLICATION } ?: return
     activePackage = active.root?.packageName?.toString() ?: return
-    inBacktalk = activePackage == ownPackage
+    inSandFly = activePackage == ownPackage
     windowTitle = active.title?.toString()
   }
 

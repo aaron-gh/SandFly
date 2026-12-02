@@ -16,8 +16,8 @@
 
 package io.github.aaron_gh.sandfly.screenreader.menurules;
 
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_ITEM_UNKNOWN;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_TYPE_CUSTOM_ACTION;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.MENU_ITEM_UNKNOWN;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.MENU_TYPE_CUSTOM_ACTION;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
@@ -32,12 +32,12 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.AbstractOnContextMenuItemClickListener;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem.DeferredType;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.AppNameSearch;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.HomeScreenApps;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages;
@@ -69,9 +69,9 @@ public class CustomActionMenu implements NodeMenu {
   private static final int PIP_CONTROL_ACTION_ID = 0x5b000000;
   private static final String TAG = "CustomActionMenu";
   private final Pipeline.FeedbackReturner pipeline;
-  TalkBackAnalytics analytics;
+  SandFlyAnalytics analytics;
 
-  public CustomActionMenu(Pipeline.FeedbackReturner pipeline, TalkBackAnalytics analytics) {
+  public CustomActionMenu(Pipeline.FeedbackReturner pipeline, SandFlyAnalytics analytics) {
     this.pipeline = pipeline;
     this.analytics = analytics;
   }
@@ -92,7 +92,7 @@ public class CustomActionMenu implements NodeMenu {
     List<Macros.Macro> macros =
         Macros.inActionsOf(
             SharedPreferencesUtils.getSharedPreferences(context), node.getPackageName());
-    TalkBackService service = TalkBackService.getInstance();
+    SandFlyService service = SandFlyService.getInstance();
     if (macros.isEmpty() || service == null) {
       return macros;
     }
@@ -166,7 +166,7 @@ public class CustomActionMenu implements NodeMenu {
   /** Adds Open in split screen to an app's icon in the launcher. */
   private void addOpenInSplitItem(
       Context context, AccessibilityNodeInfoCompat node, List<ContextMenuItem> menu) {
-    TalkBackService service = TalkBackService.getInstance();
+    SandFlyService service = SandFlyService.getInstance();
     if (service == null
         || !HomeScreenPages.isHomePackage(context, node.getPackageName())
         || !RecentTasks.isAvailable(context)) {
@@ -200,7 +200,7 @@ public class CustomActionMenu implements NodeMenu {
    */
   private void addPictureInPictureControls(
       Context context, AccessibilityNodeInfoCompat node, List<ContextMenuItem> menu) {
-    TalkBackService service = TalkBackService.getInstance();
+    SandFlyService service = SandFlyService.getInstance();
     if (service == null || !PictureInPictureItem.isItem(node)) {
       return;
     }
@@ -354,7 +354,7 @@ public class CustomActionMenu implements NodeMenu {
         int id,
         AccessibilityNodeInfoCompat node,
         Pipeline.FeedbackReturner pipeline,
-        TalkBackAnalytics analytics) {
+        SandFlyAnalytics analytics) {
       super(node, pipeline, analytics);
       this.id = id;
     }

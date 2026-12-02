@@ -35,10 +35,10 @@ public class PackageManagerUtils {
   public static final int INVALID_VERSION_CODE = -1;
 
   /** talkback-package-name constants */
-  public static final String TALKBACK_PACKAGE = BuildConfig.TALKBACK_APPLICATION_ID;
+  public static final String SANDFLY_PACKAGE = BuildConfig.SANDFLY_APPLICATION_ID;
 
   /** TalkBack service name constant */
-  public static final String TALKBACK_SERVICE_NAME =
+  public static final String SANDFLY_SERVICE_NAME =
       "com.google.android.marvin.talkback.TalkBackService";
 
   private static final int MIN_GMSCORE_VERSION = 9200000; // Version should be at least V4.
@@ -101,8 +101,8 @@ public class PackageManagerUtils {
   }
 
   /** Returns {@code true} if the package is Talkback package */
-  public static boolean isTalkBackPackage(@Nullable CharSequence packageName) {
-    return TextUtils.equals(packageName, TALKBACK_PACKAGE);
+  public static boolean isSandFlyPackage(@Nullable CharSequence packageName) {
+    return TextUtils.equals(packageName, SANDFLY_PACKAGE);
   }
 
   /** Returns {@code true} if the package supports help and feedback. */

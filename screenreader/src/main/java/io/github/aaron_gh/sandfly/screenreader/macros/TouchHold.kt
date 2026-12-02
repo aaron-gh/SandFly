@@ -17,7 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.graphics.Rect
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 
 /**
  * A touch held on an item, passed through to the app as a double-tap and hold is: for buttons that
@@ -33,7 +33,7 @@ object TouchHold {
    * main thread with whether the touch was performed. Needs Android 11. Called on the main thread.
    */
   @JvmStatic
-  fun perform(service: TalkBackService, bounds: Rect, holdMs: Long, done: (Boolean) -> Unit) {
+  fun perform(service: SandFlyService, bounds: Rect, holdMs: Long, done: (Boolean) -> Unit) {
     val centre = PassThroughTouch.visibleCentre(service, bounds) ?: return done(false)
     val hold =
       TouchSegment(centre.x, centre.y, centre.x, centre.y, holdMs.coerceIn(1L, MAX_HOLD_MS), false)

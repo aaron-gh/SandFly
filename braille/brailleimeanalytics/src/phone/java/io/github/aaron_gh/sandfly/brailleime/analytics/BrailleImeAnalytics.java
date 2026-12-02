@@ -95,7 +95,7 @@ public class BrailleImeAnalytics {
   public void logContractedToggle(boolean contractedModeOn) {}
 
   /** Stub implementation does nothing. */
-  public void logTalkBackOffDialogDisplay() {}
+  public void logSandFlyOffDialogDisplay() {}
 
   /** Stub implementation does nothing. */
   public void logFewTouchPointsDialogDisplay() {}
@@ -107,7 +107,7 @@ public class BrailleImeAnalytics {
   public void logTutorialFinishedByTutorialCompleted() {}
 
   /** Stub implementation does nothing. */
-  public void logTutorialFinishedByTalkbackStop() {}
+  public void logTutorialFinishedBySandFlyStop() {}
 
   /** Stub implementation does nothing. */
   public void logTutorialFinishedByLaunchSettings() {}

@@ -58,8 +58,8 @@ object OrcaKeymap : KeymapDefaults() {
       // Orca's learn mode.
       put(R.string.keycombo_shortcut_toggle_key_practice, sandFly(NONE, KeyEvent.KEYCODE_H))
       put(R.string.keycombo_shortcut_global_toggle_voice_feedback, sandFly(NONE, KeyEvent.KEYCODE_S))
-      put(R.string.keycombo_shortcut_other_open_talkback_settings, sandFly(NONE, KeyEvent.KEYCODE_SPACE))
-      put(R.string.keycombo_shortcut_other_talkback_context_menu, sandFly(CTRL, KeyEvent.KEYCODE_SPACE))
+      put(R.string.keycombo_shortcut_other_open_sandfly_settings, sandFly(NONE, KeyEvent.KEYCODE_SPACE))
+      put(R.string.keycombo_shortcut_other_sandfly_context_menu, sandFly(CTRL, KeyEvent.KEYCODE_SPACE))
       putReadingControlKeys()
       putSpeechKeys()
       put(

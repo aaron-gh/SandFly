@@ -31,7 +31,7 @@ import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.WebActivity;
 
 /** Fragment to display tutorial and help page. */
-public class TutorialAndHelpFragment extends TalkbackBaseFragment {
+public class TutorialAndHelpFragment extends SandFlyBaseFragment {
 
   public TutorialAndHelpFragment() {
     super(R.xml.help_preferences);

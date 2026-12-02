@@ -18,10 +18,10 @@ package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.os.Bundle
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 
 /** Settings > Notifications: how SandFly reads notifications, and SandFly's notification list. */
-class NotificationsFragment : TalkbackBaseFragment(R.xml.notification_preferences) {
+class NotificationsFragment : SandFlyBaseFragment(R.xml.notification_preferences) {
   override fun getTitle(): CharSequence = getString(R.string.notification_category_title)
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {

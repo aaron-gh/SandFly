@@ -22,7 +22,7 @@ import static io.github.aaron_gh.sandfly.brailleime.BrailleImeGestureAction.getA
 import static io.github.aaron_gh.sandfly.brailleime.SupportedCommand.Category.TEXT_SELECTION_AND_EDITING;
 import static io.github.aaron_gh.sandfly.brailleime.SupportedCommand.SubCategory.LINE;
 import static io.github.aaron_gh.sandfly.brailleime.Utils.collapseNotificationPanel;
-import static io.github.aaron_gh.sandfly.brailleime.Utils.highlightTalkBackSettings;
+import static io.github.aaron_gh.sandfly.brailleime.Utils.highlightSandFlySettings;
 import static io.github.aaron_gh.sandfly.brailleime.settings.BrailleImeGestureActivity.CATEGORY;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 
@@ -38,11 +38,11 @@ import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme.ServiceStatus;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme.ServiceStatus;
 import io.github.aaron_gh.sandfly.brailleime.BrailleImeGestureAction;
 import io.github.aaron_gh.sandfly.brailleime.BrailleImeGestureController;
 import io.github.aaron_gh.sandfly.brailleime.BrailleImeLog;
@@ -57,7 +57,7 @@ import io.github.aaron_gh.sandfly.brailleime.SupportedCommand.SubCategory;
 import io.github.aaron_gh.sandfly.brailleime.Utils;
 import io.github.aaron_gh.sandfly.brailleime.dialog.ChangeGestureDialog;
 import io.github.aaron_gh.sandfly.brailleime.dialog.CustomGestureDialog;
-import io.github.aaron_gh.sandfly.brailleime.dialog.CustomGestureTalkBackOffDialog;
+import io.github.aaron_gh.sandfly.brailleime.dialog.CustomGestureSandFlyOffDialog;
 import io.github.aaron_gh.sandfly.brailleime.dialog.CustomGestureTooFewTouchPointsDialog;
 import io.github.aaron_gh.sandfly.brailleime.dialog.MirroredGestureDialog;
 import io.github.aaron_gh.sandfly.brailleime.dialog.MirroredGestureDialog.ButtonClickListener;
@@ -80,11 +80,11 @@ import java.util.Optional;
 
 /** An activity for showing BrailleIme gesture commands. */
 public class BrailleImeGestureCommandActivity extends PreferencesActivity {
-  private static TalkBackForBrailleIme talkBackForBrailleIme;
+  private static SandFlyForBrailleIme sandFlyForBrailleIme;
 
-  /** TalkBack invokes this to provide us with the TalkBackForBrailleIme instance. */
-  public static void initialize(TalkBackForBrailleIme talkBackForBrailleIme) {
-    BrailleImeGestureCommandActivity.talkBackForBrailleIme = talkBackForBrailleIme;
+  /** TalkBack invokes this to provide us with the SandFlyForBrailleIme instance. */
+  public static void initialize(SandFlyForBrailleIme sandFlyForBrailleIme) {
+    BrailleImeGestureCommandActivity.sandFlyForBrailleIme = sandFlyForBrailleIme;
   }
 
   @Override
@@ -103,7 +103,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
     private KeyboardView keyboardView;
     private CustomGestureDialog customGesturedialog;
     private ChangeGestureDialog changeGestureDialog;
-    private CustomGestureTalkBackOffDialog customGestureTalkBackOffDialog;
+    private CustomGestureSandFlyOffDialog customGestureSandFlyOffDialog;
     private CustomGestureTooFewTouchPointsDialog customGestureTooFewTouchPointsDialog;
     private ResetToDefaultDialog resetToDefaultDialog;
     private MirroredGestureDialog mirroredGestureDialog;
@@ -184,7 +184,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
                       yield true;
                     }
                     case MSG_PERFORM_GESTURE_REPLAY -> {
-                      BrailleCommonTalkBackSpeaker.getInstance().speak(getPerformGestureHint());
+                      BrailleCommonSandFlySpeaker.getInstance().speak(getPerformGestureHint());
                       yield true;
                     }
                     default -> false;
@@ -195,8 +195,8 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
         customGesturedialog = new CustomGestureDialog(getContext(), customGestureDialogCallback);
         customGesturedialog.setOneHanded(oneHanded);
         changeGestureDialog = new ChangeGestureDialog(getContext(), changeGestureDialogCallback);
-        customGestureTalkBackOffDialog =
-            new CustomGestureTalkBackOffDialog(getContext(), talkbackOffDialogCallback);
+        customGestureSandFlyOffDialog =
+            new CustomGestureSandFlyOffDialog(getContext(), sandflyOffDialogCallback);
         customGestureTooFewTouchPointsDialog =
             new CustomGestureTooFewTouchPointsDialog(getContext());
         resetToDefaultDialog = new ResetToDefaultDialog(getContext(), resetToDefaultDialogCallback);
@@ -222,7 +222,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       BrailleImeLog.d(TAG, "onStop");
       changeGestureDialog.dismiss();
       customGesturedialog.dismiss();
-      customGestureTalkBackOffDialog.dismiss();
+      customGestureSandFlyOffDialog.dismiss();
       customGestureTooFewTouchPointsDialog.dismiss();
       resetToDefaultDialog.dismiss();
       assignedGesture = null;
@@ -234,7 +234,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       if (keyboardView.isViewContainerCreated()) {
         return;
       }
-      keyboardView.setWindowManager(talkBackForBrailleIme.getWindowManager());
+      keyboardView.setWindowManager(sandFlyForBrailleIme.getWindowManager());
       keyboardView.createViewContainer();
       keyboardView.createAndAddCustomGestureView(customGestureCallback);
       keyboardView.getCustomGestureView().setOneHanded(oneHanded);
@@ -305,7 +305,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       SpannableStringBuilder hintText =
           new SpannableStringBuilder().append(title).append("\n\n").append(hint);
       keyboardView.getCustomGestureView().showHint(hintText, title, hint, /* warning= */ true);
-      BrailleCommonTalkBackSpeaker.getInstance().speak(hintText);
+      BrailleCommonSandFlySpeaker.getInstance().speak(hintText);
     }
 
     private void showPerformGestureHint() {
@@ -319,7 +319,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       SpannableStringBuilder hintText =
           new SpannableStringBuilder().append(title).append("\n\n").append(hint);
       keyboardView.getCustomGestureView().showHint(hintText, title, hint, /* warning= */ false);
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(
               getString(
                   R.string.custom_gesture_hint_announcement,
@@ -334,7 +334,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       SpannableStringBuilder hintText =
           new SpannableStringBuilder().append(title).append("\n\n").append(hint);
       keyboardView.getCustomGestureView().showHint(hintText, title, hint, /* warning= */ true);
-      BrailleCommonTalkBackSpeaker.getInstance().speak(hintText);
+      BrailleCommonSandFlySpeaker.getInstance().speak(hintText);
     }
 
     private void showGestureNotMatchHint() {
@@ -345,7 +345,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       SpannableStringBuilder hintText =
           new SpannableStringBuilder().append(title).append("\n\n").append(hint);
       keyboardView.getCustomGestureView().showHint(hintText, title, hint, /* warning= */ true);
-      BrailleCommonTalkBackSpeaker.getInstance().speak(hintText);
+      BrailleCommonSandFlySpeaker.getInstance().speak(hintText);
     }
 
     private void showGestureResultHint(Gesture gesture) {
@@ -364,7 +364,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       SpannableStringBuilder hintText =
           new SpannableStringBuilder().append(title).append("\n\n").append(hint);
       keyboardView.getCustomGestureView().showHint(hintText, title, hint, /* warning= */ false);
-      BrailleCommonTalkBackSpeaker.getInstance().speak(hintText);
+      BrailleCommonSandFlySpeaker.getInstance().speak(hintText);
     }
 
     private String getPerformGestureHint() {
@@ -440,7 +440,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           @Override
           public boolean onInvalidGesture() {
             BrailleImeLog.v(TAG, "onInvalidGesture");
-            talkBackForBrailleIme.interruptSpeak();
+            sandFlyForBrailleIme.interruptSpeak();
             if (assignedGesture != null) {
               showGestureNotMatchHint();
               return true;
@@ -452,7 +452,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           @Override
           public boolean onSwipeProduced(Swipe swipe) {
             BrailleImeLog.v(TAG, "onSwipeProduced");
-            talkBackForBrailleIme.interruptSpeak();
+            sandFlyForBrailleIme.interruptSpeak();
             handler.removeCallbacksAndMessages(null);
             if (closeKeyboard(swipe)) {
               return true;
@@ -464,7 +464,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           @Override
           public boolean onDotHoldAndDotSwipe(DotHoldSwipe dotHoldSwipe) {
             BrailleImeLog.v(TAG, "onDotHoldAndDotSwipe");
-            talkBackForBrailleIme.interruptSpeak();
+            sandFlyForBrailleIme.interruptSpeak();
             handler.removeCallbacksAndMessages(null);
             setUpGesture(dotHoldSwipe);
             return true;
@@ -479,9 +479,9 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
 
           @Override
           public void onDetectionChanged(boolean isTabletop) {
-            talkBackForBrailleIme.interruptSpeak();
+            sandFlyForBrailleIme.interruptSpeak();
             keyboardView.setTableMode(isTabletop);
-            BrailleCommonTalkBackSpeaker.getInstance().speak(getLayoutMode());
+            BrailleCommonSandFlySpeaker.getInstance().speak(getLayoutMode());
           }
         };
 
@@ -490,13 +490,13 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           @Override
           public void onViewReady() {
             BrailleImeLog.d(TAG, "onViewReady");
-            if (talkBackForBrailleIme.isVibrationFeedbackEnabled()) {
+            if (sandFlyForBrailleIme.isVibrationFeedbackEnabled()) {
               BrailleImeVibrator.getInstance(getContext()).enable();
             }
-            talkBackForBrailleIme.onBrailleImeActivated(
+            sandFlyForBrailleIme.onBrailleImeActivated(
                 /* disableEbt= */ true,
                 Utils.useImeSuppliedInputWindow(),
-                // Region might be null for short time before onTalkBackResumed() is called.
+                // Region might be null for short time before onSandFlyResumed() is called.
                 keyboardView.obtainImeViewRegion().orElse(null));
           }
 
@@ -509,14 +509,14 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           public void onViewCleared() {
             BrailleImeLog.d(TAG, "onViewCleared");
             BrailleImeVibrator.getInstance(getContext()).disable();
-            if (talkBackForBrailleIme != null) {
-              talkBackForBrailleIme.onBrailleImeInactivated(Utils.useImeSuppliedInputWindow());
+            if (sandFlyForBrailleIme != null) {
+              sandFlyForBrailleIme.onBrailleImeInactivated(Utils.useImeSuppliedInputWindow());
             }
           }
 
           @Override
           public boolean isHideScreenMode() {
-            return talkBackForBrailleIme != null && talkBackForBrailleIme.isHideScreenMode();
+            return sandFlyForBrailleIme != null && sandFlyForBrailleIme.isHideScreenMode();
           }
         };
 
@@ -524,9 +524,9 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
         new CustomGestureDialog.ButtonClickListener() {
           @Override
           public void onChangeGesture() {
-            if (talkBackForBrailleIme == null
-                || talkBackForBrailleIme.getServiceStatus() == ServiceStatus.OFF) {
-              customGestureTalkBackOffDialog.show();
+            if (sandFlyForBrailleIme == null
+                || sandFlyForBrailleIme.getServiceStatus() == ServiceStatus.OFF) {
+              customGestureSandFlyOffDialog.show();
             } else if (!BrailleUserPreferences.readChangeGestureIntroNeverShow(getContext())) {
               changeGestureDialog.show();
             } else if (!Utils.isMultiTouchSupported(getContext())) {
@@ -563,12 +563,12 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           }
         };
 
-    private final CustomGestureTalkBackOffDialog.ButtonClickListener talkbackOffDialogCallback =
-        new CustomGestureTalkBackOffDialog.ButtonClickListener() {
+    private final CustomGestureSandFlyOffDialog.ButtonClickListener sandflyOffDialogCallback =
+        new CustomGestureSandFlyOffDialog.ButtonClickListener() {
           @Override
           public void onLaunchSettings() {
             // Highlight TalkBack item in Accessibility Settings upon arriving there (Pixel only).
-            highlightTalkBackSettings(getContext());
+            highlightSandFlySettings(getContext());
             // Collapse notification panel (quick settings).
             collapseNotificationPanel(getContext());
           }

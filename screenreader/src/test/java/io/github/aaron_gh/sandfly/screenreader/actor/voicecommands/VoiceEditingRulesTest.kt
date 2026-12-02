@@ -287,7 +287,7 @@ class VoiceEditingRulesTest {
       val file =
         listOf(
             "src/main/res/values/strings_voice_commands_sandfly.xml",
-            "talkback/src/main/res/values/strings_voice_commands_sandfly.xml",
+            "screenreader/src/main/res/values/strings_voice_commands_sandfly.xml",
           )
           .map(::File)
           .first { it.exists() }

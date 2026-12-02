@@ -54,7 +54,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandBindings
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
@@ -65,7 +65,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.TileCommands
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
@@ -237,7 +237,7 @@ class TutorialActivity : AppCompatActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     keyboard = intent.getBooleanExtra(EXTRA_KEYBOARD, false)
-    prefs().edit { putBoolean(TalkBackService.PREF_TUTORIAL_OPENED, true) }
+    prefs().edit { putBoolean(SandFlyService.PREF_TUTORIAL_OPENED, true) }
     setTitle(titleRes())
     mapping = GestureShortcutMapping(this)
 
@@ -337,7 +337,7 @@ class TutorialActivity : AppCompatActivity() {
     super.onDestroy()
     handler.removeCallbacksAndMessages(null)
     mapping.onUnbind()
-    TalkBackService.getInstance()?.onTutorialClosed()
+    SandFlyService.getInstance()?.onTutorialClosed()
   }
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -548,8 +548,8 @@ class TutorialActivity : AppCompatActivity() {
    */
   private fun commandValue(@StringRes res: Int): String {
     val key = getString(res)
-    val action = TalkBackPhysicalKeyboardShortcut.getActionFromKey(resources, key)
-    return if (action == TalkBackPhysicalKeyboardShortcut.ACTION_UNKNOWN) key
+    val action = SandFlyPhysicalKeyboardShortcut.getActionFromKey(resources, key)
+    return if (action == SandFlyPhysicalKeyboardShortcut.ACTION_UNKNOWN) key
     else Commands.valueOfKeyboardAction(this, action)
   }
 

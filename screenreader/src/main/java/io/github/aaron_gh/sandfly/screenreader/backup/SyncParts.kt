@@ -22,7 +22,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
@@ -491,7 +491,7 @@ object SyncParts {
       // The keymap in use and its keyboard shortcuts are read once, when the key combo model is
       // built.
       Handler(Looper.getMainLooper()).post {
-        TalkBackService.getInstance()?.keyComboManager?.refreshKeyComboModel()
+        SandFlyService.getInstance()?.keyComboManager?.refreshKeyComboModel()
       }
     }
   }

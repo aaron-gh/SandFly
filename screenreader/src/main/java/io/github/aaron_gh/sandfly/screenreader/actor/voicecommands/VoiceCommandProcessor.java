@@ -43,46 +43,46 @@ import static io.github.aaron_gh.sandfly.screenreader.Interpretation.VoiceComman
 import static io.github.aaron_gh.sandfly.screenreader.Interpretation.VoiceCommand.Action.VOICE_COMMAND_START_AT_TOP;
 import static io.github.aaron_gh.sandfly.screenreader.Interpretation.VoiceCommand.Action.VOICE_COMMAND_START_SELECT;
 import static io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandActor.RECOGNITION_SPEECH_DELAY_MS;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_RECOGNIZED;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_ALL_APPS;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_ASSISTANT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_BACK;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_COPY;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_COPY_LAST_UTTERANCE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_CUSTOM_ACTION;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_CUT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_DELETE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_END_SELECT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_FIND;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_FIRST;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_GEMINI;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_GRANULARITY;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_HELP;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_HIDE_SCREEN;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_HOME;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_INSERT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_LABEL;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_LANGUAGE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_LAST;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_NEXT_CONTROL;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_NEXT_HEADING;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_NEXT_LANDMARK;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_NEXT_LINK;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_NOTIFICATION;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_PASTE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_QUICK_SETTING;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_QUIT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_READ_FROM_CURSOR;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_READ_FROM_TOP;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_RECENT_APPS;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_SCREEN_SEARCH;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_SELECT_ALL;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_SHOW_SCREEN;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_SPEECH_RATE_DECREASE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_SPEECH_RATE_INCREASE;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_START_SELECT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TYPE_TALKBACK_SETTING;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_UNRECOGNIZED;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_RECOGNIZED;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_ALL_APPS;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_ASSISTANT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_BACK;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_COPY;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_COPY_LAST_UTTERANCE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_CUSTOM_ACTION;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_CUT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_DELETE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_END_SELECT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_FIND;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_FIRST;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_GEMINI;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_GRANULARITY;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_HELP;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_HIDE_SCREEN;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_HOME;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_INSERT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_LABEL;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_LANGUAGE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_LAST;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_NEXT_CONTROL;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_NEXT_HEADING;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_NEXT_LANDMARK;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_NEXT_LINK;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_NOTIFICATION;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_PASTE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_QUICK_SETTING;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_QUIT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_READ_FROM_CURSOR;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_READ_FROM_TOP;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_RECENT_APPS;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_SCREEN_SEARCH;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_SELECT_ALL;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_SHOW_SCREEN;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_SPEECH_RATE_DECREASE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_SPEECH_RATE_INCREASE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_START_SELECT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TYPE_SANDFLY_SETTING;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_UNRECOGNIZED;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.CUSTOM_ACTION;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.LANGUAGE;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
@@ -90,17 +90,17 @@ import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 import android.content.Intent;
 import android.text.TextUtils;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VoiceCommandTypeId;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VoiceCommandTypeId;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
@@ -134,14 +134,14 @@ public class VoiceCommandProcessor {
 
   private static final String LOG_TAG = "VoiceCommandProcessor";
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private Pipeline.FeedbackReturner pipeline;
   private Pipeline.InterpretationReceiver interpretationReceiver;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
   private ListMenuManager menuManager;
   private SelectorController selectorController;
   private ActorState actorState;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
 
   private boolean echoNotRecognizedTextEnabled;
 
@@ -161,7 +161,7 @@ public class VoiceCommandProcessor {
     R.string.voice_commands_Spell
   };
 
-  private static final int[] talkbackSettingCommandResArray = {
+  private static final int[] sandflySettingCommandResArray = {
     R.string.voice_commands_sandfly_settings,
     R.string.voice_commands_sandfly_setting,
     R.string.voice_commands_talkback_settings,
@@ -246,10 +246,10 @@ public class VoiceCommandProcessor {
   };
 
   public VoiceCommandProcessor(
-      TalkBackService service,
+      SandFlyService service,
       AccessibilityFocusMonitor accessibilityFocusMonitor,
       SelectorController selectorController,
-      TalkBackAnalytics analytics) {
+      SandFlyAnalytics analytics) {
     this.service = service;
     this.accessibilityFocusMonitor = accessibilityFocusMonitor;
     this.selectorController = selectorController;
@@ -597,12 +597,12 @@ public class VoiceCommandProcessor {
 
     // start talkback setting voice command
     // command format: * talkback setting *, * talkback settings *
-    int talkbackSettingCommand = contains(command, talkbackSettingCommandResArray);
-    if (talkbackSettingCommand >= 0 && SettingsUtils.allowLinksOutOfSettings(service)) {
-      Intent intent = new Intent(service, TalkBackPreferencesActivity.class);
+    int sandflySettingCommand = contains(command, sandflySettingCommandResArray);
+    if (sandflySettingCommand >= 0 && SettingsUtils.allowLinksOutOfSettings(service)) {
+      Intent intent = new Intent(service, SandFlyPreferencesActivity.class);
       intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
       service.startActivity(intent);
-      handleVoiceCommandRecognized(VOICE_COMMAND_TYPE_TALKBACK_SETTING);
+      handleVoiceCommandRecognized(VOICE_COMMAND_TYPE_SANDFLY_SETTING);
       return true;
     }
 

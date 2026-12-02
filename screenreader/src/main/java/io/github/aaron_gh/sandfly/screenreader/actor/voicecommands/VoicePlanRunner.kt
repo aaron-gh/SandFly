@@ -32,7 +32,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiResultOutput
 import io.github.aaron_gh.sandfly.screenreader.dictation.SandflyDictation
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
@@ -94,7 +94,7 @@ object VoicePlanRunner {
   @JvmStatic
   @JvmOverloads
   fun run(
-    service: TalkBackService,
+    service: SandFlyService,
     steps: List<VoiceStep>,
     locale: Locale,
     legacy: (String) -> Boolean,
@@ -119,7 +119,7 @@ object VoicePlanRunner {
   }
 
   private class Run(
-    val service: TalkBackService,
+    val service: SandFlyService,
     val steps: List<VoiceStep>,
     val locale: Locale,
     val legacy: (String) -> Boolean,
@@ -137,7 +137,7 @@ object VoicePlanRunner {
     private var describeReceiver: ((String?) -> Unit)? = null
 
     private val active: Boolean
-      get() = !finished && current === this && TalkBackService.getInstance() === service
+      get() = !finished && current === this && SandFlyService.getInstance() === service
 
     fun later(delayMs: Long, block: () -> Unit) {
       mainHandler.postAtTime({ if (active) block() else done() }, this, SystemClock.uptimeMillis() + delayMs)

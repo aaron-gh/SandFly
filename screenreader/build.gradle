@@ -78,7 +78,7 @@ def geminiModel = localProperties.getProperty('gemini.model', 'gemini-flash-late
 android {
     namespace = "io.github.aaron_gh.sandfly.screenreader"
     defaultConfig {
-        buildConfigField("String", "APPLICATION_ID", '"' + talkbackApplicationId + '"')
+        buildConfigField("String", "APPLICATION_ID", '"' + sandflyApplicationId + '"')
         buildConfigField("String", "GEMINI_API_KEY", '"' + geminiApiKey + '"')
         buildConfigField("String", "GEMINI_MODEL", '"' + geminiModel + '"')
         // Used by the updater to compare this build with the latest development build.

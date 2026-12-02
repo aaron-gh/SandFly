@@ -17,7 +17,7 @@ package io.github.aaron_gh.sandfly.screenreader.monitor;
 
 import android.content.SharedPreferences;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.monitor.RingerModeAndScreenMonitor.ScreenChangedListener;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.ProximitySensor;
@@ -30,7 +30,7 @@ public class ProximitySensorMonitor implements ScreenChangedListener {
   /** Proximity sensor for implementing "shut up" functionality. */
   private @Nullable ProximitySensor proximitySensor;
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final SharedPreferences prefs;
 
   /** Whether to use the proximity sensor to silence speech. */
@@ -45,7 +45,7 @@ public class ProximitySensorMonitor implements ScreenChangedListener {
   private final ProximitySensor.ProximityChangeListener proximityChangeListener;
 
   public ProximitySensorMonitor(
-      TalkBackService service, ProximitySensor.ProximityChangeListener proximityChangeListener) {
+      SandFlyService service, ProximitySensor.ProximityChangeListener proximityChangeListener) {
     this.service = service;
     prefs = SharedPreferencesUtils.getSharedPreferences(service);
     screenIsOn = true;

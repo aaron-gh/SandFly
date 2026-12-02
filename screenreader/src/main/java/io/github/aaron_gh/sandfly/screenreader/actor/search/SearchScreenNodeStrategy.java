@@ -27,7 +27,7 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.SearchState.MatchedNodeInfo;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher.MatchResult;
-import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindow;
@@ -45,7 +45,7 @@ public final class SearchScreenNodeStrategy {
   @Nullable private SearchObserver observer;
 
   /** The custom label manager that is used for search screen node. */
-  @Nullable private final TalkBackLabelManager labelManager;
+  @Nullable private final SandFlyLabelManager labelManager;
 
   /** Stores last-searched keyword. */
   @Nullable private CharSequence lastKeyword;
@@ -70,7 +70,7 @@ public final class SearchScreenNodeStrategy {
    */
   public SearchScreenNodeStrategy(
       @Nullable SearchObserver observer,
-      @Nullable TalkBackLabelManager labelManager,
+      @Nullable SandFlyLabelManager labelManager,
       Context context) {
     this.observer = observer;
     this.labelManager = labelManager;
@@ -219,7 +219,7 @@ public final class SearchScreenNodeStrategy {
               return true;
             }
 
-            CharSequence nodeText = TalkBackLabelManager.getNodeText(node, labelManager);
+            CharSequence nodeText = SandFlyLabelManager.getNodeText(node, labelManager);
             boolean hasText = !TextUtils.isEmpty(nodeText);
 
             // Navigation nodes may have a container title instead of (or in addition to) text that
@@ -264,7 +264,7 @@ public final class SearchScreenNodeStrategy {
 
   /** Accepts the visible nodes whose text, or label, contains {@code text}, ignoring case. */
   public static Filter<AccessibilityNodeInfoCompat> textFilter(
-      String text, @Nullable TalkBackLabelManager labelManager) {
+      String text, @Nullable SandFlyLabelManager labelManager) {
     return new Filter<AccessibilityNodeInfoCompat>() {
       @Override
       public boolean accept(AccessibilityNodeInfoCompat node) {
@@ -277,7 +277,7 @@ public final class SearchScreenNodeStrategy {
           return false;
         }
         // Keep the nodes with texts.
-        @Nullable CharSequence nodeText = TalkBackLabelManager.getNodeText(node, labelManager);
+        @Nullable CharSequence nodeText = SandFlyLabelManager.getNodeText(node, labelManager);
         if (TextUtils.isEmpty(nodeText)) {
           return false;
         }

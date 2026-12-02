@@ -70,7 +70,7 @@ import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText;
  * <p>Watches draw settings rows with Compose, so there the rows are ordinary preferences, without
  * dragging or actions, and a profile moves up and down from its own settings.
  */
-public class VoiceProfilesFragment extends TalkbackBaseFragment {
+public class VoiceProfilesFragment extends SandFlyBaseFragment {
 
   private SharedPreferences prefs;
   /** Each profile's name by ID, read again whenever the rows are. */

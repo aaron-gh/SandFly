@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">Скрипт жазу үшін экрандағы барлық элементті мәтін ретінде көшіру</string>
     <string name="script_inspect_clip_label">Элемент мәліметтері</string>
     <string name="summary_inspect_item_menu">Скрипттер мен макростар жазу үшін соңғы фокусталған элементтің мәліметтерін көрсету</string>
-    <string name="script_keys_backtalk_modifier">SandFly модификатор пернесі</string>
+    <string name="script_keys_sandfly_modifier">SandFly модификатор пернесі</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, содан кейін <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Командалар</string>
     <string name="script_commands_summary">Іске қосылған скрипттің қимылдары мен пернелері SandFly қимылдары мен пернелерінен басым. SandFly қимылын не пернесін қалдыру үшін скрипттегісін өшіріңіз.</string>

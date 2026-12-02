@@ -20,7 +20,7 @@ import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVEN
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
-import io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -33,7 +33,7 @@ public class EventTypeViewLongClickedFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules.
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
    *
    * @param eventFeedbackRules the event feedback rules
    */

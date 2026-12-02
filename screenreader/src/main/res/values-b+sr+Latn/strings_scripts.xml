@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">Kopiranje svih stavki na ekranu kao tekst, za pisanje skripti</string>
     <string name="script_inspect_clip_label">Detalji stavke</string>
     <string name="summary_inspect_item_menu">Prikazivanje detalja poslednje fokusirane stavke, za pisanje skripti i makroa</string>
-    <string name="script_keys_backtalk_modifier">SandFly modifikatorski taster</string>
+    <string name="script_keys_sandfly_modifier">SandFly modifikatorski taster</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, zatim <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Komande</string>
     <string name="script_commands_summary">Pokreti i tasteri pokrenute skripte imaju prednost nad onima iz SandFly-a. Isključite ih u skripti da biste zadržali one iz SandFly-a.</string>

@@ -80,7 +80,7 @@ object NvdaKeymap : KeymapDefaults() {
       put(R.string.keycombo_shortcut_other_toggle_selection, sandFly(NONE, KeyEvent.KEYCODE_F9))
 
       // NVDA itself.
-      put(R.string.keycombo_shortcut_other_talkback_context_menu, sandFly(NONE, KeyEvent.KEYCODE_N))
+      put(R.string.keycombo_shortcut_other_sandfly_context_menu, sandFly(NONE, KeyEvent.KEYCODE_N))
       // NVDA's input help.
       put(R.string.keycombo_shortcut_toggle_key_practice, sandFly(NONE, KeyEvent.KEYCODE_1))
       put(R.string.keycombo_shortcut_global_toggle_voice_feedback, sandFly(NONE, KeyEvent.KEYCODE_S))

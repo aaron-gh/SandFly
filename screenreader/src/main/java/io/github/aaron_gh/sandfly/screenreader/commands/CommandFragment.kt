@@ -31,10 +31,10 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCellAssigner
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
 import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
 import io.github.aaron_gh.sandfly.screenreader.preference.base.KeyboardShortcutDialogPreference
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
@@ -42,7 +42,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
  * One command: Run command, its item in the SandFly menu, and the gestures, Quick Tasks gestures,
  * arrow keys and keyboard shortcut that run it, to change or add to.
  */
-class CommandFragment : TalkbackBaseFragment() {
+class CommandFragment : SandFlyBaseFragment() {
 
   private val prefs by lazy { SharedPreferencesUtils.getSharedPreferences(requireContext()) }
 
@@ -156,7 +156,7 @@ class CommandFragment : TalkbackBaseFragment() {
       KeyboardShortcutDialogPreference(context, key, command.label).apply {
         isIconSpaceReserved = false
         // Recording a shortcut needs the screen reader's key events.
-        isEnabled = TalkBackService.isServiceActive()
+        isEnabled = SandFlyService.isServiceActive()
       }
     )
   }
@@ -217,7 +217,7 @@ class CommandFragment : TalkbackBaseFragment() {
           isIconSpaceReserved = false
           title = getString(R.string.command_perform_gesture)
           // The screen reader recognizes the gesture.
-          isEnabled = TalkBackService.isServiceActive()
+          isEnabled = SandFlyService.isServiceActive()
           setOnPreferenceClickListener {
             performGesture(command, section.slots)
             true
@@ -235,7 +235,7 @@ class CommandFragment : TalkbackBaseFragment() {
         isPersistent = false
         isIconSpaceReserved = false
         title = getString(R.string.command_run)
-        isEnabled = TalkBackService.isServiceActive()
+        isEnabled = SandFlyService.isServiceActive()
         setOnPreferenceClickListener {
           runCommand(command)
           true
@@ -543,5 +543,5 @@ private const val RUN_DELAY_MS = 1000L
 internal fun runInAppBehind(activity: Activity, value: String) {
   activity.moveTaskToBack(true)
   Handler(Looper.getMainLooper())
-    .postDelayed({ TalkBackService.getInstance()?.performCommand(value) }, RUN_DELAY_MS)
+    .postDelayed({ SandFlyService.getInstance()?.performCommand(value) }, RUN_DELAY_MS)
 }

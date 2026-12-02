@@ -20,7 +20,7 @@ import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Acces
 import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_PAGE_LEFT;
 import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_PAGE_RIGHT;
 import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_PAGE_UP;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_TYPE_VIEW_PAGER;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.MENU_TYPE_VIEW_PAGER;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
@@ -30,7 +30,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.AbstractOnContextMenuItemClickListener;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
@@ -52,9 +52,9 @@ public class RuleViewPager extends NodeMenuRule {
       };
 
   private final Pipeline.FeedbackReturner pipeline;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
 
-  public RuleViewPager(Pipeline.FeedbackReturner pipeline, TalkBackAnalytics analytics) {
+  public RuleViewPager(Pipeline.FeedbackReturner pipeline, SandFlyAnalytics analytics) {
     super(
         R.string.pref_show_context_menu_page_navigation_setting_key,
         R.bool.pref_show_context_menu_page_navigation_default);
@@ -193,7 +193,7 @@ public class RuleViewPager extends NodeMenuRule {
     public ViewPagerItemClickListener(
         AccessibilityNodeInfoCompat node,
         Pipeline.FeedbackReturner pipeline,
-        TalkBackAnalytics analytics) {
+        SandFlyAnalytics analytics) {
       super(node, pipeline, analytics);
     }
 

@@ -22,7 +22,7 @@ import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSetting
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /** What Backtalk says when the screen turns off or on and when the phone is unlocked. */
-class ScreenAnnouncementsFragment : TalkbackBaseFragment(R.xml.screen_announcement_preferences) {
+class ScreenAnnouncementsFragment : SandFlyBaseFragment(R.xml.screen_announcement_preferences) {
   override fun getTitle(): CharSequence = getText(R.string.title_pref_screen_announcements)
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {

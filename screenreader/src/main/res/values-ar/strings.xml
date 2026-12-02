@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">‏عند تفعيل ميزة SandFly، تقدِّم الميزة وصفًا شفهيًا للشاشة حتى تتمكن من استخدام جهازك بدون النظر إلى الشاشة. وهذا يمكن أن يساعد المستخدمين المكفوفين أو الذين يعانون من ضعف في النظر.\n\nللتنقل باستخدام ميزة SandFly‏:\n•  مرّر سريعًا لليسار أو لليمين للتنقل بين العناصر.\n•  انقر مرّتين لتفعيل أحد العناصر.\n•  اسحب بإصبعين للتمرير.\n\nلإيقاف ميزة SandFly‏:\n•  انقر على مفتاح التحكّم، وسيظهر لك مخطط، ثم انقر مرّتين على مفتاح التحكّم.\n•  عند ظهور رسالة التأكيد، انقر على \"حسنًا\"، ثم انقر مرّتين على \"حسنًا\".</string>
-  <string name="talkback_service_html_description"><![CDATA[‏عندما تكون ميزة SandFly مفعَّلة، يتم وصف الشاشة شفهيًا لتتمكّن من استخدام جهازك بدون النظر إلى الشاشة. تم تصميم ميزة SandFly لاستخدامها في المواقف التي يصعب فيها رؤية الشاشة أو مع الأشخاص الذين يجدون صعوبة في ذلك.<br><br><b>طريقة استخدام SandFly‏</b><br>• مرِّر سريعًا لليسار أو اليمين للتنقل بين العناصر.<br>• انقر مرّتين لتفعيل أحد العناصر.<br>• اسحب بإصبعين على الشاشة للانتقال للأعلى أو للأسفل.<br><b>طريقة إيقاف ميزة SandFly‏</b><br>‏1. في \"الإعدادات\"، انقر على <b>استخدام SandFly‏</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.‏<br>‏2. في رسالة التأكيد، انقر على <b>إيقاف</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.]]></string>
-  <string name="talkback_service_summary">استخدام قارئ شاشة لسماع العناصر المعروضة عليها بصوتٍ عالٍ</string>
-  <string name="talkback_preferences_title">‏إعدادات SandFly</string>
+  <string name="sandfly_service_description">‏عند تفعيل ميزة SandFly، تقدِّم الميزة وصفًا شفهيًا للشاشة حتى تتمكن من استخدام جهازك بدون النظر إلى الشاشة. وهذا يمكن أن يساعد المستخدمين المكفوفين أو الذين يعانون من ضعف في النظر.\n\nللتنقل باستخدام ميزة SandFly‏:\n•  مرّر سريعًا لليسار أو لليمين للتنقل بين العناصر.\n•  انقر مرّتين لتفعيل أحد العناصر.\n•  اسحب بإصبعين للتمرير.\n\nلإيقاف ميزة SandFly‏:\n•  انقر على مفتاح التحكّم، وسيظهر لك مخطط، ثم انقر مرّتين على مفتاح التحكّم.\n•  عند ظهور رسالة التأكيد، انقر على \"حسنًا\"، ثم انقر مرّتين على \"حسنًا\".</string>
+  <string name="sandfly_service_html_description"><![CDATA[‏عندما تكون ميزة SandFly مفعَّلة، يتم وصف الشاشة شفهيًا لتتمكّن من استخدام جهازك بدون النظر إلى الشاشة. تم تصميم ميزة SandFly لاستخدامها في المواقف التي يصعب فيها رؤية الشاشة أو مع الأشخاص الذين يجدون صعوبة في ذلك.<br><br><b>طريقة استخدام SandFly‏</b><br>• مرِّر سريعًا لليسار أو اليمين للتنقل بين العناصر.<br>• انقر مرّتين لتفعيل أحد العناصر.<br>• اسحب بإصبعين على الشاشة للانتقال للأعلى أو للأسفل.<br><b>طريقة إيقاف ميزة SandFly‏</b><br>‏1. في \"الإعدادات\"، انقر على <b>استخدام SandFly‏</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.‏<br>‏2. في رسالة التأكيد، انقر على <b>إيقاف</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.]]></string>
+  <string name="sandfly_service_summary">استخدام قارئ شاشة لسماع العناصر المعروضة عليها بصوتٍ عالٍ</string>
+  <string name="sandfly_preferences_title">‏إعدادات SandFly</string>
   <string name="tts_preferences_title">تحويل النص إلى كلام</string>
   <string name="title_pref_tts_engine">محرّك تحويل النص إلى كلام</string>
   <string name="title_pref_system_tts_settings">إعدادات تحويل النص إلى كلام في النظام</string>
@@ -47,7 +47,7 @@
   <string name="spoken_language">اللغة المحكية</string>
   <string name="actions">الإجراءات</string>
   <string name="system_actions">إجراءات النظام</string>
-  <string name="talkback_preferences_subtitle">الإصدار %1$s</string>
+  <string name="sandfly_preferences_subtitle">الإصدار %1$s</string>
   <string name="label_manager_summary_title">إدارة التصنيفات المخصّصة</string>
   <string name="label_manager_package_title">إدارة تصنيفات تطبيق %1$s</string>
   <string name="manage_label">إدارة التصنيف</string>
@@ -195,8 +195,8 @@
   <string name="title_pref_advanced_settings">الإعدادات المتقدمة</string>
   <string name="title_pref_show_exit_watermark">‏عرض تعليمات لإيقاف SandFly</string>
   <string name="summary_pref_show_exit_watermark">عند تفعيل SandFly، عرض طريقة إيقافه</string>
-  <string name="talkback_exit_watermark_text">‏ميزة SandFly مفعَّلة. ويمكن إيقافها بالضغط مع الاستمرار على الشاشة بإصبعين لمدة ٥ ثوانٍ، ويمكن إيقاف عرض هذه الرسالة عن طريق النقر باستخدام ٣ أصابع لفتح قائمة SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">‏يتم عرض بانر يوضِّح أنّ ميزة SandFly مفعَّلة. لإيقاف ميزة SandFly، اضغط مع الاستمرار بإصبعين على الشاشة لمدة 5 ثوانٍ. ولإزالة هذا البانر، يمكنك الانتقال إلى \"إعدادات SandFly\".</string>
+  <string name="sandfly_exit_watermark_text">‏ميزة SandFly مفعَّلة. ويمكن إيقافها بالضغط مع الاستمرار على الشاشة بإصبعين لمدة ٥ ثوانٍ، ويمكن إيقاف عرض هذه الرسالة عن طريق النقر باستخدام ٣ أصابع لفتح قائمة SandFly.</string>
+  <string name="sandfly_exit_watermark_hint_text">‏يتم عرض بانر يوضِّح أنّ ميزة SandFly مفعَّلة. لإيقاف ميزة SandFly، اضغط مع الاستمرار بإصبعين على الشاشة لمدة 5 ثوانٍ. ولإزالة هذا البانر، يمكنك الانتقال إلى \"إعدادات SandFly\".</string>
   <string name="reset_gesture_settings_title">إعادة ضبط إعدادات الإيماءات</string>
   <string name="one_finger_gestures_title">إصبع واحد</string>
   <string name="one_finger_back_forth_gestures_title">إيماءات يتم تنفيذها بالاتجاهين بإصبع واحد</string>
@@ -276,12 +276,12 @@
   <string name="keycombo_menu_other_show_link_list">عرض قائمة الروابط</string>
   <string name="keycombo_menu_other_show_control_list">عرض قائمة عناصر التحكّم</string>
   <string name="keycombo_menu_other_show_table_list">عرض قائمة الجداول</string>
-  <string name="keycombo_menu_other_talkback_context_menu">‏إظهار قائمة SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">‏إظهار قائمة SandFly</string>
   <string name="keycombo_menu_other_custom_actions">إظهار إجراءات</string>
   <string name="keycombo_menu_other_language_options">إظهار اللغات المثبّتة</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">نسخ آخر عبارة محكية</string>
   <string name="keycombo_menu_other_open_tts_settings">فتح إعدادات تحويل النص إلى كلام</string>
-  <string name="keycombo_menu_other_open_talkback_settings">‏فتح إعدادات SandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">‏فتح إعدادات SandFly</string>
   <string name="keycombo_menu_other_report_issue">إرسال ملاحظات</string>
   <string name="keycombo_menu_other_cycle_typing_echo">تبديل مستوى صدى الكتابة</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">عرض قائمة اختصارات لوحة المفاتيح</string>
@@ -380,7 +380,7 @@
   <string name="pref_node_desc_order_title">ترتيب تفاصيل العنصر</string>
   <string name="pref_time_feedback_format_title">تنسيق الوقت</string>
   <string name="title_pref_latency_reduction">تقليل وقت الاستجابة</string>
-  <string name="talkback_latency_reduction_summary">جعل SandFly يستجيب بشكل أسرع بعد لمس الشاشة</string>
+  <string name="sandfly_latency_reduction_summary">جعل SandFly يستجيب بشكل أسرع بعد لمس الشاشة</string>
   <string name="summary_pref_intonation">قول الأحرف التي يتم حذفها بطبقة صوت أعلى</string>
   <string name="title_pref_brailledisplay">جهاز عرض بلغة برايل</string>
   <string name="title_pref_brailleime">لوحة مفاتيح برايل</string>
@@ -420,8 +420,8 @@
   <string name="title_pref_touch_explore_timeout">مهلة الاستجابة للتركيز على الكتابة</string>
   <string name="message_pref_touch_explore_latency">‏كلّما كانت المهلة أقصر، بدأ SandFly بالقراءة بشكل أسرع بعد لمس لوحة المفاتيح.\n\nيُرجى اختيار المهلة</string>
   <string name="title_pref_touch_focus_timeout">مهلة الاستجابة للتركيز</string>
-  <string name="title_pref_talkback_gesture_detection">‏التعامل مع الإيماءات في ميزة SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">‏أَلْغِ تفعيل ميزة SandFly، ثم فعّلها مجددًا لتنشيط الإعداد.</string>
+  <string name="title_pref_sandfly_gesture_detection">‏التعامل مع الإيماءات في ميزة SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">‏أَلْغِ تفعيل ميزة SandFly، ثم فعّلها مجددًا لتنشيط الإعداد.</string>
   <string name="title_pref_auto_image_captioning">الأوصاف التلقائية</string>
   <string name="title_pref_gemini_settings">‏إعدادات Gemini</string>
   <string name="title_pref_gemini_enabled">‏الطلبات الصوتية في Gemini</string>
@@ -489,7 +489,7 @@
   <string name="shortcut_notifications">الإشعارات</string>
   <string name="shortcut_quick_settings">الإعدادات السريعة</string>
   <string name="shortcut_show_custom_actions">عرض الإجراءات المخصّصة</string>
-  <string name="shortcut_talkback_breakout">‏فتح قائمة SandFly</string>
+  <string name="shortcut_sandfly_breakout">‏فتح قائمة SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">إيقاف الكلام مؤقتًا أو استئنافه</string>
   <string name="shortcut_toggle_voice_feedback">تفعيل التعليقات الصوتية أو إيقافها</string>
   <string name="shortcut_read_from_top">القراءة من أعلى الشاشة</string>
@@ -504,10 +504,10 @@
   <string name="shortcut_perform_click_action">تفعيل</string>
   <string name="shortcut_perform_double_click_action">النقر مرّتين</string>
   <string name="shortcut_perform_long_click_action">النقر مع الاستمرار</string>
-  <string name="talkback_menu_title">‏قائمة SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">يتوفر المزيد من خيارات القائمة بعد إكمال الإعداد أو فتح قفل الجهاز</string>
-  <string name="talkback_menu_title_content_description">‏قائمة SandFly: للاطّلاع على الخيارات في قائمة SandFly، مرِّر سريعًا لليسار.\n\nللرجوع إلى الدليل التوجيهي، مرِّر سريعًا بإصبعَين لليمين أو اليسار من حافة الشاشة.</string>
+  <string name="sandfly_menu_title">‏قائمة SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">يتوفر المزيد من خيارات القائمة بعد إكمال الإعداد أو فتح قفل الجهاز</string>
+  <string name="sandfly_menu_title_content_description">‏قائمة SandFly: للاطّلاع على الخيارات في قائمة SandFly، مرِّر سريعًا لليسار.\n\nللرجوع إلى الدليل التوجيهي، مرِّر سريعًا بإصبعَين لليمين أو اليسار من حافة الشاشة.</string>
   <string name="shortcut_show_language_options">تغيير اللغة المحكية</string>
   <string name="shortcut_select_next_setting">العنصر التالي للتحكّم في القراءة</string>
   <string name="shortcut_select_previous_setting">العنصر السابق للتحكّم في القراءة</string>
@@ -585,7 +585,7 @@
   <string name="title_show_screen_search">بحث مباشر</string>
   <string name="title_show_voice_commands">الطلبات الصوتية</string>
   <string name="title_show_keyboard_shortcuts">اختصارات لوحة المفاتيح</string>
-  <string name="talkback_show_talkback_settings">‏إعدادات SandFly</string>
+  <string name="sandfly_show_sandfly_settings">‏إعدادات SandFly</string>
   <string name="title_show_braille_display_settings">إعدادات جهاز العرض بلغة برايل</string>
   <string name="title_granularity_default">قائمة التنقّل التلقائية</string>
   <string name="title_action_dismiss">تجاهل</string>
@@ -612,7 +612,7 @@
   <string name="summary_show_hide_screen">يمكنك إخفاء العرض كي تصبح الشاشة غير مرئية للآخرين في الأماكن العامة. بعد تعتيم الشاشة، يمكنك إعادتها إلى حالتها الطبيعية.</string>
   <string name="summary_control_speak_time">يمكنك تغيير ما إذا كان سيتم قول الوقت بصوت عالٍ عند تشغيل الشاشة</string>
   <string name="summary_show_keyboard_shortcuts_preferences">فتح قائمة اختصارات لوحة المفاتيح</string>
-  <string name="summary_talkback_preferences">‏فتح إعدادات SandFly</string>
+  <string name="summary_sandfly_preferences">‏فتح إعدادات SandFly</string>
   <string name="summary_braile_display_preferences">فتح إعدادات جهاز العرض بلغة برايل</string>
   <string name="summary_system_actions">الانتقال إلى كل التطبيقات و\"الإعدادات السريعة\"</string>
   <string name="summary_tts_settings">فتح إعدادات تحويل النص إلى كلام</string>
@@ -943,7 +943,7 @@
   <string name="message_pref_touch_focus_latency">‏كلّما كانت المهلة أقصر، بدأ SandFly بالقراءة بشكل أسرع بعد لمس الشاشة</string>
   <string name="message_pref_typing_method_prefix">لتقليل زمن الاستجابة إلى أدنى حدّ عند اختيار المفاتيح أثناء الكتابة، يمكنك اختيار الإعداد \"اضغط بإصبعك مع الاستمرار لاختيار أي مفتاح ثم ارفعه\"</string>
   <string name="message_pref_typing_method_postfix">يمكنك أيضًا متى شئت استخدام ميزة \"الكتابة بنقرتين\" عن طريق الضغط مع الاستمرار بإصبعك لاختيار أي مفتاح، ثم استخدام إصبع آخر للنقر على الشاشة.</string>
-  <string name="title_pref_talkback_speech_rate">سرعة الكلام</string>
+  <string name="title_pref_sandfly_speech_rate">سرعة الكلام</string>
   <string name="title_pref_selector_adjustable_widget_slider">تعديل شريط التمرير</string>
   <string name="title_pref_selector_typo_granularity">التدقيق اللغوي</string>
   <string name="hint_no_typo_found">لم يتم العثور على أي أخطاء إملائية.</string>
@@ -985,8 +985,8 @@
   <string name="screen_search_hint_type_search_links">البحث في الروابط</string>
   <string name="screen_search_hint_type_search_controls">البحث في عناصر التحكّم</string>
   <string name="screen_search_hint_type_search_tables">البحث في الجداول</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">‏قناة إشعارات SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">‏قناة إشعارات SandFly</string>
   <string name="speech_pitch_maximum">أعلى درجات صوت الكلام</string>
   <string name="speech_pitch_minimum">أدنى درجات صوت الكلام</string>
   <string name="reset_speech_rate_and_pitch">إعادة ضبط سرعة الكلام وطبقة الصوت</string>
@@ -1026,12 +1026,12 @@
   <string name="tv_training_remote_step_summary">‏يمكنك التنقُّل في الشاشة باستخدام زر الاتجاهات الدائري في أعلى جهاز التحكّم عن بُعد. للاختيار، اضغط على منتصف زر الاتجاهات في أعلى جهاز التحكّم عن بُعد.\n\nفي الصف الثاني على اليسار، يتوفّر زر الرجوع. أمّا على اليمين، فيتوفّر زر \"مساعد Google\" الصوتي.\n\nفي الصف الثالث على اليسار، يتوفّر زر الشاشة الرئيسية. أمّا على اليمين، فيتوفّر زر كتم الميكروفون.\n\nفي الصف الرابع على اليسار، يتوفّر اختصار YouTube. أمّا على اليمين، فيتوفّر اختصار Netflix.\n\nفي الصف السفلي، يتوفّر زرَّان صغيران. الزر الأيسر هو زر التشغيل. أمّا الزر الأيمن، فهو يفتح قائمة إدخال التلفزيون.\n\nعلى الجانب الأيمن من جهاز التحكّم عن بُعد، يتوفّر زرَّا التحكّم بمستوى الصوت.\n\nاضغط على \"اختيار\" للمتابعة.</string>
   <string name="tv_training_shortcut_step_title">‏اختصار SandFly</string>
   <string name="tv_training_shortcut_step_summary">‏لاستخدام اختصار SandFly، اضغط في آنٍ واحد مع الاستمرار على زرّ الاتجاه للأسفل وزرّ الرجوع، وذلك لمدة 3 ثوانٍ. سيؤدي هذا الإجراء إلى تفعيل ميزة SandFly أو إيقافها.\n\nيمكنك أيضًا الوصول إلى هذا الاختصار من خلال إعدادات تلفزيونك.\n\nاضغط على \"اختيار\" للمتابعة.</string>
-  <string name="new_feature_in_talkback_title">‏الميزات الجديدة في SandFly</string>
+  <string name="new_feature_in_sandfly_title">‏الميزات الجديدة في SandFly</string>
   <string name="exit_tutorial_title">هل انتهيت من المراجعة؟</string>
   <string name="exit_tutorial_content">‏يمكنك الرجوع إلى الدليل التوجيهي في أيّ وقت من خلال إعدادات SandFly.</string>
   <string name="exit_onboarding_content">‏يمكنك الرجوع متى شئت للاطّلاع على الميزات الجديدة من خلال إعدادات SandFly.</string>
   <string name="keep_reviewing_tutorial_button">مواصلة المراجعة</string>
-  <string name="welcome_to_updated_talkback_title">‏مرحبًا بك في الإصدار المُحدَّث من SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">‏مرحبًا بك في الإصدار المُحدَّث من SandFly</string>
   <string name="navigation_heading">التنقُّل</string>
   <string name="setting_selector_heading">عناصر التحكّم في القراءة</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">لإيقاف الوسائط مؤقتًا أو تشغيلها في تطبيق الموسيقى أو الفيديو، انقر مرتين بإصبعين. جرِّب ذلك الآن.</string>
@@ -1054,8 +1054,8 @@
   <string name="new_gesture_notification_content">‏انقر لمعرفة كيفية استخدام SandFly بشكلٍ أسرع باستخدام الإيماءات الجديدة.</string>
   <string name="dump_node_tree_description">تمت طباعة شجرة العُقَد إلى السجلات.</string>
   <string name="report_gesture_description">إليك الإيماءات التي تم تنفيذها مؤخرًا، يُرجى الإبلاغ عن الإيماءة الخاطئة وعما هو متوقع.</string>
-  <string name="update_welcome_talkback_16.1">‏يتضمّن تحديث SandFly الأخير إضافة لغات جديدة إلى ميزة \"وصف محتوى الشاشة\"، وتحسينات أخرى على الجودة لتسهيل استخدامه.\n\nتعرض الصفحات القليلة التالية المزيد من التفاصيل حول هذه التغييرات.\n\nلمراجعة هذه المعلومات لاحقًا، يُرجى الانتقال إلى \"إعدادات SandFly\" &gt; \"الميزات الجديدة في SandFly\".</string>
-  <string name="update_welcome_talkback_16.1_tts">‏يتضمّن تحديث SandFly الأخير إضافة لغات جديدة إلى ميزة \"وصف محتوى الشاشة\"، وتحسينات أخرى على الجودة لتسهيل الاستخدام.\n\nتعرض الصفحات القليلة التالية المزيد من التفاصيل حول هذه التغييرات.\n\nلمراجعة هذه المعلومات لاحقًا، يُرجى الانتقال إلى \"إعدادات SandFly\" ثم \"الميزات الجديدة في SandFly\".</string>
+  <string name="update_welcome_sandfly_16.1">‏يتضمّن تحديث SandFly الأخير إضافة لغات جديدة إلى ميزة \"وصف محتوى الشاشة\"، وتحسينات أخرى على الجودة لتسهيل استخدامه.\n\nتعرض الصفحات القليلة التالية المزيد من التفاصيل حول هذه التغييرات.\n\nلمراجعة هذه المعلومات لاحقًا، يُرجى الانتقال إلى \"إعدادات SandFly\" &gt; \"الميزات الجديدة في SandFly\".</string>
+  <string name="update_welcome_sandfly_16.1_tts">‏يتضمّن تحديث SandFly الأخير إضافة لغات جديدة إلى ميزة \"وصف محتوى الشاشة\"، وتحسينات أخرى على الجودة لتسهيل الاستخدام.\n\nتعرض الصفحات القليلة التالية المزيد من التفاصيل حول هذه التغييرات.\n\nلمراجعة هذه المعلومات لاحقًا، يُرجى الانتقال إلى \"إعدادات SandFly\" ثم \"الميزات الجديدة في SandFly\".</string>
   <string name="shortcut_for_dictation_title">اختصار لميزة \"الكتابة بالصوت\"</string>
   <string name="shortcut_for_dictation_content">‏عند استخدام لوحة مفاتيح Gboard، يمكنك الآن النقر مرّتين بإصبعين لتفعيل الكتابة بالصوت أو إيقافها.
 &lt;br&gt;
@@ -1079,8 +1079,8 @@
 &lt;br&gt;
 &lt;br&gt;تزهو الألوانُ في عرض بهيج
 &lt;br&gt;من &lt;font color=\"#db372d\"&gt;نار الحُمرِ&lt;/font&gt; &lt;font color=\"#128937\"&gt;لخضرةٍ&lt;/font&gt; تَلِيج.</string>
-  <string name="update_welcome_talkback_16.2">‏يتضمّن تحديث SandFly الأخير \"خريطة مفاتيح محسّنة\" جديدة للوحات المفاتيح الخارجية، وإمكانية قراءة التغييرات في تنسيق النص، وتصميم جديد للإعدادات، بالإضافة إلى تحسينات أخرى لتسهيل استخدام SandFly.\n\nتتوفّر معلومات إضافية حول هذه التغييرات في الصفحات القليلة التالية.\n\nيمكنك مراجعة هذه المعلومات لاحقًا من خلال الانتقال إلى \"إعدادات SandFly\" &gt; \"الميزات الجديدة في SandFly\".</string>
-  <string name="update_welcome_talkback_16.2_tts">‏يتضمّن تحديث SandFly الأخير \"خريطة مفاتيح محسّنة\" جديدة للوحات المفاتيح الخارجية، وإمكانية قراءة التغييرات في تنسيق النص، وتصميم جديد للإعدادات، بالإضافة إلى تحسينات أخرى لتسهيل استخدام SandFly.\n\nتتوفّر معلومات إضافية حول هذه التغييرات في الصفحات القليلة التالية.\n\nيمكن مراجعة هذه المعلومات لاحقًا من خلال الانتقال إلى \"إعدادات SandFly\" ثم \"الميزات الجديدة في SandFly\".</string>
+  <string name="update_welcome_sandfly_16.2">‏يتضمّن تحديث SandFly الأخير \"خريطة مفاتيح محسّنة\" جديدة للوحات المفاتيح الخارجية، وإمكانية قراءة التغييرات في تنسيق النص، وتصميم جديد للإعدادات، بالإضافة إلى تحسينات أخرى لتسهيل استخدام SandFly.\n\nتتوفّر معلومات إضافية حول هذه التغييرات في الصفحات القليلة التالية.\n\nيمكنك مراجعة هذه المعلومات لاحقًا من خلال الانتقال إلى \"إعدادات SandFly\" &gt; \"الميزات الجديدة في SandFly\".</string>
+  <string name="update_welcome_sandfly_16.2_tts">‏يتضمّن تحديث SandFly الأخير \"خريطة مفاتيح محسّنة\" جديدة للوحات المفاتيح الخارجية، وإمكانية قراءة التغييرات في تنسيق النص، وتصميم جديد للإعدادات، بالإضافة إلى تحسينات أخرى لتسهيل استخدام SandFly.\n\nتتوفّر معلومات إضافية حول هذه التغييرات في الصفحات القليلة التالية.\n\nيمكن مراجعة هذه المعلومات لاحقًا من خلال الانتقال إلى \"إعدادات SandFly\" ثم \"الميزات الجديدة في SandFly\".</string>
   <string name="new_settings_layout_title">تصميم جديد للإعدادات</string>
   <string name="new_settings_layout_text">تم تعديل مجموعات الإعدادات لتسهيل العثور على الميزات. وتتوفّر أيضًا فئات إعدادات جديدة، مثل إعدادات لوحة المفاتيح.</string>
   <string name="split_tap_everywhere_title">النقر بإصبعين في أي مكان</string>
@@ -1095,15 +1095,15 @@
   <string name="keyboard_tutorial_title">الدليل التعليمي لتفاعلات لوحة المفاتيح</string>
   <string name="keyboard_tutorial_text">‏يتضمّن SandFly الآن دليلاً تعليميًا لتفاعلات لوحة المفاتيح مصمّمًا لمساعدتك في التعرّف على اختصارات لوحة المفاتيح وأوامر \"خريطة المفاتيح المحسّنة\" عند استخدام لوحة مفاتيح خارجية. للوصول إلى الدليل التعليمي، يُرجى الانتقال إلى \"<xliff:g id="settings_path">%1$s</xliff:g>\".</string>
   <string name="tutorial_entry_point_title">الدليل التوجيهي</string>
-  <string name="welcome_to_talkback_title">‏مرحبًا بك في SandFly</string>
-  <string name="talkback_is_on">‏SandFly مفعَّل</string>
-  <string name="talkback_turn_off_description">‏تقرأ ميزة SandFly المحتوى الظاهر على شاشتك بصوت عالٍ وتغيّر طريقة التنقّل على جهازك. لإيقاف هذه الميزة، انقر على \"إيقاف SandFly\" مرّتين.</string>
-  <string name="turn_off_talkback">‏إيقاف SandFly</string>
+  <string name="welcome_to_sandfly_title">‏مرحبًا بك في SandFly</string>
+  <string name="sandfly_is_on">‏SandFly مفعَّل</string>
+  <string name="sandfly_turn_off_description">‏تقرأ ميزة SandFly المحتوى الظاهر على شاشتك بصوت عالٍ وتغيّر طريقة التنقّل على جهازك. لإيقاف هذه الميزة، انقر على \"إيقاف SandFly\" مرّتين.</string>
+  <string name="turn_off_sandfly">‏إيقاف SandFly</string>
   <string name="tap_again_to_turn_off">‏انقر مرة أخرى لإيقاف TalkBack.</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">‏تقرأ ميزة SandFly المحتوى الظاهر على شاشتك بصوت عالٍ وتغيّر طريقة التنقّل على جهازك. لإيقاف هذه الميزة، عليك اختيار \"إيقاف SandFly\" أو النقر عليها مرّتين.</string>
-  <string name="welcome_to_talkback_text">‏توفّر SandFly وصفًا شفهيًا للشاشة لتتمكّن من استخدام جهازك بدون النظر إليها. قد تكون SandFly مفيدةً للأشخاص الذين يجدون صعوبة في رؤية الشاشة. \n\nإذا أردت تفعيل ميزة SandFly أو إيقافها بسرعة باستخدام مفتاحي مستوى الصوت، يمكنك تحديد اختصار في إعدادات SandFly &gt; اختصار SandFly.‏\n\nعندما تكون ميزة SandFly مفعَّلة، يتم قول العنصر الذي يتم التركيز عليه على الشاشة بصوت عالٍ.\n\nسيؤدي التمرير يسارًا إلى الانتقال إلى العنصر التالي، بينما يؤدي التمرير يمينًا إلى الانتقال إلى العنصر السابق.\n\nمرِّر يسارًا الآن للعثور على زر \"الصفحة التالية\".</string>
-  <string name="welcome_to_talkback_text_tts">‏توفّر ميزة SandFly وصفًا شفهيًا للشاشة لتتمكّن من استخدام جهازك بدون النظر إلى الشاشة. ولهذا، يمكنها أن تفيد الأشخاص الذين يجدون صعوبة في النظر إلى الشاشة. \n\nإذا كنت تريد تفعيل ميزة SandFly وإيقافها بسرعة باستخدام مفتاحَي مستوى الصوت، يمكنك تحديد اختصار في إعدادات SandFly &gt; اختصار SandFly.\n\nعندما تكون ميزة SandFly مفعَّلة، يتم قول العنصر الذي يتم التركيز عليه على الشاشة بصوت عالٍ.\n\nسيؤدي التمرير سريعًا لليسار إلى الانتقال إلى العنصر التالي، بينما يؤدي التمرير سريعًا لليمين إلى الانتقال إلى العنصر السابق.\n\nمرِّر سريعًا لليسار للعثور على زر \"التالي\".</string>
-  <string name="welcome_to_talkback_page_idle_announcement">مرِّر سريعًا لليسار للعثور على زر \"الصفحة التالية\".</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">‏تقرأ ميزة SandFly المحتوى الظاهر على شاشتك بصوت عالٍ وتغيّر طريقة التنقّل على جهازك. لإيقاف هذه الميزة، عليك اختيار \"إيقاف SandFly\" أو النقر عليها مرّتين.</string>
+  <string name="welcome_to_sandfly_text">‏توفّر SandFly وصفًا شفهيًا للشاشة لتتمكّن من استخدام جهازك بدون النظر إليها. قد تكون SandFly مفيدةً للأشخاص الذين يجدون صعوبة في رؤية الشاشة. \n\nإذا أردت تفعيل ميزة SandFly أو إيقافها بسرعة باستخدام مفتاحي مستوى الصوت، يمكنك تحديد اختصار في إعدادات SandFly &gt; اختصار SandFly.‏\n\nعندما تكون ميزة SandFly مفعَّلة، يتم قول العنصر الذي يتم التركيز عليه على الشاشة بصوت عالٍ.\n\nسيؤدي التمرير يسارًا إلى الانتقال إلى العنصر التالي، بينما يؤدي التمرير يمينًا إلى الانتقال إلى العنصر السابق.\n\nمرِّر يسارًا الآن للعثور على زر \"الصفحة التالية\".</string>
+  <string name="welcome_to_sandfly_text_tts">‏توفّر ميزة SandFly وصفًا شفهيًا للشاشة لتتمكّن من استخدام جهازك بدون النظر إلى الشاشة. ولهذا، يمكنها أن تفيد الأشخاص الذين يجدون صعوبة في النظر إلى الشاشة. \n\nإذا كنت تريد تفعيل ميزة SandFly وإيقافها بسرعة باستخدام مفتاحَي مستوى الصوت، يمكنك تحديد اختصار في إعدادات SandFly &gt; اختصار SandFly.\n\nعندما تكون ميزة SandFly مفعَّلة، يتم قول العنصر الذي يتم التركيز عليه على الشاشة بصوت عالٍ.\n\nسيؤدي التمرير سريعًا لليسار إلى الانتقال إلى العنصر التالي، بينما يؤدي التمرير سريعًا لليمين إلى الانتقال إلى العنصر السابق.\n\nمرِّر سريعًا لليسار للعثور على زر \"التالي\".</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">مرِّر سريعًا لليسار للعثور على زر \"الصفحة التالية\".</string>
   <string name="explore_by_touch_title">السحب بإصبعك للاطّلاع على الميزات</string>
   <string name="explore_by_touch_text">‏يمكنك أيضًا التركيز على أحد العناصر عن طريق سحب إصبعك على الشاشة.\n\nجرِّب هذا الإجراء الآن عن طريق لمس الشاشة والسحب نحو أسفل يمين الشاشة إلى أن تعثر على زر \"الصفحة التالية\".</string>
   <string name="scrolling_title">التنقُّل بالتمرير سريعًا للأعلى أو للأسفل بإصبعين</string>
@@ -1124,13 +1124,13 @@
   <string name="adjusting_volume_second_instruction">اضغط على أحد زرَّي رفع الصوت أو خفضه في جانب جهازك أثناء النقر على الشاشة.</string>
   <string name="adjusting_volume_tail">‏ستسمع مستوى صوت ميزة \"تسهيل الاستخدام\" الجديد بعد بضع ثوانٍ.\n\nجرِّب ضبط مستوى هذا الصوت الآن.</string>
   <string name="menus_title">استخدام القوائم وعناصر التحكّم</string>
-  <string name="menus_talkback_menu_text">‏تشتمل قائمة SandFly على إعدادات وعناصر تحكّم قد تحتاجها كثيرًا.\n\nافتح قائمة SandFly الآن عن طريق النقر على الشاشة بثلاثة أصابع.</string>
-  <string name="menus_talkback_menu_text_pre_r">‏تشتمل قائمة SandFly على إعدادات وعناصر تحكّم قد تحتاجها كثيرًا.\n\nافتح قائمة SandFly الآن عن طريق التمرير سريعًا للأسفل ثم لليسار.</string>
+  <string name="menus_sandfly_menu_text">‏تشتمل قائمة SandFly على إعدادات وعناصر تحكّم قد تحتاجها كثيرًا.\n\nافتح قائمة SandFly الآن عن طريق النقر على الشاشة بثلاثة أصابع.</string>
+  <string name="menus_sandfly_menu_text_pre_r">‏تشتمل قائمة SandFly على إعدادات وعناصر تحكّم قد تحتاجها كثيرًا.\n\nافتح قائمة SandFly الآن عن طريق التمرير سريعًا للأسفل ثم لليسار.</string>
   <string name="menus_selector_text">‏يمكن أن تساعدك هذه الاختصارات في تغيير الإعدادات بسرعة، مثل تبديل مستوى القراءة من الأحرف إلى الكلمات أو تغيير معدّل سرعة الكلام في SandFly.\n\nلتغيير عناصر التحكّم في القراءة بسرعة، مرِّر سريعًا لليمين أو لليسار باستخدام 3 أصابع.\n\nيمكنك لاحقًا تخصيص قائمة SandFly وعناصر التحكّم في القراءة في إعدادات SandFly.</string>
   <string name="menus_selector_text_pre_r">‏يمكن أن تساعدك هذه الاختصارات في تغيير الإعدادات بسرعة، مثل تبديل مستوى القراءة من الأحرف إلى الكلمات أو تغيير معدّل سرعة الكلام في SandFly.\n\nلتغيير عناصر التحكّم في القراءة بسرعة، مرِّر سريعًا للأسفل ثم للأعلى.\n\nيمكنك تخصيص قائمة SandFly وعناصر التحكّم في القراءة لاحقًا في إعدادات SandFly.</string>
   <string name="all_set_title">اكتملت عملية الإعداد</string>
   <string name="all_set_text">‏يمكنك الآن استخدام SandFly بحرفية.\n\nتتوفّر أدناه مواضيع أخرى يمكنك الاطّلاع عليها الآن، أو بإمكانك الرجوع إلى هذه المعلومات في أي وقت في إعدادات SandFly.</string>
-  <string name="talkback_tutorial_text">‏يمكنك التمرير يسارًا لاختيار موضوع معيّن. للحصول على أفضل تجربة، فعّل SandFly قبل البدء.</string>
+  <string name="sandfly_tutorial_text">‏يمكنك التمرير يسارًا لاختيار موضوع معيّن. للحصول على أفضل تجربة، فعّل SandFly قبل البدء.</string>
   <string name="basic_navigation_link_text">ميزات التنقّل الأساسية</string>
   <string name="basic_navigation_link_subtext">التنقّل بين العناصر وفي الشاشات واستخدام القوائم والمزيد</string>
   <string name="text_editing_link_text">تعديل النصوص</string>
@@ -1261,17 +1261,17 @@
   <string name="button_3">زر 3</string>
   <string name="button_4">زر 4</string>
   <string name="activated_view">تم تفعيل %1$s.</string>
-  <string name="talkback_inactive_title">‏ميزة SandFly غير مفعَّلة</string>
-  <string name="talkback_inactive_warning_message">‏يجب تفعيل SandFly للاستفادة من هذا الدليل التوجيهي إلى أقصى حدّ. يمكنك إجراء هذا التغيير من خلال \"الإعدادات\".\n\nفي حال المتابعة وميزة SandFly متوقفة، قد لا تعمل أجزاء من هذا الدليل على النحو المطلوب.</string>
+  <string name="sandfly_inactive_title">‏ميزة SandFly غير مفعَّلة</string>
+  <string name="sandfly_inactive_warning_message">‏يجب تفعيل SandFly للاستفادة من هذا الدليل التوجيهي إلى أقصى حدّ. يمكنك إجراء هذا التغيير من خلال \"الإعدادات\".\n\nفي حال المتابعة وميزة SandFly متوقفة، قد لا تعمل أجزاء من هذا الدليل على النحو المطلوب.</string>
   <string name="do_not_show_again_check_box">عدم عرض مربّع الحوار هذا مجددًا</string>
-  <string name="talkback_inactive_warning_positive_button">المتابعة على أي حال</string>
-  <string name="talkback_inactive_go_to_settings_button">الانتقال إلى الإعدادات</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">البقاء في الدليل التعليمي</string>
-  <string name="talkback_inactive_exit_tutorial_button">الخروج من الدليل التعليمي</string>
-  <string name="talkback_inactive_not_now_button">لاحقًا</string>
-  <string name="talkback_inactive_message_practice_gestures">‏للتمرّن على استخدام الإيماءات، يجب أولاً تفعيل ميزة SandFly</string>
-  <string name="talkback_inactive_message_image_description">‏لتجربة الحصول على أوصاف الصور، يجب أولاً تفعيل ميزة SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">إغلاق الدليل التوجيهي</string>
+  <string name="sandfly_inactive_warning_positive_button">المتابعة على أي حال</string>
+  <string name="sandfly_inactive_go_to_settings_button">الانتقال إلى الإعدادات</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">البقاء في الدليل التعليمي</string>
+  <string name="sandfly_inactive_exit_tutorial_button">الخروج من الدليل التعليمي</string>
+  <string name="sandfly_inactive_not_now_button">لاحقًا</string>
+  <string name="sandfly_inactive_message_practice_gestures">‏للتمرّن على استخدام الإيماءات، يجب أولاً تفعيل ميزة SandFly</string>
+  <string name="sandfly_inactive_message_image_description">‏لتجربة الحصول على أوصاف الصور، يجب أولاً تفعيل ميزة SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">إغلاق الدليل التوجيهي</string>
   <string name="wear_training_welcome_paragraph">‏عندما تكون ميزة SandFly مفعَّلة، يتم قول العنصر الذي يتم التركيز عليه على الشاشة بصوت عالٍ.\n\nيؤدي التمرير سريعًا لليسار إلى الانتقال إلى العنصر التالي. يؤدي التمرير سريعًا لليمين إلى الانتقال إلى العنصر السابق.\n\nمرِّر سريعًا لليسار الآن إلى أن تعثر على زر \"التالي\".</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">يمكنك التمرير سريعًا للأعلى أو للأسفل بإصبعين (%1$d).</string>
   <string name="wear_training_go_back_title">الرجوع</string>
@@ -1282,8 +1282,8 @@
   <string name="wear_training_volume_up_text">مرِّر سريعًا لليسار ثم للأعلى.</string>
   <string name="wear_training_volume_down_title">خفض مستوى الصوت</string>
   <string name="wear_training_volume_down_text">مرِّر سريعًا لليسار ثم للأسفل.</string>
-  <string name="wear_training_open_talkback_menu_title">‏فتح قائمة SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">لفتح الإعدادات وعناصر التحكّم التي قد تحتاجها كثيرًا، مرِّر سريعًا للأسفل ثم لليسار.</string>
+  <string name="wear_training_open_sandfly_menu_title">‏فتح قائمة SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">لفتح الإعدادات وعناصر التحكّم التي قد تحتاجها كثيرًا، مرِّر سريعًا للأسفل ثم لليسار.</string>
   <string name="wear_training_typing_title">الكتابة</string>
   <string name="wear_training_typing_text1">للكتابة باستخدام لوحة المفاتيح، يُرجى تحريك الإصبع عليها إلى أن يصدر صوت من مفتاح الحرف المُراد كتابته، ثم رفع الإصبع.</string>
   <string name="wear_training_typing_text2">لإخفاء لوحة المفاتيح والتحقّق من الإدخال، يُرجى التمرير سريعًا من أعلى الشاشة إلى أسفلها باستخدام إصبعين.</string>
@@ -1475,12 +1475,12 @@
   <string name="title_smart_browse_mode">وضع التصفّح الذكي</string>
   <string name="summary_smart_browse_mode">‏يتم تلقائيًا تفعيل وضع التصفّح أو إيقافه استنادًا إلى العنصر الذي يتم التركيز عليه، ما يؤدي إلى مزامنة التركيز على الإدخال مع تركيز SandFly.</string>
   <string name="typing_echo_change_visual_feedback">مستوى صدى لوحة المفاتيح الخارجية: %1$s</string>
-  <string name="talkback_turn_off_title">‏هل المطلوب إيقاف ميزة SandFly؟</string>
-  <string name="talkback_turn_off_button">إيقاف</string>
-  <string name="talkback_keep_on_button">عدم الإيقاف</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">‏هل المطلوب إيقاف ميزة SandFly؟</string>
+  <string name="sandfly_turn_off_button">إيقاف</string>
+  <string name="sandfly_keep_on_button">عدم الإيقاف</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">إغلاق</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_selector_switch_tts_engine">محرّك الكلام</string>
     <string name="summary_selector_switch_tts_engine">التبديل بين محرّكات الكلام المثبَّتة</string>
     <string name="speech_engine_unavailable_with_profile">محرّك الكلام غير متاح أثناء استخدام ملف صوتي</string>
@@ -1836,7 +1836,7 @@
     <string name="navigation_settings_link_tts">‏\"إعدادات SandFly\" ثم \"التنقّل\"</string>
     <string name="shortcut_reserved_for_vibration_watch">محجوز لتطبيق Vibration Watch في «الإيماءات»</string>
     <string name="speech_control_ask_text">يمكنه نطق النص بصوت SandFly. يمكنك تغيير ذلك في «الإعدادات» ثم «الكلام» ثم «السماح للتطبيقات الأخرى بالنطق».</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">‏ميزة SandFly مفعَّلة. ويمكن إيقافها بالضغط مع الاستمرار على الشاشة بإصبعين لمدة ٥ ثوانٍ. لإيقاف عرض هذه الرسالة، أوقِف «إعدادات SandFly» &gt; «الإيقاف المؤقت والإيقاف» &gt; «عرض تعليمات لإيقاف SandFly».</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">‏ميزة SandFly مفعَّلة. ويمكن إيقافها بالضغط مع الاستمرار على الشاشة بإصبعين لمدة ٥ ثوانٍ. لإيقاف عرض هذه الرسالة، أوقِف «إعدادات SandFly» &gt; «الإيقاف المؤقت والإيقاف» &gt; «عرض تعليمات لإيقاف SandFly».</string>
     <string name="tutorial_link">‏إعدادات SandFly &gt; المساعدة والملاحظات &gt; الدليل التوجيهي عن SandFly</string>
     <string name="tutorial_link_tts">‏\"إعدادات SandFly\" ثم \"المساعدة والملاحظات\" ثم \"الدليل التوجيهي عن SandFly\"</string>
   <string name="shortcut_add_to_clipboard">إضافة إلى الحافظة</string>

@@ -31,7 +31,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.dialog.WordSelectionDialog;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
@@ -143,7 +143,7 @@ public final class ContinuousCopy {
     }
   }
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final AccessibilityFocusMonitor focusMonitor;
   private final FocusActor focuser;
   private final FullScreenReadActor continuousReader;
@@ -187,7 +187,7 @@ public final class ContinuousCopy {
 
   @SuppressWarnings("deprecation") // SCREEN_DIM_WAKE_LOCK, as continuous reading uses.
   public ContinuousCopy(
-      TalkBackService service,
+      SandFlyService service,
       AccessibilityFocusMonitor focusMonitor,
       FocusActor focuser,
       FullScreenReadActor continuousReader) {
@@ -274,7 +274,7 @@ public final class ContinuousCopy {
 
   private void resume(Lines collected, AccessibilityNodeInfoCompat from, BitSet checked) {
     Pipeline.@Nullable FeedbackReturner feedback = pipeline;
-    if (feedback == null || isActive() || !TalkBackService.isServiceActive()) {
+    if (feedback == null || isActive() || !SandFlyService.isServiceActive()) {
       return;
     }
     checkedBefore = checked;
@@ -477,7 +477,7 @@ public final class ContinuousCopy {
         show,
         byUser);
     Pipeline.@Nullable FeedbackReturner feedback = pipeline;
-    if (!show || feedback == null || !TalkBackService.isServiceActive()) {
+    if (!show || feedback == null || !SandFlyService.isServiceActive()) {
       return;
     }
     if (collected.texts.isEmpty()) {

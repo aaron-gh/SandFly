@@ -20,7 +20,7 @@ import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator
@@ -39,7 +39,7 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class EditBufferUnContractedComposingTest {
-  private val speaker = TalkBackSpeaker { _, _, _ -> }
+  private val speaker = SandFlySpeaker { _, _, _ -> }
   private val buffer =
     object : EditBufferUnContracted(RuntimeEnvironment.getApplication(), POLISH, speaker) {}
 

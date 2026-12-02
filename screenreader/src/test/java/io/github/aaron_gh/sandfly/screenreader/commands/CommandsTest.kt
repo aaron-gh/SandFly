@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.commands
 import android.content.Context
 import android.content.pm.PackageManager
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
 import io.github.aaron_gh.sandfly.screenreader.recognition.RecognitionMode
@@ -196,9 +196,9 @@ class CommandsTest {
 
   @Test
   fun keyboardOnlyCommandsRunTheirKeyboardAction() {
-    val value = Commands.keyboardValue(context, TalkBackPhysicalKeyboardShortcut.SHOW_HEADING_LIST)
+    val value = Commands.keyboardValue(context, SandFlyPhysicalKeyboardShortcut.SHOW_HEADING_LIST)
     assertEquals(
-      TalkBackPhysicalKeyboardShortcut.SHOW_HEADING_LIST,
+      SandFlyPhysicalKeyboardShortcut.SHOW_HEADING_LIST,
       Commands.keyboardActionOf(context, value),
     )
     assertNotNull(Commands.find(context, value))
@@ -206,7 +206,7 @@ class CommandsTest {
 
   @Test
   fun openKeyboardShortcutsSettingsKeepsItsOldValue() {
-    val key = TalkBackPhysicalKeyboardShortcut.OPEN_MANAGE_KEYBOARD_SHORTCUTS
+    val key = SandFlyPhysicalKeyboardShortcut.OPEN_MANAGE_KEYBOARD_SHORTCUTS
     val label = "Open keyboard shortcuts settings"
     assertEquals(label, Commands.label(context, Commands.keyboardValue(context, key)))
     assertEquals(key, Commands.keyboardActionOf(context, Commands.KEYBOARD_PREFIX))
@@ -216,9 +216,9 @@ class CommandsTest {
   @Test
   fun gestureCommandsKeepTheirKeyboardAction() {
     val next = Commands.find(context, context.getString(R.string.shortcut_value_next))
-    assertEquals(TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT_DEFAULT, next?.keyboardAction)
+    assertEquals(SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_DEFAULT, next?.keyboardAction)
     val heading = Commands.find(context, "NEXT_HEADING")
-    assertEquals(TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT_HEADING, heading?.keyboardAction)
+    assertEquals(SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_HEADING, heading?.keyboardAction)
   }
 
   @Test
@@ -243,11 +243,11 @@ class CommandsTest {
   fun keyboardActionsRunTheCommandThatHasThem() {
     assertEquals(
       context.getString(R.string.shortcut_value_next),
-      Commands.valueOfKeyboardAction(context, TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT_DEFAULT),
+      Commands.valueOfKeyboardAction(context, SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_DEFAULT),
     )
     assertEquals(
-      Commands.keyboardValue(context, TalkBackPhysicalKeyboardShortcut.NAVIGATE_BELOW),
-      Commands.valueOfKeyboardAction(context, TalkBackPhysicalKeyboardShortcut.NAVIGATE_BELOW),
+      Commands.keyboardValue(context, SandFlyPhysicalKeyboardShortcut.NAVIGATE_BELOW),
+      Commands.valueOfKeyboardAction(context, SandFlyPhysicalKeyboardShortcut.NAVIGATE_BELOW),
     )
   }
 

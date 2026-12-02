@@ -38,13 +38,13 @@ class NavigationGestureActionsTest {
   fun valuesDoNotReuseTalkBackShortcutValues() {
     // Gesture preferences store the value, so sharing one with a TalkBack action would run both.
     val xml = File("src/main/res/values/donottranslate.xml").readText()
-    val talkBackValues =
+    val sandFlyValues =
       Regex("""<string name="shortcut_value_[^"]*"[^>]*>([^<]*)</string>""")
         .findAll(xml)
         .map { it.groupValues[1] }
         .toSet()
-    assertTrue(talkBackValues.contains("NEXT"))
-    assertEquals(emptySet<String>(), actions.map { it.value }.toSet() intersect talkBackValues)
+    assertTrue(sandFlyValues.contains("NEXT"))
+    assertEquals(emptySet<String>(), actions.map { it.value }.toSet() intersect sandFlyValues)
   }
 
   @Test

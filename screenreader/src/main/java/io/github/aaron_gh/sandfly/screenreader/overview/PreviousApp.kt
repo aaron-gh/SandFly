@@ -24,7 +24,7 @@ import android.os.SystemClock
 import androidx.annotation.StringRes
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
@@ -139,7 +139,7 @@ object PreviousApp {
     handler.postDelayed(
       {
         secondRecentsPending = false
-        TalkBackService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
+        SandFlyService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
       },
       RECENTS_INTERVAL_MS,
     )
@@ -147,10 +147,10 @@ object PreviousApp {
   }
 
   private fun say(@StringRes text: Int) {
-    val talkBack = TalkBackService.getInstance() ?: return
-    talkBack.feedbackReturner?.returnFeedback(
+    val sandFly = SandFlyService.getInstance() ?: return
+    sandFly.feedbackReturner?.returnFeedback(
       EVENT_ID_UNTRACKED,
-      Feedback.requestedSpeech(talkBack.getString(text)),
+      Feedback.requestedSpeech(sandFly.getString(text)),
     )
   }
 }

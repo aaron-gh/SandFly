@@ -37,7 +37,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelFiles
 import io.github.aaron_gh.sandfly.screenreader.dictation.DictationSettings.Recognition
 import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.Model
 import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.State
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 
@@ -45,7 +45,7 @@ import java.util.Locale
  * Dictation settings: how speech is recognized, the Whisper and GigaAM models for recognition on
  * the phone, and the AI service that corrects dictation.
  */
-class DictationFragment : TalkbackBaseFragment(R.xml.dictation_preferences) {
+class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
   private lateinit var prefs: SharedPreferences
   private lateinit var models: WhisperModels
   private lateinit var recognitionPref: Preference

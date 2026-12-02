@@ -23,9 +23,9 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.SAV
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.SILENCE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.UNSILENCE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition.Action.START_LISTENING;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_ATTEMPT;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_ENGINE_ERROR;
-import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TIMEOUT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_ATTEMPT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_ENGINE_ERROR;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.VOICE_COMMAND_TIMEOUT;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
@@ -35,8 +35,8 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.ShowToast;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
 import io.github.aaron_gh.sandfly.screenreader.training.VoiceCommandHelpInitiator;
 import io.github.aaron_gh.sandfly.screenreader.utils.SpeechRecognizerPerformer;
@@ -57,8 +57,8 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
   static final int RECOGNITION_SPEECH_DELAY_MS = 100;
   public static final int TURN_OFF_RECOGNITION_DELAY_MS = 10000;
   private VoiceCommandDialog voiceCommandDialog;
-  private final Context talkbackContext;
-  private final TalkBackAnalytics analytics;
+  private final Context sandflyContext;
+  private final SandFlyAnalytics analytics;
   private Pipeline.FeedbackReturner pipeline;
 
   private final VoiceCommandProcessor voiceCommandProcessor;
@@ -103,9 +103,9 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
     LogUtils.v(TAG, "eventToFeedback id = %d", eventId);
     switch (eventId) {
       case EVENT_PLATFORM_NOT_SUPPORT ->
-          speak(talkbackContext.getString(R.string.voice_commands_no_action));
+          speak(sandflyContext.getString(R.string.voice_commands_no_action));
       case EVENT_OPERATION_FORBIDDEN_DURING_SUW ->
-          speak(talkbackContext.getString(R.string.voice_commands_during_setup_hint));
+          speak(sandflyContext.getString(R.string.voice_commands_during_setup_hint));
       case EVENT_DIALOG_CONFIRM ->
           pipeline.returnFeedback(
               EVENT_ID_UNTRACKED,
@@ -116,7 +116,7 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
               EVENT_ID_UNTRACKED,
               Feedback.showToast(
                   ShowToast.Action.SHOW,
-                  talkbackContext.getString(R.string.voice_commands_no_mic_permissions),
+                  sandflyContext.getString(R.string.voice_commands_no_mic_permissions),
                   true));
       case EVENT_START_LISTENING -> {
         pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(SILENCE));
@@ -129,7 +129,7 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
               EVENT_ID_UNTRACKED,
               Feedback.showToast(
                   ShowToast.Action.SHOW,
-                  talkbackContext.getString(R.string.voice_commands_no_voice_recognition_ability),
+                  sandflyContext.getString(R.string.voice_commands_no_voice_recognition_ability),
                   false));
       default -> LogUtils.e(TAG, "Unrecognized event caught.");
     }
@@ -140,20 +140,20 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
     LogUtils.d(TAG, "errorCallback with error: %d", error);
     switch (error) {
       case ERROR_INSUFFICIENT_PERMISSIONS ->
-          speakDelayed(talkbackContext, R.string.voice_commands_no_mic_permissions);
+          speakDelayed(sandflyContext, R.string.voice_commands_no_mic_permissions);
       case ERROR_RECOGNIZER_BUSY ->
-          speakDelayed(talkbackContext, R.string.voice_commands_many_requests);
+          speakDelayed(sandflyContext, R.string.voice_commands_many_requests);
       case ERROR_NO_MATCH ->
           speakDelayed(
-              talkbackContext.getString(
+              sandflyContext.getString(
                   R.string.voice_commands_partial_result,
-                  talkbackContext.getString(R.string.title_pref_help)));
+                  sandflyContext.getString(R.string.title_pref_help)));
       case ERROR_SPEECH_TIMEOUT ->
           speakDelayed(
-              talkbackContext.getString(
+              sandflyContext.getString(
                   R.string.voice_commands_timeout,
-                  talkbackContext.getString(R.string.title_pref_help)));
-      default -> speakDelayed(talkbackContext, R.string.voice_commands_error);
+                  sandflyContext.getString(R.string.title_pref_help)));
+      default -> speakDelayed(sandflyContext, R.string.voice_commands_error);
     }
     analytics.onVoiceCommandEvent(
         error == ERROR_SPEECH_TIMEOUT ? VOICE_COMMAND_TIMEOUT : VOICE_COMMAND_ENGINE_ERROR);
@@ -164,18 +164,18 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
   public VoiceCommandActor(
       Context context,
       VoiceCommandProcessor voiceCommandProcessor,
-      TalkBackAnalytics analytics,
+      SandFlyAnalytics analytics,
       SpeechRecognizerPerformer speechRecognizerPerformer) {
-    talkbackContext = context;
+    sandflyContext = context;
     this.voiceCommandProcessor = voiceCommandProcessor;
     this.analytics = analytics;
     this.speechRecognizerPerformer = speechRecognizerPerformer;
     engine =
-        context instanceof TalkBackService talkBackService
-            ? new VoiceCommandEngine(talkBackService, voiceCommandProcessor)
+        context instanceof SandFlyService sandFlyService
+            ? new VoiceCommandEngine(sandFlyService, voiceCommandProcessor)
             : null;
     voiceEditing =
-        context instanceof TalkBackService service
+        context instanceof SandFlyService service
             ? new VoiceEditing(service, voiceCommandProcessor)
             : null;
     speechRecognizerPerformer.setListener(this);
@@ -184,7 +184,7 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
 
   public void setPipeline(Pipeline.FeedbackReturner pipeline) {
     this.pipeline = pipeline;
-    voiceCommandDialog = new VoiceCommandDialog(talkbackContext, pipeline);
+    voiceCommandDialog = new VoiceCommandDialog(sandflyContext, pipeline);
   }
 
   /**
@@ -204,13 +204,13 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
   }
 
   public void startListeningIfScreenNotLocked(boolean checkDialog, String nodeMenuShortcut) {
-    if (ScreenMonitor.isDeviceLocked(talkbackContext)) {
+    if (ScreenMonitor.isDeviceLocked(sandflyContext)) {
       // Names where to assign a gesture when none opens the Backtalk menu.
       String menuGesture =
           TextUtils.isEmpty(nodeMenuShortcut)
-              ? GestureHints.gestureSettingsPath(talkbackContext)
-              : GestureHints.lowerCaseFirst(talkbackContext, nodeMenuShortcut);
-      speak(talkbackContext.getString(R.string.voice_command_screen_locked_hint, menuGesture));
+              ? GestureHints.gestureSettingsPath(sandflyContext)
+              : GestureHints.lowerCaseFirst(sandflyContext, nodeMenuShortcut);
+      speak(sandflyContext.getString(R.string.voice_command_screen_locked_hint, menuGesture));
     } else {
       pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(SAVE_LAST));
       getSpeechPermissionAndListen(checkDialog);
@@ -230,8 +230,8 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
 
   /** Starts the activity of voice command help pages. */
   public void showCommandsHelpPage() {
-    talkbackContext.startActivity(
-        VoiceCommandHelpInitiator.createVoiceCommandHelpIntent(talkbackContext));
+    sandflyContext.startActivity(
+        VoiceCommandHelpInitiator.createVoiceCommandHelpIntent(sandflyContext));
   }
 
   // TODO: Remove this once the bug is resolved.

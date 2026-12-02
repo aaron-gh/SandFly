@@ -27,9 +27,9 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 
-abstract class ScriptScreenFragment : TalkbackBaseFragment(), ScriptStore.Listener {
+abstract class ScriptScreenFragment : SandFlyBaseFragment(), ScriptStore.Listener {
   protected val store: ScriptStore by lazy { ScriptStore.get(requireContext()) }
   protected val scriptId: String by lazy { requireArguments().getString(ARG_ID).orEmpty() }
   private var shown: Any? = null

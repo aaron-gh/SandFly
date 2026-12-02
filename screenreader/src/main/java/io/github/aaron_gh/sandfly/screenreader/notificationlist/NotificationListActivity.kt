@@ -51,7 +51,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickSettingsActivity
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -140,7 +140,7 @@ class NotificationListActivity : AppCompatActivity(), NotificationList.Listener 
     quickSettings =
       button(R.string.notification_list_quick_settings) {
         if (!QuickSettingsActivity.openInsteadOfSystem(this)) {
-          TalkBackService.getInstance()
+          SandFlyService.getInstance()
             ?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS)
         }
         finish()

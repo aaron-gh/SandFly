@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Kur SandFly është aktiv, ai të jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa shikuar në ekran. Kjo mund të jetë e dobishme për personat e verbër ose me vështirësi në shikim.\n\nPër të naviguar duke përdorur SandFly:\n• Rrëshqit shpejt djathtas ose majtas për të lëvizur mes artikujve\n• Trokit dy herë për të aktivizuar një artikull\n• Zvarrit dy gishta për të lëvizur\n\nPër të çaktivizuar SandFly:\n• Trokit çelësin. Do të shohësh një kontur. Trokit dy herë çelësin.\n• Te mesazhi i konfirmimit, trokit \"Në rregull\". Më pas trokit dy herë \"Në rregull\".</string>
-  <string name="talkback_service_html_description"><![CDATA[Kur SandFly është aktiv, ai të jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa shikuar në ekran. SandFly është i synuar për situata ku njerëzit kanë vështirësi në shikimin e ekranit.<br><br><b>Si të përdorësh SandFly</b><br>• Rrëshqit shpejt djathtas ose majtas për të lëvizur mes artikujve<br>• Trokit dy herë për të aktivizuar një artikull<br>• Zvarrit 2 gishta për të lëvizur në ekran<br><b>Si të çaktivizosh SandFly</b><br>1. Te \"Cilësimet\", trokit <b>Përdor SandFly</b>. Aty do të ketë një kontur. Trokite atë dy herë.<br>2. Në mesazhin e konfirmimit, trokit <b>Ndalo</b>. Aty do të ketë një kontur. Trokite atë dy herë.]]></string>
-  <string name="talkback_service_summary">Përdor një lexues ekrani për t\'i dëgjuar artikujt të lexuar me zë</string>
-  <string name="talkback_preferences_title">Cilësimet e SandFly</string>
+  <string name="sandfly_service_description">Kur SandFly është aktiv, ai të jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa shikuar në ekran. Kjo mund të jetë e dobishme për personat e verbër ose me vështirësi në shikim.\n\nPër të naviguar duke përdorur SandFly:\n• Rrëshqit shpejt djathtas ose majtas për të lëvizur mes artikujve\n• Trokit dy herë për të aktivizuar një artikull\n• Zvarrit dy gishta për të lëvizur\n\nPër të çaktivizuar SandFly:\n• Trokit çelësin. Do të shohësh një kontur. Trokit dy herë çelësin.\n• Te mesazhi i konfirmimit, trokit \"Në rregull\". Më pas trokit dy herë \"Në rregull\".</string>
+  <string name="sandfly_service_html_description"><![CDATA[Kur SandFly është aktiv, ai të jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa shikuar në ekran. SandFly është i synuar për situata ku njerëzit kanë vështirësi në shikimin e ekranit.<br><br><b>Si të përdorësh SandFly</b><br>• Rrëshqit shpejt djathtas ose majtas për të lëvizur mes artikujve<br>• Trokit dy herë për të aktivizuar një artikull<br>• Zvarrit 2 gishta për të lëvizur në ekran<br><b>Si të çaktivizosh SandFly</b><br>1. Te \"Cilësimet\", trokit <b>Përdor SandFly</b>. Aty do të ketë një kontur. Trokite atë dy herë.<br>2. Në mesazhin e konfirmimit, trokit <b>Ndalo</b>. Aty do të ketë një kontur. Trokite atë dy herë.]]></string>
+  <string name="sandfly_service_summary">Përdor një lexues ekrani për t\'i dëgjuar artikujt të lexuar me zë</string>
+  <string name="sandfly_preferences_title">Cilësimet e SandFly</string>
   <string name="tts_preferences_title">Tekst në ligjërim</string>
   <string name="language_options">Gjuhët</string>
   <string name="spoken_language">Gjuha e folur</string>
   <string name="actions">Veprimet</string>
   <string name="system_actions">Veprimet e sistemit</string>
-  <string name="talkback_preferences_subtitle">Versioni %1$s</string>
+  <string name="sandfly_preferences_subtitle">Versioni %1$s</string>
   <string name="label_manager_summary_title">Menaxho etiketat e personalizuara</string>
   <string name="label_manager_package_title">Menaxho etiketat për %1$s</string>
   <string name="manage_label">Menaxho etiketën</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Cilësimet e përparuara</string>
   <string name="title_pref_show_exit_watermark">Shfaq udhëzimet për çaktivizimin e SandFly</string>
   <string name="summary_pref_show_exit_watermark">Kur SandFly ndizet, shfaqet si fiket</string>
-  <string name="talkback_exit_watermark_text">SandFly është aktiv. Mbaj 2 gishta në ekran për 5 sekonda për ta çaktivizuar. Për të ndaluar shfaqjen e këtij mesazhi, trokit me 3 gishta për të hapur menynë e SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Shfaqja e banderolës tregon se SandFly është aktiv. Për të çaktivizuar SandFly, mbaj 2 gishta mbi ekran për 5 sekonda. Për ta hequr këtë banderolë, shko te cilësimet e SandFly.</string>
+  <string name="sandfly_exit_watermark_text">SandFly është aktiv. Mbaj 2 gishta në ekran për 5 sekonda për ta çaktivizuar. Për të ndaluar shfaqjen e këtij mesazhi, trokit me 3 gishta për të hapur menynë e SandFly.</string>
+  <string name="sandfly_exit_watermark_hint_text">Shfaqja e banderolës tregon se SandFly është aktiv. Për të çaktivizuar SandFly, mbaj 2 gishta mbi ekran për 5 sekonda. Për ta hequr këtë banderolë, shko te cilësimet e SandFly.</string>
   <string name="reset_gesture_settings_title">Rivendos cilësimet e gjesteve</string>
   <string name="one_finger_gestures_title">1 gisht</string>
   <string name="one_finger_back_forth_gestures_title">1 gisht para e prapa</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Shfaq listën e lidhjeve</string>
   <string name="keycombo_menu_other_show_control_list">Shfaq listën e kontrolleve</string>
   <string name="keycombo_menu_other_show_table_list">Shfaq listën e tabelave</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Shfaq menynë e SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Shfaq menynë e SandFly</string>
   <string name="keycombo_menu_other_custom_actions">Trego veprimet</string>
   <string name="keycombo_menu_other_language_options">Shfaq gjuhët e instaluara</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Kopjo frazën e fundit të shqiptuar</string>
   <string name="keycombo_menu_other_open_tts_settings">Hap cilësimet e \"tekstit-në-ligjërim\"</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Hap cilësimet e SandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Hap cilësimet e SandFly</string>
   <string name="keycombo_menu_other_report_issue">Dërgo komente</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Ndrysho jehonën e të shkruarit</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Shfaq listën e shkurtoreve të tastierës</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Renditja e detajeve të artikullit</string>
   <string name="pref_time_feedback_format_title">Formati i orës</string>
   <string name="title_pref_latency_reduction">Redukto vonesën</string>
-  <string name="talkback_latency_reduction_summary">Bëje që SandFly të përgjigjet më shpejt pasi të prekësh ekranin</string>
+  <string name="sandfly_latency_reduction_summary">Bëje që SandFly të përgjigjet më shpejt pasi të prekësh ekranin</string>
   <string name="summary_pref_intonation">Lexo shkronjat e fshira me zë me ton më të lartë</string>
   <string name="title_pref_brailledisplay">Ekrani breil</string>
   <string name="title_pref_brailleime">Tastiera breil</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Vonesa e fokusit për të shkruar</string>
   <string name="message_pref_touch_explore_latency">Një vonesë më e shkurtër bën që SandFly të flasë më shpejt pasi prekni tastierën.\n\nZgjidhni një vonesë</string>
   <string name="title_pref_touch_focus_timeout">Vonesa e fokusit</string>
-  <string name="title_pref_talkback_gesture_detection">Menaxho gjestet në SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Çaktivizo SandFly dhe aktivizoje atë sërish për të aktivizuar këtë cilësim.</string>
+  <string name="title_pref_sandfly_gesture_detection">Menaxho gjestet në SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Çaktivizo SandFly dhe aktivizoje atë sërish për të aktivizuar këtë cilësim.</string>
   <string name="title_pref_auto_image_captioning">Përshkrimet automatike</string>
   <string name="title_pref_gemini_settings">Cilësimet e Gemini</string>
   <string name="title_pref_gemini_enabled">Komandat zanore të Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Njoftimet</string>
   <string name="shortcut_quick_settings">Cilësimet e shpejta</string>
   <string name="shortcut_show_custom_actions">Shfaq veprimet e personalizuara</string>
-  <string name="shortcut_talkback_breakout">Hap menynë e SandFly</string>
+  <string name="shortcut_sandfly_breakout">Hap menynë e SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">Vendos në pauzë ose vazhdo të folurën</string>
   <string name="shortcut_toggle_voice_feedback">Aktivizo ose çaktivizo ligjërimin</string>
   <string name="shortcut_read_from_top">Lexo nga kreu</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktivizo</string>
   <string name="shortcut_perform_double_click_action">Kliko dy herë</string>
   <string name="shortcut_perform_long_click_action">Prek dhe mbaj të shtypur</string>
-  <string name="talkback_menu_title">Menyja e SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Ofrohen më shumë opsione menyje kur përfundon konfigurimin ose shkyç pajisjen</string>
-  <string name="talkback_menu_title_content_description">Menyja e SandFly. Rrëshqit djathtas për të eksploruar opsionet në menynë e SandFly.\n\nPër t\'u kthyer tek udhëzuesi, përdor 2 gishta për të rrëshqitur matjas ose djathtas nga skaji i ekranit.</string>
+  <string name="sandfly_menu_title">Menyja e SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Ofrohen më shumë opsione menyje kur përfundon konfigurimin ose shkyç pajisjen</string>
+  <string name="sandfly_menu_title_content_description">Menyja e SandFly. Rrëshqit djathtas për të eksploruar opsionet në menynë e SandFly.\n\nPër t\'u kthyer tek udhëzuesi, përdor 2 gishta për të rrëshqitur matjas ose djathtas nga skaji i ekranit.</string>
   <string name="shortcut_show_language_options">Ndrysho gjuhën e folur</string>
   <string name="shortcut_select_next_setting">Kontrolli tjetër i leximit</string>
   <string name="shortcut_select_previous_setting">Kontrolli i mëparshëm i leximit</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Kërkimi i ekranit</string>
   <string name="title_show_voice_commands">Komandat zanore</string>
   <string name="title_show_keyboard_shortcuts">Shkurtoret e tastierës</string>
-  <string name="talkback_show_talkback_settings">Cilësimet e SandFly</string>
+  <string name="sandfly_show_sandfly_settings">Cilësimet e SandFly</string>
   <string name="title_show_braille_display_settings">Cilësimet e ekranit breil</string>
   <string name="title_granularity_default">Navigimi i parazgjedhur</string>
   <string name="title_action_dismiss">Hiqe</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Fshihe ekranin në mënyrë që ai të mos jetë i dukshëm për të tjerët në vende publike. Pasi ta fshehësh, ktheje atë sërish në gjendjen normale.</string>
   <string name="summary_control_speak_time">Ndrysho nëse ora lexohet me zë kur aktivizon ekranin</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Hap listën e shkurtoreve të tastierës</string>
-  <string name="summary_talkback_preferences">Hap cilësimet e SandFly</string>
+  <string name="summary_sandfly_preferences">Hap cilësimet e SandFly</string>
   <string name="summary_braile_display_preferences">Hap cilësimet e ekranit breil</string>
   <string name="summary_system_actions">Shko te \"Të gjitha aplikacionet\" dhe \"Cilësimet e shpejta\"</string>
   <string name="summary_tts_settings">Hap cilësimet e \"tekstit në ligjërim\"</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Një vonesë më e shkurtër bën që SandFly të flasë më shpejt pasi të keni prekur ekranin</string>
   <string name="message_pref_typing_method_prefix">Për vonesën më të ulët kur shkruan, zgjidh \"Mbaj gishtin për të zgjedhur një tast çfarëdo dhe më pas ngrije\"</string>
   <string name="message_pref_typing_method_postfix">Gjithashtu, mund të përdorësh trokitjen e ndarë për të shkruar në çdo kohë. Për ta bërë këtë, mbaj një gisht për të zgjedhur një tast çfarëdo dhe përdor një gisht tjetër për të trokitur në ekran.</string>
-  <string name="title_pref_talkback_speech_rate">Shpejtësia e të folurit</string>
+  <string name="title_pref_sandfly_speech_rate">Shpejtësia e të folurit</string>
   <string name="title_pref_selector_adjustable_widget_slider">Rregullo rrëshqitësin</string>
   <string name="title_pref_selector_typo_granularity">Korrigjo</string>
   <string name="hint_no_typo_found">Nuk u gjet asnjë gabim drejtshkrimor.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Kërko te lidhjet</string>
   <string name="screen_search_hint_type_search_controls">Kërko te kontrollet</string>
   <string name="screen_search_hint_type_search_tables">Kërko te tabelat</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Kanali i njoftimeve i SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Kanali i njoftimeve i SandFly</string>
   <string name="speech_pitch_maximum">Tonaliteti më i lartë i ligjërimit</string>
   <string name="speech_pitch_minimum">Tonaliteti më i ulët i ligjërimit</string>
   <string name="reset_speech_rate_and_pitch">Rivendos shpejtësinë e të folurës dhe intonacionin</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Lëviz nëpër ekran duke përdorur butonin e drejtimit në formë rrethore në krye të telekomandës. Për të zgjedhur, shtyp qendrën e butonit të drejtimit në krye të telekomandës.\n\nNë rreshtin e dytë në të majtë gjendet butoni \"prapa\". Në të djathtë gjendet butoni i \"Asistentit\" me zë.\n\nNë rreshtin e tretë në të majtë gjendet butoni \"kreu\". Në të djathtë është butoni i heqjes së zërit.\n\nNë rreshtin e katërt në të majtë gjendet shkurtorja e YouTube. Në të djathtë është shkurtorja e Netflix.\n\nNë rreshtin e fundit gjenden dy butona të vegjël. Butoni i majtë është butoni i energjisë. Butoni i djathtë do të hapë menynë e hyrjes së televizorit.\n\nButonat e volumit gjenden në anën e djathtë të telekomandës.\n\n Shtyp \"Zgjidh\" për të vazhduar.</string>
   <string name="tv_training_shortcut_step_title">Shkurtorja e SandFly</string>
   <string name="tv_training_shortcut_step_summary">Për t\'u qasur te shkurtorja e SandFly, shtyp në të njëjtën kohë butonat \"poshtë\" dhe \"prapa\" dhe mbaji shtypur për 3 sekonda. Kjo do ta aktivizojë ose çaktivizojë SandFly.\n\nGjithashtu, mund të kesh qasje te kjo shkurtore nëpërmjet cilësimeve të televizorit.\n\nShtyp \"Zgjidh\" për të vazhduar.</string>
-  <string name="new_feature_in_talkback_title">Veçoritë e reja në SandFly</string>
+  <string name="new_feature_in_sandfly_title">Veçoritë e reja në SandFly</string>
   <string name="exit_tutorial_title">E përfundove shqyrtimin?</string>
   <string name="exit_tutorial_content">Mund të rikthehesh tek udhëzuesi në çdo kohë te cilësimet e SandFly.</string>
   <string name="exit_onboarding_content">Mund të kthehesh dhe të rishikosh veçoritë e reja në çdo kohë te cilësimet e SandFly.</string>
   <string name="keep_reviewing_tutorial_button">Vazhdo shqyrtimin</string>
-  <string name="welcome_to_updated_talkback_title">Mirë se vjen në versionin e përditësuar të SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Mirë se vjen në versionin e përditësuar të SandFly</string>
   <string name="navigation_heading">Navigimi</string>
   <string name="setting_selector_heading">Kontrollet e leximit</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Për ta vendosur në pauzë ose për ta luajtur median në një aplikacion videoje ose muzike, trokit dy herë me 2 gishta. Provoje tani.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Trokit për të mësuar se si ta përdorësh SandFly më shpejt me gjestet e reja.</string>
   <string name="dump_node_tree_description">Pema e nyjave është printuar tek evidencat.</string>
   <string name="report_gesture_description">Këtu janë gjestet e kryera së fundi. Raporto se cili gjest është gabim dhe çfarë pritet.</string>
-  <string name="update_welcome_talkback_16.1">Ky përditësim i SandFly prezanton mbështetjen për \"Përshkruaj ekranin\" në më shumë gjuhë dhe përmirësime të tjera të cilësisë që e bëjnë më të lehtë përdorimin e SandFly.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te cilësimet e SandFly &gt; Veçoritë e reja në SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Ky përditësim i SandFly prezanton mbështetjen për \"Përshkruaj ekranin\" në më shumë gjuhë dhe përmirësime të tjera të cilësisë që e bëjnë më të lehtë përdorimin e SandFly.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te cilësimet e SandFly dhe më pas te \"Veçoritë e reja në SandFly\".</string>
+  <string name="update_welcome_sandfly_16.1">Ky përditësim i SandFly prezanton mbështetjen për \"Përshkruaj ekranin\" në më shumë gjuhë dhe përmirësime të tjera të cilësisë që e bëjnë më të lehtë përdorimin e SandFly.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te cilësimet e SandFly &gt; Veçoritë e reja në SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Ky përditësim i SandFly prezanton mbështetjen për \"Përshkruaj ekranin\" në më shumë gjuhë dhe përmirësime të tjera të cilësisë që e bëjnë më të lehtë përdorimin e SandFly.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te cilësimet e SandFly dhe më pas te \"Veçoritë e reja në SandFly\".</string>
   <string name="shortcut_for_dictation_title">Shkurtorja për shkrimin me zë</string>
   <string name="shortcut_for_dictation_content">Kur përdor Gboard, tani mund të përdorësh një trokitje dy herë me dy gishta për të filluar ose ndaluar shkrimin me zë.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Ngjyrat mund të përplasen, në një pamje plot gjallëri,
 &lt;br&gt;Nga &lt;font color=\"#db372d\"&gt;e kuqja e zjarrtë&lt;/font&gt; te butësia e tërheqjes &lt;font color=\"#128937\"&gt;të së gjelbrës në blertësi&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Ky përditësim i SandFly prezanton një \"Hartë të re të përmirësuar të tasteve\" për tastierat fizike, mbështetjen për njoftimet për formatimin e tekstit dhe një strukturë të ridizajnuar të cilësimeve, si dhe përmirësime të tjera për ta bërë SandFly më të lehtë për t\'u përdorur.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te Cilësimet e SandFly &gt; Veçoritë e reja në SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Ky përditësim i SandFly prezanton një \"Hartë të re të përmirësuar të tasteve\" për tastierat fizike, mbështetjen për njoftimet për formatimin e tekstit dhe një strukturë të ridizajnuar të cilësimeve, si dhe përmirësime të tjera për ta bërë SandFly më të lehtë për t\'u përdorur.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te \"Cilësimet e SandFly\" dhe më pas te \"Veçoritë e reja në SandFly\".</string>
+  <string name="update_welcome_sandfly_16.2">Ky përditësim i SandFly prezanton një \"Hartë të re të përmirësuar të tasteve\" për tastierat fizike, mbështetjen për njoftimet për formatimin e tekstit dhe një strukturë të ridizajnuar të cilësimeve, si dhe përmirësime të tjera për ta bërë SandFly më të lehtë për t\'u përdorur.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te Cilësimet e SandFly &gt; Veçoritë e reja në SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Ky përditësim i SandFly prezanton një \"Hartë të re të përmirësuar të tasteve\" për tastierat fizike, mbështetjen për njoftimet për formatimin e tekstit dhe një strukturë të ridizajnuar të cilësimeve, si dhe përmirësime të tjera për ta bërë SandFly më të lehtë për t\'u përdorur.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te \"Cilësimet e SandFly\" dhe më pas te \"Veçoritë e reja në SandFly\".</string>
   <string name="new_settings_layout_title">Struktura e re e cilësimeve</string>
   <string name="new_settings_layout_text">Grupet e cilësimeve janë përditësuar për ta bërë më të lehtë gjetjen e veçorive. Ofrohen gjithashtu kategori të reja cilësimesh, si p.sh. cilësimet e tastierës.</string>
   <string name="split_tap_everywhere_title">Përdor kudo trokitjen e ndarë</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Udhëzuesi i tastierës</string>
   <string name="keyboard_tutorial_text">SandFly tani përfshin një \"Udhëzues për tastierën\", të krijuar për të të ndihmuar të mësosh shkurtoret dhe komandat e tastierës për \"Hartën e përmirësuar të tasteve\" kur përdor një tastierë fizike. Për t\'u qasur tek udhëzuesi, navigo te: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Udhëzuesi</string>
-  <string name="welcome_to_talkback_title">Mirë se vjen në SandFly</string>
-  <string name="talkback_is_on">SandFly është aktiv</string>
-  <string name="talkback_turn_off_description">SandFly lexon me zë përmbajtje në ekranin tënd dhe ndryshon mënyrën se si funksionon navigimi në pajisjen tënde. Për ta çaktivizuar atë, trokit 2 herë te \"Çaktivizo SandFly\".</string>
-  <string name="turn_off_talkback">Çaktivizo SandFly</string>
+  <string name="welcome_to_sandfly_title">Mirë se vjen në SandFly</string>
+  <string name="sandfly_is_on">SandFly është aktiv</string>
+  <string name="sandfly_turn_off_description">SandFly lexon me zë përmbajtje në ekranin tënd dhe ndryshon mënyrën se si funksionon navigimi në pajisjen tënde. Për ta çaktivizuar atë, trokit 2 herë te \"Çaktivizo SandFly\".</string>
+  <string name="turn_off_sandfly">Çaktivizo SandFly</string>
   <string name="tap_again_to_turn_off">Trokit sërish për ta çaktivizuar</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly lexon me zë përmbajtje në ekranin tënd dhe ndryshon mënyrën se si funksionon navigimi në pajisjen tënde. Për ta çaktivizuar, zgjidh \"Çaktivizo SandFly\" ose trokit 2 herë tek ai.</string>
-  <string name="welcome_to_talkback_text">SandFly jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa parë në ekran. SandFly mund të jetë i dobishëm për njerëzit që kanë vështirësi në shikimin e ekranit. \n\nNëse dëshiron ta aktivizosh ose çaktivizosh shpejt SandFly duke përdorur tastet e volumit, mund të konfigurosh një shkurtore te \"Cilësimet e SandFly &gt; Shkurtorja e SandFly\".\n\nKur SandFly është aktiv, artikulli i fokusuar në ekran shqiptohet me zë.\n\nNëse rrëshqet shpejt djathtas do të kalohet tek artikulli tjetër dhe nëse rrëshqet shpejt majtas do të kalohet tek artikulli i mëparshëm.\n\nRrëshqit shpejt djathtas tani për të gjetur butonin tjetër.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa parë në ekran. SandFly mund të jetë i dobishëm për njerëzit që kanë vështirësi në shikimin e ekranit. \n\nNëse dëshiron ta aktivizosh ose çaktivizosh shpejt SandFly duke përdorur tastet e volumit, mund të konfigurosh një shkurtore te \"Cilësimet e SandFly dhe më pas te \"Shkurtorja e SandFly\".\n\nKur SandFly është aktiv, artikulli i fokusuar në ekran shqiptohet me zë.\n\nNëse rrëshqet shpejt djathtas do të kalohet tek artikulli tjetër dhe nëse rrëshqet shpejt majtas do të kalohet tek artikulli i mëparshëm.\n\nRrëshqit shpejt djathtas tani për të gjetur butonin tjetër.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Rrëshqit shpejt djathtas për të gjetur butonin tjetër</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly lexon me zë përmbajtje në ekranin tënd dhe ndryshon mënyrën se si funksionon navigimi në pajisjen tënde. Për ta çaktivizuar, zgjidh \"Çaktivizo SandFly\" ose trokit 2 herë tek ai.</string>
+  <string name="welcome_to_sandfly_text">SandFly jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa parë në ekran. SandFly mund të jetë i dobishëm për njerëzit që kanë vështirësi në shikimin e ekranit. \n\nNëse dëshiron ta aktivizosh ose çaktivizosh shpejt SandFly duke përdorur tastet e volumit, mund të konfigurosh një shkurtore te \"Cilësimet e SandFly &gt; Shkurtorja e SandFly\".\n\nKur SandFly është aktiv, artikulli i fokusuar në ekran shqiptohet me zë.\n\nNëse rrëshqet shpejt djathtas do të kalohet tek artikulli tjetër dhe nëse rrëshqet shpejt majtas do të kalohet tek artikulli i mëparshëm.\n\nRrëshqit shpejt djathtas tani për të gjetur butonin tjetër.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa parë në ekran. SandFly mund të jetë i dobishëm për njerëzit që kanë vështirësi në shikimin e ekranit. \n\nNëse dëshiron ta aktivizosh ose çaktivizosh shpejt SandFly duke përdorur tastet e volumit, mund të konfigurosh një shkurtore te \"Cilësimet e SandFly dhe më pas te \"Shkurtorja e SandFly\".\n\nKur SandFly është aktiv, artikulli i fokusuar në ekran shqiptohet me zë.\n\nNëse rrëshqet shpejt djathtas do të kalohet tek artikulli tjetër dhe nëse rrëshqet shpejt majtas do të kalohet tek artikulli i mëparshëm.\n\nRrëshqit shpejt djathtas tani për të gjetur butonin tjetër.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Rrëshqit shpejt djathtas për të gjetur butonin tjetër</string>
   <string name="explore_by_touch_title">Zvarrit gishtin për të eksploruar</string>
   <string name="explore_by_touch_text">Mund të fokusohesh gjithashtu te një artikull duke e zvarritur gishtin përgjatë ekranit.\n\nProvoje tani duke prekur ekranin dhe duke e zvarritur drejt këndit majtas poshtë derisa të gjesh butonin vijues.</string>
   <string name="scrolling_title">Lëviz duke rrëshqitur shpejt lart ose poshtë me 2 gishta</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Ndërkohë që e mban, shtyp butonin e ngritjes ose uljes së volumit në anë të pajisjes sate</string>
   <string name="adjusting_volume_tail">Do të dëgjosh volumin e ri të qasshmërisë pas disa sekondash.\n\nProvo të rregullosh volumin e qasshmërisë tani.</string>
   <string name="menus_title">Përdor menytë dhe kontrollet</string>
-  <string name="menus_talkback_menu_text">Menyja e SandFly përfshin cilësimet dhe kontrollet që mund të të duhen shpesh.\n\nHape tani menynë e SandFly duke e trokitur ekranin me 3 gishta.</string>
-  <string name="menus_talkback_menu_text_pre_r">Menyja e SandFly përfshin cilësimet dhe kontrollet që mund të të duhen shpesh.\n\nHape tani menynë e SandFly duke rrëshqitur shpejt poshtë, pastaj djathtas.</string>
+  <string name="menus_sandfly_menu_text">Menyja e SandFly përfshin cilësimet dhe kontrollet që mund të të duhen shpesh.\n\nHape tani menynë e SandFly duke e trokitur ekranin me 3 gishta.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Menyja e SandFly përfshin cilësimet dhe kontrollet që mund të të duhen shpesh.\n\nHape tani menynë e SandFly duke rrëshqitur shpejt poshtë, pastaj djathtas.</string>
   <string name="menus_selector_text">Këto shkurtore mund të të ndihmojnë të ndryshosh me shpejtësi cilësimet, si kalimin e navigimit tënd nga karakteret te fjalët ose ndryshimin e shpejtësisë së të folurit të SandFly.\n\nPër të ndryshuar me shpejtësi kontrollet e tua të leximit, rrëshqit shpejt majtas me 3 gishta ose rrëshqit shpejt djathtas me 3 gishta.\n\nMund ta personalizosh menynë e SandFly dhe kontrollet e tua të leximit më vonë te cilësimet e SandFly.</string>
   <string name="menus_selector_text_pre_r">Këto shkurtore mund të të ndihmojnë të ndryshosh me shpejtësi cilësimet, si kalimin e navigimit tënd nga karakteret te fjalët ose ndryshimin e shpejtësisë së të folurit të SandFly.\n\nPër të ndryshuar me shpejtësi kontrollet e tua të leximit, rrëshqit shpejt poshtë dhe më pas përsëri lart.\n\nMund ta personalizosh menynë e SandFly dhe kontrollet e tua të leximit më vonë te cilësimet e SandFly.</string>
   <string name="all_set_title">Gati!</string>
   <string name="all_set_text">Tani je gati për të përdorur SandFly.\n\nVazhdo të mësosh rreth temave të tjera tani ose rishikoje këtë informacion në çdo moment te cilësimet e SandFly.</string>
-  <string name="talkback_tutorial_text">Rrëshqit shpejt djathtas për të zgjedhur një temë. Për përvojën më të mirë, aktivizo SandFly para se të fillosh.</string>
+  <string name="sandfly_tutorial_text">Rrëshqit shpejt djathtas për të zgjedhur një temë. Për përvojën më të mirë, aktivizo SandFly para se të fillosh.</string>
   <string name="basic_navigation_link_text">Navigimi bazë</string>
   <string name="basic_navigation_link_subtext">Kalo nga një artikull te tjetri, lëviz, përdor menytë etj.</string>
   <string name="text_editing_link_text">Redaktimi i tekstit</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Butoni 3</string>
   <string name="button_4">Butoni 4</string>
   <string name="activated_view">U aktivizua: %1$s</string>
-  <string name="talkback_inactive_title">SandFly është joaktiv</string>
-  <string name="talkback_inactive_warning_message">Ky udhëzues funksionon më mirë me SandFly të aktivizuar. Mund ta ndryshosh këtë te \"Cilësimet\".\n\nNëse vazhdon me SandFly të çaktivizuar, një pjesë e udhëzuesit mund të mos funksionojë siç pritet.</string>
+  <string name="sandfly_inactive_title">SandFly është joaktiv</string>
+  <string name="sandfly_inactive_warning_message">Ky udhëzues funksionon më mirë me SandFly të aktivizuar. Mund ta ndryshosh këtë te \"Cilësimet\".\n\nNëse vazhdon me SandFly të çaktivizuar, një pjesë e udhëzuesit mund të mos funksionojë siç pritet.</string>
   <string name="do_not_show_again_check_box">Mos e shfaq më këtë</string>
-  <string name="talkback_inactive_warning_positive_button">Vazhdo sidoqoftë</string>
-  <string name="talkback_inactive_go_to_settings_button">Shko te \"Cilësimet\"</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Qëndro në udhëzues</string>
-  <string name="talkback_inactive_exit_tutorial_button">Dil nga udhëzuesi</string>
-  <string name="talkback_inactive_not_now_button">Jo tani</string>
-  <string name="talkback_inactive_message_practice_gestures">Për të praktikuar gjestet, në fillim aktivizo SandFly</string>
-  <string name="talkback_inactive_message_image_description">Për të provuar të marrësh përshkrimet e imazheve, në fillim aktivizo SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Mbyll udhëzuesin</string>
+  <string name="sandfly_inactive_warning_positive_button">Vazhdo sidoqoftë</string>
+  <string name="sandfly_inactive_go_to_settings_button">Shko te \"Cilësimet\"</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Qëndro në udhëzues</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Dil nga udhëzuesi</string>
+  <string name="sandfly_inactive_not_now_button">Jo tani</string>
+  <string name="sandfly_inactive_message_practice_gestures">Për të praktikuar gjestet, në fillim aktivizo SandFly</string>
+  <string name="sandfly_inactive_message_image_description">Për të provuar të marrësh përshkrimet e imazheve, në fillim aktivizo SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Mbyll udhëzuesin</string>
   <string name="wear_training_welcome_paragraph">Kur SandFly është aktiv, artikulli i fokusuar në ekran shqiptohet me zë.\n\nRrëshqitja shpejt djathtas të çon tek artikulli i ardhshëm. Rrëshqitja shpejt majtas të çon tek artikulli i mëparshëm.\n\nRrëshqit shpejt djathtas tani derisa të gjesh butonin tjetër.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Rrëshqit shpejt lart ose poshtë me %1$d gishta.</string>
   <string name="wear_training_go_back_title">Kthehu prapa</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Rrëshqit shpejt djathtas dhe më pas lart</string>
   <string name="wear_training_volume_down_title">Ul volumin</string>
   <string name="wear_training_volume_down_text">Rrëshqit shpejt djathtas dhe më pas poshtë</string>
-  <string name="wear_training_open_talkback_menu_title">Hap menynë e SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">Për të hapur cilësimet dhe kontrollet që mund të të duhen shpesh, rrëshqit poshtë dhe më pas djathtas</string>
+  <string name="wear_training_open_sandfly_menu_title">Hap menynë e SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">Për të hapur cilësimet dhe kontrollet që mund të të duhen shpesh, rrëshqit poshtë dhe më pas djathtas</string>
   <string name="wear_training_typing_title">Të shkruarit</string>
   <string name="wear_training_typing_text1">Për të shkruar me anë të tastierës, lëvize gishtin nëpër tastierë. Kur të dëgjosh shkronjën që dëshiron të shkruash, ngrije gishtin.</string>
   <string name="wear_training_typing_text2">Për ta fshehur tastierën dhe për të kontrolluar hyrjen, rrëshqit shpejt poshtë nga kreu i ekranit me 2 gishta.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Modaliteti i shfletimit inteligjent</string>
   <string name="summary_smart_browse_mode">E aktivizon ose çaktivizon automatikisht modalitetin e shfletimit bazuar në artikullin ku je. Kjo e sinkronizon fokusin e hyrjes me fokusin e SandFly.</string>
   <string name="typing_echo_change_visual_feedback">Jehona e tastierës fizike: %1$s</string>
-  <string name="talkback_turn_off_title">Të çaktivizohet SandFly?</string>
-  <string name="talkback_turn_off_button">Çaktivizo</string>
-  <string name="talkback_keep_on_button">Mbaje aktiv</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Të çaktivizohet SandFly?</string>
+  <string name="sandfly_turn_off_button">Çaktivizo</string>
+  <string name="sandfly_keep_on_button">Mbaje aktiv</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Mbyll</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Motori i tekstit në të folur</string>
     <string name="title_pref_system_tts_settings">Cilësimet e sistemit të tekstit në të folur</string>
     <string name="title_selector_vertical_navigation">Navigacion vertikal</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">\"Cilësimet e SandFly\" dhe më pas \"Navigimi\"</string>
     <string name="shortcut_reserved_for_vibration_watch">E rezervuar për Vibration Watch te Gjestet</string>
     <string name="speech_control_ask_text">Mund të thotë tekst me zërin e SandFly. Mund ta ndryshosh këtë te Cilësimet, Ligjërimi, Lejo aplikacionet e tjera të flasin.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly është aktiv. Mbaj 2 gishta në ekran për 5 sekonda për ta çaktivizuar. Për të ndaluar shfaqjen e këtij mesazhi, çaktivizo Cilësimet e SandFly &gt; Pauza dhe çaktivizimi &gt; Shfaq udhëzimet për çaktivizimin e SandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly është aktiv. Mbaj 2 gishta në ekran për 5 sekonda për ta çaktivizuar. Për të ndaluar shfaqjen e këtij mesazhi, çaktivizo Cilësimet e SandFly &gt; Pauza dhe çaktivizimi &gt; Shfaq udhëzimet për çaktivizimin e SandFly.</string>
     <string name="tutorial_link">Cilësimet e SandFly &gt; Ndihma dhe komentet &gt; Udhëzuesi i SandFly</string>
     <string name="tutorial_link_tts">\"Cilësimet e SandFly\" dhe më pas \"Ndihma dhe komentet\" dhe më pas \"Udhëzuesi i SandFly\"</string>
   <string name="shortcut_add_to_clipboard">Shto në kujtesën e fragmenteve</string>

@@ -20,7 +20,7 @@ import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTransla
 import static io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter.DOT6;
 
 import android.content.Context;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import java.util.Map;
@@ -28,8 +28,8 @@ import java.util.Map;
 /** An EditBuffer for Welsh Braille Grade 2. */
 public class EditBufferWelsh2 extends EditBufferContracted {
 
-  public EditBufferWelsh2(Context context, BrailleTranslator translator, TalkBackSpeaker talkBack) {
-    super(context, translator, talkBack);
+  public EditBufferWelsh2(Context context, BrailleTranslator translator, SandFlySpeaker sandFly) {
+    super(context, translator, sandFly);
   }
 
   @Override

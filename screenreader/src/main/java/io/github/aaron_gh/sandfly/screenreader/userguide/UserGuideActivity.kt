@@ -28,7 +28,7 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -98,7 +98,7 @@ class UserGuideActivity : AppCompatActivity() {
     )
 
     val keyComboManager =
-      TalkBackService.getInstance()?.keyComboManager ?: KeyComboManager.create(this)
+      SandFlyService.getInstance()?.keyComboManager ?: KeyComboManager.create(this)
     val context: Context = this
     val section = intent.getStringExtra(EXTRA_SECTION)
     Thread {

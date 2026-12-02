@@ -21,7 +21,7 @@ import android.media.AudioManager
 import android.os.Build
 import androidx.annotation.StringRes
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import kotlin.math.roundToInt
 
@@ -70,7 +70,7 @@ internal object StreamVolumeControl {
     }
     try {
       // The reading control says the new volume, so the volume change isn't announced again.
-      TalkBackService.getInstance()?.ignoreSelfVolumeChange(stream)
+      SandFlyService.getInstance()?.ignoreSelfVolumeChange(stream)
       audio.adjustStreamVolume(
         stream,
         if (lower) AudioManager.ADJUST_LOWER else AudioManager.ADJUST_RAISE,

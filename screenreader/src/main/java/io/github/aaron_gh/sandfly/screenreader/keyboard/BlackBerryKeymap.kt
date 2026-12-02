@@ -50,7 +50,7 @@ object BlackBerryKeymap : KeymapDefaults() {
 
       put(R.string.keycombo_shortcut_perform_long_click, sandFly(SHIFT, KeyEvent.KEYCODE_ENTER))
       put(R.string.keycombo_shortcut_other_toggle_search, sandFly(SHIFT, KeyEvent.KEYCODE_SPACE))
-      put(R.string.keycombo_shortcut_other_open_talkback_settings, sandFly(SHIFT, KeyEvent.KEYCODE_O))
+      put(R.string.keycombo_shortcut_other_open_sandfly_settings, sandFly(SHIFT, KeyEvent.KEYCODE_O))
       put(R.string.keycombo_shortcut_global_describe_image, sandFly(NONE, KeyEvent.KEYCODE_Z))
     }
 

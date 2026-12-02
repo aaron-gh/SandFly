@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="title_pause_backtalk">SandFly тындыруу</string>
-    <string name="summary_pause_backtalk">SandFly улантылганга чейин кепти, жаңсоолорду жана «Тийип изилдөө» функциясын өчүрөт</string>
-    <string name="keycombo_menu_global_pause_backtalk">SandFly’ды тындыруу же улантуу</string>
-    <string name="backtalk_paused">SandFly тындырылды</string>
-    <string name="backtalk_resumed">SandFly уланды</string>
-    <string name="notification_title_backtalk_paused">SandFly тындырылды</string>
-    <string name="notification_message_backtalk_paused">Улантуу үчүн таптаңыз</string>
-    <string name="notification_channel_backtalk_paused">SandFly тындырылды</string>
-    <string name="dialog_title_pause_backtalk">SandFly тындырылсынбы?</string>
-    <string name="dialog_button_pause_backtalk">Тындыруу</string>
-    <string name="dialog_message_pause_backtalk">SandFly тындырылганда ал сүйлөбөйт, жаңсоолорго жооп бербейт, ал эми экран экрандан окугуч күйгүзүлбөгөндөй иштейт.</string>
+    <string name="title_pause_sandfly">SandFly тындыруу</string>
+    <string name="summary_pause_sandfly">SandFly улантылганга чейин кепти, жаңсоолорду жана «Тийип изилдөө» функциясын өчүрөт</string>
+    <string name="keycombo_menu_global_pause_sandfly">SandFly’ды тындыруу же улантуу</string>
+    <string name="sandfly_paused">SandFly тындырылды</string>
+    <string name="sandfly_resumed">SandFly уланды</string>
+    <string name="notification_title_sandfly_paused">SandFly тындырылды</string>
+    <string name="notification_message_sandfly_paused">Улантуу үчүн таптаңыз</string>
+    <string name="notification_channel_sandfly_paused">SandFly тындырылды</string>
+    <string name="dialog_title_pause_sandfly">SandFly тындырылсынбы?</string>
+    <string name="dialog_button_pause_sandfly">Тындыруу</string>
+    <string name="dialog_message_pause_sandfly">SandFly тындырылганда ал сүйлөбөйт, жаңсоолорго жооп бербейт, ал эми экран экрандан окугуч күйгүзүлбөгөндөй иштейт.</string>
     <string name="message_resume_keyguard">Улантуу үчүн «SandFly тындырылды» билдирмесин таптаңыз, үндү басаңдатуу баскычын 3 жолу тез басыңыз же телефонду кулпулап, кулпу экраны чыга тургандай ойготуңуз.</string>
     <string name="message_resume_screen_on">Улантуу үчүн «SandFly тындырылды» билдирмесин таптаңыз, үндү басаңдатуу баскычын 3 жолу тез басыңыз же экранды өчүрүп, кайра күйгүзүңүз.</string>
     <string name="message_resume_manual">Улантуу үчүн «SandFly тындырылды» билдирмесин таптаңыз же үндү басаңдатуу баскычын 3 жолу тез басыңыз.</string>
     <string name="message_resume_key_combo">Ошондой эле <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g> бассаңыз болот.</string>
-    <string name="title_pref_resume_backtalk">SandFly ишин улантуу</string>
+    <string name="title_pref_resume_sandfly">SandFly ишин улантуу</string>
     <string name="value_resume_keyguard">Кулпу экраны көрсөтүлгөндө</string>
     <string name="value_resume_screen_on">Экран күйгөндө</string>
     <string name="value_resume_manual">Билдирмеден же жарлыктан гана</string>

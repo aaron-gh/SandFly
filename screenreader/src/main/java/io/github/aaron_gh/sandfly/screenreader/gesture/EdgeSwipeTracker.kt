@@ -736,6 +736,6 @@ class EdgeSwipeTracker(
      */
     private const val MAX_ALONG_SIDEWAYS_RATIO = 0.5f
 
-    private const val DEBUG_TAG = "BacktalkGesture"
+    private const val DEBUG_TAG = "SandFlyGesture"
   }
 }

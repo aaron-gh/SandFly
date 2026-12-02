@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Kad funkcija SandFly ir ieslēgta, tiek atskaņoti balss komentāri, tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Šī funkcija var noderēt neredzīgiem un vājredzīgiem lietotājiem.\n\nFunkcijas SandFly izmantošana navigācijai\n• Lai pārietu starp vienumiem, velciet pa labi vai pa kreisi.\n• Lai aktivizētu vienumu, veiciet dubultskārienu.\n• Lai ritinātu, velciet ar diviem pirkstiem.\n\nFunkcijas SandFly izslēgšana\n• Pieskarieties slēdzim. Tiks parādīta kontūra. Veiciet dubultskārienu uz slēdža.\n• Apstiprinājuma ziņojumā pieskarieties vienumam Labi. Pēc tam veiciet dubultskārienu uz vienuma Labi.</string>
-  <string name="talkback_service_html_description"><![CDATA[Kad funkcija SandFly ir ieslēgta, tiek atskaņoti balss komentāri, tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Funkcija SandFly ir paredzēta lietošanai situācijās, kad ir grūti saskatīt ekrāna saturu, un lietotājiem ar redzes traucējumiem.<br><br><b>Funkcijas SandFly izmantošana</b><br>• Lai pārietu starp vienumiem, velciet pa labi vai pa kreisi<br>• Lai aktivizētu vienumu, veiciet dubultskārienu.<br>• Lai ritinātu, velciet ar diviem pirkstiem.<br><b>Funkcijas SandFly izslēgšana</b><br>1. Iestatījumos pieskarieties vienumam <b>Izmantot SandFly</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.<br>2. Apstiprinājuma ziņojumā pieskarieties vienumam <b>Apturēt</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.]]></string>
-  <string name="talkback_service_summary">Izmantojiet ekrāna lasītāju, lai klausītos skaļi nolasītus vienumus</string>
-  <string name="talkback_preferences_title">SandFly iestatījumi</string>
+  <string name="sandfly_service_description">Kad funkcija SandFly ir ieslēgta, tiek atskaņoti balss komentāri, tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Šī funkcija var noderēt neredzīgiem un vājredzīgiem lietotājiem.\n\nFunkcijas SandFly izmantošana navigācijai\n• Lai pārietu starp vienumiem, velciet pa labi vai pa kreisi.\n• Lai aktivizētu vienumu, veiciet dubultskārienu.\n• Lai ritinātu, velciet ar diviem pirkstiem.\n\nFunkcijas SandFly izslēgšana\n• Pieskarieties slēdzim. Tiks parādīta kontūra. Veiciet dubultskārienu uz slēdža.\n• Apstiprinājuma ziņojumā pieskarieties vienumam Labi. Pēc tam veiciet dubultskārienu uz vienuma Labi.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Kad funkcija SandFly ir ieslēgta, tiek atskaņoti balss komentāri, tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Funkcija SandFly ir paredzēta lietošanai situācijās, kad ir grūti saskatīt ekrāna saturu, un lietotājiem ar redzes traucējumiem.<br><br><b>Funkcijas SandFly izmantošana</b><br>• Lai pārietu starp vienumiem, velciet pa labi vai pa kreisi<br>• Lai aktivizētu vienumu, veiciet dubultskārienu.<br>• Lai ritinātu, velciet ar diviem pirkstiem.<br><b>Funkcijas SandFly izslēgšana</b><br>1. Iestatījumos pieskarieties vienumam <b>Izmantot SandFly</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.<br>2. Apstiprinājuma ziņojumā pieskarieties vienumam <b>Apturēt</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.]]></string>
+  <string name="sandfly_service_summary">Izmantojiet ekrāna lasītāju, lai klausītos skaļi nolasītus vienumus</string>
+  <string name="sandfly_preferences_title">SandFly iestatījumi</string>
   <string name="tts_preferences_title">Teksta pārvēršana runā</string>
   <string name="language_options">Valodas</string>
   <string name="spoken_language">Runas valoda</string>
   <string name="actions">Darbības</string>
   <string name="system_actions">Sistēmas darbības</string>
-  <string name="talkback_preferences_subtitle">Versija %1$s</string>
+  <string name="sandfly_preferences_subtitle">Versija %1$s</string>
   <string name="label_manager_summary_title">Pārvaldīt pielāgotās iezīmes</string>
   <string name="label_manager_package_title">Lietojumprogrammas %1$s iezīmju pārvaldība</string>
   <string name="manage_label">Iezīmju pārvaldība</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Papildu iestatījumi</string>
   <string name="title_pref_show_exit_watermark">Rādīt norādījumus par SandFly izslēgšanu</string>
   <string name="summary_pref_show_exit_watermark">Kad SandFly ieslēdzas, tiek parādīts, kā to izslēgt</string>
-  <string name="talkback_exit_watermark_text">Funkcija SandFly ir ieslēgta. Lai to izslēgtu, piecas sekundes turiet uz ekrāna divus pirkstus. Lai pārtrauktu šī ziņojuma rādīšanu, pieskarieties ar trim pirkstiem, un tiks atvērta SandFly izvēlne.</string>
-  <string name="talkback_exit_watermark_hint_text">Tiek rādīts paziņojums, kas informē, ka funkcija SandFly ir ieslēgta. Lai izslēgtu SandFly, piecas sekundes turiet uz ekrāna divus pirkstus. Lai noņemtu šo paziņojumu, pārejiet uz SandFly iestatījumiem.</string>
+  <string name="sandfly_exit_watermark_text">Funkcija SandFly ir ieslēgta. Lai to izslēgtu, piecas sekundes turiet uz ekrāna divus pirkstus. Lai pārtrauktu šī ziņojuma rādīšanu, pieskarieties ar trim pirkstiem, un tiks atvērta SandFly izvēlne.</string>
+  <string name="sandfly_exit_watermark_hint_text">Tiek rādīts paziņojums, kas informē, ka funkcija SandFly ir ieslēgta. Lai izslēgtu SandFly, piecas sekundes turiet uz ekrāna divus pirkstus. Lai noņemtu šo paziņojumu, pārejiet uz SandFly iestatījumiem.</string>
   <string name="reset_gesture_settings_title">Atiestatīt žestu iestatījumus</string>
   <string name="one_finger_gestures_title">Žesti ar 1 pirkstu</string>
   <string name="one_finger_back_forth_gestures_title">Divvirzienu žesti ar 1 pirkstu</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Rādīt saišu sarakstu</string>
   <string name="keycombo_menu_other_show_control_list">Rādīt vadīklu sarakstu</string>
   <string name="keycombo_menu_other_show_table_list">Rādīt tabulu sarakstu</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Rādīt SandFly izvēlni</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Rādīt SandFly izvēlni</string>
   <string name="keycombo_menu_other_custom_actions">Parādīt darbības</string>
   <string name="keycombo_menu_other_language_options">Rādīt instalētās valodas</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Kopēt pēdējo izrunāto frāzi</string>
   <string name="keycombo_menu_other_open_tts_settings">Atvērt iestatījumus teksta pārvēršanai runā</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Atvērt SandFly iestatījumus</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Atvērt SandFly iestatījumus</string>
   <string name="keycombo_menu_other_report_issue">Sūtīt atsauksmes</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Cikliska rakstīšanas atbalss</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Rādīt īsinājumtaustiņu sarakstu</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Vienuma informācijas secība</string>
   <string name="pref_time_feedback_format_title">Laika formāts</string>
   <string name="title_pref_latency_reduction">Samazināt aizkavi</string>
-  <string name="talkback_latency_reduction_summary">Ļaujiet SandFly reaģēt ātrāk pēc pieskaršanās ekrānam</string>
+  <string name="sandfly_latency_reduction_summary">Ļaujiet SandFly reaģēt ātrāk pēc pieskaršanās ekrānam</string>
   <string name="summary_pref_intonation">Izrunāt dzēstos burtus paaugstinātā balss tonī</string>
   <string name="title_pref_brailledisplay">Braila displejs</string>
   <string name="title_pref_brailleime">Braila tastatūra</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Rakstīšanas fokusa aizkave</string>
   <string name="message_pref_touch_explore_latency">Īsāka aizkave liek SandFly runāt ātrāk pēc pieskaršanās tastatūrai.\n\nIzvēlieties aizkavi</string>
   <string name="title_pref_touch_focus_timeout">Fokusa aizkave</string>
-  <string name="title_pref_talkback_gesture_detection">Žestu apstrāde funkcijā SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Izslēdziet un atkal ieslēdziet SandFly, lai aktivizētu šo iestatījumu.</string>
+  <string name="title_pref_sandfly_gesture_detection">Žestu apstrāde funkcijā SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Izslēdziet un atkal ieslēdziet SandFly, lai aktivizētu šo iestatījumu.</string>
   <string name="title_pref_auto_image_captioning">Automātiskie apraksti</string>
   <string name="title_pref_gemini_settings">Gemini iestatījumi</string>
   <string name="title_pref_gemini_enabled">Gemini balss komandas</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Paziņojumi</string>
   <string name="shortcut_quick_settings">Ātrie iestatījumi</string>
   <string name="shortcut_show_custom_actions">Rādīt pielāgotās darbības</string>
-  <string name="shortcut_talkback_breakout">Atvērt SandFly izvēlni</string>
+  <string name="shortcut_sandfly_breakout">Atvērt SandFly izvēlni</string>
   <string name="shortcut_pause_or_resume_feedback">Apturēt vai atsākt balss komentārus</string>
   <string name="shortcut_toggle_voice_feedback">Ieslēgt vai izslēgt runu</string>
   <string name="shortcut_read_from_top">Lasīt no sākuma</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktivizēt</string>
   <string name="shortcut_perform_double_click_action">Veikt dubultklikšķi</string>
   <string name="shortcut_perform_long_click_action">Pieskarties un turēt</string>
-  <string name="talkback_menu_title">SandFly izvēlne</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Pēc iestatīšanas vai ierīces atbloķēšanas būs pieejamas citas izvēlnes opcijas.</string>
-  <string name="talkback_menu_title_content_description">SandFly izvēlne. Velciet pa labi, lai izpētītu iespējas SandFly izvēlnē.\n\nLai atgrieztos pie pamācības, velciet ar diviem pirkstiem pa kreisi vai pa labi no ekrāna malas.</string>
+  <string name="sandfly_menu_title">SandFly izvēlne</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Pēc iestatīšanas vai ierīces atbloķēšanas būs pieejamas citas izvēlnes opcijas.</string>
+  <string name="sandfly_menu_title_content_description">SandFly izvēlne. Velciet pa labi, lai izpētītu iespējas SandFly izvēlnē.\n\nLai atgrieztos pie pamācības, velciet ar diviem pirkstiem pa kreisi vai pa labi no ekrāna malas.</string>
   <string name="shortcut_show_language_options">Mainīt atskaņoto valodu</string>
   <string name="shortcut_select_next_setting">Nākamā lasīšanas vadīkla</string>
   <string name="shortcut_select_previous_setting">Iepriekšējā lasīšanas vadīkla</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Meklēšana ekrānā</string>
   <string name="title_show_voice_commands">Balss komandas</string>
   <string name="title_show_keyboard_shortcuts">Īsinājumtaustiņi</string>
-  <string name="talkback_show_talkback_settings">SandFly iestatījumi</string>
+  <string name="sandfly_show_sandfly_settings">SandFly iestatījumi</string>
   <string name="title_show_braille_display_settings">Braila displeja iestatījumi</string>
   <string name="title_granularity_default">Noklusējuma navigācija</string>
   <string name="title_action_dismiss">Nerādīt</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Paslēpt displeju, lai jūsu ekrāns nebūtu redzams citiem, kad atrodaties publiskās vietās. Pēc ekrāna paslēpšanas atjaunot tā parasto stāvokli.</string>
   <string name="summary_control_speak_time">Mainiet to, vai tiek skaļi pateikts laiks, kad ieslēdzat ekrānu.</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Atvērt īsinājumtaustiņu sarakstu</string>
-  <string name="summary_talkback_preferences">Atvērt SandFly iestatījumus</string>
+  <string name="summary_sandfly_preferences">Atvērt SandFly iestatījumus</string>
   <string name="summary_braile_display_preferences">Atvērt Braila displeja iestatījumus</string>
   <string name="summary_system_actions">Pāriet uz sadaļu “Visas lietotnes” un izvēlni “Ātrie iestatījumi”</string>
   <string name="summary_tts_settings">Atvērt iestatījumus teksta pārvēršanai runā</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Īsāka aizkave liek SandFly runāt ātrāk pēc pieskaršanās ekrānam</string>
   <string name="message_pref_typing_method_prefix">Lai iestatītu visīsāko rakstīšanas aizkavi, izvēlieties opciju “Turiet pirkstu, lai atlasītu jebkuru taustiņu, un pēc tam atlaidiet”.</string>
   <string name="message_pref_typing_method_postfix">Jebkurā laikā rakstīšanai varat arī izmantot dalīto pieskārienu. Lai to darītu, atlasiet jebkuru taustiņu, turot vienu pirkstu, un ar citu pirkstu pieskarieties ekrānam.</string>
-  <string name="title_pref_talkback_speech_rate">Runas ātrums</string>
+  <string name="title_pref_sandfly_speech_rate">Runas ātrums</string>
   <string name="title_pref_selector_adjustable_widget_slider">Pielāgot slīdni</string>
   <string name="title_pref_selector_typo_granularity">Pārbaudīt pareizrakstību</string>
   <string name="hint_no_typo_found">Nav atrasta neviena pareizrakstības kļūda.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Meklēt saitēs</string>
   <string name="screen_search_hint_type_search_controls">Meklēt vadīklās</string>
   <string name="screen_search_hint_type_search_tables">Meklēt tabulās</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly paziņojumu kanāls</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly paziņojumu kanāls</string>
   <string name="speech_pitch_maximum">Augstākais runas skaņas augstums</string>
   <string name="speech_pitch_minimum">Zemākais runas skaņas augstums</string>
   <string name="reset_speech_rate_and_pitch">Atiestatīt runas ātrumu un toni</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Ekrānā varat pārvietoties, izmantojot apļveida virzienu pogu tālvadības ierīces augšdaļā. Lai atlasītu, nospiediet tālvadības ierīces augšdaļā esošās virzienu pogas vidusdaļu.\n\nOtrajā rindā kreisajā pusē atrodas poga Atpakaļ. Labajā pusē atrodas Asistenta balss komandu poga.\n\nTrešajā rindā kreisajā pusē atrodas poga Sākums. Labajā pusē atrodas skaņas izslēgšanas poga.\n\nCeturtajā rindā kreisajā pusē atrodas YouTube saīsnes poga. Labajā pusē atrodas Netflix saīsnes poga.\n\nApakšējā rindā atrodas divas nelielas pogas. Kreisā poga ir barošanas poga. Ar labo pogu varat atvērt televizora ievades izvēlni.\n\nSkaļuma pogas atrodas tālvadības ierīces labajā pusē.\n\nLai turpinātu, nospiediet atlasīšanas pogu.</string>
   <string name="tv_training_shortcut_step_title">SandFly saīsne</string>
   <string name="tv_training_shortcut_step_summary">Lai piekļūtu SandFly saīsnei, vienlaikus nospiediet lejupvērstās bultiņas pogu un pogu Atpakaļ un turiet tās trīs sekundes. Tādējādi tiks ieslēgta vai izslēgta funkcija SandFly.\n\nVarat arī piekļūt šai saīsnei televizora iestatījumos.\n\nLai turpinātu, nospiediet atlasīšanas pogu.</string>
-  <string name="new_feature_in_talkback_title">Jaunas SandFly funkcijas</string>
+  <string name="new_feature_in_sandfly_title">Jaunas SandFly funkcijas</string>
   <string name="exit_tutorial_title">Vai esat pabeidzis pārskatīšanu?</string>
   <string name="exit_tutorial_content">SandFly iestatījumos varat jebkurā laikā atgriezties pie pamācības.</string>
   <string name="exit_onboarding_content">Varat jebkurā laikā atgriezties SandFly iestatījumos un pārskatīt jaunās funkcijas.</string>
   <string name="keep_reviewing_tutorial_button">Turpināt pārskatīšanu</string>
-  <string name="welcome_to_updated_talkback_title">Laipni lūdzam atjauninātajā SandFly versijā!</string>
+  <string name="welcome_to_updated_sandfly_title">Laipni lūdzam atjauninātajā SandFly versijā!</string>
   <string name="navigation_heading">Navigācija</string>
   <string name="setting_selector_heading">Lasīšanas vadīklas</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Lai video vai mūzikas lietotnē atskaņotu multivides saturu vai apturētu atskaņošanu, veiciet dubultskārienu ar diviem pirkstiem. Izmēģiniet tūlīt!</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Pieskarieties, lai uzzinātu, kā izmantot funkciju SandFly ātrāk ar jauniem žestiem.</string>
   <string name="dump_node_tree_description">Mezglu koks ir reģistrēts žurnālos.</string>
   <string name="report_gesture_description">Šeit tiek rādīti nesen izmantotie žesti. Lūdzu, ziņojiet par nepareizo žestu un norādiet pareizo žestu.</string>
-  <string name="update_welcome_talkback_16.1">Šajā SandFly atjauninājumā ir ieviests atbalsts funkcijai “Aprakstīt ekrānā redzamo saturu” papildu valodās un citi kvalitātes uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet pārskatīt šo informāciju funkcijas SandFly sadaļā SandFly iestatījumi &gt; Jaunas SandFly funkcijas.</string>
-  <string name="update_welcome_talkback_16.1_tts">Šajā SandFly atjauninājumā ir ieviests atbalsts funkcijai “Aprakstīt ekrānā redzamo saturu” papildu valodās un citi kvalitātes uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet pārskatīt šo informāciju, funkcijā SandFly pārejot uz sadaļu “SandFly iestatījumi” un pēc tam — uz sadaļu “Jaunas SandFly funkcijas”.</string>
+  <string name="update_welcome_sandfly_16.1">Šajā SandFly atjauninājumā ir ieviests atbalsts funkcijai “Aprakstīt ekrānā redzamo saturu” papildu valodās un citi kvalitātes uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet pārskatīt šo informāciju funkcijas SandFly sadaļā SandFly iestatījumi &gt; Jaunas SandFly funkcijas.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Šajā SandFly atjauninājumā ir ieviests atbalsts funkcijai “Aprakstīt ekrānā redzamo saturu” papildu valodās un citi kvalitātes uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet pārskatīt šo informāciju, funkcijā SandFly pārejot uz sadaļu “SandFly iestatījumi” un pēc tam — uz sadaļu “Jaunas SandFly funkcijas”.</string>
   <string name="shortcut_for_dictation_title">Saīsne rakstīšanai ar balsi</string>
   <string name="shortcut_for_dictation_content">Tagad, izmantojot lietotni Gboard, varat veikt dubultskārienu ar diviem pirkstiem, lai sāktu vai apturētu rakstīšanu ar balsi.
 &lt;br&gt;
@@ -914,8 +914,8 @@
 &lt;br&gt;
 &lt;br&gt;Krāsas var izplūst košā virpulī,
 &lt;br&gt;No &lt;font color=\"#db372d\"&gt;spilgti sarkanās&lt;/font&gt; degsmes līdz &lt;font color=\"#128937\"&gt;zāles zaļajai&lt;/font&gt; veldzei.</string>
-  <string name="update_welcome_talkback_16.2">Šajā SandFly atjauninājumā ir ieviesta jauna uzlabota taustiņu piesaiste fiziskām tastatūrām — atbalsts paziņojumiem par teksta formatēšanu un pārveidots iestatījumu izkārtojums, kā arī citi uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet skatīt šo informāciju funkcijas SandFly sadaļā SandFly iestatījumi &gt; Jaunas SandFly funkcijas.</string>
-  <string name="update_welcome_talkback_16.2_tts">Šajā SandFly atjauninājumā ir ieviesta jauna uzlabota taustiņu piesaiste fiziskām tastatūrām — atbalsts paziņojumiem par teksta formatēšanu un pārveidots iestatījumu izkārtojums, kā arī citi uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet skatīt šo informāciju, pārejot uz sadaļu “SandFly iestatījumi” un pēc tam — uz “Jaunas SandFly funkcijas”.</string>
+  <string name="update_welcome_sandfly_16.2">Šajā SandFly atjauninājumā ir ieviesta jauna uzlabota taustiņu piesaiste fiziskām tastatūrām — atbalsts paziņojumiem par teksta formatēšanu un pārveidots iestatījumu izkārtojums, kā arī citi uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet skatīt šo informāciju funkcijas SandFly sadaļā SandFly iestatījumi &gt; Jaunas SandFly funkcijas.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Šajā SandFly atjauninājumā ir ieviesta jauna uzlabota taustiņu piesaiste fiziskām tastatūrām — atbalsts paziņojumiem par teksta formatēšanu un pārveidots iestatījumu izkārtojums, kā arī citi uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet skatīt šo informāciju, pārejot uz sadaļu “SandFly iestatījumi” un pēc tam — uz “Jaunas SandFly funkcijas”.</string>
   <string name="new_settings_layout_title">Jauns iestatījumu izkārtojums</string>
   <string name="new_settings_layout_text">Iestatījumu grupas ir atjauninātas, lai atvieglotu funkciju atrašanu. Ir pieejamas arī jaunas iestatījumu kategorijas, piemēram, tastatūras iestatījumi.</string>
   <string name="split_tap_everywhere_title">Dalītais pieskāriens visur</string>
@@ -930,15 +930,15 @@
   <string name="keyboard_tutorial_title">Pamācība par tastatūras izmantošanu</string>
   <string name="keyboard_tutorial_text">Tagad funkcijā SandFly ir iekļauta pamācība par tastatūras izmantošanu, kas paredzēta, lai palīdzētu jums apgūt uzlabotās taustiņu piesaistes īsinājumtaustiņus un komandas, kad izmantojat fizisku tastatūru. Lai piekļūtu pamācībai, pārejiet uz sadaļu <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Mācības</string>
-  <string name="welcome_to_talkback_title">Laipni lūdzam funkcijā SandFly</string>
-  <string name="talkback_is_on">Funkcija SandFly ir ieslēgta</string>
-  <string name="talkback_turn_off_description">SandFly skaļi izlasa ekrānā esošo saturu un maina navigācijas darbību jūsu ierīcē. Lai to izslēgtu, divas reizes pieskarieties vienumam “Izslēgt SandFly”.</string>
-  <string name="turn_off_talkback">Izslēgt SandFly</string>
+  <string name="welcome_to_sandfly_title">Laipni lūdzam funkcijā SandFly</string>
+  <string name="sandfly_is_on">Funkcija SandFly ir ieslēgta</string>
+  <string name="sandfly_turn_off_description">SandFly skaļi izlasa ekrānā esošo saturu un maina navigācijas darbību jūsu ierīcē. Lai to izslēgtu, divas reizes pieskarieties vienumam “Izslēgt SandFly”.</string>
+  <string name="turn_off_sandfly">Izslēgt SandFly</string>
   <string name="tap_again_to_turn_off">Pieskarieties vēlreiz, lai izslēgtu</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly skaļi izlasa ekrānā esošo saturu un maina navigācijas darbību jūsu ierīcē. Lai to izslēgtu, atlasiet vienumu “Izslēgt SandFly” vai divas reizes pieskarieties tam.</string>
-  <string name="welcome_to_talkback_text">Funkcija SandFly nodrošina balss komentārus — tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Funkcija SandFly var būt noderīga lietotājiem ar redzes traucējumiem. \n\nJa vēlaties ātri ieslēgt vai izslēgt funkciju SandFly, izmantojot skaļuma pogas, varat iestatīt saīsni: SandFly iestatījumi &gt; SandFly saīsne.\n\nKad funkcija SandFly ir ieslēgta, ekrānā izceltais vienums tiek izrunāts.\n\nJa vilksiet pa labi, tiks izcelts nākamais vienums; ja vilksiet pa kreisi, tiks izcelts iepriekšējais vienums.\n\nTagad velciet pa labi, lai atrastu pogu Tālāk.</string>
-  <string name="welcome_to_talkback_text_tts">Funkcija SandFly nodrošina balss komentārus — tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Funkcija SandFly var būt noderīga lietotājiem ar redzes traucējumiem. \n\nJa vēlaties ātri ieslēgt vai izslēgt funkciju SandFly, izmantojot skaļuma pogas, varat atlasīt vienumu “SandFly saīsne” sadaļā “SandFly iestatījumi”, lai iestatītu saīsni.\n\nKad funkcija SandFly ir ieslēgta, ekrānā izceltais vienums tiek izrunāts.\n\nJa vilksiet pa labi, tiks izcelts nākamais vienums; ja vilksiet pa kreisi, tiks izcelts iepriekšējais vienums.\n\nTagad velciet pa labi, lai atrastu pogu “Tālāk”.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Tagad velciet pa labi, lai atrastu pogu “Tālāk”.</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly skaļi izlasa ekrānā esošo saturu un maina navigācijas darbību jūsu ierīcē. Lai to izslēgtu, atlasiet vienumu “Izslēgt SandFly” vai divas reizes pieskarieties tam.</string>
+  <string name="welcome_to_sandfly_text">Funkcija SandFly nodrošina balss komentārus — tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Funkcija SandFly var būt noderīga lietotājiem ar redzes traucējumiem. \n\nJa vēlaties ātri ieslēgt vai izslēgt funkciju SandFly, izmantojot skaļuma pogas, varat iestatīt saīsni: SandFly iestatījumi &gt; SandFly saīsne.\n\nKad funkcija SandFly ir ieslēgta, ekrānā izceltais vienums tiek izrunāts.\n\nJa vilksiet pa labi, tiks izcelts nākamais vienums; ja vilksiet pa kreisi, tiks izcelts iepriekšējais vienums.\n\nTagad velciet pa labi, lai atrastu pogu Tālāk.</string>
+  <string name="welcome_to_sandfly_text_tts">Funkcija SandFly nodrošina balss komentārus — tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Funkcija SandFly var būt noderīga lietotājiem ar redzes traucējumiem. \n\nJa vēlaties ātri ieslēgt vai izslēgt funkciju SandFly, izmantojot skaļuma pogas, varat atlasīt vienumu “SandFly saīsne” sadaļā “SandFly iestatījumi”, lai iestatītu saīsni.\n\nKad funkcija SandFly ir ieslēgta, ekrānā izceltais vienums tiek izrunāts.\n\nJa vilksiet pa labi, tiks izcelts nākamais vienums; ja vilksiet pa kreisi, tiks izcelts iepriekšējais vienums.\n\nTagad velciet pa labi, lai atrastu pogu “Tālāk”.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Tagad velciet pa labi, lai atrastu pogu “Tālāk”.</string>
   <string name="explore_by_touch_title">Vilkšana ar pirkstu, lai izpētītu</string>
   <string name="explore_by_touch_text">Varat arī izcelt kādu vienumu, ekrānā velkot ar pirkstu.\n\nIzmēģiniet tūlīt: pieskarieties ekrānam un velciet uz apakšējo kreiso stūri, līdz atradīsiet pogu Tālāk.</string>
   <string name="scrolling_title">Ritināšana, velkot augšup vai lejup ar diviem pirkstiem</string>
@@ -959,13 +959,13 @@
   <string name="adjusting_volume_second_instruction">Turot pirkstu uz ekrāna, nospiediet skaļuma palielināšanas vai samazināšanas pogu ierīces sānos.</string>
   <string name="adjusting_volume_tail">Pēc dažām sekundēm dzirdēsiet jauno pieejamības skaļumu.\n\nIzmēģiniet pieejamības skaļuma pielāgošanu tūlīt!</string>
   <string name="menus_title">Izvēļņu un vadīklu izmantošana</string>
-  <string name="menus_talkback_menu_text">SandFly izvēlnē ir iestatījumi un vadīklas, kas bieži var noderēt.\n\nTagad atveriet SandFly izvēlni, pieskaroties ekrānam ar trim pirkstiem.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly izvēlnē ir iestatījumi un vadīklas, kas bieži var noderēt.\n\nTagad atveriet SandFly izvēlni, vispirms velkot lejup un pēc tam — pa labi.</string>
+  <string name="menus_sandfly_menu_text">SandFly izvēlnē ir iestatījumi un vadīklas, kas bieži var noderēt.\n\nTagad atveriet SandFly izvēlni, pieskaroties ekrānam ar trim pirkstiem.</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly izvēlnē ir iestatījumi un vadīklas, kas bieži var noderēt.\n\nTagad atveriet SandFly izvēlni, vispirms velkot lejup un pēc tam — pa labi.</string>
   <string name="menus_selector_text">Izmantojot šīs saīsnes, varat ātri mainīt iestatījumus, piemēram, navigācijai rakstzīmju vietā izmantot vārdus vai mainīt SandFly runas ātrumu.\n\nLai ātri mainītu lasīšanas vadīklas, ar trim pirkstiem velciet pa kreisi vai pa labi.\n\nVēlāk varat pielāgot SandFly izvēlni un lasīšanas vadīklas SandFly iestatījumos.</string>
   <string name="menus_selector_text_pre_r">Izmantojot šīs saīsnes, varat ātri mainīt iestatījumus, piemēram, navigācijai rakstzīmju vietā izmantot vārdus vai mainīt SandFly runas ātrumu.\n\nLai ātri mainītu lasīšanas vadīklas, velciet lejup un pēc tam — augšup.\n\nVēlāk varat pielāgot SandFly izvēlni un lasīšanas vadīklas SandFly iestatījumos.</string>
   <string name="all_set_title">Gatavs!</string>
   <string name="all_set_text">Jūs esat gatavs izmantot funkciju SandFly.\n\nVarat tagad turpināt apgūt citas tēmas vai jebkurā laikā pārskatīt šo informāciju, atverot SandFly iestatījumus.</string>
-  <string name="talkback_tutorial_text">Lai atlasītu tēmu, velciet pa labi. Lai nodrošinātu vislabāko pieredzi, ieslēdziet funkciju SandFly, pirms uzsākt darbu.</string>
+  <string name="sandfly_tutorial_text">Lai atlasītu tēmu, velciet pa labi. Lai nodrošinātu vislabāko pieredzi, ieslēdziet funkciju SandFly, pirms uzsākt darbu.</string>
   <string name="basic_navigation_link_text">Navigācijas pamatiespējas</string>
   <string name="basic_navigation_link_subtext">Pārvietojieties starp vienumiem, ritiniet, izmantojiet izvēlnes un veiciet citas darbības.</string>
   <string name="text_editing_link_text">Teksta rediģēšana</string>
@@ -1096,17 +1096,17 @@
   <string name="button_3">3. poga</string>
   <string name="button_4">4. poga</string>
   <string name="activated_view">Aktivizēts: %1$s</string>
-  <string name="talkback_inactive_title">Funkcija SandFly ir izslēgta</string>
-  <string name="talkback_inactive_warning_message">Šīs mācības darbojas vislabāk, ja ir ieslēgta funkcija SandFly. Varat veikt šīs izmaiņas iestatījumos.\n\nJa turpināsiet, neieslēdzot funkciju SandFly, iespējams, daļa no mācībām nedarbosies tā, kā paredzēts.</string>
+  <string name="sandfly_inactive_title">Funkcija SandFly ir izslēgta</string>
+  <string name="sandfly_inactive_warning_message">Šīs mācības darbojas vislabāk, ja ir ieslēgta funkcija SandFly. Varat veikt šīs izmaiņas iestatījumos.\n\nJa turpināsiet, neieslēdzot funkciju SandFly, iespējams, daļa no mācībām nedarbosies tā, kā paredzēts.</string>
   <string name="do_not_show_again_check_box">Turpmāk vairs nerādīt</string>
-  <string name="talkback_inactive_warning_positive_button">Tik un tā turpināt</string>
-  <string name="talkback_inactive_go_to_settings_button">Pāriet uz iestatījumiem</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Palikt pamācībā</string>
-  <string name="talkback_inactive_exit_tutorial_button">Aizvērt pamācību</string>
-  <string name="talkback_inactive_not_now_button">Ne tagad</string>
-  <string name="talkback_inactive_message_practice_gestures">Lai izmēģinātu žestus, vispirms ieslēdziet funkciju SandFly.</string>
-  <string name="talkback_inactive_message_image_description">Lai izmēģinātu attēlu aprakstu iegūšanu, vispirms ieslēdziet funkciju SandFly.</string>
-  <string name="talkback_inactive_close_tutorial_button">Aizvērt pamācību</string>
+  <string name="sandfly_inactive_warning_positive_button">Tik un tā turpināt</string>
+  <string name="sandfly_inactive_go_to_settings_button">Pāriet uz iestatījumiem</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Palikt pamācībā</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Aizvērt pamācību</string>
+  <string name="sandfly_inactive_not_now_button">Ne tagad</string>
+  <string name="sandfly_inactive_message_practice_gestures">Lai izmēģinātu žestus, vispirms ieslēdziet funkciju SandFly.</string>
+  <string name="sandfly_inactive_message_image_description">Lai izmēģinātu attēlu aprakstu iegūšanu, vispirms ieslēdziet funkciju SandFly.</string>
+  <string name="sandfly_inactive_close_tutorial_button">Aizvērt pamācību</string>
   <string name="wear_training_welcome_paragraph">Ja funkcija SandFly ir ieslēgta, ekrānā izceltais vienums tiek izrunāts.\n\nVelkot pa labi, pāriesiet uz nākamo vienumu. Velkot pa kreisi, pāriesiet uz iepriekšējo vienumu.\n\nTagad velciet pa labi, lai atrastu nākamo pogu.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Ar %1$d pirkstiem velciet augšup vai lejup.</string>
   <string name="wear_training_go_back_title">Pāriešana atpakaļ</string>
@@ -1117,8 +1117,8 @@
   <string name="wear_training_volume_up_text">Velciet pa labi un pēc tam augšup.</string>
   <string name="wear_training_volume_down_title">Skaļuma samazināšana</string>
   <string name="wear_training_volume_down_text">Velciet pa labi un pēc tam lejup.</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly izvēlnes atvēršana</string>
-  <string name="wear_training_open_talkback_menu_text">Lai atvērtu iestatījumus un vadīklas, ko bieži izmantojat, velciet lejup un pēc tam — pa labi.</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly izvēlnes atvēršana</string>
+  <string name="wear_training_open_sandfly_menu_text">Lai atvērtu iestatījumus un vadīklas, ko bieži izmantojat, velciet lejup un pēc tam — pa labi.</string>
   <string name="wear_training_typing_title">Rakstīšana</string>
   <string name="wear_training_typing_text1">Lai rakstītu, izmantojot tastatūru, velciet pirkstu pāri tastatūrai. Kad dzirdat burtu, ko vēlaties rakstīt, atlaidiet pirkstu.</string>
   <string name="wear_training_typing_text2">Lai paslēptu tastatūru un pārbaudītu ievadīto tekstu, ar diviem pirkstiem velciet lejup no ekrāna augšdaļas.</string>
@@ -1303,12 +1303,12 @@
   <string name="title_smart_browse_mode">Viedais pārlūkošanas režīms</string>
   <string name="summary_smart_browse_mode">Pārlūkošanas režīms tiek automātiski ieslēgts vai izslēgts atkarībā no tā, kurš vienums ir atlasīts. Tādējādi tiek sinhronizēts ievades fokuss un SandFly fokuss.</string>
   <string name="typing_echo_change_visual_feedback">Fiziskās tastatūras atbalss: %1$s</string>
-  <string name="talkback_turn_off_title">Vai izslēgt funkciju SandFly?</string>
-  <string name="talkback_turn_off_button">Izslēgt</string>
-  <string name="talkback_keep_on_button">Atstāt ieslēgtu</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Vai izslēgt funkciju SandFly?</string>
+  <string name="sandfly_turn_off_button">Izslēgt</string>
+  <string name="sandfly_keep_on_button">Atstāt ieslēgtu</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Aizvērt</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Teksta pārvēršanas runā programma</string>
     <string name="title_pref_system_tts_settings">Sistēmas teksta pārvēršanas runā iestatījumi</string>
     <string name="title_selector_vertical_navigation">Vertikālā navigācija</string>
@@ -1825,7 +1825,7 @@
     <string name="navigation_settings_link_tts">SandFly iestatījumi un pēc tam — Navigācija</string>
     <string name="shortcut_reserved_for_vibration_watch">Rezervēts Vibration Watch sadaļā Žesti</string>
     <string name="speech_control_ask_text">Tā var izrunāt tekstu ar jūsu SandFly balsi. To var mainīt sadaļā Iestatījumi &gt; Runa &gt; Ļaut citām lietotnēm runāt.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">Funkcija SandFly ir ieslēgta. Lai to izslēgtu, piecas sekundes turiet uz ekrāna divus pirkstus. Lai pārtrauktu šī ziņojuma rādīšanu, izslēdziet SandFly iestatījumi &gt; Pauzēšana un izslēgšana &gt; Rādīt norādījumus par SandFly izslēgšanu.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">Funkcija SandFly ir ieslēgta. Lai to izslēgtu, piecas sekundes turiet uz ekrāna divus pirkstus. Lai pārtrauktu šī ziņojuma rādīšanu, izslēdziet SandFly iestatījumi &gt; Pauzēšana un izslēgšana &gt; Rādīt norādījumus par SandFly izslēgšanu.</string>
     <string name="tutorial_link">SandFly iestatījumi &gt; Palīdzība un atsauksmes &gt; SandFly pamācība</string>
     <string name="tutorial_link_tts">SandFly iestatījumi un pēc tam — Palīdzība un atsauksmes un pēc tam — SandFly pamācība</string>
   <string name="shortcut_add_to_clipboard">Pievienot starpliktuvei</string>

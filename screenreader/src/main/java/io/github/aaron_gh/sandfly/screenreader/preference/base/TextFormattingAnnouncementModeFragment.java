@@ -26,7 +26,7 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Panel holding a set of text formatting announcement mode preferences. */
-public final class TextFormattingAnnouncementModeFragment extends TalkbackBaseFragment {
+public final class TextFormattingAnnouncementModeFragment extends SandFlyBaseFragment {
   private AccessibilitySuitePreferenceCategory announcementModePrefCategory;
   private SharedPreferences prefs;
 

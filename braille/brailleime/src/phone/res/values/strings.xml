@@ -336,23 +336,23 @@
 
   <!-- Use braille keyboard when TalkBack is off dialog. -->
   <!-- Title of use braille keyboard when TalkBack is off dialog. [CHAR_LIMIT=100] -->
-  <string name="talkback_off_dialog_title">Turn on SandFly to use braille keyboard</string>
+  <string name="sandfly_off_dialog_title">Turn on SandFly to use braille keyboard</string>
   <!-- Positive button of use braille keyboard when TalkBack is off dialog. [CHAR_LIMIT=100] -->
-  <string name="talkback_off_dialog_positive_button">Turn on in accessibility settings</string>
+  <string name="sandfly_off_dialog_positive_button">Turn on in accessibility settings</string>
 
   <!-- Use braille keyboard when TalkBack is suspended dialog. -->
   <!-- Title of use braille keyboard when TalkBack is suspended dialog. [CHAR_LIMIT=100] -->
-  <string name="talkback_suspend_dialog_title">Resume SandFly to use braille keyboard</string>
+  <string name="sandfly_suspend_dialog_title">Resume SandFly to use braille keyboard</string>
   <!-- Message of use braille keyboard when TalkBack is off/suspended dialog. [CHAR_LIMIT=200] -->
-  <string name="talkback_off_or_suspend_dialog_message">When SandFly is on, you can tap your screen to enter braille symbols.</string>
+  <string name="sandfly_off_or_suspend_dialog_message">When SandFly is on, you can tap your screen to enter braille symbols.</string>
 
   <!-- Custom braille keyboard when TalkBack is off dialog. -->
   <!-- Title of custom braille keyboard when TalkBack is off dialog. [CHAR_LIMIT=100] -->
-  <string name="talkback_off_custom_gestures_dialog_title">Turn on SandFly to change gesture</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Turn on SandFly to change gesture</string>
   <!-- Message of custom braille keyboard when TalkBack is off dialog. [CHAR_LIMIT=200] -->
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly is off. Turn it on to change braille keyboard gestures.</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly is off. Turn it on to change braille keyboard gestures.</string>
   <!-- Positive button of custom braille keyboard when TalkBack is off dialog. [CHAR_LIMIT=100] -->
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Go to Settings</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Go to Settings</string>
 
   <!-- Reset all gestures dialog. -->
   <!-- Title of reset all gestures dialog. [CHAR_LIMIT=100] -->

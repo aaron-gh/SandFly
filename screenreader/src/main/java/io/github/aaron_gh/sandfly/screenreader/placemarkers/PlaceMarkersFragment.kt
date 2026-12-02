@@ -27,7 +27,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notifications.ActionRow
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.RowAction
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
 import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME
 
@@ -100,7 +100,7 @@ class PlaceMarkersFragment : NotificationCodeFragment(R.string.title_place_marke
     @JvmStatic
     fun open(context: Context, current: ScreenKey?) {
       context.startActivity(
-        Intent(context, TalkBackPreferencesActivity::class.java)
+        Intent(context, SandFlyPreferencesActivity::class.java)
           .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
           .putExtra(FRAGMENT_NAME, PlaceMarkersFragment::class.java.name)
           .putExtra(FRAGMENT_ARGS, current?.let(::argumentsOf) ?: Bundle())

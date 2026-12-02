@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_on">SandFly ಆನ್</string>
-  <string name="talkback_disabled">SandFly ಆಫ್ ಮಾಡಲಾಗಿದೆ</string>
+  <string name="sandfly_on">SandFly ಆನ್</string>
+  <string name="sandfly_disabled">SandFly ಆಫ್ ಮಾಡಲಾಗಿದೆ</string>
   <string name="notification_type_beginning_of_field">ಕ್ಷೇತ್ರದ ಪ್ರಾರಂಭ</string>
   <string name="notification_type_end_of_field">ಕ್ಷೇತ್ರದ ಮುಕ್ತಾಯ</string>
   <string name="notification_type_selection_mode_on">ಆಯ್ಕೆಯ ಮೋಡ್ ಆನ್ ಆಗಿದೆ</string>

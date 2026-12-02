@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">ಎಡಕ್ಕೆ ಪ್ಯಾನ್ ಮಾಡಿ</string>
   <string name="overlay_pan_right_button">ಬಲಕ್ಕೆ ಪ್ಯಾನ್ ಮಾಡಿ</string>
   <string name="bd_preferences_title">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಲು, ಮೊದಲು SandFly ಆನ್ ಮಾಡಿ</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly ಗೆ ಹೋಗಿ</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಲು, ಮೊದಲು SandFly ಆನ್ ಮಾಡಿ</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly ಗೆ ಹೋಗಿ</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಲು, ಮೊದಲು ಬ್ಲೂಟೂತ್ ಆನ್ ಮಾಡಿ</string>
   <string name="bd_preferences_banner_bluetooth_off_button">ಬ್ಲೂಟೂತ್ ಆನ್ ಮಾಡಿ</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಲು, %s ಸಮೀಪದಲ್ಲಿರುವ ಸಾಧನಗಳಿಗೆ ಪ್ರವೇಶದ ಅಗತ್ಯವಿದೆ</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">ಐಟಂಗಳ ನಡುವೆ ಚಲಿಸುವುದು</string>
   <string name="bd_commands_bindings_category_system_actions_title">ಸಿಸ್ಟಂ ಆ್ಯಕ್ಷನ್‌ಗಳು</string>
   <string name="bd_commands_bindings_category_system_actions_summary">ಹಿಂತಿರುಗಿ, ಹೋಮ್, ನೋಟಿಫಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly ಫೀಚರ್‌ಗಳು</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly ಮೆನುಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly ಫೀಚರ್‌ಗಳು</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly ಮೆನುಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
   <string name="bd_commands_bindings_category_braille_settings_title">ಬ್ರೈಲ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">ಬ್ರೈಲ್ ಭಾಷೆ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
   <string name="bd_commands_bindings_category_text_editing_title">ಪಠ್ಯ ಎಡಿಟ್ ಮಾಡುವಿಕೆ</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">ಎಲ್ಲಾ ಆ್ಯಪ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
   <string name="bd_cmd_toggle_screen_search">ಸ್ಕ್ರೀನ್ ಹುಡುಕಾಟವನ್ನು ತೆರೆಯಿರಿ</string>
   <string name="bd_cmd_edit_custom_label">ಕಸ್ಟಮ್ ಲೇಬಲ್ ಅನ್ನು ಎಡಿಟ್ ಮಾಡಿ</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly ಮೆನುವನ್ನು ತೆರೆಯಿರಿ</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly ಮೆನುವನ್ನು ತೆರೆಯಿರಿ</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly ಮಾತನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ</string>
   <string name="bd_cmd_read_stop">ಓದುವುದನ್ನು ನಿಲ್ಲಿಸಿ</string>
-  <string name="bd_cmd_talkback_settings">SandFly ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+  <string name="bd_cmd_sandfly_settings">SandFly ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
   <string name="bd_cmd_switch_to_next_input_language">ಮುಂದಿನ ಟೈಪಿಂಗ್ ಭಾಷೆಗೆ ಬದಲಿಸಿ</string>
   <string name="bd_cmd_switch_to_next_output_language">ಮುಂದಿನ ಓದುವ ಭಾಷೆಗೆ ಬದಲಿಸಿ</string>
   <string name="bd_cmd_toggle_contracted_mode">ಸಂಕ್ಷೇಪಿಸಿದ ಮತ್ತು ಸಂಕ್ಷೇಪಿಸಿರದ ಬ್ರೈಲ್ ನಡುವೆ ಬದಲಿಸಿ</string>

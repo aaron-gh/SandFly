@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">I-pan pakaliwa</string>
   <string name="overlay_pan_right_button">I-pan pakanan</string>
   <string name="bd_preferences_title">Braille display</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Para gamitin ang braille display, i-on muna ang SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Pumunta sa SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Para gamitin ang braille display, i-on muna ang SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Pumunta sa SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Para gamitin ang braille display, i-on muna ang Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">I-on ang Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Para gamitin ang braille display, kailangan ng %s ng access sa mga kalapit na device</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Paglipat-lipat sa mga item</string>
   <string name="bd_commands_bindings_category_system_actions_title">Mga pagkilos ng system</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Bumalik, home, mga notification, at higit pa</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Mga feature ng SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Mga menu at setting ng SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Mga feature ng SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Mga menu at setting ng SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Mga setting ng braille</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Wika at mga setting ng braille</string>
   <string name="bd_commands_bindings_category_text_editing_title">Pag-edit ng text</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Buksan ang lahat ng app</string>
   <string name="bd_cmd_toggle_screen_search">Buksan ang paghahanap sa screen</string>
   <string name="bd_cmd_edit_custom_label">Mag-edit ng custom na label</string>
-  <string name="bd_cmd_open_talkback_menu">Buksan ang menu ng SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Buksan ang menu ng SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">I-on o i-off ang pagsasalita ng SandFly</string>
   <string name="bd_cmd_read_stop">Huminto sa pagbabasa</string>
-  <string name="bd_cmd_talkback_settings">Buksan ang mga setting ng SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Buksan ang mga setting ng SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Lumipat sa susunod na wika sa pag-type</string>
   <string name="bd_cmd_switch_to_next_output_language">Lumipat sa susunod na wika sa pagbabasa</string>
   <string name="bd_cmd_toggle_contracted_mode">Magpalipat-lipat sa contracted at hindi contracted</string>

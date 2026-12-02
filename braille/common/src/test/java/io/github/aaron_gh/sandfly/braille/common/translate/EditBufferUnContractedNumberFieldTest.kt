@@ -21,7 +21,7 @@ import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator
@@ -40,7 +40,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class EditBufferUnContractedNumberFieldTest {
   private val spoken = mutableListOf<String>()
-  private val speaker = TalkBackSpeaker { text, _, _ -> spoken += text.toString() }
+  private val speaker = SandFlySpeaker { text, _, _ -> spoken += text.toString() }
 
   @Test
   fun numberSignMakesALetterADigit() {

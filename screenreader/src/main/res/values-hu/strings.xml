@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Ha be van kapcsolva a SandFly, hangos visszajelzést ad, így anélkül használhatja eszközét, hogy a képernyőre kellene néznie. Ez hasznos lehet a vak és gyengénlátó személyek számára.\n\nNavigáció a SandFly használatával:\n•  Jobbra, illetve balra csúsztatással válthat az egyes elemek között.\n•  A kívánt elem aktiválásához koppintson rá duplán.\n•  Görgetéshez húzza két ujját a kijelzőn.\n\nA SandFly kikapcsolása:\n•  Koppintson a kapcsolóra, amely körül ekkor körvonal jelenik meg. Ezután koppintson duplán a kapcsolóra.\n•  A megerősítő üzenetnél koppintson az OK gombra. Ezután koppintson duplán az OK gombra.</string>
-  <string name="talkback_service_html_description"><![CDATA[Ha be van kapcsolva a SandFly, hangos visszajelzést ad, így anélkül használhatja eszközét, hogy a képernyőre kellene néznie. A SandFly olyan helyzetekre készült, amikor nehezen látható a képernyő, illetve olyan személyeknek, akik nem látják jól a képernyőt.<br><br><b>A SandFly használata</b><br>• Az elemek között jobbra és balra csúsztatással válthat.<br>• Az elemek dupla koppintással aktiválhatók.<br>• Húzza két ujját a görgetéshez.<br><b>A SandFly kikapcsolása</b><br>1. A Beállítások között koppintson <b>A SandFly használata</b> kapcsolóra. Ekkor megjelenik egy körvonal. Kattintson rá duplán.<br>2. A megerősítési üzenetben koppintson a <b>Megállítás</b> gombra. Ekkor megjelenik egy körvonal. Koppintson rá duplán.]]></string>
-  <string name="talkback_service_summary">Képernyőolvasó használata a hangosan felolvasott elemek meghallgatásához</string>
-  <string name="talkback_preferences_title">A SandFly beállításai</string>
+  <string name="sandfly_service_description">Ha be van kapcsolva a SandFly, hangos visszajelzést ad, így anélkül használhatja eszközét, hogy a képernyőre kellene néznie. Ez hasznos lehet a vak és gyengénlátó személyek számára.\n\nNavigáció a SandFly használatával:\n•  Jobbra, illetve balra csúsztatással válthat az egyes elemek között.\n•  A kívánt elem aktiválásához koppintson rá duplán.\n•  Görgetéshez húzza két ujját a kijelzőn.\n\nA SandFly kikapcsolása:\n•  Koppintson a kapcsolóra, amely körül ekkor körvonal jelenik meg. Ezután koppintson duplán a kapcsolóra.\n•  A megerősítő üzenetnél koppintson az OK gombra. Ezután koppintson duplán az OK gombra.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Ha be van kapcsolva a SandFly, hangos visszajelzést ad, így anélkül használhatja eszközét, hogy a képernyőre kellene néznie. A SandFly olyan helyzetekre készült, amikor nehezen látható a képernyő, illetve olyan személyeknek, akik nem látják jól a képernyőt.<br><br><b>A SandFly használata</b><br>• Az elemek között jobbra és balra csúsztatással válthat.<br>• Az elemek dupla koppintással aktiválhatók.<br>• Húzza két ujját a görgetéshez.<br><b>A SandFly kikapcsolása</b><br>1. A Beállítások között koppintson <b>A SandFly használata</b> kapcsolóra. Ekkor megjelenik egy körvonal. Kattintson rá duplán.<br>2. A megerősítési üzenetben koppintson a <b>Megállítás</b> gombra. Ekkor megjelenik egy körvonal. Koppintson rá duplán.]]></string>
+  <string name="sandfly_service_summary">Képernyőolvasó használata a hangosan felolvasott elemek meghallgatásához</string>
+  <string name="sandfly_preferences_title">A SandFly beállításai</string>
   <string name="tts_preferences_title">Szövegfelolvasás</string>
   <string name="language_options">Nyelvek</string>
   <string name="spoken_language">Beszélt nyelv</string>
   <string name="actions">Műveletek</string>
   <string name="system_actions">Rendszerműveletek</string>
-  <string name="talkback_preferences_subtitle">Verzió: %1$s</string>
+  <string name="sandfly_preferences_subtitle">Verzió: %1$s</string>
   <string name="label_manager_summary_title">Egyéni címkék kezelése</string>
   <string name="label_manager_package_title">%1$s-címkék kezelése</string>
   <string name="manage_label">Címke kezelése</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Speciális beállítások</string>
   <string name="title_pref_show_exit_watermark">Utasítások megjelenítése a SandFly kikapcsolásához</string>
   <string name="summary_pref_show_exit_watermark">Amikor a SandFly bekapcsol, mutassa meg, hogyan kapcsolhatja ki</string>
-  <string name="talkback_exit_watermark_text">A SandFly be van kapcsolva. A kikapcsolásához tartsa két ujját a képernyőn öt másodpercig. Ha a továbbiakban nem szeretné látni ezt az üzenetet, koppintson három ujjal a SandFly-menü megnyitásához.</string>
-  <string name="talkback_exit_watermark_hint_text">A SandFly bekapcsolt állapotát jelző üzenetszalag megjelenítése. A SandFly kikapcsolásához tartson két ujját a képernyőn öt másodpercig. Az üzenetszalag eltávolításához lépjen a SandFly beállításaihoz.</string>
+  <string name="sandfly_exit_watermark_text">A SandFly be van kapcsolva. A kikapcsolásához tartsa két ujját a képernyőn öt másodpercig. Ha a továbbiakban nem szeretné látni ezt az üzenetet, koppintson három ujjal a SandFly-menü megnyitásához.</string>
+  <string name="sandfly_exit_watermark_hint_text">A SandFly bekapcsolt állapotát jelző üzenetszalag megjelenítése. A SandFly kikapcsolásához tartson két ujját a képernyőn öt másodpercig. Az üzenetszalag eltávolításához lépjen a SandFly beállításaihoz.</string>
   <string name="reset_gesture_settings_title">Kézmozdulatok beállításainak visszaállítása</string>
   <string name="one_finger_gestures_title">Egyujjas</string>
   <string name="one_finger_back_forth_gestures_title">Egyujjas oda-vissza kézmozdulatok</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Linklista megjelenítése</string>
   <string name="keycombo_menu_other_show_control_list">Vezérlőlista megjelenítése</string>
   <string name="keycombo_menu_other_show_table_list">Táblázatlista megjelenítése</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly-menü megjelenítése</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">SandFly-menü megjelenítése</string>
   <string name="keycombo_menu_other_custom_actions">Műveletek megjelenítése</string>
   <string name="keycombo_menu_other_language_options">Telepített nyelvek megjelenítése</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Az utolsó felolvasott mondat másolása</string>
   <string name="keycombo_menu_other_open_tts_settings">A szövegfelolvasáshoz tartozó beállítások megnyitása</string>
-  <string name="keycombo_menu_other_open_talkback_settings">A SandFly beállításainak megnyitása</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">A SandFly beállításainak megnyitása</string>
   <string name="keycombo_menu_other_report_issue">Visszajelzés küldése</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Váltás a gépelési visszaolvasási szintek között</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Billentyűparancsok listájának megjelenítése</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Az elemadatok sorrendje</string>
   <string name="pref_time_feedback_format_title">Időformátum</string>
   <string name="title_pref_latency_reduction">Késleltetés csökkentése</string>
-  <string name="talkback_latency_reduction_summary">A SandFly gyorsabban reagál a képernyő megérintése után</string>
+  <string name="sandfly_latency_reduction_summary">A SandFly gyorsabban reagál a képernyő megérintése után</string>
   <string name="summary_pref_intonation">A törölt betűk magasabb hangszínben történő kimondása</string>
   <string name="title_pref_brailledisplay">Braille-kijelző</string>
   <string name="title_pref_brailleime">Braille-billentyűzet</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Gépelési fókusz késleltetése</string>
   <string name="message_pref_touch_explore_latency">A rövidebb késleltetés hatására a SandFly hamarabb beszél, miután megérinti a billentyűzetet.\n\nVálasszon késleltetést</string>
   <string name="title_pref_touch_focus_timeout">Fókusz késleltetése</string>
-  <string name="title_pref_talkback_gesture_detection">Kézmozdulatok kezelése a SandFlyben</string>
-  <string name="toast_pref_talkback_gesture_detection">A beállítás aktiválásához kapcsolja ki, majd újra be a SandFly funkciót.</string>
+  <string name="title_pref_sandfly_gesture_detection">Kézmozdulatok kezelése a SandFlyben</string>
+  <string name="toast_pref_sandfly_gesture_detection">A beállítás aktiválásához kapcsolja ki, majd újra be a SandFly funkciót.</string>
   <string name="title_pref_auto_image_captioning">Automatikus leírások</string>
   <string name="title_pref_gemini_settings">Gemini-beállítások</string>
   <string name="title_pref_gemini_enabled">Gemini-hangutasítások</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Értesítések</string>
   <string name="shortcut_quick_settings">Gyorsbeállítások</string>
   <string name="shortcut_show_custom_actions">Egyéni műveletek megjelenítése</string>
-  <string name="shortcut_talkback_breakout">SandFly-menü megnyitása</string>
+  <string name="shortcut_sandfly_breakout">SandFly-menü megnyitása</string>
   <string name="shortcut_pause_or_resume_feedback">Beszéd szüneteltetése vagy folytatása</string>
   <string name="shortcut_toggle_voice_feedback">A beszéd be- vagy kikapcsolása</string>
   <string name="shortcut_read_from_top">Olvasás a tetejétől</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktiválás</string>
   <string name="shortcut_perform_double_click_action">Dupla kattintás</string>
   <string name="shortcut_perform_long_click_action">Nyomva tartás</string>
-  <string name="talkback_menu_title">SandFly-menü</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">A beállítás vagy az eszköz zárolásának feloldása után új menüpontokat láthat.</string>
-  <string name="talkback_menu_title_content_description">SandFly-menü. A SandFly-menü lehetőségeinek felfedezéséhez csúsztasson jobbra.\n\nAz útmutatóhoz való visszalépéshez csúsztasson gyorsan két ujjal jobbra vagy balra a képernyő széléről.</string>
+  <string name="sandfly_menu_title">SandFly-menü</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">A beállítás vagy az eszköz zárolásának feloldása után új menüpontokat láthat.</string>
+  <string name="sandfly_menu_title_content_description">SandFly-menü. A SandFly-menü lehetőségeinek felfedezéséhez csúsztasson jobbra.\n\nAz útmutatóhoz való visszalépéshez csúsztasson gyorsan két ujjal jobbra vagy balra a képernyő széléről.</string>
   <string name="shortcut_show_language_options">Beszélt nyelv módosítása</string>
   <string name="shortcut_select_next_setting">Következő felolvasásvezérlő</string>
   <string name="shortcut_select_previous_setting">Előző felolvasásvezérlő</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Közvetlen keresés</string>
   <string name="title_show_voice_commands">Hangalapú utasítások</string>
   <string name="title_show_keyboard_shortcuts">Billentyűparancsok</string>
-  <string name="talkback_show_talkback_settings">A SandFly beállításai</string>
+  <string name="sandfly_show_sandfly_settings">A SandFly beállításai</string>
   <string name="title_show_braille_display_settings">A Braille-kijelző beállításai</string>
   <string name="title_granularity_default">Alapértelmezett navigáció</string>
   <string name="title_action_dismiss">Elvetés</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Elrejti a kijelzőt, hogy a képernyőt ne láthassák mások nyilvános helyeken. A kijelző elrejtése után állítsa vissza a normál állapotra.</string>
   <string name="summary_control_speak_time">Módosíthatja, hogy a képernyő bekapcsolásakor hangosan kimondja-e a rendszer az időt</string>
   <string name="summary_show_keyboard_shortcuts_preferences">A billentyűparancsok listájának megnyitása</string>
-  <string name="summary_talkback_preferences">A SandFly beállításainak megnyitása</string>
+  <string name="summary_sandfly_preferences">A SandFly beállításainak megnyitása</string>
   <string name="summary_braile_display_preferences">A Braille-kijelző beállításainak megnyitása</string>
   <string name="summary_system_actions">Ugrás az összes alkalmazáshoz és a Gyorsbeállításokba</string>
   <string name="summary_tts_settings">Megnyitja a szövegfelolvasáshoz tartozó beállításokat</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">A rövidebb késleltetés hatására a SandFly hamarabb beszél, miután megérinti a képernyőt</string>
   <string name="message_pref_typing_method_prefix">Gépelés közben a legkisebb késleltetés érdekében válassza „A kiválasztáshoz tartsa az ujját a kívánt billentyűn, majd emelje fel” lehetőséget.</string>
   <string name="message_pref_typing_method_postfix">Az osztott koppintás funkciót is bármikor használhatja a gépeléshez. Ehhez tartsa az egyik ujját a kívánt billentyűn, és koppintson valamelyik másik ujjával a képernyőre.</string>
-  <string name="title_pref_talkback_speech_rate">Beszéd sebessége</string>
+  <string name="title_pref_sandfly_speech_rate">Beszéd sebessége</string>
   <string name="title_pref_selector_adjustable_widget_slider">Csúszka módosítása</string>
   <string name="title_pref_selector_typo_granularity">Lektorálás</string>
   <string name="hint_no_typo_found">Nem található elgépelés.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Linkek keresése</string>
   <string name="screen_search_hint_type_search_controls">Vezérlők keresése</string>
   <string name="screen_search_hint_type_search_tables">Táblázatok keresése</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">A SandFly értesítési csatornája</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">A SandFly értesítési csatornája</string>
   <string name="speech_pitch_maximum">Legmagasabb beszédhangmagasság</string>
   <string name="speech_pitch_minimum">Legalacsonyabb beszédhangmagasság</string>
   <string name="reset_speech_rate_and_pitch">Beszédsebesség és hangszín visszaállítása</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">A távirányító tetején található kör alakú navigációs gomb segítségével navigálhat a képernyőn. A kiválasztáshoz nyomja meg a távirányító tetején található navigációs gomb közepén lévő gombot.\n\nA Vissza gombot a bal oldalon látható második sorban találja. Jobb oldalon helyezkedik el a Hangsegéd gomb.\n\nA Kezdőképernyő gomb a harmadik sorban a bal oldalon található. Jobb oldalon van a Némítás gomb.\n\nBal oldalon a negyedik sorban helyezkedik el a YouTube gyorsgomb. Jobb oldalon pedig a Netflix gyorsgomb látható.\n\nAz alsó sorban két kis gomb van. A bal oldali gomb a bekapcsológomb. A jobb oldali gombbal nyitható meg a tévé bemeneti menüje.\n\nA hangerőszabályzó gombok a távirányító jobb oldalán találhatók.\n\nA folytatáshoz nyomja meg a Kiválasztás gombot.</string>
   <string name="tv_training_shortcut_step_title">SandFly parancsikon</string>
   <string name="tv_training_shortcut_step_summary">A SandFly közvetlen megnyitásához nyomja le egyszerre a lefelé mutató navigációs gombot és a Vissza gombot, és tartsa őket lenyomva három másodpercig. Ezzel be- és kikapcsolja a SandFly funkciót.\n\nEzt a gyorsparancsot a tévé beállításaiban is megtalálja.\n\nA folytatáshoz nyomja meg a Kiválasztás gombot.</string>
-  <string name="new_feature_in_talkback_title">A SandFly új funkciói</string>
+  <string name="new_feature_in_sandfly_title">A SandFly új funkciói</string>
   <string name="exit_tutorial_title">Befejezte az áttekintést?</string>
   <string name="exit_tutorial_content">Bármikor visszatérhet a bemutatóhoz a SandFly beállításaiban.</string>
   <string name="exit_onboarding_content">A SandFly beállításaiból bármikor visszatérhet, hogy megnézze az új funkciókat.</string>
   <string name="keep_reviewing_tutorial_button">Áttekintés folytatása</string>
-  <string name="welcome_to_updated_talkback_title">Üdvözli a frissített SandFly!</string>
+  <string name="welcome_to_updated_sandfly_title">Üdvözli a frissített SandFly!</string>
   <string name="navigation_heading">Navigáció</string>
   <string name="setting_selector_heading">Felolvasásvezérlés</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Videó- vagy zenealkalmazásban lejátszott médiatartalom szüneteltetéséhez koppintson duplán két ujjal. Próbálja ki most.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Koppintással további információhoz juthat arról, hogyan használhatja a SandFlyet gyorsabban az új kézmozdulatokkal.</string>
   <string name="dump_node_tree_description">A csomópont-hierarchia naplókba történő nyomtatása megtörtént.</string>
   <string name="report_gesture_description">Itt láthatja a nemrég végzett kézmozdulatokat. Kérjük, jelentse a problémás kézmozdulatokat, és számoljon be arról, mit várt tőlük.</string>
-  <string name="update_welcome_talkback_16.1">Ez a SandFly-frissítés több nyelven támogatja a Képernyő leírása funkciót, valamint egyéb olyan minőségbeli javításokat tartalmaz, amelyek megkönnyítik a SandFly használatát.\n\nA következő néhány képernyőn további információkat talál ezekről az újdonságokról.\n\nAz információkat később A SandFly beállításai &gt; A SandFly új funkciói pontban tekintheti át.</string>
-  <string name="update_welcome_talkback_16.1_tts">Ez a SandFly-frissítés több nyelven is támogatja a Képernyő leírása funkciót, valamint egyéb olyan minőségbeli javításokat tartalmaz, amelyek megkönnyítik a SandFly használatát.\n\nA következő néhány képernyőn további információkat talál ezekről az újdonságokról.\n\nAz információkat később A SandFly beállításai &gt; A SandFly új funkciói pontban tekintheti át.</string>
+  <string name="update_welcome_sandfly_16.1">Ez a SandFly-frissítés több nyelven támogatja a Képernyő leírása funkciót, valamint egyéb olyan minőségbeli javításokat tartalmaz, amelyek megkönnyítik a SandFly használatát.\n\nA következő néhány képernyőn további információkat talál ezekről az újdonságokról.\n\nAz információkat később A SandFly beállításai &gt; A SandFly új funkciói pontban tekintheti át.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Ez a SandFly-frissítés több nyelven is támogatja a Képernyő leírása funkciót, valamint egyéb olyan minőségbeli javításokat tartalmaz, amelyek megkönnyítik a SandFly használatát.\n\nA következő néhány képernyőn további információkat talál ezekről az újdonságokról.\n\nAz információkat később A SandFly beállításai &gt; A SandFly új funkciói pontban tekintheti át.</string>
   <string name="shortcut_for_dictation_title">A hangvezérelt írás gyorsparancsa</string>
   <string name="shortcut_for_dictation_content">A Gboard használata közben két ujjal duplán koppintva indíthatja el vagy állíthatja le a hangvezérelt írást.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;A színek robbannak, élénken ragyognak,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;tűzpirostól&lt;/font&gt; a &lt;font color=\"#128937\"&gt;pazar zöldig&lt;/font&gt; változnak.</string>
-  <string name="update_welcome_talkback_16.2">Ez a SandFly-frissítés elhozza az új „Továbbfejlesztett billentyűzetkiosztás” beállítást a fizikai billentyűzetekhez, támogatja a szövegformázásról szóló közleményeket, újratervezett beállításelrendezést mutat be, valamint egyéb fejlesztéseket is tartalmaz, amelyek megkönnyítik a SandFly használatát.\n\nA következő néhány képernyőn további információkat talál ezekről az újdonságokról.\n\nEzeket az információkat később A SandFly beállításai &gt; A SandFly új funkciói pontban tekintheti át.</string>
-  <string name="update_welcome_talkback_16.2_tts">Ez a SandFly-frissítés elhozza az új „Továbbfejlesztett billentyűzetkiosztás” beállítást a fizikai billentyűzetekhez, támogatja a szövegformázásról szóló közleményeket, újratervezett beállításelrendezést mutat be, valamint egyéb fejlesztéseket is tartalmaz, amelyek megkönnyítik a SandFly használatát.\n\nA következő néhány képernyőn további információkat talál ezekről az újdonságokról.\n\nEzeket az információkat később A SandFly beállításai, majd A SandFly új funkciói pontban tekintheti át.</string>
+  <string name="update_welcome_sandfly_16.2">Ez a SandFly-frissítés elhozza az új „Továbbfejlesztett billentyűzetkiosztás” beállítást a fizikai billentyűzetekhez, támogatja a szövegformázásról szóló közleményeket, újratervezett beállításelrendezést mutat be, valamint egyéb fejlesztéseket is tartalmaz, amelyek megkönnyítik a SandFly használatát.\n\nA következő néhány képernyőn további információkat talál ezekről az újdonságokról.\n\nEzeket az információkat később A SandFly beállításai &gt; A SandFly új funkciói pontban tekintheti át.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Ez a SandFly-frissítés elhozza az új „Továbbfejlesztett billentyűzetkiosztás” beállítást a fizikai billentyűzetekhez, támogatja a szövegformázásról szóló közleményeket, újratervezett beállításelrendezést mutat be, valamint egyéb fejlesztéseket is tartalmaz, amelyek megkönnyítik a SandFly használatát.\n\nA következő néhány képernyőn további információkat talál ezekről az újdonságokról.\n\nEzeket az információkat később A SandFly beállításai, majd A SandFly új funkciói pontban tekintheti át.</string>
   <string name="new_settings_layout_title">Új beállításelrendezés</string>
   <string name="new_settings_layout_text">Frissültek a beállításcsoportok, hogy könnyebben megtalálhatók legyenek a funkciók. Új beállításkategóriák is találhatók, például a billentyűzetbeállítások.</string>
   <string name="split_tap_everywhere_title">Osztott koppintás mindenhol</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Billentyűzetes útmutató</string>
   <string name="keyboard_tutorial_text">A SandFly mostantól tartalmaz egy billentyűzetes útmutatót, amely segít a fizikai billentyűzet használatakor a Továbbfejlesztett billentyűzetkiosztás billentyűparancsainak és parancsainak elsajátításában. Az útmutatót itt találja: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Útmutató</string>
-  <string name="welcome_to_talkback_title">Üdvözli a SandFly</string>
-  <string name="talkback_is_on">A SandFly be van kapcsolva</string>
-  <string name="talkback_turn_off_description">A SandFly felolvassa a képernyőn látható tartalmat, és másféle navigációt tesz lehetővé az eszközön. A kikapcsolásához koppintson kétszer „A SandFly kikapcsolása” lehetőségre.</string>
-  <string name="turn_off_talkback">A SandFly kikapcsolása</string>
+  <string name="welcome_to_sandfly_title">Üdvözli a SandFly</string>
+  <string name="sandfly_is_on">A SandFly be van kapcsolva</string>
+  <string name="sandfly_turn_off_description">A SandFly felolvassa a képernyőn látható tartalmat, és másféle navigációt tesz lehetővé az eszközön. A kikapcsolásához koppintson kétszer „A SandFly kikapcsolása” lehetőségre.</string>
+  <string name="turn_off_sandfly">A SandFly kikapcsolása</string>
   <string name="tap_again_to_turn_off">Koppintson újra a kikapcsoláshoz</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">A SandFly felolvassa a képernyőn látható tartalmat, és másféle navigációt tesz lehetővé az eszközön. A kikapcsolásához válassza a „SandFly kikapcsolása” lehetőséget, vagy koppintson rá kétszer.</string>
-  <string name="welcome_to_talkback_text">A SandFly hangos visszajelzést ad, így anélkül használhatja eszközét, hogy a képernyőre kellene néznie. A SandFly hasznos lehet olyan felhasználók számára, akik nem látják jól a képernyőt. \n\nHa szeretné gyorsan be- vagy kikapcsolni a SandFly funkciót a hangerőszabályzó gombokkal, állítson be gyorsparancsot A SandFly beállításai &gt; SandFly parancsikon menüpontban.\n\nAmikor a SandFly be van kapcsolva, a rendszer hangosan felolvassa a képernyőn fókuszban található elemet.\n\nJobbra csúsztatással a következő, balra csúsztatással pedig az előző elemre léphet.\n\nCsúsztasson jobbra most a Tovább gombra lépéshez.</string>
-  <string name="welcome_to_talkback_text_tts">A SandFly hangos visszajelzést ad, így anélkül használhatja eszközét, hogy a képernyőre kellene néznie. A SandFly hasznos lehet olyan felhasználók számára, akik nem látják jól a képernyőt. \n\nHa szeretné gyorsan be- vagy kikapcsolni a SandFly funkciót a hangerőszabályzó gombokkal, állítson be gyorsparancsot A SandFly beállításai, majd a SandFly parancsikon menüpontra lépve.\n\nAmikor a SandFly be van kapcsolva, a rendszer hangosan felolvassa a képernyőn fókuszban található elemet.\n\nJobbra csúsztatással a következő, balra csúsztatással pedig az előző elemre léphet.\n\nCsúsztasson jobbra most a Tovább gombra lépéshez.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Csúsztasson jobbra a Tovább gomb megkereséséhez.</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">A SandFly felolvassa a képernyőn látható tartalmat, és másféle navigációt tesz lehetővé az eszközön. A kikapcsolásához válassza a „SandFly kikapcsolása” lehetőséget, vagy koppintson rá kétszer.</string>
+  <string name="welcome_to_sandfly_text">A SandFly hangos visszajelzést ad, így anélkül használhatja eszközét, hogy a képernyőre kellene néznie. A SandFly hasznos lehet olyan felhasználók számára, akik nem látják jól a képernyőt. \n\nHa szeretné gyorsan be- vagy kikapcsolni a SandFly funkciót a hangerőszabályzó gombokkal, állítson be gyorsparancsot A SandFly beállításai &gt; SandFly parancsikon menüpontban.\n\nAmikor a SandFly be van kapcsolva, a rendszer hangosan felolvassa a képernyőn fókuszban található elemet.\n\nJobbra csúsztatással a következő, balra csúsztatással pedig az előző elemre léphet.\n\nCsúsztasson jobbra most a Tovább gombra lépéshez.</string>
+  <string name="welcome_to_sandfly_text_tts">A SandFly hangos visszajelzést ad, így anélkül használhatja eszközét, hogy a képernyőre kellene néznie. A SandFly hasznos lehet olyan felhasználók számára, akik nem látják jól a képernyőt. \n\nHa szeretné gyorsan be- vagy kikapcsolni a SandFly funkciót a hangerőszabályzó gombokkal, állítson be gyorsparancsot A SandFly beállításai, majd a SandFly parancsikon menüpontra lépve.\n\nAmikor a SandFly be van kapcsolva, a rendszer hangosan felolvassa a képernyőn fókuszban található elemet.\n\nJobbra csúsztatással a következő, balra csúsztatással pedig az előző elemre léphet.\n\nCsúsztasson jobbra most a Tovább gombra lépéshez.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Csúsztasson jobbra a Tovább gomb megkereséséhez.</string>
   <string name="explore_by_touch_title">Húzza ujját a felfedezéshez</string>
   <string name="explore_by_touch_text">Ujja húzásával is fókuszba helyezheti a képernyő elemeit.\n\nPróbálja ki most. Érintse meg a képernyőt, és húzza ujját a bal alsó sarok irányába, amíg meg nem találja a Tovább gombot.</string>
   <string name="scrolling_title">Görgessen lefelé vagy felfelé két ujja gyors csúsztatásával</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Miközben lenyomva tartja ujját, nyomja meg az eszköz oldalán lévő hangerő növelése vagy hangerő csökkentése gombot.</string>
   <string name="adjusting_volume_tail">Néhány másodperc múlva hallani fogja a kisegítő lehetőségek módosított hangerejét.\n\nPróbálja meg módosítani a kisegítő lehetőségek hangerejét most.</string>
   <string name="menus_title">Menük és vezérlőelemek használata</string>
-  <string name="menus_talkback_menu_text">A SandFly-menü gyakran használt beállításokat és vezérlőket tartalmaz.\n\nNyissa meg most a SandFly-menüt, koppintson három ujjával a képernyőn.</string>
-  <string name="menus_talkback_menu_text_pre_r">A SandFly-menü gyakran használt beállításokat és vezérlőket tartalmaz.\n\nNyissa meg most a SandFly-menüt úgy, hogy lefelé, majd jobbra csúsztatja ujját.</string>
+  <string name="menus_sandfly_menu_text">A SandFly-menü gyakran használt beállításokat és vezérlőket tartalmaz.\n\nNyissa meg most a SandFly-menüt, koppintson három ujjával a képernyőn.</string>
+  <string name="menus_sandfly_menu_text_pre_r">A SandFly-menü gyakran használt beállításokat és vezérlőket tartalmaz.\n\nNyissa meg most a SandFly-menüt úgy, hogy lefelé, majd jobbra csúsztatja ujját.</string>
   <string name="menus_selector_text">A billentyűparancsok segítségével gyorsan módosíthatja a beállításokat (pl. a karakterek szerinti navigációról szavak szerinti navigációra válthat, illetve módosíthatja a SandFly beszédsebességét).\n\nA felolvasásvezérlés gyors módosításához csúsztasson balra vagy jobbra három ujjal.\n\nA SandFly-menüt és a felolvasásvezérlést később a SandFly beállításai között szabhatja személyre.</string>
   <string name="menus_selector_text_pre_r">A billentyűparancsok segítségével gyorsan módosíthatja a beállításokat (pl. a karakterek szerinti navigációról szavak szerinti navigációra válthat, illetve módosíthatja a SandFly beszédsebességét).\n\nA felolvasásvezérlés gyors módosításához csúsztasson lefelé, majd felfelé.\n\nA SandFly-menüt és a felolvasásvezérlést később a SandFly beállításai között szabhatja személyre.</string>
   <string name="all_set_title">Kész is!</string>
   <string name="all_set_text">Készen áll a SandFly használatára.\n\nTájékozódhat most a többi témáról, vagy bármikor újra áttekintheti ezeket az információkat a SandFly beállításaiban.</string>
-  <string name="talkback_tutorial_text">Csúsztasson jobbra a kívánt téma kiválasztásához. A legjobb élmény elérése érdekében kapcsolja be a kezdés előtt a SandFly szolgáltatást.</string>
+  <string name="sandfly_tutorial_text">Csúsztasson jobbra a kívánt téma kiválasztásához. A legjobb élmény elérése érdekében kapcsolja be a kezdés előtt a SandFly szolgáltatást.</string>
   <string name="basic_navigation_link_text">A navigáció alapjai</string>
   <string name="basic_navigation_link_subtext">Mozgás az elemek között, görgetés, menühasználat stb.</string>
   <string name="text_editing_link_text">Szövegszerkesztés</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">3. gomb</string>
   <string name="button_4">4. gomb</string>
   <string name="activated_view">%1$s aktiválva</string>
-  <string name="talkback_inactive_title">SandFly kikapcsolva</string>
-  <string name="talkback_inactive_warning_message">Ez az útmutató bekapcsolt SandFly esetén működik a legjobban. A funkciót a Beállításokban kapcsolhatja be.\n\nHa kikapcsolt SandFly funkcióval folytatja, az útmutató bizonyos részei nem a tervezett módon fognak működni.</string>
+  <string name="sandfly_inactive_title">SandFly kikapcsolva</string>
+  <string name="sandfly_inactive_warning_message">Ez az útmutató bekapcsolt SandFly esetén működik a legjobban. A funkciót a Beállításokban kapcsolhatja be.\n\nHa kikapcsolt SandFly funkcióval folytatja, az útmutató bizonyos részei nem a tervezett módon fognak működni.</string>
   <string name="do_not_show_again_check_box">Ne jelenjen meg többé</string>
-  <string name="talkback_inactive_warning_positive_button">Mégis folytatom</string>
-  <string name="talkback_inactive_go_to_settings_button">Ugrás a Beállításokhoz</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Útmutató folytatása</string>
-  <string name="talkback_inactive_exit_tutorial_button">Kilépés az útmutatóból</string>
-  <string name="talkback_inactive_not_now_button">Most nem</string>
-  <string name="talkback_inactive_message_practice_gestures">A kézmozdulatok gyakorlásához kapcsolja be a SandFly funkciót</string>
-  <string name="talkback_inactive_message_image_description">A képleírások kérésének kipróbálásához előbb kapcsolja be a SandFly funkciót</string>
-  <string name="talkback_inactive_close_tutorial_button">Útmutató bezárása</string>
+  <string name="sandfly_inactive_warning_positive_button">Mégis folytatom</string>
+  <string name="sandfly_inactive_go_to_settings_button">Ugrás a Beállításokhoz</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Útmutató folytatása</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Kilépés az útmutatóból</string>
+  <string name="sandfly_inactive_not_now_button">Most nem</string>
+  <string name="sandfly_inactive_message_practice_gestures">A kézmozdulatok gyakorlásához kapcsolja be a SandFly funkciót</string>
+  <string name="sandfly_inactive_message_image_description">A képleírások kérésének kipróbálásához előbb kapcsolja be a SandFly funkciót</string>
+  <string name="sandfly_inactive_close_tutorial_button">Útmutató bezárása</string>
   <string name="wear_training_welcome_paragraph">Ha a SandFly funkció be van kapcsolva, a rendszer hangosan felolvassa a képernyőn fókuszban lévő elemet.\n\nUjját gyorsan jobbra csúsztatva a következő elemre lép. Ujját gyorsan balra csúsztatva az előzőre ugrik.\n\nCsúsztassa ujját gyorsan jobbra, amíg meg nem találja a Tovább gombot.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Csúsztasson gyorsan %1$d ujjal felfelé vagy lefelé.</string>
   <string name="wear_training_go_back_title">Vissza</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Csúsztasson jobbra, majd fel.</string>
   <string name="wear_training_volume_down_title">Hangerő csökkentése</string>
   <string name="wear_training_volume_down_text">Csúsztasson jobbra, majd le.</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly-menü megnyitása</string>
-  <string name="wear_training_open_talkback_menu_text">A gyakran használt beállítások és vezérlők megnyitásához csúsztassa ujját gyorsan lefelé, majd jobbra</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly-menü megnyitása</string>
+  <string name="wear_training_open_sandfly_menu_text">A gyakran használt beállítások és vezérlők megnyitásához csúsztassa ujját gyorsan lefelé, majd jobbra</string>
   <string name="wear_training_typing_title">Gépelés</string>
   <string name="wear_training_typing_text1">A billentyűzettel való gépeléshez húzza az ujját a billentyűzeten. Amikor meghallja a beírni kívánt betűt, emelje fel az ujját.</string>
   <string name="wear_training_typing_text2">A billentyűzet elrejtéséhez és a bevitt szöveg ellenőrzéséhez csúsztasson lefelé két ujjal a képernyő tetejéről.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Intelligens böngészés mód</string>
   <string name="summary_smart_browse_mode">Automatikusan be- vagy kikapcsolja a böngészés módot az éppen kiválasztott elem alapján. Ez szinkronizálja a beviteli fókuszt a SandFly fókuszával.</string>
   <string name="typing_echo_change_visual_feedback">Fizikai leütött billentyűk kimondása: %1$s</string>
-  <string name="talkback_turn_off_title">Kikapcsolja a SandFlyet?</string>
-  <string name="talkback_turn_off_button">Igen</string>
-  <string name="talkback_keep_on_button">Nem</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Kikapcsolja a SandFlyet?</string>
+  <string name="sandfly_turn_off_button">Igen</string>
+  <string name="sandfly_keep_on_button">Nem</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Bezárás</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Szövegfelolvasó motor</string>
     <string name="title_pref_system_tts_settings">Rendszer szövegfelolvasási beállításai</string>
     <string name="title_selector_vertical_navigation">Függőleges navigáció</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">A SandFly beállításai, majd Navigáció</string>
     <string name="shortcut_reserved_for_vibration_watch">A Vibration Watch számára fenntartva, itt: Kézmozdulatok</string>
     <string name="speech_control_ask_text">Szöveget mondhat ki a SandFly hangján. Ezt itt módosíthatja: Beállítások, „Beszéd”, „Más alkalmazások beszédének engedélyezése”.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">A SandFly be van kapcsolva. A kikapcsolásához tartsa két ujját a képernyőn öt másodpercig. Ha a továbbiakban nem szeretné látni ezt az üzenetet, kapcsolja ki ezt: A SandFly beállításai &gt; Szüneteltetés és kikapcsolás &gt; Utasítások megjelenítése a SandFly kikapcsolásához.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">A SandFly be van kapcsolva. A kikapcsolásához tartsa két ujját a képernyőn öt másodpercig. Ha a továbbiakban nem szeretné látni ezt az üzenetet, kapcsolja ki ezt: A SandFly beállításai &gt; Szüneteltetés és kikapcsolás &gt; Utasítások megjelenítése a SandFly kikapcsolásához.</string>
     <string name="tutorial_link">A SandFly beállításai &gt; Súgó és visszajelzés &gt; SandFly-útmutató</string>
     <string name="tutorial_link_tts">A SandFly beállításai, majd Súgó és visszajelzés, majd SandFly-útmutató</string>
   <string name="shortcut_add_to_clipboard">Hozzáadás a vágólaphoz</string>

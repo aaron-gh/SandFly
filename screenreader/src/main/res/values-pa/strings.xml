@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">ਜਦੋਂ SandFly ਚਾਲੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਇਹ ਬੋਲ ਕੇ ਵਿਚਾਰ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਤੁਸੀਂ ਬਿਨਾਂ ਸਕ੍ਰੀਨ ਦੇਖੇ ਆਪਣੇ ਡੀਵਾਈਸ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ। ਇਹ ਨੇਤਰਹੀਣ ਅਤੇ ਘੱਟ ਨਜ਼ਰ ਵਾਲੇ ਲੋਕਾਂ ਲਈ ਮਦਦਗਾਰ ਹੋ ਸਕਦਾ ਹੈ।\n\nSandFly ਦੀ ਵਰਤੋਂ ਨਾਲ ਨੈਵੀਗੇਟ ਕਰਨ ਲਈ:\n• ਆਈਟਮਾਂ ਵਿਚਾਲੇ ਇੱਧਰ-ਉੱਧਰ ਜਾਣ ਲਈ ਸੱਜੇ ਜਾਂ ਖੱਬੇ ਸਵਾਈਪ ਕਰੋ\n• ਕਿਸੇ ਆਈਟਮ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਡਬਲ ਟੈਪ ਕਰੋ\n• ਸਕ੍ਰੋਲ ਕਰਨ ਲਈ ਦੋ ਉਂਗਲਾਂ ਘਸੀਟੋ\n\nSandFly ਬੰਦ ਕਰਨ ਲਈ:\n• ਸਵਿੱਚ \'ਤੇ ਟੈਪ ਕਰੋ। ਤੁਹਾਨੂੰ ਇੱਕ ਆਊਟਲਾਈਨ ਦਿਸੇਗੀ। ਸਵਿੱਚ \'ਤੇ ਡਬਲ ਟੈਪ ਕਰੋ।\n• ਤਸਦੀਕੀ ਸੁਨੇਹੇ \'ਤੇ, \'ਠੀਕ ਹੈ\' \'ਤੇ ਟੈਪ ਕਰੋ। ਫਿਰ \'ਠੀਕ ਹੈ\' \'ਤੇ ਡਬਲ ਟੈਪ ਕਰੋ।</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly ਦੇ ਚਾਲੂ ਹੋਣ \'ਤੇ, ਇਹ ਬੋਲ ਕੇ ਵਿਚਾਰ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਬਿਨਾਂ ਸਕ੍ਰੀਨ ਦੇਖੇ ਆਪਣੇ ਡੀਵਾਈਸ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੋ। SandFly ਉਨ੍ਹਾਂ ਸਥਿਤੀਆਂ ਜਾਂ ਉਨ੍ਹਾਂ ਲੋਕਾਂ ਲਈ ਹੈ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਕ੍ਰੀਨ ਦੇਖਣ ਵਿੱਚ ਮੁਸ਼ਕਲ ਆਉਂਦੀ ਹੈ।<br><br><b>SandFly ਨੂੰ ਵਰਤਣ ਦਾ ਤਰੀਕਾ</b><br>• ਆਈਟਮਾਂ ਵਿਚਾਲੇ ਇੱਧਰ-ਉੱਧਰ ਜਾਣ ਲਈ ਸੱਜੇ ਜਾਂ ਖੱਬੇ ਸਵਾਈਪ ਕਰੋ<br>• ਕਿਸੇ ਆਈਟਮ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਡਬਲ ਟੈਪ ਕਰੋ<br>• ਸਕ੍ਰੋਲ ਕਰਨ ਲਈ 2 ਉਂਗਲਾਂ ਘਸੀਟੋ<br><b>SandFly ਨੂੰ ਬੰਦ ਕਰਨ ਦਾ ਤਰੀਕਾ</b><br>1. ਸੈਟਿੰਗਾਂ ਵਿੱਚ, <b>SandFly ਵਰਤੋ</b> \'ਤੇ ਟੈਪ ਕਰੋ। ਇੱਥੇ ਇੱਕ ਆਊਟਲਾਈਨ ਦਿਸੇਗੀ। ਇਸ \'ਤੇ ਡਬਲ ਟੈਪ ਕਰੋ।<br>2. ਤਸਦੀਕੀ ਸੁਨੇਹੇ \'ਤੇ, <b>ਬੰਦ ਕਰੋ</b> \'ਤੇ ਟੈਪ ਕਰੋ। ਇੱਥੇ ਇੱਕ ਆਊਟਲਾਈਨ ਦਿਸੇਗੀ। ਇਸ \'ਤੇ ਡਬਲ ਟੈਪ ਕਰੋ।]]></string>
-  <string name="talkback_service_summary">ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਬੋਲੀਆਂ ਗਈਆਂ ਚੀਜ਼ਾਂ ਨੂੰ ਸੁਣਨ ਲਈ ਸਕ੍ਰੀਨ ਰੀਡਰ ਦੀ ਵਰਤੋਂ ਕਰੋ</string>
-  <string name="talkback_preferences_title">SandFly ਸੈਟਿੰਗਾਂ</string>
+  <string name="sandfly_service_description">ਜਦੋਂ SandFly ਚਾਲੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਇਹ ਬੋਲ ਕੇ ਵਿਚਾਰ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਤੁਸੀਂ ਬਿਨਾਂ ਸਕ੍ਰੀਨ ਦੇਖੇ ਆਪਣੇ ਡੀਵਾਈਸ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ। ਇਹ ਨੇਤਰਹੀਣ ਅਤੇ ਘੱਟ ਨਜ਼ਰ ਵਾਲੇ ਲੋਕਾਂ ਲਈ ਮਦਦਗਾਰ ਹੋ ਸਕਦਾ ਹੈ।\n\nSandFly ਦੀ ਵਰਤੋਂ ਨਾਲ ਨੈਵੀਗੇਟ ਕਰਨ ਲਈ:\n• ਆਈਟਮਾਂ ਵਿਚਾਲੇ ਇੱਧਰ-ਉੱਧਰ ਜਾਣ ਲਈ ਸੱਜੇ ਜਾਂ ਖੱਬੇ ਸਵਾਈਪ ਕਰੋ\n• ਕਿਸੇ ਆਈਟਮ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਡਬਲ ਟੈਪ ਕਰੋ\n• ਸਕ੍ਰੋਲ ਕਰਨ ਲਈ ਦੋ ਉਂਗਲਾਂ ਘਸੀਟੋ\n\nSandFly ਬੰਦ ਕਰਨ ਲਈ:\n• ਸਵਿੱਚ \'ਤੇ ਟੈਪ ਕਰੋ। ਤੁਹਾਨੂੰ ਇੱਕ ਆਊਟਲਾਈਨ ਦਿਸੇਗੀ। ਸਵਿੱਚ \'ਤੇ ਡਬਲ ਟੈਪ ਕਰੋ।\n• ਤਸਦੀਕੀ ਸੁਨੇਹੇ \'ਤੇ, \'ਠੀਕ ਹੈ\' \'ਤੇ ਟੈਪ ਕਰੋ। ਫਿਰ \'ਠੀਕ ਹੈ\' \'ਤੇ ਡਬਲ ਟੈਪ ਕਰੋ।</string>
+  <string name="sandfly_service_html_description"><![CDATA[SandFly ਦੇ ਚਾਲੂ ਹੋਣ \'ਤੇ, ਇਹ ਬੋਲ ਕੇ ਵਿਚਾਰ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਬਿਨਾਂ ਸਕ੍ਰੀਨ ਦੇਖੇ ਆਪਣੇ ਡੀਵਾਈਸ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੋ। SandFly ਉਨ੍ਹਾਂ ਸਥਿਤੀਆਂ ਜਾਂ ਉਨ੍ਹਾਂ ਲੋਕਾਂ ਲਈ ਹੈ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਕ੍ਰੀਨ ਦੇਖਣ ਵਿੱਚ ਮੁਸ਼ਕਲ ਆਉਂਦੀ ਹੈ।<br><br><b>SandFly ਨੂੰ ਵਰਤਣ ਦਾ ਤਰੀਕਾ</b><br>• ਆਈਟਮਾਂ ਵਿਚਾਲੇ ਇੱਧਰ-ਉੱਧਰ ਜਾਣ ਲਈ ਸੱਜੇ ਜਾਂ ਖੱਬੇ ਸਵਾਈਪ ਕਰੋ<br>• ਕਿਸੇ ਆਈਟਮ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਡਬਲ ਟੈਪ ਕਰੋ<br>• ਸਕ੍ਰੋਲ ਕਰਨ ਲਈ 2 ਉਂਗਲਾਂ ਘਸੀਟੋ<br><b>SandFly ਨੂੰ ਬੰਦ ਕਰਨ ਦਾ ਤਰੀਕਾ</b><br>1. ਸੈਟਿੰਗਾਂ ਵਿੱਚ, <b>SandFly ਵਰਤੋ</b> \'ਤੇ ਟੈਪ ਕਰੋ। ਇੱਥੇ ਇੱਕ ਆਊਟਲਾਈਨ ਦਿਸੇਗੀ। ਇਸ \'ਤੇ ਡਬਲ ਟੈਪ ਕਰੋ।<br>2. ਤਸਦੀਕੀ ਸੁਨੇਹੇ \'ਤੇ, <b>ਬੰਦ ਕਰੋ</b> \'ਤੇ ਟੈਪ ਕਰੋ। ਇੱਥੇ ਇੱਕ ਆਊਟਲਾਈਨ ਦਿਸੇਗੀ। ਇਸ \'ਤੇ ਡਬਲ ਟੈਪ ਕਰੋ।]]></string>
+  <string name="sandfly_service_summary">ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਬੋਲੀਆਂ ਗਈਆਂ ਚੀਜ਼ਾਂ ਨੂੰ ਸੁਣਨ ਲਈ ਸਕ੍ਰੀਨ ਰੀਡਰ ਦੀ ਵਰਤੋਂ ਕਰੋ</string>
+  <string name="sandfly_preferences_title">SandFly ਸੈਟਿੰਗਾਂ</string>
   <string name="tts_preferences_title">ਲਿਖਤ-ਤੋਂ-ਬੋਲੀ</string>
   <string name="language_options">ਭਾਸ਼ਾਵਾਂ</string>
   <string name="spoken_language">ਬੋਲਚਾਲ ਦੀ ਭਾਸ਼ਾ</string>
   <string name="actions">ਕਾਰਵਾਈਆਂ</string>
   <string name="system_actions">ਸਿਸਟਮ ਕਾਰਵਾਈਆਂ</string>
-  <string name="talkback_preferences_subtitle">ਵਰਜਨ %1$s</string>
+  <string name="sandfly_preferences_subtitle">ਵਰਜਨ %1$s</string>
   <string name="label_manager_summary_title">ਵਿਉਂਤਬੱਧ ਲੇਬਲਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</string>
   <string name="label_manager_package_title">%1$s ਲਈ ਲੇਬਲ ਵਿਵਸਥਿਤ ਕਰੋ</string>
   <string name="manage_label">ਲੇਬਲ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">ਅਡਵਾਂਸ ਸੈਟਿੰਗਾਂ</string>
   <string name="title_pref_show_exit_watermark">SandFly ਨੂੰ ਬੰਦ ਕਰਨ ਦੀਆਂ ਹਿਦਾਇਤਾਂ ਦਿਖਾਓ</string>
   <string name="summary_pref_show_exit_watermark">SandFly ਚਾਲੂ ਹੋਣ ’ਤੇ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਇਸਨੂੰ ਕਿਵੇਂ ਬੰਦ ਕਰਨਾ ਹੈ</string>
-  <string name="talkback_exit_watermark_text">SandFly ਚਾਲੂ ਹੈ। ਬੰਦ ਕਰਨ ਲਈ ਸਕ੍ਰੀਨ \'ਤੇ 2 ਉਂਗਲਾਂ ਨੂੰ 5 ਸਕਿੰਟਾਂ ਤੱਕ ਰੋਕ ਕੇ ਰੱਖੋ। ਇਸ ਸੁਨੇਹੇ ਨੂੰ ਦਿਖਾਉਣਾ ਬੰਦ ਕਰਨ ਲਈ, SandFly ਮੀਨੂ ਖੋਲ੍ਹਣ ਵਾਸਤੇ 3 ਉਂਗਲਾਂ ਨਾਲ ਟੈਪ ਕਰੋ।</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly ਦੇ ਚਾਲੂ ਹੋਣ ਬਾਰੇ ਦਿਖਾਉਣ ਵਾਲਾ ਬੈਨਰ। SandFly ਨੂੰ ਬੰਦ ਕਰਨ ਲਈ, 2 ਉਂਗਲਾਂ ਨੂੰ ਸਕ੍ਰੀਨ \'ਤੇ 5 ਸਕਿੰਟਾਂ ਲਈ ਦਬਾਈ ਰੱਖੋ। ਇਸ ਬੈਨਰ ਨੂੰ ਹਟਾਉਣ ਲਈ, SandFly ਸੈਟਿੰਗਾਂ \'ਤੇ ਜਾਓ।</string>
+  <string name="sandfly_exit_watermark_text">SandFly ਚਾਲੂ ਹੈ। ਬੰਦ ਕਰਨ ਲਈ ਸਕ੍ਰੀਨ \'ਤੇ 2 ਉਂਗਲਾਂ ਨੂੰ 5 ਸਕਿੰਟਾਂ ਤੱਕ ਰੋਕ ਕੇ ਰੱਖੋ। ਇਸ ਸੁਨੇਹੇ ਨੂੰ ਦਿਖਾਉਣਾ ਬੰਦ ਕਰਨ ਲਈ, SandFly ਮੀਨੂ ਖੋਲ੍ਹਣ ਵਾਸਤੇ 3 ਉਂਗਲਾਂ ਨਾਲ ਟੈਪ ਕਰੋ।</string>
+  <string name="sandfly_exit_watermark_hint_text">SandFly ਦੇ ਚਾਲੂ ਹੋਣ ਬਾਰੇ ਦਿਖਾਉਣ ਵਾਲਾ ਬੈਨਰ। SandFly ਨੂੰ ਬੰਦ ਕਰਨ ਲਈ, 2 ਉਂਗਲਾਂ ਨੂੰ ਸਕ੍ਰੀਨ \'ਤੇ 5 ਸਕਿੰਟਾਂ ਲਈ ਦਬਾਈ ਰੱਖੋ। ਇਸ ਬੈਨਰ ਨੂੰ ਹਟਾਉਣ ਲਈ, SandFly ਸੈਟਿੰਗਾਂ \'ਤੇ ਜਾਓ।</string>
   <string name="reset_gesture_settings_title">ਇਸ਼ਾਰਾ ਸੈਟਿੰਗਾਂ ਨੂੰ ਰੀਸੈੱਟ ਕਰੋ</string>
   <string name="one_finger_gestures_title">1 ਉਂਗਲ</string>
   <string name="one_finger_back_forth_gestures_title">1 ਉਂਗਲ ਨਾਲ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਅੱਗੇ-ਪਿੱਛੇ ਦੇ ਇਸ਼ਾਰੇ</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">ਲਿੰਕਾਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ</string>
   <string name="keycombo_menu_other_show_control_list">ਕੰਟਰੋਲਾਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ</string>
   <string name="keycombo_menu_other_show_table_list">ਸਾਰਨੀਆਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly ਮੀਨੂ ਦਿਖਾਓ</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">SandFly ਮੀਨੂ ਦਿਖਾਓ</string>
   <string name="keycombo_menu_other_custom_actions">ਕਾਰਵਾਈਆਂ ਦਿਖਾਓ</string>
   <string name="keycombo_menu_other_language_options">ਸਥਾਪਤ ਕੀਤੀਆਂ ਭਾਸ਼ਾਵਾਂ ਦਿਖਾਓ</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">ਬੋਲਿਆ ਗਿਆ ਆਖਰੀ ਵਾਕਾਂਸ਼ ਕਾਪੀ ਕਰੋ</string>
   <string name="keycombo_menu_other_open_tts_settings">ਲਿਖਤ-ਤੋਂ-ਬੋਲੀ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">SandFly ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
   <string name="keycombo_menu_other_report_issue">ਵਿਚਾਰ ਭੇਜੋ</string>
   <string name="keycombo_menu_other_cycle_typing_echo">ਟਾਈਪਿੰਗ ਈਕੋ ਨੂੰ ਬਦਲੋ</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟਾਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">ਆਈਟਮ ਦੇ ਵੇਰਵਿਆਂ ਦਾ ਕ੍ਰਮ</string>
   <string name="pref_time_feedback_format_title">ਸਮਾਂ ਫਾਰਮੈਟ</string>
   <string name="title_pref_latency_reduction">ਦੇਰੀ ਘਟਾਓ</string>
-  <string name="talkback_latency_reduction_summary">ਸਕ੍ਰੀਨ ਨੂੰ ਛੂਹਣ ਤੋਂ ਬਾਅਦ SandFly ਤੇਜ਼ੀ ਨਾਲ ਜਵਾਬ ਦਿੰਦਾ ਹੈ</string>
+  <string name="sandfly_latency_reduction_summary">ਸਕ੍ਰੀਨ ਨੂੰ ਛੂਹਣ ਤੋਂ ਬਾਅਦ SandFly ਤੇਜ਼ੀ ਨਾਲ ਜਵਾਬ ਦਿੰਦਾ ਹੈ</string>
   <string name="summary_pref_intonation">ਮਿਟਾਏ ਗਏ ਅੱਖਰਾਂ ਨੂੰ ਉੱਚੀ ਸੁਰ ਵਾਲੀ ਅਵਾਜ਼ ਵਿੱਚ ਬੋਲੋ</string>
   <string name="title_pref_brailledisplay">ਬਰੇਲ ਡਿਸਪਲੇ</string>
   <string name="title_pref_brailleime">ਬਰੇਲ ਕੀ-ਬੋਰਡ</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">ਟਾਈਪਿੰਗ ਦੌਰਾਨ ਫੋਕਸ ਵਿੱਚ ਦੇਰੀ</string>
   <string name="message_pref_touch_explore_latency">ਦੇਰੀ ਘੱਟ ਹੋਣ \'ਤੇ, ਕੀਬੋਰਡ ਨੂੰ ਛੂਹਣ ਤੋਂ ਬਾਅਦ SandFly ਜਲਦੀ ਬੋਲਦਾ ਹੈ।\n\nਦੇਰੀ ਚੁਣੋ</string>
   <string name="title_pref_touch_focus_timeout">ਫੋਕਸ ਵਿੱਚ ਦੇਰੀ</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly ਵਿੱਚ ਇਸ਼ਾਰਿਆਂ ਨੂੰ ਸੰਭਾਲੋ</string>
-  <string name="toast_pref_talkback_gesture_detection">ਸੈਟਿੰਗ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ SandFly ਨੂੰ ਬੰਦ ਕਰ ਕੇ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ।</string>
+  <string name="title_pref_sandfly_gesture_detection">SandFly ਵਿੱਚ ਇਸ਼ਾਰਿਆਂ ਨੂੰ ਸੰਭਾਲੋ</string>
+  <string name="toast_pref_sandfly_gesture_detection">ਸੈਟਿੰਗ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ SandFly ਨੂੰ ਬੰਦ ਕਰ ਕੇ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ।</string>
   <string name="title_pref_auto_image_captioning">ਸਵੈਚਲਿਤ ਵਰਣਨ</string>
   <string name="title_pref_gemini_settings">Gemini ਸੈਟਿੰਗਾਂ</string>
   <string name="title_pref_gemini_enabled">Gemini ਵੌਇਸ ਕਮਾਂਡਾਂ</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">ਸੂਚਨਾਵਾਂ</string>
   <string name="shortcut_quick_settings">ਤਤਕਾਲ ਸੈਟਿੰਗਾਂ</string>
   <string name="shortcut_show_custom_actions">ਵਿਉਂਤੀਆਂ ਕਾਰਵਾਈਆਂ ਦਿਖਾਓ</string>
-  <string name="shortcut_talkback_breakout">SandFly ਮੀਨੂ ਖੋਲ੍ਹੋ</string>
+  <string name="shortcut_sandfly_breakout">SandFly ਮੀਨੂ ਖੋਲ੍ਹੋ</string>
   <string name="shortcut_pause_or_resume_feedback">ਬੋਲੀ ਨੂੰ ਰੋਕੋ ਜਾਂ ਮੁੜ-ਚਾਲੂ ਕਰੋ</string>
   <string name="shortcut_toggle_voice_feedback">ਬੋਲੀ ਨੂੰ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</string>
   <string name="shortcut_read_from_top">ਉੱਪਰ ਤੋਂ ਪੜ੍ਹੋ</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">ਕਿਰਿਆਸ਼ੀਲ ਕਰੋ</string>
   <string name="shortcut_perform_double_click_action">ਡਬਲ ਕਲਿੱਕ ਕਰੋ</string>
   <string name="shortcut_perform_long_click_action">ਸਪਰਸ਼ ਕਰ ਕੇ ਰੱਖੋ</string>
-  <string name="talkback_menu_title">SandFly ਮੀਨੂ</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">ਸੈੱਟਅੱਪ ਪੂਰਾ ਕਰਨ ਜਾਂ ਆਪਣਾ ਡੀਵਾਈਸ ਅਣਲਾਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਮੀਨੂ ਦੇ ਹੋਰ ਵਿਕਲਪ ਉਪਲਬਧ ਹੋ ਜਾਣਗੇ</string>
-  <string name="talkback_menu_title_content_description">SandFly ਮੀਨੂ। SandFly ਮੀਨੂ ਵਿੱਚ ਵਿਕਲਪਾਂ ਦੀ ਪੜਚੋਲ ਕਰਨ ਲਈ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।\n\nਟਿਊਟੋਰੀਅਲ \'ਤੇ ਵਾਪਸ ਜਾਣ ਲਈ, ਆਪਣੀ ਸਕ੍ਰੀਨ ਦੇ ਕੋਨੇ ਤੋਂ 2 ਉਂਗਲਾਂ ਨਾਲ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
+  <string name="sandfly_menu_title">SandFly ਮੀਨੂ</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">ਸੈੱਟਅੱਪ ਪੂਰਾ ਕਰਨ ਜਾਂ ਆਪਣਾ ਡੀਵਾਈਸ ਅਣਲਾਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਮੀਨੂ ਦੇ ਹੋਰ ਵਿਕਲਪ ਉਪਲਬਧ ਹੋ ਜਾਣਗੇ</string>
+  <string name="sandfly_menu_title_content_description">SandFly ਮੀਨੂ। SandFly ਮੀਨੂ ਵਿੱਚ ਵਿਕਲਪਾਂ ਦੀ ਪੜਚੋਲ ਕਰਨ ਲਈ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।\n\nਟਿਊਟੋਰੀਅਲ \'ਤੇ ਵਾਪਸ ਜਾਣ ਲਈ, ਆਪਣੀ ਸਕ੍ਰੀਨ ਦੇ ਕੋਨੇ ਤੋਂ 2 ਉਂਗਲਾਂ ਨਾਲ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
   <string name="shortcut_show_language_options">ਬੋਲਚਾਲ ਦੀ ਭਾਸ਼ਾ ਬਦਲੋ</string>
   <string name="shortcut_select_next_setting">ਅਗਲਾ ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲ</string>
   <string name="shortcut_select_previous_setting">ਪਿਛਲਾ ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲ</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">ਸਕ੍ਰੀਨ ਖੋਜ</string>
   <string name="title_show_voice_commands">ਅਵਾਜ਼ੀ ਆਦੇਸ਼</string>
   <string name="title_show_keyboard_shortcuts">ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ</string>
-  <string name="talkback_show_talkback_settings">SandFly ਸੈਟਿੰਗਾਂ</string>
+  <string name="sandfly_show_sandfly_settings">SandFly ਸੈਟਿੰਗਾਂ</string>
   <string name="title_show_braille_display_settings">ਬਰੇਲ ਡਿਸਪਲੇ ਸੈਟਿੰਗਾਂ</string>
   <string name="title_granularity_default">ਪੂਰਵ-ਨਿਰਧਾਰਿਤ ਨੈਵੀਗੇਸ਼ਨ</string>
   <string name="title_action_dismiss">ਖਾਰਜ ਕਰੋ</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">ਡਿਸਪਲੇ ਲੁਕਾਓ ਤਾਂ ਜੋ ਜਨਤਕ ਥਾਵਾਂ \'ਤੇ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਹੋਰਾਂ ਨੂੰ ਦਿਖਾਈ ਨਾ ਦੇਵੇ। ਸਕ੍ਰੀਨ ਲੁਕਾਉਣ ਦੀ ਲੋੜ ਨਾ ਹੋਣ \'ਤੇ, ਇਸ ਨੂੰ ਆਮ ਸਥਿਤੀ ਵਿੱਚ ਵਾਪਸ ਲਿਆਓ।</string>
   <string name="summary_control_speak_time">ਇਸ ਬਾਰੇ ਚੁਣੋ ਕਿ ਤੁਹਾਡੇ ਵੱਲੋਂ ਸਕ੍ਰੀਨ ਚਾਲੂ ਕਰਨ \'ਤੇ ਸਮਾਂ ਉੱਚੀ ਬੋਲ ਕੇ ਦੱਸਿਆ ਜਾਵੇ ਜਾਂ ਨਹੀਂ</string>
   <string name="summary_show_keyboard_shortcuts_preferences">ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟਾਂ ਦੀ ਸੂਚੀ ਖੋਲ੍ਹੋ</string>
-  <string name="summary_talkback_preferences">SandFly ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
+  <string name="summary_sandfly_preferences">SandFly ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
   <string name="summary_braile_display_preferences">ਬਰੇਲ ਡਿਸਪਲੇ ਸੈਟਿੰਗਾਂ ਨੂੰ ਖੋਲ੍ਹੋ</string>
   <string name="summary_system_actions">ਸਾਰੀਆਂ ਐਪਾਂ ਦੀਆਂ ਤਤਕਾਲ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾਓ</string>
   <string name="summary_tts_settings">ਲਿਖਤ-ਤੋਂ-ਬੋਲੀ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">ਦੇਰੀ ਘੱਟ ਹੋਣ \'ਤੇ, ਸਕ੍ਰੀਨ ਨੂੰ ਛੂਹਣ ਤੋਂ ਬਾਅਦ SandFly ਜਲਦੀ ਬੋਲਦਾ ਹੈ</string>
   <string name="message_pref_typing_method_prefix">ਟਾਈਪਿੰਗ ਦੌਰਾਨ ਦੇਰੀ ਨੂੰ ਘੱਟ ਤੋਂ ਘੱਟ ਰੱਖਣ ਲਈ, \"ਕਿਸੇ ਕੁੰਜੀ ਨੂੰ ਚੁਣਨ ਲਈ ਉਸਨੂੰ ਦਬਾਈ ਰੱਖੋ, ਫਿਰ ਉਂਗਲ ਚੁੱਕੋ\" ਵਿਕਲਪ ਚੁਣੋ</string>
   <string name="message_pref_typing_method_postfix">ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਸਮੇਂ ਟਾਈਪ ਕਰਨ ਲਈ ਸਪਲਿਟ-ਟੈਪ ਦੀ ਵਰਤੋਂ ਵੀ ਕਰ ਸਕਦੇ ਹੋ। ਅਜਿਹਾ ਕਰਨ ਲਈ, ਕੋਈ ਕੁੰਜੀ ਚੁਣਨ ਵਾਸਤੇ ਇੱਕ ਉਂਗਲ ਨੂੰ ਦਬਾਈ ਰੱਖੋ ਅਤੇ ਦੂਜੀ ਉਂਗਲੀ ਨਾਲ ਸਕ੍ਰੀਨ \'ਤੇ ਟੈਪ ਕਰੋ।</string>
-  <string name="title_pref_talkback_speech_rate">ਬੋਲਣ ਦੀ ਗਤੀ</string>
+  <string name="title_pref_sandfly_speech_rate">ਬੋਲਣ ਦੀ ਗਤੀ</string>
   <string name="title_pref_selector_adjustable_widget_slider">ਸਲਾਈਡਰ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰੋ</string>
   <string name="title_pref_selector_typo_granularity">ਪਰੂਫਰੀਡ</string>
   <string name="hint_no_typo_found">ਟਾਈਪਿੰਗ ਸੰਬੰਧੀ ਕੋਈ ਗੜਬੜ ਨਹੀਂ ਮਿਲੀ।</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">ਲਿੰਕ ਖੋਜੋ</string>
   <string name="screen_search_hint_type_search_controls">ਕੰਟਰੋਲ ਖੋਜੋ</string>
   <string name="screen_search_hint_type_search_tables">ਸਾਰਨੀਆਂ ਖੋਜੋ</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly ਦਾ ਸੂਚਨਾ ਚੈਨਲ</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly ਦਾ ਸੂਚਨਾ ਚੈਨਲ</string>
   <string name="speech_pitch_maximum">ਬੋਲਣ ਦੀ ਸਭ ਤੋਂ ਉੱਚੀ ਪਿਚ</string>
   <string name="speech_pitch_minimum">ਬੋਲਣ ਦੀ ਸਭ ਤੋਂ ਘੱਟ ਪਿਚ</string>
   <string name="reset_speech_rate_and_pitch">ਸਪੀਚ ਰੇਟ ਅਤੇ ਪਿਚ ਨੂੰ ਰੀਸੈੱਟ ਕਰੋ</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">ਤੁਹਾਡੇ ਰਿਮੋਟ ਦੇ ਸਿਖਰ \'ਤੇ ਦਿੱਤੇ ਚੱਕਰ-ਆਕਾਰ ਵਾਲੇ ਦਿਸ਼ਾਤਮਕ ਬਟਨ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ ਸਕ੍ਰੀਨ \'ਤੇ ਇੱਧਰ-ਉੱਧਰ ਜਾਓ। ਚੁਣਨ ਲਈ, ਤੁਹਾਡੇ ਰਿਮੋਟ ਦੇ ਸਿਖਰ \'ਤੇ ਦਿੱਤੇ ਦਿਸ਼ਾਤਮਕ ਬਟਨ ਦੇ ਕੇਂਦਰ ਨੂੰ ਦਬਾਓ।\n\nਤੁਹਾਡੇ ਕੋਲ ਖੱਬੇ ਪਾਸੇ ਦੂਜੀ ਕਤਾਰ ਵਿੱਚ \'ਵਾਪਸ ਜਾਓ\' ਬਟਨ ਹੈ। ਤੁਹਾਡੇ ਕੋਲ ਸੱਜੇ ਪਾਸੇ \'ਅਵਾਜ਼ੀ ਸਹਾਇਕ\' ਬਟਨ ਹੈ।\n\nਤੁਹਾਡੇ ਕੋਲ ਖੱਬੇ ਪਾਸੇ ਤੀਜੀ ਕਤਾਰ ਵਿੱਚ \'ਹੋਮ\' ਬਟਨ ਹੈ। ਸੱਜੇ ਪਾਸੇ \'ਮਿਊਟ\' ਬਟਨ ਦਿੱਤਾ ਹੋਇਆ ਹੈ।\n\nਤੁਹਾਡੇ ਕੋਲ ਖੱਬੇ ਪਾਸੇ ਚੌਥੀ ਕਤਾਰ ਵਿੱਚ YouTube ਦਾ ਸ਼ਾਰਟਕੱਟ ਹੈ। ਸੱਜੇ ਪਾਸੇ Netflix ਦਾ ਸ਼ਾਰਟਕੱਟ ਹੈ।\n\nਹੇਠਲੀ ਕਤਾਰ ਵਿੱਚ ਦੋ ਛੋਟੇ ਬਟਨ ਹਨ। ਖੱਬੇ ਪਾਸੇ ਵਾਲਾ \'ਪਾਵਰ\' ਬਟਨ ਹੈ। ਸੱਜੇ ਪਾਸੇ ਵਾਲਾ ਬਟਨ ਤੁਹਾਡੇ ਟੀਵੀ ਦੇ ਇਨਪੁੱਟ ਮੀਨੂ ਨੂੰ ਖੋਲ੍ਹੇਗਾ।\n\n\'ਅਵਾਜ਼ ਬਟਨ\' ਰਿਮੋਟ ਦੇ ਸੱਜੇ ਪਾਸੇ ਸਥਿਤ ਹਨ।\n\nਜਾਰੀ ਰੱਖਣ ਲਈ \'ਚੁਣੋ\' ਦਬਾਓ।</string>
   <string name="tv_training_shortcut_step_title">SandFly ਦਾ ਸ਼ਾਰਟਕੱਟ</string>
   <string name="tv_training_shortcut_step_summary">SandFly ਦੇ ਸ਼ਾਰਟਕੱਟ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਲਈ, ਇੱਕੋ ਸਮੇਂ \'ਤੇ \'ਹੇਠਾਂ\' ਅਤੇ \'ਵਾਪਸ ਜਾਓ\' ਬਟਨਾਂ ਨੂੰ 3 ਸਕਿੰਟਾਂ ਤੱਕ ਦਬਾ ਕੇ ਰੱਖੋ। ਇਸ ਨਾਲ SandFly ਵਿਸ਼ੇਸ਼ਤਾ ਜਾਂ ਤਾਂ ਚਾਲੂ ਹੋ ਜਾਵੇਗੀ ਜਾਂ ਬੰਦ ਹੋ ਜਾਵੇਗੀ।\n\nਤੁਸੀਂ ਆਪਣੀਆਂ ਟੀਵੀ ਸੈਟਿੰਗਾਂ ਅੰਦਰ ਵੀ ਇਸ ਸ਼ਾਰਟਕੱਟ ਤੱਕ ਪਹੁੰਚ ਕਰ ਸਕਦੇ ਹੋ।\n\nਜਾਰੀ ਰੱਖਣ ਲਈ \'ਚੁਣੋ\' ਦਬਾਓ।</string>
-  <string name="new_feature_in_talkback_title">SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ</string>
+  <string name="new_feature_in_sandfly_title">SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ</string>
   <string name="exit_tutorial_title">ਕੀ ਸਮੀਖਿਆ ਪੂਰੀ ਹੋ ਗਈ ਹੈ?</string>
   <string name="exit_tutorial_content">ਤੁਸੀਂ SandFly ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾ ਕੇ ਕਿਸੇ ਵੀ ਵੇਲੇ ਟਿਊਟੋਰੀਅਲ \'ਤੇ ਵਾਪਸ ਆ ਸਕਦੇ ਹੋ।</string>
   <string name="exit_onboarding_content">ਤੁਸੀਂ SandFly ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕਿਸੇ ਵੀ ਵੇਲੇ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰਨ ਲਈ ਵਾਪਸ ਆ ਸਕਦੇ ਹੋ।</string>
   <string name="keep_reviewing_tutorial_button">ਸਮੀਖਿਆ ਜਾਰੀ ਰੱਖੋ</string>
-  <string name="welcome_to_updated_talkback_title">ਅੱਪਡੇਟ ਕੀਤੇ SandFly ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ</string>
+  <string name="welcome_to_updated_sandfly_title">ਅੱਪਡੇਟ ਕੀਤੇ SandFly ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ</string>
   <string name="navigation_heading">ਨੈਵੀਗੇਸ਼ਨ</string>
   <string name="setting_selector_heading">ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲ</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">ਵੀਡੀਓ ਜਾਂ ਸੰਗੀਤ ਐਪ ਵਿੱਚ ਮੀਡੀਆ ਨੂੰ ਰੋਕਣ ਜਾਂ ਚਲਾਉਣ ਲਈ, 2 ਉਂਗਲਾਂ ਨਾਲ ਡਬਲ ਟੈਪ ਕਰੋ। ਹੁਣੇ ਵਰਤ ਕੇ ਦੇਖੋ।</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">ਨਵੇਂ ਇਸ਼ਾਰਿਆਂ ਨਾਲ SandFly ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਵਰਤਣ ਦਾ ਤਰੀਕਾ ਸਿੱਖਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
   <string name="dump_node_tree_description">ਨੋਡ ਟ੍ਰੀ ਨੂੰ ਲੌਗਾਂ \'ਤੇ ਪ੍ਰਿੰਟ ਕੀਤਾ ਗਿਆ।</string>
   <string name="report_gesture_description">ਇਹ ਰਹੇ ਹਾਲ ਹੀ ਵਿੱਚ ਪੇਸ਼ ਕੀਤੇ ਇਸ਼ਾਰੇ, ਕਿਰਪਾ ਕਰਕੇ ਰਿਪੋਰਟ ਕਰੋ ਕਿ ਕਿਹੜਾ ਇਸ਼ਾਰਾ ਗਲਤ ਹੈ ਅਤੇ ਕੀ ਉਮੀਦ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।</string>
-  <string name="update_welcome_talkback_16.1">SandFly ਦੇ ਇਸ ਅੱਪਡੇਟ ਵਿੱਚ, “ਸਕ੍ਰੀਨ ਦਾ ਵਰਣਨ ਕਰੋ” ਸੁਵਿਧਾ ਨੂੰ ਜ਼ਿਆਦਾ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਕੁਆਲਿਟੀ ਸੰਬੰਧੀ ਹੋਰ ਸੁਧਾਰ ਕੀਤੇ ਗਏ ਹਨ, ਜਿਨ੍ਹਾਂ ਨਾਲ SandFly ਨੂੰ ਵਰਤਣਾ ਜ਼ਿਆਦਾ ਆਸਾਨ ਹੋ ਜਾਂਦਾ ਹੈ।\n\nਤੁਸੀਂ ਅਗਲੀਆਂ ਕੁਝ ਸਕ੍ਰੀਨਾਂ ਵਿੱਚ ਇਨ੍ਹਾਂ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋਗੇ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ &gt; SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ \'ਤੇ ਜਾ ਕੇ ਇਸ ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰ ਸਕਦੇ ਹੋ।</string>
-  <string name="update_welcome_talkback_16.1_tts">SandFly ਦੇ ਇਸ ਅੱਪਡੇਟ ਵਿੱਚ, “ਸਕ੍ਰੀਨ ਦਾ ਵਰਣਨ ਕਰੋ” ਸੁਵਿਧਾ ਨੂੰ ਜ਼ਿਆਦਾ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਕੁਆਲਿਟੀ ਸੰਬੰਧੀ ਹੋਰ ਸੁਧਾਰ ਕੀਤੇ ਗਏ ਹਨ, ਜਿਨ੍ਹਾਂ ਨਾਲ SandFly ਨੂੰ ਵਰਤਣਾ ਜ਼ਿਆਦਾ ਆਸਾਨ ਹੋ ਜਾਂਦਾ ਹੈ।\n\nਤੁਸੀਂ ਅਗਲੀਆਂ ਕੁਝ ਸਕ੍ਰੀਨਾਂ ਵਿੱਚ ਇਨ੍ਹਾਂ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋਗੇ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ, ਫਿਰ SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ \'ਤੇ ਜਾ ਕੇ ਇਸ ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰ ਸਕਦੇ ਹੋ।</string>
+  <string name="update_welcome_sandfly_16.1">SandFly ਦੇ ਇਸ ਅੱਪਡੇਟ ਵਿੱਚ, “ਸਕ੍ਰੀਨ ਦਾ ਵਰਣਨ ਕਰੋ” ਸੁਵਿਧਾ ਨੂੰ ਜ਼ਿਆਦਾ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਕੁਆਲਿਟੀ ਸੰਬੰਧੀ ਹੋਰ ਸੁਧਾਰ ਕੀਤੇ ਗਏ ਹਨ, ਜਿਨ੍ਹਾਂ ਨਾਲ SandFly ਨੂੰ ਵਰਤਣਾ ਜ਼ਿਆਦਾ ਆਸਾਨ ਹੋ ਜਾਂਦਾ ਹੈ।\n\nਤੁਸੀਂ ਅਗਲੀਆਂ ਕੁਝ ਸਕ੍ਰੀਨਾਂ ਵਿੱਚ ਇਨ੍ਹਾਂ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋਗੇ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ &gt; SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ \'ਤੇ ਜਾ ਕੇ ਇਸ ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰ ਸਕਦੇ ਹੋ।</string>
+  <string name="update_welcome_sandfly_16.1_tts">SandFly ਦੇ ਇਸ ਅੱਪਡੇਟ ਵਿੱਚ, “ਸਕ੍ਰੀਨ ਦਾ ਵਰਣਨ ਕਰੋ” ਸੁਵਿਧਾ ਨੂੰ ਜ਼ਿਆਦਾ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਕੁਆਲਿਟੀ ਸੰਬੰਧੀ ਹੋਰ ਸੁਧਾਰ ਕੀਤੇ ਗਏ ਹਨ, ਜਿਨ੍ਹਾਂ ਨਾਲ SandFly ਨੂੰ ਵਰਤਣਾ ਜ਼ਿਆਦਾ ਆਸਾਨ ਹੋ ਜਾਂਦਾ ਹੈ।\n\nਤੁਸੀਂ ਅਗਲੀਆਂ ਕੁਝ ਸਕ੍ਰੀਨਾਂ ਵਿੱਚ ਇਨ੍ਹਾਂ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋਗੇ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ, ਫਿਰ SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ \'ਤੇ ਜਾ ਕੇ ਇਸ ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰ ਸਕਦੇ ਹੋ।</string>
   <string name="shortcut_for_dictation_title">ਅਵਾਜ਼ੀ ਟਾਈਪਿੰਗ ਲਈ ਸ਼ਾਰਟਕੱਟ</string>
   <string name="shortcut_for_dictation_content">Gboard ਦੀ ਵਰਤੋਂ ਕਰਨ ਵੇਲੇ, ਤੁਸੀਂ ਅਵਾਜ਼ੀ ਟਾਈਪਿੰਗ ਨੂੰ ਸ਼ੁਰੂ ਕਰਨ ਜਾਂ ਰੋਕਣ ਲਈ ਦੋ-ਉਂਗਲਾਂ ਨਾਲ ਡਬਲ ਟੈਪ ਕਰ ਸਕਦੇ ਹੋ।
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;ਰੰਗਾਂ ਦਾ ਮੇਲਾ, ਹਰ ਰੰਗ ਦੀ ਵੱਖਰੀ ਕਹਾਣੀ,
 &lt;br&gt;ਰੰਗ &lt;font color=\"#db372d\"&gt;ਸੂਹਾ ਲਾਲ&lt;/font&gt; ਜਿਵੇਂ ਦਹਿਕਣ ਅੰਗਾਰੇ &lt;font color=\"#128937\"&gt;ਹਰਾ ਰੰਗ&lt;/font&gt; ਜਿਉਂ ਠੰਡਾ ਸੀਤ ਨਦੀ ਦਾ ਪਾਣੀ।</string>
-  <string name="update_welcome_talkback_16.2">ਇਸ SandFly ਅੱਪਡੇਟ ਵਿੱਚ ਭੌਤਿਕ ਕੀ-ਬੋਰਡਾਂ ਲਈ ਨਵਾਂ \"ਬਿਹਤਰ ਬਣਾਇਆ ਗਿਆ ਕੀਮੈਪ\", ਲਿਖਤ ਫਾਰਮੈਟਿੰਗ ਘੋਸ਼ਣਾਵਾਂ ਲਈ ਸਮਰਥਨ ਅਤੇ ਮੁੜ-ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਸੈਟਿੰਗਾਂ ਸੰਬੰਧੀ ਖਾਕਾ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ, ਇਸ ਤੋਂ ਇਲਾਵਾ SandFly ਨੂੰ ਵਰਤਣ ਵਿੱਚ ਆਸਾਨ ਬਣਾਉਣ ਲਈ ਹੋਰ ਸੁਧਾਰ ਕੀਤੇ ਗਏ ਹਨ।\n\nਤੁਸੀਂ ਅਗਲੀਆਂ ਕੁਝ ਸਕ੍ਰੀਨਾਂ ਵਿੱਚ ਇਨ੍ਹਾਂ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋਗੇ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ &gt; SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ \'ਤੇ ਜਾ ਕੇ ਇਸ ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰ ਸਕਦੇ ਹੋ।</string>
-  <string name="update_welcome_talkback_16.2_tts">ਇਸ SandFly ਅੱਪਡੇਟ ਵਿੱਚ ਭੌਤਿਕ ਕੀ-ਬੋਰਡਾਂ ਲਈ ਨਵਾਂ \"ਬਿਹਤਰ ਬਣਾਇਆ ਗਿਆ ਕੀਮੈਪ\", ਲਿਖਤ ਫਾਰਮੈਟਿੰਗ ਘੋਸ਼ਣਾਵਾਂ ਲਈ ਸਮਰਥਨ ਅਤੇ ਮੁੜ-ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਸੈਟਿੰਗਾਂ ਸੰਬੰਧੀ ਖਾਕਾ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ, ਇਸ ਤੋਂ ਇਲਾਵਾ SandFly ਨੂੰ ਵਰਤਣਾ ਆਸਾਨ ਬਣਾਉਣ ਲਈ ਹੋਰ ਸੁਧਾਰ ਕੀਤੇ ਗਏ ਹਨ।\n\nਤੁਸੀਂ ਅਗਲੀਆਂ ਕੁਝ ਸਕ੍ਰੀਨਾਂ ਵਿੱਚ ਇਨ੍ਹਾਂ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋਗੇ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ, ਫਿਰ SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ \'ਤੇ ਜਾ ਕੇ ਇਸ ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰ ਸਕਦੇ ਹੋ।</string>
+  <string name="update_welcome_sandfly_16.2">ਇਸ SandFly ਅੱਪਡੇਟ ਵਿੱਚ ਭੌਤਿਕ ਕੀ-ਬੋਰਡਾਂ ਲਈ ਨਵਾਂ \"ਬਿਹਤਰ ਬਣਾਇਆ ਗਿਆ ਕੀਮੈਪ\", ਲਿਖਤ ਫਾਰਮੈਟਿੰਗ ਘੋਸ਼ਣਾਵਾਂ ਲਈ ਸਮਰਥਨ ਅਤੇ ਮੁੜ-ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਸੈਟਿੰਗਾਂ ਸੰਬੰਧੀ ਖਾਕਾ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ, ਇਸ ਤੋਂ ਇਲਾਵਾ SandFly ਨੂੰ ਵਰਤਣ ਵਿੱਚ ਆਸਾਨ ਬਣਾਉਣ ਲਈ ਹੋਰ ਸੁਧਾਰ ਕੀਤੇ ਗਏ ਹਨ।\n\nਤੁਸੀਂ ਅਗਲੀਆਂ ਕੁਝ ਸਕ੍ਰੀਨਾਂ ਵਿੱਚ ਇਨ੍ਹਾਂ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋਗੇ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ &gt; SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ \'ਤੇ ਜਾ ਕੇ ਇਸ ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰ ਸਕਦੇ ਹੋ।</string>
+  <string name="update_welcome_sandfly_16.2_tts">ਇਸ SandFly ਅੱਪਡੇਟ ਵਿੱਚ ਭੌਤਿਕ ਕੀ-ਬੋਰਡਾਂ ਲਈ ਨਵਾਂ \"ਬਿਹਤਰ ਬਣਾਇਆ ਗਿਆ ਕੀਮੈਪ\", ਲਿਖਤ ਫਾਰਮੈਟਿੰਗ ਘੋਸ਼ਣਾਵਾਂ ਲਈ ਸਮਰਥਨ ਅਤੇ ਮੁੜ-ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਸੈਟਿੰਗਾਂ ਸੰਬੰਧੀ ਖਾਕਾ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ, ਇਸ ਤੋਂ ਇਲਾਵਾ SandFly ਨੂੰ ਵਰਤਣਾ ਆਸਾਨ ਬਣਾਉਣ ਲਈ ਹੋਰ ਸੁਧਾਰ ਕੀਤੇ ਗਏ ਹਨ।\n\nਤੁਸੀਂ ਅਗਲੀਆਂ ਕੁਝ ਸਕ੍ਰੀਨਾਂ ਵਿੱਚ ਇਨ੍ਹਾਂ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋਗੇ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ, ਫਿਰ SandFly ਵਿੱਚ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ \'ਤੇ ਜਾ ਕੇ ਇਸ ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰ ਸਕਦੇ ਹੋ।</string>
   <string name="new_settings_layout_title">ਸੈਟਿੰਗਾਂ ਸੰਬੰਧੀ ਨਵਾਂ ਖਾਕਾ</string>
   <string name="new_settings_layout_text">ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਨੂੰ ਲੱਭਣਾ ਆਸਾਨ ਬਣਾਉਣ ਲਈ ਸੈਟਿੰਗਾਂ ਸੰਬੰਧੀ ਗਰੁੱਪਾਂ ਨੂੰ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ ਹੈ। ਨਵੀਆਂ ਸੈਟਿੰਗਾਂ ਸ਼੍ਰੇਣੀਆਂ ਵੀ ਉਪਲਬਧ ਹਨ, ਜਿਵੇਂ ਕਿ ਕੀ-ਬੋਰਡ ਸੈਟਿੰਗਾਂ।</string>
   <string name="split_tap_everywhere_title">ਸਪਲਿਟ ਟੈਪ ਹਰ ਥਾਂ \'ਤੇ</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">ਕੀ-ਬੋਰਡ ਸੰਬੰਧੀ ਟਿਊਟੋਰੀਅਲ</string>
   <string name="keyboard_tutorial_text">SandFly ਵਿੱਚ ਹੁਣ ਇੱਕ ਕੀ-ਬੋਰਡ ਟਿਊਟੋਰੀਅਲ ਸ਼ਾਮਲ ਹੈ, ਜਿਸਨੂੰ ਭੌਤਿਕ ਕੀ-ਬੋਰਡ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਮੇਂ ਅਡਵਾਂਸ ਕੀਮੈਪ ਲਈ ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟਾਂ ਅਤੇ ਆਦੇਸ਼ਾਂ ਨੂੰ ਸਿੱਖਣ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਨ ਲਈ ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਗਿਆ ਹੈ। ਟਿਊਟੋਰੀਅਲ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਲਈ, ਇਸ \'ਤੇ ਨੈਵੀਗੇਟ ਕਰੋ: <xliff:g id="settings_path">%1$s</xliff:g>।</string>
   <string name="tutorial_entry_point_title">ਟਿਊਟੋਰੀਅਲ</string>
-  <string name="welcome_to_talkback_title">SandFly ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ</string>
-  <string name="talkback_is_on">SandFly ਚਾਲੂ ਹੈ</string>
-  <string name="talkback_turn_off_description">SandFly ਵਿਸ਼ੇਸ਼ਤਾ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ \'ਤੇ ਦਿਸਦੀ ਸਮੱਗਰੀ ਨੂੰ ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਪੜ੍ਹਦੀ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਡੀਵਾਈਸ \'ਤੇ ਨੈਵੀਗੇਸ਼ਨ ਦੇ ਕੰਮ ਕਰਨ ਦੇ ਤਰੀਕੇ ਨੂੰ ਬਦਲ ਦਿੰਦੀ ਹੈ। ਇਸਨੂੰ ਬੰਦ ਕਰਨ ਲਈ, “SandFly ਨੂੰ ਬੰਦ ਕਰੋ” ਬਟਨ \'ਤੇ 2 ਵਾਰ ਟੈਪ ਕਰੋ।</string>
-  <string name="turn_off_talkback">SandFly ਨੂੰ ਬੰਦ ਕਰੋ</string>
+  <string name="welcome_to_sandfly_title">SandFly ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ</string>
+  <string name="sandfly_is_on">SandFly ਚਾਲੂ ਹੈ</string>
+  <string name="sandfly_turn_off_description">SandFly ਵਿਸ਼ੇਸ਼ਤਾ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ \'ਤੇ ਦਿਸਦੀ ਸਮੱਗਰੀ ਨੂੰ ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਪੜ੍ਹਦੀ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਡੀਵਾਈਸ \'ਤੇ ਨੈਵੀਗੇਸ਼ਨ ਦੇ ਕੰਮ ਕਰਨ ਦੇ ਤਰੀਕੇ ਨੂੰ ਬਦਲ ਦਿੰਦੀ ਹੈ। ਇਸਨੂੰ ਬੰਦ ਕਰਨ ਲਈ, “SandFly ਨੂੰ ਬੰਦ ਕਰੋ” ਬਟਨ \'ਤੇ 2 ਵਾਰ ਟੈਪ ਕਰੋ।</string>
+  <string name="turn_off_sandfly">SandFly ਨੂੰ ਬੰਦ ਕਰੋ</string>
   <string name="tap_again_to_turn_off">ਬੰਦ ਕਰਨ ਲਈ ਦੁਬਾਰਾ ਟੈਪ ਕਰੋ</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly ਵਿਸ਼ੇਸ਼ਤਾ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ \'ਤੇ ਮੌਜੂਦ ਸਮੱਗਰੀ ਨੂੰ ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਪੜ੍ਹਦੀ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਡੀਵਾਈਸ \'ਤੇ ਨੈਵੀਗੇਸ਼ਨ ਦੇ ਕੰਮ ਕਰਨ ਦੇ ਤਰੀਕੇ ਨੂੰ ਬਦਲ ਦਿੰਦੀ ਹੈ। ਇਸਨੂੰ ਬੰਦ ਕਰਨ ਲਈ, \"SandFly ਬੰਦ ਕਰੋ\" ਚੁਣੋ ਜਾਂ ਇਸਨੂੰ 2 ਵਾਰ ਟੈਪ ਕਰੋ।</string>
-  <string name="welcome_to_talkback_text">SandFly ਬੋਲ ਕੇ ਵਿਚਾਰ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਬਿਨਾਂ ਸਕ੍ਰੀਨ ਦੇਖੇ ਆਪਣੇ ਡੀਵਾਈਸ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੋ। SandFly ਉਨ੍ਹਾਂ ਲੋਕਾਂ ਲਈ ਮਦਦਗਾਰ ਹੋ ਸਕਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਕ੍ਰੀਨ ਦੇਖਣ ਵਿੱਚ ਮੁਸ਼ਕਿਲ ਆਉਂਦੀ ਹੈ। \n\nਜੇ ਤੁਸੀਂ ਆਪਣੀਆਂ ਅਵਾਜ਼ ਕੁੰਜੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ SandFly ਨੂੰ ਤੁਰੰਤ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ SandFly ਸੈਟਿੰਗਾਂ &gt; SandFly ਸ਼ਾਰਟਕੱਟ ਵਿੱਚ ਇੱਕ ਸ਼ਾਰਟਕੱਟ ਦਾ ਸੈੱਟਅੱਪ ਕਰ ਸਕਦੇ ਹੋ।\n\nਜਦੋਂ SandFly ਚਾਲੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਸਕ੍ਰੀਨ \'ਤੇ ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ ਨੂੰ ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਬੋਲਿਆ ਜਾਂਦਾ ਹੈ।\n\nਸੱਜੇ ਪਾਸੇ ਵੱਲ ਵੱਲ ਸਵਾਈਪ ਕਰਨ \'ਤੇ ਅਗਲੀ ਆਈਟਮ \'ਤੇ ਜਾਵੇਗਾ ਅਤੇ ਖੱਬੇ ਪਾਸੇ ਵੱਲ ਵੱਲ ਸਵਾਈਪ ਕਰਨ \'ਤੇ ਪਿਛਲੀ ਆਈਟਮ \'ਤੇ ਜਾਵੇਗਾ।\n\nਅਗਲੇ ਬਟਨ ਨੂੰ ਲੱਭਣ ਲਈ ਹੁਣੇ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
-  <string name="welcome_to_talkback_text_tts">SandFly ਬੋਲੀ ਪ੍ਰਤੀਕਰਮ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਬਿਨਾਂ ਸਕ੍ਰੀਨ ਦੇਖੇ ਆਪਣੇ ਡੀਵਾਈਸ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੋ। SandFly ਉਨ੍ਹਾਂ ਲੋਕਾਂ ਲਈ ਮਦਦਗਾਰ ਹੋ ਸਕਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਕ੍ਰੀਨ ਦੇਖਣ ਵਿੱਚ ਮੁਸ਼ਕਿਲ ਆਉਂਦੀ ਹੈ। \n\nਜੇ ਤੁਸੀਂ ਆਪਣੀਆਂ ਅਵਾਜ਼ ਕੁੰਜੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ SandFly ਨੂੰ ਤੁਰੰਤ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ \'SandFly ਸੈਟਿੰਗਾਂ\' ਫਿਰ \'SandFly ਸ਼ਾਰਟਕੱਟ\' ਵਿੱਚ ਜਾ ਕੇ ਸ਼ਾਰਟਕੱਟ ਦਾ ਸੈੱਟਅੱਪ ਕਰ ਸਕਦੇ ਹੋ।\n\nਜਦੋਂ SandFly ਚਾਲੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਸਕ੍ਰੀਨ \'ਤੇ ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ ਨੂੰ ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਬੋਲਿਆ ਜਾਂਦਾ ਹੈ।\n\nਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰਨ \'ਤੇ ਅਗਲੀ ਆਈਟਮ \'ਤੇ ਜਾਵੇਗਾ ਅਤੇ ਖੱਬੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰਨ \'ਤੇ ਪਿਛਲੀ ਆਈਟਮ \'ਤੇ ਜਾਵੇਗਾ।\n\nਹੁਣ \'ਅੱਗੇ\' ਬਟਨ ਨੂੰ ਲੱਭਣ ਲਈ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
-  <string name="welcome_to_talkback_page_idle_announcement">ਹੁਣ \'ਅੱਗੇ\' ਬਟਨ ਨੂੰ ਲੱਭਣ ਲਈ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly ਵਿਸ਼ੇਸ਼ਤਾ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ \'ਤੇ ਮੌਜੂਦ ਸਮੱਗਰੀ ਨੂੰ ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਪੜ੍ਹਦੀ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਡੀਵਾਈਸ \'ਤੇ ਨੈਵੀਗੇਸ਼ਨ ਦੇ ਕੰਮ ਕਰਨ ਦੇ ਤਰੀਕੇ ਨੂੰ ਬਦਲ ਦਿੰਦੀ ਹੈ। ਇਸਨੂੰ ਬੰਦ ਕਰਨ ਲਈ, \"SandFly ਬੰਦ ਕਰੋ\" ਚੁਣੋ ਜਾਂ ਇਸਨੂੰ 2 ਵਾਰ ਟੈਪ ਕਰੋ।</string>
+  <string name="welcome_to_sandfly_text">SandFly ਬੋਲ ਕੇ ਵਿਚਾਰ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਬਿਨਾਂ ਸਕ੍ਰੀਨ ਦੇਖੇ ਆਪਣੇ ਡੀਵਾਈਸ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੋ। SandFly ਉਨ੍ਹਾਂ ਲੋਕਾਂ ਲਈ ਮਦਦਗਾਰ ਹੋ ਸਕਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਕ੍ਰੀਨ ਦੇਖਣ ਵਿੱਚ ਮੁਸ਼ਕਿਲ ਆਉਂਦੀ ਹੈ। \n\nਜੇ ਤੁਸੀਂ ਆਪਣੀਆਂ ਅਵਾਜ਼ ਕੁੰਜੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ SandFly ਨੂੰ ਤੁਰੰਤ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ SandFly ਸੈਟਿੰਗਾਂ &gt; SandFly ਸ਼ਾਰਟਕੱਟ ਵਿੱਚ ਇੱਕ ਸ਼ਾਰਟਕੱਟ ਦਾ ਸੈੱਟਅੱਪ ਕਰ ਸਕਦੇ ਹੋ।\n\nਜਦੋਂ SandFly ਚਾਲੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਸਕ੍ਰੀਨ \'ਤੇ ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ ਨੂੰ ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਬੋਲਿਆ ਜਾਂਦਾ ਹੈ।\n\nਸੱਜੇ ਪਾਸੇ ਵੱਲ ਵੱਲ ਸਵਾਈਪ ਕਰਨ \'ਤੇ ਅਗਲੀ ਆਈਟਮ \'ਤੇ ਜਾਵੇਗਾ ਅਤੇ ਖੱਬੇ ਪਾਸੇ ਵੱਲ ਵੱਲ ਸਵਾਈਪ ਕਰਨ \'ਤੇ ਪਿਛਲੀ ਆਈਟਮ \'ਤੇ ਜਾਵੇਗਾ।\n\nਅਗਲੇ ਬਟਨ ਨੂੰ ਲੱਭਣ ਲਈ ਹੁਣੇ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly ਬੋਲੀ ਪ੍ਰਤੀਕਰਮ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਬਿਨਾਂ ਸਕ੍ਰੀਨ ਦੇਖੇ ਆਪਣੇ ਡੀਵਾਈਸ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੋ। SandFly ਉਨ੍ਹਾਂ ਲੋਕਾਂ ਲਈ ਮਦਦਗਾਰ ਹੋ ਸਕਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਕ੍ਰੀਨ ਦੇਖਣ ਵਿੱਚ ਮੁਸ਼ਕਿਲ ਆਉਂਦੀ ਹੈ। \n\nਜੇ ਤੁਸੀਂ ਆਪਣੀਆਂ ਅਵਾਜ਼ ਕੁੰਜੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ SandFly ਨੂੰ ਤੁਰੰਤ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ \'SandFly ਸੈਟਿੰਗਾਂ\' ਫਿਰ \'SandFly ਸ਼ਾਰਟਕੱਟ\' ਵਿੱਚ ਜਾ ਕੇ ਸ਼ਾਰਟਕੱਟ ਦਾ ਸੈੱਟਅੱਪ ਕਰ ਸਕਦੇ ਹੋ।\n\nਜਦੋਂ SandFly ਚਾਲੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਸਕ੍ਰੀਨ \'ਤੇ ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ ਨੂੰ ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਬੋਲਿਆ ਜਾਂਦਾ ਹੈ।\n\nਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰਨ \'ਤੇ ਅਗਲੀ ਆਈਟਮ \'ਤੇ ਜਾਵੇਗਾ ਅਤੇ ਖੱਬੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰਨ \'ਤੇ ਪਿਛਲੀ ਆਈਟਮ \'ਤੇ ਜਾਵੇਗਾ।\n\nਹੁਣ \'ਅੱਗੇ\' ਬਟਨ ਨੂੰ ਲੱਭਣ ਲਈ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">ਹੁਣ \'ਅੱਗੇ\' ਬਟਨ ਨੂੰ ਲੱਭਣ ਲਈ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ</string>
   <string name="explore_by_touch_title">ਪੜਚੋਲ ਕਰਨ ਲਈ ਆਪਣੀ ਉਂਗਲ ਨਾਲ ਘਸੀਟੋ</string>
   <string name="explore_by_touch_text">ਤੁਸੀਂ ਸਕ੍ਰੀਨ \'ਤੇ ਆਪਣੀ ਉਂਗਲ ਨਾਲ ਘਸੀਟ ਕੇ ਕਿਸੇ ਆਈਟਮ \'ਤੇ ਫੋਕਸ ਵੀ ਕਰ ਸਕਦੇ ਹੋ।\n\nਇਸ ਨੂੰ ਹੁਣੇ ਅਜ਼ਮਾਉਣ ਲਈ, ਸਕ੍ਰੀਨ \'ਤੇ ਸਪਰਸ਼ ਕਰੋ ਅਤੇ ਅਗਲੇ ਬਟਨ ਨੂੰ ਲੱਭਣ ਤੱਕ ਹੇਠਲੇ ਖੱਬੇ ਕੋਨੇ ਵੱਲ ਨੂੰ ਘਸੀਟੋ।</string>
   <string name="scrolling_title">2 ਉਂਗਲਾਂ ਨਾਲ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਵੱਲ ਸਵਾਈਪ ਕਰ ਕੇ ਸਕ੍ਰੋਲ ਕਰੋ</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">ਦੱਬ ਕੇ ਰੱਖੇ ਹੋਣ ਦੌਰਾਨ, ਤੁਹਾਡੇ ਡੀਵਾਈਸ ਦੇ ਪਾਸੇ \'ਤੇ ਮੌਜੂਦ \'ਅਵਾਜ਼ ਵਧਾਓ\' ਜਾਂ \'ਅਵਾਜ਼ ਘਟਾਓ\' ਕੁੰਜੀ ਨੂੰ ਦਬਾਓ</string>
   <string name="adjusting_volume_tail">ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਤੁਹਾਨੂੰ ਪਹੁੰਚਯੋਗਤਾ ਦੀ ਨਵੀਂ ਅਵਾਜ਼ ਸੁਣਾਈ ਦੇਵੇਗੀ।\n\nਹੁਣ ਪਹੁੰਚਯੋਗਤਾ ਅਵਾਜ਼ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰ ਕੇ ਦੇਖੋ।</string>
   <string name="menus_title">ਮੀਨੂ ਅਤੇ ਕੰਟਰੋਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ</string>
-  <string name="menus_talkback_menu_text">SandFly ਮੀਨੂ ਵਿੱਚ ਉਹ ਸੈਟਿੰਗਾਂ ਅਤੇ ਕੰਟਰੋਲ ਸ਼ਾਮਲ ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਤੁਹਾਨੂੰ ਅਕਸਰ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ।\n\n3 ਉਂਗਲਾਂ ਨਾਲ ਸਕ੍ਰੀਨ \'ਤੇ ਟੈਪ ਕਰ ਕੇ ਹੁਣੇ SandFly ਮੀਨੂ ਨੂੰ ਖੋਲ੍ਹੋ।</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly ਮੀਨੂ ਵਿੱਚ ਉਹ ਸੈਟਿੰਗਾਂ ਅਤੇ ਕੰਟਰੋਲ ਸ਼ਾਮਲ ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਤੁਹਾਨੂੰ ਅਕਸਰ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ।\n\nਹੇਠਾਂ ਅਤੇ ਫਿਰ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰਕੇ ਹੁਣੇ SandFly ਮੀਨੂ ਨੂੰ ਖੋਲ੍ਹੋ।</string>
+  <string name="menus_sandfly_menu_text">SandFly ਮੀਨੂ ਵਿੱਚ ਉਹ ਸੈਟਿੰਗਾਂ ਅਤੇ ਕੰਟਰੋਲ ਸ਼ਾਮਲ ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਤੁਹਾਨੂੰ ਅਕਸਰ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ।\n\n3 ਉਂਗਲਾਂ ਨਾਲ ਸਕ੍ਰੀਨ \'ਤੇ ਟੈਪ ਕਰ ਕੇ ਹੁਣੇ SandFly ਮੀਨੂ ਨੂੰ ਖੋਲ੍ਹੋ।</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly ਮੀਨੂ ਵਿੱਚ ਉਹ ਸੈਟਿੰਗਾਂ ਅਤੇ ਕੰਟਰੋਲ ਸ਼ਾਮਲ ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਤੁਹਾਨੂੰ ਅਕਸਰ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ।\n\nਹੇਠਾਂ ਅਤੇ ਫਿਰ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰਕੇ ਹੁਣੇ SandFly ਮੀਨੂ ਨੂੰ ਖੋਲ੍ਹੋ।</string>
   <string name="menus_selector_text">ਇਹ ਸ਼ਾਰਟਕੱਟ ਅੱਖਰ-ਚਿੰਨ੍ਹ ਤੋਂ ਸ਼ਬਦਾਂ ਵਿੱਚ ਬਦਲਣ ਜਾਂ SandFly ਦੀ ਬੋਲਣ ਦੀ ਗਤੀ ਨੂੰ ਬਦਲਣ ਵਰਗੀਆਂ ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ ਨੂੰ ਤੁਰੰਤ ਬਦਲਣ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰ ਸਕਦੇ ਹਨ।\n\nਆਪਣੇ ਪੜ੍ਹਣ ਸੰਬੰਧੀ ਕੰਟਰੋਲਾਂ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਬਦਲਣ ਲਈ, 3 ਉਂਗਲਾਂ ਨਾਲ ਖੱਬੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ ਜਾਂ 3 ਉਂਗਲਾਂ ਨਾਲ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ ਵਿੱਚ SandFly ਮੀਨੂ ਅਤੇ ਆਪਣੇ ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲਾਂ ਨੂੰ ਵਿਉਂਤਬੱਧ ਕਰ ਸਕਦੇ ਹੋ।</string>
   <string name="menus_selector_text_pre_r">ਇਹ ਸ਼ਾਰਟਕੱਟ ਅੱਖਰ-ਚਿੰਨ੍ਹ ਤੋਂ ਸ਼ਬਦਾਂ ਵਿੱਚ ਬਦਲਣ ਜਾਂ SandFly ਦੀ ਬੋਲਣ ਦੀ ਗਤੀ ਨੂੰ ਬਦਲਣ ਵਰਗੀਆਂ ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ ਨੂੰ ਤੁਰੰਤ ਬਦਲਣ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰ ਸਕਦੇ ਹਨ।\n\nਆਪਣੇ ਪੜ੍ਹਣ ਸੰਬੰਧੀ ਕੰਟਰੋਲਾਂ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਬਦਲਣ ਲਈ, ਹੇਠਾਂ ਅਤੇ ਫਿਰ ਵਾਪਸ ਉੱਪਰ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।\n\nਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ SandFly ਸੈਟਿੰਗਾਂ ਵਿੱਚ SandFly ਮੀਨੂ ਅਤੇ ਆਪਣੇ ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲਾਂ ਨੂੰ ਵਿਉਂਤਬੱਧ ਕਰ ਸਕਦੇ ਹੋ।</string>
   <string name="all_set_title">ਸਭ ਹੋ ਗਿਆ!</string>
   <string name="all_set_text">ਤੁਸੀਂ SandFly ਨੂੰ ਵਰਤਣ ਲਈ ਤਿਆਰ ਹੋ।\n\nਹੁਣੇ ਹੋਰ ਵਿਸ਼ਿਆਂ ਬਾਰੇ ਜਾਣਨਾ ਜਾਰੀ ਰੱਖੋ ਜਾਂ ਕਿਸੇ ਵੇਲੇ ਵੀ SandFly ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਜਾਣਕਾਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰੋ।</string>
-  <string name="talkback_tutorial_text">ਵਿਸ਼ੇ ਨੂੰ ਚੁਣਨ ਲਈ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ। ਬਿਹਤਰੀਨ ਅਨੁਭਵ ਲਈ, ਸ਼ੁਰੂਆਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ SandFly ਨੂੰ ਚਾਲੂ ਕਰੋ।</string>
+  <string name="sandfly_tutorial_text">ਵਿਸ਼ੇ ਨੂੰ ਚੁਣਨ ਲਈ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ। ਬਿਹਤਰੀਨ ਅਨੁਭਵ ਲਈ, ਸ਼ੁਰੂਆਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ SandFly ਨੂੰ ਚਾਲੂ ਕਰੋ।</string>
   <string name="basic_navigation_link_text">ਮੂਲ ਨੈਵੀਗੇਸ਼ਨ</string>
   <string name="basic_navigation_link_subtext">ਆਈਟਮਾਂ ਵਿਚਾਲੇ ਇੱਧਰ-ਉੱਧਰ ਜਾਓ, ਸਕ੍ਰੋਲ ਕਰੋ, ਮੀਨੂ ਦੀ ਵਰਤੋਂ ਕਰੋ ਅਤੇ ਹੋਰ ਵੀ ਬਹੁਤ ਕੁਝ</string>
   <string name="text_editing_link_text">ਲਿਖਤ ਸੰਪਾਦਨ</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">ਬਟਨ 3</string>
   <string name="button_4">ਬਟਨ 4</string>
   <string name="activated_view">ਕਿਰਿਆਸ਼ੀਲ ਕੀਤਾ ਗਿਆ %1$s</string>
-  <string name="talkback_inactive_title">SandFly ਬੰਦ ਹੈ</string>
-  <string name="talkback_inactive_warning_message">ਇਹ ਟਿਊਟੋਰੀਅਲ SandFly ਚਾਲੂ ਹੋਣ \'ਤੇ ਬਿਹਤਰ ਕੰਮ ਕਰਦਾ ਹੈ। ਤੁਸੀਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਹ ਤਬਦੀਲੀ ਕਰ ਸਕਦੇ ਹੋ।\n\nਜੇ ਤੁਸੀਂ SandFly ਬੰਦ ਕਰੇ ਹੋਣ \'ਤੇ ਟਿਊਟੋਰੀਅਲ ਜਾਰੀ ਰੱਖਦੇ ਹੋ, ਤਾਂ ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਟਿਊਟੋਰੀਅਲ ਦਾ ਕੁਝ ਹਿੱਸਾ ਸਹੀ ਤਰੀਕੇ ਨਾਲ ਕੰਮ ਨਾ ਕਰੇ।</string>
+  <string name="sandfly_inactive_title">SandFly ਬੰਦ ਹੈ</string>
+  <string name="sandfly_inactive_warning_message">ਇਹ ਟਿਊਟੋਰੀਅਲ SandFly ਚਾਲੂ ਹੋਣ \'ਤੇ ਬਿਹਤਰ ਕੰਮ ਕਰਦਾ ਹੈ। ਤੁਸੀਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਹ ਤਬਦੀਲੀ ਕਰ ਸਕਦੇ ਹੋ।\n\nਜੇ ਤੁਸੀਂ SandFly ਬੰਦ ਕਰੇ ਹੋਣ \'ਤੇ ਟਿਊਟੋਰੀਅਲ ਜਾਰੀ ਰੱਖਦੇ ਹੋ, ਤਾਂ ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਟਿਊਟੋਰੀਅਲ ਦਾ ਕੁਝ ਹਿੱਸਾ ਸਹੀ ਤਰੀਕੇ ਨਾਲ ਕੰਮ ਨਾ ਕਰੇ।</string>
   <string name="do_not_show_again_check_box">ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਨਾ ਦਿਖਾਓ</string>
-  <string name="talkback_inactive_warning_positive_button">ਫਿਰ ਵੀ ਜਾਰੀ ਰੱਖੋ</string>
-  <string name="talkback_inactive_go_to_settings_button">ਸੈਟਿੰਗਾਂ \'ਤੇ ਜਾਓ</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">ਟਿਊਟੋਰੀਅਲ ਵਿੱਚ ਰਹੋ</string>
-  <string name="talkback_inactive_exit_tutorial_button">ਟਿਊਟੋਰੀਅਲ ਤੋਂ ਬਾਹਰ ਜਾਓ</string>
-  <string name="talkback_inactive_not_now_button">ਹਾਲੇ ਨਹੀਂ</string>
-  <string name="talkback_inactive_message_practice_gestures">ਇਸ਼ਾਰਿਆਂ ਦਾ ਅਭਿਆਸ ਕਰਨ ਲਈ, ਪਹਿਲਾਂ SandFly ਨੂੰ ਚਾਲੂ ਕਰੋ</string>
-  <string name="talkback_inactive_message_image_description">ਚਿੱਤਰ ਵਰਣਨਾਂ ਦੀ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ, ਪਹਿਲਾਂ SandFly ਨੂੰ ਚਾਲੂ ਕਰੋ</string>
-  <string name="talkback_inactive_close_tutorial_button">ਟਿਊਟੋਰੀਅਲ ਨੂੰ ਬੰਦ ਕਰੋ</string>
+  <string name="sandfly_inactive_warning_positive_button">ਫਿਰ ਵੀ ਜਾਰੀ ਰੱਖੋ</string>
+  <string name="sandfly_inactive_go_to_settings_button">ਸੈਟਿੰਗਾਂ \'ਤੇ ਜਾਓ</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">ਟਿਊਟੋਰੀਅਲ ਵਿੱਚ ਰਹੋ</string>
+  <string name="sandfly_inactive_exit_tutorial_button">ਟਿਊਟੋਰੀਅਲ ਤੋਂ ਬਾਹਰ ਜਾਓ</string>
+  <string name="sandfly_inactive_not_now_button">ਹਾਲੇ ਨਹੀਂ</string>
+  <string name="sandfly_inactive_message_practice_gestures">ਇਸ਼ਾਰਿਆਂ ਦਾ ਅਭਿਆਸ ਕਰਨ ਲਈ, ਪਹਿਲਾਂ SandFly ਨੂੰ ਚਾਲੂ ਕਰੋ</string>
+  <string name="sandfly_inactive_message_image_description">ਚਿੱਤਰ ਵਰਣਨਾਂ ਦੀ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ, ਪਹਿਲਾਂ SandFly ਨੂੰ ਚਾਲੂ ਕਰੋ</string>
+  <string name="sandfly_inactive_close_tutorial_button">ਟਿਊਟੋਰੀਅਲ ਨੂੰ ਬੰਦ ਕਰੋ</string>
   <string name="wear_training_welcome_paragraph">SandFly ਚਾਲੂ ਹੋਣ ਨਾਲ, ਸਕ੍ਰੀਨ \'ਤੇ ਫੋਕਸ ਹੋਈ ਆਈਟਮ ਨੂੰ ਉੱਚੀ ਅਵਾਜ਼ ਵਿੱਚ ਬੋਲਿਆ ਜਾਂਦਾ ਹੈ।\n\nਸੱਜੇ ਪਾਸੇ ਸਵਾਈਪ ਕਰਨਾ ਅਗਲੀ ਆਈਟਮ \'ਤੇ ਲੈ ਜਾਂਦਾ ਹੈ। ਖੱਬੇ ਪਾਸੇ ਸਵਾਈਪ ਕਰਨਾ ਪਿਛਲੀ ਆਈਟਮ \'ਤੇ ਲੈ ਜਾਂਦਾ ਹੈ।\n\n\'ਅਗਲਾ\' ਬਟਨ ਲੱਭਣ ਤੱਕ ਹੁਣ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">%1$d ਉਂਗਲਾਂ ਨਾਲ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
   <string name="wear_training_go_back_title">ਵਾਪਸ ਜਾਓ</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">ਸੱਜੇ ਅਤੇ ਫਿਰ ਉੱਪਰ ਵੱਲ ਸਵਾਈਪ ਕਰੋ</string>
   <string name="wear_training_volume_down_title">ਅਵਾਜ਼ ਘਟਾਓ</string>
   <string name="wear_training_volume_down_text">ਸੱਜੇ ਅਤੇ ਫਿਰ ਹੇਠਾਂ ਵੱਲ ਸਵਾਈਪ ਕਰੋ</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly ਮੀਨੂ ਖੋਲ੍ਹੋ</string>
-  <string name="wear_training_open_talkback_menu_text">ਜਿਨ੍ਹਾਂ ਸੈਟਿੰਗਾਂ ਅਤੇ ਕੰਟਰੋਲਾਂ ਦੀ ਤੁਹਾਨੂੰ ਅਕਸਰ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ, ਉਨ੍ਹਾਂ ਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਹੇਠਾਂ ਅਤੇ ਫਿਰ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly ਮੀਨੂ ਖੋਲ੍ਹੋ</string>
+  <string name="wear_training_open_sandfly_menu_text">ਜਿਨ੍ਹਾਂ ਸੈਟਿੰਗਾਂ ਅਤੇ ਕੰਟਰੋਲਾਂ ਦੀ ਤੁਹਾਨੂੰ ਅਕਸਰ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ, ਉਨ੍ਹਾਂ ਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਹੇਠਾਂ ਅਤੇ ਫਿਰ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਸਵਾਈਪ ਕਰੋ</string>
   <string name="wear_training_typing_title">ਟਾਈਪਿੰਗ</string>
   <string name="wear_training_typing_text1">ਕੀ-ਬੋਰਡ ਨਾਲ ਟਾਈਪ ਕਰਨ ਲਈ, ਆਪਣੀ ਉਂਗਲ ਨੂੰ ਕੀ-ਬੋਰਡ \'ਤੇ ਘੁੰਮਾਓ। ਜਦੋਂ ਤੁਸੀਂ ਉਹ ਅੱਖਰ ਸੁਣ ਲਵੋ ਜਿਸਨੂੰ ਤੁਸੀਂ ਟਾਈਪ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਆਪਣੀ ਉਂਗਲ ਚੁੱਕੋ।</string>
   <string name="wear_training_typing_text2">ਕੀ-ਬੋਰਡ ਨੂੰ ਲੁਕਾਉਣ ਅਤੇ ਆਪਣੇ ਇਨਪੁੱਟ ਨੂੰ ਦੇਖਣ ਲਈ, 2 ਉਂਗਲਾਂ ਨਾਲ ਆਪਣੀ ਸਕ੍ਰੀਨ \'ਤੇ ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">ਸਮਾਰਟ ਬ੍ਰਾਊਜ਼ ਮੋਡ</string>
   <string name="summary_smart_browse_mode">ਇਹ ਮੋਡ ਜਿਸ ਆਈਟਮ \'ਤੇ ਤੁਸੀਂ ਹੋ, ਉਸ ਦੇ ਆਧਾਰ \'ਤੇ ਬ੍ਰਾਊਜ਼ ਮੋਡ ਨੂੰ ਸਵੈਚਲਿਤ ਤੌਰ \'ਤੇ ਬੰਦ ਜਾਂ ਚਾਲੂ ਕਰਦਾ ਹੈ। ਇਹ ਇਨਪੁੱਟ ਫੋਕਸ ਨੂੰ SandFly ਫੋਕਸ ਨਾਲ ਸਿੰਕ ਕਰ ਦਿੰਦਾ ਹੈ।</string>
   <string name="typing_echo_change_visual_feedback">ਭੌਤਿਕ ਕੀ-ਬੋਰਡ ਈਕੋ: %1$s</string>
-  <string name="talkback_turn_off_title">ਕੀ SandFly ਨੂੰ ਬੰਦ ਕਰਨਾ ਹੈ?</string>
-  <string name="talkback_turn_off_button">ਬੰਦ ਕਰੋ</string>
-  <string name="talkback_keep_on_button">ਚਾਲੂ ਰੱਖੋ</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">ਕੀ SandFly ਨੂੰ ਬੰਦ ਕਰਨਾ ਹੈ?</string>
+  <string name="sandfly_turn_off_button">ਬੰਦ ਕਰੋ</string>
+  <string name="sandfly_keep_on_button">ਚਾਲੂ ਰੱਖੋ</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">ਬੰਦ ਕਰੋ</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">ਟੈਕਸਟ-ਟੂ-ਸਪੀਚ ਇੰਜਣ</string>
     <string name="title_pref_system_tts_settings">ਸਿਸਟਮ ਟੈਕਸਟ-ਟੂ-ਸਪੀਚ ਸੈਟਿੰਗਾਂ</string>
     <string name="title_selector_vertical_navigation">ਵਰਟੀਕਲ ਨੈਵੀਗੇਸ਼ਨ</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly ਸੈਟਿੰਗਾਂ, ਫਿਰ ਨੈਵੀਗੇਸ਼ਨ</string>
     <string name="shortcut_reserved_for_vibration_watch">“ਇਸ਼ਾਰੇ” ਵਿੱਚ Vibration Watch ਲਈ ਰਾਖਵਾਂ</string>
     <string name="speech_control_ask_text">ਇਹ ਤੁਹਾਡੀ SandFly ਆਵਾਜ਼ ਵਿੱਚ ਲਿਖਤ ਬੋਲ ਸਕਦੀ ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ, “ਬੋਲੀ”, “ਹੋਰ ਐਪਾਂ ਨੂੰ ਬੋਲਣ ਦਿਓ” ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹੋ।</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly ਚਾਲੂ ਹੈ। ਬੰਦ ਕਰਨ ਲਈ ਸਕ੍ਰੀਨ \'ਤੇ 2 ਉਂਗਲਾਂ ਨੂੰ 5 ਸਕਿੰਟਾਂ ਤੱਕ ਰੋਕ ਕੇ ਰੱਖੋ। ਇਸ ਸੁਨੇਹੇ ਨੂੰ ਦਿਖਾਉਣਾ ਬੰਦ ਕਰਨ ਲਈ, SandFly ਸੈਟਿੰਗਾਂ &gt; ਰੋਕੋ ਅਤੇ ਬੰਦ ਕਰੋ &gt; “SandFly ਨੂੰ ਬੰਦ ਕਰਨ ਦੀਆਂ ਹਿਦਾਇਤਾਂ ਦਿਖਾਓ” ਬੰਦ ਕਰੋ।</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly ਚਾਲੂ ਹੈ। ਬੰਦ ਕਰਨ ਲਈ ਸਕ੍ਰੀਨ \'ਤੇ 2 ਉਂਗਲਾਂ ਨੂੰ 5 ਸਕਿੰਟਾਂ ਤੱਕ ਰੋਕ ਕੇ ਰੱਖੋ। ਇਸ ਸੁਨੇਹੇ ਨੂੰ ਦਿਖਾਉਣਾ ਬੰਦ ਕਰਨ ਲਈ, SandFly ਸੈਟਿੰਗਾਂ &gt; ਰੋਕੋ ਅਤੇ ਬੰਦ ਕਰੋ &gt; “SandFly ਨੂੰ ਬੰਦ ਕਰਨ ਦੀਆਂ ਹਿਦਾਇਤਾਂ ਦਿਖਾਓ” ਬੰਦ ਕਰੋ।</string>
     <string name="tutorial_link">SandFly ਸੈਟਿੰਗਾਂ &gt; ਮਦਦ ਅਤੇ ਵਿਚਾਰ &gt; SandFly ਟਿਊਟੋਰੀਅਲ</string>
     <string name="tutorial_link_tts">SandFly ਸੈਟਿੰਗਾਂ, ਫਿਰ ਮਦਦ ਅਤੇ ਵਿਚਾਰ, ਫਿਰ SandFly ਟਿਊਟੋਰੀਅਲ</string>
   <string name="shortcut_add_to_clipboard">ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>

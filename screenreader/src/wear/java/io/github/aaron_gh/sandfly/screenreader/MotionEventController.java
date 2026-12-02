@@ -508,7 +508,7 @@ public class MotionEventController implements AccessibilityEventListener {
   public void dump(Logger dumpLogger) {
     dumpLogger.log(
         """
-        TalkBackService MotionEventController's state:
+        SandFlyService MotionEventController's state:
         shouldHandleMotionEvent=%b
           isInterceptForNodeOutOfScrollableNode=%b
             isFocusedNodeOutOfScrollableContainer=%s

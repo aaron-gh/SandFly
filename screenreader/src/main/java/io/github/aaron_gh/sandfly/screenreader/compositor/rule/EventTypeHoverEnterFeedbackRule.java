@@ -29,7 +29,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEvent
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
-import io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.TreeNodesDescription;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
@@ -53,7 +53,7 @@ public class EventTypeHoverEnterFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules. If the event is related
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules. If the event is related
    * to keyboard key, the TTS output will replaced with key's description and its phonetic.
    *
    * @param eventFeedbackRules the event feedback rules

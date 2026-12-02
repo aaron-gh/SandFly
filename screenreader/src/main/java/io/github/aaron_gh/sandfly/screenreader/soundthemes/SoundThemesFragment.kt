@@ -44,7 +44,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.IOException
 import java.util.concurrent.ExecutorService
@@ -56,7 +56,7 @@ import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
  * ways to install more. Themes are installed by [SoundThemeInstallActivity], which also opens theme
  * files shared with SandFly from other apps.
  */
-class SoundThemesFragment : TalkbackBaseFragment() {
+class SoundThemesFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
   private val executor: ExecutorService = Executors.newSingleThreadExecutor()
 

@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Geuza kushoto</string>
   <string name="overlay_pan_right_button">Geuza kulia</string>
   <string name="bd_preferences_title">Skrini ya nukta nundu</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Ili utumie skrini ya nukta nundu, kwanza washa kipengele cha SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Nenda kwenye kipengele cha SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Ili utumie skrini ya nukta nundu, kwanza washa kipengele cha SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Nenda kwenye kipengele cha SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Ili utumie skrini ya nukta nundu, kwanza washa Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Washa Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Ili utumie skrini ya nukta nundu, %s zinahitaji uwezo wa kufikia vifaa vilivyo karibu</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Kusogeza kati ya vipengee</string>
   <string name="bd_commands_bindings_category_system_actions_title">Vitendo vya mfumo</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Nyuma, mwanzo, arifa na zaidi</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Vipengele vya SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Menyu na mipangilio ya SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Vipengele vya SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Menyu na mipangilio ya SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Mipangilio ya nukta nundu</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Lugha na mipangilio ya nukta nundu</string>
   <string name="bd_commands_bindings_category_text_editing_title">Kuhariri maandishi</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Fungua programu zote</string>
   <string name="bd_cmd_toggle_screen_search">Anzisha utafutaji kwenye skrini</string>
   <string name="bd_cmd_edit_custom_label">Badilisha lebo maalumu</string>
-  <string name="bd_cmd_open_talkback_menu">Fungua menyu ya SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Fungua menyu ya SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Zima au uwashe matamshi ya SandFly</string>
   <string name="bd_cmd_read_stop">Acha kusoma</string>
-  <string name="bd_cmd_talkback_settings">Fungua mipangilio ya SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Fungua mipangilio ya SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Badilisha utumie lugha inayofuata ya kuandika</string>
   <string name="bd_cmd_switch_to_next_output_language">Badilisha utumie lugha inayofuata ya kusoma</string>
   <string name="bd_cmd_toggle_contracted_mode">Badilisha kati ya nukta nundu ya daraja la pili na nukta nundu ya daraja la kwanza</string>

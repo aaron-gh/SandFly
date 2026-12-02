@@ -21,7 +21,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection.AnnounceType
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator
@@ -43,7 +43,7 @@ class EditBufferUnContractedTypedSpeechTest {
   private val typed = mutableListOf<Pair<String, String>>()
   private var composing = ""
   private val speaker =
-    object : TalkBackSpeaker {
+    object : SandFlySpeaker {
       override fun speak(text: CharSequence, delayMs: Int, speakOptions: SpeakOptions) {}
 
       override fun speakTyped(text: CharSequence) {

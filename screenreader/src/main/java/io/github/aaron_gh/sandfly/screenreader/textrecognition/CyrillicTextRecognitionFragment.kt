@@ -25,7 +25,7 @@ import androidx.preference.Preference
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelFiles
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.textrecognition.CyrillicTextModels.Model
 import io.github.aaron_gh.sandfly.screenreader.textrecognition.CyrillicTextModels.State
 import java.text.Collator
@@ -36,7 +36,7 @@ import java.util.Locale
  * its download, or deletes it.
  */
 class CyrillicTextRecognitionFragment :
-  TalkbackBaseFragment(R.xml.cyrillic_text_recognition_preferences) {
+  SandFlyBaseFragment(R.xml.cyrillic_text_recognition_preferences) {
   private lateinit var models: CyrillicTextModels
   private val modelPrefs = LinkedHashMap<Model, Preference>()
   private var announcedMilestone = -1

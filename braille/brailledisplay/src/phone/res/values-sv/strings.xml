@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Panorera åt vänster</string>
   <string name="overlay_pan_right_button">Panorera åt höger</string>
   <string name="bd_preferences_title">Punktskriftsskärm</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Aktivera först SandFly om du vill använda en punktskriftsskärm</string>
-  <string name="bd_preferences_banner_talkback_off_button">Öppna SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Aktivera först SandFly om du vill använda en punktskriftsskärm</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Öppna SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Aktivera först Bluetooth om du vill använda en punktskriftsskärm</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Aktivera Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">%s kräver åtkomst till enheter i närheten innan du kan använda en punktskriftsskärm</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Flytta mellan objekt</string>
   <string name="bd_commands_bindings_category_system_actions_title">Systemåtgärder</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Tillbaka, startskärm, aviseringar och annat</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly-funktioner</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly-menyer och inställningar</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly-funktioner</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly-menyer och inställningar</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Punktskriftsinställningar</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Punktskriftsspråk och -inställningar</string>
   <string name="bd_commands_bindings_category_text_editing_title">Textredigering</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Öppna alla appar</string>
   <string name="bd_cmd_toggle_screen_search">Öppna skärmsökning</string>
   <string name="bd_cmd_edit_custom_label">Redigera en anpassad etikett</string>
-  <string name="bd_cmd_open_talkback_menu">Öppna SandFly-menyn</string>
+  <string name="bd_cmd_open_sandfly_menu">Öppna SandFly-menyn</string>
   <string name="bd_cmd_toggle_voice_feedback">Aktivera eller inaktivera SandFly-tal</string>
   <string name="bd_cmd_read_stop">Sluta läsa</string>
-  <string name="bd_cmd_talkback_settings">Öppna inställningarna för SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Öppna inställningarna för SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Byt till nästa språk för inmatning</string>
   <string name="bd_cmd_switch_to_next_output_language">Byt till nästa språk för utmatning</string>
   <string name="bd_cmd_toggle_contracted_mode">Växla mellan kortskrift och fullskrift</string>

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Når SandFly er slått på, gir den taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. Dette kan være nyttig for svaksynte og blinde personer.\n\nSlik navigerer du med SandFly:\n• Sveip til høyre eller venstre for å flytte mellom elementer.\n• Dobbelttrykk for å aktivere et element.\n• Dra to fingre for å rulle.\n\nSlik slår du av SandFly:\n• Trykk på bryteren. Du ser et omriss. Dobbelttrykk på bryteren.\n• På bekreftelsesmeldingen trykker du på OK. Deretter dobbelttrykker du på OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Når SandFly er på, får du taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. SandFly er beregnet på folk som har vanskeligheter med å se skjermen i bestemte situasjoner eller på grunn av synsvansker.<br><br><b>Slik bruker du SandFly</b><br>• Sveip mot høyre eller venstre for å gå mellom elementer.<br>• Dobbelttrykk for å aktivere et element.<br>• Dra med 2 fingre for å rulle.<br><b>Slik slår du av SandFly</b><br>1. Trykk på <b>Bruk SandFly</b> i innstillingene. Du ser et omriss. Dobbelttrykk på det.<br>2. Trykk på <b>Stopp</b> på bekreftelsesmeldingen. Du ser et omriss. Dobbelttrykk på det.]]></string>
-  <string name="talkback_service_summary">Bruk en skjermleser for å få lest opp elementer</string>
-  <string name="talkback_preferences_title">SandFly-innstillinger</string>
+  <string name="sandfly_service_description">Når SandFly er slått på, gir den taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. Dette kan være nyttig for svaksynte og blinde personer.\n\nSlik navigerer du med SandFly:\n• Sveip til høyre eller venstre for å flytte mellom elementer.\n• Dobbelttrykk for å aktivere et element.\n• Dra to fingre for å rulle.\n\nSlik slår du av SandFly:\n• Trykk på bryteren. Du ser et omriss. Dobbelttrykk på bryteren.\n• På bekreftelsesmeldingen trykker du på OK. Deretter dobbelttrykker du på OK.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Når SandFly er på, får du taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. SandFly er beregnet på folk som har vanskeligheter med å se skjermen i bestemte situasjoner eller på grunn av synsvansker.<br><br><b>Slik bruker du SandFly</b><br>• Sveip mot høyre eller venstre for å gå mellom elementer.<br>• Dobbelttrykk for å aktivere et element.<br>• Dra med 2 fingre for å rulle.<br><b>Slik slår du av SandFly</b><br>1. Trykk på <b>Bruk SandFly</b> i innstillingene. Du ser et omriss. Dobbelttrykk på det.<br>2. Trykk på <b>Stopp</b> på bekreftelsesmeldingen. Du ser et omriss. Dobbelttrykk på det.]]></string>
+  <string name="sandfly_service_summary">Bruk en skjermleser for å få lest opp elementer</string>
+  <string name="sandfly_preferences_title">SandFly-innstillinger</string>
   <string name="tts_preferences_title">Tekst til tale</string>
   <string name="language_options">Språk</string>
   <string name="spoken_language">Talespråk</string>
   <string name="actions">Handlinger</string>
   <string name="system_actions">Systemhandlinger</string>
-  <string name="talkback_preferences_subtitle">Versjon %1$s</string>
+  <string name="sandfly_preferences_subtitle">Versjon %1$s</string>
   <string name="label_manager_summary_title">Administrer tilpassede etiketter</string>
   <string name="label_manager_package_title">Administrer etiketter for %1$s</string>
   <string name="manage_label">Administrer etiketter</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Avanserte innstillinger</string>
   <string name="title_pref_show_exit_watermark">Vis veiledning om hvordan du slår av SandFly</string>
   <string name="summary_pref_show_exit_watermark">Når SandFly slås på, vises det hvordan den slås av</string>
-  <string name="talkback_exit_watermark_text">SandFly er på. Hold to fingre på skjermen i 5 sekunder for å slå av. For å slutte å vise denne meldingen, trykk med tre fingre for å åpne SandFly-menyen.</string>
-  <string name="talkback_exit_watermark_hint_text">Viser et banner som indikerer at SandFly er på. For å slå av SandFly, hold to fingre på skjermen i fem sekunder. For å fjerne dette banneret, gå til SandFly-innstillingene.</string>
+  <string name="sandfly_exit_watermark_text">SandFly er på. Hold to fingre på skjermen i 5 sekunder for å slå av. For å slutte å vise denne meldingen, trykk med tre fingre for å åpne SandFly-menyen.</string>
+  <string name="sandfly_exit_watermark_hint_text">Viser et banner som indikerer at SandFly er på. For å slå av SandFly, hold to fingre på skjermen i fem sekunder. For å fjerne dette banneret, gå til SandFly-innstillingene.</string>
   <string name="reset_gesture_settings_title">Tilbakestill innstillinger for bevegelser</string>
   <string name="one_finger_gestures_title">1 finger</string>
   <string name="one_finger_back_forth_gestures_title">1 finger frem og tilbake</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Vis linklisten</string>
   <string name="keycombo_menu_other_show_control_list">Vis listen over kontroller</string>
   <string name="keycombo_menu_other_show_table_list">Vis tabellisten</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Vis SandFly-menyen</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Vis SandFly-menyen</string>
   <string name="keycombo_menu_other_custom_actions">Vis alternativer</string>
   <string name="keycombo_menu_other_language_options">Vis installerte språk</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Kopier den siste uttalte frasen</string>
   <string name="keycombo_menu_other_open_tts_settings">Åpne innstillingene for tekst til tale</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Åpne SandFly-innstillingene</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Åpne SandFly-innstillingene</string>
   <string name="keycombo_menu_other_report_issue">Send tilbakemelding</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Slå av eller på tasteekko</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Vis listen over hurtigtaster</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Rekkefølge på elementdetaljer</string>
   <string name="pref_time_feedback_format_title">Tidsformat</string>
   <string name="title_pref_latency_reduction">Reduser forsinkelsen</string>
-  <string name="talkback_latency_reduction_summary">Få SandFly til å svare raskere etter at du har berørt skjermen</string>
+  <string name="sandfly_latency_reduction_summary">Få SandFly til å svare raskere etter at du har berørt skjermen</string>
   <string name="summary_pref_intonation">Les opp bokstaver som er slettet, med lysere stemme</string>
   <string name="title_pref_brailledisplay">Leselist</string>
   <string name="title_pref_brailleime">Punktskrifttastatur</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Forsinkelse for skrivefokus</string>
   <string name="message_pref_touch_explore_latency">En kortere forsinkelse gjør at SandFly snakker raskere etter at du trykker på tastaturet.\n\nVelg en forsinkelse</string>
   <string name="title_pref_touch_focus_timeout">Fokusforsinkelse</string>
-  <string name="title_pref_talkback_gesture_detection">Håndter bevegelser i SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Slå SandFly av og så på igjen for å aktivere innstillingen.</string>
+  <string name="title_pref_sandfly_gesture_detection">Håndter bevegelser i SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Slå SandFly av og så på igjen for å aktivere innstillingen.</string>
   <string name="title_pref_auto_image_captioning">Automatiske beskrivelser</string>
   <string name="title_pref_gemini_settings">Gemini-innstillinger</string>
   <string name="title_pref_gemini_enabled">Talekommandoer for Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Varsler</string>
   <string name="shortcut_quick_settings">Hurtiginnstillinger</string>
   <string name="shortcut_show_custom_actions">Vis egendefinerte handlinger</string>
-  <string name="shortcut_talkback_breakout">Åpne SandFly-menyen</string>
+  <string name="shortcut_sandfly_breakout">Åpne SandFly-menyen</string>
   <string name="shortcut_pause_or_resume_feedback">Sett på pause eller gjenoppta tale</string>
   <string name="shortcut_toggle_voice_feedback">Slå tale på eller av</string>
   <string name="shortcut_read_from_top">Les fra toppen</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Aktivér</string>
   <string name="shortcut_perform_double_click_action">Dobbeltklikk</string>
   <string name="shortcut_perform_long_click_action">Trykk og hold</string>
-  <string name="talkback_menu_title">SandFly-meny</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Flere menyalternativer vises etter konfigureringen eller ved enhetsopplåsing</string>
-  <string name="talkback_menu_title_content_description">SandFly-meny. Sveip til høyre for å se alternativene i SandFly-menyen.\n\nFor å gå tilbake til veiledningen, sveip til venstre eller høyre fra kanten av skjermen med to fingre.</string>
+  <string name="sandfly_menu_title">SandFly-meny</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Flere menyalternativer vises etter konfigureringen eller ved enhetsopplåsing</string>
+  <string name="sandfly_menu_title_content_description">SandFly-meny. Sveip til høyre for å se alternativene i SandFly-menyen.\n\nFor å gå tilbake til veiledningen, sveip til venstre eller høyre fra kanten av skjermen med to fingre.</string>
   <string name="shortcut_show_language_options">Endre talespråk</string>
   <string name="shortcut_select_next_setting">Neste lesekontroll</string>
   <string name="shortcut_select_previous_setting">Forrige lesekontroll</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Skjermsøk</string>
   <string name="title_show_voice_commands">Talekommandoer</string>
   <string name="title_show_keyboard_shortcuts">Hurtigtaster</string>
-  <string name="talkback_show_talkback_settings">SandFly-innstillinger</string>
+  <string name="sandfly_show_sandfly_settings">SandFly-innstillinger</string>
   <string name="title_show_braille_display_settings">Innstillinger for leselister</string>
   <string name="title_granularity_default">Standardnavigasjon</string>
   <string name="title_action_dismiss">Avvis</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Skjul skjermen, slik at den ikke er synlig for andre på offentlige steder. Etter å ha skjult skjermen må du returnere den til normal tilstand.</string>
   <string name="summary_control_speak_time">Endre om klokkeslettet skal leses opp når du slår på skjermen</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Åpne listen over hurtigtaster</string>
-  <string name="summary_talkback_preferences">Åpne SandFly-innstillingene</string>
+  <string name="summary_sandfly_preferences">Åpne SandFly-innstillingene</string>
   <string name="summary_braile_display_preferences">Åpne innstillingene for leselister</string>
   <string name="summary_system_actions">Gå til Alle apper og Hurtiginnstillinger</string>
   <string name="summary_tts_settings">Åpne innstillinger for tekst til tale</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">En kortere forsinkelse gjør at SandFly snakker raskere etter at du har berørt skjermen</string>
   <string name="message_pref_typing_method_prefix">For å få minst mulig forsinkelse når du skriver, velg «Hold fingeren for å velge en tast, og løft».</string>
   <string name="message_pref_typing_method_postfix">Du kan også bruke delt trykk for å skrive når som helst. For å gjøre dette, hold én finger på en tast for å velge den, og trykk på skjermen med en annen finger.</string>
-  <string name="title_pref_talkback_speech_rate">Talehastighet</string>
+  <string name="title_pref_sandfly_speech_rate">Talehastighet</string>
   <string name="title_pref_selector_adjustable_widget_slider">Juster glidebryteren</string>
   <string name="title_pref_selector_typo_granularity">Korrekturlesing</string>
   <string name="hint_no_typo_found">Fant ingen skrivefeil.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Søk etter linker</string>
   <string name="screen_search_hint_type_search_controls">Søk etter kontroller</string>
   <string name="screen_search_hint_type_search_tables">Søk etter tabeller</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Varselkanalen for SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Varselkanalen for SandFly</string>
   <string name="speech_pitch_maximum">Høyeste taletone</string>
   <string name="speech_pitch_minimum">Laveste taletone</string>
   <string name="reset_speech_rate_and_pitch">Tilbakestill talehastighet og stemmeleie</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Beveg deg rundt på skjermen med den runde retningsknappen øverst på fjernkontrollen. For å velge trykker du midt på retningsknappen øverst på fjernkontrollen.\n\nTilbakeknappen er til venstre i den andre raden. Taleassistent-knappen er til høyre.\n\nHjemknappen er til venstre i den tredje raden. Dempeknappen er til høyre.\n\nYouTube-snarveien er til venstre i den fjerde raden. Netflix-snarveien er til høyre.\n\nNederst finner du to små knapper. Den venstre knappen er av/på-knappen. Den høyre åpner inngangsmenyen for TV-en.\n\nVolumknappene er på den høyre siden av fjernkontrollen.\n\nTrykk på Velg for å fortsette.</string>
   <string name="tv_training_shortcut_step_title">SandFly-snarvei</string>
   <string name="tv_training_shortcut_step_summary">For å bruke SandFly-snarveien, trykk på ned- og tilbakeknappen samtidig, og hold dem inne i 3 sekunder. Dette slår SandFly enten på eller av.\n\nDu kan også bruke denne snarveien fra TV-innstillingene.\n\nTrykk på Velg for å fortsette.</string>
-  <string name="new_feature_in_talkback_title">Nye funksjoner i SandFly</string>
+  <string name="new_feature_in_sandfly_title">Nye funksjoner i SandFly</string>
   <string name="exit_tutorial_title">Er du ferdig med gjennomgangen?</string>
   <string name="exit_tutorial_content">Du kan når som helst komme tilbake til veiledningen via SandFly-innstillingene.</string>
   <string name="exit_onboarding_content">Du kan komme tilbake for å gjennomgå nye funksjoner når som helst i SandFly-innstillingene.</string>
   <string name="keep_reviewing_tutorial_button">Fortsett gjennomgangen</string>
-  <string name="welcome_to_updated_talkback_title">Velkommen til oppdaterte SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Velkommen til oppdaterte SandFly</string>
   <string name="navigation_heading">Navigering</string>
   <string name="setting_selector_heading">Lesekontroller</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">For å spille av eller sette medier på pause i en video- eller musikkapp, dobbelttrykk med to fingre. Prøv nå.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Trykk for å finne ut hvordan du bruker SandFly raskere med nye bevegelser.</string>
   <string name="dump_node_tree_description">Nodetreet er blitt skrevet ut til logger.</string>
   <string name="report_gesture_description">Dette er bevegelsene som er blitt utført nylig. Rapportér hvilken bevegelse som er feil, og hva du forventet.</string>
-  <string name="update_welcome_talkback_16.1">I denne SandFly-oppdateringen introduseres støtte for Beskriv skjermen på flere språk og andre kvalitetsforbedringer som gjør det enklere å bruke SandFly.\n\nDu finner ut mer om disse endringene på de neste skjermene.\n\nDu kan lese gjennom denne informasjonen senere i SandFly-innstillinger &gt; Nye funksjoner i SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">I denne SandFly-oppdateringen introduseres støtte for Beskriv skjermen på flere språk og andre kvalitetsforbedringer som gjør det enklere å bruke SandFly.\n\nDu finner ut mer om disse endringene på de neste skjermene.\n\nDu kan lese gjennom denne informasjonen senere i SandFly-innstillinger og så Nye funksjoner i SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">I denne SandFly-oppdateringen introduseres støtte for Beskriv skjermen på flere språk og andre kvalitetsforbedringer som gjør det enklere å bruke SandFly.\n\nDu finner ut mer om disse endringene på de neste skjermene.\n\nDu kan lese gjennom denne informasjonen senere i SandFly-innstillinger &gt; Nye funksjoner i SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">I denne SandFly-oppdateringen introduseres støtte for Beskriv skjermen på flere språk og andre kvalitetsforbedringer som gjør det enklere å bruke SandFly.\n\nDu finner ut mer om disse endringene på de neste skjermene.\n\nDu kan lese gjennom denne informasjonen senere i SandFly-innstillinger og så Nye funksjoner i SandFly.</string>
   <string name="shortcut_for_dictation_title">Snarvei for stemmestyrt skriving</string>
   <string name="shortcut_for_dictation_content">Når du bruker Gboard, kan du dobbelttrykke med to fingre for å starte eller stoppe stemmestyrt skriving.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Farger kan gjøre teksten livlig,
 &lt;br&gt;fra &lt;font color=\"#db372d\"&gt;ildrød&lt;/font&gt; til &lt;font color=\"#128937\"&gt;frodig grønn&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Med denne SandFly-oppdateringen introduserer vi et nytt «utvidet tastaturoppsett» for fysiske tastaturer, støtte for kunngjøringer om tekstformatering og et redesignet innstillingsoppsett, samt andre forbedringer som gjør det enklere å bruke SandFly.\n\nDu kan finne ut mer om disse endringene på de neste skjermene.\n\nDu kan gjennomgå denne informasjonen senere i SandFly-innstillinger &gt; Nye funksjoner i SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Med denne SandFly-oppdateringen introduserer vi et nytt «utvidet tastaturoppsett» for fysiske tastaturer, støtte for kunngjøringer om tekstformatering og et redesignet innstillingsoppsett, samt andre forbedringer som gjør det enklere å bruke SandFly.\n\nDu kan finne ut mer om disse endringene på de neste skjermene.\n\nDu kan gjennomgå denne informasjonen senere ved å gå til SandFly-innstillingene og så Nye funksjoner i SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Med denne SandFly-oppdateringen introduserer vi et nytt «utvidet tastaturoppsett» for fysiske tastaturer, støtte for kunngjøringer om tekstformatering og et redesignet innstillingsoppsett, samt andre forbedringer som gjør det enklere å bruke SandFly.\n\nDu kan finne ut mer om disse endringene på de neste skjermene.\n\nDu kan gjennomgå denne informasjonen senere i SandFly-innstillinger &gt; Nye funksjoner i SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Med denne SandFly-oppdateringen introduserer vi et nytt «utvidet tastaturoppsett» for fysiske tastaturer, støtte for kunngjøringer om tekstformatering og et redesignet innstillingsoppsett, samt andre forbedringer som gjør det enklere å bruke SandFly.\n\nDu kan finne ut mer om disse endringene på de neste skjermene.\n\nDu kan gjennomgå denne informasjonen senere ved å gå til SandFly-innstillingene og så Nye funksjoner i SandFly.</string>
   <string name="new_settings_layout_title">Nytt innstillingsoppsett</string>
   <string name="new_settings_layout_text">Innstillingsgruppene er oppdatert for å gjøre det enklere å finne funksjoner. Det finnes også nye innstillingskategorier, for eksempel tastaturinnstillinger.</string>
   <string name="split_tap_everywhere_title">Bruk delt trykk overalt</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Tastaturveiledning</string>
   <string name="keyboard_tutorial_text">Nå har SandFly en tastaturveiledning som er laget for å hjelpe deg med å lære hurtigtastene og kommandoene for det utvidede tastaturoppsettet når du bruker et fysisk tastatur. For å åpne veiledningen, gå til <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Veiledning</string>
-  <string name="welcome_to_talkback_title">Velkommen til SandFly</string>
-  <string name="talkback_is_on">SandFly er på</string>
-  <string name="talkback_turn_off_description">SandFly leser opp innhold på skjermen og endrer hvordan navigering fungerer på enheten. For å slå det av, trykk på «Slå av SandFly» to ganger.</string>
-  <string name="turn_off_talkback">Slå av SandFly</string>
+  <string name="welcome_to_sandfly_title">Velkommen til SandFly</string>
+  <string name="sandfly_is_on">SandFly er på</string>
+  <string name="sandfly_turn_off_description">SandFly leser opp innhold på skjermen og endrer hvordan navigering fungerer på enheten. For å slå det av, trykk på «Slå av SandFly» to ganger.</string>
+  <string name="turn_off_sandfly">Slå av SandFly</string>
   <string name="tap_again_to_turn_off">Trykk igjen for å slå av</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly leser opp innhold på skjermen og endrer hvordan navigering fungerer på enheten. For å slå det av, velg «Slå av SandFly», eller trykk på det to ganger.</string>
-  <string name="welcome_to_talkback_text">Med SandFly får du taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. SandFly kan være nyttig for personer som har vanskeligheter med å se skjermen. \n\nHvis du vil slå SandFly på eller av raskt med volumtastene, kan du konfigurere en snarvei i SandFly-innstillingene &gt; SandFly-snarvei.\n\nNår SandFly er på, blir elementet som er i fokus på skjermen, lest opp.\n\nSveiping til høyre flytter til neste element, og sveiping til venstre flytter til forrige element.\n\nSveip til høyre nå for å finne Neste-knappen.</string>
-  <string name="welcome_to_talkback_text_tts">Med SandFly får du taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. SandFly kan være nyttig for personer som har vanskeligheter med å se skjermen. \n\nHvis du vil slå SandFly på eller av raskt med volumtastene, kan du konfigurere en snarvei i SandFly-innstillingene og deretter SandFly-snarvei.\n\nNår SandFly er på, blir elementet som er i fokus på skjermen, lest opp.\n\nSveiping til høyre flytter til neste element, og sveiping til venstre flytter til forrige element.\n\nSveip til høyre nå for å finne Neste-knappen.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Sveip til høyre nå for å finne Neste-knappen</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly leser opp innhold på skjermen og endrer hvordan navigering fungerer på enheten. For å slå det av, velg «Slå av SandFly», eller trykk på det to ganger.</string>
+  <string name="welcome_to_sandfly_text">Med SandFly får du taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. SandFly kan være nyttig for personer som har vanskeligheter med å se skjermen. \n\nHvis du vil slå SandFly på eller av raskt med volumtastene, kan du konfigurere en snarvei i SandFly-innstillingene &gt; SandFly-snarvei.\n\nNår SandFly er på, blir elementet som er i fokus på skjermen, lest opp.\n\nSveiping til høyre flytter til neste element, og sveiping til venstre flytter til forrige element.\n\nSveip til høyre nå for å finne Neste-knappen.</string>
+  <string name="welcome_to_sandfly_text_tts">Med SandFly får du taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. SandFly kan være nyttig for personer som har vanskeligheter med å se skjermen. \n\nHvis du vil slå SandFly på eller av raskt med volumtastene, kan du konfigurere en snarvei i SandFly-innstillingene og deretter SandFly-snarvei.\n\nNår SandFly er på, blir elementet som er i fokus på skjermen, lest opp.\n\nSveiping til høyre flytter til neste element, og sveiping til venstre flytter til forrige element.\n\nSveip til høyre nå for å finne Neste-knappen.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Sveip til høyre nå for å finne Neste-knappen</string>
   <string name="explore_by_touch_title">Dra med fingeren for å utforske</string>
   <string name="explore_by_touch_text">Du kan også sette fokuset på enkeltelementer ved å dra fingeren over skjermen.\n\nPrøv det nå ved å trykke på skjermen og dra fingeren mot hjørnet nede til venstre til du finner Neste-knappen.</string>
   <string name="scrolling_title">Rull ved å sveipe opp eller ned med to fingre</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Mens du holder fingeren på skjermen, trykker du på volum opp- eller volum ned-tasten på siden av enheten.</string>
   <string name="adjusting_volume_tail">Etter noen sekunder hører du det nye tilgjengelighetsvolumet.\n\nPrøv å justere tilgjengelighetsvolumet nå.</string>
   <string name="menus_title">Bruk menyer og kontroller</string>
-  <string name="menus_talkback_menu_text">SandFly-menyen inneholder innstillinger og kontroller du kanskje trenger ofte.\n\nÅpne SandFly-menyen nå ved å trykke på skjermen med tre fingre.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly-menyen inneholder innstillinger og kontroller du kanskje trenger ofte.\n\nÅpne SandFly-menyen nå ved å sveipe ned og så til høyre.</string>
+  <string name="menus_sandfly_menu_text">SandFly-menyen inneholder innstillinger og kontroller du kanskje trenger ofte.\n\nÅpne SandFly-menyen nå ved å trykke på skjermen med tre fingre.</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly-menyen inneholder innstillinger og kontroller du kanskje trenger ofte.\n\nÅpne SandFly-menyen nå ved å sveipe ned og så til høyre.</string>
   <string name="menus_selector_text">Du kan bruke disse snarveiene til å endre innstillinger raskt, for eksempel for å endre navigering fra tegn til ord eller endre talehastigheten til SandFly.\n\nFor å endre lesekontrollene raskt, sveip til venstre med tre fingre eller sveip til høyre med tre fingre.\n\nDu kan tilpasse SandFly-menyen og lesekontrollene senere i SandFly-innstillingene.</string>
   <string name="menus_selector_text_pre_r">Du kan bruke disse snarveiene til å endre innstillinger raskt, for eksempel for å endre navigering fra tegn til ord eller endre talehastigheten til SandFly.\n\nFor å endre lesekontrollene raskt, sveip ned og så opp igjen.\n\nDu kan tilpasse SandFly-menyen og lesekontrollene senere i SandFly-innstillingene.</string>
   <string name="all_set_title">Alt er klart!</string>
   <string name="all_set_text">Du er klar til å bruke SandFly.\n\nDu kan fortsette å finne ut om andre emner nå, eller du kan når som helst gjennomgå denne informasjonen i SandFly-innstillingene.</string>
-  <string name="talkback_tutorial_text">Sveip til høyre for å velge et emne. For å få den beste opplevelsen, slå på SandFly før du kommer i gang.</string>
+  <string name="sandfly_tutorial_text">Sveip til høyre for å velge et emne. For å få den beste opplevelsen, slå på SandFly før du kommer i gang.</string>
   <string name="basic_navigation_link_text">Generell navigering</string>
   <string name="basic_navigation_link_subtext">Flytt mellom elementer, rull, bruk menyer med mer</string>
   <string name="text_editing_link_text">Tekstbehandling</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Knapp 3</string>
   <string name="button_4">Knapp 4</string>
   <string name="activated_view">Aktiverte %1$s</string>
-  <string name="talkback_inactive_title">SandFly er av</string>
-  <string name="talkback_inactive_warning_message">Denne veiledningen fungerer best med SandFly på. Du kan endre dette i innstillingene.\n\nHvis du fortsetter med SandFly av, fungerer kanskje ikke alt i veiledningen som tiltenkt.</string>
+  <string name="sandfly_inactive_title">SandFly er av</string>
+  <string name="sandfly_inactive_warning_message">Denne veiledningen fungerer best med SandFly på. Du kan endre dette i innstillingene.\n\nHvis du fortsetter med SandFly av, fungerer kanskje ikke alt i veiledningen som tiltenkt.</string>
   <string name="do_not_show_again_check_box">Ikke vis dette igjen</string>
-  <string name="talkback_inactive_warning_positive_button">Fortsett likevel</string>
-  <string name="talkback_inactive_go_to_settings_button">Gå til innstillingene</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Bli værende i veiledningen</string>
-  <string name="talkback_inactive_exit_tutorial_button">Avslutt veiledningen</string>
-  <string name="talkback_inactive_not_now_button">Ikke nå</string>
-  <string name="talkback_inactive_message_practice_gestures">For å øve på bevegelser, slå på SandFly først</string>
-  <string name="talkback_inactive_message_image_description">For å prøve å få bildebeskrivelser, slå på SandFly først</string>
-  <string name="talkback_inactive_close_tutorial_button">Lukk veiledningen</string>
+  <string name="sandfly_inactive_warning_positive_button">Fortsett likevel</string>
+  <string name="sandfly_inactive_go_to_settings_button">Gå til innstillingene</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Bli værende i veiledningen</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Avslutt veiledningen</string>
+  <string name="sandfly_inactive_not_now_button">Ikke nå</string>
+  <string name="sandfly_inactive_message_practice_gestures">For å øve på bevegelser, slå på SandFly først</string>
+  <string name="sandfly_inactive_message_image_description">For å prøve å få bildebeskrivelser, slå på SandFly først</string>
+  <string name="sandfly_inactive_close_tutorial_button">Lukk veiledningen</string>
   <string name="wear_training_welcome_paragraph">Når SandFly er slått på, blir elementet som er i fokus på skjermen, lest opp.\n\nDu kan gå til neste element ved å sveipe mot høyre. Du kan gå til forrige element ved å sveipe mot venstre.\n\nSveip mot høyre nå for å gå til den neste knappen.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Sveip opp eller ned med %1$d fingre</string>
   <string name="wear_training_go_back_title">Gå tilbake</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Sveip til høyre og så opp</string>
   <string name="wear_training_volume_down_title">Skru ned volumet</string>
   <string name="wear_training_volume_down_text">Sveip til høyre og så ned</string>
-  <string name="wear_training_open_talkback_menu_title">Åpne SandFly-menyen</string>
-  <string name="wear_training_open_talkback_menu_text">For å åpne innstillinger og kontroller du kanskje trenger ofte, sveip ned og så mot høyre</string>
+  <string name="wear_training_open_sandfly_menu_title">Åpne SandFly-menyen</string>
+  <string name="wear_training_open_sandfly_menu_text">For å åpne innstillinger og kontroller du kanskje trenger ofte, sveip ned og så mot høyre</string>
   <string name="wear_training_typing_title">Skriving</string>
   <string name="wear_training_typing_text1">For å skrive med tastaturet, dra fingeren over det. Når du hører bokstaven du vil skrive inn, løfter du fingeren.</string>
   <string name="wear_training_typing_text2">For å skjule tastaturet og sjekke inndataene, sveip ned fra toppen av skjermen med to fingre.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Smart surfemodus</string>
   <string name="summary_smart_browse_mode">Slår surfemodus automatisk av eller på basert på elementet du er på. Dette synkroniserer inndatafokus med SandFly-fokus.</string>
   <string name="typing_echo_change_visual_feedback">Fysisk tastaturekko: %1$s</string>
-  <string name="talkback_turn_off_title">Vil du slå av SandFly?</string>
-  <string name="talkback_turn_off_button">Slå av</string>
-  <string name="talkback_keep_on_button">Behold på</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Vil du slå av SandFly?</string>
+  <string name="sandfly_turn_off_button">Slå av</string>
+  <string name="sandfly_keep_on_button">Behold på</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Lukk</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Tekst-til-tale-motor</string>
     <string name="title_pref_system_tts_settings">Systeminnstillinger for tekst-til-tale</string>
     <string name="title_selector_vertical_navigation">Vertikal navigering</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly-innstillinger og så Navigering</string>
     <string name="shortcut_reserved_for_vibration_watch">Reservert for Vibration Watch under Bevegelser</string>
     <string name="speech_control_ask_text">Appen kan lese opp tekst med SandFly-stemmen din. Du kan endre dette under Innstillinger, Tale, La andre apper snakke.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly er på. Hold to fingre på skjermen i 5 sekunder for å slå av. For å slutte å vise denne meldingen, slå av SandFly-innstillinger &gt; Pause og avslåing &gt; Vis veiledning om hvordan du slår av SandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly er på. Hold to fingre på skjermen i 5 sekunder for å slå av. For å slutte å vise denne meldingen, slå av SandFly-innstillinger &gt; Pause og avslåing &gt; Vis veiledning om hvordan du slår av SandFly.</string>
     <string name="tutorial_link">SandFly-innstillinger &gt; Hjelp og tilbakemelding &gt; SandFly-veiledning</string>
     <string name="tutorial_link_tts">SandFly-innstillinger, deretter Hjelp og tilbakemelding og så SandFly-veiledning</string>
   <string name="shortcut_add_to_clipboard">Legg til på utklippstavlen</string>

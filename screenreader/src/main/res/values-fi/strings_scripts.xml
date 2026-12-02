@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">Kopioi kaikki näytön kohteet tekstinä skriptien kirjoittamista varten</string>
     <string name="script_inspect_clip_label">Kohteen tiedot</string>
     <string name="summary_inspect_item_menu">Näyttää valitun kohteen tiedot skriptien ja makrojen kirjoittamista varten</string>
-    <string name="script_keys_backtalk_modifier">SandFly-muokkausnäppäin</string>
+    <string name="script_keys_sandfly_modifier">SandFly-muokkausnäppäin</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, sitten <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Komennot</string>
     <string name="script_commands_summary">Käynnissä olevan skriptin eleet ja näppäimet ohittavat SandFlyn omat. Poista yksi käytöstä, jos haluat säilyttää SandFlyn oman.</string>

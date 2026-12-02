@@ -26,7 +26,7 @@ import androidx.preference.PreferenceCategory
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper
 import java.time.Instant
 
@@ -34,7 +34,7 @@ import java.time.Instant
  * A sent report: its status, what was sent, the replies and the reporter's own messages, in order,
  * and a reply to send. Opening it marks the replies and the status as read.
  */
-class ReportThreadFragment : TalkbackBaseFragment() {
+class ReportThreadFragment : SandFlyBaseFragment() {
   private val store by lazy { ReportStore.get(requireContext()) }
   private val reportId: String by lazy { requireArguments().getString(ARG_REPORT_ID).orEmpty() }
   private val onChange: () -> Unit = { view?.post { if (isAdded) refresh() } }

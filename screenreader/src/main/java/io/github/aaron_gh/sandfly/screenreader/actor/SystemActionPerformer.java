@@ -5,7 +5,7 @@ import static android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_AC
 import android.accessibilityservice.AccessibilityService;
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction;
 import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListActivity;
@@ -87,7 +87,7 @@ public final class SystemActionPerformer {
       actorState.setLastSystemAction(id);
     }
     ListMenuManager menuManager =
-        (service instanceof TalkBackService) ? ((TalkBackService) service).getMenuManager() : null;
+        (service instanceof SandFlyService) ? ((SandFlyService) service).getMenuManager() : null;
     if (menuManager != null && menuManager.isMenuShowing()) {
       if (id == AccessibilityService.GLOBAL_ACTION_BACK) {
         menuManager.dismissAll();
@@ -100,8 +100,8 @@ public final class SystemActionPerformer {
     if (ClipboardHistoryOverlay.onGlobalAction(id)) {
       return true;
     }
-    if (id == AccessibilityService.GLOBAL_ACTION_BACK && service instanceof TalkBackService) {
-      SplitScreen splitScreen = ((TalkBackService) service).getSplitScreen();
+    if (id == AccessibilityService.GLOBAL_ACTION_BACK && service instanceof SandFlyService) {
+      SplitScreen splitScreen = ((SandFlyService) service).getSplitScreen();
       if (splitScreen != null
           && splitScreen.runInLastFocusedApp(() -> service.performGlobalAction(id))) {
         return true;

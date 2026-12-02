@@ -453,12 +453,12 @@ class KeymapTest {
   fun secondParagraphKeysAreListedWithTheParagraphCommands() {
     val commands = Commands.categories(context).flatMap { it.commands }
     val next =
-      commands.first { it.keyboardAction == TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT_PARAGRAPH }
-    assertEquals(TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT_PARAGRAPH_EXTRA, next.secondKeyboardAction)
+      commands.first { it.keyboardAction == SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_PARAGRAPH }
+    assertEquals(SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_PARAGRAPH_EXTRA, next.secondKeyboardAction)
     // A key press of the second key is the same command.
     assertEquals(
       next.value,
-      Commands.valueOfKeyboardAction(context, TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT_PARAGRAPH_EXTRA),
+      Commands.valueOfKeyboardAction(context, SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_PARAGRAPH_EXTRA),
     )
     assertEquals(
       "Navigate to next paragraph, second key",

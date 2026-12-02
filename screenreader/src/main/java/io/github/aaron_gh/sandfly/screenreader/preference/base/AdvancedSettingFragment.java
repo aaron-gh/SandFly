@@ -25,7 +25,7 @@ import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerActivity;
 import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialInitiator;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.VendorConfigReader;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
@@ -34,7 +34,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
  * A small screen of the main settings screen, such as Pause and turn off or Updates and
  * installation. It sets up whichever of the settings below its screen has.
  */
-public class AdvancedSettingFragment extends TalkbackBaseFragment {
+public class AdvancedSettingFragment extends SandFlyBaseFragment {
   private final int titleResId;
 
   public AdvancedSettingFragment() {
@@ -55,7 +55,7 @@ public class AdvancedSettingFragment extends TalkbackBaseFragment {
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     super.onCreatePreferences(savedInstanceState, rootKey);
     // TODO hide preference until the feature stable.
-    if (!TalkbackFeatureSupport.supportTalkBackExitBanner(getContext())) {
+    if (!SandFlyFeatureSupport.supportSandFlyExitBanner(getContext())) {
       PreferenceSettingsUtils.hidePreference(
           getContext(), getPreferenceScreen(), R.string.pref_show_exit_watermark_key);
     }

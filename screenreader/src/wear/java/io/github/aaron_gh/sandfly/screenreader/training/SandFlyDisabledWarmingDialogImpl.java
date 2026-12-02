@@ -18,25 +18,25 @@ package io.github.aaron_gh.sandfly.screenreader.training;
 
 import androidx.fragment.app.FragmentActivity;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.TalkBackDisabledWarmingDialog;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.SandFlyDisabledWarmingDialog;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import java.util.function.Consumer;
 
 /** Provides the warming dialog shown in the tutorial page on Wear when TalkBack is disabled. */
-public class TalkBackDisabledWarmingDialogImpl implements TalkBackDisabledWarmingDialog {
+public class SandFlyDisabledWarmingDialogImpl implements SandFlyDisabledWarmingDialog {
 
   @Override
   public void show(FragmentActivity fragmentActivity, Consumer<Boolean> checkBoxConsumer) {
     A11yAlertDialogWrapper.materialDialogBuilder(
             fragmentActivity, fragmentActivity.getSupportFragmentManager())
-        .setTitle(R.string.talkback_inactive_title)
-        .setMessage(R.string.talkback_inactive_warning_message)
+        .setTitle(R.string.sandfly_inactive_title)
+        .setMessage(R.string.sandfly_inactive_warning_message)
         .setCancelable(true)
         .setNegativeButton(
-            R.string.talkback_inactive_close_tutorial_button,
+            R.string.sandfly_inactive_close_tutorial_button,
             (dialog, which) -> fragmentActivity.finish())
         .setPositiveButton(
-            R.string.talkback_inactive_warning_positive_button, (dialog, which) -> {})
+            R.string.sandfly_inactive_warning_positive_button, (dialog, which) -> {})
         .create()
         .show();
   }

@@ -26,11 +26,11 @@ import android.view.accessibility.AccessibilityWindowInfo;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor.InitSearchScreenOverlay;
 import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
-import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
@@ -47,7 +47,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /** Toggle search actions performer */
 public class UniversalSearchActor implements InitSearchScreenOverlay {
   private Context context;
-  private TalkBackService talkBackService;
+  private SandFlyService sandFlyService;
   private SearchScreenOverlay searchScreenOverlay;
   private ScreenStateMonitor.State screenState;
   private Pipeline.FeedbackReturner pipeline;
@@ -80,18 +80,18 @@ public class UniversalSearchActor implements InitSearchScreenOverlay {
   public State state = new State();
 
   public UniversalSearchActor(
-      TalkBackService talkBackService,
+      SandFlyService sandFlyService,
       ScreenStateMonitor.State screenState,
       FocusFinder focusFinder,
-      TalkBackLabelManager labelManager,
+      SandFlyLabelManager labelManager,
       InputDeviceMonitor inputDeviceMonitor) {
-    this.context = talkBackService;
-    this.talkBackService = talkBackService;
+    this.context = sandFlyService;
+    this.sandFlyService = sandFlyService;
     this.screenState = screenState;
 
-    // Search mode should receive key combos immediately after the TalkBackService.
+    // Search mode should receive key combos immediately after the SandFlyService.
     searchScreenOverlay =
-        new SearchScreenOverlay(talkBackService, focusFinder, labelManager, inputDeviceMonitor);
+        new SearchScreenOverlay(sandFlyService, focusFinder, labelManager, inputDeviceMonitor);
 
     currentConfig = new Configuration(context.getResources().getConfiguration());
   }
@@ -160,7 +160,7 @@ public class UniversalSearchActor implements InitSearchScreenOverlay {
       return;
     }
 
-    if (isTargetWindowAccessibleBelowTalkbackOverlays()) {
+    if (isTargetWindowAccessibleBelowSandFlyOverlays()) {
       return;
     }
 
@@ -239,7 +239,7 @@ public class UniversalSearchActor implements InitSearchScreenOverlay {
       return false;
     }
     List<AccessibilityWindowInfo> windows =
-        AccessibilityServiceCompatUtils.getWindows(talkBackService);
+        AccessibilityServiceCompatUtils.getWindows(sandFlyService);
     return windows.stream().anyMatch(w -> w != null && w.getId() == getOverlayId());
   }
 
@@ -248,12 +248,12 @@ public class UniversalSearchActor implements InitSearchScreenOverlay {
    * should close screen search overlay because it can't find anything.
    * REFERTO
    */
-  private boolean isTargetWindowAccessibleBelowTalkbackOverlays() {
+  private boolean isTargetWindowAccessibleBelowSandFlyOverlays() {
     if (getOverlayId() < 0 || getInitialFocusedWindowId() < 0) {
       return false;
     }
     List<AccessibilityWindowInfo> windows =
-        AccessibilityServiceCompatUtils.getWindows(talkBackService);
+        AccessibilityServiceCompatUtils.getWindows(sandFlyService);
     int targetWindowLayer = -1;
     int overlayWindowLayer = -1;
     for (AccessibilityWindowInfo window : windows) {

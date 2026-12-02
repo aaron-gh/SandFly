@@ -62,7 +62,7 @@ object KeyboardCalls {
   @Volatile private var mainBusy = false
 
   private val handler: Handler by lazy {
-    Handler(HandlerThread("BacktalkKeyboardCalls").apply { start() }.looper)
+    Handler(HandlerThread("SandFlyKeyboardCalls").apply { start() }.looper)
   }
   private val main = Handler(Looper.getMainLooper())
 

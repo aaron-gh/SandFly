@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="talkback_service_intro">SandFly annab suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on abiks kehva nägemisvõimega inimestele.</string>
-  <string name="talkback_service_html_description"><![CDATA[<b>Kuidas SandFlyi kasutada?</b><br>• Üksuste vahel liikumiseks pühkige paremale või vasakule.<br>• Üksuse aktiveerimiseks topeltpuudutage.<br>• Kerimiseks lohistage kahe sõrmega.<br><br><b>Kuidas SandFly välja lülitada?</b><br>1. Puudutage seadetes valikut <b>Kasuta funktsiooni SandFly</b>. Näete piirjoont. Topeltpuudutage seda.<br>2. Puudutage kinnitussõnumis nuppu <b>Peata</b>. Näete piirjoont. Topeltpuudutage seda.]]></string>
+  <string name="sandfly_service_intro">SandFly annab suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on abiks kehva nägemisvõimega inimestele.</string>
+  <string name="sandfly_service_html_description"><![CDATA[<b>Kuidas SandFlyi kasutada?</b><br>• Üksuste vahel liikumiseks pühkige paremale või vasakule.<br>• Üksuse aktiveerimiseks topeltpuudutage.<br>• Kerimiseks lohistage kahe sõrmega.<br><br><b>Kuidas SandFly välja lülitada?</b><br>1. Puudutage seadetes valikut <b>Kasuta funktsiooni SandFly</b>. Näete piirjoont. Topeltpuudutage seda.<br>2. Puudutage kinnitussõnumis nuppu <b>Peata</b>. Näete piirjoont. Topeltpuudutage seda.]]></string>
 </resources>

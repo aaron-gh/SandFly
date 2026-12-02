@@ -216,9 +216,9 @@
             android:defaultValue="@bool/pref_show_context_menu_talkback_settings_default"
             android:key="@string/pref_show_context_menu_talkback_settings_setting_key"
             android:order="22"
-            android:title="@string/talkback_show_talkback_settings"
+            android:title="@string/sandfly_show_sandfly_settings"
             app:singleLineTitle="false"
-            android:summary="@string/summary_talkback_preferences"
+            android:summary="@string/summary_sandfly_preferences"
             app:splitSummary="true" />
         <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
             android:defaultValue="@bool/pref_show_context_menu_tts_settings_default"

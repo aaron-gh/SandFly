@@ -270,7 +270,7 @@ public class SupportedCommand {
               new SupportedCommand(
                   BrailleInputEvent.CMD_TOGGLE_SCREEN_SEARCH,
                   R.string.bd_cmd_toggle_screen_search,
-                  Category.TALKBACK_FEATURES,
+                  Category.SANDFLY_FEATURES,
                   KeyDescriptor.builder()
                       .setSpace(true)
                       .setDots(new BrailleCharacter(3, 4))
@@ -279,16 +279,16 @@ public class SupportedCommand {
               new SupportedCommand(
                   BrailleInputEvent.CMD_EDIT_CUSTOM_LABEL,
                   R.string.bd_cmd_edit_custom_label,
-                  Category.TALKBACK_FEATURES,
+                  Category.SANDFLY_FEATURES,
                   KeyDescriptor.builder()
                       .setSpace(true)
                       .setDots(new BrailleCharacter(1, 3, 4, 8))
                       .build()))
           .add(
               new SupportedCommand(
-                  BrailleInputEvent.CMD_OPEN_TALKBACK_MENU,
-                  R.string.bd_cmd_open_talkback_menu,
-                  Category.TALKBACK_FEATURES,
+                  BrailleInputEvent.CMD_OPEN_SANDFLY_MENU,
+                  R.string.bd_cmd_open_sandfly_menu,
+                  Category.SANDFLY_FEATURES,
                   KeyDescriptor.builder()
                       .setSpace(true)
                       .setDots(new BrailleCharacter(1, 3, 4))
@@ -297,25 +297,25 @@ public class SupportedCommand {
               new SupportedCommand(
                   BrailleInputEvent.CMD_TOGGLE_VOICE_FEEDBACK,
                   R.string.bd_cmd_toggle_voice_feedback,
-                  Category.TALKBACK_FEATURES,
+                  Category.SANDFLY_FEATURES,
                   KeyDescriptor.builder().setDots(new BrailleCharacter(1, 3, 4, 7, 8)).build()))
           .add(
               new SupportedCommand(
                   BrailleInputEvent.CMD_STOP_READING,
                   R.string.bd_cmd_read_stop,
-                  Category.TALKBACK_FEATURES,
+                  Category.SANDFLY_FEATURES,
                   KeyDescriptor.builder().setDots(new BrailleCharacter(7, 8)).build()))
           .add(
               new SupportedCommand(
-                  BrailleInputEvent.CMD_TALKBACK_SETTINGS,
-                  R.string.bd_cmd_talkback_settings,
-                  Category.TALKBACK_FEATURES,
+                  BrailleInputEvent.CMD_SANDFLY_SETTINGS,
+                  R.string.bd_cmd_sandfly_settings,
+                  Category.SANDFLY_FEATURES,
                   KeyDescriptor.builder().setDots(new BrailleCharacter(2, 3, 4, 5, 7, 8)).build()))
           .add(
               new SupportedCommand(
                   BrailleInputEvent.CMD_PLAY_PAUSE_MEDIA,
                   R.string.bd_cmd_play_pause_media,
-                  Category.TALKBACK_FEATURES,
+                  Category.SANDFLY_FEATURES,
                   KeyDescriptor.builder()
                       .setSpace(true)
                       .setDots(new BrailleCharacter(7, 8))
@@ -1313,7 +1313,7 @@ public class SupportedCommand {
     BASIC,
     NAVIGATION,
     SYSTEM_ACTIONS,
-    TALKBACK_FEATURES,
+    SANDFLY_FEATURES,
     BRAILLE_SETTINGS,
     EDITING(R.string.bd_cmd_subcategory_editing_description),
     WEB_NAVIGATION(R.string.bd_cmd_subcategory_web_navigation_description);

@@ -716,7 +716,7 @@ public class BrailleUserPreferences {
           brailleKeyboardSharedPreferences.getInt(
               SHARED_PREFS_VERSION, 0); // 0 could be older versions or never open Talkback.
     }
-    SharedPreferences talkBackSharedPreferences =
+    SharedPreferences sandFlySharedPreferences =
         SharedPreferencesUtils.getSharedPreferences(context);
     SharedPreferences.Editor brailleKeyboardSharedPreferencesEditor =
         brailleKeyboardSharedPreferences.edit();
@@ -731,50 +731,50 @@ public class BrailleUserPreferences {
     // SharedPreference, and then remove the old TalkBack SharedPreference.
     // 3. Mark migrated.
     if (currentVersion < AAS12_0_SHARED_PREFS_VERSION) {
-      SharedPreferences.Editor talkBackSharedPreferencesEditor = talkBackSharedPreferences.edit();
+      SharedPreferences.Editor sandFlySharedPreferencesEditor = sandFlySharedPreferences.edit();
       // Start migrating.
       String newAccumulateModeKey = context.getString(R.string.pref_brailleime_accumulate_mode);
       String oldAccumulatedModeKey = getOldKey(newAccumulateModeKey);
       brailleKeyboardSharedPreferencesEditor.putBoolean(
           newAccumulateModeKey,
-          talkBackSharedPreferences.getBoolean(oldAccumulatedModeKey, ACCUMULATE_MODE_DEFAULT));
-      talkBackSharedPreferencesEditor.remove(oldAccumulatedModeKey);
+          sandFlySharedPreferences.getBoolean(oldAccumulatedModeKey, ACCUMULATE_MODE_DEFAULT));
+      sandFlySharedPreferencesEditor.remove(oldAccumulatedModeKey);
 
       String newReverseDotsModeKey = context.getString(R.string.pref_brailleime_reverse_dots_mode);
       String oldReverseDotsModeKey = getOldKey(newReverseDotsModeKey);
       brailleKeyboardSharedPreferencesEditor.putBoolean(
           newReverseDotsModeKey,
-          talkBackSharedPreferences.getBoolean(oldReverseDotsModeKey, REVERSE_DOTS_MODE_DEFAULT));
-      talkBackSharedPreferencesEditor.remove(oldReverseDotsModeKey);
+          sandFlySharedPreferences.getBoolean(oldReverseDotsModeKey, REVERSE_DOTS_MODE_DEFAULT));
+      sandFlySharedPreferencesEditor.remove(oldReverseDotsModeKey);
 
       String newContractedModeKey = "pref_brailleime_contracted_mode";
       String oldContractedModeKey = getOldKey(newContractedModeKey);
       brailleKeyboardSharedPreferencesEditor.putBoolean(
-          newContractedModeKey, talkBackSharedPreferences.getBoolean(oldContractedModeKey, false));
-      talkBackSharedPreferencesEditor.remove(oldContractedModeKey);
+          newContractedModeKey, sandFlySharedPreferences.getBoolean(oldContractedModeKey, false));
+      sandFlySharedPreferencesEditor.remove(oldContractedModeKey);
 
       String newAutoLaunchKey = context.getString(R.string.pref_brailleime_auto_launch_tutorial);
       String oldAutoLaunchKey = getOldKey(newAutoLaunchKey);
       brailleKeyboardSharedPreferencesEditor.putBoolean(
           newAutoLaunchKey,
-          talkBackSharedPreferences.getBoolean(oldAutoLaunchKey, LAUNCH_TUTORIAL_DEFAULT));
-      talkBackSharedPreferencesEditor.remove(oldAutoLaunchKey);
+          sandFlySharedPreferences.getBoolean(oldAutoLaunchKey, LAUNCH_TUTORIAL_DEFAULT));
+      sandFlySharedPreferencesEditor.remove(oldAutoLaunchKey);
 
       String newExitCountKey = context.getString(R.string.pref_brailleime_exit_keyboard_count);
       String oldExitCountKey = getOldKey(newExitCountKey);
       brailleKeyboardSharedPreferencesEditor.putInt(
           newExitCountKey,
-          talkBackSharedPreferences.getInt(oldExitCountKey, EXIT_KEYBOARD_DEFAULT));
-      talkBackSharedPreferencesEditor.remove(oldExitCountKey);
+          sandFlySharedPreferences.getInt(oldExitCountKey, EXIT_KEYBOARD_DEFAULT));
+      sandFlySharedPreferencesEditor.remove(oldExitCountKey);
 
       String newShowOptionDialogCountKey =
           context.getString(R.string.pref_brailleime_show_option_dialog_count);
       String oldShowOptionDialogCountKey = getOldKey(newShowOptionDialogCountKey);
       brailleKeyboardSharedPreferencesEditor.putInt(
           newShowOptionDialogCountKey,
-          talkBackSharedPreferences.getInt(
+          sandFlySharedPreferences.getInt(
               oldShowOptionDialogCountKey, SHOW_OPTION_DIALOG_DEFAULT));
-      talkBackSharedPreferencesEditor.remove(oldShowOptionDialogCountKey);
+      sandFlySharedPreferencesEditor.remove(oldShowOptionDialogCountKey);
 
       // Upgrade version.
       brailleKeyboardSharedPreferencesEditor.putInt(
@@ -782,7 +782,7 @@ public class BrailleUserPreferences {
       currentVersion = AAS12_0_SHARED_PREFS_VERSION;
 
       brailleKeyboardSharedPreferencesEditor.apply();
-      talkBackSharedPreferencesEditor.apply();
+      sandFlySharedPreferencesEditor.apply();
     }
     // Replace Code.UEB with Code.UEB1 and Code.UEB2. Code.UEB is no longer exists.
     if (currentVersion < AAS12_2_SHARED_PREFS_VERSION) {

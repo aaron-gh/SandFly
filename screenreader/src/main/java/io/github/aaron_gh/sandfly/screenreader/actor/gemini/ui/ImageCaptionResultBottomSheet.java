@@ -63,7 +63,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.ShowToast;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.GeminiChatMetricProcessor;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
@@ -86,7 +86,7 @@ import java.util.List;
 public class ImageCaptionResultBottomSheet {
   private static final String TAG = "ImageCaptionResultBottomSheet";
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final Context context;
   private final SpeechRecognizerPerformer speechRecognizerPerformer;
 
@@ -96,7 +96,7 @@ public class ImageCaptionResultBottomSheet {
   private GeminiChatMetricProcessor chatMetrics;
 
   ImageCaptionResultBottomSheet(
-      TalkBackService service,
+      SandFlyService service,
       SpeechRecognizerPerformer speechRecognizerPerformer,
       GeminiChatMetricProcessor chatMetrics) {
     this.service = service;

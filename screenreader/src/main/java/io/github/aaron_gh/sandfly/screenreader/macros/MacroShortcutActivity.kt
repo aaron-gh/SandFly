@@ -22,7 +22,7 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
@@ -53,8 +53,8 @@ class MacroShortcutActivity : Activity() {
       Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
       return
     }
-    if (TalkBackService.getInstance() == null) {
-      Toast.makeText(context, R.string.talkback_inactive_title, Toast.LENGTH_SHORT).show()
+    if (SandFlyService.getInstance() == null) {
+      Toast.makeText(context, R.string.sandfly_inactive_title, Toast.LENGTH_SHORT).show()
       return
     }
     val id = macro.id

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="talkback_service_description">SandFly – гэта праграма чытання з экрана, якая прызначана ў першую чаргу для сляпых людзей і людзей са слабым зрокам. Яна забяспечвае магчымасць узаемадзеяння з прыладай пры дапамозе галасавой зваротнай сувязі.</string>
+  <string name="sandfly_service_description">SandFly – гэта праграма чытання з экрана, якая прызначана ў першую чаргу для сляпых людзей і людзей са слабым зрокам. Яна забяспечвае магчымасць узаемадзеяння з прыладай пры дапамозе галасавой зваротнай сувязі.</string>
   <string name="summary_custom_action">Адлюстроўваецца, калі для гэтага элемента ёсць спецыяльныя дзеянні.</string>
-  <string name="new_feature_in_talkback_title">Што новага</string>
+  <string name="new_feature_in_sandfly_title">Што новага</string>
   <string name="reset_button_in_reset_gesture_settings_confirm_dialog">OK</string>
-  <string name="turn_off_talkback">Выключыць</string>
+  <string name="turn_off_sandfly">Выключыць</string>
 </resources>

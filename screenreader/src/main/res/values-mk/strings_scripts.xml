@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">Копирање на сите ставки на екранот како текст, за пишување скрипти</string>
     <string name="script_inspect_clip_label">Детали за ставката</string>
     <string name="summary_inspect_item_menu">Прикажување детали за последната фокусирана ставка, за пишување скрипти и макра</string>
-    <string name="script_keys_backtalk_modifier">Модификаторско копче на SandFly</string>
+    <string name="script_keys_sandfly_modifier">Модификаторско копче на SandFly</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, потоа <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Наредби</string>
     <string name="script_commands_summary">Движењата и копчињата на скрипта што работи имаат предност пред оние на SandFly. Исклучете го во скриптата за да го задржите она на SandFly.</string>

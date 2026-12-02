@@ -19,14 +19,14 @@ package io.github.aaron_gh.sandfly.screenreader.keyboardecho
 import android.content.SharedPreferences
 import androidx.preference.ListPreference
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Keyboard echo for each way of typing: the on-screen and physical keyboards, the braille keyboard
  * and braille displays.
  */
-class KeyboardEchoFragment : TalkbackBaseFragment(R.xml.keyboard_echo_preferences) {
+class KeyboardEchoFragment : SandFlyBaseFragment(R.xml.keyboard_echo_preferences) {
   private lateinit var prefs: SharedPreferences
 
   // The typing echo reading control changes the physical keyboard's echo while this screen is open.

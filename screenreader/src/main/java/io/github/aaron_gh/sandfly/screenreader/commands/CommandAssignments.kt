@@ -21,7 +21,7 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
@@ -98,7 +98,7 @@ object CommandAssignments {
     CommandMenus.removeCommand(context, prefs, value)
     BrailleCommands.removeCommand(context, prefs, value)
     // The running screen reader keeps the shortcuts of its keymap in memory.
-    val model = TalkBackService.getInstance()?.keyComboManager?.keyComboModel ?: return
+    val model = SandFlyService.getInstance()?.keyComboManager?.keyComboModel ?: return
     if (model.getKeyComboForKey(shortcutKey).keyComboCode != KeyComboModel.KEY_COMBO_CODE_UNASSIGNED.toLong()) {
       model.clearKeyCombo(shortcutKey)
     }

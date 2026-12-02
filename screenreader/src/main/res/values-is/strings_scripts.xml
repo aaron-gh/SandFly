@@ -103,7 +103,7 @@
     <string name="summary_copy_screen_tree_menu">Afrita öll atriði á skjánum sem texta, til að skrifa skriftur</string>
     <string name="script_inspect_clip_label">Upplýsingar um atriði</string>
     <string name="summary_inspect_item_menu">Sýna upplýsingar um atriðið sem var í fókus, til að skrifa skriftur og fjölva</string>
-    <string name="script_keys_backtalk_modifier">Breytilykill SandFly</string>
+    <string name="script_keys_sandfly_modifier">Breytilykill SandFly</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, síðan <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Skipanir</string>
     <string name="script_commands_summary">Bendingar og lyklar skriftu í gangi hafa forgang fram yfir þá í SandFly. Slökktu á einhverju þeirra til að halda því sem SandFly notar.</string>

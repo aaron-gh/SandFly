@@ -124,7 +124,7 @@ object ImageSharer {
     if (!hidden && bounds != null) {
       // The focus indicator is left out of the image.
       val stroke =
-        FocusIndicatorUtils.getTalkBackFocusStrokeWidth(
+        FocusIndicatorUtils.getSandFlyFocusStrokeWidth(
           SharedPreferencesUtils.getSharedPreferences(service),
           service.resources,
         )

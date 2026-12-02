@@ -19,12 +19,12 @@ package io.github.aaron_gh.sandfly.braille.interfaces;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 
 /** Allows TalkBack to signal to BrailleIme. */
-public interface BrailleImeForTalkBack {
+public interface BrailleImeForSandFly {
   /** Callbacks when TalkBack state changes from active to suspended or to inactive. */
-  void onTalkBackSuspended();
+  void onSandFlySuspended();
 
   /** Callbacks when TalkBack state changes from inactive or suspended to active. */
-  void onTalkBackResumed();
+  void onSandFlyResumed();
 
   /** Returns whether braille keyboard is in full screen and touch interacting. */
   boolean isTouchInteracting();

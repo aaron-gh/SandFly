@@ -18,13 +18,13 @@ package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.os.Bundle
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 
 /**
  * AI services: the AI service in use, the settings of each service, such as its API key and model,
  * and the on-device model.
  */
-class AiServicesFragment : TalkbackBaseFragment(R.xml.ai_services_preferences) {
+class AiServicesFragment : SandFlyBaseFragment(R.xml.ai_services_preferences) {
 
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_category_ai_services)
 

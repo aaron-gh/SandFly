@@ -24,7 +24,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import io.github.aaron_gh.sandfly.utils.output.SpeechHistory
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
@@ -108,7 +108,7 @@ class SpeechHistoryFragment : NotificationCodeFragment(R.string.title_speech_his
       val token = UUID.randomUUID().toString()
       openToken = token
       context.startActivity(
-        Intent(context, TalkBackPreferencesActivity::class.java)
+        Intent(context, SandFlyPreferencesActivity::class.java)
           .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
           .putExtra(FRAGMENT_NAME, SpeechHistoryFragment::class.java.name)
           .putExtra(FRAGMENT_ARGS, Bundle().apply { putString(ARG_TOKEN, token) })

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
   <!--The text for the instructions for the keyboard tutorial. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_keyboard_tutorial_text">This tutorial is for the enhanced keymap, which includes many new commands. To select the keymap, go to SandFly settings > Keyboard shortcuts.\n\nPress Meta + Right arrow to select a topic. For the best experience, turn on SandFly before getting started.</string>
+  <string name="sandfly_keyboard_tutorial_text">This tutorial is for the enhanced keymap, which includes many new commands. To select the keymap, go to SandFly settings > Keyboard shortcuts.\n\nPress Meta + Right arrow to select a topic. For the best experience, turn on SandFly before getting started.</string>
   <!-- The text of basic interaction on the index page. [CHAR_LIMIT=NONE]-->
   <string name="basic_interaction_link_text">Basic interaction</string>
   <!-- The subtext of basic interaction on the index page. [CHAR_LIMIT=NONE]-->
@@ -25,9 +25,9 @@
 
   <!-- Welcome to TalkBack keyboard tutorial pages. -->
   <!-- The text of the keyboard tutorial welcome to talkback page. [CHAR_LIMIT=NONE]-->
-  <string name ="keyboard_tutorial_welcome_to_talkback_page_text">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen. When SandFly is on, the focused item on the screen is spoken out loud.\n\nFirst let\'s get familiar with your keyboard. The Meta key is the Windows key, next to the left Alt key. On Apple keyboards, it\'s the Command key, next to the space bar. The arrow keys are at the bottom right of the keyboard. Press Meta + Right arrow to move to the next item.</string>
+  <string name ="keyboard_tutorial_welcome_to_sandfly_page_text">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen. When SandFly is on, the focused item on the screen is spoken out loud.\n\nFirst let\'s get familiar with your keyboard. The Meta key is the Windows key, next to the left Alt key. On Apple keyboards, it\'s the Command key, next to the space bar. The arrow keys are at the bottom right of the keyboard. Press Meta + Right arrow to move to the next item.</string>
   <!-- The text of the keyboard tutorial next item. [CHAR_LIMIT=NONE]-->
-  <string name="keyboard_tutorial_welcome_to_talkback_next_item_text">This is the next item. To move to the previous item, press Meta + Left arrow.\n\nWhen you move to an interactive item like a button, press Meta + Space to activate it. Find the next button and continue the tutorial.</string>
+  <string name="keyboard_tutorial_welcome_to_sandfly_next_item_text">This is the next item. To move to the previous item, press Meta + Left arrow.\n\nWhen you move to an interactive item like a button, press Meta + Space to activate it. Find the next button and continue the tutorial.</string>
   <!-- The title of the keyboard tutorial reading by lines, words and characters page. [CHAR_LIMIT=NONE]-->
   <string name="keyboard_tutorial_chars_words_paragraphs_page_title">Read by character, word, or paragraph</string>
   <!-- The description of how to read by lines, words and characters. [CHAR_LIMIT=NONE]-->

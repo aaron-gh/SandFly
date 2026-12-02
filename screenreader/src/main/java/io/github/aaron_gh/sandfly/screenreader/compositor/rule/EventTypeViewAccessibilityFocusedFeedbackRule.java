@@ -18,7 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.compositor.rule;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_VIEW_ACCESSIBILITY_FOCUSED;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.CompositorConfigs.shouldEarlyAnnounceForLiftToType;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils.PRUNE_EMPTY;
-import static io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider.EMPTY_FEEDBACK;
 import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.WINDOW_TYPE_PICTURE_IN_PICTURE;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_FLUSH_ALL;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE;
@@ -79,7 +79,7 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map, {@code eventFeedbackRules}.
-   * So {@link TalkBackFeedbackProvider} can populate the event feedback with the given event.
+   * So {@link SandFlyFeedbackProvider} can populate the event feedback with the given event.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param context the parent context

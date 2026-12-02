@@ -50,7 +50,7 @@ class QuickTaskSlotsTest {
   fun setUp() {
     val app = RuntimeEnvironment.getApplication()
     FormFactorUtils.initialize(app)
-    context = ContextThemeWrapper(app, R.style.TalkBackSettings)
+    context = ContextThemeWrapper(app, R.style.SandFlySettings)
     SharedPreferencesUtils.getSharedPreferences(context).edit().clear().commit()
   }
 

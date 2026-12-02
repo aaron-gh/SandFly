@@ -40,7 +40,7 @@ import android.view.MotionEvent.ACTION_MOVE
 import android.view.MotionEvent.ACTION_UP
 import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityWindowInfo
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.TAP_TO_TYPE
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
@@ -71,7 +71,7 @@ import org.robolectric.shadows.ShadowSystemClock
 @Config(sdk = [34])
 class TouchInteractionMonitorTest {
   /** Records the gestures and other results that reach the service, and their threads. */
-  class RecordingService : TalkBackService() {
+  class RecordingService : SandFlyService() {
     val gestures = mutableListOf<Int>()
     val threads = mutableSetOf<Thread>()
     var tapsToType = 0
@@ -136,7 +136,7 @@ class TouchInteractionMonitorTest {
 
   /** Records the threads that ask the controller for touch exploration. */
   private class RecordingReporter :
-    TouchExplorationModeFailureReporter(object : TalkBackAnalytics {}) {
+    TouchExplorationModeFailureReporter(object : SandFlyAnalytics {}) {
     val requests = mutableListOf<Thread>()
 
     override fun onRequestTouchExploration() {
@@ -174,7 +174,7 @@ class TouchInteractionMonitorTest {
         .newInstance(service, Any(), Display.DEFAULT_DISPLAY)
     val display =
       service.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)
-    // As TalkBackService.registerGestureDetection() sets the monitor up and registers it: with no
+    // As SandFlyService.registerGestureDetection() sets the monitor up and registers it: with no
     // executor, the controller calls the monitor on the main thread as each event comes in.
     monitor =
       TouchInteractionMonitor(

@@ -22,7 +22,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceCompleteRunnable;
 
 /** Exposes TalkBack readout behavior to Braille classes. */
-public interface TalkBackSpeaker {
+public interface SandFlySpeaker {
 
   /** Declares the announcement type from Braille keyboard. */
   enum AnnounceType {
@@ -94,7 +94,7 @@ public interface TalkBackSpeaker {
   default SpeakOptions buildSpeakOptions(
       AnnounceType announceType, UtteranceCompleteRunnable utteranceCompleteRunnable) {
     return SpeakOptions.create()
-        .setQueueMode(TalkBackSpeaker.AnnounceType.getQueueMode(announceType))
+        .setQueueMode(SandFlySpeaker.AnnounceType.getQueueMode(announceType))
         .setFlags(
             FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)
         .setCompletedAction(utteranceCompleteRunnable);

@@ -19,12 +19,12 @@ package io.github.aaron_gh.sandfly.screenreader.imagedescription;
 import android.content.Context;
 import android.graphics.Bitmap;
 import androidx.annotation.VisibleForTesting;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 
 /** A class supports to provides content for an image. */
 public class ImageDescriptionProcessor {
 
-  public ImageDescriptionProcessor(Context context, TalkBackAnalytics analytics) {}
+  public ImageDescriptionProcessor(Context context, SandFlyAnalytics analytics) {}
 
   public void stop() {}
 

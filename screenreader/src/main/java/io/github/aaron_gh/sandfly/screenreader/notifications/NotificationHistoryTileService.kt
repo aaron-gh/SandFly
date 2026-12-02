@@ -22,7 +22,7 @@ import android.content.Intent
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME
 
 /** A quick settings tile that opens Notifications > History. */
@@ -40,7 +40,7 @@ open class NotificationHistoryTileService : TileService() {
 
   private fun open() {
     val intent =
-      Intent(this, TalkBackPreferencesActivity::class.java)
+      Intent(this, SandFlyPreferencesActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         .putExtra(FRAGMENT_NAME, NotificationHistoryFragment::class.java.name)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

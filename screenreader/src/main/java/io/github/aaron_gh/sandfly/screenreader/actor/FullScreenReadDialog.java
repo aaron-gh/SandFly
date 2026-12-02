@@ -25,7 +25,7 @@ import android.view.accessibility.AccessibilityEvent;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
 import io.github.aaron_gh.sandfly.screenreader.dialog.FirstTimeUseDialog;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.EventState;
@@ -50,7 +50,7 @@ public class FullScreenReadDialog extends FirstTimeUseDialog {
 
   private Pipeline.FeedbackReturner pipeline;
 
-  public FullScreenReadDialog(TalkBackService service) {
+  public FullScreenReadDialog(SandFlyService service) {
     super(
         service,
         /* showDialogPreference= */ R.string.pref_show_continuous_reading_mode_dialog,
@@ -99,7 +99,7 @@ public class FullScreenReadDialog extends FirstTimeUseDialog {
    * content changes and we want to show it again to all users, even when they previously chose not
    * to show this dialog again.
    *
-   * @param context The current context, usually it is TalkbackService.
+   * @param context The current context, usually it is SandFlyService.
    */
   public static void removeLegacyShowDialogPreference(Context context) {
     SharedPreferencesUtils.remove(

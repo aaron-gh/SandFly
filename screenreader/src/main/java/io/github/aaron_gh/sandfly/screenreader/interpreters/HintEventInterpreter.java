@@ -30,7 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.Interpretation;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
@@ -155,7 +155,7 @@ public class HintEventInterpreter implements AccessibilityEventListener, Interpr
   /** Handles the interpreted text-change event. */
   @Override
   public void accept(TextEventInterpreter.Interpretation interpretation) {
-    if (!TalkbackFeatureSupport.supportTextSuggestion() || !typoHintOn.getAsBoolean()) {
+    if (!SandFlyFeatureSupport.supportTextSuggestion() || !typoHintOn.getAsBoolean()) {
       lastHintedTypo = null;
       return;
     }

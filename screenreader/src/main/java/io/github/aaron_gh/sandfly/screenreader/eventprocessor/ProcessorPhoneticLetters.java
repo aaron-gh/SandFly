@@ -36,7 +36,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
@@ -108,7 +108,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
   private static final int MASK_POTENTIAL_KEYBOARD_EVENTS =
       AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED | AccessibilityEvent.TYPE_VIEW_HOVER_ENTER;
 
-  private final TalkBackService service;
+  private final SandFlyService service;
 
   /** Callback to return generated feedback to pipeline. */
   private Pipeline.FeedbackReturner pipeline;
@@ -124,7 +124,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
    */
   private long pendingUntil = 0;
 
-  public ProcessorPhoneticLetters(TalkBackService service, GlobalVariables globalVariables) {
+  public ProcessorPhoneticLetters(SandFlyService service, GlobalVariables globalVariables) {
     this.service = service;
     this.globalVariables = globalVariables;
   }
@@ -143,7 +143,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
     if (shouldCancelPhoneticLetter(event)) {
       // The pending phonetic letter should be interrupted when receiving event
       // TYPE_GESTURE_DETECTION_START. Since the system wouldn't sent this event when using TalkBack
-      // gesture detection, TalkBackService needs to notify it manually.
+      // gesture detection, SandFlyService needs to notify it manually.
       if (pendingUntil != 0 && SystemClock.uptimeMillis() < pendingUntil) {
         Log.i(
             TAG,
@@ -255,19 +255,19 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
       return;
     }
     speakPhoneticLetterForTraversedText(
-        TextUtils.equals(event.getPackageName(), PackageManagerUtils.TALKBACK_PACKAGE),
+        TextUtils.equals(event.getPackageName(), PackageManagerUtils.SANDFLY_PACKAGE),
         letter,
         eventId);
   }
 
   public void speakPhoneticLetterForTraversedText(
-      boolean isTalkbackPackage, String letter, EventId eventId) {
+      boolean isSandFlyPackage, String letter, EventId eventId) {
     // In place of the letter, GranularityTraversal says what getPhoneticInPlaceOfLetter returns.
     if (!globalVariables.getSpeakPhoneticLettersEnabled(/* typing= */ false)
         || globalVariables.getPhoneticLetterTakesPlaceOfLetter(/* typing= */ false)) {
       return;
     }
-    String locale = traversalLocale(isTalkbackPackage);
+    String locale = traversalLocale(isSandFlyPackage);
     CharSequence phoneticLetter = getPhoneticLetter(locale, letter);
     if (phoneticLetter != null) {
       postPhoneticLetterRunnable(phoneticLetter, eventId);
@@ -289,12 +289,12 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
    * picks the setting for letters typed or deleted over the one for letters reviewed.
    */
   public Optional<CharSequence> getPhoneticInPlaceOfLetter(
-      boolean isTalkbackPackage, @Nullable CharSequence letter, boolean typing) {
+      boolean isSandFlyPackage, @Nullable CharSequence letter, boolean typing) {
     if (!globalVariables.getPhoneticLetterTakesPlaceOfLetter(typing) || TextUtils.isEmpty(letter)) {
       return Optional.empty();
     }
     return inPlaceOf(
-        letter, getPhoneticLetter(traversalLocale(isTalkbackPackage), letter.toString()), typing);
+        letter, getPhoneticLetter(traversalLocale(isSandFlyPackage), letter.toString()), typing);
   }
 
   /**
@@ -302,7 +302,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
    * say the letter.
    */
   public @Nullable CharSequence getPhoneticForSpelling(CharSequence letter) {
-    return getPhoneticInPlaceOfLetter(/* isTalkbackPackage= */ false, letter, /* typing= */ false)
+    return getPhoneticInPlaceOfLetter(/* isSandFlyPackage= */ false, letter, /* typing= */ false)
         .orElse(null);
   }
 
@@ -362,8 +362,8 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
    * Returns the locale of text that the user moves through: the one the user picked with the
    * language switcher, except for Backtalk's own text, which is always in the system language.
    */
-  private String traversalLocale(boolean isTalkbackPackage) {
-    if (isTalkbackPackage || service.getUserPreferredLocale() == null) {
+  private String traversalLocale(boolean isSandFlyPackage) {
+    if (isSandFlyPackage || service.getUserPreferredLocale() == null) {
       return Locale.getDefault().toLanguageTag();
     }
     return service.getUserPreferredLocale().toLanguageTag();

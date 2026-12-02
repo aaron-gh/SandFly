@@ -355,7 +355,7 @@ public class CursorGranularityManager {
     AccessibilityNodeInfoCompat current =
         navigableNodes.get(Math.max(0, Math.min(currentNodeIndex, navigableNodes.size() - 1)));
     if (currentGranularity != CursorGranularity.SENTENCE
-        && !GranularityTraversal.shouldHandleGranularityTraversalInTalkback(current)) {
+        && !GranularityTraversal.shouldHandleGranularityTraversalInSandFly(current)) {
       return null;
     }
     int cursor = granularityTraversal.getCursorPosition(current);
@@ -427,7 +427,7 @@ public class CursorGranularityManager {
     AccessibilityNodeInfoCompat node = navigableNodes.get(currentNodeIndex);
     // Text SandFly moves through keeps one position for every granularity, and a focused edit
     // text moves by sentence from the field's cursor.
-    if (GranularityTraversal.shouldHandleGranularityTraversalInTalkback(node)
+    if (GranularityTraversal.shouldHandleGranularityTraversalInSandFly(node)
         || (Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused())) {
       return;
     }
@@ -659,13 +659,13 @@ public class CursorGranularityManager {
         if (granularityTraversal.traverseAtSentenceGranularity(currentNode, forward, eventId)) {
           return SUCCESS;
         }
-      } else if (GranularityTraversal.shouldHandleGranularityTraversalInTalkback(currentNode)) {
+      } else if (GranularityTraversal.shouldHandleGranularityTraversalInSandFly(currentNode)) {
         if (granularityTraversal.traverseAtGranularity(
             currentNode, requestedGranularity.value, forward, eventId)) {
           return SUCCESS;
         }
       } else if (requestedGranularity.value == AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_LINE
-          && GranularityTraversal.shouldHandleLineGranularityTraversalInTalkback(
+          && GranularityTraversal.shouldHandleLineGranularityTraversalInSandFly(
               currentNode, forward)) {
         if (granularityTraversal.traverseAtLineGranularity(currentNode, forward, eventId)) {
           return SUCCESS;
@@ -1029,12 +1029,12 @@ public class CursorGranularityManager {
   /** Adds {@code node} to {@code nodes} if its text can be moved through, and returns its mask. */
   private static int addNavigableNode(
       AccessibilityNodeInfoCompat node, @Nullable List<AccessibilityNodeInfoCompat> nodes) {
-    if (GranularityTraversal.shouldHandleGranularityTraversalInTalkback(node)) {
+    if (GranularityTraversal.shouldHandleGranularityTraversalInSandFly(node)) {
       LogUtils.d(TAG, "Adding granularities supported by Talkback managed granularity navigation");
       if (nodes != null) {
         nodes.add(node);
       }
-      return GranularityTraversal.TALKBACK_SUPPORTED_GRANULARITIES | sentenceMask(node);
+      return GranularityTraversal.SANDFLY_SUPPORTED_GRANULARITIES | sentenceMask(node);
     } else if (AccessibilityNodeInfoUtils.getMovementGranularity(node) != 0) {
       if (nodes != null) {
         nodes.add(node);

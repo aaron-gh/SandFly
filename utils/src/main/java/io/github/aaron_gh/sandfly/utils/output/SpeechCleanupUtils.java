@@ -96,7 +96,7 @@ public final class SpeechCleanupUtils {
    * Map containing string to speech conversions and the verbosity level of symbol and punctuation .
    */
   private static final ImmutableMap<Character, Pair<Integer, Integer>>
-      TALKBACK_PUNCTUATION_AND_SYMBOL =
+      SANDFLY_PUNCTUATION_AND_SYMBOL =
           ImmutableMap.<Character, Pair<Integer, Integer>>builder()
               .put('&', new Pair<>(R.string.symbol_ampersand, MOST))
               .put('<', new Pair<>(R.string.symbol_angle_bracket_left, MOST))
@@ -410,7 +410,7 @@ public final class SpeechCleanupUtils {
    * speech, so that nothing should say it, not even a dictionary entry.
    */
   public static boolean isHiddenByVerbosity(char key) {
-    Pair<Integer, Integer> pair = TALKBACK_PUNCTUATION_AND_SYMBOL.get(key);
+    Pair<Integer, Integer> pair = SANDFLY_PUNCTUATION_AND_SYMBOL.get(key);
     if (pair != null) {
       return key != ' ' && pair.second < spokenPunctuationVerbosity;
     }
@@ -474,7 +474,7 @@ public final class SpeechCleanupUtils {
       return false;
     }
     if (Character.getType(c) == Character.OTHER_SYMBOL
-        && !TALKBACK_PUNCTUATION_AND_SYMBOL.containsKey(c)) {
+        && !SANDFLY_PUNCTUATION_AND_SYMBOL.containsKey(c)) {
       // Emoji and pictographs without a name here.
       return false;
     }
@@ -624,7 +624,7 @@ public final class SpeechCleanupUtils {
 
   /** Returns the "clean" value for the specified character. */
   public static String getCleanValueFor(Context context, char key) {
-    Pair<Integer, Integer> pair = TALKBACK_PUNCTUATION_AND_SYMBOL.get(key);
+    Pair<Integer, Integer> pair = SANDFLY_PUNCTUATION_AND_SYMBOL.get(key);
     if (pair != null) {
       @Nullable String replacement = replacementFor(key);
       if (replacement != null) {
@@ -654,7 +654,7 @@ public final class SpeechCleanupUtils {
    */
   public static @Nullable String characterToName(
       Context context, char key, int punctuationVerbosity) {
-    Pair<Integer, Integer> pair = TALKBACK_PUNCTUATION_AND_SYMBOL.get(key);
+    Pair<Integer, Integer> pair = SANDFLY_PUNCTUATION_AND_SYMBOL.get(key);
     if (pair == null) {
       return null;
     } else if (key != ' ') {

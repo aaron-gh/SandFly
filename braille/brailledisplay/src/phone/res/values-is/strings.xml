@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Hliðra til vinstri</string>
   <string name="overlay_pan_right_button">Hliðra til hægri</string>
   <string name="bd_preferences_title">Blindraletursskjár</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Kveiktu fyrst á SandFly til að nota blindraletursskjá</string>
-  <string name="bd_preferences_banner_talkback_off_button">Fara í SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Kveiktu fyrst á SandFly til að nota blindraletursskjá</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Fara í SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Kveiktu fyrst á Bluetooth til að nota blindraletursskjá</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Kveikja á Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Svo hægt sé að nota blindraletursskjá þarf %s aðgang að nálægum tækjum</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Fara á milli atriða</string>
   <string name="bd_commands_bindings_category_system_actions_title">Kerfisaðgerðir</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Til baka, heim, tilkynningar og fleira</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly-eiginleikar</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Valmyndir og SandFly-stillingar</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly-eiginleikar</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Valmyndir og SandFly-stillingar</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Blindraletursstillingar</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Tungumál og stillingar blindraleturs</string>
   <string name="bd_commands_bindings_category_text_editing_title">Breytingar á texta</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Opna öll forrit</string>
   <string name="bd_cmd_toggle_screen_search">Opna skjáleit</string>
   <string name="bd_cmd_edit_custom_label">Breyta sérsniðnu merki</string>
-  <string name="bd_cmd_open_talkback_menu">Opna SandFly-valmynd</string>
+  <string name="bd_cmd_open_sandfly_menu">Opna SandFly-valmynd</string>
   <string name="bd_cmd_toggle_voice_feedback">Kveikja eða slökkva á tali SandFly</string>
   <string name="bd_cmd_read_stop">Hætta að lesa</string>
-  <string name="bd_cmd_talkback_settings">Opna SandFly-stillingar</string>
+  <string name="bd_cmd_sandfly_settings">Opna SandFly-stillingar</string>
   <string name="bd_cmd_switch_to_next_input_language">Skipta yfir í næsta innsláttartungumál</string>
   <string name="bd_cmd_switch_to_next_output_language">Skipta yfir í næsta lestungumál</string>
   <string name="bd_cmd_toggle_contracted_mode">Skipta á milli þess að nota stytt og óstytt</string>

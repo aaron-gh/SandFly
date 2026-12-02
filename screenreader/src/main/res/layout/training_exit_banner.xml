@@ -15,24 +15,24 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_gravity="start"
-      android:text="@string/talkback_is_on"
+      android:text="@string/sandfly_is_on"
       android:textColor="@color/training_text_color"
       android:textSize="@dimen/training_banner_title_text_size"
       app:fontFamily="@string/accessibility_font" />
 
   <androidx.appcompat.widget.AppCompatTextView
-      android:id="@+id/talkback_description_text"
+      android:id="@+id/sandfly_description_text"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_marginTop="@dimen/training_banner_padding"
       android:layout_gravity="start"
-      android:text="@string/talkback_turn_off_description"
+      android:text="@string/sandfly_turn_off_description"
       android:textColor="@color/training_text_color"
       android:textSize="@dimen/training_text_small_size"
       app:fontFamily="@string/accessibility_font" />
 
   <Button
-      android:id="@+id/training_exit_talkback_button"
+      android:id="@+id/training_exit_sandfly_button"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_marginTop="@dimen/training_button_padding"
@@ -41,7 +41,7 @@
       android:paddingBottom="@dimen/training_button_padding"
       android:background="@drawable/training_exit_banner_button_background"
       android:maxLines="2"
-      android:text="@string/turn_off_talkback"
+      android:text="@string/turn_off_sandfly"
       android:textAlignment="center"
       android:textAllCaps="false"
       android:textColor="@color/training_banner_button_text_color"

@@ -24,7 +24,7 @@ import java.util.Collections;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** LabelManager that does not support storing custom labels. */
-public class StoragelessLabelManager extends TalkBackLabelManager {
+public class StoragelessLabelManager extends SandFlyLabelManager {
   private class State implements LabelManager.State {
     @Override
     public long getLabelIdForNode(AccessibilityNodeInfoCompat node) {

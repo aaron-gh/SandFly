@@ -17,17 +17,17 @@
 package io.github.aaron_gh.sandfly.screenreader;
 
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.FailoverTtsListener;
 
 /**
  * Logger handles the Text-to-Speech events for logging. In general, the result will pass through to
- * {@link TalkBackAnalytics} and then encapsulate and upload target analytics.
+ * {@link SandFlyAnalytics} and then encapsulate and upload target analytics.
  */
 public class TtsLogger implements FailoverTtsListener {
 
   public TtsLogger(
-      TalkBackAnalytics analytics, SpeechRateAndPitchActor.RateState speechRateState) {}
+      SandFlyAnalytics analytics, SpeechRateAndPitchActor.RateState speechRateState) {}
 
   @Override
   public void onTtsInitialized(boolean wasSwitchingEngines, String enginePackageName) {

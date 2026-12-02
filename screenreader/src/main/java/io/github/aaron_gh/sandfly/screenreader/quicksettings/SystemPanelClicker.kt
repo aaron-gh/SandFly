@@ -24,7 +24,7 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
@@ -147,7 +147,7 @@ object SystemPanelClicker {
     onDone: () -> Unit,
     step: (job: Job, roots: List<AccessibilityNodeInfo>, settled: Boolean) -> Boolean,
   ) {
-    val service = TalkBackService.getInstance()
+    val service = SandFlyService.getInstance()
     if (service == null || working) {
       onDone()
       return

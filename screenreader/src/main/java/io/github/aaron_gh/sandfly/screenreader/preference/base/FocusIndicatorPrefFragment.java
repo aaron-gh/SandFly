@@ -24,17 +24,17 @@ import androidx.preference.Preference;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /**
- * Fragment used to display TalkBack focus indicator preferences. If TalkBackService is activated
+ * Fragment used to display TalkBack focus indicator preferences. If SandFlyService is activated
  * when entering this fragment, it could sets the focus indicator settings via {@link
- * TalkBackService#reloadPreferences()}
+ * SandFlyService#reloadPreferences()}
  */
-public class FocusIndicatorPrefFragment extends TalkbackBaseFragment {
+public class FocusIndicatorPrefFragment extends SandFlyBaseFragment {
   private AccessibilitySuitePreferenceCategory colorPrefCategory;
   private SharedPreferences prefs;
 
@@ -109,7 +109,7 @@ public class FocusIndicatorPrefFragment extends TalkbackBaseFragment {
         (AccessibilitySuitePreferenceCategory)
             findPreference(getString(R.string.pref_border_color_category_key));
     int focusIndicatorColor =
-        FocusIndicatorUtils.getTalkBackFocusColor(getContext(), prefs, getResources());
+        FocusIndicatorUtils.getSandFlyFocusColor(getContext(), prefs, getResources());
     for (FocusIndicatorPref source : FocusIndicatorPref.values()) {
       if (focusIndicatorColor == getColor(source.getColorId())) {
         colorSelected(getString(source.getTitleId()));

@@ -17,22 +17,22 @@ package io.github.aaron_gh.sandfly.screenreader.contextmenu;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 
 /**
  * AbstractOnContextMenuItemClickListener implements {@link OnContextMenuItemClickListener} and is a
- * listener of menu item to store AccessibilityNodeInfo, Pipeline and TalkBackAnalytics.
+ * listener of menu item to store AccessibilityNodeInfo, Pipeline and SandFlyAnalytics.
  */
 public abstract class AbstractOnContextMenuItemClickListener
     implements OnContextMenuItemClickListener {
   protected AccessibilityNodeInfoCompat node;
   protected final Pipeline.FeedbackReturner pipeline;
-  protected final TalkBackAnalytics analytics;
+  protected final SandFlyAnalytics analytics;
 
   protected AbstractOnContextMenuItemClickListener(
       AccessibilityNodeInfoCompat node,
       Pipeline.FeedbackReturner pipeline,
-      TalkBackAnalytics analytics) {
+      SandFlyAnalytics analytics) {
     this.node = node;
     this.pipeline = pipeline;
     this.analytics = analytics;

@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Панорамувати вліво</string>
   <string name="overlay_pan_right_button">Панорамувати вправо</string>
   <string name="bd_preferences_title">Брайлівський дисплей</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Щоб використовувати брайлівський дисплей, спершу ввімкніть функцію SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Перейти до SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Щоб використовувати брайлівський дисплей, спершу ввімкніть функцію SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Перейти до SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Щоб використовувати брайлівський дисплей, спершу ввімкніть Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Увімкнути Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Щоб використовувати брайлівський дисплей, додатку %s потрібен доступ до пристроїв поблизу</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Перехід між елементами</string>
   <string name="bd_commands_bindings_category_system_actions_title">Системні дії</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Назад, на головну, сповіщення тощо</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Функції SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Меню та налаштування SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Функції SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Меню та налаштування SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Налаштування шрифту Брайля</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Мова Брайля й налаштування</string>
   <string name="bd_commands_bindings_category_text_editing_title">Редагування тексту</string>
@@ -234,10 +234,10 @@
   <string name="bd_cmd_global_all_apps">Відкрити меню \"Усі додатки\"</string>
   <string name="bd_cmd_toggle_screen_search">Відкрити пошук на екрані</string>
   <string name="bd_cmd_edit_custom_label">Редагувати спеціальну мітку</string>
-  <string name="bd_cmd_open_talkback_menu">Відкрити меню SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Відкрити меню SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Увімкнути або вимкнути озвучення SandFly</string>
   <string name="bd_cmd_read_stop">Зупинити читання</string>
-  <string name="bd_cmd_talkback_settings">Відкрити налаштування SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Відкрити налаштування SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Вибрати наступну мову введення</string>
   <string name="bd_cmd_switch_to_next_output_language">Вибрати наступну мову читання</string>
   <string name="bd_cmd_toggle_contracted_mode">Переключатися між шрифтами зі скороченнями і без</string>

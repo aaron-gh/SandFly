@@ -43,7 +43,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.granularediting.RangeSelection;
 import io.github.aaron_gh.sandfly.screenreader.menurules.TextEntityMenu;
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory;
@@ -984,12 +984,12 @@ public class WordSelectionDialog extends BaseDialog {
   /**
    * Shows the word selection dialog for the last spoken utterance.
    *
-   * @param service The TalkBackService instance.
+   * @param service The SandFlyService instance.
    * @param pipeline The feedback returner for speech/audio.
    * @param fromMenu Whether the action was triggered from the context menu (uses saved utterance).
    */
   public static void showForLastUtterance(
-      TalkBackService service, @Nullable FeedbackReturner pipeline, boolean fromMenu) {
+      SandFlyService service, @Nullable FeedbackReturner pipeline, boolean fromMenu) {
     FeedbackItem item = null;
     if (fromMenu && service.getSpeechController() != null) {
       item = service.getSpeechController().getSavedUtterance();
@@ -1040,7 +1040,7 @@ public class WordSelectionDialog extends BaseDialog {
    * passes it the checked texts.
    */
   public static void showForLines(
-      TalkBackService service,
+      SandFlyService service,
       @Nullable FeedbackReturner pipeline,
       List<String> lines,
       List<String> types,
@@ -1081,7 +1081,7 @@ public class WordSelectionDialog extends BaseDialog {
    * Collects the text on the screen off the main thread, then shows the dialog, with Scroll up and
    * Scroll down when the screen has a list that scrolls.
    */
-  public static void showForScreen(TalkBackService service, @Nullable FeedbackReturner pipeline) {
+  public static void showForScreen(SandFlyService service, @Nullable FeedbackReturner pipeline) {
     EXECUTOR.execute(
         () -> {
           Collected collected;
@@ -1103,7 +1103,7 @@ public class WordSelectionDialog extends BaseDialog {
           new Handler(service.getMainLooper())
               .post(
                   () -> {
-                    if (!TalkBackService.isServiceActive()) {
+                    if (!SandFlyService.isServiceActive()) {
                       return;
                     }
                     if (result.paragraphs.isEmpty()) {

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly ဖွင့်ထားသည့်အခါ ၎င်းက အသံထွက် တုံ့ပြန်မှုပေးသည့်အတွက် ဖန်သားပြင်ကိုမကြည့်ဘဲ သင့်စက်ကို သုံးနိုင်သည်။ ၎င်းက မျက်မမြင်များနှင့် အမြင်အာရုံအားနည်းသူများအတွက် အသုံးဝင်နိုင်သည်။\n\nSandFly အသုံးပြုနည်း-\n•  အကြောင်းအရာများအကြား ရွှေ့ရန် ဘယ်၊ ညာ ပွတ်ဆွဲပါ\n•  အကြောင်းအရာကို စဖွင့်ရန် နှစ်ချက်တို့ပါ\n•  အပေါ်အောက်ရွှေ့ရန် လက်ချောင်းနှစ်ချောင်းဖြင့် ဖိဆွဲပါ\n\nSandFly ကို ပိတ်ရန်-\n•  ခလုတ်ကို တို့ပါ။ ဘောင်တစ်ခုကို တွေ့ရမည်။ ခလုတ်ကို နှစ်ချက်တို့ပါ။\n•  အတည်ပြုမက်ဆေ့ဂျ်တွင် OK ကို တို့ပါ။ ထို့နောက် OK ကို နှစ်ချက်တို့ပါ။</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly ဖွင့်ထားသောအခါ တုံ့ပြန်မှုများပြောပေးသဖြင့် ဖန်သားပြင်ကို မကြည့်ဘဲ သင့်စက်ကို သုံးနိုင်သည်။ ဖန်သားပြင်ကို ကြည့်ရန်အခက်အခဲရှိသော အခြေအနေနှင့် လူများအတွက် SandFly ကို ရည်ရွယ်ပါသည်။<br><br><b>SandFly အသုံးပြုနည်း</b><br>• အကြောင်းအရာများအကြား ရွှေ့ရန် ဘယ်/ညာ ပွတ်ဆွဲပါ<br>• အကြောင်းအရာဖွင့်ရန် နှစ်ချက်တို့ပါ<br>• လှိမ့်ရန် လက်ချောင်း ၂ ချောင်းသုံးပါ<br><b>SandFly ပိတ်နည်း</b><br>၁။ ဆက်တင်များတွင် <b>SandFly သုံးရန်</b> ကို တို့ပါ။ မျဉ်းတစ်ကြောင်းပေါ်လာမည်။ ၎င်းကို နှစ်ချက်တို့ပါ။<br>၂။ အတည်ပြုချက်မက်ဆေ့ဂျ်ပေါ်တွင် <b>ရပ်ရန်</b>ကို တို့ပါ။ မျဉ်းတစ်ကြောင်းပေါ်လာမည်။ ၎င်းကို နှစ်ချက်တို့ပါ။]]></string>
-  <string name="talkback_service_summary">အကြောင်းအရာများကို အသံထွက်ဖတ်ခိုင်းရန် ဖန်သားပြင်ဖတ်အက်ပ် သုံးနိုင်သည်</string>
-  <string name="talkback_preferences_title">SandFly ဆက်တင်များ</string>
+  <string name="sandfly_service_description">SandFly ဖွင့်ထားသည့်အခါ ၎င်းက အသံထွက် တုံ့ပြန်မှုပေးသည့်အတွက် ဖန်သားပြင်ကိုမကြည့်ဘဲ သင့်စက်ကို သုံးနိုင်သည်။ ၎င်းက မျက်မမြင်များနှင့် အမြင်အာရုံအားနည်းသူများအတွက် အသုံးဝင်နိုင်သည်။\n\nSandFly အသုံးပြုနည်း-\n•  အကြောင်းအရာများအကြား ရွှေ့ရန် ဘယ်၊ ညာ ပွတ်ဆွဲပါ\n•  အကြောင်းအရာကို စဖွင့်ရန် နှစ်ချက်တို့ပါ\n•  အပေါ်အောက်ရွှေ့ရန် လက်ချောင်းနှစ်ချောင်းဖြင့် ဖိဆွဲပါ\n\nSandFly ကို ပိတ်ရန်-\n•  ခလုတ်ကို တို့ပါ။ ဘောင်တစ်ခုကို တွေ့ရမည်။ ခလုတ်ကို နှစ်ချက်တို့ပါ။\n•  အတည်ပြုမက်ဆေ့ဂျ်တွင် OK ကို တို့ပါ။ ထို့နောက် OK ကို နှစ်ချက်တို့ပါ။</string>
+  <string name="sandfly_service_html_description"><![CDATA[SandFly ဖွင့်ထားသောအခါ တုံ့ပြန်မှုများပြောပေးသဖြင့် ဖန်သားပြင်ကို မကြည့်ဘဲ သင့်စက်ကို သုံးနိုင်သည်။ ဖန်သားပြင်ကို ကြည့်ရန်အခက်အခဲရှိသော အခြေအနေနှင့် လူများအတွက် SandFly ကို ရည်ရွယ်ပါသည်။<br><br><b>SandFly အသုံးပြုနည်း</b><br>• အကြောင်းအရာများအကြား ရွှေ့ရန် ဘယ်/ညာ ပွတ်ဆွဲပါ<br>• အကြောင်းအရာဖွင့်ရန် နှစ်ချက်တို့ပါ<br>• လှိမ့်ရန် လက်ချောင်း ၂ ချောင်းသုံးပါ<br><b>SandFly ပိတ်နည်း</b><br>၁။ ဆက်တင်များတွင် <b>SandFly သုံးရန်</b> ကို တို့ပါ။ မျဉ်းတစ်ကြောင်းပေါ်လာမည်။ ၎င်းကို နှစ်ချက်တို့ပါ။<br>၂။ အတည်ပြုချက်မက်ဆေ့ဂျ်ပေါ်တွင် <b>ရပ်ရန်</b>ကို တို့ပါ။ မျဉ်းတစ်ကြောင်းပေါ်လာမည်။ ၎င်းကို နှစ်ချက်တို့ပါ။]]></string>
+  <string name="sandfly_service_summary">အကြောင်းအရာများကို အသံထွက်ဖတ်ခိုင်းရန် ဖန်သားပြင်ဖတ်အက်ပ် သုံးနိုင်သည်</string>
+  <string name="sandfly_preferences_title">SandFly ဆက်တင်များ</string>
   <string name="tts_preferences_title">စာ-မှ-စကား (TTS)</string>
   <string name="language_options">ဘာသာစကားများ</string>
   <string name="spoken_language">ပြောဆိုသည့် ဘာသာစကား</string>
   <string name="actions">လုပ်ဆောင်ချက်များ</string>
   <string name="system_actions">စနစ် လုပ်ဆောင်ချက်များ</string>
-  <string name="talkback_preferences_subtitle">ဗားရှင်း %1$s</string>
+  <string name="sandfly_preferences_subtitle">ဗားရှင်း %1$s</string>
   <string name="label_manager_summary_title">စိတ်ကြိုက်အညွှန်းများ စီမံခြင်း</string>
   <string name="label_manager_package_title">%1$s အတွက် တံဆိပ်များကို စီမံကွပ်ကဲပါ</string>
   <string name="manage_label">အညွှန်း စီမံခန့်ခွဲခြင်း</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">အဆင့်မြင့် ဆက်တင်များ</string>
   <string name="title_pref_show_exit_watermark">SandFly ပိတ်ခြင်းအတွက် ညွှန်ကြားချက်များ ပြပါ</string>
   <string name="summary_pref_show_exit_watermark">SandFly ဖွင့်လာသည့်အခါ ၎င်းကို ပိတ်နည်းကို ပြသည်</string>
-  <string name="talkback_exit_watermark_text">SandFly ဖွင့်ထားသည်။ ပိတ်ရန်အတွက် စခရင်တွင် လက် ၂ ချောင်းဖြင့် ၅ စက္ကန့်ကြာ ဖိထားပါ။ ဤမက်ဆေ့ဂျ်ကို မပြတော့ရန်အတွက် လက် ၃ ချောင်းဖြင့် တို့ပြီး SandFly မီနူးဖွင့်ပါ။</string>
-  <string name="talkback_exit_watermark_hint_text">နဖူးစည်း ပြထားခြင်းသည် SandFly ပွင့်နေကြောင်း ဖော်ပြသည်။ SandFly ပိတ်ရန်အတွက် စခရင်ပေါ်တွင် လက် ၂ ချောင်းဖြင့် ၅ စက္ကန့်ကြာ ဖိထားပါ။ ဤနဖူးစည်းကို ဖယ်ရှားရန် SandFly ဆက်တင်များသို့ သွားပါ။</string>
+  <string name="sandfly_exit_watermark_text">SandFly ဖွင့်ထားသည်။ ပိတ်ရန်အတွက် စခရင်တွင် လက် ၂ ချောင်းဖြင့် ၅ စက္ကန့်ကြာ ဖိထားပါ။ ဤမက်ဆေ့ဂျ်ကို မပြတော့ရန်အတွက် လက် ၃ ချောင်းဖြင့် တို့ပြီး SandFly မီနူးဖွင့်ပါ။</string>
+  <string name="sandfly_exit_watermark_hint_text">နဖူးစည်း ပြထားခြင်းသည် SandFly ပွင့်နေကြောင်း ဖော်ပြသည်။ SandFly ပိတ်ရန်အတွက် စခရင်ပေါ်တွင် လက် ၂ ချောင်းဖြင့် ၅ စက္ကန့်ကြာ ဖိထားပါ။ ဤနဖူးစည်းကို ဖယ်ရှားရန် SandFly ဆက်တင်များသို့ သွားပါ။</string>
   <string name="reset_gesture_settings_title">လက်ဟန် ဆက်တင်များ ပြင်ဆင်သတ်မှတ်ရန်</string>
   <string name="one_finger_gestures_title">လက်ချောင်း ၁ ချောင်းသုံး</string>
   <string name="one_finger_back_forth_gestures_title">လက် ၁ ချောင်း ခေါက်တုံ့ခေါက်ပြန်</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">လင့်ခ်စာရင်း ပြပါ</string>
   <string name="keycombo_menu_other_show_control_list">ထိန်းချုပ်မှုများ စာရင်း ပြပါ</string>
   <string name="keycombo_menu_other_show_table_list">ဇယားစာရင်း ပြပါ</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly မီနူးကို ပြပါ</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">SandFly မီနူးကို ပြပါ</string>
   <string name="keycombo_menu_other_custom_actions">လုပ်ဆောင်ချက်များကို ပြရန်</string>
   <string name="keycombo_menu_other_language_options">ထည့်သွင်းထားသော ဘာသာစကားများကို ပြရန်</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">နောက်ဆုံးပြောခဲ့သည့် စကားရပ်ကို ကူးရန်</string>
   <string name="keycombo_menu_other_open_tts_settings">စာ-မှ-စကား ပြောင်းခြင်း ဆက်တင်များ ဖွင့်ရန်</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly ဆက်တင်များကို ဖွင့်ပါ</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">SandFly ဆက်တင်များကို ဖွင့်ပါ</string>
   <string name="keycombo_menu_other_report_issue">အကြံပြုချက် ပို့ရန်</string>
   <string name="keycombo_menu_other_cycle_typing_echo">စာရိုက်မှုပဲ့တင်သံ စက်ဝန်း</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">လက်ကွက်ဖြတ်လမ်းများ စာရင်းကို ပြပါ</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">အရာ၏ အသေးစိတ်အစီအစဉ်</string>
   <string name="pref_time_feedback_format_title">အချိန်ဖော်မက်</string>
   <string name="title_pref_latency_reduction">စောင့်ရချိန် လျှော့ရန်</string>
-  <string name="talkback_latency_reduction_summary">မျက်နှာပြင်ကို ထိပြီးနောက် SandFly ပိုမြန်မြန် တုံ့ပြန်စေသည်</string>
+  <string name="sandfly_latency_reduction_summary">မျက်နှာပြင်ကို ထိပြီးနောက် SandFly ပိုမြန်မြန် တုံ့ပြန်စေသည်</string>
   <string name="summary_pref_intonation">ဖျက်လိုက်သည့်စာကို အသံစူးစူးဖြင့် ပြောပေးသည်</string>
   <string name="title_pref_brailledisplay">မျက်မမြင်စာဖတ်ကိရိယာ</string>
   <string name="title_pref_brailleime">မျက်မမြင်စာရေးစနစ် လက်ကွက်</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">စာရိုက်သွင်းမှု ကြန့်ကြာချိန်</string>
   <string name="message_pref_touch_explore_latency">နှောင့်နှေးချိန် တိုလေ ကီးဘုတ်ကို ထိပြီးနောက် SandFly စောစော ပြောလေ ဖြစ်သည်။\n\nနှောင့်နှေးချိန် ရွေးပါ</string>
   <string name="title_pref_touch_focus_timeout">ရွေးချယ်မှုနှောင့်နှေးခြင်း</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly ရှိ လက်ဟန်များ စီမံရန်</string>
-  <string name="toast_pref_talkback_gesture_detection">ဆက်တင်စတင်ရန် SandFly ပိတ်၍ ပြန်ဖွင့်နိုင်သည်။</string>
+  <string name="title_pref_sandfly_gesture_detection">SandFly ရှိ လက်ဟန်များ စီမံရန်</string>
+  <string name="toast_pref_sandfly_gesture_detection">ဆက်တင်စတင်ရန် SandFly ပိတ်၍ ပြန်ဖွင့်နိုင်သည်။</string>
   <string name="title_pref_auto_image_captioning">အလိုအလျောက် ရှင်းလင်းချက်များ</string>
   <string name="title_pref_gemini_settings">Gemini ဆက်တင်</string>
   <string name="title_pref_gemini_enabled">Gemini အသံအမိန့်များ</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">အကြောင်းကြားချက်များ</string>
   <string name="shortcut_quick_settings">အမြန် ဆက်တင်များ</string>
   <string name="shortcut_show_custom_actions">စိတ်ကြိုက် လုပ်ဆောင်ချက်များကို ပြရန်</string>
-  <string name="shortcut_talkback_breakout">SandFly မီနူးကို ဖွင့်ရန်</string>
+  <string name="shortcut_sandfly_breakout">SandFly မီနူးကို ဖွင့်ရန်</string>
   <string name="shortcut_pause_or_resume_feedback">ပြောဆိုမှုကို ခဏရပ်ရန် (သို့) ဆက်လုပ်ရန်</string>
   <string name="shortcut_toggle_voice_feedback">စကားပြော ဖွင့်ရန် (သို့) ပိတ်ရန်</string>
   <string name="shortcut_read_from_top">ထိပ်မှ ဖတ်ရန်</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">စသုံးရန်</string>
   <string name="shortcut_perform_double_click_action">နှစ်ချက်နှိပ်ရန်</string>
   <string name="shortcut_perform_long_click_action">ထိ၍ ဖိထားရန်</string>
-  <string name="talkback_menu_title">SandFly မီနူး</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">စနစ်ထည့်သွင်းပြီးနောက် (သို့) စက်ဖွင့်ပြီးနောက် နောက်ထပ်မီနူးရွေးစရာများ ရနိုင်သည်</string>
-  <string name="talkback_menu_title_content_description">SandFly မီနူး။ SandFly မီနူးတွင် ရွေးစရာများကြည့်ရန် ညာသို့ပွတ်ဆွဲပါ။\n\nရှင်းလင်းပို့ချချက်သို့ ပြန်သွားရန် လက် ၂ ချောင်း သုံး၍ ဖန်သားပြင်အစွန်းမှ ဘယ် (သို့) ညာသို့ ပွတ်ဆွဲပါ။</string>
+  <string name="sandfly_menu_title">SandFly မီနူး</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">စနစ်ထည့်သွင်းပြီးနောက် (သို့) စက်ဖွင့်ပြီးနောက် နောက်ထပ်မီနူးရွေးစရာများ ရနိုင်သည်</string>
+  <string name="sandfly_menu_title_content_description">SandFly မီနူး။ SandFly မီနူးတွင် ရွေးစရာများကြည့်ရန် ညာသို့ပွတ်ဆွဲပါ။\n\nရှင်းလင်းပို့ချချက်သို့ ပြန်သွားရန် လက် ၂ ချောင်း သုံး၍ ဖန်သားပြင်အစွန်းမှ ဘယ် (သို့) ညာသို့ ပွတ်ဆွဲပါ။</string>
   <string name="shortcut_show_language_options">ပြောဆိုသည့် ဘာသာစကားကို ပြောင်းရန်</string>
   <string name="shortcut_select_next_setting">နောက်ထပ် စာဖတ်ခြင်းထိန်းချုပ်မှု</string>
   <string name="shortcut_select_previous_setting">ယခင် စာဖတ်ခြင်းထိန်းချုပ်မှု</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">စခရင်တွင်ရှာဖွေခြင်း</string>
   <string name="title_show_voice_commands">အသံကွန်မန်းများ</string>
   <string name="title_show_keyboard_shortcuts">လက်ကွက်ဖြတ်လမ်းများ</string>
-  <string name="talkback_show_talkback_settings">SandFly ဆက်တင်များ</string>
+  <string name="sandfly_show_sandfly_settings">SandFly ဆက်တင်များ</string>
   <string name="title_show_braille_display_settings">မျက်မမြင်စာဖတ်ကိရိယာ ဆက်တင်များ</string>
   <string name="title_granularity_default">မူရင်း လမ်းညွှန်မှု</string>
   <string name="title_action_dismiss">ပယ်ရန်</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">အများသုံးနေရာတွင် သင့်စကရင်ကို အခြားသူများ မမြင်နိုင်ရန် ဖန်သားပြင်ပြသမှုကို ဝှက်ပေးသည်။ ၎င်းနောက် ပုံမှန်အခြေအနေသို့ ပြန်ပြောင်းပေးသည်။</string>
   <string name="summary_control_speak_time">ဖန်သားပြင်ဖွင့်သောအခါ အချိန်ကို အသံထွက်ပြောခြင်း ရှိ၊ မရှိ ပြောင်းနိုင်သည်</string>
   <string name="summary_show_keyboard_shortcuts_preferences">လက်ကွက်ဖြတ်လမ်းစာရင်းကို ဖွင့်သည်</string>
-  <string name="summary_talkback_preferences">SandFly ဆက်တင်များကို ဖွင့်သည်</string>
+  <string name="summary_sandfly_preferences">SandFly ဆက်တင်များကို ဖွင့်သည်</string>
   <string name="summary_braile_display_preferences">မျက်မမြင်စာဖတ်ကိရိယာ ဆက်တင်များ ဖွင့်သည်</string>
   <string name="summary_system_actions">အက်ပ်အားလုံးနှင့် ‘အမြန် ဆက်တင်များ’ သို့ သွားသည်</string>
   <string name="summary_tts_settings">စာ-မှ-စကား ဆက်တင်များကို ဖွင့်သည်</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">နှောင့်နှေးချိန် တိုလေ မျက်နှာပြင်ကို ထိပြီးနောက် SandFly စောစော ပြောလေ ဖြစ်သည်</string>
   <string name="message_pref_typing_method_prefix">စာရိုက်ချိန်နှောင့်နှေးမှု အနည်းဆုံးဖြစ်စေရန်အတွက် “ကီးရွေးရန် လက်ချောင်းဖြင့် ဖိထားပြီး လွှတ်လိုက်ပါ” ကို ရွေးပါ</string>
   <string name="message_pref_typing_method_postfix">အချိန်မရွေး စာရိုက်ရန်အတွက် ဖိရွေးပြီး စာရိုက်ခြင်းကိုလည်း သုံးနိုင်သည်။ လုပ်နည်းမှာ ကီးတစ်ခုခုကိုရွေးရန် လက်တစ်ချောင်းဖြင့် ဖိထားပြီး ဖန်သားပြင်ကို တို့ရန် အခြားလက်တစ်ချောင်းသုံးပါ။</string>
-  <string name="title_pref_talkback_speech_rate">စကားပြောနှုန်း</string>
+  <string name="title_pref_sandfly_speech_rate">စကားပြောနှုန်း</string>
   <string name="title_pref_selector_adjustable_widget_slider">ရွှေ့တုံးကို ချိန်ညှိပါ</string>
   <string name="title_pref_selector_typo_granularity">စာပြင်ရန်</string>
   <string name="hint_no_typo_found">စာလုံးပေါင်းအမှား မတွေ့ပါ။</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">လင့်ခ်များ ရှာရန်</string>
   <string name="screen_search_hint_type_search_controls">သတ်မှတ်ချက်များ ရှာရန်</string>
   <string name="screen_search_hint_type_search_tables">ဇယားများ ရှာရန်</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly ၏ အကြောင်းကြားချက် ချန်နယ်</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly ၏ အကြောင်းကြားချက် ချန်နယ်</string>
   <string name="speech_pitch_maximum">အမြင့်ဆုံး စကားသံ၏ အသံပေါက်</string>
   <string name="speech_pitch_minimum">အနိမ့်ဆုံး စကားသံ၏ အသံပေါက်</string>
   <string name="reset_speech_rate_and_pitch">စကားပြောနှုန်းနှင့် အသံပေါက် ပြင်ဆင်သတ်မှတ်ပါ</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">အဝေးထိန်းခလုတ်ထိပ်ရှိ အဝိုင်းပုံ လမ်းညွှန်ခလုတ်ကို သုံး၍ ဖန်သားပြင်အနှံ့ ရွှေ့ကြည့်နိုင်သည်။ ရွေးရန် အဝေးထိန်းခလုတ်ထိပ်ရှိ လမ်းညွှန်ခလုတ်အလယ်ကို နှိပ်ပါ။\n\nဒုတိယတန်း ဘယ်ဘက်တွင် နောက်သို့ခလုတ် ရှိသည်။ ညာဘက်တွင် ‘အသံအကူအညီ’ ခလုတ်ရှိသည်။\n\nတတိယတန်း ဘယ်ဘက်တွင် ပင်မခလုတ် ရှိသည်။ ညာဘက်တွင် အသံပိတ်ခလုတ် ရှိသည်။\n\nစတုတ္ထတန်း ဘယ်ဘက်တွင် YouTube ဖြတ်လမ်းခလုတ် ရှိသည်။ ညာဘက်တွင် Netflix ဖြတ်လမ်းခလုတ် ရှိသည်။\n\nအောက်ဆုံးတန်းတွင် ခလုတ်အသေးနှစ်ခု ရှိသည်။ ဘယ်ခလုတ်သည် ဖွင့်ပိတ်ခလုတ် ဖြစ်သည်။ ညာခလုတ်ဖြင့် TV အဝင်မီနူးကို ဖွင့်နိုင်သည်။\n\nအဝေးထိန်းခလုတ် ညာဘက်ခြမ်းတွင် အသံထိန်းခလုတ်များ ရှိသည်။\n\nရှေ့ဆက်ရန်အတွက် ‘ရွေးရန်’ ကိုနှိပ်ပါ။</string>
   <string name="tv_training_shortcut_step_title">SandFly ဖြတ်လမ်းလင့်ခ်</string>
   <string name="tv_training_shortcut_step_summary">SandFly ဖြတ်လမ်းကို အသုံးပြုရန် အောက်ခလုတ်နှင့် နောက်သို့ ခလုတ်ကို တစ်ပြိုင်နက် နှိပ်ပြီး ၃ စက္ကန့် ဖိထားပါ။ ၎င်းသည် SandFly ကို ဖွင့်ပေး သို့မဟုတ် ပိတ်ပေးသည်။\n\nဤဖြတ်လမ်းကို TV ဆက်တင်များတွင်လည်း အသုံးပြုနိုင်သည်။\n\nဆက်လုပ်ရန် ရွေးရန် ခလုတ်ကို နှိပ်ပါ။</string>
-  <string name="new_feature_in_talkback_title">SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ</string>
+  <string name="new_feature_in_sandfly_title">SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ</string>
   <string name="exit_tutorial_title">စစ်ဆေး၍ ပြီးပြီလား။</string>
   <string name="exit_tutorial_content">SandFly ဆက်တင်များတွင် ရှင်းလင်းပို့ချချက်သို့ အချိန်မရွေး ပြန်လာနိုင်ပါသည်။</string>
   <string name="exit_onboarding_content">ဝန်ဆောင်မှုအသစ်များ ကြည့်ရန် SandFly ဆက်တင်များသို့ အချိန်မရွေး ပြန်လာနိုင်ပါသည်။</string>
   <string name="keep_reviewing_tutorial_button">ဆက်လက် စစ်ဆေးရန်</string>
-  <string name="welcome_to_updated_talkback_title">အပ်ဒိတ်လုပ်ထားသော SandFly က ကြိုဆိုပါသည်</string>
+  <string name="welcome_to_updated_sandfly_title">အပ်ဒိတ်လုပ်ထားသော SandFly က ကြိုဆိုပါသည်</string>
   <string name="navigation_heading">လမ်းညွှန်မှု</string>
   <string name="setting_selector_heading">စာဖတ်ခြင်းထိန်းချုပ်မှုများ</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">ဗီဒီယို သို့မဟုတ် သီချင်းအက်ပ်ရှိ မီဒီယာကို ရပ်ရန် သို့မဟုတ် ဖွင့်ရန် လက်ချောင်း ၂ ချောင်းဖြင့် နှစ်ချက်တို့ပါ။ ယခုပဲ စမ်းကြည့်လိုက်ပါ။</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">လက်ဟန်အသစ်များဖြင့် SandFly အမြန်သုံးနည်းကို လေ့လာရန် တို့ပါ။</string>
   <string name="dump_node_tree_description">Node tree ကို မှတ်တမ်းများသို့ ပုံနှိပ်ထုတ်ယူလိုက်သည်။</string>
   <string name="report_gesture_description">၎င်းတို့သည် မကြာသေးမီက ပြုလုပ်ခဲ့သောလက်ဟန်များ ဖြစ်သည်။ မည်သည့်လက်ဟန်က မှားကြောင်းနှင့် မည်သည့်က မှန်ကြောင်းတို့ကို အစီရင်ခံပါ။</string>
-  <string name="update_welcome_talkback_16.1">ဤ SandFly အပ်ဒိတ်တွင် “စခရင်ကို ဖော်ပြရန်” အတွက် ပံ့ပိုးမှုကို ဘာသာစကားများစွာဖြင့် မိတ်ဆက်ထားပြီး SandFly အသုံးပြုရ ပိုလွယ်ကူစေရန် အခြားသော အရည်အသွေးမွမ်းမံမှုများလည်း ပါဝင်သည်။\n\nဤအပြောင်းအလဲများအကြောင်းကို နောက်စခရင်အချို့တွင် ပိုမိုလေ့လာနိုင်မည်။\n\nဤအချက်အလက်ကို နောင်တွင် SandFly ဆက်တင်များ &gt; SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ၌ ကြည့်နိုင်သည်။</string>
-  <string name="update_welcome_talkback_16.1_tts">ဤ SandFly အပ်ဒိတ်တွင် “စခရင်ကို ဖော်ပြရန်” အတွက် ပံ့ပိုးမှုကို ဘာသာစကားများစွာဖြင့် မိတ်ဆက်ထားပြီး SandFly အသုံးပြုရ ပိုလွယ်ကူစေရန် အခြားသော အရည်အသွေးမွမ်းမံမှုများလည်း ပါဝင်သည်။\n\nဤအပြောင်းအလဲများအကြောင်းကို နောက်စခရင်အချို့တွင် ပိုမိုလေ့လာနိုင်မည်။\n\nဤအချက်အလက်ကို နောင်တွင် SandFly ဆက်တင်များ၊ ထို့နောက် SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ၌ ကြည့်နိုင်သည်။</string>
+  <string name="update_welcome_sandfly_16.1">ဤ SandFly အပ်ဒိတ်တွင် “စခရင်ကို ဖော်ပြရန်” အတွက် ပံ့ပိုးမှုကို ဘာသာစကားများစွာဖြင့် မိတ်ဆက်ထားပြီး SandFly အသုံးပြုရ ပိုလွယ်ကူစေရန် အခြားသော အရည်အသွေးမွမ်းမံမှုများလည်း ပါဝင်သည်။\n\nဤအပြောင်းအလဲများအကြောင်းကို နောက်စခရင်အချို့တွင် ပိုမိုလေ့လာနိုင်မည်။\n\nဤအချက်အလက်ကို နောင်တွင် SandFly ဆက်တင်များ &gt; SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ၌ ကြည့်နိုင်သည်။</string>
+  <string name="update_welcome_sandfly_16.1_tts">ဤ SandFly အပ်ဒိတ်တွင် “စခရင်ကို ဖော်ပြရန်” အတွက် ပံ့ပိုးမှုကို ဘာသာစကားများစွာဖြင့် မိတ်ဆက်ထားပြီး SandFly အသုံးပြုရ ပိုလွယ်ကူစေရန် အခြားသော အရည်အသွေးမွမ်းမံမှုများလည်း ပါဝင်သည်။\n\nဤအပြောင်းအလဲများအကြောင်းကို နောက်စခရင်အချို့တွင် ပိုမိုလေ့လာနိုင်မည်။\n\nဤအချက်အလက်ကို နောင်တွင် SandFly ဆက်တင်များ၊ ထို့နောက် SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ၌ ကြည့်နိုင်သည်။</string>
   <string name="shortcut_for_dictation_title">အသံဖြင့်စာရိုက်ခြင်းအတွက် ဖြတ်လမ်း</string>
   <string name="shortcut_for_dictation_content">Gboard သုံးနေစဉ် အသံဖြင့်စာရိုက်ခြင်းကို စတင်ရန် (သို့) ရပ်ရန် လက်နှစ်ချောင်းဖြင့် နှစ်ချက်တို့ခြင်းကို သုံးနိုင်ပါပြီ။
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;အရောင်များ အပြောက်အကွက်ခြယ်နိုင်သည်။ စိုလွင်သော ပြကွက်
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;အနီရဲရဲ&lt;/font&gt; မှ &lt;font color=\"#128937\"&gt;အစိမ်းစိုစို&lt;/font&gt; သို့။</string>
-  <string name="update_welcome_talkback_16.2">ဤ SandFly အပ်ဒိတ်တွင် SandFly ပိုမိုလွယ်ကူစွာ အသုံးပြုနိုင်စေရန် အခြားမွမ်းမံမှုများနှင့်အတူ ပကတိကီးဘုတ်များအတွက် “အရည်အသွေးမြှင့်တင်ထားသော ကီးမြေပုံ” အသစ်၊ စာသားဖော်မက်လုပ်ခြင်း ကြေညာချက်များကို ပံ့ပိုးမှုနှင့် ပြန်လည်ဒီဇိုင်းဆွဲထားသောဆက်တင်များ အပြင်အဆင်တို့ကို မိတ်ဆက်ထားသည်။\n\nဤအပြောင်းအလဲများအကြောင်းကို လာမည့်စခရင်အချို့တွင် ပိုမိုလေ့လာနိုင်မည်။\n\nဤအချက်အလက်ကို နောင်တွင် SandFly ဆက်တင်များ &gt; SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ၌ ကြည့်နိုင်သည်။</string>
-  <string name="update_welcome_talkback_16.2_tts">ဤ SandFly အပ်ဒိတ်တွင် SandFly ကို ပိုမိုလွယ်ကူစွာ အသုံးပြုနိုင်စေရန် အခြားမွမ်းမံမှုများနှင့်အတူ ပကတိကီးဘုတ်များအတွက် “အရည်အသွေးမြှင့်တင်ထားသော ကီးမြေပုံ” အသစ်၊ စာသားဖော်မက်လုပ်ခြင်း ကြေညာချက်များကို ပံ့ပိုးမှုနှင့် ပြန်လည်ဒီဇိုင်းဆွဲထားသောဆက်တင်များ အပြင်အဆင်တို့ကို မိတ်ဆက်ထားသည်။\n\nဤအပြောင်းအလဲများအကြောင်းကို လာမည့်စခရင်အချို့တွင် ပိုမိုလေ့လာနိုင်မည်။\n\nဤအချက်အလက်ကို နောင်တွင် SandFly ဆက်တင်များ ထို့နောက် SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ၌ ကြည့်နိုင်သည်။</string>
+  <string name="update_welcome_sandfly_16.2">ဤ SandFly အပ်ဒိတ်တွင် SandFly ပိုမိုလွယ်ကူစွာ အသုံးပြုနိုင်စေရန် အခြားမွမ်းမံမှုများနှင့်အတူ ပကတိကီးဘုတ်များအတွက် “အရည်အသွေးမြှင့်တင်ထားသော ကီးမြေပုံ” အသစ်၊ စာသားဖော်မက်လုပ်ခြင်း ကြေညာချက်များကို ပံ့ပိုးမှုနှင့် ပြန်လည်ဒီဇိုင်းဆွဲထားသောဆက်တင်များ အပြင်အဆင်တို့ကို မိတ်ဆက်ထားသည်။\n\nဤအပြောင်းအလဲများအကြောင်းကို လာမည့်စခရင်အချို့တွင် ပိုမိုလေ့လာနိုင်မည်။\n\nဤအချက်အလက်ကို နောင်တွင် SandFly ဆက်တင်များ &gt; SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ၌ ကြည့်နိုင်သည်။</string>
+  <string name="update_welcome_sandfly_16.2_tts">ဤ SandFly အပ်ဒိတ်တွင် SandFly ကို ပိုမိုလွယ်ကူစွာ အသုံးပြုနိုင်စေရန် အခြားမွမ်းမံမှုများနှင့်အတူ ပကတိကီးဘုတ်များအတွက် “အရည်အသွေးမြှင့်တင်ထားသော ကီးမြေပုံ” အသစ်၊ စာသားဖော်မက်လုပ်ခြင်း ကြေညာချက်များကို ပံ့ပိုးမှုနှင့် ပြန်လည်ဒီဇိုင်းဆွဲထားသောဆက်တင်များ အပြင်အဆင်တို့ကို မိတ်ဆက်ထားသည်။\n\nဤအပြောင်းအလဲများအကြောင်းကို လာမည့်စခရင်အချို့တွင် ပိုမိုလေ့လာနိုင်မည်။\n\nဤအချက်အလက်ကို နောင်တွင် SandFly ဆက်တင်များ ထို့နောက် SandFly ရှိ ဝန်ဆောင်မှုအသစ်များ၌ ကြည့်နိုင်သည်။</string>
   <string name="new_settings_layout_title">ဆက်တင်များ အပြင်အဆင်အသစ်</string>
   <string name="new_settings_layout_text">တူးလ်များကို ပိုမိုလွယ်ကူစွာ ရှာဖွေနိုင်ရန် ဆက်တင်အုပ်စုများကို အပ်ဒိတ်လုပ်ထားသည်။ ကီးဘုတ်ဆက်တင်များကဲ့သို့သော ဆက်တင်အမျိုးအစားအသစ်များကိုလည်း ရနိုင်သည်။</string>
   <string name="split_tap_everywhere_title">နေရာတိုင်းတွင် ဖိရွေးပြီး စာရိုက်ခြင်း</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">ကီးဘုတ် အသုံးပြုနည်း</string>
   <string name="keyboard_tutorial_text">SandFly တွင် ပကတိကီးဘုတ်သုံးသည့်အခါ ‘အရည်အသွေးမြှင့်တင်ထားသော ကီးမြေပုံ’ အတွက် လက်ကွက်ဖြတ်လမ်းနှင့် ကွန်မန်းများကို လေ့လာနိုင်ရန် ပြုလုပ်ထားသော ‘ကီးဘုတ် အသုံးပြုနည်း’ ပါဝင်လာပါပြီ။ အသုံးပြုနည်းကို ဝင်ကြည့်ရန် အောက်ပါသို့သွားပါ- <xliff:g id="settings_path">%1$s</xliff:g>။</string>
   <string name="tutorial_entry_point_title">ရှင်းလင်းပို့ချချက်</string>
-  <string name="welcome_to_talkback_title">SandFly က ကြိုဆိုပါသည်</string>
-  <string name="talkback_is_on">SandFly ဖွင့်ထားသည်</string>
-  <string name="talkback_turn_off_description">SandFly သည် သင့်ဖန်သားပြင်ပေါ်ရှိ အကြောင်းအရာကို အသံထွက်ဖတ်ပြီး သင့်စက်တွင် လမ်းညွှန်မှု အလုပ်လုပ်ပုံကို ပြောင်းလဲပေးသည်။ ၎င်းကို ပိတ်ရန်အတွက် “SandFly ပိတ်ရန်” ကို ၂ ချက်တို့ပါ။</string>
-  <string name="turn_off_talkback">SandFly ပိတ်ပါ</string>
+  <string name="welcome_to_sandfly_title">SandFly က ကြိုဆိုပါသည်</string>
+  <string name="sandfly_is_on">SandFly ဖွင့်ထားသည်</string>
+  <string name="sandfly_turn_off_description">SandFly သည် သင့်ဖန်သားပြင်ပေါ်ရှိ အကြောင်းအရာကို အသံထွက်ဖတ်ပြီး သင့်စက်တွင် လမ်းညွှန်မှု အလုပ်လုပ်ပုံကို ပြောင်းလဲပေးသည်။ ၎င်းကို ပိတ်ရန်အတွက် “SandFly ပိတ်ရန်” ကို ၂ ချက်တို့ပါ။</string>
+  <string name="turn_off_sandfly">SandFly ပိတ်ပါ</string>
   <string name="tap_again_to_turn_off">ပိတ်ရန် ထပ်တို့ပါ</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly သည် သင့်ဖန်သားပြင်ပေါ်ရှိ အကြောင်းအရာကို အသံထွက်ဖတ်ပြီး သင့်စက်တွင် လမ်းညွှန်မှု အလုပ်လုပ်ပုံကို ပြောင်းလဲပေးသည်။ ၎င်းကိုပိတ်ရန် “SandFly ပိတ်ရန်” ကို ရွေးပါ (သို့) ၂ ကြိမ်တို့ပါ။</string>
-  <string name="welcome_to_talkback_text">SandFly က တုံ့ပြန်မှုများ ပြောပေးသဖြင့် ဖန်သားပြင်ကိုမကြည့်ဘဲ သင့်စက်ကို သုံးနိုင်သည်။ SandFly သည် ဖန်သားပြင်ကိုကြည့်ရန် အခက်အခဲရှိသော လူများအတွက် အကူအညီဖြစ်စေသည်။ \n\nအသံထိန်းခလုတ်များသုံးပြီး SandFly ကို အမြန်ဖွင့်/ပိတ်လိုပါက ဖြတ်လမ်းလင့်ခ်တစ်ခုကို SandFly ဆက်တင်များ &gt; SandFly ဖြတ်လမ်းလင့်ခ်တွင် သတ်မှတ်နိုင်သည်။\n\nSandFly ဖွင့်ထားသည့်အခါ ဖန်သားပြင်ရှိ အထူးပြသထားသော အကြောင်းအရာကို အသံထွက်ဖတ်ပြသည်။\n\nညာဘက်သို့ ပွတ်ဆွဲပါက နောက်အကြောင်းအရာသို့ သွားပြီး ဘယ်ဘက်သို့ ပွတ်ဆွဲပါက ယခင်အကြောင်းအရာသို့ သွားပါမည်။\n\nရှေ့သို့ခလုတ်ကိုရှာရန် ညာဘက်သို့ ယခုပွတ်ဆွဲပါ။</string>
-  <string name="welcome_to_talkback_text_tts">SandFly က တုံ့ပြန်မှုများပြောပေးသဖြင့် ဖန်သားပြင်မကြည့်ဘဲ သင့်စက်ကို သုံးနိုင်သည်။ SandFly သည် ဖန်သားပြင်ကိုကြည့်ရန် အခက်အခဲရှိသော လူများအတွက် အကူအညီဖြစ်စေသည်။ \n\nအသံထိန်းခလုတ်များသုံးပြီး SandFly ကို အမြန်ဖွင့်/ပိတ်လိုပါက SandFly ဆက်တင်များမှတစ်ဆင့် SandFly ဖြတ်လမ်းလင့်ခ်တွင် ဖြတ်လမ်းလင့်ခ် သတ်မှတ်နိုင်သည်။\n\nSandFly ဖွင့်ထားသည့်အခါ ဖန်သားပြင်ရှိ အထူးပြသထားသော အကြောင်းအရာကို အသံထွက်ဖတ်ပြသည်။\n\nညာဘက်သို့ ပွတ်ဆွဲပါက နောက်အကြောင်းအရာသို့ သွားပြီး ဘယ်ဘက်သို့ ပွတ်ဆွဲပါက ယခင်အကြောင်းအရာသို့ သွားပါမည်။\n\nရှေ့သို့ခလုတ်ကိုရှာရန် ညာဘက်သို့ ယခုပွတ်ဆွဲပါ။</string>
-  <string name="welcome_to_talkback_page_idle_announcement">ရှေ့သို့ခလုတ်ကို ရှာရန် ညာဘက်သို့ ယခုပွတ်ဆွဲပါ</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly သည် သင့်ဖန်သားပြင်ပေါ်ရှိ အကြောင်းအရာကို အသံထွက်ဖတ်ပြီး သင့်စက်တွင် လမ်းညွှန်မှု အလုပ်လုပ်ပုံကို ပြောင်းလဲပေးသည်။ ၎င်းကိုပိတ်ရန် “SandFly ပိတ်ရန်” ကို ရွေးပါ (သို့) ၂ ကြိမ်တို့ပါ။</string>
+  <string name="welcome_to_sandfly_text">SandFly က တုံ့ပြန်မှုများ ပြောပေးသဖြင့် ဖန်သားပြင်ကိုမကြည့်ဘဲ သင့်စက်ကို သုံးနိုင်သည်။ SandFly သည် ဖန်သားပြင်ကိုကြည့်ရန် အခက်အခဲရှိသော လူများအတွက် အကူအညီဖြစ်စေသည်။ \n\nအသံထိန်းခလုတ်များသုံးပြီး SandFly ကို အမြန်ဖွင့်/ပိတ်လိုပါက ဖြတ်လမ်းလင့်ခ်တစ်ခုကို SandFly ဆက်တင်များ &gt; SandFly ဖြတ်လမ်းလင့်ခ်တွင် သတ်မှတ်နိုင်သည်။\n\nSandFly ဖွင့်ထားသည့်အခါ ဖန်သားပြင်ရှိ အထူးပြသထားသော အကြောင်းအရာကို အသံထွက်ဖတ်ပြသည်။\n\nညာဘက်သို့ ပွတ်ဆွဲပါက နောက်အကြောင်းအရာသို့ သွားပြီး ဘယ်ဘက်သို့ ပွတ်ဆွဲပါက ယခင်အကြောင်းအရာသို့ သွားပါမည်။\n\nရှေ့သို့ခလုတ်ကိုရှာရန် ညာဘက်သို့ ယခုပွတ်ဆွဲပါ။</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly က တုံ့ပြန်မှုများပြောပေးသဖြင့် ဖန်သားပြင်မကြည့်ဘဲ သင့်စက်ကို သုံးနိုင်သည်။ SandFly သည် ဖန်သားပြင်ကိုကြည့်ရန် အခက်အခဲရှိသော လူများအတွက် အကူအညီဖြစ်စေသည်။ \n\nအသံထိန်းခလုတ်များသုံးပြီး SandFly ကို အမြန်ဖွင့်/ပိတ်လိုပါက SandFly ဆက်တင်များမှတစ်ဆင့် SandFly ဖြတ်လမ်းလင့်ခ်တွင် ဖြတ်လမ်းလင့်ခ် သတ်မှတ်နိုင်သည်။\n\nSandFly ဖွင့်ထားသည့်အခါ ဖန်သားပြင်ရှိ အထူးပြသထားသော အကြောင်းအရာကို အသံထွက်ဖတ်ပြသည်။\n\nညာဘက်သို့ ပွတ်ဆွဲပါက နောက်အကြောင်းအရာသို့ သွားပြီး ဘယ်ဘက်သို့ ပွတ်ဆွဲပါက ယခင်အကြောင်းအရာသို့ သွားပါမည်။\n\nရှေ့သို့ခလုတ်ကိုရှာရန် ညာဘက်သို့ ယခုပွတ်ဆွဲပါ။</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">ရှေ့သို့ခလုတ်ကို ရှာရန် ညာဘက်သို့ ယခုပွတ်ဆွဲပါ</string>
   <string name="explore_by_touch_title">ကြည့်ရှုရန် လက်ချောင်းဖြင့် ဖိဆွဲပါ</string>
   <string name="explore_by_touch_text">လက်ချောင်းကို ဖန်သားပြင်တစ်လျှောက် ဖိဆွဲခြင်းဖြင့် အရာတစ်ခုကို အာရုံပြုနိုင်သည်။\n\nရှေ့သို့ ခလုတ်ကို မတွေ့မချင်း ဖန်သားပြင်ကိုထိ၍ ဘယ်ဘက်အောက်ခြေထောင့်သို့ ဖိဆွဲပြီး စမ်းကြည့်လိုက်ပါ။</string>
   <string name="scrolling_title">လက် ၂ ချောင်းဖြင့် အပေါ် (သို့) အောက်သို့ ပွတ်ဆွဲပြီး လှိမ့်ပါ</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">ဖိထားစဉ် သင့်စက်ဘေးရှိ အသံချဲ့ခလုတ် (သို့) အသံတိုးခလုတ်ကို နှိပ်ပါ</string>
   <string name="adjusting_volume_tail">စက္ကန့်အနည်းငယ်ကြာပြီးနောက် အများသုံးနိုင်မှု အသံအတိုးအကျယ်အသစ်ကို ကြားရပါမည်။\n\nအများသုံးနိုင်မှု အသံအတိုးအကျယ်ကို ယခုပဲ စမ်းကြည့်လိုက်ပါ။</string>
   <string name="menus_title">မီနူးနှင့် သတ်မှတ်ချက်များသုံးရန်</string>
-  <string name="menus_talkback_menu_text">SandFly မီနူးတွင် သင်မကြာခဏလိုအပ်နိုင်သည့် ဆက်တင်နှင့် ထိန်းချုပ်မှုများ ပါဝင်သည်။\n\nဖန်သားပြင်ကို လက်ချောင်း ၃ ချောင်းဖြင့် တို့၍ SandFly မီနူးကို ယခုဖွင့်ပါ။</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly မီနူးတွင် သင်မကြာခဏလိုအပ်နိုင်သည့် ဆက်တင်နှင့် ထိန်းချုပ်မှုများ ပါဝင်သည်။\n\nအောက်သို့ ပွတ်ဆွဲပြီးနောက် ညာဘက်သို့ ပွတ်ဆွဲ၍ SandFly မီနူးကို ယခုဖွင့်ပါ။</string>
+  <string name="menus_sandfly_menu_text">SandFly မီနူးတွင် သင်မကြာခဏလိုအပ်နိုင်သည့် ဆက်တင်နှင့် ထိန်းချုပ်မှုများ ပါဝင်သည်။\n\nဖန်သားပြင်ကို လက်ချောင်း ၃ ချောင်းဖြင့် တို့၍ SandFly မီနူးကို ယခုဖွင့်ပါ။</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly မီနူးတွင် သင်မကြာခဏလိုအပ်နိုင်သည့် ဆက်တင်နှင့် ထိန်းချုပ်မှုများ ပါဝင်သည်။\n\nအောက်သို့ ပွတ်ဆွဲပြီးနောက် ညာဘက်သို့ ပွတ်ဆွဲ၍ SandFly မီနူးကို ယခုဖွင့်ပါ။</string>
   <string name="menus_selector_text">လမ်းညွှန်မှုကို အက္ခရာအရမှ စကားလုံးအရသို့ ပြောင်းခြင်း သို့မဟုတ် SandFly ၏ ပြောနှုန်းကို ပြောင်းခြင်းကဲ့သို့ ဆက်တင်များကို အမြန်ပြောင်းနိုင်ရန် ဤဖြတ်လမ်းလင့်ခ်များက ကူညီပေးနိုင်သည်။\n\nလက်ချောင်း ၃ ချောင်းဖြင့် ဘယ်ဘက် သို့မဟုတ် ညာဘက်သို့ ပွတ်ဆွဲ၍ စာဖတ်ခြင်းထိန်းချုပ်မှုများကို အမြန်ပြောင်းနိုင်သည်။\n\nSandFly ဆက်တင်များတွင် SandFly မီနူးနှင့် စာဖတ်ခြင်းထိန်းချုပ်မှုများကို နောက်မှ စိတ်ကြိုက်လုပ်နိုင်သည်။</string>
   <string name="menus_selector_text_pre_r">လမ်းညွှန်မှုကို အက္ခရာအရမှ စကားလုံးအရသို့ ပြောင်းခြင်း သို့မဟုတ် SandFly ၏ ပြောနှုန်းကို ပြောင်းခြင်းကဲ့သို့ ဆက်တင်များကို အမြန်ပြောင်းနိုင်ရန် ဤဖြတ်လမ်းလင့်ခ်များက ကူညီပေးနိုင်သည်။\n\nအောက်သို့ ပွတ်ဆွဲပြီးနောက် အပေါ်သို့ ပြန်ပွတ်ဆွဲ၍ စာဖတ်ခြင်းထိန်းချုပ်မှုများကို အမြန်ပြောင်းနိုင်သည်။\n\nSandFly ဆက်တင်များတွင် SandFly မီနူးနှင့် စာဖတ်ခြင်းထိန်းချုပ်မှုများကို နောက်မှ စိတ်ကြိုက်လုပ်နိုင်သည်။</string>
   <string name="all_set_title">အားလုံး အဆင်သင့်ပါ။</string>
   <string name="all_set_text">SandFly ကို အသုံးပြုရန် အဆင်သင့်ဖြစ်ပါပြီ။\n\nယခု အခြားခေါင်းစဉ်များအကြောင်း ဆက်လက်လေ့လာပါ သို့မဟုတ် ဤအချက်အလက်ကို SandFly ဆက်တင်များတွင် အချိန်မရွေး ပြန်ကြည့်ပါ။</string>
-  <string name="talkback_tutorial_text">အကြောင်းအရာရွေးရန် ညာဘက်သို့ ပွတ်ဆွဲပါ။ အကောင်းဆုံးအသုံးပြုနိုင်ရန် မစတင်မီ SandFly ကို ဖွင့်ပါ။</string>
+  <string name="sandfly_tutorial_text">အကြောင်းအရာရွေးရန် ညာဘက်သို့ ပွတ်ဆွဲပါ။ အကောင်းဆုံးအသုံးပြုနိုင်ရန် မစတင်မီ SandFly ကို ဖွင့်ပါ။</string>
   <string name="basic_navigation_link_text">အခြေခံလမ်းညွှန်မှု</string>
   <string name="basic_navigation_link_subtext">အကြောင်းအရာများအကြား ရွှေ့ခြင်း၊ လှိမ့်ခြင်းနှင့် မီနူးများ အသုံးပြုခြင်း စသည်</string>
   <string name="text_editing_link_text">စာသား တည်းဖြတ်ခြင်း</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">ခလုတ် ၃</string>
   <string name="button_4">ခလုတ် ၄</string>
   <string name="activated_view">%1$s ကို စဖွင့်လိုက်သည်</string>
-  <string name="talkback_inactive_title">SandFly ပိတ်ထားသည်</string>
-  <string name="talkback_inactive_warning_message">ဤရှင်းလင်းပို့ချချက်ကို SandFly နှင့် တွဲဖွင့်ပါက အကောင်းဆုံးဖြစ်သည်။ ဆက်တင်များတွင် ၎င်းကို ပြောင်းလဲနိုင်သည်။\n\nSandFly ပိတ်ထားပြီး ရှေ့ဆက်ပါက ရှင်းလင်းပို့ချချက်အချို့သည် ကောင်းစွာလုပ်ဆောင်နိုင်မည် မဟုတ်ပါ။</string>
+  <string name="sandfly_inactive_title">SandFly ပိတ်ထားသည်</string>
+  <string name="sandfly_inactive_warning_message">ဤရှင်းလင်းပို့ချချက်ကို SandFly နှင့် တွဲဖွင့်ပါက အကောင်းဆုံးဖြစ်သည်။ ဆက်တင်များတွင် ၎င်းကို ပြောင်းလဲနိုင်သည်။\n\nSandFly ပိတ်ထားပြီး ရှေ့ဆက်ပါက ရှင်းလင်းပို့ချချက်အချို့သည် ကောင်းစွာလုပ်ဆောင်နိုင်မည် မဟုတ်ပါ။</string>
   <string name="do_not_show_again_check_box">ထပ်မပြပါနှင့်</string>
-  <string name="talkback_inactive_warning_positive_button">မည်သို့ဖြစ်စေ ဆက်လုပ်ရန်</string>
-  <string name="talkback_inactive_go_to_settings_button">ဆက်တင်များသို့ သွားရန်</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">ရှင်းလင်းပို့ချချက်ဆက်ကြည့်ရန်</string>
-  <string name="talkback_inactive_exit_tutorial_button">ရှင်းလင်းပို့ချချက်မှ ထွက်ရန်</string>
-  <string name="talkback_inactive_not_now_button">ယခုမလုပ်ပါ</string>
-  <string name="talkback_inactive_message_practice_gestures">လက်ဟန်များ လေ့ကျင့်ရန်အတွက် SandFly ကို ဦးစွာဖွင့်ပါ</string>
-  <string name="talkback_inactive_message_image_description">ပုံရှင်းလင်းချက်များ ရယူကြည့်ရန် SandFly ကို ဦးစွာဖွင့်ပါ</string>
-  <string name="talkback_inactive_close_tutorial_button">ရှင်းလင်းပို့ချချက် ပိတ်ရန်</string>
+  <string name="sandfly_inactive_warning_positive_button">မည်သို့ဖြစ်စေ ဆက်လုပ်ရန်</string>
+  <string name="sandfly_inactive_go_to_settings_button">ဆက်တင်များသို့ သွားရန်</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">ရှင်းလင်းပို့ချချက်ဆက်ကြည့်ရန်</string>
+  <string name="sandfly_inactive_exit_tutorial_button">ရှင်းလင်းပို့ချချက်မှ ထွက်ရန်</string>
+  <string name="sandfly_inactive_not_now_button">ယခုမလုပ်ပါ</string>
+  <string name="sandfly_inactive_message_practice_gestures">လက်ဟန်များ လေ့ကျင့်ရန်အတွက် SandFly ကို ဦးစွာဖွင့်ပါ</string>
+  <string name="sandfly_inactive_message_image_description">ပုံရှင်းလင်းချက်များ ရယူကြည့်ရန် SandFly ကို ဦးစွာဖွင့်ပါ</string>
+  <string name="sandfly_inactive_close_tutorial_button">ရှင်းလင်းပို့ချချက် ပိတ်ရန်</string>
   <string name="wear_training_welcome_paragraph">SandFly ဖွင့်ထားသည့်အခါ မျက်နှာပြင်ပေါ်ရှိ အာရုံစိုက်ထားသည့်အရာကို အသံထွက်ပြောသည်။\n\nညာဘက်သို့ ပွတ်ဆွဲလျှင် နောက်အရာသို့ ရွှေ့သည်။ ဘယ်ဘက်သို့ ပွတ်ဆွဲလျှင် ယခင်အရာသို့ ရွှေ့သည်။\n\n“နောက်တစ်ခု” ခလုတ်ကို မတွေ့မချင်း ယခု ညာဘက်သို့ ပွတ်ဆွဲပါ။</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">လက် %1$d ချောင်းဖြင့် အပေါ် (သို့) အောက်သို့ ပွတ်ဆွဲပါ။</string>
   <string name="wear_training_go_back_title">နောက်သို့</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">ညာသို့ ပွတ်ဆွဲပြီးနောက် အပေါ်သို့ ပွတ်ဆွဲပါ</string>
   <string name="wear_training_volume_down_title">အသံတိုးခြင်း</string>
   <string name="wear_training_volume_down_text">ညာသို့ ပွတ်ဆွဲပြီးနောက် အောက်သို့ ပွတ်ဆွဲပါ</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly မီနူး ဖွင့်ခြင်း</string>
-  <string name="wear_training_open_talkback_menu_text">အသုံးများသော ဆက်တင်နှင့် ထိန်းချုပ်မှုများကို ဖွင့်ရန် အောက်သို့ပွတ်ဆွဲပြီးနောက် ညာသို့ ပွတ်ဆွဲပါ</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly မီနူး ဖွင့်ခြင်း</string>
+  <string name="wear_training_open_sandfly_menu_text">အသုံးများသော ဆက်တင်နှင့် ထိန်းချုပ်မှုများကို ဖွင့်ရန် အောက်သို့ပွတ်ဆွဲပြီးနောက် ညာသို့ ပွတ်ဆွဲပါ</string>
   <string name="wear_training_typing_title">စာရိုက်ခြင်း</string>
   <string name="wear_training_typing_text1">ကီးဘုတ်ဖြင့် စာရိုက်ရန် လက်ချောင်းကို ကီးဘုတ်တစ်လျှောက် ရွှေ့ပါ။ သင်ရိုက်လိုသည့် စာလုံးကို ကြားရသည့်အခါ လက်ချောင်းကို လွှတ်လိုက်ပါ။</string>
   <string name="wear_training_typing_text2">ကီးဘုတ်ဖျောက်ပြီး ရိုက်ထားသည့်စာကို ကြည့်ရန် လက် ၂ ချောင်းဖြင့် စခရင်ထိပ်မှ အောက်သို့ပွတ်ဆွဲပါ။</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">အဆင့်မြင့် ဘရောက်စ်မုဒ်</string>
   <string name="summary_smart_browse_mode">သင်ရှိနေသော ဖိုင်ပေါ်အခြေခံ၍ ဘရောက်စ်မုဒ်ကို အလိုအလျောက် ဖွင့်/ပိတ်သည်။ ၎င်းသည် ထည့်သွင်းချက်အာရုံစိုက်ခြင်းကို SandFly အာရုံစိုက်ခြင်းနှင့် စင့်ခ်လုပ်သည်။</string>
   <string name="typing_echo_change_visual_feedback">ပကတိလက်ကွက် အသံထွက်- %1$s</string>
-  <string name="talkback_turn_off_title">SandFly ပိတ်မလား။</string>
-  <string name="talkback_turn_off_button">ပိတ်ရန်</string>
-  <string name="talkback_keep_on_button">ဖွင့်ထားရန်</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">SandFly ပိတ်မလား။</string>
+  <string name="sandfly_turn_off_button">ပိတ်ရန်</string>
+  <string name="sandfly_keep_on_button">ဖွင့်ထားရန်</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">ပိတ်ရန်</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">စာသားမှ စကားပြောအင်ဂျင်</string>
     <string name="title_pref_system_tts_settings">စနစ် စာသားမှ စကားပြော ဆက်တင်များ</string>
     <string name="title_selector_vertical_navigation">ဒေါင်လိုက် လမ်းကြောင်းပြ</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly ဆက်တင်များ ထို့နောက် လမ်းညွှန်မှု</string>
     <string name="shortcut_reserved_for_vibration_watch">‘လက်ဟန်များ’ တွင် Vibration Watch အတွက် သီးသန့်ထားသည်</string>
     <string name="speech_control_ask_text">၎င်းသည် သင်၏ SandFly အသံဖြင့် စာသားကို ပြောနိုင်သည်။ ၎င်းကို “ဆက်တင်များ” > “စကားပြော” > “အခြားအက်ပ်များကို စကားပြောခွင့်ပြုရန်” တွင် ပြောင်းနိုင်သည်။</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly ဖွင့်ထားသည်။ ပိတ်ရန်အတွက် စခရင်တွင် လက် ၂ ချောင်းဖြင့် ၅ စက္ကန့်ကြာ ဖိထားပါ။ ဤမက်ဆေ့ဂျ်ကို မပြတော့ရန်အတွက် SandFly ဆက်တင်များ &gt; ခဏရပ်ခြင်းနှင့် ပိတ်ခြင်း &gt; SandFly ပိတ်ခြင်းအတွက် ညွှန်ကြားချက်များ ပြပါ ကို ပိတ်ပါ။</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly ဖွင့်ထားသည်။ ပိတ်ရန်အတွက် စခရင်တွင် လက် ၂ ချောင်းဖြင့် ၅ စက္ကန့်ကြာ ဖိထားပါ။ ဤမက်ဆေ့ဂျ်ကို မပြတော့ရန်အတွက် SandFly ဆက်တင်များ &gt; ခဏရပ်ခြင်းနှင့် ပိတ်ခြင်း &gt; SandFly ပိတ်ခြင်းအတွက် ညွှန်ကြားချက်များ ပြပါ ကို ပိတ်ပါ။</string>
     <string name="tutorial_link">SandFly ဆက်တင်များ > အကူအညီနှင့် အကြံပြုချက် > SandFly အသုံးပြုနည်း</string>
     <string name="tutorial_link_tts">SandFly ဆက်တင်များ ထို့နောက် အကူအညီနှင့် အကြံပြုချက် ထို့နောက် SandFly အသုံးပြုနည်း</string>
   <string name="shortcut_add_to_clipboard">ကလစ်ဘုတ်သို့ ထည့်ရန်</string>

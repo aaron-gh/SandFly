@@ -17,11 +17,11 @@
 package io.github.aaron_gh.sandfly.screenreader;
 
 import android.content.Context;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 
 /** Analytics that tracks TalkBack usage. */
-public class TalkBackAnalyticsImpl implements TalkBackAnalytics {
-  public TalkBackAnalyticsImpl(Context context) {}
+public class SandFlyAnalyticsImpl implements SandFlyAnalytics {
+  public SandFlyAnalyticsImpl(Context context) {}
 
-  public TalkBackAnalyticsImpl(Context context, PeriodicDataProvider periodicDataProvider) {}
+  public SandFlyAnalyticsImpl(Context context, PeriodicDataProvider periodicDataProvider) {}
 }

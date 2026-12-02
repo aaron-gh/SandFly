@@ -29,10 +29,10 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import io.github.aaron_gh.sandfly.screenreader.HatsSurveyRequester;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackPreferenceFragment;
-import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment;
-import io.github.aaron_gh.sandfly.screenreader.preference.search.TalkBackSearchIndexablesProvider;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyPreferenceFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SandFlySearchIndexablesProvider;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
 import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
@@ -48,7 +48,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * installed talkback onto a clean device with older bundled talkback.
  * REFERTO
  */
-public class TalkBackPreferencesActivity extends PreferencesActivity
+public class SandFlyPreferencesActivity extends PreferencesActivity
     implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback,
         FragmentOnAttachListener,
         FragmentManager.OnBackStackChangedListener {
@@ -64,8 +64,8 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
   private boolean backNoted;
 
   private void assignSearchFragment(Intent intent) {
-    if (TalkBackSearchIndexablesProvider.isFromSearchIndexablesContract(intent)) {
-      TalkBackSearchIndexablesProvider.assignToFragmentFromSearch(intent);
+    if (SandFlySearchIndexablesProvider.isFromSearchIndexablesContract(intent)) {
+      SandFlySearchIndexablesProvider.assignToFragmentFromSearch(intent);
     }
   }
 
@@ -117,14 +117,14 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
       return;
     }
     backNoted = true;
-    TalkBackService.onBackInOwnScreen();
+    SandFlyService.onBackInOwnScreen();
   }
 
   @Override
   public void onBackStackChangeCancelled() {
     if (backNoted) {
       backNoted = false;
-      TalkBackService.onBackCancelledInOwnScreen();
+      SandFlyService.onBackCancelledInOwnScreen();
     }
   }
 
@@ -150,8 +150,8 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
 
     // WearPreferenceFragment couldn't be restored correctly, so we start a new Activity to
     // prevent the failure of UI restoration.
-    if (fragment instanceof TalkbackBaseFragment) {
-      Intent intent = new Intent(this, TalkBackSubSettings.class);
+    if (fragment instanceof SandFlyBaseFragment) {
+      Intent intent = new Intent(this, SandFlySubSettings.class);
       intent.putExtra(FRAGMENT_NAME, pref.getFragment());
       intent.putExtra(FRAGMENT_ARGS, pref.getExtras());
       startActivity(intent);
@@ -181,7 +181,7 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
     fragment.setArguments(argumentsOf(intent));
     LogUtils.e(TAG, "onNewIntent/getContainerId()= %s", getContainerId());
     FragmentManager manager = getSupportFragmentManager();
-    if (fragment instanceof TalkBackPreferenceFragment) {
+    if (fragment instanceof SandFlyPreferenceFragment) {
       // The app icon, or another intent for the main screen, while settings are open: Back from the
       // main screen leaves settings, so nothing stays behind it, and a main screen already shown
       // stays as it is.
@@ -194,7 +194,7 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
           poppingForIntent = false;
         }
       }
-      if (!(manager.findFragmentById(getContainerId()) instanceof TalkBackPreferenceFragment)) {
+      if (!(manager.findFragmentById(getContainerId()) instanceof SandFlyPreferenceFragment)) {
         manager.beginTransaction().replace(getContainerId(), fragment, getFragmentTag()).commit();
       }
       return;
@@ -230,8 +230,8 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
 
   @Override
   public void onAttachFragment(FragmentManager fragmentManager, Fragment fragment) {
-    if ((fragment instanceof TalkbackBaseFragment)
-        && (!(fragment instanceof TalkBackPreferenceFragment))) {
+    if ((fragment instanceof SandFlyBaseFragment)
+        && (!(fragment instanceof SandFlyPreferenceFragment))) {
       dismissHatsSurvey();
     }
   }
@@ -243,7 +243,7 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
    */
   private static PreferenceFragmentCompat getFragmentByName(@Nullable String fragmentName) {
     if (TextUtils.isEmpty(fragmentName)) {
-      return new TalkBackPreferenceFragment();
+      return new SandFlyPreferenceFragment();
     }
 
     try {
@@ -251,7 +251,7 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
           Class.forName(
               fragmentName,
               /* initialize= */ false,
-              TalkBackPreferencesActivity.class.getClassLoader());
+              SandFlyPreferencesActivity.class.getClassLoader());
       if (PreferenceFragmentCompat.class.isAssignableFrom(fragmentClass)) {
         return (PreferenceFragmentCompat) fragmentClass.getDeclaredConstructor().newInstance();
       }
@@ -259,7 +259,7 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
     } catch (ReflectiveOperationException | LinkageError | RuntimeException ex) {
       LogUtils.w(TAG, "Failed to load class: %s", fragmentName);
     }
-    return new TalkBackPreferenceFragment();
+    return new SandFlyPreferenceFragment();
   }
 
   // We try to fill the default fragment name for WearPreferenceActivity to initiate it for Wear.
@@ -273,7 +273,7 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
     }
     String fragmentName = intent.getStringExtra(FRAGMENT_NAME);
     if (TextUtils.isEmpty(fragmentName)) {
-      intent.putExtra(FRAGMENT_NAME, TalkBackPreferenceFragment.class.getCanonicalName());
+      intent.putExtra(FRAGMENT_NAME, SandFlyPreferenceFragment.class.getCanonicalName());
     }
   }
 
@@ -308,5 +308,5 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
   }
 
   /** Activity to launch TalkBack settings fragment. It is used only for wear. */
-  public static class TalkBackSubSettings extends TalkBackPreferencesActivity {}
+  public static class SandFlySubSettings extends SandFlyPreferencesActivity {}
 }

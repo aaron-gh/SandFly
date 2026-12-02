@@ -17,7 +17,7 @@
 package com.google.android.marvin.talkback;
 
 /** An {@link AccessibilityService} that provides spoken, haptic, and audible feedback. */
-public class TalkBackService extends io.github.aaron_gh.sandfly.screenreader.TalkBackService {
+public class TalkBackService extends io.github.aaron_gh.sandfly.screenreader.SandFlyService {
 
   @Override
   public void onCreate() {

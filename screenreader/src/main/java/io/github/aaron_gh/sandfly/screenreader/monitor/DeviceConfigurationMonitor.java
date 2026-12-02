@@ -78,7 +78,7 @@ public class DeviceConfigurationMonitor {
   }
 
   /**
-   * Called by {@link io.github.aaron_gh.sandfly.screenreader.TalkBackService} when the
+   * Called by {@link io.github.aaron_gh.sandfly.screenreader.SandFlyService} when the
    * configuration changes.
    *
    * @param newConfig The new configuration.

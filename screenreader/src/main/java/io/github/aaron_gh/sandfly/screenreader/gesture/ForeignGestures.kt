@@ -23,7 +23,7 @@ import android.view.Display
 import android.view.MotionEvent
 import androidx.annotation.RequiresApi
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
@@ -38,7 +38,7 @@ import com.google.common.collect.ImmutableList
  */
 @RequiresApi(33)
 class ForeignGestures(
-  private val service: TalkBackService,
+  private val service: SandFlyService,
   private val onExplore: (Float?, Float?) -> Unit,
 ) : GestureManifold.Listener {
   private val main = Handler(Looper.getMainLooper())

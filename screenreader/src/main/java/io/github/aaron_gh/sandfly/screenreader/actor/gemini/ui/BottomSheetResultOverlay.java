@@ -24,7 +24,7 @@ import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.ScreenOverviewResult;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.Action;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.GeminiChatMetricProcessor;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
@@ -48,7 +48,7 @@ public class BottomSheetResultOverlay {
   private FeedbackReturner pipeline;
   @Nullable private ScreenQAChatController screenQAChatController;
 
-  public BottomSheetResultOverlay(TalkBackService service, GeminiChatMetricProcessor chatMetrics) {
+  public BottomSheetResultOverlay(SandFlyService service, GeminiChatMetricProcessor chatMetrics) {
     context = service.getBaseContext();
     SpeechRecognizerPerformer recognizer =
         new SpeechRecognizerPerformer(

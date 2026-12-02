@@ -30,7 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlySpelling
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingRecognizer.Result
 import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
@@ -446,7 +446,7 @@ open class HandwritingIme : InputMethodService() {
     val recognizer = recognizer ?: return
     when (result) {
       Result.NotDownloaded -> {
-        val service = TalkBackService.getInstance()
+        val service = SandFlyService.getInstance()
         if (service != null) {
           handler.post { HandwritingDownload.ask(service, HandwritingKeyboardHost.feedback, recognizer) }
         } else {

@@ -28,7 +28,7 @@ import android.provider.Settings;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.ServiceStateListener;
@@ -54,8 +54,8 @@ import org.robolectric.util.ReflectionHelpers;
 @Config(sdk = 35)
 @LooperMode(LooperMode.Mode.PAUSED)
 public final class WakeRecoveryScreenStateTest {
-  private TalkBackService service;
-  private TalkBackService previousService;
+  private SandFlyService service;
+  private SandFlyService previousService;
   private FormFactorUtils previousFormFactor;
   private boolean previousWatchFeature;
   private PowerManager power;
@@ -64,13 +64,13 @@ public final class WakeRecoveryScreenStateTest {
 
   @Before
   public void setUp() {
-    previousService = TalkBackService.getInstance();
+    previousService = SandFlyService.getInstance();
     previousFormFactor = ReflectionHelpers.getStaticField(FormFactorUtils.class, "instance");
-    service = Robolectric.buildService(TalkBackService.class).get();
+    service = Robolectric.buildService(SandFlyService.class).get();
     previousWatchFeature = service.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH);
     shadowOf(service.getPackageManager()).setSystemFeature(PackageManager.FEATURE_WATCH, true);
     FormFactorUtils.initialize(service);
-    ReflectionHelpers.setStaticField(TalkBackService.class, "instance", service);
+    ReflectionHelpers.setStaticField(SandFlyService.class, "instance", service);
     ReflectionHelpers.setField(service, "serviceState", ServiceStateListener.SERVICE_STATE_ACTIVE);
     Settings.Secure.putInt(service.getContentResolver(), Settings.Secure.DEVICE_PROVISIONED, 1);
     power = (PowerManager) service.getSystemService(Context.POWER_SERVICE);
@@ -95,7 +95,7 @@ public final class WakeRecoveryScreenStateTest {
       ExecutorService executor = ReflectionHelpers.getField(monitor, "executor");
       executor.shutdownNow();
     }
-    ReflectionHelpers.setStaticField(TalkBackService.class, "instance", previousService);
+    ReflectionHelpers.setStaticField(SandFlyService.class, "instance", previousService);
     ReflectionHelpers.setStaticField(FormFactorUtils.class, "instance", previousFormFactor);
     shadowOf(service.getPackageManager())
         .setSystemFeature(PackageManager.FEATURE_WATCH, previousWatchFeature);

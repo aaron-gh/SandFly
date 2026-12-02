@@ -25,7 +25,7 @@ import android.os.SystemClock;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.ServiceKeyEventListener;
@@ -44,7 +44,7 @@ public class ProcessorVolumeStream
         ServiceKeyEventListener,
         VolumeButtonPatternDetector.OnPatternMatchListener {
   /** Default flags for volume adjustment while target stream is TalkBack. */
-  private static final int DEFAULT_FLAGS_FOR_TALKBACK_STREAM = (AudioManager.FLAG_VIBRATE);
+  private static final int DEFAULT_FLAGS_FOR_SANDFLY_STREAM = (AudioManager.FLAG_VIBRATE);
 
   /** Default flags for volume adjustment while target stream is default stream. */
   private static final int DEFAULT_FLAGS_FOR_DEFAULT_STREAM =
@@ -114,7 +114,7 @@ public class ProcessorVolumeStream
   @SuppressWarnings("deprecation")
   public ProcessorVolumeStream(
       ActorState actorState,
-      TalkBackService service,
+      SandFlyService service,
       TouchInteractingIndicator touchInteractingIndicator) {
 
     context = service;
@@ -174,38 +174,38 @@ public class ProcessorVolumeStream
         ((button == VolumeButtonPatternDetector.VOLUME_UP)
             ? AudioManager.ADJUST_RAISE
             : AudioManager.ADJUST_LOWER);
-    final int talkBackStream = FailoverTextToSpeech.getSpeechAudioStream(context);
-    boolean shouldRouteToTalkBackStream;
+    final int sandFlyStream = FailoverTextToSpeech.getSpeechAudioStream(context);
+    boolean shouldRouteToSandFlyStream;
 
     // While continuous reading is active, we do not want to show the UI and interrupt continuous
     // reading.
     if (isTouchInteracting
         || actorState.getContinuousRead().isActive()
         || touchInteractingIndicator.isTouchInteracting()) {
-      shouldRouteToTalkBackStream = true;
+      shouldRouteToSandFlyStream = true;
     } else {
       boolean mostRecentAdjustmentJustHappened = mostRecentVolumeKeyAdjustment.onKeyPressed();
 
       if (mostRecentAdjustmentJustHappened
-              && (mostRecentVolumeKeyAdjustment.stream == talkBackStream)
+              && (mostRecentVolumeKeyAdjustment.stream == sandFlyStream)
           || (!mostRecentAdjustmentJustHappened
               && actorState
                   .getSpeechState()
                   .isSpeakingOrQueuedAndNotSourceIsVolumeAnnouncement())) {
-        shouldRouteToTalkBackStream = true;
-        mostRecentVolumeKeyAdjustment.stream = talkBackStream;
+        shouldRouteToSandFlyStream = true;
+        mostRecentVolumeKeyAdjustment.stream = sandFlyStream;
       } else {
-        shouldRouteToTalkBackStream = false;
+        shouldRouteToSandFlyStream = false;
         mostRecentVolumeKeyAdjustment.stream = STREAM_DEFAULT;
       }
     }
 
-    if (shouldRouteToTalkBackStream) {
+    if (shouldRouteToSandFlyStream) {
       AudioManagerCompatUtils.adjustStreamVolume(
           audioManager,
-          talkBackStream,
+          sandFlyStream,
           direction,
-          DEFAULT_FLAGS_FOR_TALKBACK_STREAM,
+          DEFAULT_FLAGS_FOR_SANDFLY_STREAM,
           getClass().getName());
     } else {
       // Attempt to adjust the suggested stream, but let the system

@@ -60,7 +60,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * it sends long text a sentence at a time. The languages and voices are the ones its engine has,
  * listed by starting the engine while the screen is open.
  */
-public class VoiceProfileFragment extends TalkbackBaseFragment {
+public class VoiceProfileFragment extends SandFlyBaseFragment {
 
   private static final String TAG = "VoiceProfileFragment";
 
@@ -178,7 +178,7 @@ public class VoiceProfileFragment extends TalkbackBaseFragment {
         new SpeechRatePreference(context),
         screen,
         VoiceProfiles.RATE,
-        R.string.title_pref_talkback_speech_rate,
+        R.string.title_pref_sandfly_speech_rate,
         TextToSpeechSettingsFragment.toPercent(SpeechRateAndPitchActor.RATE_MINIMUM),
         TextToSpeechSettingsFragment.toPercent(SpeechRateAndPitchActor.RATE_MAXIMUM),
         TextToSpeechSettingsFragment::fromPercent);

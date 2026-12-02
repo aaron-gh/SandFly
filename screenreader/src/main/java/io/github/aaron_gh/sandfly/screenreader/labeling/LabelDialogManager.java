@@ -47,7 +47,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 
 /**
  * Manages the dialogs for adding, editing, and removing custom labels. If the context is from
- * {@link io.github.aaron_gh.sandfly.screenreader.TalkBackService}, shows dialog as accessibility
+ * {@link io.github.aaron_gh.sandfly.screenreader.SandFlyService}, shows dialog as accessibility
  * overlay.
  */
 public class LabelDialogManager {

@@ -5,7 +5,7 @@
       android:title="@string/survey_setting_title" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_new_feature_in_talkback_entry_point_key"
-      android:title="@string/new_feature_in_talkback_title" />
+      android:title="@string/new_feature_in_sandfly_title" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TextToSpeechSettingsFragment"
       android:key="@string/pref_tts_settings_key"
@@ -27,11 +27,11 @@
       android:key="@string/pref_touch_activation_key"
       android:title="@string/title_pref_touch" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
-      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackGestureShortcutPreferenceFragment"
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyGestureShortcutPreferenceFragment"
       android:key="@string/pref_category_manage_gestures_key"
       android:title="@string/title_pref_category_manage_gestures" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
-      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackKeyboardShortcutPreferenceFragment"
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyKeyboardShortcutPreferenceFragment"
       android:key="@string/pref_category_manage_keyboard_shortcut_key"
       android:title="@string/title_pref_manage_keyboard_shortcuts" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference

@@ -23,7 +23,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.preference.PreferenceFragmentCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
@@ -45,7 +45,7 @@ import org.robolectric.annotation.Config
 class DictionaryRowActionsTest {
   private val context = RuntimeEnvironment.getApplication()
   private val prefs by lazy { SharedPreferencesUtils.getSharedPreferences(context) }
-  private lateinit var controller: ActivityController<TalkBackPreferencesActivity.TalkBackSubSettings>
+  private lateinit var controller: ActivityController<SandFlyPreferencesActivity.SandFlySubSettings>
   private lateinit var fragment: PreferenceFragmentCompat
 
   @Before
@@ -62,10 +62,10 @@ class DictionaryRowActionsTest {
 
   private fun open(fragmentClass: Class<out DictionaryFragment>) {
     val intent =
-      Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
+      Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, fragmentClass.name)
     controller =
-      Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent).setup()
+      Robolectric.buildActivity(SandFlyPreferencesActivity.SandFlySubSettings::class.java, intent).setup()
     fragment =
       controller.get().supportFragmentManager.findFragmentById(
         io.github.aaron_gh.sandfly.utils.R.id.preference_root

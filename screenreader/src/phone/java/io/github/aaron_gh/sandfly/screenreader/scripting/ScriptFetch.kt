@@ -38,7 +38,7 @@ object ScriptFetch {
   // Its threads end when idle, as the object lives as long as the process.
   private val executor =
     ThreadPoolExecutor(4, 4, 30, TimeUnit.SECONDS, LinkedBlockingQueue<Runnable>()) {
-        Thread(it, "BacktalkScriptFetch").apply { isDaemon = true }
+        Thread(it, "SandFlyScriptFetch").apply { isDaemon = true }
       }
       .apply { allowCoreThreadTimeOut(true) }
 

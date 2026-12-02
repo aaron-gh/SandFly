@@ -40,10 +40,10 @@ import io.github.aaron_gh.sandfly.gemineye.api.AccessibilityTree;
 import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ChatHistoryItem;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustVolume.StreamType;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Scroll.Action;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI.Item;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI.Item;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency.LatencyAction;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner.GeminiFeatureType;
-import io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse;
@@ -585,18 +585,18 @@ public abstract class Feedback {
         .setTableTargetType(targetType);
   }
 
-  public static Part.Builder talkBackUI(TalkBackUI.Action action, TalkBackUIActor.Type type) {
+  public static Part.Builder sandFlyUI(SandFlyUI.Action action, SandFlyUIActor.Type type) {
     return Part.builder()
-        .setTalkBackUI(TalkBackUI.create(action, type, /* message= */ null, /* showIcon= */ true));
+        .setSandFlyUI(SandFlyUI.create(action, type, /* message= */ null, /* showIcon= */ true));
   }
 
-  public static Part.Builder talkBackUI(
-      TalkBackUI.Action action,
-      TalkBackUIActor.Type type,
+  public static Part.Builder sandFlyUI(
+      SandFlyUI.Action action,
+      SandFlyUIActor.Type type,
       CharSequence message,
       boolean showIcon,
-      TalkBackUI.Item item) {
-    return Part.builder().setTalkBackUI(TalkBackUI.create(action, type, message, showIcon, item));
+      SandFlyUI.Item item) {
+    return Part.builder().setSandFlyUI(SandFlyUI.create(action, type, message, showIcon, item));
   }
 
   public static Part.Builder showToast(
@@ -605,11 +605,11 @@ public abstract class Feedback {
   }
 
   public static Part.Builder showSelectorUI(
-      TalkBackUIActor.Type type, CharSequence message, boolean showIcon) {
+      SandFlyUIActor.Type type, CharSequence message, boolean showIcon) {
     return Part.builder()
-        .setTalkBackUI(
-            TalkBackUI.create(
-                TalkBackUI.Action.SHOW_SELECTOR_UI,
+        .setSandFlyUI(
+            SandFlyUI.create(
+                SandFlyUI.Action.SHOW_SELECTOR_UI,
                 type,
                 message,
                 showIcon,
@@ -617,10 +617,10 @@ public abstract class Feedback {
   }
 
   public static Part.Builder showSelectorUI(
-      TalkBackUIActor.Type type, CharSequence message, boolean showIcon, TalkBackUI.Item item) {
+      SandFlyUIActor.Type type, CharSequence message, boolean showIcon, SandFlyUI.Item item) {
     return Part.builder()
-        .setTalkBackUI(
-            TalkBackUI.create(TalkBackUI.Action.SHOW_SELECTOR_UI, type, message, showIcon, item));
+        .setSandFlyUI(
+            SandFlyUI.create(SandFlyUI.Action.SHOW_SELECTOR_UI, type, message, showIcon, item));
   }
 
   public static Part.Builder saveGesture(AccessibilityGestureEvent gestureEvent) {
@@ -979,7 +979,7 @@ public abstract class Feedback {
 
     public abstract @Nullable AdjustVolume adjustVolume();
 
-    public abstract @Nullable TalkBackUI talkBackUI();
+    public abstract @Nullable SandFlyUI sandFlyUI();
 
     public abstract @Nullable ShowToast showToast();
 
@@ -1114,7 +1114,7 @@ public abstract class Feedback {
 
       public abstract Builder setAdjustVolume(AdjustVolume adjustVolume);
 
-      public abstract Builder setTalkBackUI(TalkBackUI talkBackUI);
+      public abstract Builder setSandFlyUI(SandFlyUI sandFlyUI);
 
       public abstract Builder setShowToast(ShowToast showToast);
 
@@ -1178,7 +1178,7 @@ public abstract class Feedback {
               StringBuilderUtils.optionalSubObj("focus", focus()),
               StringBuilderUtils.optionalSubObj("focusDirection", focusDirection()),
               StringBuilderUtils.optionalSubObj("passThroughMode", passThroughMode()),
-              StringBuilderUtils.optionalSubObj("talkBackUI", talkBackUI()),
+              StringBuilderUtils.optionalSubObj("talkBackUI", sandFlyUI()),
               StringBuilderUtils.optionalSubObj("showToast", showToast()),
               StringBuilderUtils.optionalSubObj("gesture", gesture()),
               StringBuilderUtils.optionalSubObj("keyboard", keyboard()),
@@ -2185,7 +2185,7 @@ public abstract class Feedback {
 
   /** Inner data-structure for controlling TalkBack UI. */
   @AutoValue
-  public abstract static class TalkBackUI {
+  public abstract static class SandFlyUI {
 
     /** Types of exclusive UI actions. */
     public enum Action {
@@ -2208,32 +2208,32 @@ public abstract class Feedback {
       ITEM_ACCESSIBILITY_VOLUME_MINIMUM
     }
 
-    public abstract TalkBackUI.Action action();
+    public abstract SandFlyUI.Action action();
 
-    public abstract TalkBackUIActor.Type type();
+    public abstract SandFlyUIActor.Type type();
 
     public abstract @Nullable CharSequence message();
 
     public abstract boolean showIcon();
 
-    public abstract TalkBackUI.Item item();
+    public abstract SandFlyUI.Item item();
 
-    public static TalkBackUI create(
-        TalkBackUI.Action action,
-        TalkBackUIActor.Type type,
+    public static SandFlyUI create(
+        SandFlyUI.Action action,
+        SandFlyUIActor.Type type,
         CharSequence message,
         boolean showIcon) {
-      return new AutoValue_Feedback_TalkBackUI(
-          action, type, message, showIcon, TalkBackUI.Item.ITEM_UNSPECIFIED);
+      return new AutoValue_Feedback_SandFlyUI(
+          action, type, message, showIcon, SandFlyUI.Item.ITEM_UNSPECIFIED);
     }
 
-    public static TalkBackUI create(
-        TalkBackUI.Action action,
-        TalkBackUIActor.Type type,
+    public static SandFlyUI create(
+        SandFlyUI.Action action,
+        SandFlyUIActor.Type type,
         CharSequence message,
         boolean showIcon,
-        TalkBackUI.Item item) {
-      return new AutoValue_Feedback_TalkBackUI(action, type, message, showIcon, item);
+        SandFlyUI.Item item) {
+      return new AutoValue_Feedback_SandFlyUI(action, type, message, showIcon, item);
     }
   }
 

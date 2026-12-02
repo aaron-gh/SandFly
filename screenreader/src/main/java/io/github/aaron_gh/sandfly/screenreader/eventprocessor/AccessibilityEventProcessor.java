@@ -40,7 +40,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityRecordCompat;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.VoiceActionMonitor;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SheetsGrid;
 import io.github.aaron_gh.sandfly.screenreader.menurules.SheetsEditMenu;
@@ -77,7 +77,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 public class AccessibilityEventProcessor implements DisplayStateChangedListener {
   private static final String TAG = "A11yEventProcessor";
   private static final String DUMP_EVENT_LOG_FORMAT = "A11yEventDumper: %s, source=%s";
-  private TalkBackListener testingListener;
+  private SandFlyListener testingListener;
 
   /** Event types to drop after receiving a window state change. */
   public static final int AUTOMATIC_AFTER_STATE_CHANGE =
@@ -135,7 +135,7 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
 
   static final String CLASS_DIALER = "com.android.incallui.InCallActivity";
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private ActorState actorState;
   private final AccessibilityManager accessibilityManager;
   private VoiceActionMonitor voiceActionMonitor;
@@ -216,7 +216,7 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     void onIdle();
   }
 
-  public AccessibilityEventProcessor(TalkBackService service, DisplayMonitor displayMonitor) {
+  public AccessibilityEventProcessor(SandFlyService service, DisplayMonitor displayMonitor) {
     accessibilityManager =
         (AccessibilityManager) service.getSystemService(Context.ACCESSIBILITY_SERVICE);
 
@@ -437,7 +437,7 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
       return true;
     }
     // Always drop events if the service is suspended.
-    if (!TalkBackService.isServiceActive()) {
+    if (!SandFlyService.isServiceActive()) {
       return true;
     }
 
@@ -799,12 +799,12 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     this.dumpEventMask = dumpEventMask;
   }
 
-  public void setTestingListener(TalkBackListener testingListener) {
+  public void setTestingListener(SandFlyListener testingListener) {
     this.testingListener = testingListener;
   }
 
   /** Interface that provides talkback callback */
-  public interface TalkBackListener {
+  public interface SandFlyListener {
     void onAccessibilityEvent(AccessibilityEvent event);
 
     void afterAccessibilityEvent(AccessibilityEvent event);
@@ -829,7 +829,7 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     public void handleMessage(Message message, AccessibilityEventProcessor parent) {
       switch (message.what) {
         case MESSAGE_WHAT_PROCESS_EVENT -> {
-          if (message.obj == null || !TalkBackService.isServiceActive()) {
+          if (message.obj == null || !SandFlyService.isServiceActive()) {
             return;
           }
           @SuppressWarnings("unchecked")

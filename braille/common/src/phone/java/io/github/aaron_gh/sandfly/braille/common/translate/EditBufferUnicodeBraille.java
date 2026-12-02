@@ -18,7 +18,7 @@ package io.github.aaron_gh.sandfly.braille.common.translate;
 
 import android.content.Context;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 
 /**
@@ -31,8 +31,8 @@ public class EditBufferUnicodeBraille extends EditBufferUnContracted {
   static final String BLANK_CELL = "⠀";
 
   public EditBufferUnicodeBraille(
-      Context context, BrailleTranslator translator, TalkBackSpeaker talkBack) {
-    super(context, translator, talkBack);
+      Context context, BrailleTranslator translator, SandFlySpeaker sandFly) {
+    super(context, translator, sandFly);
   }
 
   @Override

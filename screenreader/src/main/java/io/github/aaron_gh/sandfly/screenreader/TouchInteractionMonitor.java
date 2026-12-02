@@ -207,7 +207,7 @@ public class TouchInteractionMonitor
   private static final int MAX_GBOARD_POPUP_FETCHES = 5;
 
   private static final String LOG_TAG = "TouchInteractionMonitor";
-  private static final String DEBUG_GESTURE_TAG = "BacktalkGesture";
+  private static final String DEBUG_GESTURE_TAG = "SandFlyGesture";
 
   /** Touches in a row that end in touch exploration before the touch explorer is set up again. */
   @VisibleForTesting static final int ENDS_WITHOUT_CLEAR_TO_RESET = 2;
@@ -268,7 +268,7 @@ public class TouchInteractionMonitor
   private final Display display;
   private final ReceivedPointerTracker receivedPointerTracker;
   private int draggingPointerId = INVALID_POINTER_ID;
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final Handler mainHandler;
   // A one-finger swipe waiting for the second swipe of a two-stroke swipe.
   private final TwoStrokeSwipes twoStrokeSwipes;
@@ -622,7 +622,7 @@ public class TouchInteractionMonitor
       Display display,
       SharedPreferences prefs,
       TouchInteractionController controller,
-      TalkBackService service,
+      SandFlyService service,
       PrimesController primesController,
       TouchExplorationModeFailureReporter touchExplorationModeFailureReporter,
       TouchInteractionIdlePerformer idlePerformer,
@@ -2485,7 +2485,7 @@ public class TouchInteractionMonitor
 
   private void readSingleTapSettings(SharedPreferences prefs) {
     singleTapActivation =
-        service.shouldUseTalkbackGestureDetection()
+        service.shouldUseSandFlyGestureDetection()
             && SharedPreferencesUtils.getBooleanPref(
                 prefs,
                 context.getResources(),

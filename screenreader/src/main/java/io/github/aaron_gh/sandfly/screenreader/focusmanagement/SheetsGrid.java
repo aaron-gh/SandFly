@@ -14,7 +14,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget.TargetType;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
@@ -215,7 +215,7 @@ public final class SheetsGrid {
       return false;
     }
     AccessibilityNodeInfoCompat grid = pivot.getParent();
-    AccessibilityService service = TalkBackService.getInstance();
+    AccessibilityService service = SandFlyService.getInstance();
     if (grid == null || service == null) {
       return false;
     }
@@ -698,7 +698,7 @@ public final class SheetsGrid {
       cancel("The move took too long", /* restorePivot= */ false);
       return;
     }
-    if (!TalkBackService.isServiceActive() || otherAppInFront()) {
+    if (!SandFlyService.isServiceActive() || otherAppInFront()) {
       cancel("SandFly is suspended or Sheets is no longer in front", /* restorePivot= */ false);
       return;
     }
@@ -777,7 +777,7 @@ public final class SheetsGrid {
 
   /** Whether the active window belongs to an app other than Sheets. */
   private static boolean otherAppInFront() {
-    AccessibilityService service = TalkBackService.getInstance();
+    AccessibilityService service = SandFlyService.getInstance();
     if (service == null) {
       return true;
     }
@@ -790,7 +790,7 @@ public final class SheetsGrid {
    * replaced it.
    */
   private static boolean gridInFront(Scroll scroll) {
-    AccessibilityService service = TalkBackService.getInstance();
+    AccessibilityService service = SandFlyService.getInstance();
     AccessibilityNodeInfo root = service == null ? null : service.getRootInActiveWindow();
     if (root == null || !TextUtils.equals(root.getPackageName(), PACKAGE)) {
       return false;
@@ -923,7 +923,7 @@ public final class SheetsGrid {
    * since a cell at the screen's edge may show only a sliver. Returns false if it couldn't be sent.
    */
   private static boolean drag(AccessibilityNodeInfoCompat cell, Scroll scroll) {
-    AccessibilityService service = TalkBackService.getInstance();
+    AccessibilityService service = SandFlyService.getInstance();
     if (service == null || scroll.scrollsLeft <= 0 || !gridInFront(scroll)) {
       return false;
     }
@@ -1247,7 +1247,7 @@ public final class SheetsGrid {
   /** Looks through the window for a node listing cells, for when Sheets replaced the grid. */
   @Nullable
   private static AccessibilityNodeInfoCompat findGrid(@Nullable AccessibilityNodeInfoCompat oldGrid) {
-    AccessibilityService service = TalkBackService.getInstance();
+    AccessibilityService service = SandFlyService.getInstance();
     if (service == null) {
       return null;
     }
@@ -1500,7 +1500,7 @@ public final class SheetsGrid {
    * look for the cells again. Returns false if the touch couldn't be sent.
    */
   private static boolean touchToList(Scroll scroll) {
-    AccessibilityService service = TalkBackService.getInstance();
+    AccessibilityService service = SandFlyService.getInstance();
     if (service == null) {
       return false;
     }

@@ -3,7 +3,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
 
     <!--The human-readable name of this service. Do not translate. -->
-    <string name="talkback_title" translatable="false">SandFly</string>
+    <string name="sandfly_title" translatable="false">SandFly</string>
     <!-- Title of the setting that opens Android's screen for setting SandFly as the live wallpaper, which keeps SandFly running on phones whose battery savers stop background apps. [CHAR_LIMIT=60] -->
     <string name="title_pref_sandfly_wallpaper">Use SandFly as the wallpaper</string>
     <!-- Shown under the setting while SandFly is the wallpaper. [CHAR_LIMIT=60] -->
@@ -21,7 +21,7 @@
       Source: A brief description of TalkBack.
       Description: This is presented to the user on the accessibility settings view. [CHAR LIMIT=NONE]
     -->
-    <string name="talkback_service_description">
+    <string name="sandfly_service_description">
       When SandFly is on, it provides spoken feedback so that you can use your device without looking at the screen. This can be helpful for people who are blind or have low vision.\n\nTo navigate using SandFly:\n•  Swipe right or left to move between items\n•  Double-tap to activate an item\n•  Drag two fingers to scroll\n\nTo turn off SandFly:\n•  Tap the switch. You’ll see an outline. Double-tap the switch.\n•  On the confirmation message, tap OK. Then double-tap OK.
     </string>
 
@@ -30,7 +30,7 @@
       Source: A html description of TalkBack for Android R and above.
       Description: This is presented in html to the user on the accessibility settings view. [CHAR_LIMIT=NONE]
     -->
-    <string name="talkback_service_html_description">
+    <string name="sandfly_service_html_description">
       <![CDATA[When SandFly is on, it provides spoken feedback so that you can use your device without looking at the screen. SandFly is intended for situations or people who have difficulty seeing the screen.<br><br><b>How to use SandFly</b><br>• Swipe right or left to move between items<br>• Double-tap to activate an item<br>• Drag 2 fingers to scroll<br><b>How to turn off SandFly</b><br>1. In Settings, tap <b>Use SandFly</b>. There will be an outline. Double-tap it.<br>2. On the confirmation message, tap <b>Stop</b>. There will be an outline. Double-tap it.]]>
     </string>
 
@@ -38,13 +38,13 @@
       Source: A brief summary of TalkBack.
       Description: This is presented to the user as subtext for the service preference on the accessibility settings view. [CHAR LIMIT=100]
     -->
-    <string name="talkback_service_summary">Use a screen reader to hear items spoken aloud</string>
+    <string name="sandfly_service_summary">Use a screen reader to hear items spoken aloud</string>
 
     <!--
       Source: Title for the activity that manages TalkBack settings.
       Description: This is presented to the user when managing TalkBack settings. [CHAR_LIMIT=NONE]
     -->
-    <string name="talkback_preferences_title">SandFly settings</string>
+    <string name="sandfly_preferences_title">SandFly settings</string>
 
     <!--
       Source: Title for the activity that manages Text to speech settings.
@@ -551,7 +551,7 @@
     -->
     <string name="system_actions">System actions</string>
     <!-- Subtitle for settings activity. Argument is version name. [CHAR_LIMIT="NONE"]-->
-    <string name="talkback_preferences_subtitle">Version <xliff:g id="version_name">%1$s</xliff:g></string>
+    <string name="sandfly_preferences_subtitle">Version <xliff:g id="version_name">%1$s</xliff:g></string>
     <!--
       Source: Title for the summary activity that manages TalkBack custom labels.
       Description: This is presented to the user when viewing a summary of TalkBack custom labels. [CHAR LIMIT=NONE]
@@ -1491,11 +1491,11 @@
     <!-- Spoken after an item is removed from SandFly's quick settings panel. %1$s is its name. [CHAR_LIMIT=NONE] -->
     <string name="quick_settings_removed">%1$s removed</string>
     <!-- The text of TalkBack mis-trigger-prevention watermark. [CHAR_LIMIT=NONE]-->
-    <string name="talkback_exit_watermark_text">SandFly on. Hold 2 fingers on screen for 5 seconds to turn off. To stop showing this message, tap with 3 fingers to open the SandFly menu.</string>
+    <string name="sandfly_exit_watermark_text">SandFly on. Hold 2 fingers on screen for 5 seconds to turn off. To stop showing this message, tap with 3 fingers to open the SandFly menu.</string>
     <!-- The hint text of TalkBack mis-trigger-prevention watermark. [CHAR_LIMIT=NONE]-->
-    <string name="talkback_exit_watermark_hint_text">Showing banner indicating SandFly is on. To turn off SandFly, hold 2 fingers on the screen for 5 seconds. To remove this banner, go to SandFly Settings.</string>
+    <string name="sandfly_exit_watermark_hint_text">Showing banner indicating SandFly is on. To turn off SandFly, hold 2 fingers on the screen for 5 seconds. To remove this banner, go to SandFly Settings.</string>
     <!-- The text of the SandFly-on banner when no 3-finger tap opens the SandFly menu. [CHAR_LIMIT=NONE]-->
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly on. Hold 2 fingers on screen for 5 seconds to turn off. To stop showing this message, turn off SandFly settings &gt; Pause and turn off &gt; Show instructions for turning off SandFly.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly on. Hold 2 fingers on screen for 5 seconds to turn off. To stop showing this message, turn off SandFly settings &gt; Pause and turn off &gt; Show instructions for turning off SandFly.</string>
 
     <!-- Label for the reset gesture settings. [CHAR_LIMIT=66] -->
     <string name="reset_gesture_settings_title">Reset gesture settings</string>
@@ -1778,7 +1778,7 @@
     <string name="keycombo_menu_other_show_table_list">Show tables list</string>
     <!-- Keyboard key combination assignment for Show TalkBack Menu action
     TalkBack menu actions are related to whole application [CHAR LIMIT=130] [BACKUP_MESSAGE_ID: 8053375494161376217] -->
-    <string name="keycombo_menu_other_talkback_context_menu">Show SandFly menu</string>
+    <string name="keycombo_menu_other_sandfly_context_menu">Show SandFly menu</string>
     <!-- Keyboard key combination assignment for opening the list of custom actions [CHAR LIMIT=60] -->
     <string name="keycombo_menu_other_custom_actions">Show actions</string>
     <!-- Keyboard key combination assignment for opening the list of TTS languages installed by the user. [CHAR LIMIT=60] -->
@@ -1790,7 +1790,7 @@
     <!-- Keyboard key combination assignment for opening the TTS settings. [CHAR LIMIT=60] -->
     <string name="keycombo_menu_other_open_tts_settings">Open text-to-speech settings</string>
     <!-- Keyboard key combination assignment for opening TalkBack settings. [CHAR LIMIT=60] -->
-    <string name="keycombo_menu_other_open_talkback_settings">Open SandFly settings</string>
+    <string name="keycombo_menu_other_open_sandfly_settings">Open SandFly settings</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Open keyboard shortcuts settings</string>
     <!-- Keyboard key combination assignment for opening the Tutorial page. [CHAR LIMIT=60] -->
     <string name="keycombo_menu_other_show_tutorial" translatable="false">@string/shortcut_show_tutorial</string>
@@ -2182,7 +2182,7 @@
       Source: Summary subtext for the "Reduce latency" setting.
       Description: go to a sub-page which contains settings for TalkBack latency. [CHAR LIMIT=NONE]
     -->
-    <string name="talkback_latency_reduction_summary">Make SandFly respond faster after you touch the screen</string>
+    <string name="sandfly_latency_reduction_summary">Make SandFly respond faster after you touch the screen</string>
     <!--
       Source: Summary subtext for the "Use pitch changes" setting.
       Description: Explains that feedback from the keyboard, e.g. when a user deletes an "A" and the phone speaks "A deleted", will be spoken in a higer pitched voice. [CHAR LIMIT=NONE]
@@ -2416,12 +2416,12 @@
       Source: Preference title.
       Description: This preference turns on TalkBack gesture detection. [CHAR_LIMIT=96]
       -->
-    <string name="title_pref_talkback_gesture_detection">Handle gestures in SandFly</string>
+    <string name="title_pref_sandfly_gesture_detection">Handle gestures in SandFly</string>
     <!--
       Source: Toast.
       Description: Hint text when turning on TalkBack gesture detection. [CHAR LIMIT=80]
        -->
-    <string name="toast_pref_talkback_gesture_detection">Turn SandFly off then on again to activate the setting.</string>
+    <string name="toast_pref_sandfly_gesture_detection">Turn SandFly off then on again to activate the setting.</string>
 
     <!--
       Source: Preference title.
@@ -3003,7 +3003,7 @@
     <!-- Label for the shortcut that opens the custom action menu. [CHAR_LIMIT=40] -->
     <string name="shortcut_show_custom_actions">Show custom actions</string>
     <!-- Label for the shortcut that opens the TalkBack context breakout menu [CHAR_LIMIT=100] -->
-    <string name="shortcut_talkback_breakout">Open SandFly menu</string>
+    <string name="shortcut_sandfly_breakout">Open SandFly menu</string>
     <!-- Label for the shortcut that pauses all feedback from TalkBack. [CHAR_LIMIT=69] -->
     <string name="shortcut_pause_or_resume_feedback">Pause or resume speech</string>
     <!-- Label for the shortcut that toggle voice feedback from TalkBack. [CHAR_LIMIT=72] -->
@@ -3067,13 +3067,13 @@
     <!-- Title of the setting on a button command's screen that holds the button labels the command looks for, one per line. [CHAR_LIMIT=40] -->
     <string name="title_button_command_words">Button labels</string>
     <!-- Title for dialog with general TalkBack actions and focused node actions [CHAR_LIMIT=40] -->
-    <string name="talkback_menu_title">SandFly menu</string>
+    <string name="sandfly_menu_title">SandFly menu</string>
     <!-- Text of TalkBack menu Close button. [CHAR_LIMIT=40] -->
-    <string name="talkback_menu_close_button_text">@string/close_string</string>
+    <string name="sandfly_menu_close_button_text">@string/close_string</string>
     <!-- Text of TalkBack menu more options. [CHAR_LIMIT=NONE] -->
-    <string name="talkback_menu_more_options_text">More menu options are available after you finish setup or unlock your device</string>
+    <string name="sandfly_menu_more_options_text">More menu options are available after you finish setup or unlock your device</string>
   <!-- Title content description for dialog with general TalkBack actions and focused node actions [CHAR_LIMIT=200] -->
-  <string name="talkback_menu_title_content_description">SandFly menu. Swipe right to explore options in the SandFly menu.\n\nTo go back to the tutorial, use 2 fingers to swipe left or right from the edge of your screen.</string>
+  <string name="sandfly_menu_title_content_description">SandFly menu. Swipe right to explore options in the SandFly menu.\n\nTo go back to the tutorial, use 2 fingers to swipe left or right from the edge of your screen.</string>
   <!-- Label for the shortcut that opens the language option menu. [CHAR_LIMIT=40] -->
   <string name="shortcut_show_language_options">Change spoken language</string>
   <!--Label for the shortcut that selects the next setting [CHAR_LIMIT=100]-->
@@ -3392,7 +3392,7 @@
     <!-- Label for the context menu containing keyboard shortcuts. [CHAR_LIMIT=100] -->
     <string name="title_show_keyboard_shortcuts">Keyboard shortcuts</string>
     <!-- Label for the context menu containing TalkBack settings. [CHAR_LIMIT=70] -->
-    <string name="talkback_show_talkback_settings">SandFly settings</string>
+    <string name="sandfly_show_sandfly_settings">SandFly settings</string>
     <!-- Label for the context menu containing braille display settings. [CHAR_LIMIT=70] -->
     <string name="title_show_braille_display_settings">Braille display settings</string>
 
@@ -3459,7 +3459,7 @@
     <!-- Summary for the menu item that open TalkBack keyboard shortcuts dialog. [CHAR_LIMIT=NONE] -->
     <string name="summary_show_keyboard_shortcuts_preferences">Open list of keyboard shortcuts</string>
     <!-- Summary for the activity that manages TalkBack settings. [CHAR_LIMIT=NONE] -->
-    <string name="summary_talkback_preferences">Open SandFly settings</string>
+    <string name="summary_sandfly_preferences">Open SandFly settings</string>
   <!-- Summary for the activity that manages braille display settings. [CHAR_LIMIT=NONE] -->
   <string name="summary_braile_display_preferences">Open braille display settings</string>
     <!-- Summary for the menu item that opens the dialog with system actions available on device from R. [CHAR_LIMIT=NONE] -->
@@ -5510,7 +5510,7 @@
     Source: Title for the preference that allows user to adjust talkback speech rate.
     Description: The user can adjust the slider to change talkback speech rate. [CHAR LIMIT=81]
    -->
-  <string name="title_pref_talkback_speech_rate">Speech rate</string>
+  <string name="title_pref_sandfly_speech_rate">Speech rate</string>
   <!--
   Source: Adjusting slider is the current setting of quick menu.
   Description: Notify user it's ready to adjust slider [CHAR LIMIT=45]
@@ -5686,9 +5686,9 @@
   <string name="screen_search_hint_type_search_tables">Search tables</string>
 
   <!-- Notification channel name of TalkBack. [CHAR_LIMIT=40] -->
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
   <!-- Notification channel description of TalkBack. [CHAR_LIMIT=42] -->
-  <string name="talkback_notification_channel_description">The Notification Channel of SandFly</string>
+  <string name="sandfly_notification_channel_description">The Notification Channel of SandFly</string>
 
 
   <!-- Announces speech pitch increases. This is spoken to the user. [CHAR_LIMIT=100] -->
@@ -5776,7 +5776,7 @@
 
   <!-- For on-boarding. -->
   <!-- A item in settings page to introduce TalkBack new features. [CHAR_LIMIT=NONE]-->
-  <string name="new_feature_in_talkback_title">New features in SandFly</string>
+  <string name="new_feature_in_sandfly_title">New features in SandFly</string>
   <!-- The title of a dialog that is shown when exiting the tutorial. [CHAR_LIMIT=45]-->
   <string name="exit_tutorial_title">Finished reviewing?</string>
   <!-- The content of the exit tutorial page dialog. [CHAR_LIMIT=NONE]-->
@@ -5787,7 +5787,7 @@
   <string name="keep_reviewing_tutorial_button">Keep reviewing</string>
   <!-- For welcome to the update TalkBack page in on-boarding. -->
   <!-- The page title of welcome to updated TalkBack. [CHAR_LIMIT=NONE]-->
-  <string name="welcome_to_updated_talkback_title">Welcome to the updated SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Welcome to the updated SandFly</string>
   <!-- For navigation and setting selector page in on-boarding. -->
   <!-- Navigation subtitle. The translation should be the same as "navigation" in jump_between_headings_text and jump_between_headings_text_pre_r.[CHAR_LIMIT=NONE]-->
   <string name="navigation_heading">Navigation</string>
@@ -5854,9 +5854,9 @@
   <string name="report_gesture_description">Here are gestures performed recently, please report which gesture is wrong and what is expected.</string>
 
   <!-- The text about what's new in TalkBack 16.1. [CHAR_LIMIT=NONE]-->
-  <string name="update_welcome_talkback_16.1">This SandFly update introduces support for Describe screen in more languages and other quality improvements that make SandFly easier to use.\n\nYou\'ll learn more about these changes in the next few screens.\n\nYou can review this information later in SandFly settings > New features in SandFly.</string>
+  <string name="update_welcome_sandfly_16.1">This SandFly update introduces support for Describe screen in more languages and other quality improvements that make SandFly easier to use.\n\nYou\'ll learn more about these changes in the next few screens.\n\nYou can review this information later in SandFly settings > New features in SandFly.</string>
   <!-- The speech of the text about what's new in TalkBack 16.1. [CHAR_LIMIT=NONE]-->
-  <string name="update_welcome_talkback_16.1_tts">This SandFly update introduces support for Describe screen in more languages and other quality improvements that make SandFly easier to use.\n\nYou\'ll learn more about these changes in the next few screens.\n\nYou can review this information later in SandFly settings then New features in SandFly.</string>
+  <string name="update_welcome_sandfly_16.1_tts">This SandFly update introduces support for Describe screen in more languages and other quality improvements that make SandFly easier to use.\n\nYou\'ll learn more about these changes in the next few screens.\n\nYou can review this information later in SandFly settings then New features in SandFly.</string>
   <!-- The title of the Shortcut for dictation page. [CHAR_LIMIT=NONE]-->
   <string name="shortcut_for_dictation_title">Shortcut for voice typing</string>
   <!-- The content of the Shortcut for dictation page. [CHAR_LIMIT=NONE]-->
@@ -5893,9 +5893,9 @@
 <br>Colors can splash, a vibrant display,
 <br>From <font color="#db372d">fiery red</font> to <font color="#128937">verdant green\'s</font> gentle sway.]]></string>
   <!-- The text about what's new in TalkBack 16.2. [CHAR_LIMIT=NONE]-->
-  <string name="update_welcome_talkback_16.2">This SandFly update introduces a new \"Enhanced keymap\" for physical keyboards, support for text formatting announcements, and a redesigned settings layout, along with other improvements to make SandFly easier to use.\n\nYou will learn more about these changes in the next few screens.\n\nYou can review this information later in SandFly settings > New features in SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">This SandFly update introduces a new \"Enhanced keymap\" for physical keyboards, support for text formatting announcements, and a redesigned settings layout, along with other improvements to make SandFly easier to use.\n\nYou will learn more about these changes in the next few screens.\n\nYou can review this information later in SandFly settings > New features in SandFly.</string>
   <!-- The sppech about what's new in TalkBack 16.2. [CHAR_LIMIT=NONE]-->
-  <string name="update_welcome_talkback_16.2_tts">This SandFly update introduces a new \"Enhanced keymap\" for physical keyboards, support for text formatting announcements, and a redesigned settings layout, along with other improvements to make SandFly easier to use.\n\nYou will learn more about these changes in the next few screens.\n\nYou can review this information later in SandFly settings then New features in SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">This SandFly update introduces a new \"Enhanced keymap\" for physical keyboards, support for text formatting announcements, and a redesigned settings layout, along with other improvements to make SandFly easier to use.\n\nYou will learn more about these changes in the next few screens.\n\nYou can review this information later in SandFly settings then New features in SandFly.</string>
   <!-- The title about new settings layout page. [CHAR_LIMIT=NONE]-->
   <string name="new_settings_layout_title">New settings layout</string>
   <!-- The text about new settings layout page. [CHAR_LIMIT=NONE]-->
@@ -5936,27 +5936,27 @@
   <string name="tutorial_entry_point_title">Tutorial</string>
   <!-- For welcome page in tutorial. -->
   <!-- The title of welcoming to use TalkBack. [CHAR_LIMIT=NONE]-->
-  <string name="welcome_to_talkback_title">Welcome to SandFly</string>
+  <string name="welcome_to_sandfly_title">Welcome to SandFly</string>
   <!-- The title of TalkBack is on. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_is_on">SandFly is on</string>
+  <string name="sandfly_is_on">SandFly is on</string>
   <!-- The description of TalkBack is on. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_turn_off_description">SandFly reads content on your screen aloud and changes how navigation works on your device. To turn it off, tap “Turn off SandFly” 2 times.</string>
+  <string name="sandfly_turn_off_description">SandFly reads content on your screen aloud and changes how navigation works on your device. To turn it off, tap “Turn off SandFly” 2 times.</string>
   <!-- The text of TalkBack exit button. [CHAR_LIMIT=NONE]-->
-  <string name="turn_off_talkback">Turn off SandFly</string>
+  <string name="turn_off_sandfly">Turn off SandFly</string>
   <!-- The text of TalkBack exit button that taps again to turn off TalkBack. [CHAR_LIMIT=NONE]-->
   <string name="tap_again_to_turn_off">Tap again to turn off</string>
   <!-- The description of TalkBack is on with both touch screen and pointer. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly reads content on your screen aloud and changes how navigation works on your device. To turn it off, select \"Turn off SandFly\" or tap it 2 times.</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly reads content on your screen aloud and changes how navigation works on your device. To turn it off, select \"Turn off SandFly\" or tap it 2 times.</string>
 
   <!--
   Source: The text of introducing TalkBack.
   Description: In RTL language, "right" and "left" should be translated reverse. [CHAR_LIMIT=NONE]
   -->
-  <string name="welcome_to_talkback_text">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen. \n\nIf you want to quickly turn SandFly on or off using your volume keys, you can set up a shortcut in SandFly settings > SandFly shortcut.\n\nWhen SandFly is on, the focused item on the screen is spoken out loud.\n\nSwiping right will move to the next item, and swiping left will move to the previous item.\n\nSwipe right now to find the next button.</string>
+  <string name="welcome_to_sandfly_text">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen. \n\nIf you want to quickly turn SandFly on or off using your volume keys, you can set up a shortcut in SandFly settings > SandFly shortcut.\n\nWhen SandFly is on, the focused item on the screen is spoken out loud.\n\nSwiping right will move to the next item, and swiping left will move to the previous item.\n\nSwipe right now to find the next button.</string>
   <!-- Source: The text of introducing TalkBack for TTS span. [CHAR_LIMIT=NONE] [BACKUP_MESSAGE_ID: 943803475813273517]-->
-  <string name="welcome_to_talkback_text_tts">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen. \n\nIf you want to quickly turn SandFly on or off using your volume keys, you can set up a shortcut in SandFly settings then SandFly shortcut.\n\nWhen SandFly is on, the focused item on the screen is spoken out loud.\n\nSwiping right will move to the next item, and swiping left will move to the previous item.\n\nSwipe right now to find the next button.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen. \n\nIf you want to quickly turn SandFly on or off using your volume keys, you can set up a shortcut in SandFly settings then SandFly shortcut.\n\nWhen SandFly is on, the focused item on the screen is spoken out loud.\n\nSwiping right will move to the next item, and swiping left will move to the previous item.\n\nSwipe right now to find the next button.</string>
   <!-- The idle announcement talkback tutorial welcome page. [CHAR_LIMIT=NONE] -->
-  <string name="welcome_to_talkback_page_idle_announcement">Swipe right now to find the next button</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Swipe right now to find the next button</string>
   <!-- For touch explore page in tutorial. -->
   <!-- The title of exploring by touch page. [CHAR_LIMIT=NONE] -->
   <string name="explore_by_touch_title">Drag your finger to explore</string>
@@ -6004,9 +6004,9 @@
   <!-- The title of menus page. [CHAR_LIMIT=NONE]-->
   <string name="menus_title">Use menus and controls</string>
   <!-- The text to introduce TalkBack menu and how to open it via multi-fingers gestures. [CHAR_LIMIT=NONE]-->
-  <string name="menus_talkback_menu_text">The SandFly menu includes settings and controls that you may need often.\n\nOpen the SandFly menu now by tapping the screen with 3 fingers.</string>
+  <string name="menus_sandfly_menu_text">The SandFly menu includes settings and controls that you may need often.\n\nOpen the SandFly menu now by tapping the screen with 3 fingers.</string>
   <!-- The text to introduce TalkBack menu and how to open it via single finger gestures. [CHAR_LIMIT=NONE]-->
-  <string name="menus_talkback_menu_text_pre_r">The SandFly menu includes settings and controls that you may need often.\n\nOpen the SandFly menu now by swiping down then right.</string>
+  <string name="menus_sandfly_menu_text_pre_r">The SandFly menu includes settings and controls that you may need often.\n\nOpen the SandFly menu now by swiping down then right.</string>
   <!-- The text to introduce how to adjust reading settings quickly via multi-fingers gestures. [CHAR_LIMIT=NONE]-->
   <string name="menus_selector_text">These shortcuts can help you quickly change settings, like switching your navigation from characters to words or changing SandFly\'s speech rate.\n\nTo quickly change your reading controls, swipe left with 3 fingers or swipe right with 3 fingers.\n\nYou can customize the SandFly menu and your reading controls later in SandFly settings.</string>
   <!-- The text to introduce how to adjust reading settings quickly via single finger gestures. [CHAR_LIMIT=NONE]-->
@@ -6017,12 +6017,12 @@
   <string name="all_set_text">You are ready to use SandFly.\n\nKeep learning about other topics now, or review this info anytime in SandFly settings.</string>
   <!-- For tutorial index page. -->
   <!-- The title of talkback tutorial. [CHAR_LIMIT=NONE] -->
-  <string name="talkback_tutorial_title" translatable="false">@string/title_pref_category_tutorial</string>
+  <string name="training_tutorial_title" translatable="false">@string/title_pref_category_tutorial</string>
   <!--
   Source: The description on the tutorial index page.
   Description: In RTL language, "right" and "left" should be translated reverse. [CHAR_LIMIT=NONE]
   -->
-  <string name="talkback_tutorial_text">Swipe right to select a topic. For the best experience, turn on SandFly before getting started.</string>
+  <string name="sandfly_tutorial_text">Swipe right to select a topic. For the best experience, turn on SandFly before getting started.</string>
   <!-- The text of basic navigation on the index page. [CHAR_LIMIT=NONE]-->
   <string name="basic_navigation_link_text">Basic navigation</string>
   <!-- The subtext of basic navigation on the index page. [CHAR_LIMIT=NONE]-->
@@ -6330,28 +6330,28 @@
   <!-- The text is shown on the Toast when the view, like button or link, is clicked. The toast is to notify users that they activate a button or a link. [CHAR_LIMIT=NONE]-->
   <string name="activated_view">Activated <xliff:g example="button">%1$s</xliff:g></string>
   <!-- Alert dialog title when the user starts the TalkBack tutorial but TalkBack is inactive. [CHAR_LIMIT=60] -->
-  <string name="talkback_inactive_title">SandFly is off</string>
+  <string name="sandfly_inactive_title">SandFly is off</string>
   <!-- Alert dialog warning message when the user starts the TalkBack tutorial but TalkBack is inactive. [CHAR_LIMIT=NONE] -->
-  <string name="talkback_inactive_warning_message">This tutorial works best with SandFly on. You can make this change in Settings.\n\nIf you continue with SandFly off, some of the tutorial may not work as intended.</string>
+  <string name="sandfly_inactive_warning_message">This tutorial works best with SandFly on. You can make this change in Settings.\n\nIf you continue with SandFly off, some of the tutorial may not work as intended.</string>
   <!-- The checkbox text of the dialog to reject showing the dialog again. [CHAR_LIMIT=60]-->
   <string name="do_not_show_again_check_box">Do not show this again</string>
   <!-- The button when the user starts the TalkBack tutorial but TalkBack is inactive, tap it can keep reviewing talkback tutorial. [CHAR_LIMIT=30] -->
-  <string name="talkback_inactive_warning_positive_button">Continue anyways</string>
+  <string name="sandfly_inactive_warning_positive_button">Continue anyways</string>
   <!-- The button when the user starts the TalkBack tutorial but TalkBack is inactive, tap it to go to talkback settings. [CHAR_LIMIT=30] -->
-  <string name="talkback_inactive_go_to_settings_button">Go to Settings</string>
+  <string name="sandfly_inactive_go_to_settings_button">Go to Settings</string>
   <!-- The alert dialog button when the user starts the TalkBack tutorial section which needs TalkBack to be active during SUW but TalkBack is inactive, tap it to stay in tutorial. [CHAR_LIMIT=30] -->
-  <string name="talkback_inactive_stay_in_tutorial_button">Stay in tutorial</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Stay in tutorial</string>
   <!-- The alert dialog button when the user starts the TalkBack tutorial section which needs TalkBack to be active during SUW but TalkBack is inactive, tap it to exit tutorial. [CHAR_LIMIT=30] -->
-  <string name="talkback_inactive_exit_tutorial_button">Exit tutorial</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Exit tutorial</string>
   <!-- The button when the user starts the TalkBack tutorial but TalkBack is inactive, tap it cancel the dialog. [CHAR_LIMIT=30] -->
-  <string name="talkback_inactive_not_now_button">Not now</string>
+  <string name="sandfly_inactive_not_now_button">Not now</string>
   <!-- Alert dialog message when the user starts the TalkBack practice gestures tutorial but TalkBack is inactive, user has to turn on talkback in advance. [CHAR_LIMIT=NONE] -->
-  <string name="talkback_inactive_message_practice_gestures">To practice gestures, first turn on SandFly</string>
+  <string name="sandfly_inactive_message_practice_gestures">To practice gestures, first turn on SandFly</string>
   <!-- Alert dialog message when the user starts the TalkBack image description tutorial but TalkBack is inactive, user has to turn on talkback in advance. [CHAR_LIMIT=NONE] -->
-  <string name="talkback_inactive_message_image_description">To try getting image descriptions, first turn on SandFly</string>
+  <string name="sandfly_inactive_message_image_description">To try getting image descriptions, first turn on SandFly</string>
 
   <!-- The button when the user starts the TalkBack tutorial but TalkBack is inactive, tap it to close tutorial. [CHAR_LIMIT=30] -->
-  <string name="talkback_inactive_close_tutorial_button">Close tutorial</string>
+  <string name="sandfly_inactive_close_tutorial_button">Close tutorial</string>
 
   <!-- Welcome page items for Wear. [CHAR_LIMIT=NONE] -->
   <string name="wear_training_welcome_paragraph">When SandFly is on, the focused item on the screen is spoken out loud.\n\nSwiping right moves to the next item. Swiping left moves to the previous item.\n\nSwipe right now until you find the next button.</string>
@@ -6376,9 +6376,9 @@
   <!-- The content of Volume down page for Wear. [CHAR_LIMIT=150] -->
   <string name="wear_training_volume_down_text">Swipe right and then down</string>
     <!-- The title of End of tutorial page for Wear. [CHAR_LIMIT=90] -->
-  <string name="wear_training_open_talkback_menu_title">Open SandFly menu</string>
+  <string name="wear_training_open_sandfly_menu_title">Open SandFly menu</string>
   <!-- The content of End of tutorial page for Wear. [CHAR_LIMIT=150] -->
-  <string name="wear_training_open_talkback_menu_text">To open settings and controls you may need often, swipe down and then right</string>
+  <string name="wear_training_open_sandfly_menu_text">To open settings and controls you may need often, swipe down and then right</string>
   <!-- The title of teaching how to use IME when TalkBack is on for Wear. [CHAR_LIMIT=90] -->
   <string name="wear_training_typing_title">Typing</string>
   <!-- The content of teaching how to use IME when TalkBack is on for Wear. (the 1st paragraph) [CHAR_LIMIT=150] -->
@@ -6964,18 +6964,18 @@
 
   <!-- Speech bubble dialog strings. -->
   <!-- The title of the dialog to turn off TalkBack. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_turn_off_title">Turn off SandFly?</string>
+  <string name="sandfly_turn_off_title">Turn off SandFly?</string>
   <!-- The button text of the dialog to turn off TalkBack. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_turn_off_button">Turn off</string>
+  <string name="sandfly_turn_off_button">Turn off</string>
   <!-- The button text of the dialog to keep TalkBack on. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_keep_on_button">Keep on</string>
+  <string name="sandfly_keep_on_button">Keep on</string>
   <!-- The title of the speech bubble overlay. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
 
   <!-- Label for close. [CHAR_LIMIT=NONE] -->
   <string name="close_string">Close</string>
   <!-- TalkBack label. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
 
 
     <!-- Settings entry that saves all of SandFly's settings to a file. [CHAR_LIMIT=NONE] -->

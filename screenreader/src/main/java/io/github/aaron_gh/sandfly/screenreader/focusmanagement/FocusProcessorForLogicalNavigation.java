@@ -79,7 +79,7 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.FocusManagerInternal;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.UniversalSearchActor;
@@ -98,7 +98,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.Scree
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -748,10 +748,10 @@ public class FocusProcessorForLogicalNavigation {
     if (currentFocus == null
         && navigationAction.inputMode == INPUT_MODE_TOUCH
         && isMoveToNextOrPreviousItem(navigationAction)
-        && service instanceof TalkBackService talkBack) {
+        && service instanceof SandFlyService sandFly) {
       @SearchDirection int direction =
           goesForward(navigationAction) ? SEARCH_FOCUS_FORWARD : SEARCH_FOCUS_BACKWARD;
-      AccessibilityNodeInfoCompat item = talkBack.itemInRecentlyScrolledList(direction);
+      AccessibilityNodeInfoCompat item = sandFly.itemInRecentlyScrolledList(direction);
       if (item != null && setAccessibilityFocusInternal(item, navigationAction, eventId)) {
         stoppedAtEdge = false;
         lastLogicalDirection = direction;
@@ -2547,15 +2547,15 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * Reads the root of the active window from the app with its descendants. The root that
-   * TalkBackService returns is a copy saved until the next window event, so it is marked out of
+   * SandFlyService returns is a copy saved until the next window event, so it is marked out of
    * date first on versions without the prefetching overload.
    */
   private @Nullable AccessibilityNodeInfo readActiveWindowRoot() {
     if (BuildVersionUtils.isAtLeastT()) {
       return service.getRootInActiveWindow(AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID);
     }
-    if (service instanceof TalkBackService talkBackService) {
-      talkBackService.setRootDirty(true);
+    if (service instanceof SandFlyService sandFlyService) {
+      sandFlyService.setRootDirty(true);
     }
     return service.getRootInActiveWindow();
   }
@@ -2884,7 +2884,7 @@ public class FocusProcessorForLogicalNavigation {
     if (trace) {
       Trace.endSection();
       Log.d(
-          "BacktalkTreeCache",
+          "SandFlyTreeCache",
           "Built order in " + (SystemClock.uptimeMillis() - buildStart) + " ms");
     }
     if (traversalStrategy instanceof OrderedTraversalStrategy orderedStrategy
@@ -2941,7 +2941,7 @@ public class FocusProcessorForLogicalNavigation {
           // not changed since: the same search would read the same nodes again.
           if (LogUtils.shouldLog(Log.DEBUG)) {
             Log.d(
-                "BacktalkLocalOrder", "Navigation: whole order, the prediction went over a limit");
+                "SandFlyLocalOrder", "Navigation: whole order, the prediction went over a limit");
           }
         } else {
           localOrder =
@@ -4338,14 +4338,14 @@ public class FocusProcessorForLogicalNavigation {
     return NavigationResult.create(target);
   }
 
-  private boolean allowFocusResting(@Nullable AccessibilityNodeInfoCompat talkBackTarget) {
+  private boolean allowFocusResting(@Nullable AccessibilityNodeInfoCompat sandFlyTarget) {
     if (!FeatureFlagReader.allowFocusResting(/* context= */ service)) {
       return false;
     }
-    if (talkBackTarget == null) {
+    if (sandFlyTarget == null) {
       return true;
     }
-    return talkBackTarget.isFocusable() && talkBackTarget.isEnabled();
+    return sandFlyTarget.isFocusable() && sandFlyTarget.isEnabled();
   }
 
   /**
@@ -9200,7 +9200,7 @@ public class FocusProcessorForLogicalNavigation {
   private boolean shouldKeepSearch(NavigationAction navigationAction) {
     // Off watches, a limit keeps a search in an endless feed short. Only element moves get here.
     int maxAttempts =
-        TalkbackFeatureSupport.supportMultipleAutoScroll()
+        SandFlyFeatureSupport.supportMultipleAutoScroll()
             ? MAX_MULTIPLE_AUTO_SCROLL_ATTEMPT
             : MAX_ELEMENT_AUTO_SCROLL_ATTEMPT;
     final Point screenPxSize = DisplayUtils.getScreenPixelSizeWithoutWindowDecor(service);

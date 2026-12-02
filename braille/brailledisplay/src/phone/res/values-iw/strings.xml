@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">הזזה שמאלה</string>
   <string name="overlay_pan_right_button">הזזה ימינה</string>
   <string name="bd_preferences_title">צג ברייל</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">‏כדי להשתמש בצג הברייל, קודם צריך להפעיל את SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">‏מעבר אל SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">‏כדי להשתמש בצג הברייל, קודם צריך להפעיל את SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">‏מעבר אל SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">‏כדי להשתמש בצג הברייל, קודם צריך להפעיל Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">‏הפעלת Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">כדי להשתמש בצג הברייל, ל%s נדרשת גישה אל מכשירים בקרבת מקום</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">מעבר בין פריטים</string>
   <string name="bd_commands_bindings_category_system_actions_title">פעולות מערכת</string>
   <string name="bd_commands_bindings_category_system_actions_summary">חזרה למסך הקודם, דף הבית, התראות ועוד</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">‏התכונות של SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">התפריטים וההגדרות של SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">‏התכונות של SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">התפריטים וההגדרות של SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">הגדרות ברייל</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">שפת ברייל והגדרות</string>
   <string name="bd_commands_bindings_category_text_editing_title">עריכת טקסט</string>
@@ -232,10 +232,10 @@
   <string name="bd_cmd_global_all_apps">פתיחת כל האפליקציות</string>
   <string name="bd_cmd_toggle_screen_search">פתיחה של חיפוש מהמסך</string>
   <string name="bd_cmd_edit_custom_label">עריכת תווית מותאמת אישית</string>
-  <string name="bd_cmd_open_talkback_menu">‏פתיחה של תפריט SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">‏פתיחה של תפריט SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">‏הפעלה או השבתה של הדיבור ב-SandFly</string>
   <string name="bd_cmd_read_stop">הפסקת הקריאה</string>
-  <string name="bd_cmd_talkback_settings">‏פתיחת ההגדרות של SandFly</string>
+  <string name="bd_cmd_sandfly_settings">‏פתיחת ההגדרות של SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">מעבר לשפת ההקלדה הבאה</string>
   <string name="bd_cmd_switch_to_next_output_language">מעבר לשפת ההקראה הבאה</string>
   <string name="bd_cmd_toggle_contracted_mode">מעבר בין מצב מקוצר ומצב לא מקוצר</string>

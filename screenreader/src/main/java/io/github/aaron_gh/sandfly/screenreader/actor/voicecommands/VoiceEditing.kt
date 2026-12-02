@@ -27,7 +27,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.dictation.SandflyDictation
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
@@ -48,7 +48,7 @@ import java.util.Locale
  * words", and the text editing voice commands of TalkBack run. Speech is silenced while recording, as for voice commands; after a command, recording
  * starts again once SandFly's speech ends. Main thread.
  */
-class VoiceEditing(private val service: TalkBackService, private val processor: VoiceCommandProcessor) {
+class VoiceEditing(private val service: SandFlyService, private val processor: VoiceCommandProcessor) {
   private val handler = Handler(Looper.getMainLooper())
 
   private var active = false

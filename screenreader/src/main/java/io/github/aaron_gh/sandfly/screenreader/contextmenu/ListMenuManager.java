@@ -65,11 +65,11 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem.DeferredType;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.radial.RadialMenuController;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.EventState;
@@ -120,12 +120,12 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
 
   private static final int INVALID_RES_ID = -1;
 
-  private final TalkBackService service;
+  private final SandFlyService service;
   private final Pipeline.FeedbackReturner pipeline;
   private final ActorState actorState;
   private final NodeMenuRuleProcessor nodeMenuRuleProcessor;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
-  private final TalkBackAnalytics analytics;
+  private final SandFlyAnalytics analytics;
   private int menuShown;
   private final ContextMenuItemClickProcessor menuClickProcessor;
   private @Nullable DeferredAction deferredAction;
@@ -158,12 +158,12 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
   }
 
   public ListMenuManager(
-      TalkBackService service,
+      SandFlyService service,
       Pipeline.FeedbackReturner pipeline,
       ActorState actorState,
       AccessibilityFocusMonitor accessibilityFocusMonitor,
       NodeMenuRuleProcessor nodeMenuRuleProcessor,
-      TalkBackAnalytics analytics) {
+      SandFlyAnalytics analytics) {
     this.service = service;
     this.pipeline = pipeline;
     this.actorState = actorState;
@@ -235,7 +235,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     }
 
     // Disables watermark if menu shows.
-    disableTalkBackExitWatermark();
+    disableSandFlyExitWatermark();
 
     /*
      * We get the last utterance at the time of menu creation.
@@ -338,27 +338,27 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
             mapping,
             AccessibilityService.GESTURE_SWIPE_RIGHT,
             service.getString(R.string.shortcut_value_next))) {
-      return service.getString(R.string.talkback_menu_title_content_description);
+      return service.getString(R.string.sandfly_menu_title_content_description);
     }
-    return service.getString(R.string.talkback_menu_title)
+    return service.getString(R.string.sandfly_menu_title)
         + "\n\n"
         + GestureHints.actionLine(service, mapping, R.string.shortcut_value_next);
   }
 
   private void prepareMenu(ContextMenu menu, MenuId menuId) {
     if (menuId == CONTEXT) {
-      TalkbackMenuProcessor talkbackMenuProcessor =
-          new TalkbackMenuProcessor(
+      SandFlyMenuProcessor sandflyMenuProcessor =
+          new SandFlyMenuProcessor(
               service, actorState, pipeline, nodeMenuRuleProcessor, currentNode);
-      talkbackMenuProcessor.prepareMenu(
+      sandflyMenuProcessor.prepareMenu(
           menu,
           CommandMenus.items(
               service,
               SharedPreferencesUtils.getSharedPreferences(service),
               CommandMenus.SANDFLY_MENU));
-      menu.setTitle(service.getString(R.string.talkback_menu_title));
+      menu.setTitle(service.getString(R.string.sandfly_menu_title));
     } else if (menuId == COMMANDS) {
-      new TalkbackMenuProcessor(service, actorState, pipeline, nodeMenuRuleProcessor, currentNode)
+      new SandFlyMenuProcessor(service, actorState, pipeline, nodeMenuRuleProcessor, currentNode)
           .prepareMenu(menu, commandNodes);
       menu.setTitle(commandMenuTitle);
     } else if (menuId == CUSTOM_ACTION) {
@@ -438,7 +438,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     builder = builder.setView(customView);
     builder =
         builder.setNegativeButton(
-            R.string.talkback_menu_close_button_text,
+            R.string.sandfly_menu_close_button_text,
             (dialog, which) -> {
               if (menuActionInterceptor != null) {
                 menuActionInterceptor.onCancelButtonClicked();
@@ -573,7 +573,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
       CharSequence[] items, boolean isDimming, ListMenuClickListener listener) {
     View menuList =
         createListView(); // On TV this will be a RecyclerView (not a subclass of ListView).
-    menuList.setId(R.id.talkback_menu_listview);
+    menuList.setId(R.id.sandfly_menu_listview);
     menuList.setBackground(null);
     if (menuList instanceof ListView) {
       ((ListView) menuList).setDivider(null);
@@ -647,7 +647,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     moreMenuOptions.setPadding(30, 60, 30, 30);
     TextView textView = new TextView(contextTheme);
     textView.setGravity(Gravity.CENTER);
-    textView.setText(R.string.talkback_menu_more_options_text);
+    textView.setText(R.string.sandfly_menu_more_options_text);
     // Show info icon if it is not dimming.
     if (!isDimming) {
       ImageView imageView = new ImageView(service);
@@ -771,10 +771,10 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
    * Disables TalkBack-exit watermark if watermark shows when TalkBack menu shows. It reduces
    * watermark UI for genuine users.
    */
-  private void disableTalkBackExitWatermark() {
-    if (service.getTalkBackExitController() != null
-        && service.getTalkBackExitController().isTalkBackExitWatermarkShown()) {
-      service.getTalkBackExitController().disableTalkBackExitWatermark(service);
+  private void disableSandFlyExitWatermark() {
+    if (service.getSandFlyExitController() != null
+        && service.getSandFlyExitController().isSandFlyExitWatermarkShown()) {
+      service.getSandFlyExitController().disableSandFlyExitWatermark(service);
     }
   }
 

@@ -38,16 +38,16 @@ import android.os.Handler;
 import android.text.TextUtils;
 import android.view.inputmethod.InputConnection;
 import androidx.annotation.Nullable;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer;
 import io.github.aaron_gh.sandfly.braille.common.translate.EditBufferUtils;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleIme;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import com.google.common.annotations.VisibleForTesting;
 import java.util.List;
@@ -58,7 +58,7 @@ import java.util.List;
  */
 public class BrailleImeActor {
   private final Context context;
-  private final TalkBackForBrailleIme talkBackForBrailleIme;
+  private final SandFlyForBrailleIme sandFlyForBrailleIme;
   private final TypoHandler typoHandler;
   private final FeedbackManager feedbackManager;
   private final Callback callback;
@@ -96,7 +96,7 @@ public class BrailleImeActor {
   public BrailleImeActor(
       Context context,
       Callback callback,
-      TalkBackForBrailleIme talkBackForBrailleIme,
+      SandFlyForBrailleIme sandFlyForBrailleIme,
       FeedbackManager feedbackManager) {
     this.context = context;
     // Do not recreate the TypoHandler every time keyboard is up because TalkBack performs typo
@@ -113,18 +113,18 @@ public class BrailleImeActor {
 
               @Override
               public FocusFinder getFocusFinder() {
-                return talkBackForBrailleIme.createFocusFinder();
+                return sandFlyForBrailleIme.createFocusFinder();
               }
 
               @Override
               public boolean performAction(ScreenReaderAction action, Object... arg) {
-                return talkBackForBrailleIme.performAction(action, arg);
+                return sandFlyForBrailleIme.performAction(action, arg);
               }
             },
-            BrailleCommonTalkBackSpeaker.getInstance());
+            BrailleCommonSandFlySpeaker.getInstance());
     this.callback = callback;
     this.feedbackManager = feedbackManager;
-    this.talkBackForBrailleIme = talkBackForBrailleIme;
+    this.sandFlyForBrailleIme = sandFlyForBrailleIme;
     this.handler = new Handler();
   }
 
@@ -137,10 +137,10 @@ public class BrailleImeActor {
     if (!callback.isConnectionValid()) {
       return null;
     }
-    talkBackForBrailleIme.interruptSpeak();
+    sandFlyForBrailleIme.interruptSpeak();
     feedback.run();
-    if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
-      talkBackForBrailleIme.resetGranularity();
+    if (sandFlyForBrailleIme.isCurrentGranularityTypoCorrection()) {
+      sandFlyForBrailleIme.resetGranularity();
     }
     return callback.getEditBuffer().appendBraille(callback.getImeConnection(), brailleChar);
   }
@@ -153,9 +153,9 @@ public class BrailleImeActor {
         .noneMatch(supportedCommand -> supportedCommand.getBrailleImeAction().equals(action))) {
       return false;
     }
-    talkBackForBrailleIme.interruptSpeak();
+    sandFlyForBrailleIme.interruptSpeak();
     // Before the granularity checks below, which also depend on the focused node.
-    talkBackForBrailleIme.focusInputField();
+    sandFlyForBrailleIme.focusInputField();
     ImeConnection imeConnection = callback.getImeConnection();
     boolean result = true;
     switch (action) {
@@ -165,9 +165,9 @@ public class BrailleImeActor {
       case TOGGLE_ORIENTATION_LOCK -> callback.toggleOrientationLock();
       case NEXT_BRAILLE_TABLE -> callback.switchToNextBrailleTable();
       case EMOJI_SEARCH -> callback.startEmojiSearch();
-      case NEXT_BRAILLE_MODE -> result = talkBackForBrailleIme.showBrailleCommands();
+      case NEXT_BRAILLE_MODE -> result = sandFlyForBrailleIme.showBrailleCommands();
       // The braille being typed goes into the field first, so that dictated text comes after it.
-      case DICTATE -> performTextAction(imeConnection, talkBackForBrailleIme::toggleDictation);
+      case DICTATE -> performTextAction(imeConnection, sandFlyForBrailleIme::toggleDictation);
       case PREVIOUS_FIELD_SUGGESTION -> result = moveFieldSuggestion(/* forward= */ false);
       case NEXT_FIELD_SUGGESTION -> result = moveFieldSuggestion(/* forward= */ true);
       case CHOOSE_FIELD_SUGGESTION -> result = chooseFieldSuggestion(imeConnection);
@@ -180,9 +180,9 @@ public class BrailleImeActor {
       case COPY -> performTextAction(imeConnection, ScreenReaderAction.COPY);
       case SUBMIT_TEXT -> performTextAction(imeConnection, callback::submitText);
       case ADD_SPACE_OR_NEXT_ITEM -> {
-        if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
+        if (sandFlyForBrailleIme.isCurrentGranularityTypoCorrection()) {
           if (!typoHandler.nextSuggestion()) {
-            BrailleCommonTalkBackSpeaker.getInstance()
+            BrailleCommonSandFlySpeaker.getInstance()
                 .speak(
                     context.getString(
                         typoHandler.isGrammarMistake()
@@ -194,7 +194,7 @@ public class BrailleImeActor {
         }
       }
       case ADD_NEWLINE -> {
-        if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
+        if (sandFlyForBrailleIme.isCurrentGranularityTypoCorrection()) {
           result = typoHandler.confirmSuggestion();
           if (!result) {
             feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
@@ -204,9 +204,9 @@ public class BrailleImeActor {
         }
       }
       case DELETE_CHARACTER_OR_PREVIOUS_ITEM -> {
-        if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
+        if (sandFlyForBrailleIme.isCurrentGranularityTypoCorrection()) {
           if (!typoHandler.previousSuggestion()) {
-            BrailleCommonTalkBackSpeaker.getInstance()
+            BrailleCommonSandFlySpeaker.getInstance()
                 .speak(
                     context.getString(
                         typoHandler.isGrammarMistake()
@@ -218,7 +218,7 @@ public class BrailleImeActor {
         }
       }
       case DELETE_WORD -> {
-        if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
+        if (sandFlyForBrailleIme.isCurrentGranularityTypoCorrection()) {
           result = typoHandler.undoConfirmSuggestion();
           if (!result) {
             feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
@@ -228,7 +228,7 @@ public class BrailleImeActor {
         }
       }
       case MOVE_CURSOR_FORWARD -> {
-        if (talkBackForBrailleIme.shouldUseCharacterGranularity()) {
+        if (sandFlyForBrailleIme.shouldUseCharacterGranularity()) {
           if (!callback.getEditBuffer().moveCursorForward(imeConnection)) {
             performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_CHARACTER);
           }
@@ -238,14 +238,14 @@ public class BrailleImeActor {
               ScreenReaderAction.NAVIGATE_BY_READING_GRANULARITY_OR_ADJUST_READING_CONTROL_FORWARD);
           handler.post(
               () -> {
-                if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
+                if (sandFlyForBrailleIme.isCurrentGranularityTypoCorrection()) {
                   typoHandler.updateTypoTarget();
                 }
               });
         }
       }
       case MOVE_CURSOR_BACKWARD -> {
-        if (talkBackForBrailleIme.shouldUseCharacterGranularity()) {
+        if (sandFlyForBrailleIme.shouldUseCharacterGranularity()) {
           if (!callback.getEditBuffer().moveCursorBackward(imeConnection)) {
             performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_CHARACTER);
           }
@@ -256,7 +256,7 @@ public class BrailleImeActor {
                   .NAVIGATE_BY_READING_GRANULARITY_OR_ADJUST_READING_CONTROL_BACKWARD);
           handler.post(
               () -> {
-                if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
+                if (sandFlyForBrailleIme.isCurrentGranularityTypoCorrection()) {
                   typoHandler.updateTypoTarget();
                 }
               });
@@ -332,10 +332,10 @@ public class BrailleImeActor {
    * reads it. Returns false when there is none.
    */
   private boolean moveFieldSuggestion(boolean forward) {
-    List<String> labels = talkBackForBrailleIme.getFieldSuggestions();
+    List<String> labels = sandFlyForBrailleIme.getFieldSuggestions();
     int index = fieldSuggestionCursor.move(labels, forward);
     if (index == FieldSuggestionCursor.NONE) {
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(
               context.getString(R.string.no_field_suggestions_announcement),
               AnnounceType.INTERRUPT);
@@ -343,11 +343,11 @@ public class BrailleImeActor {
     }
     if (index == FieldSuggestionCursor.END) {
       feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(fieldSuggestionCursor.getCurrent(), AnnounceType.INTERRUPT);
       return false;
     }
-    BrailleCommonTalkBackSpeaker.getInstance().speak(labels.get(index), AnnounceType.INTERRUPT);
+    BrailleCommonSandFlySpeaker.getInstance().speak(labels.get(index), AnnounceType.INTERRUPT);
     return true;
   }
 
@@ -356,10 +356,10 @@ public class BrailleImeActor {
    * goes into the field. Returns false when the app shows none.
    */
   private boolean chooseFieldSuggestion(ImeConnection imeConnection) {
-    List<String> labels = talkBackForBrailleIme.getFieldSuggestions();
+    List<String> labels = sandFlyForBrailleIme.getFieldSuggestions();
     int index = fieldSuggestionCursor.choice(labels);
     if (index == FieldSuggestionCursor.NONE) {
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(
               context.getString(R.string.no_field_suggestions_announcement),
               AnnounceType.INTERRUPT);
@@ -370,8 +370,8 @@ public class BrailleImeActor {
     performTextAction(
         imeConnection,
         () -> {
-          if (talkBackForBrailleIme.chooseFieldSuggestion(index, label)) {
-            BrailleCommonTalkBackSpeaker.getInstance().speak(label, AnnounceType.INTERRUPT);
+          if (sandFlyForBrailleIme.chooseFieldSuggestion(index, label)) {
+            BrailleCommonSandFlySpeaker.getInstance().speak(label, AnnounceType.INTERRUPT);
           } else {
             feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
           }
@@ -382,7 +382,7 @@ public class BrailleImeActor {
   /** Returns whether a backward delete would have no text to remove. */
   public boolean isNothingToDelete() {
     if (!callback.isConnectionValid()
-        || talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
+        || sandFlyForBrailleIme.isCurrentGranularityTypoCorrection()) {
       return false;
     }
     ImeConnection imeConnection = callback.getImeConnection();
@@ -398,7 +398,7 @@ public class BrailleImeActor {
 
   private void performTextAction(
       ImeConnection imeConnection, ScreenReaderAction screenReaderAction) {
-    performTextAction(imeConnection, () -> talkBackForBrailleIme.performAction(screenReaderAction));
+    performTextAction(imeConnection, () -> sandFlyForBrailleIme.performAction(screenReaderAction));
   }
 
   private void performTextAction(ImeConnection imeConnection, Runnable runnable) {

@@ -222,7 +222,7 @@ Set `ANDROID_HOME` to the path of your SDK, then run:
 ### Tests and lint
 
 ```
-./gradlew :talkback:testPhoneFullDebugUnitTest
+./gradlew :screenreader:testPhoneFullDebugUnitTest
 ./gradlew :lintPhoneFullDebug
 ```
 
@@ -240,8 +240,8 @@ A build of your own can have a Gemini key built in. Add `gemini.api.key=YOUR_KEY
 
 Debug builds include tools to find lag:
 
-- The `BacktalkStall` logcat tag logs each time the main thread is blocked for more than 100 ms, with the code that was running.
-- The `BacktalkGesture` logcat tag logs touch state changes and each gesture that SandFly detects.
+- The `SandFlyStall` logcat tag logs each time the main thread is blocked for more than 100 ms, with the code that was running.
+- The `SandFlyGesture` logcat tag logs touch state changes and each gesture that SandFly detects.
 - Event processing has trace sections, which show in [Perfetto](https://perfetto.dev) system traces.
 
 ### Make a release
@@ -260,9 +260,9 @@ SandFly began as Backtalk Aaron, a fork of Backtalk, and became a separate proje
 SandFly is under the Apache License 2.0, as TalkBack and Backtalk are. See [LICENSE](LICENSE).
 
 - **Emoji names** are from the [Unicode CLDR](https://cldr.unicode.org/) and the Unicode emoji data, copyright Unicode, Inc., under the Unicode License v3, in `utils/src/main/assets/emoji_names/LICENSE`.
-- **Word lists** for auto-correct and word suggestions in the SandFly keyboard come from TapType, in `talkback/src/phone/assets/word_lists`: English from Peter Norvig's [word counts](https://norvig.com/ngrams/) of the Google Web Trillion Word Corpus, the other languages from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave, from OpenSubtitles, under the Creative Commons Attribution-ShareAlike 4.0 license. Details are in `LICENSE` there, which is in the APK.
+- **Word lists** for auto-correct and word suggestions in the SandFly keyboard come from TapType, in `screenreader/src/phone/assets/word_lists`: English from Peter Norvig's [word counts](https://norvig.com/ngrams/) of the Google Web Trillion Word Corpus, the other languages from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave, from OpenSubtitles, under the Creative Commons Attribution-ShareAlike 4.0 license. Details are in `LICENSE` there, which is in the APK.
 - **Spelling checks** for auto-correct use [Hunspell](https://github.com/hunspell/hunspell) 1.7.6, in `hunspell`, under the MPL 1.1, GPL 2 or LGPL 2.1. Its dictionaries aren't in the APK: **Download dictionary**, in the physical keyboard settings, downloads them from data.sandfly.dev, where they are copies of those of [wooorm/dictionaries](https://github.com/wooorm/dictionaries) and, for Arabic, [LibreOffice](https://github.com/LibreOffice/dictionaries), each with its license file. With each dictionary comes a context model, which ranks corrections by the word before them: made by `tools/context_model.py` from the [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de) (D. Goldhahn, T. Eckart and U. Quasthoff, "Building Large Monolingual Dictionaries at the Leipzig Corpora Collection", LREC 2012), under the Creative Commons Attribution 4.0 license, and downloaded from data.sandfly.dev.
-- **Scripts** run in [Lua 5.4](https://www.lua.org/), copyright Lua.org, PUC-Rio, through [LuaJava](https://github.com/gudzpoz/luajava), copyright gudzpoz, both under the MIT License. The license texts are in `talkback/src/phone/assets/scripting/LICENSE-luajava`, which is in the APK.
+- **Scripts** run in [Lua 5.4](https://www.lua.org/), copyright Lua.org, PUC-Rio, through [LuaJava](https://github.com/gudzpoz/luajava), copyright gudzpoz, both under the MIT License. The license texts are in `screenreader/src/phone/assets/scripting/LICENSE-luajava`, which is in the APK.
 - **Japanese braille** follows [libkuraji](https://github.com/nishimotz/libkuraji), copyright Takuya Nishimoto, ported to Kotlin, under the BSD 3-Clause License, in `braille/translate/src/phone/assets/japanese-braille/LICENSE-libkuraji`, in the APK. Its dictionary, the JTalk extended dictionary from [libkuraji-jtalk-dic](https://github.com/nishimotz/libkuraji-jtalk-dic) (NAIST-JDIC with the additions of NVDA Japanese, BSD 3-Clause), is downloaded when Japanese braille is first used, checked against its SHA-256, and read by a reader of the MeCab dictionary format in SandFly.
 - **Dictation** uses [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.9.5, copyright the ggml authors, under the MIT License, in `whisper/src/main/cpp/whisper.cpp/LICENSE`, with only the CPU backend. The Whisper models of OpenAI, under the MIT License, are downloaded from [Hugging Face](https://huggingface.co/ggerganov/whisper.cpp) when you choose one.
 - **GigaAM dictation** for Russian uses code adapted from [CrispASR](https://github.com/CrispStrobe/CrispASR), copyright the ggml authors, under the MIT License, in `whisper/src/main/cpp/gigaam/LICENSE`, built into the Whisper library with its ggml. The GigaAM v3 models of Sber, under the MIT License, are downloaded as GGUF files from [Hugging Face](https://huggingface.co/cstr/gigaam-v3-GGUF) when you choose one.

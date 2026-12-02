@@ -18,7 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import android.content.DialogInterface;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.dialog.FirstTimeUseDialog;
 
 /** Shows a dialog warning to the user before dimming the screen. {@link DimScreenActor} */
@@ -26,7 +26,7 @@ public class DimScreenDialog extends FirstTimeUseDialog {
 
   private final DimScreenActor dimScreenController;
 
-  public DimScreenDialog(TalkBackService service, DimScreenActor dimScreenController) {
+  public DimScreenDialog(SandFlyService service, DimScreenActor dimScreenController) {
     super(
         service,
         /* showDialogPreference= */ R.string.pref_show_dim_screen_confirmation_dialog,
@@ -42,7 +42,7 @@ public class DimScreenDialog extends FirstTimeUseDialog {
     super.handleDialogClick(buttonClicked);
 
     // TalkBack should be active here, but let's check just in case.
-    if (buttonClicked == DialogInterface.BUTTON_POSITIVE && TalkBackService.isServiceActive()) {
+    if (buttonClicked == DialogInterface.BUTTON_POSITIVE && SandFlyService.isServiceActive()) {
       dimScreenController.makeScreenDim();
       setSharedPreferencesByKey(R.string.pref_dim_when_talkback_enabled_key, true);
     }

@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Przesuń w lewo</string>
   <string name="overlay_pan_right_button">Przesuń w prawo</string>
   <string name="bd_preferences_title">Monitor brajlowski</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Aby używać monitora brajlowskiego, najpierw włącz SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Otwórz SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Aby używać monitora brajlowskiego, najpierw włącz SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Otwórz SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Aby używać monitora brajlowskiego, najpierw włącz Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Włącz Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Aby można było używać monitora brajlowskiego, aplikacja %s musi mieć dostęp do urządzeń w pobliżu</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Przechodzenie między elementami</string>
   <string name="bd_commands_bindings_category_system_actions_title">Czynności systemowe</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Wstecz, ekran główny, powiadomienia i inne funkcje</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Funkcje SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Menu i ustawienia SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Funkcje SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Menu i ustawienia SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Ustawienia brajla</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Język i ustawienia brajla</string>
   <string name="bd_commands_bindings_category_text_editing_title">Edytowanie tekstu</string>
@@ -234,10 +234,10 @@
   <string name="bd_cmd_global_all_apps">Otwórz wszystkie aplikacje</string>
   <string name="bd_cmd_toggle_screen_search">Otwórz wyszukiwanie zawartości ekranu</string>
   <string name="bd_cmd_edit_custom_label">Edytuj etykietę własną</string>
-  <string name="bd_cmd_open_talkback_menu">Otwórz menu SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Otwórz menu SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Włącz lub wyłącz komunikaty SandFly</string>
   <string name="bd_cmd_read_stop">Przestań czytać</string>
-  <string name="bd_cmd_talkback_settings">Otwórz ustawienia SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Otwórz ustawienia SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Przełącz na następny język wpisywania</string>
   <string name="bd_cmd_switch_to_next_output_language">Przełącz na następny język czytania</string>
   <string name="bd_cmd_toggle_contracted_mode">Przełączaj się między brajlem skrótowym i integralnym</string>

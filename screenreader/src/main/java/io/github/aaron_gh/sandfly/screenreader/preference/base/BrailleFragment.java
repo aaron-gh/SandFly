@@ -25,7 +25,7 @@ import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 
 /** Braille: the braille display and braille keyboard settings. */
-public class BrailleFragment extends TalkbackBaseFragment {
+public class BrailleFragment extends SandFlyBaseFragment {
 
   public BrailleFragment() {
     super(R.xml.braille_preferences);

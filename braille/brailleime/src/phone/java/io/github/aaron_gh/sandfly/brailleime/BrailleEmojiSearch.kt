@@ -18,9 +18,9 @@ package io.github.aaron_gh.sandfly.brailleime
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
@@ -245,7 +245,7 @@ class BrailleEmojiSearch(private val context: Context, private val callback: Cal
   }
 
   private fun speak(text: String, queue: Boolean = false) {
-    BrailleCommonTalkBackSpeaker.getInstance()
+    BrailleCommonSandFlySpeaker.getInstance()
       .speak(text, if (queue) AnnounceType.ENQUEUE else AnnounceType.INTERRUPT)
   }
 

@@ -1107,7 +1107,7 @@ SandFly also writes to the log:
 *   A warning for each rule action whose item isn't found, and, once, for each speech hook that takes longer than the speech deadline.
 *   A warning when the API versions of the manifest don't fit this SandFly.
 
-Log entries reach the Android system log, with the tag `BacktalkScript`, only at the level set in **Developer settings** > **Log output level**. They can hold what is on screen, so the log of the script always has them and the system log doesn't by default.
+Log entries reach the Android system log, with the tag `SandFlyScript`, only at the level set in **Developer settings** > **Log output level**. They can hold what is on screen, so the log of the script always has them and the system log doesn't by default.
 
 ### Errors
 

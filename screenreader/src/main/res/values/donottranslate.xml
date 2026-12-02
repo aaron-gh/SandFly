@@ -1502,14 +1502,14 @@
   <string name="keycombo_shortcut_other_show_link_list">keycombo_shortcut_other_show_link_list</string>
   <string name="keycombo_shortcut_other_show_control_list">keycombo_shortcut_other_show_control_list</string>
   <string name="keycombo_shortcut_other_show_table_list">keycombo_shortcut_other_show_table_list</string>
-  <string name="keycombo_shortcut_other_talkback_context_menu">keycombo_shortcut_other_global_context_menu</string>
+  <string name="keycombo_shortcut_other_sandfly_context_menu">keycombo_shortcut_other_global_context_menu</string>
   <string name="keycombo_shortcut_other_custom_actions">keycombo_shortcut_other_custom_actions</string>
   <string name="keycombo_shortcut_other_language_options">keycombo_shortcut_other_language_options</string>
   <string name="keycombo_shortcut_other_copy_last_spoken_phrase">keycombo_shortcut_other_copy_last_spoken_phrase</string>
   <string name="keycombo_shortcut_other_repeat_last_spoken_phrase">keycombo_shortcut_other_repeat_last_spoken_phrase</string>
   <string name="keycombo_shortcut_other_toggle_selection">keycombo_shortcut_other_toggle_selection</string>
   <string name="keycombo_shortcut_other_open_tts_settings">keycombo_shortcut_other_open_tts_settings</string>
-  <string name="keycombo_shortcut_other_open_talkback_settings">keycombo_shortcut_other_open_talkback_settings</string>
+  <string name="keycombo_shortcut_other_open_sandfly_settings">keycombo_shortcut_other_open_talkback_settings</string>
   <string name="keycombo_shortcut_open_manage_keyboard_shortcuts">keycombo_shortcut_open_manage_keyboard_shortcuts</string>
   <string name="keycombo_shortcut_other_report_issue">keycombo_shortcut_other_report_issue</string>
   <string name="keycombo_shortcut_other_read_current_url">keycombo_shortcut_other_read_current_url</string>
@@ -2800,7 +2800,7 @@
 
     <!-- Shortcut preference of menu control -->
     <string-array name="shortcut_menu_control">
-        <item>@string/shortcut_talkback_breakout</item>
+        <item>@string/shortcut_sandfly_breakout</item>
         <item>@string/shortcut_select_previous_setting</item>
         <item>@string/shortcut_select_next_setting</item>
         <item>@string/shortcut_write_reading_control</item>
@@ -2812,7 +2812,7 @@
 
     <!-- Shortcut preference value of menu control -->
     <string-array name="shortcut_value_menu_control">
-        <item>@string/shortcut_value_talkback_breakout</item>
+        <item>@string/shortcut_value_sandfly_breakout</item>
         <item>@string/shortcut_value_select_previous_setting</item>
         <item>@string/shortcut_value_select_next_setting</item>
         <item>@string/shortcut_value_write_reading_control</item>
@@ -2952,7 +2952,7 @@
   <string name="shortcut_value_power_off_phone">POWER_OFF_PHONE</string>
   <string name="shortcut_value_show_custom_actions">SHOW_CUSTOM_ACTIONS</string>
   <string name="shortcut_value_editing">EDITING</string>
-  <string name="shortcut_value_talkback_breakout">TALKBACK_BREAKOUT</string>
+  <string name="shortcut_value_sandfly_breakout">TALKBACK_BREAKOUT</string>
   <string name="shortcut_value_local_breakout">LOCAL_BREAKOUT</string>
   <string name="shortcut_value_read_from_top">READ_FROM_TOP</string>
   <string name="shortcut_value_read_from_current">READ_FROM_CURRENT</string>
@@ -3029,7 +3029,7 @@
   <string name="shortcut_value_a11y_button_long_press">ACCESSIBILITY_BUTTON_CHOOSER</string>
   <string name="shortcut_value_toggle_magnification">TOGGLE_MAGNIFICATION</string>
   <string name="shortcut_value_toggle_color_inversion">TOGGLE_COLOR_INVERSION</string>
-  <string name="shortcut_long_press_talkback_exit" translatable="false">LONG_PRESS_TALKBACK_EXIT</string>
+  <string name="shortcut_long_press_sandfly_exit" translatable="false">LONG_PRESS_TALKBACK_EXIT</string>
   <string name="shortcut_value_start_selection_mode" translatable="false">START_SELECTION_MODE</string>
   <string name="shortcut_value_move_cursor_to_beginning" translatable="false">MOVE_CURSOR_TO_BEGINNING</string>
   <string name="shortcut_value_move_cursor_to_end" translatable="false">MOVE_CURSOR_TO_END</string>
@@ -3767,9 +3767,9 @@
     <string name="pref_shortcut_up_and_down_default">@string/shortcut_value_select_previous_setting</string>
     <string name="pref_shortcut_down_and_up_default">@string/shortcut_value_select_next_setting</string>
     <string name="pref_shortcut_up_and_left_default">@string/shortcut_value_home</string>
-    <string name="pref_shortcut_up_and_right_default">@string/shortcut_value_talkback_breakout</string>
+    <string name="pref_shortcut_up_and_right_default">@string/shortcut_value_sandfly_breakout</string>
     <string name="pref_shortcut_down_and_left_default">@string/shortcut_value_back</string>
-    <string name="pref_shortcut_down_and_right_default">@string/shortcut_value_talkback_breakout</string>
+    <string name="pref_shortcut_down_and_right_default">@string/shortcut_value_sandfly_breakout</string>
     <string name="pref_shortcut_right_and_down_default">@string/shortcut_value_notifications</string>
     <string name="pref_shortcut_right_and_up_default">@string/shortcut_value_voice_commands</string>
     <string name="pref_shortcut_left_and_down_default">@string/shortcut_value_screen_search</string>
@@ -3784,7 +3784,7 @@
     <string name="pref_shortcut_2finger_2tap_default">@string/shortcut_value_dictate_or_media_control</string>
     <string name="pref_shortcut_2finger_2tap_top_bottom_default">@string/shortcut_value_unassigned</string>
     <string name="pref_shortcut_2finger_3tap_default">@string/shortcut_value_announce_status</string>
-    <string name="pref_shortcut_3finger_1tap_default">@string/shortcut_value_talkback_breakout</string>
+    <string name="pref_shortcut_3finger_1tap_default">@string/shortcut_value_sandfly_breakout</string>
     <string name="pref_shortcut_3finger_2tap_default">@string/shortcut_value_toggle_voice_feedback</string>
     <string name="pref_shortcut_3finger_4tap_default">@string/shortcut_value_show_hide_screen</string>
     <string name="pref_shortcut_3finger_3tap_default">@string/shortcut_value_copy_last_spoken_phrase</string>
@@ -3806,7 +3806,7 @@
     <string name="pref_shortcut_4finger_1tap_bottom_default">@string/shortcut_value_unassigned</string>
     <string name="pref_shortcut_4finger_2tap_default">@string/shortcut_value_home</string>
     <string name="pref_shortcut_4finger_3tap_default">@string/shortcut_value_overview</string>
-    <string name="pref_shortcut_2finger_1tap_hold_default">@string/shortcut_long_press_talkback_exit</string>
+    <string name="pref_shortcut_2finger_1tap_hold_default">@string/shortcut_long_press_sandfly_exit</string>
     <string name="pref_shortcut_3finger_1tap_hold_default">@string/shortcut_value_pass_through_next_gesture</string>
     <string name="pref_shortcut_2finger_2tap_hold_default">@string/shortcut_value_braille_keyboard</string>
     <string name="pref_shortcut_3finger_2tap_hold_default">@string/shortcut_value_cut</string>
@@ -4240,7 +4240,7 @@
 
     <!-- Accessibility tutorial -->
     <item name="accessibility_tutorial_tag_touched" type="id"/>
-    <string name="accessibility_tutorial_talkback_is_off_dialog_do_not_show_again" translatable="false">accessibility_tutorial_talkback_is_off_dialog_do_not_show_again</string>
+    <string name="accessibility_tutorial_sandfly_is_off_dialog_do_not_show_again" translatable="false">accessibility_tutorial_talkback_is_off_dialog_do_not_show_again</string>
 
     <string name="tos_url">http://www.google.com/mobile/toscountry</string>
     <string name="help_url">https://support.google.com/accessibility/android/answer/6283677</string>
@@ -4521,8 +4521,8 @@
 
 
     <!-- TalkBack user usage. -->
-    <string name="talkback_enabled_count">talkback_enabled_count</string>
-    <string name="talkback_off_timestamp">talkback_off_timestamp</string>
+    <string name="sandfly_enabled_count">talkback_enabled_count</string>
+    <string name="sandfly_off_timestamp">talkback_off_timestamp</string>
     <!-- TalkBack user has switched and navigated the training pages. -->
     <string name="has_training_page_switched">has_training_page_switched</string>
     <!-- The user has set Show instructions for turning off SandFly, so it isn't turned off automatically. -->
@@ -4536,8 +4536,8 @@
 
 
   <!-- Pause SandFly. -->
-  <string name="keycombo_shortcut_global_pause_backtalk">keycombo_shortcut_global_pause_backtalk</string>
-  <string name="shortcut_value_pause_backtalk" translatable="false">PAUSE_BACKTALK</string>
+  <string name="keycombo_shortcut_global_pause_sandfly">keycombo_shortcut_global_pause_backtalk</string>
+  <string name="shortcut_value_pause_sandfly" translatable="false">PAUSE_BACKTALK</string>
   <string name="pref_show_pause_confirmation_dialog">pref_show_pause_confirmation_dialog</string>
   <string name="pref_show_context_menu_pause_backtalk_setting_key" translatable="false">pref_pause_backtalk_menu_setting_key</string>
   <bool name="pref_show_context_menu_pause_backtalk_default">true</bool>
@@ -4581,8 +4581,8 @@
     <item>VOLUME_UP_LONG</item>
     <item>NONE</item>
   </string-array>
-  <item type="id" name="pause_backtalk" />
-  <item type="id" name="notification_backtalk_paused" />
+  <item type="id" name="pause_sandfly" />
+  <item type="id" name="notification_sandfly_paused" />
   <string name="pref_show_context_menu_inspect_item_setting_key" translatable="false">pref_inspect_item_menu_setting_key</string>
   <bool name="pref_show_context_menu_inspect_item_default">false</bool>
   <item type="id" name="inspect_item" />

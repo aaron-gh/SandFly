@@ -53,7 +53,7 @@ import kotlin.concurrent.withLock
  * there until the build on the main thread is done.
  */
 object WindowNodePrefetcher {
-  private const val TAG = "BacktalkPrefetch"
+  private const val TAG = "SandFlyPrefetch"
 
   private const val THREADS = 8
 

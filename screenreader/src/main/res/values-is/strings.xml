@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Þegar kveikt er á SandFly býður það upp á raddsvörun til að þú getir notað tækið án þess að líta á skjáinn. Þetta getur verið gagnlegt fyrir blinda og sjónskerta einstaklinga.\n\nTil að nota SandFly:\n• Strjúktu til hægri eða vinstri til að fara á milli atriða\n• Ýttu tvisvar til að virkja atriði\n• Dragðu með tveimur fingrum til að fletta\n\nTil að slökkva á SandFly:\n• Ýttu á rofann. Þú munt sjá útlínu. Ýttu tvisvar á rofann.\n• Í staðfestingarskilaboðunum skaltu ýta á „Í lagi“. Ýttu síðan tvisvar á „Í lagi“.</string>
-  <string name="talkback_service_html_description"><![CDATA[Þegar kveikt er á SandFly færðu raddsvörun til að þú getir notað tækið án þess að horfa á skjáinn. SandFly er gert fyrir aðstæður þegar erfitt er að sjá á skjáinn og fyrir fólk sem á erfitt með það.<br><br><b>Notkun SandFly</b><br>• Strjúktu til hægri eða vinstri til að fara á milli atriða<br>• Ýttu tvisvar til að virkja atriði<br>• Dragðu 2 fingur til að fletta<br><b>Slökkt á SandFly</b><br>1. Í stillingunum skaltu ýta á <b>Nota SandFly</b>. Útlína mun birtast. Ýttu tvisvar á hana.<br>2. Þegar staðfestingarskilaboðin birtast skaltu ýta á <b>Stöðva</b>. Útlína mun birtast. Ýttu tvisvar á hana.]]></string>
-  <string name="talkback_service_summary">Notaðu skjálesara til að hlusta á atriði lesin upphátt</string>
-  <string name="talkback_preferences_title">SandFly-stillingar</string>
+  <string name="sandfly_service_description">Þegar kveikt er á SandFly býður það upp á raddsvörun til að þú getir notað tækið án þess að líta á skjáinn. Þetta getur verið gagnlegt fyrir blinda og sjónskerta einstaklinga.\n\nTil að nota SandFly:\n• Strjúktu til hægri eða vinstri til að fara á milli atriða\n• Ýttu tvisvar til að virkja atriði\n• Dragðu með tveimur fingrum til að fletta\n\nTil að slökkva á SandFly:\n• Ýttu á rofann. Þú munt sjá útlínu. Ýttu tvisvar á rofann.\n• Í staðfestingarskilaboðunum skaltu ýta á „Í lagi“. Ýttu síðan tvisvar á „Í lagi“.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Þegar kveikt er á SandFly færðu raddsvörun til að þú getir notað tækið án þess að horfa á skjáinn. SandFly er gert fyrir aðstæður þegar erfitt er að sjá á skjáinn og fyrir fólk sem á erfitt með það.<br><br><b>Notkun SandFly</b><br>• Strjúktu til hægri eða vinstri til að fara á milli atriða<br>• Ýttu tvisvar til að virkja atriði<br>• Dragðu 2 fingur til að fletta<br><b>Slökkt á SandFly</b><br>1. Í stillingunum skaltu ýta á <b>Nota SandFly</b>. Útlína mun birtast. Ýttu tvisvar á hana.<br>2. Þegar staðfestingarskilaboðin birtast skaltu ýta á <b>Stöðva</b>. Útlína mun birtast. Ýttu tvisvar á hana.]]></string>
+  <string name="sandfly_service_summary">Notaðu skjálesara til að hlusta á atriði lesin upphátt</string>
+  <string name="sandfly_preferences_title">SandFly-stillingar</string>
   <string name="tts_preferences_title">Upplestur</string>
   <string name="language_options">Tungumál</string>
   <string name="spoken_language">Talað tungumál</string>
   <string name="actions">Aðgerðir</string>
   <string name="system_actions">Kerfisaðgerðir</string>
-  <string name="talkback_preferences_subtitle">Útgáfa %1$s</string>
+  <string name="sandfly_preferences_subtitle">Útgáfa %1$s</string>
   <string name="label_manager_summary_title">Stjórna sérsniðnum merkjum</string>
   <string name="label_manager_package_title">Stjórna skýringum fyrir %1$s</string>
   <string name="manage_label">Stjórna merki</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Ítarlegar stillingar</string>
   <string name="title_pref_show_exit_watermark">Sýna leiðbeiningar um hvernig slökkt er á SandFly</string>
   <string name="summary_pref_show_exit_watermark">Þegar kveikt er á SandFly birtist hvernig slökkt er á því</string>
-  <string name="talkback_exit_watermark_text">Kveikt á SandFly. Haltu tveimur fingrum á skjánum í fimm sekúndur til að slökkva. Til að hætta að sýna þessi skilaboð skaltu ýta með þremur fingrum til að opna SandFly-valmyndina.</string>
-  <string name="talkback_exit_watermark_hint_text">Borði sem gefur til kynna að kveikt sé á SandFly er sýndur. Til að slökkva á SandFly skaltu halda tveimur fingrum á skjánum í 5 sekúndur. Opnaðu SandFly-stillingar til að fjarlægja þennan borða.</string>
+  <string name="sandfly_exit_watermark_text">Kveikt á SandFly. Haltu tveimur fingrum á skjánum í fimm sekúndur til að slökkva. Til að hætta að sýna þessi skilaboð skaltu ýta með þremur fingrum til að opna SandFly-valmyndina.</string>
+  <string name="sandfly_exit_watermark_hint_text">Borði sem gefur til kynna að kveikt sé á SandFly er sýndur. Til að slökkva á SandFly skaltu halda tveimur fingrum á skjánum í 5 sekúndur. Opnaðu SandFly-stillingar til að fjarlægja þennan borða.</string>
   <string name="reset_gesture_settings_title">Endurstilla bendistillingar</string>
   <string name="one_finger_gestures_title">1 fingur</string>
   <string name="one_finger_back_forth_gestures_title">1 fingur fram og til baka</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Sýna lista yfir tengla</string>
   <string name="keycombo_menu_other_show_control_list">Sýna lista yfir stýringar</string>
   <string name="keycombo_menu_other_show_table_list">Sýna töflulista</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Sýna SandFly-valmynd</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Sýna SandFly-valmynd</string>
   <string name="keycombo_menu_other_custom_actions">Sýna aðgerðir</string>
   <string name="keycombo_menu_other_language_options">Sýna uppsett tungumál</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Afrita síðustu setningu sem var sögð</string>
   <string name="keycombo_menu_other_open_tts_settings">Opna stillingar talgervils</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Opna SandFly-stillingar</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Opna SandFly-stillingar</string>
   <string name="keycombo_menu_other_report_issue">Senda ábendingu</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Kveikja/slökkva á upplestri lykla</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Sýna lista yfir flýtilykla</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Röðun á upplýsingum um atriði</string>
   <string name="pref_time_feedback_format_title">Tímasnið</string>
   <string name="title_pref_latency_reduction">Stytta töf</string>
-  <string name="talkback_latency_reduction_summary">Láttu SandFly svara hraðar eftir að þú snertir skjáinn</string>
+  <string name="sandfly_latency_reduction_summary">Láttu SandFly svara hraðar eftir að þú snertir skjáinn</string>
   <string name="summary_pref_intonation">Lesa upp stafi sem er eytt með rödd í hærri tón</string>
   <string name="title_pref_brailledisplay">Blindraletursskjár</string>
   <string name="title_pref_brailleime">Blindraleturslyklaborð</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Töf innsláttarfókuss</string>
   <string name="message_pref_touch_explore_latency">Styttri seinkun gerir SandFly til að tala fyrr eftir að þú snertir lyklaborðið.\n\nVeldu seinkun</string>
   <string name="title_pref_touch_focus_timeout">Fókustöf</string>
-  <string name="title_pref_talkback_gesture_detection">Meðhöndla bendingar í SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Slökktu á SandFly og kveiktu svo aftur til að virkja stillinguna.</string>
+  <string name="title_pref_sandfly_gesture_detection">Meðhöndla bendingar í SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Slökktu á SandFly og kveiktu svo aftur til að virkja stillinguna.</string>
   <string name="title_pref_auto_image_captioning">Sjálfvirkar lýsingar</string>
   <string name="title_pref_gemini_settings">Gemini-stillingar</string>
   <string name="title_pref_gemini_enabled">Raddskipanir Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Tilkynningar</string>
   <string name="shortcut_quick_settings">Flýtistillingar</string>
   <string name="shortcut_show_custom_actions">Sýna sérsniðnar aðgerðir</string>
-  <string name="shortcut_talkback_breakout">Opna SandFly-valmynd</string>
+  <string name="shortcut_sandfly_breakout">Opna SandFly-valmynd</string>
   <string name="shortcut_pause_or_resume_feedback">Gera hlé á eða halda áfram með tal</string>
   <string name="shortcut_toggle_voice_feedback">Kveikja eða slökkva á tali</string>
   <string name="shortcut_read_from_top">Lesa frá byrjun</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Virkja</string>
   <string name="shortcut_perform_double_click_action">Tvísmella</string>
   <string name="shortcut_perform_long_click_action">Halda inni</string>
-  <string name="talkback_menu_title">SandFly-valmynd</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Fleiri valkostir birtast á valmyndinni þegar þú hefur lokið við uppsetningu eða tekur tækið úr lás</string>
-  <string name="talkback_menu_title_content_description">SandFly-valmynd. Strjúktu til hægri til að skoða valkosti á SandFly-valmyndinni.\n\nTil að fara aftur í leiðsögnina skaltu nota tvo fingur til að strjúka til vinstri eða hægri frá skjábrúninni.</string>
+  <string name="sandfly_menu_title">SandFly-valmynd</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Fleiri valkostir birtast á valmyndinni þegar þú hefur lokið við uppsetningu eða tekur tækið úr lás</string>
+  <string name="sandfly_menu_title_content_description">SandFly-valmynd. Strjúktu til hægri til að skoða valkosti á SandFly-valmyndinni.\n\nTil að fara aftur í leiðsögnina skaltu nota tvo fingur til að strjúka til vinstri eða hægri frá skjábrúninni.</string>
   <string name="shortcut_show_language_options">Breyta töluðu tungumáli</string>
   <string name="shortcut_select_next_setting">Næsta lesstýring</string>
   <string name="shortcut_select_previous_setting">Fyrri lesstýring</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Skjáleit</string>
   <string name="title_show_voice_commands">Raddskipanir</string>
   <string name="title_show_keyboard_shortcuts">Flýtilyklar</string>
-  <string name="talkback_show_talkback_settings">SandFly-stillingar</string>
+  <string name="sandfly_show_sandfly_settings">SandFly-stillingar</string>
   <string name="title_show_braille_display_settings">Stillingar blindraletursskjás</string>
   <string name="title_granularity_default">Sjálfgefin fletting</string>
   <string name="title_action_dismiss">Hunsa</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Feldu skjáinn svo hann sé ekki sýnilegur öðrum á almenningsstöðum. Þegar skjárinn hefur verið falinn er hægt að setja hann aftur í venjulega stillingu.</string>
   <string name="summary_control_speak_time">Breyttu því hvort þú heyrir hvað klukkan er þegar þú kveikir á skjánum</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Opna lista yfir flýtilykla</string>
-  <string name="summary_talkback_preferences">Opna SandFly-stillingar</string>
+  <string name="summary_sandfly_preferences">Opna SandFly-stillingar</string>
   <string name="summary_braile_display_preferences">Opna stillingar blindraletursskjás</string>
   <string name="summary_system_actions">Opna „Öll forrit“ og „Flýtistillingar“</string>
   <string name="summary_tts_settings">Opna stillingar talgervils</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Styttri seinkun gerir SandFly til að tala fyrr eftir að þú snertir skjáinn</string>
   <string name="message_pref_typing_method_prefix">Veldu „Halda fingri á skjánum til að velja lykil og sleppa síðan“ til að stytta töfina sem mest við innslátt.</string>
   <string name="message_pref_typing_method_postfix">Þú getur einnig notað tvískiptan innslátt hvenær sem er. Til að gera það skaltu halda einum fingri á skjánum til að velja lykil og nota annan til að ýta á skjáinn.</string>
-  <string name="title_pref_talkback_speech_rate">Talhraði</string>
+  <string name="title_pref_sandfly_speech_rate">Talhraði</string>
   <string name="title_pref_selector_adjustable_widget_slider">Breyta sleða</string>
   <string name="title_pref_selector_typo_granularity">Yfirlestur</string>
   <string name="hint_no_typo_found">Engin innsláttarvilla fannst.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Leita í tenglum</string>
   <string name="screen_search_hint_type_search_controls">Leita í stýringum</string>
   <string name="screen_search_hint_type_search_tables">Leita í töflum</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Tilkynningarás SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Tilkynningarás SandFly</string>
   <string name="speech_pitch_maximum">Mesta raddhæð</string>
   <string name="speech_pitch_minimum">Minnsta raddhæð</string>
   <string name="reset_speech_rate_and_pitch">Endurstilla talhraða og tónhæð</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">Færðu þig um skjáinn með því að nota hringlaga stefnuhnappinn efst á fjarstýringunni. Ýttu á miðjuna á stefnuhnappnum efst á fjarstýringunni til að velja.\n\nBakkhnappurinn er í annarri línu til vinstri. Hnappurinn fyrir raddaðstoð er til hægri.\n\nHeimahnappurinn er í þriðju línu til vinstri. Hnappurinn til að slökkva á hljóði er til hægri.\n\nYouTube-flýtileiðin er í fjórðu línu til hægri. Netflix-flýtileiðin er til hægri.\n\nÞað eru tveir litlir hnappar í neðstu línu. Vinstri hnappurinn er aflrofinn. Hægri hnappurinn opnar innsláttarvalmynd sjónvarpsins.\n\nHljóðstyrkshnapparnir eru hægra megin á fjarstýringunni.\n\nÝttu á „Velja“ til að halda áfram.</string>
   <string name="tv_training_shortcut_step_title">SandFly flýtileið</string>
   <string name="tv_training_shortcut_step_summary">Til að fá aðgang að SandFly-flýtileiðinni skaltu halda inni niður- og bakkhnöppunum samtímis í 3 sekúndur. Það kveikir eða slekkur á SandFly.\n\nÞú getur einnig nálgast þessa flýtileið í stillingum sjónvarpsins.\n\nÝttu á „Velja“ til að halda áfram.</string>
-  <string name="new_feature_in_talkback_title">Nýir eiginleikar í SandFly</string>
+  <string name="new_feature_in_sandfly_title">Nýir eiginleikar í SandFly</string>
   <string name="exit_tutorial_title">Er yfirferð lokið?</string>
   <string name="exit_tutorial_content">Þú getur opnað leiðsögnina aftur hvenær sem er í SandFly-stillingum.</string>
   <string name="exit_onboarding_content">Þú getur komið aftur og farið yfir nýja eiginleika hvenær sem er í SandFly-stillingum.</string>
   <string name="keep_reviewing_tutorial_button">Halda yfirferð áfram</string>
-  <string name="welcome_to_updated_talkback_title">Velkomin(n) í uppfært SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Velkomin(n) í uppfært SandFly</string>
   <string name="navigation_heading">Fletting</string>
   <string name="setting_selector_heading">Lesstýringar</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Ýttu með tveimur fingrum til að gera hlé á eða spila efni í vídeó- eða tónlistarforriti. Prófaðu það.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Ýttu til að kynna þér hvernig þú getur gert SandFly hraðvirkara með nýjum bendingum.</string>
   <string name="dump_node_tree_description">Hnútatré hefur verið prentað í annála.</string>
   <string name="report_gesture_description">Hér eru nýlega notaðar bendingar. Segðu okkur hver þeirra er röng og hvernig hún hefði átt að virka.</string>
-  <string name="update_welcome_talkback_16.1">Þessi SandFly-uppfærsla kynnir til sögunnar stuðning við „Lýsa skjánum“ á fleiri tungumálum og aðrar gæðaumbætur sem auðvelda notkun eiginleikans.\n\nÁ næstu síðum er að finna frekari upplýsingar um þessar breytingar.\n\nÞú getur nálgast þessar upplýsingar síðar með því að fara í „SandFly-stillingar &gt; Nýir eiginleikar í SandFly“.</string>
-  <string name="update_welcome_talkback_16.1_tts">Þessi SandFly-uppfærsla kynnir til sögunnar stuðning við „Lýsa skjánum“ á fleiri tungumálum og aðrar gæðaumbætur sem auðvelda notkun SandFly.\n\nÁ næstu síðum er að finna frekari upplýsingar um þessar breytingar.\n\nÞú getur nálgast þessar upplýsingar síðar með því að fara í „Nýir eiginleikar í SandFly“ í SandFly-stillingum.</string>
+  <string name="update_welcome_sandfly_16.1">Þessi SandFly-uppfærsla kynnir til sögunnar stuðning við „Lýsa skjánum“ á fleiri tungumálum og aðrar gæðaumbætur sem auðvelda notkun eiginleikans.\n\nÁ næstu síðum er að finna frekari upplýsingar um þessar breytingar.\n\nÞú getur nálgast þessar upplýsingar síðar með því að fara í „SandFly-stillingar &gt; Nýir eiginleikar í SandFly“.</string>
+  <string name="update_welcome_sandfly_16.1_tts">Þessi SandFly-uppfærsla kynnir til sögunnar stuðning við „Lýsa skjánum“ á fleiri tungumálum og aðrar gæðaumbætur sem auðvelda notkun SandFly.\n\nÁ næstu síðum er að finna frekari upplýsingar um þessar breytingar.\n\nÞú getur nálgast þessar upplýsingar síðar með því að fara í „Nýir eiginleikar í SandFly“ í SandFly-stillingum.</string>
   <string name="shortcut_for_dictation_title">Flýtileið raddinnsláttar</string>
   <string name="shortcut_for_dictation_content">Nú þegar þú notar Gboard geturðu ýtt tvisvar með tveimur fingrum til að hefja eða stöðva raddinnslátt.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Litadýrðin ríkir hér,
 &lt;br&gt;Úr &lt;font color=\"#ff0000\"&gt;eldrauðum&lt;/font&gt; í &lt;font color=\"#6aa84f\"&gt;grænan&lt;/font&gt; fer.</string>
-  <string name="update_welcome_talkback_16.2">Þessi SandFly-uppfærsla kynnir til sögunnar nýtt og endurbætt flýtilyklakort fyrir vélbúnaðarlyklaborð, stuðning við tilkynningar um textasnið og endurhannaða uppsetningu á stillingum, ásamt öðrum endurbótum sem auðvelda notkun SandFly.\n\nÞú fræðist betur um þessar breytingar á næstu síðum.\n\nÞú getur farið yfir þessar upplýsingar síðar með því að fara í „SandFly-stillingar &gt; Nýir eiginleikar í SandFly“.</string>
-  <string name="update_welcome_talkback_16.2_tts">Þessi SandFly-uppfærsla kynnir til sögunnar nýtt og endurbætt flýtilyklakort fyrir vélbúnaðarlyklaborð, stuðning við tilkynningar um textasnið og endurhannaða uppsetningu á stillingum, ásamt öðrum endurbótum sem auðvelda notkun SandFly.\n\nÞú fræðist betur um þessar breytingar á næstu síðum.\n\nÞú getur farið yfir þessar upplýsingar síðar með því að fara í SandFly-stillingar og síðan „Nýir eiginleikar í SandFly“.</string>
+  <string name="update_welcome_sandfly_16.2">Þessi SandFly-uppfærsla kynnir til sögunnar nýtt og endurbætt flýtilyklakort fyrir vélbúnaðarlyklaborð, stuðning við tilkynningar um textasnið og endurhannaða uppsetningu á stillingum, ásamt öðrum endurbótum sem auðvelda notkun SandFly.\n\nÞú fræðist betur um þessar breytingar á næstu síðum.\n\nÞú getur farið yfir þessar upplýsingar síðar með því að fara í „SandFly-stillingar &gt; Nýir eiginleikar í SandFly“.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Þessi SandFly-uppfærsla kynnir til sögunnar nýtt og endurbætt flýtilyklakort fyrir vélbúnaðarlyklaborð, stuðning við tilkynningar um textasnið og endurhannaða uppsetningu á stillingum, ásamt öðrum endurbótum sem auðvelda notkun SandFly.\n\nÞú fræðist betur um þessar breytingar á næstu síðum.\n\nÞú getur farið yfir þessar upplýsingar síðar með því að fara í SandFly-stillingar og síðan „Nýir eiginleikar í SandFly“.</string>
   <string name="new_settings_layout_title">Ný uppsetning stillinga</string>
   <string name="new_settings_layout_text">Stillingahópar hafa verið uppfærðir til að auðvelda leit að eiginleikum. Nýir stillingaflokkar eru einnig í boði, til dæmis lyklaborðsstillingar.</string>
   <string name="split_tap_everywhere_title">Tvískiptur innsláttur hvar sem er</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Kennsla á lyklaborð</string>
   <string name="keyboard_tutorial_text">SandFly felur nú í sér kennslu á lyklaborð sem er hönnuð til að hjálpa þér að læra flýtilykla og skipanir fyrir endurbætta flýtilyklakortið þegar þú notar vélbúnaðarlyklaborð. Til að opna kennsluna skaltu fara á: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Leiðsögn</string>
-  <string name="welcome_to_talkback_title">Velkomin(n) í SandFly</string>
-  <string name="talkback_is_on">Kveikt er á SandFly</string>
-  <string name="talkback_turn_off_description">SandFly les efni á skjánum þínum upphátt og breytir því hvernig þú flettir í tækinu þínu. Til að slökkva á því ýtirðu tvisvar á „Slökkva á SandFly“</string>
-  <string name="turn_off_talkback">Slökkva á SandFly</string>
+  <string name="welcome_to_sandfly_title">Velkomin(n) í SandFly</string>
+  <string name="sandfly_is_on">Kveikt er á SandFly</string>
+  <string name="sandfly_turn_off_description">SandFly les efni á skjánum þínum upphátt og breytir því hvernig þú flettir í tækinu þínu. Til að slökkva á því ýtirðu tvisvar á „Slökkva á SandFly“</string>
+  <string name="turn_off_sandfly">Slökkva á SandFly</string>
   <string name="tap_again_to_turn_off">Ýttu aftur til að slökkva</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly les efni á skjánum þínum upphátt og breytir því hvernig þú flettir í tækinu þínu. Veldu „Slökkva á SandFly“ eða ýttu tvisvar á eiginleikann ef þú vilt slökkva á honum.</string>
-  <string name="welcome_to_talkback_text">SandFly býður upp á raddsvörun svo þú getir notað tækið þitt án þess að horfa á skjáinn. SandFly getur gagnast fólki sem á erfitt með að sjá á skjáinn. \n\nEf þú vilt kveikja eða slökkva á SandFly í skyndi með hljóðstyrkstökkunum geturðu stillt flýtileið í SandFly-stillingum &gt; SandFly-flýtileið.\n\nÞegar kveikt er á SandFly er atriðið sem er í fókus á skjánum lesið upphátt.\n\nÞú ferð í næsta atriði með því að strjúka til hægri og í fyrra atriði með því að strjúka til vinstri.\n\nStrjúktu til hægri núna til að finna hnappinn til að fara áfram.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly býður upp á raddsvörun svo þú getir notað tækið þitt án þess að horfa á skjáinn. SandFly getur gagnast fólki sem á erfitt með að sjá á skjáinn. \n\nEf þú vilt kveikja eða slökkva á SandFly í skyndi með hljóðstyrkstökkunum geturðu stillt flýtileið með því að opna SandFly-stillingar og velja „SandFly-flýtileið“.\n\nÞegar kveikt er á SandFly er atriðið sem er í fókus á skjánum lesið upphátt.\n\nÞú ferð í næsta atriði með því að strjúka til hægri og í fyrra atriði með því að strjúka til vinstri.\n\nStrjúktu til hægri núna til að finna hnappinn til að fara áfram.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Strjúktu til hægri núna til að finna hnappinn „Áfram“</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly les efni á skjánum þínum upphátt og breytir því hvernig þú flettir í tækinu þínu. Veldu „Slökkva á SandFly“ eða ýttu tvisvar á eiginleikann ef þú vilt slökkva á honum.</string>
+  <string name="welcome_to_sandfly_text">SandFly býður upp á raddsvörun svo þú getir notað tækið þitt án þess að horfa á skjáinn. SandFly getur gagnast fólki sem á erfitt með að sjá á skjáinn. \n\nEf þú vilt kveikja eða slökkva á SandFly í skyndi með hljóðstyrkstökkunum geturðu stillt flýtileið í SandFly-stillingum &gt; SandFly-flýtileið.\n\nÞegar kveikt er á SandFly er atriðið sem er í fókus á skjánum lesið upphátt.\n\nÞú ferð í næsta atriði með því að strjúka til hægri og í fyrra atriði með því að strjúka til vinstri.\n\nStrjúktu til hægri núna til að finna hnappinn til að fara áfram.</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly býður upp á raddsvörun svo þú getir notað tækið þitt án þess að horfa á skjáinn. SandFly getur gagnast fólki sem á erfitt með að sjá á skjáinn. \n\nEf þú vilt kveikja eða slökkva á SandFly í skyndi með hljóðstyrkstökkunum geturðu stillt flýtileið með því að opna SandFly-stillingar og velja „SandFly-flýtileið“.\n\nÞegar kveikt er á SandFly er atriðið sem er í fókus á skjánum lesið upphátt.\n\nÞú ferð í næsta atriði með því að strjúka til hægri og í fyrra atriði með því að strjúka til vinstri.\n\nStrjúktu til hægri núna til að finna hnappinn til að fara áfram.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Strjúktu til hægri núna til að finna hnappinn „Áfram“</string>
   <string name="explore_by_touch_title">Dragðu fingurinn til að kanna</string>
   <string name="explore_by_touch_text">Þú getur einnig sett atriði í fókus með því að draga fingurinn yfir skjáinn.\n\nPrófaðu þetta núna með því að snerta skjáinn og draga í átt að neðra vinstra horninu þar til þú finnur hnappinn til að halda áfram.</string>
   <string name="scrolling_title">Flettu með því að strjúka upp eða niður með tveimur fingrum</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Ýttu á hnappinn til að hækka eða lækka hljóðstyrk á hlið tækisins.</string>
   <string name="adjusting_volume_tail">Þú heyrir nýjan hljóðstyrk aðgengis eftir nokkrar sekúndur.\n\nPrófaðu að stilla hljóðstyrk aðgengis núna.</string>
   <string name="menus_title">Notkun valmynda og stýringa</string>
-  <string name="menus_talkback_menu_text">Á SandFly-valmyndinni eru stillingar og stýringar sem þú gætir þurft að nota oft.\n\nOpnaðu SandFly-valmyndina með því að ýta á skjáinn með 3 fingrum.</string>
-  <string name="menus_talkback_menu_text_pre_r">Á SandFly-valmyndinni eru stillingar og stýringar sem þú gætir þurft að nota oft.\n\nOpnaðu SandFly-valmyndina með því að strjúka niður og svo til hægri.</string>
+  <string name="menus_sandfly_menu_text">Á SandFly-valmyndinni eru stillingar og stýringar sem þú gætir þurft að nota oft.\n\nOpnaðu SandFly-valmyndina með því að ýta á skjáinn með 3 fingrum.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Á SandFly-valmyndinni eru stillingar og stýringar sem þú gætir þurft að nota oft.\n\nOpnaðu SandFly-valmyndina með því að strjúka niður og svo til hægri.</string>
   <string name="menus_selector_text">Þessar flýtileiðir geta hjálpað þér að breyta stillingum með hraði, t.d. að leita eftir orðum frekar en stöfum eða breyta talhraða SandFly.\n\nStrjúktu til vinstri eða hægri með þremur fingrum til að breyta lesstýringunum á skjótan hátt.\n\nÞú getur sérsniðið SandFly-valmyndina og lesstýringarnar síðar í SandFly-stillingum.</string>
   <string name="menus_selector_text_pre_r">Þessar flýtileiðir geta hjálpað þér að breyta stillingum með hraði, t.d. að leita eftir orðum frekar en stöfum eða breyta talhraða SandFly.\n\nStrjúktu niður og svo upp til að breyta lesstýringunum á skjótan hátt.\n\nÞú getur sérsniðið SandFly-valmyndina og lesstýringarnar síðar í SandFly-stillingum.</string>
   <string name="all_set_title">Allt til reiðu!</string>
   <string name="all_set_text">Nú geturðu notað SandFly.\n\nHaltu áfram að kynna þér ný umfjöllunarefni núna eða skoðaðu þessar upplýsingar aftur hvenær sem er í SandFly-stillingum.</string>
-  <string name="talkback_tutorial_text">Strjúktu til hægri til að velja umfjöllunarefni. Til að bæta upplifunina skaltu kveikja á SandFly áður en þú byrjar.</string>
+  <string name="sandfly_tutorial_text">Strjúktu til hægri til að velja umfjöllunarefni. Til að bæta upplifunina skaltu kveikja á SandFly áður en þú byrjar.</string>
   <string name="basic_navigation_link_text">Einföld fletting</string>
   <string name="basic_navigation_link_subtext">Farðu á milli atriða, flettu, notaðu valmyndir og fleira</string>
   <string name="text_editing_link_text">Texta breytt</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Hnappur 3</string>
   <string name="button_4">Hnappur 4</string>
   <string name="activated_view">Kveikt %1$s</string>
-  <string name="talkback_inactive_title">Slökkt er á SandFly</string>
-  <string name="talkback_inactive_warning_message">Leiðsögnin virkar best ef kveikt er á SandFly. Þú getur breytt þessu í stillingunum.\n\nEf þú heldur áfram án þess að kveikja á SandFly mun hluti leiðsagnarinnar ekki virka sem skyldi.</string>
+  <string name="sandfly_inactive_title">Slökkt er á SandFly</string>
+  <string name="sandfly_inactive_warning_message">Leiðsögnin virkar best ef kveikt er á SandFly. Þú getur breytt þessu í stillingunum.\n\nEf þú heldur áfram án þess að kveikja á SandFly mun hluti leiðsagnarinnar ekki virka sem skyldi.</string>
   <string name="do_not_show_again_check_box">Ekki sýna þetta aftur</string>
-  <string name="talkback_inactive_warning_positive_button">Halda samt áfram</string>
-  <string name="talkback_inactive_go_to_settings_button">Opna stillingar</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Halda leiðsögn áfram</string>
-  <string name="talkback_inactive_exit_tutorial_button">Loka leiðsögn</string>
-  <string name="talkback_inactive_not_now_button">Ekki núna</string>
-  <string name="talkback_inactive_message_practice_gestures">Byrjaðu á því að kveikja á SandFly til að æfa bendingar</string>
-  <string name="talkback_inactive_message_image_description">Byrjaðu á því að kveikja á SandFly til að prófa að fá myndlýsingar</string>
-  <string name="talkback_inactive_close_tutorial_button">Loka leiðsögn</string>
+  <string name="sandfly_inactive_warning_positive_button">Halda samt áfram</string>
+  <string name="sandfly_inactive_go_to_settings_button">Opna stillingar</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Halda leiðsögn áfram</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Loka leiðsögn</string>
+  <string name="sandfly_inactive_not_now_button">Ekki núna</string>
+  <string name="sandfly_inactive_message_practice_gestures">Byrjaðu á því að kveikja á SandFly til að æfa bendingar</string>
+  <string name="sandfly_inactive_message_image_description">Byrjaðu á því að kveikja á SandFly til að prófa að fá myndlýsingar</string>
+  <string name="sandfly_inactive_close_tutorial_button">Loka leiðsögn</string>
   <string name="wear_training_welcome_paragraph">Þegar kveikt er á SandFly er atriðið sem er merkt á skjánum lesið upphátt.\n\nStroka til hægri fer í næsta atriði. Stroka til vinstri fer í fyrra atriði.\n\nStrjúktu til hægri núna til að finna næsta hnapp.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Strjúktu upp eða niður með %1$d fingrum.</string>
   <string name="wear_training_go_back_title">Til baka</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Strjúktu til hægri og svo upp</string>
   <string name="wear_training_volume_down_title">Lækka hljóðstyrk</string>
   <string name="wear_training_volume_down_text">Strjúktu til hægri og svo niður</string>
-  <string name="wear_training_open_talkback_menu_title">Opna SandFly-valmynd</string>
-  <string name="wear_training_open_talkback_menu_text">Til að opna stillingar og stýringar sem þú þarft e.t.v. að nota oft skaltu strjúka niður og síðan til hægri</string>
+  <string name="wear_training_open_sandfly_menu_title">Opna SandFly-valmynd</string>
+  <string name="wear_training_open_sandfly_menu_text">Til að opna stillingar og stýringar sem þú þarft e.t.v. að nota oft skaltu strjúka niður og síðan til hægri</string>
   <string name="wear_training_typing_title">Innsláttur</string>
   <string name="wear_training_typing_text1">Renndu fingrinum yfir lyklaborðið til að hefja innslátt. Lyftu fingrinum þegar þú heyrir stafinn sem þú vilt slá inn.</string>
   <string name="wear_training_typing_text2">Strjúktu niður frá efsta hluta skjásins með tveimur fingrum til að fela lyklaborðið og sjá textann sem þú hefur slegið inn.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Snjallflettihamur</string>
   <string name="summary_smart_browse_mode">Kveikir eða slekkur sjálfkrafa á flettiham út frá atriðinu sem þú ert á. Við þetta samstillist innsláttarfókus við fókus SandFly.</string>
   <string name="typing_echo_change_visual_feedback">Upplestur lykla vélbúnaðarlyklaborðs: %1$s</string>
-  <string name="talkback_turn_off_title">Slökkva á SandFly?</string>
-  <string name="talkback_turn_off_button">Slökkva</string>
-  <string name="talkback_keep_on_button">Hafa kveikt</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Slökkva á SandFly?</string>
+  <string name="sandfly_turn_off_button">Slökkva</string>
+  <string name="sandfly_keep_on_button">Hafa kveikt</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Loka</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Upplestrarvél</string>
     <string name="title_pref_system_tts_settings">Upplestrarstillingar kerfisins</string>
     <string name="title_selector_vertical_navigation">Lóðrétt fletting</string>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link_tts">SandFly-stillingar og síðan „Fletting“</string>
     <string name="shortcut_reserved_for_vibration_watch">Frátekið fyrir Vibration Watch undir „Bendingar“</string>
     <string name="speech_control_ask_text">Forritið getur lesið upp texta með SandFly-röddinni þinni. Þú getur breytt þessu undir Stillingar, Tal, Leyfa öðrum forritum að tala.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">Kveikt á SandFly. Haltu tveimur fingrum á skjánum í fimm sekúndur til að slökkva. Til að hætta að sýna þessi skilaboð skaltu slökkva á „SandFly-stillingar &gt; Hlé og slökkt &gt; Sýna leiðbeiningar um hvernig slökkt er á SandFly“.</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">Kveikt á SandFly. Haltu tveimur fingrum á skjánum í fimm sekúndur til að slökkva. Til að hætta að sýna þessi skilaboð skaltu slökkva á „SandFly-stillingar &gt; Hlé og slökkt &gt; Sýna leiðbeiningar um hvernig slökkt er á SandFly“.</string>
     <string name="tutorial_link">SandFly-stillingar &gt; Hjálp og ábendingar &gt; SandFly-leiðsögn</string>
     <string name="tutorial_link_tts">SandFly-stillingar, „Hjálp og ábendingar“ og síðan „SandFly-leiðsögn“</string>
   <string name="shortcut_add_to_clipboard">Bæta við klippiborð</string>

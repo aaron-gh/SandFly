@@ -28,7 +28,7 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
@@ -126,7 +126,7 @@ object SystemOverviewRedirect {
       {
         val active = recents(service)?.let { isOverviewShown(service, it) } == true
         if (!active) {
-          TalkBackService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
+          SandFlyService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
         }
       },
       UNCOVER_WAIT_MS,
@@ -249,7 +249,7 @@ object SystemOverviewRedirect {
   }
 
   private fun openIfSettled() {
-    val service = TalkBackService.getInstance()
+    val service = SandFlyService.getInstance()
     val recents = service?.let { recents(it) }
     if (
       service == null ||
@@ -282,7 +282,7 @@ object SystemOverviewRedirect {
     val now = SystemClock.uptimeMillis()
     if (now - shizukuMessageAt < SHIZUKU_MESSAGE_GAP_MS) return
     shizukuMessageAt = now
-    val talkBack = TalkBackService.getInstance() ?: return
+    val sandFly = SandFlyService.getInstance() ?: return
     val text =
       service.getString(
         when {
@@ -291,7 +291,7 @@ object SystemOverviewRedirect {
           else -> R.string.overview_shizuku_not_running
         }
       )
-    talkBack.feedbackReturner?.returnFeedback(
+    sandFly.feedbackReturner?.returnFeedback(
       EVENT_ID_UNTRACKED,
       Feedback.speech(
         text,

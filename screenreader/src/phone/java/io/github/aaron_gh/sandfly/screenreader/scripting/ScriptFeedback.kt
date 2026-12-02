@@ -55,7 +55,7 @@ import kotlin.math.roundToInt
 class ScriptFeedback(
   private val service: AccessibilityService,
   private val pipeline: Pipeline.FeedbackReturner,
-  private val resumeBacktalk: Runnable,
+  private val resumeSandFly: Runnable,
   val services: ScriptServices,
 ) {
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -205,7 +205,7 @@ class ScriptFeedback(
   }
 
   fun resume() {
-    mainHandler.post(resumeBacktalk)
+    mainHandler.post(resumeSandFly)
   }
 
   fun focus(node: AccessibilityNodeInfoCompat, done: (Boolean) -> Unit) = onMain {

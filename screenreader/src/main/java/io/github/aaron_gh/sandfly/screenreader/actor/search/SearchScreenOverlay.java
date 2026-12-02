@@ -18,10 +18,10 @@ package io.github.aaron_gh.sandfly.screenreader.actor.search;
 
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.CACHE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.RESTORE_ON_NEXT_WINDOW;
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.GESTURE_OR_KEYBOARD_ACTION_OVERLAY;
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.SELECTOR_ITEM_ACTION_OVERLAY;
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.SELECTOR_MENU_ITEM_OVERLAY_MULTI_FINGER;
-import static io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor.Type.SELECTOR_MENU_ITEM_OVERLAY_SINGLE_FINGER;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.GESTURE_OR_KEYBOARD_ACTION_OVERLAY;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.SELECTOR_ITEM_ACTION_OVERLAY;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.SELECTOR_MENU_ITEM_OVERLAY_MULTI_FINGER;
+import static io.github.aaron_gh.sandfly.screenreader.actor.SandFlyUIActor.Type.SELECTOR_MENU_ITEM_OVERLAY_SINGLE_FINGER;
 import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
@@ -58,16 +58,16 @@ import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.SearchState.MatchedNodeInfo;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher.MatchResult;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
-import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.utils.AccessibilityMessageFormat;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
@@ -138,7 +138,7 @@ public class SearchScreenOverlay implements SearchObserver {
       };
 
   /** The parent context. */
-  private final TalkBackService service;
+  private final SandFlyService service;
 
   // UI elements.
   private SearchScreenOverlayLayout overlayPanel;
@@ -221,9 +221,9 @@ public class SearchScreenOverlay implements SearchObserver {
    * @param labelManager the custom label manager
    */
   public SearchScreenOverlay(
-      TalkBackService service,
+      SandFlyService service,
       FocusFinder focusFinder,
-      TalkBackLabelManager labelManager,
+      SandFlyLabelManager labelManager,
       InputDeviceMonitor inputDeviceMonitor) {
     this.service = service;
     this.focusFinder = focusFinder;
@@ -844,18 +844,18 @@ public class SearchScreenOverlay implements SearchObserver {
       if (pipeline != null) {
         pipeline.returnFeedback(
             EVENT_ID_UNTRACKED,
-            Feedback.talkBackUI(
-                TalkBackUI.Action.NOT_SUPPORT, SELECTOR_MENU_ITEM_OVERLAY_SINGLE_FINGER));
+            Feedback.sandFlyUI(
+                SandFlyUI.Action.NOT_SUPPORT, SELECTOR_MENU_ITEM_OVERLAY_SINGLE_FINGER));
         pipeline.returnFeedback(
             EVENT_ID_UNTRACKED,
-            Feedback.talkBackUI(
-                TalkBackUI.Action.NOT_SUPPORT, SELECTOR_MENU_ITEM_OVERLAY_MULTI_FINGER));
+            Feedback.sandFlyUI(
+                SandFlyUI.Action.NOT_SUPPORT, SELECTOR_MENU_ITEM_OVERLAY_MULTI_FINGER));
         pipeline.returnFeedback(
             EVENT_ID_UNTRACKED,
-            Feedback.talkBackUI(TalkBackUI.Action.NOT_SUPPORT, SELECTOR_ITEM_ACTION_OVERLAY));
+            Feedback.sandFlyUI(SandFlyUI.Action.NOT_SUPPORT, SELECTOR_ITEM_ACTION_OVERLAY));
         pipeline.returnFeedback(
             EVENT_ID_UNTRACKED,
-            Feedback.talkBackUI(TalkBackUI.Action.NOT_SUPPORT, GESTURE_OR_KEYBOARD_ACTION_OVERLAY));
+            Feedback.sandFlyUI(SandFlyUI.Action.NOT_SUPPORT, GESTURE_OR_KEYBOARD_ACTION_OVERLAY));
       }
     }
 
@@ -939,16 +939,16 @@ public class SearchScreenOverlay implements SearchObserver {
     if (pipeline != null) {
       pipeline.returnFeedback(
           EVENT_ID_UNTRACKED,
-          Feedback.talkBackUI(TalkBackUI.Action.SUPPORT, SELECTOR_MENU_ITEM_OVERLAY_SINGLE_FINGER));
+          Feedback.sandFlyUI(SandFlyUI.Action.SUPPORT, SELECTOR_MENU_ITEM_OVERLAY_SINGLE_FINGER));
       pipeline.returnFeedback(
           EVENT_ID_UNTRACKED,
-          Feedback.talkBackUI(TalkBackUI.Action.SUPPORT, SELECTOR_MENU_ITEM_OVERLAY_MULTI_FINGER));
+          Feedback.sandFlyUI(SandFlyUI.Action.SUPPORT, SELECTOR_MENU_ITEM_OVERLAY_MULTI_FINGER));
       pipeline.returnFeedback(
           EVENT_ID_UNTRACKED,
-          Feedback.talkBackUI(TalkBackUI.Action.SUPPORT, SELECTOR_ITEM_ACTION_OVERLAY));
+          Feedback.sandFlyUI(SandFlyUI.Action.SUPPORT, SELECTOR_ITEM_ACTION_OVERLAY));
       pipeline.returnFeedback(
           EVENT_ID_UNTRACKED,
-          Feedback.talkBackUI(TalkBackUI.Action.SUPPORT, GESTURE_OR_KEYBOARD_ACTION_OVERLAY));
+          Feedback.sandFlyUI(SandFlyUI.Action.SUPPORT, GESTURE_OR_KEYBOARD_ACTION_OVERLAY));
     }
     if (overlayPanel == null) {
       return;

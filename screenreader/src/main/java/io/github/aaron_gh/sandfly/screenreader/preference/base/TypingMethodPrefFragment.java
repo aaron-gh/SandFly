@@ -33,12 +33,12 @@ import androidx.preference.Preference;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.utils.TalkBackSettingDialogUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.SandFlySettingDialogUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 
 /** Fragment to customize typing method. */
-public class TypingMethodPrefFragment extends TalkbackBaseFragment {
+public class TypingMethodPrefFragment extends SandFlyBaseFragment {
   private static final String TAG = "TypingMethodPrefFragment";
   private AccessibilitySuitePreferenceCategory typingMethodPrefCategory;
   private Context context;
@@ -127,7 +127,7 @@ public class TypingMethodPrefFragment extends TalkbackBaseFragment {
           // Inform user a reading control item is added to adjust the latency
           // dynamically.
           A11yAlertDialogWrapper dialog =
-              TalkBackSettingDialogUtils.createDialogForAddReadingControlItem(this, prefs, context);
+              SandFlySettingDialogUtils.createDialogForAddReadingControlItem(this, prefs, context);
           if (dialog != null) {
             dialog.show();
           }

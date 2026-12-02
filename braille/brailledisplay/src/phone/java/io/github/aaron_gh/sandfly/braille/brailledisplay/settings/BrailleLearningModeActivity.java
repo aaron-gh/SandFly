@@ -9,8 +9,8 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Connectioneer;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Connectioneer.AspectDisplayer;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 
@@ -78,7 +78,7 @@ public final class BrailleLearningModeActivity extends PreferencesActivity {
 
     /** Handles behavior when the display is disconnected. */
     private void handleOnDisplayStopped() {
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(
               getContext().getString(R.string.bd_learning_mode_no_display_found),
               AnnounceType.INTERRUPT);

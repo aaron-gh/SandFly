@@ -39,7 +39,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 
 /** Typing: the on-screen keyboard, keyboard echo, dictation and other ways to type. */
-public class TypingFragment extends TalkBackLatencyReductionPreferenceFragment {
+public class TypingFragment extends SandFlyLatencyReductionPreferenceFragment {
 
   /** Updates the dictionary items when a download ends. */
   private final Function2<WordLanguage, Boolean, Unit> dictionaryListener =

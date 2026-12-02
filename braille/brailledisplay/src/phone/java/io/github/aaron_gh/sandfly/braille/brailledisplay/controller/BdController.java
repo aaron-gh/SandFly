@@ -48,23 +48,23 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.DisplayerInter
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.PersistentStorage;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
-import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
 import io.github.aaron_gh.sandfly.braille.common.BraillePreferenceUtils;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
-import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForBrailleDisplay;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleDisplay;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleDisplay.CustomLabelAction;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay.CustomLabelAction;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
@@ -77,7 +77,7 @@ public class BdController implements Controller {
   private static final int ANNOUNCE_DELAY_MS =
       200; // Delay, so that it will not be replaced by edit box focus announcement.
   private final Context context;
-  private final TalkBackForBrailleDisplay talkBackForBrailleDisplay;
+  private final SandFlyForBrailleDisplay sandFlyForBrailleDisplay;
   private final BrailleImeProvider brailleImeProvider;
   private final FeedbackManager feedbackManager;
   private final OverlayDisplay overlayDisplay;
@@ -112,13 +112,13 @@ public class BdController implements Controller {
 
   public BdController(
       Context context,
-      TalkBackForBrailleDisplay talkBackForBrailleDisplay,
-      TalkBackForBrailleCommon talkBackForBrailleCommon,
+      SandFlyForBrailleDisplay sandFlyForBrailleDisplay,
+      SandFlyForBrailleCommon sandFlyForBrailleCommon,
       BrailleImeProvider brailleImeProvider) {
     this.context = context;
-    this.talkBackForBrailleDisplay = talkBackForBrailleDisplay;
+    this.sandFlyForBrailleDisplay = sandFlyForBrailleDisplay;
     this.brailleImeProvider = brailleImeProvider;
-    feedbackManager = new FeedbackManager(talkBackForBrailleCommon.getFeedBackController());
+    feedbackManager = new FeedbackManager(sandFlyForBrailleCommon.getFeedBackController());
     translatorManager = new TranslatorManager(context);
     cellsContentManager =
         new CellsContentManager(
@@ -153,7 +153,7 @@ public class BdController implements Controller {
     }
     feedbackManager.emitFeedback(FeedbackManager.Type.DISPLAY_CONNECTED);
     translatorManager.start();
-    talkBackForBrailleDisplay.switchInputMethodToBrailleKeyboard();
+    sandFlyForBrailleDisplay.switchInputMethodToBrailleKeyboard();
     this.displayer = displayer;
     overlayDisplay.start(displayer.getDeviceProperties().getNumTextCells());
     cellsContentManager.start(displayer.getDeviceProperties().getNumTextCells());
@@ -203,15 +203,15 @@ public class BdController implements Controller {
     if (DisplayKeyOverrides.NONE.equals(target)) {
       return;
     }
-    talkBackForBrailleDisplay.performAction(
+    sandFlyForBrailleDisplay.performAction(
         ScreenReaderAction.ACCESSIBILITY_FOCUS,
-        talkBackForBrailleDisplay.getAccessibilityFocusNode(false));
+        sandFlyForBrailleDisplay.getAccessibilityFocusNode(false));
     int assignedCommand = target == null ? -1 : DisplayKeyOverrides.commandOf(target);
     if (shouldResumeBrailleDisplay(
         assignedCommand >= 0 ? assignedCommand : brailleInputEvent.getCommand())) {
       BrailleDisplayAnalytics.getInstance(context).logChangeTypingMode(/* toPhysical= */ true);
       suspended.set(false);
-      BrailleCommonTalkBackSpeaker.getInstance()
+      BrailleCommonSandFlySpeaker.getInstance()
           .speak(
               context.getString(R.string.bd_switch_to_braille_hardware_message),
               ANNOUNCE_DELAY_MS,
@@ -238,7 +238,7 @@ public class BdController implements Controller {
       return;
     }
     String value = DisplayKeyOverrides.screenReaderValueOf(target);
-    if (value == null || !talkBackForBrailleDisplay.performCommand(value)) {
+    if (value == null || !sandFlyForBrailleDisplay.performCommand(value)) {
       feedbackManager.emitFeedback(FeedbackManager.Type.COMMAND_FAILED);
     }
   }
@@ -266,7 +266,7 @@ public class BdController implements Controller {
       overlayDisplay.shutdown();
       cellsContentManager.shutdown();
       displayer = null;
-      talkBackForBrailleDisplay.setVoiceFeedback(true);
+      sandFlyForBrailleDisplay.setVoiceFeedback(true);
       if (isBrailleKeyboardActivated()) {
         getBrailleImeForBrailleDisplay().onBrailleDisplayDisconnected();
       }
@@ -321,7 +321,7 @@ public class BdController implements Controller {
     if (hidden == screenKeyboardHidden) {
       return;
     }
-    AccessibilityService service = talkBackForBrailleDisplay.getAccessibilityService();
+    AccessibilityService service = sandFlyForBrailleDisplay.getAccessibilityService();
     if (service == null) {
       return;
     }
@@ -374,7 +374,7 @@ public class BdController implements Controller {
     String feedback =
         context.getString(
             isEnable ? R.string.bd_turn_braille_display_on : R.string.bd_turn_braille_display_off);
-    BrailleCommonTalkBackSpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+    BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
   }
 
   /** Toggles braille contracted mode. */
@@ -398,7 +398,7 @@ public class BdController implements Controller {
             newContractedMode
                 ? R.string.bd_switch_to_contracted
                 : R.string.bd_switch_to_uncontracted);
-    BrailleCommonTalkBackSpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+    BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
     displayTimedMessage(feedback);
   }
 
@@ -422,7 +422,7 @@ public class BdController implements Controller {
             newOnScreenOverlayEnabled
                 ? R.string.bd_turn_braille_on_screen_overlay_on
                 : R.string.bd_turn_braille_on_screen_overlay_off);
-    BrailleCommonTalkBackSpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+    BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
     displayTimedMessage(feedback);
   }
 
@@ -448,7 +448,7 @@ public class BdController implements Controller {
 
   private void putAccessibilityFocusOnInputFocus() {
     AccessibilityNodeInfoCompat node =
-        talkBackForBrailleDisplay
+        sandFlyForBrailleDisplay
             .createFocusFinder()
             .findFocusCompat(AccessibilityNodeInfo.FOCUS_INPUT);
     if (node != null) {
@@ -491,7 +491,7 @@ public class BdController implements Controller {
 
   /** Whether any keyboard is onscreen. */
   public boolean isOnscreenKeyboardActive() {
-    return talkBackForBrailleDisplay.isOnscreenKeyboardActive();
+    return sandFlyForBrailleDisplay.isOnscreenKeyboardActive();
   }
 
   private void showMirroredText(CharSequence text) {
@@ -526,7 +526,7 @@ public class BdController implements Controller {
             if (!isSomeBrailleCommandUnavailableDialogShowing()) {
               someBrailleCommandUnavailableDialog =
                   BraillePreferenceUtils.createDontShowAgainDialog(
-                      talkBackForBrailleDisplay.getAccessibilityService(),
+                      sandFlyForBrailleDisplay.getAccessibilityService(),
                       context.getString(
                           R.string.bd_notify_navigation_commands_unavailable_dialog_title),
                       context.getString(
@@ -605,11 +605,11 @@ public class BdController implements Controller {
   /** Behavior for modes: focus. */
   public class BehaviorFocus {
     public AccessibilityNodeInfoCompat getAccessibilityFocusNode(boolean fallbackOnRoot) {
-      return talkBackForBrailleDisplay.getAccessibilityFocusNode(fallbackOnRoot);
+      return sandFlyForBrailleDisplay.getAccessibilityFocusNode(fallbackOnRoot);
     }
 
     public FocusFinder createFocusFinder() {
-      return talkBackForBrailleDisplay.createFocusFinder();
+      return sandFlyForBrailleDisplay.createFocusFinder();
     }
 
     /** Can perform braille key events without keyboard open. */
@@ -626,22 +626,22 @@ public class BdController implements Controller {
 
     /** Returns whether browse mode is enabled. */
     public boolean isBrowseMode() {
-      return talkBackForBrailleDisplay.isBrowseMode();
+      return sandFlyForBrailleDisplay.isBrowseMode();
     }
 
     /** Returns whether browse mode flag is enabled. */
     public boolean isBrowseModeFlagEnabled() {
-      return talkBackForBrailleDisplay.isBrowseModeFlagEnabled();
+      return sandFlyForBrailleDisplay.isBrowseModeFlagEnabled();
     }
 
     /** Launches TalkBack keyboard settings. */
-    public void launchTalkBackKeyboardSettings() {
-      talkBackForBrailleDisplay.launchTalkBackKeyboardSettings();
+    public void launchSandFlyKeyboardSettings() {
+      sandFlyForBrailleDisplay.launchSandFlyKeyboardSettings();
     }
 
     /** Returns whether table navigation is enabled. */
     public boolean isTableNavigationEnabled() {
-      return talkBackForBrailleDisplay.isTableNavigationEnabled();
+      return sandFlyForBrailleDisplay.isTableNavigationEnabled();
     }
   }
 
@@ -660,13 +660,13 @@ public class BdController implements Controller {
 
     /** Returns on-screen keyboard name. */
     public CharSequence getOnScreenKeyboardName() {
-      return talkBackForBrailleDisplay.getOnScreenKeyboardName();
+      return sandFlyForBrailleDisplay.getOnScreenKeyboardName();
     }
 
     /** Switch the input method to braille keyboard. */
     public boolean switchInputMethodToBrailleKeyboard() {
       return !BrailleCommonUtils.isBrailleKeyboardDefault(context)
-          && talkBackForBrailleDisplay.switchInputMethodToBrailleKeyboard();
+          && sandFlyForBrailleDisplay.switchInputMethodToBrailleKeyboard();
     }
 
     /** Whether Braille keyboard is open. */
@@ -716,7 +716,7 @@ public class BdController implements Controller {
         return getBrailleImeForBrailleDisplay().performImeAction(BrailleImeAction.SWITCH_KEYBOARD);
       } else if (isOnscreenKeyboardActive()) {
         // Don't switch keyboards when closed. It's the system norm.
-        return talkBackForBrailleDisplay.switchToNextInputMethod();
+        return sandFlyForBrailleDisplay.switchToNextInputMethod();
       }
       return false;
     }
@@ -744,22 +744,22 @@ public class BdController implements Controller {
 
     /** Returns whether a label can be added for this {@param AccessibilityNodeInfoCompat}. */
     public boolean supportsLabel(AccessibilityNodeInfoCompat node) {
-      return talkBackForBrailleDisplay.supportsLabel(node);
+      return sandFlyForBrailleDisplay.supportsLabel(node);
     }
 
     /** Gets a defined custom label for this {@param AccessibilityNodeInfoCompat}. */
     public CharSequence getCustomLabelText(AccessibilityNodeInfoCompat node) {
-      return talkBackForBrailleDisplay.getCustomLabelText(node);
+      return sandFlyForBrailleDisplay.getCustomLabelText(node);
     }
 
     /** Gets the custom label that replaces the text of the node, or null. */
     public CharSequence getReplacingLabelText(AccessibilityNodeInfoCompat node) {
-      return talkBackForBrailleDisplay.getReplacingLabelText(node);
+      return sandFlyForBrailleDisplay.getReplacingLabelText(node);
     }
 
     /** Returns whether {@param AccessibilityNodeInfoCompat node} needs a label. */
     public boolean needsLabel(AccessibilityNodeInfoCompat node) {
-      return talkBackForBrailleDisplay.needsLabel(node);
+      return sandFlyForBrailleDisplay.needsLabel(node);
     }
 
     /**
@@ -767,27 +767,27 @@ public class BdController implements Controller {
      * label.
      */
     public boolean showLabelDialog(CustomLabelAction action, AccessibilityNodeInfoCompat node) {
-      return talkBackForBrailleDisplay.showLabelDialog(action, node);
+      return sandFlyForBrailleDisplay.showLabelDialog(action, node);
     }
 
     /** Returns the collection state. */
     public CollectionState getCollectionState() {
-      return talkBackForBrailleDisplay.getCollectionState();
+      return sandFlyForBrailleDisplay.getCollectionState();
     }
   }
 
   /** Behavior for modes: screen reader. */
   public class BehaviorScreenReader {
     public boolean performAction(ScreenReaderAction action, Object... args) {
-      return talkBackForBrailleDisplay.performAction(action, args);
+      return sandFlyForBrailleDisplay.performAction(action, args);
     }
 
     public boolean getVoiceFeedbackEnabled() {
-      return talkBackForBrailleDisplay.getVoiceFeedbackEnabled();
+      return sandFlyForBrailleDisplay.getVoiceFeedbackEnabled();
     }
 
     public AccessibilityService getAccessibilityService() {
-      return talkBackForBrailleDisplay.getAccessibilityService();
+      return sandFlyForBrailleDisplay.getAccessibilityService();
     }
   }
 
@@ -812,7 +812,7 @@ public class BdController implements Controller {
       if (cellsContentManager.panUp()) {
         return true;
       }
-      return talkBackForBrailleDisplay.performAction(ScreenReaderAction.PREVIOUS_ITEM);
+      return sandFlyForBrailleDisplay.performAction(ScreenReaderAction.PREVIOUS_ITEM);
     }
 
     private boolean handlePanDown(boolean isAutoScrollEnable) {
@@ -822,7 +822,7 @@ public class BdController implements Controller {
       if (isAutoScrollEnable && isOnscreenKeyboardActive()) {
         return false;
       }
-      return talkBackForBrailleDisplay.performAction(ScreenReaderAction.NEXT_ITEM);
+      return sandFlyForBrailleDisplay.performAction(ScreenReaderAction.NEXT_ITEM);
     }
   }
 

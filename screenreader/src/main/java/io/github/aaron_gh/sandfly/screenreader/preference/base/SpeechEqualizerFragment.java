@@ -70,7 +70,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * are hidden while it has none of its own. Saved presets are shared by SandFly default and every voice
  * profile.
  */
-public class SpeechEqualizerFragment extends TalkbackBaseFragment {
+public class SpeechEqualizerFragment extends SandFlyBaseFragment {
 
   /** The ID of the profile whose equalizer to show, or empty for SandFly default. */
   static final String ARG_PROFILE_ID = "profile_id";

@@ -34,7 +34,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.TwoStatePreference;
-import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity.SandFlySubSettings;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher;
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles;
@@ -61,9 +61,9 @@ import java.util.List;
 import kotlin.Unit;
 
 /** Panel holding a set of shortcut preferences. Recreated when preset value changes. */
-public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragment
+public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragment
     implements SettingsSearch.FoundKey {
-  private static final String TAG = "TalkBackGestureShortcutPreferenceFragment";
+  private static final String TAG = "SandFlyGestureShortcutPreferenceFragment";
 
   /** Preferences managed by this activity. */
   private SharedPreferences prefs;
@@ -85,7 +85,7 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
             return Unit.INSTANCE;
           });
 
-  public TalkBackGestureShortcutPreferenceFragment() {
+  public SandFlyGestureShortcutPreferenceFragment() {
     super(R.xml.gesture_preferences);
   }
 

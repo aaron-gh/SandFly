@@ -20,13 +20,13 @@ import android.accessibilityservice.AccessibilityService;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
-import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForTalkBack;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForSandFly;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForBrailleDisplay;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
-import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay;
 
 /** Stub class for the build that doesn't include Braille display. */
-public class BrailleDisplay implements BrailleDisplayForTalkBack, BrailleDisplayForBrailleIme {
+public class BrailleDisplay implements BrailleDisplayForSandFly, BrailleDisplayForBrailleIme {
 
   /** Provides BrailleIme callbacks for BrailleDisplay. */
   public interface BrailleImeProvider {
@@ -35,8 +35,8 @@ public class BrailleDisplay implements BrailleDisplayForTalkBack, BrailleDisplay
 
   public BrailleDisplay(
       AccessibilityService accessibilityService,
-      TalkBackForBrailleDisplay talkBackForBrailleDisplay,
-      TalkBackForBrailleCommon talkBackForBrailleCommon,
+      SandFlyForBrailleDisplay sandFlyForBrailleDisplay,
+      SandFlyForBrailleCommon sandFlyForBrailleCommon,
       BrailleImeProvider brailleImeProvider) {}
 
   @Override

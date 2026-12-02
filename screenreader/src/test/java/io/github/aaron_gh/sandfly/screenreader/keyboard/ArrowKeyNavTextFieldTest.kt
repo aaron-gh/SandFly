@@ -142,7 +142,7 @@ class ArrowKeyNavTextFieldTest {
         null,
         null,
       ) {
-        override fun interruptByKeyCombo(performedAction: TalkBackPhysicalKeyboardShortcut) {}
+        override fun interruptByKeyCombo(performedAction: SandFlyPhysicalKeyboardShortcut) {}
       }
     val manager = KeyComboManager.create(context)
     manager.onServiceStateChanged(ServiceStateListener.SERVICE_STATE_ACTIVE)

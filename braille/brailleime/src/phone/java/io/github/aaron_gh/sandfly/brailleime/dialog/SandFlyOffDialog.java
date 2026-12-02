@@ -25,7 +25,7 @@ import io.github.aaron_gh.sandfly.utils.KeyboardUtils;
 import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 
 /** An error dialog which shows when the keyboard is raised while TalkBack is off. */
-public class TalkBackOffDialog extends ViewAttachedDialog {
+public class SandFlyOffDialog extends ViewAttachedDialog {
 
   /** A callback to notify {@link BrailleIme}. */
   public interface Callback {
@@ -38,7 +38,7 @@ public class TalkBackOffDialog extends ViewAttachedDialog {
   private final Context context;
   private final Callback callback;
 
-  public TalkBackOffDialog(Context context, Callback callback) {
+  public SandFlyOffDialog(Context context, Callback callback) {
     this.context = context;
     this.callback = callback;
   }
@@ -47,10 +47,10 @@ public class TalkBackOffDialog extends ViewAttachedDialog {
   protected Dialog makeDialog() {
     AlertDialog.Builder dialogBuilder =
         MaterialComponentUtils.alertDialogBuilder(context)
-            .setTitle(R.string.talkback_off_dialog_title)
-            .setMessage(R.string.talkback_off_or_suspend_dialog_message)
+            .setTitle(R.string.sandfly_off_dialog_title)
+            .setMessage(R.string.sandfly_off_or_suspend_dialog_message)
             .setPositiveButton(
-                R.string.talkback_off_dialog_positive_button,
+                R.string.sandfly_off_dialog_positive_button,
                 (dialogInterface, i) -> callback.onLaunchSettings())
             .setOnCancelListener(dialogInterface -> callback.onSwitchToNextIme());
     if (KeyboardUtils.areMultipleImesEnabled(context)) {

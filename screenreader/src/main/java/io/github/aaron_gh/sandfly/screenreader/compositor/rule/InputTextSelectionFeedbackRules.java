@@ -79,7 +79,7 @@ public final class InputTextSelectionFeedbackRules {
 
   /**
    * Adds the feedback rules to the provided event feedback rules map. So {@link
-   * TalkBackFeedbackProvider} can provide the event feedback by the rules.
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
    *
    * @param eventFeedbackRules the event feedback rules
    * @param context the parent context
@@ -131,7 +131,7 @@ public final class InputTextSelectionFeedbackRules {
     Optional<CharSequence> phoneticInPlaceOfLetter =
         (event != null && PerformActionUtils.isCharacterMoveAt(event.getEventTime()))
             ? processorPhoneticLetters.getPhoneticInPlaceOfLetter(
-                PackageManagerUtils.isTalkBackPackage(event.getPackageName()),
+                PackageManagerUtils.isSandFlyPackage(event.getPackageName()),
                 traversedText,
                 /* typing= */ false)
             : Optional.empty();
@@ -274,7 +274,7 @@ public final class InputTextSelectionFeedbackRules {
     Optional<CharSequence> phoneticInPlaceOfLetter =
         (event != null && AccessibilityEventUtils.isCharacterTraversalEvent(event))
             ? processorPhoneticLetters.getPhoneticInPlaceOfLetter(
-                PackageManagerUtils.isTalkBackPackage(event.getPackageName()),
+                PackageManagerUtils.isSandFlyPackage(event.getPackageName()),
                 traversedText,
                 /* typing= */ false)
             : Optional.empty();

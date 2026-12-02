@@ -25,8 +25,8 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.TwoStatePreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
-import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
@@ -38,7 +38,7 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Panel holding the verbosity preferences: what is spoken for items, text and screen changes. */
-public class VerbosityPrefFragment extends TalkbackBaseFragment {
+public class VerbosityPrefFragment extends SandFlyBaseFragment {
   private static final String TAG = "VerbosityPrefFragment";
 
   private SharedPreferences preferences;
@@ -165,13 +165,13 @@ public class VerbosityPrefFragment extends TalkbackBaseFragment {
     if (tellTimePreference != null) {
       tellTimePreference.setOnPreferenceClickListener(
           preference -> {
-            TalkBackService service = TalkBackService.getInstance();
+            SandFlyService service = SandFlyService.getInstance();
             if (service != null) {
               service
                   .getAnalytics()
                   .onManuallyChangeSetting(
                       getString(R.string.pref_speak_time_key),
-                      TalkBackAnalytics.TYPE_PREFERENCE_SETTING);
+                      SandFlyAnalytics.TYPE_PREFERENCE_SETTING);
             }
             return false;
           });

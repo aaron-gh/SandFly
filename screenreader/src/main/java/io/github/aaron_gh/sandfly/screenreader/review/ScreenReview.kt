@@ -38,8 +38,8 @@ import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
-import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut as Key
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut as Key
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
@@ -119,7 +119,7 @@ class ScreenReview(
   }
 
   /** Runs a screen review keyboard action. Returns false for actions it doesn't have. */
-  fun perform(action: TalkBackPhysicalKeyboardShortcut): Boolean {
+  fun perform(action: SandFlyPhysicalKeyboardShortcut): Boolean {
     when (action) {
       Key.REVIEW_PREVIOUS_LINE -> move(Spoken.LINE, forward = false) { it.moveLine(-1) }
       Key.REVIEW_CURRENT_LINE -> speakCurrent(Spoken.LINE)

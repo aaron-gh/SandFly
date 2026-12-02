@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Коли SandFly увімкнено, озвучуються голосові підказки, щоб можна було користуватися пристроєм, не дивлячись на екран. Це корисно для незрячих і людей із поганим зором.\n\nЯк користуватися функцією SandFly\n• Проводьте пальцем по екрану вліво або вправо, щоб переходити між об’єктами\n• Двічі торкніться екрана, щоб активувати об’єкт\n• Проводьте двома пальцями, щоб прокручувати екран\n\nЯк вимкнути SandFly\n• Натисніть перемикач. З’явиться контур. Двічі торкніться перемикача.\n• У повідомленні для підтвердження виберіть OK. Потім ще двічі натисніть OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Якщо функцію SandFly увімкнено, вона надає голосові підказки, щоб ви могли користуватися пристроєм, не дивлячись на екран. Це корисно в умовах поганої видимості або для людей із вадами зору.<br><br><b>Як користуватися функцією SandFly</b><br>• Щоб переходити між об’єктами, проведіть пальцем по екрану вліво чи вправо<br>• Щоб активувати об’єкт, двічі торкніться екрана<br>• Щоб прокрутити екран, проведіть по ньому двома пальцями<br><b>Як вимкнути SandFly</b><br>1. У налаштуваннях натисніть <b>Використовувати SandFly</b>. З’явиться контур. Двічі торкніться його.<br>2. У повідомленні для підтвердження натисніть <b>Зупинити</b>. З’явиться контур. Двічі торкніться його.]]></string>
-  <string name="talkback_service_summary">Використовуйте програму зчитування з екрана, щоб слухати опис об’єктів на ньому</string>
-  <string name="talkback_preferences_title">Налаштування SandFly</string>
+  <string name="sandfly_service_description">Коли SandFly увімкнено, озвучуються голосові підказки, щоб можна було користуватися пристроєм, не дивлячись на екран. Це корисно для незрячих і людей із поганим зором.\n\nЯк користуватися функцією SandFly\n• Проводьте пальцем по екрану вліво або вправо, щоб переходити між об’єктами\n• Двічі торкніться екрана, щоб активувати об’єкт\n• Проводьте двома пальцями, щоб прокручувати екран\n\nЯк вимкнути SandFly\n• Натисніть перемикач. З’явиться контур. Двічі торкніться перемикача.\n• У повідомленні для підтвердження виберіть OK. Потім ще двічі натисніть OK.</string>
+  <string name="sandfly_service_html_description"><![CDATA[Якщо функцію SandFly увімкнено, вона надає голосові підказки, щоб ви могли користуватися пристроєм, не дивлячись на екран. Це корисно в умовах поганої видимості або для людей із вадами зору.<br><br><b>Як користуватися функцією SandFly</b><br>• Щоб переходити між об’єктами, проведіть пальцем по екрану вліво чи вправо<br>• Щоб активувати об’єкт, двічі торкніться екрана<br>• Щоб прокрутити екран, проведіть по ньому двома пальцями<br><b>Як вимкнути SandFly</b><br>1. У налаштуваннях натисніть <b>Використовувати SandFly</b>. З’явиться контур. Двічі торкніться його.<br>2. У повідомленні для підтвердження натисніть <b>Зупинити</b>. З’явиться контур. Двічі торкніться його.]]></string>
+  <string name="sandfly_service_summary">Використовуйте програму зчитування з екрана, щоб слухати опис об’єктів на ньому</string>
+  <string name="sandfly_preferences_title">Налаштування SandFly</string>
   <string name="tts_preferences_title">Синтез мовлення</string>
   <string name="language_options">Мови</string>
   <string name="spoken_language">Мова голосових підказок</string>
   <string name="actions">Дії</string>
   <string name="system_actions">Системні дії</string>
-  <string name="talkback_preferences_subtitle">Версія %1$s</string>
+  <string name="sandfly_preferences_subtitle">Версія %1$s</string>
   <string name="label_manager_summary_title">Керуйте спеціальними мітками</string>
   <string name="label_manager_package_title">Керування мітками додатка %1$s</string>
   <string name="manage_label">Керувати міткою</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">Розширені налаштування</string>
   <string name="title_pref_show_exit_watermark">Відображати вказівки з вимкнення SandFly</string>
   <string name="summary_pref_show_exit_watermark">Коли SandFly вмикається, показується, як його вимкнути</string>
-  <string name="talkback_exit_watermark_text">SandFly увімкнено. Щоб вимкнути цю функцію, утримуйте 2 пальці на екрані протягом 5 секунд. Щоб припинити показ цього повідомлення, відкрийте меню SandFly, торкнувшись екрана трьома пальцями.</string>
-  <string name="talkback_exit_watermark_hint_text">На екрані відображається банер, який указує, що функцію SandFly увімкнено. Щоб вимкнути SandFly, утримуйте 2 пальці на екрані протягом 5 секунд. Щоб закрити цей банер, перейдіть у налаштування SandFly.</string>
+  <string name="sandfly_exit_watermark_text">SandFly увімкнено. Щоб вимкнути цю функцію, утримуйте 2 пальці на екрані протягом 5 секунд. Щоб припинити показ цього повідомлення, відкрийте меню SandFly, торкнувшись екрана трьома пальцями.</string>
+  <string name="sandfly_exit_watermark_hint_text">На екрані відображається банер, який указує, що функцію SandFly увімкнено. Щоб вимкнути SandFly, утримуйте 2 пальці на екрані протягом 5 секунд. Щоб закрити цей банер, перейдіть у налаштування SandFly.</string>
   <string name="reset_gesture_settings_title">Скинути налаштування жестів</string>
   <string name="one_finger_gestures_title">Жести одним пальцем</string>
   <string name="one_finger_back_forth_gestures_title">Жести одним пальцем уперед і назад</string>
@@ -183,12 +183,12 @@
   <string name="keycombo_menu_other_show_link_list">Показати список посилань</string>
   <string name="keycombo_menu_other_show_control_list">Показати список елементів керування</string>
   <string name="keycombo_menu_other_show_table_list">Показати список таблиць</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Показати меню SandFly</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">Показати меню SandFly</string>
   <string name="keycombo_menu_other_custom_actions">Показати дії</string>
   <string name="keycombo_menu_other_language_options">Показати встановлені мови</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Скопіювати останню озвучену фразу</string>
   <string name="keycombo_menu_other_open_tts_settings">Відкрити налаштування синтезу мовлення</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Відкрити налаштування SandFly</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">Відкрити налаштування SandFly</string>
   <string name="keycombo_menu_other_report_issue">Надіслати відгук</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Перемикання озвучення натиснених клавіш</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Показати список комбінацій клавіш</string>
@@ -287,7 +287,7 @@
   <string name="pref_node_desc_order_title">Порядок відомостей про елемент</string>
   <string name="pref_time_feedback_format_title">Формат часу</string>
   <string name="title_pref_latency_reduction">Зменшити затримку</string>
-  <string name="talkback_latency_reduction_summary">Зробіть так, щоб SandFly реагував швидше після дотику до екрана</string>
+  <string name="sandfly_latency_reduction_summary">Зробіть так, щоб SandFly реагував швидше після дотику до екрана</string>
   <string name="summary_pref_intonation">Відтворювати видалені літери голосом із вищим тоном</string>
   <string name="title_pref_brailledisplay">Брайлівський дисплей</string>
   <string name="title_pref_brailleime">Брайлівська клавіатура</string>
@@ -315,8 +315,8 @@
   <string name="title_pref_touch_explore_timeout">Затримка виділення під час введення тексту</string>
   <string name="message_pref_touch_explore_latency">Менша затримка змушує SandFly говорити швидше після того, як ви торкнетеся клавіатури.\n\nВиберіть затримку</string>
   <string name="title_pref_touch_focus_timeout">Затримка виділення</string>
-  <string name="title_pref_talkback_gesture_detection">Розпізнавати жести в SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Щоб активувати це налаштування, вимкніть і знову ввімкніть SandFly.</string>
+  <string name="title_pref_sandfly_gesture_detection">Розпізнавати жести в SandFly</string>
+  <string name="toast_pref_sandfly_gesture_detection">Щоб активувати це налаштування, вимкніть і знову ввімкніть SandFly.</string>
   <string name="title_pref_auto_image_captioning">Автоматичні описи</string>
   <string name="title_pref_gemini_settings">Налаштування Gemini</string>
   <string name="title_pref_gemini_enabled">Голосові команди Gemini</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_notifications">Сповіщення</string>
   <string name="shortcut_quick_settings">Швидкі налаштування</string>
   <string name="shortcut_show_custom_actions">Власні дії</string>
-  <string name="shortcut_talkback_breakout">Відкрити меню SandFly</string>
+  <string name="shortcut_sandfly_breakout">Відкрити меню SandFly</string>
   <string name="shortcut_pause_or_resume_feedback">Призупинити або відновити озвучення</string>
   <string name="shortcut_toggle_voice_feedback">Увімкнути або вимкнути мовлення</string>
   <string name="shortcut_read_from_top">Читати від початку</string>
@@ -396,10 +396,10 @@
   <string name="shortcut_perform_click_action">Активувати</string>
   <string name="shortcut_perform_double_click_action">Двічі натиснути</string>
   <string name="shortcut_perform_long_click_action">Натиснути й утримувати</string>
-  <string name="talkback_menu_title">Меню SandFly</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">Інші опції меню стануть доступними, коли ви налаштуєте або розблокуєте пристрій</string>
-  <string name="talkback_menu_title_content_description">Меню SandFly. Проведіть пальцем по екрану вправо, щоб переглянути опції в меню SandFly.\n\nЩоб повернутися до навчального посібника, проведіть двома пальцями вліво або вправо від краю екрана.</string>
+  <string name="sandfly_menu_title">Меню SandFly</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">Інші опції меню стануть доступними, коли ви налаштуєте або розблокуєте пристрій</string>
+  <string name="sandfly_menu_title_content_description">Меню SandFly. Проведіть пальцем по екрану вправо, щоб переглянути опції в меню SandFly.\n\nЩоб повернутися до навчального посібника, проведіть двома пальцями вліво або вправо від краю екрана.</string>
   <string name="shortcut_show_language_options">Змінити мову озвучення</string>
   <string name="shortcut_select_next_setting">Наступний елемент керування читанням</string>
   <string name="shortcut_select_previous_setting">Попередній елемент керування читанням</string>
@@ -477,7 +477,7 @@
   <string name="title_show_screen_search">Пошук на екрані</string>
   <string name="title_show_voice_commands">Голосові команди</string>
   <string name="title_show_keyboard_shortcuts">Комбінації клавіш</string>
-  <string name="talkback_show_talkback_settings">Налаштування SandFly</string>
+  <string name="sandfly_show_sandfly_settings">Налаштування SandFly</string>
   <string name="title_show_braille_display_settings">Налаштування брайлівського дисплея</string>
   <string name="title_granularity_default">Навігація за умовчанням</string>
   <string name="title_action_dismiss">Закрити</string>
@@ -504,7 +504,7 @@
   <string name="summary_show_hide_screen">Вимкнути екран. Люди навколо не бачитимуть, що на ньому відображається. Потім його потрібно буде знову ввімкнути.</string>
   <string name="summary_control_speak_time">Укажіть, чи потрібно озвучувати час, коли ви вмикаєте екран</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Відкрити список комбінацій клавіш</string>
-  <string name="summary_talkback_preferences">Відкрити налаштування SandFly</string>
+  <string name="summary_sandfly_preferences">Відкрити налаштування SandFly</string>
   <string name="summary_braile_display_preferences">Відкрити налаштування брайлівського дисплея</string>
   <string name="summary_system_actions">Перейти до всіх додатків і швидких налаштувань</string>
   <string name="summary_tts_settings">Відкрити налаштування синтезу мовлення</string>
@@ -778,7 +778,7 @@
   <string name="message_pref_touch_focus_latency">Менша затримка змушує SandFly говорити швидше після того, як ви торкаєтеся екрана</string>
   <string name="message_pref_typing_method_prefix">Щоб мінімізувати затримку виділення під час введення тексту, виберіть \"Утримувати будь-яку клавішу й відпустити її\"</string>
   <string name="message_pref_typing_method_postfix">Ви також можете будь-коли почати використовувати роздільне натискання, щоб вводити текст. Для цього утримуйте один палець на будь-якій клавіші, а іншим пальцем торкніться екрана.</string>
-  <string name="title_pref_talkback_speech_rate">Темп мовлення</string>
+  <string name="title_pref_sandfly_speech_rate">Темп мовлення</string>
   <string name="title_pref_selector_adjustable_widget_slider">Налаштуйте повзунок</string>
   <string name="title_pref_selector_typo_granularity">Перевірка правопису</string>
   <string name="hint_no_typo_found">Помилок не знайдено.</string>
@@ -819,8 +819,8 @@
   <string name="screen_search_hint_type_search_links">Пошук посилань</string>
   <string name="screen_search_hint_type_search_controls">Елементи керування пошуком</string>
   <string name="screen_search_hint_type_search_tables">Пошук таблиць</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Канал сповіщень SandFly</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">Канал сповіщень SandFly</string>
   <string name="speech_pitch_maximum">Найвища висота тону мовлення</string>
   <string name="speech_pitch_minimum">Найнижча висота тону мовлення</string>
   <string name="reset_speech_rate_and_pitch">Скинути швидкість і тон мовлення</string>
@@ -860,12 +860,12 @@
   <string name="tv_training_remote_step_summary">За допомогою круглої кнопки зі стрілками вгорі пульта дистанційного керування переходьте між об’єктами на екрані. Щоб виділити об’єкт, натисніть посередині кнопки зі стрілками вгорі пульта дистанційного керування.\n\nУ другому рядку ліворуч розташована кнопка \"Назад\". Праворуч розміщено кнопку виклику Асистента.\n\nУ третьому рядку ліворуч ви знайдете кнопку головного екрана. Праворуч розташована кнопка вимкнення звуку.\n\nУ четвертому рядку ліворуч – кнопка швидкого виклику YouTube. Праворуч розміщено кнопку швидкого виклику Netflix.\n\nУ нижньому рядку є дві маленькі кнопки: ліва – це кнопка живлення, а права відкриває меню входів для телевізора.\n\nПраворуч на пульті розташовані кнопки гучності.\n\nНатисніть \"Вибрати\", щоб продовжити.</string>
   <string name="tv_training_shortcut_step_title">Комбінація клавіш для виклику SandFly</string>
   <string name="tv_training_shortcut_step_summary">Щоб швидко викликати функцію SandFly, одночасно натисніть кнопки вниз і назад та утримуйте їх протягом 3 секунд. Так можна ввімкнути або вимкнути SandFly.\n\nВи також можете скористатися цією швидкою командою в налаштуваннях телевізора.\n\nНатисніть \"Вибрати\", щоб продовжити.</string>
-  <string name="new_feature_in_talkback_title">Нові функції в SandFly</string>
+  <string name="new_feature_in_sandfly_title">Нові функції в SandFly</string>
   <string name="exit_tutorial_title">Завершити перегляд?</string>
   <string name="exit_tutorial_content">Ви зможете будь-коли повернутися до навчального посібника в налаштуваннях SandFly.</string>
   <string name="exit_onboarding_content">Ви зможете будь-коли повернутися до перегляду нових функцій у налаштуваннях SandFly.</string>
   <string name="keep_reviewing_tutorial_button">Продовжити перегляд</string>
-  <string name="welcome_to_updated_talkback_title">Вітаємо в новій версії SandFly</string>
+  <string name="welcome_to_updated_sandfly_title">Вітаємо в новій версії SandFly</string>
   <string name="navigation_heading">Навігація</string>
   <string name="setting_selector_heading">Елементи керування читанням</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Щоб увімкнути або призупинити відтворення музики чи відео в додатку, двічі торкніться екрана двома пальцями. Спробуйте зараз.</string>
@@ -888,8 +888,8 @@
   <string name="new_gesture_notification_content">Натисніть, щоб дізнатися про нові жести, якими можна ефективніше працювати з SandFly.</string>
   <string name="dump_node_tree_description">Дерево вузлів записано в журнали.</string>
   <string name="report_gesture_description">Виберіть зі списку нещодавно використаних неправильні жести та їх очікуваний результат.</string>
-  <string name="update_welcome_talkback_16.1">У цьому оновленні SandFly додано підтримку функції \"Описати, що на екрані\" іншими мовами й інші покращення якості, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\" &gt; \"Нові функції в SandFly\".</string>
-  <string name="update_welcome_talkback_16.1_tts">У цьому оновленні SandFly додано підтримку функції \"Описати, що на екрані\" іншими мовами й інші покращення якості, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\", а потім – \"Нові функції в SandFly\".</string>
+  <string name="update_welcome_sandfly_16.1">У цьому оновленні SandFly додано підтримку функції \"Описати, що на екрані\" іншими мовами й інші покращення якості, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\" &gt; \"Нові функції в SandFly\".</string>
+  <string name="update_welcome_sandfly_16.1_tts">У цьому оновленні SandFly додано підтримку функції \"Описати, що на екрані\" іншими мовами й інші покращення якості, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\", а потім – \"Нові функції в SandFly\".</string>
   <string name="shortcut_for_dictation_title">Комбінація клавіш для голосового вводу</string>
   <string name="shortcut_for_dictation_content">Коли відображається клавіатура Gboard, ви можете двічі торкнутись екрана двома пальцями, щоб почати або зупинити голосовий ввід.
 &lt;br&gt;
@@ -913,8 +913,8 @@
 &lt;br&gt;
 &lt;br&gt;Змішались відтінки в танці шаленому,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;Вогненно-червоному&lt;/font&gt; й &lt;font color=\"#128937\"&gt;яскраво-зеленому&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">У цьому оновленні SandFly додано нову розширену розкладку фізичних клавіатур і підтримку озвучення форматування тексту, змінено вигляд налаштувань, а також упроваджено інші покращення, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\" &gt; \"Нові функції в SandFly\".</string>
-  <string name="update_welcome_talkback_16.2_tts">У цьому оновленні SandFly додано нову розширену розкладку фізичних клавіатур і підтримку озвучення форматування тексту, змінено вигляд налаштувань, а також упроваджено інші покращення, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\", а потім – \"Нові функції в SandFly\".</string>
+  <string name="update_welcome_sandfly_16.2">У цьому оновленні SandFly додано нову розширену розкладку фізичних клавіатур і підтримку озвучення форматування тексту, змінено вигляд налаштувань, а також упроваджено інші покращення, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\" &gt; \"Нові функції в SandFly\".</string>
+  <string name="update_welcome_sandfly_16.2_tts">У цьому оновленні SandFly додано нову розширену розкладку фізичних клавіатур і підтримку озвучення форматування тексту, змінено вигляд налаштувань, а також упроваджено інші покращення, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\", а потім – \"Нові функції в SandFly\".</string>
   <string name="new_settings_layout_title">Новий вигляд налаштувань</string>
   <string name="new_settings_layout_text">Оновлено групи налаштувань, щоб вам було легше знаходити потрібні функції. Також з’явилися нові категорії налаштувань, як-от налаштування клавіатури.</string>
   <string name="split_tap_everywhere_title">Роздільне натискання всюди</string>
@@ -929,15 +929,15 @@
   <string name="keyboard_tutorial_title">Навчальний посібник із використання клавіатури</string>
   <string name="keyboard_tutorial_text">Тепер у SandFly є посібник із використання клавіатури, який допоможе вам вивчити комбінації клавіш і команди для розширеної розкладки під час використання фізичної клавіатури. Щоб переглянути навчальний посібник, виберіть <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Навчальний посібник</string>
-  <string name="welcome_to_talkback_title">Вітаємо в SandFly</string>
-  <string name="talkback_is_on">Функцію SandFly увімкнено</string>
-  <string name="talkback_turn_off_description">Функція SandFly озвучує контент на екрані й змінює спосіб навігації на пристрої. Щоб вимкнути її, двічі натисніть кнопку \"Вимкнути SandFly\".</string>
-  <string name="turn_off_talkback">Вимкнути SandFly</string>
+  <string name="welcome_to_sandfly_title">Вітаємо в SandFly</string>
+  <string name="sandfly_is_on">Функцію SandFly увімкнено</string>
+  <string name="sandfly_turn_off_description">Функція SandFly озвучує контент на екрані й змінює спосіб навігації на пристрої. Щоб вимкнути її, двічі натисніть кнопку \"Вимкнути SandFly\".</string>
+  <string name="turn_off_sandfly">Вимкнути SandFly</string>
   <string name="tap_again_to_turn_off">Ще раз натисніть, щоб вимкнути</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">Функція SandFly озвучує контент на екрані й змінює спосіб навігації на пристрої. Щоб вимкнути її, виберіть \"Вимкнути SandFly\" або двічі натисніть цю опцію.</string>
-  <string name="welcome_to_talkback_text">Функція SandFly надає голосові підказки, щоб ви могли користуватися пристроєм, не дивлячись на екран. Вона стане в пригоді людям із порушенням зору. \n\nЩоб швидко вмикати або вимикати функцію SandFly за допомогою клавіш гучності, налаштуйте комбінацію клавіш у налаштуваннях SandFly &gt; Комбінація клавіш для виклику SandFly\n\nКоли функцію SandFly увімкнено, виділений на екрані об’єкт озвучується.\n\nЩоб перейти до наступного елемента, проведіть пальцем праворуч; щоб перейти до попереднього елемента, проведіть пальцем ліворуч.\n\nПроведіть пальцем праворуч зараз, щоб перейти до наступної кнопки.</string>
-  <string name="welcome_to_talkback_text_tts">Функція SandFly надає голосові підказки, щоб ви могли користуватися пристроєм, не дивлячись на екран. Вона стане в пригоді людям із порушенням зору. \n\nЩоб швидко вмикати або вимикати функцію SandFly за допомогою клавіш гучності, налаштуйте комбінацію клавіш, вибравши \"Налаштування SandFly\" &gt; \"Комбінація клавіш для виклику SandFly\".\n\nКоли функцію SandFly увімкнено, виділений на екрані об’єкт озвучується.\n\nЩоб перейти до наступного об’єкта, проведіть пальцем управо, а до попереднього – уліво.\n\nПроведіть пальцем управо зараз, щоб перейти до наступної кнопки.</string>
-  <string name="welcome_to_talkback_page_idle_announcement">Проведіть пальцем управо зараз, щоб перейти до наступної кнопки</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">Функція SandFly озвучує контент на екрані й змінює спосіб навігації на пристрої. Щоб вимкнути її, виберіть \"Вимкнути SandFly\" або двічі натисніть цю опцію.</string>
+  <string name="welcome_to_sandfly_text">Функція SandFly надає голосові підказки, щоб ви могли користуватися пристроєм, не дивлячись на екран. Вона стане в пригоді людям із порушенням зору. \n\nЩоб швидко вмикати або вимикати функцію SandFly за допомогою клавіш гучності, налаштуйте комбінацію клавіш у налаштуваннях SandFly &gt; Комбінація клавіш для виклику SandFly\n\nКоли функцію SandFly увімкнено, виділений на екрані об’єкт озвучується.\n\nЩоб перейти до наступного елемента, проведіть пальцем праворуч; щоб перейти до попереднього елемента, проведіть пальцем ліворуч.\n\nПроведіть пальцем праворуч зараз, щоб перейти до наступної кнопки.</string>
+  <string name="welcome_to_sandfly_text_tts">Функція SandFly надає голосові підказки, щоб ви могли користуватися пристроєм, не дивлячись на екран. Вона стане в пригоді людям із порушенням зору. \n\nЩоб швидко вмикати або вимикати функцію SandFly за допомогою клавіш гучності, налаштуйте комбінацію клавіш, вибравши \"Налаштування SandFly\" &gt; \"Комбінація клавіш для виклику SandFly\".\n\nКоли функцію SandFly увімкнено, виділений на екрані об’єкт озвучується.\n\nЩоб перейти до наступного об’єкта, проведіть пальцем управо, а до попереднього – уліво.\n\nПроведіть пальцем управо зараз, щоб перейти до наступної кнопки.</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">Проведіть пальцем управо зараз, щоб перейти до наступної кнопки</string>
   <string name="explore_by_touch_title">Проводьте пальцем по екрану, щоб досліджувати об’єкти</string>
   <string name="explore_by_touch_text">Ви також може виділити певний об’єкт, провівши пальцем по екрану.\n\nСпробуйте зараз: торкніться екрана й проводьте пальцем до його нижнього лівого кута, доки не перейдете до кнопки \"Далі\".</string>
   <string name="scrolling_title">Прокручуйте екран, проводячи двома пальцями вгору або вниз</string>
@@ -958,13 +958,13 @@
   <string name="adjusting_volume_second_instruction">Утримуючи палець на екрані, натискайте кнопку збільшення або зменшення гучності збоку на пристрої</string>
   <string name="adjusting_volume_tail">Через кілька секунд ви почуєте звук на новому рівні гучності.\n\nСпробуйте налаштувати гучність зараз.</string>
   <string name="menus_title">Використовуйте меню й елементи керування</string>
-  <string name="menus_talkback_menu_text">Меню SandFly містить налаштування й елементи керування, які можуть бути вам часто потрібними.\n\nВідкрийте це меню, провівши пальцем по екрану вниз, а потім праворуч.</string>
-  <string name="menus_talkback_menu_text_pre_r">Меню SandFly містить налаштування й елементи керування, які можуть бути вам часто потрібними.\n\nВідкрийте це меню, провівши пальцем по екрану вниз, а потім праворуч.</string>
+  <string name="menus_sandfly_menu_text">Меню SandFly містить налаштування й елементи керування, які можуть бути вам часто потрібними.\n\nВідкрийте це меню, провівши пальцем по екрану вниз, а потім праворуч.</string>
+  <string name="menus_sandfly_menu_text_pre_r">Меню SandFly містить налаштування й елементи керування, які можуть бути вам часто потрібними.\n\nВідкрийте це меню, провівши пальцем по екрану вниз, а потім праворуч.</string>
   <string name="menus_selector_text">За допомогою цих жестів можна швидко змінити налаштування читання (наприклад, по символах чи словах) чи швидкість мовлення SandFly.\n\nЩоб швидко змінити елементи керування читанням, проведіть трьома пальцями по екрану ліворуч або праворуч.\n\nВи можете будь-коли налаштувати меню SandFly і елементи керування читанням у налаштуваннях SandFly.</string>
   <string name="menus_selector_text_pre_r">За допомогою цих жестів можна швидко змінити налаштування читання (наприклад, по символах чи словах) чи швидкість мовлення SandFly.\n\nЩоб швидко змінити елементи керування читанням, проведіть пальцем униз, а потім угору.\n\nВи можете будь-коли налаштувати меню SandFly і елементи керування читанням у налаштуваннях SandFly.</string>
   <string name="all_set_title">Готово</string>
   <string name="all_set_text">Ви готові використовувати SandFly.\n\nВи можете ознайомитися з іншими темами зараз або переглянути цю інформацію пізніше через налаштування SandFly.</string>
-  <string name="talkback_tutorial_text">Проведіть пальцем по екрану вправо, щоб вибрати тему. Для оптимальної роботи ввімкніть функцію SandFly, перш ніж почати.</string>
+  <string name="sandfly_tutorial_text">Проведіть пальцем по екрану вправо, щоб вибрати тему. Для оптимальної роботи ввімкніть функцію SandFly, перш ніж почати.</string>
   <string name="basic_navigation_link_text">Основна навігація</string>
   <string name="basic_navigation_link_subtext">Дізнайтеся, як переходити між елементами, прокручувати екран, використовувати меню тощо</string>
   <string name="text_editing_link_text">Редагування тексту</string>
@@ -1095,17 +1095,17 @@
   <string name="button_3">Кнопка 3</string>
   <string name="button_4">Кнопка 4</string>
   <string name="activated_view">Активовано: %1$s</string>
-  <string name="talkback_inactive_title">SandFly вимкнено</string>
-  <string name="talkback_inactive_warning_message">Цей навчальний посібник найкраще працює, коли ввімкнено функцію SandFly. Її можна ввімкнути в налаштуваннях.\n\nЯкщо ви продовжите роботу, не вмикаючи SandFly, деякі функції навчального посібника можуть не працювати належним чином.</string>
+  <string name="sandfly_inactive_title">SandFly вимкнено</string>
+  <string name="sandfly_inactive_warning_message">Цей навчальний посібник найкраще працює, коли ввімкнено функцію SandFly. Її можна ввімкнути в налаштуваннях.\n\nЯкщо ви продовжите роботу, не вмикаючи SandFly, деякі функції навчального посібника можуть не працювати належним чином.</string>
   <string name="do_not_show_again_check_box">Більше не показувати</string>
-  <string name="talkback_inactive_warning_positive_button">Усе одно продовжити</string>
-  <string name="talkback_inactive_go_to_settings_button">Відкрити налаштування</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">Залишитися в посібнику</string>
-  <string name="talkback_inactive_exit_tutorial_button">Вийти з навчального посібника</string>
-  <string name="talkback_inactive_not_now_button">Не зараз</string>
-  <string name="talkback_inactive_message_practice_gestures">Щоб попрактикуватися з жестами, спершу ввімкніть SandFly</string>
-  <string name="talkback_inactive_message_image_description">Щоб спробувати отримати описи зображень, спершу ввімкніть SandFly</string>
-  <string name="talkback_inactive_close_tutorial_button">Закрити навчальний посібник</string>
+  <string name="sandfly_inactive_warning_positive_button">Усе одно продовжити</string>
+  <string name="sandfly_inactive_go_to_settings_button">Відкрити налаштування</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">Залишитися в посібнику</string>
+  <string name="sandfly_inactive_exit_tutorial_button">Вийти з навчального посібника</string>
+  <string name="sandfly_inactive_not_now_button">Не зараз</string>
+  <string name="sandfly_inactive_message_practice_gestures">Щоб попрактикуватися з жестами, спершу ввімкніть SandFly</string>
+  <string name="sandfly_inactive_message_image_description">Щоб спробувати отримати описи зображень, спершу ввімкніть SandFly</string>
+  <string name="sandfly_inactive_close_tutorial_button">Закрити навчальний посібник</string>
   <string name="wear_training_welcome_paragraph">Коли SandFly увімкнено, виділений на екрані об’єкт озвучується.\n\nПроведіть пальцем праворуч, щоб перейти до наступного об’єкта, або ліворуч, щоб повернутися до попереднього.\n\nПроведіть пальцем праворуч, щоб знайти наступну кнопку.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Проведіть %1$d пальцями вгору або вниз.</string>
   <string name="wear_training_go_back_title">Повернення</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_volume_up_text">Проведіть пальцем управо, а потім угору</string>
   <string name="wear_training_volume_down_title">Зменшення гучності</string>
   <string name="wear_training_volume_down_text">Проведіть пальцем управо, а потім униз</string>
-  <string name="wear_training_open_talkback_menu_title">Відкриття меню SandFly</string>
-  <string name="wear_training_open_talkback_menu_text">Щоб відкрити налаштування й елементи керування, якими ви часто користуєтеся, проведіть пальцем униз, а тоді вправо</string>
+  <string name="wear_training_open_sandfly_menu_title">Відкриття меню SandFly</string>
+  <string name="wear_training_open_sandfly_menu_text">Щоб відкрити налаштування й елементи керування, якими ви часто користуєтеся, проведіть пальцем униз, а тоді вправо</string>
   <string name="wear_training_typing_title">Введення тексту</string>
   <string name="wear_training_typing_text1">Щоб вводити текст за допомогою клавіатури, проводьте по ній пальцем. Коли почуєте потрібну літеру, заберіть палець з екрана.</string>
   <string name="wear_training_typing_text2">Щоб сховати клавіатуру й перевірити введений текст, проведіть двома пальцями вниз від верхнього краю екрана.</string>
@@ -1302,12 +1302,12 @@
   <string name="title_smart_browse_mode">Розумний режим перегляду</string>
   <string name="summary_smart_browse_mode">Режим перегляду автоматично вмикається або вимикається залежно від вибраного об’єкта. При цьому фокус введення синхронізується з фокусом SandFly.</string>
   <string name="typing_echo_change_visual_feedback">Озвучення натиснених клавіш фізичної клавіатури: %1$s</string>
-  <string name="talkback_turn_off_title">Вимкнути SandFly?</string>
-  <string name="talkback_turn_off_button">Вимкнути</string>
-  <string name="talkback_keep_on_button">Не вимикати</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">Вимкнути SandFly?</string>
+  <string name="sandfly_turn_off_button">Вимкнути</string>
+  <string name="sandfly_keep_on_button">Не вимикати</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Закрити</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">Синтез мовлення</string>
     <string name="title_pref_system_tts_settings">Системні налаштування синтезу мовлення</string>
     <string name="title_selector_vertical_navigation">Вертикальна навігація</string>
@@ -1828,7 +1828,7 @@
     <string name="navigation_settings_link_tts">«Налаштування SandFly», потім «Навігація»</string>
     <string name="shortcut_reserved_for_vibration_watch">Зарезервовано для Vibration Watch у розділі «Жести»</string>
     <string name="speech_control_ask_text">Програма може озвучувати текст голосом SandFly. Змінити це можна в розділі «Налаштування», «Мовлення», «Дозволити іншим програмам озвучувати текст».</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly увімкнено. Щоб вимкнути цю функцію, утримуйте 2 пальці на екрані протягом 5 секунд. Щоб припинити показ цього повідомлення, вимкніть параметр «Налаштування SandFly &gt; Пауза й вимкнення &gt; Відображати вказівки з вимкнення SandFly».</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly увімкнено. Щоб вимкнути цю функцію, утримуйте 2 пальці на екрані протягом 5 секунд. Щоб припинити показ цього повідомлення, вимкніть параметр «Налаштування SandFly &gt; Пауза й вимкнення &gt; Відображати вказівки з вимкнення SandFly».</string>
     <string name="tutorial_link">Налаштування SandFly &gt; Довідка й відгуки &gt; Навчальний посібник SandFly</string>
     <string name="tutorial_link_tts">«Налаштування SandFly», потім «Довідка й відгуки», потім «Навчальний посібник SandFly»</string>
   <string name="shortcut_add_to_clipboard">Додати в буфер обміну</string>

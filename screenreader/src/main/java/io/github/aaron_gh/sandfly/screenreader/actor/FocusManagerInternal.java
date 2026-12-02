@@ -36,7 +36,7 @@ import io.github.aaron_gh.sandfly.screenreader.CursorGranularityManager;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Focus;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.TouchInteractionMonitor;
 import io.github.aaron_gh.sandfly.screenreader.actor.helper.FocusActorHelper;
 import io.github.aaron_gh.sandfly.screenreader.gesture.HoverlessWindows;
@@ -861,8 +861,8 @@ public class FocusManagerInternal {
 
   /** Returns whether the last input was from a physical keyboard. */
   private boolean isKeyboardInput() {
-    return service instanceof TalkBackService talkBack
-        && talkBack.getInputModeTracker().getInputMode() == InputModeTracker.INPUT_MODE_KEYBOARD;
+    return service instanceof SandFlyService sandFly
+        && sandFly.getInputModeTracker().getInputMode() == InputModeTracker.INPUT_MODE_KEYBOARD;
   }
 
   /** Returns whether focus was last placed after the windows changed. */
@@ -950,9 +950,9 @@ public class FocusManagerInternal {
 
     // The remembered item is gone. Prefer the list that moved it to the first window control.
     if (type.get() == FocusActionInfo.FIRST_FOCUSABLE_NODE
-        && service instanceof TalkBackService talkBack) {
+        && service instanceof SandFlyService sandFly) {
       AccessibilityNodeInfoCompat item =
-          talkBack.itemInRecentlyScrolledList(TraversalStrategy.SEARCH_FOCUS_UNKNOWN);
+          sandFly.itemInRecentlyScrolledList(TraversalStrategy.SEARCH_FOCUS_UNKNOWN);
       if (item != null
           && setAccessibilityFocus(
               item,

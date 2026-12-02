@@ -26,7 +26,7 @@ import android.text.style.LocaleSpan
 import android.util.LruCache
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.mlkit.RemoteLanguageIdentifier
@@ -410,7 +410,7 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
 
     override fun speak(text: CharSequence, history: Boolean) {
       val flags = if (history) 0 else FeedbackItem.FLAG_FORCE_FEEDBACK_ALL or FeedbackItem.FLAG_NO_HISTORY
-      TalkBackService.getInstance()
+      SandFlyService.getInstance()
         ?.speechController
         ?.speak(
           text,

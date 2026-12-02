@@ -44,7 +44,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
@@ -110,7 +110,7 @@ class OverviewActivity : AppCompatActivity() {
         if (task != null && !SystemOverviewRedirect.openedFromHome()) {
           switchTo(task)
         } else {
-          TalkBackService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+          SandFlyService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
           finish()
         }
       }
@@ -195,7 +195,7 @@ class OverviewActivity : AppCompatActivity() {
   }
 
   private fun openSystemOverview() {
-    val service = TalkBackService.getInstance()
+    val service = SandFlyService.getInstance()
     if (overSystemOverview) {
       service?.let { SystemOverviewRedirect.showCoveredOverview(it) }
     } else {
@@ -433,7 +433,7 @@ class OverviewActivity : AppCompatActivity() {
             load()
           } else {
             // Like the system's overview, Close all leaves for the home screen.
-            TalkBackService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+            SandFlyService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
             finish()
           }
         }
@@ -687,7 +687,7 @@ class OverviewActivity : AppCompatActivity() {
               .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
           )
         } else {
-          TalkBackService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
+          SandFlyService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
         }
       }
       return true

@@ -67,7 +67,7 @@ interface ScriptHost {
   fun onKeys(
     modifiers: Int,
     keyCode: Int,
-    withBacktalkModifier: Boolean,
+    withSandFlyModifier: Boolean,
     repeated: Boolean,
     fallback: Runnable,
   ): Boolean
@@ -316,14 +316,14 @@ object Scripts {
   fun onKeys(
     modifiers: Int,
     keyCode: Int,
-    withBacktalkModifier: Boolean,
+    withSandFlyModifier: Boolean,
     repeated: Boolean,
     fallback: Runnable,
   ): Boolean =
-    (withBacktalkModifier &&
+    (withSandFlyModifier &&
       !KeyEvent.isModifierKey(keyCode) &&
       captured(ScriptInput.keysBinding(ScriptInput.Keys(modifiers, keyCode)))) ||
-      host?.onKeys(modifiers, keyCode, withBacktalkModifier, repeated, fallback) == true
+      host?.onKeys(modifiers, keyCode, withSandFlyModifier, repeated, fallback) == true
 
   fun captureNext(listener: ((String) -> Unit)?) {
     capture = listener

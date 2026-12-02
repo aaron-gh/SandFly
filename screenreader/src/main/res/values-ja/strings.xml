@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly が ON の場合は、画面を見ずにデバイスを使用できるよう音声フィードバックが提供されます。SandFly は、目の不自由な方や視力の弱い方におすすめの機能です。\n\nSandFly の使い方:\n•  左右にスワイプして、項目間を移動します\n•  項目をダブルタップして、有効にします\n•  2 本の指でドラッグしてスクロールします\n\nSandFly を OFF にする方法:\n•  このスイッチをタップして、枠線が表示されたら、このスイッチをダブルタップします。\n•  確認メッセージで [OK] をタップしてから、[OK] をダブルタップします。</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly が ON の場合は、画面を見ずにデバイスを使用できるよう音声フィードバックが提供されます。SandFly は、画面を見ることが難しい状況や目の不自由な方におすすめの機能です。<br><br><b>SandFly の使い方</b><br>• 左右にスワイプして項目間を移動します<br>• ダブルタップで項目を有効にします<br>• 2 本の指でドラッグしてスクロールします<br><b>SandFly を OFF にする方法</b><br>1. 設定で [<b>SandFly を使用</b>] をタップします。枠線が表示されます。ダブルタップします。<br>2. 確認メッセージが表示されたら、[<b>停止</b>] をタップします。枠線が表示されます。ダブルタップします。]]></string>
-  <string name="talkback_service_summary">スクリーン リーダーを使用して、画面上の項目を読み上げます</string>
-  <string name="talkback_preferences_title">SandFly の設定</string>
+  <string name="sandfly_service_description">SandFly が ON の場合は、画面を見ずにデバイスを使用できるよう音声フィードバックが提供されます。SandFly は、目の不自由な方や視力の弱い方におすすめの機能です。\n\nSandFly の使い方:\n•  左右にスワイプして、項目間を移動します\n•  項目をダブルタップして、有効にします\n•  2 本の指でドラッグしてスクロールします\n\nSandFly を OFF にする方法:\n•  このスイッチをタップして、枠線が表示されたら、このスイッチをダブルタップします。\n•  確認メッセージで [OK] をタップしてから、[OK] をダブルタップします。</string>
+  <string name="sandfly_service_html_description"><![CDATA[SandFly が ON の場合は、画面を見ずにデバイスを使用できるよう音声フィードバックが提供されます。SandFly は、画面を見ることが難しい状況や目の不自由な方におすすめの機能です。<br><br><b>SandFly の使い方</b><br>• 左右にスワイプして項目間を移動します<br>• ダブルタップで項目を有効にします<br>• 2 本の指でドラッグしてスクロールします<br><b>SandFly を OFF にする方法</b><br>1. 設定で [<b>SandFly を使用</b>] をタップします。枠線が表示されます。ダブルタップします。<br>2. 確認メッセージが表示されたら、[<b>停止</b>] をタップします。枠線が表示されます。ダブルタップします。]]></string>
+  <string name="sandfly_service_summary">スクリーン リーダーを使用して、画面上の項目を読み上げます</string>
+  <string name="sandfly_preferences_title">SandFly の設定</string>
   <string name="tts_preferences_title">テキスト読み上げ</string>
   <string name="language_options">言語</string>
   <string name="spoken_language">音声の言語</string>
   <string name="actions">操作</string>
   <string name="system_actions">システム アクション</string>
-  <string name="talkback_preferences_subtitle">バージョン%1$s</string>
+  <string name="sandfly_preferences_subtitle">バージョン%1$s</string>
   <string name="label_manager_summary_title">カスタムラベルの管理</string>
   <string name="label_manager_package_title">%1$sのラベルの管理</string>
   <string name="manage_label">ラベルの管理</string>
@@ -102,8 +102,8 @@
   <string name="title_pref_advanced_settings">詳細設定</string>
   <string name="title_pref_show_exit_watermark">SandFly を OFF にする手順を表示する</string>
   <string name="summary_pref_show_exit_watermark">SandFly がオンになったら、オフにする方法を示します</string>
-  <string name="talkback_exit_watermark_text">SandFly が ON になっています。OFF にするには、2 本の指で画面を 5 秒間長押しします。このメッセージを表示しないようにするには、3 本の指でタップして SandFly メニューを開きます。</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly がオンになっていることを示すバナーが表示されています。SandFly をオフにするには、2 本の指で画面を 5 秒間長押しします。このバナーを削除するには、SandFly の設定に移動してください。</string>
+  <string name="sandfly_exit_watermark_text">SandFly が ON になっています。OFF にするには、2 本の指で画面を 5 秒間長押しします。このメッセージを表示しないようにするには、3 本の指でタップして SandFly メニューを開きます。</string>
+  <string name="sandfly_exit_watermark_hint_text">SandFly がオンになっていることを示すバナーが表示されています。SandFly をオフにするには、2 本の指で画面を 5 秒間長押しします。このバナーを削除するには、SandFly の設定に移動してください。</string>
   <string name="reset_gesture_settings_title">ジェスチャーの設定をリセット</string>
   <string name="one_finger_gestures_title">1 本の指のジェスチャー</string>
   <string name="one_finger_back_forth_gestures_title">1 本の指の往復ジェスチャー</string>
@@ -182,12 +182,12 @@
   <string name="keycombo_menu_other_show_link_list">リンク リストを表示</string>
   <string name="keycombo_menu_other_show_control_list">コントロール リストを表示</string>
   <string name="keycombo_menu_other_show_table_list">表リストを表示</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly メニューを表示</string>
+  <string name="keycombo_menu_other_sandfly_context_menu">SandFly メニューを表示</string>
   <string name="keycombo_menu_other_custom_actions">操作の表示</string>
   <string name="keycombo_menu_other_language_options">インストールした言語を表示</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">最後に読み上げたフレーズをコピー</string>
   <string name="keycombo_menu_other_open_tts_settings">テキスト読み上げの設定が表示されます</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly の設定を開く</string>
+  <string name="keycombo_menu_other_open_sandfly_settings">SandFly の設定を開く</string>
   <string name="keycombo_menu_other_report_issue">フィードバックを送信</string>
   <string name="keycombo_menu_other_cycle_typing_echo">入力読み上げを切り替える</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">キーボード ショートカットのリストを表示</string>
@@ -286,7 +286,7 @@
   <string name="pref_node_desc_order_title">アイテム詳細の並び順</string>
   <string name="pref_time_feedback_format_title">時刻の表示形式</string>
   <string name="title_pref_latency_reduction">遅延を短縮する</string>
-  <string name="talkback_latency_reduction_summary">画面に触れた後のSandFlyの反応を速くします</string>
+  <string name="sandfly_latency_reduction_summary">画面に触れた後のSandFlyの反応を速くします</string>
   <string name="summary_pref_intonation">削除した文字を高い声で読み上げます</string>
   <string name="title_pref_brailledisplay">点字ディスプレイ</string>
   <string name="title_pref_brailleime">点字キーボード</string>
@@ -314,8 +314,8 @@
   <string name="title_pref_touch_explore_timeout">入力フォーカス遅延</string>
   <string name="message_pref_touch_explore_latency">遅延を短くすると、キーボードに触れてから SandFly が読み上げるまでの時間が短くなります。\n\n遅延を選択</string>
   <string name="title_pref_touch_focus_timeout">フォーカス遅延</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly でジェスチャーを処理する</string>
-  <string name="toast_pref_talkback_gesture_detection">設定を有効にするには、SandFly をオフにして再度オンにします。</string>
+  <string name="title_pref_sandfly_gesture_detection">SandFly でジェスチャーを処理する</string>
+  <string name="toast_pref_sandfly_gesture_detection">設定を有効にするには、SandFly をオフにして再度オンにします。</string>
   <string name="title_pref_auto_image_captioning">説明の自動読み上げ</string>
   <string name="title_pref_gemini_settings">Gemini の設定</string>
   <string name="title_pref_gemini_enabled">Gemini 音声コマンド</string>
@@ -380,7 +380,7 @@
   <string name="shortcut_notifications">通知</string>
   <string name="shortcut_quick_settings">クイック設定</string>
   <string name="shortcut_show_custom_actions">カスタム操作を表示</string>
-  <string name="shortcut_talkback_breakout">SandFly メニューを開く</string>
+  <string name="shortcut_sandfly_breakout">SandFly メニューを開く</string>
   <string name="shortcut_pause_or_resume_feedback">音声を一時停止または再開</string>
   <string name="shortcut_toggle_voice_feedback">読み上げの ON / OFF を切り替える</string>
   <string name="shortcut_read_from_top">最上部から読み上げる</string>
@@ -395,10 +395,10 @@
   <string name="shortcut_perform_click_action">有効化</string>
   <string name="shortcut_perform_double_click_action">ダブルクリック</string>
   <string name="shortcut_perform_long_click_action">長押し</string>
-  <string name="talkback_menu_title">SandFly メニュー</string>
-  <string name="talkback_menu_close_button_text">@string/close_string</string>
-  <string name="talkback_menu_more_options_text">設定の完了後やデバイスのロック解除後にその他メニューを利用できます</string>
-  <string name="talkback_menu_title_content_description">SandFly メニューです。右にスワイプすると、SandFly メニューのオプションを確認できます。\n\nチュートリアルに戻るには、2 本の指で画面の端から左右にスワイプします。</string>
+  <string name="sandfly_menu_title">SandFly メニュー</string>
+  <string name="sandfly_menu_close_button_text">@string/close_string</string>
+  <string name="sandfly_menu_more_options_text">設定の完了後やデバイスのロック解除後にその他メニューを利用できます</string>
+  <string name="sandfly_menu_title_content_description">SandFly メニューです。右にスワイプすると、SandFly メニューのオプションを確認できます。\n\nチュートリアルに戻るには、2 本の指で画面の端から左右にスワイプします。</string>
   <string name="shortcut_show_language_options">音声言語を変更</string>
   <string name="shortcut_select_next_setting">次の読み上げコントロール</string>
   <string name="shortcut_select_previous_setting">前の読み上げコントロール</string>
@@ -476,7 +476,7 @@
   <string name="title_show_screen_search">画面検索</string>
   <string name="title_show_voice_commands">音声コマンド</string>
   <string name="title_show_keyboard_shortcuts">キーボード ショートカット</string>
-  <string name="talkback_show_talkback_settings">SandFly の設定</string>
+  <string name="sandfly_show_sandfly_settings">SandFly の設定</string>
   <string name="title_show_braille_display_settings">点字ディスプレイの設定</string>
   <string name="title_granularity_default">デフォルトのナビゲーション</string>
   <string name="title_action_dismiss">表示しない</string>
@@ -503,7 +503,7 @@
   <string name="summary_show_hide_screen">ディスプレイを非表示にし、公共の場で画面を他人に見られないようにします。画面を隠したら、通常の状態に戻ります。</string>
   <string name="summary_control_speak_time">画面を ON にしたときに時刻を読み上げるかどうかを変更します</string>
   <string name="summary_show_keyboard_shortcuts_preferences">キーボード ショートカットのリストを開く</string>
-  <string name="summary_talkback_preferences">SandFly の設定を開く</string>
+  <string name="summary_sandfly_preferences">SandFly の設定を開く</string>
   <string name="summary_braile_display_preferences">点字ディスプレイの設定を開く</string>
   <string name="summary_system_actions">[すべてのアプリ] &gt; [クイック設定] に移動</string>
   <string name="summary_tts_settings">テキスト読み上げの設定を表示</string>
@@ -777,7 +777,7 @@
   <string name="message_pref_touch_focus_latency">遅延を短くすると、画面に触れてから SandFly が読み上げるまでの時間が短くなります</string>
   <string name="message_pref_typing_method_prefix">入力時の遅延を最小限に抑えるには、[指でキーを選択してから離す] を選択します</string>
   <string name="message_pref_typing_method_postfix">また、いつでもスプリット タップを使用して入力できます。これを行うには、1 本の指でキーのいずれかを長押しし、別の指で画面をタップします。</string>
-  <string name="title_pref_talkback_speech_rate">音声の速度</string>
+  <string name="title_pref_sandfly_speech_rate">音声の速度</string>
   <string name="title_pref_selector_adjustable_widget_slider">スライダーを調整</string>
   <string name="title_pref_selector_typo_granularity">校正</string>
   <string name="hint_no_typo_found">スペルミスはありません。</string>
@@ -818,8 +818,8 @@
   <string name="screen_search_hint_type_search_links">リンクを検索</string>
   <string name="screen_search_hint_type_search_controls">コントロールを検索</string>
   <string name="screen_search_hint_type_search_tables">表を検索</string>
-  <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly の通知チャンネル</string>
+  <string name="sandfly_notification_channel_name">@string/sandfly_label</string>
+  <string name="sandfly_notification_channel_description">SandFly の通知チャンネル</string>
   <string name="speech_pitch_maximum">音声の最大の高さ</string>
   <string name="speech_pitch_minimum">音声の最低の高さ</string>
   <string name="reset_speech_rate_and_pitch">読み上げ速度と声の高さをリセット</string>
@@ -859,12 +859,12 @@
   <string name="tv_training_remote_step_summary">リモコンの上部にある円形の十字キーを使って画面上を移動します。選択するには、リモコンの上部にある十字キーの中心を押します。\n\n上から 2 列目の左側は戻るボタン、右側は音声アシスタント ボタンです。\n\n3 列目の左側はホームボタン、右側はミュートボタンです。\n\n4 列目の左側は YouTube のショートカット、右側は Netflix のショートカットです。\n\n一番下に小さいボタンが 2 つあります。左側は電源ボタンです。右側のボタンを押すと、テレビの入力メニューが表示されます。\n\n音量ボタンはリモコンの右側面にあります。\n\n続行するには選択ボタンを押してください。</string>
   <string name="tv_training_shortcut_step_title">SandFly のショートカット</string>
   <string name="tv_training_shortcut_step_summary">SandFly のショートカットにアクセスするには、下ボタンと戻るボタンを同時に 3 秒ほど長押しします。この操作で SandFly の ON と OFF が切り替わります。\n\nこのショートカットには、テレビの設定からもアクセスできます。\n\n続行するには選択ボタンを押してください。</string>
-  <string name="new_feature_in_talkback_title">SandFly の新機能</string>
+  <string name="new_feature_in_sandfly_title">SandFly の新機能</string>
   <string name="exit_tutorial_title">確認し終えましたか？</string>
   <string name="exit_tutorial_content">チュートリアルには SandFly の設定でいつでも戻ることができます。</string>
   <string name="exit_onboarding_content">新機能は SandFly の設定でいつでも確認できます。</string>
   <string name="keep_reviewing_tutorial_button">続ける</string>
-  <string name="welcome_to_updated_talkback_title">SandFly が新しくなりました</string>
+  <string name="welcome_to_updated_sandfly_title">SandFly が新しくなりました</string>
   <string name="navigation_heading">ナビゲーション</string>
   <string name="setting_selector_heading">読み上げコントロール</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">動画アプリや音楽アプリでメディアを一時停止または再生するには、2 本の指でダブルタップします。では、やってみましょう。</string>
@@ -887,8 +887,8 @@
   <string name="new_gesture_notification_content">タップして、新しいジェスチャーで SandFly をすばやく使用する方法を確認しましょう。</string>
   <string name="dump_node_tree_description">ノードツリーをログにダンプしました。</string>
   <string name="report_gesture_description">最近行われたジェスチャーは次のとおりです。正しくないジェスチャーと本来のジェスチャーをお知らせください。</string>
-  <string name="update_welcome_talkback_16.1">この SandFly の更新では、「画面の説明」機能がより多くの言語に対応しました。また、SandFly の利便性を高めるさまざまな品質改善も加えられています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
-  <string name="update_welcome_talkback_16.1_tts">この SandFly の更新では、「画面の説明」機能がより多くの言語に対応しました。また、SandFly の利便性を高めるさまざまな品質改善も加えられています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
+  <string name="update_welcome_sandfly_16.1">この SandFly の更新では、「画面の説明」機能がより多くの言語に対応しました。また、SandFly の利便性を高めるさまざまな品質改善も加えられています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
+  <string name="update_welcome_sandfly_16.1_tts">この SandFly の更新では、「画面の説明」機能がより多くの言語に対応しました。また、SandFly の利便性を高めるさまざまな品質改善も加えられています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
   <string name="shortcut_for_dictation_title">音声入力のショートカット</string>
   <string name="shortcut_for_dictation_content">Gboard を使用しているときに、2 本の指でダブルタップして音声入力の開始 / 停止を行えるようになりました。
 &lt;br&gt;
@@ -912,8 +912,8 @@
 &lt;br&gt;
 &lt;br&gt;鮮やかな画面にさまざまな色が散りばめられています。
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;燃えるような赤&lt;/font&gt;から、優しく揺らぐ&lt;font color=\"#128937\"&gt;青々とした緑&lt;/font&gt;まで。</string>
-  <string name="update_welcome_talkback_16.2">SandFly の今回のアップデートでは、物理キーボード用の新しい「拡張キーマップ」の追加、テキストの書式設定の読み上げのサポート、設定レイアウトの刷新など、SandFly をより使いやすくするための改善が行われています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
-  <string name="update_welcome_talkback_16.2_tts">SandFly の今回のアップデートでは、物理キーボード用の新しい「拡張キーマップ」の追加、テキストの書式設定の読み上げのサポート、設定レイアウトの刷新など、SandFly をより使いやすくするための改善が行われています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
+  <string name="update_welcome_sandfly_16.2">SandFly の今回のアップデートでは、物理キーボード用の新しい「拡張キーマップ」の追加、テキストの書式設定の読み上げのサポート、設定レイアウトの刷新など、SandFly をより使いやすくするための改善が行われています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
+  <string name="update_welcome_sandfly_16.2_tts">SandFly の今回のアップデートでは、物理キーボード用の新しい「拡張キーマップ」の追加、テキストの書式設定の読み上げのサポート、設定レイアウトの刷新など、SandFly をより使いやすくするための改善が行われています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
   <string name="new_settings_layout_title">新しい設定レイアウト</string>
   <string name="new_settings_layout_text">設定グループが更新され、機能が見つけやすくなりました。キーボード設定など、新しい設定カテゴリも追加されています。</string>
   <string name="split_tap_everywhere_title">どこでもスプリット タップ</string>
@@ -928,15 +928,15 @@
   <string name="keyboard_tutorial_title">キーボード操作のチュートリアル</string>
   <string name="keyboard_tutorial_text">SandFly にキーボード操作のチュートリアルが追加されました。物理キーボードを使用する際の拡張キーマップのキーボード ショートカットとコマンドを学習できます。チュートリアルを利用するには、<xliff:g id="settings_path">%1$s</xliff:g>。</string>
   <string name="tutorial_entry_point_title">チュートリアル</string>
-  <string name="welcome_to_talkback_title">SandFly へようこそ</string>
-  <string name="talkback_is_on">SandFly は ON です</string>
-  <string name="talkback_turn_off_description">SandFly を ON にすると、画面上のコンテンツを読み上げてくれるほか、デバイスの操作方法も変わります。この機能を OFF にするには、[SandFly を OFF にする] を 2 回タップします。</string>
-  <string name="turn_off_talkback">SandFly を OFF にする</string>
+  <string name="welcome_to_sandfly_title">SandFly へようこそ</string>
+  <string name="sandfly_is_on">SandFly は ON です</string>
+  <string name="sandfly_turn_off_description">SandFly を ON にすると、画面上のコンテンツを読み上げてくれるほか、デバイスの操作方法も変わります。この機能を OFF にするには、[SandFly を OFF にする] を 2 回タップします。</string>
+  <string name="turn_off_sandfly">SandFly を OFF にする</string>
   <string name="tap_again_to_turn_off">OFF にするには、もう一度タップします</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly を ON にすると、画面上のコンテンツを読み上げてくれるほか、デバイスの操作方法も変わります。この機能を OFF にするには、[SandFly を OFF にする] を選択するか 2 回タップします。</string>
-  <string name="welcome_to_talkback_text">SandFly から音声フィードバックが出力されるため、画面を見ずにデバイスを使用できます。この機能は画面を見ることが困難な方に役立ちます。\n\nSandFly の ON / OFF を音量ボタンですばやく切り替えるには、[SandFly の設定] &gt; [SandFly のショートカット] でショートカットを設定してください。\n\nSandFly を ON にすると、画面上のフォーカスされている項目が読み上げられます。\n\n右にスワイプすると次の項目に移動し、左にスワイプすると前の項目に移動します。\n\n右にスワイプして [次へ] ボタンを見つけてください。</string>
-  <string name="welcome_to_talkback_text_tts">SandFly から音声フィードバックが出力されるので、画面を見ずにデバイスを使用できます。SandFly は画面を見ることが困難な方に役立つ機能です。\n\nSandFly の ON / OFF を音量ボタンですばやく切り替えるには、[SandFly の設定]、[SandFly のショートカット] の順に移動してショートカットを設定します。\n\nSandFly が ON の場合、画面上のフォーカスのある項目が読み上げられます。\n\n右にスワイプすると次の項目に移動し、左にスワイプすると前の項目に移動します。\n\nでは、右にスワイプして [次へ] ボタンに移動しましょう。</string>
-  <string name="welcome_to_talkback_page_idle_announcement">右にスワイプして [次へ] ボタンに移動しましょう</string>
+  <string name="sandfly_turn_off_description_pointer_and_touch">SandFly を ON にすると、画面上のコンテンツを読み上げてくれるほか、デバイスの操作方法も変わります。この機能を OFF にするには、[SandFly を OFF にする] を選択するか 2 回タップします。</string>
+  <string name="welcome_to_sandfly_text">SandFly から音声フィードバックが出力されるため、画面を見ずにデバイスを使用できます。この機能は画面を見ることが困難な方に役立ちます。\n\nSandFly の ON / OFF を音量ボタンですばやく切り替えるには、[SandFly の設定] &gt; [SandFly のショートカット] でショートカットを設定してください。\n\nSandFly を ON にすると、画面上のフォーカスされている項目が読み上げられます。\n\n右にスワイプすると次の項目に移動し、左にスワイプすると前の項目に移動します。\n\n右にスワイプして [次へ] ボタンを見つけてください。</string>
+  <string name="welcome_to_sandfly_text_tts">SandFly から音声フィードバックが出力されるので、画面を見ずにデバイスを使用できます。SandFly は画面を見ることが困難な方に役立つ機能です。\n\nSandFly の ON / OFF を音量ボタンですばやく切り替えるには、[SandFly の設定]、[SandFly のショートカット] の順に移動してショートカットを設定します。\n\nSandFly が ON の場合、画面上のフォーカスのある項目が読み上げられます。\n\n右にスワイプすると次の項目に移動し、左にスワイプすると前の項目に移動します。\n\nでは、右にスワイプして [次へ] ボタンに移動しましょう。</string>
+  <string name="welcome_to_sandfly_page_idle_announcement">右にスワイプして [次へ] ボタンに移動しましょう</string>
   <string name="explore_by_touch_title">指をスライドして確認</string>
   <string name="explore_by_touch_text">画面上で指をスライドして項目にフォーカスを置くこともできます。\n\nでは、画面に指を置き、左下の [次へ] ボタンに向かって指をスライドしてみましょう。</string>
   <string name="scrolling_title">2 本の指で上または下にスワイプしてスクロール</string>
@@ -957,13 +957,13 @@
   <string name="adjusting_volume_second_instruction">長押ししながら、デバイスの側面にある音量大または音量小ボタンを押します</string>
   <string name="adjusting_volume_tail">数秒後に新しい音量で読み上げられます。\n\nでは、ユーザー補助機能の音量を調整してみましょう。</string>
   <string name="menus_title">メニューとコントロールの使用</string>
-  <string name="menus_talkback_menu_text">SandFly メニューには、設定やコントロールがあります。\n\nでは、3 本の指で画面をタップして SandFly メニューを開きましょう。</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly メニューには、設定やコントロールがあります。\n\nでは、下にスワイプしてから右にスワイプして SandFly メニューを開きましょう。</string>
+  <string name="menus_sandfly_menu_text">SandFly メニューには、設定やコントロールがあります。\n\nでは、3 本の指で画面をタップして SandFly メニューを開きましょう。</string>
+  <string name="menus_sandfly_menu_text_pre_r">SandFly メニューには、設定やコントロールがあります。\n\nでは、下にスワイプしてから右にスワイプして SandFly メニューを開きましょう。</string>
   <string name="menus_selector_text">これらのショートカットを使用すると、文字から単語への操作の切り替え、SandFly の読み上げ速度の変更など、設定をすばやく変更できます。\n\n読み上げコントロールをすばやく変更するには、3 本の指で左にスワイプするか、3 本の指で右にスワイプします。\n\nSandFly メニューや読み上げコントロールのカスタマイズは後で SandFly の設定で行えます。</string>
   <string name="menus_selector_text_pre_r">これらのショートカットを使用すると、文字から単語への操作の切り替え、SandFly の読み上げ速度の変更など、設定をすばやく変更できます。\n\n読み上げコントロールをすばやく変更するには、下にスワイプしてから上にスワイプします。\n\nSandFly メニューや読み上げコントロールのカスタマイズは後で SandFly の設定で行えます。</string>
   <string name="all_set_title">設定完了</string>
   <string name="all_set_text">SandFly を使用できるようになりました。\n\n引き続き、その他のトピックをご覧ください。なお、この情報はいつでも SandFly の設定で確認できます。</string>
-  <string name="talkback_tutorial_text">トピックを選択するには右にスワイプしてください。始める前に SandFly を ON にしておくとスムーズに進められます。</string>
+  <string name="sandfly_tutorial_text">トピックを選択するには右にスワイプしてください。始める前に SandFly を ON にしておくとスムーズに進められます。</string>
   <string name="basic_navigation_link_text">基本操作</string>
   <string name="basic_navigation_link_subtext">項目間の移動、スクロール、メニューの使用など</string>
   <string name="text_editing_link_text">テキスト編集</string>
@@ -1094,17 +1094,17 @@
   <string name="button_3">ボタン 3</string>
   <string name="button_4">ボタン 4</string>
   <string name="activated_view">%1$sが有効になりました</string>
-  <string name="talkback_inactive_title">SandFly は OFF です</string>
-  <string name="talkback_inactive_warning_message">このチュートリアルは SandFly を ON にしてご利用になることをおすすめします。この設定は [設定] で変更できます。\n\nSandFly を OFF のまま続行すると、チュートリアルが想定どおりに機能しない可能性があります。</string>
+  <string name="sandfly_inactive_title">SandFly は OFF です</string>
+  <string name="sandfly_inactive_warning_message">このチュートリアルは SandFly を ON にしてご利用になることをおすすめします。この設定は [設定] で変更できます。\n\nSandFly を OFF のまま続行すると、チュートリアルが想定どおりに機能しない可能性があります。</string>
   <string name="do_not_show_again_check_box">今後このメッセージを表示しない</string>
-  <string name="talkback_inactive_warning_positive_button">続行</string>
-  <string name="talkback_inactive_go_to_settings_button">設定に移動</string>
-  <string name="talkback_inactive_stay_in_tutorial_button">チュートリアルを続ける</string>
-  <string name="talkback_inactive_exit_tutorial_button">チュートリアルを終了</string>
-  <string name="talkback_inactive_not_now_button">後で</string>
-  <string name="talkback_inactive_message_practice_gestures">ジェスチャーの練習をするには、まず SandFly を ON にしてください</string>
-  <string name="talkback_inactive_message_image_description">画像の説明を聞いてみるには、まず SandFly を ON にしてください</string>
-  <string name="talkback_inactive_close_tutorial_button">チュートリアルを終了</string>
+  <string name="sandfly_inactive_warning_positive_button">続行</string>
+  <string name="sandfly_inactive_go_to_settings_button">設定に移動</string>
+  <string name="sandfly_inactive_stay_in_tutorial_button">チュートリアルを続ける</string>
+  <string name="sandfly_inactive_exit_tutorial_button">チュートリアルを終了</string>
+  <string name="sandfly_inactive_not_now_button">後で</string>
+  <string name="sandfly_inactive_message_practice_gestures">ジェスチャーの練習をするには、まず SandFly を ON にしてください</string>
+  <string name="sandfly_inactive_message_image_description">画像の説明を聞いてみるには、まず SandFly を ON にしてください</string>
+  <string name="sandfly_inactive_close_tutorial_button">チュートリアルを終了</string>
   <string name="wear_training_welcome_paragraph">SandFly を ON にすると、画面上のフォーカスされている項目が読み上げられます。\n\n右にスワイプすると次の項目に移動します。左にスワイプすると前の項目に移動します。\n\nでは、右にスワイプして次のボタンに移動しましょう。</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">%1$d 本の指で上または下にスワイプします</string>
   <string name="wear_training_go_back_title">戻る</string>
@@ -1115,8 +1115,8 @@
   <string name="wear_training_volume_up_text">右にスワイプしてから上にスワイプします</string>
   <string name="wear_training_volume_down_title">音量を下げる</string>
   <string name="wear_training_volume_down_text">右にスワイプしてから下にスワイプします</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly メニューを開く</string>
-  <string name="wear_training_open_talkback_menu_text">設定やコントロールを開くには、下にスワイプしてから右にスワイプします</string>
+  <string name="wear_training_open_sandfly_menu_title">SandFly メニューを開く</string>
+  <string name="wear_training_open_sandfly_menu_text">設定やコントロールを開くには、下にスワイプしてから右にスワイプします</string>
   <string name="wear_training_typing_title">文字入力</string>
   <string name="wear_training_typing_text1">キーボードで入力するには、キーボードのキーをなぞるように指を動かします。入力したい文字が読み上げられたら、指を離します。</string>
   <string name="wear_training_typing_text2">キーボードを非表示にして入力内容を確認するには、2 本の指で画面の上部から下にスワイプします。</string>
@@ -1299,12 +1299,12 @@
   <string name="title_smart_browse_mode">スマート ブラウズモード</string>
   <string name="summary_smart_browse_mode">表示中の項目に基づいて、ブラウズモードの ON / OFF を自動的に切り替えます。これにより、入力のフォーカスと SandFly フォーカスが同期されます。</string>
   <string name="typing_echo_change_visual_feedback">物理キーボード操作の読み上げ: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly を OFF にしますか？</string>
-  <string name="talkback_turn_off_button">OFF にする</string>
-  <string name="talkback_keep_on_button">ON のままにする</string>
-  <string name="talkback_speech_bubble_label">@string/talkback_label</string>
+  <string name="sandfly_turn_off_title">SandFly を OFF にしますか？</string>
+  <string name="sandfly_turn_off_button">OFF にする</string>
+  <string name="sandfly_keep_on_button">ON のままにする</string>
+  <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">閉じる</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="sandfly_label">SandFly</string>
     <string name="title_pref_tts_engine">テキスト読み上げエンジン</string>
     <string name="title_pref_system_tts_settings">システムのテキスト読み上げ設定</string>
     <string name="title_selector_vertical_navigation">垂直ナビゲーション</string>
@@ -1817,7 +1817,7 @@
     <string name="navigation_settings_link_tts">[SandFly の設定]、[ナビゲーション] の順に選択して</string>
     <string name="shortcut_reserved_for_vibration_watch">[ジェスチャー] で Vibration Watch 用に予約済み</string>
     <string name="speech_control_ask_text">SandFly の音声でテキストを読み上げることができます。これは [設定]、[読み上げ]、[他のアプリの読み上げを許可] で変更できます。</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly が ON になっています。OFF にするには、2 本の指で画面を 5 秒間長押しします。このメッセージを表示しないようにするには、[SandFly の設定] &gt; [一時停止とオフ] &gt; [SandFly を OFF にする手順を表示する] を OFF にします。</string>
+    <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly が ON になっています。OFF にするには、2 本の指で画面を 5 秒間長押しします。このメッセージを表示しないようにするには、[SandFly の設定] &gt; [一時停止とオフ] &gt; [SandFly を OFF にする手順を表示する] を OFF にします。</string>
     <string name="tutorial_link">[SandFly の設定] &gt; [ヘルプとフィードバック] &gt; [SandFly チュートリアル] に移動してください</string>
     <string name="tutorial_link_tts">[SandFly の設定]、[ヘルプとフィードバック]、[SandFly チュートリアル] の順に選択してください</string>
   <string name="shortcut_add_to_clipboard">クリップボードに追加</string>

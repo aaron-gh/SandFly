@@ -122,8 +122,8 @@ public final class AccessibilityFocusActionHistory {
       return AccessibilityFocusActionHistory.this.lastAccessibilityFocusedNodeEquals(targetNode);
     }
 
-    public boolean focusOnTalkBackUiBeforeWindowTransition() {
-      return AccessibilityFocusActionHistory.this.focusOnTalkBackUiBeforeWindowTransition();
+    public boolean focusOnSandFlyUiBeforeWindowTransition() {
+      return AccessibilityFocusActionHistory.this.focusOnSandFlyUiBeforeWindowTransition();
     }
 
     public boolean isBackPendingAtFocus(
@@ -212,7 +212,7 @@ public final class AccessibilityFocusActionHistory {
   private @Nullable FocusActionInfo pendingWebFocusActionInfo = null;
   private @Nullable ScreenState pendingScreenState = null;
 
-  private boolean focusOnTalkBackUiBeforeWindowTransition = false;
+  private boolean focusOnSandFlyUiBeforeWindowTransition = false;
   private long pendingWebFocusActionTime = -1;
   /** For event-driven default navigation, its old pivot and pre-action timestamp. */
   private @Nullable AccessibilityNodeInfoCompat pendingWebPivot = null;
@@ -272,9 +272,9 @@ public final class AccessibilityFocusActionHistory {
 
     if (lastFocus != null) {
       AccessibilityNodeInfoCompat lastFocusedNode = lastFocus.getFocusedNode();
-      focusOnTalkBackUiBeforeWindowTransition =
+      focusOnSandFlyUiBeforeWindowTransition =
           node.getWindowId() != lastFocusedNode.getWindowId()
-              && PackageManagerUtils.isTalkBackPackage(lastFocusedNode.getPackageName());
+              && PackageManagerUtils.isSandFlyPackage(lastFocusedNode.getPackageName());
     }
 
     // Add to the record queue.
@@ -389,8 +389,8 @@ public final class AccessibilityFocusActionHistory {
     return node;
   }
 
-  public boolean focusOnTalkBackUiBeforeWindowTransition() {
-    return focusOnTalkBackUiBeforeWindowTransition;
+  public boolean focusOnSandFlyUiBeforeWindowTransition() {
+    return focusOnSandFlyUiBeforeWindowTransition;
   }
 
   public @Nullable FocusActionRecord getLastFocusActionRecordInWindow(int windowId) {

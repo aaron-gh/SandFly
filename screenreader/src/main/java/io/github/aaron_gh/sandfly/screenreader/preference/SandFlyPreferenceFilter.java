@@ -43,7 +43,7 @@ import java.util.stream.Stream;
  * Filters TalkBack preferences by feature flag. It will hide the preference if device doesn't
  * support the related feature.
  */
-public class TalkBackPreferenceFilter {
+public class SandFlyPreferenceFilter {
   /** Flags to filter TalkBack preference setting. */
   @IntDef({
     HIDDEN_ON_TV,
@@ -144,7 +144,7 @@ public class TalkBackPreferenceFilter {
   private static final int HIDDEN_TOUCH_LATENCY_SETTING = 0x4;
 
   /** List TalkBack preferences that do not appear on all devices. */
-  enum TalkBackPreference {
+  enum SandFlyPreference {
     // Sound and vibration.
     A11Y_VOLUME(R.string.pref_a11y_volume_key, HIDE_NO_ACCESSIBILITY_AUDIO_STREAM),
     AUDIO_DUCKING(R.string.pref_use_audio_focus_key, HIDDEN_ON_TV),
@@ -271,7 +271,7 @@ public class TalkBackPreferenceFilter {
     RESET_ACCESSIBILITY_AUDIO(
         R.string.pref_reset_accessibility_audio_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Pausing is turned off on watches, so there is nothing to resume.
-    RESUME_BACKTALK(R.string.pref_resume_backtalk_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
+    RESUME_SANDFLY(R.string.pref_resume_backtalk_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     RESUME_VOLUME_KEY(R.string.pref_resume_volume_key_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Pausing is turned off on TVs too: the volume keys often go to the TV or a soundbar, and there
     // is no notification shade to resume from.
@@ -279,7 +279,7 @@ public class TalkBackPreferenceFilter {
     CUSTOM_READING_CONTROLS(R.string.pref_custom_reading_controls_key, HIDDEN_ON_WATCH),
     MACROS(R.string.pref_macros_key, HIDDEN_ON_WATCH),
     VOICE_COMMANDS_SCREEN(R.string.pref_voice_commands_screen_key, HIDDEN_ON_WATCH),
-    PAUSE_BACKTALK_MENU_ITEM(
+    PAUSE_SANDFLY_MENU_ITEM(
         R.string.pref_show_context_menu_pause_backtalk_setting_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // A TV has no touchscreen for direct touch, and no gesture for the status readout.
     DIRECT_TOUCH(R.string.pref_direct_touch_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
@@ -368,25 +368,25 @@ public class TalkBackPreferenceFilter {
     CUSTOMIZE_CONTEXT_MENU(R.string.pref_category_manage_context_menu_key, HIDDEN_ON_TV),
     CUSTOMIZE_SELECTOR_MENU(R.string.pref_category_manage_selector_menu_key, HIDDEN_ON_TV),
     // TalkBack/Reading Menu
-    CUSTOMIZE_TALKBACK_MENU_VOICE_COMMAND_CONTROLS(
+    CUSTOMIZE_SANDFLY_MENU_VOICE_COMMAND_CONTROLS(
         R.string.pref_show_context_menu_voice_commands_setting_key, HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    CUSTOMIZE_TALKBACK_MENU_SCREEN_SEARCH(
+    CUSTOMIZE_SANDFLY_MENU_SCREEN_SEARCH(
         R.string.pref_show_context_menu_find_on_screen_setting_key, HIDDEN_ON_WATCH),
     SUPPORT_SYSTEM_ACTION(
         R.string.pref_show_context_menu_system_action_setting_key, SHOW_SYSTEM_ACTION),
-    CUSTOMIZE_TALKBACK_MENU_VIBRATION_FEEDBACK(
+    CUSTOMIZE_SANDFLY_MENU_VIBRATION_FEEDBACK(
         R.string.pref_show_context_menu_vibration_feedback_setting_key, HIDDEN_NO_VIBRATION),
-    CUSTOMIZE_TALKBACK_MENU_SCREEN_OVERVIEW(
+    CUSTOMIZE_SANDFLY_MENU_SCREEN_OVERVIEW(
         R.string.pref_show_context_menu_summarize_view_setting_key,
         HIDE_SCREEN_OVERVIEW | HIDDEN_ON_XR),
-    CUSTOMIZE_TALKBACK_MENU_IMAGE_CAPTION(
+    CUSTOMIZE_SANDFLY_MENU_IMAGE_CAPTION(
         R.string.pref_show_context_menu_image_caption_setting_key, HIDDEN_ON_XR),
-    CUSTOMIZE_TALKBACK_MENU_DIM_OR_BRIGHTEN(
+    CUSTOMIZE_SANDFLY_MENU_DIM_OR_BRIGHTEN(
         R.string.pref_show_context_menu_dim_or_brighten_setting_key, HIDDEN_ON_XR),
-    CUSTOMIZE_TALKBACK_MENU_BRAILLE_DISPLAY(
+    CUSTOMIZE_SANDFLY_MENU_BRAILLE_DISPLAY(
         R.string.pref_show_context_menu_braille_display_settings_setting_key, HIDDEN_ON_XR),
 
-    CUSTOMIZE_TALKBACK_SERVER_SIDE_GEMINI(
+    CUSTOMIZE_SANDFLY_SERVER_SIDE_GEMINI(
         R.string.pref_detailed_image_description_key,
         HIDDEN_ON_TV | HIDE_SERVER_SIDE_GEMINI | HIDDEN_ON_XR),
 
@@ -640,7 +640,7 @@ public class TalkBackPreferenceFilter {
     FORMATTING_SELECTOR(
         R.string.pref_selector_text_formatting_inline_key, HIDE_FEATURE_FORMATTING_INLINE);
 
-    TalkBackPreference(int resId, int hideFlags) {
+    SandFlyPreference(int resId, int hideFlags) {
       this.resId = resId;
       this.hideFlags = hideFlags;
     }
@@ -651,13 +651,13 @@ public class TalkBackPreferenceFilter {
 
   private final Context context;
 
-  public TalkBackPreferenceFilter(Context context) {
+  public SandFlyPreferenceFilter(Context context) {
     this.context = context;
   }
 
   /**
    * Filters preferences from given {@link PreferenceGroup}. For each preference, we'll hide it if
-   * the device met flags defines in {@link TalkBackPreference#hideFlags}.
+   * the device met flags defines in {@link SandFlyPreference#hideFlags}.
    */
   public void filterPreferences(PreferenceGroup preferenceGroup) {
     for (int i = 0; i < preferenceGroup.getPreferenceCount(); ++i) {
@@ -690,13 +690,13 @@ public class TalkBackPreferenceFilter {
   }
 
   private boolean hide(Preference preference) {
-    Optional<TalkBackPreference> pref =
-        Stream.of(TalkBackPreference.values())
+    Optional<SandFlyPreference> pref =
+        Stream.of(SandFlyPreference.values())
             .filter(p -> TextUtils.equals(preference.getKey(), context.getString(p.resId)))
             .findFirst();
 
     if (pref.isEmpty()) {
-      // Doesn't hide the preference if it's not in TalkBackPreference. That means no situation
+      // Doesn't hide the preference if it's not in SandFlyPreference. That means no situation
       // needs to hide the preference.
       return false;
     }
@@ -816,7 +816,7 @@ public class TalkBackPreferenceFilter {
       return true;
     }
 
-    if (pref.get() == TalkBackPreference.TUTORIAL
+    if (pref.get() == SandFlyPreference.TUTORIAL
         && FormFactorUtils.isAndroidTv()
         && !TvTutorialInitiator.shouldShowTraining(VendorConfigReader.retrieveConfig(context))) {
       return true;
@@ -863,7 +863,7 @@ public class TalkBackPreferenceFilter {
     return false;
   }
 
-  private boolean hasFlag(TalkBackPreference preference, @FilterFlag int flag) {
+  private boolean hasFlag(SandFlyPreference preference, @FilterFlag int flag) {
     return (preference.hideFlags & flag) == flag;
   }
 }

@@ -289,7 +289,7 @@ class ItemFilesTest {
   @Test
   fun referenceStartsWithTheFormatAndListsThisPhone() {
     prefs.edit().putBoolean("pref_vibration", false).commit()
-    val reference = ItemFileReference.build(ContextThemeWrapper(context, R.style.TalkBackSettings))
+    val reference = ItemFileReference.build(ContextThemeWrapper(context, R.style.SandFlySettings))
     assertTrue(reference.startsWith("# SandFly item files"))
     assertTrue("| `pref_shortcut_up` |" in reference)
     assertTrue("| `READ_FROM_TOP` |" in reference)

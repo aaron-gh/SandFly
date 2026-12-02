@@ -22,8 +22,8 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForTalkBack
-import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForTalkBack.BrailleTyping
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForSandFly
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForSandFly.BrailleTyping
 
 /**
  * Tells the braille keyboard when the number of autocomplete suggestions for its field changes,
@@ -32,7 +32,7 @@ import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForTalkBack.Brail
  * app updates the screen for it, so a list that the app fills in after a search is counted too.
  */
 class FieldSuggestionWatcher(
-  private val ime: () -> BrailleImeForTalkBack?,
+  private val ime: () -> BrailleImeForSandFly?,
   private val inputField: () -> AccessibilityNodeInfoCompat?,
 ) {
   private val handler = Handler(Looper.getMainLooper())
