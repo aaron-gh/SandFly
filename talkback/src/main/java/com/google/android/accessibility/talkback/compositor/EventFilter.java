@@ -47,6 +47,7 @@ import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.SettingsUtils;
 import com.google.android.accessibility.utils.TelegramChatCell;
 import com.google.android.accessibility.utils.WebInterfaceUtils;
+import com.google.android.accessibility.utils.input.TextEventInterpretation;
 import com.google.android.accessibility.utils.input.TextEventInterpreter;
 import com.google.android.accessibility.utils.monitor.TouchMonitor;
 import com.google.android.accessibility.utils.monitor.VoiceActionDelegate;
@@ -932,6 +933,9 @@ public class EventFilter {
   public void accept(TextEventInterpreter.Interpretation textEventInterpreted) {
     AccessibilityEvent event = textEventInterpreted.event;
     globalVariables.setLastTextEditIsPassword(event.isPassword());
+    if (textEventInterpreted.spokenFirst) {
+      return;
+    }
 
     int eventType =
         (textEventInterpreted.interpretation == null)
@@ -943,6 +947,24 @@ public class EventFilter {
     eventInterpreted.setReadOnly();
 
     compositor.handleEvent(event, textEventInterpreted.eventId, eventInterpreted);
+  }
+
+  /**
+   * Speaks a text selection or traversal event that SandFly made for {@code node} before the app
+   * makes the move it describes, as {@link #accept} speaks the app's event.
+   */
+  public void speakTextEvent(
+      AccessibilityEvent event,
+      AccessibilityNodeInfoCompat node,
+      TextEventInterpretation interpretation,
+      @Nullable EventId eventId) {
+    globalVariables.setLastTextEditIsPassword(event.isPassword());
+    EventInterpretation eventInterpreted =
+        new EventInterpretation(Compositor.toCompositorEvent(interpretation.getEvent()));
+    eventInterpreted.setTextEventInterpretation(interpretation);
+    eventInterpreted.setPackageName(event.getPackageName());
+    eventInterpreted.setReadOnly();
+    compositor.handleEvent(event, node, eventId, eventInterpreted, /* preparedFeedback= */ null);
   }
 
   private boolean isEqualsToLastHoverEnteredKeyboardNode(@Nullable AccessibilityEvent event) {

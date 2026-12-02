@@ -84,6 +84,11 @@ public class AccessibilityFocusMonitor {
     return getAccessibilityFocus(useInputFocusIfEmpty, /* requireEditable= */ true);
   }
 
+  /** Returns the last accessibility focus action SandFly performed, or null. */
+  public @Nullable FocusActionRecord getLastFocusActionRecord() {
+    return (history == null) ? null : history.getLastFocusActionRecord();
+  }
+
   /** Return true if currently there's a focused node on screen. */
   public boolean hasAccessibilityFocus(boolean useInputFocusIfEmpty) {
     return getAccessibilityFocus(useInputFocusIfEmpty) != null;

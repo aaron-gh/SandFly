@@ -79,8 +79,11 @@ public class PerformActionUtils {
             == AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_CHARACTER;
   }
 
-  @VisibleForTesting
-  static void setLastCharacterMove(long uptimeMs) {
+  /**
+   * Records a move by character through the text of a field starting at {@code uptimeMs}, for
+   * speech of the move given before the app makes it.
+   */
+  public static void setLastCharacterMove(long uptimeMs) {
     lastCharacterMove = uptimeMs;
   }
 
