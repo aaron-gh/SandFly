@@ -256,7 +256,7 @@ W ustawieniach **Gesty** wybierz **Układ gestów**. Dostępne są trzy zestawy 
 
 Przy pierwszym uruchomieniu SandFly wybierasz układ w oknie **Wybierz gesty**. SandFly zapisuje zmiany osobno dla każdego układu. Jeśli później wrócisz do poprzedniego, odzyskasz jego przypisania. Gesty ustawione dla aplikacji i profile gestów działają we wszystkich układach.
 
-Przełączenie układu zmienia też ustawienie **Obsługuj przesunięcia dwoma palcami w SandFly**. Układ **Gesty VoiceOver** włącza tę opcję, a **Gesty SandFly** ją wyłącza. W układach **Gesty VoiceOver** i **Gesty BlackBerry** polecenie **Ekran główny** na ekranie blokady wysyła przesunięcie dwoma palcami w górę. Odblokowuje to telefon albo wyświetla pole kodu PIN, wzoru lub hasła.
+Przełączenie układu zmienia też ustawienie **Obsługuj przesunięcia dwoma palcami w SandFly**. Układ **Gesty VoiceOver** włącza tę opcję, a **Gesty SandFly** ją wyłącza. W układach **Gesty VoiceOver** i **Gesty BlackBerry** polecenie **Ekran główny** na ekranie blokady wysyła przesunięcie w górę. Odblokowuje to telefon albo wyświetla pole kodu PIN, wzoru lub hasła.
 
 #### Szybkie zadania {#gestures-quick-tasks}
 
