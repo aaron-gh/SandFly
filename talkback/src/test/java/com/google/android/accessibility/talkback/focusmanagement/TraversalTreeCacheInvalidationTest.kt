@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.focusmanagement
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import java.time.Duration
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -29,6 +30,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowSystemClock
 import org.robolectric.util.ReflectionHelpers
 import org.robolectric.util.ReflectionHelpers.ClassParameter
 
@@ -43,6 +45,7 @@ class TraversalTreeCacheInvalidationTest {
   @Before
   fun setUp() {
     TraversalTreeCache.clear("test")
+    TraversalTreeCache.ownInputFocusUntil = 0L
     val info = AccessibilityNodeInfo.obtain()
     ReflectionHelpers.setField(info, "mSourceNodeId", 1L)
     ReflectionHelpers.setField(info, "mWindowId", window)
@@ -155,5 +158,34 @@ class TraversalTreeCacheInvalidationTest {
     subtree.contentChangeTypes = AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE
     TraversalTreeCache.onAccessibilityEvent(subtree)
     assertNull(TraversalTreeCache.rootFor(root))
+  }
+
+  private fun undefinedContentChange(windowId: Int = window): AccessibilityEvent =
+    event(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED, windowId)
+
+  @Test
+  fun undefinedContentChangeThrowsTheOrderAway() {
+    TraversalTreeCache.onAccessibilityEvent(undefinedContentChange())
+    assertFalse(saved())
+  }
+
+  @Test
+  fun undefinedContentChangeJustAfterOwnInputFocusKeepsTheOrder() {
+    TraversalTreeCache.onOwnInputFocus(window)
+    ShadowSystemClock.advanceBy(Duration.ofMillis(100))
+    TraversalTreeCache.onAccessibilityEvent(undefinedContentChange())
+    assertTrue(saved())
+  }
+
+  @Test
+  fun ownInputFocusInAnotherWindowOrLongBeforeKeepsNothing() {
+    TraversalTreeCache.onOwnInputFocus(otherWindow)
+    TraversalTreeCache.onAccessibilityEvent(undefinedContentChange())
+    assertFalse(saved())
+    setUp()
+    TraversalTreeCache.onOwnInputFocus(window)
+    ShadowSystemClock.advanceBy(Duration.ofMillis(400))
+    TraversalTreeCache.onAccessibilityEvent(undefinedContentChange())
+    assertFalse(saved())
   }
 }

@@ -20,7 +20,10 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.compositor.OwnInputFocus
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
+import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
+import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut as Key
@@ -113,17 +116,35 @@ class ObjectNavigation(
    */
   private fun focusable(forward: Boolean, eventId: EventId?) {
     val start = current() ?: return
-    val root = AccessibilityNodeInfoUtils.getRoot(start) ?: return
+    // The window's root and reading order that swipes saved, when they hold the focused node: reading
+    // the root again waits for the app, and building the order reads the whole window.
+    val root =
+      TraversalTreeCache.rootFor(start) ?: AccessibilityNodeInfoUtils.getRoot(start) ?: return
     val direction =
       if (forward) TraversalStrategy.SEARCH_FOCUS_FORWARD else TraversalStrategy.SEARCH_FOCUS_BACKWARD
-    val strategy = TraversalStrategyUtils.getTraversalStrategy(root, FocusFinder(service), direction)
-    val filter =
+    val strategy =
+      TraversalTreeCache.get(root, start)
+        ?: TraversalStrategyUtils.getTraversalStrategy(root, FocusFinder(service), direction).also {
+          if (it is OrderedTraversalStrategy && !it.missesChildren()) {
+            TraversalTreeCache.put(root, it)
+          }
+        }
+    val takesFocus =
       object : Filter<AccessibilityNodeInfoCompat>() {
         override fun accept(node: AccessibilityNodeInfoCompat?): Boolean =
           node != null &&
             node.isVisibleToUser &&
             node.isEnabled &&
             AccessibilityNodeInfoUtils.isFocusable(node)
+      }
+    // As Android's own Tab, a scrolling container takes input focus only when nothing in it can:
+    // lists and scroll views give focus to their items first.
+    val filter =
+      object : Filter<AccessibilityNodeInfoCompat>() {
+        override fun accept(node: AccessibilityNodeInfoCompat?): Boolean =
+          takesFocus.accept(node) &&
+            !(AccessibilityNodeInfoUtils.isScrollable(node!!) &&
+              AccessibilityNodeInfoUtils.hasMatchingDescendant(node, takesFocus))
       }
     val target =
       TraversalStrategyUtils.searchFocus(strategy, start, direction, filter)
@@ -134,20 +155,30 @@ class ObjectNavigation(
       speak(R.string.no_focusable_item, eventId)
       return
     }
-    // SandFly focus last, so that what it says interrupts what input focus says.
+    // SandFly focus first, which speaks the item before it asks the app for anything, then input
+    // focus, which waits for the app and whose event says nothing more.
+    focus(target, eventId, direction)
+    OwnInputFocus.note(target)
+    TraversalTreeCache.onOwnInputFocus(target.windowId)
     target.performAction(AccessibilityNodeInfoCompat.ACTION_FOCUS)
-    focus(target, eventId)
   }
 
-  private fun focus(node: AccessibilityNodeInfoCompat, eventId: EventId?) {
-    pipeline.returnFeedback(
-      eventId,
-      Feedback.focus(
-          node,
-          FocusActionInfo.builder().setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION).build(),
-        )
-        .setForceRefocus(true),
-    )
+  /**
+   * Moves SandFly focus to [node]. With a search [direction], the move is a navigation in that
+   * direction, which speaks the item before the focus action. No input mode: keyboard navigation
+   * would give the item input focus before speaking it, which the caller does after.
+   */
+  private fun focus(node: AccessibilityNodeInfoCompat, eventId: EventId?, direction: Int? = null) {
+    val info = FocusActionInfo.builder().setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION)
+    if (direction != null) {
+      info.setNavigationAction(
+        NavigationAction.Builder()
+          .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
+          .setDirection(direction)
+          .build()
+      )
+    }
+    pipeline.returnFeedback(eventId, Feedback.focus(node, info.build()).setForceRefocus(true))
     // A container with no name of its own says nothing else, so it says what it is.
     val role = Role.getRole(node)
     if (
