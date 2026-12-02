@@ -33,6 +33,11 @@ public final class NodeOverrides {
     boolean grouped(AccessibilityNodeInfoCompat node);
 
     @Nullable Order order(AccessibilityNodeInfoCompat node);
+
+    /** Whether {@link #order} can return an order for any node. */
+    default boolean ordersNodes() {
+      return true;
+    }
   }
 
   public interface Order {
@@ -47,6 +52,7 @@ public final class NodeOverrides {
 
   public static void set(@Nullable Source newSource) {
     source = newSource;
+    NodeFocusCache.invalidateAll();
   }
 
   static @Nullable Integer role(AccessibilityNodeInfoCompat node) {
@@ -72,6 +78,15 @@ public final class NodeOverrides {
   static boolean grouped(AccessibilityNodeInfoCompat node) {
     Source current = source;
     return current != null && current.grouped(node);
+  }
+
+  /**
+   * Whether a script can set the place of a node in the reading order, so that a node anywhere in a
+   * window can move next to another.
+   */
+  public static boolean ordersNodes() {
+    Source current = source;
+    return current != null && current.ordersNodes();
   }
 
   public static @Nullable Order order(AccessibilityNodeInfoCompat node) {

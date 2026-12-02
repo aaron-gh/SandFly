@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Réinitialiser tous les paramètres de délai</string>
   <string name="title_pref_single_tap">Appuyer pour activer</string>
   <string name="summary_pref_single_tap">Appuyez sur un élément sélectionné pour l\'activer. Navigation plus rapide qu\'avec un double appui.</string>
+  <string name="summary_pref_single_tap_command">Un appui sur l\'élément sélectionné ou à proximité exécute la commande du double appui</string>
+  <string name="title_pref_single_tap_distance">Distance de l\'appui unique</string>
+  <string name="value_single_tap_distance_on_item">Sur l\'élément</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Appui unique seulement dans le délai entre les appuis</string>
+  <string name="message_short_focus_delay_single_tap">Avec 0,05 seconde, « Appuyer pour activer » est activé : un appui sur l\'élément sélectionné ou à proximité exécute la commande du double appui, et le double appui ne fait rien.</string>
   <string name="pref_verbosity_title">Niveau de détail</string>
   <string name="pref_punctuation_title">Lire la ponctuation et les symboles</string>
   <string name="title_pref_category_manage_focus_indicator">Indicateur de focus</string>
@@ -1497,6 +1506,8 @@
     <string name="title_pref_low_latency_audio">Audio à faible latence</string>
     <string name="summary_pref_low_latency_audio">Lire les sons et la synthèse vocale de SandFly par le chemin audio le plus rapide du téléphone, pour qu\'ils soient émis plus tôt. Désactivez cette option si la synthèse vocale ou les sons sont hachés ou déformés.</string>
     <string name="value_focus_delay_150ms_default">0,15 seconde (par défaut)</string>
+    <string name="value_focus_delay_50ms">0,05 seconde</string>
+    <string name="value_focus_delay_100ms_default">0,1 seconde (par défaut)</string>
     <string name="value_focus_delay_300ms">0,3 seconde</string>
     <string name="title_pref_lift_to_activate">Relâcher pour activer</string>
     <string name="summary_support_change_lift_to_activate">Choisir où relâcher le doigt active un élément</string>

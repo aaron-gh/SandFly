@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Alle instellingen voor vertraging resetten</string>
   <string name="title_pref_single_tap">Tik 1 keer om te activeren</string>
   <string name="summary_pref_single_tap">Tik één keer op een gefocust item om het te activeren. Snellere navigatie dan dubbeltikken.</string>
+  <string name="summary_pref_single_tap_command">Een tik op of bij het gefocuste item voert de dubbeltikopdracht uit</string>
+  <string name="title_pref_single_tap_distance">Afstand voor enkele tik</string>
+  <string name="value_single_tap_distance_on_item">Op het item</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Enkele tik alleen binnen de tijd tussen tikken</string>
+  <string name="message_short_focus_delay_single_tap">Met 0,05 seconden wordt \'Tik 1 keer om te activeren\' aangezet: een tik op of bij het gefocuste item voert de dubbeltikopdracht uit en dubbeltikken doet niets.</string>
   <string name="pref_verbosity_title">Uitgebreid­heidsniveau</string>
   <string name="pref_punctuation_title">Interpunctie en symbolen uitspreken</string>
   <string name="title_pref_category_manage_focus_indicator">Focusindicator</string>
@@ -1673,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">Audio met lage latentie</string>
     <string name="summary_pref_low_latency_audio">Speelt de geluiden en spraak van SandFly af via het snelste audiopad van de telefoon, zodat je ze eerder hoort. Zet dit uit als spraak of geluiden haperen of verkeerd klinken.</string>
     <string name="value_focus_delay_150ms_default">0,15 seconden (standaard)</string>
+    <string name="value_focus_delay_50ms">0,05 seconden</string>
+    <string name="value_focus_delay_100ms_default">0,1 seconden (standaard)</string>
     <string name="value_focus_delay_300ms">0,3 seconden</string>
     <string name="title_pref_lift_to_activate">Optillen om te activeren</string>
     <string name="summary_support_change_lift_to_activate">Wijzigen waar het optillen van je vinger een item activeert</string>

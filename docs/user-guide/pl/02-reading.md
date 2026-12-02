@@ -16,7 +16,7 @@ Elementem może być przycisk, wiersz tekstu, pozycja listy, obraz lub dowolna i
 
 Przyłóż palec do ekranu i przesuń go. SandFly przenosi fokus na element pod palcem i go odczytuje. Gdy trafisz na puste miejsce, usłyszysz dźwięk.
 
-Po dotknięciu ekranu SandFly chwilę czeka, żeby odróżnić dotyk od początku gestu. Domyślnie trwa to 0,15 sekundy. Czas ustawisz w **Dotyk** > **Opóźnienie fokusu**. Zobacz [](#touch).
+Po dotknięciu ekranu SandFly chwilę czeka, żeby odróżnić dotyk od początku gestu. Domyślnie trwa to 0,1 sekundy. Czas ustawisz w **Dotyk** > **Opóźnienie fokusu**. Zobacz [](#touch).
 
 - Między ikonami na ekranie głównym SandFly nie czyta numeru strony, na przykład „Ekran główny 1 z 2”. Do tego komunikatu możesz dojść przesunięciem palca w lewo lub w prawo.
 - Pływające okno, na przykład film odtwarzany nad ekranem głównym, jest jednym elementem. SandFly odczytuje nazwę aplikacji i informację, że to obraz w obrazie. Przyciski okna znajdziesz w czynnościach elementu. Możesz również dotknąć każdego z nich osobno.

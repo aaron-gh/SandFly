@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Tilbakestill alle innstillingene for forsinkelse</string>
   <string name="title_pref_single_tap">Enkelttrykk for å aktivere</string>
   <string name="summary_pref_single_tap">Trykk én gang på et element som har fokus, for å aktivere det. Raskere navigering enn dobbelttrykk.</string>
+  <string name="summary_pref_single_tap_command">Et trykk på eller nær elementet som har fokus, kjører dobbelttrykk-kommandoen</string>
+  <string name="title_pref_single_tap_distance">Avstand for enkelttrykk</string>
+  <string name="value_single_tap_distance_on_item">På elementet</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Enkelttrykk bare innenfor tiden mellom trykk</string>
+  <string name="message_short_focus_delay_single_tap">Med 0,05 sekunder slås «Enkelttrykk for å aktivere» på: et trykk på eller nær elementet som har fokus, kjører dobbelttrykk-kommandoen, og dobbelttrykk gjør ingenting.</string>
   <string name="pref_verbosity_title">Detaljnivå</string>
   <string name="pref_punctuation_title">Les opp tegnsetting og symboler</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusindikator</string>
@@ -1673,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">Lyd med lav latens</string>
     <string name="summary_pref_low_latency_audio">Spiller av lydene og talen fra SandFly gjennom telefonens raskeste lydbane, slik at du hører dem tidligere. Slå av dette hvis talen eller lydene hakker eller høres feil ut.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekunder (standard)</string>
+    <string name="value_focus_delay_50ms">0,05 sekunder</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekunder (standard)</string>
     <string name="value_focus_delay_300ms">0,3 sekunder</string>
     <string name="title_pref_lift_to_activate">Løft for å aktivere</string>
     <string name="summary_support_change_lift_to_activate">Endre hvor løfting av fingeren aktiverer et element</string>

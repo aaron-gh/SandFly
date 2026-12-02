@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Ресетуј сва подешавања кашњења</string>
   <string name="title_pref_single_tap">Активирање једним додиром</string>
   <string name="summary_pref_single_tap">Додирните једном фокусирану ставку да бисте је активирали. Брже кретање него са двоструким додиром.</string>
+  <string name="summary_pref_single_tap_command">Додир на фокусирану ставку или поред ње покреће команду двоструког додира</string>
+  <string name="title_pref_single_tap_distance">Удаљеност једног додира</string>
+  <string name="value_single_tap_distance_on_item">На ставци</string>
+  <string name="value_single_tap_distance_5mm">0,5 цм</string>
+  <string name="value_single_tap_distance_10mm">1 цм</string>
+  <string name="value_single_tap_distance_15mm">1,5 цм</string>
+  <string name="value_single_tap_distance_20mm">2 цм</string>
+  <string name="title_pref_single_tap_within_tap_time">Један додир само у оквиру времена између додира</string>
+  <string name="message_short_focus_delay_single_tap">Уз 0,05 секунди укључује се Активирање једним додиром: додир на фокусирану ставку или поред ње покреће команду двоструког додира, а двоструки додир не ради ништа.</string>
   <string name="pref_verbosity_title">Обим говора</string>
   <string name="pref_punctuation_title">Изговарај интерпункцију и симболе</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор фокуса</string>
@@ -1677,6 +1686,8 @@
     <string name="title_pref_low_latency_audio">Звук са малим кашњењем</string>
     <string name="summary_pref_low_latency_audio">Пушта звукове и говор SandFly-а најбржом аудио путањом телефона да бисте их чули раније. Искључите ако се говор или звуци прекидају или звуче погрешно.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунди (подразумевано)</string>
+    <string name="value_focus_delay_50ms">0,05 секунди</string>
+    <string name="value_focus_delay_100ms_default">0,1 секунди (подразумевано)</string>
     <string name="value_focus_delay_300ms">0,3 секунде</string>
     <string name="title_pref_lift_to_activate">Активирање подизањем прста</string>
     <string name="summary_support_change_lift_to_activate">Промени где подизање прста активира ставку</string>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Ponastavitev vseh nastavitev zakasnitve</string>
   <string name="title_pref_single_tap">Enkratni dotik za aktiviranje</string>
   <string name="summary_pref_single_tap">Za aktiviranje se enkrat dotaknite elementa v fokusu. Hitrejše premikanje kot z dvakratnim dotikom.</string>
+  <string name="summary_pref_single_tap_command">Dotik elementa v fokusu ali blizu njega izvede ukaz za dvakratni dotik</string>
+  <string name="title_pref_single_tap_distance">Razdalja enkratnega dotika</string>
+  <string name="value_single_tap_distance_on_item">Na elementu</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Enkratni dotik samo v času med dotiki</string>
+  <string name="message_short_focus_delay_single_tap">Pri 0,05 sekunde se vklopi Enkratni dotik za aktiviranje: dotik elementa v fokusu ali blizu njega izvede ukaz za dvakratni dotik, dvakratni dotik pa ne naredi ničesar.</string>
   <string name="pref_verbosity_title">Raven podrobnosti</string>
   <string name="pref_punctuation_title">Izgovarjanje ločil in simbolov</string>
   <string name="title_pref_category_manage_focus_indicator">Indikator fokusa</string>
@@ -1681,6 +1690,8 @@
     <string name="title_pref_low_latency_audio">Zvok z nizko zakasnitvijo</string>
     <string name="summary_pref_low_latency_audio">Predvaja zvoke in govor SandFly po najhitrejši zvočni poti telefona, da jih slišite prej. Izklopite, če se govor ali zvoki prekinjajo ali zvenijo napačno.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekunde (privzeto)</string>
+    <string name="value_focus_delay_50ms">0,05 sekunde</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekunde (privzeto)</string>
     <string name="value_focus_delay_300ms">0,3 sekunde</string>
     <string name="title_pref_lift_to_activate">Dvignite za aktiviranje</string>
     <string name="summary_support_change_lift_to_activate">Spremeni, kje dvig prsta aktivira element</string>

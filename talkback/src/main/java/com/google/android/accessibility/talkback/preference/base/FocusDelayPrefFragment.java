@@ -27,6 +27,7 @@ import com.google.android.accessibility.material.preference.AccessibilitySuiteRa
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
 
 /** Fragment to customize focus latency. */
 public class FocusDelayPrefFragment extends TalkbackBaseFragment {
@@ -36,10 +37,13 @@ public class FocusDelayPrefFragment extends TalkbackBaseFragment {
 
   /** Preference items for focus delay. */
   public enum FocusDelayPref {
-    DELAY_150_MS(R.string.value_focus_delay_150ms_default, 150),
-    DELAY_200_MS(R.string.value_touch_explore_time_out_200ms, 200),
-    DELAY_250_MS(R.string.value_touch_explore_time_out_250ms, 250),
-    DELAY_300_MS(R.string.value_focus_delay_300ms, 300),
+    // Up to 300, the stored value is 50 ms more than the delay that applies, as in TalkBack; the
+    // titles give the delay that applies. See TouchInteractionMonitor.appliedTouchFocusDelay.
+    DELAY_100_MS(R.string.value_focus_delay_50ms, 100),
+    DELAY_150_MS(R.string.value_focus_delay_100ms_default, 150),
+    DELAY_200_MS(R.string.value_touch_explore_time_out_150ms, 200),
+    DELAY_250_MS(R.string.value_touch_explore_time_out_200ms, 250),
+    DELAY_300_MS(R.string.value_touch_explore_time_out_250ms, 300),
     DELAY_500_MS(R.string.value_focus_delay_500ms, 500),
     DELAY_750_MS(R.string.value_focus_delay_750ms, 750),
     DELAY_1000_MS(R.string.value_focus_delay_1000ms, 1000),
@@ -117,12 +121,62 @@ public class FocusDelayPrefFragment extends TalkbackBaseFragment {
     for (FocusDelayPrefFragment.FocusDelayPref source :
         FocusDelayPrefFragment.FocusDelayPref.values()) {
       if (TextUtils.equals(value, getString(source.getTitleId()))) {
-        SharedPreferencesUtils.putStringPref(
+        if (source == FocusDelayPref.DELAY_100_MS && !isSingleTapOn()) {
+          confirmShortDelay(value);
+        } else {
+          saveFocusDelay(source, value);
+        }
+        break;
+      }
+    }
+  }
+
+  private void saveFocusDelay(FocusDelayPref source, CharSequence value) {
+    SharedPreferencesUtils.putStringPref(
+        prefs,
+        context.getResources(),
+        R.string.pref_touch_focus_time_out_key,
+        String.valueOf(source.getDelay()));
+    updateCheckedState(value);
+  }
+
+  private boolean isSingleTapOn() {
+    return SharedPreferencesUtils.getBooleanPref(
+        prefs, context.getResources(), R.string.pref_single_tap_key, R.bool.pref_single_tap_default);
+  }
+
+  /**
+   * With 0.05 seconds, the first tap of a double tap is explored, so the double-tap command moves
+   * to a single tap on the focused item. Says so, and changes both settings only once confirmed.
+   */
+  private void confirmShortDelay(CharSequence value) {
+    A11yAlertDialogWrapper.materialDialogBuilder(context)
+        .setTitle(R.string.title_pref_touch_focus_timeout)
+        .setMessage(R.string.message_short_focus_delay_single_tap)
+        .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
+        .setPositiveButton(
+            android.R.string.ok,
+            (dialog, which) -> {
+              SharedPreferencesUtils.putBooleanPref(
+                  prefs, context.getResources(), R.string.pref_single_tap_key, true);
+              saveFocusDelay(FocusDelayPref.DELAY_100_MS, value);
+            })
+        .setOnDismissListener(dialog -> showSavedDelay())
+        .create()
+        .show();
+  }
+
+  /** Checks the choice of the Focus delay that is saved, as after a cancelled change. */
+  private void showSavedDelay() {
+    int focusDelay =
+        SharedPreferencesUtils.getIntFromStringPref(
             prefs,
             context.getResources(),
             R.string.pref_touch_focus_time_out_key,
-            String.valueOf(source.getDelay()));
-        updateCheckedState(value);
+            R.string.pref_touch_focus_time_out_default);
+    for (FocusDelayPref source : FocusDelayPref.values()) {
+      if (focusDelay == source.getDelay()) {
+        updateCheckedState(getString(source.getTitleId()));
         break;
       }
     }

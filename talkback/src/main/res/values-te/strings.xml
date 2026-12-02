@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">డిలే సెట్టింగ్‌లన్నింటినీ రీసెట్ చేయండి</string>
   <string name="title_pref_single_tap">యాక్టివేట్ చేయడానికి ఒకసారి ట్యాప్ చేయండి</string>
   <string name="summary_pref_single_tap">ఏదైనా ఫోకస్ చేసిన ఐటెమ్‌ను యాక్టివేట్ చేయడానికి దానిపై ఒకసారి ట్యాప్ చేయండి. డబుల్-ట్యాపింగ్ కంటే వేగంగా నావిగేట్ చేయండి.</string>
+  <string name="summary_pref_single_tap_command">ఫోకస్ చేసిన ఐటెమ్‌పై లేదా దాని దగ్గర ట్యాప్ చేస్తే రెండుసార్లు ట్యాప్ కమాండ్ రన్ అవుతుంది</string>
+  <string name="title_pref_single_tap_distance">ఒకసారి ట్యాప్ దూరం</string>
+  <string name="value_single_tap_distance_on_item">ఐటెమ్‌పై</string>
+  <string name="value_single_tap_distance_5mm">0.5 సెం.మీ</string>
+  <string name="value_single_tap_distance_10mm">1 సెం.మీ</string>
+  <string name="value_single_tap_distance_15mm">1.5 సెం.మీ</string>
+  <string name="value_single_tap_distance_20mm">2 సెం.మీ</string>
+  <string name="title_pref_single_tap_within_tap_time">ట్యాప్‌ల మధ్య సమయంలో మాత్రమే ఒకసారి ట్యాప్</string>
+  <string name="message_short_focus_delay_single_tap">0.05 సెకన్లతో “యాక్టివేట్ చేయడానికి ఒకసారి ట్యాప్ చేయండి” ఆన్ అవుతుంది: ఫోకస్ చేసిన ఐటెమ్‌పై లేదా దాని దగ్గర ట్యాప్ చేస్తే రెండుసార్లు ట్యాప్ కమాండ్ రన్ అవుతుంది, రెండుసార్లు ట్యాప్ చేస్తే ఏమీ జరగదు.</string>
   <string name="pref_verbosity_title">వివరణాత్మకంగా చదవడం</string>
   <string name="pref_punctuation_title">విరామ చిహ్నాలను, గుర్తులను చెప్పాలి</string>
   <string name="title_pref_category_manage_focus_indicator">ఫోకస్ సూచిక</string>
@@ -1664,6 +1673,8 @@
     <string name="title_pref_low_latency_audio">తక్కువ జాప్యం ఆడియో</string>
     <string name="summary_pref_low_latency_audio">SandFly శబ్దాలు, ప్రసంగాన్ని ఫోన్ యొక్క అత్యంత వేగవంతమైన ఆడియో మార్గం ద్వారా ప్లే చేస్తుంది, తద్వారా మీకు అవి త్వరగా వినిపిస్తాయి. ప్రసంగం లేదా శబ్దాలు ఆగి ఆగి వస్తే లేదా తప్పుగా వినిపిస్తే దీన్ని ఆఫ్ చేయండి.</string>
     <string name="value_focus_delay_150ms_default">0.15 సెకన్లు (డిఫాల్ట్)</string>
+    <string name="value_focus_delay_50ms">0.05 సెకన్లు</string>
+    <string name="value_focus_delay_100ms_default">0.1 సెకన్లు (డిఫాల్ట్)</string>
     <string name="value_focus_delay_300ms">0.3 సెకన్లు</string>
     <string name="title_pref_lift_to_activate">సక్రియం చేయడానికి ఎత్తండి</string>
     <string name="summary_support_change_lift_to_activate">మీ వేలిని ఎత్తడం వస్తువును ఎక్కడ యాక్టివేట్ చేస్తుందో మార్చండి</string>

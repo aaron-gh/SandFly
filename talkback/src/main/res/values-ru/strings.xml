@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Сбросить все настройки задержки</string>
   <string name="title_pref_single_tap">Активировать одним нажатием</string>
   <string name="summary_pref_single_tap">Чтобы активировать выбранный элемент, нажмите на него один раз. Вы сможете перемещаться по интерфейсу быстрее, чем когда выбрано двойное нажатие.</string>
+  <string name="summary_pref_single_tap_command">Нажатие на выбранный элемент или рядом с ним выполняет команду двойного нажатия</string>
+  <string name="title_pref_single_tap_distance">Расстояние для одного нажатия</string>
+  <string name="value_single_tap_distance_on_item">На элементе</string>
+  <string name="value_single_tap_distance_5mm">0,5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1,5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Одно нажатие только в пределах интервала между нажатиями</string>
+  <string name="message_short_focus_delay_single_tap">При значении 0,05 секунды включается параметр «Активировать одним нажатием»: нажатие на выбранный элемент или рядом с ним выполняет команду двойного нажатия, а двойное нажатие ничего не делает.</string>
   <string name="pref_verbosity_title">Детализация</string>
   <string name="pref_punctuation_title">Озвучивать знаки пунктуации и символы</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор фокуса</string>
@@ -1435,6 +1444,8 @@
   <string name="title_pref_low_latency_audio">Звук с низкой задержкой</string>
   <string name="summary_pref_low_latency_audio">Воспроизводить звуки и речь SandFly через самый быстрый звуковой тракт телефона, чтобы вы слышали их раньше. Отключите этот параметр, если речь или звуки прерываются либо звучат неправильно.</string>
   <string name="value_focus_delay_150ms_default">0,15 секунды (по умолчанию)</string>
+  <string name="value_focus_delay_50ms">0,05 секунды</string>
+  <string name="value_focus_delay_100ms_default">0,1 секунды (по умолчанию)</string>
   <string name="value_focus_delay_300ms">0,3 секунды</string>
   <string name="title_pref_lift_to_activate">Активация отпусканием пальца</string>
   <string name="summary_support_change_lift_to_activate">Выбрать, где отпускание пальца активирует элемент</string>

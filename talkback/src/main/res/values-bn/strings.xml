@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">সব ডিলে সেটিংস রিসেট করুন</string>
   <string name="title_pref_single_tap">চালু করতে একবার ট্যাপ করুন</string>
   <string name="summary_pref_single_tap">চালু করতে ফোকাস করা আইটেমে একবার ট্যাপ করুন। ডবল-ট্যাপ করার চেয়ে ঝটপট নেভিগেশন।</string>
+  <string name="summary_pref_single_tap_command">ফোকাস করা আইটেমে বা তার কাছে ট্যাপ করলে ডবল ট্যাপের কমান্ড চলে</string>
+  <string name="title_pref_single_tap_distance">একবার ট্যাপের দূরত্ব</string>
+  <string name="value_single_tap_distance_on_item">আইটেমের উপরে</string>
+  <string name="value_single_tap_distance_5mm">০.৫ সেমি</string>
+  <string name="value_single_tap_distance_10mm">১ সেমি</string>
+  <string name="value_single_tap_distance_15mm">১.৫ সেমি</string>
+  <string name="value_single_tap_distance_20mm">২ সেমি</string>
+  <string name="title_pref_single_tap_within_tap_time">শুধু ট্যাপগুলির মধ্যের সময়ের ভিতরে একবার ট্যাপ</string>
+  <string name="message_short_focus_delay_single_tap">০.০৫ সেকেন্ডে “চালু করতে একবার ট্যাপ করুন” চালু হয়: ফোকাস করা আইটেমে বা তার কাছে ট্যাপ করলে ডবল ট্যাপের কমান্ড চলে এবং ডবল ট্যাপ করলে কিছু হয় না।</string>
   <string name="pref_verbosity_title">ভার্বোসিটি</string>
   <string name="pref_punctuation_title">যতিচিহ্ন ও প্রতীক পড়ে শোনায়</string>
   <string name="title_pref_category_manage_focus_indicator">ফোকাস ইন্ডিকেটর</string>
@@ -1496,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">লো-ল্যাটেন্সি অডিও</string>
     <string name="summary_pref_low_latency_audio">SandFly-এর সাউন্ড ও স্পিচ ফোনের দ্রুততম অডিও পাথ দিয়ে চালায়, ফলে সেগুলি আগে শোনা যায়। স্পিচ বা সাউন্ড ভেঙে গেলে বা ভুল শোনালে এটি বন্ধ করুন।</string>
     <string name="value_focus_delay_150ms_default">০.১৫ সেকেন্ড (ডিফল্ট)</string>
+    <string name="value_focus_delay_50ms">০.০৫ সেকেন্ড</string>
+    <string name="value_focus_delay_100ms_default">০.১ সেকেন্ড (ডিফল্ট)</string>
     <string name="value_focus_delay_300ms">০.৩ সেকেন্ড</string>
     <string name="title_pref_lift_to_activate">আঙুল তুলে অ্যাক্টিভেট করুন</string>
     <string name="summary_support_change_lift_to_activate">কোথায় আঙুল তুললে কোনও আইটেম অ্যাক্টিভেট হবে তা পরিবর্তন করুন</string>

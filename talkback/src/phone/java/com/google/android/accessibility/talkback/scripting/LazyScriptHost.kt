@@ -187,6 +187,8 @@ class LazyScriptHost(
   override fun rule(node: AccessibilityNodeInfoCompat, aspect: RuleAspect): NodeRule? =
     manager?.rule(node, aspect)
 
+  override fun ordersNodes(): Boolean = manager?.ordersNodes() == true
+
   override fun isHidden(node: AccessibilityNodeInfoCompat): Boolean =
     manager?.isHidden(node) == true
 

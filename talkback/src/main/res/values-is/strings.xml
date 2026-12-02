@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Endurstilla allar tafarstillingar</string>
   <string name="title_pref_single_tap">Ýta einu sinni til að virkja</string>
   <string name="summary_pref_single_tap">Ýttu einu sinni á atriði sem er í fókus til að virkja það. Þetta er fljótlegra en að ýta tvisvar.</string>
+  <string name="summary_pref_single_tap_command">Að ýta á atriðið í fókus eða nálægt því keyrir skipunina fyrir að ýta tvisvar</string>
+  <string name="title_pref_single_tap_distance">Fjarlægð fyrir að ýta einu sinni</string>
+  <string name="value_single_tap_distance_on_item">Á atriðinu</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Ýta einu sinni aðeins innan tíma milli ýtinga</string>
+  <string name="message_short_focus_delay_single_tap">Með 0,05 sekúndum kviknar á „Ýta einu sinni til að virkja“: að ýta á atriðið í fókus eða nálægt því keyrir skipunina fyrir að ýta tvisvar og að ýta tvisvar gerir ekkert.</string>
   <string name="pref_verbosity_title">Nákvæmni</string>
   <string name="pref_punctuation_title">Lesa upp greinarmerki og tákn</string>
   <string name="title_pref_category_manage_focus_indicator">Fókusvísir</string>
@@ -1673,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">Hljóð með litlum biðtíma</string>
     <string name="summary_pref_low_latency_audio">Spilar hljóð og tal SandFly um hröðustu hljóðleið símans svo þú heyrir þau fyrr. Slökktu á þessu ef tal eða hljóð rofna eða hljóma rangt.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekúndur (sjálfgefið)</string>
+    <string name="value_focus_delay_50ms">0,05 sekúndur</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekúndur (sjálfgefið)</string>
     <string name="value_focus_delay_300ms">0,3 sekúndur</string>
     <string name="title_pref_lift_to_activate">Lyftu til að virkja</string>
     <string name="summary_support_change_lift_to_activate">Breyta því hvar lyfting fingurs virkjar atriði</string>

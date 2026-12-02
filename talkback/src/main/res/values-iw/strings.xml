@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">איפוס כל הגדרות ההשהיה</string>
   <string name="title_pref_single_tap">הפעלה בלחיצה אחת</string>
   <string name="summary_pref_single_tap">כדי להפעיל את הפריט שבמיקוד לוחצים פעם אחת. ניווט מהיר יותר מלחיצה כפולה.</string>
+  <string name="summary_pref_single_tap_command">לחיצה על הפריט שבמיקוד או לידו מפעילה את הפקודה של לחיצה כפולה</string>
+  <string name="title_pref_single_tap_distance">מרחק לחיצה אחת</string>
+  <string name="value_single_tap_distance_on_item">על הפריט</string>
+  <string name="value_single_tap_distance_5mm">0.5 ס״מ</string>
+  <string name="value_single_tap_distance_10mm">1 ס״מ</string>
+  <string name="value_single_tap_distance_15mm">1.5 ס״מ</string>
+  <string name="value_single_tap_distance_20mm">2 ס״מ</string>
+  <string name="title_pref_single_tap_within_tap_time">לחיצה אחת רק בתוך הזמן בין הקשות</string>
+  <string name="message_short_focus_delay_single_tap">בזמן של 0.05 שניות, ההגדרה \"הפעלה בלחיצה אחת\" מופעלת: לחיצה על הפריט שבמיקוד או לידו מפעילה את הפקודה של לחיצה כפולה, ולחיצה כפולה לא עושה דבר.</string>
   <string name="pref_verbosity_title">דרגת מלל</string>
   <string name="pref_punctuation_title">הקראת סימני הפיסוק והסמלים</string>
   <string name="title_pref_category_manage_focus_indicator">מחוון מיקוד</string>
@@ -1677,6 +1686,8 @@
     <string name="title_pref_low_latency_audio">אודיו עם אחזור נמוך</string>
     <string name="summary_pref_low_latency_audio">מפעיל את הצלילים והדיבור של SandFly דרך נתיב האודיו המהיר ביותר בטלפון, כך שהם נשמעים מוקדם יותר. כדאי לכבות את האפשרות אם הדיבור או הצלילים נקטעים או נשמעים לא תקין.</string>
     <string name="value_focus_delay_150ms_default">0.15 שניות (ברירת מחדל)</string>
+    <string name="value_focus_delay_50ms">‫0.05 שניות</string>
+    <string name="value_focus_delay_100ms_default">0.1 שניות (ברירת מחדל)</string>
     <string name="value_focus_delay_300ms">0.3 שניות</string>
     <string name="title_pref_lift_to_activate">הפעלה בהרמת האצבע</string>
     <string name="summary_support_change_lift_to_activate">שינוי המקום שבו הרמת האצבע מפעילה פריט</string>

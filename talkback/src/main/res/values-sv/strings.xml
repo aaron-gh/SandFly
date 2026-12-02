@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Återställ alla inställningar för fördröjning</string>
   <string name="title_pref_single_tap">Aktivera genom att trycka en gång</string>
   <string name="summary_pref_single_tap">Tryck en gång på ett objekt i fokus för att aktivera det. Med detta kan du navigera snabbare än med dubbeltryck.</string>
+  <string name="summary_pref_single_tap_command">Ett tryck på eller nära objektet i fokus kör kommandot för dubbeltryck</string>
+  <string name="title_pref_single_tap_distance">Avstånd för enkeltryck</string>
+  <string name="value_single_tap_distance_on_item">På objektet</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Enkeltryck endast inom tiden mellan tryck</string>
+  <string name="message_short_focus_delay_single_tap">Med 0,05 sekunder slås ”Aktivera genom att trycka en gång” på: ett tryck på eller nära objektet i fokus kör kommandot för dubbeltryck, och dubbeltryck gör ingenting.</string>
   <string name="pref_verbosity_title">Detaljnivå</string>
   <string name="pref_punctuation_title">Läs upp skiljetecken och symboler</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusindikator</string>
@@ -1673,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">Ljud med låg latens</string>
     <string name="summary_pref_low_latency_audio">Spelar upp ljud och tal från SandFly via telefonens snabbaste ljudväg, så att du hör dem tidigare. Stäng av det om tal eller ljud hackar eller låter fel.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekunder (standard)</string>
+    <string name="value_focus_delay_50ms">0,05 sekunder</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekunder (standard)</string>
     <string name="value_focus_delay_300ms">0,3 sekunder</string>
     <string name="title_pref_lift_to_activate">Lyft för att aktivera</string>
     <string name="summary_support_change_lift_to_activate">Ändra var lyft finger aktiverar ett objekt</string>

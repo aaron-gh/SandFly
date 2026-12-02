@@ -67,6 +67,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.IntDef;
+import androidx.annotation.RequiresApi;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
@@ -301,6 +302,12 @@ public class FocusProcessorForLogicalNavigation {
 
   /** Whether following a node has shown that the list of the last auto scroll has slowed down. */
   private boolean listSettled;
+
+  /**
+   * Whether the list of the last auto scroll jumped a page at once, so that the item now first in
+   * it stays where it is.
+   */
+  private boolean listJumped;
 
   /** {@link #scrollEventCount} and {@link #scrollDeltaSumY} when that scroll started. */
   private int scrollStartEventCount;
@@ -2820,10 +2827,17 @@ public class FocusProcessorForLogicalNavigation {
     // Asking the window for its root waits for the app on every swipe, so take the root of the
     // saved reading order when that holds the pivot.
     AccessibilityNodeInfoCompat rootNode = TraversalTreeCache.rootFor(pivot);
+    // The window's root read for an order worked out around the pivot, if any.
+    @Nullable AccessibilityNodeInfoCompat windowRoot = null;
     // Without a saved order, work out the next item around the pivot, as long as the answer is the
-    // same as the whole order's. The root kept for that is checked to be the pivot's.
+    // same as the whole order's, as CSR does. The root kept for that is checked to be the pivot's;
+    // in a window without an order yet, it is read once and kept until the window shows another
+    // screen. Windows with Jetpack Compose content, or whose nodes set their place in the order
+    // across the window, use the whole order.
     if (rootNode == null && !localOrderOff && mayUseLocalOrder(pivot, navigationAction)) {
-      @Nullable AccessibilityNodeInfoCompat localRoot = TraversalTreeCache.localRootFor(pivot);
+      @Nullable AccessibilityNodeInfoCompat localRoot =
+          TraversalTreeCache.localRootFor(pivot, /* readRoot= */ true);
+      windowRoot = localRoot;
       if (localRoot != null) {
         TraversalTreeCache.rememberPivot(pivot);
         boolean rtl = WindowUtils.isScreenLayoutRTL(service);
@@ -2849,7 +2863,7 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     if (rootNode == null) {
-      rootNode = AccessibilityNodeInfoUtils.getRoot(pivot);
+      rootNode = windowRoot != null ? windowRoot : AccessibilityNodeInfoUtils.getRoot(pivot);
     }
     if (rootNode == null) {
       return null;
@@ -5989,6 +6003,9 @@ public class FocusProcessorForLogicalNavigation {
   private static final long FRAME_MS = 16;
   private static final long TRACK_CHECK_MS = 30;
   private static final long TRACK_MAX_MS = 300;
+  // A followed node gone at its first read within this time after the scroll shows a list that
+  // jumped a page at once: an animated scroll moves it a few pixels in that time.
+  private static final long JUMP_GONE_MS = 60;
   private static final int TRACK_STOP_PX = 4;
 
   /** Most nodes read to find a part of the focused item to follow while the list scrolls. */
@@ -6265,6 +6282,28 @@ public class FocusProcessorForLogicalNavigation {
     return parent;
   }
 
+  /**
+   * Reads the children of {@code parent}, whose part of the node cache was just cleared, with
+   * their siblings and descendants in one request, on Android 13 and later. Returns whether the
+   * request was answered.
+   */
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  private static boolean readChildrenAtOnce(AccessibilityNodeInfoCompat parent) {
+    try {
+      return parent
+              .unwrap()
+              .getChild(
+                  0,
+                  AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS
+                      | AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID
+                      | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
+          != null;
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "Could not read the list's items at once: %s", e);
+      return false;
+    }
+  }
+
   private static List<AccessibilityNodeInfoCompat> childrenOf(AccessibilityNodeInfoCompat node) {
     int count = Math.min(node.getChildCount(), MAX_LIST_CHILDREN_CHECKED);
     List<AccessibilityNodeInfoCompat> children = new ArrayList<>(count);
@@ -6284,8 +6323,17 @@ public class FocusProcessorForLogicalNavigation {
    */
   private boolean focusNextItemIfShown(ScrollTrack track, long elapsed) {
     AccessibilityNodeInfoCompat list = track.scrollable;
+    // The items and their parts in one request, rather than a request per item below: while the
+    // app lays out the scrolled page, each request waits for it.
+    boolean itemsRead = BuildVersionUtils.isAtLeastT();
+    if (itemsRead) {
+      service.clearCachedSubtree(track.itemParent.unwrap());
+    }
     if (!track.itemParent.refresh()) {
       return false;
+    }
+    if (itemsRead && track.itemParent.getChildCount() > 0) {
+      itemsRead = readChildrenAtOnce(track.itemParent);
     }
     List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent);
     boolean childrenChanged = !children.equals(track.children);
@@ -6321,7 +6369,7 @@ public class FocusProcessorForLogicalNavigation {
         continue;
       }
       AccessibilityNodeInfoCompat fresh = AccessibilityNodeInfoCompat.obtain(child);
-      if (!fresh.refresh() || !fresh.isVisibleToUser()) {
+      if ((!itemsRead && !fresh.refresh()) || !fresh.isVisibleToUser()) {
         continue;
       }
       fresh.getBoundsInScreen(bounds);
@@ -7130,6 +7178,19 @@ public class FocusProcessorForLogicalNavigation {
     track.lastNodeCheck = elapsed;
     Rect now = new Rect();
     if (!track.node.refresh() || isEmpty(now, track.node)) {
+      if (!track.moved && elapsed <= JUMP_GONE_MS) {
+        // Gone at its first read, a frame or two after the scroll: the list moved a whole page at
+        // once, as Jetpack Compose lazy lists do for accessibility scrolls, and has already stopped.
+        // Its scroll events, which Compose sends up to 100 ms later, add nothing.
+        LogUtils.d(TAG, "The followed node is gone after %d ms: the list jumped; searching now.", elapsed);
+        listSettled = true;
+        listJumped = true;
+        trackedCallback = null;
+        track.scrollable.refresh();
+        readListAgain(track.scrollable);
+        onAutoScrolled(track.scrollable, track.eventId, /* scrollDeltaX= */ 0, /* scrollDeltaY= */ 1);
+        return;
+      }
       LogUtils.d(TAG, "The followed node is gone after %d ms; following scroll events.", elapsed);
       trackedCallback = null;
       searchWhenFilledListSlows(track.callback, track.scrollable, track.eventId);
@@ -9341,7 +9402,9 @@ public class FocusProcessorForLogicalNavigation {
     // focus would be lost. Wait until that item stops moving.
     Rect edgeBounds = new Rect();
     edgeNode.getBoundsInScreen(edgeBounds);
-    if (settleChecksLeft > 0 && !edgeBounds.equals(firstItemBoundsAfterPivotLeft)) {
+    if (settleChecksLeft > 0
+        && !listJumped
+        && !edgeBounds.equals(firstItemBoundsAfterPivotLeft)) {
       firstItemBoundsAfterPivotLeft = edgeBounds;
       LogUtils.d(TAG, "Pivot left the list; searching again when the list stops.");
       searchAgainWhenListMoves(
@@ -9982,6 +10045,7 @@ public class FocusProcessorForLogicalNavigation {
       parent.scrollStartEventCount = scrollEventCount;
       parent.scrollStartDeltaSumY = scrollDeltaSumY;
       parent.listSettled = false;
+      parent.listJumped = false;
       parent.lastScrollWasJump = false;
       parent.scrollActionReturnedUptime = Long.MAX_VALUE;
       noteScrollWindow(pivot.getWindowId());

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">重置所有延迟时间设置</string>
   <string name="title_pref_single_tap">单击即可激活</string>
   <string name="summary_pref_single_tap">只需单击聚焦的项目即可将其激活，这种导航方式比双击更快。</string>
+  <string name="summary_pref_single_tap_command">单击聚焦的项目或其附近即可执行双击命令</string>
+  <string name="title_pref_single_tap_distance">单击距离</string>
+  <string name="value_single_tap_distance_on_item">在项目上</string>
+  <string name="value_single_tap_distance_5mm">0.5 厘米</string>
+  <string name="value_single_tap_distance_10mm">1 厘米</string>
+  <string name="value_single_tap_distance_15mm">1.5 厘米</string>
+  <string name="value_single_tap_distance_20mm">2 厘米</string>
+  <string name="title_pref_single_tap_within_tap_time">仅在点击间隔时间内单击</string>
+  <string name="message_short_focus_delay_single_tap">选择 0.05 秒会开启“单击即可激活”：单击聚焦的项目或其附近即可执行双击命令，双击则不起作用。</string>
   <string name="pref_verbosity_title">详细程度</string>
   <string name="pref_punctuation_title">读出标点和符号</string>
   <string name="title_pref_category_manage_focus_indicator">焦点指示器</string>
@@ -1908,6 +1917,8 @@
 
     <!-- Label for the default focus delay, 0.2 seconds. [CHAR LIMIT=NONE]-->
     <string name="value_focus_delay_150ms_default">0.15 秒（默认）</string>
+    <string name="value_focus_delay_50ms">0.05 秒</string>
+    <string name="value_focus_delay_100ms_default">0.1 秒（默认）</string>
 
     <!-- Label for a focus delay of 0.3 seconds, which isn't the default. [CHAR LIMIT=NONE]-->
     <string name="value_focus_delay_300ms">0.3 秒</string>

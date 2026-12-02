@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Възстановяване на всички настройки за забавяне</string>
   <string name="title_pref_single_tap">Еднократно докосване за активиране</string>
   <string name="summary_pref_single_tap">Докоснете веднъж елемент, върху който е поставен фокусът, за да го активирате. По-бързо навигиране спрямо двукратното докосване.</string>
+  <string name="summary_pref_single_tap_command">Докосване върху елемента на фокус или близо до него изпълнява командата за двукратно докосване</string>
+  <string name="title_pref_single_tap_distance">Разстояние за еднократно докосване</string>
+  <string name="value_single_tap_distance_on_item">Върху елемента</string>
+  <string name="value_single_tap_distance_5mm">0,5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1,5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Еднократно докосване само в рамките на времето между докосванията</string>
+  <string name="message_short_focus_delay_single_tap">При 0,05 секунди се включва „Еднократно докосване за активиране“: докосване върху елемента на фокус или близо до него изпълнява командата за двукратно докосване, а двукратното докосване не прави нищо.</string>
   <string name="pref_verbosity_title">Детайлност на говора</string>
   <string name="pref_punctuation_title">Изговаряне на пункт. знаци и символите</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор за фокус</string>
@@ -1496,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">Аудио с ниско забавяне</string>
     <string name="summary_pref_low_latency_audio">Звуците и говорът на SandFly се възпроизвеждат през най-бързия аудиоканал на телефона, така че започват по-рано. Изключете, ако говорът или звуците прекъсват или звучат неправилно.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунди (по подразбиране)</string>
+    <string name="value_focus_delay_50ms">0,05 секунди</string>
+    <string name="value_focus_delay_100ms_default">0,1 секунди (по подразбиране)</string>
     <string name="value_focus_delay_300ms">0,3 секунди</string>
     <string name="title_pref_lift_to_activate">Активиране с вдигане на пръста</string>
     <string name="summary_support_change_lift_to_activate">Промяна на това къде вдигането на пръста активира елемент</string>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Επαναφορά όλων των ρυθμίσεων καθυστέρησης</string>
   <string name="title_pref_single_tap">Ενεργοποίηση με ένα πάτημα</string>
   <string name="summary_pref_single_tap">Πατήστε μία φορά το εστιασμένο στοιχείο για ενεργοποίηση. Πιο γρήγορη πλοήγηση από το διπλό πάτημα.</string>
+  <string name="summary_pref_single_tap_command">Ένα πάτημα πάνω ή κοντά στο εστιασμένο στοιχείο εκτελεί την εντολή του διπλού πατήματος</string>
+  <string name="title_pref_single_tap_distance">Απόσταση μονού πατήματος</string>
+  <string name="value_single_tap_distance_on_item">Πάνω στο στοιχείο</string>
+  <string name="value_single_tap_distance_5mm">0,5 εκ.</string>
+  <string name="value_single_tap_distance_10mm">1 εκ.</string>
+  <string name="value_single_tap_distance_15mm">1,5 εκ.</string>
+  <string name="value_single_tap_distance_20mm">2 εκ.</string>
+  <string name="title_pref_single_tap_within_tap_time">Μονό πάτημα μόνο εντός του χρόνου μεταξύ πατημάτων</string>
+  <string name="message_short_focus_delay_single_tap">Με 0,05 δευτερόλεπτα ενεργοποιείται η «Ενεργοποίηση με ένα πάτημα»: ένα πάτημα πάνω ή κοντά στο εστιασμένο στοιχείο εκτελεί την εντολή του διπλού πατήματος και το διπλό πάτημα δεν κάνει τίποτα.</string>
   <string name="pref_verbosity_title">Έκταση</string>
   <string name="pref_punctuation_title">Εκφώνηση σημείων στίξης και συμβόλων</string>
   <string name="title_pref_category_manage_focus_indicator">Ένδειξη εστίασης</string>
@@ -1496,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">Ήχος χαμηλής καθυστέρησης</string>
     <string name="summary_pref_low_latency_audio">Αναπαραγωγή των ήχων και της ομιλίας του SandFly μέσω της ταχύτερης διαδρομής ήχου του τηλεφώνου, ώστε να ακούγονται νωρίτερα. Απενεργοποιήστε τη ρύθμιση αν η ομιλία ή οι ήχοι διακόπτονται ή αλλοιώνονται.</string>
     <string name="value_focus_delay_150ms_default">0,15 δευτερόλεπτα (προεπιλογή)</string>
+    <string name="value_focus_delay_50ms">0,05 δευτερόλεπτα</string>
+    <string name="value_focus_delay_100ms_default">0,1 δευτερόλεπτα (προεπιλογή)</string>
     <string name="value_focus_delay_300ms">0,3 δευτερόλεπτα</string>
     <string name="title_pref_lift_to_activate">Σήκωμα δαχτύλου για ενεργοποίηση</string>
     <string name="summary_support_change_lift_to_activate">Αλλαγή του πού το σήκωμα του δαχτύλου ενεργοποιεί ένα στοιχείο</string>

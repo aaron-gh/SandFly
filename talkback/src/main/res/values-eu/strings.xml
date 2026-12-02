@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Berrezarri atzerapen-ezarpen guztiak</string>
   <string name="title_pref_single_tap">Aktibatzeko, sakatu behin</string>
   <string name="summary_pref_single_tap">Fokuratutako elementua aktibatzeko, saka ezazu behin. Birritan sakatuta baino bizkorrago nabigatzen da horrela.</string>
+  <string name="summary_pref_single_tap_command">Fokuratutako elementuan edo haren ondoan sakatuz gero, birritan sakatzearen komandoa exekutatzen da</string>
+  <string name="title_pref_single_tap_distance">Behin sakatzearen distantzia</string>
+  <string name="value_single_tap_distance_on_item">Elementuan</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Behin sakatzea, sakatzeen arteko denboraren barruan soilik</string>
+  <string name="message_short_focus_delay_single_tap">0,05 segundorekin, «Aktibatzeko, sakatu behin» aktibatzen da: fokuratutako elementuan edo haren ondoan sakatuz gero, birritan sakatzearen komandoa exekutatzen da, eta birritan sakatzeak ez du ezer egiten.</string>
   <string name="pref_verbosity_title">Adierazgarritasuna</string>
   <string name="pref_punctuation_title">Irakurri ozen puntuazio-zeinu eta ikurren izenak</string>
   <string name="title_pref_category_manage_focus_indicator">Fokuaren adierazlea</string>
@@ -1496,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">Latentzia txikiko audioa</string>
     <string name="summary_pref_low_latency_audio">Erreproduzitu SandFly-en soinuak eta hizketa telefonoaren audio-bide bizkorrenetik, lehenago entzuteko. Hizketa edo soinuak eteten badira edo gaizki entzuten badira, desaktibatu.</string>
     <string name="value_focus_delay_150ms_default">0,15 segundo (lehenetsia)</string>
+    <string name="value_focus_delay_50ms">0,05 segundo</string>
+    <string name="value_focus_delay_100ms_default">0,1 segundo (lehenetsia)</string>
     <string name="value_focus_delay_300ms">0,3 segundo</string>
     <string name="title_pref_lift_to_activate">Aktibatzeko, altxatu</string>
     <string name="summary_support_change_lift_to_activate">Aldatu non aktibatzen den elementu bat hatza altxatzean</string>

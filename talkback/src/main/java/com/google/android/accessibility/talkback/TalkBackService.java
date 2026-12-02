@@ -387,6 +387,7 @@ import com.google.android.accessibility.utils.input.ScrollEventInterpreter;
 import com.google.android.accessibility.utils.input.SelectionEventInterpreter;
 import com.google.android.accessibility.utils.input.TextCursorTracker;
 import com.google.android.accessibility.utils.input.TextEventFilter;
+import com.google.android.accessibility.utils.input.TextEventInterpretation;
 import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput;
 import com.google.android.accessibility.utils.input.TextEventHistory;
 import com.google.android.accessibility.utils.input.TextEventInterpreter;
@@ -1470,6 +1471,22 @@ public class TalkBackService extends AccessibilityServiceCompat
         || event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         || event.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
       setRootDirty(true);
+    }
+    if ((event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+            || event.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED)
+        && FeatureSupport.supportGestureDetection()) {
+      // Touches read the window list again, such as to find the keyboard.
+      for (int i = 0; i < displayIdToTouchInteractionMonitors.size(); i++) {
+        displayIdToTouchInteractionMonitors.valueAt(i).onWindowsChanged();
+      }
+    }
+    if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED
+        && FeatureSupport.supportGestureDetection()) {
+      // The focused item may have moved, so single taps go by where it is once it is focused
+      // again.
+      for (int i = 0; i < displayIdToTouchInteractionMonitors.size(); i++) {
+        displayIdToTouchInteractionMonitors.valueAt(i).onContentMoved();
+      }
     }
     updatePasswordFocus(event);
     // Paused Backtalk drops events, except the end of a touch that started before the pause, so
@@ -2920,6 +2937,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     SettingsProfiles.preload(this);
     AppGestures.setFrontAppRefresh(this::updateFrontApp);
     AppGestures.setSystemUiActive(this::isSystemUiActive);
+    TraversalTreeCache.startBackgroundBuilds(getPackageName());
     QuickTasks.setTwoFingerSwipesListener(this::onQuickTasksTakeTwoFingerSwipes);
     EventId talkbackOnEventId =
         Performance.getInstance().onHintEventReceived(Performance.HINT_SUB_TYPE_TALKBACK_ON);
@@ -3927,6 +3945,33 @@ public class TalkBackService extends AccessibilityServiceCompat
     textEventFilter.setKeyboardEditSuppressor(SandFlyKeyboardHost::isKeyboardEdit);
     // The SandFly keyboard's suggestion said right after the keyboard echo of a key.
     textEventFilter.setTextChangeHandledListener(SandFlyKeyboardHost::onTextChangeHandled);
+    // Moves by character, word and paragraph through text that the app moves through are spoken
+    // before the app makes them, and the app's events for them are then not spoken again.
+    textEventFilter.setSpokenMoveFilter(directionNavigationActor::isTextMoveSpokenFirst);
+    directionNavigationActor.setTextMoveSpeaker(
+        new FrameworkTextMoves.Speaker() {
+          @Override
+          public boolean canSpeak() {
+            return !textEventFilter.isVoiceRecognitionActive();
+          }
+
+          @Override
+          public void speak(
+              AccessibilityEvent event,
+              AccessibilityNodeInfoCompat node,
+              TextEventInterpretation interpretation,
+              @Nullable EventId eventId) {
+            eventFilter.speakTextEvent(event, node, interpretation, eventId);
+          }
+
+          @Override
+          public void stop() {
+            if (speechController != null) {
+              speechController.stopUtteranceGroup(
+                  SpeechController.UTTERANCE_GROUP_TEXT_SELECTION);
+            }
+          }
+        });
     // Text changes after typing from Gboard's popup of alternative characters, for problem reports.
     textEventFilter.addListener(
         interpretation -> GboardPopupNotes.onTextEventKept(interpretation.event));
@@ -4764,6 +4809,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     // The saved reading order holds nodes, which would outlive the service and could be reused,
     // stale, when Backtalk is turned on again.
+    TraversalTreeCache.shutdown();
     TraversalTreeCache.clear("shutdown");
     LynxCards.clear();
     if (selectorController != null) {
@@ -4878,6 +4924,26 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     touchExplorationInterpreter.onNodeTouched(target, EVENT_ID_UNTRACKED);
     return true;
+  }
+
+  /**
+   * Handles the item at {@code x}, {@code y}, where the finger of a tap lifted, when Android ended
+   * the touch interaction before the request for the tap's touch exploration reached it, as touch
+   * exploration would have: the item is touched, and the touch ends.
+   */
+  @RequiresApi(Build.VERSION_CODES.R)
+  public void onTapExplorationDropped(int displayId, float x, float y) {
+    if (touchExplorationInterpreter == null || PauseController.isPaused()) {
+      return;
+    }
+    @Nullable AccessibilityNodeInfoCompat target =
+        KeyboardExploration.stationaryTouchTargetAt(this, displayId, x, y);
+    if (target == null) {
+      return;
+    }
+    onTapExploration();
+    touchExplorationInterpreter.onNodeTouched(target, EVENT_ID_UNTRACKED);
+    touchExplorationInterpreter.onTouchEndedEarly(EVENT_ID_UNTRACKED);
   }
 
   /** Types the key explored on Gboard when a second finger touches the screen: split tap. */
@@ -5181,7 +5247,10 @@ public class TalkBackService extends AccessibilityServiceCompat
     final boolean useSingleTap =
         getBooleanPref(R.string.pref_single_tap_key, R.bool.pref_single_tap_default);
     globalVariables.setUseSingleTap(useSingleTap);
-    accessibilityFocusInterpreter.setSingleTapEnabled(useSingleTap);
+    // Where SandFly recognizes gestures, the touch monitor runs single taps near the focused item;
+    // otherwise a tap on the focused item clicks it.
+    accessibilityFocusInterpreter.setSingleTapEnabled(
+        useSingleTap && !shouldUseTalkbackGestureDetection());
     accessibilityFocusInterpreter.setTypingMethod(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,

@@ -101,6 +101,12 @@ class TouchInteractionMonitorTest {
       tapExplorations++
     }
 
+    val droppedTapExplorations = mutableListOf<Pair<Float, Float>>()
+
+    override fun onTapExplorationDropped(displayId: Int, x: Float, y: Float) {
+      droppedTapExplorations.add(x to y)
+    }
+
     override fun setFingerAtScreenEdge(atEdge: Boolean) {
       fingerAtScreenEdge.add(atEdge)
     }
@@ -110,7 +116,12 @@ class TouchInteractionMonitorTest {
       tapsToType++
     }
 
-    override fun getWindowsOnDisplay(displayId: Int): List<AccessibilityWindowInfo> = displayWindows
+    var windowReads = 0
+
+    override fun getWindowsOnDisplay(displayId: Int): List<AccessibilityWindowInfo> {
+      windowReads++
+      return displayWindows
+    }
 
     override fun onGesture(accessibilityGestureEvent: AccessibilityGestureEvent): Boolean {
       threads.add(Thread.currentThread())
@@ -495,6 +506,27 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf(mainThread), reporter.requests)
   }
 
+  @Test
+  fun touchExplorationDelayCountsFromTheFingerDownRatherThanItsHandling() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    // The finger down is handled 60 ms after it happened.
+    mainThreadBusyUntil(60)
+    runUntil(99)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    runUntil(100)
+    assertEquals(listOf(mainThread), reporter.requests)
+  }
+
+  @Test
+  fun fingerDownHandledAfterTheDelayIsExploredAtOnce() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    mainThreadBusyUntil(150)
+    runUntil(151)
+    assertEquals(listOf(mainThread), reporter.requests)
+  }
+
   /** Swipes, then puts a finger down before Android closes the swipe's interaction. */
   private fun swipeThenTouch(y: Float = 230f) {
     stateChangeAt(STATE_TOUCH_INTERACTING, 0)
@@ -835,6 +867,76 @@ class TouchInteractionMonitorTest {
   }
 
   @Test
+  fun singleTapIsExploredTheTimeBetweenTapsAfterItsLift() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+
+    // Android ends the interaction 300 ms after the lift. The time between taps, 250 ms, is over
+    // 50 ms before then.
+    runUntil(299)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    runUntil(300)
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(1, service.tapExplorations)
+  }
+
+  @Test
+  fun tapLiftedWhileTheMainThreadWasBusyIsExploredTheTimeBetweenTapsAfterItsLift() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    runUntil(10)
+    // The lift is handled 100 ms after it happened.
+    mainThreadBusyUntil(150)
+    runUntil(299)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    runUntil(300)
+    assertEquals(listOf(mainThread), reporter.requests)
+  }
+
+  @Test
+  fun tapWhoseTouchExplorationAndroidDroppedIsExploredWhereItLifted() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    // The request came after Android ended the interaction: the state clears without touch
+    // exploration.
+    stateChangeAt(STATE_CLEAR, 350)
+    runUntil(400)
+
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(listOf(160f to 200f), service.droppedTapExplorations)
+  }
+
+  @Test
+  fun tapThatAndroidExploredIsNotExploredAgain() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 310)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 311)
+    stateChangeAt(STATE_CLEAR, 312)
+    runUntil(400)
+
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(listOf<Pair<Float, Float>>(), service.droppedTapExplorations)
+  }
+
+  @Test
+  fun secondTapJustWithinTheTimeBetweenTapsMakesADoubleTapWithoutExploringTheFirst() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    touchAt(ACTION_DOWN, 160f, 200f, 295)
+    touchAt(ACTION_UP, 160f, 200f, 340)
+    runUntil(600)
+
+    assertEquals(listOf<Thread>(), reporter.requests)
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
   fun touchExplorationTurnedOffDuringATouchChangesWhenTheTouchEnds() {
     stateChangeAt(STATE_TOUCH_INTERACTING, 0)
     touchAt(ACTION_DOWN, 160f, 200f, 0)
@@ -916,6 +1018,47 @@ class TouchInteractionMonitorTest {
     assertEquals(2, service.tapsToType)
     assertEquals(listOf(mainThread, mainThread), reporter.requests)
     assertEquals(listOf<Int>(), service.gestures)
+  }
+
+  @Test
+  fun fingerDownsReadTheWindowsOnlyAfterTheyChange() {
+    showKeyboardAndTapToType()
+    tapAt(160f, 1200f, 0)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 60)
+    stateChangeAt(STATE_CLEAR, 70)
+    tapAt(160f, 1200f, 120)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 180)
+    stateChangeAt(STATE_CLEAR, 190)
+    runUntil(300)
+    assertEquals(1, service.windowReads)
+    assertEquals(2, service.tapsToType)
+
+    // The keyboard closes.
+    service.displayWindows =
+      listOf(window(AccessibilityWindowInfo.TYPE_APPLICATION, Rect(0, 0, 1080, 2400)))
+    monitor.onWindowsChanged()
+    tapAt(160f, 1200f, 400)
+    runUntil(1000)
+    assertEquals(2, service.windowReads)
+    assertEquals(2, service.tapsToType)
+  }
+
+  @Test
+  fun aKeyboardThatOpensIsFoundOnTheNextFingerDown() {
+    showKeyboardAndTapToType()
+    service.displayWindows =
+      listOf(window(AccessibilityWindowInfo.TYPE_APPLICATION, Rect(0, 0, 1080, 2400)))
+    tapAt(160f, 1200f, 0)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 310)
+    stateChangeAt(STATE_CLEAR, 320)
+    runUntil(500)
+    assertEquals(0, service.tapsToType)
+
+    showKeyboardAndTapToType()
+    monitor.onWindowsChanged()
+    tapAt(160f, 1200f, 600)
+    runUntil(700)
+    assertEquals(1, service.tapsToType)
   }
 
   @Test
@@ -1010,5 +1153,13 @@ class TouchInteractionMonitorTest {
     runUntil(600)
 
     assertEquals(0, service.tapsToType)
+  }
+
+  @Test
+  fun focusDelayApplied_isFiftyMsLessUpTo300_andAsStoredAbove() {
+    assertEquals(50, TouchInteractionMonitor.appliedTouchFocusDelay(100))
+    assertEquals(100, TouchInteractionMonitor.appliedTouchFocusDelay(150))
+    assertEquals(250, TouchInteractionMonitor.appliedTouchFocusDelay(300))
+    assertEquals(500, TouchInteractionMonitor.appliedTouchFocusDelay(500))
   }
 }

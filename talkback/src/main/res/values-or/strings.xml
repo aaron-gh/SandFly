@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">ସମସ୍ତ ବିଳମ୍ବ ସେଟିଂସକୁ ରିସେଟ କରନ୍ତୁ</string>
   <string name="title_pref_single_tap">ସକ୍ରିୟ କରିବାକୁ ଗୋଟିଏ ଥର-ଟାପ କରନ୍ତୁ</string>
   <string name="summary_pref_single_tap">ସକ୍ରିୟ କରିବାକୁ ଏକ ଫୋକସ କରାଯାଇଥିବା ଆଇଟମ ଉପରେ ଥରେ ଟାପ କରନ୍ତୁ। ଦୁଇଥର-ଟାପ କରିବା ଅପେକ୍ଷା ଶୀଘ୍ର ନାଭିଗେସନ।</string>
+  <string name="summary_pref_single_tap_command">ଫୋକସ କରାଯାଇଥିବା ଆଇଟମ ଉପରେ କିମ୍ବା ତାହା ନିକଟରେ ଏକ ଟାପ ଦୁଇଥର-ଟାପର କମାଣ୍ଡ୍ ଚଲାଏ</string>
+  <string name="title_pref_single_tap_distance">ଗୋଟିଏ ଥର-ଟାପର ଦୂରତା</string>
+  <string name="value_single_tap_distance_on_item">ଆଇଟମ ଉପରେ</string>
+  <string name="value_single_tap_distance_5mm">0.5 ସେ.ମି.</string>
+  <string name="value_single_tap_distance_10mm">1 ସେ.ମି.</string>
+  <string name="value_single_tap_distance_15mm">1.5 ସେ.ମି.</string>
+  <string name="value_single_tap_distance_20mm">2 ସେ.ମି.</string>
+  <string name="title_pref_single_tap_within_tap_time">କେବଳ ଟାପ ମଧ୍ୟରେ ସମୟ ଭିତରେ ଗୋଟିଏ ଥର-ଟାପ</string>
+  <string name="message_short_focus_delay_single_tap">0.05 ସେକେଣ୍ଡରେ “ସକ୍ରିୟ କରିବାକୁ ଗୋଟିଏ ଥର-ଟାପ କରନ୍ତୁ” ଚାଲୁ ହୁଏ: ଫୋକସ କରାଯାଇଥିବା ଆଇଟମ ଉପରେ କିମ୍ବା ତାହା ନିକଟରେ ଏକ ଟାପ ଦୁଇଥର-ଟାପର କମାଣ୍ଡ୍ ଚଲାଏ, ଏବଂ ଦୁଇଥର-ଟାପ କିଛି କରେ ନାହିଁ।</string>
   <string name="pref_verbosity_title">ଭର୍ବୋସିଟି</string>
   <string name="pref_punctuation_title">ବିରାମ ଚିହ୍ନ ଏବଂ ପ୍ରତୀକ କୁହନ୍ତୁ</string>
   <string name="title_pref_category_manage_focus_indicator">ଫୋକସ୍ ସୂଚକ</string>
@@ -1672,6 +1681,8 @@
     <string name="title_pref_low_latency_audio">ନିମ୍ନ-ବିଳମ୍ବ ଅଡିଓ</string>
     <string name="summary_pref_low_latency_audio">SandFly ର ଧ୍ୱନି ଏବଂ କଥାକୁ ଫୋନର ଦ୍ରୁତତମ ଅଡିଓ ପଥରେ ଚଲାଏ, ଯାହାଫଳରେ ଆପଣ ସେଗୁଡ଼ିକ ଶୀଘ୍ର ଶୁଣିପାରିବେ। କଥା କିମ୍ବା ଧ୍ୱନି ଭାଙ୍ଗିଲେ କିମ୍ବା ଭୁଲ୍ ଶୁଣାଗଲେ ଏହାକୁ ବନ୍ଦ କରନ୍ତୁ।</string>
     <string name="value_focus_delay_150ms_default">0.15 ସେକେଣ୍ଡ (ଡିଫଲ୍ଟ)</string>
+    <string name="value_focus_delay_50ms">0.05 ସେକେଣ୍ଡ</string>
+    <string name="value_focus_delay_100ms_default">0.1 ସେକେଣ୍ଡ (ଡିଫଲ୍ଟ)</string>
     <string name="value_focus_delay_300ms">0.3 ସେକେଣ୍ଡ୍</string>
     <string name="title_pref_lift_to_activate">ସକ୍ରିୟ କରିବାକୁ ଉଠାନ୍ତୁ</string>
     <string name="summary_support_change_lift_to_activate">ଯେଉଁଠାରେ ଆଙ୍ଗୁଠି ଉଠାଇବା ଏକ ଆଇଟମ୍ ସକ୍ରିୟ କରେ ପରିବର୍ତ୍ତନ କରନ୍ତୁ</string>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">รีเซ็ตการตั้งค่าความล่าช้าทั้งหมด</string>
   <string name="title_pref_single_tap">แตะครั้งเดียวเพื่อเปิดใช้งาน</string>
   <string name="summary_pref_single_tap">แตะรายการที่โฟกัส 1 ครั้งเพื่อเปิดใช้งาน การไปยังส่วนต่างๆ ที่รวดเร็วกว่าการแตะสองครั้ง</string>
+  <string name="summary_pref_single_tap_command">การแตะบนหรือใกล้รายการที่โฟกัสจะเรียกใช้คำสั่งของการแตะสองครั้ง</string>
+  <string name="title_pref_single_tap_distance">ระยะของการแตะครั้งเดียว</string>
+  <string name="value_single_tap_distance_on_item">บนรายการ</string>
+  <string name="value_single_tap_distance_5mm">0.5 ซม.</string>
+  <string name="value_single_tap_distance_10mm">1 ซม.</string>
+  <string name="value_single_tap_distance_15mm">1.5 ซม.</string>
+  <string name="value_single_tap_distance_20mm">2 ซม.</string>
+  <string name="title_pref_single_tap_within_tap_time">แตะครั้งเดียวเฉพาะภายในเวลาระหว่างการแตะ</string>
+  <string name="message_short_focus_delay_single_tap">ที่ 0.05 วินาที “แตะครั้งเดียวเพื่อเปิดใช้งาน” จะเปิดอยู่: การแตะบนหรือใกล้รายการที่โฟกัสจะเรียกใช้คำสั่งของการแตะสองครั้ง และการแตะสองครั้งจะไม่มีผล</string>
   <string name="pref_verbosity_title">การพูดรายละเอียด</string>
   <string name="pref_punctuation_title">พูดเครื่องหมายวรรคตอนและสัญลักษณ์</string>
   <string name="title_pref_category_manage_focus_indicator">สัญลักษณ์แสดงโฟกัส</string>
@@ -1674,6 +1683,8 @@
     <string name="title_pref_low_latency_audio">เสียงที่มีความหน่วงต่ำ</string>
     <string name="summary_pref_low_latency_audio">เล่นเสียงและเสียงพูดของ SandFly ผ่านเส้นทางเสียงที่เร็วที่สุดของโทรศัพท์ เพื่อให้คุณได้ยินเร็วขึ้น ปิดตัวเลือกนี้หากเสียงพูดหรือเสียงขาดๆ หายๆ หรือฟังผิดปกติ</string>
     <string name="value_focus_delay_150ms_default">0.15 วินาที (ค่าเริ่มต้น)</string>
+    <string name="value_focus_delay_50ms">0.05 วินาที</string>
+    <string name="value_focus_delay_100ms_default">0.1 วินาที (ค่าเริ่มต้น)</string>
     <string name="value_focus_delay_300ms">0.3 วินาที</string>
     <string name="title_pref_lift_to_activate">ยกเพื่อเปิดใช้งาน</string>
     <string name="summary_support_change_lift_to_activate">เปลี่ยนตำแหน่งที่การยกนิ้วจะเปิดใช้งานรายการ</string>
