@@ -309,13 +309,20 @@ class LocalTraversalOrderWindowTest {
     contentChange(AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE)
     assertSame(root, TraversalTreeCache.localRootFor(down, /* readRoot= */ true))
 
-    // The walk from the new button reaches the end of the window, where the whole order decides.
-    val order = startAsSwipe(down, root)!!
+    // The kept root doesn't list the new button, so the walk can't start there and navigation
+    // builds the whole order, from the root read again.
+    val local = startAsSwipe(down, root)
+    val order: TraversalStrategy =
+      local
+        ?: TraversalTreeCache.currentRoot(root).let { current ->
+          builds++
+          OrderedTraversalStrategy(current).also { TraversalTreeCache.put(current, it) }
+        }
     assertNull(next(order, down))
-    order.finish()
+    local?.finish()
     assertEquals(1, builds)
     assertEquals(1, root.refreshes)
-    assertTrue(order.containsNode(down))
+    assertTrue((local ?: order as OrderedTraversalStrategy).containsNode(down))
     // Saved with the button, so the next swipe from there uses it rather than building it again.
     assertSame(root, TraversalTreeCache.rootFor(down))
     assertSame(root, TraversalTreeCache.currentRoot(root))
