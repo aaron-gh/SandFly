@@ -233,6 +233,29 @@ public final class InputTextFeedbackRules {
         .build();
   }
 
+  /**
+   * What is said for [addedText], typed into a field, when no word ends with it. [inTalkBack] is
+   * whether the field is in SandFly's own app.
+   */
+  public static CharSequence typedTextSpeech(
+      Context context,
+      GlobalVariables globalVariables,
+      ProcessorPhoneticLetters processorPhoneticLetters,
+      CharSequence addedText,
+      boolean inTalkBack) {
+    // The user can choose to hear the phonetic word with or in place of a letter they type.
+    Optional<CharSequence> phoneticInPlaceOfLetter =
+        processorPhoneticLetters.getPhoneticInPlaceOfLetter(
+            inTalkBack, addedText, /* typing= */ true);
+    if (phoneticInPlaceOfLetter.isPresent()) {
+      return phoneticInPlaceOfLetter.get();
+    }
+    CharSequence refined = refineInputText(context, addedText);
+    return globalVariables.getGlobalSayCapital()
+        ? CompositorUtils.prependCapital(refined, context)
+        : refined;
+  }
+
   private static EventFeedback inputTextAdd(
       HandleEventOptions eventOptions,
       Context context,
@@ -285,21 +308,14 @@ public final class InputTextFeedbackRules {
     } else if (!isInitialWordEmpty) {
       changedText = initialWord;
     } else {
-      // The user can choose to hear the phonetic word with or in place of a letter they type.
       AccessibilityEvent event = eventOptions.eventObject;
-      Optional<CharSequence> phoneticInPlaceOfLetter =
-          processorPhoneticLetters.getPhoneticInPlaceOfLetter(
-              event != null && PackageManagerUtils.isTalkBackPackage(event.getPackageName()),
+      changedText =
+          typedTextSpeech(
+              context,
+              globalVariables,
+              processorPhoneticLetters,
               textEventInterpretation.getAddedText(),
-              /* typing= */ true);
-      if (phoneticInPlaceOfLetter.isPresent()) {
-        changedText = phoneticInPlaceOfLetter.get();
-      } else {
-        changedText =
-            globalVariables.getGlobalSayCapital()
-                ? CompositorUtils.prependCapital(interpretationAddedText, context)
-                : interpretationAddedText;
-      }
+              event != null && PackageManagerUtils.isTalkBackPackage(event.getPackageName()));
     }
     CharSequence notifyMaxLengthReachedState =
         AccessibilityNodeFeedbackUtils.notifyMaxLengthReachedStateText(

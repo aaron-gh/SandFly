@@ -193,42 +193,43 @@ class MultitouchHandler {
         .collect(toImmutableList());
   }
 
-  private final Runnable tapOrSwipeRunnable =
-      new Runnable() {
-        @Override
-        public void run() {
-          BrailleImeLog.d(TAG, "tap or swipe task is running.");
-          Optional<Swipe> swipe =
-              createSwipe(
-                  getLastRecentlyInactivatedPointsHistory(SystemClock.uptimeMillis()),
-                  getRecentlyInactivatedPointsHistory(SystemClock.uptimeMillis()));
-          BrailleImeLog.d(TAG, "swipe is present: " + swipe.isPresent());
-          if (swipe.isPresent()) {
-            isProcessed =
-                multitouchResultListener.detect(
-                    Optional.of(
-                        MultitouchResult.createSwipe(
-                            swipe.get(),
-                            getRecentlyInactivatedInitialPoints(SystemClock.uptimeMillis()))));
-            BrailleImeLog.d(TAG, "swipe result: " + isProcessed);
-          } else if (getMaximumDistanceMovedAmongInactivePointers() <= tapMaxDistancePixels) {
-            // Check if the motion is a legitimate tap.
-            isProcessed =
-                multitouchResultListener.detect(
-                    Optional.of(
-                        MultitouchResult.createTap(
-                            getRecentlyInactivatedCurrentPoints(SystemClock.uptimeMillis()))));
-            BrailleImeLog.d(TAG, "tap result: " + isProcessed);
-          } else {
-            isProcessed =
-                multitouchResultListener.detect(
-                    Optional.of(MultitouchResult.createInvalidGesture()));
-            BrailleImeLog.d(TAG, "invalid gesture result: " + isProcessed);
-          }
-          clearPointerCollections();
-          handler.removeCallbacksAndMessages(null);
-        }
-      };
+  /**
+   * Decides on the tap or swipe that ended when the last finger lifted at [eventTime], at once, so
+   * that it doesn't wait for other work on the main thread, and fingers lifted just before still
+   * count however late the lift is handled.
+   */
+  private void tapOrSwipe(long eventTime) {
+    BrailleImeLog.d(TAG, "tap or swipe is decided.");
+    Optional<Swipe> swipe =
+        createSwipe(
+            getLastRecentlyInactivatedPointsHistory(eventTime),
+            getRecentlyInactivatedPointsHistory(eventTime));
+    BrailleImeLog.d(TAG, "swipe is present: " + swipe.isPresent());
+    if (swipe.isPresent()) {
+      isProcessed =
+          multitouchResultListener.detect(
+              Optional.of(
+                  MultitouchResult.createSwipe(
+                      swipe.get(),
+                      getRecentlyInactivatedInitialPoints(eventTime))));
+      BrailleImeLog.d(TAG, "swipe result: " + isProcessed);
+    } else if (getMaximumDistanceMovedAmongInactivePointers() <= tapMaxDistancePixels) {
+      // Check if the motion is a legitimate tap.
+      isProcessed =
+          multitouchResultListener.detect(
+              Optional.of(
+                  MultitouchResult.createTap(
+                      getRecentlyInactivatedCurrentPoints(eventTime))));
+      BrailleImeLog.d(TAG, "tap result: " + isProcessed);
+    } else {
+      isProcessed =
+          multitouchResultListener.detect(
+              Optional.of(MultitouchResult.createInvalidGesture()));
+      BrailleImeLog.d(TAG, "invalid gesture result: " + isProcessed);
+    }
+    clearPointerCollections();
+    handler.removeCallbacksAndMessages(null);
+  }
 
   private final Runnable holdRunnable =
       new Runnable() {
@@ -287,34 +288,31 @@ class MultitouchHandler {
         }
       };
 
-  private final Runnable holdAndSwipeRunnable =
-      new Runnable() {
-        @Override
-        public void run() {
-          BrailleImeLog.d(TAG, "hold and swipe is running.");
-          ImmutableList<PointF> heldPoints = getHeldPoints();
-          if (!heldPoints.isEmpty()) {
-            if (heldPoints.size() == getActivePoints().size()) {
-              Optional<Swipe> swipe =
-                  createSwipe(
-                      getLastRecentlyInactivatedPointsHistory(SystemClock.uptimeMillis()),
-                      getRecentlyInactivatedPointsHistory(SystemClock.uptimeMillis()));
-              BrailleImeLog.d(
-                  TAG, "swipe is present: " + (swipe.isPresent() ? swipe.get() : false));
-              if (swipe.isPresent()) {
-                MultitouchResult result =
-                    MultitouchResult.createHoldAndDotSwipe(
-                        getActivePoints(),
-                        swipe.get(),
-                        getRecentlyInactivatedInitialPoints(SystemClock.uptimeMillis()));
-                isProcessed = multitouchResultListener.detect(Optional.of(result));
-                BrailleImeLog.d(TAG, "hold and swipe result: " + isProcessed);
-                handler.removeCallbacksAndMessages(null);
-              }
-            }
-          }
+  /** Decides, when a finger lifted at [eventTime] with others held, whether it swiped. */
+  private void holdAndSwipe(long eventTime) {
+    BrailleImeLog.d(TAG, "hold and swipe is decided.");
+    ImmutableList<PointF> heldPoints = getHeldPoints();
+    if (!heldPoints.isEmpty()) {
+      if (heldPoints.size() == getActivePoints().size()) {
+        Optional<Swipe> swipe =
+            createSwipe(
+                getLastRecentlyInactivatedPointsHistory(eventTime),
+                getRecentlyInactivatedPointsHistory(eventTime));
+        BrailleImeLog.d(
+            TAG, "swipe is present: " + (swipe.isPresent() ? swipe.get() : false));
+        if (swipe.isPresent()) {
+          MultitouchResult result =
+              MultitouchResult.createHoldAndDotSwipe(
+                  getActivePoints(),
+                  swipe.get(),
+                  getRecentlyInactivatedInitialPoints(eventTime));
+          isProcessed = multitouchResultListener.detect(Optional.of(result));
+          BrailleImeLog.d(TAG, "hold and swipe result: " + isProcessed);
+          handler.removeCallbacksAndMessages(null);
         }
-      };
+      }
+    }
+  }
 
   /**
    * Processes touch input and returns a {@link MultitouchResult} if commission occurred.
@@ -367,9 +365,10 @@ class MultitouchHandler {
       // ACTION_POINTER_UP: non-final pointer was released.
       transferPointerToInactive(actionPointerId, eventTime);
       handler.removeCallbacksAndMessages(null);
-      handler.post(holdAndSwipeRunnable);
       handler.postDelayed(holdRunnable, ViewConfiguration.getLongPressTimeout());
       handler.postDelayed(longHoldRunnable, longHoldDurationMinMillis);
+      // After the holds are scheduled: a hold and swipe cancels them.
+      holdAndSwipe(eventTime);
     } else if (action == MotionEvent.ACTION_UP) {
       // ACTION_UP: final pointer was released.
       if (isProcessed) {
@@ -377,7 +376,7 @@ class MultitouchHandler {
       } else {
         // If no previous callback is processed.
         transferPointerToInactive(actionPointerId, eventTime);
-        handler.post(tapOrSwipeRunnable);
+        tapOrSwipe(eventTime);
       }
     }
     // Must be true so that next touch event would come.

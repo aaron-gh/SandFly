@@ -24,6 +24,12 @@ public interface TalkBackForBrailleCommon {
   /** TalkBack provides the ability to speak an announcement. */
   void speak(CharSequence charSequence, int delayMs, SpeakOptions speakOptions);
 
+  /**
+   * Says text the braille keyboard typed, as SandFly echoes typing, and leaves out the echo of the
+   * app's report of it.
+   */
+  void speakTyped(CharSequence text);
+
   /** Gets TalkBack's feedback controller. */
   FeedbackController getFeedBackController();
 }

@@ -25,6 +25,7 @@ import com.google.android.accessibility.braille.interfaces.BrailleCharacter
 import com.google.android.accessibility.braille.interfaces.BrailleWord
 import com.google.android.accessibility.braille.translate.BrailleTranslator
 import com.google.android.accessibility.braille.translate.TranslationResult
+import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
 import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -41,7 +42,17 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class EditBufferUnicodeBrailleTest {
   private val spoken = mutableListOf<String>()
-  private val speaker = TalkBackSpeaker { text, _, _ -> spoken += text.toString() }
+  private val typed = mutableListOf<String>()
+  private val speaker =
+    object : TalkBackSpeaker {
+      override fun speak(text: CharSequence, delayMs: Int, speakOptions: SpeakOptions) {
+        spoken += text.toString()
+      }
+
+      override fun speakTyped(text: CharSequence) {
+        typed += text.toString()
+      }
+    }
   private val committed = StringBuilder()
   private var composing = ""
 
@@ -116,7 +127,9 @@ class EditBufferUnicodeBrailleTest {
     buffer.appendBraille(connection(TEXT), BrailleCharacter("6"))
     buffer.appendBraille(connection(TEXT), BrailleCharacter("3456"))
     assertEquals("⠠⠼", composing)
+    // Said as the characters they type, not as signs.
     assertEquals(emptyList<String>(), spoken)
+    assertEquals(listOf("⠠", "⠼"), typed)
   }
 
   @Test
