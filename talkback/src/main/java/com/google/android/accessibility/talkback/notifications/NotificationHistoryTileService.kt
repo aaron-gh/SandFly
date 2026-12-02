@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.notifications
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
@@ -52,7 +53,13 @@ class NotificationHistoryTileService : TileService() {
         )
       )
     } else {
-      @Suppress("DEPRECATION") startActivityAndCollapse(intent)
+      startBeforeAndroid14(intent)
     }
+  }
+
+  @SuppressLint("StartActivityAndCollapseDeprecated")
+  @Suppress("DEPRECATION")
+  private fun startBeforeAndroid14(intent: Intent) {
+    startActivityAndCollapse(intent)
   }
 }
