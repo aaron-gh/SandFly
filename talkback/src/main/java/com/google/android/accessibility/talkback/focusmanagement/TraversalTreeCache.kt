@@ -85,6 +85,18 @@ object TraversalTreeCache {
    */
   private val SHOW_ON_SCREEN = AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SHOW_ON_SCREEN.id
 
+  /**
+   * Node actions that move a text cursor or selection, not nodes. A change they make to the text
+   * or the nodes arrives as its own event. Throwing the order away for them rebuilt it on the first
+   * swipe after every move by character, word or paragraph.
+   */
+  private val CURSOR_ACTIONS =
+    setOf(
+      AccessibilityNodeInfoCompat.ACTION_NEXT_AT_MOVEMENT_GRANULARITY,
+      AccessibilityNodeInfoCompat.ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY,
+      AccessibilityNodeInfoCompat.ACTION_SET_SELECTION,
+    )
+
   private const val NO_WINDOW_ID = -1
 
   private var root: AccessibilityNodeInfoCompat? = null
@@ -574,7 +586,8 @@ object TraversalTreeCache {
 
   /** Whether [actionId] can change the nodes before the app's event about it arrives. */
   @JvmStatic
-  fun changesNodes(actionId: Int): Boolean = actionId !in FOCUS_ACTIONS && actionId != SHOW_ON_SCREEN
+  fun changesNodes(actionId: Int): Boolean =
+    actionId !in FOCUS_ACTIONS && actionId != SHOW_ON_SCREEN && actionId !in CURSOR_ACTIONS
 
   /** Throws away the saved order if [event] can change its window. */
   @JvmStatic
