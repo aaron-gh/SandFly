@@ -53,11 +53,9 @@
     <!-- Sound themes: message when there is no app to choose or save files with. [CHAR LIMIT=NONE] -->
     <string name="sound_theme_no_picker">There is no app on this device to choose files with.</string>
 
-    <!-- Sound themes: heading above the settings that each theme has its own of, such as "Settings of Unspoken". [CHAR LIMIT=NONE] -->
-    <string name="sound_theme_settings_category">Settings of <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
-    <!-- Sound themes: entry that opens the sounds of the theme in use. [CHAR LIMIT=50] -->
+    <!-- Sound themes: entry, and action of a theme in the list, that opens the sounds of the theme. [CHAR LIMIT=50] -->
     <string name="title_pref_theme_sounds">Sounds</string>
-    <!-- Sound themes: summary of the entry that opens the sounds of the theme in use. [CHAR LIMIT=NONE] -->
+    <!-- Sound themes: summary of the entry that opens the sounds of the theme. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_theme_sounds">Replace any sound of this theme with a sound file of your own.</string>
 
     <!-- Sound themes: heading above the ways to install a theme. [CHAR LIMIT=50] -->

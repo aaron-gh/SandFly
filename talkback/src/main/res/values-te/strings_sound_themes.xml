@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly థీమ్ ఫైల్‌ను సేవ్ చేయలేకపోయింది.</string>
     <string name="sound_theme_no_picker">ఫైల్‌లను ఎంచుకోవడానికి ఈ పరికరంలో యాప్ ఏదీ లేదు.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> యొక్క సెట్టింగ్‌లు</string>
     <string name="title_pref_theme_sounds">సౌండ్‌లు</string>
     <string name="summary_pref_theme_sounds">ఈ థీమ్ యొక్క ఏదైనా ధ్వనిని మీ స్వంత సౌండ్ ఫైల్‌తో భర్తీ చేయండి.</string>
     <string name="sound_themes_install_category">థీమ్‌ను ఇన్‌స్టాల్ చేయి</string>

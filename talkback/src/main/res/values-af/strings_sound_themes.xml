@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly kon nie die temalêer stoor nie.</string>
     <string name="sound_theme_no_picker">Daar is geen app op hierdie toestel om lêers mee te kies nie.</string>
-    <string name="sound_theme_settings_category">Instellings van <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Klanke</string>
     <string name="summary_pref_theme_sounds">Vervang enige klank van hierdie tema met ’n klanklêer van jou eie.</string>
     <string name="sound_themes_install_category">Installeer ’n tema</string>

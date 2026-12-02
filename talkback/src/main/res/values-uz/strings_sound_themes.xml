@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly mavzu faylini saqlay olmadi.</string>
     <string name="sound_theme_no_picker">Bu qurilmada fayllarni tanlash uchun ilova yoʻq.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> sozlamalari</string>
     <string name="title_pref_theme_sounds">Tovushlar</string>
     <string name="summary_pref_theme_sounds">Ushbu mavzuning har qanday tovushini oʻzingizning ovoz fayli bilan almashtiring.</string>
     <string name="sound_themes_install_category">Mavzu oʻrnatish</string>

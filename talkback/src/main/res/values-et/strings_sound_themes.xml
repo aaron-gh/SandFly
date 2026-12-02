@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly ei saanud teemafaili salvestada.</string>
     <string name="sound_theme_no_picker">Selles seadmes pole rakendust, millega faile valida.</string>
-    <string name="sound_theme_settings_category">Teema <xliff:g id="theme" example="Unspoken">%1$s</xliff:g> seaded</string>
     <string name="title_pref_theme_sounds">Helid</string>
     <string name="summary_pref_theme_sounds">Selle teema mis tahes heli asendamine oma helifailiga.</string>
     <string name="sound_themes_install_category">Teema installimine</string>

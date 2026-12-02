@@ -44,7 +44,6 @@
     <string name="sound_theme_no_picker">此设备上没有可用于选择文件的应用。</string>
 
     <!-- Sound themes: heading above the settings that each theme has its own of, such as "Settings of Unspoken". [CHAR LIMIT=NONE] -->
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> 的设置</string>
     <!-- Sound themes: entry that opens the sounds of the theme in use. [CHAR LIMIT=50] -->
     <string name="title_pref_theme_sounds">提示音</string>
     <!-- Sound themes: summary of the entry that opens the sounds of the theme in use. [CHAR LIMIT=NONE] -->

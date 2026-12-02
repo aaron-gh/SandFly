@@ -33,7 +33,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly nevarēja saglabāt motīva failu.</string>
     <string name="sound_theme_no_picker">Šajā ierīcē nav nevienas lietotnes, ar kuru izvēlēties failus.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> iestatījumi</string>
     <string name="title_pref_theme_sounds">Skaņas</string>
     <string name="summary_pref_theme_sounds">Aizstājiet jebkuru šī motīva skaņu ar savu skaņas failu.</string>
     <string name="sound_themes_install_category">Instalēt motīvu</string>

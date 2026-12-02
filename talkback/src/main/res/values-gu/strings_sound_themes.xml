@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly થીમ ફાઇલ સાચવી શક્યું નહીં.</string>
     <string name="sound_theme_no_picker">આ ડિવાઇસ પર ફાઇલો પસંદ કરવા માટે કોઈ ઍપ નથી.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g>ના સેટિંગ</string>
     <string name="title_pref_theme_sounds">અવાજો</string>
     <string name="summary_pref_theme_sounds">આ થીમના કોઈપણ અવાજને તમારી પોતાની સાઉન્ડ ફાઇલથી બદલો.</string>
     <string name="sound_themes_install_category">થીમ ઇન્સ્ટૉલ કરો</string>

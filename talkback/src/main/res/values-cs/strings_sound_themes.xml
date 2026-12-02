@@ -36,7 +36,6 @@
     <string name="sound_theme_export_failed">SandFly nemohl uložit soubor motivu.</string>
     <string name="sound_theme_no_picker">V tomto zařízení není aplikace, pomocí které by bylo možné vybírat soubory.</string>
 
-    <string name="sound_theme_settings_category">Nastavení motivu <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Zvuky</string>
     <string name="summary_pref_theme_sounds">Nahraďte libovolný zvuk tohoto motivu vlastním zvukovým souborem.</string>
 

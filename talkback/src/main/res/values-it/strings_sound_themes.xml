@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly non è riuscito a salvare il file del tema.</string>
     <string name="sound_theme_no_picker">Su questo dispositivo non c\'è un\'app per scegliere i file.</string>
-    <string name="sound_theme_settings_category">Impostazioni di <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Suoni</string>
     <string name="summary_pref_theme_sounds">Sostituisci qualsiasi suono di questo tema con un tuo file audio.</string>
     <string name="sound_themes_install_category">Installa un tema</string>

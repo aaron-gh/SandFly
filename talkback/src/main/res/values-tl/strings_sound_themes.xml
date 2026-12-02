@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">Hindi ma-save ng SandFly ang theme file.</string>
     <string name="sound_theme_no_picker">Walang app sa device na ito para pumili ng mga file.</string>
-    <string name="sound_theme_settings_category">Mga setting ng <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Mga tunog</string>
     <string name="summary_pref_theme_sounds">Palitan ang anumang tunog ng temang ito ng sarili mong sound file.</string>
     <string name="sound_themes_install_category">Mag-install ng tema</string>

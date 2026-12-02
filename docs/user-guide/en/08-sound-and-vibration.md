@@ -118,8 +118,7 @@ A sound theme is a set of sounds and vibrations that replace the built-in ones. 
 **Sound and vibration** > **Sound themes** has these parts:
 
 - **Create new theme**: makes a new theme. See [](#sound-themes-create).
-- **Installed themes**: each installed theme. The theme in use shows "In use" in its summary.
-- **Settings of** and the name of the theme in use: the control sound settings and the sound list of the theme. See [](#sound-control-sounds) and [](#sound-themes-replace).
+- **Installed themes**: each installed theme. The theme in use shows "In use" in its summary. Choose a theme to open its settings. See [](#sound-themes-manage).
 - **Install a theme**: **From a file**, **From a link**, **SandFly directory** and **From a source**. See [](#sound-themes-install).
 - **Updates**: **Update sound themes automatically**, **Check for updates**, and the updates that wait. See [](#sound-themes-updates).
 
@@ -140,14 +139,17 @@ Note: Watches have no file picker. On a watch, install themes from a link. **San
 #### Choose and manage themes {#sound-themes-manage}
 
 1. Go to **Sound and vibration** > **Sound themes**.
-2. Under **Installed themes**, choose a theme.
-3. Choose one of these:
-   - **Use this theme**: switches to the theme, with its own control sound settings.
+2. Under **Installed themes**, choose a theme. Its settings open:
+   - **Use this theme**: switches to the theme, with its own control sound settings. Not shown for the theme in use.
+   - **Control sounds and vibrations**, **3D audio** and **Still say the kind of control**: the control sound settings of the theme. See [](#sound-control-sounds).
+   - **Sounds**: the sounds of the theme. See [](#sound-themes-replace).
    - **About this theme**: shows the author, the description, the number of sounds and vibrations, the license and the website.
    - **Save as a theme file**: saves the theme as a ZIP file that you can share.
    - **Set version**: sets the version in the theme's `theme.json`, such as `1.2`.
    - **Upload to the SandFly directory**: uploads the theme. A theme without a version asks for one first. A theme is identified by its name: the first account to upload a name owns it, and each upload needs a higher version. A theme with the same sounds as a theme already in the directory is refused, even with another name.
    - **Remove**: removes the theme. Not available for the **SandFly** theme.
+
+The settings and sounds of a theme that isn't in use can be changed and previewed; the theme in use stays in use. The actions menu of each theme in the list has **Use this theme**, **Sounds**, **Save as a theme file** and **Remove**.
 
 #### Update sound themes {#sound-themes-updates}
 
@@ -157,10 +159,10 @@ With **Update sound themes automatically** on, SandFly installs newer versions w
 
 #### Replace single sounds {#sound-themes-replace}
 
-You can replace any sound of the theme in use with a sound file. To replace sounds without installing a theme, use the **SandFly** theme.
+You can replace any sound of a theme with a sound file. To replace sounds without installing a theme, use the **SandFly** theme.
 
 1. Go to **Sound and vibration** > **Sound themes**.
-2. Under the settings of the theme in use, choose **Sounds**.
+2. Choose a theme, then **Sounds**.
 3. Choose a sound. The dialog title shows the sound and its file name, such as "Click (tick)".
 4. Choose one of these:
    - **Choose a sound file**: opens the file picker. A sound can be up to 5 MB, in WAV, OGG, MP3 or FLAC format.
@@ -215,9 +217,9 @@ With control sounds on, focus on a control plays a sound and a vibration for its
 To turn on control sounds:
 
 1. Go to **Sound and vibration** > **Sound themes**.
-2. Under the settings of the theme in use, turn on **Control sounds and vibrations**. It's off by default.
+2. Choose the theme in use, then turn on **Control sounds and vibrations**. It's off by default.
 
-The settings under the theme in use:
+The settings of each theme:
 
 - **Control sounds and vibrations**: plays control sounds and vibrations.
 - **3D audio**: when control sounds play from the position of the control. See [](#sound-3d-audio).

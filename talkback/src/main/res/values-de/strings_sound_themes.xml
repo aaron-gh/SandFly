@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly konnte die Schemadatei nicht speichern.</string>
     <string name="sound_theme_no_picker">Auf diesem Gerät gibt es keine App zum Auswählen von Dateien.</string>
-    <string name="sound_theme_settings_category">Einstellungen von <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Töne</string>
     <string name="summary_pref_theme_sounds">Jeden Ton dieses Schemas durch eine eigene Audiodatei ersetzen.</string>
     <string name="sound_themes_install_category">Schema installieren</string>

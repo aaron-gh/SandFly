@@ -27,7 +27,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly không lưu được tệp chủ đề.</string>
     <string name="sound_theme_no_picker">Không có ứng dụng nào trên thiết bị này để chọn tệp.</string>
-    <string name="sound_theme_settings_category">Cài đặt của <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Âm thanh</string>
     <string name="summary_pref_theme_sounds">Thay bất kỳ âm thanh nào của chủ đề này bằng một tệp âm thanh của bạn.</string>
     <string name="sound_themes_install_category">Cài đặt chủ đề</string>

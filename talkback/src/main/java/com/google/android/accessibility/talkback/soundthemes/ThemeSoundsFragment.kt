@@ -54,11 +54,13 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 /**
- * A row for each of Backtalk's sounds in the theme in use, where the user can choose a sound file
- * to play in its place. Files are copied in on a background thread.
+ * A row for each of Backtalk's sounds in a theme, where the user can choose a sound file to play in
+ * its place. The theme is a draft ([ARG_DRAFT]), an installed theme ([ARG_THEME]), which stays out
+ * of use while it is changed, or else the theme in use. Files are copied in on a background thread.
  */
 class ThemeSoundsFragment : TalkbackBaseFragment() {
   private var draftId: String? = null
+  private var themeId: String? = null
   private var closing = false
   private var discardDialog: AlertDialog? = null
   private lateinit var prefs: SharedPreferences
@@ -107,7 +109,7 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
 
   public override fun getTitle(): CharSequence {
     val context = requireContext()
-    val id = arguments?.getString(ARG_DRAFT)
+    val id = arguments?.getString(ARG_DRAFT) ?: arguments?.getString(ARG_THEME)
     val theme = if (id != null) SoundThemes.theme(context, id) else
       SoundThemes.active(context, SharedPreferencesUtils.getSharedPreferences(context))
     // A draft that is gone closes the editor on resume.
@@ -118,11 +120,17 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     val context = requireContext()
     draftId = arguments?.getString(ARG_DRAFT)
+    themeId = arguments?.getString(ARG_THEME)
+    val settings = SharedPreferencesUtils.getSharedPreferences(context)
     prefs = draftId?.let { id ->
       context.createDeviceProtectedStorageContext().getSharedPreferences(SoundThemes.draftPreferencesName(id), Context.MODE_PRIVATE).apply {
         edit().putString(SoundThemes.PREF_ACTIVE, id).apply()
       }
-    } ?: SharedPreferencesUtils.getSharedPreferences(context)
+    } ?: themeId?.let { id ->
+      // The theme in use is changed through SandFly's settings, so that its changes are heard.
+      if (SoundThemes.activeId(settings) == id) settings
+      else SoundThemes.editorPreferences(context, id)
+    } ?: settings
     choosingFor = savedInstanceState?.getString(STATE_CHOOSING_FOR)
     // Like every settings screen, so that nothing is ever saved outside Backtalk's settings.
     preferenceManager.setStorageDeviceProtected()
@@ -286,11 +294,20 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
   }
 
   /**
-   * Whether the draft being edited, if any, is still there, and marks it as in use so that it is
-   * kept. If it is gone, closes the editor.
+   * Whether the draft or installed theme being edited, if any, is still there, and marks a draft as
+   * in use so that it is kept. If it is gone, closes the editor.
    */
   private fun available(): Boolean {
     val context = context ?: return false
+    themeId?.let { id ->
+      if (SoundThemes.theme(context, id) != null) return true
+      if (!closing) {
+        // Removed meanwhile; its changes must not go to another theme.
+        closing = true
+        activity?.onBackPressedDispatcher?.onBackPressed()
+      }
+      return false
+    }
     val id = draftId ?: return true
     if (SoundThemes.touchDraft(context, id)) return true
     if (!closing) {
@@ -301,18 +318,18 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     return false
   }
 
-  /** The theme being edited, or null if it is a draft that is gone, without closing the editor. */
+  /** The theme being edited, or null if it is gone, without closing the editor. */
   private fun currentTheme(): SoundTheme? {
     val context = context ?: return null
-    val id = draftId ?: return SoundThemes.active(context, prefs)
+    val id = draftId ?: themeId ?: return SoundThemes.active(context, prefs)
     return SoundThemes.theme(context, id)
   }
 
-  /** The theme being edited, or null if it is a draft that is gone. */
+  /** The theme being edited, or null if it is gone. */
   private fun resolveTheme(): SoundTheme? {
     if (!available()) return null
     val context = requireContext()
-    val id = draftId ?: return SoundThemes.active(context, prefs)
+    val id = draftId ?: themeId ?: return SoundThemes.active(context, prefs)
     return SoundThemes.theme(context, id)
   }
 
@@ -802,6 +819,8 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
 
   companion object {
     const val ARG_DRAFT = "theme_draft"
+    /** The installed theme to change, in use or not. */
+    const val ARG_THEME = "theme_id"
     val ACTION_PREVIEW = R.id.accessibility_custom_action_0
     val ACTION_NONE = R.id.accessibility_custom_action_1
     val ACTION_RESET = R.id.accessibility_custom_action_2

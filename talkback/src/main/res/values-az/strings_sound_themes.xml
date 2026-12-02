@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly tema faylını yadda saxlaya bilmədi.</string>
     <string name="sound_theme_no_picker">Bu cihazda fayl seçmək üçün tətbiq yoxdur.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> ayarları</string>
     <string name="title_pref_theme_sounds">Səslər</string>
     <string name="summary_pref_theme_sounds">Bu temanın istənilən səsini öz səs faylınızla əvəz edin.</string>
     <string name="sound_themes_install_category">Tema quraşdır</string>

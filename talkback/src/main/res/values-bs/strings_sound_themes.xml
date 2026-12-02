@@ -33,7 +33,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly nije mogao sačuvati fajl teme.</string>
     <string name="sound_theme_no_picker">Na ovom uređaju nema aplikacije za odabir fajlova.</string>
-    <string name="sound_theme_settings_category">Postavke teme <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Zvukovi</string>
     <string name="summary_pref_theme_sounds">Zamjena bilo kojeg zvuka ove teme vlastitim zvučnim fajlom.</string>
     <string name="sound_themes_install_category">Instaliranje teme</string>
