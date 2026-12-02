@@ -118,6 +118,7 @@ import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.Edge;
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge;
 import com.google.android.accessibility.talkback.gesture.AppGestures;
 import com.google.android.accessibility.talkback.gesture.ExploredTapDoubleTap;
+import com.google.android.accessibility.talkback.gesture.GboardPopupNotes;
 import com.google.android.accessibility.talkback.gesture.GestureController;
 import com.google.android.accessibility.talkback.gesture.NearbyItemLookup;
 import com.google.android.accessibility.talkback.gesture.SingleTapZone;
@@ -3858,6 +3859,21 @@ public class TouchInteractionMonitor
     key.getBoundsInScreen(lastExploredBounds);
     skipLookupsInLastExploredBounds = false;
     splitTappedKeyboard = false;
+  }
+
+  /**
+   * Notes Gboard's announcement {@code event} made during a touch, such as when its popup of
+   * alternative characters opens, for problem reports.
+   */
+  public void onGboardAnnouncement(AccessibilityEvent event) {
+    if (!KeyboardExploration.isGboardPackage(event.getPackageName())) {
+      return;
+    }
+    GboardPopupNotes.onAnnouncementDuringTouch(
+        KeyboardExploration.versionName(service, event.getPackageName().toString()),
+        typingMethod,
+        exploringKeyboard,
+        gboardPopup != null);
   }
 
   /** Returns the width of the window {@code node} is in, or -1 if it has none. */

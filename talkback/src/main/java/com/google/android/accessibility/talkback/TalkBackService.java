@@ -1714,6 +1714,14 @@ public class TalkBackService extends AccessibilityServiceCompat
           }
         }
       }
+    } else if (eventType == AccessibilityEvent.TYPE_ANNOUNCEMENT
+        && isTouchInteracting
+        && FeatureSupport.supportGestureDetection()) {
+      TouchInteractionMonitor touchInteractionMonitor =
+          displayIdToTouchInteractionMonitors.get(event.getDisplayId());
+      if (touchInteractionMonitor != null) {
+        touchInteractionMonitor.onGboardAnnouncement(event);
+      }
     }
 
     accessibilityEventProcessor.onAccessibilityEvent(event, eventId);
