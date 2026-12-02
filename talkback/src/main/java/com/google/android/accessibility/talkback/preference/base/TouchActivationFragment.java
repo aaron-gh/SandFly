@@ -94,5 +94,13 @@ public class TouchActivationFragment extends TalkBackLatencyReductionPreferenceF
                 R.string.pref_explore_by_touch_key,
                 R.bool.pref_explore_by_touch_default);
     singleTap.setEnabled(touchExploration);
+    singleTap.setOnPreferenceChangeListener(
+        (pref, newValue) -> {
+          SharedPreferencesUtils.getSharedPreferences(context)
+              .edit()
+              .remove(FocusDelayPrefFragment.PREF_SINGLE_TAP_AUTO_ENABLED)
+              .apply();
+          return true;
+        });
   }
 }
