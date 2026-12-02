@@ -2365,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">Doorlopend kopiëren</string>
     <string name="continuous_copy_save">Opslaan</string>
+    <string name="continuous_copy_select_more">Meer selecteren</string>
     <string name="continuous_copy_no_focus">Geen enkel item heeft focus</string>
     <string name="clipboard_history_select">Selecteren</string>
     <string name="title_repeat_last_spoken_phrase_slower">Laatst uitgesproken woordgroep langzamer herhalen</string>

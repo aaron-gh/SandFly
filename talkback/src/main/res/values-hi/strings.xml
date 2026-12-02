@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">लगातार कॉपी</string>
     <string name="continuous_copy_save">सेव करें</string>
+    <string name="continuous_copy_select_more">और चुनें</string>
     <string name="continuous_copy_no_focus">किसी आइटम पर फ़ोकस नहीं है</string>
     <string name="clipboard_history_select">चुनें</string>
     <string name="title_repeat_last_spoken_phrase_slower">बोले गए पिछले वाक्यांश को धीमे दोहराएं</string>

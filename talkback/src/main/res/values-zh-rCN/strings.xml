@@ -2920,6 +2920,7 @@
     </plurals>
     <string name="title_continuous_copy">连续复制</string>
     <string name="continuous_copy_save">保存</string>
+    <string name="continuous_copy_select_more">选择更多</string>
     <string name="continuous_copy_no_focus">没有获得焦点的项</string>
     <string name="clipboard_history_select">选择</string>
     <string name="title_repeat_last_spoken_phrase_slower">放慢重复最后说出的词组</string>

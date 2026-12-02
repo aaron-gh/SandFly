@@ -34,12 +34,14 @@ import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.dialog.WordSelectionDialog;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.output.ScrollActionRecord;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -49,7 +51,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * item's text. It speaks when it starts and plays the scroll sound for each scroll on the way. At
  * the last item, at the limits, or when the user touches the screen, presses a key or runs another
  * command, the texts are shown in a window, one check box each, to save the checked ones to the
- * clipboard; when the user stopped it, the window's title says so.
+ * clipboard; when the user stopped it, the window's title says so. Select more in the window goes on
+ * from the item after the last one collected and shows the texts of both runs together.
  */
 public final class ContinuousCopy {
 
@@ -67,6 +70,12 @@ public final class ContinuousCopy {
 
   /** Time between moving to an item and moving on, for the app's focus events to arrive. */
   private static final long STEP_DELAY_MS = 20;
+
+  /**
+   * Time between closing the window for Select more and moving focus back to the last item
+   * collected, for the focus changes of the window closing to pass first.
+   */
+  private static final long RESUME_DELAY_MS = 500;
 
   /** How often focus is looked at while a scroll brings the next item on screen. */
   private static final long POLL_MS = 50;
@@ -154,6 +163,24 @@ public final class ContinuousCopy {
   /** The item collected last. */
   private @Nullable AccessibilityNodeInfoCompat last;
 
+  /** The texts shown in the window, which Select more adds to; null when there is no window. */
+  private @Nullable Lines shownLines;
+
+  /** The item collected last of {@link #shownLines}, where Select more goes on from. */
+  private @Nullable AccessibilityNodeInfoCompat shownLast;
+
+  /**
+   * While Select more collects, which of the texts collected before were checked in the window;
+   * null otherwise.
+   */
+  private @Nullable BitSet checkedBefore;
+
+  /** While Select more collects, how many texts were collected before. */
+  private int itemsBefore;
+
+  /** The Select more collection waiting for the window to close, or null. */
+  private @Nullable Runnable pendingResume;
+
   private int polls;
   private long startTime;
   private long userStopTime = -RESTART_BLOCK_MS;
@@ -213,6 +240,77 @@ public final class ContinuousCopy {
           eventId, Feedback.speech(service.getString(R.string.continuous_copy_no_focus)));
       return false;
     }
+    forgetShown();
+    Lines collected = new Lines();
+    begin(feedback, eventId, collected, node);
+    if (collected.add(itemText(node), itemType(node))) {
+      handler.post(step);
+    } else {
+      finish(/* show= */ true, /* byUser= */ false);
+    }
+    return true;
+  }
+
+  /**
+   * Goes on collecting from the item after the last one shown in the window, for its Select more
+   * button, which closed the window. {@code checked} has the texts checked in the window.
+   */
+  public void selectMore(BitSet checked) {
+    @Nullable Lines collected = shownLines;
+    @Nullable AccessibilityNodeInfoCompat from = shownLast;
+    forgetShown();
+    if (collected == null || from == null || isActive()) {
+      return;
+    }
+    BitSet checks = (BitSet) checked.clone();
+    Runnable resume =
+        () -> {
+          pendingResume = null;
+          resume(collected, from, checks);
+        };
+    pendingResume = resume;
+    handler.postDelayed(resume, RESUME_DELAY_MS);
+  }
+
+  private void resume(Lines collected, AccessibilityNodeInfoCompat from, BitSet checked) {
+    Pipeline.@Nullable FeedbackReturner feedback = pipeline;
+    if (feedback == null || isActive() || !TalkBackService.isServiceActive()) {
+      return;
+    }
+    checkedBefore = checked;
+    itemsBefore = collected.texts.size();
+    begin(feedback, EVENT_ID_UNTRACKED, collected, from);
+    boolean focused;
+    try {
+      focused =
+          feedback.returnFeedback(
+              EVENT_ID_UNTRACKED,
+              Feedback.focus(
+                      from,
+                      FocusActionInfo.builder()
+                          .setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION)
+                          .build())
+                  .setForceRefocus(true));
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "Cannot focus the last item collected: %s", e);
+      focused = false;
+    }
+    if (!focused) {
+      // The item is gone, such as after the app changed the screen: the window shows the texts
+      // collected before.
+      LogUtils.w(TAG, "Select more: the last item collected can't be focused");
+      finish(/* show= */ true, /* byUser= */ false);
+      return;
+    }
+    handler.postDelayed(step, STEP_DELAY_MS);
+  }
+
+  /** Starts a collection into {@code collected} at {@code node}, with its speech and settings. */
+  private void begin(
+      Pipeline.FeedbackReturner feedback,
+      EventId eventId,
+      Lines collected,
+      AccessibilityNodeInfoCompat node) {
     if (continuousReader.isActive()) {
       continuousReader.interrupt();
     }
@@ -223,19 +321,23 @@ public final class ContinuousCopy {
             service.getString(R.string.continuous_copy_started),
             SpeechController.SpeakOptions.create()
                 .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)));
-    Lines collected = new Lines();
     lines = collected;
     last = node;
     startTime = SystemClock.uptimeMillis();
     lastScrollId = currentScrollId();
     focuser.setMuteFocus(true);
     wakeLock.acquire(MAX_DURATION_MS + 10_000L);
-    if (collected.add(itemText(node), itemType(node))) {
-      handler.post(step);
-    } else {
-      finish(/* show= */ true, /* byUser= */ false);
+  }
+
+  /** Drops the texts of the window and a Select more that hasn't started yet. */
+  private void forgetShown() {
+    shownLines = null;
+    shownLast = null;
+    @Nullable Runnable resume = pendingResume;
+    if (resume != null) {
+      handler.removeCallbacks(resume);
+      pendingResume = null;
     }
-    return true;
   }
 
   /** Ends the collection that runs, as the user's touch, key or command does, and shows it. */
@@ -249,6 +351,7 @@ public final class ContinuousCopy {
   /** Ends the collection that runs and drops its texts, as when the screen turns off. */
   public void cancel() {
     finish(/* show= */ false, /* byUser= */ false);
+    forgetShown();
   }
 
   private void step() {
@@ -352,8 +455,13 @@ public final class ContinuousCopy {
     if (collected == null) {
       return;
     }
+    @Nullable AccessibilityNodeInfoCompat lastCollected = last;
+    @Nullable BitSet checkedEarlier = checkedBefore;
+    int itemsEarlier = itemsBefore;
     lines = null;
     last = null;
+    checkedBefore = null;
+    itemsBefore = 0;
     handler.removeCallbacks(step);
     handler.removeCallbacks(checkFocus);
     focuser.setMuteFocus(false);
@@ -377,8 +485,20 @@ public final class ContinuousCopy {
           EVENT_ID_UNTRACKED, Feedback.speech(service.getString(R.string.no_text_on_screen)));
       return;
     }
+    // Select more goes on from the last item collected, while there is room for more.
+    boolean more = !collected.truncated && lastCollected != null;
+    shownLines = more ? collected : null;
+    shownLast = more ? lastCollected : null;
     WordSelectionDialog.showForLines(
-        service, feedback, collected.texts, collected.types, collected.truncated, byUser);
+        service,
+        feedback,
+        collected.texts,
+        collected.types,
+        collected.truncated,
+        byUser,
+        checkedEarlier,
+        itemsEarlier,
+        more ? this::selectMore : null);
   }
 
   /**

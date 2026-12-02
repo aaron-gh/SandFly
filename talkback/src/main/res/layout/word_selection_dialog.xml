@@ -134,6 +134,14 @@
         android:scrollbars="vertical" />
 
     <Button
+        android:id="@+id/select_more"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/continuous_copy_select_more"
+        android:visibility="gone" />
+
+    <Button
         android:id="@+id/scroll_down"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

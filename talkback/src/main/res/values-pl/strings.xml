@@ -2213,6 +2213,7 @@
     </plurals>
     <string name="title_continuous_copy">Kopiowanie ciągłe</string>
     <string name="continuous_copy_save">Zapisz</string>
+    <string name="continuous_copy_select_more">Zaznacz więcej</string>
     <string name="continuous_copy_no_focus">Żaden element nie ma fokusu</string>
     <string name="clipboard_history_select">Zaznacz</string>
     <string name="title_repeat_last_spoken_phrase_slower">Powtórz ostatnią wypowiedź wolniej</string>

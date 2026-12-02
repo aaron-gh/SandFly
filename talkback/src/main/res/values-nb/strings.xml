@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Kontinuerlig kopiering</string>
     <string name="continuous_copy_save">Lagre</string>
+    <string name="continuous_copy_select_more">Merk flere</string>
     <string name="continuous_copy_no_focus">Ingen elementer har fokus</string>
     <string name="clipboard_history_select">Velg</string>
     <string name="title_repeat_last_spoken_phrase_slower">Gjenta den siste uttalte frasen saktere</string>

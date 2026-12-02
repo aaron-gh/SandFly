@@ -2365,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">Fortlaufend kopieren</string>
     <string name="continuous_copy_save">Speichern</string>
+    <string name="continuous_copy_select_more">Mehr auswählen</string>
     <string name="continuous_copy_no_focus">Kein Element hat den Fokus</string>
     <string name="clipboard_history_select">Auswählen</string>
     <string name="title_repeat_last_spoken_phrase_slower">Letzten gesprochenen Satz langsamer wiederholen</string>

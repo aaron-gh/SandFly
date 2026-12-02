@@ -2373,6 +2373,7 @@
     </plurals>
     <string name="title_continuous_copy">Непрекидно копирање</string>
     <string name="continuous_copy_save">Сачувај</string>
+    <string name="continuous_copy_select_more">Изабери још</string>
     <string name="continuous_copy_no_focus">Ниједна ставка није у фокусу</string>
     <string name="clipboard_history_select">Изабери</string>
     <string name="title_repeat_last_spoken_phrase_slower">Понови последњу изговорену фразу спорије</string>

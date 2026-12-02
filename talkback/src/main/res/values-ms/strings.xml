@@ -2359,6 +2359,7 @@
     </plurals>
     <string name="title_continuous_copy">Salinan berterusan</string>
     <string name="continuous_copy_save">Simpan</string>
+    <string name="continuous_copy_select_more">Pilih lagi</string>
     <string name="continuous_copy_no_focus">Tiada item yang difokuskan</string>
     <string name="clipboard_history_select">Pilih</string>
     <string name="title_repeat_last_spoken_phrase_slower">Ulang ungkapan terakhir yang dituturkan dengan lebih perlahan</string>

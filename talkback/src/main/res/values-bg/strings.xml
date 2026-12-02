@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Непрекъснато копиране</string>
     <string name="continuous_copy_save">Запазване</string>
+    <string name="continuous_copy_select_more">Избиране на още</string>
     <string name="continuous_copy_no_focus">Няма елемент на фокус</string>
     <string name="clipboard_history_select">Избиране</string>
     <string name="title_repeat_last_spoken_phrase_slower">Повтаряне на последната фраза по-бавно</string>

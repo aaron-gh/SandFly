@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">തുടർച്ചയായി പകർത്തൽ</string>
     <string name="continuous_copy_save">സംരക്ഷിക്കുക</string>
+    <string name="continuous_copy_select_more">കൂടുതൽ തിരഞ്ഞെടുക്കുക</string>
     <string name="continuous_copy_no_focus">ഒരു ഇനത്തിനും ഫോക്കസ് ഇല്ല</string>
     <string name="clipboard_history_select">തിരഞ്ഞെടുക്കുക</string>
     <string name="title_repeat_last_spoken_phrase_slower">അവസാനം പറഞ്ഞ വാചകം പതുക്കെ ആവർത്തിക്കുക</string>

@@ -2373,6 +2373,7 @@
     </plurals>
     <string name="title_continuous_copy">Copiere continuă</string>
     <string name="continuous_copy_save">Salvează</string>
+    <string name="continuous_copy_select_more">Selectează mai multe</string>
     <string name="continuous_copy_no_focus">Niciun element focalizat</string>
     <string name="clipboard_history_select">Selectează</string>
     <string name="title_repeat_last_spoken_phrase_slower">Repetă mai lent ultima expresie rostită</string>

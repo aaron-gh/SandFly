@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Samfelld afritun</string>
     <string name="continuous_copy_save">Vista</string>
+    <string name="continuous_copy_select_more">Velja fleira</string>
     <string name="continuous_copy_no_focus">Ekkert atriði í fókus</string>
     <string name="clipboard_history_select">Velja</string>
     <string name="title_repeat_last_spoken_phrase_slower">Endurtaka síðustu setningu sem var sögð hægar</string>

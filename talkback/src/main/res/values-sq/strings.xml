@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Kopjim i vazhdueshëm</string>
     <string name="continuous_copy_save">Ruaj</string>
+    <string name="continuous_copy_select_more">Zgjidh më shumë</string>
     <string name="continuous_copy_no_focus">Asnjë artikull nuk është në fokus</string>
     <string name="clipboard_history_select">Zgjidh</string>
     <string name="title_repeat_last_spoken_phrase_slower">Përsërit më ngadalë frazën e fundit të shqiptuar</string>

@@ -2384,6 +2384,7 @@
     </plurals>
     <string name="title_continuous_copy">Непрерывное копирование</string>
     <string name="continuous_copy_save">Сохранить</string>
+    <string name="continuous_copy_select_more">Выбрать ещё</string>
     <string name="continuous_copy_no_focus">Нет элемента в фокусе</string>
     <string name="clipboard_history_select">Выбрать</string>
     <string name="title_repeat_last_spoken_phrase_slower">Повторить последнюю фразу медленнее</string>

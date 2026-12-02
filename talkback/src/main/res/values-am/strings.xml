@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">ተከታታይ ቅጂ</string>
     <string name="continuous_copy_save">አስቀምጥ</string>
+    <string name="continuous_copy_select_more">ተጨማሪ ምረጥ</string>
     <string name="continuous_copy_no_focus">ምንም ንጥል ትኩረት የለውም</string>
     <string name="clipboard_history_select">ምረጥ</string>
     <string name="title_repeat_last_spoken_phrase_slower">መጨረሻ የተነገረውን ሐረግ በዝግታ ድገም</string>

@@ -62,6 +62,7 @@ import java.util.List;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 import kotlin.ranges.IntRange;
 
 /**
@@ -208,6 +209,18 @@ public class WordSelectionDialog extends BaseDialog {
   /** Whether the user stopped the Continuous copy collection before its end. */
   private boolean stoppedByUser;
   private CheckScope checkScope = CheckScope.ITEM;
+  /**
+   * The checks of the texts that a Continuous copy collected before Select more added the others,
+   * which start checked; null when every text starts checked.
+   */
+  @Nullable private BitSet checkedBefore;
+  /** How many of the texts {@link #checkedBefore} has the checks of. */
+  private int itemsBefore;
+  /**
+   * Select more, given the checked texts once the window closed; null when the window has no
+   * Select more button.
+   */
+  @Nullable private Consumer<BitSet> onSelectMore;
   @Nullable private A11yAlertDialogWrapper shown;
   /** The screen's text, whose list Scroll up and Scroll down scroll; null for other lists. */
   @Nullable private ScreenText.Session session;
@@ -303,6 +316,12 @@ public class WordSelectionDialog extends BaseDialog {
 
     setUpCheckScope(view);
 
+    View selectMore = view.findViewById(R.id.select_more);
+    if (selectMore != null) {
+      selectMore.setVisibility(onSelectMore != null ? View.VISIBLE : View.GONE);
+      selectMore.setOnClickListener(v -> selectMore());
+    }
+
     boolean canScroll = session != null && session.canScroll();
     for (int id : new int[] {R.id.scroll_up, R.id.scroll_down}) {
       View button = view.findViewById(id);
@@ -344,7 +363,7 @@ public class WordSelectionDialog extends BaseDialog {
     checked.clear();
     range.clear();
     if (checkedAtFirst) {
-      checked.set(0, tokens.size());
+      checked.or(initialChecks(tokens.size(), checkedBefore, itemsBefore));
     }
     if (adapter != null) {
       adapter.notifyDataSetChanged();
@@ -354,6 +373,36 @@ public class WordSelectionDialog extends BaseDialog {
       truncatedNotice.setVisibility(listTruncated ? View.VISIBLE : View.GONE);
     }
     updateCounts();
+  }
+
+  /**
+   * The checks the texts of the Continuous copy window start with: those of the first {@code
+   * itemsBefore} as in {@code before}, the ones Select more added, or all when {@code before} is
+   * null, checked.
+   */
+  @VisibleForTesting
+  static BitSet initialChecks(int size, @Nullable BitSet before, int itemsBefore) {
+    BitSet checks = new BitSet();
+    checks.set(0, size);
+    if (before != null) {
+      for (int i = 0; i < Math.min(itemsBefore, size); i++) {
+        checks.set(i, before.get(i));
+      }
+    }
+    return checks;
+  }
+
+  /** Closes the window and lets Continuous copy go on, keeping the checks for its next window. */
+  private void selectMore() {
+    @Nullable Consumer<BitSet> more = onSelectMore;
+    @Nullable A11yAlertDialogWrapper dialog = shown;
+    if (more == null || dialog == null) {
+      return;
+    }
+    onSelectMore = null;
+    BitSet checks = (BitSet) checked.clone();
+    dialog.dismiss();
+    more.accept(checks);
   }
 
   /** Shows the check scope options in the Continuous copy window, hides them in other lists. */
@@ -985,7 +1034,10 @@ public class WordSelectionDialog extends BaseDialog {
    * ones, one per line, on the clipboard and in the clipboard history. {@code types} has the type
    * of the item of each text, which a check box can change together; {@code stoppedByUser} whether
    * the user stopped the collection before its end, which the title says. The title gives the
-   * number of checked texts, Save the number of their characters.
+   * number of checked texts, Save the number of their characters. The first {@code itemsBefore}
+   * texts start with the checks of {@code checkedBefore} when it isn't null, as after Select more;
+   * {@code onSelectMore}, when not null, adds the Select more button, which closes the window and
+   * passes it the checked texts.
    */
   public static void showForLines(
       TalkBackService service,
@@ -993,7 +1045,10 @@ public class WordSelectionDialog extends BaseDialog {
       List<String> lines,
       List<String> types,
       boolean truncated,
-      boolean stoppedByUser) {
+      boolean stoppedByUser,
+      @Nullable BitSet checkedBefore,
+      int itemsBefore,
+      @Nullable Consumer<BitSet> onSelectMore) {
     Collected collected = new Collected();
     collected.paragraphs.addAll(lines);
     collected.truncated = truncated;
@@ -1008,13 +1063,17 @@ public class WordSelectionDialog extends BaseDialog {
     dialog.checkedAtFirst = true;
     dialog.lineTypes = new ArrayList<>(types);
     dialog.stoppedByUser = stoppedByUser;
+    dialog.checkedBefore = checkedBefore;
+    dialog.itemsBefore = itemsBefore;
+    dialog.onSelectMore = onSelectMore;
     dialog.setPositiveButtonStringRes(R.string.continuous_copy_save);
     // The title before the window is shown; it changes with the checked items.
     int count = lines.size();
+    int selected = initialChecks(count, checkedBefore, itemsBefore).cardinality();
     dialog.setTitle(
         stoppedByUser
-            ? service.getString(R.string.continuous_copy_stopped_selected, count, count)
-            : service.getString(R.string.continuous_copy_selected, count, count));
+            ? service.getString(R.string.continuous_copy_stopped_selected, selected, count)
+            : service.getString(R.string.continuous_copy_selected, selected, count));
     dialog.showDialog();
   }
 

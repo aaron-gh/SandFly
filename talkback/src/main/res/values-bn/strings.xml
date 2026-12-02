@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">একটানা কপি</string>
     <string name="continuous_copy_save">সেভ করুন</string>
+    <string name="continuous_copy_select_more">আরও বেছে নিন</string>
     <string name="continuous_copy_no_focus">কোনও আইটেমে ফোকাস নেই</string>
     <string name="clipboard_history_select">বেছে নিন</string>
     <string name="title_repeat_last_spoken_phrase_slower">শেষ কথাটি ধীরে রিপিট করুন</string>

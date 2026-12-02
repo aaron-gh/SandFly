@@ -2355,6 +2355,7 @@
     </plurals>
     <string name="title_continuous_copy">Sao chép liên tục</string>
     <string name="continuous_copy_save">Lưu</string>
+    <string name="continuous_copy_select_more">Chọn thêm</string>
     <string name="continuous_copy_no_focus">Không có mục nào có tiêu điểm</string>
     <string name="clipboard_history_select">Chọn</string>
     <string name="title_repeat_last_spoken_phrase_slower">Nhắc lại chậm hơn cụm từ được nói gần đây nhất</string>

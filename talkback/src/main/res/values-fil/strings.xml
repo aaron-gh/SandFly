@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Tuloy-tuloy na pagkopya</string>
     <string name="continuous_copy_save">I-save</string>
+    <string name="continuous_copy_select_more">Pumili pa</string>
     <string name="continuous_copy_no_focus">Walang item na naka-focus</string>
     <string name="clipboard_history_select">Pumili</string>
     <string name="title_repeat_last_spoken_phrase_slower">Ulitin nang mas mabagal ang huling sinabing parirala</string>

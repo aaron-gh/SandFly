@@ -2361,6 +2361,7 @@
     </plurals>
     <string name="title_continuous_copy">অবিৰত প্ৰতিলিপি</string>
     <string name="continuous_copy_save">ছেভ কৰক</string>
+    <string name="continuous_copy_select_more">অধিক বাছনি কৰক</string>
     <string name="continuous_copy_no_focus">কোনো বস্তুত ফ’কাছ নাই</string>
     <string name="clipboard_history_select">বাছনি কৰক</string>
     <string name="title_repeat_last_spoken_phrase_slower">অন্তিম কথিত বাক্যাংশ লাহে লাহে পুনৰাবৃত্তি কৰক</string>

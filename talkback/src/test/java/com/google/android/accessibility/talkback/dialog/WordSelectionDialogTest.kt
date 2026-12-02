@@ -206,4 +206,15 @@ class WordSelectionDialogTest {
     assertEquals(6, WordSelectionDialog.selectedCharacters(tokens, checked))
     assertEquals(0, WordSelectionDialog.selectedCharacters(tokens, BitSet()))
   }
+
+  @Test
+  fun initialChecksKeepTheChecksBeforeSelectMoreAndCheckTheNewTexts() {
+    val before = BitSet().apply { set(1) }
+    val checks = WordSelectionDialog.initialChecks(5, before, 3)
+    assertEquals(listOf(1, 3, 4), checks.stream().toArray().toList())
+    assertEquals(
+      listOf(0, 1, 2),
+      WordSelectionDialog.initialChecks(3, null, 0).stream().toArray().toList(),
+    )
+  }
 }

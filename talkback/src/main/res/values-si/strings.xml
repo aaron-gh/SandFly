@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">අඛණ්ඩ පිටපත් කිරීම</string>
     <string name="continuous_copy_save">සුරකින්න</string>
+    <string name="continuous_copy_select_more">තවත් තෝරන්න</string>
     <string name="continuous_copy_no_focus">කිසිදු අයිතමයක් නාභිගත කර නැත</string>
     <string name="clipboard_history_select">තෝරන්න</string>
     <string name="title_repeat_last_spoken_phrase_slower">අවසන් වරට කථනය කළ වැකිකඩ සෙමින් නැවත කියන්න</string>

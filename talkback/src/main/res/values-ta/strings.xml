@@ -2364,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">தொடர் நகலெடுப்பு</string>
     <string name="continuous_copy_save">சேமி</string>
+    <string name="continuous_copy_select_more">மேலும் தேர்ந்தெடு</string>
     <string name="continuous_copy_no_focus">எந்த உருப்படியிலும் ஃபோகஸ் இல்லை</string>
     <string name="clipboard_history_select">தேர்ந்தெடு</string>
     <string name="title_repeat_last_spoken_phrase_slower">கடைசியாக வாசித்த சொற்றொடரை மெதுவாக மீண்டும் கூறு</string>
