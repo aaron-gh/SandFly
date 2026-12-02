@@ -1011,9 +1011,9 @@ public class GestureController {
         && GestureLayout.isOtherScreenReader(SharedPreferencesUtils.getSharedPreferences(service))
         && SyntheticTouches.isAvailable()
         && swipeUp.isLockScreenShown()) {
-      // As on an iPhone or a BlackBerry 10 phone, Home on the lock screen unlocks it, or shows the PIN, pattern or
-      // password: Android's lock screen does that for a two-finger swipe up.
-      result = swipeUp.swipeUp(/* fingers= */ 2);
+      // As on an iPhone or a BlackBerry 10 phone, Home on the lock screen unlocks it, or shows the
+      // PIN, pattern or password: Android's lock screen does that for a one-finger swipe up.
+      result = swipeUp.swipeUp();
     } else if (action.equals(service.getString(R.string.shortcut_value_home))) {
       // Dismiss overlays such as TalkBack menu, Gemini bottom sheet dialog and screen search.
       menuManager.dismissAll();
@@ -1992,8 +1992,8 @@ public class GestureController {
    * The lock screen and the launcher never see the gesture that runs a scroll command, so a gesture
    * whose scroll goes up or down sends SandFly's own swipe there instead of scrolling, whatever its
    * gesture: Scroll up, and Scroll forward or Scroll back on a swipe up, such as Two-finger swipe up
-   * or VoiceOver's Three-finger swipe up, send two fingers up on the lock screen to unlock it or
-   * show the PIN, pattern or password, and one finger up on the launcher to open its apps list.
+   * or VoiceOver's Three-finger swipe up, send one finger up on the lock screen to unlock it or
+   * show the PIN, pattern or password, and on the launcher to open its apps list.
    * Scroll down, and the two on a swipe down, send one finger down on the launcher, which opens the
    * notification shade where the launcher does that. The launcher's lists, such as its apps list,
    * and a lock screen list that can scroll up scroll as in other apps; see {@link
@@ -2012,9 +2012,9 @@ public class GestureController {
     int target = swipeUp.verticalScrollSwipe(up);
     boolean sent;
     if (target == SwipeUp.LOCK_SCREEN) {
-      sent = swipeUp.swipeUp(/* fingers= */ 2);
+      sent = swipeUp.swipeUp();
     } else if (target == SwipeUp.HOME_SCREEN) {
-      sent = up ? swipeUp.swipeUp(/* fingers= */ 1) : swipeUp.swipeDown();
+      sent = up ? swipeUp.swipeUp() : swipeUp.swipeDown();
     } else {
       sent = false;
     }

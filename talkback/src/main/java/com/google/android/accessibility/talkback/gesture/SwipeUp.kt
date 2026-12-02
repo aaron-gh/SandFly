@@ -32,11 +32,13 @@ import com.google.android.accessibility.utils.Filter
 import com.google.android.accessibility.utils.monitor.ScreenMonitor
 
 /**
- * SandFly's own swipe up, sent to what is in front as it is; see [SyntheticTouches]. On the lock
- * screen, two fingers unlock it or show the PIN, pattern or password, for the Home gesture of the
- * VoiceOver layout, as Home does on an iPhone. On the home screen, one finger opens the apps list,
- * as a two-finger swipe passed to the launcher does, for the gesture of a scroll up; a swipe down
- * there opens the notification shade where the launcher does that.
+ * SandFly's own one-finger swipe, sent to what is in front as it is; see [SyntheticTouches]. A
+ * two-finger swipe passed to the app reaches it as one finger, so the lock screen and the launcher
+ * take only one: the lock screen drops a swipe once a second finger goes down. On the lock screen,
+ * a swipe up unlocks it or shows the PIN, pattern or password, for the Home gesture of the VoiceOver
+ * layout, as Home does on an iPhone. On the home screen, a swipe up opens the apps list for the
+ * gesture of a scroll up; a swipe down there opens the notification shade where the launcher does
+ * that.
  */
 class SwipeUp(private val service: AccessibilityService) {
   private val handler = Handler(Looper.getMainLooper())
@@ -117,35 +119,29 @@ class SwipeUp(private val service: AccessibilityService) {
       Filter.node { !it.isVisibleToUser },
     ) != null
 
-  /**
-   * Swipes up with [fingers] fingers, one or two, in the middle of the screen. Returns whether it
-   * was sent.
-   */
-  fun swipeUp(fingers: Int): Boolean = swipe(fingers, up = true)
+  /** Swipes up with one finger in the middle of the screen. Returns whether it was sent. */
+  fun swipeUp(): Boolean = swipe(up = true)
 
   /** Swipes down with one finger in the middle of the screen. Returns whether it was sent. */
-  fun swipeDown(): Boolean = swipe(fingers = 1, up = false)
+  fun swipeDown(): Boolean = swipe(up = false)
 
-  private fun swipe(fingers: Int, up: Boolean): Boolean {
+  private fun swipe(up: Boolean): Boolean {
     if (!SyntheticTouches.isAvailable() || pending != null) return false
     val metrics = service.resources.displayMetrics
     val width = metrics.widthPixels.toFloat()
     val height = metrics.heightPixels.toFloat()
     if (width <= 0f || height <= 0f) return false
     val (startY, endY) = verticalLine(height, up)
-    val builder = GestureDescription.Builder()
-    val xs =
-      if (fingers >= 2) listOf(width * LEFT_FINGER_FRACTION, width * RIGHT_FINGER_FRACTION)
-      else listOf(width / 2)
-    for (x in xs) {
-      val path =
-        Path().apply {
-          moveTo(x, startY)
-          lineTo(x, endY)
-        }
-      builder.addStroke(GestureDescription.StrokeDescription(path, 0, SWIPE_DURATION_MS))
-    }
-    val gesture = builder.build()
+    val x = width / 2
+    val path =
+      Path().apply {
+        moveTo(x, startY)
+        lineTo(x, endY)
+      }
+    val gesture =
+      GestureDescription.Builder()
+        .addStroke(GestureDescription.StrokeDescription(path, 0, SWIPE_DURATION_MS))
+        .build()
     // The gesture that asked for the swipe may still be ending.
     val send = Runnable {
       pending = null
@@ -178,7 +174,7 @@ class SwipeUp(private val service: AccessibilityService) {
 
     /** [verticalScrollSwipe]: scroll as usual. */
     const val NO_SWIPE = 0
-    /** [verticalScrollSwipe]: two fingers up, which unlock the phone or show the PIN. */
+    /** [verticalScrollSwipe]: one finger up, which unlocks the phone or shows the PIN. */
     const val LOCK_SCREEN = 1
     /** [verticalScrollSwipe]: one finger up or down on the home screen. */
     const val HOME_SCREEN = 2
@@ -186,8 +182,6 @@ class SwipeUp(private val service: AccessibilityService) {
     private const val SYSTEM_UI = "com.android.systemui"
     private const val START_FRACTION = 0.75f
     private const val END_FRACTION = 0.3f
-    private const val LEFT_FINGER_FRACTION = 0.4f
-    private const val RIGHT_FINGER_FRACTION = 0.6f
     private const val SWIPE_DURATION_MS = 300L
     private const val GESTURE_END_WAIT_MS = 150L
   }
