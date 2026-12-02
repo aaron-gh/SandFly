@@ -38,7 +38,7 @@ public class ClassLoadingCache {
    * @param className The name of the class to load.
    * @return The class if loaded successfully, null otherwise.
    */
-  public static @Nullable Class<?> loadOrGetCachedClass(String className) {
+  public static synchronized @Nullable Class<?> loadOrGetCachedClass(String className) {
     if (TextUtils.isEmpty(className)) {
       LogUtils.d(TAG, "Missing class name. Failed to load class.");
       return null;

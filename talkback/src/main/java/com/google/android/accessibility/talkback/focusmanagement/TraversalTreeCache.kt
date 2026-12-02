@@ -19,6 +19,8 @@ package com.google.android.accessibility.talkback.focusmanagement
 import android.annotation.SuppressLint
 import android.graphics.Rect
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
@@ -29,6 +31,10 @@ import com.google.android.accessibility.utils.NodeFocusCache
 import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
 import com.google.android.libraries.accessibility.utils.log.LogUtils
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 
 /**
@@ -99,6 +105,15 @@ object TraversalTreeCache {
    */
   private const val MAX_AGE_AFTER_TEXT_CHANGE_MS = 1500L
 
+  /** How long a Jetpack Compose window has no event before its order is built in the background. */
+  private const val QUIET_MS = 150L
+
+  /** How long after the last navigation in a window its order is built in the background. */
+  private const val NAVIGATING_MS = 30_000L
+
+  /** Background builds in a row not used before they stop until the next saved order. */
+  private const val MAX_UNUSED_BUILDS = 3
+
   /** Node actions that only move focus, and so do not change the nodes or their order. */
   internal val FOCUS_ACTIONS =
     setOf(
@@ -167,6 +182,46 @@ object TraversalTreeCache {
    */
   private var overLimitPivot: AccessibilityNodeInfoCompat? = null
   private var overLimitDirection = 0
+
+  /**
+   * Changed by every event that can change the window being built in the background and by every
+   * order saved or thrown away, see [startBackgroundBuild]. Written on the main thread only.
+   */
+  private val generation = AtomicInteger()
+
+  /**
+   * The root of the window marked by [useWholeOrderForCompose], whose whole order is built on a
+   * background thread once the window has been quiet for [QUIET_MS] after its order was thrown
+   * away, so that a swipe there finds it saved; see [startBackgroundBuild].
+   */
+  private var composeRoot: AccessibilityNodeInfoCompat? = null
+
+  /** The package of the screen reader, set while it runs: background builds are made only then. */
+  private var ownPackage: String? = null
+
+  private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
+  private val backgroundBuildStarter = Runnable { startBackgroundBuild() }
+  private var backgroundExecutor: ExecutorService? = null
+
+  /** Copies the root for the background thread; replaced in tests, whose nodes are not copied. */
+  @VisibleForTesting
+  internal var copyForBackground: (AccessibilityNodeInfoCompat) -> AccessibilityNodeInfoCompat =
+    { AccessibilityNodeInfoCompat.obtain(it) }
+
+  /** Makes the background thread; replaced in tests. */
+  @VisibleForTesting
+  internal var newBackgroundExecutor: () -> ExecutorService = {
+    Executors.newSingleThreadExecutor { runnable ->
+      Thread(runnable, "BacktalkOrderBuild").apply { isDaemon = true }
+    }
+  }
+  private var backgroundBuilding = false
+
+  /** Background builds in a row that were not used, because the window changed meanwhile. */
+  private var unusedBackgroundBuilds = 0
+
+  /** When navigation last started in [lastPivotWindowId], by [SystemClock.uptimeMillis]. */
+  private var lastPivotTime = 0L
 
   /** Where the last navigation started, so a removed node does not send the user to the top. */
   private var lastPivotTop = Int.MIN_VALUE
@@ -258,6 +313,7 @@ object TraversalTreeCache {
     pivot.getBoundsInScreen(bounds)
     lastPivotTop = bounds.top
     lastPivotWindowId = pivot.windowId
+    lastPivotTime = SystemClock.uptimeMillis()
     lastPivotDeltaSum = FocusProcessorForLogicalNavigation.scrollDeltaSumY()
     scrolledAwayBounds = null
   }
@@ -519,6 +575,7 @@ object TraversalTreeCache {
   /** Saves the order of [root], replacing any saved order. */
   @JvmStatic
   fun put(root: AccessibilityNodeInfoCompat, strategy: OrderedTraversalStrategy) {
+    generation.incrementAndGet()
     this.root = root
     this.strategy = strategy
     firstIgnoredChangeTime = 0L
@@ -535,6 +592,12 @@ object TraversalTreeCache {
       localRoot = null
       wholeOrderForCompose = wholeOrderForCompose && wholeOrderWindowId == windowId
       wholeOrderWindowId = windowId
+    }
+    if (wholeOrderForCompose && wholeOrderWindowId == windowId) {
+      composeRoot = root
+      unusedBackgroundBuilds = 0
+    } else if (composeRoot?.windowId != wholeOrderWindowId || !wholeOrderForCompose) {
+      composeRoot = null
     }
   }
 
@@ -585,6 +648,8 @@ object TraversalTreeCache {
     }
     wholeOrderWindowId = root.windowId
     wholeOrderForCompose = true
+    composeRoot = root
+    unusedBackgroundBuilds = 0
     if (LogUtils.shouldLog(Log.DEBUG)) {
       Log.d(LOCAL_TAG, "Window ${root.windowId} has Jetpack Compose content: whole order only")
     }
@@ -642,9 +707,126 @@ object TraversalTreeCache {
     return true
   }
 
+  /**
+   * Lets the whole order of Jetpack Compose windows be built on a background thread while the
+   * screen reader of [packageName] runs, until [shutdown].
+   */
+  @JvmStatic
+  fun startBackgroundBuilds(packageName: String) {
+    ownPackage = packageName
+  }
+
+  /** Stops background builds and their thread, when the screen reader shuts down. */
+  @JvmStatic
+  fun shutdown() {
+    ownPackage = null
+    composeRoot = null
+    generation.incrementAndGet()
+    mainHandler.removeCallbacks(backgroundBuildStarter)
+    backgroundExecutor?.shutdownNow()
+    backgroundExecutor = null
+    backgroundBuilding = false
+  }
+
+  /**
+   * Builds the whole order of the Jetpack Compose window again once it has had no event for
+   * [QUIET_MS], unless it has an order. Called whenever its order is thrown away or it changes
+   * without one.
+   */
+  private fun scheduleBackgroundBuild() {
+    val target = composeRoot ?: return
+    if (ownPackage == null || (strategy != null && root == target)) {
+      return
+    }
+    mainHandler.removeCallbacks(backgroundBuildStarter)
+    mainHandler.postDelayed(backgroundBuildStarter, QUIET_MS)
+  }
+
+  /**
+   * Builds the whole order of the Jetpack Compose window on one background thread, as a swipe
+   * there would on the main thread, and saves it unless an event changed the window or an order
+   * was saved or thrown away meanwhile. A swipe never waits for it. Only while the user navigates
+   * in that window, and not after [MAX_UNUSED_BUILDS] builds in a row were not used, until the next
+   * order is saved, so that a window that changes all the time is not read again and again.
+   */
+  private fun startBackgroundBuild() {
+    val target = composeRoot ?: return
+    val packageName = ownPackage ?: return
+    val now = SystemClock.uptimeMillis()
+    if (
+      backgroundBuilding ||
+        (strategy != null && root == target) ||
+        !wholeOrderForCompose ||
+        wholeOrderWindowId != target.windowId ||
+        lastPivotWindowId != target.windowId ||
+        now - lastPivotTime > NAVIGATING_MS ||
+        unusedBackgroundBuilds >= MAX_UNUSED_BUILDS
+    ) {
+      return
+    }
+    val started = generation.get()
+    // The other thread reads its own copy, as the main thread can refresh the saved root.
+    val copy = copyForBackground(target)
+    val executor = backgroundExecutor ?: newBackgroundExecutor().also { backgroundExecutor = it }
+    backgroundBuilding = true
+    try {
+      executor.execute {
+        var built: OrderedTraversalStrategy? = null
+        val startMs = SystemClock.uptimeMillis()
+        try {
+          WindowNodePrefetcher.prefetch(copy, packageName)
+          built = OrderedTraversalStrategy(copy) { generation.get() != started }
+        } catch (t: Throwable) {
+          Log.w(TAG, "Could not build the order in the background", t)
+        }
+        val buildMs = SystemClock.uptimeMillis() - startMs
+        mainHandler.post { publishBackgroundBuild(copy, built, started, buildMs) }
+      }
+    } catch (e: RejectedExecutionException) {
+      backgroundBuilding = false
+    }
+  }
+
+  /** Saves an order built in the background if nothing has changed since it began. */
+  private fun publishBackgroundBuild(
+    builtRoot: AccessibilityNodeInfoCompat,
+    built: OrderedTraversalStrategy?,
+    started: Int,
+    buildMs: Long,
+  ) {
+    backgroundBuilding = false
+    if (ownPackage == null) {
+      return
+    }
+    val unusedReason =
+      when {
+        built == null -> "failed"
+        generation.get() != started -> "window changed"
+        built.missesChildren() -> "incomplete"
+        (built.speakingNodesCache as? NodeFocusCache)?.isCurrent() == false -> "settings changed"
+        composeRoot != builtRoot || strategy != null -> "not needed"
+        else -> null
+      }
+    if (unusedReason == null) {
+      put(builtRoot, built!!)
+      if (LogUtils.shouldLog(Log.DEBUG)) {
+        Log.d(TAG, "Built order of window ${builtRoot.windowId} in the background in $buildMs ms")
+      }
+      return
+    }
+    if (LogUtils.shouldLog(Log.DEBUG)) {
+      Log.d(TAG, "Order built in the background in $buildMs ms not used: $unusedReason")
+    }
+    if (unusedReason == "window changed" && strategy == null) {
+      unusedBackgroundBuilds++
+      scheduleBackgroundBuild()
+    }
+  }
+
   /** Throws away the saved order. */
   @JvmStatic
   fun clear(reason: String) {
+    generation.incrementAndGet()
     rereadWindowId = NO_WINDOW_ID
     localTree = null
     overLimitPivot = null
@@ -655,6 +837,7 @@ object TraversalTreeCache {
     strategy = null
     firstIgnoredChangeTime = 0L
     lastClearReason = reason
+    scheduleBackgroundBuild()
   }
 
   /**
@@ -687,6 +870,15 @@ object TraversalTreeCache {
     ) {
       rereadWindowId = NO_WINDOW_ID
     }
+    composeRoot?.let {
+      if (affectsWindow(event, it.windowId)) {
+        generation.incrementAndGet()
+        // The window has not been quiet, so the build waits again.
+        if (strategy == null) {
+          scheduleBackgroundBuild()
+        }
+      }
+    }
     if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
       val windowId = event.windowId
       localRoot?.let {
@@ -700,6 +892,12 @@ object TraversalTreeCache {
       ) {
         wholeOrderWindowId = NO_WINDOW_ID
         wholeOrderForCompose = false
+      }
+      composeRoot?.let {
+        if (windowId == NO_WINDOW_ID || windowId == it.windowId) {
+          composeRoot = null
+          mainHandler.removeCallbacks(backgroundBuildStarter)
+        }
       }
     }
     overLimitPivot?.let {
