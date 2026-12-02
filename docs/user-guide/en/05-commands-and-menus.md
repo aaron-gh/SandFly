@@ -218,6 +218,7 @@ Some controls have options, which follow the control in **Current** and are hidd
 #### Options {#commands-reading-control-options}
 
 - **Change reading control automatically**: when focus moves to an item with a reading control of its own, such as **Actions** for an item with actions, SandFly selects that control, and returns to the one before when focus leaves the item. On by default. With it off, the reading control changes only when you change it.
+- **Remember reading control in each app**: when focus moves to another app, SandFly selects the reading control last selected in that app. A reading control selected automatically, such as **Actions**, counts as the one it replaced. Off by default.
 - **Handwriting letters**: the letter of each reading control. See [](#commands-handwriting-letters).
 - **Custom reading controls**: see [](#commands-custom-reading-controls).
 - **Reading control lists**: see [](#commands-reading-control-lists).

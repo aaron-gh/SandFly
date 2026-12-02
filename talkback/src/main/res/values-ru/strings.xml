@@ -1647,7 +1647,7 @@
     <string name="summary_pref_speaker_devices_no_devices">Пока нет подключённых Bluetooth- или проводных устройств</string>
     <string name="shortcut_title_open_app">Открыть приложение</string>
     <string name="shortcut_open_app">Открыть <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
-    <string name="shortcut_scroll_to_top">Прокрутить вверх</string>
+    <string name="shortcut_scroll_to_top">Прокрутить в начало</string>
     <string name="shortcut_write_reading_control">Написать букву элемента управления чтением</string>
     <string name="title_pref_reading_control_letters">Рукописные буквы алфавита</string>
     <string name="reading_control_letter_none">Нет</string>
@@ -1695,8 +1695,10 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="index" example="2">%2$d</xliff:g> из <xliff:g id="count" example="5">%3$d</xliff:g></string>
     <string name="handwriting_empty">Пустой текст</string>
     <string name="handwriting_not_available">Распознавание рукописного ввода недоступно на этом устройстве.</string>
-    <string name="shortcut_scroll_to_bottom">Прокрутить вниз</string>
+    <string name="shortcut_scroll_to_bottom">Прокрутить в конец</string>
     <string name="shortcut_refresh">Обновить</string>
+    <string name="shortcut_zoom_in">Увеличить масштаб</string>
+    <string name="shortcut_zoom_out">Уменьшить масштаб</string>
     <string name="shortcut_system_notifications">Панель уведомлений системы</string>
     <string name="shortcut_system_quick_settings">Быстрые настройки системы</string>
     <string name="shortcut_lock_screen">Заблокировать экран устройства</string>

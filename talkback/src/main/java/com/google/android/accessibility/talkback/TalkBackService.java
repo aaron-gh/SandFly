@@ -68,6 +68,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.media.AudioManager;
@@ -353,6 +354,7 @@ import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
 import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
+import com.google.android.accessibility.utils.AudioModes;
 import com.google.android.accessibility.utils.BuildVersionUtils;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FocusFinder;
@@ -2288,7 +2290,24 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (!duringPhoneCall && isPhoneCallActive()) {
       return "phone call, state " + voiceActionMonitor.getCurrentCallState();
     }
+    if (!duringPhoneCall && isPhoneCallAudioModeWithoutCallState()) {
+      return "phone call audio mode";
+    }
     return null;
+  }
+
+  /**
+   * Whether the audio mode is a phone call's while the call state can't be read, without the phone
+   * permission. With the permission, the call state counts instead: some phones keep the mode after
+   * a call.
+   */
+  private boolean isPhoneCallAudioModeWithoutCallState() {
+    if (ContextCompat.checkSelfPermission(this, permission.READ_PHONE_STATE)
+        == PackageManager.PERMISSION_GRANTED) {
+      return false;
+    }
+    AudioManager audioManager = getSystemService(AudioManager.class);
+    return audioManager != null && AudioModes.current(audioManager) == AudioManager.MODE_IN_CALL;
   }
 
   /**
@@ -3723,9 +3742,10 @@ public class TalkBackService extends AccessibilityServiceCompat
               }
             },
             () ->
-                voiceActionMonitor != null
-                    && voiceActionMonitor.getCurrentCallState()
-                        == TelephonyManager.CALL_STATE_OFFHOOK);
+                (voiceActionMonitor != null
+                        && voiceActionMonitor.getCurrentCallState()
+                            == TelephonyManager.CALL_STATE_OFFHOOK)
+                    || isPhoneCallAudioModeWithoutCallState());
     ringerModeAndScreenMonitor.addScreenChangedListener(
         (isInteractive, eventId) -> {
           if (!isInteractive) {

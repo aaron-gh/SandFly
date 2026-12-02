@@ -71,6 +71,7 @@ import android.text.TextUtils;
 import android.view.Menu;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.IdRes;
 import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
@@ -125,6 +126,7 @@ import com.google.android.accessibility.talkback.selector.SelectorController.Set
 import com.google.android.accessibility.talkback.speech.VoiceProfileNames;
 import com.google.android.accessibility.talkback.translation.TranslationSettings;
 import com.google.android.accessibility.talkback.utils.VerbosityPreferences;
+import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.ClipboardHistory;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
@@ -939,6 +941,8 @@ public class SelectorController implements UserInputEventListener {
   private boolean actionsSwitchedAutomatically;
 
   private @Nullable String scriptControlKey;
+  // The app whose window focus was last in, for Remember reading control in each app.
+  private @Nullable String readingControlApp;
   // Whether double-tap toggles the chosen live recognition mode or runs the chosen AI action.
   private boolean doubleTapArmed;
 
@@ -1725,6 +1729,7 @@ public class SelectorController implements UserInputEventListener {
     clipboardHistorySetting.reset();
     // Reset currentActionId to the default action.
     resetActionMenuToDefault();
+    applyRememberedSetting(nodeInfo);
 
     FocusActionInfo focusActionInfo = axFocused.focusActionInfo();
     if (focusActionInfo == null) {
@@ -1757,6 +1762,53 @@ public class SelectorController implements UserInputEventListener {
       handler.removeCallbacks(switchAfterTouch);
       switchCurrentSetting(nodeInfo);
     }
+  }
+
+  /**
+   * When focus moves into another app's window, remembers the reading control selected in the app
+   * focus left and selects the one last selected in the new app, if Remember reading control in
+   * each app is on. A reading control selected automatically, such as Actions, is remembered as the
+   * one it replaced. Focus in SandFly's own windows, the keyboard or the system's windows leaves
+   * the reading control as it is.
+   */
+  private void applyRememberedSetting(@Nullable AccessibilityNodeInfo nodeInfo) {
+    if (nodeInfo == null
+        || nodeInfo.getPackageName() == null
+        || !ReadingControlApps.isOn(context)) {
+      return;
+    }
+    String app = nodeInfo.getPackageName().toString();
+    if (app.equals(readingControlApp) || app.equals(context.getPackageName())) {
+      return;
+    }
+    if (AccessibilityNodeInfoUtils.getWindowType(AccessibilityNodeInfoCompat.wrap(nodeInfo))
+        != AccessibilityWindowInfo.TYPE_APPLICATION) {
+      return;
+    }
+    @Nullable String previousApp = readingControlApp;
+    readingControlApp = app;
+    Setting current = getCurrentSetting(context, prefs);
+    if (previousApp != null) {
+      Setting chosen =
+          isContextualSetting(current) && settingToRestore != null ? settingToRestore : current;
+      if (!isContextualSetting(chosen) && chosen != GRANULARITY_SEARCH) {
+        ReadingControlApps.remember(context, previousApp, context.getString(chosen.prefValueResId));
+      }
+    }
+    @Nullable String remembered = ReadingControlApps.remembered(context, app);
+    @Nullable
+    Setting setting =
+        remembered == null ? null : Setting.getSettingFromPrefValue(context, remembered);
+    LogUtils.i(TAG, "Reading control remembered in %s: %s", app, setting);
+    if (setting == null || setting == current || !canRestore(setting)) {
+      return;
+    }
+    // A reading control waiting for an item in the app focus left doesn't apply here.
+    handler.removeCallbacks(switchAfterTouch);
+    lastFocusedNode = null;
+    settingToRestore = null;
+    setCurrentSetting(
+        EVENT_ID_UNTRACKED, setting, AnnounceType.SILENCE, /* showOverlay= */ false);
   }
 
   /**
