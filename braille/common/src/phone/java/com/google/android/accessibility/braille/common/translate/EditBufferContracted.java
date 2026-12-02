@@ -89,10 +89,6 @@ public abstract class EditBufferContracted implements EditBuffer {
           hideTextForPasswordIfNecessary(imeConnection, result, /* brailleCharacterLength= */ 1);
       EditBufferUtils.speak(context, talkBack, result);
     }
-    if (holdingPosition == holdings.size()
-        && endsWithCommitPunctuation(imeConnection, holdings, brailleCharacter)) {
-      commit(imeConnection);
-    }
     return result;
   }
 
@@ -256,12 +252,6 @@ public abstract class EditBufferContracted implements EditBuffer {
 
   /** Whether the non-initial braille character should be forced to announce the dots. */
   protected abstract boolean forceNonInitialDefaultTranslation(String dotsNumber);
-
-  /** Whether a newly added cell unambiguously ends the pending word. */
-  protected boolean endsWithCommitPunctuation(
-      ImeConnection imeConnection, BrailleWord holdings, BrailleCharacter lastCell) {
-    return false;
-  }
 
   private void updateHoldingsPosition(BrailleCharacter brailleCharacter) {
     if (holdingPosition == NO_CURSOR || holdingPosition == holdings.size()) {

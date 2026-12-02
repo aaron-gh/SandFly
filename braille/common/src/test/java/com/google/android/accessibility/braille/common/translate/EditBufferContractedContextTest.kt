@@ -169,8 +169,11 @@ class EditBufferContractedContextTest {
     assertEquals("crapple ", field.contents.toString())
     assertEquals(listOf("" to ""), commitContexts)
 
+    // Punctuation waits for the space too, so keyboard echo reads every word at the space.
     type("c?", field)
-    assertEquals("crapple can?", field.contents.toString())
+    assertEquals("crapple ", field.contents.toString())
+    type(" ", field)
+    assertEquals("crapple can? ", field.contents.toString())
   }
 
   @Test
@@ -195,6 +198,7 @@ class EditBufferContractedContextTest {
     val field = Field("ab3x2e", cursor = 3)
     Selection.setSelection(field.contents, 3, 4)
     type("?", field)
+    buffer.commit(field.connection)
     assertEquals("ab3?2e", field.contents.toString())
     assertEquals("ab3" to "2e", commitContexts.last())
     assertEquals(4, Selection.getSelectionStart(field.contents))
