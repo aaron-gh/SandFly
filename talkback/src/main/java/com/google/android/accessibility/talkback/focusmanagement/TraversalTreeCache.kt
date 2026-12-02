@@ -27,6 +27,7 @@ import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
+import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
 import com.google.android.accessibility.utils.NodeFocusCache
 import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
@@ -230,10 +231,10 @@ object TraversalTreeCache {
   private val backgroundBuildStarter = Runnable { startBackgroundBuild() }
   private var backgroundExecutor: ExecutorService? = null
 
-  /** Copies the root for the background thread; replaced in tests, whose nodes are not copied. */
+  /** Reads the current root of the same window on the background thread. */
   @VisibleForTesting
-  internal var copyForBackground: (AccessibilityNodeInfoCompat) -> AccessibilityNodeInfoCompat =
-    { AccessibilityNodeInfoCompat.obtain(it) }
+  internal var readRootForBackground: (AccessibilityNodeInfoCompat) -> AccessibilityNodeInfoCompat? =
+    { AccessibilityWindowInfoUtils.getRoot(AccessibilityNodeInfoUtils.getWindow(it)) }
 
   /** Makes the background thread; replaced in tests. */
   @VisibleForTesting
@@ -851,6 +852,11 @@ object TraversalTreeCache {
     mainHandler.postDelayed(backgroundBuildStarter, QUIET_MS)
   }
 
+  private class BackgroundOrder(
+    val root: AccessibilityNodeInfoCompat,
+    val strategy: OrderedTraversalStrategy,
+  )
+
   /**
    * Builds the whole order of the Jetpack Compose window on one background thread, as a swipe
    * there would on the main thread, and saves it unless an event changed the window or an order
@@ -874,22 +880,36 @@ object TraversalTreeCache {
       return
     }
     val started = generation.get()
-    // The other thread reads its own copy, as the main thread can refresh the saved root.
-    val copy = copyForBackground(target)
+    // Use the copy to identify the window while the main thread can refresh the saved node.
+    val keptRoot = AccessibilityNodeInfoCompat.obtain(target)
     val executor = backgroundExecutor ?: newBackgroundExecutor().also { backgroundExecutor = it }
     backgroundBuilding = true
     try {
       executor.execute {
-        var built: OrderedTraversalStrategy? = null
         val startMs = SystemClock.uptimeMillis()
-        try {
-          WindowNodePrefetcher.prefetch(copy, packageName)
-          built = OrderedTraversalStrategy(copy) { generation.get() != started }
-        } catch (t: Throwable) {
-          Log.w(TAG, "Could not build the order in the background", t)
-        }
+        val built =
+          try {
+            // The kept node can describe the screen before a content change in the same window.
+            val freshRoot = readRootForBackground(keptRoot)
+            if (
+              freshRoot != null &&
+                freshRoot.windowId == keptRoot.windowId &&
+                generation.get() == started
+            ) {
+              WindowNodePrefetcher.prefetch(freshRoot, packageName)
+              BackgroundOrder(
+                freshRoot,
+                OrderedTraversalStrategy(freshRoot) { generation.get() != started },
+              )
+            } else {
+              null
+            }
+          } catch (t: Throwable) {
+            Log.w(TAG, "Could not build the order in the background", t)
+            null
+          }
         val buildMs = SystemClock.uptimeMillis() - startMs
-        mainHandler.post { publishBackgroundBuild(copy, built, started, buildMs) }
+        mainHandler.post { publishBackgroundBuild(keptRoot, built, started, buildMs) }
       }
     } catch (e: RejectedExecutionException) {
       backgroundBuilding = false
@@ -898,8 +918,8 @@ object TraversalTreeCache {
 
   /** Saves an order built in the background if nothing has changed since it began. */
   private fun publishBackgroundBuild(
-    builtRoot: AccessibilityNodeInfoCompat,
-    built: OrderedTraversalStrategy?,
+    keptRoot: AccessibilityNodeInfoCompat,
+    built: BackgroundOrder?,
     started: Int,
     buildMs: Long,
   ) {
@@ -909,17 +929,19 @@ object TraversalTreeCache {
     }
     val unusedReason =
       when {
-        built == null -> "failed"
         generation.get() != started -> "window changed"
-        built.missesChildren() -> "incomplete"
-        (built.speakingNodesCache as? NodeFocusCache)?.isCurrent() == false -> "settings changed"
-        composeRoot != builtRoot || strategy != null -> "not needed"
+        built == null -> "failed"
+        built.strategy.missesChildren() -> "incomplete"
+        (built.strategy.speakingNodesCache as? NodeFocusCache)?.isCurrent() == false ->
+          "settings changed"
+        composeRoot != keptRoot || strategy != null -> "not needed"
         else -> null
       }
     if (unusedReason == null) {
-      put(builtRoot, built!!)
+      val order = built!!
+      put(order.root, order.strategy, rootRead = true)
       if (LogUtils.shouldLog(Log.DEBUG)) {
-        Log.d(TAG, "Built order of window ${builtRoot.windowId} in the background in $buildMs ms")
+        Log.d(TAG, "Built order of window ${order.root.windowId} in the background in $buildMs ms")
       }
       return
     }

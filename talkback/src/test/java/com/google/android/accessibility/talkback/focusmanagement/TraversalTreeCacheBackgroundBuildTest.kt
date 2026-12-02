@@ -30,6 +30,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -48,7 +49,7 @@ class TraversalTreeCacheBackgroundBuildTest {
   private val testWindow = 31
   private var nextId = 1L
   private var builds = 0
-  private val realCopy = TraversalTreeCache.copyForBackground
+  private val realRead = TraversalTreeCache.readRootForBackground
   private val realExecutor = TraversalTreeCache.newBackgroundExecutor
   private lateinit var root: Node
   private lateinit var item: Node
@@ -92,7 +93,7 @@ class TraversalTreeCacheBackgroundBuildTest {
 
   @Before
   fun setUp() {
-    TraversalTreeCache.copyForBackground = { it }
+    TraversalTreeCache.readRootForBackground = { root }
     TraversalTreeCache.newBackgroundExecutor = { MoreExecutors.newDirectExecutorService() }
     TraversalTreeCache.clear("test")
     event(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
@@ -109,7 +110,7 @@ class TraversalTreeCacheBackgroundBuildTest {
   @After
   fun tearDown() {
     TraversalTreeCache.shutdown()
-    TraversalTreeCache.copyForBackground = realCopy
+    TraversalTreeCache.readRootForBackground = realRead
     TraversalTreeCache.newBackgroundExecutor = realExecutor
     TraversalTreeCache.clear("test")
     event(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
@@ -144,6 +145,30 @@ class TraversalTreeCacheBackgroundBuildTest {
     idle(60)
     assertEquals(1, builds)
     assertNotNull(TraversalTreeCache.rootFor(item))
+  }
+
+  @Test
+  fun aNewScreenInTheSameWindowIsReadBeforeTheBackgroundOrderIsSaved() {
+    val added = Node("parcels", text = "Parcels")
+    val newRoot = Node("new root").add(added, item)
+    TraversalTreeCache.readRootForBackground = { newRoot }
+
+    subtreeChange()
+    idle(150)
+
+    assertSame(newRoot, TraversalTreeCache.rootFor(item))
+    assertSame(newRoot, TraversalTreeCache.rootFor(added))
+  }
+
+  @Test
+  fun anUnavailableWindowDoesNotSaveAnOrderFromTheKeptRoot() {
+    TraversalTreeCache.readRootForBackground = { null }
+
+    subtreeChange()
+    idle(150)
+
+    assertEquals(0, builds)
+    assertNull(TraversalTreeCache.rootFor(item))
   }
 
   /** Runs tasks when the test says, so that events can arrive while a build runs. */
