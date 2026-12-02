@@ -66,6 +66,7 @@ import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
+import com.google.android.accessibility.talkback.actor.DimScreenActor;
 import com.google.android.accessibility.talkback.commands.CommandMenus;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
@@ -419,9 +420,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     final Context displayContext =
         DisplayUtils.getDisplayContextByWindow(
             service, AccessibilityServiceCompatUtils.getActiveWidow(service));
-    boolean isDimming =
-        actorState.getDimScreen().isDimmingEnabled()
-            && !actorState.getDimScreen().isInstructionDisplayed();
+    boolean isDimming = actorState.getDimScreen().hidesOwnWindows();
     A11yAlertDialogWrapper.Builder builder;
     if (isDimming) {
       builder =
@@ -451,9 +450,9 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     builder = builder.setCancelable(true);
     A11yAlertDialogWrapper.Builder finalBuilder = builder;
     if (FormFactorUtils.isAndroidTv()) {
-      new Handler(Looper.getMainLooper()).post(() -> openAlert(finalBuilder));
+      new Handler(Looper.getMainLooper()).post(() -> openAlert(finalBuilder, isDimming));
     } else {
-      openAlert(finalBuilder);
+      openAlert(finalBuilder, isDimming);
     }
   }
 
@@ -534,7 +533,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     }
   }
 
-  private void openAlert(A11yAlertDialogWrapper.Builder builder) {
+  private void openAlert(A11yAlertDialogWrapper.Builder builder, boolean isDimming) {
     A11yAlertDialogWrapper alert = builder.create();
     alert.setOnDismissListener(
         (dialog) -> {
@@ -546,6 +545,10 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
         });
 
     DialogUtils.setWindowTypeToDialog(alert.getWindow());
+    // The black theme only reaches the list; the dialog around it keeps its colours.
+    if (isDimming) {
+      DimScreenActor.hideOwnWindow(alert.getWindow());
+    }
 
     alert.show();
     currentDialog = alert;
