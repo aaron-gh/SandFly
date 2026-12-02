@@ -85,6 +85,44 @@ public final class SpeechChunker {
     return end;
   }
 
+  /**
+   * Returns the start offset of each piece of {@code text}, beginning with 0, so that no piece is
+   * longer than {@code maxLength}. A piece ends at the last sentence boundary that fits, else just
+   * after the last space, and cuts a word only when there is none.
+   */
+  public static List<Integer> limitStarts(CharSequence text, Locale locale, int maxLength) {
+    List<Integer> starts = new ArrayList<>();
+    starts.add(0);
+    int length = text.length();
+    if (length <= maxLength) {
+      return starts;
+    }
+    String string = text.toString();
+    BreakIterator sentences = BreakIterator.getSentenceInstance(locale);
+    sentences.setText(string);
+    int start = 0;
+    while (length - start > maxLength) {
+      int limit = start + maxLength;
+      // The last sentence boundary at or before the limit.
+      int cut = sentences.preceding(limit + 1);
+      if (cut <= start) {
+        cut = limit;
+        for (int i = limit - 1; i > start; i--) {
+          if (Character.isWhitespace(string.charAt(i))) {
+            cut = i + 1;
+            break;
+          }
+        }
+      }
+      if (cut < length && Character.isLowSurrogate(string.charAt(cut)) && cut - 1 > start) {
+        cut--;
+      }
+      starts.add(cut);
+      start = cut;
+    }
+    return starts;
+  }
+
   /** Returns where to cut text longer than a piece, just after a space. */
   private static int softBreak(String text, int start, int limit) {
     for (int i = limit - 1; i >= start + MIN_CHUNK; i--) {

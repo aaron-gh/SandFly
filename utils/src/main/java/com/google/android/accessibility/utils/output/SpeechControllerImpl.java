@@ -3353,7 +3353,8 @@ public class SpeechControllerImpl implements SpeechController {
         && ttsChangeAnnouncementEnabled
         && !mSkipNextTTSChangeAnnouncement
         && !failoverTts.isEngineForVoiceProfile()
-        && !failoverTts.isEngineForSettingsProfile()) {
+        && !failoverTts.isEngineForSettingsProfile()
+        && !failoverTts.isEngineRestarted()) {
       speakCurrentEngine();
     } else if (!feedbackQueue.isEmpty()) {
       speakNextItem();

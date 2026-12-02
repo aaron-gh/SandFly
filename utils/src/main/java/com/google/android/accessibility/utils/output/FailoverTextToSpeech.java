@@ -832,6 +832,9 @@ public class FailoverTextToSpeech {
   /** Whether the engine in use was started for settings written by a settings profile. */
   private boolean engineForSettingsProfile;
 
+  /** Whether the engine in use was restarted, as after a failed request, rather than changed. */
+  private boolean engineRestarted;
+
   /** Whether the settings being written now are a settings profile's. */
   private static volatile BooleanSupplier settingsProfileWriting = () -> false;
 
@@ -3009,6 +3012,13 @@ public class FailoverTextToSpeech {
   /** Marks the utterance ID of one piece of a split utterance. */
   private static final String CHUNK_ID_SEPARATOR = "#chunk";
 
+  /**
+   * The longest text sent to the engine in one request. Engines reject text of {@link
+   * TextToSpeech#getMaxSpeechInputLength()} characters or more, and text can grow past it after
+   * {@link FeedbackProcessingUtils#splitLongText}, as when punctuation names are written in.
+   */
+  private static final int MAX_ENGINE_INPUT = TextToSpeech.getMaxSpeechInputLength() - 1;
+
   /** One queued piece of a split utterance, by its own utterance ID. */
   private record SpeechChunk(String utteranceId, int offset, boolean first, boolean last) {}
 
@@ -3042,19 +3052,34 @@ public class FailoverTextToSpeech {
   /**
    * Speaks long text as pieces of a sentence or phrase, so a later utterance can interrupt it
    * quickly. See {@link SpeechChunker}. The pieces report progress as the one original utterance:
-   * see {@link #toOriginal}. The {@link #PREF_SPEAK_IN_PHRASES_KEY} setting turns this off.
+   * see {@link #toOriginal}. The {@link #PREF_SPEAK_IN_PHRASES_KEY} setting turns this off. With
+   * it off, text longer than {@link #MAX_ENGINE_INPUT} is still sent in pieces, as engines reject
+   * it.
    */
   private int speakInChunks(
       CharSequence text, int queueMode, Bundle bundle, String utteranceId, Locale locale) {
+    Locale chunkLocale = locale == null ? Locale.getDefault() : locale;
     List<Integer> starts =
-        utteranceId == null || !speaksInPhrases()
-            ? Collections.singletonList(0)
-            : SpeechChunker.chunkStarts(text, locale == null ? Locale.getDefault() : locale);
+        utteranceId != null && speaksInPhrases()
+            ? SpeechChunker.chunkStarts(text, chunkLocale)
+            : SpeechChunker.limitStarts(text, chunkLocale, MAX_ENGINE_INPUT);
     if (starts.size() <= 1) {
       if (utteranceId != null) {
         progressEstimator.onQueued(utteranceId, text, requestRate, ttsEngine);
       }
       return ttsSpeak(text, queueMode, bundle, utteranceId);
+    }
+    if (utteranceId == null) {
+      for (int i = 0; i < starts.size(); i++) {
+        int end = i == starts.size() - 1 ? text.length() : starts.get(i + 1);
+        int result =
+            ttsSpeak(
+                text.subSequence(starts.get(i), end), i == 0 ? queueMode : QUEUE_ADD, bundle, null);
+        if (result != TextToSpeech.SUCCESS) {
+          return result;
+        }
+      }
+      return TextToSpeech.SUCCESS;
     }
     for (int i = 0; i < starts.size(); i++) {
       int start = starts.get(i);
@@ -4386,6 +4411,7 @@ public class FailoverTextToSpeech {
     }
 
     final boolean isSwitchingEngines = (tts != null);
+    @Nullable String engineBefore = ttsEngine;
 
     if (isSwitchingEngines) {
       if (ttsEngine != null && !ttsEngine.equals(engine)) {
@@ -4427,6 +4453,7 @@ public class FailoverTextToSpeech {
 
     engineForVoiceProfile = forVoiceProfile;
     engineForSettingsProfile = forSettingsProfile;
+    engineRestarted = isSwitchingEngines && ttsEngine != null && ttsEngine.equals(engineBefore);
     for (FailoverTtsListener mListener : listeners) {
       mListener.onTtsInitialized(isSwitchingEngines, engine);
     }
@@ -4786,6 +4813,11 @@ public class FailoverTextToSpeech {
   /** Whether the engine in use was started for settings written by a settings profile. */
   public boolean isEngineForSettingsProfile() {
     return engineForSettingsProfile;
+  }
+
+  /** Whether the engine in use is the one before it, restarted, as after a failed request. */
+  public boolean isEngineRestarted() {
+    return engineRestarted;
   }
 
   /** Sets what tells whether the settings being written now are a settings profile's. */

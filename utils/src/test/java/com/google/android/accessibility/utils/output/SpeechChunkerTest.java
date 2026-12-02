@@ -114,4 +114,41 @@ public class SpeechChunkerTest {
       assertTrue(end - starts.get(i) <= SpeechChunker.MAX_CHUNK);
     }
   }
+  @Test
+  public void limitKeepsTextUpToTheLimitWhole() {
+    String text = SENTENCE.repeat(10);
+    assertEquals(
+        Collections.singletonList(0), SpeechChunker.limitStarts(text, Locale.US, text.length()));
+  }
+
+  @Test
+  public void limitCutsAtTheLastSentenceThatFits() {
+    String text = SENTENCE.repeat(60);
+    int max = 1000;
+    List<Integer> starts = SpeechChunker.limitStarts(text, Locale.US, max);
+    int perPiece = (max / SENTENCE.length()) * SENTENCE.length();
+    assertEquals(0, (int) starts.get(0));
+    for (int i = 1; i < starts.size(); i++) {
+      assertEquals(i * perPiece, (int) starts.get(i));
+    }
+    assertTrue(text.length() - starts.get(starts.size() - 1) <= max);
+  }
+
+  @Test
+  public void limitCutsOneLongSentenceAtASpace() {
+    String text = "word ".repeat(1000);
+    List<Integer> starts = SpeechChunker.limitStarts(text, Locale.US, 999);
+    for (int i = 1; i < starts.size(); i++) {
+      int start = starts.get(i);
+      assertTrue(start - starts.get(i - 1) <= 999);
+      assertEquals(' ', text.charAt(start - 1));
+    }
+    assertTrue(text.length() - starts.get(starts.size() - 1) <= 999);
+  }
+
+  @Test
+  public void limitCutsTextWithoutSpacesAtTheLimit() {
+    String text = "x".repeat(2500);
+    assertEquals(Arrays.asList(0, 1000, 2000), SpeechChunker.limitStarts(text, Locale.US, 1000));
+  }
 }
