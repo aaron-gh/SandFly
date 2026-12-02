@@ -2854,8 +2854,12 @@ public class FocusProcessorForLogicalNavigation {
               LocalTraversalOrder.start(
                   pivot,
                   localRoot,
-                  // A logical direction, which always gives an ordered strategy.
-                  () -> (OrderedTraversalStrategy) buildWindowOrder(localRoot, searchDirection));
+                  // A logical direction, which always gives an ordered strategy. The root is
+                  // read again if it was kept from before a change in the window.
+                  () ->
+                      (OrderedTraversalStrategy)
+                          buildWindowOrder(
+                              TraversalTreeCache.currentRoot(localRoot), searchDirection));
           if (localOrder != null) {
             rootNode = localRoot;
           }
@@ -2878,6 +2882,8 @@ public class FocusProcessorForLogicalNavigation {
     }
     boolean usedSavedTree = traversalStrategy != null && traversalStrategy != localOrder;
     if (traversalStrategy == null) {
+      // A root kept from before a change in the window lists its children as they were then.
+      rootNode = TraversalTreeCache.currentRoot(rootNode);
       traversalStrategy = buildWindowOrder(rootNode, searchDirection);
     }
     return new SearchOrder(rootNode, traversalStrategy, usedSavedTree);
