@@ -40,7 +40,7 @@ Poniższe nazwy znajdziesz w ustawieniach **Poszczególne dźwięki i wibracje**
 
 | Dźwięk | Kiedy go słychać |
 | --- | --- |
-| **Zaznaczenie elementu** | Fokus przechodzi na element. |
+| **Fokus na elemencie** | Fokus przechodzi na element. |
 | **Fokus na elemencie interaktywnym** | Fokus przechodzi na element, który możesz aktywować. |
 | **Dostępne czynności** | Fokus przechodzi na element z czynnościami aplikacji, np. z odpowiedzią na wiadomość. Zobacz [](#sound-actions-available). |
 | **Dotknięcie pustego obszaru** | Dotykasz miejsca bez elementu. |
@@ -117,7 +117,7 @@ Temat dźwiękowy to zestaw dźwięków i wibracji zastępujących wbudowane syg
 
 Ekran **Dźwięk i wibracje** > **Tematy dźwiękowe** składa się z poniższych części.
 
-- **Nowy temat dźwiękowy** tworzy temat. Zobacz [](#sound-themes-create).
+- Wybierz **Utwórz nowy temat dźwiękowy**, aby otworzyć kreator. Zobacz [](#sound-themes-create).
 - **Zainstalowane tematy** pokazują wszystkie tematy. Używany temat ma odpowiednie oznaczenie w podsumowaniu.
 - Grupa **Ustawienia tematu** wraz z nazwą aktywnego tematu zawiera ustawienia dźwięków kontrolek oraz listę dźwięków. Zobacz [](#sound-control-sounds) i [](#sound-themes-replace).
 - **Zainstaluj temat** pozwala wybrać **Z pliku**, **Z linku** lub **Ze źródła**. Zobacz [](#sound-themes-install).
@@ -179,7 +179,7 @@ Jeśli folder zostanie usunięty albo SandFly nie może go już odczytać, syste
 #### Utwórz temat dźwiękowy {#sound-themes-create}
 
 1. Otwórz **Dźwięk i wibracje** > **Tematy dźwiękowe**.
-2. Wybierz **Nowy temat dźwiękowy**.
+2. Wybierz **Utwórz nowy temat dźwiękowy**.
 3. W polu **Nazwa** wpisz nazwę inną niż nazwy zainstalowanych tematów. Pola **Opis**, **Autor** i **Strona internetowa** są opcjonalne.
 4. Wybierz **OK**, aby otworzyć listę dźwięków tematu.
 5. Ustaw **Dźwięki i wibracje kontrolek**, **Dźwięk przestrzenny 3D** i **Nadal odczytuj typ kontrolki**. Wybierz plik dla każdego dźwięku, który chcesz zastąpić.
