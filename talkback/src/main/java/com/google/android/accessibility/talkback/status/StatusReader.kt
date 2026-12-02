@@ -21,6 +21,8 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.media.AudioManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.wifi.SupplicantState
 import android.net.wifi.WifiManager
 import android.os.Build
@@ -32,6 +34,7 @@ import android.telephony.TelephonyDisplayInfo
 import android.telephony.TelephonyManager
 import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
+import androidx.annotation.VisibleForTesting
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.monitor.BatteryMonitor
 import com.google.android.accessibility.talkback.permission.PermissionUtils
@@ -52,6 +55,7 @@ enum class StatusItem(@StringRes val title: Int, @StringRes val summary: Int = 0
   BATTERY(R.string.status_item_battery, R.string.status_item_battery_summary),
   WIFI(R.string.status_item_wifi, R.string.status_item_wifi_summary),
   MOBILE(R.string.status_item_mobile, R.string.status_item_mobile_summary),
+  DATA_NETWORK(R.string.status_item_data_network),
   RINGER(R.string.status_item_ringer, R.string.status_item_ringer_summary),
   AIRPLANE_MODE(R.string.status_item_airplane_mode, R.string.status_item_airplane_mode_summary),
   HIDDEN_SCREEN(R.string.status_item_hidden_screen, R.string.status_item_hidden_screen_summary),
@@ -68,6 +72,7 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
   private val audioManager = context.getSystemService(AudioManager::class.java)
   private val notificationManager = context.getSystemService(NotificationManager::class.java)
   private val subscriptionManager = context.getSystemService(SubscriptionManager::class.java)
+  private val connectivityManager = context.getSystemService(ConnectivityManager::class.java)
 
   // The network type the status bar shows for each active SIM, by subscription ID, which says 5G
   // where the data network type says LTE.
@@ -180,6 +185,7 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
       StatusItem.BATTERY -> batteryMonitor.batteryStateDescription.trim()
       StatusItem.WIFI -> describeWifi(askForLocation)
       StatusItem.MOBILE -> describeMobile()
+      StatusItem.DATA_NETWORK -> describeDataNetwork()
       StatusItem.RINGER -> describeRinger()
       StatusItem.AIRPLANE_MODE ->
         if (isAirplaneModeOn()) context.getString(R.string.status_airplane_mode) else null
@@ -327,6 +333,42 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
     }
   }
 
+  /**
+   * Names the network that Android sends data over, the default network: with Wi-Fi and mobile data
+   * both connected, either can carry it.
+   */
+  private fun describeDataNetwork(): String? {
+    val manager = connectivityManager ?: return null
+    val capabilities: NetworkCapabilities? =
+      try {
+        manager.activeNetwork?.let { manager.getNetworkCapabilities(it) }
+      } catch (e: SecurityException) {
+        LogUtils.w(TAG, "Cannot read the data network: %s", e)
+        return null
+      }
+    return dataNetworkText(capabilities)
+  }
+
+  /**
+   * Names the network of [capabilities], the default network, or says there is none for null.
+   * Through a VPN, names the network under it, which Android adds to the capabilities of the VPN.
+   */
+  @VisibleForTesting
+  internal fun dataNetworkText(capabilities: NetworkCapabilities?): String? {
+    val name =
+      when {
+        capabilities == null -> R.string.status_data_none
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) ->
+          R.string.status_data_ethernet
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> R.string.status_data_wifi
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ->
+          R.string.status_data_mobile
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN) -> R.string.status_data_vpn
+        else -> return null
+      }
+    return context.getString(name)
+  }
+
   private fun describeRinger(): String? {
     val parts = mutableListOf<String>()
     val filter = notificationManager?.currentInterruptionFilter
@@ -398,6 +440,7 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
         StatusItem.BATTERY,
         StatusItem.WIFI,
         StatusItem.MOBILE,
+        StatusItem.DATA_NETWORK,
         StatusItem.RINGER,
         StatusItem.AIRPLANE_MODE,
         StatusItem.HIDDEN_SCREEN,
