@@ -177,6 +177,10 @@
     <string name="script_log">Log</string>
     <!-- Summary of the log entry. [CHAR LIMIT=NONE] -->
     <string name="script_log_summary">Output and errors since SandFly started</string>
+    <!-- On a script's page: sends the script's .lua or .zip file through the Android share sheet. [CHAR LIMIT=40] -->
+    <string name="script_share">Share</string>
+    <!-- Shown when the script's file could not be saved or sent. [CHAR LIMIT=NONE] -->
+    <string name="script_share_failed">Could not share the script</string>
     <!-- Deletes the data a script stored. [CHAR LIMIT=40] -->
     <string name="script_clear_storage">Clear stored data</string>
     <!-- Shown after a script's data is deleted. [CHAR LIMIT=NONE] -->

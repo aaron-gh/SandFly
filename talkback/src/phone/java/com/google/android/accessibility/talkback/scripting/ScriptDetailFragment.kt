@@ -78,6 +78,7 @@ class ScriptDetailFragment : ScriptScreenFragment() {
         )
       }
     }
+    screen.action(getString(R.string.script_share)) { ScriptFiles.share(this, scriptId) }
     screen.action(getString(R.string.directory_upload)) {
       DirectoryUpload.uploadScript(this, scriptId)
     }
