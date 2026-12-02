@@ -126,6 +126,17 @@ object WindowNodePrefetcher {
   }
 
   /**
+   * Has window [windowId] be read again before its next order, as after its nodes were cleared from
+   * Android's node cache. Called on the main thread.
+   */
+  @JvmStatic
+  fun forgetWindow(windowId: Int) {
+    if (windowId == lastWindowId) {
+      lastWindowId = NO_WINDOW_ID
+    }
+  }
+
+  /**
    * Has the window read last be read again before its next order when [event] clears part of it
    * from Android's node cache: a subtree change or a scroll there. An app whose list reports subtree
    * changes many times a second has none of the list's nodes in the cache by the next swipe, and
