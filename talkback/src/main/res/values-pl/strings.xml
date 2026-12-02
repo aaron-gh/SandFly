@@ -2583,7 +2583,7 @@
     <string name="title_pref_volume_keys_hide_panel">Ukrywaj panel głośności</string>
     <string name="title_pref_volume_up_press">Pojedyncze naciśnięcie przycisku zwiększania głośności</string>
     <string name="title_pref_volume_down_press">Pojedyncze naciśnięcie przycisku zmniejszania głośności</string>
-    <string name="title_pref_sandfly_keyboard_double_press">Znaki podwójnego naciśnięcia</string>
+    <string name="title_pref_sandfly_keyboard_double_press">Znaki wpisywane dwukrotnym naciśnięciem</string>
     <string name="title_pref_sandfly_keyboard_double_space_period">Podwójna spacja wstawia kropkę</string>
     <string name="double_press_add">Dodaj klawisz</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>

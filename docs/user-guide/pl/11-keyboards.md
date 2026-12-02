@@ -360,7 +360,7 @@ Menu **Pisanie** > **Klawiatura fizyczna** pojawia się po podłączeniu klawiat
 - **Enter wysyła wiadomości** naciska przycisk wysyłania, gdy w polu wiadomości jest tekst. Działa m.in. w aplikacjach Wiadomości, WhatsApp, Telegram, Signal i Slack. Shift + Enter i Alt + Enter trafiają do aplikacji, aby wstawić nowy wiersz. Opcja działa z każdą klawiaturą fizyczną. Domyślnie jest wyłączona.
 - **Klawiatura SandFly** otwiera ustawienia klawiatur Androida, w których ją włączysz. Zobacz [](#keyboards-sandfly-keyboard).
 - **Wpisywanie po przytrzymaniu klawisza** określa, jaki znak klawiatura SandFly wpisuje po przytrzymaniu klawisza.
-- **Znaki podwójnego naciśnięcia** określają, co klawiatura SandFly wpisuje po naciśnięciu klawisza dwa razy. Zobacz [](#keyboards-double-press).
+- **Znaki wpisywane dwukrotnym naciśnięciem** określają, co klawiatura SandFly wpisuje po naciśnięciu klawisza dwa razy. Zobacz [](#keyboards-double-press).
 - **Podwójna spacja wstawia kropkę** sprawia, że dwukrotna spacja po słowie wpisuje kropkę i spację. Działa z klawiaturą SandFly i domyślnie jest wyłączona.
 - **Braille input**, **Braille key presses** i **Braille keys** sprawiają, że sześć klawiszy wpisuje komórki brajlowskie klawiaturą SandFly. **Braille input** jest domyślnie wyłączone. Zobacz [](#keyboards-braille-input).
 - **UEB contractions** i **Abbreviations** sprawiają, że spacja lub Enter po skrócie wpisuje tekst, który skrót oznacza, np. today zamiast td. Działa z klawiaturą SandFly. **UEB contractions** jest domyślnie wyłączone. Zobacz [](#keyboards-abbreviations).
@@ -404,7 +404,7 @@ Z początku klawisz wpisuje zwykły znak. Gdy Android zaczyna go powtarzać, kla
 
 #### Dwa naciśnięcia klawisza {#keyboards-double-press}
 
-Ekran **Pisanie** > **Klawiatura fizyczna** > **Znaki podwójnego naciśnięcia** pokazuje klawisze i wynik podwójnego naciśnięcia, np. ğ dla G, ö dla O lub ä dla E. Wybierz **Dodaj klawisz**. W polu **Klawisz** wpisz znak klawisza, a w polu **Dwukrotne naciśnięcie wpisuje** wpisz od jednego do 16 znaków. Wybierz zapisany klawisz, aby użyć **Edytuj** lub **Usuń**. Domyślnie lista jest pusta.
+Ekran **Pisanie** > **Klawiatura fizyczna** > **Znaki wpisywane dwukrotnym naciśnięciem** pokazuje klawisze i wynik podwójnego naciśnięcia, np. ğ dla G, ö dla O lub ä dla E. Wybierz **Dodaj klawisz**. W polu **Klawisz** wpisz znak klawisza, a w polu **Dwukrotne naciśnięcie wpisuje** wpisz od jednego do 16 znaków. Wybierz zapisany klawisz, aby użyć **Edytuj** lub **Usuń**. Domyślnie lista jest pusta.
 
 Pierwsze naciśnięcie wpisuje zwykły znak klawisza. Jeśli naciśniesz ten sam klawisz ponownie w ciągu 350 milisekund, pozostanie przypisany tekst zamiast pierwszego znaku, o ile w międzyczasie nie naciśniesz innego klawisza ani nie przesuniesz kursora. Gdy pierwszy znak jest wielką literą, np. po użyciu Shift, wynik też jest wielką literą, np. Ğ. Klawisze spoza listy działają jak zwykle.
 
