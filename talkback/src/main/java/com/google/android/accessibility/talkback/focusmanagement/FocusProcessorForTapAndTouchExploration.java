@@ -34,6 +34,7 @@ import android.graphics.Point;
 import android.graphics.Rect;
 import android.os.Message;
 import android.os.SystemClock;
+import android.text.TextUtils;
 import android.view.ViewConfiguration;
 import androidx.annotation.IntDef;
 import java.lang.annotation.Retention;
@@ -234,6 +235,9 @@ public class FocusProcessorForTapAndTouchExploration {
   // Whether the user hovers enter any node during touch exploration.
   private boolean hasHoveredEnterNode = false;
 
+  // What the finger entered while it was down, as an item key; see handleHoverEnterNode.
+  @Nullable private String enteredUnfocusedNodeKey;
+
   // The last focusable node being touched.
   @Nullable private AccessibilityNodeInfoCompat lastFocusableNodeBeingTouched;
 
@@ -411,6 +415,7 @@ public class FocusProcessorForTapAndTouchExploration {
     lastFocusableNodeBeingTouched = null;
 
     hasHoveredEnterNode = false;
+    enteredUnfocusedNodeKey = null;
     tapToTypeKey = null;
     tapToActivateNode = null;
 
@@ -448,9 +453,19 @@ public class FocusProcessorForTapAndTouchExploration {
       // TalkBack do not enter the focused view with Split-typing & Lift-to-type the same time. When
       // focused moved into a new node, by default, TalkBack assumes the lift-to-type until a
       // split-typing gesture detected.
-      isSplitTap = false;
-      interpretationReceiver.input(
-          eventId, /* event= */ null, Interpretation.Touch.create(TOUCH_ENTERED_UNFOCUSED_NODE));
+      // Some apps deliver every touch as two hovers a few tens of ms apart. The copy of the node
+      // from the second hover still says it has no focus, because the app's focus event for the
+      // first hover has not arrived yet. It is the same item under the same finger, not a new one,
+      // and stopping speech here would cut the item that the first hover has just started to
+      // speak. Remember what the finger entered since it went down, and stop only a real move to
+      // another item.
+      String enteredKey = touchedNodeKey(touchedFocusableNode);
+      if (!TextUtils.equals(enteredKey, enteredUnfocusedNodeKey)) {
+        enteredUnfocusedNodeKey = enteredKey;
+        isSplitTap = false;
+        interpretationReceiver.input(
+            eventId, /* event= */ null, Interpretation.Touch.create(TOUCH_ENTERED_UNFOCUSED_NODE));
+      }
     } else if (!hasHoveredEnterNode && actorState.getSpeechState().isSpeaking()) {
       // Speech that started after the finger went down, such as an app's announcement, isn't
       // stopped at the start of the touch, and an item that is already focused is spoken after
@@ -504,6 +519,17 @@ public class FocusProcessorForTapAndTouchExploration {
       postDelayHandler.holdToCancelAfter(holdToCancelMs);
     }
     return result;
+  }
+
+  /**
+   * A key of {@code node} for telling one item from another across the hovers of one touch: the
+   * copies an app sends for the same item are different objects, and a plain node equals() misses
+   * their view identity in some apps. Their place on the screen does not.
+   */
+  private static String touchedNodeKey(AccessibilityNodeInfoCompat node) {
+    Rect bounds = new Rect();
+    node.getBoundsInScreen(bounds);
+    return node.getPackageName() + "/" + bounds.toShortString();
   }
 
   /**
