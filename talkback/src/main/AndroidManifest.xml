@@ -288,6 +288,18 @@
             </intent-filter>
         </service>
 
+        <!-- Notification history quick settings tile -->
+        <service
+            android:name="com.google.android.accessibility.talkback.notifications.NotificationHistoryTileService"
+            android:exported="true"
+            android:icon="@drawable/icon"
+            android:label="@string/notification_history_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Lets automation apps turn notification speech on and off, stop it, or read every
              notification. -->
         <receiver

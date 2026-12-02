@@ -241,6 +241,8 @@ Select a notification for these actions, shown with the name of its app, such as
 - **Don't read notifications like this**: adds a regular expression that matches notifications like it to **Don't read notifications with**.
 - **Copy**: copies its title and text.
 
+To open the history from the system quick settings, add the **Notification history** tile. While the phone is locked, the tile opens the history after you unlock.
+
 ### Test the settings {#notifications-test}
 
 **Notifications** > **Send a test notification** posts a SandFly test notification after 5 seconds, so that you can turn off the screen or open another app first. SandFly reads it with your notification settings. SandFly needs permission to show notifications.
