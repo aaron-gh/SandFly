@@ -30,7 +30,6 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
 import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget
 import com.google.android.accessibility.talkback.focusmanagement.WindowNodePrefetcher
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.Filter
 import com.google.android.accessibility.utils.Performance.EventId
@@ -57,6 +56,7 @@ class VerticalNavigator(
   private val ownPackage: String,
 ) {
   private val handler = Handler(Looper.getMainLooper())
+  private val focuser = ItemFocuser(pipeline)
 
   /** The move waiting for its list to scroll, or null. */
   private var scrollWait: ScrollWait? = null
@@ -95,7 +95,7 @@ class VerticalNavigator(
     val list = VerticalNavigation.listOf(focus)
     if (list != null) {
       VerticalNavigation.target(focus, forward, list, ownPackage)?.let {
-        focus(eventId, it)
+        focuser.focus(eventId, it)
         return
       }
       // Read again, as the node can come from the node cache: where it is decides whether the list
@@ -124,7 +124,7 @@ class VerticalNavigator(
     // At the end of the list, or outside one: the next item below or above on screen.
     val target = VerticalNavigation.target(focus, forward, ownPackage = ownPackage)
     if (target != null) {
-      focus(eventId, target)
+      focuser.focus(eventId, target)
     } else {
       pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete))
     }
@@ -133,6 +133,7 @@ class VerticalNavigator(
   /** Stops a move waiting for a list to scroll, such as when the user touches the screen. */
   fun cancel() {
     handler.removeCallbacksAndMessages(null)
+    focuser.cancel()
     scrollWait = null
   }
 
@@ -242,64 +243,10 @@ class VerticalNavigator(
       if (stillShown) VerticalNavigation.target(focus, forward, list, ownPackage)
       else VerticalNavigation.edgeRow(list, first = forward, ownPackage)
     if (target != null) {
-      focus(eventId, target)
+      focuser.focus(eventId, target)
     } else {
       pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete))
     }
-  }
-
-  /**
-   * Focuses [target], first scrolling it wholly into view when part of it is off screen, as a swipe
-   * does: parts that are off screen aren't spoken, so a row half under a toolbar would be read
-   * without its title.
-   */
-  private fun focus(eventId: EventId?, target: AccessibilityNodeInfoCompat) {
-    val list = VerticalNavigation.listOf(target)
-    if (list != null &&
-        hasPartOffScreen(target) &&
-        // Recorded as SandFly's own scroll, so it isn't taken for the user's and focus stays.
-        pipeline.returnFeedback(eventId, Feedback.scrollEnsureOnScreen(list, target))
-    ) {
-      lookAtTarget(eventId, target, SystemClock.uptimeMillis() + SHOW_ON_SCREEN_WAIT_MS)
-      return
-    }
-    focusNow(eventId, target)
-  }
-
-  /**
-   * Focuses [target] once it is wholly on screen, looking every [LOOK_MS]; at [deadlineMs], focuses
-   * it if it is on screen at all, and otherwise plays the end sound.
-   */
-  private fun lookAtTarget(eventId: EventId?, target: AccessibilityNodeInfoCompat, deadlineMs: Long) {
-    handler.postDelayed(
-      {
-        val shown = target.refresh() && target.isVisibleToUser
-        val now = SystemClock.uptimeMillis()
-        when {
-          shown && (!hasPartOffScreen(target) || now >= deadlineMs) -> focusNow(eventId, target)
-          now >= deadlineMs -> pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete))
-          else -> lookAtTarget(eventId, target, deadlineMs)
-        }
-      },
-      maxOf(0L, minOf(LOOK_MS, deadlineMs - SystemClock.uptimeMillis())),
-    )
-  }
-
-  private fun focusNow(eventId: EventId?, target: AccessibilityNodeInfoCompat) {
-    pipeline.returnFeedback(
-      eventId,
-      Feedback.focus(
-        target,
-        FocusActionInfo.builder().setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION).build(),
-      ),
-    )
-  }
-
-  /** Whether the screen cuts off part of [node]: it is shown smaller than it is laid out. */
-  private fun hasPartOffScreen(node: AccessibilityNodeInfoCompat): Boolean {
-    val onScreen = Rect().also { node.getBoundsInScreen(it) }
-    val laidOut = Rect().also { node.getBoundsInParent(it) }
-    return onScreen.height() < laidOut.height() || onScreen.width() < laidOut.width()
   }
 
   private fun contentOf(node: AccessibilityNodeInfoCompat): String =
@@ -315,9 +262,6 @@ class VerticalNavigator(
 
     /** The longest wait for a list to scroll a page and lay it out. */
     const val SCROLL_WAIT_MS = 300L
-
-    /** The longest wait for a list to bring an item wholly into view. */
-    const val SHOW_ON_SCREEN_WAIT_MS = 150L
 
     /**
      * The time between looks at a scrolling list: two frames at 60 Hz. A list that is still

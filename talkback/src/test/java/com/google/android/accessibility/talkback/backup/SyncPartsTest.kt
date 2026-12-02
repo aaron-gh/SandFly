@@ -23,6 +23,7 @@ import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSett
 import com.google.android.accessibility.talkback.gesture.AppGestures
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
 import com.google.android.accessibility.talkback.macros.Macros
+import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerStore
 import com.google.android.accessibility.talkback.soundthemes.SoundThemeManifest
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
 import com.google.android.accessibility.utils.SharedPreferencesUtils
@@ -127,6 +128,19 @@ class SyncPartsTest {
     assertFalse(content.contains("pref_direct_touch_seen"))
     assertFalse(content.contains("copied"))
     assertFalse(content.contains("theme_editor_x"))
+  }
+
+  @Test
+  fun placeMarkersStayOnThePhone() {
+    val markers = context.getSharedPreferences(PlaceMarkerStore.FILE, Context.MODE_PRIVATE)
+    markers.edit().putString("screens", "a private message").commit()
+    val content = String(SyncParts.content(SyncParts.values(context, Part.SETTINGS)))
+    assertFalse(content.contains("private message"))
+    assertFalse(content.contains(PlaceMarkerStore.FILE))
+
+    val theirs = SyncParts.settingKey(SettingsBackup.CREDENTIAL, PlaceMarkerStore.FILE, "screens")
+    SyncParts.applyValues(context, Part.SETTINGS, mapOf(theirs to SettingsBackup.encode("from another phone")!!))
+    assertEquals("a private message", markers.getString("screens", null))
   }
 
   @Test
