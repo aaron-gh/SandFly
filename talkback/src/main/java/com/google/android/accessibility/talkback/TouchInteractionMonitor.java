@@ -141,6 +141,7 @@ import com.google.android.accessibility.talkback.gesture.TwoFingerScrubTracker;
 import com.google.android.accessibility.talkback.gesture.TopAndBottomTap;
 import com.google.android.accessibility.talkback.gesture.TwoStrokeSwipes;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
+import com.google.android.accessibility.talkback.report.ReportNotes;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.tutorial.TutorialHooks;
 import com.google.android.accessibility.utils.input.ScrollEventInterpreter;
@@ -2083,6 +2084,7 @@ public class TouchInteractionMonitor
       // framework or by service. The Double-tap-and-hold gesture may involve not only the long
       // click but also the dragging gesture.
       // TalkBack cannot handle it till now and pass back to controller for the gesture integrity.
+      ReportNotes.activation.add("Double-tap and hold: Android's long press and drag at the focus");
       controller.performLongClickAndStartDrag();
     } else if (gestureId == GESTURE_FAKED_SPLIT_TYPING) {
       dispatchGestureToMainThread(

@@ -70,6 +70,13 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      */
     @JvmField val focusAfterBack = ReportNotes(MAX_ENTRIES)
 
+    /**
+     * Each activation and long press of the focused item: the class and package of the item, how
+     * SandFly sent it, such as with the item's click action or Android's tap on the focus, and
+     * whether it was taken. Notes name no texts.
+     */
+    @JvmField val activation = ReportNotes(MAX_ENTRIES)
+
     /** How long the tests of macros' Show in Actions only when conditions took, per item. */
     @JvmField val macroConditions = ReportNotes(MAX_ENTRIES)
 
