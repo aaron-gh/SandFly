@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly အပြင်အဆင်ဖိုင်ကို သိမ်းဆည်း၍မရပါ။</string>
     <string name="sound_theme_no_picker">ဖိုင်များကို ရွေးချယ်ရန် ဤစက်ပစ္စည်းပေါ်တွင် အက်ပ်မရှိပါ။</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> ဆက်တင်များ</string>
     <string name="title_pref_theme_sounds">အသံများ</string>
     <string name="summary_pref_theme_sounds">ဤအပြင်အဆင်၏ မည်သည့်အသံကိုမဆို သင့်ကိုယ်ပိုင် အသံဖိုင်ဖြင့် အစားထိုးပါ။</string>
     <string name="sound_themes_install_category">အပြင်အဆင် ထည့်သွင်းရန်</string>

@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly ei voinut tallentaa teematiedostoa.</string>
     <string name="sound_theme_no_picker">Laitteessa ei ole sovellusta tiedostojen valitsemiseen.</string>
-    <string name="sound_theme_settings_category">Teeman <xliff:g id="theme" example="Unspoken">%1$s</xliff:g> asetukset</string>
     <string name="title_pref_theme_sounds">Äänet</string>
     <string name="summary_pref_theme_sounds">Korvaa mikä tahansa tämän teeman ääni omalla äänitiedostolla.</string>
     <string name="sound_themes_install_category">Asenna teema</string>

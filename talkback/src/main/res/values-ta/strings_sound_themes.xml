@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly ஆல் தீம் கோப்பைச் சேமிக்க முடியவில்லை.</string>
     <string name="sound_theme_no_picker">கோப்புகளைத் தேர்வுசெய்ய இந்தச் சாதனத்தில் ஆப்ஸ் எதுவும் இல்லை.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> இன் அமைப்புகள்</string>
     <string name="title_pref_theme_sounds">ஒலிகள்</string>
     <string name="summary_pref_theme_sounds">இந்த தீமின் எந்த ஒலியையும் உங்கள் சொந்த ஒலிக் கோப்புடன் மாற்றவும்.</string>
     <string name="sound_themes_install_category">தீமை நிறுவு</string>

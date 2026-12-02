@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">Το SandFly δεν μπόρεσε να αποθηκεύσει το αρχείο θέματος.</string>
     <string name="sound_theme_no_picker">Δεν υπάρχει εφαρμογή στη συσκευή για την επιλογή αρχείων.</string>
-    <string name="sound_theme_settings_category">Ρυθμίσεις του <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Ήχοι</string>
     <string name="summary_pref_theme_sounds">Αντικατάσταση οποιουδήποτε ήχου του θέματος με δικό σας αρχείο ήχου.</string>
     <string name="sound_themes_install_category">Εγκατάσταση θέματος</string>

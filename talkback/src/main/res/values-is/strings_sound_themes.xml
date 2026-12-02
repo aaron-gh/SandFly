@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly gat ekki vistað þemaskrána.</string>
     <string name="sound_theme_no_picker">Ekkert forrit í þessu tæki getur valið skrár.</string>
-    <string name="sound_theme_settings_category">Stillingar fyrir <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Hljóð</string>
     <string name="summary_pref_theme_sounds">Skiptu hvaða hljóði sem er í þessu þema út fyrir þína eigin hljóðskrá.</string>
     <string name="sound_themes_install_category">Setja upp þema</string>

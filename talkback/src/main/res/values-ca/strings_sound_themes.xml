@@ -33,7 +33,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly no ha pogut desar el fitxer de tema.</string>
     <string name="sound_theme_no_picker">En aquest dispositiu no hi ha cap aplicació per triar fitxers.</string>
-    <string name="sound_theme_settings_category">Configuració de <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Sons</string>
     <string name="summary_pref_theme_sounds">Substitueix qualsevol so d\'aquest tema per un fitxer de so propi.</string>
     <string name="sound_themes_install_category">Instal·la un tema</string>

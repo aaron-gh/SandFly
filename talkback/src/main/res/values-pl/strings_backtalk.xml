@@ -485,7 +485,6 @@
   </plurals>
   <string name="sound_theme_export_failed">Nie udało się zapisać pliku tematu.</string>
   <string name="sound_theme_no_picker">Na tym urządzeniu nie ma aplikacji do wybierania plików.</string>
-  <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="sound_theme_settings_category">Ustawienia tematu: <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
   <string name="title_pref_theme_sounds">Dźwięki</string>
   <string name="summary_pref_theme_sounds">Zastąp dowolny dźwięk tego tematu własnym plikiem dźwiękowym.</string>
   <string name="sound_themes_install_category">Zainstaluj temat</string>

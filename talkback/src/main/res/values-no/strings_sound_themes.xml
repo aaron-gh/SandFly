@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly kunne ikke lagre temafilen.</string>
     <string name="sound_theme_no_picker">Det er ingen app på denne enheten å velge filer med.</string>
-    <string name="sound_theme_settings_category">Innstillinger for <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Lyder</string>
     <string name="summary_pref_theme_sounds">Bytt ut hvilken som helst lyd i dette temaet med en egen lydfil.</string>
     <string name="sound_themes_install_category">Installer et tema</string>

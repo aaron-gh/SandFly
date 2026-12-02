@@ -75,6 +75,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       // Sound and vibration, Audio output.
       "$TALKBACK.preference.base.SoundAndVibrationFragment" to "sound",
       "$TALKBACK.soundthemes.SoundThemesFragment" to "sound-themes",
+      "$TALKBACK.soundthemes.SoundThemeFragment" to "sound-themes-manage",
       "$TALKBACK.soundthemes.ThemeSoundsFragment" to "sound-themes-replace",
       "$TALKBACK.scripting.SoundThemeSourcesFragment" to "sound-themes-install",
       "$TALKBACK.scripting.SoundThemeSourceFragment" to "sound-themes-install",

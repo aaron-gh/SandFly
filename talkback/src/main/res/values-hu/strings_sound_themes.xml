@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">A SandFly nem tudta menteni a témafájlt.</string>
     <string name="sound_theme_no_picker">Az eszközön nincs fájlok kiválasztására alkalmas alkalmazás.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> beállításai</string>
     <string name="title_pref_theme_sounds">Hangok</string>
     <string name="summary_pref_theme_sounds">A téma bármely hangjának cseréje saját hangfájlra.</string>
     <string name="sound_themes_install_category">Téma telepítése</string>

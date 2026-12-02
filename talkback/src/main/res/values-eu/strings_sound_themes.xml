@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly-ek ezin izan du gorde gai-fitxategia.</string>
     <string name="sound_theme_no_picker">Gailu honetan ez dago fitxategiak aukeratzeko aplikaziorik.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> gaiaren ezarpenak</string>
     <string name="title_pref_theme_sounds">Soinuak</string>
     <string name="summary_pref_theme_sounds">Ordeztu gai honetako edozein soinu zure soinu-fitxategi batekin.</string>
     <string name="sound_themes_install_category">Instalatu gai bat</string>

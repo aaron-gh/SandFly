@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly nuk mund ta ruante skedarin e temës.</string>
     <string name="sound_theme_no_picker">Nuk ka asnjë aplikacion në këtë pajisje për të zgjedhur skedarët.</string>
-    <string name="sound_theme_settings_category">Cilësimet e <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Tingujt</string>
     <string name="summary_pref_theme_sounds">Zëvendësoni çdo tingull të kësaj teme me një skedar zanor tuajin.</string>
     <string name="sound_themes_install_category">Instalo një temë</string>

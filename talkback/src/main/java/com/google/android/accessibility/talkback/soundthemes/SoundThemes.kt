@@ -324,25 +324,57 @@ object SoundThemes {
   ) {
     if (saveCurrent) saveSettings(context, prefs)
     val theme = theme(context, id) ?: return
-    val manifest = theme.manifest
+    val settings = settingsOf(theme)
     prefs
       .edit()
       .putString(PREF_ACTIVE, theme.id)
-      .putBoolean(
-        ControlSoundsSettings.PREF_ON,
-        manifest.controlSounds
-          ?: (soundFiles(theme).keys + manifest.vibrations.keys).any { it in ControlSounds.SOUNDS },
-      )
-      .putString(
-        ControlSoundsSettings.PREF_3D,
-        manifest.audio3d ?: ControlSoundsSettings.VALUE_3D_WITH_HEADPHONES,
-      )
-      .putBoolean(
-        ControlSoundsSettings.PREF_SPEAK_ROLES,
-        manifest.speakRoles ?: ControlSoundsSettings.speakRolesDefault(theme.id),
-      )
+      .putBoolean(ControlSoundsSettings.PREF_ON, settings.controlSounds)
+      .putString(ControlSoundsSettings.PREF_3D, settings.audio3d)
+      .putBoolean(ControlSoundsSettings.PREF_SPEAK_ROLES, settings.speakRoles)
       .putLong(PREF_CHANGED, System.currentTimeMillis())
       .apply()
+  }
+
+  /** The control sounds, 3D audio and kind of control settings of a theme. */
+  data class ThemeSettings(val controlSounds: Boolean, val audio3d: String, val speakRoles: Boolean)
+
+  /** The settings [theme] has when it is put in use. */
+  @JvmStatic
+  fun settingsOf(theme: SoundTheme): ThemeSettings {
+    val manifest = theme.manifest
+    return ThemeSettings(
+      controlSounds =
+        manifest.controlSounds
+          ?: (soundFiles(theme).keys + manifest.vibrations.keys).any { it in ControlSounds.SOUNDS },
+      audio3d = manifest.audio3d ?: ControlSoundsSettings.VALUE_3D_WITH_HEADPHONES,
+      speakRoles = manifest.speakRoles ?: ControlSoundsSettings.speakRolesDefault(theme.id),
+    )
+  }
+
+  /** Saves [settings] to the installed theme [id], for when it is put in use. */
+  @Throws(IOException::class)
+  fun setSettings(context: Context, id: String, settings: ThemeSettings) {
+    val theme = theme(context, id)?.takeUnless { isDraft(it.id) } ?: throw IOException("No theme $id")
+    val manifest =
+      theme.manifest.copy(
+        controlSounds = settings.controlSounds,
+        audio3d = settings.audio3d,
+        speakRoles = settings.speakRoles,
+      )
+    if (manifest != theme.manifest) write(theme.copy(manifest = manifest))
+  }
+
+  /**
+   * The preferences through which the sounds of the installed theme [id] are changed while another
+   * theme is in use: [PREF_ACTIVE] in them is [id], so the theme in use stays as it is.
+   */
+  fun editorPreferences(context: Context, id: String): SharedPreferences {
+    val prefs =
+      context
+        .createDeviceProtectedStorageContext()
+        .getSharedPreferences(draftPreferencesName(id), Context.MODE_PRIVATE)
+    if (prefs.getString(PREF_ACTIVE, null) != id) prefs.edit().putString(PREF_ACTIVE, id).apply()
+    return prefs
   }
 
   /** Saves the control sounds, 3D audio and kind of control settings to the theme in use. */
@@ -436,6 +468,7 @@ object SoundThemes {
     if (id == BACKTALK) return
     if (activeId(prefs) == id) activate(context, prefs, BACKTALK, saveCurrent = false)
     File(themesDirectory(context), id).deleteRecursively()
+    clearDraftPreferences(context, id)
     SoundThemeOrigins.remove(context, id)
   }
 

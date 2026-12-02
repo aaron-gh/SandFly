@@ -36,7 +36,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly не вдалося зберегти файл теми.</string>
     <string name="sound_theme_no_picker">На цьому пристрої немає додатка для вибору файлів.</string>
-    <string name="sound_theme_settings_category">Налаштування <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Звуки</string>
     <string name="summary_pref_theme_sounds">Замініть будь-який звук цієї теми власним звуковим файлом.</string>
     <string name="sound_themes_install_category">Встановити тему</string>

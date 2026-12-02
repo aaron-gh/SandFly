@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly не можеше да ја зачува датотеката со тема.</string>
     <string name="sound_theme_no_picker">Нема апликација на уредов за избор на датотеки.</string>
-    <string name="sound_theme_settings_category">Поставки на <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Звуци</string>
     <string name="summary_pref_theme_sounds">Заменете го секој звук од оваа тема со ваша звучна датотека.</string>
     <string name="sound_themes_install_category">Инсталирај тема</string>

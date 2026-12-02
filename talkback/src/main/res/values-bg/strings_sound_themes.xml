@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly не можа да запази файла с темата.</string>
     <string name="sound_theme_no_picker">На това устройство няма приложение за избор на файлове.</string>
-    <string name="sound_theme_settings_category">Настройки на <xliff:g id="theme" example="Unspoken">%1$s</xliff:g></string>
     <string name="title_pref_theme_sounds">Звуци</string>
     <string name="summary_pref_theme_sounds">Замяна на всеки звук от тази тема с ваш собствен звуков файл.</string>
     <string name="sound_themes_install_category">Инсталиране на тема</string>

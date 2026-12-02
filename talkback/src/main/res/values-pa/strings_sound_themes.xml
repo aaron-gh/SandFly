@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly ਥੀਮ ਫਾਈਲ ਨੂੰ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕਰ ਸਕਿਆ।</string>
     <string name="sound_theme_no_picker">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਫਾਈਲਾਂ ਦੀ ਚੋਣ ਕਰਨ ਲਈ ਕੋਈ ਐਪ ਨਹੀਂ ਹੈ।</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> ਦੀਆਂ ਸੈਟਿੰਗਾਂ</string>
     <string name="title_pref_theme_sounds">ਧੁਨੀਆਂ</string>
     <string name="summary_pref_theme_sounds">ਇਸ ਥੀਮ ਦੀ ਕਿਸੇ ਵੀ ਆਵਾਜ਼ ਨੂੰ ਆਪਣੀ ਖੁਦ ਦੀ ਧੁਨੀ ਫਾਈਲ ਨਾਲ ਬਦਲੋ।</string>
     <string name="sound_themes_install_category">ਇੱਕ ਥੀਮ ਸਥਾਪਤ ਕਰੋ</string>

@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly තේමා ගොනුව සුරැකීමට නොහැකි විය.</string>
     <string name="sound_theme_no_picker">මෙම උපාංගයේ ගොනු තේරීමට යෙදුමක් නොමැත.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> හි සැකසීම්</string>
     <string name="title_pref_theme_sounds">ශබ්ද</string>
     <string name="summary_pref_theme_sounds">මෙම තේමාවේ ඕනෑම ශබ්දයක් ඔබේම ශබ්ද ගොනුවක් සමඟ ප්‍රතිස්ථාපනය කරන්න.</string>
     <string name="sound_themes_install_category">තේමාවක් ස්ථාපනය කරන්න</string>

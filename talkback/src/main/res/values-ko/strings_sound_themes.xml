@@ -30,7 +30,6 @@
     </plurals>
     <string name="sound_theme_export_failed">SandFly에서 테마 파일을 저장하지 못했습니다.</string>
     <string name="sound_theme_no_picker">이 기기에는 파일을 선택할 수 있는 앱이 없습니다.</string>
-    <string name="sound_theme_settings_category"><xliff:g id="theme" example="Unspoken">%1$s</xliff:g> 설정</string>
     <string name="title_pref_theme_sounds">소리</string>
     <string name="summary_pref_theme_sounds">이 테마의 사운드를 내 사운드 파일로 바꿉니다.</string>
     <string name="sound_themes_install_category">테마 설치</string>
