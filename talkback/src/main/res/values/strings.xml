@@ -463,6 +463,14 @@
     <string name="title_pref_line_breaks_as_spaces">Read line breaks as spaces</string>
     <!-- Title of the settings screen of text that all speech says differently, such as a word as another word, or a symbol as a space. [CHAR LIMIT=40] -->
     <string name="title_pref_speech_dictionary">Speech dictionary</string>
+    <!-- Setting: when off, the entries of the speech dictionary don't change speech. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_speech_dictionary_on">Use speech dictionary</string>
+    <!-- Command that turns the Use speech dictionary setting on or off. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_speech_dictionary">Turn speech dictionary on or off</string>
+    <!-- Spoken when the Turn speech dictionary on or off command turns the speech dictionary on. [CHAR LIMIT=NONE] -->
+    <string name="speech_dictionary_now_on">Speech dictionary on</string>
+    <!-- Spoken when the Turn speech dictionary on or off command turns the speech dictionary off. [CHAR LIMIT=NONE] -->
+    <string name="speech_dictionary_now_off">Speech dictionary off</string>
     <!-- First choice when choosing the app a speech dictionary entry is used in: it is used in every app. [CHAR LIMIT=40] -->
     <string name="speech_dictionary_all_apps">All apps</string>
     <!-- A speech dictionary entry that leaves a text out of speech. [CHAR LIMIT=NONE] -->

@@ -167,6 +167,7 @@
     <string name="pref_mute_speech_while_recording_key">pref_mute_speech_while_recording</string>
     <string name="pref_speak_in_phrases_key">pref_speak_in_phrases</string>
     <string name="pref_line_breaks_as_spaces_key" translatable="false">pref_line_breaks_as_spaces</string>
+    <string name="pref_speech_dictionary_on_key" translatable="false">pref_speech_dictionary_on</string>
     <string name="pref_switch_languages_key">pref_switch_languages</string>
     <string name="pref_switch_dialects_key">pref_switch_dialects</string>
     <string name="pref_voice_profiles_screen_key">pref_tts_voice_profiles</string>
@@ -3129,6 +3130,7 @@
   <string name="shortcut_value_toggle_focus_indicator" translatable="false">TOGGLE_FOCUS_INDICATOR</string>
   <string name="shortcut_value_toggle_switch_languages" translatable="false">TOGGLE_SWITCH_LANGUAGES</string>
   <string name="shortcut_value_toggle_identify_languages_from_words" translatable="false">TOGGLE_IDENTIFY_LANGUAGES_FROM_WORDS</string>
+  <string name="shortcut_value_toggle_speech_dictionary" translatable="false">TOGGLE_SPEECH_DICTIONARY</string>
   <string name="shortcut_value_toggle_focus_text_inside_items" translatable="false">TOGGLE_FOCUS_TEXT_INSIDE_ITEMS</string>
   <string name="shortcut_value_speech_pitch_decrease" translatable="false">SPEECH_PITCH_DECREASE</string>
   <string name="shortcut_value_speech_pitch_increase" translatable="false">SPEECH_PITCH_INCREASE</string>
@@ -3458,6 +3460,7 @@
     <bool name="pref_mute_speech_while_recording_default">false</bool>
     <bool name="pref_speak_in_phrases_default">false</bool>
     <bool name="pref_line_breaks_as_spaces_default">false</bool>
+    <bool name="pref_speech_dictionary_on_default">true</bool>
     <bool name="pref_switch_languages_default">true</bool>
     <bool name="pref_switch_dialects_default">true</bool>
     <string name="pref_speech_volume_default">100</string>

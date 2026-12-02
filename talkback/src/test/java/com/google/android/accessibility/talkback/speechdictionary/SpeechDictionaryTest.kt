@@ -16,16 +16,20 @@
 
 package com.google.android.accessibility.talkback.speechdictionary
 
+import android.content.Context
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.LocaleSpan
 import com.google.android.accessibility.talkback.notifications.Replacement
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /** Checks how the speech dictionary changes speech. */
@@ -86,6 +90,28 @@ class SpeechDictionaryTest {
   @Test
   fun unchangedSpeechIsLeftAsItIs() {
     assertNull(say("hello", entry("bye", "goodbye")))
+  }
+
+  @Test
+  fun toggleTurnsTheEntriesOffAndOnAgain() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = context.getSharedPreferences("speech-dictionary-toggle", Context.MODE_PRIVATE)
+    try {
+      SpeechDictionary.write(prefs, listOf(entry("lol", "laughing out loud")))
+      SpeechDictionary.load(context, prefs)
+      SpeechDictionary.onWindowShown("com.example")
+      assertTrue(SpeechDictionary.isOn(context, prefs))
+      assertEquals("laughing out loud", SpeechDictionary.apply("lol")?.toString())
+
+      assertFalse(SpeechDictionary.toggle(context, prefs))
+      assertNull(SpeechDictionary.apply("lol"))
+
+      assertTrue(SpeechDictionary.toggle(context, prefs))
+      assertEquals("laughing out loud", SpeechDictionary.apply("lol")?.toString())
+    } finally {
+      prefs.edit().clear().commit()
+      SpeechDictionary.load(context, prefs)
+    }
   }
 
   @Test

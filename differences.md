@@ -764,6 +764,8 @@ With **After the letter, no delay** and **Instead of the letter**, SandFly speak
 
 Both dictionaries have **Import from file** and **Export to file**. See the [item file reference](docs/reference/item-files.md).
 
+**Speech** > **Pronunciation** > **Use speech dictionary**, on by default, turns the entries of the speech dictionary off without removing them. The **Turn speech dictionary on or off** command, in the **Speech** category, turns it on or off and announces "Speech dictionary on" or "Speech dictionary off". The symbol dictionary still applies while it is off.
+
 ### Line breaks read as spaces
 
 With **Speech** > **Pronunciation** > **Read line breaks as spaces** on, SandFly reads text without the pauses at its line breaks. It's off by default.
