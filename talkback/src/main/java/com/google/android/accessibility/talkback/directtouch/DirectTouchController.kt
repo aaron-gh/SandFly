@@ -50,6 +50,7 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration
 import com.google.android.accessibility.talkback.focusmanagement.LiftCancelStrip
 import com.google.android.accessibility.talkback.monitor.RingerModeAndScreenMonitor
+import com.google.android.accessibility.talkback.report.ReportNotes
 import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE
 import com.google.android.accessibility.utils.FeatureSupport
 import com.google.android.accessibility.utils.Performance
@@ -462,16 +463,23 @@ constructor(
    * Says the navigation bar button that a tap pressed, such as Back or Home, when the navigation
    * bar takes touches directly. Backtalk never sees those touches, so without this a tap on the
    * bar would act without a word. The app that draws the bar reports the press, sometimes twice.
+   * Some bars name the button only in its node, not in the click event, so the node is read when
+   * the event has no name.
    */
   private fun speakNavBarButton(event: AccessibilityEvent) {
     if (!isNavBarDirect() || !DirectTouchSettings.isNavBarSpeechEnabled(prefs)) {
       return
     }
-    val label =
-      event.contentDescription?.takeIf { it.isNotEmpty() }
-        ?: event.text.joinToString(" ").takeIf { it.isNotEmpty() }
-        ?: return
-    val window = service.windows.orEmpty().firstOrNull { it.id == event.windowId } ?: return
+    val window = service.windows.orEmpty().firstOrNull { it.id == event.windowId }
+    if (window == null) {
+      if (event.packageName?.toString() == SYSTEM_UI) {
+        ReportNotes.passthrough.add(
+          "System UI click not said: window ${event.windowId} not in the window list, " +
+            "class ${event.className}"
+        )
+      }
+      return
+    }
     if (window.type != AccessibilityWindowInfo.TYPE_SYSTEM) {
       return
     }
@@ -488,6 +496,20 @@ constructor(
         display.height(),
       )
     ) {
+      // Not for the notification shade, whose clicks are many and cover the screen.
+      if (event.packageName?.toString() == SYSTEM_UI && bounds.height() * 2 < display.height()) {
+        ReportNotes.passthrough.add(
+          "System UI click not said: window not shaped like a navigation bar, $bounds on " +
+            "${display.width()}x${display.height()}"
+        )
+      }
+      return
+    }
+    val label = eventLabel(event) ?: sourceLabel(event)
+    if (label == null) {
+      ReportNotes.passthrough.add(
+        "Navigation bar click not said: no name in the event or its node, class ${event.className}"
+      )
       return
     }
     val now = SystemClock.uptimeMillis()
@@ -507,6 +529,17 @@ constructor(
         )
         .setFlags(FLAG_FORCE_FEEDBACK_ALL)
     feedback.returnFeedback(Performance.EVENT_ID_UNTRACKED, Feedback.speech(label, options))
+  }
+
+  private fun eventLabel(event: AccessibilityEvent): CharSequence? =
+    event.contentDescription?.takeIf { it.isNotEmpty() }
+      ?: event.text.joinToString(" ").takeIf { it.isNotEmpty() }
+
+  /** The name of the clicked button from its node, which waits for the app that draws the bar. */
+  private fun sourceLabel(event: AccessibilityEvent): CharSequence? {
+    val source = event.source ?: return null
+    return source.contentDescription?.takeIf { it.isNotEmpty() }
+      ?: source.text?.takeIf { it.isNotEmpty() }
   }
 
   /**
