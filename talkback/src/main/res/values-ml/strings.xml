@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1.5 സെ.മീ.</string>
   <string name="value_single_tap_distance_20mm">2 സെ.മീ.</string>
   <string name="title_pref_single_tap_within_tap_time">ടാപ്പുകൾക്കിടയിലുള്ള സമയത്തിനുള്ളിൽ മാത്രം ഒറ്റ ടാപ്പ്</string>
-  <string name="message_short_focus_delay_single_tap">0.05 സെക്കൻഡ് ആണെങ്കിൽ, “സജീവമാക്കാൻ, ഒറ്റത്തവണ ടാപ്പ് ചെയ്യുക” ഓണാകും: ഫോക്കസ് ചെയ്‌തിരിക്കുന്ന ഇനത്തിലോ അതിനടുത്തോ ടാപ്പ് ചെയ്‌താൽ ഡബിൾ ടാപ്പ് കമാൻഡ് റൺ ചെയ്യും, ഡബിൾ ടാപ്പ് ചെയ്‌താൽ ഒന്നും സംഭവിക്കില്ല.</string>
+  <string name="message_focus_delay_single_tap">%1$s ആണെങ്കിൽ, “സജീവമാക്കാൻ, ഒറ്റത്തവണ ടാപ്പ് ചെയ്യുക” ഓണാകും: ഫോക്കസ് ചെയ്‌തിരിക്കുന്ന ഇനത്തിലോ അതിനടുത്തോ ടാപ്പ് ചെയ്‌താൽ ഡബിൾ ടാപ്പ് കമാൻഡ് റൺ ചെയ്യും, ഡബിൾ ടാപ്പ് ചെയ്‌താൽ ഒന്നും സംഭവിക്കില്ല.</string>
   <string name="pref_verbosity_title">വാചാലത</string>
   <string name="pref_punctuation_title">ചിഹ്നങ്ങളും അടയാളങ്ങളും പറയുക</string>
   <string name="title_pref_category_manage_focus_indicator">ഫോക്കസ് ഇൻഡിക്കേറ്റർ</string>
@@ -1682,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">ലോ-ലേറ്റൻസി ഓഡിയോ</string>
     <string name="summary_pref_low_latency_audio">ഫോണിന്റെ ഏറ്റവും വേഗതയേറിയ ഓഡിയോ പാതയിലൂടെ SandFly-യുടെ ശബ്ദങ്ങളും സംസാരവും പ്ലേ ചെയ്യുന്നു, അതിനാൽ നിങ്ങൾക്ക് അവ വേഗത്തിൽ കേൾക്കാം. സംസാരമോ ശബ്ദങ്ങളോ മുറിയുകയോ തെറ്റായി കേൾക്കുകയോ ചെയ്താൽ ഇത് ഓഫാക്കുക.</string>
     <string name="value_focus_delay_150ms_default">0.15 സെക്കൻഡ് (സ്ഥിരസ്ഥിതി)</string>
+    <string name="value_focus_delay_10ms_no_delay">കാലതാമസമില്ല (0.01 സെക്കൻഡ്)</string>
+    <string name="value_focus_delay_25ms">0.025 സെക്കൻഡ്</string>
     <string name="value_focus_delay_50ms">0.05 സെക്കൻഡ്</string>
     <string name="value_focus_delay_100ms_default">0.1 സെക്കൻഡ് (സ്ഥിരസ്ഥിതി)</string>
     <string name="value_focus_delay_300ms">0.3 സെക്കൻഡ്</string>

@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1.5cm</string>
   <string name="value_single_tap_distance_20mm">2cm</string>
   <string name="title_pref_single_tap_within_tap_time">탭 사이의 시간 내에서만 한 번 탭</string>
-  <string name="message_short_focus_delay_single_tap">0.05초로 설정하면 \'한 번 탭하여 활성화\'가 사용 설정됩니다. 포커스가 설정된 항목이나 그 근처를 탭하면 두 번 탭하기 명령이 실행되며, 두 번 탭해도 아무 작업도 실행되지 않습니다.</string>
+  <string name="message_focus_delay_single_tap">%1$s(으)로 설정하면 \'한 번 탭하여 활성화\'가 사용 설정됩니다. 포커스가 설정된 항목이나 그 근처를 탭하면 두 번 탭하기 명령이 실행되며, 두 번 탭해도 아무 작업도 실행되지 않습니다.</string>
   <string name="pref_verbosity_title">상세 출력</string>
   <string name="pref_punctuation_title">구두점 및 기호 소리 내어 읽기</string>
   <string name="title_pref_category_manage_focus_indicator">초점 표시</string>
@@ -1682,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">지연 시간이 짧은 오디오</string>
     <string name="summary_pref_low_latency_audio">휴대전화의 가장 빠른 오디오 경로로 SandFly의 소리와 음성을 재생해 더 빨리 들을 수 있습니다. 음성이나 소리가 끊기거나 이상하게 들리면 사용 중지하세요.</string>
     <string name="value_focus_delay_150ms_default">0.15초(기본값)</string>
+    <string name="value_focus_delay_10ms_no_delay">지연 없음(0.01초)</string>
+    <string name="value_focus_delay_25ms">0.025초</string>
     <string name="value_focus_delay_50ms">0.05초</string>
     <string name="value_focus_delay_100ms_default">0.1초(기본값)</string>
     <string name="value_focus_delay_300ms">0.3초</string>

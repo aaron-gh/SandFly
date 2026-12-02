@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Tek dokunma yalnızca dokunmalar arasındaki süre içinde</string>
-  <string name="message_short_focus_delay_single_tap">0,05 saniye ile “Etkinleştirmek için bir kez dokunun” açılır: odaklanılan öğeye veya yakınına dokunmak, iki kez dokunma komutunu çalıştırır ve iki kez dokunma hiçbir şey yapmaz.</string>
+  <string name="message_focus_delay_single_tap">%1$s seçildiğinde “Etkinleştirmek için bir kez dokunun” açılır: odaklanılan öğeye veya yakınına dokunmak, iki kez dokunma komutunu çalıştırır ve iki kez dokunma hiçbir şey yapmaz.</string>
   <string name="pref_verbosity_title">Ayrıntı düzeyi</string>
   <string name="pref_punctuation_title">Noktalamaları ve sembolleri sesli oku</string>
   <string name="title_pref_category_manage_focus_indicator">Odak göstergesi</string>
@@ -1682,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">Düşük gecikmeli ses</string>
     <string name="summary_pref_low_latency_audio">SandFly\'ın seslerini ve konuşmasını telefonun en hızlı ses yolundan çalar, böylece onları daha erken duyarsınız. Konuşma veya sesler kesilirse ya da yanlış duyulursa kapatın.</string>
     <string name="value_focus_delay_150ms_default">0,15 saniye (varsayılan)</string>
+    <string name="value_focus_delay_10ms_no_delay">Gecikme yok (0,01 saniye)</string>
+    <string name="value_focus_delay_25ms">0,025 saniye</string>
     <string name="value_focus_delay_50ms">0,05 saniye</string>
     <string name="value_focus_delay_100ms_default">0,1 saniye (varsayılan)</string>
     <string name="value_focus_delay_300ms">0,3 saniye</string>

@@ -8,7 +8,7 @@ Secara default, menyentuh suatu item akan memfokuskannya dan SandFly membacakann
 
 #### Penundaan fokus {#touch-focus-delay}
 
-**Sentuhan** > **Penundaan fokus** mengatur berapa lama jari diam di atas suatu item sebelum SandFly memfokuskan dan membacakannya, dari 0,05 hingga 2 detik. Default-nya adalah 0,1 detik. Penundaan yang lebih singkat membuat SandFly berbicara lebih cepat setelah Anda menyentuh layar. Usapan yang mulai bergerak dalam waktu penundaan tetap menjadi usapan. Memilih 0,05 detik mengaktifkan **Satu ketukan untuk mengaktifkan**, setelah peringatan, karena ketukan pertama dari ketuk dua kali sudah akan memfokuskan item di bawah jari. Memerlukan Android 13 atau yang lebih baru.
+**Sentuhan** > **Penundaan fokus** mengatur berapa lama jari diam di atas suatu item sebelum SandFly memfokuskan dan membacakannya, dari **Tanpa penundaan** (0,01 detik) hingga 2 detik. Default-nya adalah 0,1 detik. Penundaan yang lebih singkat membuat SandFly berbicara lebih cepat setelah Anda menyentuh layar. Usapan yang mulai bergerak dalam waktu penundaan tetap menjadi usapan; dengan 0,025 detik dan **Tanpa penundaan**, gerakan 0,4 mm dalam waktu penundaan sudah dihitung. Memilih penundaan yang lebih singkat dari 0,1 detik mengaktifkan **Satu ketukan untuk mengaktifkan**, setelah peringatan, karena ketukan pertama dari ketuk dua kali sudah akan memfokuskan item di bawah jari. Memerlukan Android 13 atau yang lebih baru.
 
 **Penundaan fokus** juga merupakan kontrol pembacaan, yang nonaktif secara default. Lihat [](#commands).
 

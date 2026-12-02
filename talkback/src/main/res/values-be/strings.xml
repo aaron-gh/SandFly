@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 см</string>
   <string name="value_single_tap_distance_20mm">2 см</string>
   <string name="title_pref_single_tap_within_tap_time">Адзін дотык толькі ў межах часу паміж націсканнямі</string>
-  <string name="message_short_focus_delay_single_tap">Пры 0,05 секунды ўключаецца «Актывізацыя адным дотыкам»: дотык да элемента ў фокусе або побач з ім выконвае каманду двайнога дотыку, а двайны дотык нічога не робіць.</string>
+  <string name="message_focus_delay_single_tap">Калі выбрана %1$s, уключаецца «Актывізацыя адным дотыкам»: дотык да элемента ў фокусе або побач з ім выконвае каманду двайнога дотыку, а двайны дотык нічога не робіць.</string>
   <string name="pref_verbosity_title">Дэталізацыя</string>
   <string name="pref_punctuation_title">Агучваць знакі прыпынку і сімвалы</string>
   <string name="title_pref_category_manage_focus_indicator">Індыкатар фокуса</string>
@@ -1505,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">Аўдыя з нізкай затрымкай</string>
     <string name="summary_pref_low_latency_audio">Гукі і маўленне SandFly прайграюцца праз самы хуткі аўдыяканал тэлефона, таму яны гучаць раней. Выключыце, калі маўленне або гукі перарываюцца ці гучаць няправільна.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунды (стандартна)</string>
+    <string name="value_focus_delay_10ms_no_delay">Без затрымкі (0,01 секунды)</string>
+    <string name="value_focus_delay_25ms">0,025 секунды</string>
     <string name="value_focus_delay_50ms">0,05 секунды</string>
     <string name="value_focus_delay_100ms_default">0,1 секунды (стандартна)</string>
     <string name="value_focus_delay_300ms">0,3 секунды</string>

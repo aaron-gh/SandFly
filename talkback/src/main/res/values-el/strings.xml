@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 εκ.</string>
   <string name="value_single_tap_distance_20mm">2 εκ.</string>
   <string name="title_pref_single_tap_within_tap_time">Μονό πάτημα μόνο εντός του χρόνου μεταξύ πατημάτων</string>
-  <string name="message_short_focus_delay_single_tap">Με 0,05 δευτερόλεπτα ενεργοποιείται η «Ενεργοποίηση με ένα πάτημα»: ένα πάτημα πάνω ή κοντά στο εστιασμένο στοιχείο εκτελεί την εντολή του διπλού πατήματος και το διπλό πάτημα δεν κάνει τίποτα.</string>
+  <string name="message_focus_delay_single_tap">Με τη ρύθμιση %1$s ενεργοποιείται η «Ενεργοποίηση με ένα πάτημα»: ένα πάτημα πάνω ή κοντά στο εστιασμένο στοιχείο εκτελεί την εντολή του διπλού πατήματος και το διπλό πάτημα δεν κάνει τίποτα.</string>
   <string name="pref_verbosity_title">Έκταση</string>
   <string name="pref_punctuation_title">Εκφώνηση σημείων στίξης και συμβόλων</string>
   <string name="title_pref_category_manage_focus_indicator">Ένδειξη εστίασης</string>
@@ -1505,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">Ήχος χαμηλής καθυστέρησης</string>
     <string name="summary_pref_low_latency_audio">Αναπαραγωγή των ήχων και της ομιλίας του SandFly μέσω της ταχύτερης διαδρομής ήχου του τηλεφώνου, ώστε να ακούγονται νωρίτερα. Απενεργοποιήστε τη ρύθμιση αν η ομιλία ή οι ήχοι διακόπτονται ή αλλοιώνονται.</string>
     <string name="value_focus_delay_150ms_default">0,15 δευτερόλεπτα (προεπιλογή)</string>
+    <string name="value_focus_delay_10ms_no_delay">Χωρίς καθυστέρηση (0,01 δευτερόλεπτα)</string>
+    <string name="value_focus_delay_25ms">0,025 δευτερόλεπτα</string>
     <string name="value_focus_delay_50ms">0,05 δευτερόλεπτα</string>
     <string name="value_focus_delay_100ms_default">0,1 δευτερόλεπτα (προεπιλογή)</string>
     <string name="value_focus_delay_300ms">0,3 δευτερόλεπτα</string>

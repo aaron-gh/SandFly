@@ -1355,7 +1355,28 @@ public class TouchInteractionMonitor
       case ACTION_MOVE -> {
         switch (event.getPointerCount()) {
           case 1:
-            // Do nothing. Touch exploration will fire on a delay.
+            // Touch exploration fires on a delay. A delay shorter than the touch slop takes to
+            // cross can end before a swipe has moved that far, so any movement past a fraction of
+            // it waits for a swipe as the slop does.
+            if (requestTouchExplorationDelayed.isPending()
+                && touchFocusUserIntentTimeout < SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS
+                && !isLiftToType
+                && !downOnKeyboard
+                && !singleTapCandidate) {
+              if (Math.hypot(event.getX(0) - touchDownX, event.getY(0) - touchDownY)
+                  >= pixelsPerCm * EARLY_SWIPE_MOVE_CM) {
+                requestTouchExplorationDelayed.extendTo(
+                    GestureConfiguration.scaleSwipeStartThresholdMs(
+                            swipeStartWindowMs - SWIPE_START_MARGIN_MS)
+                        + SWIPE_START_MARGIN_MS);
+              } else if (event.getEventTime() - event.getDownTime()
+                  >= touchFocusUserIntentTimeout) {
+                // The delay has passed by this event, which shows the finger still: explored now,
+                // rather than by a timer that can run before this event is handled.
+                requestTouchExplorationDelayed.cancel();
+                requestTouchExploration("shortFocusDelayStill");
+              }
+            }
             break;
           case 2:
             if (!gestureDetector.isTwoFingerPassthroughEnabled()) {
@@ -3831,6 +3852,15 @@ public class TouchInteractionMonitor
   // The Focus delay that TalkBack applies at its shortest. Shorter ones explore taps.
   private static final int SHORTEST_TAP_SAFE_FOCUS_DELAY_MS = 100;
 
+  // Below this Focus delay, a swipe may not reach the touch slop before touch exploration starts,
+  // so a movement of EARLY_SWIPE_MOVE_CM already waits for the swipe.
+  private static final int SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS = 50;
+  private static final float EARLY_SWIPE_MOVE_CM = 0.04f;
+
+  // With those delays, how long after the finger down a finger that sends no movement report is
+  // explored.
+  private static final int STILL_FINGER_FALLBACK_MS = 20;
+
   /**
    * How long before Android ends the touch interaction of a tap its touch exploration is requested
    * at the latest, so that the request reaches Android before then.
@@ -3902,7 +3932,7 @@ public class TouchInteractionMonitor
       } else if (postTimerClass == PostTimerClass.NON_IME) {
         timerAction =
             switch (touchFocusUserIntentTimeout) {
-              case 50, 100 -> TOUCH_EXPLORE_DELAY_100;
+              case 10, 25, 50, 100 -> TOUCH_EXPLORE_DELAY_100;
               case 150 -> TOUCH_EXPLORE_DELAY_150;
               case 200 -> TOUCH_EXPLORE_DELAY_200;
               case 250 -> TOUCH_EXPLORE_DELAY_250;
@@ -3910,6 +3940,12 @@ public class TouchInteractionMonitor
             };
       } else {
         timerAction = TOUCH_EXPLORE_DELAY_250;
+      }
+      if (postTimerClass == PostTimerClass.NON_IME
+          && actualDelay < SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS) {
+        // A delay shorter than a touch screen's report interval can run out before the finger's
+        // first movement is handled: the first report decides, and this only when none comes.
+        actualDelay = Math.max(actualDelay, STILL_FINGER_FALLBACK_MS);
       }
       postAt(startTime, actualDelay);
     }

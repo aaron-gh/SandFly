@@ -82,7 +82,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Jedno klepnutí jen v rámci času mezi klepnutími</string>
-  <string name="message_short_focus_delay_single_tap">Při 0,05 sekundy se zapne „Aktivovat jedním klepnutím“: klepnutí na označenou položku nebo do její blízkosti spustí příkaz dvojitého klepnutí a dvojité klepnutí nedělá nic.</string>
+  <string name="message_focus_delay_single_tap">Při volbě %1$s se zapne „Aktivovat jedním klepnutím“: klepnutí na označenou položku nebo do její blízkosti spustí příkaz dvojitého klepnutí a dvojité klepnutí nedělá nic.</string>
   <string name="pref_verbosity_title">Míra popisnosti</string>
   <string name="pref_punctuation_title">Vyslovovat interpunkci a symboly</string>
   <string name="title_pref_category_manage_focus_indicator">Indikátor výběru</string>
@@ -642,6 +642,8 @@
   <string name="value_typing_long_press_3000ms">3 sekundy (výchozí)</string>
   <string name="value_typing_long_press_5000ms">5 sekund</string>
   <string name="value_touch_explore_time_out_150ms">0,15 sekundy</string>
+  <string name="value_focus_delay_10ms_no_delay">Bez prodlevy (0,01 sekundy)</string>
+  <string name="value_focus_delay_25ms">0,025 sekundy</string>
   <string name="value_focus_delay_50ms">0,05 sekundy</string>
   <string name="value_focus_delay_100ms_default">0,1 sekundy (výchozí)</string>
   <string name="value_touch_explore_time_out_200ms">0,2 sekundy</string>

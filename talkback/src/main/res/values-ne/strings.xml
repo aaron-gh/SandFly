@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">१.५ सेमी</string>
   <string name="value_single_tap_distance_20mm">२ सेमी</string>
   <string name="title_pref_single_tap_within_tap_time">ट्यापहरू बीचको समयभित्र मात्र एक पटक ट्याप</string>
-  <string name="message_short_focus_delay_single_tap">०.०५ सेकेन्डमा “एक्टिभेट गर्न एक पटक ट्याप गर्नुहोस्” अन हुन्छ: फोकस गरिएको सामग्रीमा वा त्यसको नजिक ट्याप गर्दा डबल ट्याप आदेश चल्छ र डबल ट्याप गर्दा केही हुँदैन।</string>
+  <string name="message_focus_delay_single_tap">%1$s रोज्दा “एक्टिभेट गर्न एक पटक ट्याप गर्नुहोस्” अन हुन्छ: फोकस गरिएको सामग्रीमा वा त्यसको नजिक ट्याप गर्दा डबल ट्याप आदेश चल्छ र डबल ट्याप गर्दा केही हुँदैन।</string>
   <string name="pref_verbosity_title">भर्बोसिटी</string>
   <string name="pref_punctuation_title">विराम चिन्ह तथा सङ्केतहरू भन्ने</string>
   <string name="title_pref_category_manage_focus_indicator">फोकस सूचक</string>
@@ -1683,6 +1683,8 @@
     <string name="title_pref_low_latency_audio">कम विलम्बता अडियो</string>
     <string name="summary_pref_low_latency_audio">SandFly का ध्वनि र बोली फोनको सबैभन्दा छिटो अडियो मार्गबाट बजाउँछ, जसले गर्दा तपाईं तिनलाई चाँडै सुन्नुहुन्छ। बोली वा ध्वनि टुटफुट भए वा गलत सुनिए यसलाई अफ गर्नुहोस्।</string>
     <string name="value_focus_delay_150ms_default">०.१५ सेकेन्ड (पूर्वनिर्धारित)</string>
+    <string name="value_focus_delay_10ms_no_delay">ढिलाइ छैन (०.०१ सेकेन्ड)</string>
+    <string name="value_focus_delay_25ms">०.०२५ सेकेन्ड</string>
     <string name="value_focus_delay_50ms">०.०५ सेकेन्ड</string>
     <string name="value_focus_delay_100ms_default">०.१ सेकेन्ड (पूर्वनिर्धारित)</string>
     <string name="value_focus_delay_300ms">०.३ सेकेन्ड</string>

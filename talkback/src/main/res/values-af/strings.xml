@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Enkeltik net binne die tyd tussen tikke</string>
-  <string name="message_short_focus_delay_single_tap">Met 0,05 sekonde word “Enkeltik om te aktiveer” aangeskakel: ’n tik op of naby die gefokusde item voer die dubbeltik-opdrag uit, en dubbeltik doen niks.</string>
+  <string name="message_focus_delay_single_tap">Met %1$s word “Enkeltik om te aktiveer” aangeskakel: ’n tik op of naby die gefokusde item voer die dubbeltik-opdrag uit, en dubbeltik doen niks.</string>
   <string name="pref_verbosity_title">Breedsprakigheid</string>
   <string name="pref_punctuation_title">Sê leestekens en simbole hardop</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusaanduier</string>
@@ -1505,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">Lae-latensie-oudio</string>
     <string name="summary_pref_low_latency_audio">Speel SandFly se klanke en spraak deur die foon se vinnigste oudiopad, sodat jy dit gouer hoor. Skakel dit af as spraak of klanke onderbreek of verkeerd klink.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekondes (verstek)</string>
+    <string name="value_focus_delay_10ms_no_delay">Geen vertraging (0,01 sekonde)</string>
+    <string name="value_focus_delay_25ms">0,025 sekonde</string>
     <string name="value_focus_delay_50ms">0,05 sekonde</string>
     <string name="value_focus_delay_100ms_default">0,1 sekondes (verstek)</string>
     <string name="value_focus_delay_300ms">0,3 sekondes</string>

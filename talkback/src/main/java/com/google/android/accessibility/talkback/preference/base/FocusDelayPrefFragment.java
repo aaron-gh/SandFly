@@ -39,6 +39,8 @@ public class FocusDelayPrefFragment extends TalkbackBaseFragment {
   public enum FocusDelayPref {
     // Up to 300, the stored value is 50 ms more than the delay that applies, as in TalkBack; the
     // titles give the delay that applies. See TouchInteractionMonitor.appliedTouchFocusDelay.
+    DELAY_60_MS(R.string.value_focus_delay_10ms_no_delay, 60),
+    DELAY_75_MS(R.string.value_focus_delay_25ms, 75),
     DELAY_100_MS(R.string.value_focus_delay_50ms, 100),
     DELAY_150_MS(R.string.value_focus_delay_100ms_default, 150),
     DELAY_200_MS(R.string.value_touch_explore_time_out_150ms, 200),
@@ -121,8 +123,8 @@ public class FocusDelayPrefFragment extends TalkbackBaseFragment {
     for (FocusDelayPrefFragment.FocusDelayPref source :
         FocusDelayPrefFragment.FocusDelayPref.values()) {
       if (TextUtils.equals(value, getString(source.getTitleId()))) {
-        if (source == FocusDelayPref.DELAY_100_MS && !isSingleTapOn()) {
-          confirmShortDelay(value);
+        if (source.getDelay() < FocusDelayPref.DELAY_150_MS.getDelay() && !isSingleTapOn()) {
+          confirmShortDelay(source, value);
         } else {
           saveFocusDelay(source, value);
         }
@@ -146,20 +148,21 @@ public class FocusDelayPrefFragment extends TalkbackBaseFragment {
   }
 
   /**
-   * With 0.05 seconds, the first tap of a double tap is explored, so the double-tap command moves
-   * to a single tap on the focused item. Says so, and changes both settings only once confirmed.
+   * With a delay shorter than 0.1 seconds, the first tap of a double tap is explored, so the
+   * double-tap command moves to a single tap on the focused item. Says so, and changes both
+   * settings only once confirmed.
    */
-  private void confirmShortDelay(CharSequence value) {
+  private void confirmShortDelay(FocusDelayPref source, CharSequence value) {
     A11yAlertDialogWrapper.materialDialogBuilder(context)
         .setTitle(R.string.title_pref_touch_focus_timeout)
-        .setMessage(R.string.message_short_focus_delay_single_tap)
+        .setMessage(getString(R.string.message_focus_delay_single_tap, value))
         .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
         .setPositiveButton(
             android.R.string.ok,
             (dialog, which) -> {
               SharedPreferencesUtils.putBooleanPref(
                   prefs, context.getResources(), R.string.pref_single_tap_key, true);
-              saveFocusDelay(FocusDelayPref.DELAY_100_MS, value);
+              saveFocusDelay(source, value);
             })
         .setOnDismissListener(dialog -> showSavedDelay())
         .create()

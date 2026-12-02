@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1.5 ሴ.ሜ</string>
   <string name="value_single_tap_distance_20mm">2 ሴ.ሜ</string>
   <string name="title_pref_single_tap_within_tap_time">አንዴ መታ ማድረግ በመታ ማድረጎች መካከል ባለው ጊዜ ውስጥ ብቻ</string>
-  <string name="message_short_focus_delay_single_tap">በ0.05 ሰከንዶች «ለማግበር አንዴ መታ ያድርጉ» ይበራል፦ በተተኮረበት ንጥል ላይ ወይም አጠገብ መታ ማድረግ የሁለቴ መታ ማድረግ ትዕዛዙን ያሂዳል፣ ሁለቴ መታ ማድረግ ደግሞ ምንም አያደርግም።</string>
+  <string name="message_focus_delay_single_tap">መዘግየቱ %1$s ሲሆን «ለማግበር አንዴ መታ ያድርጉ» ይበራል፦ በተተኮረበት ንጥል ላይ ወይም አጠገብ መታ ማድረግ የሁለቴ መታ ማድረግ ትዕዛዙን ያሂዳል፣ ሁለቴ መታ ማድረግ ደግሞ ምንም አያደርግም።</string>
   <string name="pref_verbosity_title">ብዙ ቃላት</string>
   <string name="pref_punctuation_title">ሥርዓተ ነጥብን እና ምልክቶችን ተናገር</string>
   <string name="title_pref_category_manage_focus_indicator">የትኩረት አመልካች</string>
@@ -1505,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">ዝቅተኛ መዘግየት ያለው ኦዲዮ</string>
     <string name="summary_pref_low_latency_audio">የSandFly ድምፆችን እና ንግግርን ቶሎ እንዲሰሙ በስልኩ ፈጣኑ የኦዲዮ መንገድ አጫውት። ንግግር ወይም ድምፆች ከተቆራረጡ ወይም የተሳሳቱ ከሆኑ ያጥፉት።</string>
     <string name="value_focus_delay_150ms_default">0.15 ሰከንዶች (ነባሪ)</string>
+    <string name="value_focus_delay_10ms_no_delay">ያለ መዘግየት (0.01 ሰከንዶች)</string>
+    <string name="value_focus_delay_25ms">0.025 ሰከንዶች</string>
     <string name="value_focus_delay_50ms">0.05 ሰከንዶች</string>
     <string name="value_focus_delay_100ms_default">0.1 ሰከንዶች (ነባሪ)</string>
     <string name="value_focus_delay_300ms">0.3 ሰከንዶች</string>

@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Trokitja një herë vetëm brenda kohës midis prekjeve</string>
-  <string name="message_short_focus_delay_single_tap">Me 0,05 sekonda aktivizohet “Trokit një herë për ta aktivizuar”: një trokitje në artikullin e fokusuar ose pranë tij ekzekuton komandën e trokitjes dy herë, dhe trokitja dy herë nuk bën asgjë.</string>
+  <string name="message_focus_delay_single_tap">Me vonesën %1$s aktivizohet “Trokit një herë për ta aktivizuar”: një trokitje në artikullin e fokusuar ose pranë tij ekzekuton komandën e trokitjes dy herë, dhe trokitja dy herë nuk bën asgjë.</string>
   <string name="pref_verbosity_title">Detajimi zanor</string>
   <string name="pref_punctuation_title">Lexo me zë pikësimin dhe simbolet</string>
   <string name="title_pref_category_manage_focus_indicator">Treguesi i fokusit</string>
@@ -1682,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">Audio me vonesë të ulët</string>
     <string name="summary_pref_low_latency_audio">Luan tingujt dhe të folurin e SandFly përmes shtegut më të shpejtë audio të telefonit, që t\'i dëgjoni më shpejt. Çaktivizojeni nëse të folurit ose tingujt ndërpriten ose tingëllojnë gabim.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekonda (e parazgjedhur)</string>
+    <string name="value_focus_delay_10ms_no_delay">Pa vonesë (0,01 sekonda)</string>
+    <string name="value_focus_delay_25ms">0,025 sekonda</string>
     <string name="value_focus_delay_50ms">0,05 sekonda</string>
     <string name="value_focus_delay_100ms_default">0,1 sekonda (e parazgjedhur)</string>
     <string name="value_focus_delay_300ms">0.3 sekonda</string>

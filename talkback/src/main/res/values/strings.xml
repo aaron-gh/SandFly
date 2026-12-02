@@ -1154,8 +1154,8 @@
     <string name="value_single_tap_distance_20mm">2 cm</string>
     <!-- Switch: a single tap runs the double-tap command only if it comes within the "Time between one-finger taps" setting after the touch before it. -->
     <string name="title_pref_single_tap_within_tap_time">Single-tap only within the time between taps</string>
-    <!-- Shown when the user chooses a Focus delay of 0.05 seconds. "Single-tap to activate" is the setting's title. -->
-    <string name="message_short_focus_delay_single_tap">With 0.05 seconds, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
+    <!-- Shown when the user chooses a Focus delay shorter than 0.1 seconds. %1$s is the chosen delay, such as "0.05 seconds" or "No delay (0.01 seconds)". "Single-tap to activate" is the setting's title. -->
+    <string name="message_focus_delay_single_tap">With %1$s, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
     <!-- Label for the button to launch an activity for managing TalkBack's verbosity. [CHAR LIMIT=40] -->
     <string name="pref_verbosity_title">Verbosity</string>
     <!--
@@ -4726,6 +4726,9 @@
     <string name="value_touch_explore_time_out_300ms">0.3 seconds (default)</string>
     <!-- Label for the default focus delay, 0.15 seconds. [CHAR LIMIT=NONE]-->
     <string name="value_focus_delay_150ms_default">0.15 seconds (default)</string>
+    <!-- Focus delay choice: touch exploration starts 0.01 seconds after the finger touches the screen. -->
+    <string name="value_focus_delay_10ms_no_delay">No delay (0.01 seconds)</string>
+    <string name="value_focus_delay_25ms">0.025 seconds</string>
     <string name="value_focus_delay_50ms">0.05 seconds</string>
     <string name="value_focus_delay_100ms_default">0.1 seconds (default)</string>
     <!-- Label for a focus delay of 0.3 seconds, which isn't the default. [CHAR LIMIT=NONE]-->
