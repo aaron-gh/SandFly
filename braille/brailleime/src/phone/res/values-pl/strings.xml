@@ -221,4 +221,16 @@
     <string name="title_pref_dot_tracking">Dostosowuj położenie punktów podczas pisania</string>
     <string name="title_pref_return_to_previous_keyboard">Wróć do poprzedniej klawiatury</string>
     <string name="title_pref_keep_open_after_sending">Pozostaw klawiaturę otwartą po wysłaniu</string>
+  <string name="title_pref_orientation_lock_screen_away">Blokada orientacji w trybie z ekranem od siebie</string>
+  <string name="title_pref_orientation_lock_tabletop">Blokada orientacji w trybie na stole</string>
+  <string name="orientation_lock_unlocked">Bez blokady</string>
+  <string name="orientation_lock_rotation">Obrót ekranu o %1$d°</string>
+  <string name="title_pref_announce_field_suggestions">Podawaj liczbę podpowiedzi autouzupełniania</string>
+  <string name="no_field_suggestions_announcement">Brak podpowiedzi autouzupełniania</string>
+  <plurals name="field_suggestions_announcement">
+      <item quantity="one">%d podpowiedź autouzupełniania</item>
+      <item quantity="few">%d podpowiedzi autouzupełniania</item>
+      <item quantity="many">%d podpowiedzi autouzupełniania</item>
+      <item quantity="other">%d podpowiedzi autouzupełniania</item>
+  </plurals>
 </resources>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="sandfly_directory">Katalog SandFly</string>
+    <string name="script_from_directory">Źródło: katalog SandFly.</string>
+    <string name="directory_upload">Opublikuj w katalogu SandFly</string>
+    <string name="directory_uploading">Publikowanie pliku</string>
+    <string name="directory_uploaded">Opublikowano <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> w wersji <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Zainstalowane kopie będą mogły zaktualizować się automatycznie do tej wersji dopiero po podpisaniu jej przez SandFly.</string>
+    <string name="directory_theme_needs_version">Aby opublikować temat w katalogu SandFly, podaj jego wersję.</string>
+    <string name="sound_theme_version">Wersja</string>
+    <string name="sound_theme_set_version">Ustaw wersję</string>
+    <string name="sound_theme_version_value">Wersja <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">To konto nie może publikować w katalogu SandFly.</string>
+    <string name="directory_error_taken">Z innego konta opublikowano już skrypt o tym identyfikatorze lub temat o tej nazwie.</string>
+    <string name="directory_error_removed">SandFly usunął tę pozycję z katalogu.</string>
+    <string name="directory_error_version">Numer wersji musi być wyższy niż <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">W katalogu jest już taka sama pozycja pod nazwą „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”.</string>
+    <string name="directory_error_large">Plik jest za duży.</string>
+    <string name="directory_error_invalid">Nie można opublikować pliku. <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Szukaj</string>
+    <string name="directory_empty">W katalogu niczego jeszcze nie opublikowano</string>
+    <string name="directory_none_found">Brak wyników wyszukiwania</string>
+    <string name="directory_more">Pokaż więcej</string>
+    <string name="directory_uploads_category">Publikacje</string>
+    <string name="directory_your_uploads">Twoje publikacje</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>, wersja <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Opublikowano z konta „<xliff:g id="name" example="Alex">%1$s</xliff:g>”</string>
+    <string name="directory_install">Zainstaluj</string>
+    <string name="directory_report">Zgłoś</string>
+    <string name="directory_report_title">Zgłoś pozycję „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_report_message">Zgłoszenie trafi do autora SandFly.</string>
+    <string name="directory_report_reason">Powód zgłoszenia</string>
+    <string name="directory_reported">Wysłano zgłoszenie</string>
+    <string name="directory_no_uploads">Nie masz jeszcze żadnych publikacji</string>
+    <string name="directory_kind_script">Skrypt</string>
+    <string name="directory_kind_theme">Temat dźwiękowy</string>
+    <string name="directory_removed_by_sandfly">Usunięte przez SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> pobranie</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> pobrania</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> pobrań</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> pobrania</item>
+    </plurals>
+    <string name="directory_delete_title">Usunąć pozycję „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”?</string>
+    <string name="directory_delete_message">Pozycja zniknie z katalogu SandFly. Zainstalowane kopie pozostaną na urządzeniach.</string>
+    <string name="directory_delete">Usuń</string>
+    <string name="sound_themes_updates_category">Aktualizacje</string>
+    <string name="sound_themes_auto_update">Aktualizuj tematy dźwiękowe automatycznie</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">Zaktualizowano <xliff:g id="count" example="1">%1$d</xliff:g> temat dźwiękowy. <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="few">Zaktualizowano <xliff:g id="count" example="2">%1$d</xliff:g> tematy dźwiękowe. <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="many">Zaktualizowano <xliff:g id="count" example="2">%1$d</xliff:g> tematów dźwiękowych. <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="other">Zaktualizowane tematy dźwiękowe (<xliff:g id="count" example="2">%1$d</xliff:g>). <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Wszystkie tematy dźwiękowe są aktualne</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Profil gestów</string>
+    <string name="directory_kind_app">Gesty i skróty klawiszowe w aplikacji</string>
+    <string name="directory_upload_title">Opublikuj „<xliff:g id="name" example="WhatsApp">%1$s</xliff:g>”</string>
+    <string name="directory_uploaded_item">Opublikowano <xliff:g id="name" example="WhatsApp">%1$s</xliff:g> w wersji <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Ta wersja jest już w katalogu SandFly.</string>
+    <string name="directory_replaces">Elementy, które zostaną zastąpione na tym urządzeniu: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Zastąp</string>
+    <string name="directory_updates_category">Aktualizacje</string>
+    <string name="directory_installed_version">Zainstalowana wersja <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_update_available">Dostępna wersja <xliff:g id="version" example="3">%1$s</xliff:g>, zainstalowana wersja <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="directory_reviews">Recenzje</string>
+    <string name="directory_reviews_of">Recenzje pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_review">Recenzja</string>
+    <string name="directory_review_of">Recenzja pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_no_reviews">Brak recenzji</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">zmieniono <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">SandFly usunął tę treść. Powód: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Powód: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Twoja recenzja</string>
+    <string name="directory_review_write">Napisz recenzję</string>
+    <string name="directory_review_write_title">Napisz recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_review_edit_title">Edytuj recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_review_rating">Ocena</string>
+    <string name="directory_review_text">Treść recenzji</string>
+    <string name="directory_review_report_title">Zgłoś recenzję użytkownika „<xliff:g id="name" example="Alex">%1$s</xliff:g>”</string>
+    <string name="directory_response_report_title">Zgłoś odpowiedź użytkownika „<xliff:g id="name" example="Alex">%1$s</xliff:g>”</string>
+    <string name="directory_review_delete_message">Usunąć recenzję wraz z jej wcześniejszymi wersjami?</string>
+    <string name="directory_response_delete_message">Usunąć odpowiedź wraz z jej wcześniejszymi wersjami?</string>
+    <string name="directory_response_from">Odpowiedź użytkownika „<xliff:g id="name" example="Alex">%1$s</xliff:g>”: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Odpowiedź</string>
+    <string name="directory_response_by">Odpowiedź użytkownika „<xliff:g id="name" example="Alex">%1$s</xliff:g>”</string>
+    <string name="directory_respond">Odpowiedz</string>
+    <string name="directory_review_revisions">Historia recenzji</string>
+    <string name="directory_response_revisions">Historia odpowiedzi</string>
+    <string name="directory_review_edited_by_sandfly">zmiana wprowadzona przez SandFly</string>
+    <string name="directory_review_edit">Edytuj recenzję</string>
+    <string name="directory_review_delete">Usuń recenzję</string>
+    <string name="directory_response_edit">Edytuj odpowiedź</string>
+    <string name="directory_response_delete">Usuń odpowiedź</string>
+    <string name="directory_response_title">Odpowiedz na recenzję użytkownika „<xliff:g id="name" example="Alex">%1$s</xliff:g>”</string>
+    <string name="directory_review_error_own">Nie możesz recenzować własnych publikacji.</string>
+    <string name="directory_review_error_owner">Na recenzję może odpowiedzieć tylko osoba, która opublikowała tę pozycję.</string>
+    <string name="directory_review_error_removed">SandFly usunął tę treść. Nie można jej zmienić.</string>
+    <string name="directory_review_error_text">Maksymalnie 2000 znaków.</string>
+    <string name="directory_review_error_revisions">Przekroczono limit edycji.</string>
+    <string name="directory_review_error_not_found">Nie znaleziono treści. Być może została usunięta.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> gwiazdka</item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> gwiazdki</item>
+        <item quantity="many"><xliff:g id="count" example="4">%1$d</xliff:g> gwiazdek</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> gwiazdki</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Ocena <xliff:g id="rating" example="4.5">%1$s</xliff:g> na 5, <xliff:g id="count" example="1">%2$d</xliff:g> recenzja</item>
+        <item quantity="few">Ocena <xliff:g id="rating" example="4.5">%1$s</xliff:g> na 5, <xliff:g id="count" example="12">%2$d</xliff:g> recenzje</item>
+        <item quantity="many">Ocena <xliff:g id="rating" example="4.5">%1$s</xliff:g> na 5, <xliff:g id="count" example="12">%2$d</xliff:g> recenzji</item>
+        <item quantity="other">Ocena <xliff:g id="rating" example="4.5">%1$s</xliff:g> na 5. Liczba recenzji: <xliff:g id="count" example="12">%2$d</xliff:g></item>
+    </plurals>
+    <string name="directory_notifications">Powiadomienia o recenzjach</string>
+    <string name="directory_notification_unread">Nieprzeczytane</string>
+    <string name="directory_notification_review_new">Nowa recenzja pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_review_edited">Zmieniono recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_review_deleted">SandFly usunął Twoją recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_review_restored">SandFly przywrócił Twoją recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_review_support_edited">SandFly zmienił Twoją recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_review_revision_deleted">SandFly usunął wcześniejszą wersję Twojej recenzji pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_response_new">Odpowiedź na Twoją recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_response_edited">Zmieniono odpowiedź na Twoją recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_response_deleted">SandFly usunął Twoją odpowiedź na recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_response_restored">SandFly przywrócił Twoją odpowiedź na recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_response_support_edited">SandFly zmienił Twoją odpowiedź na recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_notification_response_revision_deleted">SandFly usunął wcześniejszą wersję Twojej odpowiedzi na recenzję pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> nowe powiadomienie o recenzjach</item>
+        <item quantity="few"><xliff:g id="count" example="6">%1$d</xliff:g> nowe powiadomienia o recenzjach</item>
+        <item quantity="many"><xliff:g id="count" example="6">%1$d</xliff:g> nowych powiadomień o recenzjach</item>
+        <item quantity="other">Nowe powiadomienia o recenzjach: <xliff:g id="count" example="6">%1$d</xliff:g></item>
+    </plurals>
+    <string name="directory_description">Opis</string>
+    <string name="directory_kind_keymap">Mapa klawiszy</string>
+    <string name="directory_no_notifications">Brak powiadomień</string>
+    <string name="directory_version">Wersja <xliff:g id="version" example="2">%1$s</xliff:g></string>
+</resources>

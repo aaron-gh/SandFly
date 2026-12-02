@@ -166,4 +166,7 @@
     <string name="code_user_facing_name_indonesian">indonezyjski</string>
     <string name="code_user_facing_name_afrikaans">afrikaans</string>
     <string name="bk_gesture_dictate">Dyktuj</string>
+  <string name="bk_gesture_previous_field_suggestion">Poprzednia podpowiedź autouzupełniania</string>
+  <string name="bk_gesture_next_field_suggestion">Następna podpowiedź autouzupełniania</string>
+  <string name="bk_gesture_choose_field_suggestion">Wybierz podpowiedź autouzupełniania</string>
 </resources>

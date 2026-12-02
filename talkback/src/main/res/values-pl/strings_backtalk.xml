@@ -500,7 +500,7 @@
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="sound_theme_install_title">Zainstalować temat <xliff:g id="theme" example="Unspoken">%1$s</xliff:g>?</string>
   <string name="sound_theme_install_and_use">Zainstaluj i użyj</string>
   <string name="sound_theme_install">Zainstaluj</string>
-  <string name="sound_theme_install_replaces">Zastąpi to zainstalowany temat o tej samej nazwie.</string>
+  <string name="sound_theme_install_replaces">Nowy temat zastąpi zainstalowany o tej samej nazwie.</string>
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="sound_theme_install_skipped">Pominięto:\n<xliff:g id="files" example="beep.wav: there is no sound called beep">%1$s</xliff:g></string>
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="sound_theme_installed">Zainstalowano temat <xliff:g id="theme" example="Unspoken">%1$s</xliff:g>.</string>
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="sound_theme_installed_in_use">Zainstalowano temat <xliff:g id="theme" example="Unspoken">%1$s</xliff:g>. Jest teraz używany.</string>

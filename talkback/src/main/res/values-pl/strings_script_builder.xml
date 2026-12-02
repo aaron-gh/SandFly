@@ -297,4 +297,5 @@
     <string name="script_builder_rule_for_row">Każdy podobny wiersz listy</string>
     <string name="script_builder_rule_for_item_choice">Każdy element podobny do sprawdzonego elementu</string>
     <string name="script_builder_setting_command">Polecenie</string>
+    <string name="script_builder_steps">Kroki</string>
 </resources>

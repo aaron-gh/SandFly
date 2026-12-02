@@ -40,7 +40,7 @@
   <string name="punctuation_most">Większość</string>
   <string name="punctuation_some">Niektóre</string>
   <string name="title_pref_count_repeated_symbols">Podawaj liczbę powtórzonych symboli</string>
-  <string name="summary_pref_count_repeated_symbols">Informowanie, ile razy powtarza się symbol, gdy powtarza się 4 lub więcej razy</string>
+  <string name="summary_pref_count_repeated_symbols">Podaje liczbę powtórzeń, gdy ten sam symbol występuje co najmniej 4 razy z rzędu.</string>
   <string name="learn_more">Więcej informacji</string>
   <string name="title_pref_capital_letters">Wielkie litery</string>
   <string name="capital_letters_nothing">Nic nie rób</string>
@@ -48,7 +48,7 @@
   <string name="capital_letters_change_pitch">Zmień wysokość głosu</string>
   <string name="capital_letters_sound_feedback">Odtwórz dźwięk</string>
   <string name="title_pref_a11y_hints">Odczytuj wskazówki użytkowania</string>
-  <string name="summary_pref_a11y_hints">Po opisaniu elementu informowanie, jak go używać</string>
+  <string name="summary_pref_a11y_hints">Po opisaniu elementu podpowiada, jak go użyć.</string>
   <string name="pref_speak_container_element_positions_title">Odczytuj informacje w kontenerach</string>
   <string name="pref_speak_time_title">Wypowiadaj godzinę</string>
   <string name="pref_speak_time_summary">Po włączeniu ekranu</string>
@@ -73,10 +73,10 @@
   <string name="title_pref_category_reduce_latency_summary">Wybranie tych ustawień może zmniejszyć opóźnienie przed odtwarzaniem komunikatów SandFly</string>
   <string name="reset_latency_settings_title">Zresetuj wszystkie ustawienia opóźnienia</string>
   <string name="title_pref_single_tap">Kliknij raz, aby uaktywnić</string>
-  <string name="summary_pref_single_tap">Kliknij zaznaczony element raz, aby go uaktywnić. Jest to szybsza metoda niż dwukrotne kliknięcie.</string>
+  <string name="summary_pref_single_tap">Kliknij raz element z fokusem, aby go uaktywnić. To szybsze niż dwukrotne kliknięcie.</string>
   <string name="pref_verbosity_title">Szczegółowość</string>
   <string name="pref_punctuation_title">Odczytuj znaki interpunkcyjne i symbole</string>
-  <string name="title_pref_category_manage_focus_indicator">Wskaźnik zaznaczenia</string>
+  <string name="title_pref_category_manage_focus_indicator">Wskaźnik fokusu</string>
   <string name="title_pref_category_manage_gestures">Gesty</string>
   <string name="title_pref_manage_labels">Etykiety niestandardowe</string>
   <string name="title_pref_category_context_menu">Menu SandFly</string>
@@ -161,12 +161,12 @@
   <string name="keycombo_menu_global_toggle_key_combo_pass_through_once">Przekaż do systemu</string>
   <string name="keycombo_menu_global_speech_volume_increase">Zwiększ głośność mowy</string>
   <string name="keycombo_menu_global_speech_volume_decrease">Zmniejsz głośność mowy</string>
-  <string name="keycombo_menu_global_refocus_current_node">Przeczytaj bieżące zaznaczenie</string>
+  <string name="keycombo_menu_global_refocus_current_node">Odczytaj bieżący element</string>
   <string name="keycombo_menu_granularity_increase">Następne ustawienie nawigacji</string>
   <string name="keycombo_menu_granularity_decrease">Poprzednie ustawienie nawigacji</string>
   <string name="keycombo_menu_category_other">Inne czynności</string>
   <string name="keycombo_menu_other_read_from_top">Czytaj od góry</string>
-  <string name="keycombo_menu_other_read_from_cursor_item">Czytaj od zaznaczonego elementu</string>
+  <string name="keycombo_menu_other_read_from_cursor_item">Czytaj od bieżącego elementu</string>
   <string name="keycombo_menu_other_announce_column_header">Przeczytaj nagłówek kolumny</string>
   <string name="keycombo_menu_other_announce_row_header">Przeczytaj nagłówek wiersza</string>
   <string name="keycombo_menu_other_toggle_search">Wyszukaj element na ekranie</string>
@@ -276,7 +276,7 @@
   <string name="override_keycombo_message_two_params">Ta kombinacja klawiszy obsługuje czynność „%1$s”. Chcesz ją wyczyścić i przypisać ten skrót klawiszowy do „%2$s”?</string>
   <string name="title_pref_intonation">Zmieniaj ton</string>
   <string name="title_pref_keyboard_echo">Echo klawiatury</string>
-  <string name="pref_node_desc_order_title">Kolejność szczegółów pozycji</string>
+  <string name="pref_node_desc_order_title">Kolejność odczytywania informacji o elemencie</string>
   <string name="pref_time_feedback_format_title">Format godziny</string>
   <string name="title_pref_latency_reduction">Zmniejsz opóźnienie</string>
   <string name="talkback_latency_reduction_summary">Ustawienia pozwalające zmniejszyć opóźnienie przed odtwarzaniem komunikatów SandFly</string>
@@ -284,7 +284,7 @@
   <string name="title_pref_brailledisplay">Monitor brajlowski</string>
   <string name="title_pref_brailleime">Klawiatura brajlowska</string>
   <string name="summary_pref_brailleime_disabled">Klawiatura brajlowska nieobsługiwana</string>
-  <string name="title_pref_speech_footer">Możesz szybko dostosować niektóre ustawienia dźwięku SandFly na dowolnym ekranie.\n\nGłośność dostępności: przytrzymaj 1 palec na ekranie i naciśnij przycisk zwiększania lub zmniejszania głośności.\nSzybkość mowy SandFly: przesuń 3 palcami w górę lub w dół. Gdy usłyszysz „szybkość mowy”, przesuń 1 palcem w górę lub w dół.</string>
+  <string name="title_pref_speech_footer">Aby na dowolnym ekranie zmienić głośność dostępności, przytrzymaj jeden palec na ekranie i naciśnij przycisk zwiększania lub zmniejszania głośności.</string>
   <string name="title_pref_vibration">Sygnał wibracyjny</string>
   <string name="title_pref_soundback">Sygnał dźwiękowy</string>
   <string name="title_pref_use_audio_focus">Wyciszanie tła</string>
@@ -304,22 +304,22 @@
   <string name="title_pref_log_overlay">Włączyć nakładkę rejestrowania debugowania?</string>
   <string name="title_pref_typing_confirmation">Metoda pisania</string>
   <string name="title_pref_typing_long_tap_duration">Opóźnienie podczas naciskania i przytrzymywania w czasie pisania</string>
-  <string name="title_pref_touch_explore_timeout">Opóźnienie zaznaczenia podczas pisania</string>
+  <string name="title_pref_touch_explore_timeout">Opóźnienie fokusu podczas pisania</string>
   <string name="message_pref_touch_explore_latency">Krótsze opóźnienie sprawia, że SandFly szybciej odczytuje klawisz po jego dotknięciu.\n\nWybierz opóźnienie</string>
-  <string name="title_pref_touch_focus_timeout">Opóźnienie zaznaczenia</string>
+  <string name="title_pref_touch_focus_timeout">Opóźnienie fokusu</string>
   <string name="title_pref_talkback_gesture_detection">Rozpoznawaj gesty w SandFly</string>
   <string name="toast_pref_talkback_gesture_detection">Aby uruchomić to ustawienie, wyłącz, a następnie włącz SandFly.</string>
   <string name="title_pref_auto_image_captioning">Automatyczne opisy</string>
   <string name="title_pref_gemini_settings">Ustawienia Gemini</string>
   <string name="title_pref_gemini_enabled">Polecenia głosowe Gemini</string>
-  <string name="title_pref_category_automatic_description_summary">Otrzymuj szczegółowe opisy obrazów dzięki AI, wybierając „Opisz obraz” w menu SandFly.\n\nMożesz też otrzymywać automatyczne opisy, gdy zaznaczysz obraz lub ikonę. Automatyczne opisy działają bez połączenia z internetem.</string>
+  <string name="title_pref_category_automatic_description_summary">Otrzymuj szczegółowe opisy obrazów dzięki AI, wybierając „Opisz obraz” w menu SandFly.\n\nMożesz też otrzymywać automatyczne opisy, gdy przeniesiesz fokus na obraz lub ikonę. Automatyczne opisy działają bez połączenia z internetem.</string>
   <string name="title_pref_icon_detection">Automatyczne opisy ikon</string>
   <string name="title_pref_image_description">Automatyczne opisy obrazów</string>
   <string name="title_pref_text_recognition">Automatyczne opisy tekstu na obrazach</string>
   <string name="dialog_title_turn_on_image_description">Włącz opisy obrazów w Ustawieniach</string>
   <string name="dialog_message_turn_on_image_description">Możesz spróbować ponownie po włączeniu automatycznych lub szczegółowych opisów obrazów</string>
   <string name="title_pref_detailed_image_description">Szczegółowe opisy obrazów</string>
-  <string name="dialog_message_on_device_ai_description">Gdy zaznaczysz obraz w obsługiwanej aplikacji, usłyszysz jego krótki opis.\n\nObrazy są przetwarzane na Twoim urządzeniu i nigdy nie są przesyłane do Google. \n\nGeneratywna AI ma charakter eksperymentalny, więc będzie popełniać błędy. Kontynuując, zgadzasz się na <a href="https://policies.google.com/terms/generative-ai">Warunki korzystania z usługi Google</a>.</string>
+  <string name="dialog_message_on_device_ai_description">Gdy przeniesiesz fokus na obraz w obsługiwanej aplikacji, usłyszysz jego krótki opis.\n\nObrazy są przetwarzane na Twoim urządzeniu i nigdy nie są przesyłane do Google. \n\nGeneratywna AI ma charakter eksperymentalny, więc będzie popełniać błędy. Kontynuując, zgadzasz się na <a href="https://policies.google.com/terms/generative-ai">Warunki korzystania z usługi Google</a>.</string>
   <string name="enable_gemini">Włącz</string>
   <string name="powered_by_gemini">Technologia generatywnej AI</string>
   <string name="dialog_message_on_device_detailed_ai_promotion">Obrazy są przetwarzane na urządzeniu i nigdy nie są wysyłane do Google.\n\nGeneratywna AI ma charakter eksperymentalny, więc będzie popełniać błędy. Przechodząc dalej, akceptujesz %1$s.</string>
@@ -377,7 +377,7 @@
   <string name="shortcut_pause_or_resume_feedback">Wstrzymaj lub wznów komunikaty głosowe</string>
   <string name="shortcut_toggle_voice_feedback">Włącz lub wyłącz mowę</string>
   <string name="shortcut_read_from_top">Czytaj od góry</string>
-  <string name="shortcut_read_from_current">Czytaj od zaznaczonego elementu</string>
+  <string name="shortcut_read_from_current">Czytaj od bieżącego elementu</string>
   <string name="shortcut_print_node_tree">Wydrukuj drzewo węzłów</string>
   <string name="shortcut_print_performance_stats">Drukuj statystyki wydajności</string>
   <string name="shortcut_first_in_screen">Przejdź do pierwszego elementu na ekranie</string>
@@ -431,7 +431,7 @@
   <string name="shortcut_toggle_braille_on_screen_overlay">Pokaż lub ukryj klawiaturę na monitorach brajlowskich</string>
   <string name="shortcut_toggle_sound_feedback">Włącz lub wyłącz sygnał dźwiękowy (ikony audio)</string>
   <string name="shortcut_show_learn_mode_page">Opanuj skróty klawiszowe</string>
-  <string name="shortcut_announce_phonetic_pronunciation">Czytaj litery w zaznaczonym elemencie z wymową fonetyczną</string>
+  <string name="shortcut_announce_phonetic_pronunciation">Odczytaj litery fonetycznie w bieżącym elemencie</string>
   <string name="shortcut_cycle_punctuation_verbosity">Przełącz poziom interpunkcji</string>
   <string name="title_local_breakout_no_items">Brak elementów menu.</string>
   <string name="title_web_breakout_next_section">Następna sekcja</string>
@@ -487,7 +487,7 @@
   <string name="summary_labeling_controls">Widoczne, gdy zaznaczysz element bez etykiety</string>
   <string name="summary_granularity">Czytanie po znaku, słowie, wierszu i inne działania</string>
   <string name="summary_read_from_top">Czytanie wszystkich elementów na ekranie od góry</string>
-  <string name="summary_read_from_current">Przeczytaj wszystkie elementy na ekranie, zaczynając od zaznaczonego</string>
+  <string name="summary_read_from_current">Czyta wszystkie elementy na ekranie, zaczynając od bieżącego.</string>
   <string name="summary_copy_last_spoken_phrase">Kopiowanie ostatniej wypowiedzi z SandFly do schowka, by wkleić ją jako tekst</string>
   <string name="summary_spell_last_spoken_phrase">Literowanie ostatniej wypowiedzi z SandFly</string>
   <string name="summary_repeat_last_spoken_phrase">Ponowne odtworzenie ostatniej wypowiedzi z SandFly</string>
@@ -547,8 +547,8 @@
   <string name="summary_audio_ducking">Zmniejszanie głośności innych dźwięków odtwarzanych w trakcie wypowiadania treści przez SandFly</string>
   <string name="summary_support_scroll_seq">Przewiń do przodu lub do tyłu</string>
   <string name="summary_support_change_a11y_volume">Zwiększanie lub zmniejszanie głośności dostępności</string>
-  <string name="summary_support_change_touch_explore_latency">Zwiększ lub zmniejsz opóźnienie zaznaczenia podczas pisania</string>
-  <string name="summary_support_change_touch_focus_latency">Zwiększ lub zmniejsz opóźnienie zaznaczenia</string>
+  <string name="summary_support_change_touch_explore_latency">Zwiększ lub zmniejsz opóźnienie fokusu podczas pisania</string>
+  <string name="summary_support_change_touch_focus_latency">Zwiększ lub zmniejsz opóźnienie fokusu</string>
   <string name="summary_screen_overview">Podsumuj widok ekranu za pomocą przycisków poleceń</string>
   <string name="summary_screen_overview_no_actions">Posłuchaj podsumowania treści wyświetlanych na ekranie</string>
   <string name="summary_image_caption">Odczytuje tekst i opisuje ikony na wybranym obrazie</string>
@@ -765,9 +765,9 @@
   <string name="title_pref_selector_audio_focus">Wyciszanie tła</string>
   <string name="title_pref_support_scroll_seq">Przewijanie</string>
   <string name="title_pref_a11y_volume">Głośność dostępności</string>
-  <string name="title_pref_touch_explore_latency">Opóźnienie zaznaczenia podczas pisania</string>
-  <string name="title_pref_touch_focus_latency">Opóźnienie zaznaczenia</string>
-  <string name="message_pref_touch_focus_latency">Przy mniejszym opóźnieniu zaznaczenia podczas pisania SandFly szybciej odtwarza komunikaty po dotknięciu klawiatury</string>
+  <string name="title_pref_touch_explore_latency">Opóźnienie fokusu podczas pisania</string>
+  <string name="title_pref_touch_focus_latency">Opóźnienie fokusu</string>
+  <string name="message_pref_touch_focus_latency">Krótsze opóźnienie przyspiesza odczyt elementu po dotknięciu ekranu.</string>
   <string name="message_pref_typing_method_prefix">Aby uzyskać najmniejsze opóźnienie podczas pisania, wybierz opcję „Przytrzymaj palec, aby wybrać przycisk klawiatury, a następnie podnieś palec”</string>
   <string name="message_pref_typing_method_postfix">W każdej chwili możesz też wpisać tekst przy użyciu funkcji podzielonego kliknięcia. Aby to zrobić, przytrzymaj palcem wybrany przycisk klawiatury i kliknij ekran innym palcem.</string>
   <string name="title_pref_talkback_speech_rate">Szybkość mowy</string>
@@ -797,10 +797,10 @@
   <string name="msg_matches_found">{matches,plural, =0{Brak dopasowań na tym ekranie}=1{# dopasowanie}few{# dopasowania}many{# dopasowań}other{# dopasowania}}</string>
   <string name="msg_no_matches">Brak pasujących elementów na tym ekranie</string>
   <string name="dialog_title_continuous_reading_mode">Jak działa czytanie ciągłe</string>
-  <string name="dialog_message_continuous_reading_mode">Po wybraniu „Czytaj od góry” lub „Czytaj od zaznaczonego elementu” możesz nadal przechodzić do poprzedniego lub następnego elementu podczas odczytywania tekstu. Pozwala to z łatwością cofnąć się lub przejść dalej.\n\nAby dostosować głośność tekstu czytanego przez SandFly, naciśnij przycisk zwiększania lub zmniejszania głośności.</string>
+  <string name="dialog_message_continuous_reading_mode">Po wybraniu „Czytaj od góry” lub „Czytaj od bieżącego elementu” możesz nadal przechodzić do poprzedniego lub następnego elementu podczas odczytywania tekstu. Pozwala to z łatwością cofnąć się lub przejść dalej.\n\nAby dostosować głośność tekstu czytanego przez SandFly, naciśnij przycisk zwiększania lub zmniejszania głośności.</string>
   <string name="always_show_this_message_label">Zawsze pokazuj ten komunikat</string>
   <string name="dialog_title_voice_commands">Używanie poleceń głosowych podczas korzystania z SandFly</string>
-  <string name="dialog_message_voice_commands">Przykładowe polecenia:\n\n• Kopiuj\n• Czytaj od zaznaczonego elementu\n• Znajdź [zapisz]\n• Mów [szybciej]\n• Ustawienia SandFly\n\nPowiedz „%1$s”, aby wyświetlić listę ze wszystkimi poleceniami głosowymi</string>
+  <string name="dialog_message_voice_commands">Przykładowe polecenia:\n\n• Kopiuj\n• Czytaj od kursora\n• Znajdź [zapisz]\n• Mów [szybciej]\n• Ustawienia SandFly\n\nPowiedz „%1$s”, aby wyświetlić listę ze wszystkimi poleceniami głosowymi</string>
   <string name="start_voice_command">Używaj poleceń głosowych</string>
   <string name="dialog_title_pass_through_mode">Pomiń gesty SandFly, aby używać gestów systemowych</string>
   <string name="dialog_message_pass_through_mode">Gdy usłyszysz sygnał, możesz użyć gestu systemowego nieobsługiwanego przez SandFly. Jest to tzw. gest przejścia.</string>
@@ -889,7 +889,7 @@
   <string name="shortcut_for_dictation_content_without_google_play">Gdy klawiatura Gboard jest widoczna na ekranie, teraz możesz kliknąć dwukrotnie ekran 2 palcami, aby rozpocząć dyktowanie, a następnie zatrzymać je w ten sam sposób.</string>
   <string name="announcing_text_formatting_title">Informowanie o formatowaniu tekstu</string>
   <string name="announcing_text_formatting_header">SandFly może teraz informować o zmianach w formatowaniu tekstu, takich jak jego kolor, pogrubienie czy kursywa. Aby rozpocząć:</string>
-  <string name="announcing_text_formatting_option1">zaznacz element z formatowaniem, otwórz menu SandFly i wybierz „Opisz formatowanie tekstu” lub</string>
+  <string name="announcing_text_formatting_option1">przenieś fokus na element z formatowaniem, otwórz menu SandFly i wybierz „Opisz formatowanie tekstu” lub</string>
   <string name="announcing_text_formatting_option2">dodaj element sterowania czytaniem do formatowania tekstu, który będzie włączał i wyłączał informowanie o zmianach formatowania.</string>
   <string name="announcing_text_formatting_middle">Oto przykład sformatowanego tekstu, na którym możesz wypróbować tę funkcję:</string>
   <string name="announcing_text_formatting_tail">Jeśli chcesz zmienić sposób informowania o sformatowanym tekście, wybierz %1$s.</string>
@@ -910,7 +910,7 @@
   <string name="new_settings_layout_title">Nowy układ ustawień</string>
   <string name="new_settings_layout_text">Grupy ustawień zostały zaktualizowane, aby ułatwić znajdowanie funkcji. Dostępne są też nowe kategorie ustawień, np. ustawienia klawiatury.</string>
   <string name="split_tap_everywhere_title">Podzielone kliknięcie obsługiwane wszędzie</string>
-  <string name="split_tap_everywhere_text">Teraz możesz aktywować elementy za pomocą funkcji podzielonego kliknięcia wszędzie, nawet poza klawiaturą. Aby użyć tej funkcji, dotknij ekranu jednym palcem, a następnie, cały czas go trzymając, kliknij ekran drugim palcem. Spowoduje to aktywowanie aktualnie zaznaczonego elementu.</string>
+  <string name="split_tap_everywhere_text">Teraz możesz aktywować elementy za pomocą funkcji podzielonego kliknięcia wszędzie, nawet poza klawiaturą. Aby użyć tej funkcji, dotknij ekranu jednym palcem, a następnie, cały czas go trzymając, kliknij ekran drugim palcem. Spowoduje to aktywowanie elementu z fokusem.</string>
   <string name="keyboard_enhanced_keymap_title">Klawiatura: ulepszona mapa klawiszy</string>
   <string name="keyboard_enhanced_keymap_text">SandFly ma teraz ulepszoną mapę klawiszy do klawiatur fizycznych z wieloma nowymi poleceniami i skrótami. Obejmuje to tryb przeglądania ułatwiający użytkownikom funkcji SandFly korzystającym z klawiatur fizycznych przeglądanie internetu oraz nawigację i interakcje. Możesz przełączyć się na ulepszoną mapę klawiszy w sekcji %1$s.\n\nJeśli używasz monitora brajlowskiego, możesz też korzystać z nowych skrótów trybu przeglądania, aby przeglądać treści bezpośrednio na monitorze brajlowskim. W związku z tą zmianą niektóre skróty monitora brajlowskiego zostały zaktualizowane. Listę wszystkich skrótów monitora brajlowskiego znajdziesz w sekcji %2$s.</string>
   <string name="keyboard_shortcuts_link">Ustawienia SandFly &gt; Skróty klawiszowe</string>
@@ -1002,14 +1002,14 @@
   <string name="cut_paste_text_pre_r">Aby wyciąć lub wkleić tekst, otwórz menu SandFly i kliknij dwukrotnie czynności.\n\nSpróbuj wkleić słowo w polu tekstowym poniżej.</string>
   <string name="edit_box_hint_paste_text">Tutaj wklej tekst</string>
   <string name="typo_correction_title">Korekta</string>
-  <string name="typo_correction_text">Korzystaj z korekty, aby sprawdzać pisownię lub gramatykę w polu tekstowym.\n\nAby wypróbować tę funkcję, zaznacz pole tekstowe poniżej, które zawiera błędy pisowni. Następnie przesuwaj 3 palcami w prawo, aż trafisz na funkcję „Korekta”.</string>
-  <string name="typo_correction_text_pre_r">Korzystaj z korekty, aby sprawdzać pisownię lub gramatykę w polu tekstowym.\n\nAby wypróbować tę funkcję, zaznacz pole tekstowe poniżej, które zawiera błędy pisowni. Następnie przesuwaj palcem w dół, aż trafisz na funkcję „Korekta”.</string>
-  <string name="typo_correction_text_supported_but_not_english">Korzystaj z korekty, aby sprawdzać pisownię lub gramatykę w polu tekstowym.\n\nAby wypróbować tę funkcję, zaznacz pole tekstowe poniżej i wpisz słowo z błędem. Następnie przesuwaj 3 palcami w prawo, aż trafisz na funkcję „Korekta”.</string>
-  <string name="typo_correction_text_supported_but_not_english_pre_r">Korzystaj z korekty, aby sprawdzać pisownię lub gramatykę w polu tekstowym.\n\nAby wypróbować tę funkcję, zaznacz pole tekstowe poniżej i wpisz słowo z błędem. Następnie przesuwaj palcem w dół, aż trafisz na funkcję „Korekta”.</string>
+  <string name="typo_correction_text">Korzystaj z korekty, aby sprawdzać pisownię lub gramatykę w polu tekstowym.\n\nAby wypróbować tę funkcję, przenieś fokus na pole tekstowe poniżej, które zawiera błędy pisowni. Następnie przesuwaj 3 palcami w prawo, aż trafisz na funkcję „Korekta”.</string>
+  <string name="typo_correction_text_pre_r">Korzystaj z korekty, aby sprawdzać pisownię lub gramatykę w polu tekstowym.\n\nAby wypróbować tę funkcję, przenieś fokus na pole tekstowe poniżej, które zawiera błędy pisowni. Następnie przesuwaj palcem w dół, a następnie w górę, aż trafisz na funkcję „Korekta”.</string>
+  <string name="typo_correction_text_supported_but_not_english">Korzystaj z korekty, aby sprawdzać pisownię lub gramatykę w polu tekstowym.\n\nAby wypróbować tę funkcję, przenieś fokus na pole tekstowe poniżej i wpisz słowo z błędem. Następnie przesuwaj 3 palcami w prawo, aż trafisz na funkcję „Korekta”.</string>
+  <string name="typo_correction_text_supported_but_not_english_pre_r">Korzystaj z korekty, aby sprawdzać pisownię lub gramatykę w polu tekstowym.\n\nAby wypróbować tę funkcję, przenieś fokus na pole tekstowe poniżej i wpisz słowo z błędem. Następnie przesuwaj palcem w dół, a następnie w górę, aż trafisz na funkcję „Korekta”.</string>
   <string name="typo_correction_editbox_hint">Wpisz tutaj</string>
   <string name="read_by_character_title">Czytanie po znaku, słowie lub akapicie</string>
-  <string name="read_by_character_text">Tekst może być odczytywany znak po znaku.\n\nAby posłuchać tekstu odczytywanego w ten sposób, przesuwaj 3 palcami w prawo, aż usłyszysz „%1$s”. Następnie przesuwaj palcem w górę, by przenosić zaznaczenie wstecz po znaku. Przesuwaj palcem w dół, by przenosić zaznaczenie do przodu po znaku.\n\nSpróbuj to zrobić teraz. Gdy przesuniesz 3 palcami w prawo, możesz też wybrać odczytywanie po słowie lub po akapicie.</string>
-  <string name="read_by_character_text_pre_r">Tekst może być odczytywany znak po znaku.\n\nAby posłuchać tekstu odczytywanego w ten sposób, przesuwaj palcem w dół i w górę, aż usłyszysz „%1$s”. Następnie przesuwaj palcem w górę, by przenosić zaznaczenie wstecz po znaku. Przesuwaj palcem w dół, by przenosić zaznaczenie do przodu po znaku.\n\nSpróbuj to zrobić teraz. Gdy przesuniesz palcem w dół, a następnie w górę, możesz też wybrać odczytywanie po słowie lub po akapicie.</string>
+  <string name="read_by_character_text">Tekst może być odczytywany znak po znaku.\n\nAby posłuchać tekstu odczytywanego w ten sposób, przesuwaj 3 palcami w prawo, aż usłyszysz „%1$s”. Następnie przesuwaj palcem w górę, by odczytywać poprzednie znaki. Przesuwaj palcem w dół, by odczytywać następne znaki.\n\nSpróbuj to zrobić teraz. Gdy przesuniesz 3 palcami w prawo, możesz też wybrać odczytywanie po słowie lub po akapicie.</string>
+  <string name="read_by_character_text_pre_r">Tekst może być odczytywany znak po znaku.\n\nAby posłuchać tekstu odczytywanego w ten sposób, przesuwaj palcem w dół i w górę, aż usłyszysz „%1$s”. Następnie przesuwaj palcem w górę, by odczytywać poprzednie znaki. Przesuwaj palcem w dół, by odczytywać następne znaki.\n\nSpróbuj to zrobić teraz. Gdy przesuniesz palcem w dół, a następnie w górę, możesz też wybrać odczytywanie po słowie lub po akapicie.</string>
   <string name="jump_between_controls_title">Przechodzenie między kontrolkami</string>
   <string name="jump_between_controls_text">Kontrolki to elementy, z którymi możesz wchodzić w interakcję, na przykład przyciski, pola wyboru i pola tekstowe.\n\nNa niektórych stronach możesz przechodzić między nimi, by szybko znaleźć odpowiednie działanie, na przykład przycisk Dalej.\n\nW tym celu przesuwaj 3 palcami w prawo, aż usłyszysz „%1$s”. Następnie przesuń palcem w górę, by przejść do poprzedniej kontrolki na stronie. Przesuń palcem w dół, by przejść do następnej kontrolki na stronie.\n\nSpróbuj to zrobić teraz. Przełącz się na kontrolki i znajdź przycisk Dalej.</string>
   <string name="jump_between_controls_text_pre_r">Kontrolki to elementy, z którymi możesz wchodzić w interakcję, na przykład przyciski, pola wyboru i pola tekstowe.\n\nNa niektórych stronach możesz przechodzić między nimi, by szybko znaleźć odpowiednie działanie, na przykład przycisk Dalej.\n\nW tym celu przesuwaj palcem w górę i w dół, aż usłyszysz „%1$s”. Następnie przesuń palcem w górę, by przejść do poprzedniej kontrolki na stronie. Przesuń palcem w górę, a potem w dół, by przejść do następnej kontrolki na stronie.\n\nSpróbuj to zrobić teraz Przełącz się na kontrolki i znajdź przycisk Dalej.</string>
@@ -1072,7 +1072,7 @@
   <string name="checking_notifications_text_tail_tts">Aby sprawdzić, które aplikacje mają włączone powiadomienia, wybierz Ustawienia, a potem Powiadomienia.</string>
   <string name="checking_notifications_tips">Aby sprawdzić historię powiadomień, przesuń 2 palcami w dół od górnej krawędzi ekranu</string>
   <string name="image_description_playground_title">Spróbuj uzyskać opisy obrazów</string>
-  <string name="image_description_playground_content_one">Gdy masz już zaznaczony obraz, otwórz menu SandFly i wybierz „Opisz obraz”.\n\nPoniżej znajduje się 1 zdjęcie. Spróbuj uzyskać jego opis.</string>
+  <string name="image_description_playground_content_one">Gdy obraz ma fokus, otwórz menu SandFly i wybierz „Opisz obraz”.\n\nPoniżej znajduje się 1 zdjęcie. Spróbuj uzyskać jego opis.</string>
   <string name="image_description_playground_content_two">Ustawienia opisów obrazów możesz zmienić w każdej chwili, wybierając Ustawienia SandFly &gt; Opisy obrazów i ekranu.</string>
   <string name="image_description_playground_content_two_tts">Ustawienia opisów obrazów możesz zmienić w każdej chwili, wybierając kolejno Ustawienia SandFly oraz Opisy obrazów i ekranu.</string>
   <string name="image_description_sample_image_content_description">Przykładowy obraz: naciśnij 3 palcami, aby otworzyć menu SandFly, i wybierz „Opisz obraz” w celu wysłuchania opisu.</string>
@@ -1098,7 +1098,7 @@
   <string name="talkback_inactive_message_practice_gestures">Aby przećwiczyć gesty, najpierw włącz SandFly</string>
   <string name="talkback_inactive_message_image_description">Aby spróbować uzyskać opisy obrazów, włącz SandFly</string>
   <string name="talkback_inactive_close_tutorial_button">Zamknij samouczek</string>
-  <string name="wear_training_welcome_paragraph">Kiedy SandFly jest włączony, zaznaczony element na ekranie jest odczytywany na głos.\n\nPrzesunięcie palcem w prawo powoduje przejście do kolejnego elementu. Przesunięcie w lewo powoduje przejście do poprzedniego elementu.\n\nPrzesuń teraz palcem w prawo do przycisku Dalej.</string>
+  <string name="wear_training_welcome_paragraph">Kiedy SandFly jest włączony, element z fokusem jest odczytywany na głos.\n\nPrzesunięcie palcem w prawo powoduje przejście do kolejnego elementu. Przesunięcie w lewo powoduje przejście do poprzedniego elementu.\n\nPrzesuń teraz palcem w prawo do przycisku Dalej.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Przesuń %1$d palcami w górę lub w dół.</string>
   <string name="wear_training_go_back_title">Wróć</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">Aby przejść wstecz, przesuń %1$d palcami w prawo od krawędzi ekranu.</string>
@@ -1119,7 +1119,7 @@
   <string name="wear_training_typing_practice_button_content_description">Pisanie za pomocą klawiatury</string>
   <string name="wear_training_end_tutorial_title">Możesz już zacząć korzystać z SandFly</string>
   <string name="wear_new_feature_page_title">Witamy w nowej wersji SandFly</string>
-  <string name="wear_new_feature_page_content">Dodaliśmy poprawki błędów i zmiany dotyczące zaznaczania elementów</string>
+  <string name="wear_new_feature_page_content">Dodaliśmy poprawki błędów i zmieniliśmy sposób przenoszenia fokusu.</string>
   <string name="wear_new_feature_page_button_content_description">Zakończ</string>
   <string name="watch_remote_intent_success_confirmation_text">Otwarto na telefonie</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Sprawdź połączenie</string>
@@ -1179,7 +1179,7 @@
   <string name="medium_confidence_image_description">%1$s. Średnia dokładność opisu.</string>
   <string name="low_confidence_image_description">%1$s. Niska dokładność opisu.</string>
   <string name="action_activate">Aktywuj</string>
-  <string name="action_jump_focus">Przejdź, aby zaznaczyć element</string>
+  <string name="action_jump_focus">Przenieś fokus na element</string>
   <string name="screen_overview_top_images_header">Główne obrazy:</string>
   <string name="screen_overview_heres_the_elements">Oto elementy, które udało mi się znaleźć w aplikacji:</string>
   <string name="screen_overview_no_result">Nie można podsumować widoku ekranu</string>
@@ -1196,11 +1196,11 @@
   <string name="confirm_download_icon_detection_title">Automatyczne opisy ikon wymagają pobrania</string>
   <string name="confirm_download_subtitle_via_wifi">%1$d MB</string>
   <string name="confirm_download_subtitle_via_mobile_data">%1$d MB z wykorzystaniem mobilnej transmisji danych. Za transfer może zostać pobrana opłata.</string>
-  <string name="confirm_download_icon_detection_message">Gdy zaznaczysz ikonę, na przykład przycisk w aplikacji, usłyszysz jej krótki opis.\n\nObrazy są przetwarzane na Twoim urządzeniu i nigdy nie są przesyłane do Google.</string>
+  <string name="confirm_download_icon_detection_message">Gdy przeniesiesz fokus na ikonę, na przykład przycisk w aplikacji, usłyszysz jej krótki opis.\n\nObrazy są przetwarzane na Twoim urządzeniu i nigdy nie są przesyłane do Google.</string>
   <string name="confirm_download_image_description_title">Automatyczne opisy obrazów wymagają pobrania</string>
-  <string name="confirm_download_image_description_message">Gdy zaznaczysz obraz w obsługiwanej aplikacji, usłyszysz jego krótki opis</string>
+  <string name="confirm_download_image_description_message">Gdy przeniesiesz fokus na obraz w obsługiwanej aplikacji, usłyszysz jego krótki opis</string>
   <string name="confirm_download_all_image_captioning_title">Automatyczne opisy obrazów i ikon wymagają pobrania</string>
-  <string name="confirm_download_all_image_captioning_message">Gdy zaznaczysz obraz lub ikonę w obsługiwanych aplikacjach, zostanie odczytany jej opis</string>
+  <string name="confirm_download_all_image_captioning_message">Gdy przeniesiesz fokus na obraz lub ikonę w obsługiwanych aplikacjach, usłyszysz opis</string>
   <string name="confirm_download_checkbox_text">Nie pokazuj ponownie tego komunikatu</string>
   <string name="confirm_download_positive_button_text">Pobierz</string>
   <string name="confirm_download_negative_button_hint">SandFly może nadal opisywać tekst na obrazach</string>
@@ -1217,7 +1217,7 @@
   <string name="download_network_error_hint">Nie można pobrać. Sprawdź połączenie i spróbuj jeszcze raz.</string>
   <string name="switch_icon_detection_dialog_title">Automatyczne opisy ikon</string>
   <string name="switch_icon_detection_dialog_message">Otrzymuj opisy głosowe po wskazaniu ikony</string>
-  <string name="switch_image_description_dialog_message">Otrzymuj opisy głosowe po zaznaczeniu obrazu. Niektóre aplikacje mogą nie obsługiwać tej funkcji.</string>
+  <string name="switch_image_description_dialog_message">Słuchaj opisów po przeniesieniu fokusu na obraz. Niektóre aplikacje mogą nie obsługiwać tej funkcji.</string>
   <string name="switch_text_recognition_dialog_message">Odczytuj opis, gdy kursor zostanie ustawiony na obrazie zawierającym tekst</string>
   <string name="switch_auto_image_caption_dialog_subtitle">Pobrano</string>
   <string name="switch_auto_image_caption_dialog_positive_button_text">OK</string>
@@ -1292,7 +1292,7 @@
   <string name="browse_mode_off_hint">Wyłączenie trybu przeglądania</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">Inteligentny tryb przeglądania</string>
-  <string name="summary_smart_browse_mode">Automatycznie włącza lub wyłącza tryb przeglądania w zależności od zaznaczonego elementu. Powoduje to synchronizację zaznaczenia pola wpisywania z zaznaczeniem funkcji SandFly.</string>
+  <string name="summary_smart_browse_mode">Automatycznie włącza lub wyłącza tryb przeglądania zależnie od bieżącego elementu. Synchronizuje fokus wprowadzania z fokusem SandFly.</string>
   <string name="typing_echo_change_visual_feedback">Echo klawiatury fizycznej: %1$s</string>
   <string name="talkback_turn_off_title">Wyłączyć SandFly?</string>
   <string name="talkback_turn_off_button">Wyłącz</string>
@@ -1833,7 +1833,7 @@
     <string name="text_entity_code">Kody</string>
     <string name="menu_item_call_number">Zadzwoń pod <xliff:g id="number" example="020 7946 0018">%1$s</xliff:g></string>
     <string name="menu_item_copy_code">Kopiuj <xliff:g id="code" example="482916">%1$s</xliff:g></string>
-    <string name="title_pref_show_focus_indicator">Pokazuj wskaźnik zaznaczenia</string>
+    <string name="title_pref_show_focus_indicator">Pokazuj wskaźnik fokusu</string>
     <string name="title_pref_dictation_correction_prompt">Instrukcje poprawiania</string>
     <string name="title_pref_whisper_custom_model">Plik modelu</string>
     <string name="whisper_custom_model_choose">Wybierz plik modelu whisper.cpp</string>
@@ -2039,7 +2039,7 @@
         <item quantity="other">Skopiowano <xliff:g id="count" example="5">%1$d</xliff:g> elementu</item>
     </plurals>
     <string name="title_pref_volume_keys_screen_off">Skróty klawiszy głośności przy wygaszonym ekranie</string>
-    <string name="title_share_focused_image">Udostępnij obraz zaznaczonego elementu</string>
+    <string name="title_share_focused_image">Udostępnij obraz elementu z fokusem</string>
     <string name="title_share_screenshot">Udostępnij zrzut ekranu</string>
     <string name="share_image_failed">Nie udało się wykonać zrzutu ekranu</string>
     <string name="title_pref_speech_equalizer_bands">Korektor</string>
@@ -2581,8 +2581,8 @@
     <string name="title_pref_focus_text_inside_items">Przenoś fokus osobno na teksty wewnątrz elementów</string>
     <string name="focus_text_inside_items_now_on">Osobny fokus dla tekstów wewnątrz elementów włączony</string>
     <string name="focus_text_inside_items_now_off">Osobny fokus dla tekstów wewnątrz elementów wyłączony</string>
-    <string name="focus_indicator_now_on">Wskaźnik zaznaczenia włączony</string>
-    <string name="focus_indicator_now_off">Wskaźnik zaznaczenia wyłączony</string>
+    <string name="focus_indicator_now_on">Wskaźnik fokusu włączony</string>
+    <string name="focus_indicator_now_off">Wskaźnik fokusu wyłączony</string>
     <string name="title_pref_dictation_speak_text">Odczytuj podyktowany tekst</string>
     <string name="title_pref_dictation_punctuation">Automatyczna interpunkcja</string>
     <string name="title_pref_dictation_block_offensive">Blokuj obraźliwe słowa</string>
@@ -2822,9 +2822,9 @@
     <string name="voice_phrases_not_understood_listed">Dodano do listy „Niezrozumiane wypowiedzi”.</string>
     <string name="title_pref_android_gesture_navigation">Używaj gestów nawigacyjnych Androida</string>
     <string name="summary_pref_android_gesture_navigation">Przekazuje Androidowi przesunięcia od dolnej, lewej i prawej krawędzi ekranu. Wyłącza gesty krawędziowe i gesty w rogach.</string>
-    <string name="title_pref_popup_voice">Głos wyskakujących komunikatów</string>
+    <string name="title_pref_popup_voice">Głos dla wyskakujących komunikatów</string>
     <string name="title_pref_popup_over_speech">Czytaj wyskakujące komunikaty podczas mowy SandFly</string>
-    <string name="title_pref_popup_queue">Kolejkuj wyskakujące komunikaty</string>
+    <string name="title_pref_popup_queue">Odczytuj wyskakujące komunikaty po kolei</string>
     <string name="announce_caller_twice">Dwa razy</string>
     <string name="announce_caller_three_times">Trzy razy</string>
     <string name="announce_caller_four_times">Cztery razy</string>
@@ -2854,10 +2854,10 @@
     <string name="shortcut_delete_to_end_of_document">Usuń do końca dokumentu</string>
     <string name="shortcut_previous_keyboard">Poprzednia klawiatura</string>
     <string name="clipboard_history_settings">Ustawienia</string>
-    <string name="clipboard_history_max_entries">Maksymalna liczba tekstów, od 1 do <xliff:g id="max" example="5000">%1$d</xliff:g></string>
-    <string name="clipboard_history_days">Dni przechowywania</string>
+    <string name="clipboard_history_max_entries">Maksymalna liczba wpisów, od 1 do <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Liczba dni przechowywania</string>
     <string name="clipboard_history_days_unlimited">Bez limitu</string>
-    <string name="title_pref_tap_hold_time">Czas przytrzymania po naciśnięciu</string>
+    <string name="title_pref_tap_hold_time">Czas przytrzymania po stuknięciu</string>
     <string name="title_pref_speech_equalizer_output">Wyjście</string>
     <string name="speech_equalizer_output_all">Wszystkie wyjścia</string>
     <string name="speech_equalizer_output_speaker">Głośnik telefonu</string>
@@ -2867,5 +2867,50 @@
     <string name="speech_equalizer_output_in_use"><xliff:g id="output" example="Bluetooth">%1$s</xliff:g>, w użyciu</string>
     <string name="title_pref_speech_equalizer_output_separate">Osobne efekty dla tego wyjścia</string>
     <string name="document_edge_edit_no_cursor">Brak kursora w tym polu</string>
-    <string name="keycombo_record_dialog_keys">Nagrywaj Enter, Backspace i Escape</string>
+    <string name="keycombo_record_dialog_keys">Uwzględniaj Enter, Backspace i Esc w skrócie</string>
+    <string name="title_pref_caller_voice">Głos przy ogłaszaniu rozmówcy</string>
+    <string name="title_pref_caller_stream">Głośność ogłaszania rozmówcy</string>
+    <string name="caller_stream_speech">Taka sama jak głośność mowy</string>
+    <string name="title_pref_command_feedback_queue">Odczytuj wyniki poleceń po kolei</string>
+    <string name="title_pref_category_spelling">Pisownia</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Sprawdzanie pisowni</string>
+    <string name="value_spell_checker_android">Sprawdzanie pisowni w Androidzie</string>
+    <string name="value_spell_checker_dictionary">Pobrany słownik</string>
+    <string name="value_spell_checker_off">Wyłączone</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Język sprawdzania pisowni</string>
+    <string name="value_spell_language_word_list">Taki sam jak język listy słów</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Pobierz słownik</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Pobieranie słownika</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Usuń słownik</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Pobrano słownik</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Nie udało się pobrać słownika</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Usunięto słownik</string>
+    <string name="shortcut_zoom_in">Powiększ</string>
+    <string name="shortcut_zoom_out">Pomniejsz</string>
+    <string name="title_pref_one_finger_tap_time">Maksymalny czas stuknięcia jednym palcem</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Za długo trzymasz palec na ekranie przy stuknięciu. Zwiększ wartość ustawienia „<xliff:g id="setting">%1$s</xliff:g>”, aby SandFly rozpoznawał dłuższe stuknięcia.</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android anulował dotyk przed uniesieniem palca. Tak się dzieje na przykład wtedy, gdy uzna dotyk za oparcie dłoni o ekran.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android anuluje dotknięcia o dużej lub nieregularnej powierzchni. Spróbuj dotknąć ekranu mniejszą częścią palca.</string>
+    <string name="shortcut_list_gestures">Pokaż listę gestów</string>
+    <string name="shortcut_list_app_gestures">Pokaż listę gestów w tej aplikacji</string>
+    <string name="list_gestures_profile_title">Gesty w profilu „<xliff:g id="profile" example="Games">%1$s</xliff:g>”</string>
+    <string name="list_gestures_none">Brak przypisanych gestów</string>
+    <string name="list_app_gestures_none">Brak gestów przypisanych do tej aplikacji</string>
+    <string name="shortcut_toggle_explore_by_touch">Włącz lub wyłącz czytanie dotykiem</string>
+    <string name="explore_by_touch_now_on">Czytanie dotykiem włączone</string>
+    <string name="explore_by_touch_now_off">Czytanie dotykiem wyłączone. Aby je włączyć, uruchom to polecenie klawiszem albo wyłącz i włącz SandFly.</string>
+    <string name="shortcut_toggle_keep_screen_on">Włącz lub wyłącz blokadę wygaszania ekranu</string>
+    <string name="keep_screen_on_now_on">Automatyczne wygaszanie ekranu zablokowane</string>
+    <string name="keep_screen_on_now_off">Przywrócono automatyczne wygaszanie ekranu</string>
+    <string name="title_pref_volume_keys_during_calls">Polecenia klawiszy głośności podczas połączeń</string>
+    <string name="dictation_recognition_gigaam">GigaAM (rosyjski)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM wymaga pobrania modelu</string>
+    <string name="title_pref_gigaam_models">Modele GigaAM (rosyjski)</string>
+    <string name="title_pref_ai_descriptions_service">Usługa AI do opisów obrazów i ekranów</string>
+    <string name="title_pref_ai_translation_service">Usługa AI do tłumaczenia</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Model wybrany w ustawieniach usługi „<xliff:g id="service" example="Claude">%1$s</xliff:g>”</string>
+    <string name="live_recognition_torch">Latarka</string>
+    <string name="item_detail_description">Opis</string>
 </resources>

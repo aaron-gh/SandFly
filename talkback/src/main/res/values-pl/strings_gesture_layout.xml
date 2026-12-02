@@ -12,6 +12,6 @@
     <string name="speak_position_row_column">Wiersz <xliff:g id="row">%1$d</xliff:g> z <xliff:g id="row_count">%2$d</xliff:g>, kolumna <xliff:g id="column">%3$d</xliff:g> z <xliff:g id="column_count">%4$d</xliff:g></string>
     <string name="speak_position_none">Brak pozycji</string>
     <string name="gesture_layout_blackberry">Gesty BlackBerry</string>
-    <string name="gesture_layout_import_title">Zastąpić gesty?</string>
-    <string name="gesture_layout_import_message">Gesty z pliku zastępują gesty układu <xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>. Gesty, których nie ma w pliku, się nie zmieniają.</string>
+    <string name="gesture_layout_import_title">Zastąpić przypisania gestów?</string>
+    <string name="gesture_layout_import_message">Import zmieni w układzie „<xliff:g id="layout" example="SandFly gestures">%1$s</xliff:g>” tylko przypisania gestów zapisanych w pliku.</string>
 </resources>

@@ -4,13 +4,13 @@ Na ekranie **Wyświetlanie** w ustawieniach SandFly możesz zmienić obramowanie
 
 ### Zmień obramowanie fokusu {#display-focus-indicator}
 
-Wskaźnik zaznaczenia to ramka, którą SandFly rysuje wokół elementu, na którym jest fokus. Od Androida 12 znajdziesz jej ustawienia w **Wyświetlanie** > **Wskaźnik zaznaczenia**.
+Wskaźnik fokusu to ramka, którą SandFly rysuje wokół elementu, na którym jest fokus. Od Androida 12 znajdziesz jej ustawienia w **Wyświetlanie** > **Wskaźnik fokusu**.
 
-- **Pokazuj wskaźnik zaznaczenia** włącza ramkę. Opcja jest domyślnie włączona.
+- **Pokazuj wskaźnik fokusu** włącza ramkę. Opcja jest domyślnie włączona.
 - **Grube obramowanie** poszerza ramkę.
 - W ustawieniu **Kolor** wybierz **Domyślny**, **Czerwony**, **Pomarańczowy**, **Żółty**, **Zielony**, **Niebieski** lub **Szary**.
 
-Polecenie **Pokazuj wskaźnik zaznaczenia** w kategorii **SandFly** włącza lub wyłącza ramkę. Zobacz [](#commands).
+Polecenie **Pokazuj wskaźnik fokusu** w kategorii **SandFly** włącza lub wyłącza ramkę. Zobacz [](#commands).
 
 ### Wyłącz animacje {#display-animations}
 

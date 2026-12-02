@@ -330,28 +330,28 @@
         <item>dziewiętnaście|dziewiętnastu</item>
         <item>dwadzieścia|dwudziestu</item>
     </string-array>
-    <string name="voice_commands_help_user_guide">Wszystkie wyrażenia są wymienione w sekcji „Pomoc i opinie”, „Podręcznik użytkownika”, „Dodatek C: Polecenia głosowe”.</string>
+    <string name="voice_commands_help_user_guide">Wszystkie zwroty znajdziesz w dodatku C „Polecenia głosowe”. Aby go otworzyć, wybierz „Podręcznik użytkownika” w sekcji „Pomoc i opinie”.</string>
     <string name="voice_commands_help_text_field_title">Tekst w polu tekstowym</string>
-    <string name="voice_commands_help_text_field_description">Przesuwanie kursora oraz zaznaczanie, kopiowanie, wycinanie i usuwanie tekstu o wybraną liczbę słów, zdań i innych jednostek</string>
-    <string name="voice_commands_help_text_field_units">Te polecenia działają w polu tekstowym z fokusem wprowadzania. JEDNOSTKI to liczba, na przykład 3 lub pięć, i jedno z: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. JEDNOSTKA to jedno z: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
-    <string name="voice_commands_help_text_next_description">Przesuwa kursor do przodu o jednostki, na przykład „następne 3 słowa”</string>
-    <string name="voice_commands_help_text_previous_description">Przesuwa kursor wstecz o jednostki, na przykład „w lewo o pięć słów”</string>
+    <string name="voice_commands_help_text_field_description">Podaj liczbę znaków, słów, zdań lub innych jednostek, aby przesunąć kursor albo zaznaczyć, skopiować, wyciąć lub usunąć tekst</string>
+    <string name="voice_commands_help_text_field_units">Te polecenia działają w polu tekstowym z fokusem wprowadzania. Zamiast „JEDNOSTKI” powiedz liczbę i nazwę, np. „3 słowa” lub „pięć słów”. Dostępne nazwy: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. Zamiast „JEDNOSTKA” powiedz jedną z nazw z tej listy: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_next_description">Przesuwa kursor do przodu o podaną liczbę jednostek, np. gdy powiesz „następne 3 słowa”</string>
+    <string name="voice_commands_help_text_previous_description">Przesuwa kursor wstecz o podaną liczbę jednostek, np. gdy powiesz „w lewo pięć słów”</string>
     <string name="voice_commands_help_text_start_description">Przesuwa kursor na początek jednostki lub tekstu</string>
     <string name="voice_commands_help_text_end_description">Przesuwa kursor na koniec jednostki lub tekstu</string>
-    <string name="voice_commands_help_text_move_description">CEL to jedno z wyrażeń powyżej, na przykład „przesuń kursor w lewo o pięć słów” lub „przejdź na koniec wiersza”</string>
-    <string name="voice_commands_help_text_select_description">Zaznacza tekst od kursora, na przykład „zaznacz następne 2 słowa”, albo tekst w polu</string>
-    <string name="voice_commands_help_text_copy_description">Kopiuje tekst od kursora, na przykład „skopiuj poprzednie zdanie”, albo tekst w polu</string>
+    <string name="voice_commands_help_text_move_description">Zamiast „CEL” użyj jednego z powyższych zwrotów, np. „przesuń kursor w lewo pięć słów” lub „przejdź na koniec wiersza”</string>
+    <string name="voice_commands_help_text_select_description">Zaznacza tekst od pozycji kursora, np. po poleceniu „zaznacz następne 2 słowa”. Możesz też podać tekst do zaznaczenia</string>
+    <string name="voice_commands_help_text_copy_description">Kopiuje tekst od pozycji kursora, np. po poleceniu „skopiuj poprzednie zdanie”. Możesz też podać tekst do skopiowania</string>
     <string name="voice_commands_help_text_cut_description">Wycina tekst od kursora, na przykład „wytnij do końca akapitu”</string>
     <string name="voice_commands_help_text_delete_description">Usuwa tekst od kursora, na przykład „usuń ostatnie 5 słów”</string>
     <string name="voice_commands_help_type_description">Wpisuje tekst</string>
-    <string name="voice_commands_help_new_line_description">Wpisuje nowy wiersz lub wykonuje działanie pola jednowierszowego</string>
+    <string name="voice_commands_help_new_line_description">Wstawia nowy wiersz lub wykonuje czynność przypisaną do pola jednowierszowego</string>
     <string name="voice_commands_help_more_title">Aplikacje, połączenia, wiadomości i inne</string>
     <string name="voice_commands_help_more_description">Otwieranie aplikacji, uruchamianie poleceń, dzwonienie, wysyłanie wiadomości, opisywanie ekranu i łączenie poleceń</string>
     <string name="voice_commands_help_open_description">Otwiera aplikację</string>
-    <string name="voice_commands_help_run_description">Uruchamia polecenie, makro lub polecenie skryptu o tej nazwie</string>
+    <string name="voice_commands_help_run_description">Wykonuje polecenie, makro lub polecenie skryptu o podanej nazwie</string>
     <string name="voice_commands_help_tap_description">Aktywuje element na ekranie o tej nazwie</string>
-    <string name="voice_commands_help_call_description">Dzwoni do kontaktu lub na numer telefonu</string>
-    <string name="voice_commands_help_message_description">Pisze wiadomość i odczytuje ją; po odpowiedzi „tak” wiadomość zostaje wysłana</string>
+    <string name="voice_commands_help_call_description">Dzwoni do wybranego kontaktu lub pod wskazany numer</string>
+    <string name="voice_commands_help_message_description">Przygotowuje i odczytuje wiadomość. Powiedz „tak”, aby ją wysłać</string>
     <string name="voice_commands_help_describe_screen_description">Opisuje ekran</string>
     <string name="voice_commands_help_describe_image_description">Opisuje obraz z fokusem</string>
     <string name="voice_commands_help_send_image_description">Opisuje obraz z fokusem i wysyła opis jako wiadomość</string>
@@ -359,12 +359,12 @@
     <string name="voice_commands_help_send_previous_description">Wysyła wynik poprzedniego polecenia, na przykład opis</string>
     <string name="voice_commands_help_copy_result_description">Kopiuje wynik poprzedniego polecenia lub ostatnią wypowiedź</string>
     <string name="voice_commands_help_wait_description">Czeka przed następnym poleceniem</string>
-    <string name="voice_commands_help_chain">Wypowiedz kilka poleceń jedno po drugim, łącząc je jednym z: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Na przykład: „ekran główny, a następnie otwórz Wiadomości”.</string>
+    <string name="voice_commands_help_chain">Aby wykonać kilka poleceń po kolei, rozdziel je jednym z tych zwrotów: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Na przykład „ekran główny, a następnie otwórz Wiadomości”.</string>
     <string name="voice_commands_help_placeholder_target">CEL</string>
     <string name="voice_commands_help_placeholder_units">JEDNOSTKI</string>
     <string name="voice_commands_help_placeholder_unit">JEDNOSTKA</string>
-    <string name="voice_commands_help_placeholder_who">NAZWA</string>
-    <string name="voice_commands_help_placeholder_who_and_text">NAZWA WIADOMOŚĆ</string>
+    <string name="voice_commands_help_placeholder_who">KONTAKT</string>
+    <string name="voice_commands_help_placeholder_who_and_text">KONTAKT WIADOMOŚĆ</string>
     <string name="voice_commands_help_placeholder_text">TEKST</string>
     <string name="voice_commands_help_placeholder_app">APLIKACJA</string>
     <string name="voice_commands_help_placeholder_number">LICZBA</string>

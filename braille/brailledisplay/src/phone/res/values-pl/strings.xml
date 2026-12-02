@@ -64,7 +64,7 @@
   <string name="bd_braille_grade_tips">Aby szybko przełączać się między brajlem skrótowym i integralnym na monitorze brajlowskim, naciśnij spację oraz punkty 1, 2, 4 i 5.\n\nTo polecenie działa w przypadku języków umożliwiających stosowanie obydwu trybów.</string>
   <string name="bd_preference_key_bindings_title">Polecenia na monitorze brajlowskim</string>
   <string name="bd_preference_key_bindings_summary">Dowiedz się więcej o poleceniach klawiszy dotyczących monitora brajlowskiego</string>
-  <string name="bd_commands_bindings_instructions">Używaj klawiszy nawigacyjnych, aby zmieniać miejsce zaznaczenia na ekranie. Używaj klawiszy brajlowskich, aby wpisywać tekst w polu tekstowym.\n\nNiżej znajdziesz wszystkie polecenia obsługiwane przez urządzenie.</string>
+  <string name="bd_commands_bindings_instructions">Używaj klawiszy nawigacyjnych, aby przenosić fokus po ekranie. Używaj klawiszy brajlowskich, aby wpisywać tekst w polu tekstowym.\n\nNiżej znajdziesz wszystkie polecenia obsługiwane przez urządzenie.</string>
   <string name="bd_commands_bindings_category_basic_controls_title">Podstawowe funkcje sterowania</string>
   <string name="bd_commands_bindings_category_basic_controls_summary">Przesuwanie i aktywacja</string>
   <string name="bd_commands_bindings_category_navigation_title">Nawigacja</string>
@@ -200,8 +200,8 @@
   <string name="bd_cmd_nav_item_previous">Poprzedni element</string>
   <string name="bd_cmd_scroll_forward">Przewiń do przodu</string>
   <string name="bd_cmd_scroll_backward">Przewiń do tyłu</string>
-  <string name="bd_cmd_move_by_reading_granularity_or_adjust_reading_control_forward">Przenieś zaznaczenie na kolejny element lub przyspiesz działanie elementu sterującego czytaniem</string>
-  <string name="bd_cmd_move_by_reading_granularity_or_adjust_reading_control_backward">Przenieś zaznaczenie na poprzedni element lub spowolnij działanie elementu sterowania czytaniem</string>
+  <string name="bd_cmd_move_by_reading_granularity_or_adjust_reading_control_forward">Przejdź dalej według jednostki nawigacji lub zwiększ wartość opcji czytania</string>
+  <string name="bd_cmd_move_by_reading_granularity_or_adjust_reading_control_backward">Przejdź wstecz według jednostki nawigacji lub zmniejsz wartość opcji czytania</string>
   <string name="bd_cmd_nav_character_next">Następny znak</string>
   <string name="bd_cmd_nav_character_previous">Poprzedni znak</string>
   <string name="bd_cmd_nav_word_next">Następne słowo</string>
