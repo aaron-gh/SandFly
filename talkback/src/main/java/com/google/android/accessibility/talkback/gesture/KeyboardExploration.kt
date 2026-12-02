@@ -86,16 +86,19 @@ object KeyboardExploration {
       ?.let {
         return it.reportsPopup
       }
-    val versionName =
-      try {
-        context.packageManager.getPackageInfo(name, 0).versionName
-      } catch (e: PackageManager.NameNotFoundException) {
-        null
-      }
-    val reportsPopup = reportsPopupSelection(versionName)
+    val reportsPopup = reportsPopupSelection(versionName(context, name))
     versionChecks[name] = VersionCheck(reportsPopup, now)
     return reportsPopup
   }
+
+  /** The version name of the app [packageName], or null if it isn't installed. */
+  @JvmStatic
+  fun versionName(context: Context, packageName: String): String? =
+    try {
+      context.packageManager.getPackageInfo(packageName, 0).versionName
+    } catch (e: PackageManager.NameNotFoundException) {
+      null
+    }
 
   /**
    * Returns whether a Gboard [versionName], such as "18.8.0.1022711984-beta-arm64-v8a", reports the
