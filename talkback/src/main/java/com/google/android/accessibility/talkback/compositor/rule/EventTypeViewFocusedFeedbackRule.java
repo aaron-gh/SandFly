@@ -20,6 +20,7 @@ import static com.google.android.accessibility.talkback.compositor.Compositor.EV
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.talkback.compositor.OwnInputFocus;
 import com.google.android.accessibility.talkback.compositor.AccessibilityEventFeedbackUtils;
 import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
 import com.google.android.accessibility.talkback.compositor.EventFeedback;
@@ -90,6 +91,10 @@ public final class EventTypeViewFocusedFeedbackRule {
     // Accessibility focus follows input focus onto a node it can focus, and that node is spoken
     // then. Speaking it here too started it twice, the second cutting off the first.
     if (willTakeAccessibilityFocus(eventOptions.sourceNode)) {
+      return "";
+    }
+    // SandFly spoke the item as it moved its own focus there, then gave it input focus, as Tab does.
+    if (OwnInputFocus.take(eventOptions.sourceNode)) {
       return "";
     }
     return AccessibilityEventFeedbackUtils.getEventContentDescriptionOrEventAggregateText(

@@ -971,11 +971,37 @@ object TraversalTreeCache {
     return changes == 0 || changes and NODE_PRESERVING_WINDOW_CHANGES.inv() != 0
   }
 
+  // The window SandFly gave input focus to an item in, and until when, in uptime milliseconds.
+  private var ownInputFocusWindowId = -1
+  @VisibleForTesting internal var ownInputFocusUntil = 0L
+
+  // How long the app's content change for an input focus move that SandFly asked for may take.
+  private const val OWN_INPUT_FOCUS_CHANGE_MS = 300L
+
+  /**
+   * Notes that SandFly is giving input focus to an item in window [windowId]. The app redraws the
+   * item for it and reports a content change that doesn't say what changed; the order is kept
+   * through it, as through a change of text or state.
+   */
+  @JvmStatic
+  fun onOwnInputFocus(windowId: Int) {
+    ownInputFocusWindowId = windowId
+    ownInputFocusUntil = SystemClock.uptimeMillis() + OWN_INPUT_FOCUS_CHANGE_MS
+  }
+
   private fun isNonStructural(event: AccessibilityEvent): Boolean {
     if (event.eventType and STATE_EVENT_TYPES != 0) {
       return true
     }
     val changes = event.contentChangeTypes
+    if (
+      event.eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED &&
+        changes == 0 &&
+        event.windowId == ownInputFocusWindowId &&
+        SystemClock.uptimeMillis() <= ownInputFocusUntil
+    ) {
+      return true
+    }
     return event.eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED &&
       changes != 0 &&
       changes and NON_STRUCTURAL_CHANGES.inv() == 0
