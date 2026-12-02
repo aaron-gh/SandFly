@@ -491,7 +491,7 @@ class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_c
         this,
         { it.key?.startsWith("pref_menu_add_row_") == true },
       ) { row ->
-        row.performClick()
+        row.onPreferenceClickListener?.onPreferenceClick(row)
       }
     }
   }
