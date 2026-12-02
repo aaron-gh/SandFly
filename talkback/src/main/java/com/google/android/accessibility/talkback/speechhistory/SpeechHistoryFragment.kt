@@ -82,8 +82,10 @@ class SpeechHistoryFragment : NotificationCodeFragment(R.string.title_speech_his
       }
     }
     screen.action(getString(R.string.speech_history_clear)) {
-      SpeechHistory.clear()
-      rebuild()
+      confirmDeleteAll(entries.size) {
+        SpeechHistory.clear()
+        rebuild()
+      }
     }
   }
 

@@ -183,6 +183,8 @@
     <string name="script_share_failed">Could not share the script</string>
     <!-- Deletes the data a script stored. [CHAR LIMIT=40] -->
     <string name="script_clear_storage">Clear stored data</string>
+    <!-- Question before Clear stored data deletes the data a script stored. [CHAR LIMIT=NONE] -->
+    <string name="script_clear_storage_confirm">Delete the data stored by <xliff:g id="name">%1$s</xliff:g>?</string>
     <!-- Shown after a script's data is deleted. [CHAR LIMIT=NONE] -->
     <string name="script_storage_cleared">Stored data cleared</string>
     <!-- Removes a script. [CHAR LIMIT=40] -->

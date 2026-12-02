@@ -242,7 +242,7 @@ Markers keep the text of the items they mark, but not what is typed in text fiel
 
 - Double-tap a screen to list its markers, with the number and the text of each. A marker on an item without text shows its role, such as **Button**.
 - Double-tap a marker and choose **Delete marker** to delete it. **Delete marker** is also in the **Actions** of each marker.
-- **Delete all markers on this screen** deletes the markers of a screen. It is at the end of the screen's markers and in the **Actions** of each screen in the list.
+- **Delete all markers on this screen** deletes the markers of a screen, after you confirm when it has more than one. It is at the end of the screen's markers and in the **Actions** of each screen in the list.
 - **Delete all markers**, at the end of the list, deletes the markers of every screen after you confirm.
 
 The list can't be opened while the phone is locked.

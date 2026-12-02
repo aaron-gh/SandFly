@@ -134,7 +134,7 @@ Go to **Scripts** and select the script. Its page has:
 - **Commands**: the commands of the script and their gestures and keys. See [](#scripts-commands).
 - **Run earlier** and **Run later**: the order of scripts that change the same speech. App scripts run first.
 - **Log**: the output and errors of the script since SandFly started. See [](#scripts-log).
-- **Clear stored data**: deletes the data that the script saved.
+- **Clear stored data**: deletes the data that the script saved, after you confirm.
 - **Remove**: deletes the script, with its code, data and settings, after you confirm.
 
 #### View and edit the code of a script {#scripts-code}

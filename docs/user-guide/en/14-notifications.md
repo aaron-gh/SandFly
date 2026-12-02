@@ -231,7 +231,7 @@ To have the battery level said at an interval, see **Verbosity** > **Battery lev
 **Notifications** > **History** lists the last 100 notifications that arrived since SandFly started, with the time each arrived, whether it was read, why not, such as "Not read: Do Not Disturb", and what SandFly said. The history is kept in memory only.
 
 - **Keep a history**: on by default.
-- **Clear the history**
+- **Clear the history**: deletes every notification in the history, after you confirm when there is more than one.
 
 Select a notification for these actions, shown with the name of its app, such as Chat:
 

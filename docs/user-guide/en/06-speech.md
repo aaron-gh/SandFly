@@ -270,7 +270,7 @@ The screen doesn't time out while SandFly speaks, and the screen timeout starts 
 The **Speech history** command, in the **Reading** group of commands, opens a list of the last 100 texts SandFly spoke, newest first.
 
 - Choose a text for **Copy**, and for **Show all** when the list shortens the text.
-- **Clear history**, at the end of the list, removes every text.
+- **Clear history**, at the end of the list, removes every text, after you confirm when there is more than one.
 
 The history is kept in memory only, is never saved or logged, and is cleared when SandFly turns off. It doesn't include speech while a password field has focus, or speech while the list is open. Each text is kept to 2,000 characters.
 

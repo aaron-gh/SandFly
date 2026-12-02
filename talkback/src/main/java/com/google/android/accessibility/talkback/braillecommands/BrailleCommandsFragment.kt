@@ -302,9 +302,12 @@ class BrailleCommandSetFragment : BrailleCellsFragment(R.string.title_braille_co
     val packageName = packageName
     if (packageName != null) {
       screen.action(getString(R.string.app_gestures_remove_app)) {
-        val config = BrailleCommands.read(prefs)
-        BrailleCommands.write(prefs, config.copy(apps = config.apps - packageName))
-        activity?.onBackPressedDispatcher?.onBackPressed()
+        val remove: () -> Unit = {
+          val config = BrailleCommands.read(prefs)
+          BrailleCommands.write(prefs, config.copy(apps = config.apps - packageName))
+          activity?.onBackPressedDispatcher?.onBackPressed()
+        }
+        confirmDeleteAll(BrailleCommands.read(prefs).apps[packageName]?.cells?.size ?: 0, remove)
       }
     } else {
       val profile = profile
