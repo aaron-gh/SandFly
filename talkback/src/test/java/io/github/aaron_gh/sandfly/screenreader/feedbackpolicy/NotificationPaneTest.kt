@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.feedbackpolicy
+package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
 import android.os.SystemClock
-import com.google.android.accessibility.talkback.feedbackpolicy.ScreenFeedbackManager.NOTIFICATION_PANE_MS
-import com.google.android.accessibility.talkback.feedbackpolicy.ScreenFeedbackManager.followsNotification
-import com.google.android.accessibility.utils.monitor.RecentUserInput
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.ScreenFeedbackManager.NOTIFICATION_PANE_MS
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.ScreenFeedbackManager.followsNotification
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

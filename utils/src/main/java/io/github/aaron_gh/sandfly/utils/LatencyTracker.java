@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
-import com.google.android.accessibility.utils.Performance.EventData;
-import com.google.android.accessibility.utils.Performance.GestureEventData;
+import io.github.aaron_gh.sandfly.utils.Performance.EventData;
+import io.github.aaron_gh.sandfly.utils.Performance.GestureEventData;
 import java.util.concurrent.Executor;
 
 /** Interface to track various latencies. */

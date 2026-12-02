@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import androidx.annotation.BoolRes
 import androidx.annotation.IdRes
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut as Key
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut as Key
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
 
 /**
  * The commands that have their own item in a menu, built by TalkbackMenuProcessor, in the default

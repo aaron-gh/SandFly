@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement;
 
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_ACCESSIBILITY;
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT;
@@ -23,16 +23,16 @@ import android.accessibilityservice.AccessibilityService;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
-import com.google.android.accessibility.talkback.focusmanagement.record.AccessibilityFocusActionHistory;
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionRecord;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.ClassLoadingCache;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.FocusFinder;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.ClassLoadingCache;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Monitors the current accessibility-focus location, for both event-interpreters and actors. */

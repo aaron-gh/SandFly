@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
@@ -26,13 +26,13 @@ import android.view.Menu;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenu;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
-import com.google.android.accessibility.talkback.focusmanagement.SheetsGrid;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SheetsGrid;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;

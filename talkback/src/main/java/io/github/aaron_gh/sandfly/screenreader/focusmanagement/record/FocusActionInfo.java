@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement.record;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.record;
 
 import androidx.annotation.IntDef;
-import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap;
-import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction;
-import com.google.android.accessibility.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.ColumnWrap;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

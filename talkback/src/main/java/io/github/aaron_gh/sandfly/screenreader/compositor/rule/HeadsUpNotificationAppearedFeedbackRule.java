@@ -13,20 +13,20 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.rule;
+package io.github.aaron_gh.sandfly.screenreader.compositor.rule;
 
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_HEADS_UP_NOTIFICATION_APPEARED;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_HEADS_UP_NOTIFICATION_APPEARED;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH;
 
 import android.content.Context;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
-import com.google.android.accessibility.talkback.compositor.EventFeedback;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.gesture.GestureHints;
-import com.google.android.accessibility.talkback.notifications.NotificationReader;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;

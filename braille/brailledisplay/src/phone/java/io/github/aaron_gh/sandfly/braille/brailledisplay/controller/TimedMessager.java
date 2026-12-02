@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import java.util.ArrayDeque;
 
 /**

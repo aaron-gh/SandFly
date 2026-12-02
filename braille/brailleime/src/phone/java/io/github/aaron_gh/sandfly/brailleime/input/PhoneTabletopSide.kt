@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.input
+package io.github.aaron_gh.sandfly.brailleime.input
 
-import com.google.android.accessibility.brailleime.OrientationMonitor.Orientation
+import io.github.aaron_gh.sandfly.brailleime.OrientationMonitor.Orientation
 
 /**
  * Where a phone's charging port is in tabletop mode, apart from the view so it can be tested. It is

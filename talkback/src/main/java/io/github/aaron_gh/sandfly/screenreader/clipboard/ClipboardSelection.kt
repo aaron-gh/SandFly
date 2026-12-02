@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.clipboard
+package io.github.aaron_gh.sandfly.screenreader.clipboard
 
 /** The texts checked in the clipboard history's Select page, by their whole text. */
 internal class ClipboardSelection {

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.common.translate
+package io.github.aaron_gh.sandfly.braille.common.translate
 
 import android.text.InputType
 import android.text.Selection
@@ -25,13 +25,13 @@ import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedText
 import android.view.inputmethod.ExtractedTextRequest
-import com.google.android.accessibility.braille.common.ImeConnection
-import com.google.android.accessibility.braille.common.TalkBackSpeaker
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter
-import com.google.android.accessibility.braille.interfaces.BrailleWord
-import com.google.android.accessibility.braille.translate.BrailleTranslator
-import com.google.android.accessibility.braille.translate.GoogleBrailleTranslator
-import com.google.android.accessibility.braille.translate.TranslationResult
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator
+import io.github.aaron_gh.sandfly.braille.translate.GoogleBrailleTranslator
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

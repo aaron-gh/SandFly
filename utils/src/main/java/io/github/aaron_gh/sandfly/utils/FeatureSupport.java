@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import static android.content.Context.SENSOR_SERVICE;
 import static android.content.Context.VIBRATOR_SERVICE;
@@ -37,8 +37,8 @@ import android.view.InputDevice;
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Methods to check hardware and software support for operating system features. */
 public final class FeatureSupport {

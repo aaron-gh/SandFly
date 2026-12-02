@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.translation
+package io.github.aaron_gh.sandfly.screenreader.translation
 
 import android.icu.text.ListFormatter
 import android.text.SpannableString
@@ -22,19 +22,19 @@ import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.LocaleSpan
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.ClipboardHistory
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.granularediting.GranularEditing
-import com.google.android.accessibility.talkback.translation.TranslationFailure.Kind
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.Role
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.SpannableUtils
-import com.google.android.accessibility.utils.output.EmojiSpeech
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing
+import io.github.aaron_gh.sandfly.screenreader.translation.TranslationFailure.Kind
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.SpannableUtils
+import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import java.util.Locale
 
 /**

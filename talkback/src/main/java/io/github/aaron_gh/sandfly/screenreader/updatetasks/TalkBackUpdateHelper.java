@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.updatetasks;
+package io.github.aaron_gh.sandfly.screenreader.updatetasks;
 
 import android.content.SharedPreferences;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.eventprocessor.PhoneticLetterMode;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.PhoneticLetterMode;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Checks and setting changes that run each time the service starts. */
 public class TalkBackUpdateHelper {

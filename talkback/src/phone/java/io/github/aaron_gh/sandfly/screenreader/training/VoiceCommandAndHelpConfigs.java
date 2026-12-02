@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.DEFAULT_BUTTONS;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageAndContentPredicate.SUPPORT_SYSTEM_ACTIONS;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.DEFAULT_BUTTONS;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate.SUPPORT_SYSTEM_ACTIONS;
 
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingConfig;
-import com.google.android.accessibility.talkback.trainingcommon.content.VoicePhrases;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.VoicePhrases;
 import com.google.common.collect.ImmutableList;
 
 /** The {@link PageConfig} and {@link TrainingConfig} of voice command and help page. */

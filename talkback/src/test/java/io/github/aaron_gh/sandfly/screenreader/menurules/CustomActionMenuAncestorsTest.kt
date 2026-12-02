@@ -14,21 +14,21 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules
+package io.github.aaron_gh.sandfly.screenreader.menurules
 
 import android.content.Context
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
-import com.google.android.accessibility.talkback.scripting.NodeRule
-import com.google.android.accessibility.talkback.scripting.RuleAspect
-import com.google.android.accessibility.talkback.scripting.ScriptHost
-import com.google.android.accessibility.talkback.scripting.ScriptItemAction
-import com.google.android.accessibility.talkback.scripting.ScriptMenuItem
-import com.google.android.accessibility.talkback.scripting.ScriptReadingControl
-import com.google.android.accessibility.talkback.scripting.Scripts
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.scripting.NodeRule
+import io.github.aaron_gh.sandfly.screenreader.scripting.RuleAspect
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHost
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptItemAction
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptMenuItem
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptReadingControl
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before

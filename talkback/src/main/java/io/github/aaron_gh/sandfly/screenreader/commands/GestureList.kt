@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 /** What the List gestures and List gestures in this app commands show. */
 object GestureList {

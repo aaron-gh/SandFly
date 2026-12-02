@@ -1,12 +1,12 @@
-package com.google.android.accessibility.talkback.braille;
+package io.github.aaron_gh.sandfly.screenreader.braille;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityService.SoftKeyboardController;
 import android.annotation.SuppressLint;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.KeyboardUtils;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
 /** Utility class for TalkBack functions related to braille functions interaction. */

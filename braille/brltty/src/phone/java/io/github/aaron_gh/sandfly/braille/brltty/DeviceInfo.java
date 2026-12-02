@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brltty;
+package io.github.aaron_gh.sandfly.braille.brltty;
 
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableMap;

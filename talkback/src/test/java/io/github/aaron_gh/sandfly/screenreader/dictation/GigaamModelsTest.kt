@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelServer
-import com.google.android.accessibility.talkback.dictation.DictationSettings.Recognition
-import com.google.android.accessibility.talkback.dictation.WhisperModels.Engine
-import com.google.android.accessibility.talkback.dictation.WhisperModels.Model
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelServer
+import io.github.aaron_gh.sandfly.screenreader.dictation.DictationSettings.Recognition
+import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.Engine
+import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.Model
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 import org.junit.After
 import org.junit.Assert.assertEquals

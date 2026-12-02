@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import android.view.KeyEvent;
-import com.google.android.accessibility.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 
 /**
  * Receive events from a service, with the option to continue receiving them if the service is in a

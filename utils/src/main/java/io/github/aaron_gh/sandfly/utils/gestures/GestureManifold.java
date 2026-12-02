@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils.gestures;
+package io.github.aaron_gh.sandfly.utils.gestures;
 
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_SWIPE_DOWN;
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_SWIPE_LEFT;
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_SWIPE_RIGHT;
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_SWIPE_UP;
-import static com.google.android.accessibility.utils.gestures.TwoFingerSecondFingerMultiTap.ROTATE_DIRECTION_BACKWARD;
-import static com.google.android.accessibility.utils.gestures.TwoFingerSecondFingerMultiTap.ROTATE_DIRECTION_FORWARD;
+import static io.github.aaron_gh.sandfly.utils.gestures.TwoFingerSecondFingerMultiTap.ROTATE_DIRECTION_BACKWARD;
+import static io.github.aaron_gh.sandfly.utils.gestures.TwoFingerSecondFingerMultiTap.ROTATE_DIRECTION_FORWARD;
 
 import android.accessibilityservice.AccessibilityGestureEvent;
 import android.accessibilityservice.AccessibilityService;
@@ -29,9 +29,9 @@ import android.content.Context;
 import android.os.Build;
 import android.view.MotionEvent;
 import androidx.annotation.RequiresApi;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.gestures.GestureMatcher.AnalyticsEventLogger;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.gestures.GestureMatcher.AnalyticsEventLogger;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.ArrayList;

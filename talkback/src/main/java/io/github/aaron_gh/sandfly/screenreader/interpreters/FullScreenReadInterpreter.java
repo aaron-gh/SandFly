@@ -14,26 +14,26 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_CLICKED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SELECTED;
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.CONTINUOUS_READ_CONTENT_FOCUSED;
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.CONTINUOUS_READ_IGNORE;
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.CONTINUOUS_READ_INTERRUPT;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value.CONTINUOUS_READ_CONTENT_FOCUSED;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value.CONTINUOUS_READ_IGNORE;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value.CONTINUOUS_READ_INTERRUPT;
 
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.core.view.accessibility.AccessibilityEventCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Manages state related to reading the screen from top or next. */
 // TODO: Split event-interpreter from feedback-mapper.

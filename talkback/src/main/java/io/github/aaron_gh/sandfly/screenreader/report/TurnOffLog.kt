@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.report
+package io.github.aaron_gh.sandfly.screenreader.report
 
 import android.content.Context
 import android.os.Process
 import android.provider.Settings
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.migration.AppIdMove
-import com.google.android.accessibility.talkback.migration.ComponentLists
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.migration.AppIdMove
+import io.github.aaron_gh.sandfly.screenreader.migration.ComponentLists
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
 import java.text.SimpleDateFormat

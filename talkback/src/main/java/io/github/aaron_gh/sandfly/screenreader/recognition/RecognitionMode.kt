@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.ValueSteps
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.ValueSteps
 
 /** Live recognition modes, in reading control order. Each turns on and off by itself. */
 enum class RecognitionMode(

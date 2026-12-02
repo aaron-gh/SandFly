@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechdictionary
+package io.github.aaron_gh.sandfly.screenreader.speechdictionary
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.text.SpannableStringBuilder
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.notifications.Replacement
-import com.google.android.accessibility.utils.output.SpeechCleanupUtils
-import com.google.android.accessibility.utils.output.SpeechControllerImpl
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils
+import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl
 import java.util.concurrent.ConcurrentHashMap
 import java.util.regex.Matcher
 import org.json.JSONArray

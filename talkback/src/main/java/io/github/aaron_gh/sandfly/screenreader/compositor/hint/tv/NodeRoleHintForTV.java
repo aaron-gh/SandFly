@@ -13,25 +13,25 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.hint.tv;
+package io.github.aaron_gh.sandfly.screenreader.compositor.hint.tv;
 
-import static com.google.android.accessibility.talkback.compositor.CompositorUtils.PRUNE_EMPTY;
-import static com.google.android.accessibility.utils.Role.ROLE_DROP_DOWN_LIST;
-import static com.google.android.accessibility.utils.Role.ROLE_EDIT_TEXT;
-import static com.google.android.accessibility.utils.Role.ROLE_PAGER;
-import static com.google.android.accessibility.utils.Role.ROLE_SEEK_CONTROL;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils.PRUNE_EMPTY;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_DROP_DOWN_LIST;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_EDIT_TEXT;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_PAGER;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_SEEK_CONTROL;
 
 import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.CompositorUtils;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.hint.ClickableHint;
-import com.google.android.accessibility.talkback.compositor.hint.LongClickableHint;
-import com.google.android.accessibility.talkback.compositor.hint.NodeRoleHint;
-import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.hint.ClickableHint;
+import io.github.aaron_gh.sandfly.screenreader.compositor.hint.LongClickableHint;
+import io.github.aaron_gh.sandfly.screenreader.compositor.hint.NodeRoleHint;
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
 import java.util.ArrayList;
 import java.util.List;
 

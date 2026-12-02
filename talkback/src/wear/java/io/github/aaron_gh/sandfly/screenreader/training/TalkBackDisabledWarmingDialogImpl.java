@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
 import androidx.fragment.app.FragmentActivity;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivityInterfaceInjector.TalkBackDisabledWarmingDialog;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.TalkBackDisabledWarmingDialog;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import java.util.function.Consumer;
 
 /** Provides the warming dialog shown in the tutorial page on Wear when TalkBack is disabled. */

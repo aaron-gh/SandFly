@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
-import static com.google.android.accessibility.braille.common.translate.EditBufferUtils.NO_CURSOR;
+import static io.github.aaron_gh.sandfly.braille.common.translate.EditBufferUtils.NO_CURSOR;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.util.Arrays.stream;
@@ -29,13 +29,13 @@ import android.text.style.ClickableSpan;
 import android.util.Range;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.controller.DisplayInfo.Source;
-import com.google.android.accessibility.braille.brailledisplay.controller.wrapping.WrapStrategy;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.accessibility.braille.interfaces.SelectionRange;
-import com.google.android.accessibility.braille.translate.TranslationResult;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.DisplayInfo.Source;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.WrapStrategy;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.interfaces.SelectionRange;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.nio.ByteBuffer;

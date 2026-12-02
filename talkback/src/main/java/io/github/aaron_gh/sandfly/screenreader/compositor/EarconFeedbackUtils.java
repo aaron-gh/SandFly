@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
 import static android.view.View.ACCESSIBILITY_LIVE_REGION_NONE;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SELECTED;
@@ -24,10 +24,10 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RawRes;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
 import java.util.Locale;
 
 /**

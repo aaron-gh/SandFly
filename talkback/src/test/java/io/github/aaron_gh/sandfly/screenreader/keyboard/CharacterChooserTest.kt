@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.keyboard.CharacterChooser.Item
-import com.google.android.accessibility.talkback.keyboard.CharacterChooser.Kind
+import io.github.aaron_gh.sandfly.screenreader.keyboard.CharacterChooser.Item
+import io.github.aaron_gh.sandfly.screenreader.keyboard.CharacterChooser.Kind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

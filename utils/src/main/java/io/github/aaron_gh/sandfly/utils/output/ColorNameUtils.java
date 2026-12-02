@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
 
@@ -23,8 +23,8 @@ import android.text.SpannableString;
 import android.text.style.TtsSpan;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
-import com.google.android.accessibility.utils.R;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.HashMap;
 
 /**

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -23,8 +23,8 @@ import static org.junit.Assert.assertTrue;
 
 import android.os.Bundle;
 import android.speech.tts.Voice;
-import com.google.android.accessibility.utils.output.LocaleSpeechParams.Connection;
-import com.google.android.accessibility.utils.output.LocaleSpeechParams.Params;
+import io.github.aaron_gh.sandfly.utils.output.LocaleSpeechParams.Connection;
+import io.github.aaron_gh.sandfly.utils.output.LocaleSpeechParams.Params;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;

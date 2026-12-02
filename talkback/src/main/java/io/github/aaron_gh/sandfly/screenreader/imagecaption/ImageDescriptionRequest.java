@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagecaption;
+package io.github.aaron_gh.sandfly.screenreader.imagecaption;
 
-import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION;
+import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION;
 
 import android.content.Context;
 import android.graphics.Bitmap;
 import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.imagedescription.ImageDescriptionInfo;
-import com.google.android.accessibility.talkback.imagedescription.ImageDescriptionListener;
-import com.google.android.accessibility.talkback.imagedescription.ImageDescriptionProcessor;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.imagedescription.ImageDescriptionInfo;
+import io.github.aaron_gh.sandfly.screenreader.imagedescription.ImageDescriptionListener;
+import io.github.aaron_gh.sandfly.screenreader.imagedescription.ImageDescriptionProcessor;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** A {@link CaptionRequest} to describe the contents of an image on the screenshot. */
 public class ImageDescriptionRequest extends CaptionRequest implements ImageDescriptionListener {

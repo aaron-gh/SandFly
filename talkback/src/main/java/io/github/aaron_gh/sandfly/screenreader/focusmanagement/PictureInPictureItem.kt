@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
@@ -23,10 +23,10 @@ import android.graphics.Rect
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
 
 /**
  * A picture-in-picture window, such as a video playing over the home screen, is one item for

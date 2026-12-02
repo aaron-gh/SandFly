@@ -5,7 +5,7 @@
  * braille/translate/src/phone/assets/japanese-braille/LICENSE-libkuraji.
  */
 
-package com.google.android.accessibility.braille.translate.japanese
+package io.github.aaron_gh.sandfly.braille.translate.japanese
 
 import java.text.Normalizer
 

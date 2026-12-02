@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
@@ -40,27 +40,27 @@ import android.view.WindowManager.LayoutParams;
 import android.view.WindowMetrics;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.DimmingOverlayView;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Feedback.Part;
-import com.google.android.accessibility.talkback.Feedback.Speech;
-import com.google.android.accessibility.talkback.Feedback.Speech.Action;
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.compositor.Compositor;
-import com.google.android.accessibility.talkback.compositor.Compositor.Flavor;
-import com.google.android.accessibility.talkback.gesture.GestureHints;
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
-import com.google.android.accessibility.talkback.monitor.DeviceConfigurationMonitor.OnConfigurationChangedListener;
-import com.google.android.accessibility.talkback.utils.FocusIndicatorUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.monitor.ScreenMonitor;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.accessibility.utils.widget.DialogUtils;
+import io.github.aaron_gh.sandfly.screenreader.DimmingOverlayView;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Part;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.Flavor;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
+import io.github.aaron_gh.sandfly.screenreader.monitor.DeviceConfigurationMonitor.OnConfigurationChangedListener;
+import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.utils.widget.DialogUtils;
 import java.util.concurrent.TimeUnit;
 
 /** Manages UI and state related to dimming the screen */

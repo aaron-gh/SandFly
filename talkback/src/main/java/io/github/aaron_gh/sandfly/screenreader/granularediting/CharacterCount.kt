@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.granularediting
+package io.github.aaron_gh.sandfly.screenreader.granularediting
 
 import android.content.Context
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import java.text.BreakIterator
 
 /** Character count: the length of the text in an edit box, in characters and words. */

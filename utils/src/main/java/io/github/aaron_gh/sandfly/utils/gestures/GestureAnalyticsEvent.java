@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils.gestures;
+package io.github.aaron_gh.sandfly.utils.gestures;
 
 /**
  * A base class to define the common part of Gesture Analytics event. The realization of each

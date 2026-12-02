@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Utility class containing operations for networking. */
 public final class NetworkUtils {

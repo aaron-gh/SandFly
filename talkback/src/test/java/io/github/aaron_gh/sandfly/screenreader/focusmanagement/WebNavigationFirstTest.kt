@@ -14,24 +14,24 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.compositor.Compositor
-import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction
-import com.google.android.accessibility.utils.Filter
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.input.CursorGranularity
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_LEFT
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
+import io.github.aaron_gh.sandfly.utils.Filter
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_LEFT
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

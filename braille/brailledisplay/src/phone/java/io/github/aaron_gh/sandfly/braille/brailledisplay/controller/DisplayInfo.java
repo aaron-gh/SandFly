@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;

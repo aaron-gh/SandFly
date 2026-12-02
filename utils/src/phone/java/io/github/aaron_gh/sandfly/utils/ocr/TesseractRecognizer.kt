@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.ocr
+package io.github.aaron_gh.sandfly.utils.ocr
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -35,7 +35,7 @@ import kotlin.math.sqrt
 
 /**
  * Recognizes text with Tesseract, for the scripts ML Kit has no recognizer for. Runs in the `:mlkit`
- * process, through [com.google.android.accessibility.utils.mlkit.MlKitHelperService], so a crash in
+ * process, through [io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelperService], so a crash in
  * Tesseract's native code stops only that process.
  *
  * Images are recognized one at a time on one thread, which ends when idle. The loaded models stay

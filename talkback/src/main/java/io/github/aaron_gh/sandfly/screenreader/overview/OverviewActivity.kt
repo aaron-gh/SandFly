@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.overview
+package io.github.aaron_gh.sandfly.screenreader.overview
 
 import android.accessibilityservice.AccessibilityService
 import android.app.KeyguardManager
@@ -43,11 +43,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.preference.base.announce
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrants
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 
 /**

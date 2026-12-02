@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.CommandMenus
-import com.google.android.accessibility.talkback.preference.ItemOrder
-import com.google.android.accessibility.talkback.scripting.Scripts
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
+import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 import org.xmlpull.v1.XmlPullParser
 

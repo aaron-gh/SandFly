@@ -1,4 +1,4 @@
-package com.google.android.accessibility.braille.common.lib;
+package io.github.aaron_gh.sandfly.braille.common.lib;
 
 /** Interface that listens for changes. */
 public interface Receiver<R> {

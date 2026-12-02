@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.lib;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -24,7 +24,7 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.util.Log;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import java.util.List;
 
 /** Some utilities for Braille Display. */

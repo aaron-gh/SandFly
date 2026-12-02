@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
-import com.google.android.accessibility.talkback.quicksettings.Choice
-import com.google.android.accessibility.talkback.quicksettings.ChoiceState
-import com.google.android.accessibility.talkback.quicksettings.QuickControl
-import com.google.android.accessibility.talkback.quicksettings.QuickControls
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.Choice
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.ChoiceState
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickControl
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickControls
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

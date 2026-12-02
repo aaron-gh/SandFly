@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speakerphone
+package io.github.aaron_gh.sandfly.screenreader.speakerphone
 
 /**
  * Decides where call audio goes as the phone moves away from the user's ear and back. It acts only

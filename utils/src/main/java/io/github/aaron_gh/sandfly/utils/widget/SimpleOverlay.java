@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.widget;
+package io.github.aaron_gh.sandfly.utils.widget;
 
 import android.content.Context;
 import android.graphics.PixelFormat;
@@ -33,8 +33,8 @@ import android.widget.FrameLayout;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewTreeLifecycleOwner;
 import androidx.savedstate.ViewTreeSavedStateRegistryOwner;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
-import com.google.android.libraries.accessibility.utils.servicecompat.AccessibilityServiceCompat;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.servicecompat.AccessibilityServiceCompat;
 
 /** Provides a simple full-screen overlay. Behaves like a {@link android.app.Dialog} but simpler. */
 public class SimpleOverlay {

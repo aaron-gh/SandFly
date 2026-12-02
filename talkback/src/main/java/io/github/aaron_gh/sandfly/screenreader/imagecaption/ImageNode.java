@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagecaption;
+package io.github.aaron_gh.sandfly.screenreader.imagecaption;
 
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.ViewResourceName;
-import com.google.android.accessibility.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.ViewResourceName;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import com.google.auto.value.AutoValue;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.Nullable;

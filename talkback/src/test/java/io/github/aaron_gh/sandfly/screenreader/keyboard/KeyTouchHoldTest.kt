@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.os.Looper
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.tutorial.TutorialHooks
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.ServiceStateListener
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.ServiceStateListener
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals

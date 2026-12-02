@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -24,14 +24,14 @@ import android.view.View
 import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import androidx.core.content.edit
-import com.google.android.accessibility.braille.common.ImeConnection
-import com.google.android.accessibility.braille.common.TalkBackSpeaker
-import com.google.android.accessibility.braille.common.translate.EditBuffer
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -13,25 +13,25 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionIsColumnTransition;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionIsRowTransition;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionTableItemColumnIndex;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionTableItemHeadingType;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionTableItemRowIndex;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.hasBothCount;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.hasColumnCount;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.hasRowCount;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionIsColumnTransition;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionIsRowTransition;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionTableItemColumnIndex;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionTableItemHeadingType;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionTableItemRowIndex;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.hasBothCount;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.hasColumnCount;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.hasRowCount;
 
 import android.content.Context;
 import android.text.TextUtils;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.monitor.CollectionState;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;

@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivityInterfaceInjector.PageConfigMapper;
-import com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.VendorConfigReader;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.PageConfigMapper;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.VendorConfigReader;
 
 /** The implementation of {@link PageConfigMapper} for handset platform. */
 public final class PageConfigMapperImpl implements PageConfigMapper {

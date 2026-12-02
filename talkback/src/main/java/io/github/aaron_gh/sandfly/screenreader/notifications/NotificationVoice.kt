@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.output.OutputMirror
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.output.OutputMirror
 import android.content.Context
 import android.media.AudioAttributes
 import android.os.Bundle
@@ -29,14 +29,14 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import androidx.annotation.MainThread
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.monitor.OwnPlayback
-import com.google.android.accessibility.utils.output.CapturePolicy
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech
-import com.google.android.accessibility.utils.output.SpeechChunker
-import com.google.android.accessibility.utils.output.VoiceProfiles.VoiceProfile
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
+import io.github.aaron_gh.sandfly.utils.output.CapturePolicy
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.output.SpeechChunker
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Locale
 
 /**

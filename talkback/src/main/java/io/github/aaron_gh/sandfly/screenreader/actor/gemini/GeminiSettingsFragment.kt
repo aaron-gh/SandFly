@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.os.Bundle
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /** Gemini settings in Automatic descriptions: its API key and its model. */
 class GeminiSettingsFragment : TalkbackBaseFragment(R.xml.gemini_settings_preferences) {

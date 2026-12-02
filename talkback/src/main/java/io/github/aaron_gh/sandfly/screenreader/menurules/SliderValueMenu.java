@@ -14,22 +14,22 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
 import static android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS;
 
 import android.content.Context;
 import android.view.Menu;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.actor.SliderSteps;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenu;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
-import com.google.android.accessibility.talkback.dialog.SliderValueDialog;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.actor.SliderSteps;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.screenreader.dialog.SliderValueDialog;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
 import java.util.ArrayList;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;

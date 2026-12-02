@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.compose.widget
+package io.github.aaron_gh.sandfly.screenreader.compose.widget
 
 import android.content.Context
 import android.view.View
@@ -20,7 +20,7 @@ import androidx.wear.compose.material3.OpenOnPhoneDialogDefaults
 import androidx.wear.compose.material3.SuccessConfirmationDialog
 import androidx.wear.compose.material3.confirmationDialogCurvedText
 import androidx.wear.compose.material3.openOnPhoneDialogCurvedText
-import com.google.android.accessibility.material.theme.AccessibilitySuiteTheme
+import io.github.aaron_gh.sandfly.material.theme.AccessibilitySuiteTheme
 
 @JvmOverloads
 fun createSuccessConfirmationDialog(

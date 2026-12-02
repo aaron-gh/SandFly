@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.gestures
+package io.github.aaron_gh.sandfly.utils.gestures
 
 import android.accessibilityservice.AccessibilityGestureEvent
 import android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP_AND_HOLD
@@ -26,7 +26,7 @@ import android.view.MotionEvent.ACTION_POINTER_DOWN
 import android.view.MotionEvent.ACTION_POINTER_UP
 import android.view.MotionEvent.ACTION_UP
 import android.view.ViewConfiguration
-import com.google.android.accessibility.utils.gestures.GestureManifold.GestureConfigProvider
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GestureConfigProvider
 import com.google.common.collect.ImmutableList
 import java.util.concurrent.TimeUnit
 import org.junit.After

@@ -13,13 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.utils.preference;
+package io.github.aaron_gh.sandfly.utils.preference;
 
 import android.app.ActionBar;
 import android.os.Bundle;
 import androidx.fragment.app.FragmentActivity;
 import androidx.preference.PreferenceFragmentCompat;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Fragment that holds the preference user interface controls. */

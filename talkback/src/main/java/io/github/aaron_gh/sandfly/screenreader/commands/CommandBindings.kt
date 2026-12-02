@@ -14,28 +14,28 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
-import com.google.android.accessibility.talkback.gesture.QuickTasks
-import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift
-import com.google.android.accessibility.talkback.keyboard.ArrowKeyNav
-import com.google.android.accessibility.talkback.keyboard.ArrowKeys
-import com.google.android.accessibility.talkback.keyboard.KeyComboManager
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel
-import com.google.android.accessibility.talkback.preference.TalkBackPreferenceFilter
-import com.google.android.accessibility.talkback.preference.base.GestureListPreference
-import com.google.android.accessibility.talkback.scripting.ScriptInput
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
+import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
+import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav
+import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeys
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferenceFilter
+import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptInput
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /** Which gestures and keyboard shortcuts run each command, for the settings screens. */
 object CommandBindings {

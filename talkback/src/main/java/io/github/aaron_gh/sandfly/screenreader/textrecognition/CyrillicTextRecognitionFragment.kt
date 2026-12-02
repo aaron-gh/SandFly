@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.textrecognition
+package io.github.aaron_gh.sandfly.screenreader.textrecognition
 
 import android.content.Context
 import android.net.ConnectivityManager
@@ -22,12 +22,12 @@ import android.os.Bundle
 import android.text.format.Formatter
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelFiles
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.talkback.textrecognition.CyrillicTextModels.Model
-import com.google.android.accessibility.talkback.textrecognition.CyrillicTextModels.State
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelFiles
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.textrecognition.CyrillicTextModels.Model
+import io.github.aaron_gh.sandfly.screenreader.textrecognition.CyrillicTextModels.State
 import java.text.Collator
 import java.util.Locale
 

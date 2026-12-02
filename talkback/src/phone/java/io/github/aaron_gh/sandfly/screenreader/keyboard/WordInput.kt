@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -26,12 +26,12 @@ import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.keyboard.words.KeyLayout
-import com.google.android.accessibility.talkback.keyboard.words.WordLanguage
-import com.google.android.accessibility.talkback.keyboard.words.WordList
-import com.google.android.accessibility.talkback.keyboard.words.WordSuggester
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.KeyLayout
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordList
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordSuggester
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Auto-correct and word suggestions of the SandFly keyboard. The app types the letters, so the

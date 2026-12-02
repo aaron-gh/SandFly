@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 
 import android.content.Context;
@@ -22,13 +22,13 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import androidx.preference.Preference;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.utils.TalkBackSettingDialogUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkBackSettingDialogUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 
 /** Fragment to customize typing focus latency. */
 public class TypingFocusDelayPrefFragment extends TalkbackBaseFragment {

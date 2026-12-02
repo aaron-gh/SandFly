@@ -14,21 +14,21 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.analytics;
+package io.github.aaron_gh.sandfly.screenreader.analytics;
 
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import androidx.annotation.IntDef;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.PeriodicLogSender;
-import com.google.android.accessibility.talkback.TouchExplorationModeFailureReporter.State;
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping.TalkbackAction;
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
-import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut;
-import com.google.android.accessibility.talkback.selector.SelectorController;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingMetricStore.TrainingMetric;
-import com.google.android.accessibility.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.PeriodicLogSender;
+import io.github.aaron_gh.sandfly.screenreader.TouchExplorationModeFailureReporter.State;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping.TalkbackAction;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingMetricStore.TrainingMetric;
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.time.Duration;
@@ -302,7 +302,7 @@ public interface TalkBackAnalytics extends OnSharedPreferenceChangeListener {
   @Retention(RetentionPolicy.SOURCE)
   public @interface VoiceCommandTypeId {}
 
-  // LINT.ThenChange(//depot/google3/java/com/google/android/accessibility/talkback/overlay/google/analytics/proto/voice_command_enums.proto:voice_command_type)
+  // LINT.ThenChange(//depot/google3/java/io/github/aaron_gh/sandfly/screenreader/overlay/google/analytics/proto/voice_command_enums.proto:voice_command_type)
 
   /** Constants of browse mode trigger. */
   int BROWSE_MODE_TURNED_OFF_UNSPECIFIED = 0;

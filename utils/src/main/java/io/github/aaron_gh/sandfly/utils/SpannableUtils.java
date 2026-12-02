@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
-import static com.google.android.accessibility.utils.StringBuilderUtils.DEFAULT_SEPARATOR;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.DEFAULT_SEPARATOR;
 
 import android.os.LocaleList;
 import android.os.PersistableBundle;
@@ -33,7 +33,7 @@ import android.text.style.URLSpan;
 import android.util.Log;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import static android.content.res.Configuration.ORIENTATION_LANDSCAPE;
 import static android.content.res.Configuration.ORIENTATION_PORTRAIT;
 import static android.content.res.Configuration.ORIENTATION_UNDEFINED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_TEXT_TRAVERSED_AT_MOVEMENT_GRANULARITY;
-import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_TOUCH_EXPLORE;
+import static io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_TOUCH_EXPLORE;
 
 import android.annotation.SuppressLint;
 import android.os.SystemClock;
@@ -35,10 +35,10 @@ import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.UtteranceInfoCombo;
-import com.google.android.accessibility.utils.performance.AccessibilityActionDetails;
-import com.google.android.accessibility.utils.performance.AccessibilityAttributes;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.UtteranceInfoCombo;
+import io.github.aaron_gh.sandfly.utils.performance.AccessibilityActionDetails;
+import io.github.aaron_gh.sandfly.utils.performance.AccessibilityAttributes;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

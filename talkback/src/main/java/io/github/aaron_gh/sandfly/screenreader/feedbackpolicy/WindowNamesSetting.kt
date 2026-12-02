@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.feedbackpolicy
+package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
 import android.content.SharedPreferences
 import android.content.res.Resources
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.utils.VerbosityPreferences
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences
 
 /**
  * The Window names setting: whether a window's name is spoken when the window opens and when focus

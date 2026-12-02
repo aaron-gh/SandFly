@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor
+package io.github.aaron_gh.sandfly.screenreader.compositor
 
 import android.content.SharedPreferences
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Role
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Role
 
 /**
  * The item types of Verbosity > Item types to speak. Speak item type leaves out the type of an

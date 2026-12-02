@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform;
 
-import com.google.android.accessibility.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
 
 /**
  * The display that a {@link Controller} drives. {@link Displayer} implements it for displays

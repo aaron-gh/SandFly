@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.graphics.Rect
 import android.os.SystemClock
@@ -23,12 +23,12 @@ import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Filter
-import com.google.android.accessibility.utils.Role
-import com.google.android.accessibility.utils.traversal.TraversalStrategy
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Filter
+import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Items under the finger in app windows whose hover events find nothing, found from the window's

@@ -15,7 +15,7 @@
  */
 @file:Suppress("PackageName")
 
-package com.google.android.accessibility.talkback.preference.base
+package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.app.Activity
 import android.content.Intent
@@ -23,10 +23,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import com.google.android.accessibility.material.theme.AccessibilitySuiteTheme
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.compose.screen.WearQrCodeScreen
-import com.google.android.accessibility.talkback.compose.viewmodel.WearQrCodeViewModel
+import io.github.aaron_gh.sandfly.material.theme.AccessibilitySuiteTheme
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.compose.screen.WearQrCodeScreen
+import io.github.aaron_gh.sandfly.screenreader.compose.viewmodel.WearQrCodeViewModel
 
 /** A fragment in compliance with wear material style to show qr code. */
 class WearQrCodeActivity : ComponentActivity() {

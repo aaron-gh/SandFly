@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.text.InputType
 import android.view.WindowManager
@@ -23,8 +23,8 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
 /** The places to find scripts that the user has added, and a way to add another. */
 open class ScriptSourcesFragment : ScriptScreenFragment() {

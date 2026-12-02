@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagecaption;
+package io.github.aaron_gh.sandfly.screenreader.imagecaption;
 
 import static android.view.View.GONE;
-import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionConstants.FeatureSwitchDialogResources.IMAGE_DESCRIPTION_AICORE_SCOPE;
-import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionConstants.TYPE_DETAILED_DESCRIPTION;
+import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.FeatureSwitchDialogResources.IMAGE_DESCRIPTION_AICORE_SCOPE;
+import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.TYPE_DETAILED_DESCRIPTION;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -33,13 +33,13 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.DimScreenActor;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiFunctionUtils;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionConstants.FeatureSwitchDialogResources;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiFunctionUtils;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.FeatureSwitchDialogResources;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** A dialog to enable or disable an image captioning feature. */
 public class FeatureSwitchDialog extends BaseDialog {

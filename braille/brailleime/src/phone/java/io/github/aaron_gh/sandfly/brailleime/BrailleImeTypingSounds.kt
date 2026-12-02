@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
 import android.content.Context
-import com.google.android.accessibility.braille.common.BrailleUserPreferences
-import com.google.android.accessibility.braille.common.R
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences
+import io.github.aaron_gh.sandfly.braille.common.R
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
  * Plays the braille keyboard's typing sounds, when the user turns on typing sounds: one for a

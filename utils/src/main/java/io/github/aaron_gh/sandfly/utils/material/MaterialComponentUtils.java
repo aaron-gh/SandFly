@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.material;
+package io.github.aaron_gh.sandfly.utils.material;
 
 import android.content.Context;
 import androidx.appcompat.app.AlertDialog;
 import android.widget.Button;
 import androidx.annotation.StyleRes;
-import com.google.android.accessibility.utils.R;
+import io.github.aaron_gh.sandfly.utils.R;
 
 /** Utility class for Material component */
 public class MaterialComponentUtils {

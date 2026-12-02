@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate
+package io.github.aaron_gh.sandfly.braille.translate
 
-import com.google.android.accessibility.braille.interfaces.BrailleWord
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test

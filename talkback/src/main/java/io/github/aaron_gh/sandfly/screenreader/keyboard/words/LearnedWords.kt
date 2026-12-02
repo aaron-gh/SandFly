@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.keyboard.words
+package io.github.aaron_gh.sandfly.screenreader.keyboard.words
 
 /**
  * The words of one language that the user typed: how often each word of the list was used, so

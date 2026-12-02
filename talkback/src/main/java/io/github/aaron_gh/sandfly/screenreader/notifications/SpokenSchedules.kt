@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -32,11 +32,11 @@ import android.os.SystemClock
 import android.text.format.DateFormat
 import androidx.annotation.MainThread
 import androidx.core.content.ContextCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.compositor.rule.EventTypeNotificationStateChangedFeedbackRule
-import com.google.android.accessibility.talkback.notificationlist.NotificationListService
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeNotificationStateChangedFeedbackRule
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Calendar
 import java.util.Date
 import java.util.TimeZone

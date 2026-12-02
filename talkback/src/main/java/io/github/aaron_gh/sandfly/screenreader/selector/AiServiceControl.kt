@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.AiProvider
-import com.google.android.accessibility.utils.ValueSteps
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
+import io.github.aaron_gh.sandfly.utils.ValueSteps
 
 /**
  * Switches the AI service in use, as AI services > AI service does, for the AI service reading

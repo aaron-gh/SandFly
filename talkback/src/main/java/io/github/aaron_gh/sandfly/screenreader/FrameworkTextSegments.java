@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import java.text.BreakIterator;
@@ -25,7 +25,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * The segments that Android's views move over by character, word and paragraph for {@code
  * ACTION_NEXT_AT_MOVEMENT_GRANULARITY} and {@code ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY}, by the
  * rules of {@code android.view.AccessibilityIterators}, which View, TextView and Jetpack Compose
- * use. Unlike {@link com.google.android.accessibility.utils.input.GranularityIterator}, a word is
+ * use. Unlike {@link io.github.aaron_gh.sandfly.utils.input.GranularityIterator}, a word is
  * letters and digits only, as in Android, so emoji are not words.
  */
 final class FrameworkTextSegments {

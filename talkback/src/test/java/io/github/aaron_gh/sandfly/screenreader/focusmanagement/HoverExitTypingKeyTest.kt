@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
-import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.typesOnHoverExit
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.typesOnHoverExit
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

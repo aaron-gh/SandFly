@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import android.os.Bundle;
 import android.os.Handler;
@@ -7,8 +7,8 @@ import android.text.TextUtils;
 import android.text.style.TtsSpan;
 import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.utils.Logger;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.Logger;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.io.File;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

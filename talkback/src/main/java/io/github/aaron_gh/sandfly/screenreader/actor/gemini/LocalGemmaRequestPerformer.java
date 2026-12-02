@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager;
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage;
-import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;

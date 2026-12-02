@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.luamemory
+package io.github.aaron_gh.sandfly.luamemory
 
 /**
  * A memory budget for a Lua state, enforced by its allocator: an allocation past the budget fails

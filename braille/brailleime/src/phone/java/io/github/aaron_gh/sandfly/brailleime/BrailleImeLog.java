@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
-import com.google.android.accessibility.braille.common.BrailleLog;
+import io.github.aaron_gh.sandfly.braille.common.BrailleLog;
 
 /** Log handler which unifies logging under a single, BrailleIme-specific tag. */
 public class BrailleImeLog {

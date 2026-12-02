@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.directtouch
+package io.github.aaron_gh.sandfly.screenreader.directtouch
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
@@ -38,13 +38,13 @@ import android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_REMOVED
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration
-import com.google.android.accessibility.talkback.focusmanagement.LiftCancelStrip
-import com.google.android.accessibility.utils.input.WindowEventInterpreter
-import com.google.android.accessibility.utils.monitor.DisplayMonitor
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.LiftCancelStrip
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter
+import io.github.aaron_gh.sandfly.utils.monitor.DisplayMonitor
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Before

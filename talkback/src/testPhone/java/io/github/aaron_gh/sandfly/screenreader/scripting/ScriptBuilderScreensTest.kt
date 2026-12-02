@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Intent
 import android.os.Bundle
@@ -28,9 +28,9 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -66,7 +66,7 @@ class ScriptBuilderScreensTest {
       Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent).setup().get()
     activities += activity
     idle()
-    return activity.supportFragmentManager.findFragmentById(com.google.android.accessibility.utils.R.id.preference_root)
+    return activity.supportFragmentManager.findFragmentById(io.github.aaron_gh.sandfly.utils.R.id.preference_root)
       as PreferenceFragmentCompat
   }
 
@@ -81,7 +81,7 @@ class ScriptBuilderScreensTest {
   private fun current(): PreferenceFragmentCompat {
     val activity = activities.last() as androidx.fragment.app.FragmentActivity
     idle()
-    return activity.supportFragmentManager.findFragmentById(com.google.android.accessibility.utils.R.id.preference_root)
+    return activity.supportFragmentManager.findFragmentById(io.github.aaron_gh.sandfly.utils.R.id.preference_root)
       as PreferenceFragmentCompat
   }
 
@@ -187,7 +187,7 @@ class ScriptBuilderScreensTest {
   fun everyBuilderScreenShowsAFullDraft() {
     val store = ScriptStore.get(context)
     val draft = ScriptBuilder.draft(store, id)!!
-    val macro = org.json.JSONObject(BuiltScriptMacros.macroJson(com.google.android.accessibility.talkback.macros.Macros.Macro("m", "", emptyList())))
+    val macro = org.json.JSONObject(BuiltScriptMacros.macroJson(io.github.aaron_gh.sandfly.screenreader.macros.Macros.Macro("m", "", emptyList())))
     draft
       .put("settings", org.json.JSONArray().put(org.json.JSONObject().put("key", "s1").put("type", "list").put("title", "Mode").put("options", org.json.JSONArray().put("a").put("b"))))
       .put("commands", org.json.JSONArray().put(org.json.JSONObject().put("id", "c1").put("title", "Go").put("gesture", "swipeUpThenRight").put("macro", macro)))
@@ -256,7 +256,7 @@ class ScriptBuilderScreensTest {
 
   @Test
   fun inspectedRows_makeOneItemWithActionsAndChooseWhatIsRead() {
-    com.google.android.accessibility.utils.SharedPreferencesUtils.getSharedPreferences(context)
+    io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils.getSharedPreferences(context)
       .edit()
       .putString("item_inspector_last_sample", ItemPatternTest.friends.toString())
       .commit()

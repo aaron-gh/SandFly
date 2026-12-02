@@ -14,24 +14,24 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
 
 import android.content.Context;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction;
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.WindowUtils;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SearchDirection;
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.WindowUtils;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirection;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Event-interpreter for directional navigation. */
 public class DirectionNavigationInterpreter implements AccessibilityEventListener {

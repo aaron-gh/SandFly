@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.gestures;
+package io.github.aaron_gh.sandfly.utils.gestures;
 
 import android.graphics.PointF;
 import android.view.MotionEvent;

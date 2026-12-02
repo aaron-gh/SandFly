@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.view.KeyEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.actor.FocusActor
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.WebInterfaceUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.actor.FocusActor
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Gives input focus to the item with accessibility focus before a navigation key goes to the app,

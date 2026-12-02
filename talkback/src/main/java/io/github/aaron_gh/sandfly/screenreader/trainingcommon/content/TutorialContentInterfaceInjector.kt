@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.content
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content
 
 import android.content.Context
 import android.view.View
@@ -22,9 +22,9 @@ import android.view.View.OnClickListener
 import androidx.annotation.ArrayRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.training.content.TutorialContentManagerImpl
-import com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig
+import io.github.aaron_gh.sandfly.screenreader.training.content.TutorialContentManagerImpl
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig
 
 class TutorialContentInterfaceInjector
 private constructor(private val tutorialContentSupplier: TutorialContentSupplier) {

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
-import com.google.android.accessibility.talkback.directtouch.FakeSharedPreferences
+import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals

@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.TRAINING_BUTTON_NEXT;
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.TRAINING_BUTTON_PREVIOUS;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_BUTTON_NEXT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_BUTTON_PREVIOUS;
 
 import android.content.Context;
 import android.util.Pair;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.NavigationListener;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.NavigationListener;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Arrays;

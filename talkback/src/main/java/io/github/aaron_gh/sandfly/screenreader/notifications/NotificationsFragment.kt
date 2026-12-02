@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.os.Bundle
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
 
 /** Settings > Notifications: how SandFly reads notifications, and SandFly's notification list. */
 class NotificationsFragment : TalkbackBaseFragment(R.xml.notification_preferences) {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.ocr
+package io.github.aaron_gh.sandfly.utils.ocr
 
 import android.content.ComponentName
 import android.content.Context
@@ -24,11 +24,11 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Message
 import android.os.Messenger
-import com.google.android.accessibility.utils.mlkit.MlKitHelper
-import com.google.android.accessibility.utils.mlkit.MlKitHelperService
-import com.google.android.accessibility.utils.mlkit.MlKitProtocol
-import com.google.android.accessibility.utils.mlkit.MlKitProtocolTest
-import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer.Script
+import io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelper
+import io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelperService
+import io.github.aaron_gh.sandfly.utils.mlkit.MlKitProtocol
+import io.github.aaron_gh.sandfly.utils.mlkit.MlKitProtocolTest
+import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer.Script
 import com.google.mlkit.common.MlKitException
 import java.util.Locale
 import java.util.concurrent.Executor

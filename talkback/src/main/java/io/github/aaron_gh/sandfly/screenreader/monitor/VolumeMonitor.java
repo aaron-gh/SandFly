@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor;
+package io.github.aaron_gh.sandfly.screenreader.monitor;
 
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
-import static com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE;
-import static com.google.android.accessibility.utils.output.FeedbackItem.FLAG_SOURCE_IS_VOLUME_CONTROL;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE;
+import static io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_SOURCE_IS_VOLUME_CONTROL;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -32,24 +32,24 @@ import android.util.SparseIntArray;
 import android.util.SparseLongArray;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Feedback.Part;
-import com.google.android.accessibility.talkback.Feedback.Speech;
-import com.google.android.accessibility.talkback.Feedback.Speech.Action;
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.report.VolumeKeyLog;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.broadcast.SameThreadBroadcastReceiver;
-import com.google.android.accessibility.utils.compat.media.AudioManagerCompatUtils;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Part;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.broadcast.SameThreadBroadcastReceiver;
+import io.github.aaron_gh.sandfly.utils.compat.media.AudioManagerCompatUtils;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;

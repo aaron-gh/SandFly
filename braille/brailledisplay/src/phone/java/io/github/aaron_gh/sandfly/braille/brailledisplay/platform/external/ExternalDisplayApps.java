@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.external;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -26,7 +26,7 @@ import android.content.pm.ServiceInfo;
 import android.content.pm.Signature;
 import android.content.pm.SigningInfo;
 import android.os.Build;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;

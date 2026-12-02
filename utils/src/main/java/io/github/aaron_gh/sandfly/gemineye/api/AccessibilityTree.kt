@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.gemineye.api
+package io.github.aaron_gh.sandfly.gemineye.api
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.protobuf.ByteString

@@ -1,5 +1,5 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.Context
 import android.text.SpannableString
@@ -7,13 +7,13 @@ import android.text.Spanned
 import android.text.style.URLSpan
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
-import com.google.android.accessibility.talkback.macros.Macros
-import com.google.android.accessibility.talkback.menurules.NodeMenuRuleCreator
-import com.google.android.accessibility.talkback.menurules.NodeMenuRuleCreator.MenuRules
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleCreator
+import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleCreator.MenuRules
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

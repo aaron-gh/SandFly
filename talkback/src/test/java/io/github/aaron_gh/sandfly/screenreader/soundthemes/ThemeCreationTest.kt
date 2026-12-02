@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.content.Context
 import java.io.ByteArrayOutputStream
@@ -75,14 +75,14 @@ class ThemeCreationTest {
     assertFalse(java.io.File(storage.dataDir, "shared_prefs/${SoundThemes.draftPreferencesName(draft.id)}.xml").exists())
     val activePrefs = context.getSharedPreferences("activate-controls", Context.MODE_PRIVATE)
     SoundThemes.activate(context, activePrefs, saved.id)
-    assertTrue(com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings.isOn(activePrefs))
+    assertTrue(io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings.isOn(activePrefs))
   }
 
   @Test fun explicitControlSoundChoiceIsSaved() {
     val draft = SoundThemes.createDraft(context, SoundThemeManifest("Explicit"))
     val prefs = context.getSharedPreferences("explicit-controls", Context.MODE_PRIVATE)
     prefs.edit().putString(SoundThemes.PREF_ACTIVE, draft.id)
-      .putBoolean(com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings.PREF_ON, false).commit()
+      .putBoolean(io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings.PREF_ON, false).commit()
     SoundThemes.saveSettings(context, prefs)
     assertEquals(false, SoundThemes.theme(context, draft.id)!!.manifest.controlSounds)
   }

@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.input;
+package io.github.aaron_gh.sandfly.utils.input;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.R;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import java.util.Arrays;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;

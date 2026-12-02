@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainer
+package io.github.aaron_gh.sandfly.screenreader.trainer
 
 import android.view.MotionEvent
 import android.view.MotionEvent.ACTION_CANCEL

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.report
+package io.github.aaron_gh.sandfly.screenreader.report
 
 import android.content.Context
 import android.os.Handler
@@ -24,8 +24,8 @@ import android.os.PowerManager
 import android.os.Process
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -52,7 +52,7 @@ object StallLog {
   @VisibleForTesting internal const val MAX_RECORDS = 3
   /** A stall older than this is left out of reports. */
   private const val MAX_AGE_MS = 7L * 24 * 60 * 60 * 1000
-  private const val APP_PACKAGE_PREFIX = "com.google.android.accessibility"
+  private const val APP_PACKAGE_PREFIX = "io.github.aaron_gh.sandfly"
 
   private var thread: HandlerThread? = null
   private var watcher: Handler? = null

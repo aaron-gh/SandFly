@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.quicksettings
+package io.github.aaron_gh.sandfly.screenreader.quicksettings
 
 import android.os.Build
 import kotlin.math.roundToInt

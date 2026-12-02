@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.content.Context
-import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerStore
-import com.google.android.accessibility.talkback.quicksettings.SystemTiles
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerStore
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.SystemTiles
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

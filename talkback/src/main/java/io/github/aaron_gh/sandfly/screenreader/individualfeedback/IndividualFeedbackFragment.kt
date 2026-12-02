@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.individualfeedback
+package io.github.aaron_gh.sandfly.screenreader.individualfeedback
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -25,15 +25,15 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import androidx.core.view.accessibility.AccessibilityViewCommand
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
-import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
-import com.google.android.accessibility.talkback.soundthemes.SoundThemes
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.HapticPatternParser
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.HapticPatternParser
 
 /**
  * A switch for each sound and each vibration. Each switch has a Preview action, which screen reader

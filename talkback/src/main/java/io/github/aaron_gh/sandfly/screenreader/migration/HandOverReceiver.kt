@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.migration
+package io.github.aaron_gh.sandfly.screenreader.migration
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Turns Backtalk Aaron off when SandFly says it is on, so two screen readers never speak at once.

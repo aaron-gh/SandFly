@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagecaption;
+package io.github.aaron_gh.sandfly.screenreader.imagecaption;
 
 /** Sets {@link ScreenshotCaptureRequest}'s package-private test values from other packages. */
 public final class ScreenshotCaptureRequestAccess {

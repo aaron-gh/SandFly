@@ -1,15 +1,15 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
-import com.google.android.accessibility.utils.Filter
-import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
+import io.github.aaron_gh.sandfly.utils.Filter
+import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
 
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.icu.text.NumberFormat;
@@ -25,13 +25,13 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreference;
-import com.google.android.accessibility.braille.brailledisplay.FeatureFlagReader;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 import java.util.Locale;
 
 /** Activity displays all braille display advanced settings preferences. */

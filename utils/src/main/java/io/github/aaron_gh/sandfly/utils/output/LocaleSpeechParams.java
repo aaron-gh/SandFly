@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import android.os.Bundle;
 import android.speech.tts.Voice;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;

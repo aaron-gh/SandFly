@@ -1,9 +1,9 @@
 /* Copyright 2026 Backtalk contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.annotation.SuppressLint
 import android.view.MenuItem
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
 
 /** Keeps legacy Back keys and Navigate up on the draft fragment's confirmation path. */
 class ThemeDraftActivity : TalkBackPreferencesActivity.TalkBackSubSettings() {

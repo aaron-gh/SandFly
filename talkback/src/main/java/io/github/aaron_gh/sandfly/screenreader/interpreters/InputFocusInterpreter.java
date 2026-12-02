@@ -14,29 +14,29 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT;
 
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.actor.AutoScrollActor;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForScreenStateChange;
-import com.google.android.accessibility.talkback.focusmanagement.LiftToActivate;
-import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenState;
-import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor.ScreenStateChangeListener;
-import com.google.android.accessibility.talkback.overview.SplitScreen;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
-import com.google.android.accessibility.utils.FocusFinder;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.Role.RoleName;
-import com.google.android.accessibility.utils.output.ScrollActionRecord;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.actor.AutoScrollActor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForScreenStateChange;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.LiftToActivate;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor.ScreenStateChangeListener;
+import io.github.aaron_gh.sandfly.screenreader.overview.SplitScreen;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.Role.RoleName;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**

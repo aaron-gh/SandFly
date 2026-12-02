@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import kotlin.math.max
 
@@ -94,7 +94,7 @@ object MacroRecording {
   /** A SandFly command, such as Back. */
   data class Command(override val time: Long, override val pkg: String?, val value: String) : Action()
 
-  /** An app opened, by its [OpenAppActions][com.google.android.accessibility.talkback.gesture.OpenAppActions] value. */
+  /** An app opened, by its [OpenAppActions][io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions] value. */
   data class AppOpened(override val time: Long, override val pkg: String?, val value: String) : Action()
 
   /** The key of a label and the field it is looked for in, in [Press.shownAfter]. */

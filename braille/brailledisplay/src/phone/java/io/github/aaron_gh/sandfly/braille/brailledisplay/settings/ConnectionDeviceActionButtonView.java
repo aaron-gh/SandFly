@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import com.google.android.accessibility.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 import java.util.List;
 
 /** View with actionable buttons. */

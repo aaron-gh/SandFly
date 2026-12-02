@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
-import com.google.android.accessibility.utils.output.LanguageSwitch.Run;
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch.Run;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback
+package io.github.aaron_gh.sandfly.screenreader
 
 /**
  * Reloads the screen reader's settings for preference changes without reloading once per change.

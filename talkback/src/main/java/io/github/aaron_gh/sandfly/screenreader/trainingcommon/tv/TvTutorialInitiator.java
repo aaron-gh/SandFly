@@ -14,23 +14,23 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.tv;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv;
 
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_BACK;
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_EXIT;
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_NEXT;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_TV_OVERVIEW;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_TV_REMOTE;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_TV_SHORTCUT;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_TV_VENDOR;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_BACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_EXIT;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_NEXT;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_TV_OVERVIEW;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_TV_REMOTE;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_TV_SHORTCUT;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_TV_VENDOR;
 
 import android.content.Context;
 import android.os.Build;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingConfig;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

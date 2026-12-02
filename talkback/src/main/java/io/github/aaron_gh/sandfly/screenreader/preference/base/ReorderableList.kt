@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base
+package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
@@ -24,7 +24,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 fun setMoveActions(row: View, index: Int, count: Int, move: (offset: Int) -> Boolean) {
   setMoveAction(row, R.id.accessibility_custom_action_0, R.string.action_move_up, index > 0) {

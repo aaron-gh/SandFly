@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.content.BroadcastReceiver
@@ -25,10 +25,10 @@ import android.os.PowerManager
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.content.ContextCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.brailleime.keyboardview.AccessibilityOverlayKeyboardView
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.brailleime.keyboardview.AccessibilityOverlayKeyboardView
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Runs the script engine only while there is something for it to do. The native library, the

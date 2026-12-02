@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.coordinate
+package io.github.aaron_gh.sandfly.utils.coordinate
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.MagnificationConfig
@@ -6,7 +6,7 @@ import android.graphics.Point
 import android.graphics.Rect
 import android.os.Build
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.utils.coordinate.Util.getDisplaySizeRect
+import io.github.aaron_gh.sandfly.utils.coordinate.Util.getDisplaySizeRect
 
 /**
  * Metadata for magnification coordinate calculations. All coordinates are in pixel.

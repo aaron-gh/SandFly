@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.net.Uri
 import java.io.File

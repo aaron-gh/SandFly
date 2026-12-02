@@ -14,24 +14,24 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.util.Base64
 import android.util.Log
-import com.google.android.accessibility.gemineye.api.AccessibilityTree
-import com.google.android.accessibility.gemineye.screenoverview.json.MessageType
-import com.google.android.accessibility.gemineye.screenoverview.json.ParseException
-import com.google.android.accessibility.gemineye.screenoverview.json.Parser
-import com.google.android.accessibility.gemineye.screenoverview.json.ScreenOverview
-import com.google.android.accessibility.gemineye.screenoverview.json.ScreenQueryAnswer
-import com.google.android.accessibility.talkback.BuildConfig
-import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.GeminiResponse
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason
-import com.google.android.accessibility.talkback.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation
-import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse
-import com.google.android.accessibility.talkback.actor.gemini.screenqa.ScreenTree
+import io.github.aaron_gh.sandfly.gemineye.api.AccessibilityTree
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.MessageType
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ParseException
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.Parser
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ScreenOverview
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ScreenQueryAnswer
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils.GeminiResponse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelTranslation
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.ScreenTree
 import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject

@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
-import com.google.android.accessibility.talkback.report.AiResponseReport
+import io.github.aaron_gh.sandfly.screenreader.report.AiResponseReport
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import com.google.android.accessibility.talkback.R
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
 import okhttp3.Request

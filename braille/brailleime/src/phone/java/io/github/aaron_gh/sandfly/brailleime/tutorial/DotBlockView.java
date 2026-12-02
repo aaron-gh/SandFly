@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.tutorial;
+package io.github.aaron_gh.sandfly.brailleime.tutorial;
 
-import static com.google.android.accessibility.brailleime.input.BrailleInputPlane.NUMBER_OF_COLUMNS_SCREEN_AWAY;
-import static com.google.android.accessibility.brailleime.input.BrailleInputPlane.NUMBER_OF_ROWS_TABLETOP;
-import static com.google.android.accessibility.brailleime.tutorial.TutorialView.ROTATION_270;
+import static io.github.aaron_gh.sandfly.brailleime.input.BrailleInputPlane.NUMBER_OF_COLUMNS_SCREEN_AWAY;
+import static io.github.aaron_gh.sandfly.brailleime.input.BrailleInputPlane.NUMBER_OF_ROWS_TABLETOP;
+import static io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.ROTATION_270;
 
 import android.content.Context;
 import android.content.res.Configuration;
@@ -29,10 +29,10 @@ import android.graphics.Paint.Style;
 import android.graphics.Path;
 import android.util.Size;
 import android.view.View;
-import com.google.android.accessibility.braille.common.BrailleUtils;
-import com.google.android.accessibility.brailleime.BrailleIme.OrientationSensitive;
-import com.google.android.accessibility.brailleime.BrailleInputOptions;
-import com.google.android.accessibility.brailleime.R;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUtils;
+import io.github.aaron_gh.sandfly.brailleime.BrailleIme.OrientationSensitive;
+import io.github.aaron_gh.sandfly.brailleime.BrailleInputOptions;
+import io.github.aaron_gh.sandfly.brailleime.R;
 
 /** View that draws yellow rectangles to separate braille dots. */
 class DotBlockView extends View implements OrientationSensitive {

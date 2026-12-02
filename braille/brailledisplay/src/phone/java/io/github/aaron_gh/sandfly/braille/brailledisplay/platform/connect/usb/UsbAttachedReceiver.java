@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.usb;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.usb;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
 import android.os.Bundle;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
-import com.google.android.accessibility.braille.common.lib.ActionReceiver;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
+import io.github.aaron_gh.sandfly.braille.common.lib.ActionReceiver;
 
 /** Detects usb attach/detach events. */
 public class UsbAttachedReceiver

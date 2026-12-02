@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -23,8 +23,8 @@ import static org.junit.Assert.assertTrue;
 import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.R;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.R;
 import java.util.List;
 import java.util.Locale;
 import org.junit.After;

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
-import com.google.android.accessibility.talkback.keyboard.DoublePressCharacters.Entry
+import io.github.aaron_gh.sandfly.screenreader.keyboard.DoublePressCharacters.Entry
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

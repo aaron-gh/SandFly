@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
 import android.accessibilityservice.AccessibilityService;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.compositor.NodeMenuProvider;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenu;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
-import com.google.android.accessibility.talkback.contextmenu.ListSubMenu;
-import com.google.android.accessibility.talkback.menurules.NodeMenuRuleCreator.MenuRules;
+import io.github.aaron_gh.sandfly.screenreader.compositor.NodeMenuProvider;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListSubMenu;
+import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleCreator.MenuRules;
 import java.util.ArrayList;
 import java.util.List;
 

@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector;
+package io.github.aaron_gh.sandfly.screenreader.selector;
 
-import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.GRANULARITY_TYPO;
+import static io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.GRANULARITY_TYPO;
 
 import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
-import com.google.android.accessibility.talkback.selector.SelectorController.ContextualSetting;
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.ContextualSetting;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting;
 
 /** Contextual setting for adjustable widgets, like a TimePicker or SeekBar. */
 public class TypoGranularity implements ContextualSetting {

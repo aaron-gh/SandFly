@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay;
+package io.github.aaron_gh.sandfly.braille.brailledisplay;
 
 import android.accessibilityservice.AccessibilityService;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForTalkBack;
-import com.google.android.accessibility.braille.interfaces.BrailleImeForBrailleDisplay;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleCommon;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForTalkBack;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleDisplay;
 
 /** Stub class for the build that doesn't include Braille display. */
 public class BrailleDisplay implements BrailleDisplayForTalkBack, BrailleDisplayForBrailleIme {

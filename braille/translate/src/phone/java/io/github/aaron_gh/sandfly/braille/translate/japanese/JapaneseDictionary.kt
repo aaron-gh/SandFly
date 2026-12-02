@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate.japanese
+package io.github.aaron_gh.sandfly.braille.translate.japanese
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection

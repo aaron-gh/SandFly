@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent
@@ -22,11 +22,11 @@ import android.content.Intent
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.utils.preference.PreferencesActivity.FRAGMENT_NAME
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME
 
 /** A quick settings tile that opens Notifications > History. */
-class NotificationHistoryTileService : TileService() {
+open class NotificationHistoryTileService : TileService() {
   override fun onStartListening() {
     val tile = qsTile ?: return
     tile.state = Tile.STATE_INACTIVE

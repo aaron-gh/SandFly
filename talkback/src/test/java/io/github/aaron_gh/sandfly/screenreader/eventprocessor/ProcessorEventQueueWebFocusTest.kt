@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.os.Looper
 import android.view.View

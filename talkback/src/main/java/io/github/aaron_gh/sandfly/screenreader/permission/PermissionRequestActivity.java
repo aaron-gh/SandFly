@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.permission;
+package io.github.aaron_gh.sandfly.screenreader.permission;
 
 import android.Manifest.permission;
 import android.content.Context;
@@ -23,10 +23,10 @@ import android.os.Bundle;
 import androidx.fragment.app.FragmentActivity;
 import android.text.TextUtils;
 import androidx.core.app.ActivityCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.PackageManagerUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 
 /** Activity for TalkBack to request the permission. */
 public class PermissionRequestActivity extends FragmentActivity {

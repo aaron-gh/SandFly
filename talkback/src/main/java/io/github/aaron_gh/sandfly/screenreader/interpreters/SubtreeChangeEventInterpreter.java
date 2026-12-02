@@ -14,29 +14,29 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.SUBTREE_CHANGED;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value.SUBTREE_CHANGED;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.os.Looper;
 import android.os.Message;
 import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityEventCompat;
-import com.google.android.accessibility.talkback.Interpretation.ID;
-import com.google.android.accessibility.talkback.Pipeline.InterpretationReceiver;
-import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor;
-import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Supplier;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollTimeout;
-import com.google.android.accessibility.utils.monitor.DisplayMonitor;
-import com.google.android.accessibility.utils.monitor.DisplayMonitor.DisplayStateChangedListener;
-import com.google.android.accessibility.utils.output.ScrollActionRecord;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation.ID;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Supplier;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollTimeout;
+import io.github.aaron_gh.sandfly.utils.monitor.DisplayMonitor;
+import io.github.aaron_gh.sandfly.utils.monitor.DisplayMonitor.DisplayStateChangedListener;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Interprets subtree-change event, and sends interpretations to the pipeline. */
 public class SubtreeChangeEventInterpreter

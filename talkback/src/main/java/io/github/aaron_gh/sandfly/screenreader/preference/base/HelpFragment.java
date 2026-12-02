@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -23,10 +23,10 @@ import android.os.Bundle;
 import android.widget.Toast;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.userguide.UserGuideActivity;
-import com.google.android.accessibility.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.userguide.UserGuideActivity;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 
 /**
  * Help and feedback: the user guide, the tutorial, gesture practice, keyboard practice, problem

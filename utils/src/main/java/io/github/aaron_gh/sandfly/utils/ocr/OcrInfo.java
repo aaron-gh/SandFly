@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.ocr;
+package io.github.aaron_gh.sandfly.utils.ocr;
 
 import android.graphics.Rect;
 import androidx.annotation.Nullable;

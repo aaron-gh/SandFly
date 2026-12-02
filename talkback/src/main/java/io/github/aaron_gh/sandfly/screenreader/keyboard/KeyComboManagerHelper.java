@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard;
+package io.github.aaron_gh.sandfly.screenreader.keyboard;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 

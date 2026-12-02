@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku
+package io.github.aaron_gh.sandfly.screenreader.shizuku
 
 import android.Manifest
 import android.app.AppOpsManager
@@ -29,13 +29,13 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.Process
 import android.provider.Settings
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.distribution.Distribution
-import com.google.android.accessibility.talkback.quicksettings.QuickSettingsItems
-import com.google.android.accessibility.talkback.quicksettings.SystemTiles
-import com.google.android.accessibility.talkback.speakerphone.SpeakerphoneSettings
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.distribution.Distribution
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickSettingsItems
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.SystemTiles
+import io.github.aaron_gh.sandfly.screenreader.speakerphone.SpeakerphoneSettings
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.Executors
 
 /**

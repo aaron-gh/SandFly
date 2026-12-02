@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -28,11 +28,11 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.net.toUri
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 import java.io.IOException
 import java.util.concurrent.Executors
 

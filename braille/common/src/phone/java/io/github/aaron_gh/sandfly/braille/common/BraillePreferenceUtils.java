@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common;
+package io.github.aaron_gh.sandfly.braille.common;
 
 import android.content.Context;
 import androidx.appcompat.app.AlertDialog;
@@ -26,9 +26,9 @@ import androidx.annotation.Nullable;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import com.google.common.collect.Lists;
 import java.util.List;
 import java.util.function.BiConsumer;

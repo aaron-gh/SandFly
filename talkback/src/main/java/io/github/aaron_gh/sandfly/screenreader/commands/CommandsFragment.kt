@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.os.Bundle
@@ -30,16 +30,16 @@ import android.widget.LinearLayout
 import androidx.core.widget.doAfterTextChanged
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.AppShortcutActions
-import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
+import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
+import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Commands: a search field, which stays at the top, then one entry per category of commands, or

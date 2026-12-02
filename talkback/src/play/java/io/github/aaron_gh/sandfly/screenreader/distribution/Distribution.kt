@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.distribution
+package io.github.aaron_gh.sandfly.screenreader.distribution
 
 import android.content.Context
 import androidx.preference.PreferenceFragmentCompat

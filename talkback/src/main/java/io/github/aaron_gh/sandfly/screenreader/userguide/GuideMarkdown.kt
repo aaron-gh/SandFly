@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.userguide
+package io.github.aaron_gh.sandfly.screenreader.userguide
 
 import java.util.Locale
 

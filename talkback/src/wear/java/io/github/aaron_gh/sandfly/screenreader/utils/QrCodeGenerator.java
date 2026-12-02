@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
 import android.graphics.Bitmap;
 import android.graphics.Color;

@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.content.Context
-import com.google.android.accessibility.talkback.backup.SyncParts.Part
-import com.google.android.accessibility.talkback.commands.RemovedCommands
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.macros.Macros
-import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerStore
-import com.google.android.accessibility.talkback.soundthemes.SoundThemeManifest
-import com.google.android.accessibility.talkback.soundthemes.SoundThemes
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.VoiceProfiles
+import io.github.aaron_gh.sandfly.screenreader.backup.SyncParts.Part
+import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerStore
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeManifest
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
 import java.io.File
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals

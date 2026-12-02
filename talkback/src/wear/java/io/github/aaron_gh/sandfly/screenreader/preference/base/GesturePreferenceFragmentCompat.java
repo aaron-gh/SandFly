@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static com.google.android.accessibility.talkback.preference.base.GestureListPreference.TYPE_ACTION_ITEM;
-import static com.google.android.accessibility.talkback.preference.base.GestureListPreference.TYPE_TITLE;
+import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_ACTION_ITEM;
+import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_TITLE;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -40,11 +40,11 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionIn
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceScreen;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference;
-import com.google.android.accessibility.talkback.preference.base.GestureListPreference.ActionItem;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.ActionItem;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -28,17 +28,17 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.EditTextPreference
 import androidx.preference.Preference
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.AiProvider
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelFiles
-import com.google.android.accessibility.talkback.dictation.DictationSettings.Recognition
-import com.google.android.accessibility.talkback.dictation.WhisperModels.Model
-import com.google.android.accessibility.talkback.dictation.WhisperModels.State
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelFiles
+import io.github.aaron_gh.sandfly.screenreader.dictation.DictationSettings.Recognition
+import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.Model
+import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.State
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 
 /**

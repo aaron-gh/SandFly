@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -28,11 +28,11 @@ import android.util.TypedValue
 import android.view.WindowInsets
 import android.view.WindowManager
 import androidx.annotation.RequiresApi
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Use Android navigation gestures: touches that start in Android's gesture navigation areas at the

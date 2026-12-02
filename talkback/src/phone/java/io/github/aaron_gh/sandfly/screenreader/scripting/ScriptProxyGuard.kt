@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import java.lang.reflect.InvocationHandler
 import java.lang.reflect.Method

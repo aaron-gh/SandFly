@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import android.content.Context;
 import android.hardware.Sensor;
@@ -22,7 +22,7 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Handler;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /**
  * Convenience class for working with the ProximitySensor. Also uses the ambient light sensor in its

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils.compat;
+package io.github.aaron_gh.sandfly.utils.compat;
 
 import android.text.TextUtils;
 import android.util.Log;

@@ -1,4 +1,4 @@
-package com.google.android.libraries.accessibility.utils.device;
+package io.github.aaron_gh.sandfly.libraries.utils.device;
 
 import android.app.UiModeManager;
 import android.content.Context;

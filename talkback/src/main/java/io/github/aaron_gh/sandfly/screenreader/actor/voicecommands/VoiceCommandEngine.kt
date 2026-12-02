@@ -14,21 +14,21 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.voicecommands
+package io.github.aaron_gh.sandfly.screenreader.actor.voicecommands
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.view.accessibility.AccessibilityNodeInfo
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.actor.gemini.AiTextRequests
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Locale
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -22,7 +22,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.util.Log
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
  * Gesture actions that open an app, as its icon on the home screen does. The gesture preference

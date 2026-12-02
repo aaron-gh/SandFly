@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
 import android.content.Context;
 import android.os.Build;

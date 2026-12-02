@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini;
 
 import java.util.ArrayList;
 import java.util.List;
-import static com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.FINISH_REASON_STOP;
-import static com.google.android.accessibility.talkback.actor.gemini.GeminiActor.Action.UNKNOWN;
+import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils.FINISH_REASON_STOP;
+import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.Action.UNKNOWN;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -27,21 +27,21 @@ import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.text.TextUtils;
 import android.util.Base64;
-import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.GeminiResponse;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.GeminiEndpoint;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.GeminiResponseListener;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiCommand.CommonRequest;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback;
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModel;
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager;
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation;
-import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings;
-import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse;
-import com.google.android.accessibility.utils.NetworkUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils.GeminiResponse;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.GeminiEndpoint;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.GeminiResponseListener;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiCommand.CommonRequest;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModel;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelTranslation;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse;
+import io.github.aaron_gh.sandfly.utils.NetworkUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.json.JSONArray;
 import org.json.JSONException;

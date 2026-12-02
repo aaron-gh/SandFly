@@ -14,21 +14,21 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.contextmenu;
+package io.github.aaron_gh.sandfly.screenreader.contextmenu;
 
-import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.Action.START_AT_CURSOR;
-import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.Action.START_AT_TOP;
-import static com.google.android.accessibility.talkback.Feedback.DimScreen.Action.BRIGHTEN;
-import static com.google.android.accessibility.talkback.Feedback.DimScreen.Action.DIM;
-import static com.google.android.accessibility.talkback.Feedback.Keyboard.Action.SHOW_KEYBOARD_SHORTCUTS_DIALOG;
-import static com.google.android.accessibility.talkback.Feedback.Speech.Action.COPY_SAVED;
-import static com.google.android.accessibility.talkback.Feedback.Speech.Action.REPEAT_SAVED;
-import static com.google.android.accessibility.talkback.Feedback.Speech.Action.SPELL_SAVED;
-import static com.google.android.accessibility.talkback.Feedback.UniversalSearch.Action.TOGGLE_SEARCH;
-import static com.google.android.accessibility.talkback.Feedback.VoiceRecognition.Action.START_LISTENING;
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.TYPE_CONTEXT_MENU;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
-import static com.google.android.accessibility.utils.preference.PreferencesActivity.FRAGMENT_NAME;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.ContinuousRead.Action.START_AT_CURSOR;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.ContinuousRead.Action.START_AT_TOP;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.DimScreen.Action.BRIGHTEN;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.DimScreen.Action.DIM;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Keyboard.Action.SHOW_KEYBOARD_SHORTCUTS_DIALOG;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.COPY_SAVED;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.REPEAT_SAVED;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.SPELL_SAVED;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.UniversalSearch.Action.TOGGLE_SEARCH;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition.Action.START_LISTENING;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TYPE_CONTEXT_MENU;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -36,23 +36,23 @@ import android.text.TextUtils;
 import android.view.MenuItem;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Feedback.TriggerIntent.Action;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.menurules.CustomActionMenu;
-import com.google.android.accessibility.talkback.preference.base.TextToSpeechSettingsFragment;
-import com.google.android.accessibility.talkback.dialog.WordSelectionDialog;
-import com.google.android.accessibility.talkback.report.ReportsFragment;
-import com.google.android.accessibility.talkback.preference.base.VerbosityPrefFragment;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.TriggerIntent.Action;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.menurules.CustomActionMenu;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TextToSpeechSettingsFragment;
+import io.github.aaron_gh.sandfly.screenreader.dialog.WordSelectionDialog;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportsFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.VerbosityPrefFragment;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Class for processing the clicks on menu items */
 public class ContextMenuItemClickProcessor {

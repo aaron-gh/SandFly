@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
-  <com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialPageView
+  <io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialPageView
       android:id="@+id/training_page"
       android:layout_width="match_parent"
       android:layout_height="match_parent"

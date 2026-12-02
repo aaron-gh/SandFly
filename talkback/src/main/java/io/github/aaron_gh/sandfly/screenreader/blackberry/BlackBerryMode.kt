@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.blackberry
+package io.github.aaron_gh.sandfly.screenreader.blackberry
 
 import android.content.Context
 import androidx.annotation.WorkerThread
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.backup.SettingsProfileStore
-import com.google.android.accessibility.talkback.backup.SettingsProfiles
-import com.google.android.accessibility.talkback.soundthemes.SoundThemes
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfileStore
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.util.function.Consumer
 

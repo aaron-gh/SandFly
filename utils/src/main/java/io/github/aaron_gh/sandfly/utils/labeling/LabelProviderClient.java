@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.labeling;
+package io.github.aaron_gh.sandfly.utils.labeling;
 
 import android.content.ContentProviderClient;
 import android.content.ContentResolver;
@@ -26,7 +26,7 @@ import android.net.Uri;
 import android.os.RemoteException;
 import android.util.Log;
 import androidx.annotation.Nullable;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;

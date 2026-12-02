@@ -13,37 +13,37 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.rule;
+package io.github.aaron_gh.sandfly.screenreader.compositor.rule;
 
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_NO_SELECTION;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_SELECTION_CLEARED;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_WITH_SELECTION;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_SELECT_ALL_WITH_KEYBOARD;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_TEXT_TRAVERSAL;
-import static com.google.android.accessibility.talkback.compositor.Compositor.QUEUE_MODE_INTERRUPTIBLE_IF_LONG;
-import static com.google.android.accessibility.talkback.compositor.Compositor.VERBOSE_UTTERANCE_THRESHOLD_CHARACTERS;
-import static com.google.android.accessibility.talkback.compositor.CompositorUtils.refineInputText;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_NO_SELECTION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_SELECTION_CLEARED;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_WITH_SELECTION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_SELECT_ALL_WITH_KEYBOARD;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_INPUT_SELECTION_TEXT_TRAVERSAL;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.QUEUE_MODE_INTERRUPTIBLE_IF_LONG;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.VERBOSE_UTTERANCE_THRESHOLD_CHARACTERS;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils.refineInputText;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH;
 
 import android.content.Context;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.AccessibilityInterpretationFeedbackUtils;
-import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
-import com.google.android.accessibility.talkback.compositor.CompositorUtils;
-import com.google.android.accessibility.talkback.compositor.EventFeedback;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.PackageManagerUtils;
-import com.google.android.accessibility.utils.PerformActionUtils;
-import com.google.android.accessibility.utils.SpannableUtils;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityInterpretationFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
+import io.github.aaron_gh.sandfly.utils.PerformActionUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;

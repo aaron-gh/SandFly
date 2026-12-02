@@ -13,13 +13,13 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
-import static com.google.android.accessibility.talkback.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_LOCKSCREEN;
-import static com.google.android.accessibility.talkback.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_SHUTDOWN;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_WELCOME_TO_TALKBACK;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS;
+import static io.github.aaron_gh.sandfly.screenreader.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_LOCKSCREEN;
+import static io.github.aaron_gh.sandfly.screenreader.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_SHUTDOWN;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_WELCOME_TO_TALKBACK;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS;
 
 import android.accessibilityservice.AccessibilityService;
 import android.annotation.SuppressLint;
@@ -37,18 +37,18 @@ import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.TextView;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.gesture.GestureHints;
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
-import com.google.android.accessibility.talkback.monitor.RingerModeAndScreenMonitor.ScreenChangedListener;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.monitor.ScreenMonitor;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
+import io.github.aaron_gh.sandfly.screenreader.monitor.RingerModeAndScreenMonitor.ScreenChangedListener;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
-import com.google.android.accessibility.talkback.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import java.util.regex.Matcher
 import org.json.JSONArray
 import org.json.JSONObject

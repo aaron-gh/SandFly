@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform;
 
 import android.os.Bundle;
 import android.os.Handler;
@@ -23,17 +23,17 @@ import android.os.Looper;
 import android.os.Message;
 import android.os.SystemClock;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableBluetoothDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.lib.Utils;
-import com.google.android.accessibility.braille.brltty.BrailleDisplayProperties;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.brltty.Encoder;
-import com.google.android.accessibility.braille.brltty.device.BrlttyParameterProviderFactory;
-import com.google.android.accessibility.braille.brltty.device.ParameterProvider;
-import com.google.android.accessibility.braille.common.DeviceProvider;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableBluetoothDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib.Utils;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.brltty.Encoder;
+import io.github.aaron_gh.sandfly.braille.brltty.device.BrlttyParameterProviderFactory;
+import io.github.aaron_gh.sandfly.braille.brltty.device.ParameterProvider;
+import io.github.aaron_gh.sandfly.braille.common.DeviceProvider;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 

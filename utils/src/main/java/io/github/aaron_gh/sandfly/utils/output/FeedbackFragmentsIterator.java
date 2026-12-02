@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.Iterators;
 import java.util.ArrayList;
 import java.util.Iterator;

@@ -1,7 +1,7 @@
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplay;
-import com.google.android.accessibility.utils.Supplier;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplay;
+import io.github.aaron_gh.sandfly.utils.Supplier;
 
 /** Braille display action performer. */
 public class BrailleDisplayActor {

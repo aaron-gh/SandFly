@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.macros.PassThroughTouch
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.gestures.GestureUtils
-import com.google.android.libraries.accessibility.utils.device.ScreenUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.gestures.GestureUtils
+import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import kotlin.math.max
 import kotlin.math.min
 

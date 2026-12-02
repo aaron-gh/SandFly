@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.material.preference.compose
+package io.github.aaron_gh.sandfly.material.preference.compose
 
 import android.content.Context
 import android.util.AttributeSet
@@ -33,8 +33,8 @@ import androidx.core.content.res.TypedArrayUtils
 import androidx.core.content.withStyledAttributes
 import androidx.wear.compose.material3.FilledTonalButton
 import androidx.wear.compose.material3.Text
-import com.google.android.accessibility.material.flags.MaterialFlags
-import com.google.android.accessibility.material.theme.AccessibilitySuiteTheme
+import io.github.aaron_gh.sandfly.material.flags.MaterialFlags
+import io.github.aaron_gh.sandfly.material.theme.AccessibilitySuiteTheme
 
 /** The [androidx.preference.Preference] that renders preference UI with Compose. */
 open class ComposePreference

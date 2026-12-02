@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.feedbackpolicy
+package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
 import android.accessibilityservice.AccessibilityService
 import android.content.ComponentName
@@ -27,18 +27,18 @@ import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
-import com.google.android.accessibility.utils.AudioModes
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
-import com.google.android.accessibility.utils.KeyboardUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.ValueSteps
-import com.google.android.accessibility.utils.monitor.OwnPlayback
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.utils.AudioModes
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.ValueSteps
+import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Leaves unsaid what apps and keyboards that speak by themselves cause SandFly to say:

@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.individualfeedback
+package io.github.aaron_gh.sandfly.screenreader.individualfeedback
 
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
  * One sound or vibration the user can turn off on its own. [resourceNames] are resource entry names

@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.brailledisplay.controller.utils.DisplayKeys;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.DisplayKeys;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
 import java.util.Objects;
 
 /** Finds what a braille display key runs when the user assigned it to another command. */

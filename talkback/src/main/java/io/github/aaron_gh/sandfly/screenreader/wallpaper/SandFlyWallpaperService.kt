@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.wallpaper
+package io.github.aaron_gh.sandfly.screenreader.wallpaper
 
 import android.app.WallpaperManager
 import android.content.ComponentName
@@ -27,7 +27,7 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 
 /**
@@ -38,7 +38,7 @@ import java.io.File
  *
  * It shows the image the user chose in SandFly, or black, and draws only when Android asks.
  */
-class SandFlyWallpaperService : WallpaperService() {
+open class SandFlyWallpaperService : WallpaperService() {
 
   override fun onCreateEngine(): Engine = ImageEngine()
 
@@ -134,6 +134,9 @@ class SandFlyWallpaperService : WallpaperService() {
   }
 
   companion object {
+    /** The component name that Android stores; the manifest declares a subclass with it. */
+    const val COMPONENT_CLASS = "com.google.android.accessibility.talkback.wallpaper.SandFlyWallpaperService"
+
     private const val TAG = "SandFlyWallpaper"
     private val engines = mutableSetOf<ImageEngine>()
 
@@ -151,7 +154,7 @@ class SandFlyWallpaperService : WallpaperService() {
     fun isCurrent(context: Context): Boolean =
       try {
         WallpaperManager.getInstance(context).wallpaperInfo?.component ==
-          ComponentName(context, SandFlyWallpaperService::class.java)
+          ComponentName(context, SandFlyWallpaperService.COMPONENT_CLASS)
       } catch (e: RuntimeException) {
         false
       }
@@ -162,7 +165,7 @@ class SandFlyWallpaperService : WallpaperService() {
       Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
         .putExtra(
           WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
-          ComponentName(context, SandFlyWallpaperService::class.java),
+          ComponentName(context, SandFlyWallpaperService.COMPONENT_CLASS),
         )
   }
 }

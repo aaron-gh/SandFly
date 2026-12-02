@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.screenqa
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa
 
-import com.google.android.accessibility.gemineye.api.AccessibilityTree
-import com.google.android.accessibility.gemineye.screenoverview.json.ScreenOverview
-import com.google.android.accessibility.gemineye.screenoverview.json.ScreenQueryAnswer
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason
+import io.github.aaron_gh.sandfly.gemineye.api.AccessibilityTree
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ScreenOverview
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ScreenQueryAnswer
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason
 
 /** A response from Gemini for a [GeminiCommand] request */
 sealed interface OverviewResponse {

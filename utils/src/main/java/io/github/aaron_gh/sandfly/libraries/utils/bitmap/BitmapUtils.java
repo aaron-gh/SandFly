@@ -1,9 +1,9 @@
-package com.google.android.libraries.accessibility.utils.bitmap;
+package io.github.aaron_gh.sandfly.libraries.utils.bitmap;
 
 import android.graphics.Bitmap;
 import android.graphics.Rect;
 import androidx.annotation.Nullable;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Utility methods for handling common operations on {@link Bitmap}s */
 public final class BitmapUtils {

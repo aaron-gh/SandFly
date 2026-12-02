@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect;
 
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
 
 /** Interface that allows two remote devices to send packets back and forth. */
 public interface D2dConnection {

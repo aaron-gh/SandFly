@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.traversal
+package io.github.aaron_gh.sandfly.utils.traversal
 
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.Filter
-import com.google.android.accessibility.utils.ScrollableNodeInfo
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
+import io.github.aaron_gh.sandfly.utils.Filter
+import io.github.aaron_gh.sandfly.utils.ScrollableNodeInfo
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

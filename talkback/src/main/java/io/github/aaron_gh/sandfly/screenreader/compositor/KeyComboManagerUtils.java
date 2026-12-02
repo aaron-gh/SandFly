@@ -13,15 +13,15 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.keyboard.KeyCombo;
-import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
 
 /** Utils class that provides common methods for keyComboManager. */
 public final class KeyComboManagerUtils {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import static android.media.AudioAttributes.USAGE_GAME;
 import static android.media.AudioAttributes.USAGE_MEDIA;
@@ -28,18 +28,18 @@ import android.os.Looper;
 import android.telephony.TelephonyManager;
 import androidx.annotation.IntDef;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.monitor.CallStateMonitor;
-import com.google.android.accessibility.talkback.notifications.NotificationReader;
-import com.google.android.accessibility.talkback.report.ReportNotes;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.monitor.AudioPlaybackMonitor;
-import com.google.android.accessibility.utils.monitor.HeadphoneStateMonitor;
-import com.google.android.accessibility.utils.monitor.MediaRecorderMonitor;
-import com.google.android.accessibility.utils.monitor.MediaRecorderMonitor.MicrophoneStateChangedListener;
-import com.google.android.accessibility.utils.monitor.SpeechStateMonitor;
-import com.google.android.accessibility.utils.monitor.RecentUserInput;
-import com.google.android.accessibility.utils.monitor.VoiceActionDelegate;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.monitor.CallStateMonitor;
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.monitor.AudioPlaybackMonitor;
+import io.github.aaron_gh.sandfly.utils.monitor.HeadphoneStateMonitor;
+import io.github.aaron_gh.sandfly.utils.monitor.MediaRecorderMonitor;
+import io.github.aaron_gh.sandfly.utils.monitor.MediaRecorderMonitor.MicrophoneStateChangedListener;
+import io.github.aaron_gh.sandfly.utils.monitor.SpeechStateMonitor;
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
+import io.github.aaron_gh.sandfly.utils.monitor.VoiceActionDelegate;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 

@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
 import android.content.Context;
 import android.os.Handler;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**

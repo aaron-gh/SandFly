@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import com.google.android.accessibility.talkback.R;
+import io.github.aaron_gh.sandfly.screenreader.R;
 
 /** Display: the focus indicator and screen animations. */
 public class DisplayFragment extends AdvancedSettingFragment {

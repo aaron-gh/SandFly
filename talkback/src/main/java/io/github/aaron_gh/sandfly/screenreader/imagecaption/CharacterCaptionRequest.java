@@ -14,21 +14,21 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagecaption;
+package io.github.aaron_gh.sandfly.screenreader.imagecaption;
 
-import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType.OCR;
+import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType.OCR;
 
 import android.accessibilityservice.AccessibilityService;
 import android.graphics.Bitmap;
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.ocr.OcrController;
-import com.google.android.accessibility.utils.ocr.OcrController.OcrListener;
-import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer;
-import com.google.android.accessibility.utils.ocr.OcrInfo;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.ocr.OcrController;
+import io.github.aaron_gh.sandfly.utils.ocr.OcrController.OcrListener;
+import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer;
+import io.github.aaron_gh.sandfly.utils.ocr.OcrInfo;
 import java.util.ArrayList;
 import java.util.List;
 

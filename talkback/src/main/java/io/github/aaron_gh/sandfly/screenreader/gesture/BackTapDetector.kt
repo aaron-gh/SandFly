@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import kotlin.math.abs
 import kotlin.math.max

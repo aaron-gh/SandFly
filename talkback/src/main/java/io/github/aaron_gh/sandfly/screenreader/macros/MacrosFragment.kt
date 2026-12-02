@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.content.Context
 import android.os.Bundle
@@ -25,23 +25,23 @@ import androidx.fragment.app.Fragment
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceViewHolder
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.backup.ItemDirectory
-import com.google.android.accessibility.talkback.backup.ItemDirectoryFragment
-import com.google.android.accessibility.talkback.backup.ItemFileLauncher
-import com.google.android.accessibility.talkback.backup.ItemFiles
-import com.google.android.accessibility.talkback.commands.CommandFragment
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment.DialogChoice
-import com.google.android.accessibility.talkback.preference.base.announce
-import com.google.android.accessibility.talkback.preference.base.focusAfterLayout
-import com.google.android.accessibility.talkback.preference.base.positionText
-import com.google.android.accessibility.talkback.preference.base.setMoveActions
-import com.google.android.accessibility.talkback.scripting.DirectoryKind
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectory
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectoryFragment
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandFragment
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment.DialogChoice
+import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
+import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
+import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
+import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
@@ -1051,7 +1051,7 @@ class MacroFragment : MacroEditorFragment() {
         choose(title, names.map { controlTitle(it) }, names.indexOf(old?.name)) { chosen ->
           val name = names[chosen]
           when (DeviceActions.kindOf(name)) {
-            com.google.android.accessibility.talkback.quicksettings.QuickControl.Kind.SWITCH -> {
+            io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickControl.Kind.SWITCH -> {
               val values = listOf("on", "off", "toggle")
               val labels = listOf(R.string.macro_do_turn_on, R.string.macro_do_turn_off, R.string.macro_do_toggle).map { getString(it) }
               choose(controlTitle(name), labels, values.indexOf(old?.text)) { then(Macros.Do(kind, values[it], name)) }
@@ -1061,7 +1061,7 @@ class MacroFragment : MacroEditorFragment() {
                 controlTitle(name),
                 text = old?.takeIf { it.name == name }?.text.orEmpty(),
                 message = getString(
-                  if (DeviceActions.kindOf(name) == com.google.android.accessibility.talkback.quicksettings.QuickControl.Kind.SLIDER) {
+                  if (DeviceActions.kindOf(name) == io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickControl.Kind.SLIDER) {
                     R.string.macro_do_slider_help
                   } else {
                     R.string.macro_do_choice_help

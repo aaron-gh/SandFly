@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.common.lib;
+package io.github.aaron_gh.sandfly.braille.common.lib;
 
 import android.content.Context;
 import android.content.Intent;

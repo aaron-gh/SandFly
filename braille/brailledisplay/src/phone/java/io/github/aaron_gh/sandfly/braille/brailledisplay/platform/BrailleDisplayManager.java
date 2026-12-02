@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform;
 
 
 import android.annotation.SuppressLint;
@@ -25,18 +25,18 @@ import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableBluetoothDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
-import com.google.android.accessibility.braille.brltty.BrailleDisplayProperties;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.brltty.DeviceInfo;
-import com.google.android.accessibility.braille.brltty.SupportedDevicesHelper;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.DeviceProvider;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableBluetoothDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.brltty.DeviceInfo;
+import io.github.aaron_gh.sandfly.braille.brltty.SupportedDevicesHelper;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.DeviceProvider;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 import java.util.Optional;
 
 /** Manages the interface to a braille display, on behalf of an AccessibilityService. */

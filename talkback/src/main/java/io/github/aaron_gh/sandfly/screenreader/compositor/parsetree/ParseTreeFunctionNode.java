@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor.parsetree;
+package io.github.aaron_gh.sandfly.screenreader.compositor.parsetree;
 
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;

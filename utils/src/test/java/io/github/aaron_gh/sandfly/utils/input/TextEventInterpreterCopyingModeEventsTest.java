@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.input;
+package io.github.aaron_gh.sandfly.utils.input;
 
 import static org.junit.Assert.assertEquals;
 import static org.robolectric.Shadows.shadowOf;
@@ -22,10 +22,10 @@ import static org.robolectric.Shadows.shadowOf;
 import android.view.accessibility.AccessibilityEvent;
 import android.widget.TextView;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.monitor.InputModeTracker;
-import com.google.android.accessibility.utils.output.ActorStateProvider;
-import com.google.android.accessibility.utils.output.CopySelection;
-import com.google.android.accessibility.utils.output.SelectionStateReader;
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker;
+import io.github.aaron_gh.sandfly.utils.output.ActorStateProvider;
+import io.github.aaron_gh.sandfly.utils.output.CopySelection;
+import io.github.aaron_gh.sandfly.utils.output.SelectionStateReader;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.junit.Before;
 import org.junit.Test;

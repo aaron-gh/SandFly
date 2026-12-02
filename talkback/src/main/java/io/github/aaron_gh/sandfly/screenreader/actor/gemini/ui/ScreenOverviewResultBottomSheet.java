@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui;
 
 import android.content.Context;
 import androidx.recyclerview.widget.RecyclerView;
@@ -33,8 +33,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.viewpager2.widget.ViewPager2;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 

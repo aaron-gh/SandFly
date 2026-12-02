@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor;
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor;
 
 import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.output.EmojiSpeech;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**

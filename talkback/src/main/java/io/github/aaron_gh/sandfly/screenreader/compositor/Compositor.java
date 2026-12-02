@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
-import static com.google.android.accessibility.talkback.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_QUEUE;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -30,27 +30,27 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.IntDef;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor;
-import com.google.android.accessibility.talkback.compositor.rule.EventTypeViewClickedFeedbackRule;
-import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter;
-import com.google.android.accessibility.talkback.imagecaption.ImageContents;
-import com.google.android.accessibility.talkback.report.ReportNotes;
-import com.google.android.accessibility.talkback.scripting.Scripts;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.input.TextEventInterpretation;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.SpeechParam;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.LanguageSwitch;
-import com.google.android.accessibility.utils.output.OutputMute;
-import com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
-import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.accessibility.utils.output.SpeechController.UtteranceCompleteRunnable;
-import com.google.android.accessibility.utils.output.Utterance;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeViewClickedFeedbackRule;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.SpeechParam;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch;
+import io.github.aaron_gh.sandfly.utils.output.OutputMute;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceCompleteRunnable;
+import io.github.aaron_gh.sandfly.utils.output.Utterance;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

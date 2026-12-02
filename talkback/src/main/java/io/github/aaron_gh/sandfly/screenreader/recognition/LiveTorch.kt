@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
 /** When the torch of the rear camera is on in Live recognition. */
 internal object LiveTorch {

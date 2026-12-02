@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
-import com.google.android.accessibility.talkback.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import org.json.JSONObject
 
 object ScriptHostFactory {

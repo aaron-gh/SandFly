@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor
+package io.github.aaron_gh.sandfly.screenreader.monitor
 
 import android.media.AudioManager
 

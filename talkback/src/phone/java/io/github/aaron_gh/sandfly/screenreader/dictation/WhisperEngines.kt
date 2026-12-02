@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.content.ComponentCallbacks2
 import android.content.Context
@@ -22,10 +22,10 @@ import android.content.res.Configuration
 import android.os.SystemClock
 import android.system.ErrnoException
 import android.system.Os
-import com.google.android.accessibility.talkback.acceleration.Accelerators
-import com.google.android.accessibility.whisper.GigaamModel
-import com.google.android.accessibility.whisper.WhisperModel
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.acceleration.Accelerators
+import io.github.aaron_gh.sandfly.whisper.GigaamModel
+import io.github.aaron_gh.sandfly.whisper.WhisperModel
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.Closeable
 import java.io.File
 import java.io.IOException

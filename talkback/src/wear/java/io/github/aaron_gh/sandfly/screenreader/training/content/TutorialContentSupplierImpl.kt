@@ -13,19 +13,19 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.training.content
+package io.github.aaron_gh.sandfly.screenreader.training.content
 
 import android.content.Context
 import android.view.View
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig
-import com.google.android.accessibility.talkback.trainingcommon.content.ExitBanner
-import com.google.android.accessibility.talkback.trainingcommon.content.PageContentConfig
-import com.google.android.accessibility.talkback.trainingcommon.content.Text
-import com.google.android.accessibility.talkback.trainingcommon.content.TextList
-import com.google.android.accessibility.talkback.trainingcommon.content.Title
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialContentInterfaceInjector
-import com.google.android.accessibility.talkback.trainingcommon.content.WebViewContentConfig
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.ExitBanner
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageContentConfig
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Text
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TextList
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Title
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.WebViewContentConfig
 
 /** Provides an implementation on tutorial content, like [Text], etc., for the Wear form factor. */
 class TutorialContentSupplierImpl : TutorialContentInterfaceInjector.TutorialContentSupplier {

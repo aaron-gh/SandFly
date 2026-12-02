@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.annotation.MainThread
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
-import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.TimeUnit

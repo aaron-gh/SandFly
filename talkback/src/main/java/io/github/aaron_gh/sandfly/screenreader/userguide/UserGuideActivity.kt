@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.userguide
+package io.github.aaron_gh.sandfly.screenreader.userguide
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -27,11 +27,11 @@ import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.keyboard.KeyComboManager
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Help & feedback > User guide: the user guide in a web view, with its table of contents first.

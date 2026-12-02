@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor;
+package io.github.aaron_gh.sandfly.screenreader.monitor;
 
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
 import android.content.Intent;
@@ -24,12 +24,12 @@ import android.content.IntentFilter;
 import android.os.BatteryManager;
 import android.os.PowerManager;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.Pipeline.InterpretationReceiver;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.broadcast.SameThreadBroadcastReceiver;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.broadcast.SameThreadBroadcastReceiver;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 /** Monitor battery charging status changes. Start charging Stop changing */

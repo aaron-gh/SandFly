@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import androidx.annotation.MainThread;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.brailledisplay.controller.utils.DisplayKeys;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.DisplayKeys;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
 
 /**
  * Hands the keys pressed on the braille display to the settings screen that assigns them, instead
@@ -31,7 +31,7 @@ public final class DisplayKeyCapture {
   /** Receives the captured keys. */
   public interface Listener {
     /**
-     * Called with the {@link com.google.android.accessibility.braille.common.DisplayKeyOverrides}
+     * Called with the {@link io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides}
      * key that was pressed, or null when those keys can't be assigned.
      */
     void onKey(@Nullable String key);

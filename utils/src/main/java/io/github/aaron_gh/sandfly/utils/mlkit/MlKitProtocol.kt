@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.mlkit
+package io.github.aaron_gh.sandfly.utils.mlkit
 
 import android.graphics.Point
 import android.graphics.Rect

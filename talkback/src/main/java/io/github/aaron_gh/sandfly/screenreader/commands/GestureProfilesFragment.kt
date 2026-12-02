@@ -14,23 +14,23 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.os.Bundle
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
-import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.backup.ItemDirectory
-import com.google.android.accessibility.talkback.backup.ItemDirectoryFragment
-import com.google.android.accessibility.talkback.backup.ItemFileLauncher
-import com.google.android.accessibility.talkback.backup.ItemFiles
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.preference.base.GestureListPreference
-import com.google.android.accessibility.talkback.scripting.DirectoryKind
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectory
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectoryFragment
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
 
 /** Gestures > Gesture profiles: the profile in use, and the profiles to add, change or delete. */
 class GestureProfilesFragment : NotificationCodeFragment(R.string.title_pref_gesture_profiles) {

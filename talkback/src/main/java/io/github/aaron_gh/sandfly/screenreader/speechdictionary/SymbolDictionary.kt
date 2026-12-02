@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechdictionary
+package io.github.aaron_gh.sandfly.screenreader.speechdictionary
 
 import android.content.SharedPreferences
 import android.text.SpannableStringBuilder
-import com.google.android.accessibility.utils.output.SpeechCleanupUtils
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils
 
 /**
  * Symbol dictionary: symbols and symbol sequences replaced in speech and on a braille display. An

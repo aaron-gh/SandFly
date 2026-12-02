@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.controlsounds
+package io.github.aaron_gh.sandfly.screenreader.controlsounds
 
 import android.content.Context
 import android.graphics.Rect
@@ -23,12 +23,12 @@ import androidx.annotation.RawRes
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Role
-import com.google.android.accessibility.utils.traversal.ReorderedChildrenIterator
-import com.google.android.libraries.accessibility.utils.device.ScreenUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator
+import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils
 import java.util.Locale
 
 /**

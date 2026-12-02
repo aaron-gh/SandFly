@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils.monitor;
+package io.github.aaron_gh.sandfly.utils.monitor;
 
 import android.os.Build.VERSION;
 import android.text.TextUtils;
@@ -26,12 +26,12 @@ import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.ConcurrentNodeQueries;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.Role;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.Role;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.HashSet;
@@ -391,9 +391,9 @@ public class CollectionState {
   }
 
   /**
-   * @return Either {@link com.google.android.accessibility.utils.Role#ROLE_LIST} or {@link
-   *     com.google.android.accessibility.utils.Role#ROLE_GRID} if there is a collection, or {@link
-   *     com.google.android.accessibility.utils.Role#ROLE_NONE} if there isn't one.
+   * @return Either {@link io.github.aaron_gh.sandfly.utils.Role#ROLE_LIST} or {@link
+   *     io.github.aaron_gh.sandfly.utils.Role#ROLE_GRID} if there is a collection, or {@link
+   *     io.github.aaron_gh.sandfly.utils.Role#ROLE_NONE} if there isn't one.
    */
   @Role.RoleName
   public int getCollectionRole() {
@@ -482,7 +482,7 @@ public class CollectionState {
   /**
    * Guaranteed to return a non-{@code null} ListItemState if {@link #getRowColumnTransition()} is
    * not {@link #TYPE_NONE} and {@link #getCollectionRole()} is {@link
-   * com.google.android.accessibility.utils.Role#ROLE_LIST}.
+   * io.github.aaron_gh.sandfly.utils.Role#ROLE_LIST}.
    */
   public @Nullable ListItemState getListItemState() {
     if (mItemState instanceof ListItemState) {
@@ -528,7 +528,7 @@ public class CollectionState {
   /**
    * Returns a non-{@code null} PagerItemState if {@link #getRowColumnTransition()} is not {@link
    * #TYPE_NONE} and {@link #getCollectionRole()} is {@link
-   * com.google.android.accessibility.utils.Role#ROLE_PAGER}.
+   * io.github.aaron_gh.sandfly.utils.Role#ROLE_PAGER}.
    */
   public @Nullable PagerItemState getPagerItemState() {
     if (mItemState instanceof PagerItemState) {
@@ -542,7 +542,7 @@ public class CollectionState {
    * are not null.
    *
    * @param collectionRoot the node with role {@link
-   *     com.google.android.accessibility.utils.Role#ROLE_PAGER}, representing a collection of
+   *     io.github.aaron_gh.sandfly.utils.Role#ROLE_PAGER}, representing a collection of
    *     pages. Its descendants include {@code announcedNode}
    * @param announcedNode the node that was given accessibility focus. It is or is a child of a page
    *     item that belongs to the pager defined by {@code collectionRoot}
@@ -581,7 +581,7 @@ public class CollectionState {
   /**
    * Guaranteed to return a non-{@code null} TableItemState if {@link #getRowColumnTransition()} is
    * not {@link #TYPE_NONE} and {@link #getCollectionRole()} is {@link
-   * com.google.android.accessibility.utils.Role#ROLE_GRID}.
+   * io.github.aaron_gh.sandfly.utils.Role#ROLE_GRID}.
    */
   public @Nullable TableItemState getTableItemState() {
     if (mItemState instanceof TableItemState) {

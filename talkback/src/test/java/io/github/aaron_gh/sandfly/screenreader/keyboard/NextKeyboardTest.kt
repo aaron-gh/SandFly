@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
-import com.google.android.accessibility.talkback.keyboard.NextKeyboard.isKeyboardSubtypes
-import com.google.android.accessibility.talkback.keyboard.NextKeyboard.nextIndex
-import com.google.android.accessibility.talkback.keyboard.NextKeyboard.previousIndex
+import io.github.aaron_gh.sandfly.screenreader.keyboard.NextKeyboard.isKeyboardSubtypes
+import io.github.aaron_gh.sandfly.screenreader.keyboard.NextKeyboard.nextIndex
+import io.github.aaron_gh.sandfly.screenreader.keyboard.NextKeyboard.previousIndex
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

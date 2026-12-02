@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor
+package io.github.aaron_gh.sandfly.screenreader.actor
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -22,9 +22,9 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrants
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Sets the system screen brightness to the minimum while the screen is hidden, and restores the

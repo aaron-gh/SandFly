@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.utils.preference;
+package io.github.aaron_gh.sandfly.utils.preference;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -29,8 +29,8 @@ import android.view.MenuItem;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.R;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.R;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**

@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference
+package io.github.aaron_gh.sandfly.screenreader.preference
 
-import com.google.android.accessibility.utils.output.SpeechEqualizer
-import com.google.android.accessibility.utils.output.SpeechEqualizer.SavedPreset
-import com.google.android.accessibility.utils.output.SpeechEqualizer.Values
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer.SavedPreset
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer.Values
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertArrayEquals

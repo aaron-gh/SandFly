@@ -13,18 +13,18 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.widget.Toast
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelDownloader
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelFiles
-import com.google.android.accessibility.talkback.keyboard.words.WordLanguage
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelDownloader
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelFiles
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor

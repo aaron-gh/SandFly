@@ -13,14 +13,14 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.touchlock
+package io.github.aaron_gh.sandfly.screenreader.touchlock
 
 import android.content.Context
 import android.os.Looper
 import android.os.SystemClock
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals

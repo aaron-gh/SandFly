@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters
+package io.github.aaron_gh.sandfly.screenreader.interpreters
 
 import android.graphics.Rect
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.ConcurrentNodeQueries.ParentRead
+import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries.ParentRead
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue

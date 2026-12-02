@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -28,9 +28,9 @@ import androidx.fragment.app.FragmentActivity;
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.utils.RemoteIntentUtils;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.RemoteIntentUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** A class to show notification dialog. */
 public class NotificationActivity extends FragmentActivity {
@@ -156,7 +156,7 @@ public class NotificationActivity extends FragmentActivity {
 
     int positiveButtonIconId =
         TextUtils.isEmpty(url)
-            ? com.google.android.accessibility.utils.R.drawable.ic_button_check
+            ? io.github.aaron_gh.sandfly.utils.R.drawable.ic_button_check
             : R.drawable.ic_open_in_phone;
 
     // TODO: Test setDismissOnClick on Wear apk.

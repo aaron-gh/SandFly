@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.content.Context;
 import android.os.SystemClock;
@@ -22,16 +22,16 @@ import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.PerformActionUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
-import com.google.android.accessibility.utils.input.TextEventInterpretation;
-import com.google.android.accessibility.utils.input.TextEventInterpreter;
-import com.google.android.accessibility.utils.output.EmojiSpeech;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.PerformActionUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.LinkedHashMap;

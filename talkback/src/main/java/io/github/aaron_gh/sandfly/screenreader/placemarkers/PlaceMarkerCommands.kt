@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.placemarkers
+package io.github.aaron_gh.sandfly.screenreader.placemarkers
 
 import android.content.Context
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 
 /**
  * The place marker commands, which a gesture, a keyboard shortcut, a menu, a macro or a voice

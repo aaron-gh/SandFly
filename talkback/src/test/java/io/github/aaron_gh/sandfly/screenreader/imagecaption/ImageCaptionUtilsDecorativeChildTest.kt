@@ -1,5 +1,5 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.imagecaption
+package io.github.aaron_gh.sandfly.screenreader.imagecaption
 
 import android.content.Context
 import android.graphics.Rect

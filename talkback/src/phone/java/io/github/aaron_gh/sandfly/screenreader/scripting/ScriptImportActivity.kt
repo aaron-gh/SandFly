@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -25,11 +25,11 @@ import android.os.Bundle
 import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.core.content.IntentCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.talkback.soundthemes.ThemeLinks
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.ThemeLinks
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.Executors

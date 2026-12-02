@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.interfaces;
+package io.github.aaron_gh.sandfly.braille.interfaces;
 
 import java.util.Objects;
 

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common;
+package io.github.aaron_gh.sandfly.braille.common;
 
 import android.text.TextUtils;
 import java.util.Locale;

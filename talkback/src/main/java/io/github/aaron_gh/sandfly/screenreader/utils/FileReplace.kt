@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.utils
+package io.github.aaron_gh.sandfly.screenreader.utils
 
 import java.io.File
 import java.io.IOException

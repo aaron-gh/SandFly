@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.braille
+package io.github.aaron_gh.sandfly.screenreader.braille
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.text.InputType
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.braille.common.BrailleUserPreferences
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages
-import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacters
-import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacters.Entry
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.backup.ItemFileLauncher
-import com.google.android.accessibility.talkback.backup.ItemFiles
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages
+import io.github.aaron_gh.sandfly.braille.interfaces.CustomBrailleCharacters
+import io.github.aaron_gh.sandfly.braille.interfaces.CustomBrailleCharacters.Entry
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 
 /**
  * Braille keyboard settings > Custom braille characters: text typed with braille cells of the

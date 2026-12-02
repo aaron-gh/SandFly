@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import com.google.android.accessibility.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
 
 /**
  * Touches that SandFly makes itself, such as the swipe of pull to refresh, sent to the app as they

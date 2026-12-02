@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -39,16 +39,16 @@ import androidx.core.view.accessibility.AccessibilityViewCommand
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
-import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
-import com.google.android.accessibility.talkback.individualfeedback.FeedbackItem
-import com.google.android.accessibility.talkback.individualfeedback.SoundPreview
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.FeedbackItem
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.SoundPreview
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.IOException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors

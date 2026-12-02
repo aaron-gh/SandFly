@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.update
+package io.github.aaron_gh.sandfly.screenreader.update
 
 /** The download speed over the last few seconds, for the time left. */
 internal class DownloadThroughput {

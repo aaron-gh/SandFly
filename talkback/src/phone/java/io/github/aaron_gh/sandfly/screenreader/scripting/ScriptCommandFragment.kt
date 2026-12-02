@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.text.InputType
 import android.widget.EditText
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
 class ScriptCommandFragment : ScriptScreenFragment() {
   private val commandId: String by lazy { requireArguments().getString(ARG_COMMAND).orEmpty() }

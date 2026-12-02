@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.content.Context
 import androidx.fragment.app.Fragment
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.scripting.DirectoryUpload
-import com.google.android.accessibility.talkback.scripting.SoundThemeSourcesFragment
-import com.google.android.accessibility.talkback.scripting.ThemeDirectoryFragment
-import com.google.android.accessibility.talkback.scripting.ThemeUpdater
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryUpload
+import io.github.aaron_gh.sandfly.screenreader.scripting.SoundThemeSourcesFragment
+import io.github.aaron_gh.sandfly.screenreader.scripting.ThemeDirectoryFragment
+import io.github.aaron_gh.sandfly.screenreader.scripting.ThemeUpdater
 
 /**
  * Sound theme sources, the SandFly directory and theme updates, which use the scripts code of phone

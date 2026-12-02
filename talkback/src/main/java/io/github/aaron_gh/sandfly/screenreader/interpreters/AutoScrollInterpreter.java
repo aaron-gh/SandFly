@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.SCROLL_CANCEL_TIMEOUT;
-import static com.google.android.accessibility.talkback.actor.AutoScrollActor.UNKNOWN_SCROLL_INSTANCE_ID;
-import static com.google.android.accessibility.talkback.interpreters.AutoScrollInterpreter.AutoScrollHandler.TIMEOUT_MS_HANDLE_SCROLL_BY_GESTURE;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value.SCROLL_CANCEL_TIMEOUT;
+import static io.github.aaron_gh.sandfly.screenreader.actor.AutoScrollActor.UNKNOWN_SCROLL_INSTANCE_ID;
+import static io.github.aaron_gh.sandfly.screenreader.interpreters.AutoScrollInterpreter.AutoScrollHandler.TIMEOUT_MS_HANDLE_SCROLL_BY_GESTURE;
 
 import android.graphics.Rect;
 import android.os.Looper;
@@ -28,23 +28,23 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.actor.DirectionNavigationActor;
-import com.google.android.accessibility.talkback.actor.search.SearchScreenOverlay;
-import com.google.android.accessibility.talkback.actor.search.UniversalSearchActor;
-import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForLogicalNavigation;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventHandler;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventInterpretation;
-import com.google.android.accessibility.utils.output.ScrollActionRecord;
-import com.google.android.accessibility.utils.output.ScrollActionRecord.AutoScrollSuccessChecker;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.search.SearchScreenOverlay;
+import io.github.aaron_gh.sandfly.screenreader.actor.search.UniversalSearchActor;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForLogicalNavigation;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventHandler;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventInterpretation;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord.AutoScrollSuccessChecker;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Auto-scroll event interpreter, sending interpretations to pipeline. */
 public class AutoScrollInterpreter implements ScrollEventHandler {

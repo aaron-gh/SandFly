@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.content.Context
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.LanguageVoices
-import com.google.android.accessibility.utils.output.SpeechEqualizer
-import com.google.android.accessibility.utils.output.VoiceProfiles
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.LanguageVoices
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
 import java.util.Locale
 
 /**

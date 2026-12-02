@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.interfaces;
+package io.github.aaron_gh.sandfly.braille.interfaces;
 
-import com.google.android.accessibility.utils.output.FeedbackController;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 
 /** Exposes some TalkBack behavior to BrailleCommon. */
 public interface TalkBackForBrailleCommon {

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.bt;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.bt;
 
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 
@@ -33,17 +33,17 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import androidx.core.os.BuildCompat;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.FeatureFlagReader;
-import com.google.android.accessibility.braille.brailledisplay.platform.ConnectStage;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.ConnectManager;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.Connector;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.D2dConnection;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableBluetoothDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.lib.Utils;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.SettingsUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.ConnectStage;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.ConnectManager;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.Connector;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.D2dConnection;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableBluetoothDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib.Utils;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.time.Duration;

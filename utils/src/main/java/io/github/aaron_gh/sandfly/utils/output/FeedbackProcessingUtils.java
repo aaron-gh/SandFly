@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
-import static com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.BASE_CLICKABLE_SPAN;
-import static com.google.android.accessibility.utils.output.TextFormattingUtils.FEEDBACK_MODE_SOUND;
-import static com.google.android.accessibility.utils.output.TextFormattingUtils.FEEDBACK_MODE_SPEECH;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.BASE_CLICKABLE_SPAN;
+import static io.github.aaron_gh.sandfly.utils.output.TextFormattingUtils.FEEDBACK_MODE_SOUND;
+import static io.github.aaron_gh.sandfly.utils.output.TextFormattingUtils.FEEDBACK_MODE_SPEECH;
 
 import android.annotation.TargetApi;
 import android.content.Context;
@@ -36,13 +36,13 @@ import android.text.style.ClickableSpan;
 import android.text.style.LocaleSpan;
 import android.text.style.TtsSpan;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.R;
-import com.google.android.accessibility.utils.SpannableUtils;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.SpeechParam;
-import com.google.android.accessibility.utils.output.SpeechControllerImpl.InlineFormattingHistory;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.SpeechParam;
+import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl.InlineFormattingHistory;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;

@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechcontrol
+package io.github.aaron_gh.sandfly.screenreader.speechcontrol
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import com.google.android.accessibility.utils.DeprecatedApiNames
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Takes speech requests sent as broadcasts. SandFly has to know which app sent each one, to ask

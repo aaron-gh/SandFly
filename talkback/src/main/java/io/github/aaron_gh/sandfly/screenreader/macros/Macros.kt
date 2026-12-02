@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import androidx.annotation.StringRes
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.CommandAssignments
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandAssignments
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import java.util.UUID
 import java.util.regex.Pattern
 import kotlin.math.roundToLong
@@ -316,7 +316,7 @@ object Macros {
     }
   }
 
-  private const val DEVICE_STEPS_CLASS = "com.google.android.accessibility.talkback.scripting.MacroDeviceSteps"
+  private const val DEVICE_STEPS_CLASS = "io.github.aaron_gh.sandfly.screenreader.scripting.MacroDeviceSteps"
 
   /** Waits until [condition] is met, up to [timeoutMillis]; the macro stops after that. */
   data class WaitUntil(val condition: Condition, val timeoutMillis: Long = DEFAULT_WAIT_UNTIL_MS) :
@@ -672,7 +672,7 @@ object Macros {
     }
   }
 
-  private const val EXTERNAL_CLASS = "com.google.android.accessibility.talkback.scripting.BuiltScriptMacros"
+  private const val EXTERNAL_CLASS = "io.github.aaron_gh.sandfly.screenreader.scripting.BuiltScriptMacros"
 
   /** Returns the macro [id], or null. */
   @JvmStatic

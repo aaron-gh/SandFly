@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -28,9 +28,9 @@ import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.preference.Preference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** A {@link TalkbackBaseFragment} to hold the Gemini feature preferences. */
 public class GeminiSettingsFragment extends TalkbackBaseFragment {

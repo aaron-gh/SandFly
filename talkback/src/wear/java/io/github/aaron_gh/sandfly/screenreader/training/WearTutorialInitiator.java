@@ -13,11 +13,11 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_EXIT;
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_NEXT;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageAndContentPredicate.SUPPORT_EXIT_BANNER;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_EXIT;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_NEXT;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate.SUPPORT_EXIT_BANNER;
 
 import android.content.Context;
 import android.content.Intent;
@@ -28,14 +28,14 @@ import android.view.View;
 import android.view.ViewGroup.LayoutParams;
 import androidx.annotation.VisibleForTesting;
 import androidx.wear.widget.ConfirmationOverlay;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compose.widget.ComposeDialogKt;
-import com.google.android.accessibility.talkback.flags.Flags;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivity;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingConfig;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingSwipeDismissListener;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compose.widget.ComposeDialogKt;
+import io.github.aaron_gh.sandfly.screenreader.flags.Flags;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingSwipeDismissListener;
 import com.google.common.collect.ImmutableList;
 import java.time.Duration;
 

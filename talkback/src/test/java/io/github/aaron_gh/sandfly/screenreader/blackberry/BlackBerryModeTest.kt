@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.blackberry
+package io.github.aaron_gh.sandfly.screenreader.blackberry
 
 import android.content.Context
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.backup.SettingsBackup
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.gesture.BlackBerryGestures
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.gesture.QuickTasks
-import com.google.android.accessibility.talkback.keyboard.Keymap
-import com.google.android.accessibility.talkback.soundthemes.SoundThemeManifest
-import com.google.android.accessibility.talkback.soundthemes.SoundThemes
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsBackup
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.gesture.BlackBerryGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
+import io.github.aaron_gh.sandfly.screenreader.keyboard.Keymap
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeManifest
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

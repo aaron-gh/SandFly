@@ -13,10 +13,10 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.content.Context
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage
 import java.util.function.Consumer
 import org.json.JSONArray
 import org.json.JSONObject

@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import static android.view.accessibility.AccessibilityNodeInfo.ACTION_SET_SELECTION;
-import static com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.FILTER_NON_FOCUSABLE_VISIBLE_NODE;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.FILTER_NON_FOCUSABLE_VISIBLE_NODE;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -28,22 +28,22 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
-import com.google.android.accessibility.talkback.gesture.TextCursor;
-import com.google.android.accessibility.talkback.scripting.Scripts;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
-import com.google.android.accessibility.utils.input.CursorGranularity;
-import com.google.android.accessibility.utils.output.CopySelection;
-import com.google.android.accessibility.utils.traversal.ReorderedChildrenIterator;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SearchDirection;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
+import io.github.aaron_gh.sandfly.screenreader.gesture.TextCursor;
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.utils.output.CopySelection;
+import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirection;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.ArrayList;
 import java.util.HashSet;

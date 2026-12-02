@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.rule;
+package io.github.aaron_gh.sandfly.screenreader.compositor.rule;
 
 import static android.view.View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE;
 import static android.view.View.ACCESSIBILITY_LIVE_REGION_NONE;
@@ -27,35 +27,35 @@ import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION;
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_TEXT;
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_UNDEFINED;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_WINDOW_CONTENT_CHANGED;
-import static com.google.android.accessibility.talkback.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_QUEUE;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH;
-import static com.google.android.accessibility.utils.output.SpeechController.UTTERANCE_GROUP_CONTENT_CHANGE;
-import static com.google.android.accessibility.utils.output.SpeechController.UTTERANCE_GROUP_DEFAULT;
-import static com.google.android.accessibility.utils.output.SpeechController.UTTERANCE_GROUP_PROGRESS_BAR_PROGRESS;
-import static com.google.android.accessibility.utils.output.SpeechController.UTTERANCE_GROUP_SEEK_PROGRESS;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_WINDOW_CONTENT_CHANGED;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.UTTERANCE_GROUP_CONTENT_CHANGE;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.UTTERANCE_GROUP_DEFAULT;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.UTTERANCE_GROUP_PROGRESS_BAR_PROGRESS;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.UTTERANCE_GROUP_SEEK_PROGRESS;
 
 import android.content.Context;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.AccessibilityEventFeedbackUtils;
-import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils;
-import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
-import com.google.android.accessibility.talkback.compositor.EarconFeedbackUtils;
-import com.google.android.accessibility.talkback.compositor.EventFeedback;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.WindowContentChangeAnnouncementFilter;
-import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor;
-import com.google.android.accessibility.talkback.compositor.roledescription.TreeNodesDescription;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityEventFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EarconFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.WindowContentChangeAnnouncementFilter;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.TreeNodesDescription;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;

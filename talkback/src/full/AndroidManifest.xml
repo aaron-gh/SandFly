@@ -10,7 +10,7 @@
 
     <application>
         <receiver
-            android:name="com.google.android.accessibility.talkback.update.UpdateReceiver"
+            android:name="io.github.aaron_gh.sandfly.screenreader.update.UpdateReceiver"
             android:exported="false" />
 
         <!-- Receives Shizuku's binder, for granting the permissions that settings need. Only the

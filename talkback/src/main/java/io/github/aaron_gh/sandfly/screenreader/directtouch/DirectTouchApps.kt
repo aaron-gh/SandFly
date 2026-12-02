@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.directtouch
+package io.github.aaron_gh.sandfly.screenreader.directtouch
 
 data class AppEntry(val packageName: String, val label: String, val enabled: Boolean)
 

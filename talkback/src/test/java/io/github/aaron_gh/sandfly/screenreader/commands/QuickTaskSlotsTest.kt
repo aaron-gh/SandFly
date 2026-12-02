@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.ContextThemeWrapper
 import androidx.preference.PreferenceManager
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.gesture.QuickTasks
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

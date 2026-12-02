@@ -14,23 +14,23 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
-import static com.google.android.accessibility.talkback.Feedback.TouchLatency.LatencyAction.TOUCH_FOCUS_LATENCY_ACTION;
-import static com.google.android.accessibility.talkback.Feedback.TouchLatency.LatencyAction.TYPING_FOCUS_LATENCY_ACTION;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency.LatencyAction.TOUCH_FOCUS_LATENCY_ACTION;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency.LatencyAction.TYPING_FOCUS_LATENCY_ACTION;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
-import com.google.android.accessibility.talkback.Feedback.TouchLatency;
-import com.google.android.accessibility.talkback.Feedback.TouchLatency.LatencyAction;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.preference.base.FocusDelayPrefFragment;
-import com.google.android.accessibility.talkback.preference.base.TypingFocusDelayPrefFragment;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency.LatencyAction;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.FocusDelayPrefFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingFocusDelayPrefFragment;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /**
  * This class supports to adjust the time latency when deciding to enter touch explore. When the

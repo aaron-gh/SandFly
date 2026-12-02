@@ -1,8 +1,8 @@
-package com.google.android.accessibility.braille.brltty.device;
+package io.github.aaron_gh.sandfly.braille.brltty.device;
 
 import android.util.Pair;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.brltty.DeviceInfo;
+import io.github.aaron_gh.sandfly.braille.brltty.DeviceInfo;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;

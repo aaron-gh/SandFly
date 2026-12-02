@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku
+package io.github.aaron_gh.sandfly.screenreader.shizuku
 
 /**
  * Keys of the arrays in the Bundle that IShizukuGrants.recentTasks returns. Each array has an entry

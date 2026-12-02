@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Context
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 enum class ScriptPermission(val key: String, val sensitive: Boolean, @StringRes val text: Int) {
   SCREEN("screen", false, R.string.script_permission_screen),

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.content;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content;
 
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP;
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP_AND_HOLD;
@@ -42,10 +42,10 @@ import android.text.TextUtils;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.gesture.GestureHints;
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;

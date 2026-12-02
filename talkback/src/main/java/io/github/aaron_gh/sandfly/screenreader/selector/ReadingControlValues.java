@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector;
+package io.github.aaron_gh.sandfly.screenreader.selector;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -22,21 +22,21 @@ import android.content.res.Resources;
 import android.media.AudioManager;
 import android.os.Build;
 import android.text.TextUtils;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter;
-import com.google.android.accessibility.talkback.focusmanagement.LiftToActivateMode;
-import com.google.android.accessibility.talkback.gesture.GestureProfiles;
-import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings;
-import com.google.android.accessibility.talkback.preference.base.FocusDelayPrefFragment;
-import com.google.android.accessibility.talkback.preference.base.TypingFocusDelayPrefFragment;
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting;
-import com.google.android.accessibility.talkback.speech.VoiceProfileNames;
-import com.google.android.accessibility.talkback.translation.TranslationSettings;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
-import com.google.android.accessibility.utils.output.SpeechEqualizer;
-import com.google.android.accessibility.utils.output.VoiceProfiles;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.LiftToActivateMode;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
+import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.FocusDelayPrefFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingFocusDelayPrefFragment;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting;
+import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
+import io.github.aaron_gh.sandfly.screenreader.translation.TranslationSettings;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;

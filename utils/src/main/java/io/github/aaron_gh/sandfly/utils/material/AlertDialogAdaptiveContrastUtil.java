@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.material;
+package io.github.aaron_gh.sandfly.utils.material;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.utils.R;
+import io.github.aaron_gh.sandfly.utils.R;
 
 /**
  * This class customizes the foreground text color to adapt the button background change when

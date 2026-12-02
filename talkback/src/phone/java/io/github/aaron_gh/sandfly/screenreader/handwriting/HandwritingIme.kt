@@ -13,9 +13,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.handwriting
+package io.github.aaron_gh.sandfly.screenreader.handwriting
 
-import com.google.android.accessibility.utils.OwnKeyboards
+import io.github.aaron_gh.sandfly.utils.OwnKeyboards
 import android.annotation.SuppressLint
 import android.graphics.Region
 import android.inputmethodservice.InputMethodService
@@ -26,20 +26,20 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
-import com.google.android.accessibility.talkback.keyboard.SandFlySpelling
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.handwriting.HandwritingRecognizer.Result
-import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.input.TextEventFilter
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlySpelling
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingRecognizer.Result
+import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import kotlin.math.abs
 import kotlin.math.hypot
 
@@ -49,7 +49,7 @@ import kotlin.math.hypot
  * touch exploration. Two- and three-finger gestures type a space, delete, start a new line, choose
  * another reading of the last writing, read the text, and close or switch the keyboard.
  */
-class HandwritingIme : InputMethodService() {
+open class HandwritingIme : InputMethodService() {
   private val handler = Handler(Looper.getMainLooper())
   private var recognizer: HandwritingRecognizer? = null
   private var surface: View? = null

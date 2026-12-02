@@ -14,20 +14,20 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtilsKorean.isNumber;
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtilsKorean.isVowelConsonants;
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtilsKorean.isVowelHangul;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtilsKorean.isNumber;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtilsKorean.isVowelConsonants;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtilsKorean.isVowelHangul;
 
 import android.content.Context;
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.common.BrailleCommonLog;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.accessibility.braille.translate.BrailleTranslator;
-import com.google.android.accessibility.braille.translate.TranslationResult;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonLog;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;

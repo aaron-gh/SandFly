@@ -14,21 +14,21 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.overview
+package io.github.aaron_gh.sandfly.screenreader.overview
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
  * Alt+Tab with SandFly's overview: while Alt is held, Tab moves to the next recent task and

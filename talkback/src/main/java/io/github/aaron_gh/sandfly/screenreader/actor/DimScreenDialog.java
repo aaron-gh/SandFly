@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import android.content.DialogInterface;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.dialog.FirstTimeUseDialog;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.dialog.FirstTimeUseDialog;
 
 /** Shows a dialog warning to the user before dimming the screen. {@link DimScreenActor} */
 public class DimScreenDialog extends FirstTimeUseDialog {

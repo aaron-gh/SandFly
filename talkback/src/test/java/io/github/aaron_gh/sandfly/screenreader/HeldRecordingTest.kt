@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback
+package io.github.aaron_gh.sandfly.screenreader
 
-import com.google.android.accessibility.utils.monitor.RecentUserInput
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput
 import java.time.Duration
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

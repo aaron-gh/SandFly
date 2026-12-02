@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.content.Context
 import android.widget.Toast
@@ -22,10 +22,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * The AI services in AI services settings: which one SandFly uses, and a settings screen for each,

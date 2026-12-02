@@ -1,4 +1,4 @@
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
 import static java.text.Normalizer.Form.NFC;
 import static java.text.Normalizer.Form.NFD;
@@ -7,10 +7,10 @@ import android.content.Context;
 import android.content.res.AssetManager;
 import android.text.TextUtils;
 import android.view.KeyEvent;
-import com.google.android.accessibility.braille.common.BrailleCommonLog;
-import com.google.android.accessibility.braille.common.BrailleCommonUtils;
-import com.google.android.accessibility.braille.common.ImeConnection;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonLog;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import java.io.BufferedReader;

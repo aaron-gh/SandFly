@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dialog
+package io.github.aaron_gh.sandfly.screenreader.dialog
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.roledescription;
+package io.github.aaron_gh.sandfly.screenreader.compositor.roledescription;
 
 import static androidx.core.view.ViewCompat.ACCESSIBILITY_LIVE_REGION_NONE;
 
@@ -23,13 +23,13 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.imagecaption.ImageContents;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Role description for {@link Role.ROLE_SEEK_CONTROL} and {@link Role.ROLE_PROGRESS_BAR}. */
 public final class SeekBarDescription implements RoleDescription {

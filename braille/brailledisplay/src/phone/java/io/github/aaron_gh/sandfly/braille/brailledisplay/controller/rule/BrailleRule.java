@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller.rule;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.rule;
 
 import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;

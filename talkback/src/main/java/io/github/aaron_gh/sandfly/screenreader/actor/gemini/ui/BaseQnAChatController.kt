@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui
 
 import android.content.Context
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.Action
-import com.google.android.accessibility.talkback.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage
-import com.google.android.accessibility.utils.Performance
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.Action
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage
+import io.github.aaron_gh.sandfly.utils.Performance
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 

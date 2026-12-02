@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.accessibilityservice.AccessibilityService
 import android.content.ComponentName
@@ -23,8 +23,8 @@ import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.InputMethodSubtype
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.KeyboardUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils
 
 /**
  * Switch keyboard and Previous keyboard: switch to the enabled input method after or before the

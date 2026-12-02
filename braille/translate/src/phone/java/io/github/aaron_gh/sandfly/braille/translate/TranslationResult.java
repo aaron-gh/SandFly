@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate;
+package io.github.aaron_gh.sandfly.braille.translate;
 
-import static com.google.android.accessibility.braille.interfaces.BrailleCharacter.EMPTY_CELL;
+import static io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter.EMPTY_CELL;
 
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.apps.common.proguard.UsedByNative;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.proguard.UsedByNative;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;

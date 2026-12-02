@@ -1,4 +1,4 @@
-package com.google.android.libraries.accessibility.utils.screencapture;
+package io.github.aaron_gh.sandfly.libraries.utils.screencapture;
 
 import android.app.Activity;
 import android.content.BroadcastReceiver;
@@ -20,8 +20,8 @@ import android.util.DisplayMetrics;
 import android.view.WindowManager;
 import androidx.annotation.Nullable;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import com.google.android.libraries.accessibility.utils.bitmap.BitmapUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.bitmap.BitmapUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.nio.ByteBuffer;
 
 /**

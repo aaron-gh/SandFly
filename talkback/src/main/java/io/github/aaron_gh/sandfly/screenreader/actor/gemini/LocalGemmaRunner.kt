@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
-import com.google.android.accessibility.talkback.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalLlm
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalLlmCancelledException
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalLlmMemoryException
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelStageListener
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlm
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmCancelledException
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmMemoryException
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStageListener
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Base64
 import java.util.concurrent.Executor
 import java.util.concurrent.ExecutorService

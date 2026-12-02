@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.contextmenu;
+package io.github.aaron_gh.sandfly.screenreader.contextmenu;
 
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.view.Menu;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.gesture.GestureProfiles;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Pair;

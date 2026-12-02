@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.labeling;
+package io.github.aaron_gh.sandfly.screenreader.labeling;
 
 
 import android.content.Context;
@@ -32,12 +32,12 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.LocaleUtils;
-import com.google.android.accessibility.utils.labeling.Label;
-import com.google.android.accessibility.utils.labeling.LabelProviderClient;
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.LocaleUtils;
+import io.github.aaron_gh.sandfly.utils.labeling.Label;
+import io.github.aaron_gh.sandfly.utils.labeling.LabelProviderClient;
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;

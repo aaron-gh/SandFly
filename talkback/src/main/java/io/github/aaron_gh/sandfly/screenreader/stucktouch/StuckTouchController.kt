@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.stucktouch
+package io.github.aaron_gh.sandfly.screenreader.stucktouch
 
 import android.Manifest
 import android.accessibilityservice.AccessibilityService
@@ -26,15 +26,15 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.Performance
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_NO_HISTORY
-import com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_QUEUE
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.Performance
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_NO_HISTORY
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.IOException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors

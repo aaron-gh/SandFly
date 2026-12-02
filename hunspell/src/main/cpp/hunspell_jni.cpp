@@ -22,7 +22,7 @@ std::string chars(JNIEnv* env, jstring text) {
 }  // namespace
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_com_google_android_accessibility_hunspell_Hunspell_nativeOpen(JNIEnv* env, jclass, jstring aff,
+Java_io_github_aaron_1gh_sandfly_hunspell_Hunspell_nativeOpen(JNIEnv* env, jclass, jstring aff,
                                                                     jstring dic) {
   try {
     std::string affPath = chars(env, aff);
@@ -41,7 +41,7 @@ Java_com_google_android_accessibility_hunspell_Hunspell_nativeOpen(JNIEnv* env, 
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_google_android_accessibility_hunspell_Hunspell_nativeSpell(JNIEnv* env, jclass,
+Java_io_github_aaron_1gh_sandfly_hunspell_Hunspell_nativeSpell(JNIEnv* env, jclass,
                                                                      jlong pointer,
                                                                      jbyteArray utf8) {
   if (pointer == 0 || utf8 == nullptr) return JNI_FALSE;
@@ -57,7 +57,7 @@ Java_com_google_android_accessibility_hunspell_Hunspell_nativeSpell(JNIEnv* env,
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_google_android_accessibility_hunspell_Hunspell_nativeClose(JNIEnv*, jclass,
+Java_io_github_aaron_1gh_sandfly_hunspell_Hunspell_nativeClose(JNIEnv*, jclass,
                                                                      jlong pointer) {
   delete handle(pointer);
 }

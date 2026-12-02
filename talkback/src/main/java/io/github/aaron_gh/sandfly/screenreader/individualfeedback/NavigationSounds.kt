@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.individualfeedback
+package io.github.aaron_gh.sandfly.screenreader.individualfeedback
 
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
  * Sounds for reading controls, edge gestures, the insertion point and grid rows, each with a

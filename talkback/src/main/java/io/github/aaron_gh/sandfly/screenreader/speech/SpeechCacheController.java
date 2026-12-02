@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speech;
+package io.github.aaron_gh.sandfly.screenreader.speech;
 
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_ADDED;
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_REMOVED;
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_TITLE;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_SYNTHESIZE_SPEECH;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_SYNTHESIZE_SPEECH;
 
 import android.accessibilityservice.AccessibilityService;
 import android.os.Build;
@@ -40,22 +40,22 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Interpretation.CompositorID;
-import com.google.android.accessibility.talkback.Pipeline.InterpretationReceiver;
-import com.google.android.accessibility.talkback.monitor.RingerModeAndScreenMonitor.ScreenChangedListener;
-import com.google.android.accessibility.talkback.speech.SpeechCacheController.WindowKey;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.Logger;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.FailoverTtsListener;
-import com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
-import com.google.android.accessibility.utils.output.SpeechCachePlayer.SpeechInfo;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation.CompositorID;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
+import io.github.aaron_gh.sandfly.screenreader.monitor.RingerModeAndScreenMonitor.ScreenChangedListener;
+import io.github.aaron_gh.sandfly.screenreader.speech.SpeechCacheController.WindowKey;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.Logger;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.FailoverTtsListener;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCachePlayer.SpeechInfo;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.RemovalListener;

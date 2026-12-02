@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.actor.search;
+package io.github.aaron_gh.sandfly.screenreader.actor.search;
 
 import android.content.Context;
 import android.text.Spanned;
@@ -23,17 +23,17 @@ import android.text.style.ClickableSpan;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.DirectionNavigationActor;
-import com.google.android.accessibility.talkback.actor.search.SearchState.MatchedNodeInfo;
-import com.google.android.accessibility.talkback.actor.search.StringMatcher.MatchResult;
-import com.google.android.accessibility.talkback.labeling.TalkBackLabelManager;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityWindow;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.Role.RoleName;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.search.SearchState.MatchedNodeInfo;
+import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher.MatchResult;
+import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindow;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.Role.RoleName;
 import java.util.ArrayList;
 import java.util.List;
 

@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP;
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_SINGLE_TAP;
-import static com.google.android.accessibility.utils.SettingsUtils.VIBRATION_WATCH_ENABLED;
+import static io.github.aaron_gh.sandfly.utils.SettingsUtils.VIBRATION_WATCH_ENABLED;
 
 import android.content.Context;
 import android.database.ContentObserver;
 import android.provider.Settings;
-import com.google.android.accessibility.talkback.gesture.GestureController;
-import com.google.android.accessibility.utils.SettingsUtils;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureController;
+import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 
 /** Handles the changes when the vibration-watch watch is enabled. */
 public class VibrationWatchIntegrator {

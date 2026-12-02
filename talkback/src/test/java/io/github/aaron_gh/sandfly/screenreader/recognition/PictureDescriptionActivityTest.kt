@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
 import android.app.Activity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue

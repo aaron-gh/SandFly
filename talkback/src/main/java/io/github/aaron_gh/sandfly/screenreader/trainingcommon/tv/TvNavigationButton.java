@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.tv;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -27,7 +27,7 @@ import android.view.animation.ScaleAnimation;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.LinearLayout.LayoutParams;
-import com.google.android.accessibility.talkback.R;
+import io.github.aaron_gh.sandfly.screenreader.R;
 
 /** View for a navigation button on TV. Becomes bigger when focused. */
 @SuppressLint("AppCompatCustomView")

@@ -14,25 +14,25 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.content.Context
 import android.view.ContextThemeWrapper
 import android.view.KeyEvent
-import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacters
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.voicecommands.CustomVoiceCommands
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.keyboard.CustomKeymaps
-import com.google.android.accessibility.talkback.keyboard.KeyCombo
-import com.google.android.accessibility.talkback.keyboard.KeyComboPersister
-import com.google.android.accessibility.talkback.macros.Macros
-import com.google.android.accessibility.talkback.speechdictionary.SpeechDictionary
-import com.google.android.accessibility.talkback.speechdictionary.SymbolDictionary
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.braille.interfaces.CustomBrailleCharacters
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.CustomVoiceCommands
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.keyboard.CustomKeymaps
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboPersister
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary
+import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SymbolDictionary
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals

@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
-import com.google.android.accessibility.talkback.actor.gemini.local.LiteRtLmLocalLlm
-import com.google.android.accessibility.talkback.directtouch.FakeSharedPreferences
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LiteRtLmLocalLlm
+import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

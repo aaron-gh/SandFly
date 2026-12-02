@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.calls
+package io.github.aaron_gh.sandfly.screenreader.calls
 
 import android.app.Notification
 import android.app.PendingIntent
@@ -27,8 +27,8 @@ import android.os.Parcelable
 import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.MainThread
-import com.google.android.accessibility.talkback.notificationlist.NotificationListService
-import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity
 import java.util.function.Consumer
 
 /**

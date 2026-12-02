@@ -1,4 +1,4 @@
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import static java.lang.Math.min;
 
@@ -12,13 +12,13 @@ import android.text.style.StyleSpan;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.common.BraillePreferenceUtils;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.common.BraillePreferenceUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import java.time.Duration;
 import org.apache.commons.text.similarity.LevenshteinDistance;
 

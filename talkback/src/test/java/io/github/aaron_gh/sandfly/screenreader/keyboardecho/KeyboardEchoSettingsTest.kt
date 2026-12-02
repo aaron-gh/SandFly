@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboardecho
+package io.github.aaron_gh.sandfly.screenreader.keyboardecho
 
 import android.app.Application
 import android.content.res.Resources
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.directtouch.FakeSharedPreferences
-import com.google.android.accessibility.talkback.utils.VerbosityPreferences
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.input.TextEventFilter.PREF_ECHO_CHARACTERS
-import com.google.android.accessibility.utils.input.TextEventFilter.PREF_ECHO_CHARACTERS_AND_WORDS
-import com.google.android.accessibility.utils.input.TextEventFilter.PREF_ECHO_NONE
-import com.google.android.accessibility.utils.input.TextEventFilter.PREF_ECHO_WORDS
-import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
+import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.PREF_ECHO_CHARACTERS
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.PREF_ECHO_CHARACTERS_AND_WORDS
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.PREF_ECHO_NONE
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.PREF_ECHO_WORDS
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.TypingInput
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test

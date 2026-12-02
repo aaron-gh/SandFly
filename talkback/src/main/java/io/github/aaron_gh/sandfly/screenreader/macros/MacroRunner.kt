@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.app.KeyguardManager
 import android.graphics.Rect
@@ -28,24 +28,24 @@ import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
-import com.google.android.accessibility.talkback.labeling.TalkBackLabelManager
-import com.google.android.accessibility.talkback.report.ReportNotes
-import com.google.android.accessibility.talkback.screenelements.ScreenElements
-import com.google.android.accessibility.talkback.scripting.Scripts
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.libraries.accessibility.utils.device.ScreenUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
-import com.google.android.accessibility.utils.output.OutputMute
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
+import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.output.OutputMute
 
 /**
  * Runs macros, one at a time: starting a macro stops the one running.

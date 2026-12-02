@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
 import android.graphics.Rect;
 import android.text.TextUtils;
@@ -22,14 +22,14 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
-import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget;
-import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
-import com.google.android.accessibility.utils.input.CursorGranularity;
-import com.google.android.accessibility.utils.monitor.InputModeTracker;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker;
 import java.util.ArrayDeque;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;

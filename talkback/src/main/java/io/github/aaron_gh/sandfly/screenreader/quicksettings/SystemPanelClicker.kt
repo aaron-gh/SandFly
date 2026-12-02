@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.quicksettings
+package io.github.aaron_gh.sandfly.screenreader.quicksettings
 
 import android.accessibilityservice.AccessibilityService
 import android.os.Build
@@ -24,8 +24,8 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Uses the system's quick settings the way the user would, through SandFly's accessibility

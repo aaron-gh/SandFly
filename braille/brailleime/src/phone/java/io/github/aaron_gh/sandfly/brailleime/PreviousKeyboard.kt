@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
 /** Decides when the braille keyboard changes back to the keyboard used before it. */
 object PreviousKeyboard {

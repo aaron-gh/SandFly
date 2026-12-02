@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.TrainingSectionId;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
-import com.google.android.accessibility.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TrainingSectionId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;

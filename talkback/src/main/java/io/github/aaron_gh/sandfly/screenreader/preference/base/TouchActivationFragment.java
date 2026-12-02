@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static com.google.android.accessibility.utils.SettingsUtils.isTouchExplorationEnabled;
+import static io.github.aaron_gh.sandfly.utils.SettingsUtils.isTouchExplorationEnabled;
 
 import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import androidx.preference.Preference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrants;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Touch: how touching the screen focuses and activates items. */
 public class TouchActivationFragment extends TalkBackLatencyReductionPreferenceFragment {

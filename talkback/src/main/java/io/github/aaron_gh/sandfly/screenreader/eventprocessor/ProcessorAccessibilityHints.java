@@ -14,36 +14,36 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor;
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor;
 
 import static android.view.accessibility.AccessibilityEvent.TYPE_TOUCH_INTERACTION_START;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_CLICKED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED;
-import static com.google.android.accessibility.talkback.Feedback.HINT;
-import static com.google.android.accessibility.talkback.compositor.HintEventInterpretation.HINT_TYPE_NONE;
-import static com.google.android.accessibility.talkback.compositor.HintEventInterpretation.HINT_TYPE_TEXT_SUGGESTION;
-import static com.google.android.accessibility.talkback.compositor.HintEventInterpretation.HINT_TYPE_TYPO;
-import static com.google.android.accessibility.utils.AccessibilityEventUtils.UNKNOWN_EVENT_TYPE;
-import static com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE;
-import static com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE;
-import static com.google.android.accessibility.utils.output.FeedbackItem.FLAG_NO_HISTORY;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.HINT;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_NONE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_TEXT_SUGGESTION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_TYPO;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils.UNKNOWN_EVENT_TYPE;
+import static io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE;
+import static io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE;
+import static io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_NO_HISTORY;
 
 import android.content.Context;
 import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Feedback.Speech;
-import com.google.android.accessibility.talkback.Mappers;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.Compositor;
-import com.google.android.accessibility.talkback.compositor.Compositor.TextComposer;
-import com.google.android.accessibility.talkback.compositor.EventInterpretation;
-import com.google.android.accessibility.talkback.compositor.HintEventInterpretation;
-import com.google.android.accessibility.utils.LogDepth;
-import com.google.android.accessibility.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech;
+import io.github.aaron_gh.sandfly.screenreader.Mappers;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.TextComposer;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventInterpretation;
+import io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation;
+import io.github.aaron_gh.sandfly.utils.LogDepth;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

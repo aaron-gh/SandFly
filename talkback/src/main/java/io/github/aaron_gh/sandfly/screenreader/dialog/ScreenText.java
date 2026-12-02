@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dialog;
+package io.github.aaron_gh.sandfly.screenreader.dialog;
 
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.graphics.Rect;
 import android.os.Handler;
@@ -29,18 +29,18 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.actor.gemini.progress.DefaultProgressToneProvider;
-import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressTonePlayer;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.WindowUtils;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollTimeout;
-import com.google.android.accessibility.utils.output.ScrollActionRecord;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.DefaultProgressToneProvider;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressTonePlayer;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.WindowUtils;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollTimeout;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;

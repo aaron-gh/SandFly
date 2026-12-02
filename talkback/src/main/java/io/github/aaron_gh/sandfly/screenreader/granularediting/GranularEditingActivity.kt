@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.granularediting
+package io.github.aaron_gh.sandfly.screenreader.granularediting
 
 import android.os.Bundle
 import android.text.InputType
@@ -39,10 +39,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.speechdictionary.SpeechDictionary
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
 /**
  * The granular editing screen: the text as a list of pieces, split by characters, words,

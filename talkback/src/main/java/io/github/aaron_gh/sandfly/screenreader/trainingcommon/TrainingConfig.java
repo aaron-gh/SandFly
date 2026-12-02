@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.ButtonType;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.ButtonType;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;

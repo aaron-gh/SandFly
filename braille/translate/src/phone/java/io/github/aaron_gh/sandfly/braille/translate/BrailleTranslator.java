@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.translate;
+package io.github.aaron_gh.sandfly.braille.translate;
 
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 
 /**
  * Translates from text to braille and the other way according to a particular translation table.

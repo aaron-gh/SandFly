@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.quicksettings
+package io.github.aaron_gh.sandfly.screenreader.quicksettings
 
 import android.app.NotificationManager
 import android.accessibilityservice.AccessibilityService
@@ -32,9 +32,9 @@ import android.net.ConnectivityManager
 import android.os.Process
 import android.provider.AlarmClock
 import android.text.format.DateFormat
-import com.google.android.accessibility.talkback.notificationlist.NotificationList
-import com.google.android.accessibility.talkback.notificationlist.NotificationListService
-import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationList
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -68,12 +68,12 @@ import android.provider.Settings
 import android.telephony.TelephonyManager
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.shizuku.ShizukuCommand
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrants
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.text.NumberFormat
 
 /** The ringer modes that the Sound mode control moves between. */
@@ -181,7 +181,7 @@ class QuickControls(private val context: Context) {
   private var hotspotOn: Boolean? = null
 
   private val mediaSessions = context.getSystemService(MediaSessionManager::class.java)
-  private val listenerComponent = ComponentName(context, NotificationListService::class.java)
+  private val listenerComponent = ComponentName(context, NotificationListService.COMPONENT_CLASS)
   private var mediaController: MediaController? = null
 
   private var onChange: (() -> Unit)? = null

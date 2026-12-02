@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brltty;
+package io.github.aaron_gh.sandfly.braille.brltty;
 
 import android.content.Context;
 import java.util.Optional;

@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui;
 
 import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
-import static com.google.android.accessibility.talkback.Feedback.Focus.Action.MUTE_NEXT_FOCUS;
-import static com.google.android.accessibility.talkback.actor.gemini.ui.ImageQnaChatAdapter.TYPE_MODEL_MESSAGE;
-import static com.google.android.accessibility.talkback.actor.gemini.ui.ImageQnaChatAdapter.TYPE_USER_MESSAGE;
-import static com.google.android.accessibility.talkback.utils.ClipboardUtils.copyToClipboard;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.MUTE_NEXT_FOCUS;
+import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.TYPE_MODEL_MESSAGE;
+import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.TYPE_USER_MESSAGE;
+import static io.github.aaron_gh.sandfly.screenreader.utils.ClipboardUtils.copyToClipboard;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -58,24 +58,24 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityViewCommand;
 import androidx.lifecycle.Lifecycle;
 import androidx.viewpager2.widget.ViewPager2;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Feedback.ShowToast;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.actor.DimScreenActor;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.GeminiChatMetricProcessor;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration;
-import com.google.android.accessibility.talkback.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage;
-import com.google.android.accessibility.talkback.imagecaption.Result;
-import com.google.android.accessibility.talkback.utils.SpeechRecognizerPerformer;
-import com.google.android.accessibility.talkback.utils.SpeechRecognizerPerformer.SpeechRecognizerRequester;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.ShowToast;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.GeminiChatMetricProcessor;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.Result;
+import io.github.aaron_gh.sandfly.screenreader.utils.SpeechRecognizerPerformer;
+import io.github.aaron_gh.sandfly.screenreader.utils.SpeechRecognizerPerformer.SpeechRecognizerRequester;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;

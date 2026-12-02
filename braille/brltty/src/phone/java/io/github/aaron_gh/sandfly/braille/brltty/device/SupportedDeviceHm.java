@@ -1,8 +1,8 @@
-package com.google.android.accessibility.braille.brltty.device;
+package io.github.aaron_gh.sandfly.braille.brltty.device;
 
 import android.util.Pair;
-import com.google.android.accessibility.braille.brltty.KeyNameMapBuilder;
-import com.google.android.accessibility.braille.brltty.R;
+import io.github.aaron_gh.sandfly.braille.brltty.KeyNameMapBuilder;
+import io.github.aaron_gh.sandfly.braille.brltty.R;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import java.util.List;

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor
+package io.github.aaron_gh.sandfly.screenreader.monitor
 
-import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements.Companion.intervalEndedBetween
-import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements.Companion.nextTickDelay
-import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements.Companion.parse
-import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements.Companion.reachesStep
-import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements.Interval
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.intervalEndedBetween
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.nextTickDelay
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.parse
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.reachesStep
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Interval
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

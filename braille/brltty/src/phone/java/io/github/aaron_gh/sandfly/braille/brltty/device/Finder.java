@@ -1,6 +1,6 @@
-package com.google.android.accessibility.braille.brltty.device;
+package io.github.aaron_gh.sandfly.braille.brltty.device;
 
-import com.google.android.accessibility.braille.brltty.DeviceInfo;
+import io.github.aaron_gh.sandfly.braille.brltty.DeviceInfo;
 
 /** Interface for finding a device info by device name or vendor and product IDs. */
 public interface Finder {

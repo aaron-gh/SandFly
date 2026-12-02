@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 import static androidx.core.content.res.ResourcesCompat.ID_NULL;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageAndContentPredicate.ALWAYS_SHOW;
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingActivity.isTalkBackEnabled;
-import static com.google.android.accessibility.talkback.trainingcommon.content.PageContentConfig.UNKNOWN_RESOURCE_ID;
-import static com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_NAME;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate.ALWAYS_SHOW;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity.isTalkBackEnabled;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageContentConfig.UNKNOWN_RESOURCE_ID;
+import static io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_NAME;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.FingerprintGestureController;
@@ -35,43 +35,43 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.preference.base.NavigationPrefFragment;
-import com.google.android.accessibility.talkback.preference.base.TalkBackKeyboardShortcutPreferenceFragment;
-import com.google.android.accessibility.talkback.preference.base.TextFormattingDetailFragment;
-import com.google.android.accessibility.talkback.training.TutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
-import com.google.android.accessibility.talkback.trainingcommon.content.Container;
-import com.google.android.accessibility.talkback.trainingcommon.content.Divider;
-import com.google.android.accessibility.talkback.trainingcommon.content.EditTextBox;
-import com.google.android.accessibility.talkback.trainingcommon.content.ExitBanner;
-import com.google.android.accessibility.talkback.trainingcommon.content.Heading;
-import com.google.android.accessibility.talkback.trainingcommon.content.Image;
-import com.google.android.accessibility.talkback.trainingcommon.content.Link;
-import com.google.android.accessibility.talkback.trainingcommon.content.LinkCondition;
-import com.google.android.accessibility.talkback.trainingcommon.content.Note;
-import com.google.android.accessibility.talkback.trainingcommon.content.PageButton;
-import com.google.android.accessibility.talkback.trainingcommon.content.PageButton.ButtonOnClickListener;
-import com.google.android.accessibility.talkback.trainingcommon.content.PageContentConfig;
-import com.google.android.accessibility.talkback.trainingcommon.content.Table;
-import com.google.android.accessibility.talkback.trainingcommon.content.Tabs;
-import com.google.android.accessibility.talkback.trainingcommon.content.Text;
-import com.google.android.accessibility.talkback.trainingcommon.content.Text.Paragraph;
-import com.google.android.accessibility.talkback.trainingcommon.content.VoicePhrases;
-import com.google.android.accessibility.talkback.trainingcommon.content.Text.TextWithActualGestureParameter;
-import com.google.android.accessibility.talkback.trainingcommon.content.TextWithIcon;
-import com.google.android.accessibility.talkback.trainingcommon.content.TextWithNumber;
-import com.google.android.accessibility.talkback.trainingcommon.content.Tip;
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialContentInterfaceInjector;
-import com.google.android.accessibility.talkback.trainingcommon.content.WholeScreenText;
-import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport;
-import com.google.android.accessibility.utils.Consumer;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.PackageManagerUtils;
-import com.google.android.accessibility.utils.gestures.GestureManifold;
-import com.google.android.accessibility.utils.gestures.TwoStrokeSwipeIds;
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.NavigationPrefFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackKeyboardShortcutPreferenceFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TextFormattingDetailFragment;
+import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Container;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Divider;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.EditTextBox;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.ExitBanner;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Heading;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Image;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Link;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.LinkCondition;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Note;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageButton;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageButton.ButtonOnClickListener;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageContentConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Table;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Tabs;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Text;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Text.Paragraph;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.VoicePhrases;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Text.TextWithActualGestureParameter;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TextWithIcon;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TextWithNumber;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Tip;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.WholeScreenText;
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.utils.Consumer;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold;
+import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -180,7 +180,7 @@ public abstract class PageConfig {
     KEYBOARD_SHORTCUT(
         TalkBackKeyboardShortcutPreferenceFragment.class.getName(), TYPE_TALKBACK_SETTINGS),
     BRAILLE_DISPLAY(
-        "com.google.android.accessibility.braille.brailledisplay.settings.BrailleDisplaySettingsFragment",
+        "io.github.aaron_gh.sandfly.braille.brailledisplay.settings.BrailleDisplaySettingsFragment",
         TYPE_BRAILLE_DISPLAY_SETTINGS),
     NAVIGATION_SETTINGS(NavigationPrefFragment.class.getName(), TYPE_TALKBACK_SETTINGS),
     TUTORIAL();
@@ -351,8 +351,8 @@ public abstract class PageConfig {
     PAGE_ID_XR_SWIPE,
   }
 
-  // LINT.ThenChange(//depot/google3/java/com/google/android/accessibility/talkback/overlay/google/analytics/ClearcutAnalyticsHelper.java:training_page,
-  // //depot/google3/java/com/google/android/accessibility/talkback/overlay/google/analytics/proto/training_enums.proto:training_page)
+  // LINT.ThenChange(//depot/google3/java/io/github/aaron_gh/sandfly/screenreader/overlay/google/analytics/ClearcutAnalyticsHelper.java:training_page,
+  // //depot/google3/java/io/github/aaron_gh/sandfly/screenreader/overlay/google/analytics/proto/training_enums.proto:training_page)
 
   /**
    * Setting accessibility services which are toggled via the accessibility button or shortcut

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.input
+package io.github.aaron_gh.sandfly.brailleime.input
 
 /**
  * Numbers the dots of the layout, apart from the views so it can be tested. The dot centers are

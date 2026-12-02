@@ -13,11 +13,11 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.dynamicfeature;
+package io.github.aaron_gh.sandfly.screenreader.dynamicfeature;
 
 import android.app.Application;
 import android.content.Context;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType;
 
 /** Downloads the dynamic feature via {@link MddManager}. */
 public class MddDownloader implements Downloader {

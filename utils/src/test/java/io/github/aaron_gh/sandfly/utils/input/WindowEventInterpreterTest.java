@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.input;
+package io.github.aaron_gh.sandfly.utils.input;
 
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED;
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED;
@@ -23,7 +23,7 @@ import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CH
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_ADDED;
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_PIP;
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_REMOVED;
-import static com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -42,10 +42,10 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.Announcement;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.EventInterpretation;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.WindowInterpretation;
-import com.google.android.accessibility.utils.monitor.DisplayMonitor;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.Announcement;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.EventInterpretation;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.WindowInterpretation;
+import io.github.aaron_gh.sandfly.utils.monitor.DisplayMonitor;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -803,7 +803,7 @@ public class WindowEventInterpreterTest {
   }
 
   private String untitled() {
-    return service.getString(com.google.android.accessibility.utils.R.string.untitled_window);
+    return service.getString(io.github.aaron_gh.sandfly.utils.R.string.untitled_window);
   }
 
   private static void title(StringBuilder line, @Nullable CharSequence title) {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback
+package io.github.aaron_gh.sandfly.screenreader
 
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -25,11 +25,11 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.MOVEMENT_GRA
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_LINE
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_PARAGRAPH
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD
-import com.google.android.accessibility.talkback.FrameworkTextMoves.Records
-import com.google.android.accessibility.talkback.FrameworkTextMoves.Records.Verdict
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.input.TextEventInterpretation
-import com.google.android.accessibility.utils.output.EmojiSpeech
+import io.github.aaron_gh.sandfly.screenreader.FrameworkTextMoves.Records
+import io.github.aaron_gh.sandfly.screenreader.FrameworkTextMoves.Records.Verdict
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation
+import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull

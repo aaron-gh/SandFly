@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
-import com.google.android.accessibility.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

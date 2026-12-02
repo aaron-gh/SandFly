@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import androidx.preference.Preference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 
 /** Braille: the braille display and braille keyboard settings. */
 public class BrailleFragment extends TalkbackBaseFragment {

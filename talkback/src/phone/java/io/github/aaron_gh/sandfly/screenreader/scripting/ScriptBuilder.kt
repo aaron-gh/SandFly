@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Context
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 import java.io.IOException
 import org.json.JSONArray
 import org.json.JSONException
@@ -335,7 +335,7 @@ object ScriptBuilder {
   private fun macroFiles(draft: JSONObject): Map<String, ByteArray> =
     runnable(draft).associate { entry ->
       val macro = BuiltScriptMacros.macroOf(entry)!!.copy(id = entry.getString("id"))
-      macroFile(entry) to com.google.android.accessibility.talkback.macros.Macros.macroToJson(macro).encodeToByteArray()
+      macroFile(entry) to io.github.aaron_gh.sandfly.screenreader.macros.Macros.macroToJson(macro).encodeToByteArray()
     }
 
   /** What is wrong with the query [match], which must name an item when [required]. */

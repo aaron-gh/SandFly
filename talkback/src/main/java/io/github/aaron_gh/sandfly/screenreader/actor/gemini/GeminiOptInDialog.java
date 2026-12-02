@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -23,10 +23,10 @@ import android.view.View;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.DimScreenActor;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** A dialog to accept or reject to opt-in detailed image description. */
 public abstract class GeminiOptInDialog extends BaseDialog {

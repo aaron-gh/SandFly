@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor;
+package io.github.aaron_gh.sandfly.screenreader.monitor;
 
 import android.view.KeyEvent;
-import com.google.android.accessibility.talkback.compositor.Compositor;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.ServiceKeyEventListener;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.ServiceKeyEventListener;
 
 /** Watches for changes in the keyboard lock state, such as Caps Lock or Num Lock. */
 public class KeyboardLockMonitor implements ServiceKeyEventListener {

@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dynamicfeature;
+package io.github.aaron_gh.sandfly.screenreader.dynamicfeature;
 
-import static com.google.android.accessibility.talkback.dynamicfeature.ModuleDownloadPrompter.Requester.MENU;
-import static com.google.android.accessibility.talkback.dynamicfeature.ModuleDownloadPrompter.Requester.ONBOARDING;
-import static com.google.android.accessibility.talkback.dynamicfeature.ModuleDownloadPrompter.Requester.SETTINGS;
+import static io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.Requester.MENU;
+import static io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.Requester.ONBOARDING;
+import static io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.Requester.SETTINGS;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -31,11 +31,11 @@ import android.widget.CheckBox;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
-import com.google.android.accessibility.talkback.dynamicfeature.ModuleDownloadPrompter.Requester;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionConstants.DownloadDialogResources;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.Requester;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.DownloadDialogResources;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** A dialog to accept or reject the download of a module. */
 public abstract class DownloadDialog extends BaseDialog {

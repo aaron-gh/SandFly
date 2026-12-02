@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.app.KeyguardManager
 import android.content.Context
@@ -25,8 +25,8 @@ import android.graphics.Rect
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Filter
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Filter
 
 /**
  * Finds the pages of the home screen, such as "Home screen 1 of 2" in the Pixel Launcher, which

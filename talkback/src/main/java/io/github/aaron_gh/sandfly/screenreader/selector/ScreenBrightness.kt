@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import com.google.android.accessibility.talkback.quicksettings.BrightnessCurve
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.BrightnessCurve
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import kotlin.math.abs
 import kotlin.math.roundToInt
 

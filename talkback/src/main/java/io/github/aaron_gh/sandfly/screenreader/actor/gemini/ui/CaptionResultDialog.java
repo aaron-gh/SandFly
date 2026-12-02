@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui;
 
 import android.content.Context;
 import android.text.TextUtils;
@@ -23,9 +23,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
-import com.google.android.accessibility.talkback.imagecaption.Result;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.Result;
 import java.util.Optional;
 
 /** Dialog for showing the detailed image description result. */

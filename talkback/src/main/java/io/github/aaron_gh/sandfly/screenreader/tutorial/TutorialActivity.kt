@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.tutorial
+package io.github.aaron_gh.sandfly.screenreader.tutorial
 
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
@@ -52,28 +52,28 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.commands.CommandBindings
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
-import com.google.android.accessibility.talkback.gesture.AccessibilityShortcutActions
-import com.google.android.accessibility.talkback.gesture.AppShortcutActions
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
-import com.google.android.accessibility.talkback.keyboard.ArrowKeyNav
-import com.google.android.accessibility.talkback.keyboard.KeyCombo
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey
-import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut
-import com.google.android.accessibility.talkback.quicksettings.TileCommands
-import com.google.android.accessibility.talkback.selector.SelectorController
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandBindings
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.gesture.AccessibilityShortcutActions
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey
+import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.TileCommands
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * SandFly's tutorial: lessons in chapters, each with an instruction and practice items. Each step

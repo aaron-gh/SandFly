@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
-import com.google.android.accessibility.talkback.R;
+import io.github.aaron_gh.sandfly.screenreader.R;
 
 /** Factory utility class to create material styles for Talkback. */
 public final class TalkbackStylesFactory {

@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.input;
+package io.github.aaron_gh.sandfly.utils.input;
 
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
-import static com.google.android.accessibility.utils.input.TextEventHistory.NO_INDEX;
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_BRAILLE_KEYBOARD;
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_KEYBOARD;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.input.TextEventHistory.NO_INDEX;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_BRAILLE_KEYBOARD;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_KEYBOARD;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -33,24 +33,24 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.R;
-import com.google.android.accessibility.utils.input.GranularityIterator.TextSegmentIterator;
-import com.google.android.accessibility.utils.input.TextEventFilter.KeyboardEchoType;
-import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput;
-import com.google.android.accessibility.utils.monitor.InputModeTracker;
-import com.google.android.accessibility.utils.monitor.VoiceActionDelegate;
-import com.google.android.accessibility.utils.output.ActorStateProvider;
-import com.google.android.accessibility.utils.output.EditTextActionHistory;
-import com.google.android.accessibility.utils.output.EmojiSpeech;
-import com.google.android.accessibility.utils.output.CopySelection;
-import com.google.android.accessibility.utils.output.SelectionStateReader;
-import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.utils.input.GranularityIterator.TextSegmentIterator;
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.KeyboardEchoType;
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.TypingInput;
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker;
+import io.github.aaron_gh.sandfly.utils.monitor.VoiceActionDelegate;
+import io.github.aaron_gh.sandfly.utils.output.ActorStateProvider;
+import io.github.aaron_gh.sandfly.utils.output.EditTextActionHistory;
+import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
+import io.github.aaron_gh.sandfly.utils.output.CopySelection;
+import io.github.aaron_gh.sandfly.utils.output.SelectionStateReader;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.time.Duration;
 import java.util.List;
 import java.util.Locale;

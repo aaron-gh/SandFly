@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
 import android.content.Context;
 import androidx.annotation.IdRes;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;

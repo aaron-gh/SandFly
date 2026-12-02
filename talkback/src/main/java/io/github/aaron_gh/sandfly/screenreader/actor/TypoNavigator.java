@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import static android.text.style.SuggestionSpan.FLAG_GRAMMAR_ERROR;
 
@@ -24,16 +24,16 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.SuggestionSpan;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.SpellChecker;
-import com.google.android.accessibility.utils.input.TextCursorTracker;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.SpellChecker;
+import io.github.aaron_gh.sandfly.utils.input.TextCursorTracker;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** This class supports to navigation over content with SuggestionSpans. */

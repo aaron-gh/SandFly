@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechcontrol
+package io.github.aaron_gh.sandfly.screenreader.speechcontrol
 
 import android.os.Bundle
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.SpeechParam
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
-import com.google.android.accessibility.utils.output.SpeechController.QueueMode
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.accessibility.utils.output.SpeechControllerImpl
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.SpeechParam
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.QueueMode
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl
 
 /**
  * Speech options for text that a script or another app asks Backtalk to say. It keeps its own rate

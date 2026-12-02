@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static android.speech.tts.TextToSpeech.LANG_AVAILABLE;
 import static android.speech.tts.TextToSpeech.LANG_COUNTRY_AVAILABLE;
@@ -22,7 +22,7 @@ import static android.speech.tts.TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE;
 import static android.speech.tts.TextToSpeech.QUEUE_ADD;
 import static androidx.core.content.ContextCompat.RECEIVER_EXPORTED;
 import static androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED;
-import static com.google.android.accessibility.utils.output.SpeechCacheManager.CACHE_UTTERANCE_ID_PREFIX;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechCacheManager.CACHE_UTTERANCE_ID_PREFIX;
 import static java.util.Locale.forLanguageTag;
 
 import android.content.BroadcastReceiver;
@@ -68,24 +68,24 @@ import android.view.inputmethod.InputMethodSubtype;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.utils.AudioModes;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.KeepScreenOn;
-import com.google.android.accessibility.utils.Logger;
-import com.google.android.accessibility.utils.Performance;
-import com.google.android.accessibility.utils.Performance.ChangeLocaleAction;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.SpannableUtils.IdentifierSpan;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.broadcast.SameThreadBroadcastReceiver;
-import com.google.android.accessibility.utils.compat.provider.SettingsCompatUtils.SecureCompatUtils;
-import com.google.android.accessibility.utils.compat.speech.tts.TextToSpeechCompatUtils;
-import com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
-import com.google.android.accessibility.utils.output.SpeechCachePlayer.PlaybackStateListener;
-import com.google.android.accessibility.utils.output.SpeechCachePlayer.SpeechInfo;
-import com.google.android.accessibility.utils.output.VoiceProfiles.VoiceProfile;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AudioModes;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.KeepScreenOn;
+import io.github.aaron_gh.sandfly.utils.Logger;
+import io.github.aaron_gh.sandfly.utils.Performance;
+import io.github.aaron_gh.sandfly.utils.Performance.ChangeLocaleAction;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils.IdentifierSpan;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.broadcast.SameThreadBroadcastReceiver;
+import io.github.aaron_gh.sandfly.utils.compat.provider.SettingsCompatUtils.SecureCompatUtils;
+import io.github.aaron_gh.sandfly.utils.compat.speech.tts.TextToSpeechCompatUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCachePlayer.PlaybackStateListener;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCachePlayer.SpeechInfo;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.auto.value.AutoValue;
 import java.io.File;
 import java.io.IOException;

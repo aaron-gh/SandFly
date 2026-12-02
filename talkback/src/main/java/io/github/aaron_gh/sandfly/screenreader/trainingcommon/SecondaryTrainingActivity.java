@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 /**
  * A same Activity with {@link TrainingActivity}. Use it to link to tutorial for what's new page

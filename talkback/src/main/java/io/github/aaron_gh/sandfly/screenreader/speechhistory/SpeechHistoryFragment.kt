@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechhistory
+package io.github.aaron_gh.sandfly.screenreader.speechhistory
 
 import android.content.Context
 import android.content.Intent
@@ -22,13 +22,13 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.utils.ClipboardHistory
-import com.google.android.accessibility.utils.output.SpeechHistory
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
-import com.google.android.accessibility.utils.preference.PreferencesActivity.FRAGMENT_NAME
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
+import io.github.aaron_gh.sandfly.utils.output.SpeechHistory
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME
 import java.util.UUID
 
 /**

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
@@ -22,12 +22,12 @@ import android.os.Handler
 import android.os.Looper
 import androidx.annotation.StringRes
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.macros.MacroRunner
-import com.google.android.accessibility.talkback.macros.Macros
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.ClipboardHistory
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
@@ -163,7 +163,7 @@ object ItemInspector {
     try {
       sample(node)
     } catch (e: RuntimeException) {
-      com.google.android.libraries.accessibility.utils.log.LogUtils.w("ItemInspector", "No sample of the inspected item: %s", e)
+      io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils.w("ItemInspector", "No sample of the inspected item: %s", e)
       null
     }
 

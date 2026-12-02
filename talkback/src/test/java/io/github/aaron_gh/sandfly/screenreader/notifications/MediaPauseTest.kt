@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.media.session.PlaybackState
 import org.junit.Assert.assertFalse

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.sandflyai
+package io.github.aaron_gh.sandfly.screenreader.sandflyai
 
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent

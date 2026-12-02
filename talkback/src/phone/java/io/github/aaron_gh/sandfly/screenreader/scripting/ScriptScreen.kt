@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Bitmap
@@ -26,8 +26,8 @@ import android.os.SystemClock
 import android.view.Display
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import com.google.mlkit.vision.text.Text
 import java.util.concurrent.Executor
 import org.json.JSONArray

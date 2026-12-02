@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard;
+package io.github.aaron_gh.sandfly.screenreader.keyboard;
 
 import androidx.annotation.IntDef;
 import android.view.KeyEvent;

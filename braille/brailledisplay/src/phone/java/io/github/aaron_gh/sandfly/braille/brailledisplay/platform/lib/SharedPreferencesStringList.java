@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.lib;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib;
 
 import android.content.SharedPreferences;
 import java.util.ArrayList;

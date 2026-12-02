@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.utils.material;
+package io.github.aaron_gh.sandfly.utils.material;
 
 import androidx.annotation.IntDef;
 import java.lang.annotation.Retention;

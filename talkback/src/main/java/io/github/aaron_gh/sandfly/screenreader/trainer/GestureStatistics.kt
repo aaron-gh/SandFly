@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainer
+package io.github.aaron_gh.sandfly.screenreader.trainer
 
 /** The kinds of gesture the statistics group tries by, in the order they are shown. */
 enum class StatKind {

@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.media.AudioManager
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test

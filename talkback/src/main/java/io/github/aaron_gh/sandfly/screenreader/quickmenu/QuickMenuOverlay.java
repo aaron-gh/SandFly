@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.quickmenu;
+package io.github.aaron_gh.sandfly.screenreader.quickmenu;
 
 import android.content.Context;
 import android.graphics.PixelFormat;
@@ -29,10 +29,10 @@ import android.view.accessibility.AccessibilityManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import com.google.android.accessibility.talkback.Feedback.TalkBackUI;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.widget.SimpleOverlay;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.widget.SimpleOverlay;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.translation
+package io.github.aaron_gh.sandfly.screenreader.translation
 
 import android.content.Context
 import android.os.Bundle
@@ -25,15 +25,15 @@ import android.text.Spanned
 import android.text.style.LocaleSpan
 import android.util.LruCache
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.mlkit.RemoteLanguageIdentifier
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.output.SpeechControllerImpl
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.mlkit.RemoteLanguageIdentifier
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import com.google.mlkit.common.MlKitException
 import com.google.mlkit.nl.languageid.LanguageIdentifier
 import java.util.Locale

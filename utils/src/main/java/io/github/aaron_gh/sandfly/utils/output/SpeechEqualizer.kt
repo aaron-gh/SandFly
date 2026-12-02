@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 import android.content.SharedPreferences
 import androidx.core.content.edit

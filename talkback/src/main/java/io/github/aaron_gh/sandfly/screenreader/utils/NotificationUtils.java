@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
 import static androidx.core.content.ContextCompat.RECEIVER_EXPORTED;
-import static com.google.android.accessibility.talkback.permission.PermissionRequestActivity.ACTION_DONE;
+import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.ACTION_DONE;
 
 import android.Manifest.permission;
 import android.app.Notification;
@@ -31,9 +31,9 @@ import android.content.pm.PackageManager;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.permission.PermissionUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Utility class for notification */

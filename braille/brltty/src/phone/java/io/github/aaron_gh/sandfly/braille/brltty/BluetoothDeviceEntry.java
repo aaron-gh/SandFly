@@ -13,9 +13,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.braille.brltty;
+package io.github.aaron_gh.sandfly.braille.brltty;
 
-import com.google.android.apps.common.proguard.UsedByNative;
+import io.github.aaron_gh.sandfly.proguard.UsedByNative;
 
 /** Bluetooth device entry. */
 @UsedByNative("BrlttyWrapper.c")

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
-import com.google.android.accessibility.utils.ValueSteps
+import io.github.aaron_gh.sandfly.utils.ValueSteps
 
 /** Where lifting a finger after touch exploring activates the item under it. */
 enum class LiftToActivateMode(val prefValue: String) {

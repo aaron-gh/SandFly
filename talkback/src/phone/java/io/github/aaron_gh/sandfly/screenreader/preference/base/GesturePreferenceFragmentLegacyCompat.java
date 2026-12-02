@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static com.google.android.accessibility.talkback.preference.base.GestureListPreference.TYPE_ACTION_ITEM;
-import static com.google.android.accessibility.talkback.preference.base.GestureListPreference.TYPE_TITLE;
+import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_ACTION_ITEM;
+import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_TITLE;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -38,9 +38,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.ViewCompat;
 import androidx.preference.PreferenceDialogFragmentCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.preference.base.GestureListPreference.ActionItem;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.ActionItem;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /**
  * A dialog fragment contains a customized list view for TalkBack supported actions.

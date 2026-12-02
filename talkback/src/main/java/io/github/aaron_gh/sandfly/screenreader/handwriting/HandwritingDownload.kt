@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.handwriting
+package io.github.aaron_gh.sandfly.screenreader.handwriting
 
 import android.content.Context
 import android.content.DialogInterface
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Toast
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.dialog.BaseDialog
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog
 
 /**
  * Asks before the handwriting model is downloaded, the first time handwriting is used, and says

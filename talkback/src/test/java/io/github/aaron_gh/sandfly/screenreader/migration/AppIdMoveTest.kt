@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.migration
+package io.github.aaron_gh.sandfly.screenreader.migration
 
-import com.google.android.accessibility.talkback.migration.AppIdMove.InstallKind
+import io.github.aaron_gh.sandfly.screenreader.migration.AppIdMove.InstallKind
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

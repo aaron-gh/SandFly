@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.contextmenu;
+package io.github.aaron_gh.sandfly.screenreader.contextmenu;
 
 import android.view.Menu;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem.DeferredType;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem.DeferredType;
 
 /** Fills the menu of text editing commands. */
 public final class EditingMenuProcessor {

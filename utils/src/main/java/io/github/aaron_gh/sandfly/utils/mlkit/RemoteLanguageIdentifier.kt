@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.mlkit
+package io.github.aaron_gh.sandfly.utils.mlkit
 
 import com.google.android.gms.common.Feature
 import com.google.android.gms.tasks.Task

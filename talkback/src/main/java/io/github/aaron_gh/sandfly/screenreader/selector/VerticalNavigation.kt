@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.graphics.Rect
 import android.os.Handler
@@ -24,24 +24,24 @@ import android.text.TextUtils
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
-import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget
-import com.google.android.accessibility.talkback.focusmanagement.WindowNodePrefetcher
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Filter
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.Role
-import com.google.android.accessibility.utils.WebInterfaceUtils
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollTimeout
-import com.google.android.accessibility.utils.output.ScrollActionRecord
-import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
-import com.google.android.accessibility.utils.traversal.TraversalStrategy
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils
-import com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WindowNodePrefetcher
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Filter
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollTimeout
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
+import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import kotlin.math.abs
 
 /**

@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.content.pm.PackageManager
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut
-import com.google.android.accessibility.talkback.recognition.LiveRecognition
-import com.google.android.accessibility.talkback.preference.ItemOrder
-import com.google.android.accessibility.talkback.recognition.RecognitionMode
-import com.google.android.accessibility.talkback.selector.ReadingControlCommands
-import com.google.android.accessibility.talkback.utils.FocusIndicatorUtils
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
+import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
+import io.github.aaron_gh.sandfly.screenreader.recognition.RecognitionMode
+import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlCommands
+import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

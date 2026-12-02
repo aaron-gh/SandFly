@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
 import android.hardware.camera2.CameraCaptureSession
 import android.hardware.camera2.CaptureRequest
@@ -22,8 +22,8 @@ import android.hardware.camera2.CaptureResult
 import android.hardware.camera2.TotalCaptureResult
 import android.media.AudioFormat
 import android.media.AudioTrack
-import com.google.android.accessibility.utils.output.FeedbackController
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.output.FeedbackController
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.nio.ByteBuffer
 import kotlin.math.PI
 import kotlin.math.exp

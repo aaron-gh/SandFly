@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.URLSpan
-import com.google.android.accessibility.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame

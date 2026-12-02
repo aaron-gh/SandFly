@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture;
+package io.github.aaron_gh.sandfly.screenreader.gesture;
 
 /**
  * Recognizes a double tap whose first tap was already explored. With a Focus delay shorter than a

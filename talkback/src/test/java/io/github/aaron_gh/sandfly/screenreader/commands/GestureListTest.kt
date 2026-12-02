@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
-import com.google.android.accessibility.talkback.commands.GestureList.Gesture
-import com.google.android.accessibility.talkback.commands.GestureList.Section
+import io.github.aaron_gh.sandfly.screenreader.commands.GestureList.Gesture
+import io.github.aaron_gh.sandfly.screenreader.commands.GestureList.Section
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

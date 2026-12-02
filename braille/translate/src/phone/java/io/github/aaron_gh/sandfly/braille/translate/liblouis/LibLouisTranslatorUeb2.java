@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.translate.liblouis;
+package io.github.aaron_gh.sandfly.braille.translate.liblouis;
 
-import static com.google.android.accessibility.utils.StringUtils.capitalizeFirstLetter;
+import static io.github.aaron_gh.sandfly.utils.StringUtils.capitalizeFirstLetter;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import com.google.common.base.Ascii;
 
 /** LibLouis Unified English Braille grade 2 translator. */
@@ -62,7 +62,7 @@ public class LibLouisTranslatorUeb2 extends LibLouisTranslator {
     addToBypassMap("1346-36-6-1235-1-13456", "x-Ray");
   }
 
-  // LINT.ThenChange(//depot/google3/javatests/com/google/android/accessibility/braille/translate/liblouis/LibLouisUeb2TranslationWorkaroundTest.java)
+  // LINT.ThenChange(//depot/google3/javatests/io/github/aaron_gh/sandfly/braille/translate/liblouis/LibLouisUeb2TranslationWorkaroundTest.java)
 
   private void addToBypassMap(String dashEncoded, String print) {
     // Handle lower-case (example: somewhere).

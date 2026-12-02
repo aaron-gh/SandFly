@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import static android.accessibilityservice.TouchInteractionController.STATE_DRAGGING;
 import static android.accessibilityservice.TouchInteractionController.STATE_TOUCH_EXPLORING;
@@ -7,8 +7,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import androidx.annotation.IntDef;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.time.Duration;

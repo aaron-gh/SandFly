@@ -1,18 +1,18 @@
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
 
 import android.os.Bundle;
 import android.view.KeyEvent;
 import androidx.preference.PreferenceFragmentCompat;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.platform.Connectioneer;
-import com.google.android.accessibility.braille.brailledisplay.platform.Connectioneer.AspectDisplayer;
-import com.google.android.accessibility.braille.brltty.BrailleDisplayProperties;
-import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
-import com.google.android.accessibility.braille.common.TalkBackSpeaker.AnnounceType;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Connectioneer;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Connectioneer.AspectDisplayer;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 
 /**
  * Shows the braille learning mode page. Overrides the default Braille Display commands and instead

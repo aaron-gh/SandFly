@@ -1,9 +1,9 @@
-package com.google.android.accessibility.brailleime.dialog;
+package io.github.aaron_gh.sandfly.brailleime.dialog;
 
 import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
-import static com.google.android.accessibility.brailleime.BrailleImeGestureAction.getActionWithSameRoot;
-import static com.google.android.accessibility.brailleime.Utils.getCombinedGestureDescription;
+import static io.github.aaron_gh.sandfly.brailleime.BrailleImeGestureAction.getActionWithSameRoot;
+import static io.github.aaron_gh.sandfly.brailleime.Utils.getCombinedGestureDescription;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -11,10 +11,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
-import com.google.android.accessibility.braille.common.BrailleImeAction;
-import com.google.android.accessibility.brailleime.BrailleImeGestureAction;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeGestureAction;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import java.util.List;
 
 /** A dialog for showing custom gesture commands. */

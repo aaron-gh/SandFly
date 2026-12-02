@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui.screenqa
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.screenqa
 
 import android.content.Context
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason
-import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse
 
 /** Returns a nice user-facing message for the given error */
 fun getErrorMessage(context: Context, error: OverviewResponse.Error): String =

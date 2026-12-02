@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.local
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
 import android.content.Context
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.translation.OnDeviceTranslation
-import com.google.android.accessibility.talkback.translation.OnDeviceTranslations
-import com.google.android.accessibility.talkback.translation.TranslationLanguages
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.translation.OnDeviceTranslation
+import io.github.aaron_gh.sandfly.screenreader.translation.OnDeviceTranslations
+import io.github.aaron_gh.sandfly.screenreader.translation.TranslationLanguages
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Locale
 
 /**

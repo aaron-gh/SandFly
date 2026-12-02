@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.os.Bundle
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
 
 /**
  * AI services: the AI service in use, the settings of each service, such as its API key and model,

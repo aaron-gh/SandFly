@@ -13,14 +13,14 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.roledescription;
+package io.github.aaron_gh.sandfly.screenreader.compositor.roledescription;
 
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED;
 import static android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.SELECTION_MODE_NONE;
 import static androidx.core.view.ViewCompat.ACCESSIBILITY_LIVE_REGION_NONE;
-import static com.google.android.accessibility.talkback.compositor.CompositorUtils.PRUNE_EMPTY;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_NAME;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.isStateBeforeName;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils.PRUNE_EMPTY;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_NAME;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.isStateBeforeName;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
@@ -30,20 +30,20 @@ import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils;
-import com.google.android.accessibility.talkback.compositor.CompositorUtils;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.focusmanagement.SystemBarCover;
-import com.google.android.accessibility.talkback.imagecaption.ImageContents;
-import com.google.android.accessibility.talkback.scripting.Scripts;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.TelegramReplyQuote;
-import com.google.android.accessibility.utils.traversal.ReorderedChildrenIterator;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SystemBarCover;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.TelegramReplyQuote;
+import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 

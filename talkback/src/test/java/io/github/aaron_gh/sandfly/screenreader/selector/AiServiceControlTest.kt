@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.AiProvider
-import com.google.android.accessibility.talkback.directtouch.FakeSharedPreferences
-import com.google.android.accessibility.utils.ValueSteps
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
+import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
+import io.github.aaron_gh.sandfly.utils.ValueSteps
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

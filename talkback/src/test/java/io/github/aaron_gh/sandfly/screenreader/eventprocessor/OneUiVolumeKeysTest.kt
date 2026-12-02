@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.media.AudioManager.STREAM_MUSIC
 import android.media.AudioManager.STREAM_RING
-import com.google.android.accessibility.talkback.eventprocessor.OneUiVolumeKeys.Companion.isAccessibilityStreamActive
-import com.google.android.accessibility.talkback.eventprocessor.OneUiVolumeKeys.Companion.keepsFromAccessibilityStream
-import com.google.android.accessibility.talkback.eventprocessor.OneUiVolumeKeys.Companion.streamWithoutAccessibilityAudio
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys.Companion.isAccessibilityStreamActive
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys.Companion.keepsFromAccessibilityStream
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys.Companion.streamWithoutAccessibilityAudio
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

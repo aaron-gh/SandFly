@@ -14,29 +14,29 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
-import static com.google.android.accessibility.braille.brailledisplay.SupportedCommand.Category.BASIC;
-import static com.google.android.accessibility.braille.brailledisplay.SupportedCommand.Category.BRAILLE_SETTINGS;
-import static com.google.android.accessibility.braille.brailledisplay.SupportedCommand.Category.EDITING;
-import static com.google.android.accessibility.braille.brailledisplay.SupportedCommand.Category.NAVIGATION;
-import static com.google.android.accessibility.braille.brailledisplay.SupportedCommand.Category.SYSTEM_ACTIONS;
-import static com.google.android.accessibility.braille.brailledisplay.SupportedCommand.Category.TALKBACK_FEATURES;
-import static com.google.android.accessibility.braille.brailledisplay.SupportedCommand.Category.WEB_NAVIGATION;
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.BASIC;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.BRAILLE_SETTINGS;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.EDITING;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.NAVIGATION;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.SYSTEM_ACTIONS;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.TALKBACK_FEATURES;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category.WEB_NAVIGATION;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
-import com.google.android.accessibility.braille.brailledisplay.FeatureFlagReader;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.SupportedCommand;
-import com.google.android.accessibility.braille.brltty.BrailleDisplayProperties;
-import com.google.android.accessibility.braille.interfaces.ScreenReaderCommands;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderCommands;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 import java.util.EnumMap;
 import java.util.Map;
 

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules
+package io.github.aaron_gh.sandfly.screenreader.menurules
 
 import android.content.ActivityNotFoundException
 import android.content.ClipData
@@ -35,15 +35,15 @@ import android.view.textclassifier.TextClassifier
 import android.view.textclassifier.TextLinks
 import androidx.annotation.RequiresApi
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.contextmenu.ContextMenu
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem
-import com.google.android.accessibility.talkback.contextmenu.OnContextMenuItemClickListener
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.OnContextMenuItemClickListener
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.Future
 import java.util.concurrent.RejectedExecutionHandler

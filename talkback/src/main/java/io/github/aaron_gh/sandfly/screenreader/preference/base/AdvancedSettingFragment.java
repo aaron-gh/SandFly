@@ -14,21 +14,21 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.os.Bundle;
 import androidx.preference.Preference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.backup.SettingsBackup;
-import com.google.android.accessibility.talkback.distribution.Distribution;
-import com.google.android.accessibility.talkback.trainer.GestureTrainerActivity;
-import com.google.android.accessibility.talkback.training.TutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.VendorConfigReader;
-import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsBackup;
+import io.github.aaron_gh.sandfly.screenreader.distribution.Distribution;
+import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerActivity;
+import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.VendorConfigReader;
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /**
  * A small screen of the main settings screen, such as Pause and turn off or Updates and

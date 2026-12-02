@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainer
+package io.github.aaron_gh.sandfly.screenreader.trainer
 
 import android.view.MotionEvent
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 
 /**
  * What the service tells the gesture trainer, which runs in the service's process: every touch on

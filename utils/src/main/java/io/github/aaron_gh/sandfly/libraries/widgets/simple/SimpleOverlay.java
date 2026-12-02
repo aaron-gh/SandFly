@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.libraries.accessibility.widgets.simple;
+package io.github.aaron_gh.sandfly.libraries.widgets.simple;
 
 import android.content.Context;
 import android.graphics.PixelFormat;

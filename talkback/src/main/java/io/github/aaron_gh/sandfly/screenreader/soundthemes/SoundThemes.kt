@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import androidx.core.content.ContextCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
-import com.google.android.accessibility.talkback.individualfeedback.FeedbackItem
-import com.google.android.accessibility.talkback.individualfeedback.IndividualFeedbackSettings
-import com.google.android.accessibility.talkback.individualfeedback.SoundVibrations
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.FeedbackItem
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.IndividualFeedbackSettings
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.SoundVibrations
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.FilterInputStream
 import java.io.IOException

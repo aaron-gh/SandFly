@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils
+package io.github.aaron_gh.sandfly.utils
 
 import android.os.Handler
 import android.os.Looper
@@ -29,7 +29,7 @@ import android.os.SystemClock
  * Nothing happens while no window is attached.
  */
 object KeepScreenOn {
-  /** Speech; see [com.google.android.accessibility.utils.output.SpeechScreenHold]. */
+  /** Speech; see [io.github.aaron_gh.sandfly.utils.output.SpeechScreenHold]. */
   const val SPEECH = "speech"
 
   /** Continuous reading. */

@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
-import com.google.android.accessibility.braille.common.ImeConnection;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
 
 /**
  * Receives and accumulates inputted {@link BrailleCharacter}, and commits the print translation of

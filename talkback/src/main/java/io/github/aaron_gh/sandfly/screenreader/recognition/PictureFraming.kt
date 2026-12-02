@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 import kotlin.math.abs
 import kotlin.math.sqrt
 

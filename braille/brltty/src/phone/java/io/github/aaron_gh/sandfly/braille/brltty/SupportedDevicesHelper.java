@@ -14,29 +14,29 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brltty;
+package io.github.aaron_gh.sandfly.braille.brltty;
 
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.brltty.device.Finder;
-import com.google.android.accessibility.braille.brltty.device.SupportedDevice;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceAl;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceBm;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceBmOldBrailliant;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceBmOrbit;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceBmVarioConnect;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceBmVarioUltra;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceEu;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceFs;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceHid;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceHm;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceHmBrailleSense;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceHt;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceHw;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceMm;
-import com.google.android.accessibility.braille.brltty.device.SupportedDevicePm;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceSk;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceSkDisplay;
-import com.google.android.accessibility.braille.brltty.device.SupportedDeviceVo;
+import io.github.aaron_gh.sandfly.braille.brltty.device.Finder;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDevice;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceAl;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceBm;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceBmOldBrailliant;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceBmOrbit;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceBmVarioConnect;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceBmVarioUltra;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceEu;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceFs;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceHid;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceHm;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceHmBrailleSense;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceHt;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceHw;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceMm;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDevicePm;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceSk;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceSkDisplay;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceVo;
 import com.google.common.collect.ImmutableList;
 
 /** Helper class maps device name patterns to device-related data. */

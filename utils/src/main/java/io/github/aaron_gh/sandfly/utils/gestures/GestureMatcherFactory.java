@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.utils.gestures;
+package io.github.aaron_gh.sandfly.utils.gestures;
 
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP;
 import static android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP_AND_HOLD;
@@ -60,20 +60,20 @@ import static android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_UP
 import static android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_UP_AND_DOWN;
 import static android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_UP_AND_LEFT;
 import static android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_UP_AND_RIGHT;
-import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_SINGLE_TAP_AND_HOLD;
-import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_TAP_UP_TOUCH_EXPLORE;
-import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_TOUCH_EXPLORE;
-import static com.google.android.accessibility.utils.gestures.Swipe.DOWN;
-import static com.google.android.accessibility.utils.gestures.Swipe.LEFT;
-import static com.google.android.accessibility.utils.gestures.Swipe.NONE;
-import static com.google.android.accessibility.utils.gestures.Swipe.RIGHT;
-import static com.google.android.accessibility.utils.gestures.Swipe.UP;
+import static io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_2_FINGER_SINGLE_TAP_AND_HOLD;
+import static io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_TAP_UP_TOUCH_EXPLORE;
+import static io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_TOUCH_EXPLORE;
+import static io.github.aaron_gh.sandfly.utils.gestures.Swipe.DOWN;
+import static io.github.aaron_gh.sandfly.utils.gestures.Swipe.LEFT;
+import static io.github.aaron_gh.sandfly.utils.gestures.Swipe.NONE;
+import static io.github.aaron_gh.sandfly.utils.gestures.Swipe.RIGHT;
+import static io.github.aaron_gh.sandfly.utils.gestures.Swipe.UP;
 
 import android.content.Context;
 import android.os.Build;
 import androidx.annotation.RequiresApi;
-import com.google.android.accessibility.utils.gestures.GestureManifold.GestureConfigProvider;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GestureConfigProvider;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.List;

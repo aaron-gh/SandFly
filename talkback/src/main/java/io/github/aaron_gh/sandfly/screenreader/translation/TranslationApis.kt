@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.translation
+package io.github.aaron_gh.sandfly.screenreader.translation
 
-import com.google.android.accessibility.talkback.network.NetworkForeground
+import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream

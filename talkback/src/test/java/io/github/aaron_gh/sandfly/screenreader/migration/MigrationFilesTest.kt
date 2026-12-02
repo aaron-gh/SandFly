@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.migration
+package io.github.aaron_gh.sandfly.screenreader.migration
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

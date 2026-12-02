@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
-import com.google.android.accessibility.braille.common.Constants.BrailleType;
+import io.github.aaron_gh.sandfly.braille.common.Constants.BrailleType;
 import com.google.auto.value.AutoValue;
 
 /** The options of braille input. */
@@ -47,7 +47,7 @@ public abstract class BrailleInputOptions {
     REVERSE;
 
     /** The slate layout of {@code touchDots}, or NONE where it isn't one. */
-    public static SlateLayout of(com.google.android.accessibility.braille.common.TouchDots touchDots) {
+    public static SlateLayout of(io.github.aaron_gh.sandfly.braille.common.TouchDots touchDots) {
       return switch (touchDots) {
         case SLATE_AND_STYLUS -> SLATE;
         case REVERSE_SLATE_AND_STYLUS -> REVERSE;

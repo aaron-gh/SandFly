@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.compose.screen
+package io.github.aaron_gh.sandfly.screenreader.compose.screen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.focusable
@@ -26,14 +26,14 @@ import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.compose.screen.WearQrCodeSpec.AlternatePaddingBottom
-import com.google.android.accessibility.talkback.compose.screen.WearQrCodeSpec.AlternatePaddingHorizontal
-import com.google.android.accessibility.talkback.compose.screen.WearQrCodeSpec.AlternatePaddingTop
-import com.google.android.accessibility.talkback.compose.screen.WearQrCodeSpec.CallToActionPaddingTop
-import com.google.android.accessibility.talkback.compose.screen.WearQrCodeSpec.QrCodePaddingTop
-import com.google.android.accessibility.talkback.compose.screen.WearQrCodeSpec.TitlePaddingTop
-import com.google.android.accessibility.talkback.compose.viewmodel.WearQrCodeViewModel
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.compose.screen.WearQrCodeSpec.AlternatePaddingBottom
+import io.github.aaron_gh.sandfly.screenreader.compose.screen.WearQrCodeSpec.AlternatePaddingHorizontal
+import io.github.aaron_gh.sandfly.screenreader.compose.screen.WearQrCodeSpec.AlternatePaddingTop
+import io.github.aaron_gh.sandfly.screenreader.compose.screen.WearQrCodeSpec.CallToActionPaddingTop
+import io.github.aaron_gh.sandfly.screenreader.compose.screen.WearQrCodeSpec.QrCodePaddingTop
+import io.github.aaron_gh.sandfly.screenreader.compose.screen.WearQrCodeSpec.TitlePaddingTop
+import io.github.aaron_gh.sandfly.screenreader.compose.viewmodel.WearQrCodeViewModel
 
 /** Binds the [qrCodeViewModel] to a screen showing a qr code page. */
 @Composable

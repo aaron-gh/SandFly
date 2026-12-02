@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.IntentFilter;
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.talkback.controller.TelevisionNavigationController;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.Performance;
+import io.github.aaron_gh.sandfly.screenreader.controller.TelevisionNavigationController;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.Performance;
 
 /**
  * Manages the state whether TalkBack should consume DPad KeyEvents. This class only works on TV

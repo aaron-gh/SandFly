@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
 import android.Manifest
 import android.app.AlertDialog
@@ -64,27 +64,27 @@ import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.lifecycle.LiveData
-import com.google.android.accessibility.talkback.BuildConfig
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.actor.gemini.AiService
-import com.google.android.accessibility.talkback.actor.gemini.AiUse
-import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration
-import com.google.android.accessibility.talkback.actor.gemini.GeminiApiKey
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation
-import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings
-import com.google.android.accessibility.talkback.actor.gemini.progress.DefaultProgressToneProvider
-import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressTonePlayer
-import com.google.android.accessibility.talkback.dictation.SandflyDictation
-import com.google.android.accessibility.talkback.pause.PauseController
-import com.google.android.accessibility.utils.Performance
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.monitor.RecentUserInput
-import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiApiKey
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelTranslation
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.DefaultProgressToneProvider
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressTonePlayer
+import io.github.aaron_gh.sandfly.screenreader.dictation.SandflyDictation
+import io.github.aaron_gh.sandfly.screenreader.pause.PauseController
+import io.github.aaron_gh.sandfly.utils.Performance
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput
+import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.ByteArrayOutputStream
 import java.util.Locale
 import java.util.concurrent.Executors

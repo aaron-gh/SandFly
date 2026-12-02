@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.whisper
+package io.github.aaron_gh.sandfly.whisper
 
 import android.util.Log
 import java.io.Closeable

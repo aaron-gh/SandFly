@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common;
+package io.github.aaron_gh.sandfly.braille.common;
 
-import static com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -29,8 +29,8 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
-import com.google.android.accessibility.braille.interfaces.SelectionRange;
-import com.google.android.accessibility.utils.KeyboardUtils;
+import io.github.aaron_gh.sandfly.braille.interfaces.SelectionRange;
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Objects;
 

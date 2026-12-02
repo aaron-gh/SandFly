@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils.gestures;
+package io.github.aaron_gh.sandfly.utils.gestures;
 
 import static android.util.Log.VERBOSE;
 
@@ -25,7 +25,7 @@ import android.os.Handler;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import androidx.annotation.RequiresApi;
-import com.google.android.accessibility.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 
 /**
  * This class matches second-finger multi-tap gestures. A second-finger multi-tap gesture is where

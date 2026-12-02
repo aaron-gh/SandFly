@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.input;
+package io.github.aaron_gh.sandfly.brailleime.input;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -36,20 +36,20 @@ import android.view.View;
 import android.view.View.OnAttachStateChangeListener;
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.BrailleUtils;
-import com.google.android.accessibility.braille.common.Constants.BrailleType;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.brailleime.BrailleIme.OrientationSensitive;
-import com.google.android.accessibility.brailleime.BrailleInputOptions;
-import com.google.android.accessibility.brailleime.HeldOrientationTracker;
-import com.google.android.accessibility.brailleime.OrientationTrace;
-import com.google.android.accessibility.brailleime.OrientationMonitor;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.Utils;
-import com.google.android.accessibility.brailleime.input.BrailleInputPlane.CustomOnGestureListener;
-import com.google.android.accessibility.brailleime.input.BrailleInputPlane.DotTarget;
-import com.google.android.accessibility.brailleime.input.MultitouchHandler.HoldRecognizer;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUtils;
+import io.github.aaron_gh.sandfly.braille.common.Constants.BrailleType;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.brailleime.BrailleIme.OrientationSensitive;
+import io.github.aaron_gh.sandfly.brailleime.BrailleInputOptions;
+import io.github.aaron_gh.sandfly.brailleime.HeldOrientationTracker;
+import io.github.aaron_gh.sandfly.brailleime.OrientationTrace;
+import io.github.aaron_gh.sandfly.brailleime.OrientationMonitor;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputPlane.CustomOnGestureListener;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputPlane.DotTarget;
+import io.github.aaron_gh.sandfly.brailleime.input.MultitouchHandler.HoldRecognizer;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;

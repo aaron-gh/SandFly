@@ -14,23 +14,23 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
-import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.Action.INTERRUPT;
-import static com.google.android.accessibility.talkback.Feedback.Focus.Action.MUTE_NEXT_FOCUS;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.ContinuousRead.Action.INTERRUPT;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.MUTE_NEXT_FOCUS;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
-import com.google.android.accessibility.talkback.dialog.FirstTimeUseDialog;
-import com.google.android.accessibility.talkback.eventprocessor.EventState;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.screenreader.dialog.FirstTimeUseDialog;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.EventState;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /**
  * When entering continuous reading mode {@link FullScreenReadActor}, a user can see first-time-use

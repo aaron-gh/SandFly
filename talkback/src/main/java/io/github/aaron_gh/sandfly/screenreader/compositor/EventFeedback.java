@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import com.google.auto.value.AutoValue;
 import java.util.Optional;
 

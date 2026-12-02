@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor
+package io.github.aaron_gh.sandfly.screenreader.actor
 
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

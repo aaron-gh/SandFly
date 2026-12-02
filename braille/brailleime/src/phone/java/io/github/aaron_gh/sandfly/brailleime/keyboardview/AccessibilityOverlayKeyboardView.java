@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.keyboardview;
+package io.github.aaron_gh.sandfly.brailleime.keyboardview;
 
 import android.content.Context;
 import android.graphics.PixelFormat;
@@ -28,13 +28,13 @@ import android.view.WindowManager.LayoutParams;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import java.util.Set;
-import com.google.android.accessibility.braille.common.lib.ScreenOnOffReceiver;
-import com.google.android.accessibility.brailleime.BrailleImeLog;
-import com.google.android.accessibility.brailleime.CloseSystemDialogReceiver;
-import com.google.android.accessibility.brailleime.Utils;
-import com.google.android.accessibility.brailleime.input.BrailleInputView;
-import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialCallback;
-import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialState.State;
+import io.github.aaron_gh.sandfly.braille.common.lib.ScreenOnOffReceiver;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeLog;
+import io.github.aaron_gh.sandfly.brailleime.CloseSystemDialogReceiver;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView;
+import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialCallback;
+import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialState.State;
 
 /**
  * A sub-class of {@link KeyboardView} which uses an Accessibility Overlay for taking touch input.

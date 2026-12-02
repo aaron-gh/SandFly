@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Rule to create node menu for the {@link AccessibilityNodeInfoCompat}. */
 public abstract class NodeMenuRule implements NodeMenu {

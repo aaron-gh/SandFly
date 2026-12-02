@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.content.Intent
@@ -23,18 +23,18 @@ import android.os.Bundle
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.notifications.NotificationReader
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch
-import com.google.android.accessibility.utils.SettingsUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.monitor.ScreenMonitor
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
+import io.github.aaron_gh.sandfly.utils.SettingsUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 
 /**
  * The gestures that run commands, by the categories of the Gestures screen, for List gestures: in

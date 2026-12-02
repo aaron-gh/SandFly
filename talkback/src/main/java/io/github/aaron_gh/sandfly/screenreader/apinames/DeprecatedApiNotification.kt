@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.apinames
+package io.github.aaron_gh.sandfly.screenreader.apinames
 
 import android.app.NotificationManager
 import android.content.Context
@@ -23,9 +23,9 @@ import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
 import androidx.core.app.NotificationCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.utils.NotificationUtils
-import com.google.android.accessibility.utils.DeprecatedApiNames
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils
+import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames
 
 /**
  * Posts a notification when a debuggable app, which is almost always a developer's own build, uses

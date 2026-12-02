@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.voicecommands
+package io.github.aaron_gh.sandfly.screenreader.actor.voicecommands
 
 import android.text.InputType
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.backup.ItemFileLauncher
-import com.google.android.accessibility.talkback.backup.ItemFiles
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 
 /**
  * Voice commands: whether the AI service turns commands into steps, the voice commands the user

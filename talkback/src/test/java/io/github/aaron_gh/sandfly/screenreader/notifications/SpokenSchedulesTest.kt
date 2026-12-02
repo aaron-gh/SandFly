@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.content.Context
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.robolectric.RuntimeEnvironment
 import java.time.Instant
 import java.util.TimeZone

@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.content;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content;
 
 import android.content.Context;
 import android.view.View.OnClickListener;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Includes two multiline texts and an icon. Links to some pages when view is clicked. */
 public class Link extends ClickableChip {

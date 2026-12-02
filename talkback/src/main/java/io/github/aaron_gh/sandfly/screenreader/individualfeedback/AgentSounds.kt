@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.individualfeedback
+package io.github.aaron_gh.sandfly.screenreader.individualfeedback
 
 /**
  * Sounds for SandFly Pro's agent: a task starting, finishing, asking the person something,

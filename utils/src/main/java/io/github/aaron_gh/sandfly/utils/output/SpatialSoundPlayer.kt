@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 import android.content.Context
 import android.media.AudioFormat
@@ -26,8 +26,8 @@ import android.media.MediaFormat
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.SystemClock
-import com.google.android.accessibility.utils.R
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.R
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
 import java.nio.ByteBuffer

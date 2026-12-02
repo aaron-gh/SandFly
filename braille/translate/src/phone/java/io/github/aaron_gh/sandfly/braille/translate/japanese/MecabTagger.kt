@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate.japanese
+package io.github.aaron_gh.sandfly.braille.translate.japanese
 
-import com.google.android.accessibility.braille.translate.japanese.MecabCharProperty.Companion.defaultType
-import com.google.android.accessibility.braille.translate.japanese.MecabCharProperty.Companion.group
-import com.google.android.accessibility.braille.translate.japanese.MecabCharProperty.Companion.invoke
-import com.google.android.accessibility.braille.translate.japanese.MecabCharProperty.Companion.isKindOf
-import com.google.android.accessibility.braille.translate.japanese.MecabCharProperty.Companion.length
+import io.github.aaron_gh.sandfly.braille.translate.japanese.MecabCharProperty.Companion.defaultType
+import io.github.aaron_gh.sandfly.braille.translate.japanese.MecabCharProperty.Companion.group
+import io.github.aaron_gh.sandfly.braille.translate.japanese.MecabCharProperty.Companion.invoke
+import io.github.aaron_gh.sandfly.braille.translate.japanese.MecabCharProperty.Companion.isKindOf
+import io.github.aaron_gh.sandfly.braille.translate.japanese.MecabCharProperty.Companion.length
 import java.io.File
 import java.io.IOException
 

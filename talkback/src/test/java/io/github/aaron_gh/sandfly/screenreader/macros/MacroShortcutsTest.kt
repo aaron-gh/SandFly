@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.ShortcutManager
-import com.google.android.accessibility.talkback.macros.Macros.Macro
-import com.google.android.accessibility.talkback.macros.Macros.Wait
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Macro
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Wait
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import org.json.JSONArray
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

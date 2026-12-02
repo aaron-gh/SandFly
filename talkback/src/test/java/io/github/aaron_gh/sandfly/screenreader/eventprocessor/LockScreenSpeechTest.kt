@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.view.accessibility.AccessibilityEvent.TYPE_ANNOUNCEMENT
 import android.view.accessibility.AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
 import android.view.accessibility.AccessibilityEvent.TYPE_VIEW_CLICKED
 import android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SELECTED
-import com.google.android.accessibility.talkback.eventprocessor.AccessibilityEventProcessor.isLockScreenSpeechAfterScreenOn
-import com.google.android.accessibility.talkback.monitor.ScreenOnRecorder
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor.isLockScreenSpeechAfterScreenOn
+import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenOnRecorder
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

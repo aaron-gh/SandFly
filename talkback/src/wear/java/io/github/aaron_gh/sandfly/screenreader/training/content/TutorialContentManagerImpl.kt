@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.training.content
+package io.github.aaron_gh.sandfly.screenreader.training.content
 
 import android.view.View
 import androidx.compose.foundation.focusable
@@ -39,10 +39,10 @@ import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
 import androidx.wear.compose.foundation.rotary.rotaryScrollable
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.ScreenScaffold
-import com.google.android.accessibility.material.theme.AccessibilitySuiteTheme
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.compose.screen.FocusOnResume
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialContentInterfaceInjector
+import io.github.aaron_gh.sandfly.material.theme.AccessibilitySuiteTheme
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.compose.screen.FocusOnResume
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector
 
 /** Provides an implementation on adding contents into scrollable view. */
 class TutorialContentManagerImpl(

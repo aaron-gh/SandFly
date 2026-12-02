@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.app.Activity;
 import android.content.Context;

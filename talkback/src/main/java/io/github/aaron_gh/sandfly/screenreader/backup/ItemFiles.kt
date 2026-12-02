@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.content.ComponentName
 import android.content.Context
@@ -22,29 +22,29 @@ import android.content.SharedPreferences
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.annotation.WorkerThread
-import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacters
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.voicecommands.CustomVoiceCommands
-import com.google.android.accessibility.talkback.commands.CommandBindings
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
-import com.google.android.accessibility.talkback.keyboard.CustomKeymaps
-import com.google.android.accessibility.talkback.keyboard.KeyCombo
-import com.google.android.accessibility.talkback.keyboard.KeyText
-import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey
-import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut
-import com.google.android.accessibility.talkback.macros.Macros
-import com.google.android.accessibility.talkback.notifications.Replacement
-import com.google.android.accessibility.talkback.speechdictionary.BrailleDictionary
-import com.google.android.accessibility.talkback.speechdictionary.DictionaryEntry
-import com.google.android.accessibility.talkback.speechdictionary.SpeechDictionary
-import com.google.android.accessibility.talkback.speechdictionary.SymbolDictionary
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.braille.interfaces.CustomBrailleCharacters
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.CustomVoiceCommands
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandBindings
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.screenreader.keyboard.CustomKeymaps
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyText
+import io.github.aaron_gh.sandfly.screenreader.keyboard.NewKeyComboModel
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey
+import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
+import io.github.aaron_gh.sandfly.screenreader.speechdictionary.BrailleDictionary
+import io.github.aaron_gh.sandfly.screenreader.speechdictionary.DictionaryEntry
+import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary
+import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SymbolDictionary
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONException

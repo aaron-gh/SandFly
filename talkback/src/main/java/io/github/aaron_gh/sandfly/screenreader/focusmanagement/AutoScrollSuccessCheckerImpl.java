@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.focusmanagement;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement;
 
 import android.graphics.Point;
 import android.graphics.Rect;
@@ -25,10 +25,10 @@ import androidx.annotation.RequiresApi;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.TreeDebug;
-import com.google.android.accessibility.utils.output.ScrollActionRecord.AutoScrollSuccessChecker;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.TreeDebug;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord.AutoScrollSuccessChecker;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Objects;
 
 /**

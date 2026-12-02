@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base
+package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.os.Bundle
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /** What Backtalk says when the screen turns off or on and when the phone is unlocked. */
 class ScreenAnnouncementsFragment : TalkbackBaseFragment(R.xml.screen_announcement_preferences) {

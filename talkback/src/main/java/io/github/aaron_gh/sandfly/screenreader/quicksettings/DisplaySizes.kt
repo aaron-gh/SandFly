@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.quicksettings
+package io.github.aaron_gh.sandfly.screenreader.quicksettings
 
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.provider.Settings
 import android.util.DisplayMetrics
 import android.view.Display
-import com.google.android.accessibility.talkback.shizuku.ShizukuCommand
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.min

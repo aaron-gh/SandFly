@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import androidx.core.content.edit
@@ -23,14 +23,14 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceViewHolder
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.EdgeMenus
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.preference.base.GestureListPreference
-import com.google.android.accessibility.talkback.preference.base.announce
-import com.google.android.accessibility.talkback.preference.base.positionText
-import com.google.android.accessibility.talkback.preference.base.setMoveActions
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
+import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
+import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
+import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
 
 /**
  * Gestures > Edges > Left edge menu, Right edge menu, Top edge menu or Bottom edge menu: the switch

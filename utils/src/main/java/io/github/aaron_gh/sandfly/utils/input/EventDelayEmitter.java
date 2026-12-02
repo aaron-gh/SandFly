@@ -13,16 +13,16 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.utils.input;
+package io.github.aaron_gh.sandfly.utils.input;
 
 import android.os.Looper;
 import android.os.Message;
 import android.util.Pair;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;

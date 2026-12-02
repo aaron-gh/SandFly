@@ -14,23 +14,23 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionRecord;
-import com.google.android.accessibility.talkback.focusmanagement.record.NodePathDescription;
-import com.google.android.accessibility.talkback.gesture.ListEdgeScroller;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventHandler;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventInterpretation;
-import com.google.android.accessibility.utils.output.ScrollActionRecord;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.NodePathDescription;
+import io.github.aaron_gh.sandfly.screenreader.gesture.ListEdgeScroller;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventHandler;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventInterpretation;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
 import com.google.auto.value.AutoValue;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.view.KeyEvent
 import androidx.core.content.edit
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Arrow key navigation: while it is on, the arrow keys, alone, two pressed together, or with Control
@@ -121,7 +121,7 @@ object ArrowKeyNav {
     prefs(context)
       .getString(
         // R is a key code here, so the resource class is named in full.
-        context.getString(com.google.android.accessibility.talkback.R.string.pref_select_keymap_key),
+        context.getString(io.github.aaron_gh.sandfly.screenreader.R.string.pref_select_keymap_key),
         null,
       )
 

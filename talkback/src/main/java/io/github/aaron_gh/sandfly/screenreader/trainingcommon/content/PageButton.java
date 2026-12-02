@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.content;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content;
 
 import static android.widget.Toast.LENGTH_LONG;
 
@@ -30,13 +30,13 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.preference.base.TypingMethodPrefFragment;
-import com.google.android.accessibility.talkback.training.TutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingFragment;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingMethodPrefFragment;
+import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingFragment;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 import com.google.errorprone.annotations.Immutable;
 import java.util.function.Consumer;
 

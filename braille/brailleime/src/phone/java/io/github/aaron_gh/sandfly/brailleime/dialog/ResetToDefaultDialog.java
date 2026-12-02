@@ -1,14 +1,14 @@
-package com.google.android.accessibility.brailleime.dialog;
+package io.github.aaron_gh.sandfly.brailleime.dialog;
 
-import static com.google.android.accessibility.brailleime.Utils.getCombinedGestureDescription;
+import static io.github.aaron_gh.sandfly.brailleime.Utils.getCombinedGestureDescription;
 
 import android.app.Dialog;
 import android.content.Context;
 import android.view.ContextThemeWrapper;
-import com.google.android.accessibility.braille.common.BrailleImeAction;
-import com.google.android.accessibility.brailleime.BrailleImeGestureAction;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeGestureAction;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 
 /** A dialog to reset an action to its default gesture. */
 public class ResetToDefaultDialog extends CommonDialog {

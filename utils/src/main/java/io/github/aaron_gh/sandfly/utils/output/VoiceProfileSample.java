@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import android.content.ContentResolver;
 import android.content.Context;
@@ -22,7 +22,7 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings.Secure;
-import com.google.android.accessibility.utils.output.VoiceProfiles.VoiceProfile;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
 
 /**
  * Says sample text with a voice profile as speech says text with it: its engine, voice, volume,

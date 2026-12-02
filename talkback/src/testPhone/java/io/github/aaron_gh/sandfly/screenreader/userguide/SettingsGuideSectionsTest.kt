@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.userguide
+package io.github.aaron_gh.sandfly.screenreader.userguide
 
 import android.app.Activity
 import android.os.Bundle
 import androidx.fragment.app.Fragment
-import com.google.android.accessibility.talkback.commands.AppGesturesFragment
+import io.github.aaron_gh.sandfly.screenreader.commands.AppGesturesFragment
 import java.lang.reflect.Modifier
 import org.junit.Assert.assertEquals
 import org.junit.Test

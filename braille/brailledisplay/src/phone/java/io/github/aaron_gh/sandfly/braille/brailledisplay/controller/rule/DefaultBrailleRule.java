@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller.rule;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.rule;
 
-import static com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS;
 
 import android.content.Context;
 import android.text.SpannableStringBuilder;
@@ -29,11 +29,11 @@ import android.widget.ImageView;
 import android.widget.QuickContactBadge;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorNodeText;
-import com.google.android.accessibility.braille.brailledisplay.controller.utils.StringUtils;
-import com.google.android.accessibility.braille.common.BrailleCommonUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorNodeText;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.StringUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 
 /** Default rule that adds the text of the node and a check mark if the node is checkable. */
 public class DefaultBrailleRule implements BrailleRule {

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.volumebutton;
+package io.github.aaron_gh.sandfly.utils.volumebutton;
 
 import android.os.SystemClock;
 import android.view.KeyEvent;
 import android.view.ViewConfiguration;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonSequence;
+import io.github.aaron_gh.sandfly.utils.volumebutton.VolumeButtonPatternDetector.ButtonSequence;
 
 /** A {@link VolumeButtonPatternMatcher} to detect short pressing or long pressing on a key. */
 public class SingleVolumeButtonPressPatternMatcher extends VolumeButtonPatternMatcher {

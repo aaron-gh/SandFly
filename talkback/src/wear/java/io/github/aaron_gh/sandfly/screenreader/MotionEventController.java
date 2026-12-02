@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SCROLLED;
@@ -27,13 +27,13 @@ import static android.view.accessibility.AccessibilityNodeInfo.AccessibilityActi
 import static android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD;
 import static androidx.core.view.accessibility.AccessibilityEventCompat.CONTENT_CHANGE_TYPE_PANE_APPEARED;
 import static androidx.core.view.accessibility.AccessibilityEventCompat.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED;
-import static com.google.android.accessibility.utils.Performance.MOTION_EVENT_DIRECTION_BACKWARD;
-import static com.google.android.accessibility.utils.Performance.MOTION_EVENT_DIRECTION_FORWARD;
-import static com.google.android.accessibility.utils.Performance.MOTION_EVENT_DIRECTION_UNDEFINED;
-import static com.google.android.accessibility.utils.input.CursorGranularity.DEFAULT;
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD;
+import static io.github.aaron_gh.sandfly.utils.Performance.MOTION_EVENT_DIRECTION_BACKWARD;
+import static io.github.aaron_gh.sandfly.utils.Performance.MOTION_EVENT_DIRECTION_FORWARD;
+import static io.github.aaron_gh.sandfly.utils.Performance.MOTION_EVENT_DIRECTION_UNDEFINED;
+import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.DEFAULT;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityServiceInfo;
@@ -54,18 +54,18 @@ import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 import androidx.core.view.ViewConfigurationCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.DisplayUtils;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.Logger;
-import com.google.android.accessibility.utils.Performance;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.Role.RoleName;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.DisplayUtils;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.Logger;
+import io.github.aaron_gh.sandfly.utils.Performance;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.Role.RoleName;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.time.Duration;
 
 /**

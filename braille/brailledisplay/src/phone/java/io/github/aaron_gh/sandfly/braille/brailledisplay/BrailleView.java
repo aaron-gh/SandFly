@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay;
+package io.github.aaron_gh.sandfly.braille.brailledisplay;
 
 import android.content.Context;
 import android.content.res.TypedArray;

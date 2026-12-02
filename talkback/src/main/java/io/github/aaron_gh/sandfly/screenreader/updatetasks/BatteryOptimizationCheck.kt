@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.updatetasks
+package io.github.aaron_gh.sandfly.screenreader.updatetasks
 
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -26,9 +26,9 @@ import android.os.PowerManager
 import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.utils.NotificationUtils
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import java.util.Locale
 
 /**

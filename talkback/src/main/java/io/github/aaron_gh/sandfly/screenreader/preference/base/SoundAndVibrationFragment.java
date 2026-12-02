@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
@@ -33,18 +33,18 @@ import androidx.preference.MultiSelectListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
 import androidx.preference.TwoStatePreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.audio.AccessibilityAudioReset;
-import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
-import com.google.android.accessibility.talkback.audio.SpeakerDevices;
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrants;
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell;
-import com.google.android.accessibility.talkback.speakerphone.SpeakerphoneSettings;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.output.CapturePolicy;
-import com.google.android.accessibility.utils.output.HapticPatternParser;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.audio.AccessibilityAudioReset;
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter;
+import io.github.aaron_gh.sandfly.screenreader.audio.SpeakerDevices;
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants;
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell;
+import io.github.aaron_gh.sandfly.screenreader.speakerphone.SpeakerphoneSettings;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.CapturePolicy;
+import io.github.aaron_gh.sandfly.utils.output.HapticPatternParser;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;

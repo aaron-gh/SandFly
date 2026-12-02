@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.granularediting
+package io.github.aaron_gh.sandfly.screenreader.granularediting
 
 import android.content.Context
 import android.text.TextUtils
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.compositor.CompositorUtils
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Role
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Role
 
 /** Read text field: the whole text of a text field, as the command says it. */
 object TextFieldContents {

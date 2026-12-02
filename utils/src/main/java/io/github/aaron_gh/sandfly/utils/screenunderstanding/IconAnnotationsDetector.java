@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.screenunderstanding;
+package io.github.aaron_gh.sandfly.utils.screenunderstanding;
 
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;

@@ -1,4 +1,4 @@
-package com.google.android.accessibility.material.preference.compose
+package io.github.aaron_gh.sandfly.material.preference.compose
 
 import androidx.compose.runtime.Composable
 

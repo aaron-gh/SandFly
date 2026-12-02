@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor
+package io.github.aaron_gh.sandfly.screenreader.actor
 
 import android.accessibilityservice.AccessibilityService
 import android.content.ActivityNotFoundException
@@ -31,13 +31,13 @@ import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.FileProvider
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.BuildConfig
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.utils.FocusIndicatorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.screencapture.ScreenshotCapture
-import com.google.android.accessibility.utils.screencapture.ScreenshotCapture.WindowOrFullScreenScreenshotCallback
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.screencapture.ScreenshotCapture
+import io.github.aaron_gh.sandfly.utils.screencapture.ScreenshotCapture.WindowOrFullScreenScreenshotCallback
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException

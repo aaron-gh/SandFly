@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.monitor;
+package io.github.aaron_gh.sandfly.screenreader.monitor;
 
 import android.os.Handler;
 import android.os.SystemClock;
-import com.google.android.accessibility.utils.monitor.RecentUserInput;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.accessibility.utils.output.SpeechController.UtteranceCompleteRunnable;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceCompleteRunnable;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.function.BooleanSupplier;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

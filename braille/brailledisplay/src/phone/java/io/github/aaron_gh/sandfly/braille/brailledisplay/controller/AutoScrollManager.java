@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
 import static java.lang.Math.max;
 
 import android.content.Context;
@@ -24,15 +24,15 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.icu.text.NumberFormat;
 import android.os.Handler;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorDisplayer;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorNavigation;
-import com.google.android.accessibility.braille.brailledisplay.controller.CellsContentManager.OnDisplayContentChangeListener;
-import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.FeedbackManager;
-import com.google.android.accessibility.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorDisplayer;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorNavigation;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.CellsContentManager.OnDisplayContentChangeListener;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
 import java.util.Locale;
 
 /**

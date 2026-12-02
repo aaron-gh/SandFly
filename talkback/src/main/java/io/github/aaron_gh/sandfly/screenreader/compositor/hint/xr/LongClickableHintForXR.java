@@ -13,12 +13,12 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.hint.xr;
+package io.github.aaron_gh.sandfly.screenreader.compositor.hint.xr;
 
 import android.content.Context;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.hint.LongClickableHint;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.hint.LongClickableHint;
 
 /** Provides usage hints for long-clickable nodes. */
 public class LongClickableHintForXR extends LongClickableHint {

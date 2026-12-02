@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.clipboard
+package io.github.aaron_gh.sandfly.screenreader.clipboard
 
 import android.os.Bundle
 import android.text.Editable
@@ -30,13 +30,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.backup.ItemFileLauncher
-import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
-import com.google.android.accessibility.talkback.shizuku.ShizukuClipboard
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
-import com.google.android.accessibility.utils.ClipboardHistory
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuClipboard
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
 /**
  * The parts of the clipboard history that need an activity, opened from [ClipboardHistoryOverlay]

@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.gemineye.screenoverview.json
+package io.github.aaron_gh.sandfly.gemineye.screenoverview.json
 
-import com.google.android.accessibility.gemineye.api.NodeId
-import com.google.android.accessibility.gemineye.screenoverview.gsonadapters.StringEnumTypeAdapter
+import io.github.aaron_gh.sandfly.gemineye.api.NodeId
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.gsonadapters.StringEnumTypeAdapter
 import com.google.gson.annotations.JsonAdapter
 import com.google.gson.annotations.SerializedName
 

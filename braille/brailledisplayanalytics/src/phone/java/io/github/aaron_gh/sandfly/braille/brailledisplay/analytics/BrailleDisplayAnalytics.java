@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.analytics;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.analytics;
 
 import android.content.Context;
-import com.google.android.accessibility.braille.common.DeviceProvider;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.braille.common.DeviceProvider;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 
 /** Stub braille display analytics. */
 public class BrailleDisplayAnalytics {

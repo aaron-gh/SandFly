@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.tv;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv;
 
 /**
  * Contains constant string keys used in the vendor JSON config.

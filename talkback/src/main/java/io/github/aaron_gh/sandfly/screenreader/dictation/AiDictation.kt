@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -24,32 +24,32 @@ import android.os.Looper
 import android.speech.SpeechRecognizer
 import androidx.core.content.ContextCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.BuildConfig
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Feedback.EditText.Action.INSERT
-import com.google.android.accessibility.talkback.Feedback.Speech.Action.SILENCE
-import com.google.android.accessibility.talkback.Feedback.Speech.Action.UNSILENCE
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.actor.gemini.AiProvider
-import com.google.android.accessibility.talkback.actor.gemini.AiService
-import com.google.android.accessibility.talkback.actor.gemini.GeminiApiKey
-import com.google.android.accessibility.talkback.actor.gemini.GeminiModel
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
-import com.google.android.accessibility.talkback.actor.gemini.progress.DefaultProgressToneProvider
-import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressTonePlayer
-import com.google.android.accessibility.talkback.dictation.DictationSettings.Recognition
-import com.google.android.accessibility.talkback.permission.PermissionUtils
-import com.google.android.accessibility.talkback.report.AiResponseReport
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.Role
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.INSERT
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.SILENCE
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.UNSILENCE
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiApiKey
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiModel
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.DefaultProgressToneProvider
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressTonePlayer
+import io.github.aaron_gh.sandfly.screenreader.dictation.DictationSettings.Recognition
+import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils
+import io.github.aaron_gh.sandfly.screenreader.report.AiResponseReport
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.IOException
 import java.util.Locale
 import java.util.concurrent.Executors

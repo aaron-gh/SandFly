@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.os.Bundle
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.blackberry.BlackBerryMode
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.blackberry.BlackBerryMode
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 
 /**
  * Settings > Settings profiles: New settings profile, and the profiles, with those in

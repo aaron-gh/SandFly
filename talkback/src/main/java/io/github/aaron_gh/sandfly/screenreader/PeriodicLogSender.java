@@ -1,7 +1,7 @@
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
 import java.util.concurrent.ScheduledExecutorService;
 
 /** Stub class. */

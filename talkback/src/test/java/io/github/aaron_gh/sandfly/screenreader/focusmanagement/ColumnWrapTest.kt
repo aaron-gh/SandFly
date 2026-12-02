@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap.BACK
-import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap.FORWARD
-import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap.NONE
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.ColumnWrap.BACK
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.ColumnWrap.FORWARD
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.ColumnWrap.NONE
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

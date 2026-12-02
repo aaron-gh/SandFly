@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller.wrapping;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping;
 
 import android.text.TextUtils;
 import android.util.SparseIntArray;
-import com.google.android.accessibility.braille.translate.TranslationResult;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
 import com.google.common.collect.ImmutableList;
 
 /**

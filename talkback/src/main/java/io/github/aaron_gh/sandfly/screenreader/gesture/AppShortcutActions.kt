@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.app.PendingIntent
 import android.content.Context
@@ -28,10 +28,10 @@ import android.util.Log
 import android.util.Xml
 import androidx.annotation.VisibleForTesting
 import androidx.core.os.ConfigurationCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.net.URISyntaxException
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap

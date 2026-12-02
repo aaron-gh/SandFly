@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notificationlist
+package io.github.aaron_gh.sandfly.screenreader.notificationlist
 
 import android.app.ActivityOptions
 import android.app.Notification
@@ -31,7 +31,7 @@ import android.view.WindowManager
 import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
  * Asks for the text of a reply to a notification and sends it. It runs in a process of its own: a

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate.japanese
+package io.github.aaron_gh.sandfly.braille.translate.japanese
 
 import java.io.File
 import java.io.IOException

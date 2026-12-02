@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.gestures
+package io.github.aaron_gh.sandfly.utils.gestures
 
 import android.accessibilityservice.AccessibilityGestureEvent
 import android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP
@@ -28,8 +28,8 @@ import android.view.MotionEvent.ACTION_DOWN
 import android.view.MotionEvent.ACTION_POINTER_DOWN
 import android.view.MotionEvent.ACTION_POINTER_UP
 import android.view.MotionEvent.ACTION_UP
-import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_3_FINGER_QUADRUPLE_TAP
-import com.google.android.accessibility.utils.gestures.GestureManifold.GestureConfigProvider
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_3_FINGER_QUADRUPLE_TAP
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GestureConfigProvider
 import com.google.common.collect.ImmutableList
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals

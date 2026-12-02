@@ -7,7 +7,7 @@ apply from: "../shared.gradle"
 // whisper.cpp with its OpenCL backend, for Whisper on Adreno GPUs. A library of its own, since it
 // needs the GPU vendor's libOpenCL.so and so is loaded only on phones that use the GPU for Whisper.
 android {
-    namespace = "com.google.android.accessibility.whisper.opencl"
+    namespace = "io.github.aaron_gh.sandfly.whisper.opencl"
     ndkVersion = "27.3.13750724"
     defaultConfig {
         ndk {

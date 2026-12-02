@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.input;
+package io.github.aaron_gh.sandfly.brailleime.input;
 
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils.getDotsDescription;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.getDotsDescription;
 
 import android.content.res.Resources;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.input.Swipe.Direction;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.input.Swipe.Direction;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.regex.Matcher;

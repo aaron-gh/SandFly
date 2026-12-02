@@ -13,25 +13,25 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.rule;
+package io.github.aaron_gh.sandfly.screenreader.compositor.rule;
 
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_VIEW_FOCUSED;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_VIEW_FOCUSED;
 
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.OwnInputFocus;
-import com.google.android.accessibility.talkback.compositor.AccessibilityEventFeedbackUtils;
-import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
-import com.google.android.accessibility.talkback.compositor.EventFeedback;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.TalkBackFeedbackProvider;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.OwnInputFocus;
+import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityEventFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -103,7 +103,7 @@ public final class EventTypeViewFocusedFeedbackRule {
 
   /**
    * Whether accessibility focus follows input focus onto {@code node} and is spoken, as {@link
-   * com.google.android.accessibility.talkback.interpreters.InputFocusInterpreter} moves it: any
+   * io.github.aaron_gh.sandfly.screenreader.interpreters.InputFocusInterpreter} moves it: any
    * node that can take accessibility focus, except a list or grid. A node that already has it isn't
    * focused again, so nothing would be spoken, except in web content, where Chrome moves
    * accessibility focus along with input focus and sends its own event.

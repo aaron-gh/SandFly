@@ -14,32 +14,32 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.content.Context
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.macros.Macros.AppInFront
-import com.google.android.accessibility.talkback.macros.Macros.Clause
-import com.google.android.accessibility.talkback.macros.Macros.Condition
-import com.google.android.accessibility.talkback.macros.Macros.Else
-import com.google.android.accessibility.talkback.macros.Macros.ElseIf
-import com.google.android.accessibility.talkback.macros.Macros.EndIf
-import com.google.android.accessibility.talkback.macros.Macros.EndRepeat
-import com.google.android.accessibility.talkback.macros.Macros.ExitLoop
-import com.google.android.accessibility.talkback.macros.Macros.FocusedItem
-import com.google.android.accessibility.talkback.macros.Macros.If
-import com.google.android.accessibility.talkback.macros.Macros.ItemOnScreen
-import com.google.android.accessibility.talkback.macros.Macros.KeyboardShown
-import com.google.android.accessibility.talkback.macros.Macros.Kind
-import com.google.android.accessibility.talkback.macros.Macros.Macro
-import com.google.android.accessibility.talkback.macros.Macros.RepeatTimes
-import com.google.android.accessibility.talkback.macros.Macros.RepeatWhile
-import com.google.android.accessibility.talkback.macros.Macros.ScreenLocked
-import com.google.android.accessibility.talkback.macros.Macros.StopMacro
-import com.google.android.accessibility.talkback.macros.Macros.Test as MacroTest
-import com.google.android.accessibility.talkback.macros.Macros.Wait
-import com.google.android.accessibility.talkback.macros.Macros.WaitUntil
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.AppInFront
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Clause
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Condition
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Else
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.ElseIf
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.EndIf
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.EndRepeat
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.ExitLoop
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.FocusedItem
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.If
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.ItemOnScreen
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.KeyboardShown
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Kind
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Macro
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.RepeatTimes
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.RepeatWhile
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.ScreenLocked
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.StopMacro
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Test as MacroTest
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Wait
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.WaitUntil
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertArrayEquals

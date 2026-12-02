@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -28,11 +28,11 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceScreen;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import java.util.ArrayList;
 import java.util.List;
 

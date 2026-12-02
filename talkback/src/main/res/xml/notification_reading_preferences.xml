@@ -2,7 +2,7 @@
 <!-- Notifications > Reading: what is said for a notification, in which voice, and when. -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_said">
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_said">
     <EditTextPreference
         android:dialogMessage="@string/notification_format_message"
         android:key="pref_notification_format"
@@ -11,18 +11,18 @@
         android:dialogMessage="@string/notification_private_format_message"
         android:key="pref_notification_private_format"
         android:title="@string/notification_private_format_title" />
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_voice">
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_voice">
     <ListPreference
         android:defaultValue=""
         android:key="pref_notification_voice_profile"
         android:summary="%s"
         android:title="@string/notification_voice_title" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-        android:fragment="com.google.android.accessibility.talkback.preference.base.VoiceProfilesFragment"
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.VoiceProfilesFragment"
         android:key="pref_notification_voice_profiles"
         android:title="@string/title_pref_voice_profiles" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
         android:key="pref_notification_over_other_voice"
         android:title="@string/notification_over_other_voice_title" />
@@ -33,27 +33,27 @@
         android:key="pref_notification_stream"
         android:summary="%s"
         android:title="@string/notification_stream_title" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
         android:key="pref_notification_detect_language"
         android:summary="@string/notification_detect_language_summary"
         android:title="@string/notification_detect_language_title" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
         android:key="pref_notification_sound_before"
         android:title="@string/notification_sound_before_title" />
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_text">
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_text">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
         android:key="pref_notification_remove_emoji"
         android:title="@string/notification_remove_emoji_title" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
         android:key="pref_notification_lowercase"
         android:summary="@string/notification_lowercase_summary"
         android:title="@string/notification_lowercase_title" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
         android:key="pref_notification_separate_digits"
         android:summary="@string/notification_separate_digits_summary"
@@ -75,12 +75,12 @@
         android:key="pref_notification_url_text"
         android:title="@string/notification_url_text_title"
         app:useSimpleSummaryProvider="true" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
         android:key="pref_notification_skip_empty"
         android:title="@string/notification_skip_empty_title" />
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_length">
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_length">
     <ListPreference
         android:defaultValue="0"
         android:key="pref_notification_max_words"
@@ -101,8 +101,8 @@
         android:key="pref_notification_max_seconds"
         android:summary="%s"
         android:title="@string/notification_max_seconds_title" />
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_timing">
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory android:title="@string/notification_category_timing">
     <ListPreference
         android:defaultValue="0"
         android:key="pref_notification_delay"
@@ -120,5 +120,5 @@
         android:key="pref_notification_repeat_minutes"
         android:summary="%s"
         android:title="@string/notification_repeat_minutes_title" />
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
 </PreferenceScreen>

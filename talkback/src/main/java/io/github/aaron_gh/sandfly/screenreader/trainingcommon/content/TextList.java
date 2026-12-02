@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.content;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content;
 
 import static android.view.View.VISIBLE;
 import static androidx.core.content.res.ResourcesCompat.ID_NULL;
@@ -28,9 +28,9 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.TextView;
 import androidx.annotation.ArrayRes;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
-import com.google.android.accessibility.utils.widget.NonScrollableListView;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.utils.widget.NonScrollableListView;
 import com.google.common.base.Preconditions;
 import java.util.ArrayList;
 import java.util.Arrays;

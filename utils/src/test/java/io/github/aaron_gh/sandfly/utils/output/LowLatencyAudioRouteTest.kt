@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 import android.media.AudioDeviceInfo
 import android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP
@@ -24,7 +24,7 @@ import android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
 import android.media.AudioManager.MODE_IN_CALL
 import android.media.AudioManager.MODE_IN_COMMUNICATION
 import android.media.AudioManager.MODE_NORMAL
-import com.google.android.accessibility.utils.output.LowLatencyAudio.Companion.sendToMedia
+import io.github.aaron_gh.sandfly.utils.output.LowLatencyAudio.Companion.sendToMedia
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

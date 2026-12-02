@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
 import android.content.Context;
 import android.graphics.Rect;
@@ -22,12 +22,12 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.Menu;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenu;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
-import com.google.android.accessibility.utils.TelegramReplyQuote;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.utils.TelegramReplyQuote;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;

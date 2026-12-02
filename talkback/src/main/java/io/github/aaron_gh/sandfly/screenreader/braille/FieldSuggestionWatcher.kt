@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.braille
+package io.github.aaron_gh.sandfly.screenreader.braille
 
 import android.os.Build
 import android.os.Handler
@@ -22,8 +22,8 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.braille.interfaces.BrailleImeForTalkBack
-import com.google.android.accessibility.braille.interfaces.BrailleImeForTalkBack.BrailleTyping
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForTalkBack
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForTalkBack.BrailleTyping
 
 /**
  * Tells the braille keyboard when the number of autocomplete suggestions for its field changes,

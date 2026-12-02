@@ -14,21 +14,21 @@ import android.util.Pair;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import androidx.annotation.NonNull;
-import com.google.android.accessibility.talkback.DumpComponent;
-import com.google.android.accessibility.talkback.MotionEventController;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.VibrationWatchIntegrator;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Logger;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.DumpComponent;
+import io.github.aaron_gh.sandfly.screenreader.MotionEventController;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.VibrationWatchIntegrator;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Logger;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.List;
 import kotlin.Unit;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Wear-specific changes to TalkBackService. */
-public class TalkBackService extends com.google.android.accessibility.talkback.TalkBackService {
+public class TalkBackService extends io.github.aaron_gh.sandfly.screenreader.TalkBackService {
   private static final String TAG = "TalkBackServiceWear";
   private static final int NUM_STEM_BUTTONS_REQUIRED = 3;
   private static final boolean SUPPORT_VOLUME_CHANGE_BY_WEAR_KEY = false;

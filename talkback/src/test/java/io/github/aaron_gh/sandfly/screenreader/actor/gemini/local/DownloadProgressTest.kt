@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.local
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

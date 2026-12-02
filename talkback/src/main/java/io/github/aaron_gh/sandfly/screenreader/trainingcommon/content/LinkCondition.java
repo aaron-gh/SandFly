@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.content;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content;
 
 import android.content.Context;
 import android.view.View.OnClickListener;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageAndContentPredicate;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
-import com.google.android.accessibility.utils.Consumer;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageAndContentPredicate;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.utils.Consumer;
 
 /**
  * Includes two multiline texts and an icon. Links to some pages when matched the {@link

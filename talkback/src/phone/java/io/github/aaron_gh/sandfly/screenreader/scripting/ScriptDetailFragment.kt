@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import androidx.core.net.toUri
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 class ScriptDetailFragment : ScriptScreenFragment() {
 
@@ -51,7 +51,7 @@ class ScriptDetailFragment : ScriptScreenFragment() {
     // scripts have Edit code.
     if (ScriptBuilder.isBuilt(store, scriptId)) {
       screen.link(getString(R.string.script_builder_edit), null, ScriptBuilderFragment::class.java, scriptId)
-      com.google.android.accessibility.talkback.sandflyai.SandflyAi.features?.let { pro ->
+      io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi.features?.let { pro ->
         screen.action(getString(R.string.script_ai_change)) { pro.buildScript(context, scriptId) }
       }
     } else {

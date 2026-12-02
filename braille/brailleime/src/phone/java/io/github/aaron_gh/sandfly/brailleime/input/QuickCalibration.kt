@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.input
+package io.github.aaron_gh.sandfly.brailleime.input
 
 /**
  * Decides whether a touch is the quick calibration gesture: the fingers of one hand held on the

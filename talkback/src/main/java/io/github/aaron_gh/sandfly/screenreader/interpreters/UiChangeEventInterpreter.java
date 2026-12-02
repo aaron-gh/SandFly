@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
 import android.graphics.Rect;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Interpretation.UiChange.UiChangeType;
-import com.google.android.accessibility.talkback.Pipeline.InterpretationReceiver;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.EventInterpretation;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.WindowEventHandler;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation.UiChange.UiChangeType;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.EventInterpretation;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.WindowEventHandler;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Interprets UI change event, and sends interpretations to the pipeline. */

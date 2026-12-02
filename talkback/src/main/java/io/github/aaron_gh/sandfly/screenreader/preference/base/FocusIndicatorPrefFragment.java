@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import androidx.annotation.ColorInt;
 import androidx.preference.Preference;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.utils.FocusIndicatorUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /**
  * Fragment used to display TalkBack focus indicator preferences. If TalkBackService is activated

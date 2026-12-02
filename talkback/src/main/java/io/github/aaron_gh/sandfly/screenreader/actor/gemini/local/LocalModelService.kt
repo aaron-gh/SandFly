@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.local
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
 import android.app.ActivityManager
 import android.app.Service
@@ -28,8 +28,8 @@ import android.os.Message
 import android.os.Messenger
 import android.os.RemoteException
 import android.util.Log
-import com.google.android.accessibility.talkback.acceleration.Accelerators
-import com.google.android.accessibility.talkback.report.ProblemReportSender
+import io.github.aaron_gh.sandfly.screenreader.acceleration.Accelerators
+import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger

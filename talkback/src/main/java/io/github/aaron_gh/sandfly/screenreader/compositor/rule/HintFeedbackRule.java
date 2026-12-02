@@ -13,29 +13,29 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.rule;
+package io.github.aaron_gh.sandfly.screenreader.compositor.rule;
 
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_SPEAK_HINT;
-import static com.google.android.accessibility.talkback.compositor.HintEventInterpretation.HINT_TYPE_ACCESSIBILITY_FOCUS;
-import static com.google.android.accessibility.talkback.compositor.HintEventInterpretation.HINT_TYPE_INPUT_FOCUS;
-import static com.google.android.accessibility.talkback.compositor.HintEventInterpretation.HINT_TYPE_LINK;
-import static com.google.android.accessibility.talkback.compositor.HintEventInterpretation.HINT_TYPE_SCREEN;
-import static com.google.android.accessibility.talkback.compositor.HintEventInterpretation.HINT_TYPE_SELECTOR;
-import static com.google.android.accessibility.talkback.compositor.HintEventInterpretation.HINT_TYPE_TEXT_SUGGESTION;
-import static com.google.android.accessibility.talkback.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
-import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.ACTIONS;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_QUEUE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_SPEAK_HINT;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_ACCESSIBILITY_FOCUS;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_INPUT_FOCUS;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_LINK;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_SCREEN;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_SELECTOR;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_TEXT_SUGGESTION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider.EMPTY_FEEDBACK;
+import static io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.ACTIONS;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE;
 
 import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
-import com.google.android.accessibility.talkback.compositor.EventFeedback;
-import com.google.android.accessibility.talkback.compositor.EventInterpretation;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.HintEventInterpretation;
-import com.google.android.accessibility.talkback.compositor.hint.AccessibilityFocusHint;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventInterpretation;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation;
+import io.github.aaron_gh.sandfly.screenreader.compositor.hint.AccessibilityFocusHint;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;

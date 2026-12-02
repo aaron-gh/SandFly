@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor
+package io.github.aaron_gh.sandfly.screenreader.monitor
 
 /**
  * Keeps the time of the first screen-on signal after the screen turned off. The display state

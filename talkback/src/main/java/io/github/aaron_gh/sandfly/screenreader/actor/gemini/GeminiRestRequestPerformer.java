@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini;
 
 import android.content.Context;
 import android.os.Handler;
@@ -30,10 +30,10 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.BasicNetwork;
 import com.android.volley.toolbox.DiskBasedCache;
 import com.android.volley.toolbox.HurlStack;
-import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.GeminiResponse;
-import com.google.android.accessibility.talkback.network.NetworkForeground;
-import com.google.android.accessibility.talkback.report.AiResponseReport;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils.GeminiResponse;
+import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground;
+import io.github.aaron_gh.sandfly.screenreader.report.AiResponseReport;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import java.io.File;
 import java.util.HashMap;

@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.directtouch
+package io.github.aaron_gh.sandfly.screenreader.directtouch
 
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /** Quick settings tile that pauses and resumes direct touch without leaving the game. */
-class DirectTouchTileService : TileService() {
+open class DirectTouchTileService : TileService() {
   override fun onStartListening() {
     refresh()
   }

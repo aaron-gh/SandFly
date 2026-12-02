@@ -1,4 +1,4 @@
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import static android.view.accessibility.AccessibilityEvent.TYPE_ANNOUNCEMENT;
 import static android.view.accessibility.AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED;
@@ -14,19 +14,19 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorDisplayer;
-import com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.DefaultParser;
-import com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.NotificationParser;
-import com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.Parser;
-import com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.PopUpHistory;
-import com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.PopUpMessageInfo;
-import com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.SnackbarParser;
-import com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.ToastParser;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.Role;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorDisplayer;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.DefaultParser;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.NotificationParser;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.Parser;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.PopUpHistory;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.PopUpMessageInfo;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.SnackbarParser;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.ToastParser;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
 
 /**
  * An event-consumer handles events from the phone.

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.external;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external;
 
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
@@ -34,14 +34,14 @@ import android.os.SystemClock;
 import android.os.UserManager;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.SupportedCommand;
-import com.google.android.accessibility.braille.brailledisplay.controller.utils.BrailleKeyBindingUtils;
-import com.google.android.accessibility.braille.brailledisplay.platform.Controller;
-import com.google.android.accessibility.braille.brailledisplay.platform.DisplayerInterface;
-import com.google.android.accessibility.braille.brailledisplay.platform.external.ExternalDisplayApps.State;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.utils.DeprecatedApiNames;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.BrailleKeyBindingUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Controller;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.DisplayerInterface;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalDisplayApps.State;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames;
 import io.github.aaron_gh.sandfly.braille.IBrailleDisplay;
 import io.github.aaron_gh.sandfly.braille.IBrailleDisplayHost;
 import java.lang.reflect.Field;

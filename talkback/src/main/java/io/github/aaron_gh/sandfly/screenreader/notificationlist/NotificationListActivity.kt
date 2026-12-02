@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notificationlist
+package io.github.aaron_gh.sandfly.screenreader.notificationlist
 
 import android.accessibilityservice.AccessibilityService
 import android.app.ActivityOptions
@@ -49,12 +49,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.quicksettings.QuickSettingsActivity
-import com.google.android.accessibility.talkback.speechdictionary.SpeechDictionary
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickSettingsActivity
+import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Backtalk's own list of notifications, opened by the Notifications action instead of the
@@ -641,7 +641,7 @@ class NotificationListActivity : AppCompatActivity(), NotificationList.Listener 
       .toInt()
 
   private fun openAccessSettings() {
-    val component = ComponentName(this, NotificationListService::class.java)
+    val component = ComponentName(this, NotificationListService.COMPONENT_CLASS)
     val intent =
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)

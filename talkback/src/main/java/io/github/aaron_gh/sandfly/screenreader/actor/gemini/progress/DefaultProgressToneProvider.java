@@ -1,7 +1,7 @@
-package com.google.android.accessibility.talkback.actor.gemini.progress;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress;
 
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.R;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.R;
 
 /** Provides progress/loading sounds. */
 public class DefaultProgressToneProvider implements ProgressToneProvider {

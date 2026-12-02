@@ -4,7 +4,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at https://www.apache.org/licenses/LICENSE-2.0
  */
-package com.google.android.accessibility.talkback.focusmanagement.record
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.record
 
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo

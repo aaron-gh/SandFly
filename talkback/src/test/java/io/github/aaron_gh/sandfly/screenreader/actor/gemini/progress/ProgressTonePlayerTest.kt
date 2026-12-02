@@ -13,15 +13,15 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.actor.gemini.progress
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress
 
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressToneProvider.InfiniteIterator
-import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressToneProvider.Tone
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressToneProvider.InfiniteIterator
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressToneProvider.Tone
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

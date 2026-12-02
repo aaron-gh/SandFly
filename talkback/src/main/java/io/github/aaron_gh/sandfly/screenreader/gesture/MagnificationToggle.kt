@@ -1,10 +1,10 @@
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.MagnificationConfig
 import android.os.Build
 import android.provider.Settings
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Turns Android's screen magnification on or off, at the scale set in Android's magnification

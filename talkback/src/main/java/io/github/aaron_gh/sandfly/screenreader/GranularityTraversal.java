@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.MOVE_CURSOR;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.MOVE_CURSOR;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -24,25 +24,25 @@ import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Pipeline.SyntheticEvent;
-import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
-import com.google.android.accessibility.talkback.granularediting.SentenceSegmentIterator;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.PackageManagerUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
-import com.google.android.accessibility.utils.input.CursorGranularity;
-import com.google.android.accessibility.utils.input.GranularityIterator;
-import com.google.android.accessibility.utils.input.GranularityIterator.TextSegmentIterator;
-import com.google.android.accessibility.utils.input.TextEventInterpreter;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.CompositorUtils;
-import com.google.android.accessibility.utils.SpannableUtils;
-import com.google.android.accessibility.utils.output.CopySelection;
-import com.google.android.accessibility.utils.output.EmojiSpeech;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.SyntheticEvent;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
+import io.github.aaron_gh.sandfly.screenreader.granularediting.SentenceSegmentIterator;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.utils.input.GranularityIterator;
+import io.github.aaron_gh.sandfly.utils.input.GranularityIterator.TextSegmentIterator;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
+import io.github.aaron_gh.sandfly.utils.output.CopySelection;
+import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;

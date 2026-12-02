@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.directtouch
+package io.github.aaron_gh.sandfly.screenreader.directtouch
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

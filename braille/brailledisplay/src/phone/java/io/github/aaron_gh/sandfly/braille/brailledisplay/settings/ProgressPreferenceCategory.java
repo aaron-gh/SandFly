@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
 import static android.view.View.GONE;
 
@@ -24,7 +24,7 @@ import android.view.View;
 import androidx.core.os.BuildCompat;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceViewHolder;
-import com.google.android.accessibility.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 
 /** {@link PreferenceCategory} with a progress icon on the top right side. */
 public class ProgressPreferenceCategory extends PreferenceCategory {

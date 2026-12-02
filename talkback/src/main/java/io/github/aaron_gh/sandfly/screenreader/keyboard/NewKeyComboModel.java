@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard;
+package io.github.aaron_gh.sandfly.screenreader.keyboard;
 
 import android.content.Context;
 import android.view.KeyEvent;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.commands.Commands;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport;
-import com.google.android.accessibility.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;

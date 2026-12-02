@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static com.google.android.accessibility.utils.preference.PreferencesActivity.FRAGMENT_ARGS;
-import static com.google.android.accessibility.utils.preference.PreferencesActivity.FRAGMENT_NAME;
+import static io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_ARGS;
+import static io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME;
 
 import android.content.Context;
 import android.content.Intent;
@@ -33,16 +33,16 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.PreferenceFragmentCompat;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteDialogPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.commands.Commands;
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
-import com.google.android.accessibility.talkback.gesture.GestureProfiles;
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
-import com.google.android.accessibility.talkback.gesture.QuickTasks;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteDialogPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
+import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

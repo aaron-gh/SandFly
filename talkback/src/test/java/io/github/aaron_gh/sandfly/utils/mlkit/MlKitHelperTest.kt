@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.mlkit
+package io.github.aaron_gh.sandfly.utils.mlkit
 
 import android.content.ComponentName
 import android.content.Context
@@ -25,8 +25,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Message
 import android.os.Messenger
-import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer
-import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer.Script
+import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer
+import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer.Script
 import com.google.android.gms.tasks.Task
 import com.google.mlkit.common.MlKitException
 import com.google.mlkit.nl.languageid.IdentifiedLanguage

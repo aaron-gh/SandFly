@@ -1,5 +1,5 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.Context
 import android.os.Handler
@@ -7,16 +7,16 @@ import android.os.Looper
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.Interpretation
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
-import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
-import com.google.android.accessibility.utils.input.CursorGranularity
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.monitor.InputModeTracker
-import com.google.android.accessibility.utils.monitor.CollectionState
+import io.github.aaron_gh.sandfly.screenreader.Interpretation
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState
 import com.google.common.collect.ImmutableList
 import java.time.Duration
 import org.junit.Assert.*

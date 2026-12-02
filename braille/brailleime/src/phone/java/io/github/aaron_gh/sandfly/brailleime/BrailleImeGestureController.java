@@ -14,20 +14,20 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
 import android.content.Context;
-import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
-import com.google.android.accessibility.braille.common.BrailleImeAction;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.TalkBackSpeaker;
-import com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.brailleime.BrailleImeVibrator.VibrationType;
-import com.google.android.accessibility.brailleime.analytics.BrailleImeAnalytics;
-import com.google.android.accessibility.brailleime.input.DotHoldSwipe;
-import com.google.android.accessibility.brailleime.input.Gesture;
-import com.google.android.accessibility.brailleime.input.Swipe;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeVibrator.VibrationType;
+import io.github.aaron_gh.sandfly.brailleime.analytics.BrailleImeAnalytics;
+import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe;
+import io.github.aaron_gh.sandfly.brailleime.input.Gesture;
+import io.github.aaron_gh.sandfly.brailleime.input.Swipe;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;

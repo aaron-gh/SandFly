@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.utils.ReadOnly;
-import com.google.android.accessibility.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.ReadOnly;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 

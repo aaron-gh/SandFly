@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notificationlist
+package io.github.aaron_gh.sandfly.screenreader.notificationlist
 
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /** A part of a notification that Backtalk's notification list speaks. */
 enum class NotificationPart(@StringRes val title: Int) {

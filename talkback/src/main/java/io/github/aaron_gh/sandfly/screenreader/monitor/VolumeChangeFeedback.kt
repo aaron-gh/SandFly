@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor
+package io.github.aaron_gh.sandfly.screenreader.monitor
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -26,15 +26,15 @@ import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses
-import com.google.android.accessibility.talkback.pause.PauseController
-import com.google.android.accessibility.talkback.soundthemes.SoundThemeManifest
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.monitor.OwnPlayback
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech
-import com.google.android.accessibility.utils.output.FeedbackController
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses
+import io.github.aaron_gh.sandfly.screenreader.pause.PauseController
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeManifest
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.output.FeedbackController
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Volume keys > Volume change feedback: a tone on each volume step made by the user, at the volume

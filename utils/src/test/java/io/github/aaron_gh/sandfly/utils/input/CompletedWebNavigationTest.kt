@@ -1,5 +1,5 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.utils.input
+package io.github.aaron_gh.sandfly.utils.input
 
 import android.os.SystemClock
 import java.time.Duration
@@ -155,7 +155,7 @@ class CompletedWebNavigationTest {
 
   @Test fun aWindowStateChangeForgetsWebNavigationButKeepsNativeNavigation() {
     val interpreter = ScrollEventInterpreter(
-      null, com.google.android.accessibility.utils.monitor.TouchMonitor(), false)
+      null, io.github.aaron_gh.sandfly.utils.monitor.TouchMonitor(), false)
     val stateChange = android.view.accessibility.AccessibilityEvent.obtain(
       android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
     ScrollEventInterpreter.onNavigation(5)

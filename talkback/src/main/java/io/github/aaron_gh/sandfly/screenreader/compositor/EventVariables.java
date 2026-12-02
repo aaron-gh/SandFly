@@ -14,22 +14,22 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.ENUM_ROLE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.ENUM_ROLE;
 
 import android.content.Context;
 import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
-import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree;
-import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree.VariableDelegate;
-import com.google.android.accessibility.talkback.compositor.rule.EventTypeNotificationStateChangedFeedbackRule;
-import com.google.android.accessibility.talkback.compositor.rule.ScrollPositionFeedbackRule;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree;
+import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree.VariableDelegate;
+import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeNotificationStateChangedFeedbackRule;
+import io.github.aaron_gh.sandfly.screenreader.compositor.rule.ScrollPositionFeedbackRule;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;

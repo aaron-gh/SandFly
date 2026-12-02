@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.voicecommands
+package io.github.aaron_gh.sandfly.screenreader.actor.voicecommands
 
 import android.speech.SpeechRecognizer
-import com.google.android.accessibility.talkback.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import java.util.Locale
 
 /** The rules of voice editing, apart from Android: limits, retries, stop phrases and commands. */

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
 import android.content.Context;
 import android.text.InputType;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.ImeConnection;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 
 /**
  * Capitalizes the first letter typed at the start of a sentence, for the "Capitalize sentences"

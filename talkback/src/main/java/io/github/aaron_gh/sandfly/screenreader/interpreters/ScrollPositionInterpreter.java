@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_SCROLL_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_SCROLL_POSITION;
 
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.DelayHandler;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventHandler;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventInterpretation;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.DelayHandler;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventHandler;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventInterpretation;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Filters scroll-events, waiting for the last scroll-event within some wait-time. */

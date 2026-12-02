@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import android.annotation.SuppressLint;
 import android.content.ContentResolver;
@@ -27,7 +27,7 @@ import android.content.pm.ServiceInfo;
 import android.provider.Settings.Secure;
 import android.speech.tts.TextToSpeech;
 import android.text.TextUtils;
-import com.google.android.accessibility.utils.compat.provider.SettingsCompatUtils;
+import io.github.aaron_gh.sandfly.utils.compat.provider.SettingsCompatUtils;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback
+package io.github.aaron_gh.sandfly.screenreader
 
 import android.app.Activity
 import android.app.ActivityManager
@@ -24,9 +24,9 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Process
 import android.provider.Settings
-import com.google.android.accessibility.talkback.report.ProblemReportSender
-import com.google.android.accessibility.talkback.distribution.Distribution
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender
+import io.github.aaron_gh.sandfly.screenreader.distribution.Distribution
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Ends SandFly's process once its screen reader is turned off and nothing else of SandFly is in

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -22,16 +22,16 @@ import android.text.TextUtils;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.gesture.GestureHints;
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
-import com.google.android.accessibility.talkback.keyboard.KeyCombo;
-import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
-import com.google.android.accessibility.talkback.keyboard.Keymap;
-import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel;
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey;
-import com.google.android.accessibility.utils.WindowUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.Keymap;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.NewKeyComboModel;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey;
+import io.github.aaron_gh.sandfly.utils.WindowUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableSet;
 import java.util.HashMap;
 import java.util.HashSet;

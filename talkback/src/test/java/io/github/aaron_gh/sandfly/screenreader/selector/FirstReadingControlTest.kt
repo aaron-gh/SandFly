@@ -1,14 +1,14 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.Context
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
-import com.google.android.accessibility.talkback.preference.ItemOrder
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.monitor.CollectionState
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState
 import com.google.common.collect.ImmutableList
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

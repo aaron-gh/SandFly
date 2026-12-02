@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brltty.device;
+package io.github.aaron_gh.sandfly.braille.brltty.device;
 
 /** Provides BRLTTY parameters to connect. */
 public abstract class ParameterProvider {

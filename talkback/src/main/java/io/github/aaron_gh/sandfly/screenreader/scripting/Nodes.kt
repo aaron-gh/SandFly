@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.traversal.ReorderedChildrenIterator
+import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator
 
 private const val MAX_DEPTH = 50
 

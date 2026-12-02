@@ -13,10 +13,10 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.sandflyai
+package io.github.aaron_gh.sandfly.screenreader.sandflyai
 
 import android.view.KeyEvent
-import com.google.android.accessibility.utils.output.OutputMirror
+import io.github.aaron_gh.sandfly.utils.output.OutputMirror
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.text.Spanned
 import android.text.style.LocaleSpan
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 import java.util.Locale
 import java.util.function.Function
 import org.json.JSONObject

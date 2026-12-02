@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
-import static com.google.android.accessibility.braille.brailledisplay.settings.KeyBindingsActivity.PROPERTY_KEY;
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.settings.KeyBindingsActivity.PROPERTY_KEY;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -25,15 +25,15 @@ import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceScreen;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.controller.utils.DisplayKeys;
-import com.google.android.accessibility.braille.brailledisplay.platform.Connectioneer;
-import com.google.android.accessibility.braille.brailledisplay.platform.Connectioneer.AspectDisplayer;
-import com.google.android.accessibility.braille.brltty.BrailleDisplayProperties;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides;
-import com.google.android.accessibility.braille.interfaces.ScreenReaderCommands;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.DisplayKeys;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Connectioneer;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Connectioneer.AspectDisplayer;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderCommands;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 import java.util.List;
 
 /**

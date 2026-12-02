@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.calls
+package io.github.aaron_gh.sandfly.screenreader.calls
 
 import android.Manifest
 import android.content.Context
@@ -24,8 +24,8 @@ import android.telecom.TelecomManager
 import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.annotation.MainThread
-import com.google.android.accessibility.talkback.calls.CallNotifications.Sent
-import com.google.android.accessibility.talkback.permission.PermissionUtils
+import io.github.aaron_gh.sandfly.screenreader.calls.CallNotifications.Sent
+import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils
 import java.util.function.Consumer
 
 /**

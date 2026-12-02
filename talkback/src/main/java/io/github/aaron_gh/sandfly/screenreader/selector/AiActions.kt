@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.ImageCaptioner
-import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.ValueSteps
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.ValueSteps
 
 /**
  * The commands of the AI actions reading control: Describe screen, Describe image, their spoken and

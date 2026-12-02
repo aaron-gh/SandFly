@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.input
+package io.github.aaron_gh.sandfly.brailleime.input
 
 import android.view.Surface
-import com.google.android.accessibility.brailleime.OrientationMonitor.Orientation
+import io.github.aaron_gh.sandfly.brailleime.OrientationMonitor.Orientation
 
 /** Where the charging port is, from where the user is. */
 enum class PortPosition {

@@ -1,20 +1,20 @@
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import static android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_ACCESSIBILITY_ALL_APPS;
 
 import android.accessibilityservice.AccessibilityService;
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction;
-import com.google.android.accessibility.talkback.ActorStateWritable;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
-import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
-import com.google.android.accessibility.talkback.notificationlist.NotificationListActivity;
-import com.google.android.accessibility.talkback.overview.OverviewActivity;
-import com.google.android.accessibility.talkback.overview.PreviousApp;
-import com.google.android.accessibility.talkback.overview.SplitScreen;
-import com.google.android.accessibility.talkback.overview.SystemOverviewRedirect;
-import com.google.android.accessibility.talkback.quicksettings.QuickSettingsActivity;
-import com.google.android.accessibility.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListActivity;
+import io.github.aaron_gh.sandfly.screenreader.overview.OverviewActivity;
+import io.github.aaron_gh.sandfly.screenreader.overview.PreviousApp;
+import io.github.aaron_gh.sandfly.screenreader.overview.SplitScreen;
+import io.github.aaron_gh.sandfly.screenreader.overview.SystemOverviewRedirect;
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickSettingsActivity;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import com.google.common.collect.ImmutableList;
 import java.util.Arrays;
 import java.util.List;

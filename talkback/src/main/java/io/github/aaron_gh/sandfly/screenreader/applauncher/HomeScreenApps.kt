@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.applauncher
+package io.github.aaron_gh.sandfly.screenreader.applauncher
 
 import android.content.Context
 import android.os.SystemClock
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.voicecommands
+package io.github.aaron_gh.sandfly.screenreader.actor.voicecommands
 
 import android.content.SharedPreferences
 import java.util.Locale

@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionIsColumnTransition;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionIsRowTransition;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionTableItemColumnIndex;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionTableItemHeadingType;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.getCollectionTableItemRowIndex;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.hasBothCount;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.hasColumnCount;
-import static com.google.android.accessibility.utils.monitor.CollectionStateUtils.hasRowCount;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionIsColumnTransition;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionIsRowTransition;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionTableItemColumnIndex;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionTableItemHeadingType;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.getCollectionTableItemRowIndex;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.hasBothCount;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.hasColumnCount;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionStateUtils.hasRowCount;
 
 import android.content.Context;
 import android.text.Editable;
@@ -39,17 +39,17 @@ import android.widget.ImageView;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorNodeText;
-import com.google.android.accessibility.braille.brailledisplay.controller.rule.BrailleRule;
-import com.google.android.accessibility.braille.brailledisplay.controller.rule.DefaultBrailleRule;
-import com.google.android.accessibility.braille.brailledisplay.controller.utils.StringUtils;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.Role.RoleName;
-import com.google.android.accessibility.utils.monitor.CollectionState;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorNodeText;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.rule.BrailleRule;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.rule.DefaultBrailleRule;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.StringUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.Role.RoleName;
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;

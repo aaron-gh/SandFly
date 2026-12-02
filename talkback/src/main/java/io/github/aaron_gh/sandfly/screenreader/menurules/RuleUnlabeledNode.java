@@ -14,23 +14,23 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.MENU_TYPE_LABELING;
-import static com.google.android.accessibility.talkback.contextmenu.TalkbackMenuProcessor.ORDER_LABELS;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_TYPE_LABELING;
+import static io.github.aaron_gh.sandfly.screenreader.contextmenu.TalkbackMenuProcessor.ORDER_LABELS;
 
 import android.content.Context;
 import android.view.Menu;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenu;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
-import com.google.android.accessibility.talkback.labeling.LabelDialogManager;
-import com.google.android.accessibility.utils.labeling.Label;
-import com.google.android.accessibility.utils.labeling.LabelManager;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.screenreader.labeling.LabelDialogManager;
+import io.github.aaron_gh.sandfly.utils.labeling.Label;
+import io.github.aaron_gh.sandfly.utils.labeling.LabelManager;
 import java.util.ArrayList;
 import java.util.List;
 

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.os.Looper
 import android.view.accessibility.AccessibilityEvent
-import com.google.android.accessibility.brailleime.keyboardview.AccessibilityOverlayKeyboardView
-import com.google.android.accessibility.talkback.Pipeline
+import io.github.aaron_gh.sandfly.brailleime.keyboardview.AccessibilityOverlayKeyboardView
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import java.lang.reflect.Proxy
 import java.util.concurrent.TimeUnit
 import org.json.JSONArray

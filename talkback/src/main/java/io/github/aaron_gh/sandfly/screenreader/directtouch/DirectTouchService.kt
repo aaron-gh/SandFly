@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.directtouch
+package io.github.aaron_gh.sandfly.screenreader.directtouch
 
 import android.app.Service
 import android.content.Intent
@@ -23,7 +23,7 @@ import android.os.Binder
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import com.google.android.accessibility.utils.DeprecatedApiNames
+import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames
 import fyi.quin.backtalk.directtouch.IDirectTouch as LegacyDirectTouch
 import io.github.aaron_gh.sandfly.directtouch.IDirectTouch
 

@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.flags;
+package io.github.aaron_gh.sandfly.screenreader.flags;
 
 /** Flags to control the TalkBack for the OpenSource release mode. */
 public class Flags {

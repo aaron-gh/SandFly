@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brltty;
+package io.github.aaron_gh.sandfly.braille.brltty;
 
 import android.content.Context;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import java.util.List;
 
 /** Utility class for BRLTTY. */

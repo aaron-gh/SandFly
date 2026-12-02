@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.BuildConfig
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL

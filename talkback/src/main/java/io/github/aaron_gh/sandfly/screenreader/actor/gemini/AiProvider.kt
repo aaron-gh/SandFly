@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.BuildConfig
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
 
 /**
  * The AI services that Describe image and Describe screen can use. Gemini is asked through its own

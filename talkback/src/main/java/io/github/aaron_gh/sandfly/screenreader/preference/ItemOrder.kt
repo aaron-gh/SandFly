@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference
+package io.github.aaron_gh.sandfly.screenreader.preference
 
 import android.content.SharedPreferences
 import androidx.core.content.edit

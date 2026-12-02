@@ -13,14 +13,14 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.os.SystemClock
-import com.google.android.accessibility.hunspell.Hunspell
-import com.google.android.accessibility.talkback.keyboard.words.SpellCheck
-import com.google.android.accessibility.talkback.keyboard.words.WordLanguage
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.hunspell.Hunspell
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.SpellCheck
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.Closeable
 
 /**

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 
 /** Finds commands by name, for the search field of the Commands screen. */
 object CommandSearch {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
@@ -23,10 +23,10 @@ import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Build;
 import androidx.annotation.ColorInt;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.DimScreenActor;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Utils function for updating focus indicator stroke width and color. */
 public class FocusIndicatorUtils {

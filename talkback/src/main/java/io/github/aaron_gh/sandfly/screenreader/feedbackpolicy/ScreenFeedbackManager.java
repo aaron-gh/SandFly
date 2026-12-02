@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.feedbackpolicy;
+package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy;
 
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
-import static com.google.android.accessibility.talkback.Feedback.HINT;
-import static com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.HINT;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
 
 import android.accessibilityservice.AccessibilityService;
 import android.app.Notification;
@@ -38,36 +38,36 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.Compositor;
-import com.google.android.accessibility.talkback.eventprocessor.EventState;
-import com.google.android.accessibility.talkback.eventprocessor.ProcessorAccessibilityHints;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.gesture.GestureHints;
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
-import com.google.android.accessibility.talkback.report.ReportNotes;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.FocusFinder;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.PureFunction;
-import com.google.android.accessibility.utils.ReadOnly;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.Role.RoleName;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.WindowUtils;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.Announcement;
-import com.google.android.accessibility.utils.monitor.RecentUserInput;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.EventState;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorAccessibilityHints;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.PureFunction;
+import io.github.aaron_gh.sandfly.utils.ReadOnly;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.Role.RoleName;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.WindowUtils;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.Announcement;
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.FormatMethod;
 import com.google.errorprone.annotations.FormatString;
@@ -314,9 +314,9 @@ public class ScreenFeedbackManager
 
     pipeline.returnFeedback(
         eventId,
-        com.google.android.accessibility.talkback.Feedback.speech(utterance, speakOptions)
-            .sound(com.google.android.accessibility.utils.R.raw.window_state)
-            .vibration(com.google.android.accessibility.utils.R.array.window_state_pattern));
+        io.github.aaron_gh.sandfly.screenreader.Feedback.speech(utterance, speakOptions)
+            .sound(io.github.aaron_gh.sandfly.utils.R.raw.window_state)
+            .vibration(io.github.aaron_gh.sandfly.utils.R.array.window_state_pattern));
   }
 
   @Override
@@ -344,7 +344,7 @@ public class ScreenFeedbackManager
     if (!feedback.isEmpty()) {
       pipeline.returnFeedback(
           eventId,
-          com.google.android.accessibility.talkback.Feedback.interrupt(HINT, /* level= */ 2));
+          io.github.aaron_gh.sandfly.screenreader.Feedback.interrupt(HINT, /* level= */ 2));
     }
 
     // This will throw exception if has no any speaker.
@@ -395,9 +395,9 @@ public class ScreenFeedbackManager
     if (droppedWindowName && firstPart) {
       pipeline.returnFeedback(
           eventId,
-          com.google.android.accessibility.talkback.Feedback.sound(
-                  com.google.android.accessibility.utils.R.raw.window_state)
-              .vibration(com.google.android.accessibility.utils.R.array.window_state_pattern));
+          io.github.aaron_gh.sandfly.screenreader.Feedback.sound(
+                  io.github.aaron_gh.sandfly.utils.R.raw.window_state)
+              .vibration(io.github.aaron_gh.sandfly.utils.R.array.window_state_pattern));
     }
   }
 

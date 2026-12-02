@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.app.KeyguardManager
 import android.app.Notification
@@ -44,27 +44,27 @@ import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.calls.CallerAnnouncer
-import com.google.android.accessibility.talkback.compositor.rule.EventTypeNotificationStateChangedFeedbackRule
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter
-import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements
-import com.google.android.accessibility.talkback.notificationlist.NotificationListService
-import com.google.android.accessibility.talkback.scripting.Scripts
-import com.google.android.accessibility.talkback.translation.AutomaticTranslation
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.CommandVoice
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.accessibility.utils.output.VoiceProfiles
-import com.google.android.accessibility.utils.SettingsUtils
-import com.google.android.accessibility.utils.mlkit.RemoteLanguageIdentifier
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.calls.CallerAnnouncer
+import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeNotificationStateChangedFeedbackRule
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
+import io.github.aaron_gh.sandfly.screenreader.translation.AutomaticTranslation
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.CommandVoice
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
+import io.github.aaron_gh.sandfly.utils.SettingsUtils
+import io.github.aaron_gh.sandfly.utils.mlkit.RemoteLanguageIdentifier
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import com.google.mlkit.nl.languageid.LanguageIdentifier
 import java.util.Date
 import java.util.Locale

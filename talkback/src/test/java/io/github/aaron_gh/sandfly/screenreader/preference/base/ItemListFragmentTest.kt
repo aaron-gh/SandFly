@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base
+package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.content.Intent
 import android.os.Looper
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.ItemOrder
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -64,7 +64,7 @@ class ItemListFragmentTest {
       Intent(context, TalkBackPreferencesActivity.TalkBackSubSettings::class.java)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, fragmentClass.name)
     controller = Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent).setup()
-    fragment = controller.get().supportFragmentManager.findFragmentById(com.google.android.accessibility.utils.R.id.preference_root) as ItemListFragment
+    fragment = controller.get().supportFragmentManager.findFragmentById(io.github.aaron_gh.sandfly.utils.R.id.preference_root) as ItemListFragment
   }
 
   @After

@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.blackberry
+package io.github.aaron_gh.sandfly.screenreader.blackberry
 
 import android.content.Context
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.backup.SettingsBackup
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.keyboard.KeyboardPhones
-import com.google.android.accessibility.talkback.keyboard.Keymap
-import com.google.android.accessibility.talkback.soundthemes.SoundThemes
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsBackup
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyboardPhones
+import io.github.aaron_gh.sandfly.screenreader.keyboard.Keymap
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
 
 /**
  * The settings of BlackBerry mode's profile when it is made, after the BlackBerry 10 Screen

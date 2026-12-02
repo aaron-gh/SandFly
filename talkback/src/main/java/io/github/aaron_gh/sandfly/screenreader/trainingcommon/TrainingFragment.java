@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 import static android.view.View.IMPORTANT_FOR_ACCESSIBILITY_AUTO;
 import static android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES;
@@ -33,22 +33,22 @@ import androidx.annotation.Nullable;
 import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.IdleAnnouncementConfig;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
-import com.google.android.accessibility.talkback.trainingcommon.content.ExitBanner;
-import com.google.android.accessibility.talkback.trainingcommon.content.Link;
-import com.google.android.accessibility.talkback.trainingcommon.content.Link.LinkHandler;
-import com.google.android.accessibility.talkback.trainingcommon.content.PageButton;
-import com.google.android.accessibility.talkback.trainingcommon.content.PageContentConfig;
-import com.google.android.accessibility.talkback.trainingcommon.content.PageNumber;
-import com.google.android.accessibility.talkback.trainingcommon.content.Title;
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialContentInterfaceInjector;
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialContentInterfaceInjector.TutorialContentManager;
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialGestureUses;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.IdleAnnouncementConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.ExitBanner;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Link;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Link.LinkHandler;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageButton;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageContentConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageNumber;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Title;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector.TutorialContentManager;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialGestureUses;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.base.VerifyException;
 import com.google.common.collect.ImmutableList;
 import java.util.function.Function;

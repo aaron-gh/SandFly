@@ -1,5 +1,5 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.graphics.Rect
 import android.view.Display
@@ -345,10 +345,10 @@ class HoverlessWindowsTest {
     val (frame, like, _) = tikTokPage()
     val rootCompat = AccessibilityNodeInfoCompat.wrap(root)
     val strategy =
-      com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy(rootCompat)
+      io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy(rootCompat)
     val filter =
-      com.google.android.accessibility.utils.Filter.node {
-        com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.shouldFocusNode(it)
+      io.github.aaron_gh.sandfly.utils.Filter.node {
+        io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.shouldFocusNode(it)
       }
     val first = AccessibilityNodeInfoCompat.wrap(frame)
     val focused = HoverlessWindows.firstSpokenItemAfterSilentCover(first, strategy, filter)
@@ -361,7 +361,7 @@ class HoverlessWindowsTest {
   fun windowFirstItemThatIsRead_staysTheFirstItem() {
     val (_, like, _) = tikTokPage()
     val strategy =
-      com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy(
+      io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy(
         AccessibilityNodeInfoCompat.wrap(root)
       )
     val likeCompat = AccessibilityNodeInfoCompat.wrap(like)
@@ -370,7 +370,7 @@ class HoverlessWindowsTest {
       HoverlessWindows.firstSpokenItemAfterSilentCover(
         likeCompat,
         strategy,
-        com.google.android.accessibility.utils.Filter.node { true },
+        io.github.aaron_gh.sandfly.utils.Filter.node { true },
       ),
     )
   }

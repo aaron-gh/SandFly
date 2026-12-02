@@ -1,4 +1,4 @@
-package com.google.android.accessibility.braille.brailledisplay.controller.popupmessage;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage;
 
 import static android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
 

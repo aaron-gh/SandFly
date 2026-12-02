@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.compose.screen
+package io.github.aaron_gh.sandfly.screenreader.compose.screen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect

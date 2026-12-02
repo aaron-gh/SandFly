@@ -4,7 +4,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at https://www.apache.org/licenses/LICENSE-2.0
  */
-package com.google.android.accessibility.talkback.focusmanagement.record
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.record
 
 import android.view.View
 import android.os.SystemClock
@@ -137,7 +137,7 @@ class DeferredWebFocusPathTest {
 
   @Test fun aCancelledCapturePinsItsFallback() {
     val focused = node()
-    val stopped = com.google.android.accessibility.utils.NodeQueryExecutor("Stopped", 1, 1)
+    val stopped = io.github.aaron_gh.sandfly.utils.NodeQueryExecutor("Stopped", 1, 1)
     stopped.shutdown()
     val record = FocusActionRecord(focused, FocusActionInfo.builder().build(), 1000, stopped) {
       NodePathDescription.obtainWithoutSiblingContext(focused)

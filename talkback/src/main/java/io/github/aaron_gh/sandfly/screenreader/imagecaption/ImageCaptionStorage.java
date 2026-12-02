@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagecaption;
+package io.github.aaron_gh.sandfly.screenreader.imagecaption;
 
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.ViewResourceName;
-import com.google.android.accessibility.utils.screenunderstanding.IconAnnotationsDetector;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.ViewResourceName;
+import io.github.aaron_gh.sandfly.utils.screenunderstanding.IconAnnotationsDetector;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.Maps;
 import java.util.HashMap;
 import java.util.Locale;

@@ -1,7 +1,7 @@
-package com.google.android.accessibility.utils.performance
+package io.github.aaron_gh.sandfly.utils.performance
 
-import com.google.android.accessibility.utils.Role.ROLE_NONE
-import com.google.android.accessibility.utils.Role.RoleName
+import io.github.aaron_gh.sandfly.utils.Role.ROLE_NONE
+import io.github.aaron_gh.sandfly.utils.Role.RoleName
 
 /**
  * Stores information about the performed action, data when performing

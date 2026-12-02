@@ -1,12 +1,12 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.focusmanagement.record
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.record
 
 import android.os.SystemClock
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import java.time.Duration
 import org.junit.Assert.*
 import org.junit.Test

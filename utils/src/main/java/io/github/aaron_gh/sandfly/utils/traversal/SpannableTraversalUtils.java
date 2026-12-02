@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils.traversal;
+package io.github.aaron_gh.sandfly.utils.traversal;
 
 import android.text.SpannableString;
 import android.text.TextUtils;
@@ -23,10 +23,10 @@ import android.text.style.ClickableSpan;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.SpannableUtils;
-import com.google.android.accessibility.utils.SpannableUtils.SpannableWithOffset;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils.SpannableWithOffset;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Arrays;
 import java.util.HashSet;

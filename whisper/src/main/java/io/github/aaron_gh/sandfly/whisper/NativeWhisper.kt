@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.whisper
+package io.github.aaron_gh.sandfly.whisper
 
 /** The calls into one build of whisper.cpp. */
 internal interface NativeWhisper {

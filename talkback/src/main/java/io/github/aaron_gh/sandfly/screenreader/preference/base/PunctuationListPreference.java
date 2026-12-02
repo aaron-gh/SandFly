@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -25,7 +25,7 @@ import androidx.appcompat.app.AlertDialog;
 import android.util.AttributeSet;
 import androidx.preference.ListPreference;
 import androidx.preference.ListPreferenceDialogFragmentCompat;
-import com.google.android.accessibility.talkback.R;
+import io.github.aaron_gh.sandfly.screenreader.R;
 
 /**
  * Speak punctuation verbosity preference. The user can single-select the verbosity level by all,

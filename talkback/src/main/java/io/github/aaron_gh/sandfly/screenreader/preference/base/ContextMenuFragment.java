@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -21,16 +21,16 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.ImageCaptioner;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration;
-import com.google.android.accessibility.talkback.commands.MenuCommands;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.preference.ItemOrder;
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAiFeatures;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
+import io.github.aaron_gh.sandfly.screenreader.commands.MenuCommands;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder;
+import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAiFeatures;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import java.util.List;
 
 /** SandFly menu: the items in the menu, in order, and those that aren't. */

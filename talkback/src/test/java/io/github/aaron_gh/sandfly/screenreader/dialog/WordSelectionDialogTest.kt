@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dialog
+package io.github.aaron_gh.sandfly.screenreader.dialog
 
-import com.google.android.accessibility.talkback.dialog.WordSelectionDialog.CheckScope
-import com.google.android.accessibility.talkback.dialog.WordSelectionDialog.Granularity
+import io.github.aaron_gh.sandfly.screenreader.dialog.WordSelectionDialog.CheckScope
+import io.github.aaron_gh.sandfly.screenreader.dialog.WordSelectionDialog.Granularity
 import java.util.BitSet
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

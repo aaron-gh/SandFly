@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.R as AndroidR
 import android.content.Context
@@ -30,12 +30,12 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.widget.doAfterTextChanged
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.material.MaterialComponentUtils
-import com.google.android.accessibility.utils.widget.DialogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils
+import io.github.aaron_gh.sandfly.utils.widget.DialogUtils
 import org.json.JSONArray
 import org.json.JSONObject
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
 class ChoiceList(
   context: Context,

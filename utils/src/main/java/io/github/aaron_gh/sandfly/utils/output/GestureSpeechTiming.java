@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import android.os.SystemClock;
 import androidx.annotation.Nullable;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /**
  * Logs, in the Debug log, how long after a gesture its speech started, one line per gesture, for

@@ -13,14 +13,14 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.actor.gemini.AiProvider
-import com.google.android.accessibility.talkback.actor.gemini.AiService
-import com.google.android.accessibility.talkback.actor.gemini.AiUse
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
 
 /** What describes frames for the modes that use AI: the same as for Describe image. */
 internal enum class AiBackend {

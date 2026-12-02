@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brltty.device;
+package io.github.aaron_gh.sandfly.braille.brltty.device;
 
 import android.hardware.usb.UsbDevice;
-import com.google.android.accessibility.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 
 /** Usb device that uses BRLTTY to connect. */
 public class BrlttyUsbParameterProvider extends ParameterProvider {

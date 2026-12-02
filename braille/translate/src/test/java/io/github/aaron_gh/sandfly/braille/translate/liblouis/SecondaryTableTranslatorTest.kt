@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate.liblouis
+package io.github.aaron_gh.sandfly.braille.translate.liblouis
 
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter
-import com.google.android.accessibility.braille.interfaces.BrailleWord
-import com.google.android.accessibility.braille.translate.BrailleTranslator
-import com.google.android.accessibility.braille.translate.TranslationResult
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

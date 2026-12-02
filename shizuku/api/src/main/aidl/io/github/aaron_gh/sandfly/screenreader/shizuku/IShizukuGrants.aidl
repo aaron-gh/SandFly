@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku;
+package io.github.aaron_gh.sandfly.screenreader.shizuku;
 
 import android.app.PendingIntent;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
-import com.google.android.accessibility.talkback.shizuku.IClipboardWatcher;
-import com.google.android.accessibility.talkback.shizuku.IVibrationWatcher;
-import com.google.android.accessibility.talkback.shizuku.IVolumeKeyCommandListener;
+import io.github.aaron_gh.sandfly.screenreader.shizuku.IClipboardWatcher;
+import io.github.aaron_gh.sandfly.screenreader.shizuku.IVibrationWatcher;
+import io.github.aaron_gh.sandfly.screenreader.shizuku.IVolumeKeyCommandListener;
 
 /**
  * Runs as the shell user through Shizuku. Grants SandFly one of a few fixed permissions, and runs

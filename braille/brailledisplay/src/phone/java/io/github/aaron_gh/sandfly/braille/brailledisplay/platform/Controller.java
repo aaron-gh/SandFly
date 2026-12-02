@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform;
 
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
 
 /**
  * Handles the business logic of transforming {@link AccessibilityEvent} into un-encoded braille

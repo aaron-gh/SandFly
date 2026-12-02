@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor
+package io.github.aaron_gh.sandfly.screenreader.compositor
 
-import com.google.android.accessibility.utils.Role
+import io.github.aaron_gh.sandfly.utils.Role
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

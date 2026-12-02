@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.ipc;
+package io.github.aaron_gh.sandfly.screenreader.ipc;
 
-import static com.google.android.accessibility.talkback.ipc.IpcService.MSG_ON_CLIENT_CONNECTED;
-import static com.google.android.accessibility.talkback.ipc.IpcService.MSG_ON_CLIENT_DISCONNECTED;
+import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_ON_CLIENT_CONNECTED;
+import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_ON_CLIENT_DISCONNECTED;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -29,7 +29,7 @@ import android.os.Looper;
 import android.os.Message;
 import android.os.Messenger;
 import android.os.RemoteException;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

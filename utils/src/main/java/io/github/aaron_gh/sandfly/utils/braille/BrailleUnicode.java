@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils.braille;
+package io.github.aaron_gh.sandfly.utils.braille;
 
 import static com.google.common.base.Preconditions.checkArgument;
 

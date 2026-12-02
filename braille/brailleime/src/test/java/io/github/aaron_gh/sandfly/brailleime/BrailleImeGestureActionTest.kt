@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
-import com.google.android.accessibility.braille.common.BrailleImeAction
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter
-import com.google.android.accessibility.brailleime.input.DotHoldSwipe
-import com.google.android.accessibility.brailleime.input.Gesture
-import com.google.android.accessibility.brailleime.input.Swipe
-import com.google.android.accessibility.brailleime.input.UnassignedGesture
+import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
+import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe
+import io.github.aaron_gh.sandfly.brailleime.input.Gesture
+import io.github.aaron_gh.sandfly.brailleime.input.Swipe
+import io.github.aaron_gh.sandfly.brailleime.input.UnassignedGesture
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

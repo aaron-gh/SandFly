@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.content.ComponentName
 import android.content.Context
 import android.media.AudioManager
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
-import com.google.android.accessibility.talkback.notificationlist.NotificationListService
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Whether reading a notification under "Pause the media while reading" takes transient audio
@@ -62,7 +62,7 @@ internal object MediaPause {
       try {
         context
           .getSystemService(MediaSessionManager::class.java)
-          ?.getActiveSessions(ComponentName(context, NotificationListService::class.java))
+          ?.getActiveSessions(ComponentName(context, NotificationListService.COMPONENT_CLASS))
           ?.map { it.playbackState?.state }
       } catch (e: SecurityException) {
         LogUtils.d(TAG, "No access to media sessions")

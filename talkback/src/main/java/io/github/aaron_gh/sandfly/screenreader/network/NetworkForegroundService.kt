@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.network
+package io.github.aaron_gh.sandfly.screenreader.network
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -26,8 +26,8 @@ import android.os.IBinder
 import androidx.annotation.MainThread
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Keeps SandFly in the foreground while [NetworkForeground] runs network requests that Android

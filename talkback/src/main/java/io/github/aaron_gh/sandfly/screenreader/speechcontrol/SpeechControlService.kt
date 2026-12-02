@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechcontrol
+package io.github.aaron_gh.sandfly.screenreader.speechcontrol
 
 import android.app.Service
 import android.content.Intent
@@ -22,7 +22,7 @@ import android.os.Binder
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import com.google.android.accessibility.utils.DeprecatedApiNames
+import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames
 import fyi.quin.backtalk.speech.ISpeechControl as LegacySpeechControl
 import io.github.aaron_gh.sandfly.speech.ISpeechControl
 

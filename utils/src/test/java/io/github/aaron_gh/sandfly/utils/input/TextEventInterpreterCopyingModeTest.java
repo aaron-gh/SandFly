@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.input;
+package io.github.aaron_gh.sandfly.utils.input;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -23,7 +23,7 @@ import static org.junit.Assert.assertTrue;
 import android.view.View;
 import android.widget.TextView;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.output.CopySelection;
+import io.github.aaron_gh.sandfly.utils.output.CopySelection;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;

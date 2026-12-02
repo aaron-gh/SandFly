@@ -1,9 +1,9 @@
-package com.google.android.accessibility.talkback.keyboard;
+package io.github.aaron_gh.sandfly.screenreader.keyboard;
 
 import android.content.res.Resources;
 import android.view.KeyEvent;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.R;
+import io.github.aaron_gh.sandfly.screenreader.R;
 import java.util.HashMap;
 import java.util.Map;
 

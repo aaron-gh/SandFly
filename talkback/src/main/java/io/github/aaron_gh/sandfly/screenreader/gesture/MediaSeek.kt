@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.ComponentName
 import android.content.Context
@@ -9,8 +9,8 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.os.SystemClock
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.notificationlist.NotificationListService
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Moves the playing media back or forward.
@@ -87,7 +87,7 @@ object MediaSeek {
     val manager = context.getSystemService(MediaSessionManager::class.java) ?: return null
     val sessions =
       try {
-        manager.getActiveSessions(ComponentName(context, NotificationListService::class.java))
+        manager.getActiveSessions(ComponentName(context, NotificationListService.COMPONENT_CLASS))
       } catch (e: SecurityException) {
         // Notification access is off.
         LogUtils.d(TAG, "No access to media sessions")

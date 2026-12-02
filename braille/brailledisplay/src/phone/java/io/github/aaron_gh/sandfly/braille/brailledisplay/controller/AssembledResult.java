@@ -14,22 +14,22 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils.PASSWORD_BULLET;
-import static com.google.android.accessibility.braille.common.translate.EditBufferUtils.NO_CURSOR;
-import static com.google.android.accessibility.braille.interfaces.BrailleCharacter.EMPTY_CELL;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.PASSWORD_BULLET;
+import static io.github.aaron_gh.sandfly.braille.common.translate.EditBufferUtils.NO_CURSOR;
+import static io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter.EMPTY_CELL;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 
 import android.text.TextUtils;
 import android.util.Range;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.accessibility.braille.interfaces.SelectionRange;
-import com.google.android.accessibility.braille.translate.BrailleTranslator;
-import com.google.android.accessibility.braille.translate.TranslationResult;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.interfaces.SelectionRange;
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
 import com.google.auto.value.AutoValue;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;

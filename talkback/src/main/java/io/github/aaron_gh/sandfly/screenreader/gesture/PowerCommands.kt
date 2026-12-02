@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityService
 import android.app.KeyguardManager
@@ -25,18 +25,18 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.dialog.BaseDialog
-import com.google.android.accessibility.talkback.shizuku.ShellAccess
-import com.google.android.accessibility.talkback.shizuku.ShizukuCommand
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrants
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShellAccess
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 
 /**
  * Restart phone and Power off phone: after a dialog that confirms them, they restart or turn off

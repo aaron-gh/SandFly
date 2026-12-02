@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.status
+package io.github.aaron_gh.sandfly.screenreader.status
 
 import android.Manifest
 import android.app.NotificationManager
@@ -35,12 +35,12 @@ import android.telephony.TelephonyManager
 import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.monitor.BatteryMonitor
-import com.google.android.accessibility.talkback.permission.PermissionUtils
-import com.google.android.accessibility.talkback.utils.DateTimeUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor
+import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils
+import io.github.aaron_gh.sandfly.screenreader.utils.DateTimeUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.function.BooleanSupplier
 
 /**

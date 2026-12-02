@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
@@ -25,11 +25,11 @@ import android.os.Looper
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
-import com.google.android.accessibility.utils.Filter
-import com.google.android.accessibility.utils.monitor.ScreenMonitor
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
+import io.github.aaron_gh.sandfly.utils.Filter
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
 
 /**
  * SandFly's own one-finger swipe, sent to what is in front as it is; see [SyntheticTouches]. A

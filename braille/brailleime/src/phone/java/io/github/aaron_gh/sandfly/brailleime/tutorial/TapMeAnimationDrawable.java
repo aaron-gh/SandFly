@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.tutorial;
+package io.github.aaron_gh.sandfly.brailleime.tutorial;
 
-import static com.google.android.accessibility.utils.BuildVersionUtils.isRobolectric;
+import static io.github.aaron_gh.sandfly.utils.BuildVersionUtils.isRobolectric;
 
 import android.animation.Animator;
 import android.animation.ValueAnimator;
@@ -26,7 +26,7 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.Drawable;
-import com.google.android.accessibility.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.R;
 
 /** Drawable that draws a flashing dot. */
 class TapMeAnimationDrawable extends Drawable {

@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui
 
 import android.content.Context
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.Action
-import com.google.android.accessibility.talkback.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils
-import com.google.android.accessibility.talkback.imagecaption.Result
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.Action
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.Result
 
 /**
  * Controller for the Image Q&A chatting UI.

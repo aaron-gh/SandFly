@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.tutorial
+package io.github.aaron_gh.sandfly.screenreader.tutorial
 
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
 
 /**
  * What the service tells the SandFly tutorial, which runs in the service's process: each gesture

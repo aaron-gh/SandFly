@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay;
+package io.github.aaron_gh.sandfly.braille.brailledisplay;
 
 import android.accessibilityservice.AccessibilityService;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController;
-import com.google.android.accessibility.braille.brailledisplay.platform.BrailleDisplayManager;
-import com.google.android.accessibility.braille.brailledisplay.platform.external.ExternalBrailleDisplays;
-import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForTalkBack;
-import com.google.android.accessibility.braille.interfaces.BrailleImeForBrailleDisplay;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleCommon;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.BrailleDisplayManager;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalBrailleDisplays;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForTalkBack;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleDisplay;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
 /** Entry point between TalkBack and the braille display feature. */

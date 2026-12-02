@@ -171,35 +171,35 @@
         android:supportsRtl="true">
 
         <activity
-            android:name="com.google.android.accessibility.talkback.recognition.LiveRecognitionActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognitionActivity"
             android:exported="false"
             android:label="@string/live_recognition_title"
             android:launchMode="singleTop"
             android:theme="@style/TalkBackSettings" />
 
         <activity
-            android:name="com.google.android.accessibility.talkback.recognition.PictureDescriptionActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.recognition.PictureDescriptionActivity"
             android:exported="false"
             android:label="@string/title_take_picture_and_describe"
             android:theme="@style/TalkBackSettings" />
 
         <!-- Keeps the on-device model download running and shows its progress. -->
         <service
-            android:name="com.google.android.accessibility.talkback.actor.gemini.local.ModelDownloadService"
+            android:name="io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
         <!-- Keeps SandFly in the foreground during network requests on phones that block the
              network of an accessibility service while another app is in front. -->
         <service
-            android:name="com.google.android.accessibility.talkback.network.NetworkForegroundService"
+            android:name="io.github.aaron_gh.sandfly.screenreader.network.NetworkForegroundService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
         <!-- Moves calls to the speaker when the phone is away from the ear. Android binds it
              during calls only while the user has granted MANAGE_ONGOING_CALLS with adb. -->
         <service
-            android:name="com.google.android.accessibility.talkback.speakerphone.SpeakerphoneInCallService"
+            android:name="io.github.aaron_gh.sandfly.screenreader.speakerphone.SpeakerphoneInCallService"
             android:permission="android.permission.BIND_INCALL_SERVICE"
             android:directBootAware="true"
             android:exported="true">
@@ -211,7 +211,7 @@
         <!-- Runs the on-device model in its own process, so running out of memory stops the
              model and not the screen reader. -->
         <service
-            android:name="com.google.android.accessibility.talkback.actor.gemini.local.LocalModelService"
+            android:name="io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelService"
             android:exported="false"
             android:process=":ondeviceai" />
 
@@ -219,7 +219,7 @@
              load Google Play services code, and an update of Google Play services stops every
              process with its code loaded, which would stop the screen reader. -->
         <service
-            android:name="com.google.android.accessibility.utils.mlkit.MlKitHelperService"
+            android:name="io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelperService"
             android:exported="false"
             android:process=":mlkit" />
 
@@ -242,7 +242,7 @@
             android:exported="true"
             android:label="@string/talkback_title"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:settingsActivity="com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity"
+            android:settingsActivity="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity"
             android:directBootAware="true">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -259,7 +259,7 @@
 
         <service
             android:icon="@drawable/icon"
-            android:name="com.google.android.accessibility.talkback.ipc.IpcService"
+            android:name="io.github.aaron_gh.sandfly.screenreader.ipc.IpcService"
             android:enabled="true"
             android:exported="false"
             android:label="TalkBackIpcService" />
@@ -303,7 +303,7 @@
         <!-- Lets automation apps turn notification speech on and off, stop it, or read every
              notification. -->
         <receiver
-            android:name="com.google.android.accessibility.talkback.notifications.NotificationAutomationReceiver"
+            android:name="io.github.aaron_gh.sandfly.screenreader.notifications.NotificationAutomationReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="${applicationId}.action.NOTIFICATION_SPEECH_ON" />
@@ -316,12 +316,12 @@
 
         <!-- TalkBack Preferences -->
         <activity
-            android:name="com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
             android:label="@string/talkback_preferences_title"
             android:launchMode="singleTop"
-            android:taskAffinity="com.google.android.accessibility.talkback.SettingsAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.SettingsAffinity"
             android:theme="@style/TalkBackSettings"
             tools:ignore="ExportedActivity" >
             <intent-filter>
@@ -334,7 +334,7 @@
              no other way in. Phones and watches ignore it. -->
         <activity-alias
             android:name="com.google.android.accessibility.talkback.preference.TvSettingsLauncher"
-            android:targetActivity="com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity"
+            android:targetActivity="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity"
             android:banner="@drawable/tv_banner"
             android:exported="true"
             android:icon="@drawable/icon"
@@ -346,10 +346,11 @@
         </activity-alias>
 
         <!-- An app icon in the launcher that opens SandFly's settings, so they can be changed while
-             SandFly is off. Android TV uses the banner alias above instead. -->
+             SandFly is off. Android TV uses the banner alias above instead. Both aliases keep
+             their names from before the package rename, which launchers store. -->
         <activity-alias
             android:name="com.google.android.accessibility.talkback.preference.SettingsLauncher"
-            android:targetActivity="com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity"
+            android:targetActivity="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity"
             android:exported="true"
             android:icon="@drawable/icon"
             android:label="@string/talkback_title">
@@ -362,15 +363,20 @@
         <!-- Runs the macro of a home screen shortcut. Not exported: the launcher starts pinned
              shortcuts as SandFly through LauncherApps.startShortcut. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.macros.MacroShortcutActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.macros.MacroShortcutActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:noHistory="true"
-            android:taskAffinity="com.google.android.accessibility.talkback.macros.shortcut"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.macros.shortcut"
             android:theme="@android:style/Theme.NoDisplay" />
+        <!-- The name from before the package rename, which pinned shortcuts store. -->
+        <activity-alias
+            android:name="com.google.android.accessibility.talkback.macros.MacroShortcutActivity"
+            android:targetActivity="io.github.aaron_gh.sandfly.screenreader.macros.MacroShortcutActivity"
+            android:exported="false" />
 
         <activity
-            android:name="com.google.android.accessibility.talkback.soundthemes.ThemeDraftActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.soundthemes.ThemeDraftActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:label="@string/talkback_preferences_title"
             android:exported="false"
@@ -378,7 +384,7 @@
 
         <!-- TalkBack subsettings Preferences -->
         <activity
-            android:name="com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity$TalkBackSubSettings"
+            android:name="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity$TalkBackSubSettings"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false"
             android:label="@string/talkback_preferences_title"
@@ -387,7 +393,7 @@
 
         <!-- TalkBack permission request activity proxy -->
         <activity
-            android:name="com.google.android.accessibility.talkback.permission.PermissionRequestActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity"
             android:excludeFromRecents="true"
             android:theme="@style/BlankActivityTheme"
             android:directBootAware="true"
@@ -398,7 +404,7 @@
         <!-- TalkBack training -->
         <!-- To prevent slowdown of talkback event-handlers, arrange to run on a separate process. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.trainingcommon.TrainingActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity"
             android:process=":Tutorial"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
@@ -415,16 +421,16 @@
 
         <!-- Help & feedback > User guide. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.userguide.UserGuideActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.userguide.UserGuideActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false"
             android:label="@string/title_pref_user_guide"
-            android:taskAffinity="com.google.android.accessibility.talkback.SettingsAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.SettingsAffinity"
             android:theme="@style/TalkBackSettings" />
 
         <!-- To choose SandFly's or VoiceOver's gestures the first time SandFly starts. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.gesture.GestureLayoutActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayoutActivity"
             android:theme="@style/Theme.TutorialChooserDialog"
             android:excludeFromRecents="true"
             android:exported="false">
@@ -432,7 +438,7 @@
 
         <!-- To choose between touch and keyboard tutorial. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.trainingcommon.TutorialChooserActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.trainingcommon.TutorialChooserActivity"
             android:theme="@style/Theme.TutorialChooserDialog"
             android:exported="false">
         </activity>
@@ -440,7 +446,7 @@
         <!-- Absolutely same with TrainingActivity for onboarding link to tutorial without breaking the singleTop launch mode.
              To prevent slowdown of talkback event-handlers, arrange to run on a separate process. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.trainingcommon.SecondaryTrainingActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.trainingcommon.SecondaryTrainingActivity"
             android:process=":Tutorial"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
@@ -450,7 +456,7 @@
             android:directBootAware="true">
         </activity>
 
-        <activity android:name="com.google.android.accessibility.talkback.labeling.LabelImportActivity"
+        <activity android:name="io.github.aaron_gh.sandfly.screenreader.labeling.LabelImportActivity"
             android:excludeFromRecents="true"
             android:theme="@style/DialogStyle"
             android:launchMode="singleInstance"
@@ -458,7 +464,7 @@
         </activity>
 
         <!-- Installs sound themes that are opened with or shared to SandFly. -->
-        <activity android:name="com.google.android.accessibility.talkback.soundthemes.SoundThemeInstallActivity"
+        <activity android:name="io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeInstallActivity"
             android:excludeFromRecents="true"
             android:label="@string/sound_theme_install_label"
             android:theme="@style/Theme.SoundThemeInstall"
@@ -483,104 +489,104 @@
         <!-- Downloads a sound theme from a link typed into SandFly. Not exported, so that only
              SandFly can start a download this way. -->
         <activity-alias
-            android:name="com.google.android.accessibility.talkback.soundthemes.SoundThemeLinkInstall"
-            android:targetActivity="com.google.android.accessibility.talkback.soundthemes.SoundThemeInstallActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeLinkInstall"
+            android:targetActivity="io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeInstallActivity"
             android:exported="false" />
 
         <!-- SandFly's own list of notifications, opened instead of the system's shade. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.notificationlist.NotificationListActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/notification_list_title"
             android:launchMode="singleTask"
-            android:taskAffinity="com.google.android.accessibility.talkback.NotificationListAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.NotificationListAffinity"
             android:theme="@style/NotificationListTheme" />
 
         <!-- Asks for the text of a reply to a notification, in a process of its own so that the
              keyboard and SandFly's main thread don't wait for each other. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/notification_list_title"
             android:process=":reply"
-            android:taskAffinity="com.google.android.accessibility.talkback.NotificationListAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.NotificationListAffinity"
             android:theme="@style/NotificationReplyTheme"
             android:windowSoftInputMode="stateVisible|adjustResize" />
 
         <!-- Edit and Export to file of the clipboard history, opened from its window. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.clipboard.ClipboardHistoryActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/title_clipboard_history"
-            android:taskAffinity="com.google.android.accessibility.talkback.ClipboardHistoryAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.ClipboardHistoryAffinity"
             android:theme="@style/NotificationReplyTheme"
             android:windowSoftInputMode="stateVisible|adjustResize" />
 
         <!-- SandFly's gesture trainer. In the service's process, which tells it each touch. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.trainer.GestureTrainerActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|fontScale"
             android:exported="false"
             android:label="@string/gesture_trainer_title"
             android:theme="@style/NotificationListTheme" />
         <!-- SandFly's interactive tutorial. In the service's process, which tells it each gesture. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.tutorial.TutorialActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|fontScale"
             android:exported="false"
             android:label="@string/sandfly_tutorial_title"
             android:launchMode="singleTask"
-            android:taskAffinity="com.google.android.accessibility.talkback.TutorialAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.TutorialAffinity"
             android:theme="@style/NotificationListTheme"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Granular editing: the focused text split into pieces to edit one at a time. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.granularediting.GranularEditingActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditingActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/granular_editing_title"
-            android:taskAffinity="com.google.android.accessibility.talkback.GranularEditingAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.GranularEditingAffinity"
             android:theme="@style/NotificationListTheme"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Inspect focused item: the details of an item, under a heading for each part. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.scripting.ItemDetailsActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.scripting.ItemDetailsActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/script_inspect_clip_label"
-            android:taskAffinity="com.google.android.accessibility.talkback.ItemDetailsAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.ItemDetailsAffinity"
             android:theme="@style/NotificationListTheme" />
 
         <!-- SandFly's own quick settings panel, opened instead of the system's quick settings. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.quicksettings.QuickSettingsActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickSettingsActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/quick_settings_title"
             android:launchMode="singleTask"
-            android:taskAffinity="com.google.android.accessibility.talkback.QuickSettingsAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.QuickSettingsAffinity"
             android:theme="@style/NotificationListTheme" />
 
         <!-- SandFly's own overview of recent apps, opened instead of the system's overview. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.overview.OverviewActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.overview.OverviewActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/overview_title"
             android:launchMode="singleTask"
-            android:taskAffinity="com.google.android.accessibility.talkback.OverviewAffinity"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.OverviewAffinity"
             android:theme="@style/NotificationListTheme" />
 
         <!-- Receives notifications for that list while the user has given notification access. -->
@@ -596,26 +602,26 @@
 
         <!-- Custom Label Manager - Summary Activity -->
         <activity
-            android:name="com.google.android.accessibility.talkback.labeling.LabelManagerSummaryActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.labeling.LabelManagerSummaryActivity"
             android:exported="false"
             android:label="@string/label_manager_summary_title"
             android:launchMode="singleTop"
             android:theme="@style/TalkBackSettings"
-            android:taskAffinity="com.google.android.accessibility.talkback.SettingsAffinity" >
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.SettingsAffinity" >
         </activity>
 
         <!-- Custom Label Manager - Package Activity -->
         <activity
-            android:name="com.google.android.accessibility.talkback.labeling.LabelManagerPackageActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.labeling.LabelManagerPackageActivity"
             android:exported="false"
             android:label="@string/manage_label"
             android:launchMode="singleTop"
             android:theme="@style/TalkBackSettings"
-            android:taskAffinity="com.google.android.accessibility.talkback.SettingsAffinity" />
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.SettingsAffinity" />
 
         <!-- Notification Activity used periodically to inform the user of changes -->
         <activity
-            android:name="com.google.android.accessibility.talkback.NotificationActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.NotificationActivity"
             android:exported="true"
             android:theme="@style/DialogStyle"
             android:directBootAware="true"
@@ -626,7 +632,7 @@
         </activity>
 
         <activity
-            android:name="com.google.android.accessibility.talkback.keyboard.TalkBackKeymapChangesActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackKeymapChangesActivity"
             android:exported="true"
             android:label="@string/keycombo_keymap_changes_instruction_title"
             android:launchMode="singleTop"
@@ -638,7 +644,7 @@
 
         <!-- Content provider for custom label data -->
         <provider
-            android:name="com.google.android.accessibility.talkback.labeling.LabelProvider"
+            android:name="io.github.aaron_gh.sandfly.screenreader.labeling.LabelProvider"
             android:authorities="${applicationId}.providers.LabelProvider"
             android:exported="true"
             android:directBootAware="true" />
@@ -663,14 +669,14 @@
         <!-- Shares Backtalk Aaron's settings and custom labels, read-only, with SandFly. SandFly is
              signed with another key, so the provider checks the caller's certificate itself. -->
         <provider
-            android:name="com.google.android.accessibility.talkback.migration.SettingsExportProvider"
+            android:name="io.github.aaron_gh.sandfly.screenreader.migration.SettingsExportProvider"
             android:authorities="${applicationId}.migration"
             android:exported="true"
             android:directBootAware="true" />
 
         <!-- Turns Backtalk Aaron off when SandFly is on. The receiver checks that SandFly is on. -->
         <receiver
-            android:name="com.google.android.accessibility.talkback.migration.HandOverReceiver"
+            android:name="io.github.aaron_gh.sandfly.screenreader.migration.HandOverReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="io.github.aaron_gh.sandfly.action.HAND_OVER" />
@@ -678,7 +684,7 @@
         </receiver>
 
         <receiver
-            android:name="com.google.android.accessibility.talkback.speechcontrol.SpeechControlReceiver"
+            android:name="io.github.aaron_gh.sandfly.screenreader.speechcontrol.SpeechControlReceiver"
             android:exported="true"
             android:permission="${applicationId}.permission.SPEAK">
             <intent-filter>
@@ -692,10 +698,10 @@
         </receiver>
         <!-- Saves the user's answer from the notification that asks whether an app may speak. -->
         <receiver
-            android:name="com.google.android.accessibility.talkback.speechcontrol.SpeechControlApproval$AnswerReceiver"
+            android:name="io.github.aaron_gh.sandfly.screenreader.speechcontrol.SpeechControlApproval$AnswerReceiver"
             android:exported="false" />
         <service
-            android:name="com.google.android.accessibility.talkback.speechcontrol.SpeechControlService"
+            android:name="io.github.aaron_gh.sandfly.screenreader.speechcontrol.SpeechControlService"
             android:exported="true">
             <intent-filter>
                 <action android:name="io.github.aaron_gh.sandfly.action.SPEECH_CONTROL" />
@@ -704,7 +710,7 @@
             </intent-filter>
         </service>
         <service
-            android:name="com.google.android.accessibility.talkback.directtouch.DirectTouchService"
+            android:name="io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchService"
             android:exported="true"
             android:permission="${applicationId}.permission.DIRECT_TOUCH">
             <intent-filter>

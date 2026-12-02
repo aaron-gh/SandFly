@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.quicksettings
+package io.github.aaron_gh.sandfly.screenreader.quicksettings
 
 import android.content.ComponentName
 import android.content.Context
@@ -22,11 +22,11 @@ import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.macros.Flashlight
-import com.google.android.accessibility.talkback.shizuku.ShizukuCommand
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrants
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.macros.Flashlight
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 
 /**
  * Commands that activate a quick settings tile: an app's tile, or one of the system's own that

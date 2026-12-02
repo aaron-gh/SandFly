@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -11,9 +11,9 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.widget.SimpleOverlay;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.widget.SimpleOverlay;
 
 /** Overlay for displaying logs in developer mode */
 public class DiagnosticOverlay extends SimpleOverlay {

@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.compat.media;
+package io.github.aaron_gh.sandfly.utils.compat.media;
 
 import android.media.AudioManager;
-import com.google.android.accessibility.utils.compat.CompatUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.compat.CompatUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.reflect.Method;
 
 public class AudioManagerCompatUtils {

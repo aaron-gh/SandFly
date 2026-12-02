@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.pause
+package io.github.aaron_gh.sandfly.screenreader.pause
 
 import android.view.KeyEvent
 

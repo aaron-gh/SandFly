@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -22,23 +22,23 @@ import android.os.Handler
 import android.os.Looper
 import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.commands.RemovedCommands
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.labeling.LabelBackup
-import com.google.android.accessibility.talkback.selector.ReadingControlLists
-import com.google.android.accessibility.talkback.selector.ReadingControlLetters
-import com.google.android.accessibility.talkback.preference.ItemOrder
-import com.google.android.accessibility.talkback.gesture.EdgeMenus
-import com.google.android.accessibility.talkback.commands.CommandMenus
-import com.google.android.accessibility.talkback.macros.Macros
-import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
-import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
-import com.google.android.accessibility.talkback.soundthemes.SoundThemes
-import com.google.android.accessibility.talkback.wallpaper.SandFlyWallpaperService
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.VoiceProfiles
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.labeling.LabelBackup
+import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLists
+import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLetters
+import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHostFactory
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
+import io.github.aaron_gh.sandfly.screenreader.wallpaper.SandFlyWallpaperService
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream

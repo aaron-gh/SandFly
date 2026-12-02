@@ -31,7 +31,7 @@
         </service>
         <!-- Installs scripts that are opened with or shared to SandFly, through Scripts. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.scripting.ScriptImportActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.scripting.ScriptImportActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:label="@string/script_install_label"
@@ -61,7 +61,7 @@
         </activity>
         <!-- View code, Edit code and New script from code: the main.lua of a script. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.scripting.ScriptCodeActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.scripting.ScriptCodeActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
             android:exported="false"
             android:label="@string/script_code_view"
@@ -83,7 +83,7 @@
         </service>
         <!-- Chooses the wallpaper's image. Exported for the wallpaper picker's settings button. -->
         <activity
-            android:name="com.google.android.accessibility.talkback.wallpaper.WallpaperImageActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.wallpaper.WallpaperImageActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:theme="@style/BlankActivityTheme" />

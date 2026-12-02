@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku;
+package io.github.aaron_gh.sandfly.screenreader.shizuku;
 
 /** Told by the service running as the shell user each time the clipboard has new text. */
 oneway interface IClipboardWatcher {

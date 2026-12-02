@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.input;
+package io.github.aaron_gh.sandfly.utils.input;
 
-import static com.google.android.accessibility.utils.input.TextEventFilter.PREF_ECHO_CHARACTERS;
-import static com.google.android.accessibility.utils.input.TextEventFilter.PREF_ECHO_CHARACTERS_AND_WORDS;
-import static com.google.android.accessibility.utils.input.TextEventFilter.PREF_ECHO_NONE;
-import static com.google.android.accessibility.utils.input.TextEventFilter.PREF_ECHO_WORDS;
+import static io.github.aaron_gh.sandfly.utils.input.TextEventFilter.PREF_ECHO_CHARACTERS;
+import static io.github.aaron_gh.sandfly.utils.input.TextEventFilter.PREF_ECHO_CHARACTERS_AND_WORDS;
+import static io.github.aaron_gh.sandfly.utils.input.TextEventFilter.PREF_ECHO_NONE;
+import static io.github.aaron_gh.sandfly.utils.input.TextEventFilter.PREF_ECHO_WORDS;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput;
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.TypingInput;
 import org.junit.Test;
 
 public class TextEventFilterTest {

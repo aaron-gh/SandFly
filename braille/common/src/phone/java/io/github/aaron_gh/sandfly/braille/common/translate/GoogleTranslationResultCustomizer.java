@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.accessibility.braille.translate.BrailleTranslator;
-import com.google.android.accessibility.braille.translate.TranslationResult;
-import com.google.android.accessibility.braille.translate.TranslationResultCustomizer;
-import com.google.android.accessibility.utils.EmojiUtils;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResultCustomizer;
+import io.github.aaron_gh.sandfly.utils.EmojiUtils;
 import java.util.regex.Matcher;
 
 /**

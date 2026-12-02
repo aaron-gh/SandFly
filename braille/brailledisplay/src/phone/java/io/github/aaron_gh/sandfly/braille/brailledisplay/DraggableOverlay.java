@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay;
+package io.github.aaron_gh.sandfly.braille.brailledisplay;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -27,8 +27,8 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.WindowManager;
-import com.google.android.accessibility.utils.MotionEventUtils;
-import com.google.android.libraries.accessibility.widgets.simple.SimpleOverlay;
+import io.github.aaron_gh.sandfly.utils.MotionEventUtils;
+import io.github.aaron_gh.sandfly.libraries.widgets.simple.SimpleOverlay;
 
 /**
  * Overlay that can be long-pressed, and then dragged to the top or bottom of the screen.

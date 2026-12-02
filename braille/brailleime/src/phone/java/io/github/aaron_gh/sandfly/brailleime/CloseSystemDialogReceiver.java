@@ -1,9 +1,9 @@
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.accessibility.braille.common.lib.ActionReceiver;
+import io.github.aaron_gh.sandfly.braille.common.lib.ActionReceiver;
 
 /** A receiver that receives the ACTION_CLOSE_SYSTEM_DIALOGS intent to close the system dialogs. */
 public class CloseSystemDialogReceiver

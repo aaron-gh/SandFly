@@ -14,34 +14,34 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED;
-import static com.google.android.accessibility.utils.input.TextCursorTracker.NO_POSITION;
-import static com.google.android.accessibility.utils.input.TextEventInterpretation.SELECTION_MOVE_CURSOR_NO_SELECTION;
-import static com.google.android.accessibility.utils.input.TextEventInterpretation.TEXT_ADD;
+import static io.github.aaron_gh.sandfly.utils.input.TextCursorTracker.NO_POSITION;
+import static io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation.SELECTION_MOVE_CURSOR_NO_SELECTION;
+import static io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation.TEXT_ADD;
 
 import android.content.Context;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityEventCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Interpretation.ID.Value;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
-import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.SpellChecker;
-import com.google.android.accessibility.utils.input.TextEventInterpretation;
-import com.google.android.accessibility.utils.input.TextEventInterpretation.TextEvent;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.SpellChecker;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation.TextEvent;
 import java.util.function.BooleanSupplier;
-import com.google.android.accessibility.utils.input.TextEventInterpreter;
-import com.google.android.accessibility.utils.input.TextEventInterpreter.InterpretationConsumer;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.SpellingSuggestion;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpreter.InterpretationConsumer;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.SpellingSuggestion;
 import com.google.common.collect.ImmutableList;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

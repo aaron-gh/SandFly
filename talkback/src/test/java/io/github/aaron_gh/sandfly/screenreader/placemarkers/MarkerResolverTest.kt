@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.placemarkers
+package io.github.aaron_gh.sandfly.screenreader.placemarkers
 
 import android.graphics.Rect
 import android.view.View

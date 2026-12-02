@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboardecho
+package io.github.aaron_gh.sandfly.screenreader.keyboardecho
 
 import android.content.SharedPreferences
 import androidx.preference.ListPreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Keyboard echo for each way of typing: the on-screen and physical keyboards, the braille keyboard

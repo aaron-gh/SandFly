@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.WebInterfaceUtils
-import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
-import com.google.android.accessibility.utils.traversal.TraversalStrategy
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
+import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils
 import java.util.function.LongSupplier
 import java.util.function.Supplier
 import kotlin.random.Random

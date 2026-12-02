@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.translation
+package io.github.aaron_gh.sandfly.screenreader.translation
 
 import android.content.SharedPreferences
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.utils.mlkit.RemoteLanguageIdentifier
-import com.google.android.accessibility.utils.output.LanguageGuesser
-import com.google.android.accessibility.utils.output.LanguageVoices
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.mlkit.RemoteLanguageIdentifier
+import io.github.aaron_gh.sandfly.utils.output.LanguageGuesser
+import io.github.aaron_gh.sandfly.utils.output.LanguageVoices
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import com.google.mlkit.nl.languageid.LanguageIdentifier
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executor

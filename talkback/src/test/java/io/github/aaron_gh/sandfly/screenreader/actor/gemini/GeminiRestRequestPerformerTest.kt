@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.os.Looper
 import com.android.volley.ClientError
@@ -25,8 +25,8 @@ import com.android.volley.Request
 import com.android.volley.RequestQueue
 import com.android.volley.ServerError
 import com.android.volley.toolbox.NoCache
-import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.GeminiResponse
-import com.google.android.accessibility.talkback.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils.GeminiResponse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
 import java.time.Duration
 import org.json.JSONArray
 import org.json.JSONObject

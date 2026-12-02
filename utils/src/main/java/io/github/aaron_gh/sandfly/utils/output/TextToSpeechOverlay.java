@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 /**
  * Defines the contract for displaying text overlays on the screen, particularly for text-to-speech

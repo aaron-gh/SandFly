@@ -13,10 +13,10 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage
-import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressTonePlayer
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressTonePlayer
 
 /**
  * Plays the progress tones for Live recognition's requests to the on-device model or the AI

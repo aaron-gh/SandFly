@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.keyboardview;
+package io.github.aaron_gh.sandfly.brailleime.keyboardview;
 
 import android.content.Context;
 import android.util.Size;
 import android.view.View;
 import android.widget.FrameLayout;
-import com.google.android.accessibility.brailleime.Utils;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
 
 /** A sub-class of {@link KeyboardView} which uses the standard Ime input view. */
 public class StandardKeyboardView extends KeyboardView {

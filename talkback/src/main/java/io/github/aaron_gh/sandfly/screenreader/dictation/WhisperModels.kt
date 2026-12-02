@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.content.Context
 import android.net.Uri
@@ -23,12 +23,12 @@ import android.os.Looper
 import android.os.StatFs
 import android.os.SystemClock
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.actor.gemini.local.DownloadProgress
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelDownloader
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelFiles
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelServer
-import com.google.android.accessibility.talkback.utils.FileReplace
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.DownloadProgress
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelDownloader
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelFiles
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelServer
+import io.github.aaron_gh.sandfly.screenreader.utils.FileReplace
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.File
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Executors

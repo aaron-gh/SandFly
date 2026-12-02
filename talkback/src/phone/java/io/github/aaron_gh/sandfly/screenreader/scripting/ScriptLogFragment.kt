@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.text.format.DateFormat
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 import java.util.Date
 
 class ScriptLogFragment : ScriptScreenFragment() {

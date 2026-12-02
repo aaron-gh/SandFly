@@ -1,7 +1,7 @@
-package com.google.android.accessibility.braille.brailledisplay.controller.popupmessage;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage;
 
 import android.content.Context;
-import com.google.android.accessibility.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 
 /**
  * A class parses toasts events.

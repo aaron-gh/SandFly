@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.traversal;
+package io.github.aaron_gh.sandfly.utils.traversal;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.NodeOverrides;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.NodeOverrides;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.Iterables;
 import java.util.ArrayList;
 import java.util.HashSet;

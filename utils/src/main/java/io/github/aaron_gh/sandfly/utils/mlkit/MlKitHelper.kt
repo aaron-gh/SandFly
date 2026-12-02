@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.mlkit
+package io.github.aaron_gh.sandfly.utils.mlkit
 
 import android.content.ComponentName
 import android.content.Context
@@ -32,11 +32,11 @@ import android.os.Messenger
 import android.os.RemoteException
 import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer.Script
+import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer.Script
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.TaskCompletionSource
 import com.google.android.gms.tasks.Tasks
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import com.google.mlkit.common.MlKitException
 import com.google.mlkit.nl.languageid.IdentifiedLanguage
 import com.google.mlkit.vision.text.Text

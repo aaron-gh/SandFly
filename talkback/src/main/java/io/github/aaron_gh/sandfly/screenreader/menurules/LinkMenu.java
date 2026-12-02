@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.MENU_ITEM_UNKNOWN;
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.MENU_TYPE_SPANNABLES;
-import static com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.BASE_CLICKABLE_SPAN;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_ITEM_UNKNOWN;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_TYPE_SPANNABLES;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.BASE_CLICKABLE_SPAN;
 
 import android.content.ActivityNotFoundException;
 import android.content.Context;
@@ -31,16 +31,16 @@ import android.text.style.URLSpan;
 import android.view.Menu;
 import android.view.MenuItem;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenu;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
-import com.google.android.accessibility.talkback.contextmenu.OnContextMenuItemClickListener;
-import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport;
-import com.google.android.accessibility.utils.SpannableUtils;
-import com.google.android.accessibility.utils.SpannableUtils.SpannableWithOffset;
-import com.google.android.accessibility.utils.traversal.SpannableTraversalUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.OnContextMenuItemClickListener;
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils.SpannableWithOffset;
+import io.github.aaron_gh.sandfly.utils.traversal.SpannableTraversalUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;

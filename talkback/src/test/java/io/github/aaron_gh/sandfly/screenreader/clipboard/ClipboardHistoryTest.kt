@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.clipboard
+package io.github.aaron_gh.sandfly.screenreader.clipboard
 
 import android.content.ClipboardManager
 import android.content.Context
 import org.robolectric.RuntimeEnvironment
-import com.google.android.accessibility.utils.ClipboardHistory
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

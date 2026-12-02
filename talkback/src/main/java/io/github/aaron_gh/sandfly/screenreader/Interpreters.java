@@ -14,34 +14,34 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.Pipeline.InterpretationReceiver;
-import com.google.android.accessibility.talkback.Pipeline.SyntheticEvent;
-import com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandProcessor;
-import com.google.android.accessibility.talkback.compositor.Compositor;
-import com.google.android.accessibility.talkback.compositor.EventInterpretation;
-import com.google.android.accessibility.talkback.interpreters.AccessibilityEventIdleInterpreter;
-import com.google.android.accessibility.talkback.interpreters.AccessibilityFocusInterpreter;
-import com.google.android.accessibility.talkback.interpreters.AutoScrollInterpreter;
-import com.google.android.accessibility.talkback.interpreters.DirectionNavigationInterpreter;
-import com.google.android.accessibility.talkback.interpreters.FullScreenReadInterpreter;
-import com.google.android.accessibility.talkback.interpreters.HintEventInterpreter;
-import com.google.android.accessibility.talkback.interpreters.InputFocusInterpreter;
-import com.google.android.accessibility.talkback.interpreters.ManualScrollInterpreter;
-import com.google.android.accessibility.talkback.interpreters.PassThroughModeInterpreter;
-import com.google.android.accessibility.talkback.interpreters.ScrollPositionInterpreter;
-import com.google.android.accessibility.talkback.interpreters.StateChangeEventInterpreter;
-import com.google.android.accessibility.talkback.interpreters.SubtreeChangeEventInterpreter;
-import com.google.android.accessibility.talkback.interpreters.UiChangeEventInterpreter;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.input.HeadsUpNotificationEventInterpreter;
-import com.google.android.accessibility.utils.input.NonmodalAlertEventInterpreter;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter;
-import com.google.android.accessibility.utils.input.SelectionEventInterpreter;
-import com.google.android.accessibility.utils.input.TextEventInterpretation;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.SyntheticEvent;
+import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandProcessor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventInterpretation;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.AccessibilityEventIdleInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.AccessibilityFocusInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.AutoScrollInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.DirectionNavigationInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.FullScreenReadInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.HintEventInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.InputFocusInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.ManualScrollInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.PassThroughModeInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.ScrollPositionInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.StateChangeEventInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.SubtreeChangeEventInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.UiChangeEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.input.HeadsUpNotificationEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.input.NonmodalAlertEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.input.SelectionEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation;
 import java.util.Optional;
 
 /** Wrapper around all event-interpreters, for use in Pipeline. */

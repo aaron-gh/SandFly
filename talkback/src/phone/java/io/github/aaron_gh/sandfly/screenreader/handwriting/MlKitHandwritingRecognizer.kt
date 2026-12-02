@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.handwriting
+package io.github.aaron_gh.sandfly.screenreader.handwriting
 
 import android.os.Handler
 import android.os.Looper
-import com.google.android.accessibility.talkback.handwriting.HandwritingRecognizer.Result
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingRecognizer.Result
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.common.model.RemoteModelManager
 import com.google.mlkit.vision.digitalink.recognition.DigitalInkRecognition

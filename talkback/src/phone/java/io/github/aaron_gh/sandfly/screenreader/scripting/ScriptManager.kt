@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
-import com.google.android.accessibility.talkback.touchlock.TouchLock
-import com.google.android.accessibility.utils.output.OutputMute
+import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock
+import io.github.aaron_gh.sandfly.utils.output.OutputMute
 import android.accessibilityservice.AccessibilityService
 import android.os.Handler
 import android.os.Looper
@@ -27,13 +27,13 @@ import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
-import com.google.android.accessibility.talkback.translation.Translator
-import com.google.android.accessibility.utils.NodeFocusCache
-import com.google.android.accessibility.utils.Role
-import com.google.android.accessibility.utils.monitor.ScreenMonitor
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
+import io.github.aaron_gh.sandfly.screenreader.translation.Translator
+import io.github.aaron_gh.sandfly.utils.NodeFocusCache
+import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -78,7 +78,7 @@ class ScriptManager(
       },
       back = { service.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK) },
       touchHold = { node ->
-        val talkBack = service as? com.google.android.accessibility.talkback.TalkBackService
+        val talkBack = service as? io.github.aaron_gh.sandfly.screenreader.TalkBackService
         if (talkBack == null) {
           false
         } else {
@@ -86,7 +86,7 @@ class ScriptManager(
           val latch = java.util.concurrent.CountDownLatch(1)
           var performed = false
           mainHandler.post {
-            com.google.android.accessibility.talkback.macros.TouchHold.perform(talkBack, bounds, com.google.android.accessibility.talkback.macros.TouchHold.DEFAULT_HOLD_MS) {
+            io.github.aaron_gh.sandfly.screenreader.macros.TouchHold.perform(talkBack, bounds, io.github.aaron_gh.sandfly.screenreader.macros.TouchHold.DEFAULT_HOLD_MS) {
               performed = it
               latch.countDown()
             }

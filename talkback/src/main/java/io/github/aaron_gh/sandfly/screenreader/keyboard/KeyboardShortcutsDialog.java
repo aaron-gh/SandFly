@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard;
+package io.github.aaron_gh.sandfly.screenreader.keyboard;
 
-import static com.google.android.accessibility.talkback.keyboard.KeyboardShortcutsRecyclerItemAdapter.COMMAND_ITEM_TYPE;
-import static com.google.android.accessibility.talkback.keyboard.KeyboardShortcutsRecyclerItemAdapter.ItemData;
+import static io.github.aaron_gh.sandfly.screenreader.keyboard.KeyboardShortcutsRecyclerItemAdapter.COMMAND_ITEM_TYPE;
+import static io.github.aaron_gh.sandfly.screenreader.keyboard.KeyboardShortcutsRecyclerItemAdapter.ItemData;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -41,13 +41,13 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.commands.CommandBindings;
-import com.google.android.accessibility.talkback.commands.Commands;
-import com.google.android.accessibility.talkback.actor.search.StringMatcher;
-import com.google.android.accessibility.talkback.actor.search.StringMatcher.MatchResult;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandBindings;
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
+import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher;
+import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher.MatchResult;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import java.util.ArrayList;

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.labeling;
+package io.github.aaron_gh.sandfly.utils.labeling;
 
-import com.google.android.accessibility.utils.LocaleUtils;
+import io.github.aaron_gh.sandfly.utils.LocaleUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** A model class for a custom view label that TalkBack can speak. */

@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
-import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.GeminiResponse
-import com.google.android.accessibility.talkback.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalLlm
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalLlmCancelledException
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalLlmException
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalLlmMemoryException
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelStageListener
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils.GeminiResponse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlm
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmCancelledException
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmException
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmMemoryException
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStageListener
 import java.util.Base64
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors

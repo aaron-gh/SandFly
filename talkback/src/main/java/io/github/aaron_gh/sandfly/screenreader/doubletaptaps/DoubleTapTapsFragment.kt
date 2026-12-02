@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.doubletaptaps
+package io.github.aaron_gh.sandfly.screenreader.doubletaptaps
 
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.preference.CheckBoxPreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.directtouch.AppEntry
-import com.google.android.accessibility.talkback.directtouch.DirectTouchApps
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.directtouch.AppEntry
+import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchApps
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.concurrent.Executors
 
 /** The apps with a check box each, for Double tap taps the screen. */

@@ -1,23 +1,23 @@
-package com.google.android.accessibility.talkback.braille;
+package io.github.aaron_gh.sandfly.screenreader.braille;
 
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleCommon;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.rule.InputTextFeedbackRules;
-import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
-import com.google.android.accessibility.utils.Performance;
-import com.google.android.accessibility.utils.input.SpokenTyping;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.SpeechParam;
-import com.google.android.accessibility.utils.output.FeedbackController;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.rule.InputTextFeedbackRules;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
+import io.github.aaron_gh.sandfly.utils.Performance;
+import io.github.aaron_gh.sandfly.utils.input.SpokenTyping;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.SpeechParam;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 
 /** Implements TalkBack functionalities exposed to BrailleCommon. */
 public class TalkBackForBrailleCommonImpl implements TalkBackForBrailleCommon {

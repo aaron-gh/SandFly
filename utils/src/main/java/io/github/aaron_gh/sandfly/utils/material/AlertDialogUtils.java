@@ -1,8 +1,8 @@
-package com.google.android.accessibility.utils.material;
+package io.github.aaron_gh.sandfly.utils.material;
 
 import android.os.Build;
 import android.view.WindowManager.BadTokenException;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
 /** An utils that handles alert dialog's operation. */

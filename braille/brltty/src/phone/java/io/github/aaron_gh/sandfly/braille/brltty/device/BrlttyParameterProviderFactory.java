@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brltty.device;
+package io.github.aaron_gh.sandfly.braille.brltty.device;
 
 import android.bluetooth.BluetoothDevice;
 import android.hardware.usb.UsbDevice;
-import com.google.android.accessibility.braille.common.DeviceProvider;
+import io.github.aaron_gh.sandfly.braille.common.DeviceProvider;
 
 /** A Factory to generate object of BRLTTY device based on given information. */
 public class BrlttyParameterProviderFactory {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.local
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
 import android.content.Context
 import android.os.SystemClock
@@ -25,7 +25,7 @@ import com.google.ai.edge.litertlm.Contents
 import com.google.ai.edge.litertlm.Conversation
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
-import com.google.android.accessibility.talkback.dictation.ModelRetention
+import io.github.aaron_gh.sandfly.screenreader.dictation.ModelRetention
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledFuture

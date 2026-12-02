@@ -1,8 +1,8 @@
-package com.google.android.accessibility.talkback
+package io.github.aaron_gh.sandfly.screenreader
 
 import android.util.Log
-import com.google.android.accessibility.utils.Logger
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.Logger
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Represent a component for the [android.app.Service.dump]

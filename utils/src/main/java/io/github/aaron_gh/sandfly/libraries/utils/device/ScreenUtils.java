@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.libraries.accessibility.utils.device;
+package io.github.aaron_gh.sandfly.libraries.utils.device;
 
 import android.content.Context;
 import android.content.res.Configuration;

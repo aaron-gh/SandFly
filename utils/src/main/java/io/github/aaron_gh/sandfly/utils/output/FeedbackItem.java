@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import android.text.SpannableStringBuilder;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.output.SpeechController.UtteranceCompleteRunnable;
-import com.google.android.accessibility.utils.output.SpeechController.UtteranceRangeStartCallback;
-import com.google.android.accessibility.utils.output.SpeechController.UtteranceStartRunnable;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceCompleteRunnable;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceRangeStartCallback;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceStartRunnable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

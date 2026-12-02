@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.coordinate
+package io.github.aaron_gh.sandfly.utils.coordinate
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityService.MagnificationController.OnMagnificationChangedListener
@@ -7,8 +7,8 @@ import android.graphics.Point
 import android.graphics.Rect
 import android.graphics.Region
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.utils.BuildVersionUtils
-import com.google.android.accessibility.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
 
 /**
  * Convert between magnified coordinates and unmagnified coordinates. Magnified coordinates will be

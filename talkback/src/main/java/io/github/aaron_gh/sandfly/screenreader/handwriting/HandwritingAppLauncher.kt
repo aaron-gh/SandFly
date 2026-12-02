@@ -13,23 +13,23 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.handwriting
+package io.github.aaron_gh.sandfly.screenreader.handwriting
 
 import android.accessibilityservice.AccessibilityService
 import android.os.Handler
 import android.os.Looper
 import android.view.MotionEvent
 import android.view.ViewConfiguration
-import com.google.android.accessibility.talkback.ActorState
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.applauncher.AppNameSearch
-import com.google.android.accessibility.talkback.handwriting.HandwritingRecognizer.Result
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.ActorState
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.applauncher.AppNameSearch
+import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingRecognizer.Result
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.hypot

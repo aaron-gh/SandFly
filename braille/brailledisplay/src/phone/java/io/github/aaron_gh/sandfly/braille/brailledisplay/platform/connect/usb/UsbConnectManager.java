@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.usb;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.usb;
 
 import static android.content.Context.BATTERY_SERVICE;
 
@@ -28,22 +28,22 @@ import android.hardware.usb.UsbManager;
 import android.os.BatteryManager;
 import android.view.WindowManager;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.platform.ConnectStage;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.ConnectManager;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.Connector;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.D2dConnection;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.lib.BatteryChangeReceiver;
-import com.google.android.accessibility.braille.brailledisplay.platform.lib.ScreenUnlockReceiver;
-import com.google.android.accessibility.braille.brailledisplay.settings.BrailleDisplaySettingsActivity;
-import com.google.android.accessibility.braille.common.BraillePreferenceUtils;
-import com.google.android.accessibility.braille.common.BrailleStringUtils;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.ConnectStage;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.ConnectManager;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.Connector;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.D2dConnection;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib.BatteryChangeReceiver;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib.ScreenUnlockReceiver;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.settings.BrailleDisplaySettingsActivity;
+import io.github.aaron_gh.sandfly.braille.common.BraillePreferenceUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleStringUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;

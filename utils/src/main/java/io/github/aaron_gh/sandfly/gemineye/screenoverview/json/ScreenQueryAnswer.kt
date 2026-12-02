@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.gemineye.screenoverview.json
+package io.github.aaron_gh.sandfly.gemineye.screenoverview.json
 
 import com.google.gson.annotations.SerializedName
 

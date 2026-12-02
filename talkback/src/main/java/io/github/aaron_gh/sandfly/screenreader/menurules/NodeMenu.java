@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
 import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import java.util.List;
 
 /** Interface to provide menus for the {@link AccessibilityNodeInfoCompat}. */

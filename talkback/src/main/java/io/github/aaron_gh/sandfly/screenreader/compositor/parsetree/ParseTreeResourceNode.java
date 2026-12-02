@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor.parsetree;
+package io.github.aaron_gh.sandfly.screenreader.compositor.parsetree;
 
 import android.content.res.Resources;
 import androidx.annotation.IntDef;
-import com.google.android.accessibility.utils.SpannableUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;

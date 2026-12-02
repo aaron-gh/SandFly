@@ -14,21 +14,21 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.getCurrentTypingLanguageType;
-import static com.google.android.accessibility.braille.common.ImeConnection.AnnounceType.NORMAL;
-import static com.google.android.accessibility.braille.common.ImeConnection.AnnounceType.SILENCE;
-import static com.google.android.accessibility.brailleime.Utils.collapseNotificationPanel;
-import static com.google.android.accessibility.brailleime.Utils.highlightTalkBackSettings;
-import static com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialState.State.INTRO;
-import static com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialState.State.NONE;
-import static com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.isAccessibilityServiceEnabled;
-import static com.google.android.accessibility.utils.input.CursorGranularity.CHARACTER;
-import static com.google.android.accessibility.utils.input.CursorGranularity.LINE;
-import static com.google.android.accessibility.utils.input.CursorGranularity.PARAGRAPH;
-import static com.google.android.accessibility.utils.input.CursorGranularity.WORD;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.getCurrentTypingLanguageType;
+import static io.github.aaron_gh.sandfly.braille.common.ImeConnection.AnnounceType.NORMAL;
+import static io.github.aaron_gh.sandfly.braille.common.ImeConnection.AnnounceType.SILENCE;
+import static io.github.aaron_gh.sandfly.brailleime.Utils.collapseNotificationPanel;
+import static io.github.aaron_gh.sandfly.brailleime.Utils.highlightTalkBackSettings;
+import static io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialState.State.INTRO;
+import static io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialState.State.NONE;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.isAccessibilityServiceEnabled;
+import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.CHARACTER;
+import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.LINE;
+import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.PARAGRAPH;
+import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.WORD;
 
 import android.app.KeyguardManager;
 import android.content.BroadcastReceiver;
@@ -65,68 +65,68 @@ import android.view.inputmethod.InputMethodSubtype;
 import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
-import com.google.android.accessibility.braille.common.BrailleCommonUtils;
-import com.google.android.accessibility.braille.common.BrailleImeAction;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.BrailleUtils;
-import com.google.android.accessibility.braille.common.FeedbackManager;
-import com.google.android.accessibility.braille.common.ImeConnection;
-import com.google.android.accessibility.braille.common.ImeConnection.AnnounceType;
-import com.google.android.accessibility.braille.common.TalkBackSpeaker;
-import com.google.android.accessibility.braille.common.TouchDots;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code;
-import com.google.android.accessibility.braille.common.translate.EditBuffer;
-import com.google.android.accessibility.braille.common.translate.EditBufferUtils;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
-import com.google.android.accessibility.braille.interfaces.BrailleImeForBrailleDisplay;
-import com.google.android.accessibility.braille.interfaces.BrailleImeForTalkBack;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.accessibility.braille.interfaces.ImeAction;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleCommon;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme.ServiceStatus;
-import com.google.android.accessibility.braille.translate.BrailleTranslator;
-import com.google.android.accessibility.braille.translate.TranslatorFactory;
-import com.google.android.accessibility.brailleime.BrailleImeVibrator.VibrationType;
-import com.google.android.accessibility.brailleime.LayoutOrientator.LayoutOrientatorCallback;
-import com.google.android.accessibility.brailleime.analytics.BrailleImeAnalytics;
-import com.google.android.accessibility.brailleime.dialog.ContextMenuDialog;
-import com.google.android.accessibility.brailleime.dialog.TalkBackOffDialog;
-import com.google.android.accessibility.brailleime.dialog.TalkBackSuspendDialog;
-import com.google.android.accessibility.brailleime.dialog.TooFewTouchPointsDialog;
-import com.google.android.accessibility.brailleime.dialog.ViewAttachedDialog;
-import com.google.android.accessibility.brailleime.input.BrailleDisplayImeStripView;
-import com.google.android.accessibility.brailleime.input.BrailleInputView;
-import com.google.android.accessibility.brailleime.input.BrailleInputView.CalibrationTriggeredType;
-import com.google.android.accessibility.brailleime.input.BrailleInputView.FingersPattern;
-import com.google.android.accessibility.brailleime.input.DotHoldSwipe;
-import com.google.android.accessibility.brailleime.input.DotsOrientation;
-import com.google.android.accessibility.brailleime.input.PortPosition;
-import com.google.android.accessibility.brailleime.input.Swipe;
-import com.google.android.accessibility.brailleime.keyboardview.AccessibilityOverlayKeyboardView;
-import com.google.android.accessibility.brailleime.keyboardview.KeyboardView;
-import com.google.android.accessibility.brailleime.keyboardview.KeyboardView.KeyboardViewCallback;
-import com.google.android.accessibility.brailleime.keyboardview.StandardKeyboardView;
-import com.google.android.accessibility.brailleime.settings.BrailleImeGestureCommandActivity;
-import com.google.android.accessibility.brailleime.settings.BrailleImePreferencesActivity;
-import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialCallback;
-import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialState.State;
-import com.google.android.accessibility.utils.OwnKeyboards;
-import com.google.android.accessibility.utils.Performance;
-import com.google.android.accessibility.utils.output.FeedbackController;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.monitor.RecentUserInput;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.KeyboardUtils;
-import com.google.android.accessibility.utils.input.CursorGranularity;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.accessibility.utils.output.SpeechController.UtteranceCompleteRunnable;
-import com.google.android.accessibility.utils.output.VoiceProfiles;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUtils;
+import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.TouchDots;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer;
+import io.github.aaron_gh.sandfly.braille.common.translate.EditBufferUtils;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForBrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForTalkBack;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.interfaces.ImeAction;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme.ServiceStatus;
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.translate.TranslatorFactory;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeVibrator.VibrationType;
+import io.github.aaron_gh.sandfly.brailleime.LayoutOrientator.LayoutOrientatorCallback;
+import io.github.aaron_gh.sandfly.brailleime.analytics.BrailleImeAnalytics;
+import io.github.aaron_gh.sandfly.brailleime.dialog.ContextMenuDialog;
+import io.github.aaron_gh.sandfly.brailleime.dialog.TalkBackOffDialog;
+import io.github.aaron_gh.sandfly.brailleime.dialog.TalkBackSuspendDialog;
+import io.github.aaron_gh.sandfly.brailleime.dialog.TooFewTouchPointsDialog;
+import io.github.aaron_gh.sandfly.brailleime.dialog.ViewAttachedDialog;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleDisplayImeStripView;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView.CalibrationTriggeredType;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView.FingersPattern;
+import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe;
+import io.github.aaron_gh.sandfly.brailleime.input.DotsOrientation;
+import io.github.aaron_gh.sandfly.brailleime.input.PortPosition;
+import io.github.aaron_gh.sandfly.brailleime.input.Swipe;
+import io.github.aaron_gh.sandfly.brailleime.keyboardview.AccessibilityOverlayKeyboardView;
+import io.github.aaron_gh.sandfly.brailleime.keyboardview.KeyboardView;
+import io.github.aaron_gh.sandfly.brailleime.keyboardview.KeyboardView.KeyboardViewCallback;
+import io.github.aaron_gh.sandfly.brailleime.keyboardview.StandardKeyboardView;
+import io.github.aaron_gh.sandfly.brailleime.settings.BrailleImeGestureCommandActivity;
+import io.github.aaron_gh.sandfly.brailleime.settings.BrailleImePreferencesActivity;
+import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialCallback;
+import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialState.State;
+import io.github.aaron_gh.sandfly.utils.OwnKeyboards;
+import io.github.aaron_gh.sandfly.utils.Performance;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils;
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceCompleteRunnable;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableSet;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -800,8 +800,8 @@ public class BrailleIme extends InputMethodService {
     if (feedback != null) {
       feedback.playAuditory(
           active
-              ? com.google.android.accessibility.braille.common.R.raw.keyboard_opened
-              : com.google.android.accessibility.braille.common.R.raw.keyboard_closed,
+              ? io.github.aaron_gh.sandfly.braille.common.R.raw.keyboard_opened
+              : io.github.aaron_gh.sandfly.braille.common.R.raw.keyboard_closed,
           Performance.EVENT_ID_UNTRACKED);
     }
   }
@@ -1871,7 +1871,7 @@ public class BrailleIme extends InputMethodService {
       if (current != null && tag.equals(current.getLanguageTag())) {
         return;
       }
-      String imeId = new ComponentName(this, BrailleIme.class).flattenToShortString();
+      String imeId = new ComponentName(this, getClass()).flattenToShortString();
       InputMethodSubtype subtype =
           new InputMethodSubtype.InputMethodSubtypeBuilder()
               .setSubtypeNameResId(R.string.braille_ime_service_name)

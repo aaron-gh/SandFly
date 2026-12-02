@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement.record;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.record;
 
 import android.text.TextUtils;
 import android.util.LruCache;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat;
-import com.google.android.accessibility.talkback.focusmanagement.record.NodePathDescription.Deadline;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.NodePathDescription.Deadline;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import java.util.Objects;
 import java.util.ArrayDeque;
 import java.util.HashSet;

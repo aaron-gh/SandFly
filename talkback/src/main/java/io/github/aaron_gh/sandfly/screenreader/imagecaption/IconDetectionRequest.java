@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagecaption;
+package io.github.aaron_gh.sandfly.screenreader.imagecaption;
 
-import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType.ICON_LABEL;
+import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType.ICON_LABEL;
 
 import android.graphics.Bitmap;
 import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.screenunderstanding.IconAnnotationsDetector;
+import io.github.aaron_gh.sandfly.utils.screenunderstanding.IconAnnotationsDetector;
 import java.util.Locale;
 
 /**

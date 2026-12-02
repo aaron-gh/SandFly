@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.labeling;
+package io.github.aaron_gh.sandfly.screenreader.labeling;
 
 import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
-import com.google.android.accessibility.utils.LocaleUtils;
-import com.google.android.accessibility.utils.labeling.Label;
-import com.google.android.accessibility.utils.labeling.LabelProviderClient;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.LocaleUtils;
+import io.github.aaron_gh.sandfly.utils.labeling.Label;
+import io.github.aaron_gh.sandfly.utils.labeling.LabelProviderClient;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Map;
 
 public class PackageLabelsFetchRequest extends LabelClientRequest<Map<String, Label>> {

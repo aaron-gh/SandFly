@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.os.SystemClock
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.macros.MacroRunner
-import com.google.android.accessibility.talkback.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import org.json.JSONArray
 import org.json.JSONObject
 

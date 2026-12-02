@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.screencapture;
+package io.github.aaron_gh.sandfly.utils.screencapture;
 
 import static android.accessibilityservice.AccessibilityService.ERROR_TAKE_SCREENSHOT_NO_ACCESSIBILITY_ACCESS;
-import static com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityService.ScreenshotResult;
@@ -29,9 +29,9 @@ import android.view.Display;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
-import com.google.android.libraries.accessibility.utils.screencapture.ScreenCaptureController.CaptureListener;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.screencapture.ScreenCaptureController.CaptureListener;
 import java.util.concurrent.Executor;
 
 /**

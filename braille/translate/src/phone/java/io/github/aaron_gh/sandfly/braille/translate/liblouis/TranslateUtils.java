@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.translate.liblouis;
+package io.github.aaron_gh.sandfly.braille.translate.liblouis;
 
 import android.content.res.Resources;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileOutputStream;

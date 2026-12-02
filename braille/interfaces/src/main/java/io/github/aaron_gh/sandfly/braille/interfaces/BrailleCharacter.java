@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.interfaces;
+package io.github.aaron_gh.sandfly.braille.interfaces;
 
 import static com.google.common.base.Preconditions.checkArgument;
 
 import android.icu.text.NumberFormat;
 import android.util.Range;
-import com.google.android.accessibility.utils.braille.BrailleUnicode;
+import io.github.aaron_gh.sandfly.utils.braille.BrailleUnicode;
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.Collection;

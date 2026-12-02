@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import static android.view.accessibility.AccessibilityEvent.TYPE_ANNOUNCEMENT;
 import static android.view.accessibility.AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED;
@@ -25,7 +25,7 @@ import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_TEXT_SELEC
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOWS_CHANGED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
-import static com.google.android.accessibility.braille.brltty.BrailleInputEvent.CMD_TOGGLE_BRAILLE_GRADE;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_TOGGLE_BRAILLE_GRADE;
 
 import android.content.Context;
 import android.os.PowerManager;
@@ -33,30 +33,30 @@ import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.FeatureFlagReader;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.SupportedCommand;
-import com.google.android.accessibility.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorDisplayer;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorFocus;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorIme;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorNavigation;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorNodeText;
-import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorScreenReader;
-import com.google.android.accessibility.braille.brailledisplay.controller.CellsContentConsumer.Reason;
-import com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.PopUpHistory;
-import com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.SnackbarParser;
-import com.google.android.accessibility.braille.brailledisplay.controller.utils.BrailleKeyBindingUtils;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.FeedbackManager;
-import com.google.android.accessibility.braille.common.TalkBackSpeaker.AnnounceType;
-import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleDisplay.CustomLabelAction;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.ClassLoadingCache;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorDisplayer;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorFocus;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorIme;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorNavigation;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorNodeText;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController.BehaviorScreenReader;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.CellsContentConsumer.Reason;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.PopUpHistory;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.SnackbarParser;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.BrailleKeyBindingUtils;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType;
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleDisplay.CustomLabelAction;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.ClassLoadingCache;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
 /** A class that transfers events to responding event consumers. */
@@ -103,7 +103,7 @@ public class EventManager implements EventConsumer {
   private boolean windowActive;
   private boolean learningModeActive;
   private static final String LEARNING_MODE_CLASS_NAME =
-      "com.google.android.accessibility.braille.brailledisplay.settings.BrailleLearningModeActivity";
+      "io.github.aaron_gh.sandfly.braille.brailledisplay.settings.BrailleLearningModeActivity";
 
   public EventManager(
       Context context,

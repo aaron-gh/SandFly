@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.pause
+package io.github.aaron_gh.sandfly.screenreader.pause
 
 import android.content.Context
 import android.content.DialogInterface
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.dialog.FirstTimeUseDialog
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.dialog.FirstTimeUseDialog
 
 /**
  * Asks before pausing Backtalk and says how to resume. It has an "Always show this warning" check

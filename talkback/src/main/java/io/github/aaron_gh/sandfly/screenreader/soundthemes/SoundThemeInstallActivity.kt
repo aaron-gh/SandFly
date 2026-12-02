@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.content.ContentResolver
 import android.content.Context
@@ -26,9 +26,9 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
 import java.util.UUID
@@ -232,7 +232,7 @@ class SoundThemeInstallActivity : AppCompatActivity() {
 
     /** The activity alias, not exported, that starts a download of a link. */
     private const val LINK_ALIAS =
-      "com.google.android.accessibility.talkback.soundthemes.SoundThemeLinkInstall"
+      "io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeLinkInstall"
 
     @JvmStatic
     fun fileIntent(context: Context, uri: Uri): Intent =

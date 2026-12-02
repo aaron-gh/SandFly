@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 import android.media.AudioDeviceInfo
-import com.google.android.accessibility.utils.output.SpeechEqualizer.Output
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer.Output
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

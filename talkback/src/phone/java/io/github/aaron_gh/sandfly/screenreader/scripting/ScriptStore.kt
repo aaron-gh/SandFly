@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -22,8 +22,8 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Base64
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.backup.SettingsBackup
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsBackup
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
 import java.util.Locale

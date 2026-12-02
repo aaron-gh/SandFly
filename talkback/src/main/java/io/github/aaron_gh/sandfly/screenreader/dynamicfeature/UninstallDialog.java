@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dynamicfeature;
+package io.github.aaron_gh.sandfly.screenreader.dynamicfeature;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -23,8 +23,8 @@ import android.view.View;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
 
 /** A dialog to uninstall a module. */
 public abstract class UninstallDialog extends BaseDialog {

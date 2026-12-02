@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -37,23 +37,23 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.PreferenceViewHolder;
-import com.google.android.accessibility.material.preference.AccessibilitySeekBarPreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
-import com.google.android.accessibility.utils.output.SessionEqualizer;
-import com.google.android.accessibility.utils.output.SpeechEqualizer;
-import com.google.android.accessibility.utils.output.SpeechEqualizer.Output;
-import com.google.android.accessibility.utils.output.SpeechEqualizer.Preset;
-import com.google.android.accessibility.utils.output.SpeechEqualizer.SavedPreset;
-import com.google.android.accessibility.utils.output.SpeechEqualizer.Target;
-import com.google.android.accessibility.utils.output.SpeechEqualizer.Values;
-import com.google.android.accessibility.utils.output.SpeechOutput;
-import com.google.android.accessibility.utils.output.VoiceProfiles;
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
+import io.github.aaron_gh.sandfly.utils.output.SessionEqualizer;
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer;
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer.Output;
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer.Preset;
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer.SavedPreset;
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer.Target;
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer.Values;
+import io.github.aaron_gh.sandfly.utils.output.SpeechOutput;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Comparator;

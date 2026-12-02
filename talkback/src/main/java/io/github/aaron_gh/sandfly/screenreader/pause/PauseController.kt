@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.pause
+package io.github.aaron_gh.sandfly.screenreader.pause
 
 import android.accessibilityservice.AccessibilityService
 import android.app.KeyguardManager
@@ -35,25 +35,25 @@ import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyCommands
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyVolume
-import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
-import com.google.android.accessibility.talkback.keyboard.KeyCombo
-import com.google.android.accessibility.talkback.keyboard.KeyComboManager
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel
-import com.google.android.accessibility.talkback.recognition.LiveRecognition
-import com.google.android.accessibility.utils.Performance
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE
-import com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
+import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
+import io.github.aaron_gh.sandfly.utils.Performance
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Pauses Backtalk, like TalkBack's suspend before Android 8. While paused, explore by touch is off,

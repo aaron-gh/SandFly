@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialRootView
+<io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialRootView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -16,7 +16,7 @@
       android:layout_width="@dimen/tv_training_left_column_width"
       android:layout_height="match_parent"
       android:layout_marginEnd="@dimen/tv_training_page_margin_middle">
-    <com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialScrollView
+    <io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="top"
@@ -30,7 +30,7 @@
             android:paddingTop="@dimen/tv_training_page_margin_vertical"
             android:paddingBottom="@dimen/tv_training_page_margin_vertical"
             android:orientation="vertical"/>
-    </com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialScrollView>
+    </io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialScrollView>
   </RelativeLayout>
   <!-- right column -->
   <LinearLayout
@@ -57,4 +57,4 @@
         android:scaleType="fitCenter"
         android:visibility="gone" />
   </LinearLayout>
-</com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialRootView>
+</io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialRootView>

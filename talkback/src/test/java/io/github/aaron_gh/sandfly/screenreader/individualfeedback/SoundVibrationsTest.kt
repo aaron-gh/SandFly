@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.individualfeedback
+package io.github.aaron_gh.sandfly.screenreader.individualfeedback
 
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals

@@ -15,10 +15,10 @@
  */
 
 
-package com.google.android.accessibility.talkback.status
+package io.github.aaron_gh.sandfly.screenreader.status
 
-import com.google.android.accessibility.talkback.directtouch.FakeSharedPreferences
-import com.google.android.accessibility.talkback.monitor.BatteryMonitor
+import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor
 import java.util.function.BooleanSupplier
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

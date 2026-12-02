@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.labeling
+package io.github.aaron_gh.sandfly.screenreader.labeling
 
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils
-import com.google.android.accessibility.talkback.imagecaption.ImageContents
-import com.google.android.accessibility.utils.labeling.Label
+import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents
+import io.github.aaron_gh.sandfly.utils.labeling.Label
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

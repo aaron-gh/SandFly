@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
@@ -24,17 +24,17 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.TwoStatePreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter;
-import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements;
-import com.google.android.accessibility.talkback.notifications.NotificationReader;
-import com.google.android.accessibility.talkback.notifications.VoiceChoices;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.output.EmojiSpeech;
-import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements;
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
+import io.github.aaron_gh.sandfly.screenreader.notifications.VoiceChoices;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Panel holding the verbosity preferences: what is spoken for items, text and screen changes. */

@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.labeling;
+package io.github.aaron_gh.sandfly.screenreader.labeling;
 
 import static android.content.Context.INPUT_METHOD_SERVICE;
 import static android.view.inputmethod.EditorInfo.IME_ACTION_DONE;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -36,18 +36,18 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
-import com.google.android.accessibility.talkback.labeling.CustomLabelManager.LabelChangeListener;
-import com.google.android.accessibility.utils.labeling.Label;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.screenreader.labeling.CustomLabelManager.LabelChangeListener;
+import io.github.aaron_gh.sandfly.utils.labeling.Label;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 
 /**
  * Manages the dialogs for adding, editing, and removing custom labels. If the context is from
- * {@link com.google.android.accessibility.talkback.TalkBackService}, shows dialog as accessibility
+ * {@link io.github.aaron_gh.sandfly.screenreader.TalkBackService}, shows dialog as accessibility
  * overlay.
  */
 public class LabelDialogManager {

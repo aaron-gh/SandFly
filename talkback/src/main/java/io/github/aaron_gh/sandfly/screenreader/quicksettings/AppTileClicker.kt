@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.quicksettings
+package io.github.aaron_gh.sandfly.screenreader.quicksettings
 
 import android.content.ComponentName
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import com.google.android.accessibility.talkback.shizuku.ShizukuCommand
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrants
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 
 /**
  * Clicks an app's tile for SandFly's quick settings panel and the App tiles commands, adding it to

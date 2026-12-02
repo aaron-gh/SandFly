@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -28,8 +28,8 @@ import android.provider.Settings
 import android.telephony.TelephonyManager
 import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.utils.monitor.OwnPlayback
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 
 /**
  * Volume key presses on One UI while accessibility audio plays. With no suggested stream, One UI

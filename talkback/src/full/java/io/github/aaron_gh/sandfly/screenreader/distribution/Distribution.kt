@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.distribution
+package io.github.aaron_gh.sandfly.screenreader.distribution
 
 import android.content.Context
 import androidx.annotation.VisibleForTesting
 import androidx.preference.PreferenceFragmentCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.base.CommandSwitchPreference
-import com.google.android.accessibility.talkback.shizuku.PlayInstaller
-import com.google.android.accessibility.talkback.update.Updater
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.base.CommandSwitchPreference
+import io.github.aaron_gh.sandfly.screenreader.shizuku.PlayInstaller
+import io.github.aaron_gh.sandfly.screenreader.update.Updater
 
 /**
  * What differs between the full build, published on GitHub, and the Google Play build. This is the

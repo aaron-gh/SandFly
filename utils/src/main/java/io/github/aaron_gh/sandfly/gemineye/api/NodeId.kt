@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.gemineye.api
+package io.github.aaron_gh.sandfly.gemineye.api
 
 /** A unique identifier that links to an accessibility node, as assigned by [AccessibilityTree]. */
 data class NodeId(

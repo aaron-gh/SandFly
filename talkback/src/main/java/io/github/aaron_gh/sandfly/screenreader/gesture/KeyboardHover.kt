@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.Context
 import android.os.Handler
@@ -23,13 +23,13 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.view.MotionEvent
 import android.view.accessibility.AccessibilityEvent
-import com.google.android.accessibility.talkback.shizuku.IShizukuGrants
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.input.WindowEventInterpreter
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.EventInterpretation
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.shizuku.IShizukuGrants
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.EventInterpretation
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.Executors
 
 /**

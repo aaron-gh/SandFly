@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.fragment.app.Fragment;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.preference.base.TypingFocusDelayPrefFragment;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingFocusDelayPrefFragment;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Utility class for TalkBack fragments to get common functionalities. */

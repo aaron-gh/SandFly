@@ -13,12 +13,12 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.handwriting
+package io.github.aaron_gh.sandfly.screenreader.handwriting
 
 import android.content.res.Resources
 import android.os.Handler
 import android.os.Looper
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
  * The handwriting keyboard's tutorial: it says each step, waits for the user to do it, and goes on.

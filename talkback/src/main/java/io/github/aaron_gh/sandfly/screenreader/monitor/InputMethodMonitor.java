@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor;
+package io.github.aaron_gh.sandfly.screenreader.monitor;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.pm.PackageManager.NameNotFoundException;
@@ -27,10 +27,10 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants;
-import com.google.android.accessibility.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

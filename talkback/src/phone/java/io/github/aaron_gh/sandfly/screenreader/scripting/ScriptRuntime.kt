@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
@@ -24,30 +24,30 @@ import android.graphics.Rect
 import android.os.Handler
 import android.os.SystemClock
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.gesture.AppShortcutActions
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
-import com.google.android.accessibility.talkback.macros.DeviceActions
-import com.google.android.accessibility.talkback.macros.MacroRunner
-import com.google.android.accessibility.talkback.macros.Macros
-import com.google.android.accessibility.talkback.translation.Translator
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.ACTIONS
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.CLIPBOARD
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.DIALOGS
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.INPUT
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.JAVA
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.NETWORK
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.PASSWORDS
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.SCREEN
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.SPEECH
-import com.google.android.accessibility.talkback.scripting.ScriptPermission.SYSTEM
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.screenreader.macros.DeviceActions
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.translation.Translator
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.ACTIONS
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.CLIPBOARD
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.DIALOGS
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.INPUT
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.JAVA
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.NETWORK
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.PASSWORDS
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.SCREEN
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.SPEECH
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.SYSTEM
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Future
 import java.util.concurrent.atomic.AtomicInteger
-import com.google.android.accessibility.talkback.scripting.ScriptBuilder.objects
-import com.google.android.accessibility.talkback.touchlock.TouchLock
-import com.google.android.accessibility.utils.output.OutputMute
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptBuilder.objects
+import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock
+import io.github.aaron_gh.sandfly.utils.output.OutputMute
 import org.json.JSONArray
 import org.json.JSONObject
 

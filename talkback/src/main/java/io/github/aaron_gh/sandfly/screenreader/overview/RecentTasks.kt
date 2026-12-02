@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.overview
+package io.github.aaron_gh.sandfly.screenreader.overview
 
 import android.accessibilityservice.AccessibilityService
 import android.content.ComponentName
@@ -27,14 +27,14 @@ import android.os.Process
 import android.os.SystemClock
 import android.os.UserHandle
 import android.view.accessibility.AccessibilityWindowInfo
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
-import com.google.android.accessibility.talkback.shizuku.IShizukuGrants
-import com.google.android.accessibility.talkback.shizuku.RecentTaskKeys
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.screenreader.shizuku.IShizukuGrants
+import io.github.aaron_gh.sandfly.screenreader.shizuku.RecentTaskKeys
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /** A task of the system's recent tasks, as the overview lists it. */
 data class RecentTask(

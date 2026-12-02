@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.directtouch
+package io.github.aaron_gh.sandfly.screenreader.directtouch
 
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Bundle
-import com.google.android.accessibility.utils.DeprecatedApiNames
+import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames
 
 /**
  * What an app's manifest says about direct touch.

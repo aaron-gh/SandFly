@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini;
 
 import static java.util.stream.Collectors.toMap;
 
@@ -34,17 +34,17 @@ import androidx.annotation.VisibleForTesting;
 import androidx.core.os.ConfigurationCompat;
 import androidx.core.os.LocaleListCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.ImageCaptioner;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiFunctionUtils.DescribeImageDecision.Decision;
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager;
-import com.google.android.accessibility.talkback.dialog.BaseDialog;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.NetworkUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiFunctionUtils.DescribeImageDecision.Decision;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager;
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.NetworkUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import java.lang.ref.WeakReference;
 import java.util.AbstractMap.SimpleEntry;

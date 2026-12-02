@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.translate.liblouis;
+package io.github.aaron_gh.sandfly.braille.translate.liblouis;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import java.util.LinkedHashMap;
 import java.util.Map;
 

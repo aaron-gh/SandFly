@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.input
+package io.github.aaron_gh.sandfly.utils.input
 
 import android.os.Looper
 import android.os.SystemClock

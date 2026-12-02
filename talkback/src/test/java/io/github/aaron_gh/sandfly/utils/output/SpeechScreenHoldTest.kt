@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_COMMAND_FEEDBACK
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_NO_DEVICE_SLEEP
-import com.google.android.accessibility.utils.output.SpeechController.UTTERANCE_GROUP_DEFAULT
-import com.google.android.accessibility.utils.output.SpeechController.UTTERANCE_GROUP_NOTIFICATIONS
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_COMMAND_FEEDBACK
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_NO_DEVICE_SLEEP
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UTTERANCE_GROUP_DEFAULT
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UTTERANCE_GROUP_NOTIFICATIONS
 import java.util.function.BooleanSupplier
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

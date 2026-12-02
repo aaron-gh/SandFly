@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
-import com.google.android.accessibility.talkback.actor.SpeechRateAndPitchActor;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.FailoverTtsListener;
+import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.FailoverTtsListener;
 
 /**
  * Logger handles the Text-to-Speech events for logging. In general, the result will pass through to

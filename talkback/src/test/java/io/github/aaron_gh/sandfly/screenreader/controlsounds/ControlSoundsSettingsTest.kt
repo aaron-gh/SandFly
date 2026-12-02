@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.controlsounds
+package io.github.aaron_gh.sandfly.screenreader.controlsounds
 
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.directtouch.FakeSharedPreferences
-import com.google.android.accessibility.talkback.individualfeedback.IndividualFeedbackSettings
-import com.google.android.accessibility.utils.output.FeedbackController
-import com.google.android.accessibility.talkback.soundthemes.SoundThemes
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.IndividualFeedbackSettings
+import io.github.aaron_gh.sandfly.utils.output.FeedbackController
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

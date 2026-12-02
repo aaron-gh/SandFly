@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.translate.liblouis;
+package io.github.aaron_gh.sandfly.braille.translate.liblouis;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.translate.BrailleTranslator;
-import com.google.android.accessibility.braille.translate.TranslatorFactory;
-import com.google.android.accessibility.braille.translate.japanese.JapaneseBrailleTranslator;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.translate.TranslatorFactory;
+import io.github.aaron_gh.sandfly.braille.translate.japanese.JapaneseBrailleTranslator;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 

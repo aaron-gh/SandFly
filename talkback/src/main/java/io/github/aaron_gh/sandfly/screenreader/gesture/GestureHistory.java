@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.gesture;
+package io.github.aaron_gh.sandfly.screenreader.gesture;
 
 import static com.google.common.base.StandardSystemProperty.LINE_SEPARATOR;
 
@@ -22,9 +22,9 @@ import android.content.Context;
 import android.net.Uri;
 import android.view.MotionEvent;
 import androidx.core.content.FileProvider;
-import com.google.android.accessibility.talkback.BuildConfig;
-import com.google.android.accessibility.talkback.actor.GestureReporter;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig;
+import io.github.aaron_gh.sandfly.screenreader.actor.GestureReporter;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import java.io.File;

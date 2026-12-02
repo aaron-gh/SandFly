@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.gemineye.api.AccessibilityTree
-import com.google.android.accessibility.gemineye.screenoverview.json.ChatHistoryItem
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason
-import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse
+import io.github.aaron_gh.sandfly.gemineye.api.AccessibilityTree
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ChatHistoryItem
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse
 
 /** Called back when the Gemini model has a response */
 interface GeminiResponseCallback<T> {

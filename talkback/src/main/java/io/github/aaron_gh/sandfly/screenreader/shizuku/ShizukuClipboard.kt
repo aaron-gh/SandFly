@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku
+package io.github.aaron_gh.sandfly.screenreader.shizuku
 
 import android.content.Context
 import android.content.res.Resources
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
-import com.google.android.accessibility.utils.ClipboardHistory
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 
 /**

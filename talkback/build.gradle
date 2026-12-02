@@ -76,7 +76,7 @@ def geminiApiKey = localProperties.getProperty('gemini.api.key', '')
 def geminiModel = localProperties.getProperty('gemini.model', 'gemini-flash-latest')
 
 android {
-    namespace = "com.google.android.accessibility.talkback"
+    namespace = "io.github.aaron_gh.sandfly.screenreader"
     defaultConfig {
         buildConfigField("String", "APPLICATION_ID", '"' + talkbackApplicationId + '"')
         buildConfigField("String", "GEMINI_API_KEY", '"' + geminiApiKey + '"')

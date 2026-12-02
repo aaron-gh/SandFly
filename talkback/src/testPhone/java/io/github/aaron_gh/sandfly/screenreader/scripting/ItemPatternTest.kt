@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -293,7 +293,7 @@ class ItemInspectorSampleTest {
     val row = androidx.core.view.accessibility.AccessibilityNodeInfoCompat.wrap(row(list, "Allison Broderick"))
     val inside =
       ItemInspector.report(RuntimeEnvironmentHolder.context, row)
-        .first { it.title == com.google.android.accessibility.talkback.R.string.item_details_inside }
+        .first { it.title == io.github.aaron_gh.sandfly.screenreader.R.string.item_details_inside }
         .lines
     assertEquals(
       listOf(

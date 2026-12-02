@@ -1,15 +1,15 @@
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.DiagnosticOverlayController;
-import com.google.android.accessibility.utils.DiagnosticOverlayUtils;
-import com.google.android.accessibility.utils.DiagnosticOverlayUtils.DiagnosticType;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.DiagnosticOverlayController;
+import io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils;
+import io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.DiagnosticType;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;

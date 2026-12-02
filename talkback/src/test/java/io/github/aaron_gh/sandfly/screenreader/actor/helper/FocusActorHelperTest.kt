@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.helper
+package io.github.aaron_gh.sandfly.screenreader.actor.helper
 
 import android.content.Context
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
-import com.google.android.accessibility.talkback.keyboard.ArrowKeyNav
-import com.google.android.accessibility.talkback.keyboard.Keymap
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.monitor.InputModeTracker
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav
+import io.github.aaron_gh.sandfly.screenreader.keyboard.Keymap
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before

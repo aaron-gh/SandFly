@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Rect
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
-import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForLogicalNavigation
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForLogicalNavigation
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 
 /**
  * The direction of the swipe a scroll command sends to the lock screen or the home screen, which

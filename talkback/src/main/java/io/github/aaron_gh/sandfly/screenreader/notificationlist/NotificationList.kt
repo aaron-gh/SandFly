@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notificationlist
+package io.github.aaron_gh.sandfly.screenreader.notificationlist
 
 import android.app.NotificationManager
 import android.content.ComponentName
@@ -24,10 +24,10 @@ import android.service.notification.NotificationListenerService.Ranking
 import android.service.notification.NotificationListenerService.RankingMap
 import android.service.notification.StatusBarNotification
 import androidx.core.app.NotificationManagerCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.notifications.NotificationInfo
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationInfo
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * The notifications that [NotificationListService] reports, in the order the system ranks them.
@@ -81,7 +81,7 @@ object NotificationList {
       context
         .getSystemService(NotificationManager::class.java)
         .isNotificationListenerAccessGranted(
-          ComponentName(context, NotificationListService::class.java)
+          ComponentName(context, NotificationListService.COMPONENT_CLASS)
         )
     } else {
       NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)

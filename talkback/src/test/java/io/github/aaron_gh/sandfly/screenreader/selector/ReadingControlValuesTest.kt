@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.media.AudioManager
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting
-import com.google.android.accessibility.talkback.translation.TranslationSettings
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech
-import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting
+import io.github.aaron_gh.sandfly.screenreader.translation.TranslationSettings
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.TypingInput
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

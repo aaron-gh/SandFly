@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
 import android.content.Context;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree;
-import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree.VariableDelegate;
-import com.google.android.accessibility.talkback.imagecaption.ImageContents;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree;
+import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree.VariableDelegate;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 
 /** Provides an interface for creating VariableDelegates for the Compositor. */
 class VariablesFactory {

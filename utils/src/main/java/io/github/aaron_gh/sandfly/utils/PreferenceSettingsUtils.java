@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import android.app.Activity;
 import android.content.ComponentName;
@@ -33,7 +33,7 @@ import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
-import com.google.android.libraries.accessibility.utils.device.DeviceUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.device.DeviceUtils;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;

@@ -1,4 +1,4 @@
-package com.google.android.accessibility.braille.translate;
+package io.github.aaron_gh.sandfly.braille.translate;
 
 /** Interface for loading table files. */
 public interface TableLoader {

@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.migration
+package io.github.aaron_gh.sandfly.screenreader.migration
 
 import android.app.Application
 import android.content.Context
 import android.net.Uri
 import android.os.Build
 import androidx.core.os.UserManagerCompat
-import com.google.android.accessibility.talkback.utils.FileReplace
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.utils.FileReplace
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
 

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.translation
+package io.github.aaron_gh.sandfly.screenreader.translation
 
 object OnDeviceTranslations {
   /** Watches have no on-device translation. */

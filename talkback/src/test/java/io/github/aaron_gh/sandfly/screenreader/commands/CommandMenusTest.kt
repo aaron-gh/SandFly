@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.CommandMenus.Command
-import com.google.android.accessibility.talkback.commands.CommandMenus.Menu
-import com.google.android.accessibility.talkback.commands.CommandMenus.Place
-import com.google.android.accessibility.talkback.commands.CommandMenus.Submenu
-import com.google.android.accessibility.talkback.preference.ItemOrder
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus.Command
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus.Menu
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus.Place
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus.Submenu
+import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals

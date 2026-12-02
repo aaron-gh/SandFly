@@ -1,13 +1,13 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.interpreters
+package io.github.aaron_gh.sandfly.screenreader.interpreters
 
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventInterpretation
-import com.google.android.accessibility.utils.output.ScrollActionRecord
-import com.google.android.accessibility.utils.traversal.TraversalStrategy
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventInterpretation
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

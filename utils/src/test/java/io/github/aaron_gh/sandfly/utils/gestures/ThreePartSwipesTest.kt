@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.gestures
+package io.github.aaron_gh.sandfly.utils.gestures
 
 import android.accessibilityservice.AccessibilityGestureEvent
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_LEFT_AND_RIGHT
@@ -24,10 +24,10 @@ import android.content.Context
 import android.graphics.PointF
 import android.os.SystemClock
 import android.view.MotionEvent
-import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_SWIPE_DOWN_AND_LEFT_AND_DOWN
-import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_SWIPE_LEFT_AND_RIGHT_AND_LEFT
-import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_SWIPE_RIGHT_AND_UP_AND_RIGHT
-import com.google.android.accessibility.utils.gestures.GestureManifold.GestureConfigProvider
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_SWIPE_DOWN_AND_LEFT_AND_DOWN
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_SWIPE_LEFT_AND_RIGHT_AND_LEFT
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_SWIPE_RIGHT_AND_UP_AND_RIGHT
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GestureConfigProvider
 import com.google.common.collect.ImmutableList
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals

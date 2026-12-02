@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.report
+package io.github.aaron_gh.sandfly.screenreader.report
 
 import android.content.Context
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.utils.FileReplace
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.utils.FileReplace
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
 import java.util.UUID

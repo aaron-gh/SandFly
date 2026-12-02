@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.handwriting
+package io.github.aaron_gh.sandfly.screenreader.handwriting
 
 /** A point of a handwritten stroke, in screen pixels, at [time] in milliseconds. */
 class InkPoint(val x: Float, val y: Float, val time: Long)

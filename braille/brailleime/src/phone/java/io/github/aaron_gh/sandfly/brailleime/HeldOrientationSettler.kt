@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
-import com.google.android.accessibility.brailleime.OrientationMonitor.Orientation
+import io.github.aaron_gh.sandfly.brailleime.OrientationMonitor.Orientation
 
 /**
  * Remembers how a device was last held up, once it has held still for [SETTLE_MS], from readings of

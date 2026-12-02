@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
-import static com.google.android.accessibility.talkback.Feedback.InterruptGroup;
-import static com.google.android.accessibility.talkback.eventprocessor.ProcessorAccessibilityHints.DELAY_HINT;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.InterruptGroup;
+import static io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorAccessibilityHints.DELAY_HINT;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -28,26 +28,26 @@ import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Feedback.InterruptLevel;
-import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
-import com.google.android.accessibility.talkback.compositor.Compositor;
-import com.google.android.accessibility.talkback.eventprocessor.AccessibilityEventProcessor.AccessibilityEventIdleListener;
-import com.google.android.accessibility.talkback.monitor.ProximitySensorMonitor;
-import com.google.android.accessibility.talkback.pause.PauseController;
-import com.google.android.accessibility.talkback.utils.DiagnosticOverlayControllerImpl;
-import com.google.android.accessibility.talkback.utils.VerbosityPreferences;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.Performance;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Performance.EventIdAnd;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.output.OutputMute;
-import com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.accessibility.utils.output.SpeechController.UtteranceCompleteRunnable;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.InterruptLevel;
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor.AccessibilityEventIdleListener;
+import io.github.aaron_gh.sandfly.screenreader.monitor.ProximitySensorMonitor;
+import io.github.aaron_gh.sandfly.screenreader.pause.PauseController;
+import io.github.aaron_gh.sandfly.screenreader.utils.DiagnosticOverlayControllerImpl;
+import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.Performance;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Performance.EventIdAnd;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.output.OutputMute;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceCompleteRunnable;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

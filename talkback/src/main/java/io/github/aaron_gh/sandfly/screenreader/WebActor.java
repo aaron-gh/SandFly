@@ -14,26 +14,26 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
-import static com.google.android.accessibility.utils.WebInterfaceUtils.DIRECTION_FORWARD;
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_KEYBOARD;
+import static io.github.aaron_gh.sandfly.utils.WebInterfaceUtils.DIRECTION_FORWARD;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_KEYBOARD;
 
 import android.accessibilityservice.AccessibilityService;
 import android.os.Bundle;
 import android.os.SystemClock;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Feedback.WebAction;
-import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget;
-import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction;
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
-import com.google.android.accessibility.utils.PerformActionUtils;
-import com.google.android.accessibility.utils.Performance;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.WebAction;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.utils.PerformActionUtils;
+import io.github.aaron_gh.sandfly.utils.Performance;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 /** WebActor executes WebAction-feedback. */

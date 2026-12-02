@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Context
 import android.content.Intent
@@ -31,9 +31,9 @@ import androidx.core.os.BundleCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 
 /**
  * The details of an item from Inspect focused item, under a heading for each part. Copy all copies
@@ -126,7 +126,7 @@ class ItemDetailsActivity : AppCompatActivity() {
     private const val EXTRA_SECTIONS = "sections"
 
     /** The script builder's screen that adds a rule for the inspected item, in builds with scripts. */
-    private const val RULE_SCREEN = "com.google.android.accessibility.talkback.scripting.ScriptRulePickFragment"
+    private const val RULE_SCREEN = "io.github.aaron_gh.sandfly.screenreader.scripting.ScriptRulePickFragment"
 
     private val RULE_SCREEN_AVAILABLE: Boolean by lazy {
       try {

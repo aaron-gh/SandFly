@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.textrecognition
+package io.github.aaron_gh.sandfly.screenreader.textrecognition
 
 import android.content.Context
-import com.google.android.accessibility.talkback.textrecognition.CyrillicTextModels.Model
-import com.google.android.accessibility.utils.ocr.CyrillicOcr
+import io.github.aaron_gh.sandfly.screenreader.textrecognition.CyrillicTextModels.Model
+import io.github.aaron_gh.sandfly.utils.ocr.CyrillicOcr
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

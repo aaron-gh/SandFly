@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.Role
+import io.github.aaron_gh.sandfly.utils.Role
 
 object ScriptRoles {
   private const val MAX_ROLE = 100

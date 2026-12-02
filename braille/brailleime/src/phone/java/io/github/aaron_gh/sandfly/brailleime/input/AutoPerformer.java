@@ -14,16 +14,16 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.input;
+package io.github.aaron_gh.sandfly.brailleime.input;
 
 import android.content.Context;
 import android.os.Handler;
 import android.os.Message;
 import android.text.TextUtils;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.accessibility.brailleime.BrailleImeLog;
-import com.google.android.accessibility.brailleime.Utils;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeLog;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
 import com.google.common.base.Splitter;
 import java.io.File;
 import java.io.FileReader;

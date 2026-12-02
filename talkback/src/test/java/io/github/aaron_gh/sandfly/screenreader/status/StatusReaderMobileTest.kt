@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.status
+package io.github.aaron_gh.sandfly.screenreader.status
 
 import android.telephony.SubscriptionInfo
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
-import com.google.android.accessibility.talkback.monitor.BatteryMonitor
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test

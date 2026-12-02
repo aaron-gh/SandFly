@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.traversal
+package io.github.aaron_gh.sandfly.utils.traversal
 
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat

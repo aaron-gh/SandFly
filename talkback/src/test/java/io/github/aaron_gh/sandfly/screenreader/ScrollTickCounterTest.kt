@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback
+package io.github.aaron_gh.sandfly.screenreader
 
-import com.google.android.accessibility.talkback.ScrollTickCounter.Companion.MAX_TICKS
-import com.google.android.accessibility.talkback.ScrollTickCounter.Companion.UNKNOWN
+import io.github.aaron_gh.sandfly.screenreader.ScrollTickCounter.Companion.MAX_TICKS
+import io.github.aaron_gh.sandfly.screenreader.ScrollTickCounter.Companion.UNKNOWN
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

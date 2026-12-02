@@ -1,10 +1,10 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.interpreters
+package io.github.aaron_gh.sandfly.screenreader.interpreters
 
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
-import com.google.android.accessibility.talkback.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import java.time.Duration
 import org.junit.Assert.*
 import org.junit.Test

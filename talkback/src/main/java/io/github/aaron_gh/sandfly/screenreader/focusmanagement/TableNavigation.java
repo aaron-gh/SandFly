@@ -13,24 +13,24 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.focusmanagement;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement;
 
-import static com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.FILTER_TABLE_CELL;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.FILTER_TABLE_CELL;
 
 import android.graphics.Rect;
 import android.util.Pair;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat;
-import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget.TargetType;
-import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.FocusFinder;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy;
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget.TargetType;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.HashMap;
 import java.util.List;

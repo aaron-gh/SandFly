@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.FingerprintGestureController
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
-import com.google.android.accessibility.utils.gestures.GestureManifold
-import com.google.android.accessibility.utils.gestures.TwoStrokeSwipeIds
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
+import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds
 
 @SuppressLint("InlinedApi")
 object ScriptInput {

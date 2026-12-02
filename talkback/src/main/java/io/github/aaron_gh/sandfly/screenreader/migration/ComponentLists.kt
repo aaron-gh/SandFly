@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.migration
+package io.github.aaron_gh.sandfly.screenreader.migration
 
 /**
  * Edits the colon-separated lists of components that Android keeps in secure settings, such as the

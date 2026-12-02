@@ -13,18 +13,18 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.braillecommands
+package io.github.aaron_gh.sandfly.screenreader.braillecommands
 
 import android.content.Context
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.notifications.NotificationReader
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
+import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**

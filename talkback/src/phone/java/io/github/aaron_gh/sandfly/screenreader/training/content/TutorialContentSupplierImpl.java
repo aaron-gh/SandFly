@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training.content;
+package io.github.aaron_gh.sandfly.screenreader.training.content;
 
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_BACK;
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_EXIT;
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_FINISH;
-import static com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_NEXT;
-import static com.google.android.accessibility.utils.material.MaterialComponentUtils.ButtonStyle.DEFAULT_BUTTON;
-import static com.google.android.accessibility.utils.material.MaterialComponentUtils.ButtonStyle.FILLED_BUTON;
-import static com.google.android.accessibility.utils.material.MaterialComponentUtils.ButtonStyle.OUTLINED_BUTTON;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_BACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_EXIT;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_FINISH;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_NEXT;
+import static io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils.ButtonStyle.DEFAULT_BUTTON;
+import static io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils.ButtonStyle.FILLED_BUTON;
+import static io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils.ButtonStyle.OUTLINED_BUTTON;
 
 import android.content.Context;
 import android.graphics.Typeface;
@@ -36,21 +36,21 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar;
-import com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.ButtonType;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig;
-import com.google.android.accessibility.talkback.trainingcommon.content.ExitBanner;
-import com.google.android.accessibility.talkback.trainingcommon.content.PageContentConfig;
-import com.google.android.accessibility.talkback.trainingcommon.content.Text;
-import com.google.android.accessibility.talkback.trainingcommon.content.Text.Paragraph;
-import com.google.android.accessibility.talkback.trainingcommon.content.TextList;
-import com.google.android.accessibility.talkback.trainingcommon.content.Title;
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialContentInterfaceInjector.TutorialContentSupplier;
-import com.google.android.accessibility.talkback.trainingcommon.content.WebViewContentConfig;
-import com.google.android.accessibility.talkback.trainingcommon.tv.TvNavigationButton;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.ButtonType;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.ExitBanner;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.PageContentConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Text;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Text.Paragraph;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TextList;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Title;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector.TutorialContentSupplier;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.WebViewContentConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvNavigationButton;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -144,28 +144,28 @@ public class TutorialContentSupplierImpl implements TutorialContentSupplier {
           context
               .getResources()
               .getColor(
-                  com.google.android.accessibility.talkback.R.color
+                  io.github.aaron_gh.sandfly.screenreader.R.color
                       .training_navigation_button_bar_background_color,
                   /* theme= */ null));
       button.setTextColor(
           context
               .getResources()
               .getColor(
-                  com.google.android.accessibility.talkback.R.color.training_button_text_color,
+                  io.github.aaron_gh.sandfly.screenreader.R.color.training_button_text_color,
                   /* theme= */ null));
     }
     button.setText(text);
     button.setTypeface(
         Typeface.create(
             context.getString(
-                com.google.android.accessibility.talkback.R.string.accessibility_font),
+                io.github.aaron_gh.sandfly.screenreader.R.string.accessibility_font),
             Typeface.NORMAL));
     button.setTextSize(
         TypedValue.COMPLEX_UNIT_PX,
         context
             .getResources()
             .getDimensionPixelSize(
-                com.google.android.accessibility.talkback.R.dimen.training_button_text_size));
+                io.github.aaron_gh.sandfly.screenreader.R.dimen.training_button_text_size));
     button.setPaddingRelative(
         0,
         0,

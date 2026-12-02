@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
 
@@ -29,9 +29,9 @@ import android.text.style.TtsSpan;
 import androidx.annotation.IntDef;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.util.Pair;
-import com.google.android.accessibility.utils.EmojiUtils;
-import com.google.android.accessibility.utils.R;
-import com.google.android.accessibility.utils.SpannableUtils;
+import io.github.aaron_gh.sandfly.utils.EmojiUtils;
+import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import com.google.common.collect.ImmutableMap;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

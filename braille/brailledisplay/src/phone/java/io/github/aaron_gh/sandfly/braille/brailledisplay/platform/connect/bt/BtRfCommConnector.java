@@ -14,17 +14,17 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.bt;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.bt;
 
 import android.bluetooth.BluetoothSocket;
 import android.os.Handler;
 import android.os.Message;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.Connector;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableBluetoothDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.lib.Utils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.Connector;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableBluetoothDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib.Utils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;

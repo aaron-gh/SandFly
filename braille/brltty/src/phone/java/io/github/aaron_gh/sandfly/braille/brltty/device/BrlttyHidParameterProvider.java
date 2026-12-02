@@ -1,4 +1,4 @@
-package com.google.android.accessibility.braille.brltty.device;
+package io.github.aaron_gh.sandfly.braille.brltty.device;
 
 /** Provides generic parameters that tell BRLTTY to connect using hid_android.c. */
 public class BrlttyHidParameterProvider extends ParameterProvider {

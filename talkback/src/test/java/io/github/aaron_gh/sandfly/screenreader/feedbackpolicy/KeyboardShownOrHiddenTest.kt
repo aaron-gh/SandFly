@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.feedbackpolicy
+package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.EventInterpretation
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.EventInterpretation
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

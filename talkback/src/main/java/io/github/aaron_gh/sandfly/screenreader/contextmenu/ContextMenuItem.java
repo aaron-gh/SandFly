@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.contextmenu;
+package io.github.aaron_gh.sandfly.screenreader.contextmenu;
 
 import android.content.Context;
 import android.content.Intent;
@@ -26,7 +26,7 @@ import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-import com.google.android.accessibility.talkback.actor.FocusActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.FocusActor;
 import com.google.auto.value.AutoValue;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import org.checkerframework.checker.nullness.qual.Nullable;

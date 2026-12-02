@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.mlkit
+package io.github.aaron_gh.sandfly.utils.mlkit
 
 import android.app.Service
 import android.content.Intent
@@ -27,10 +27,10 @@ import android.os.Message
 import android.os.Messenger
 import android.os.RemoteException
 import android.util.Log
-import com.google.android.accessibility.utils.mlkit.MlKitProtocol.DEFAULT_THRESHOLD
-import com.google.android.accessibility.utils.ocr.CyrillicOcr
-import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer.Script
-import com.google.android.accessibility.utils.ocr.TesseractRecognizer
+import io.github.aaron_gh.sandfly.utils.mlkit.MlKitProtocol.DEFAULT_THRESHOLD
+import io.github.aaron_gh.sandfly.utils.ocr.CyrillicOcr
+import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer.Script
+import io.github.aaron_gh.sandfly.utils.ocr.TesseractRecognizer
 import com.google.android.gms.tasks.Task
 import com.google.mlkit.common.MlKitException
 import com.google.mlkit.common.sdkinternal.MlKitContext

@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_VOICE_COMMAND_HELP;
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_VOICE_COMMAND_HELP_FOR_WATCH;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_VOICE_COMMAND_HELP;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_VOICE_COMMAND_HELP_FOR_WATCH;
 
 import android.content.Context;
 import android.content.Intent;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivity;
-import com.google.android.accessibility.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 
 /** Starts a {@link TrainingActivity} to show voice command help pages. */
 public class VoiceCommandHelpInitiator {

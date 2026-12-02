@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.labeling;
+package io.github.aaron_gh.sandfly.screenreader.labeling;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -24,9 +24,9 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.AccessibilityMessageFormat;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.AccessibilityMessageFormat;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 
 public class LabelImportActivity extends Activity {
 

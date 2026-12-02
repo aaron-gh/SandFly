@@ -13,12 +13,12 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 
 /** The default shortcuts of a keymap modelled on another screen reader. */
 abstract class KeymapDefaults {

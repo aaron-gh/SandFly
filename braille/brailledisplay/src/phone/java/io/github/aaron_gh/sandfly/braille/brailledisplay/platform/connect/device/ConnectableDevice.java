@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.device;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device;
 
 import android.text.TextUtils;
 

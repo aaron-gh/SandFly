@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -26,7 +26,7 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 
 public class DimmingOverlayView extends LinearLayout {
 

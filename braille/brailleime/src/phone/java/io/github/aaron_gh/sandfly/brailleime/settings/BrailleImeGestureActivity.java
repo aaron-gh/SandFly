@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.settings;
+package io.github.aaron_gh.sandfly.brailleime.settings;
 
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
-import static com.google.android.accessibility.brailleime.SupportedCommand.Category.BASIC;
-import static com.google.android.accessibility.brailleime.SupportedCommand.Category.CURSOR_MOVEMENT;
-import static com.google.android.accessibility.brailleime.SupportedCommand.Category.SPELL_CHECK;
-import static com.google.android.accessibility.brailleime.SupportedCommand.Category.TEXT_SELECTION_AND_EDITING;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+import static io.github.aaron_gh.sandfly.brailleime.SupportedCommand.Category.BASIC;
+import static io.github.aaron_gh.sandfly.brailleime.SupportedCommand.Category.CURSOR_MOVEMENT;
+import static io.github.aaron_gh.sandfly.brailleime.SupportedCommand.Category.SPELL_CHECK;
+import static io.github.aaron_gh.sandfly.brailleime.SupportedCommand.Category.TEXT_SELECTION_AND_EDITING;
 
 import android.content.Context;
 import android.content.Intent;
@@ -29,13 +29,13 @@ import android.view.ContextThemeWrapper;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.brailleime.FeatureFlagReader;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.SupportedCommand.Category;
-import com.google.android.accessibility.brailleime.dialog.ResetAllGestureDialog;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.brailleime.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.SupportedCommand.Category;
+import io.github.aaron_gh.sandfly.brailleime.dialog.ResetAllGestureDialog;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 import com.google.android.material.snackbar.Snackbar;
 
 /** An activity for showing a BrailleIme gesture. */

@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.common;
+package io.github.aaron_gh.sandfly.braille.common;
 
-import static com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code.KOREAN_2006;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code.KOREAN_2006;
 import static java.lang.Math.min;
 
 import android.content.Context;
@@ -26,16 +26,16 @@ import android.util.Pair;
 import android.util.Size;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.common.Constants.BrailleType;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code;
-import com.google.android.accessibility.braille.common.translate.GoogleTranslationResultCustomizer;
-import com.google.android.accessibility.braille.common.translate.KoreanTranslationResultCustomizer;
-import com.google.android.accessibility.braille.translate.GoogleBrailleTranslatorFactory;
-import com.google.android.accessibility.braille.translate.TranslationResultCustomizer;
-import com.google.android.accessibility.braille.translate.TranslatorFactory;
-import com.google.android.accessibility.braille.translate.liblouis.LibLouis;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.braille.common.Constants.BrailleType;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.braille.common.translate.GoogleTranslationResultCustomizer;
+import io.github.aaron_gh.sandfly.braille.common.translate.KoreanTranslationResultCustomizer;
+import io.github.aaron_gh.sandfly.braille.translate.GoogleBrailleTranslatorFactory;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResultCustomizer;
+import io.github.aaron_gh.sandfly.braille.translate.TranslatorFactory;
+import io.github.aaron_gh.sandfly.braille.translate.liblouis.LibLouis;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.primitives.Ints;

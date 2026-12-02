@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.utils.input.CursorGranularity
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

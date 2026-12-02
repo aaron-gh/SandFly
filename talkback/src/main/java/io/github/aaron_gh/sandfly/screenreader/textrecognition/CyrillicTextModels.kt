@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.textrecognition
+package io.github.aaron_gh.sandfly.screenreader.textrecognition
 
 import android.content.Context
 import android.os.Handler
@@ -22,11 +22,11 @@ import android.os.Looper
 import android.os.StatFs
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.actor.gemini.local.DownloadProgress
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelDownloader
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelFiles
-import com.google.android.accessibility.utils.ocr.CyrillicOcr
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.DownloadProgress
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelDownloader
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelFiles
+import io.github.aaron_gh.sandfly.utils.ocr.CyrillicOcr
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Locale
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.LinkedBlockingQueue

@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import android.view.MotionEvent;
-import com.google.android.accessibility.utils.compat.view.InputDeviceCompatUtils;
-import com.google.android.accessibility.utils.compat.view.MotionEventCompatUtils;
+import io.github.aaron_gh.sandfly.utils.compat.view.InputDeviceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.compat.view.MotionEventCompatUtils;
 
 /** Utility class for motion event. */
 public class MotionEventUtils {

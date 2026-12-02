@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.braille
+package io.github.aaron_gh.sandfly.screenreader.braille
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

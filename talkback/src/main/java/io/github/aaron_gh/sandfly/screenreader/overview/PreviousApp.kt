@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.overview
+package io.github.aaron_gh.sandfly.screenreader.overview
 
 import android.accessibilityservice.AccessibilityService
 import android.app.KeyguardManager
@@ -22,10 +22,10 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
  * Switches to the app before the one on screen, for the Previous app command and for the Overview

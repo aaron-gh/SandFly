@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
@@ -23,16 +23,16 @@ import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Feedback.FocusDirection.Action.NEXT_PAGE
-import com.google.android.accessibility.talkback.Feedback.FocusDirection.Action.PREVIOUS_PAGE
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
-import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForLogicalNavigation
-import com.google.android.accessibility.talkback.gesture.SyntheticTouches
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Filter
-import com.google.android.accessibility.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.NEXT_PAGE
+import io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.PREVIOUS_PAGE
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForLogicalNavigation
+import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Filter
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
 
 /**
  * Scrolls a page for the Scroll reading control. The list gets its scroll action, as before. Where

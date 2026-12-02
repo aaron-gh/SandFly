@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.Context
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.selector.SelectorController
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting
 
 /**
  * The gesture commands that adjust speech or audio, which a gesture runs without stopping speech

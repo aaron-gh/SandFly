@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.gestures;
+package io.github.aaron_gh.sandfly.utils.gestures;
 
 import android.accessibilityservice.AccessibilityService;
 import org.checkerframework.checker.nullness.qual.Nullable;

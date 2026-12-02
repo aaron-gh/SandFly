@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.libraries.accessibility.utils.log;
+package io.github.aaron_gh.sandfly.libraries.utils.log;
 
 import android.util.Log;
 import com.google.common.base.Strings;

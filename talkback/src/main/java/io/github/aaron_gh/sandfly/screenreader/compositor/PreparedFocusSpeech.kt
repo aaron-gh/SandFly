@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor
+package io.github.aaron_gh.sandfly.screenreader.compositor
 
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap
-import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.ColumnWrap
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * The announcements of the nodes that a swipe from the focused node would most likely reach,

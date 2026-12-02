@@ -13,17 +13,17 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import androidx.preference.Preference;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Panel holding a set of text formatting announcement mode preferences. */
 public final class TextFormattingAnnouncementModeFragment extends TalkbackBaseFragment {

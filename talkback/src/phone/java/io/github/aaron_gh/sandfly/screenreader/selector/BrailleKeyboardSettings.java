@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector;
+package io.github.aaron_gh.sandfly.screenreader.selector;
 
 import android.content.Context;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 
 /** Braille keyboard settings that reading controls can change. */
 final class BrailleKeyboardSettings {

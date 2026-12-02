@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.network
+package io.github.aaron_gh.sandfly.screenreader.network
 
 import android.content.Context
 import android.content.Intent
@@ -24,8 +24,8 @@ import android.net.NetworkInfo
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import com.google.android.accessibility.talkback.network.ForegroundLeases.Acquired
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.network.ForegroundLeases.Acquired
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
-import static com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
 
 import android.graphics.Rect;
 import android.os.Bundle;
@@ -24,13 +24,13 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.ViewResourceName;
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WindowType;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role.RoleName;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy;
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.ViewResourceName;
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WindowType;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role.RoleName;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.errorprone.annotations.FormatMethod;
 import com.google.errorprone.annotations.FormatString;
 import java.util.ArrayList;

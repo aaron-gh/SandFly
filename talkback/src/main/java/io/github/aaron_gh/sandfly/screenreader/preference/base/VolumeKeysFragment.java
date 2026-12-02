@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.os.Bundle;
 import androidx.annotation.Nullable;
@@ -22,12 +22,12 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.TwoStatePreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.eventprocessor.OneUiVolumeKeys;
-import com.google.android.accessibility.talkback.keyboard.MuteKey;
-import com.google.android.accessibility.talkback.shizuku.ShizukuGrants;
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell;
-import com.google.android.accessibility.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.MuteKey;
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants;
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import kotlin.Unit;
 
 /** Volume keys: what the volume keys do while SandFly is on. */

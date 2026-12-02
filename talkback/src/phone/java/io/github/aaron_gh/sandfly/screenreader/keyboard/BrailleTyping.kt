@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -21,18 +21,18 @@ import android.text.InputType
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
-import com.google.android.accessibility.braille.common.BrailleUserPreferences
-import com.google.android.accessibility.braille.common.ImeConnection
-import com.google.android.accessibility.braille.common.TalkBackSpeaker
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages
-import com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils
-import com.google.android.accessibility.braille.common.translate.EditBuffer
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings
-import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils
+import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.TypingInput
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Braille input of the SandFly keyboard: braille keys of the physical keyboard ([BrailleKeys]) type

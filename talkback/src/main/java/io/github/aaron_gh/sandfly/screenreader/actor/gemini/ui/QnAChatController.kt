@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.gemineye.screenoverview.json.UiElement
-import com.google.android.accessibility.talkback.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.UiElement
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage
 import kotlinx.coroutines.flow.StateFlow
 
 /**

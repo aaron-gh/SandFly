@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speech
+package io.github.aaron_gh.sandfly.screenreader.speech
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
  * Repeat last spoken phrase slower: how much slower the phrase is said, set with Speech > Repeat

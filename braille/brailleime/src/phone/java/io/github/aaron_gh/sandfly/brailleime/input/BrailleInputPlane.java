@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.input;
+package io.github.aaron_gh.sandfly.brailleime.input;
 
-import static com.google.android.accessibility.brailleime.input.BrailleInputPlane.TwoStepCalibrationState.NONE;
-import static com.google.android.accessibility.brailleime.input.BrailleInputPlane.TwoStepCalibrationState.STEP1;
-import static com.google.android.accessibility.brailleime.input.BrailleInputPlane.TwoStepCalibrationState.STEP2;
+import static io.github.aaron_gh.sandfly.brailleime.input.BrailleInputPlane.TwoStepCalibrationState.NONE;
+import static io.github.aaron_gh.sandfly.brailleime.input.BrailleInputPlane.TwoStepCalibrationState.STEP1;
+import static io.github.aaron_gh.sandfly.brailleime.input.BrailleInputPlane.TwoStepCalibrationState.STEP2;
 
 import android.animation.Animator;
 import android.animation.AnimatorSet;
@@ -39,16 +39,16 @@ import android.view.View;
 import android.view.animation.LinearInterpolator;
 import androidx.annotation.ColorInt;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.Constants.BrailleType;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.brailleime.BrailleImeLog;
-import com.google.android.accessibility.brailleime.BrailleInputOptions;
-import com.google.android.accessibility.brailleime.BrailleInputOptions.SlateLayout;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.Utils;
-import com.google.android.accessibility.brailleime.input.MultitouchHandler.HoldRecognizer;
-import com.google.android.accessibility.brailleime.input.MultitouchHandler.MultitouchResultListener;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.Constants.BrailleType;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeLog;
+import io.github.aaron_gh.sandfly.brailleime.BrailleInputOptions;
+import io.github.aaron_gh.sandfly.brailleime.BrailleInputOptions.SlateLayout;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
+import io.github.aaron_gh.sandfly.brailleime.input.MultitouchHandler.HoldRecognizer;
+import io.github.aaron_gh.sandfly.brailleime.input.MultitouchHandler.MultitouchResultListener;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.Arrays;

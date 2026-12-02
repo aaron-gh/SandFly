@@ -13,11 +13,11 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.hint.xr;
+package io.github.aaron_gh.sandfly.screenreader.compositor.hint.xr;
 
 import android.content.Context;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.hint.NodeRoleHint;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.hint.NodeRoleHint;
 
 /** Provides node role hints for feedback. */
 public class NodeRoleHintForXR extends NodeRoleHint {

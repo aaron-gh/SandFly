@@ -14,24 +14,24 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector;
+package io.github.aaron_gh.sandfly.screenreader.selector;
 
-import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.ACTIONS;
+import static io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.ACTIONS;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
-import com.google.android.accessibility.talkback.menurules.CustomActionMenu;
-import com.google.android.accessibility.talkback.menurules.NodeMenuRuleCreator;
-import com.google.android.accessibility.talkback.menurules.NodeMenuRuleCreator.MenuRules;
-import com.google.android.accessibility.talkback.menurules.RuleAction;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
+import io.github.aaron_gh.sandfly.screenreader.menurules.CustomActionMenu;
+import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleCreator;
+import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleCreator.MenuRules;
+import io.github.aaron_gh.sandfly.screenreader.menurules.RuleAction;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import java.util.List;
 
 /**

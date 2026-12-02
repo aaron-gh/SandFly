@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.report
+package io.github.aaron_gh.sandfly.screenreader.report
 
 import android.app.Activity
 import android.app.ActivityManager
@@ -30,8 +30,8 @@ import androidx.annotation.WorkerThread
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
-import com.google.android.accessibility.talkback.network.NetworkForeground
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.BufferedReader
 import java.io.File
 import java.io.IOException

@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback
+package io.github.aaron_gh.sandfly.screenreader
 
 import android.os.SystemClock
-import com.google.android.accessibility.utils.monitor.RecentUserInput
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput
 
 /**
  * A recording that an app started while a touch was passed to it, such as a voice message recorded

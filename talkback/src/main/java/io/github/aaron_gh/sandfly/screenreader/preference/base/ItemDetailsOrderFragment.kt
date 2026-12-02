@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base
+package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.content.Context
 import android.os.Bundle
@@ -29,9 +29,9 @@ import androidx.core.view.children
 import androidx.preference.PreferenceScreen
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.compositor.roledescription.ItemDetailsOrder
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.ItemDetailsOrder
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 class ItemDetailsOrderFragment : TalkbackBaseFragment() {
   private lateinit var details: MutableList<ItemDetail>

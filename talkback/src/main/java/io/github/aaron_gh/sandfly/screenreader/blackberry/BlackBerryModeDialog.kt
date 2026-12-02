@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.blackberry
+package io.github.aaron_gh.sandfly.screenreader.blackberry
 
 import android.content.Context
 import android.content.DialogInterface
 import android.view.LayoutInflater
 import android.view.View
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.dialog.BaseDialog
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner
 
 /**
  * The dialog that Turn BlackBerry mode on or off shows before it turns BlackBerry mode on, from the

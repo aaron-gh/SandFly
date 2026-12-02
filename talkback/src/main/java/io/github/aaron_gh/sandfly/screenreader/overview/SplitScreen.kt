@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.overview
+package io.github.aaron_gh.sandfly.screenreader.overview
 
 import android.accessibilityservice.AccessibilityService
 import android.os.Handler
@@ -24,10 +24,10 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
-import com.google.android.accessibility.utils.KeyboardUtils
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils
 
 /**
  * Keeps window focus in split screen on the app the user is in. Back and key presses go to the

@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 
 /**
  * Listener for a11y events. Each class that extends {@link AccessibilityEventListener} should

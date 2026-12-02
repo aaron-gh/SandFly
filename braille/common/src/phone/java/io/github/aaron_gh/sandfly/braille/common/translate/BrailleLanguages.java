@@ -14,17 +14,17 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
 import static com.google.common.collect.ImmutableList.toImmutableList;
 
 import android.content.Context;
 import androidx.annotation.StringRes;
 import androidx.core.content.res.ResourcesCompat;
-import com.google.android.accessibility.braille.common.R;
-import com.google.android.accessibility.braille.common.TalkBackSpeaker;
-import com.google.android.accessibility.braille.translate.BrailleTranslator;
-import com.google.android.accessibility.braille.translate.TranslatorFactory;
+import io.github.aaron_gh.sandfly.braille.common.R;
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.translate.TranslatorFactory;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -1077,7 +1077,7 @@ public class BrailleLanguages {
       }
     };
     // LINT.ThenChange(
-    // //depot/google3/java/com/google/android/accessibility/braille/translate/\
+    // //depot/google3/java/io/github/aaron_gh/sandfly/braille/translate/\
     //     liblouis_tables.bzl:supported_languages,
     // //depot/google3/logs/proto/wireless/android/aas/brailleime/\
     //     brailleime_log.proto:supported_languages)

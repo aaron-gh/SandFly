@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor
+package io.github.aaron_gh.sandfly.screenreader.compositor
 
-import com.google.android.accessibility.talkback.compositor.EarlyFocusMatch.NONE
-import com.google.android.accessibility.talkback.compositor.EarlyFocusMatch.SPOKEN
-import com.google.android.accessibility.talkback.compositor.EarlyFocusMatch.STALE
-import com.google.android.accessibility.talkback.compositor.EarlyFocusMatch.STATE_UPDATED
+import io.github.aaron_gh.sandfly.screenreader.compositor.EarlyFocusMatch.NONE
+import io.github.aaron_gh.sandfly.screenreader.compositor.EarlyFocusMatch.SPOKEN
+import io.github.aaron_gh.sandfly.screenreader.compositor.EarlyFocusMatch.STALE
+import io.github.aaron_gh.sandfly.screenreader.compositor.EarlyFocusMatch.STATE_UPDATED
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

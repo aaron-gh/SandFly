@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -35,22 +35,22 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.commands.Commands;
-import com.google.android.accessibility.talkback.keyboard.KeyCombo;
-import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
-import com.google.android.accessibility.talkback.keyboard.KeyPresses;
-import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel;
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey;
-import com.google.android.accessibility.talkback.keyboard.ShortcutDialogKeys;
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
-import com.google.android.accessibility.talkback.report.ReportNotes;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.ServiceKeyEventListener;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyPresses;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.NewKeyComboModel;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.ShortcutDialogKeys;
+import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.ServiceKeyEventListener;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import com.google.common.collect.ImmutableSet;
 import java.util.function.Consumer;
 

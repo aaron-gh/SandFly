@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brltty;
+package io.github.aaron_gh.sandfly.braille.brltty;
 
-import static com.google.android.accessibility.utils.BuildVersionUtils.isRobolectric;
+import static io.github.aaron_gh.sandfly.utils.BuildVersionUtils.isRobolectric;
 
 import android.content.Context;
 import android.os.SystemClock;
 import android.util.Log;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.braille.translate.TableLoader;
-import com.google.android.accessibility.braille.translate.liblouis.TranslateUtils;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.apps.common.proguard.UsedByNative;
+import io.github.aaron_gh.sandfly.braille.translate.TableLoader;
+import io.github.aaron_gh.sandfly.braille.translate.liblouis.TranslateUtils;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.proguard.UsedByNative;
 import com.google.common.collect.ImmutableMap;
 import java.io.File;
 import java.io.IOException;

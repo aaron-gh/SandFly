@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import android.content.Context
 import com.android.volley.NetworkError
 import com.android.volley.TimeoutError
 import com.android.volley.VolleyError
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject

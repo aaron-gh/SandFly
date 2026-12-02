@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
-import com.google.android.accessibility.brailleime.OrientationMonitor.Orientation
+import io.github.aaron_gh.sandfly.brailleime.OrientationMonitor.Orientation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

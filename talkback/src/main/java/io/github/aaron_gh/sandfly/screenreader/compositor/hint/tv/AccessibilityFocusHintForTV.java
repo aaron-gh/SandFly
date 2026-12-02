@@ -13,13 +13,13 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.hint.tv;
+package io.github.aaron_gh.sandfly.screenreader.compositor.hint.tv;
 
 import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.hint.AccessibilityFocusHint;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.hint.AccessibilityFocusHint;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /**
  * Provides accessibility focused hints for feedback. The usage hint appends clickable hint,

@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.search
+package io.github.aaron_gh.sandfly.screenreader.preference.search
 
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch.Candidate
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch.EditorAction
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch.Candidate
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch.EditorAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

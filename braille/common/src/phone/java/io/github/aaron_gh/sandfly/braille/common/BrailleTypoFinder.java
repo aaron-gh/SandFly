@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common;
+package io.github.aaron_gh.sandfly.braille.common;
 
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_ACCESSIBILITY;
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT;
@@ -22,10 +22,10 @@ import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT;
 import android.content.Context;
 import android.widget.EditText;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.SpellingSuggestion;
-import com.google.android.accessibility.utils.FocusFinder;
-import com.google.android.accessibility.utils.FocusFinder.FocusType;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.SpellingSuggestion;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.FocusFinder.FocusType;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Arrays;

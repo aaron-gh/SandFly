@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku
+package io.github.aaron_gh.sandfly.screenreader.shizuku
 
 import android.content.Context
 import android.hardware.display.DisplayManager
@@ -24,9 +24,9 @@ import android.os.PowerManager
 import android.os.RemoteException
 import android.util.Log
 import android.view.Display
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses
-import com.google.android.accessibility.talkback.report.VolumeKeyLog
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses
+import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 
 /** Lets the regular volume key recognizer receive presses when Android doesn't deliver key events. */
 internal class ScreenOffVolumeKeys(

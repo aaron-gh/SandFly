@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.userguide
+package io.github.aaron_gh.sandfly.screenreader.userguide
 
 import java.io.File
 import org.junit.Assert.assertEquals

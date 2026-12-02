@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.performance
+package io.github.aaron_gh.sandfly.utils.performance
 
 /**
  * Stores information about [AccessibilityEvent][android.view.accessibility.AccessibilityEvent] and

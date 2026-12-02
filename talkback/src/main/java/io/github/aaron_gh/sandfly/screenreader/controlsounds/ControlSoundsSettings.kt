@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.controlsounds
+package io.github.aaron_gh.sandfly.screenreader.controlsounds
 
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.individualfeedback.SoundVibrations
-import com.google.android.accessibility.talkback.soundthemes.SoundThemes
-import com.google.android.accessibility.utils.output.FeedbackController
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.SoundVibrations
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
+import io.github.aaron_gh.sandfly.utils.output.FeedbackController
 
 /** Stored settings for control sounds. They are off by default. */
 object ControlSoundsSettings {

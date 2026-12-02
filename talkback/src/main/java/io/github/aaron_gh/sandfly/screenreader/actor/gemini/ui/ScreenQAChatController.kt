@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui
 
 import android.content.Context
 import android.graphics.Rect
@@ -22,20 +22,20 @@ import android.util.Log
 import android.widget.Toast
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.gemineye.api.NodeId
-import com.google.android.accessibility.gemineye.screenoverview.json.ChatHistoryItem
-import com.google.android.accessibility.gemineye.screenoverview.json.MessageType
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Feedback.GeminiRequest
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.Action
-import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse
-import com.google.android.accessibility.talkback.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Consumer
-import com.google.android.accessibility.utils.Performance
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.gemineye.api.NodeId
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ChatHistoryItem
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.MessageType
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Feedback.GeminiRequest
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.Action
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Consumer
+import io.github.aaron_gh.sandfly.utils.Performance
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /** Controller for the Screen Q&A chatting UI. */
 class ScreenQAChatController

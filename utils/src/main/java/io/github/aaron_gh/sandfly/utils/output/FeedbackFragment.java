@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.TextUtils;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.SpeechParam;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.SpeechParam;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;

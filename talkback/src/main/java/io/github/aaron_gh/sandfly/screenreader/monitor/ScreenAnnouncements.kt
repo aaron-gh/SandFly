@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor
+package io.github.aaron_gh.sandfly.screenreader.monitor
 
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.status.StatusItem
+import io.github.aaron_gh.sandfly.screenreader.status.StatusItem
 
 /**
  * The three times SandFly can read status items: when the screen turns off, when it turns on, and

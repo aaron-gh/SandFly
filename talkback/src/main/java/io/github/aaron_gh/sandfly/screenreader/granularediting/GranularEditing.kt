@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.granularediting
+package io.github.aaron_gh.sandfly.screenreader.granularediting
 
 import android.content.Context
 import android.content.Intent
@@ -23,10 +23,10 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.scripting.descendantsInReadingOrder
-import com.google.android.accessibility.utils.ClipboardHistory
-import com.google.android.accessibility.utils.Role
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.scripting.descendantsInReadingOrder
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
+import io.github.aaron_gh.sandfly.utils.Role
 
 /**
  * Granular editing: the text of the focused item opens in a screen of its own, split into pieces

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.apps.common.proguard;
+package io.github.aaron_gh.sandfly.proguard;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Target;

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils.screenunderstanding;
+package io.github.aaron_gh.sandfly.utils.screenunderstanding;
 
 import android.graphics.Bitmap;
 import android.graphics.Rect;

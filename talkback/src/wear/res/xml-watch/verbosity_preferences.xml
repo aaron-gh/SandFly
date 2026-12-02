@@ -3,12 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:key="@string/pref_category_manage_gestures_key">
 
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_verbosity_category_items"
       android:title="@string/verbosity_category_items">
 
     <!-- Hints -->
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_a11y_hints_default"
         android:key="@string/pref_a11y_hints_key"
         android:summary="@string/summary_pref_a11y_hints"
@@ -16,19 +16,19 @@
         app:splitSummary="true" />
 
     <!-- Container positions -->
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_speak_container_element_positions_default"
         android:key="@string/pref_speak_container_element_positions_key"
         android:title="@string/pref_speak_container_element_positions_title" />
 
     <!-- Table row and column numbers -->
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_table_speak_row_column_numbers_default"
         android:key="@string/pref_table_speak_row_column_numbers_key"
         android:title="@string/pref_table_speak_row_column_numbers_title" />
 
     <!-- Scroll announcement verbosity -->
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_verbose_scroll_announcement_default"
         android:key="@string/pref_verbose_scroll_announcement_key"
         android:summary="@string/summary_pref_verbose_scroll_announcement"
@@ -36,7 +36,7 @@
         app:splitSummary="true" />
 
     <!-- Role -->
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_speak_roles_default"
         android:key="@string/pref_speak_roles_key"
         android:summary="@string/pref_speak_roles_summary"
@@ -45,7 +45,7 @@
 
 
     <!-- Pitch changes -->
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_intonation_default"
         android:key="@string/pref_intonation_key"
         android:summary="@string/summary_pref_intonation"
@@ -53,7 +53,7 @@
         app:splitSummary="true" />
 
     <!-- Phonetic spelling -->
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_phonetic_letters_default"
         android:key="@string/pref_phonetic_letters_key"
         android:summary="@string/summary_pref_phonetic_letters"
@@ -61,7 +61,7 @@
         app:splitSummary="true" />
 
     <!-- Capital letter -->
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
         android:defaultValue="@string/pref_capital_letters_default"
         android:entries="@array/pref_capital_letters_entries"
         android:entryValues="@array/pref_capital_letters_values"
@@ -69,10 +69,10 @@
         android:summary="%s"
         android:title="@string/title_pref_capital_letters" />
 
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
 
   <!-- Order of item details -->
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="@string/pref_node_desc_order_default"
       android:dialogTitle="@string/pref_node_desc_order_title"
       android:entries="@array/pref_node_desc_order_entries"
@@ -80,7 +80,7 @@
       android:key="@string/pref_node_desc_order_key"
       android:summary="%s"
       android:title="@string/pref_node_desc_order_title" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="@string/pref_time_feedback_format_default"
       android:dialogTitle="@string/pref_time_feedback_format_title"
       android:entries="@array/pref_time_feedback_format_entries"
@@ -88,28 +88,28 @@
       android:key="@string/pref_time_feedback_format_key"
       android:summary="%s"
       android:title="@string/pref_time_feedback_format_title"/>
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_time_seconds_default"
       android:key="@string/pref_time_seconds_key"
       android:title="@string/title_pref_time_seconds" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_time_seconds_screen_on_default"
       android:dependency="@string/pref_time_seconds_key"
       android:key="@string/pref_time_seconds_screen_on_key"
       android:title="@string/title_pref_time_seconds_screen_on" />
 
   <!-- Formatting -->
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_formatting_inline_default"
       android:key="@string/pref_formatting_inline_key"
       android:summary="@string/summary_text_formatting_verbosity"
       android:title="@string/title_text_formatting_inline" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_formatting_inline_detail_key"
       android:dependency="@string/pref_formatting_inline_key"
       android:title="@string/title_text_formatting_verbosity_options"
-      android:fragment="com.google.android.accessibility.talkback.preference.base.TextFormattingDetailFragment" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TextFormattingDetailFragment" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="@string/pref_window_names_default"
       android:entries="@array/pref_window_names_entries"
       android:entryValues="@array/pref_window_names_values"
@@ -117,21 +117,21 @@
       android:summary="%s"
       android:title="@string/title_pref_window_names" />
 
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="pref_screen_announcements"
       android:summary="@string/summary_pref_screen_announcements"
       android:title="@string/title_pref_screen_announcements"
-      android:fragment="com.google.android.accessibility.talkback.preference.base.ScreenAnnouncementsFragment" />
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.ScreenAnnouncementsFragment" />
 
   <!-- Limit frequent content change -->
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_allow_frequent_content_change_announcement_default"
       android:key="@string/pref_allow_frequent_content_change_announcement_key"
       android:title="@string/pref_allow_frequent_content_change_announcement_title"
       android:summary="@string/summary_pref_allow_frequent_content_change_announcement"
       app:splitSummary="true" />
   <!-- Speak element IDs - Non-preset detailed settings -->
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_speak_element_ids_default"
       android:key="@string/pref_speak_element_ids_key"
       android:summary="@string/summary_pref_speak_element_ids"
@@ -139,13 +139,13 @@
       app:splitSummary="true" />
 
   <!-- Punctuation - Non-preset detailed settings -->
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_punctuation_default"
       android:key="@string/pref_punctuation_key"
       android:visibility="invisible"
       android:title="@string/title_pref_punctuation"
       app:splitSummary="true" />
-  <com.google.android.accessibility.talkback.preference.base.PunctuationListPreference
+  <io.github.aaron_gh.sandfly.screenreader.preference.base.PunctuationListPreference
       android:defaultValue="@string/pref_punctuation_verbosity_default"
       android:entries="@array/pref_punctuation_entries"
       android:entryValues="@array/pref_punctuation_values"
@@ -173,13 +173,13 @@
       android:key="pref_emoji_after_name"
       android:summary="%s"
       android:title="@string/title_pref_emoji_after_name" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_count_repeated_symbols_default"
       android:key="@string/pref_count_repeated_symbols_key"
       android:summary="@string/summary_pref_count_repeated_symbols"
       android:title="@string/title_pref_count_repeated_symbols" />
 
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_tell_time_default"
       android:key="@string/pref_speak_time_key"
       android:title="@string/pref_speak_time_title"
@@ -187,7 +187,7 @@
       app:splitSummary="true" />
 
   <!-- Table settings -->
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="@string/pref_table_headers_category_key"
       android:title="@string/pref_table_headers_category_title">
 
@@ -198,6 +198,6 @@
         android:key="@string/pref_table_column_headers_key"
         android:summary="%s"
         android:title="@string/pref_table_column_headers_title" />
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
 
 </PreferenceScreen>

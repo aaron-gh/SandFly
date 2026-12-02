@@ -14,25 +14,25 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.os.SystemClock;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.actor.AutoScrollActor;
-import com.google.android.accessibility.talkback.actor.DimScreenActor;
-import com.google.android.accessibility.talkback.actor.DirectionNavigationActor;
-import com.google.android.accessibility.talkback.actor.FullScreenReadActor;
-import com.google.android.accessibility.talkback.actor.LanguageActor;
-import com.google.android.accessibility.talkback.actor.NodeActionPerformer;
-import com.google.android.accessibility.talkback.actor.PassThroughModeActor;
-import com.google.android.accessibility.talkback.actor.SpeechRateAndPitchActor;
-import com.google.android.accessibility.talkback.actor.TextEditActor;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor;
-import com.google.android.accessibility.talkback.actor.search.UniversalSearchActor;
-import com.google.android.accessibility.talkback.focusmanagement.record.AccessibilityFocusActionHistory;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.labeling.LabelManager;
-import com.google.android.accessibility.utils.output.SpeechControllerImpl;
+import io.github.aaron_gh.sandfly.screenreader.actor.AutoScrollActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.FullScreenReadActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.LanguageActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.NodeActionPerformer;
+import io.github.aaron_gh.sandfly.screenreader.actor.PassThroughModeActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.TextEditActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor;
+import io.github.aaron_gh.sandfly.screenreader.actor.search.UniversalSearchActor;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.labeling.LabelManager;
+import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Writable data-structure for feedback from Actors stage to Interpreters stage. */

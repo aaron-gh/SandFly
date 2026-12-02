@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.input;
+package io.github.aaron_gh.sandfly.brailleime.input;
 
 import android.content.res.Resources;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 
 /** Integrates the gesture of braille keyboard. */
 public interface Gesture {

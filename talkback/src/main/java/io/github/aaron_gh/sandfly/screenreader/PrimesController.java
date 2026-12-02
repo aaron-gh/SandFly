@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.app.Application;
 import android.os.SystemClock;
 import androidx.annotation.NonNull;
-import com.google.android.accessibility.talkback.logging.LatencyExtension;
-import com.google.android.accessibility.talkback.logging.LatencyExtensionWriter;
+import io.github.aaron_gh.sandfly.screenreader.logging.LatencyExtension;
+import io.github.aaron_gh.sandfly.screenreader.logging.LatencyExtensionWriter;
 
 /** Initialize and configures Primes to collect performance metrics. */
 public class PrimesController implements LatencyExtensionWriter {

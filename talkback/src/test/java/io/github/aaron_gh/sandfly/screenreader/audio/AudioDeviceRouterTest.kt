@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.audio
+package io.github.aaron_gh.sandfly.screenreader.audio
 
 import android.media.AudioDeviceInfo
-import com.google.android.accessibility.talkback.audio.AudioDeviceRouter.AudioTarget
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter.AudioTarget
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

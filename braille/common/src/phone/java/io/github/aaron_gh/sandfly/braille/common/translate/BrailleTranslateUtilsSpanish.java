@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 
 /** Utils for translation of Spanish Braille. */
 public class BrailleTranslateUtilsSpanish {

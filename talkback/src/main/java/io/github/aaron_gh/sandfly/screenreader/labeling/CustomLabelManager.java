@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.labeling;
+package io.github.aaron_gh.sandfly.screenreader.labeling;
 
 import static androidx.core.content.ContextCompat.RECEIVER_EXPORTED;
 
@@ -32,13 +32,13 @@ import android.util.Pair;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.BuildConfig;
-import com.google.android.accessibility.utils.LocaleUtils;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.labeling.Label;
-import com.google.android.accessibility.utils.labeling.LabelManager;
-import com.google.android.accessibility.utils.labeling.LabelProviderClient;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig;
+import io.github.aaron_gh.sandfly.utils.LocaleUtils;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.labeling.Label;
+import io.github.aaron_gh.sandfly.utils.labeling.LabelManager;
+import io.github.aaron_gh.sandfly.utils.labeling.LabelProviderClient;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Comparator;
@@ -305,7 +305,7 @@ public class CustomLabelManager extends TalkBackLabelManager {
    * @param labelId The id of the label to retrieve from the database as provided by {@link
    *     Label#getId()}
    * @param callback The {@link
-   *     com.google.android.accessibility.talkback.labeling.DirectLabelFetchRequest.OnLabelFetchedListener}
+   *     io.github.aaron_gh.sandfly.screenreader.labeling.DirectLabelFetchRequest.OnLabelFetchedListener}
    *     to return the label though
    */
   public void getLabelForLabelIdFromDatabase(
@@ -325,7 +325,7 @@ public class CustomLabelManager extends TalkBackLabelManager {
    *
    * @param packageName The package name of the labels to retrieve
    * @param callback The {@link
-   *     com.google.android.accessibility.talkback.labeling.PackageLabelsFetchRequest.OnLabelsFetchedListener}
+   *     io.github.aaron_gh.sandfly.screenreader.labeling.PackageLabelsFetchRequest.OnLabelsFetchedListener}
    *     to return the labels through
    */
   public void getLabelsForPackageFromDatabase(

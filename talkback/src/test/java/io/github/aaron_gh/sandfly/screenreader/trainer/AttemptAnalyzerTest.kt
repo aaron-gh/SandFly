@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainer
+package io.github.aaron_gh.sandfly.screenreader.trainer
 
 import android.accessibilityservice.AccessibilityService
-import com.google.android.accessibility.talkback.gesture.BackTapDetector
-import com.google.android.accessibility.talkback.gesture.CornerTapTracker.Corner
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.Edge
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
-import com.google.android.accessibility.utils.gestures.GestureManifold
+import io.github.aaron_gh.sandfly.screenreader.gesture.BackTapDetector
+import io.github.aaron_gh.sandfly.screenreader.gesture.CornerTapTracker.Corner
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
 import kotlin.math.cos
 import kotlin.math.sin
 import org.junit.Assert.assertEquals

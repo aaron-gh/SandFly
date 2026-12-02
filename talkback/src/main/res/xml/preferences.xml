@@ -1,149 +1,149 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_survey_setting_entry_point_key"
       android:title="@string/survey_setting_title" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_new_feature_in_talkback_entry_point_key"
       android:title="@string/new_feature_in_talkback_title" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.TextToSpeechSettingsFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TextToSpeechSettingsFragment"
       android:key="@string/pref_tts_settings_key"
       android:title="@string/title_pref_speech" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.VerbosityPrefFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.VerbosityPrefFragment"
       android:key="@string/pref_verbosity_key"
       android:title="@string/pref_verbosity_title" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.SoundAndVibrationFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.SoundAndVibrationFragment"
       android:key="@string/pref_sound_and_vibration_key"
       android:title="@string/title_pref_sound_and_vibration" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.AudioOutputFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.AudioOutputFragment"
       android:key="pref_audio_output_screen"
       android:title="@string/title_pref_audio_output" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.TouchActivationFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TouchActivationFragment"
       android:key="@string/pref_touch_activation_key"
       android:title="@string/title_pref_touch" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.TalkBackGestureShortcutPreferenceFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackGestureShortcutPreferenceFragment"
       android:key="@string/pref_category_manage_gestures_key"
       android:title="@string/title_pref_category_manage_gestures" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.TalkBackKeyboardShortcutPreferenceFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackKeyboardShortcutPreferenceFragment"
       android:key="@string/pref_category_manage_keyboard_shortcut_key"
       android:title="@string/title_pref_manage_keyboard_shortcuts" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.VolumeKeysFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.VolumeKeysFragment"
       android:key="pref_volume_keys_screen"
       android:title="@string/title_pref_volume_keys" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.commands.CommandsFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.commands.CommandsFragment"
       android:key="pref_commands_screen"
       android:title="@string/title_pref_commands" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.SelectorMenuFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.SelectorMenuFragment"
       android:key="@string/pref_category_manage_selector_menu_key"
       android:title="@string/title_pref_category_selector_menu" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.commands.CommandMenuFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.commands.CommandMenuFragment"
       android:key="@string/pref_category_manage_context_menu_key"
       android:title="@string/title_pref_category_context_menu" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.commands.CustomMenusFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.commands.CustomMenusFragment"
       android:key="@string/pref_custom_menus_key"
       android:title="@string/title_pref_custom_menus" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.macros.MacrosFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.macros.MacrosFragment"
       android:key="@string/pref_macros_key"
       android:title="@string/title_pref_macros" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandsFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandsFragment"
       android:key="@string/pref_voice_commands_screen_key"
       android:title="@string/title_pref_voice_commands" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.NavigationPrefFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.NavigationPrefFragment"
       android:key="@string/pref_navigation_settings_key"
       android:title="@string/title_pref_navigation" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.TypingFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.TypingFragment"
       android:key="pref_typing_screen"
       android:title="@string/title_pref_typing" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.BrailleFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.BrailleFragment"
       android:key="pref_braille_screen"
       android:title="@string/title_pref_braille" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.DisplayFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.DisplayFragment"
       android:key="pref_display_screen"
       android:title="@string/title_pref_display" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.notifications.NotificationsFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.notifications.NotificationsFragment"
       android:key="pref_notifications_screen"
       android:title="@string/notification_category_title" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.translation.TranslationFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.translation.TranslationFragment"
       android:key="pref_translation_screen"
       android:title="@string/translation_title" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.AutomaticDescriptionsFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.AutomaticDescriptionsFragment"
       android:key="@string/pref_auto_image_captioning_key"
       android:title="@string/title_pref_image_and_screen_descriptions" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.actor.gemini.AiServicesFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiServicesFragment"
       android:key="@string/pref_ai_services_screen_key"
       android:title="@string/title_pref_category_ai_services" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_scripts_key"
       android:title="@string/title_pref_scripts"
       android:summary="@string/summary_pref_scripts"
-      android:fragment="com.google.android.accessibility.talkback.scripting.ScriptsFragment" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.scripting.ScriptsFragment" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_manage_labels_key"
       android:title="@string/title_pref_manage_labels" >
     <intent
         android:targetPackage="@string/app_id"
-        android:targetClass="com.google.android.accessibility.talkback.labeling.LabelManagerSummaryActivity" />
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreference>
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:targetClass="io.github.aaron_gh.sandfly.screenreader.labeling.LabelManagerSummaryActivity" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_place_markers_key"
       android:title="@string/title_place_markers"
-      android:fragment="com.google.android.accessibility.talkback.placemarkers.PlaceMarkersFragment" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.QuickSettingsFragment"
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkersFragment" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.QuickSettingsFragment"
       android:key="pref_quick_settings_screen"
       android:title="@string/title_pref_quick_settings_screen" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.OverviewFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.OverviewFragment"
       android:key="pref_overview_screen"
       android:title="@string/title_pref_overview_screen" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.PauseFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.PauseFragment"
       android:key="pref_pause_screen"
       android:title="@string/title_pref_pause" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.backup.SettingsProfilesFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfilesFragment"
       android:key="@string/pref_settings_profiles_key"
       android:title="@string/title_pref_settings_profiles" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.BackupFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.BackupFragment"
       android:key="pref_backup_screen"
       android:title="@string/title_pref_backup" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.UpdatesFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.UpdatesFragment"
       android:key="pref_updates_screen"
       android:title="@string/title_pref_updates" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.ShizukuRootFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.ShizukuRootFragment"
       android:key="pref_shizuku_root_screen"
       android:title="@string/title_pref_shizuku_root_screen" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.HelpFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.HelpFragment"
       android:key="pref_help_screen"
       android:title="@string/title_pref_help_and_feedback" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-      android:fragment="com.google.android.accessibility.talkback.preference.base.DeveloperPrefFragment"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.DeveloperPrefFragment"
       android:key="@string/pref_category_developer_key"
       android:title="@string/title_pref_category_developer_settings" />
 </PreferenceScreen>

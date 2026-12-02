@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.DOUBLE_TAP;
-import static com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.FORCE_LIFT_TO_TYPE_ON_IME;
-import static com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.KEYBOARD_DIRECT_TOUCH;
-import static com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.KEYBOARD_WITHOUT_GESTURES;
-import static com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.LIFT_TO_TYPE;
-import static com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.LIFT_TO_TYPE_EXCEPT_ACTION_KEY;
-import static com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.TAP_TO_TYPE;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.DOUBLE_TAP;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.FORCE_LIFT_TO_TYPE_ON_IME;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.KEYBOARD_DIRECT_TOUCH;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.KEYBOARD_WITHOUT_GESTURES;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.LIFT_TO_TYPE;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.LIFT_TO_TYPE_EXCEPT_ACTION_KEY;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.TAP_TO_TYPE;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -30,12 +30,12 @@ import android.os.Bundle;
 import androidx.annotation.StringRes;
 import android.text.TextUtils;
 import androidx.preference.Preference;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.utils.TalkBackSettingDialogUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkBackSettingDialogUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 
 /** Fragment to customize typing method. */
 public class TypingMethodPrefFragment extends TalkbackBaseFragment {

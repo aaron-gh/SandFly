@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_TALKBACK;
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_FOR_MULTIFINGER_GESTURES;
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_TALKBACK;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_FOR_MULTIFINGER_GESTURES;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId.TRAINING_ID_ON_BOARDING_TALKBACK;
 
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -28,12 +28,12 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivity;
-import com.google.android.accessibility.talkback.utils.NotificationUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity;
+import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /** Starts a {@link TrainingActivity} to show onboarding. */
 public class OnboardingInitiator {
@@ -69,8 +69,8 @@ public class OnboardingInitiator {
   };
 
   // LINT.ThenChange(
-  // //depot/google3/java/com/google/android/accessibility/talkback/res/values/donottranslate.xml:onboarding_update,
-  // //depot/google3/java/com/google/android/accessibility/talkback/overlay/handset/com/android/talkback/training/OnboardingConfigs.java:onboarding_update)
+  // //depot/google3/java/io/github/aaron_gh/sandfly/screenreader/res/values/donottranslate.xml:onboarding_update,
+  // //depot/google3/java/io/github/aaron_gh/sandfly/screenreader/overlay/handset/com/android/talkback/training/OnboardingConfigs.java:onboarding_update)
 
   /** Sets onboarding preferences to true to ignore onboarding. */
   public static void markAllOnboardingAsShown(Context context) {

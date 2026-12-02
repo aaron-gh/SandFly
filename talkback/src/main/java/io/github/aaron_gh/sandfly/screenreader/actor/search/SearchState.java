@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.actor.search;
+package io.github.aaron_gh.sandfly.screenreader.actor.search;
 
 import android.text.TextUtils;
-import com.google.android.accessibility.talkback.actor.search.StringMatcher.MatchResult;
-import com.google.android.accessibility.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher.MatchResult;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import java.util.ArrayList;
 import java.util.List;
 

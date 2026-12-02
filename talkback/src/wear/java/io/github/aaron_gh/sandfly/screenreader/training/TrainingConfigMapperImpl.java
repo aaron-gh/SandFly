@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivityInterfaceInjector.TrainingConfigMapper;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingConfig;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingConfig.TrainingId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.TrainingConfigMapper;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId;
 
 /** The implementation of {@link TrainingConfigMapper} for wear platform. */
 public final class TrainingConfigMapperImpl implements TrainingConfigMapper {

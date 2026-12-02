@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.update
+package io.github.aaron_gh.sandfly.screenreader.update
 
 import android.app.Activity
 import android.app.NotificationManager
@@ -40,20 +40,20 @@ import androidx.core.content.IntentCompat
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import com.google.android.accessibility.talkback.BuildConfig
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.local.DownloadProgress
-import com.google.android.accessibility.talkback.migration.AppIdMove
-import com.google.android.accessibility.talkback.monitor.CallDurationAnnouncer
-import com.google.android.accessibility.talkback.network.NetworkForeground
-import com.google.android.accessibility.talkback.utils.NotificationUtils
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.PreferenceSettingsUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper
-import com.google.android.accessibility.talkback.shizuku.PlayInstaller
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.DownloadProgress
+import io.github.aaron_gh.sandfly.screenreader.migration.AppIdMove
+import io.github.aaron_gh.sandfly.screenreader.monitor.CallDurationAnnouncer
+import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
+import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper
+import io.github.aaron_gh.sandfly.screenreader.shizuku.PlayInstaller
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.CountDownLatch

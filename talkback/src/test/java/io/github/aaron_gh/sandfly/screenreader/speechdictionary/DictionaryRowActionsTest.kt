@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechdictionary
+package io.github.aaron_gh.sandfly.screenreader.speechdictionary
 
 import android.content.Intent
 import android.os.Looper
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.preference.PreferenceFragmentCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.notifications.Replacement
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -68,7 +68,7 @@ class DictionaryRowActionsTest {
       Robolectric.buildActivity(TalkBackPreferencesActivity.TalkBackSubSettings::class.java, intent).setup()
     fragment =
       controller.get().supportFragmentManager.findFragmentById(
-        com.google.android.accessibility.utils.R.id.preference_root
+        io.github.aaron_gh.sandfly.utils.R.id.preference_root
       ) as PreferenceFragmentCompat
     layOut()
   }

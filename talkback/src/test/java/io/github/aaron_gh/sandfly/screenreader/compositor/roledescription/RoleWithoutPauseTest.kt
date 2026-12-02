@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor.roledescription
+package io.github.aaron_gh.sandfly.screenreader.compositor.roledescription
 
-import com.google.android.accessibility.talkback.compositor.CompositorUtils
-import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_ROLE_STATE_POSITION
-import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_STATE_ROLE_POSITION
-import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_NAME_ROLE_POSITION
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_ROLE_STATE_POSITION
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_STATE_ROLE_POSITION
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_NAME_ROLE_POSITION
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.acceleration
+package io.github.aaron_gh.sandfly.screenreader.acceleration
 
 import android.os.Build
 import java.io.File

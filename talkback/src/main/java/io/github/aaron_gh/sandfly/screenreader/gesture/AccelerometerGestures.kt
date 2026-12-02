@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -28,13 +28,13 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.trainer.GestureTrainerHooks
-import com.google.android.accessibility.utils.AccelerometerShare
-import com.google.android.accessibility.utils.AccessibilityEventListener
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks
+import io.github.aaron_gh.sandfly.utils.AccelerometerShare
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Gestures > Back tap and Gestures > Shake: runs the commands of taps on the back of the device and

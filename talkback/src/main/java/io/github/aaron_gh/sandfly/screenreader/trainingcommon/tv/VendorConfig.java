@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.tv;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv;
 
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;

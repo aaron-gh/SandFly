@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.directtouch
+package io.github.aaron_gh.sandfly.screenreader.directtouch
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
@@ -42,30 +42,30 @@ import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.content.ContextCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.DIRECT_TOUCH_REGION
-import com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.KEYBOARD_REGION
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration
-import com.google.android.accessibility.talkback.focusmanagement.LiftCancelStrip
-import com.google.android.accessibility.talkback.monitor.RingerModeAndScreenMonitor
-import com.google.android.accessibility.talkback.report.ReportNotes
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.Performance
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.input.WindowEventInterpreter
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.EventInterpretation
-import com.google.android.accessibility.utils.monitor.DisplayMonitor
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_NO_HISTORY
-import com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT
-import com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_QUEUE
-import com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
-import com.google.android.accessibility.utils.output.ThemeVibrations
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.DIRECT_TOUCH_REGION
+import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.KEYBOARD_REGION
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.LiftCancelStrip
+import io.github.aaron_gh.sandfly.screenreader.monitor.RingerModeAndScreenMonitor
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.Performance
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.EventInterpretation
+import io.github.aaron_gh.sandfly.utils.monitor.DisplayMonitor
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_NO_HISTORY
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
+import io.github.aaron_gh.sandfly.utils.output.ThemeVibrations
 
 /**
  * Gives games direct touch. While an app the user turned on is in front, touches go straight to it.

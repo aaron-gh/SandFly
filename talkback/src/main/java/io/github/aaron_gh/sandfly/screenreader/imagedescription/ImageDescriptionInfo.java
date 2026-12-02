@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagedescription;
+package io.github.aaron_gh.sandfly.screenreader.imagedescription;
 
 import android.content.Context;
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import java.util.List;

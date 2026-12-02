@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor
+package io.github.aaron_gh.sandfly.screenreader.actor
 
 import android.accessibilityservice.AccessibilityService
 import org.junit.Assert.assertFalse

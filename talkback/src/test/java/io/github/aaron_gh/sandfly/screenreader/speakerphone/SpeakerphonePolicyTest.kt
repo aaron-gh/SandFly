@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speakerphone
+package io.github.aaron_gh.sandfly.screenreader.speakerphone
 
-import com.google.android.accessibility.talkback.speakerphone.SpeakerphonePolicy.Route
+import io.github.aaron_gh.sandfly.screenreader.speakerphone.SpeakerphonePolicy.Route
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

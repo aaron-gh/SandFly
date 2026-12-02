@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.logging;
+package io.github.aaron_gh.sandfly.screenreader.logging;
 
 /** Wraps the information about the latency. */
 public class LatencyExtension {}

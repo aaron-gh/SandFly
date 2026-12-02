@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.os.Bundle
 import android.text.InputType
@@ -23,9 +23,9 @@ import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.preference.base.GesturePreferenceFragmentCompat
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.preference.base.GesturePreferenceFragmentCompat
 import org.json.JSONObject
 
 class ScriptSettingsFragment : ScriptScreenFragment() {

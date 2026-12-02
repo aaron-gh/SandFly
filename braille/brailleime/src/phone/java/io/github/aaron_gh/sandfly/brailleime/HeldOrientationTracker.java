@@ -15,7 +15,7 @@
  */
 
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -34,10 +34,10 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import android.provider.Settings;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.common.BrailleCommonUtils;
-import com.google.android.accessibility.brailleime.OrientationMonitor.Orientation;
-import com.google.android.accessibility.brailleime.input.DotsOrientation;
-import com.google.android.accessibility.utils.AccelerometerShare;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.brailleime.OrientationMonitor.Orientation;
+import io.github.aaron_gh.sandfly.brailleime.input.DotsOrientation;
+import io.github.aaron_gh.sandfly.utils.AccelerometerShare;
 
 /**
  * Remembers how the phone was last held up, the whole time the screen is on, like auto-rotate

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
@@ -27,10 +27,10 @@ import android.text.TextUtils
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.RequiresApi
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME_DEV
+import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME_DEV
 
 /**
  * Finds what a finger touches on Gboard, or Pixelboard, which is built from it, without touch

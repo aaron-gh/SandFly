@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.braille
+package io.github.aaron_gh.sandfly.screenreader.braille
 
 import android.content.Context
-import com.google.android.accessibility.braille.interfaces.ScreenReaderCommands
-import com.google.android.accessibility.talkback.commands.Commands
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderCommands
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 
 /** The commands of the Commands screen, for braille display keys to run. */
 object BrailleDisplayCommands : ScreenReaderCommands {

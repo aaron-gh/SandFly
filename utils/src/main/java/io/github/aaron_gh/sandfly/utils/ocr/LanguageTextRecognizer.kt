@@ -1,14 +1,14 @@
-package com.google.android.accessibility.utils.ocr
+package io.github.aaron_gh.sandfly.utils.ocr
 
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.os.SystemClock
-import com.google.android.accessibility.utils.mlkit.MlKitHelper
-import com.google.android.accessibility.utils.output.LanguageSwitch
+import io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelper
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import com.google.mlkit.common.MlKitException
 import com.google.mlkit.vision.text.Text
 import java.io.Closeable

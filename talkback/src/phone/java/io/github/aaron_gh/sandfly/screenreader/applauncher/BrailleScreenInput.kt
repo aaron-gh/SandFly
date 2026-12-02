@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.applauncher
+package io.github.aaron_gh.sandfly.screenreader.applauncher
 
 import android.accessibilityservice.AccessibilityService
 import android.os.PowerManager
@@ -30,41 +30,41 @@ import android.os.Looper
 import android.util.Size
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.content.ContextCompat
-import com.google.android.accessibility.braille.common.BrailleImeAction
-import com.google.android.accessibility.braille.common.BrailleUserPreferences
-import com.google.android.accessibility.braille.common.BrailleUtils
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides
-import com.google.android.accessibility.braille.common.TouchDots
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code
-import com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter
-import com.google.android.accessibility.braille.interfaces.BrailleWord
-import com.google.android.accessibility.braille.translate.BrailleTranslator
-import com.google.android.accessibility.brailleime.BrailleImeGestureAction
-import com.google.android.accessibility.brailleime.BrailleImeTypingSounds
-import com.google.android.accessibility.brailleime.BrailleInputOptions
-import com.google.android.accessibility.brailleime.HeldOrientationTracker
-import com.google.android.accessibility.brailleime.LayoutOrientator
-import com.google.android.accessibility.brailleime.OrientationMonitor
-import com.google.android.accessibility.brailleime.Utils
-import com.google.android.accessibility.brailleime.input.BrailleInputView
-import com.google.android.accessibility.brailleime.input.DotHoldSwipe
-import com.google.android.accessibility.brailleime.input.DotsOrientation
-import com.google.android.accessibility.brailleime.input.Gesture
-import com.google.android.accessibility.brailleime.input.Swipe
-import com.google.android.accessibility.talkback.ActorState
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.braillecommands.BrailleCommands
-import com.google.android.accessibility.talkback.commands.CommandAssignments
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.accessibility.talkback.handwriting.HandwritingOverlay
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences
+import io.github.aaron_gh.sandfly.braille.common.BrailleUtils
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides
+import io.github.aaron_gh.sandfly.braille.common.TouchDots
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeGestureAction
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeTypingSounds
+import io.github.aaron_gh.sandfly.brailleime.BrailleInputOptions
+import io.github.aaron_gh.sandfly.brailleime.HeldOrientationTracker
+import io.github.aaron_gh.sandfly.brailleime.LayoutOrientator
+import io.github.aaron_gh.sandfly.brailleime.OrientationMonitor
+import io.github.aaron_gh.sandfly.brailleime.Utils
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView
+import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe
+import io.github.aaron_gh.sandfly.brailleime.input.DotsOrientation
+import io.github.aaron_gh.sandfly.brailleime.input.Gesture
+import io.github.aaron_gh.sandfly.brailleime.input.Swipe
+import io.github.aaron_gh.sandfly.screenreader.ActorState
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandAssignments
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingOverlay
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Braille typed on the whole screen, as on the braille keyboard, in one of these modes:

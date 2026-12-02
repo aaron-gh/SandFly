@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.braillecommands.BrailleCommands
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel
+import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 
 /** Finds whether the saved settings assign a command to anything, and takes it off them. */
 object CommandAssignments {

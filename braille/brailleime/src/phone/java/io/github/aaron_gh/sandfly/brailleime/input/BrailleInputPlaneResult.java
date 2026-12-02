@@ -14,16 +14,16 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.input;
+package io.github.aaron_gh.sandfly.brailleime.input;
 
-import static com.google.android.accessibility.brailleime.input.MultitouchResult.TYPE_CALIBRATION_HOLD;
-import static com.google.android.accessibility.brailleime.input.MultitouchResult.TYPE_HOLD;
-import static com.google.android.accessibility.brailleime.input.MultitouchResult.TYPE_HOLD_AND_SWIPE;
-import static com.google.android.accessibility.brailleime.input.MultitouchResult.TYPE_INVALID;
-import static com.google.android.accessibility.brailleime.input.MultitouchResult.TYPE_SWIPE;
-import static com.google.android.accessibility.brailleime.input.MultitouchResult.TYPE_TAP;
+import static io.github.aaron_gh.sandfly.brailleime.input.MultitouchResult.TYPE_CALIBRATION_HOLD;
+import static io.github.aaron_gh.sandfly.brailleime.input.MultitouchResult.TYPE_HOLD;
+import static io.github.aaron_gh.sandfly.brailleime.input.MultitouchResult.TYPE_HOLD_AND_SWIPE;
+import static io.github.aaron_gh.sandfly.brailleime.input.MultitouchResult.TYPE_INVALID;
+import static io.github.aaron_gh.sandfly.brailleime.input.MultitouchResult.TYPE_SWIPE;
+import static io.github.aaron_gh.sandfly.brailleime.input.MultitouchResult.TYPE_TAP;
 
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**

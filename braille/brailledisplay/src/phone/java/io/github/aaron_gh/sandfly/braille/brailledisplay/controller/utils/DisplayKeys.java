@@ -14,21 +14,21 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller.utils;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils;
 
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils.getDotsDescription;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.getDotsDescription;
 
 import android.content.Context;
 import android.content.res.Resources;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.SupportedCommand;
-import com.google.android.accessibility.braille.brltty.BrailleDisplayProperties;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.brltty.BrailleKeyBinding;
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.ScreenReaderCommands;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleKeyBinding;
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderCommands;
 import java.util.ArrayList;
 import java.util.List;
 

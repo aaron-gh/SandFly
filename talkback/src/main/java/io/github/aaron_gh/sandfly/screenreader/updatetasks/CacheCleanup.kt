@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.updatetasks
+package io.github.aaron_gh.sandfly.screenreader.updatetasks
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
-import com.google.android.accessibility.talkback.actor.gemini.local.LiteRtCaches
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LiteRtCaches
 import java.io.File
 
 /**

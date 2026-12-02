@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -44,21 +44,21 @@ import androidx.preference.PreferenceScreen;
 import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.speech.VoiceProfileNames;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
-import com.google.android.accessibility.utils.output.SpeechEqualizer;
-import com.google.android.accessibility.utils.output.VoiceProfiles;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText;
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText;
 
 /**
  * The voice profiles: the one in use, then Backtalk default and each profile in the order the

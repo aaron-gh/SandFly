@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.ocr;
+package io.github.aaron_gh.sandfly.utils.ocr;
 
 import static java.util.Comparator.comparing;
 
@@ -26,10 +26,10 @@ import android.text.TextUtils;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.RectUtils;
-import com.google.android.libraries.accessibility.utils.bitmap.BitmapUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.RectUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.bitmap.BitmapUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.mlkit.vision.text.Text.Element;
 import com.google.mlkit.vision.text.Text.Line;

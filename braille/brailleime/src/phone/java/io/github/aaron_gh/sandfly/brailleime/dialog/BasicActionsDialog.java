@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.dialog;
+package io.github.aaron_gh.sandfly.brailleime.dialog;
 
-import static com.google.android.accessibility.brailleime.SupportedCommand.Category.BASIC;
+import static io.github.aaron_gh.sandfly.brailleime.SupportedCommand.Category.BASIC;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -28,11 +28,11 @@ import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import androidx.annotation.ColorInt;
 import androidx.core.content.res.ResourcesCompat;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.SupportedCommand;
-import com.google.android.accessibility.brailleime.settings.BrailleImeGestureActivity;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.SupportedCommand;
+import io.github.aaron_gh.sandfly.brailleime.settings.BrailleImeGestureActivity;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import com.google.android.material.color.MaterialColors;
 import java.util.function.Function;
 

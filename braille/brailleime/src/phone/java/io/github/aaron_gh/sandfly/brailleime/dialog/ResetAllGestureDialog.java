@@ -1,10 +1,10 @@
-package com.google.android.accessibility.brailleime.dialog;
+package io.github.aaron_gh.sandfly.brailleime.dialog;
 
 import android.app.Dialog;
 import android.content.Context;
 import android.view.ContextThemeWrapper;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 
 /** A dialog to reset all gestures. */
 public class ResetAllGestureDialog extends CommonDialog {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -221,7 +221,7 @@ object ItemPattern {
       if (contains.isNotEmpty() && texts.none { it.contains(contains, ignoreCase = true) }) return false
       val regex = query.optString("matches")
       if (regex.isNotEmpty()) {
-        val pattern = com.google.android.accessibility.talkback.macros.Macros.compilePattern(regex) ?: return false
+        val pattern = io.github.aaron_gh.sandfly.screenreader.macros.Macros.compilePattern(regex) ?: return false
         if (texts.none { pattern.matcher(it).find() }) return false
       }
     }

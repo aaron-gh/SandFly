@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.calls
+package io.github.aaron_gh.sandfly.screenreader.calls
 
-import com.google.android.accessibility.talkback.calls.CallNotices.CALL_TYPE_INCOMING
-import com.google.android.accessibility.talkback.calls.CallNotices.CALL_TYPE_ONGOING
-import com.google.android.accessibility.talkback.calls.CallNotices.CALL_TYPE_SCREENING
+import io.github.aaron_gh.sandfly.screenreader.calls.CallNotices.CALL_TYPE_INCOMING
+import io.github.aaron_gh.sandfly.screenreader.calls.CallNotices.CALL_TYPE_ONGOING
+import io.github.aaron_gh.sandfly.screenreader.calls.CallNotices.CALL_TYPE_SCREENING
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

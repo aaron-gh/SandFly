@@ -14,31 +14,31 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_DOWN;
 import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_LEFT;
 import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_RIGHT;
 import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_UP;
-import static com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL;
-import static com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_DOWN;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_LEFT;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_RIGHT;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_UP;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.getSymbolicName;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_DOWN;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_LEFT;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_RIGHT;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_UP;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.getSymbolicName;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
-import com.google.android.accessibility.utils.traversal.DirectionalTraversalStrategy;
-import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SearchDirection;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SearchDirectionOrUnknown;
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.traversal.DirectionalTraversalStrategy;
+import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirection;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirectionOrUnknown;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.HashSet;
 import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;

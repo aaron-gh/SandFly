@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.input;
+package io.github.aaron_gh.sandfly.brailleime.input;
 
 import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.PointF;
 import android.util.Size;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.brailleime.BrailleImeLog;
-import com.google.android.accessibility.brailleime.BrailleInputOptions;
-import com.google.android.accessibility.brailleime.input.MultitouchHandler.HoldRecognizer;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeLog;
+import io.github.aaron_gh.sandfly.brailleime.BrailleInputOptions;
+import io.github.aaron_gh.sandfly.brailleime.input.MultitouchHandler.HoldRecognizer;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;

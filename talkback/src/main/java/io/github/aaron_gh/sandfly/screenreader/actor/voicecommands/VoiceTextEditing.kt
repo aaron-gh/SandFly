@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.voicecommands
+package io.github.aaron_gh.sandfly.screenreader.actor.voicecommands
 
-import com.google.android.accessibility.talkback.granularediting.Granularity
-import com.google.android.accessibility.talkback.granularediting.TextPieces
+import io.github.aaron_gh.sandfly.screenreader.granularediting.Granularity
+import io.github.aaron_gh.sandfly.screenreader.granularediting.TextPieces
 import java.text.BreakIterator
 import java.util.Locale
 import java.util.regex.Pattern

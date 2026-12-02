@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common.translate
+package io.github.aaron_gh.sandfly.braille.common.translate
 
 import android.text.InputType
-import com.google.android.accessibility.braille.common.translate.SentenceCapitalization.capitalizeFirstLetter
-import com.google.android.accessibility.braille.common.translate.SentenceCapitalization.fieldAllowsCapitalization
-import com.google.android.accessibility.braille.common.translate.SentenceCapitalization.isSentenceStart
+import io.github.aaron_gh.sandfly.braille.common.translate.SentenceCapitalization.capitalizeFirstLetter
+import io.github.aaron_gh.sandfly.braille.common.translate.SentenceCapitalization.fieldAllowsCapitalization
+import io.github.aaron_gh.sandfly.braille.common.translate.SentenceCapitalization.isSentenceStart
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

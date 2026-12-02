@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
-import static com.google.android.accessibility.utils.output.FailoverTextToSpeech.ENGINE_HANG_MS;
-import static com.google.android.accessibility.utils.output.FailoverTextToSpeech.ENGINE_PROBE_WAIT_MS;
+import static io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.ENGINE_HANG_MS;
+import static io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.ENGINE_PROBE_WAIT_MS;
 import static org.junit.Assert.assertEquals;
 
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.UnansweredSpeech;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.UnansweredSpeech;
 import org.junit.Test;
 
 /** Checks when speech that flushes the queue starts its own wait for the engine. */

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.annotation.SuppressLint
 import android.os.Build
@@ -24,15 +24,15 @@ import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.NodeFocusCache
-import com.google.android.accessibility.utils.NodeOverrides
-import com.google.android.accessibility.utils.WebInterfaceUtils
-import com.google.android.accessibility.utils.traversal.NodeCachedBoundsCalculator
-import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
-import com.google.android.accessibility.utils.traversal.ReorderedChildrenIterator
-import com.google.android.accessibility.utils.traversal.TraversalStrategy
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.NodeFocusCache
+import io.github.aaron_gh.sandfly.utils.NodeOverrides
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
+import io.github.aaron_gh.sandfly.utils.traversal.NodeCachedBoundsCalculator
+import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy
+import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.function.LongSupplier
 import java.util.function.Supplier
 

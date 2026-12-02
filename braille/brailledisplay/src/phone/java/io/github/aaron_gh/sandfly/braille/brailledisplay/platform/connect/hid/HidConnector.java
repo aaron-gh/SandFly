@@ -13,16 +13,16 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.hid;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.hid;
 
 import android.accessibilityservice.BrailleDisplayController;
 import android.content.Context;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.FeatureFlagReader;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.Connector;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.D2dConnection;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brltty.BrlttyHidNativeHelper;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.Connector;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.D2dConnection;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brltty.BrlttyHidNativeHelper;
 import java.util.Arrays;
 
 /** Sets up a connection using Hid protocol. */

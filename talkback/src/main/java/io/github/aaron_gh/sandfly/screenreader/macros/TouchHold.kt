@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.graphics.Rect
-import com.google.android.accessibility.talkback.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
 
 /**
  * A touch held on an item, passed through to the app as a double-tap and hold is: for buttons that

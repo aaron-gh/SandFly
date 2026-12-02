@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static com.google.common.primitives.Ints.indexOf;
 
@@ -9,9 +9,9 @@ import android.os.VibrationEffect.Composition;
 import android.os.Vibrator;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.IntPredicate;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.IntPredicate;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.base.Function;
 import java.util.ArrayList;
 import java.util.List;

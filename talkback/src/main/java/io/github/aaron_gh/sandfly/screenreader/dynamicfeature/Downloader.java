@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dynamicfeature;
+package io.github.aaron_gh.sandfly.screenreader.dynamicfeature;
 
 import android.content.Context;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 

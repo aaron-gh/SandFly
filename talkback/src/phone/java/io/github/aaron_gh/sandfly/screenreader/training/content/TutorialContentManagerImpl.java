@@ -1,10 +1,10 @@
-package com.google.android.accessibility.talkback.training.content;
+package io.github.aaron_gh.sandfly.screenreader.training.content;
 
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialContentInterfaceInjector.TutorialContentManager;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector.TutorialContentManager;
 import org.jetbrains.annotations.NotNull;
 
 /** Provides an implementation on adding contents into scrollable view. */

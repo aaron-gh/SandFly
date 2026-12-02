@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.labeling;
+package io.github.aaron_gh.sandfly.utils.labeling;
 
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;

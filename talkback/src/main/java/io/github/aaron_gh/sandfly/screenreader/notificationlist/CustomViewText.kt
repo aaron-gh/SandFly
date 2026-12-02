@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notificationlist
+package io.github.aaron_gh.sandfly.screenreader.notificationlist
 
 import android.content.Context
 import android.service.notification.StatusBarNotification
@@ -22,7 +22,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * The text of a notification's custom layout, for notifications such as Samsung Weather's that put

@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor;
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor;
 
 import static android.accessibilityservice.MagnificationConfig.MAGNIFICATION_MODE_FULLSCREEN;
 import static android.view.accessibility.AccessibilityWindowInfo.TYPE_MAGNIFICATION_OVERLAY;
-import static com.google.android.accessibility.talkback.compositor.MagnificationState.STATE_OFF;
-import static com.google.android.accessibility.talkback.compositor.MagnificationState.STATE_ON;
-import static com.google.android.accessibility.talkback.compositor.MagnificationState.STATE_SCALE_CHANGED;
-import static com.google.android.accessibility.utils.Performance.HINT_SUB_TYPE_MAGNIFICATION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.MagnificationState.STATE_OFF;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.MagnificationState.STATE_ON;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.MagnificationState.STATE_SCALE_CHANGED;
+import static io.github.aaron_gh.sandfly.utils.Performance.HINT_SUB_TYPE_MAGNIFICATION;
 
 import android.accessibilityservice.AccessibilityService.MagnificationController;
 import android.accessibilityservice.AccessibilityService.MagnificationController.OnMagnificationChangedListener;
@@ -35,17 +35,17 @@ import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.compositor.Compositor;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.MagnificationState;
-import com.google.android.accessibility.talkback.compositor.MagnificationState.State;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.Performance;
-import com.google.android.accessibility.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.MagnificationState;
+import io.github.aaron_gh.sandfly.screenreader.compositor.MagnificationState.State;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.Performance;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import java.util.Locale;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

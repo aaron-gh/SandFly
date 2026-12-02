@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.utils.material;
+package io.github.aaron_gh.sandfly.utils.material;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -31,7 +31,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.StyleRes;
-import com.google.android.accessibility.utils.R;
+import io.github.aaron_gh.sandfly.utils.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 

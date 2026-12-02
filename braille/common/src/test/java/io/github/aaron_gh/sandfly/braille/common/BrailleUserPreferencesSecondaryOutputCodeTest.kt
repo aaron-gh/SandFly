@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common
+package io.github.aaron_gh.sandfly.braille.common
 
 import android.content.Context
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

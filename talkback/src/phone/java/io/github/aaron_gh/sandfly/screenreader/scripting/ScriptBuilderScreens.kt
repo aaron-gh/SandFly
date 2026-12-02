@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Context
 import android.os.Bundle
@@ -24,12 +24,12 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.macros.MacroFragment
-import com.google.android.accessibility.talkback.macros.Macros
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.preference.base.GesturePreferenceFragmentCompat
-import com.google.android.accessibility.talkback.scripting.ScriptBuilder.objects
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroFragment
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.GesturePreferenceFragmentCompat
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptBuilder.objects
 import java.io.IOException
 import org.json.JSONArray
 import org.json.JSONObject
@@ -132,7 +132,7 @@ class ScriptBuilderFragment : ScriptBuilderBaseFragment() {
   override fun build(screen: PreferenceGroup) {
     val draft = draft() ?: return
     val context = requireContext()
-    val pro = com.google.android.accessibility.talkback.sandflyai.SandflyAi.features
+    val pro = io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi.features
     ScriptAi.review(context, scriptId)?.let { summary ->
       // A script SandFly Pro wrote, which the person hasn't accepted yet.
       val review = screen.category(R.string.script_ai_review)

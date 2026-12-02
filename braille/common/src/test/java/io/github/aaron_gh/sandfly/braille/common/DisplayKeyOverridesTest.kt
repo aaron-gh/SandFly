@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common
+package io.github.aaron_gh.sandfly.braille.common
 
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides.NONE
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides.backspaceChordKey
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides.chordKey
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides.commandKey
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides.commandTarget
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides.screenReaderTarget
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides.NONE
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides.backspaceChordKey
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides.chordKey
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides.commandKey
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides.commandTarget
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides.screenReaderTarget
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

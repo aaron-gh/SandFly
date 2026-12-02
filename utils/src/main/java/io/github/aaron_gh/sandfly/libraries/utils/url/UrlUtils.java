@@ -1,4 +1,4 @@
-package com.google.android.libraries.accessibility.utils.url;
+package io.github.aaron_gh.sandfly.libraries.utils.url;
 
 import android.content.Context;
 import android.content.Intent;

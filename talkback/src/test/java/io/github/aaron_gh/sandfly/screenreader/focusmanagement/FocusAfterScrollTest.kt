@@ -1,13 +1,13 @@
 /* Copyright 2026 Backtalk contributors. Licensed under the Apache License, Version 2.0. */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.Filter
-import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
-import com.google.android.accessibility.utils.traversal.TraversalStrategy
+import io.github.aaron_gh.sandfly.utils.Filter
+import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

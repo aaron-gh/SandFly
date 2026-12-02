@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku;
+package io.github.aaron_gh.sandfly.screenreader.shizuku;
 
 oneway interface IVolumeKeyCommandListener {
     void perform(String command);

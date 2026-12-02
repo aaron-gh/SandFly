@@ -1,4 +1,4 @@
-package com.google.android.accessibility.material.flags;
+package io.github.aaron_gh.sandfly.material.flags;
 
 /** Flags to control the Material for the OpenSource release mode. */
 public class MaterialFlags {

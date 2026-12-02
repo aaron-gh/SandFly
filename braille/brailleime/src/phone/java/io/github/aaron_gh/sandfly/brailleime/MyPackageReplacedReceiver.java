@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants;
 
 /** Listens to {@link Intent#ACTION_MY_PACKAGE_REPLACED} and takes appropriate action. */
 public class MyPackageReplacedReceiver extends BroadcastReceiver {

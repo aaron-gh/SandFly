@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.PASS_THROUGH_INTERACTION_END;
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.PASS_THROUGH_INTERACTION_START;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value.PASS_THROUGH_INTERACTION_END;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value.PASS_THROUGH_INTERACTION_START;
 
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 
 /** Manages pass-through mode by specific touch explore events. */
 public class PassThroughModeInterpreter implements AccessibilityEventListener {

@@ -14,28 +14,28 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.backup.ItemDirectory
-import com.google.android.accessibility.talkback.backup.ItemDirectoryFragment
-import com.google.android.accessibility.talkback.backup.ItemFileLauncher
-import com.google.android.accessibility.talkback.backup.ItemFiles
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.notifications.NotificationReader
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.talkback.preference.base.KeyboardShortcutDialogPreference
-import com.google.android.accessibility.utils.SettingsUtils
-import com.google.android.accessibility.utils.monitor.ScreenMonitor
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity
-import com.google.android.accessibility.talkback.scripting.DirectoryKind
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectory
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectoryFragment
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.base.KeyboardShortcutDialogPreference
+import io.github.aaron_gh.sandfly.utils.SettingsUtils
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
 
 /**
  * Gestures > Gestures in apps, and Keyboard shortcuts > Keyboard shortcuts in apps: the apps in

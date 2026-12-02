@@ -37,7 +37,7 @@
       android:layout_height="match_parent"
       android:background="@color/divider_color"
       android:focusable="false" />
-  <com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+  <io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
       android:id="@+id/keyword_edit"
       android:layout_width="0dp"
       android:layout_height="match_parent"

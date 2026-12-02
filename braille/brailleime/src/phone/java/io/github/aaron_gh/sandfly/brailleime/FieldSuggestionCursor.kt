@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
 /**
  * Which of the app's autocomplete suggestions for the field the braille keyboard is on. It is kept

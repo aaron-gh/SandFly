@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Recognize swipes before lifting: a one-finger swipe runs once it has moved the gesture confirm
@@ -32,7 +32,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
  *
  * With it off, a swipe still runs before the lift while no back-and-forth or angle gesture that
  * starts in its direction, and no swipe and hold of either, has a command (see
- * [com.google.android.accessibility.utils.gestures.GestureConfiguration.runsBeforeLift]).
+ * [io.github.aaron_gh.sandfly.utils.gestures.GestureConfiguration.runsBeforeLift]).
  *
  * The switch on the Gestures screen is Default's. A gesture profile follows it unless the profile
  * is switched the other way.

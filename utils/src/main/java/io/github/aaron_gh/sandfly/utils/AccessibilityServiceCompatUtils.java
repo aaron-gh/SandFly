@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import android.accessibilityservice.AccessibilityButtonController;
 import android.accessibilityservice.AccessibilityService;
@@ -29,9 +29,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.gestures.GestureManifold;
-import com.google.android.accessibility.utils.gestures.TwoStrokeSwipeIds;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold;
+import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -74,7 +74,7 @@ public class AccessibilityServiceCompatUtils {
     /** The name of the TalkBack Settings Activity. */
     public static final ComponentName SETTINGS_ACTIVITY =
         new ComponentName(
-            ACCESSIBILITY_SUITE_PACKAGE_NAME, "com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity");
+            ACCESSIBILITY_SUITE_PACKAGE_NAME, "io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity");
 
     /** The name of the TalkBack service. */
     public static final ComponentName TALKBACK_SERVICE =
@@ -84,7 +84,7 @@ public class AccessibilityServiceCompatUtils {
     /** The name of the TalkBack service for instrumentation test. */
     public static final ComponentName TALKBACK_SERVICE_FOR_INSTRUMENT_TEST =
         new ComponentName(
-            "com.google.android.accessibility.talkback", PackageManagerUtils.TALKBACK_SERVICE_NAME);
+            "io.github.aaron_gh.sandfly.screenreader", PackageManagerUtils.TALKBACK_SERVICE_NAME);
 
     /** The name of the Braille Ime. */
     public static final ComponentName BRAILLE_KEYBOARD =
@@ -96,19 +96,19 @@ public class AccessibilityServiceCompatUtils {
     public static final ComponentName BRAILLE_KEYBOARD_SETTINGS =
         new ComponentName(
             ACCESSIBILITY_SUITE_PACKAGE_NAME,
-            "com.google.android.accessibility.brailleime.settings.BrailleImePreferencesActivity");
+            "io.github.aaron_gh.sandfly.brailleime.settings.BrailleImePreferencesActivity");
 
     /** The name of the Braille display settings activity. */
     public static final ComponentName BRAILLE_DISPLAY_SETTINGS =
         new ComponentName(
             ACCESSIBILITY_SUITE_PACKAGE_NAME,
-            "com.google.android.accessibility.braille.brailledisplay.settings.BrailleDisplaySettingsActivity");
+            "io.github.aaron_gh.sandfly.braille.brailledisplay.settings.BrailleDisplaySettingsActivity");
 
     /** The name of the TalkBack Training Activity. */
     public static final ComponentName TRAINING_ACTIVITY =
         new ComponentName(
             ACCESSIBILITY_SUITE_PACKAGE_NAME,
-            "com.google.android.accessibility.talkback.trainingcommon.TrainingActivity");
+            "io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity");
   }
 
   /** Returns root node of the Application window. */

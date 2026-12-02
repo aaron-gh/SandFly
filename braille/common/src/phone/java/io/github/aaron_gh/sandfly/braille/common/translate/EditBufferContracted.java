@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
-import static com.google.android.accessibility.braille.common.ImeConnection.AnnounceType.NORMAL;
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils.PASSWORD_BULLET;
-import static com.google.android.accessibility.braille.common.translate.EditBufferUtils.NO_CURSOR;
+import static io.github.aaron_gh.sandfly.braille.common.ImeConnection.AnnounceType.NORMAL;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.PASSWORD_BULLET;
+import static io.github.aaron_gh.sandfly.braille.common.translate.EditBufferUtils.NO_CURSOR;
 import static com.google.common.base.Strings.nullToEmpty;
 
 import android.content.Context;
@@ -28,14 +28,14 @@ import android.view.KeyEvent;
 import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
-import com.google.android.accessibility.braille.common.BrailleCommonUtils;
-import com.google.android.accessibility.braille.common.ImeConnection;
-import com.google.android.accessibility.braille.common.R;
-import com.google.android.accessibility.braille.common.TalkBackSpeaker;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.accessibility.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
+import io.github.aaron_gh.sandfly.braille.common.R;
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import java.nio.ByteBuffer;

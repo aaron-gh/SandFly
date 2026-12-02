@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils
+package io.github.aaron_gh.sandfly.utils
 
-import com.google.android.accessibility.utils.ScreenOnKeeper.Companion.HIDE_DELAY_MS
+import io.github.aaron_gh.sandfly.utils.ScreenOnKeeper.Companion.HIDE_DELAY_MS
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

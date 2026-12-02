@@ -11,27 +11,27 @@
         {
           "subtitle" : "@string/tutorial_lesson_1_page1_subtitle",
           "description" : "@string/tutorial_lesson_1_page1_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.Lesson1Part1Exercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.Lesson1Part1Exercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_1_page2_subtitle",
           "description" : "@string/tutorial_lesson_1_page2_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.Lesson1Part2Exercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.Lesson1Part2Exercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_1_page3_subtitle",
           "description" : "@string/tutorial_lesson_1_page3_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.Lesson1Part3Exercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.Lesson1Part3Exercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_1_page4_subtitle",
           "description" : "@string/tutorial_lesson_1_page4_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.GridItemExercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.GridItemExercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_1_practice_title",
           "description" : "@string/tutorial_lesson_1_practice_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.GridItemExercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.GridItemExercise"
         }
       ]
     },
@@ -45,12 +45,12 @@
         {
           "subtitle" : "@string/tutorial_lesson_2_page1_subtitle",
           "description" : "@string/tutorial_lesson_2_page1_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.ListItemExercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.ListItemExercise"
         },
         {
           "description" : "@string/tutorial_lesson_2_practice_description",
           "subtitle" : "@string/tutorial_lesson_2_practice_title",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.ListItemExercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.ListItemExercise"
         }
       ]
     },
@@ -64,12 +64,12 @@
         {
           "subtitle" : "@string/tutorial_lesson_3_page1_subtitle",
           "description" : "@string/tutorial_lesson_3_page1_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.Lesson3Part1Exercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.Lesson3Part1Exercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_3_practice_title",
           "description" : "@string/tutorial_lesson_3_practice_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.Lesson3PracticeExercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.Lesson3PracticeExercise"
         }
       ]
     },
@@ -83,17 +83,17 @@
         {
           "subtitle" : "@string/tutorial_lesson_4_page1_subtitle",
           "description" : "@string/tutorial_lesson_4_page1_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.Lesson4Part1Exercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.Lesson4Part1Exercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_4_page2_subtitle",
           "description" : "@string/tutorial_lesson_4_page2_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.Lesson4Part2Exercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.Lesson4Part2Exercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_4_practice_title",
           "description" : "@string/tutorial_lesson_4_practice_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.Lesson4Part2Exercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.Lesson4Part2Exercise"
         }
       ]
     },
@@ -107,22 +107,22 @@
         {
           "subtitle" : "@string/tutorial_lesson_5_page1_subtitle",
           "description" : "@string/tutorial_lesson_5_page1_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.EditTextExercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.EditTextExercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_5_page2_subtitle",
           "description" : "@string/tutorial_lesson_5_page2_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.EditTextExercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.EditTextExercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_5_page3_subtitle",
           "description" : "@string/tutorial_lesson_5_page3_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.Lesson5Part3Exercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.Lesson5Part3Exercise"
         },
         {
           "subtitle" : "@string/tutorial_lesson_5_practice_title",
           "description" : "@string/tutorial_lesson_5_practice_description",
-          "exercise" : "com.google.android.accessibility.talkback.tutorial.exercise.EditTextExercise"
+          "exercise" : "io.github.aaron_gh.sandfly.screenreader.tutorial.exercise.EditTextExercise"
         }
       ]
     }

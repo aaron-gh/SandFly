@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 import android.content.Context;
 import android.view.View;
@@ -26,9 +26,9 @@ import java.lang.annotation.RetentionPolicy;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialContentInterfaceInjector;
-import com.google.android.accessibility.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.google.android.libraries.accessibility.utils.screencapture;
+package io.github.aaron_gh.sandfly.libraries.utils.screencapture;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -6,8 +6,8 @@ import android.media.projection.MediaProjectionManager;
 import android.os.Bundle;
 import android.os.Parcelable;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
-import com.google.android.libraries.accessibility.utils.screencapture.ScreenCaptureController.ScreenshotAuthorizationReceiver;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.screencapture.ScreenCaptureController.ScreenshotAuthorizationReceiver;
 
 /**
  * Short-lived proxy activity without UI for launching {@link MediaProjectionManager}'s user consent

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.os.Bundle
 import android.text.InputType
@@ -22,17 +22,17 @@ import android.view.View
 import android.widget.Toast
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.account.AccountDialogs
-import com.google.android.accessibility.talkback.account.SandflyAccount
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.scripting.DirectoryItem
-import com.google.android.accessibility.talkback.scripting.DirectoryKind
-import com.google.android.accessibility.talkback.scripting.DirectoryNotificationsFragment
-import com.google.android.accessibility.talkback.scripting.DirectoryReviews
-import com.google.android.accessibility.talkback.scripting.DirectoryUploadsFragment
-import com.google.android.accessibility.talkback.scripting.SandflyDirectory
-import com.google.android.accessibility.talkback.scripting.openReviews
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
+import io.github.aaron_gh.sandfly.screenreader.account.SandflyAccount
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryItem
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryNotificationsFragment
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryReviews
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryUploadsFragment
+import io.github.aaron_gh.sandfly.screenreader.scripting.SandflyDirectory
+import io.github.aaron_gh.sandfly.screenreader.scripting.openReviews
 import java.util.concurrent.Executors
 
 /**

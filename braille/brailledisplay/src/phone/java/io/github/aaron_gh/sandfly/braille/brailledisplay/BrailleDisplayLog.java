@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay;
+package io.github.aaron_gh.sandfly.braille.brailledisplay;
 
-import com.google.android.accessibility.braille.common.BrailleLog;
-import com.google.android.accessibility.utils.BuildConfig;
+import io.github.aaron_gh.sandfly.braille.common.BrailleLog;
+import io.github.aaron_gh.sandfly.utils.BuildConfig;
 
 /** Log handler which unifies logging under a single, BrailleDisplay-specific tag. */
 public final class BrailleDisplayLog {

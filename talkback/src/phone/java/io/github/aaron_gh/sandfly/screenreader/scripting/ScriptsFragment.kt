@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.net.Uri
 import android.os.Bundle
@@ -22,7 +22,7 @@ import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 import java.io.File
 import java.io.IOException
 
@@ -71,7 +71,7 @@ class ScriptsFragment : ScriptInstallFragment() {
     screen.action(getString(R.string.script_code_new)) {
       startActivity(ScriptCodeActivity.newScriptIntent(requireContext()))
     }
-    com.google.android.accessibility.talkback.sandflyai.SandflyAi.features?.let { pro ->
+    io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi.features?.let { pro ->
       screen.action(getString(R.string.script_ai_build)) { pro.buildScript(requireContext(), null) }
     }
     screen.action(getString(R.string.script_import), getString(R.string.script_import_summary)) {

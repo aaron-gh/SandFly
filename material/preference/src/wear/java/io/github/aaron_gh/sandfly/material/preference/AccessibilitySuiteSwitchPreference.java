@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.material.preference;
+package io.github.aaron_gh.sandfly.material.preference;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import com.google.android.accessibility.material.preference.compose.ComposeSwitchPreference;
+import io.github.aaron_gh.sandfly.material.preference.compose.ComposeSwitchPreference;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** The class is used to inherit the {@link ComposeSwitchPreference} for the wear platform. */

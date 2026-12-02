@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.audio
+package io.github.aaron_gh.sandfly.screenreader.audio
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
  * The Bluetooth, wired and USB outputs, such as a Bluetooth speaker, that move Backtalk's audio to

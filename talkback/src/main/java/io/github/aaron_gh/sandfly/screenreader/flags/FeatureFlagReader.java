@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.flags;
+package io.github.aaron_gh.sandfly.screenreader.flags;
 
 import android.content.Context;
-import com.google.android.accessibility.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 
 /**
  * Reader class for flags of experimental feature.

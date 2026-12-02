@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement.record;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.record;
 
-import static com.google.android.accessibility.talkback.focusmanagement.record.NodeDescription.OUT_OF_RANGE;
-import static com.google.android.accessibility.talkback.focusmanagement.record.NodeDescription.UNDEFINED_INDEX;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.NodeDescription.OUT_OF_RANGE;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.NodeDescription.UNDEFINED_INDEX;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD;
 import static java.util.Comparator.comparingInt;
 
 import android.graphics.Rect;
@@ -28,23 +28,23 @@ import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat;
-import com.google.android.accessibility.talkback.focusmanagement.WindowNodePrefetcher;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.ConcurrentNodeQueries;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.DiagnosticOverlayUtils;
-import com.google.android.accessibility.utils.Filter;
-import com.google.android.accessibility.utils.FocusFinder;
-import com.google.android.accessibility.utils.LogDepth;
-import com.google.android.accessibility.utils.PackageManagerUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.compat.CompatUtils;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy;
-import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy;
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WindowNodePrefetcher;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils;
+import io.github.aaron_gh.sandfly.utils.Filter;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.LogDepth;
+import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.compat.CompatUtils;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
+import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.auto.value.AutoValue;
 import com.google.errorprone.annotations.FormatMethod;
 import com.google.errorprone.annotations.FormatString;

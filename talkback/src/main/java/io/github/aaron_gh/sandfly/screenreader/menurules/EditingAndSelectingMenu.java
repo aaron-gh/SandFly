@@ -14,40 +14,40 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.menurules;
+package io.github.aaron_gh.sandfly.screenreader.menurules;
 
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.COPY;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.CURSOR_TO_BEGINNING;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.CURSOR_TO_END;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.CUT;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.END_SELECT;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.PASTE;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.SELECT_ALL;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.START_SELECT;
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.MENU_TYPE_EDIT_OPTIONS;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.COPY;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.CURSOR_TO_BEGINNING;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.CURSOR_TO_END;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.CUT;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.END_SELECT;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.PASTE;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.SELECT_ALL;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.START_SELECT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.MENU_TYPE_EDIT_OPTIONS;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
 import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuItem;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.granularediting.GranularEditing;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.contextmenu.AbstractOnContextMenuItemClickListener;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenu;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
-import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem.DeferredType;
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.AbstractOnContextMenuItemClickListener;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem.DeferredType;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role;
 import java.util.ArrayList;
 import java.util.List;
 

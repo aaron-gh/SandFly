@@ -13,16 +13,16 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
-import static com.google.android.accessibility.utils.StringBuilderUtils.DEFAULT_BREAKING_SEPARATOR;
-import static com.google.android.accessibility.utils.StringBuilderUtils.DEFAULT_SEPARATOR;
-import static com.google.android.accessibility.utils.output.TextFormattingUtils.OPTION_BOLD;
-import static com.google.android.accessibility.utils.output.TextFormattingUtils.OPTION_FONT_COLOR_HEX;
-import static com.google.android.accessibility.utils.output.TextFormattingUtils.OPTION_FONT_COLOR_NAME;
-import static com.google.android.accessibility.utils.output.TextFormattingUtils.OPTION_FONT_FAMILY;
-import static com.google.android.accessibility.utils.output.TextFormattingUtils.OPTION_FONT_SIZE;
-import static com.google.android.accessibility.utils.output.TextFormattingUtils.OPTION_ITALIC;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.DEFAULT_BREAKING_SEPARATOR;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.DEFAULT_SEPARATOR;
+import static io.github.aaron_gh.sandfly.utils.output.TextFormattingUtils.OPTION_BOLD;
+import static io.github.aaron_gh.sandfly.utils.output.TextFormattingUtils.OPTION_FONT_COLOR_HEX;
+import static io.github.aaron_gh.sandfly.utils.output.TextFormattingUtils.OPTION_FONT_COLOR_NAME;
+import static io.github.aaron_gh.sandfly.utils.output.TextFormattingUtils.OPTION_FONT_FAMILY;
+import static io.github.aaron_gh.sandfly.utils.output.TextFormattingUtils.OPTION_FONT_SIZE;
+import static io.github.aaron_gh.sandfly.utils.output.TextFormattingUtils.OPTION_ITALIC;
 
 import android.content.Context;
 import android.graphics.Typeface;
@@ -43,12 +43,12 @@ import android.util.Pair;
 import android.util.TypedValue;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.utils.R;
-import com.google.android.accessibility.utils.SpannableUtils;
-import com.google.android.accessibility.utils.SpannableUtils.SourceTextSpan;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.output.SpeechControllerImpl.InlineFormattingHistory;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils.SourceTextSpan;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl.InlineFormattingHistory;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import java.util.ArrayList;

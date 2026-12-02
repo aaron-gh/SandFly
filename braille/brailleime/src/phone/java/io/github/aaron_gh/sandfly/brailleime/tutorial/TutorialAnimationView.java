@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.tutorial;
+package io.github.aaron_gh.sandfly.brailleime.tutorial;
 
 import static android.view.animation.Animation.INFINITE;
 
@@ -36,11 +36,11 @@ import android.view.animation.Animation;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.annotation.ColorInt;
-import com.google.android.accessibility.braille.common.BrailleUtils;
-import com.google.android.accessibility.brailleime.BrailleIme.OrientationSensitive;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.tutorial.TutorialAnimationView.CanvasView.Painter;
-import com.google.android.accessibility.brailleime.tutorial.TutorialAnimationView.SwipeAnimation.Direction;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUtils;
+import io.github.aaron_gh.sandfly.brailleime.BrailleIme.OrientationSensitive;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialAnimationView.CanvasView.Painter;
+import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialAnimationView.SwipeAnimation.Direction;
 import java.util.ArrayList;
 import java.util.List;
 

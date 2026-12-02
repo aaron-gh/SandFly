@@ -1,15 +1,15 @@
-package com.google.android.accessibility.talkback.actor.gemini.progress;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress;
 
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressToneProvider.InfiniteIterator;
-import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressToneProvider.Tone;
-import com.google.android.accessibility.utils.Consumer;
-import com.google.android.accessibility.utils.Supplier;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressToneProvider.InfiniteIterator;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressToneProvider.Tone;
+import io.github.aaron_gh.sandfly.utils.Consumer;
+import io.github.aaron_gh.sandfly.utils.Supplier;
 
 /** Schedules and sequences playing a sequence of earcons to indicate loading progress */
 public class ProgressTonePlayer {

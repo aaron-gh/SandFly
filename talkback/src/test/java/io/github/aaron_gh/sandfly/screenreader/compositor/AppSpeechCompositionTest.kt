@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor
+package io.github.aaron_gh.sandfly.screenreader.compositor
 
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter.Source
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter.Source
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

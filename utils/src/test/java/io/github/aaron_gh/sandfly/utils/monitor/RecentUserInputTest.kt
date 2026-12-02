@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.monitor
+package io.github.aaron_gh.sandfly.utils.monitor
 
 import android.os.SystemClock
 import java.time.Duration

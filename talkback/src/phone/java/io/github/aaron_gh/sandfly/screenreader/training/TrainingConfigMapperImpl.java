@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
-import static com.google.android.accessibility.talkback.training.OnboardingConfigs.getTalkBackOnBoardingForSettings;
-import static com.google.android.accessibility.talkback.training.OnboardingConfigs.getTalkBackOnBoardingForUpdated;
+import static io.github.aaron_gh.sandfly.screenreader.training.OnboardingConfigs.getTalkBackOnBoardingForSettings;
+import static io.github.aaron_gh.sandfly.screenreader.training.OnboardingConfigs.getTalkBackOnBoardingForUpdated;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivityInterfaceInjector.TrainingConfigMapper;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingConfig;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingConfig.TrainingId;
-import com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.VendorConfigReader;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.TrainingConfigMapper;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.VendorConfigReader;
 
 /** The implementation of {@link TrainingConfigMapper} for handset platform. */
 public final class TrainingConfigMapperImpl implements TrainingConfigMapper {

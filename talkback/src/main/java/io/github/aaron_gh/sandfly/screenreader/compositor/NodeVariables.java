@@ -14,27 +14,27 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.ENUM_LIVE_REGION;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.ENUM_RANGE_INFO_TYPE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.ENUM_ROLE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.ENUM_WINDOW_TYPE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.RANGE_INFO_UNDEFINED;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.ENUM_LIVE_REGION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.ENUM_RANGE_INFO_TYPE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.ENUM_ROLE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.ENUM_WINDOW_TYPE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.RANGE_INFO_UNDEFINED;
 
 import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat;
-import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree;
-import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree.VariableDelegate;
-import com.google.android.accessibility.talkback.compositor.roledescription.EditTextDescription;
-import com.google.android.accessibility.talkback.imagecaption.ImageContents;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.WebInterfaceUtils;
-import com.google.android.accessibility.utils.traversal.ReorderedChildrenIterator;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree;
+import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree.VariableDelegate;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.EditTextDescription;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Locale;

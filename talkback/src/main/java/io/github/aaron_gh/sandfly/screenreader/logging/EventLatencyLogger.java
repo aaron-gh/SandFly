@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.logging;
+package io.github.aaron_gh.sandfly.screenreader.logging;
 
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED;
@@ -24,12 +24,12 @@ import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_TEXT_TRAVE
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
-import com.google.android.accessibility.talkback.PrimesController;
-import com.google.android.accessibility.utils.LatencyTracker;
-import com.google.android.accessibility.utils.Performance.EventData;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.FailoverTtsListener;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.UtteranceInfoCombo;
-import com.google.android.libraries.accessibility.utils.concurrent.HandlerExecutor;
+import io.github.aaron_gh.sandfly.screenreader.PrimesController;
+import io.github.aaron_gh.sandfly.utils.LatencyTracker;
+import io.github.aaron_gh.sandfly.utils.Performance.EventData;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.FailoverTtsListener;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.UtteranceInfoCombo;
+import io.github.aaron_gh.sandfly.libraries.utils.concurrent.HandlerExecutor;
 import java.util.concurrent.Executor;
 
 /** Logs the event-based latency via {@link PrimesController}. */

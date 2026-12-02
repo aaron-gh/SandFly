@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.update
+package io.github.aaron_gh.sandfly.screenreader.update
 
 import android.content.Context
 import android.net.ConnectivityManager
@@ -22,7 +22,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import androidx.annotation.WorkerThread
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 

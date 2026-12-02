@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.common;
+package io.github.aaron_gh.sandfly.braille.common;
 
 import android.content.res.Resources;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.braille.interfaces.ImeAction;
+import io.github.aaron_gh.sandfly.braille.interfaces.ImeAction;
 
 /** Braille keyboard actions. */
 public enum BrailleImeAction implements ImeAction {

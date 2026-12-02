@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.external;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external;
 
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.accessibility.utils.DeprecatedApiNames;
+import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames;
 
 /**
  * Asks the user, with a warning, whether an app may be a braille display. The notification that

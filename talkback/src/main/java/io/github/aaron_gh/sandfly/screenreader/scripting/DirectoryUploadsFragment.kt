@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.os.Bundle
 import android.view.View
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.account.AccountDialogs
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 
 /** What the account signed in uploaded. Choosing an upload offers its reviews, or to delete it. */
 class DirectoryUploadsFragment : NotificationCodeFragment(R.string.directory_your_uploads) {

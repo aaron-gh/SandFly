@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.translate;
+package io.github.aaron_gh.sandfly.braille.translate;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
@@ -26,7 +26,7 @@ import com.google.common.base.Ascii;
  * <p>Every implementation has an implicit {@code name} associated with it, which is simply the
  * unqualified (simple) name of the implementation class. In order for the implementation class to
  * be found at runtime, its fully-qualified package name must be of the following form:
- * com.google.android.accessibility.brailleime.translate.name.Name where {@code name} is the lower
+ * io.github.aaron_gh.sandfly.brailleime.translate.name.Name where {@code name} is the lower
  * case of {@code Name}.
  */
 public interface TranslatorFactory {

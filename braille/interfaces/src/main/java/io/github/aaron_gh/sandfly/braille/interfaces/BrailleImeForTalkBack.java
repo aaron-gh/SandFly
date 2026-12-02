@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.interfaces;
+package io.github.aaron_gh.sandfly.braille.interfaces;
 
-import com.google.android.accessibility.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 
 /** Allows TalkBack to signal to BrailleIme. */
 public interface BrailleImeForTalkBack {

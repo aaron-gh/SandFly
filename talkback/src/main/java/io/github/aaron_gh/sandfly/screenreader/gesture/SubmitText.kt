@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityService
 import android.content.res.Resources
@@ -6,7 +6,7 @@ import android.os.Build
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.braille.SendButtonFinder
+import io.github.aaron_gh.sandfly.screenreader.braille.SendButtonFinder
 
 /**
  * Sends the text in the edit box with input focus for the Submit text command: presses the app's

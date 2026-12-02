@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor
+package io.github.aaron_gh.sandfly.screenreader.actor
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat.RANGE_TYPE_FLOAT
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat.RANGE_TYPE_INT
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat.RANGE_TYPE_PERCENT
-import com.google.android.accessibility.talkback.actor.SliderSteps.STEP_APP
-import com.google.android.accessibility.talkback.actor.SliderSteps.STEP_PERCENT
-import com.google.android.accessibility.talkback.actor.SliderSteps.STEP_SMALLEST
+import io.github.aaron_gh.sandfly.screenreader.actor.SliderSteps.STEP_APP
+import io.github.aaron_gh.sandfly.screenreader.actor.SliderSteps.STEP_PERCENT
+import io.github.aaron_gh.sandfly.screenreader.actor.SliderSteps.STEP_SMALLEST
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals

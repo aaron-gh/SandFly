@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.wallpaper
+package io.github.aaron_gh.sandfly.screenreader.wallpaper
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -23,8 +23,8 @@ import android.util.AttributeSet
 import android.view.View
 import android.widget.TextView
 import androidx.preference.PreferenceViewHolder
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /** Opens Android's screen for setting SandFly as the wallpaper, and says whether it is. */
 class SandFlyWallpaperPreference

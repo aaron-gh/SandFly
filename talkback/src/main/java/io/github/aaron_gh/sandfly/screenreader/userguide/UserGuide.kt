@@ -14,21 +14,21 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.userguide
+package io.github.aaron_gh.sandfly.screenreader.userguide
 
 import android.content.Context
 import android.content.res.Configuration
 import android.text.TextUtils
 import android.view.View
 import androidx.annotation.WorkerThread
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.keyboard.KeyComboManager
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel
-import com.google.android.accessibility.talkback.keyboard.Keymap
-import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
+import io.github.aaron_gh.sandfly.screenreader.keyboard.Keymap
+import io.github.aaron_gh.sandfly.screenreader.keyboard.NewKeyComboModel
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 import java.io.FileNotFoundException
 import java.util.Locale
 import org.xmlpull.v1.XmlPullParser

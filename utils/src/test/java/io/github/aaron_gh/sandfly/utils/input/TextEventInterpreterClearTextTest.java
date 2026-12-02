@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.input;
+package io.github.aaron_gh.sandfly.utils.input;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -25,9 +25,9 @@ import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.EditText;
-import com.google.android.accessibility.utils.monitor.InputModeTracker;
-import com.google.android.accessibility.utils.output.ActorStateProvider;
-import com.google.android.accessibility.utils.output.EditTextActionHistory;
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker;
+import io.github.aaron_gh.sandfly.utils.output.ActorStateProvider;
+import io.github.aaron_gh.sandfly.utils.output.EditTextActionHistory;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.Before;

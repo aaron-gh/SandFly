@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.actor.gemini.local.LiteRtLmLocalLlm
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LiteRtLmLocalLlm
 
 /** Keep recognition models loaded: how long Whisper and the on-device model stay in memory. */
 object ModelRetention {

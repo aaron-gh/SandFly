@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
 
 /** Digests events from screen reader and phone */
 interface EventConsumer {

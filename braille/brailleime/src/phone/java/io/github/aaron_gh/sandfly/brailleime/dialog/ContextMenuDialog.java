@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.dialog;
+package io.github.aaron_gh.sandfly.brailleime.dialog;
 
 import android.app.Dialog;
 import android.app.KeyguardManager;
@@ -29,13 +29,13 @@ import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.brailleime.BrailleIme;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.Utils;
-import com.google.android.accessibility.brailleime.analytics.BrailleImeAnalytics;
-import com.google.android.accessibility.brailleime.analytics.BrailleImeAnalytics.ContextMenuSelections;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.brailleime.BrailleIme;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
+import io.github.aaron_gh.sandfly.brailleime.analytics.BrailleImeAnalytics;
+import io.github.aaron_gh.sandfly.brailleime.analytics.BrailleImeAnalytics.ContextMenuSelections;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.List;

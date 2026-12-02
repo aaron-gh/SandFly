@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference
+package io.github.aaron_gh.sandfly.screenreader.preference
 
 import android.content.Intent
 import android.os.Looper
-import com.google.android.accessibility.talkback.preference.base.SelectorMenuFragment
-import com.google.android.accessibility.talkback.preference.base.TalkBackPreferenceFragment
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.R
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SelectorMenuFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackPreferenceFragment
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame

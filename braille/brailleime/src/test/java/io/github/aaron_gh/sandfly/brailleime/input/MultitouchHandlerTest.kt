@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.input
+package io.github.aaron_gh.sandfly.brailleime.input
 
 import android.os.SystemClock
 import android.view.MotionEvent

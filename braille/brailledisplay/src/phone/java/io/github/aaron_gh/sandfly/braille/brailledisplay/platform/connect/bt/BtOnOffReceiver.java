@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.bt;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.bt;
 
 import android.bluetooth.BluetoothAdapter;
 import android.content.Context;
 import android.os.Bundle;
-import com.google.android.accessibility.braille.common.lib.ActionReceiver;
+import io.github.aaron_gh.sandfly.braille.common.lib.ActionReceiver;
 
 /** A BroadcastReceiver that listens for the turning on and off this device's bluetooth radio. */
 public class BtOnOffReceiver extends ActionReceiver<BtOnOffReceiver, BtOnOffReceiver.Callback> {

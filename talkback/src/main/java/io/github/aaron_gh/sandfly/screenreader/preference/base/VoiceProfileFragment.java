@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -31,20 +31,20 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SeekBarPreference;
-import com.google.android.accessibility.material.preference.AccessibilitySeekBarPreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.SpeechRateAndPitchActor;
-import com.google.android.accessibility.talkback.speech.VoiceProfileNames;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
-import com.google.android.accessibility.utils.output.VoiceProfileSample;
-import com.google.android.accessibility.utils.output.VoiceProfiles;
-import com.google.android.accessibility.utils.output.VoiceProfiles.VoiceProfile;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
+import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfileSample;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;

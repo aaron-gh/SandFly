@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller.wrapping;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping;
 
 /**
  * A simple wrap strategy in which lines are split by character if they are too long to fit on a

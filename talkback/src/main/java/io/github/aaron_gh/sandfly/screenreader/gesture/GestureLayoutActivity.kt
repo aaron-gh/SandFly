@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.app.Activity
 import android.content.Context
@@ -22,8 +22,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.core.content.IntentCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * The dialog shown the first time SandFly starts, which chooses the gesture layout: SandFly's

@@ -2,37 +2,37 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:key="@string/pref_category_manage_focus_indicator_key">
 
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:key="@string/pref_show_focus_indicator_key"
       android:title="@string/title_pref_show_focus_indicator"
       android:defaultValue="@bool/pref_show_focus_indicator_default"
       android:persistent="true" />
 
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:key="@string/pref_thick_border_key"
       android:title="@string/title_pref_thick_border"
       android:dependency="@string/pref_show_focus_indicator_key"
       android:persistent="true" />
 
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="@string/pref_border_color_category_key"
       android:title="@string/title_pref_category_border_color"
       android:dependency="@string/pref_show_focus_indicator_key">
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
       android:title="@string/title_pref_default_color" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/title_pref_red" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/title_pref_orange" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/title_pref_yellow" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/title_pref_green" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/title_pref_blue" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/title_pref_grey" />
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
 
 
 </PreferenceScreen>

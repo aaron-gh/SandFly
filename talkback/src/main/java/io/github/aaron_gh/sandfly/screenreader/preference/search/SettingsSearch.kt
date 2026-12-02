@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.search
+package io.github.aaron_gh.sandfly.screenreader.preference.search
 
 import android.content.Intent
 import android.os.Bundle
@@ -35,13 +35,13 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.TalkBackSubSettings
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.Normalizer
 import java.util.Locale

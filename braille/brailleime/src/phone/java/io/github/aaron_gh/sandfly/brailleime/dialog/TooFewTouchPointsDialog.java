@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.dialog;
+package io.github.aaron_gh.sandfly.brailleime.dialog;
 
 import android.app.Dialog;
 import android.content.Context;
 import androidx.appcompat.app.AlertDialog;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.utils.KeyboardUtils;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 
 /** An error dialog which shows when the device supports too few touch points. */
 public class TooFewTouchPointsDialog extends ViewAttachedDialog {

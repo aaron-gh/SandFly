@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.content
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content
 
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_LEFT
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_RIGHT
 import android.content.Context
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.GestureHints
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

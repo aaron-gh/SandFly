@@ -1,7 +1,7 @@
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.DiagnosticOverlayUtils.DiagnosticType;
+import io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.DiagnosticType;
 
 /** Interface for appending logs to controller */
 public interface DiagnosticOverlayController {

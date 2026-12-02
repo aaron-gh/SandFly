@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.content.ComponentName
 import android.content.Context
@@ -26,8 +26,8 @@ import android.media.session.PlaybackState
 import android.util.Log
 import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.notificationlist.NotificationListService
-import com.google.android.accessibility.talkback.report.VolumeKeyLog
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog
 
 /**
  * Changes the volume for a volume key press kept from Android, as Android does for the key.
@@ -99,7 +99,7 @@ class VolumeKeyVolume(private val context: Context) {
     val manager = sessionManager ?: return null
     val sessions =
       try {
-        manager.getActiveSessions(ComponentName(context, NotificationListService::class.java))
+        manager.getActiveSessions(ComponentName(context, NotificationListService.COMPONENT_CLASS))
       } catch (e: SecurityException) {
         // Notification access is off.
         return null

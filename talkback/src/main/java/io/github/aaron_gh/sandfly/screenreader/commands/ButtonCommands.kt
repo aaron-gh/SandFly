@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
@@ -25,7 +25,7 @@ import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
  * Activate confirm button and Activate cancel button: find a button on the screen whose label is

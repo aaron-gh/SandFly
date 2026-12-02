@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dynamicfeature;
+package io.github.aaron_gh.sandfly.screenreader.dynamicfeature;
 
 import android.content.Context;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionConstants.DownloadDialogResources;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionConstants.ImageCaptionPreferenceKeys;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionConstants.UninstallDialogResources;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType;
-import com.google.android.accessibility.talkback.imagecaption.Request.ErrorCode;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.DownloadDialogResources;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.ImageCaptionPreferenceKeys;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.UninstallDialogResources;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.Request.ErrorCode;
 import com.google.common.collect.ImmutableList;
 
 /** Shows a confirmation dialog to guide users through the download of a module dynamically. */

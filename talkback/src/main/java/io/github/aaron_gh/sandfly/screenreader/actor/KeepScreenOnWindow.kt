@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor
+package io.github.aaron_gh.sandfly.screenreader.actor
 
 import android.content.Context
 import android.graphics.PixelFormat
@@ -22,12 +22,12 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
-import com.google.android.accessibility.utils.ScreenOnKeeper
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.ScreenOnKeeper
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * A transparent one-pixel window with FLAG_KEEP_SCREEN_ON, shown while
- * [com.google.android.accessibility.utils.KeepScreenOn] keeps the screen on.
+ * [io.github.aaron_gh.sandfly.utils.KeepScreenOn] keeps the screen on.
  *
  * It takes no touches and no focus. Android leaves windows that take no touches out of the
  * accessibility window list, so no screen reader moves into it; its view is also hidden from

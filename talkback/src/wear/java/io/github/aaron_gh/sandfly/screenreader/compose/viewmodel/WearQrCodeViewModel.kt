@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.compose.viewmodel
+package io.github.aaron_gh.sandfly.screenreader.compose.viewmodel
 
 import android.graphics.Bitmap
 import android.util.Log
@@ -6,7 +6,7 @@ import android.util.Patterns
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.google.android.accessibility.talkback.utils.QrCodeGenerator
+import io.github.aaron_gh.sandfly.screenreader.utils.QrCodeGenerator
 import com.google.zxing.WriterException
 
 /** A ViewModel that holds the info of a qr code page. */

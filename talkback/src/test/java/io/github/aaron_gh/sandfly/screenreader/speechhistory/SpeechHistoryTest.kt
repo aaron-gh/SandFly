@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechhistory
+package io.github.aaron_gh.sandfly.screenreader.speechhistory
 
 import android.view.accessibility.AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
 import android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED
 import android.view.accessibility.AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED
-import com.google.android.accessibility.utils.output.SpeechHistory
+import io.github.aaron_gh.sandfly.utils.output.SpeechHistory
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

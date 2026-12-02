@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static com.google.android.accessibility.talkback.preference.base.GestureListPreference.TYPE_ACTION_ITEM;
-import static com.google.android.accessibility.talkback.preference.base.GestureListPreference.TYPE_TITLE;
+import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_ACTION_ITEM;
+import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_TITLE;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -37,19 +37,19 @@ import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceClickListener;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.gesture.AppShortcutActions;
-import com.google.android.accessibility.talkback.preference.base.GestureListPreference.ActionItem;
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
-import com.google.android.accessibility.talkback.scripting.ScriptRuntime;
-import com.google.android.accessibility.talkback.trainer.GestureTrainerActivity;
-import com.google.android.accessibility.talkback.trainer.TrainerExercises;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.ActionItem;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptRuntime;
+import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerActivity;
+import io.github.aaron_gh.sandfly.screenreader.trainer.TrainerExercises;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.interfaces.SelectionRange;
-import com.google.android.accessibility.braille.translate.TranslationResult;
+import io.github.aaron_gh.sandfly.braille.interfaces.SelectionRange;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
 
 /** Wrapper wraps {@link DisplayInfo} with it necessary component {@link ContentHelper}. */
 public class DisplayInfoWrapper {

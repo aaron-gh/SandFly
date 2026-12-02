@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.BrailleDisplayController;
 import android.content.Context;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.brailledisplay.FeatureFlagReader;
-import com.google.android.accessibility.braille.brailledisplay.platform.BrailleDisplayManager.AccessibilityServiceContextProvider;
-import com.google.android.accessibility.braille.brailledisplay.platform.ConnectStage;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.BrailleDisplayManager.AccessibilityServiceContextProvider;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.ConnectStage;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;

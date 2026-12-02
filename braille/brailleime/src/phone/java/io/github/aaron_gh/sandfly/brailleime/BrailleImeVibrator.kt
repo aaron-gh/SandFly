@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
 import android.content.Context
 import android.os.VibrationEffect.Composition.PRIMITIVE_CLICK
@@ -23,9 +23,9 @@ import android.os.VibrationEffect.Composition.PRIMITIVE_QUICK_FALL
 import android.os.VibrationEffect.Composition.PRIMITIVE_QUICK_RISE
 import android.os.VibrationEffect.Composition.PRIMITIVE_TICK
 import android.os.Vibrator
-import com.google.android.accessibility.utils.output.HapticPatternParser
-import com.google.android.accessibility.utils.output.ThemeVibrations
-import com.google.android.accessibility.utils.output.VibrationSettings
+import io.github.aaron_gh.sandfly.utils.output.HapticPatternParser
+import io.github.aaron_gh.sandfly.utils.output.ThemeVibrations
+import io.github.aaron_gh.sandfly.utils.output.VibrationSettings
 
 /** Singleton class which presents vibrations in braille keyboard. */
 class BrailleImeVibrator private constructor(context: Context) {

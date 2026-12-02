@@ -5,7 +5,7 @@ plugins {
 apply from: "../../shared.gradle"
 
 android {
-    namespace = "com.google.android.accessibility.braille.interfaces"
+    namespace = "io.github.aaron_gh.sandfly.braille.interfaces"
 }
 
 dependencies {

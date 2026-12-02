@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.dialog;
+package io.github.aaron_gh.sandfly.brailleime.dialog;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -23,8 +23,8 @@ import android.view.View;
 import android.view.WindowManager;
 import android.view.WindowManager.BadTokenException;
 import android.view.WindowManager.LayoutParams;
-import com.google.android.accessibility.brailleime.BrailleImeLog;
-import com.google.android.accessibility.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeLog;
+import io.github.aaron_gh.sandfly.brailleime.R;
 
 /** Helps configure dialogs. */
 public class Dialogs {

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 import java.util.function.BooleanSupplier
 
 /**
  * Which speech keeps the screen on while it plays, through the wake lock of
- * [FailoverTextToSpeech] and [com.google.android.accessibility.utils.KeepScreenOn].
+ * [FailoverTextToSpeech] and [io.github.aaron_gh.sandfly.utils.KeepScreenOn].
  */
 object SpeechScreenHold {
   /**

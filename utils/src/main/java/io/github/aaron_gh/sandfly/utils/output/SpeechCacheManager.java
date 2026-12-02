@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static android.speech.tts.TextToSpeech.QUEUE_ADD;
 
@@ -25,11 +25,11 @@ import android.os.Looper;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.utils.Logger;
-import com.google.android.accessibility.utils.output.SpeechCachePlayer.PlaybackStateListener;
-import com.google.android.accessibility.utils.output.SpeechCachePlayer.SpeechInfo;
-import com.google.android.libraries.accessibility.utils.concurrent.HandlerExecutor;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.Logger;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCachePlayer.PlaybackStateListener;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCachePlayer.SpeechInfo;
+import io.github.aaron_gh.sandfly.libraries.utils.concurrent.HandlerExecutor;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.io.File;
 import java.util.Locale;
 import java.util.Map;

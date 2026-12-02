@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
-import com.google.android.accessibility.talkback.scripting.ScriptSignature.Status
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptSignature.Status
 import java.util.Base64
 import org.junit.Assert.assertEquals
 import org.junit.Test

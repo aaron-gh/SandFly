@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.feedbackpolicy
+package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.input.WindowEventInterpreter
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.EventInterpretation
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.EventInterpretation
 
 /**
  * Plays a sound when the input method window of an on-screen keyboard appears or disappears. The

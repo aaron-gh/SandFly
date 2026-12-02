@@ -1,18 +1,18 @@
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.STATE_CHANGE;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value.STATE_CHANGE;
 
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.core.view.accessibility.AccessibilityEventCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Interpretation.ID;
-import com.google.android.accessibility.talkback.Pipeline.InterpretationReceiver;
-import com.google.android.accessibility.talkback.actor.NodeActionPerformer.NodeActionRecord;
-import com.google.android.accessibility.talkback.compositor.ClickFeedback;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation.ID;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
+import io.github.aaron_gh.sandfly.screenreader.actor.NodeActionPerformer.NodeActionRecord;
+import io.github.aaron_gh.sandfly.screenreader.compositor.ClickFeedback;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 
 /**
  * It handles AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION event when the source node is

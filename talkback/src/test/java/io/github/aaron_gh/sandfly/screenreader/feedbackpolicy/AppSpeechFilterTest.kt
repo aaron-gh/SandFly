@@ -14,19 +14,19 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.feedbackpolicy
+package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.view.accessibility.AccessibilityWindowInfo
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter.MODE_ALL_APPS
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter.MODE_CHOSEN_APPS
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter.MODE_OFF
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter.Source
-import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter.State
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter.MODE_ALL_APPS
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter.MODE_CHOSEN_APPS
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter.MODE_OFF
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter.Source
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter.State
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

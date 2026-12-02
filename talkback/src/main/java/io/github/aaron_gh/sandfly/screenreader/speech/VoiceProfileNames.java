@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speech;
+package io.github.aaron_gh.sandfly.screenreader.speech;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.output.VoiceProfiles;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import java.util.Map;
 import java.util.function.IntFunction;
 

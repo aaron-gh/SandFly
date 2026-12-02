@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import android.accessibilityservice.AccessibilityGestureEvent;
 import android.content.Context;
 import android.content.Intent;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.gesture.GestureHistory;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHistory;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** A class to cache gesture and report. */
 public class GestureReporter {

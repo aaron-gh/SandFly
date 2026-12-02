@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.TRAINING_SECTION_TUTORIAL_WEAR;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.TRAINING_SECTION_TUTORIAL_WEAR;
 
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivityInterfaceInjector.TrainingSectionLogger;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingConfig;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingMetricStore;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.TrainingSectionLogger;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingMetricStore;
 import com.google.common.collect.ImmutableMap;
 
 /**

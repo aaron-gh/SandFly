@@ -13,19 +13,19 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.hint.tv;
+package io.github.aaron_gh.sandfly.screenreader.compositor.hint.tv;
 
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_KEYBOARD;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_KEYBOARD;
 
 import android.content.Context;
 import android.text.TextUtils;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.compositor.hint.LongClickableHint;
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.hint.LongClickableHint;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Provides usage hints for long-clickable nodes. */
 public class LongClickableHintForTV extends LongClickableHint {

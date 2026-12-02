@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.NodeOverrides
-import com.google.android.accessibility.utils.output.SpeechControllerImpl
-import com.google.android.accessibility.utils.output.SpeechControllerImpl.SpeechFilter
+import io.github.aaron_gh.sandfly.utils.NodeOverrides
+import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl
+import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl.SpeechFilter
 
 interface ScriptHost {
   fun onAccessibilityEvent(event: AccessibilityEvent)

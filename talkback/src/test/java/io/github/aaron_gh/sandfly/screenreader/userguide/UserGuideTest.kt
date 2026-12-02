@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.userguide
+package io.github.aaron_gh.sandfly.screenreader.userguide
 
 import android.content.Context
-import com.google.android.accessibility.talkback.keyboard.KeyComboManager
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import java.io.File
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

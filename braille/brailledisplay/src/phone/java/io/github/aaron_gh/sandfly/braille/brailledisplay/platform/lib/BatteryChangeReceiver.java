@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.lib;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib;
 
 import android.content.Context;
 import android.content.Intent;
 import android.os.BatteryManager;
 import android.os.Bundle;
-import com.google.android.accessibility.braille.common.lib.ActionReceiver;
+import io.github.aaron_gh.sandfly.braille.common.lib.ActionReceiver;
 
 /** A BroadcastReceiver for listening to battery change. */
 public class BatteryChangeReceiver

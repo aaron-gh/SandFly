@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.audio
+package io.github.aaron_gh.sandfly.screenreader.audio
 
 import android.bluetooth.BluetoothDevice
 import android.content.BroadcastReceiver
@@ -40,12 +40,12 @@ import android.util.Log
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import androidx.preference.ListPreference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.report.AudioNotes
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.ValueSteps
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.report.AudioNotes
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.ValueSteps
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Manages audio output routing for TalkBack.

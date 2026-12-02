@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.quickmenu
+package io.github.aaron_gh.sandfly.screenreader.quickmenu
 
 import android.content.Context
 import android.view.ViewGroup
@@ -19,9 +19,9 @@ import androidx.wear.compose.material3.ConfirmationDialogDefaults
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.confirmationDialogCurvedText
-import com.google.android.accessibility.material.theme.AccessibilitySuiteTheme
-import com.google.android.accessibility.talkback.Feedback.TalkBackUI
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.material.theme.AccessibilitySuiteTheme
+import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI
+import io.github.aaron_gh.sandfly.screenreader.R
 import kotlinx.coroutines.delay
 
 /**

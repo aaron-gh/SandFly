@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.commands.CommandMenus
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.scripting.ScriptReadingControl
-import com.google.android.accessibility.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptReadingControl
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import java.util.function.Consumer
 
 /**

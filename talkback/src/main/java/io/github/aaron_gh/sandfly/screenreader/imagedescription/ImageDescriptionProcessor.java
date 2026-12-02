@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagedescription;
+package io.github.aaron_gh.sandfly.screenreader.imagedescription;
 
 import android.content.Context;
 import android.graphics.Bitmap;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
 
 /** A class supports to provides content for an image. */
 public class ImageDescriptionProcessor {

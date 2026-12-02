@@ -1,22 +1,22 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.interpreters
+package io.github.aaron_gh.sandfly.screenreader.interpreters
 
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.ActorState
-import com.google.android.accessibility.talkback.ActorStateWritable
-import com.google.android.accessibility.talkback.focusmanagement.record.AccessibilityFocusActionHistory
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionRecord
-import com.google.android.accessibility.talkback.focusmanagement.record.NodePathDescription
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventInterpretation
-import com.google.android.accessibility.utils.monitor.TouchMonitor
-import com.google.android.accessibility.utils.output.ScrollActionRecord
-import com.google.android.accessibility.utils.traversal.TraversalStrategy
+import io.github.aaron_gh.sandfly.screenreader.ActorState
+import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.NodePathDescription
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventInterpretation
+import io.github.aaron_gh.sandfly.utils.monitor.TouchMonitor
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
 import java.util.ArrayDeque
 import org.junit.Assert.*
 import org.junit.Before

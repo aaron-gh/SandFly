@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
 import android.os.Bundle;
 import android.view.MenuItem;
 import androidx.preference.PreferenceFragmentCompat;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 
 /** The Settings Activity for Braille Display. */
 public class BrailleDisplaySettingsActivity extends PreferencesActivity {

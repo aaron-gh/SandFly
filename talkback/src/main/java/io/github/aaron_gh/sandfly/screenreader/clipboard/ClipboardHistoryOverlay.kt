@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.clipboard
+package io.github.aaron_gh.sandfly.screenreader.clipboard
 
 import android.annotation.SuppressLint
 import android.accessibilityservice.AccessibilityService
@@ -52,19 +52,19 @@ import androidx.core.os.HandlerCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.actor.SystemActionPerformer
-import com.google.android.accessibility.talkback.backup.ItemFileLauncher
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch
-import com.google.android.accessibility.talkback.shizuku.ShizukuClipboard
-import com.google.android.accessibility.utils.ClipboardHistory
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.monitor.ScreenMonitor
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
+import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuClipboard
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * The texts copied, newest first, in an accessibility overlay over the screen the history was

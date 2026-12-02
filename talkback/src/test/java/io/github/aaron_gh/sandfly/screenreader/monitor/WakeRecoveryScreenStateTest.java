@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.monitor;
+package io.github.aaron_gh.sandfly.screenreader.monitor;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -25,17 +25,17 @@ import android.content.pm.PackageManager;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.ServiceStateListener;
-import com.google.android.accessibility.utils.monitor.DisplayMonitor;
-import com.google.android.accessibility.utils.monitor.RecentUserInput;
-import com.google.android.accessibility.utils.output.SpeechController;
-import com.google.android.accessibility.utils.output.SpeechController.UtteranceCompleteRunnable;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.ServiceStateListener;
+import io.github.aaron_gh.sandfly.utils.monitor.DisplayMonitor;
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceCompleteRunnable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;

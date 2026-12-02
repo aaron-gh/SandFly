@@ -14,17 +14,17 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.actor.search;
+package io.github.aaron_gh.sandfly.screenreader.actor.search;
 
-import static com.google.android.accessibility.talkback.Feedback.UniversalSearch.Action.CANCEL_SEARCH;
-import static com.google.android.accessibility.talkback.Feedback.UniversalSearch.Action.HANDLE_SCREEN_STATE;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.UniversalSearch.Action.CANCEL_SEARCH;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.UniversalSearch.Action.HANDLE_SCREEN_STATE;
 
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.monitor.RingerModeAndScreenMonitor;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.EventInterpretation;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.monitor.RingerModeAndScreenMonitor;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.EventInterpretation;
 
 /** Handles keyword search of the nodes on the screen. REFERTO */
 public class UniversalSearchManager implements WindowEventInterpreter.WindowEventHandler {

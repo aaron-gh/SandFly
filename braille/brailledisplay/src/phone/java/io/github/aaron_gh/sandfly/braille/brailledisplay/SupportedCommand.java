@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay;
+package io.github.aaron_gh.sandfly.braille.brailledisplay;
 
 import static androidx.core.content.res.ResourcesCompat.ID_NULL;
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils.getDotsDescription;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.getDotsDescription;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 
 import android.content.Context;
@@ -26,9 +26,9 @@ import android.icu.text.NumberFormat;
 import android.text.TextUtils;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import java.util.Locale;

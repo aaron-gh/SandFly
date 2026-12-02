@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.content;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content;
 
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingUtils.getTrainingNavBarHeight;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingUtils.getTrainingNavBarHeight;
 
 import android.content.Context;
 import android.graphics.Rect;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
 
 /** Multiple paragraphs of text use at least whole training content screen. */
 public class WholeScreenText extends Text {

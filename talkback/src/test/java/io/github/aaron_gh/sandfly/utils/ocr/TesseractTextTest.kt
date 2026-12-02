@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.ocr
+package io.github.aaron_gh.sandfly.utils.ocr
 
 import android.graphics.Rect
-import com.google.android.accessibility.utils.mlkit.MlKitProtocol
+import io.github.aaron_gh.sandfly.utils.mlkit.MlKitProtocol
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor;
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor;
 
 import android.content.Context;
 import android.media.AudioManager;
@@ -24,15 +24,15 @@ import android.os.PowerManager.WakeLock;
 import android.os.SystemClock;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.ServiceKeyEventListener;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.compat.media.AudioManagerCompatUtils;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
-import com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.ServiceKeyEventListener;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.compat.media.AudioManagerCompatUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
+import io.github.aaron_gh.sandfly.utils.volumebutton.VolumeButtonPatternDetector;
 
 /**
  * Handles volume-key events to adjust various volume streams based on current speech state. Locks

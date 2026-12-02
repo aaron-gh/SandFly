@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechdictionary
+package io.github.aaron_gh.sandfly.screenreader.speechdictionary
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.google.android.accessibility.braille.brailledisplay.controller.BrailleTextFilter
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BrailleTextFilter
 
 /**
  * Braille > Braille dictionary: text that a braille display shows differently, such as a symbol as

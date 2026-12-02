@@ -13,16 +13,16 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.braille.translate.liblouis;
+package io.github.aaron_gh.sandfly.braille.translate.liblouis;
 
-import static com.google.android.accessibility.utils.BuildVersionUtils.isRobolectric;
+import static io.github.aaron_gh.sandfly.utils.BuildVersionUtils.isRobolectric;
 
 import android.content.Context;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.braille.translate.R;
-import com.google.android.accessibility.braille.translate.TableLoader;
-import com.google.android.accessibility.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.braille.translate.R;
+import io.github.aaron_gh.sandfly.braille.translate.TableLoader;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
 import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.ExecutorService;

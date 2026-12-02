@@ -13,25 +13,25 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.dynamicfeature;
+package io.github.aaron_gh.sandfly.screenreader.dynamicfeature;
 
-import static com.google.android.accessibility.talkback.actor.ImageCaptioner.supportsIconDetection;
-import static com.google.android.accessibility.talkback.actor.ImageCaptioner.supportsImageDescription;
+import static io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner.supportsIconDetection;
+import static io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner.supportsImageDescription;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.dynamicfeature.ModuleDownloadPrompter.DownloadStateListener;
-import com.google.android.accessibility.talkback.dynamicfeature.ModuleDownloadPrompter.Requester;
-import com.google.android.accessibility.talkback.dynamicfeature.ModuleDownloadPrompter.UninstallStateListener;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionConstants.ImageCaptionPreferenceKeys;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.DownloadStateListener;
+import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.Requester;
+import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleDownloadPrompter.UninstallStateListener;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.ImageCaptionPreferenceKeys;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Optional;
 
 // TODO: b/319748366 - Add ModuleStateManagerTest.

@@ -1,10 +1,10 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
-import com.google.android.accessibility.utils.ConcurrentNodeQueries.LiveRegionRead
+import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries.LiveRegionRead
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

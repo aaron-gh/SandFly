@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.inputmethodservice.InputMethodService
 import android.text.InputType
@@ -24,11 +24,11 @@ import android.view.inputmethod.ExtractedText
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
 import androidx.core.content.edit
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.EmojiSearch
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.EmojiSearch
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Locale
 
 /**
@@ -57,7 +57,7 @@ import java.util.Locale
  *   it says a character typed, deleted or moved over, and Spell the password field spells the
  *   field ([PasswordSpeech]). Only lengths are logged.
  */
-class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
+open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
   private val prefs by lazy { SharedPreferencesUtils.getSharedPreferences(this) }
 
   /** Emoji with their names in the user's language, read when the keyboard starts. */

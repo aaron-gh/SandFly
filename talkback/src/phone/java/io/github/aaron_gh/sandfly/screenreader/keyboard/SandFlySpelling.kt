@@ -13,13 +13,13 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
-import com.google.android.accessibility.talkback.keyboard.words.WordList
-import com.google.android.accessibility.talkback.keyboard.words.WordSuggester
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.SpellChecker
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordList
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordSuggester
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.SpellChecker
 
 /**
  * The SandFly keyboard's spell checking for other ways of typing and reading text: proofreading

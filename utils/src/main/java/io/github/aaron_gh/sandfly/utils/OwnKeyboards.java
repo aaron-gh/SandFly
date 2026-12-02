@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 /**
  * SandFly's own keyboards, the braille keyboard and handwriting, which take the screen for

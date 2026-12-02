@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.ipc;
+package io.github.aaron_gh.sandfly.screenreader.ipc;
 
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingActivity.EXTRA_TRAINING_SHOW_EXIT_BANNER;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity.EXTRA_TRAINING_SHOW_EXIT_BANNER;
 
 import android.app.Service;
 import android.content.Context;
@@ -29,9 +29,9 @@ import android.os.Message;
 import android.os.Messenger;
 import android.os.RemoteException;
 import androidx.annotation.MainThread;
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType;
-import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.placemarkers
+package io.github.aaron_gh.sandfly.screenreader.placemarkers
 
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat
-import com.google.android.accessibility.talkback.placemarkers.MarkerResolver.Entry
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.MarkerResolver.Entry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

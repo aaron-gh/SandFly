@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
 import android.content.Context;
 import android.content.DialogInterface;
@@ -25,12 +25,12 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleEventObserver;
 import androidx.lifecycle.LifecycleOwner;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.controller.DisplayKeyCapture;
-import com.google.android.accessibility.braille.brailledisplay.controller.utils.DisplayKeys;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.DisplayKeyCapture;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.DisplayKeys;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import java.util.ArrayList;
 import java.util.List;
 

@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.placemarkers
+package io.github.aaron_gh.sandfly.screenreader.placemarkers
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.placemarkers.MarkerResolver.Entry
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.MarkerResolver.Entry
 
 /**
  * The position to return to: where focus was before it jumped to a marker. Jumps from one marker

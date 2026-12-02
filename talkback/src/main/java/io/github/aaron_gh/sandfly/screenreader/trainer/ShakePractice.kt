@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainer
+package io.github.aaron_gh.sandfly.screenreader.trainer
 
 import android.content.Context
 import android.hardware.Sensor
@@ -24,9 +24,9 @@ import android.hardware.SensorManager
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.ShakeDetector
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.ShakeDetector
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Feels shakes of the device for the gesture trainer, with the user's Shake sensitivity, whether or

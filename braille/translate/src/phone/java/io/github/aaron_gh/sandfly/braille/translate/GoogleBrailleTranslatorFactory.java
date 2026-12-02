@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate;
+package io.github.aaron_gh.sandfly.braille.translate;
 
 import android.content.Context;
 import androidx.annotation.Nullable;

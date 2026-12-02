@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
-import static com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.BASE_CLICKABLE_SPAN;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.BASE_CLICKABLE_SPAN;
 
 import android.content.ActivityNotFoundException;
 import android.content.Context;
@@ -27,9 +27,9 @@ import android.text.TextUtils;
 import android.text.style.ClickableSpan;
 import android.text.style.URLSpan;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.SpannableUtils.SpannableWithOffset;
-import com.google.android.accessibility.utils.traversal.SpannableTraversalUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils.SpannableWithOffset;
+import io.github.aaron_gh.sandfly.utils.traversal.SpannableTraversalUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 

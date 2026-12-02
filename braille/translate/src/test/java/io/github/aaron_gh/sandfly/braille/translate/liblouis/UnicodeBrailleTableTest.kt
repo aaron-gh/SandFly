@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate.liblouis
+package io.github.aaron_gh.sandfly.braille.translate.liblouis
 
 import java.io.File
 import org.junit.Assert.assertEquals

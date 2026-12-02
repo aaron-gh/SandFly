@@ -1,9 +1,9 @@
-package com.google.android.accessibility.talkback.quickmenu
+package io.github.aaron_gh.sandfly.screenreader.quickmenu
 
 import android.content.Context
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.TalkBackUIActor
-import com.google.android.accessibility.talkback.flags.Flags
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.TalkBackUIActor
+import io.github.aaron_gh.sandfly.screenreader.flags.Flags
 
 object QuickMenuOverlayProvider {
   @JvmStatic

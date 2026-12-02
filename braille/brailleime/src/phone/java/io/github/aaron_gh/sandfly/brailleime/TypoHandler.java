@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
 import static android.text.style.SuggestionSpan.FLAG_GRAMMAR_ERROR;
 
@@ -27,12 +27,12 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.inputmethod.InputConnection;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.braille.common.BrailleTypoFinder;
-import com.google.android.accessibility.braille.common.BrailleTypoFinder.NoTypoFocusFoundException;
-import com.google.android.accessibility.braille.common.TalkBackSpeaker;
-import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.SpellingSuggestion;
-import com.google.android.accessibility.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.braille.common.BrailleTypoFinder;
+import io.github.aaron_gh.sandfly.braille.common.BrailleTypoFinder.NoTypoFocusFoundException;
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.SpellingSuggestion;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 

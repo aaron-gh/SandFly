@@ -14,42 +14,42 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.os.Build
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.braillecommands.BrailleCommands
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.GestureReporter
-import com.google.android.accessibility.talkback.actor.ImageCaptioner
-import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader
-import com.google.android.accessibility.talkback.gesture.AccessibilityShortcutActions
-import com.google.android.accessibility.talkback.gesture.AppShortcutActions
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.gesture.NavigationGestureActions
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
-import com.google.android.accessibility.talkback.gesture.Zoom
-import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut
-import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut as Key
-import com.google.android.accessibility.talkback.macros.Macros
-import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerCommands
-import com.google.android.accessibility.talkback.quicksettings.TileCommands
-import com.google.android.accessibility.talkback.recognition.LiveRecognition
-import com.google.android.accessibility.talkback.recognition.RecognitionMode
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
-import com.google.android.accessibility.talkback.scripting.ScriptCommands
-import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
-import com.google.android.accessibility.talkback.selector.ReadingControlCommands
-import com.google.android.accessibility.talkback.selector.ReadingControlLists
-import com.google.android.accessibility.talkback.speech.VoiceProfileNames
-import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SettingsUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.VoiceProfiles
+import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.GestureReporter
+import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader
+import io.github.aaron_gh.sandfly.screenreader.gesture.AccessibilityShortcutActions
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.NavigationGestureActions
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.screenreader.gesture.Zoom
+import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.keyboard.TalkBackPhysicalKeyboardShortcut as Key
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerCommands
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.TileCommands
+import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
+import io.github.aaron_gh.sandfly.screenreader.recognition.RecognitionMode
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptCommands
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHostFactory
+import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlCommands
+import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLists
+import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames
+import io.github.aaron_gh.sandfly.screenreader.utils.TalkbackFeatureSupport
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SettingsUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
 
 /**
  * Every command that a gesture or a keyboard shortcut can run, in one list.

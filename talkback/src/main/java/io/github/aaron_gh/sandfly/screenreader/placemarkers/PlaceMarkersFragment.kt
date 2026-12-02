@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.placemarkers
+package io.github.aaron_gh.sandfly.screenreader.placemarkers
 
 import android.content.Context
 import android.content.Intent
@@ -23,13 +23,13 @@ import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.notifications.ActionRow
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.notifications.RowAction
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
-import com.google.android.accessibility.utils.preference.PreferencesActivity.FRAGMENT_NAME
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.notifications.ActionRow
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.notifications.RowAction
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME
 
 /**
  * The screens with place markers, opened from SandFly settings or by the Manage place markers

@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brltty;
+package io.github.aaron_gh.sandfly.braille.brltty;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.apps.common.proguard.UsedByNative;
+import io.github.aaron_gh.sandfly.proguard.UsedByNative;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
 /**

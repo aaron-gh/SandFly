@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -28,11 +28,11 @@ import android.view.WindowManager.BadTokenException;
 import android.view.accessibility.AccessibilityEvent;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import com.google.android.accessibility.utils.R;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.widget.DialogUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
-import com.google.android.libraries.accessibility.widgets.simple.SimpleOverlay;
+import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.widget.DialogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.widgets.simple.SimpleOverlay;
 
 /**
  * Displays text on the screen. The class currently is used by {@link SpeechControllerImpl} and

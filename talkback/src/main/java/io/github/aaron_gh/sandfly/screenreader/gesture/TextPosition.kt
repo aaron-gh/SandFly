@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.Context
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.AccessibilityEventListener
-import com.google.android.accessibility.utils.AccessibilityEventUtils
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.Role
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.Role
 
 /**
  * A place in [text]: [offset] is a cursor between characters, from 0 before the first character to

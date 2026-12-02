@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.tutorial
+package io.github.aaron_gh.sandfly.screenreader.tutorial
 
 import android.view.KeyEvent
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting
 
 /** Something the user did that a tutorial step can wait for. */
 internal sealed interface TutorialInput {

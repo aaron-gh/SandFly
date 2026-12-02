@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
-import static com.google.android.accessibility.braille.common.translate.EditBufferUtils.NO_CURSOR;
+import static io.github.aaron_gh.sandfly.braille.common.translate.EditBufferUtils.NO_CURSOR;
 
 import android.text.Spannable;
 import android.text.SpannableString;

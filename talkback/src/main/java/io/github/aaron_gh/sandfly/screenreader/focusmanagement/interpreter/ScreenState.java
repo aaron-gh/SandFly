@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement.interpreter;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter;
 
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.input.WindowsDelegate;
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.input.WindowsDelegate;
 import java.util.Objects;
 
 /** A helper class to get the active window and window titles on the current screen. */

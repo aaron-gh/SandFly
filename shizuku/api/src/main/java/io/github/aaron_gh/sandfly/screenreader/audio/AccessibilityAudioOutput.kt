@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.audio
+package io.github.aaron_gh.sandfly.screenreader.audio
 
 import android.content.Context
 import android.media.AudioAttributes

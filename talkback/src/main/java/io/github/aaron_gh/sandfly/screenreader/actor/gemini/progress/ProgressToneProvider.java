@@ -1,6 +1,6 @@
-package com.google.android.accessibility.talkback.actor.gemini.progress;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress;
 
-import com.google.android.accessibility.talkback.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
 
 /** Provides an infinite sequence of earcon tones to indicate loading progress. */
 public interface ProgressToneProvider {

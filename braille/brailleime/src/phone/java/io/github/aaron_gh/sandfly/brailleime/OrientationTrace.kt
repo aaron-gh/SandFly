@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
 import android.os.SystemClock
 import java.io.PrintWriter
 
 /**
  * The braille keyboard's recent orientation decisions, for `adb shell dumpsys activity service
- * <package>/com.google.android.accessibility.brailleime.BrailleIme`. Kept in memory only.
+ * <package>/io.github.aaron_gh.sandfly.brailleime.BrailleIme`. Kept in memory only.
  */
 object OrientationTrace {
   private const val MAX_ENTRIES = 300

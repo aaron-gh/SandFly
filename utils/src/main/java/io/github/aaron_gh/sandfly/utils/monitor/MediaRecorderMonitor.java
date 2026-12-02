@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.monitor;
+package io.github.aaron_gh.sandfly.utils.monitor;
 
 import static android.media.MediaRecorder.AudioSource.CAMCORDER;
 import static android.media.MediaRecorder.AudioSource.DEFAULT;
@@ -30,7 +30,7 @@ import android.media.AudioManager.AudioRecordingCallback;
 import android.media.AudioRecordingConfiguration;
 import android.os.Build;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.utils.output.LowLatencyAudio;
+import io.github.aaron_gh.sandfly.utils.output.LowLatencyAudio;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

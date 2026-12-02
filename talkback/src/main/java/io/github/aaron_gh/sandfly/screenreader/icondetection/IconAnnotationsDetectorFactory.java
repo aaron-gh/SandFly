@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.icondetection;
+package io.github.aaron_gh.sandfly.screenreader.icondetection;
 
 import android.content.Context;
-import com.google.android.accessibility.utils.screenunderstanding.IconAnnotationsDetector;
+import io.github.aaron_gh.sandfly.utils.screenunderstanding.IconAnnotationsDetector;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Factory class for {@link IconAnnotationsDetector}. */

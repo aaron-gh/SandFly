@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor;
+package io.github.aaron_gh.sandfly.screenreader.monitor;
 
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.os.PowerManager;
-import com.google.android.accessibility.talkback.compositor.Compositor;
-import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.Performance;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.Performance;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,7 +78,7 @@ public class DeviceConfigurationMonitor {
   }
 
   /**
-   * Called by {@link com.google.android.accessibility.talkback.TalkBackService} when the
+   * Called by {@link io.github.aaron_gh.sandfly.screenreader.TalkBackService} when the
    * configuration changes.
    *
    * @param newConfig The new configuration.

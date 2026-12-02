@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement;
 
 import android.graphics.Rect;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
-import com.google.android.accessibility.utils.output.ScrollActionRecord.AutoScrollSuccessChecker;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord.AutoScrollSuccessChecker;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /**
  * Ends the wait after ACTION_SHOW_ON_SCREEN as soon as the target is wholly on screen.

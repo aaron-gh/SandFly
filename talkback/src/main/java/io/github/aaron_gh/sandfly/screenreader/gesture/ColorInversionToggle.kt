@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.Context
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.quicksettings.QuickControl
-import com.google.android.accessibility.talkback.quicksettings.QuickControls
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickControl
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickControls
 
 /**
  * Turns Android's color inversion on or off. It is a secure setting, written with the permission

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
 import android.content.Context;
 import android.icu.text.NumberFormat;
@@ -22,8 +22,8 @@ import android.util.AttributeSet;
 import android.widget.TextView;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import com.google.android.material.slider.Slider;
 import java.util.Locale;
 

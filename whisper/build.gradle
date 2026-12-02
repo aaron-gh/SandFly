@@ -6,7 +6,7 @@ apply from: "../shared.gradle"
 
 // Speech recognition on the phone with whisper.cpp, for Dictate.
 android {
-    namespace = "com.google.android.accessibility.whisper"
+    namespace = "io.github.aaron_gh.sandfly.whisper"
     ndkVersion = "27.3.13750724"
     defaultConfig {
         externalNativeBuild {

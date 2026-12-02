@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboardecho
+package io.github.aaron_gh.sandfly.screenreader.keyboardecho
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Resources
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.utils.VerbosityPreferences
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.ValueSteps
-import com.google.android.accessibility.utils.input.TextEventFilter
-import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.ValueSteps
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter
+import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.TypingInput
 
 /**
  * The keyboard echo settings, one for each [TypingInput]. Each holds a

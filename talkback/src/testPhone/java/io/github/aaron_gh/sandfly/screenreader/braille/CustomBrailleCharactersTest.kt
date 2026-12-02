@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.braille
+package io.github.aaron_gh.sandfly.screenreader.braille
 
-import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacters
-import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacters.Entry
-import com.google.android.accessibility.braille.translate.liblouis.CustomCharacterTables
+import io.github.aaron_gh.sandfly.braille.interfaces.CustomBrailleCharacters
+import io.github.aaron_gh.sandfly.braille.interfaces.CustomBrailleCharacters.Entry
+import io.github.aaron_gh.sandfly.braille.translate.liblouis.CustomCharacterTables
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

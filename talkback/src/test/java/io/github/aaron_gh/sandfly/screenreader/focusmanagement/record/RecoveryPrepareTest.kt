@@ -1,10 +1,10 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.talkback.focusmanagement.record
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.record
 
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.ConcurrentNodeQueries
+import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.function.Supplier

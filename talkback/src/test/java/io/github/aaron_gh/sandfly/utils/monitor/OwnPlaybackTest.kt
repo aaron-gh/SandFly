@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.monitor
+package io.github.aaron_gh.sandfly.utils.monitor
 
 import android.media.AudioAttributes.USAGE_ALARM
 import android.media.AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
@@ -23,7 +23,7 @@ import android.media.AudioAttributes.USAGE_VOICE_COMMUNICATION
 import android.media.AudioManager.MODE_NORMAL
 import android.os.Looper
 import android.os.SystemClock
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses
 import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals

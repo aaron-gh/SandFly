@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller.utils;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils;
 
 
 /** Utils for display module. */

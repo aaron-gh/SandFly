@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
-import static com.google.android.accessibility.talkback.ipc.IpcService.EXTRA_IS_ANY_GESTURE_CHANGED;
-import static com.google.android.accessibility.talkback.ipc.IpcService.EXTRA_IS_ICON_DETECTION_UNAVAILABLE;
-import static com.google.android.accessibility.talkback.ipc.IpcService.EXTRA_IS_IMAGE_DESCRIPTION_UNAVAILABLE;
-import static com.google.android.accessibility.talkback.ipc.IpcService.MSG_REQUEST_AVAILABLE_FEATURES;
-import static com.google.android.accessibility.talkback.ipc.IpcService.MSG_REQUEST_GESTURES;
-import static com.google.android.accessibility.talkback.ipc.IpcService.MSG_SERVER_DESTROYED;
+import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_IS_ANY_GESTURE_CHANGED;
+import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_IS_ICON_DETECTION_UNAVAILABLE;
+import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_IS_IMAGE_DESCRIPTION_UNAVAILABLE;
+import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_REQUEST_AVAILABLE_FEATURES;
+import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_REQUEST_GESTURES;
+import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.MSG_SERVER_DESTROYED;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -30,8 +30,8 @@ import android.os.IBinder;
 import android.os.Message;
 import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.ipc.IpcClient;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.ipc.IpcClient;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.HashMap;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;

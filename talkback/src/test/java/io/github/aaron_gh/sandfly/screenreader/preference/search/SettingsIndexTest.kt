@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.search
+package io.github.aaron_gh.sandfly.screenreader.preference.search
 
 import android.app.NotificationManager
 import android.content.ComponentName
@@ -23,22 +23,22 @@ import android.os.Build
 import android.os.Looper
 import android.provider.Settings
 import android.view.ContextThemeWrapper
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.ImageCaptioner
-import com.google.android.accessibility.talkback.commands.CommandFragment
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.gesture.AndroidGestureNavigation
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.notificationlist.NotificationListService
-import com.google.android.accessibility.talkback.notifications.NotificationXmlFragment
-import com.google.android.accessibility.talkback.preference.base.TalkBackGestureShortcutPreferenceFragment
-import com.google.android.accessibility.talkback.preference.base.TalkBackPreferenceFragment
-import com.google.android.accessibility.talkback.preference.base.TextToSpeechSettingsFragment
-import com.google.android.accessibility.talkback.translation.TranslationFragment
-import com.google.android.accessibility.talkback.translation.TranslationSettings
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.CapturePolicy
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandFragment
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationXmlFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackGestureShortcutPreferenceFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackPreferenceFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TextToSpeechSettingsFragment
+import io.github.aaron_gh.sandfly.screenreader.translation.TranslationFragment
+import io.github.aaron_gh.sandfly.screenreader.translation.TranslationSettings
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.CapturePolicy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -226,7 +226,7 @@ class SettingsIndexTest {
   @Test
   fun notificationAccessIsFoundUntilGranted() {
     val notifications = context.getSystemService(NotificationManager::class.java)
-    val listener = ComponentName(context, NotificationListService::class.java)
+    val listener = ComponentName(context, NotificationListService.COMPONENT_CLASS)
     shadowOf(notifications).setNotificationListenerAccessGranted(listener, false)
     assertTrue(NotificationXmlFragment.KEY_ACCESS in keys())
     shadowOf(notifications).setNotificationListenerAccessGranted(listener, true)

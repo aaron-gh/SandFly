@@ -14,22 +14,22 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common.settings;
+package io.github.aaron_gh.sandfly.braille.common.settings;
 
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
 
 import android.content.Context;
 import android.os.Bundle;
 import androidx.preference.CheckBoxPreference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
-import com.google.android.accessibility.braille.common.BrailleStringUtils;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.R;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages;
-import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.braille.common.BrailleStringUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.R;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 import java.text.Collator;
 import java.util.List;
 import java.util.Locale;

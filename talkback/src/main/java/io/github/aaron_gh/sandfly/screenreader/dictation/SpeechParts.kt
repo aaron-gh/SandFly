@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dictation
+package io.github.aaron_gh.sandfly.screenreader.dictation
 
 /**
  * Splits a recording into parts for GigaAM, whose encoder takes at most 30 seconds at once and

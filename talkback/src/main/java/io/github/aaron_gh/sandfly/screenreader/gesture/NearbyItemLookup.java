@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture;
+package io.github.aaron_gh.sandfly.screenreader.gesture;
 
 import android.graphics.Rect;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 
 /**
  * Finds an item, other than the focused one, that touch exploration would focus at a point near

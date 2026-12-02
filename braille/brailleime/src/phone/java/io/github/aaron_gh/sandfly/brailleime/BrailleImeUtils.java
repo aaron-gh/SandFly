@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
-import static com.google.android.accessibility.brailleime.SupportedCommand.Category.SPELL_CHECK;
-import static com.google.android.accessibility.brailleime.settings.BrailleImeGestureActivity.CATEGORY;
+import static io.github.aaron_gh.sandfly.brailleime.SupportedCommand.Category.SPELL_CHECK;
+import static io.github.aaron_gh.sandfly.brailleime.settings.BrailleImeGestureActivity.CATEGORY;
 
 import android.content.Context;
 import android.content.Intent;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.brailleime.settings.BrailleImeGestureCommandActivity;
+import io.github.aaron_gh.sandfly.brailleime.settings.BrailleImeGestureCommandActivity;
 
 /** Utils of impl version Braille keyboard. */
 public class BrailleImeUtils {

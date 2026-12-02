@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.content;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.content;
 
 import static androidx.core.content.res.ResourcesCompat.ID_NULL;
 
@@ -25,8 +25,8 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient.ServiceData;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient.ServiceData;
 
 /** An image and its content description. */
 public class Image extends PageContentConfig {

@@ -5,7 +5,7 @@ plugins {
 apply from: "../../shared.gradle"
 
 android {
-    namespace = "com.google.android.accessibility.braille.common"
+    namespace = "io.github.aaron_gh.sandfly.braille.common"
     // Robolectric tests read the module's strings.
     testOptions.unitTests.includeAndroidResources = true
 }

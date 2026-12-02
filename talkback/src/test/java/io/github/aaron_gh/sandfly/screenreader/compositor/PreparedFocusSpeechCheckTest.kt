@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor
+package io.github.aaron_gh.sandfly.screenreader.compositor
 
 import android.graphics.Rect
 import android.os.Looper
@@ -24,7 +24,7 @@ import android.text.style.URLSpan
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.ColumnWrap
 import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals

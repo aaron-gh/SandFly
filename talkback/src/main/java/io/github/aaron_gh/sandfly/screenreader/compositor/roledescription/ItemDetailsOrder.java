@@ -14,22 +14,22 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor.roledescription;
+package io.github.aaron_gh.sandfly.screenreader.compositor.roledescription;
 
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_NAME;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_ROLE;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_STATE;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_FIRST;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_ROLE_STATE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_STATE_ROLE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_NAME_STATE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_STATE_NAME_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_NAME_ROLE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_ROLE_NAME_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_NAME;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_ROLE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_AFTER_STATE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESCRIPTION_FIRST;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_ROLE_STATE_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_STATE_ROLE_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_NAME_STATE_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_STATE_NAME_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_NAME_ROLE_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_ROLE_NAME_POSITION;
 
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DescriptionOrder;
-import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DescriptionPosition;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DescriptionOrder;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DescriptionPosition;
 import com.google.common.collect.ImmutableSet;
 import java.util.ArrayList;
 import java.util.Arrays;

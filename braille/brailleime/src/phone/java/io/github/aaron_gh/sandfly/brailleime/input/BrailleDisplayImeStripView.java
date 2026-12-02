@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.input;
+package io.github.aaron_gh.sandfly.brailleime.input;
 
 import static java.lang.Math.min;
 
@@ -33,10 +33,10 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
-import com.google.android.accessibility.brailleime.BrailleIme.OrientationSensitive;
-import com.google.android.accessibility.brailleime.FeatureFlagReader;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.Utils;
+import io.github.aaron_gh.sandfly.brailleime.BrailleIme.OrientationSensitive;
+import io.github.aaron_gh.sandfly.brailleime.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
 import com.google.common.collect.ImmutableMap;
 import java.util.List;
 import java.util.Locale;

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speakerphone
+package io.github.aaron_gh.sandfly.screenreader.speakerphone
 
 import android.content.SharedPreferences
 import android.hardware.Sensor
@@ -29,10 +29,10 @@ import android.telecom.CallAudioState
 import android.telecom.InCallService
 import android.util.Log
 import androidx.annotation.RequiresApi
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.pause.PauseController
-import com.google.android.accessibility.talkback.speakerphone.SpeakerphonePolicy.Route
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.pause.PauseController
+import io.github.aaron_gh.sandfly.screenreader.speakerphone.SpeakerphonePolicy.Route
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Switches a call to the speaker when the phone is away from the user's ear, and back to the
@@ -43,7 +43,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
  * sensor only while a call can be heard and the setting is on, and only switches the call while
  * Backtalk is on and not paused, so that turning Backtalk off or on, or pausing it, takes effect
  * during a call. While bound, it also plays the keypad tones of letter keys pressed on the call
- * screen ([KeypadKeys][com.google.android.accessibility.talkback.keyboard.KeypadKeys]).
+ * screen ([KeypadKeys][io.github.aaron_gh.sandfly.screenreader.keyboard.KeypadKeys]).
  */
 @RequiresApi(Build.VERSION_CODES.S)
 class SpeakerphoneInCallService : InCallService() {

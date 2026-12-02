@@ -14,27 +14,27 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_UNKNOWN;
-import static com.google.android.accessibility.utils.AccessibilityNodeInfoUtils.toStringShort;
-import static com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
-import static com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_UNKNOWN;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_UNKNOWN;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.toStringShort;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
+import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_UNKNOWN;
 
 import android.graphics.Rect;
 import android.view.KeyEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.compositor.Compositor;
-import com.google.android.accessibility.talkback.compositor.EventInterpretation;
-import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenState;
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
-import com.google.android.accessibility.talkback.monitor.BatteryMonitor;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.input.CursorGranularity;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventInterpretation;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SearchDirection;
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventInterpretation;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventInterpretation;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirection;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
 import com.google.auto.value.AutoValue;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.NonNull;

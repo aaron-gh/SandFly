@@ -4493,8 +4493,8 @@
         <item>30000</item>
         <item>60000</item>
     </string-array>
-    <!-- LINT.ThenChange(//depot/google3/java/com/google/android/accessibility/talkback/training/OnboardingInitiator.java:onboarding_update,
-                         //depot/google3/java/com/google/android/accessibility/talkback/overlay/handset/com/android/talkback/training/OnboardingConfigs.java:onboarding_update) -->
+    <!-- LINT.ThenChange(//depot/google3/java/io/github/aaron_gh/sandfly/screenreader/training/OnboardingInitiator.java:onboarding_update,
+                         //depot/google3/java/io/github/aaron_gh/sandfly/screenreader/overlay/handset/com/android/talkback/training/OnboardingConfigs.java:onboarding_update) -->
 
   <!-- Record the window animation scale before disabling animation. TalkBack will restore the value to animation before shut down. -->
     <string name="pref_previous_global_window_animation_scale_key" translatable="false">pref_previous_global_window_animation_scale_key</string>

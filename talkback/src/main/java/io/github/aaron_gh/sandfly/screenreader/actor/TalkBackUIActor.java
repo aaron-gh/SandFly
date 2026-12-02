@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import android.content.Context;
 import android.content.res.Configuration;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.quickmenu.QuickMenuOverlayProvider;
-import com.google.android.accessibility.talkback.Feedback.TalkBackUI;
-import com.google.android.accessibility.talkback.quickmenu.QuickMenuOverlay;
+import io.github.aaron_gh.sandfly.screenreader.quickmenu.QuickMenuOverlayProvider;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.TalkBackUI;
+import io.github.aaron_gh.sandfly.screenreader.quickmenu.QuickMenuOverlay;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Collection;
 import java.util.EnumMap;

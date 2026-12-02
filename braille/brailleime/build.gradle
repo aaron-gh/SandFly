@@ -5,7 +5,7 @@ plugins {
 apply from: "../../shared.gradle"
 
 android {
-    namespace = "com.google.android.accessibility.brailleime"
+    namespace = "io.github.aaron_gh.sandfly.brailleime"
     // Robolectric tests build braille cells, which use Android classes.
     testOptions.unitTests.includeAndroidResources = true
 }

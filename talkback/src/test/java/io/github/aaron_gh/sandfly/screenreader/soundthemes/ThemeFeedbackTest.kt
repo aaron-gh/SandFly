@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
-import com.google.android.accessibility.talkback.individualfeedback.IndividualFeedbackSettings
-import com.google.android.accessibility.talkback.individualfeedback.SoundVibrations
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.IndividualFeedbackSettings
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.SoundVibrations
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback
+package io.github.aaron_gh.sandfly.screenreader
 
 import android.view.accessibility.AccessibilityNodeInfo
 import android.graphics.Rect
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.WebInterfaceUtils
-import com.google.android.accessibility.utils.input.CursorGranularity
-import com.google.android.accessibility.utils.output.CopySelection
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
+import io.github.aaron_gh.sandfly.utils.output.CopySelection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

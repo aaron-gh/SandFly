@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor
+package io.github.aaron_gh.sandfly.screenreader.monitor
 
-import com.google.android.accessibility.talkback.directtouch.FakeSharedPreferences
-import com.google.android.accessibility.talkback.status.StatusItem
+import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
+import io.github.aaron_gh.sandfly.screenreader.status.StatusItem
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
@@ -34,7 +34,7 @@ class ScreenAnnouncementsTest {
     val screen = File("src/main/res/xml/screen_announcement_preferences.xml")
     val switches =
       DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(screen).getElementsByTagName(
-        "com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference"
+        "io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference"
       )
     val onScreen = mutableMapOf<String, Boolean>()
     for (i in 0 until switches.length) {
@@ -279,7 +279,7 @@ class ScreenAnnouncementsTest {
     val screen = File("src/main/res/xml/screen_announcement_preferences.xml")
     val lists =
       DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(screen).getElementsByTagName(
-        "com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference"
+        "io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference"
       )
     val battery =
       (0 until lists.length)
@@ -324,7 +324,7 @@ class ScreenAnnouncementsTest {
     val screen = File("src/main/res/xml/screen_announcement_preferences.xml")
     val categories =
       DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(screen).getElementsByTagName(
-        "com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory"
+        "io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory"
       )
     fun rows(categoryKey: String): Map<String, String> {
       val category =

@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.broadcast;
+package io.github.aaron_gh.sandfly.utils.broadcast;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Looper;
 import android.os.Message;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
 
 /**
  * Similar to {@link BroadcastReceiver} but executes the action on the thread that the instance is

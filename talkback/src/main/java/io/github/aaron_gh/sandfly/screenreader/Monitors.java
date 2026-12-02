@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.accessibility.talkback.Pipeline.InterpretationReceiver;
-import com.google.android.accessibility.talkback.compositor.EarlyFocusSpeech;
-import com.google.android.accessibility.talkback.monitor.BatteryMonitor;
-import com.google.android.accessibility.talkback.monitor.CallStateMonitor;
-import com.google.android.accessibility.utils.monitor.CollectionState;
-import com.google.android.accessibility.utils.monitor.SpeechStateMonitor;
-import com.google.android.accessibility.utils.monitor.TouchMonitor;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EarlyFocusSpeech;
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
+import io.github.aaron_gh.sandfly.screenreader.monitor.CallStateMonitor;
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
+import io.github.aaron_gh.sandfly.utils.monitor.SpeechStateMonitor;
+import io.github.aaron_gh.sandfly.utils.monitor.TouchMonitor;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 /**

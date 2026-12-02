@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.monitor;
+package io.github.aaron_gh.sandfly.utils.monitor;
 
 import android.view.InputDevice;
 import android.view.KeyEvent;
@@ -22,9 +22,9 @@ import androidx.annotation.IntDef;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import androidx.annotation.NonNull;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.ServiceKeyEventListener;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.ServiceKeyEventListener;
 
 /** Tracks input mode which user is currently using to interact with the service. */
 public class InputModeTracker implements ServiceKeyEventListener {

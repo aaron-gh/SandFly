@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 /**
  * Copies of SandFly's output for another device: the text it speaks, its sounds and vibrations,

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.settings;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -22,10 +22,10 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreference;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.platform.external.ExternalDisplayApproval;
-import com.google.android.accessibility.braille.brailledisplay.platform.external.ExternalDisplayApps;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalDisplayApproval;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalDisplayApps;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

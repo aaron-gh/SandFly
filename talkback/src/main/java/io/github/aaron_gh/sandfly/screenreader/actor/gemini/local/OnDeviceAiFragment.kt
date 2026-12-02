@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.local
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -27,12 +27,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.CheckBoxPreference
 import androidx.preference.Preference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager.State
-import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings.Processor
-import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings.Support
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager.State
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings.Processor
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings.Support
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Settings for running Describe image and Describe screen on a Gemma 4 model on the phone: the

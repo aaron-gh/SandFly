@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import android.content.Context;
 import androidx.core.i18n.MessageFormat;

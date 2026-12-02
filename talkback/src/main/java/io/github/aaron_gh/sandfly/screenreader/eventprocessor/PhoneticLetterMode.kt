@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.content.SharedPreferences
 import android.content.res.Resources
 import androidx.annotation.StringRes
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.utils.VerbosityPreferences
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences
 
 /**
  * How Backtalk says the phonetic word for a letter, such as "hotel" for h. There is a setting for

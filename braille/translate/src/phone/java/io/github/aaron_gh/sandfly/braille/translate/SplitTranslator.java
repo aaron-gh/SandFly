@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate;
+package io.github.aaron_gh.sandfly.braille.translate;
 
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import java.util.Objects;
 
 /**

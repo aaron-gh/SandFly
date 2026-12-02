@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -21,14 +21,14 @@ import android.text.TextUtils;
 import androidx.preference.MultiSelectListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.commands.CommandMenus;
-import com.google.android.accessibility.talkback.preference.ItemOrder;
-import com.google.android.accessibility.talkback.recognition.LiveRecognition;
-import com.google.android.accessibility.talkback.selector.AiActions;
-import com.google.android.accessibility.talkback.selector.SelectorController;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus;
+import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder;
+import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition;
+import io.github.aaron_gh.sandfly.screenreader.selector.AiActions;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;

@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
 import static android.content.Context.WINDOW_SERVICE;
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils.getDotsDescription;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.getDotsDescription;
 import static java.lang.Math.max;
 
 import android.Manifest;
@@ -54,13 +54,13 @@ import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import androidx.annotation.ColorInt;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.ImeConnection;
-import com.google.android.accessibility.brailleime.input.DotHoldSwipe;
-import com.google.android.accessibility.brailleime.input.Gesture;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
+import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe;
+import io.github.aaron_gh.sandfly.brailleime.input.Gesture;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import java.text.NumberFormat;
 import java.util.Collections;
 import java.util.Comparator;

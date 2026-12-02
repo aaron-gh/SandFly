@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.translation
+package io.github.aaron_gh.sandfly.screenreader.translation
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.compositor.roledescription
+package io.github.aaron_gh.sandfly.screenreader.compositor.roledescription
 
 import android.content.Context
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils
-import com.google.android.accessibility.talkback.compositor.GlobalVariables
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 
 /** Supplements Samsung's labelled notification card with the message its label omits. */
 object SamsungNotificationDescription {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.updatetasks
+package io.github.aaron_gh.sandfly.screenreader.updatetasks
 
 import java.io.File
 import java.nio.file.Files

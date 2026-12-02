@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.local
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
 import android.content.Context
 import android.os.Bundle
@@ -26,9 +26,9 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import androidx.core.view.accessibility.AccessibilityViewCommand
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager.State
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager.State
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
 
 /**
  * Lists the models on the phone, including downloads that were never finished, and deletes the ones

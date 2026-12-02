@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.placemarkers
+package io.github.aaron_gh.sandfly.screenreader.placemarkers
 
 import android.os.Bundle
 import android.os.Handler
@@ -24,14 +24,14 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollTimeout
-import com.google.android.accessibility.utils.output.ScrollActionRecord
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollTimeout
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Scrolls a list to find a marker's item that isn't on screen, as a [ScrollPlan] says. It first

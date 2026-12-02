@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechdictionary
+package io.github.aaron_gh.sandfly.screenreader.speechdictionary
 
 import androidx.annotation.StringRes
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.backup.ItemFileLauncher
-import com.google.android.accessibility.talkback.backup.ItemFiles
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
-import com.google.android.accessibility.talkback.notifications.Replacement
-import com.google.android.accessibility.talkback.notifications.RowAction
-import com.google.android.accessibility.talkback.notifications.TextMatch
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
+import io.github.aaron_gh.sandfly.screenreader.notifications.RowAction
+import io.github.aaron_gh.sandfly.screenreader.notifications.TextMatch
 
 /** Speech > Speech dictionary: the entries, each with the app it is used in. */
 class SpeechDictionaryFragment :

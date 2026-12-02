@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagecaption
+package io.github.aaron_gh.sandfly.screenreader.imagecaption
 
 import android.os.Looper
 import java.time.Duration

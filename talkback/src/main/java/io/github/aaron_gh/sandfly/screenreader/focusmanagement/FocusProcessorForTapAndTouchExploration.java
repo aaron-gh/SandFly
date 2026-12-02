@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement;
 
 import static androidx.core.view.accessibility.AccessibilityWindowInfoCompat.TYPE_INPUT_METHOD;
-import static com.google.android.accessibility.talkback.Interpretation.Touch.Action.LIFT;
-import static com.google.android.accessibility.talkback.Interpretation.Touch.Action.LONG_PRESS;
-import static com.google.android.accessibility.talkback.Interpretation.Touch.Action.TAP;
-import static com.google.android.accessibility.talkback.Interpretation.Touch.Action.TOUCH_ENTERED_UNFOCUSED_NODE;
-import static com.google.android.accessibility.talkback.Interpretation.Touch.Action.TOUCH_FOCUSED_NODE;
-import static com.google.android.accessibility.talkback.Interpretation.Touch.Action.TOUCH_NOTHING;
-import static com.google.android.accessibility.talkback.Interpretation.Touch.Action.TOUCH_START;
-import static com.google.android.accessibility.talkback.Interpretation.Touch.Action.TOUCH_UNFOCUSED_NODE;
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.GESTURE_LIFT_TO_TYPE;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_INPUT_DESCRIBE_NODE;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.LIFT;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.LONG_PRESS;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.TAP;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.TOUCH_ENTERED_UNFOCUSED_NODE;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.TOUCH_FOCUSED_NODE;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.TOUCH_NOTHING;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.TOUCH_START;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.Touch.Action.TOUCH_UNFOCUSED_NODE;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.GESTURE_LIFT_TO_TYPE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_INPUT_DESCRIBE_NODE;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
 import android.graphics.Point;
@@ -42,29 +42,29 @@ import java.util.regex.Pattern;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.contextmenu.radial.RadialMenuController;
-import com.google.android.accessibility.talkback.directtouch.DirectTouchRegions;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.focusmanagement.action.TouchExplorationAction;
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionRecord;
-import com.google.android.accessibility.talkback.gesture.GboardPopupNotes;
-import com.google.android.accessibility.talkback.gesture.KeyboardExploration;
-import com.google.android.accessibility.talkback.gesture.KeyboardHover;
-import com.google.android.accessibility.talkback.scripting.Scripts;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.libraries.accessibility.utils.device.ScreenUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.radial.RadialMenuController;
+import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchRegions;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.TouchExplorationAction;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GboardPopupNotes;
+import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
+import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /** Event interpreter to handle accessibility focus during touch interaction. */
 public class FocusProcessorForTapAndTouchExploration {

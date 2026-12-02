@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.stucktouch
+package io.github.aaron_gh.sandfly.screenreader.stucktouch
 
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path

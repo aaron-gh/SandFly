@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.tutorial.TutorialActivity;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialActivity;
 
 /**
  * An activity that shows a dialog to let the user choose between the touch tutorial and the

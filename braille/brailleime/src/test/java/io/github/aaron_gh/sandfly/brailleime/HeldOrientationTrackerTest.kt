@@ -15,7 +15,7 @@
  */
 
 
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

@@ -596,7 +596,7 @@ local function safe_java(watch)
   for key, value in next, java do
     watched[key] = value
   end
-  local guard_class = java.import('com.google.android.accessibility.talkback.scripting.ScriptProxyGuard')
+  local guard_class = java.import('io.github.aaron_gh.sandfly.screenreader.scripting.ScriptProxyGuard')
   local make_proxy = java.proxy
   local unwrap = java.unwrap
   if unwrap then

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.migration
+package io.github.aaron_gh.sandfly.screenreader.migration
 
 import android.Manifest
 import android.app.NotificationManager
@@ -28,10 +28,10 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.utils.NotificationUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Takes over from Backtalk Aaron when SandFly turns on.
@@ -45,6 +45,9 @@ object AppIdHandOver {
   // Not the updater's download progress (0x0BAC7A1D), which would replace and then cancel it.
   private const val NOTIFICATION_ID = 0x0BAC7A1F
   private const val KEY_UNINSTALL_OFFERED = "uninstall_offered"
+  /** The receiver's class name in Backtalk Aaron, from before the package rename. */
+  private const val OLD_HAND_OVER_RECEIVER =
+    "com.google.android.accessibility.talkback.migration.HandOverReceiver"
   private const val BRAILLE_IME_CLASS = "com.google.android.accessibility.brailleime.BrailleIme"
 
   /** How long after the old service leaves the enabled services to set up gestures again. */
@@ -102,7 +105,7 @@ object AppIdHandOver {
       LogUtils.i(TAG, "Telling the old app to turn itself off")
       context.sendBroadcast(
         Intent(AppIdMove.ACTION_HAND_OVER)
-          .setComponent(ComponentName(AppIdMove.OLD_PACKAGE, HandOverReceiver::class.java.name))
+          .setComponent(ComponentName(AppIdMove.OLD_PACKAGE, OLD_HAND_OVER_RECEIVER))
       )
     }
 

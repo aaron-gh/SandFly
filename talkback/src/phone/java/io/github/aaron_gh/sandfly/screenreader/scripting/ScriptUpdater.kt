@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import androidx.core.content.edit
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.IOException
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -320,7 +320,7 @@ object ScriptUpdater {
   /** The name of the source [available] comes from. */
   fun sourceTitle(context: Context, available: Available): String {
     if (SandflyDirectory.itemOf(available.origin) != null) {
-      return context.getString(com.google.android.accessibility.talkback.R.string.sandfly_directory)
+      return context.getString(io.github.aaron_gh.sandfly.screenreader.R.string.sandfly_directory)
     }
     val address = available.origin.substringBefore(SEPARATOR)
     return (ScriptSources.all(context).firstOrNull { it.address == address }

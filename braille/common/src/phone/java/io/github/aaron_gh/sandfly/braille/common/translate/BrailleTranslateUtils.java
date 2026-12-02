@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
 import static java.lang.Character.PRIVATE_USE;
 
 import android.content.res.Resources;
 import android.text.TextUtils;
-import com.google.android.accessibility.braille.common.R;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.common.R;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
 

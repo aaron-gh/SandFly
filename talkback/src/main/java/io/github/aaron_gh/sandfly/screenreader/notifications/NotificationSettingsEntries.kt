@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.annotation.SuppressLint
 import android.content.ClipData
@@ -26,8 +26,8 @@ import android.widget.Toast
 import androidx.core.app.NotificationManagerCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.utils.NotificationUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /** The test notification and automation entries of the Notifications settings screen. */

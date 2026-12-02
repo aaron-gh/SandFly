@@ -14,35 +14,35 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainer
+package io.github.aaron_gh.sandfly.screenreader.trainer
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.os.Build
 import android.view.ViewConfiguration
 import androidx.annotation.RequiresApi
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader
-import com.google.android.accessibility.talkback.gesture.AndroidGestureNavigation
-import com.google.android.accessibility.talkback.gesture.CornerTapTracker
-import com.google.android.accessibility.talkback.gesture.CornerTapTracker.Corner
-import com.google.android.accessibility.talkback.gesture.EdgeMenus
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.Edge
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
-import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift
-import com.google.android.accessibility.talkback.gesture.TwoStrokeSwipes
-import com.google.android.accessibility.talkback.trainer.Direction.DOWN
-import com.google.android.accessibility.talkback.trainer.Direction.LEFT
-import com.google.android.accessibility.talkback.trainer.Direction.RIGHT
-import com.google.android.accessibility.talkback.trainer.Direction.UP
-import com.google.android.accessibility.utils.BuildVersionUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.gestures.GestureConfiguration
-import com.google.android.accessibility.utils.gestures.GestureManifold
-import com.google.android.accessibility.utils.gestures.GestureUtils
-import com.google.android.accessibility.utils.gestures.TwoStrokeSwipeIds
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader
+import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation
+import io.github.aaron_gh.sandfly.screenreader.gesture.CornerTapTracker
+import io.github.aaron_gh.sandfly.screenreader.gesture.CornerTapTracker.Corner
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
+import io.github.aaron_gh.sandfly.screenreader.gesture.TwoStrokeSwipes
+import io.github.aaron_gh.sandfly.screenreader.trainer.Direction.DOWN
+import io.github.aaron_gh.sandfly.screenreader.trainer.Direction.LEFT
+import io.github.aaron_gh.sandfly.screenreader.trainer.Direction.RIGHT
+import io.github.aaron_gh.sandfly.screenreader.trainer.Direction.UP
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.gestures.GestureConfiguration
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
+import io.github.aaron_gh.sandfly.utils.gestures.GestureUtils
+import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds
 
 /** A direction on the screen, where y grows downward. */
 enum class Direction(val dx: Float, val dy: Float) {

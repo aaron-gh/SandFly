@@ -14,24 +14,24 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.BLACK
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.BLUE
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.BROWN
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.DARK
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.GRAY
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.GREEN
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.LIGHT
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.ORANGE
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.PINK
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.PLAIN
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.PURPLE
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.RED
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.TURQUOISE
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.WHITE
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.YELLOW
-import com.google.android.accessibility.talkback.recognition.ColorClassifier.color
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.BLACK
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.BLUE
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.BROWN
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.DARK
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.GRAY
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.GREEN
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.LIGHT
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.ORANGE
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.PINK
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.PLAIN
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.PURPLE
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.RED
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.TURQUOISE
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.WHITE
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.YELLOW
+import io.github.aaron_gh.sandfly.screenreader.recognition.ColorClassifier.color
 import java.nio.ByteBuffer
 import org.junit.Assert.assertEquals
 import org.junit.Test

@@ -1,4 +1,4 @@
-package com.google.android.accessibility.talkback.report
+package io.github.aaron_gh.sandfly.screenreader.report
 
 import java.io.BufferedReader
 import java.io.StringReader

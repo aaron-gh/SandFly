@@ -15,4 +15,4 @@
     android:interactiveUiTimeout="10000"
     android:animatedImageDrawable="@drawable/talkback_intro"
     android:description="@string/talkback_service_description"
-    android:settingsActivity="com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity" />
+    android:settingsActivity="io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity" />

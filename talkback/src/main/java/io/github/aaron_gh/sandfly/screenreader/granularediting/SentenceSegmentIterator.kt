@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.granularediting
+package io.github.aaron_gh.sandfly.screenreader.granularediting
 
-import com.google.android.accessibility.utils.input.GranularityIterator.TextSegmentIterator
+import io.github.aaron_gh.sandfly.utils.input.GranularityIterator.TextSegmentIterator
 import java.util.Locale
 
 /**

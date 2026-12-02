@@ -13,38 +13,38 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.actor.voicecommands;
+package io.github.aaron_gh.sandfly.screenreader.actor.voicecommands;
 
 import static android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_ACCESSIBILITY_ALL_APPS;
-import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.Action.START_AT_CURSOR;
-import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.Action.START_AT_TOP;
-import static com.google.android.accessibility.talkback.Feedback.DimScreen.Action.BRIGHTEN;
-import static com.google.android.accessibility.talkback.Feedback.DimScreen.Action.DIM;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.COPY;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.CUT;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.DELETE;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.END_SELECT;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.INSERT;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.PASTE;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.SELECT_ALL;
-import static com.google.android.accessibility.talkback.Feedback.EditText.Action.START_SELECT;
-import static com.google.android.accessibility.talkback.Feedback.Speech.Action.COPY_SAVED;
-import static com.google.android.accessibility.talkback.Feedback.VoiceRecognition.Action.SHOW_COMMAND_LIST;
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.ContinuousRead.Action.START_AT_CURSOR;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.ContinuousRead.Action.START_AT_TOP;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.DimScreen.Action.BRIGHTEN;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.DimScreen.Action.DIM;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.COPY;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.CUT;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.DELETE;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.END_SELECT;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.INSERT;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.PASTE;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.SELECT_ALL;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.START_SELECT;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.COPY_SAVED;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition.Action.SHOW_COMMAND_LIST;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH;
 
 import android.accessibilityservice.AccessibilityService;
 import android.text.TextUtils;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Feedback.ContinuousRead;
-import com.google.android.accessibility.talkback.Feedback.DimScreen;
-import com.google.android.accessibility.talkback.Feedback.Speech;
-import com.google.android.accessibility.talkback.Feedback.SystemAction;
-import com.google.android.accessibility.talkback.Feedback.VoiceRecognition;
-import com.google.android.accessibility.talkback.Interpretation;
-import com.google.android.accessibility.talkback.Mappers;
-import com.google.android.accessibility.utils.LogDepth;
-import com.google.android.accessibility.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.ContinuousRead;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.DimScreen;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.SystemAction;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation;
+import io.github.aaron_gh.sandfly.screenreader.Mappers;
+import io.github.aaron_gh.sandfly.utils.LogDepth;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Feedback-mapper for voice command. This class reacts to voice command actions. */

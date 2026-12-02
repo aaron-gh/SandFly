@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 /** A script's command as listed in Commands. */
 class ScriptCommandEntry(val value: String, val label: String)

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.usb;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.usb;
 
 import android.app.PendingIntent;
 import android.content.Context;
@@ -23,7 +23,7 @@ import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
 import android.os.Build;
 import android.os.Bundle;
-import com.google.android.accessibility.braille.common.lib.ActionReceiver;
+import io.github.aaron_gh.sandfly.braille.common.lib.ActionReceiver;
 
 /** A registered BroadcastReceiver that informs us of USB state changes. */
 public class UsbPermissionReceiver

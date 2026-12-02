@@ -13,38 +13,38 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.talkback.actor.voicecommands;
+package io.github.aaron_gh.sandfly.screenreader.actor.voicecommands;
 
 import static android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS;
 import static android.speech.SpeechRecognizer.ERROR_NO_MATCH;
 import static android.speech.SpeechRecognizer.ERROR_RECOGNIZER_BUSY;
 import static android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT;
-import static com.google.android.accessibility.talkback.Feedback.Speech.Action.SAVE_LAST;
-import static com.google.android.accessibility.talkback.Feedback.Speech.Action.SILENCE;
-import static com.google.android.accessibility.talkback.Feedback.Speech.Action.UNSILENCE;
-import static com.google.android.accessibility.talkback.Feedback.VoiceRecognition.Action.START_LISTENING;
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.VOICE_COMMAND_ATTEMPT;
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.VOICE_COMMAND_ENGINE_ERROR;
-import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.VOICE_COMMAND_TIMEOUT;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.SAVE_LAST;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.SILENCE;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Speech.Action.UNSILENCE;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition.Action.START_LISTENING;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_ATTEMPT;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_ENGINE_ERROR;
+import static io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics.VOICE_COMMAND_TIMEOUT;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
 import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Feedback.ShowToast;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
-import com.google.android.accessibility.talkback.gesture.GestureHints;
-import com.google.android.accessibility.talkback.training.VoiceCommandHelpInitiator;
-import com.google.android.accessibility.talkback.utils.SpeechRecognizerPerformer;
-import com.google.android.accessibility.talkback.utils.SpeechRecognizerPerformer.SpeechRecognizerRequester;
-import com.google.android.accessibility.utils.monitor.ScreenMonitor;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.ShowToast;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
+import io.github.aaron_gh.sandfly.screenreader.training.VoiceCommandHelpInitiator;
+import io.github.aaron_gh.sandfly.screenreader.utils.SpeechRecognizerPerformer;
+import io.github.aaron_gh.sandfly.screenreader.utils.SpeechRecognizerPerformer.SpeechRecognizerRequester;
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**

@@ -1,9 +1,9 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.utils.input
+package io.github.aaron_gh.sandfly.utils.input
 
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
-import com.google.android.accessibility.utils.monitor.TouchMonitor
+import io.github.aaron_gh.sandfly.utils.monitor.TouchMonitor
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

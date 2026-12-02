@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training.content
+package io.github.aaron_gh.sandfly.screenreader.training.content
 
 import android.content.Context
 import android.view.LayoutInflater
@@ -33,12 +33,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
-import com.google.android.accessibility.material.theme.AccessibilitySuiteTheme
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.trainingcommon.TrainingIpcClient
+import io.github.aaron_gh.sandfly.material.theme.AccessibilitySuiteTheme
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingIpcClient
 
 class ComposeText constructor(vararg paragraphs: Paragraph) :
-  com.google.android.accessibility.talkback.trainingcommon.content.Text(*paragraphs) {
+  io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.Text(*paragraphs) {
   override fun createView(
     inflater: LayoutInflater,
     container: ViewGroup,

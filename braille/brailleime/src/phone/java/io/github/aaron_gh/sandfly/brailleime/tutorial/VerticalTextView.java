@@ -1,4 +1,4 @@
-package com.google.android.accessibility.brailleime.tutorial;
+package io.github.aaron_gh.sandfly.brailleime.tutorial;
 
 import android.content.Context;
 import android.content.res.Configuration;
@@ -7,7 +7,7 @@ import android.text.TextPaint;
 import android.util.AttributeSet;
 import android.util.Size;
 import android.widget.TextView;
-import com.google.android.accessibility.brailleime.BrailleIme.OrientationSensitive;
+import io.github.aaron_gh.sandfly.brailleime.BrailleIme.OrientationSensitive;
 
 /** A {@code TextView} that display texts vertically. */
 public class VerticalTextView extends TextView implements OrientationSensitive {

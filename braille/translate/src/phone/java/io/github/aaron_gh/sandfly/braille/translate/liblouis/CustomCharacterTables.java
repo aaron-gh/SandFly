@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.translate.liblouis;
+package io.github.aaron_gh.sandfly.braille.translate.liblouis;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -23,9 +23,9 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacters;
-import com.google.android.accessibility.braille.interfaces.CustomBrailleCharacters.Entry;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.interfaces.CustomBrailleCharacters;
+import io.github.aaron_gh.sandfly.braille.interfaces.CustomBrailleCharacters.Entry;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;

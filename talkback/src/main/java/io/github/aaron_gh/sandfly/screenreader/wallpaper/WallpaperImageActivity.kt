@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.wallpaper
+package io.github.aaron_gh.sandfly.screenreader.wallpaper
 
 import android.app.Activity
 import android.content.Context
@@ -26,9 +26,9 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.utils.FileReplace
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.utils.FileReplace
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.FileOutputStream
 import java.util.concurrent.Executors

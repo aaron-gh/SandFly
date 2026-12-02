@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

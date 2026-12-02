@@ -13,22 +13,22 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static com.google.android.accessibility.talkback.preference.PreferencesActivityUtils.HELP_URL;
+import static io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils.HELP_URL;
 
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import androidx.preference.Preference;
-import com.google.android.accessibility.talkback.HelpAndFeedbackUtils;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.training.TutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.VendorConfigReader;
-import com.google.android.accessibility.talkback.utils.RemoteIntentUtils;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.WebActivity;
+import io.github.aaron_gh.sandfly.screenreader.HelpAndFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.VendorConfigReader;
+import io.github.aaron_gh.sandfly.screenreader.utils.RemoteIntentUtils;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.WebActivity;
 
 /** Fragment to display tutorial and help page. */
 public class TutorialAndHelpFragment extends TalkbackBaseFragment {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.os.Bundle
 import android.text.InputType
@@ -23,10 +23,10 @@ import androidx.fragment.app.Fragment
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.account.AccountDialogs
-import com.google.android.accessibility.talkback.account.SandflyAccount
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
+import io.github.aaron_gh.sandfly.screenreader.account.SandflyAccount
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 
 /** Opens [screen] with [arguments] from a settings screen. */
 fun PreferenceFragmentCompat.openScreen(screen: Class<out Fragment>, arguments: Bundle.() -> Unit) {

@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.keyboard
+package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.keyboard.KeyFocusSync.Kind
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyFocusSync.Kind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

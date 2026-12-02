@@ -13,21 +13,21 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.rule;
+package io.github.aaron_gh.sandfly.screenreader.compositor.rule;
 
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_CAPS_LOCK_OFF;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_CAPS_LOCK_ON;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_NUM_LOCK_OFF;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_NUM_LOCK_ON;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_SCROLL_LOCK_OFF;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_SCROLL_LOCK_ON;
-import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_CAPS_LOCK_OFF;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_CAPS_LOCK_ON;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_NUM_LOCK_OFF;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_NUM_LOCK_ON;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_SCROLL_LOCK_OFF;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_SCROLL_LOCK_ON;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
 
 import android.content.Context;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
-import com.google.android.accessibility.talkback.compositor.EventFeedback;
-import com.google.android.accessibility.talkback.compositor.TalkBackFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
+import io.github.aaron_gh.sandfly.screenreader.compositor.TalkBackFeedbackProvider;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;

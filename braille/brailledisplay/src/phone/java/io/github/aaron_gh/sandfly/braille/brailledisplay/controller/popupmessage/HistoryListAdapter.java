@@ -1,4 +1,4 @@
-package com.google.android.accessibility.braille.brailledisplay.controller.popupmessage;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage;
 
 import android.content.Context;
 import android.text.SpannableStringBuilder;
@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
-import com.google.android.accessibility.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 import java.util.List;
 
 /** A list adapter shows the popup message history. */

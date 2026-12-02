@@ -13,36 +13,36 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_INPUT_DESCRIBE_NODE;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_SPEAK_HINT;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_VIEW_ACCESSIBILITY_FOCUSED;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_VIEW_SELECTED;
-import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_WINDOW_CONTENT_CHANGED;
-import static com.google.android.accessibility.talkback.compositor.Compositor.FLAVOR_JASPER;
-import static com.google.android.accessibility.talkback.compositor.Compositor.FLAVOR_TV;
-import static com.google.android.accessibility.talkback.compositor.Compositor.QUEUE_MODE_INTERRUPTIBLE_IF_LONG;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_ROLE_STATE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_STATE_ROLE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_STATE_NAME_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_ROLE_NAME_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_NAME_STATE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_NAME_ROLE_POSITION;
-import static com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_INPUT_DESCRIBE_NODE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_SPEAK_HINT;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_VIEW_ACCESSIBILITY_FOCUSED;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_VIEW_SELECTED;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_WINDOW_CONTENT_CHANGED;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.FLAVOR_JASPER;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.FLAVOR_TV;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.QUEUE_MODE_INTERRUPTIBLE_IF_LONG;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_ROLE_STATE_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_STATE_ROLE_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_STATE_NAME_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_ROLE_NAME_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_NAME_STATE_POSITION;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_NAME_ROLE_POSITION;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
 
 import android.content.Context;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo.RangeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.Compositor.Flavor;
-import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.JsonUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.accessibility.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.Flavor;
+import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.JsonUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import java.util.HashMap;
 import java.util.Map;
 

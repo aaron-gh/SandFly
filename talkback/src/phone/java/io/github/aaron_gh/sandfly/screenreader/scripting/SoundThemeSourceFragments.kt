@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.soundthemes.SoundThemeInstallActivity
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeInstallActivity
 
 /** The repositories of sound themes that the user has added, as Script sources are for scripts. */
 class SoundThemeSourcesFragment : ScriptSourcesFragment() {

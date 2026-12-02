@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon.tv;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv;
 
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.trainingcommon.ExternalDrawableResource;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.ExternalDrawableResource;
 import com.google.auto.value.AutoValue;
 
 /** Class to represent a step of the TV tutorial. May contain only partial information. */

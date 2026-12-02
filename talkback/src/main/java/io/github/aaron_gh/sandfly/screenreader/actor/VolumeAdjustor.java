@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import static android.media.AudioManager.ADJUST_LOWER;
 import static android.media.AudioManager.ADJUST_RAISE;
@@ -24,9 +24,9 @@ import android.content.Context;
 import android.media.AudioManager;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.talkback.Feedback.AdjustVolume.StreamType;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustVolume.StreamType;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 
 /**
  * This class supports to notify user while manipulating slider(SeekBar). When the current value is

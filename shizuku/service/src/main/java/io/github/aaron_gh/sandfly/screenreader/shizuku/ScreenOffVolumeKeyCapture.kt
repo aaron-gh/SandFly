@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku
+package io.github.aaron_gh.sandfly.screenreader.shizuku
 
 import android.content.Context
 import android.hardware.display.DisplayManager
@@ -33,7 +33,7 @@ import android.system.StructPollfd
 import android.util.Log
 import android.view.Display
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses
 import java.io.File
 import java.io.IOException
 

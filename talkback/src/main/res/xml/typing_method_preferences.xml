@@ -2,40 +2,40 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_typing_method_prefix_key"
       android:summary="@string/message_pref_typing_method_prefix"
       android:selectable="false" />
 
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="@string/pref_typing_confirmation_key">
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/value_type_confirmation_double_tap"
         app:singleLineTitle="false"/>
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/value_type_confirmation_lift_to_type"
         app:singleLineTitle="false"/>
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/value_type_confirmation_lift_to_type_for_any_key"
         app:singleLineTitle="false"/>
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/value_type_confirmation_lift_to_type_except_action_key"
         app:singleLineTitle="false"/>
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/value_type_confirmation_tap_to_type"
         app:singleLineTitle="false"
         app:isPreferenceVisible="@bool/supports_tap_to_type"/>
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/value_type_confirmation_keyboard_without_gestures"
         app:singleLineTitle="false"
         app:isPreferenceVisible="@bool/supports_tap_to_type"/>
-    <com.google.android.accessibility.material.preference.AccessibilitySuiteRadioButtonPreference
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
         android:title="@string/value_type_confirmation_keyboard_direct_touch"
         app:singleLineTitle="false"
         app:isPreferenceVisible="@bool/supports_keyboard_direct_touch"/>
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
 
-  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_typing_method_postfix_key"
       android:summary="@string/message_pref_typing_method_postfix"
       android:selectable="false" />

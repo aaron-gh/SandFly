@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.touchlock
+package io.github.aaron_gh.sandfly.screenreader.touchlock
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -22,11 +22,11 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.annotation.MainThread
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.ProximitySensor
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.monitor.ScreenMonitor
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.ProximitySensor
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.atomic.AtomicInteger
 
 /**

@@ -1,10 +1,10 @@
-package com.google.android.libraries.accessibility.utils.url;
+package io.github.aaron_gh.sandfly.libraries.utils.url;
 
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.text.style.URLSpan;
 import android.view.View;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.auto.value.AutoValue;
 
 

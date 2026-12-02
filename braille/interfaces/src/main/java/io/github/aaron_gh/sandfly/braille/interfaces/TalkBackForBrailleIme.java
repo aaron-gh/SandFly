@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.interfaces;
+package io.github.aaron_gh.sandfly.braille.interfaces;
 
 import android.graphics.Region;
 import android.view.WindowManager;
-import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
-import com.google.android.accessibility.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
 

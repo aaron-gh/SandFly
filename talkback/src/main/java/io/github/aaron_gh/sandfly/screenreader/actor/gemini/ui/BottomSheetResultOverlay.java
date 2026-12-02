@@ -14,26 +14,26 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui;
 
-import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION;
+import static io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION;
 
 import android.content.Context;
 import android.view.WindowManager.LayoutParams;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.Feedback.ScreenOverviewResult;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.Action;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.GeminiChatMetricProcessor;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration;
-import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse;
-import com.google.android.accessibility.talkback.imagecaption.Result;
-import com.google.android.accessibility.talkback.dictation.DictationSettings;
-import com.google.android.accessibility.talkback.dictation.GoogleSpeechLanguages;
-import com.google.android.accessibility.talkback.utils.SpeechRecognizerPerformer;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback.ScreenOverviewResult;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.Action;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.GeminiChatMetricProcessor;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.Result;
+import io.github.aaron_gh.sandfly.screenreader.dictation.DictationSettings;
+import io.github.aaron_gh.sandfly.screenreader.dictation.GoogleSpeechLanguages;
+import io.github.aaron_gh.sandfly.screenreader.utils.SpeechRecognizerPerformer;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import java.util.Arrays;
 

@@ -39,7 +39,7 @@ ext.sandflyKeyPassword = sandflyKeyPassword
 ext.signWithSandflyKey = signWithSandflyKey
 
 android {
-    namespace = "com.android.talkback"
+    namespace = "io.github.aaron_gh.sandfly.app"
     if (signWithSandflyKey) {
         signingConfigs {
             sandfly {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback
+package io.github.aaron_gh.sandfly.screenreader
 
 import android.os.Build
 import android.os.Handler
@@ -23,14 +23,14 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.ScrollTickCounter.Companion.UNKNOWN
-import com.google.android.accessibility.talkback.interpreters.WebScrollSource
-import com.google.android.accessibility.utils.AccessibilityEventUtils
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventHandler
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollEventInterpretation
-import com.google.android.accessibility.utils.output.FeedbackController
-import com.google.android.accessibility.utils.output.ScrollActionRecord
+import io.github.aaron_gh.sandfly.screenreader.ScrollTickCounter.Companion.UNKNOWN
+import io.github.aaron_gh.sandfly.screenreader.interpreters.WebScrollSource
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventHandler
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollEventInterpretation
+import io.github.aaron_gh.sandfly.utils.output.FeedbackController
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.pow

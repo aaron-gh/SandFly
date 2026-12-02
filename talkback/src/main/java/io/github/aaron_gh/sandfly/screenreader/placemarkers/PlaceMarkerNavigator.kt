@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.placemarkers
+package io.github.aaron_gh.sandfly.screenreader.placemarkers
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Rect
@@ -25,23 +25,23 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
-import com.google.android.accessibility.talkback.placemarkers.MarkerResolver.Entry
-import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerCommands.Command
-import com.google.android.accessibility.talkback.scripting.Scripts
-import com.google.android.accessibility.talkback.selector.ItemFocuser
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
-import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
-import com.google.android.accessibility.utils.NodeQueryExecutor
-import com.google.android.accessibility.utils.Performance.EventId
-import com.google.android.accessibility.utils.WebInterfaceUtils
-import com.google.android.accessibility.utils.monitor.ScreenMonitor
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.MarkerResolver.Entry
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerCommands.Command
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
+import io.github.aaron_gh.sandfly.screenreader.selector.ItemFocuser
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
+import io.github.aaron_gh.sandfly.utils.NodeQueryExecutor
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.RejectedExecutionException
 
 /**

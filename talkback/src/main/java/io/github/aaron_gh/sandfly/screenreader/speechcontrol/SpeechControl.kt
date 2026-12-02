@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.speechcontrol
+package io.github.aaron_gh.sandfly.screenreader.speechcontrol
 
 import android.app.KeyguardManager
 import android.content.Context
@@ -22,19 +22,19 @@ import android.content.pm.PackageManager
 import android.os.SystemClock
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.pause.PauseController
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP
-import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP
-import com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT
-import com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_QUEUE
-import com.google.android.accessibility.utils.output.SpeechController.UTTERANCE_GROUP_OTHER_APPS
-import com.google.android.accessibility.utils.output.SpeechControllerImpl
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.pause.PauseController
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.UTTERANCE_GROUP_OTHER_APPS
+import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Lets apps the user chose speak through SandFly, in the user's voice and settings, from

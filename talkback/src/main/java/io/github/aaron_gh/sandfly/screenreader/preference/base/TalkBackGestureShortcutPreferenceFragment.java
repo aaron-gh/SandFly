@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static com.google.android.accessibility.utils.preference.PreferencesActivity.FRAGMENT_ARGS;
-import static com.google.android.accessibility.utils.preference.PreferencesActivity.FRAGMENT_NAME;
+import static io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_ARGS;
+import static io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME;
 
 import android.content.Context;
 import android.content.DialogInterface;
@@ -34,27 +34,27 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.TwoStatePreference;
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.backup.ItemFileLauncher;
-import com.google.android.accessibility.talkback.backup.ItemFiles;
-import com.google.android.accessibility.talkback.gesture.AndroidGestureNavigation;
-import com.google.android.accessibility.talkback.gesture.GestureLayout;
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
-import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift;
-import com.google.android.accessibility.talkback.gesture.VibrationWatchGestureSettings;
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
-import com.google.android.accessibility.talkback.report.ReportNotes;
-import com.google.android.accessibility.talkback.trainer.GestureTrainerActivity;
-import com.google.android.accessibility.talkback.training.TutorialInitiator;
-import com.google.android.accessibility.utils.Consumer;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.SettingsUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher;
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles;
+import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
+import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift;
+import io.github.aaron_gh.sandfly.screenreader.gesture.VibrationWatchGestureSettings;
+import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerActivity;
+import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
+import io.github.aaron_gh.sandfly.utils.Consumer;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.SettingsUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

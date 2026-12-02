@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils
+package io.github.aaron_gh.sandfly.utils
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 

@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /** A quick settings tile that turns notification speech on and off. */
-class NotificationSpeechTileService : TileService() {
+open class NotificationSpeechTileService : TileService() {
   override fun onStartListening() {
     update()
   }

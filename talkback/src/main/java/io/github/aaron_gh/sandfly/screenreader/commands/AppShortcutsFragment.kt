@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -26,9 +26,9 @@ import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.IntentCompat
 import androidx.preference.PreferenceGroup
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.AppShortcutActions
-import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 
 /**
  * Gestures > App shortcuts: adds shortcuts from apps' create shortcut activities, as a launcher

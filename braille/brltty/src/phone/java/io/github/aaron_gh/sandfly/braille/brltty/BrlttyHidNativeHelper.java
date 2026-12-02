@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.braille.brltty;
+package io.github.aaron_gh.sandfly.braille.brltty;
 
 import android.accessibilityservice.BrailleDisplayController;
 import androidx.annotation.Nullable;
 import android.util.Log;
-import com.google.android.apps.common.proguard.UsedByNative;
+import io.github.aaron_gh.sandfly.proguard.UsedByNative;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.ArrayDeque;

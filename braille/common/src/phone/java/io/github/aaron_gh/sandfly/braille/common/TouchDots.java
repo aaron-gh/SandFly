@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common;
+package io.github.aaron_gh.sandfly.braille.common;
 
 import android.content.res.Resources;
 import androidx.annotation.StringRes;

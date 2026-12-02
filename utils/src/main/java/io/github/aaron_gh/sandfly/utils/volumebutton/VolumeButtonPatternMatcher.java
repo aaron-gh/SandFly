@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.volumebutton;
+package io.github.aaron_gh.sandfly.utils.volumebutton;
 
 import android.view.KeyEvent;
-import com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonSequence;
-import com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonsUsed;
+import io.github.aaron_gh.sandfly.utils.volumebutton.VolumeButtonPatternDetector.ButtonSequence;
+import io.github.aaron_gh.sandfly.utils.volumebutton.VolumeButtonPatternDetector.ButtonsUsed;
 
 /** Matches patterned action on volume buttons. */
 // TODO:  Simplify VolumeButtonPatternMatcher subclasses.

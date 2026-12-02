@@ -1,7 +1,7 @@
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.content.Context
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

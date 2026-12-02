@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
-import static com.google.android.accessibility.utils.DiagnosticOverlayUtils.FOCUS_FAIL_FAIL_ALL_FOCUS_TESTS;
-import static com.google.android.accessibility.utils.DiagnosticOverlayUtils.FOCUS_FAIL_NOT_SPEAKABLE;
-import static com.google.android.accessibility.utils.DiagnosticOverlayUtils.FOCUS_FAIL_NOT_VISIBLE;
-import static com.google.android.accessibility.utils.DiagnosticOverlayUtils.FOCUS_FAIL_SAME_WINDOW_BOUNDS_CHILDREN;
+import static io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.FOCUS_FAIL_FAIL_ALL_FOCUS_TESTS;
+import static io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.FOCUS_FAIL_NOT_SPEAKABLE;
+import static io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.FOCUS_FAIL_NOT_VISIBLE;
+import static io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.FOCUS_FAIL_SAME_WINDOW_BOUNDS_CHILDREN;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -35,10 +35,10 @@ import android.widget.FrameLayout;
 import androidx.core.graphics.BlendModeCompat;
 import androidx.core.graphics.PaintCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.DiagnosticOverlayUtils.DiagnosticType;
-import com.google.android.accessibility.utils.widget.SimpleOverlay;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.DiagnosticType;
+import io.github.aaron_gh.sandfly.utils.widget.SimpleOverlay;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;

@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.braillecommands
+package io.github.aaron_gh.sandfly.screenreader.braillecommands
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.ValueSteps
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.ValueSteps
 import java.util.UUID
 import org.json.JSONArray
 import org.json.JSONException

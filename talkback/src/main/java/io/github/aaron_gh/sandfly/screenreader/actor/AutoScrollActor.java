@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import static androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SHOW_ON_SCREEN;
 
@@ -23,24 +23,24 @@ import android.os.SystemClock;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
-import com.google.android.accessibility.talkback.Pipeline.SyntheticEvent;
-import com.google.android.accessibility.talkback.focusmanagement.EnsureOnScreenSuccessChecker;
-import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForLogicalNavigation;
-import com.google.android.accessibility.talkback.interpreters.AutoScrollInterpreter;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.DelayHandler;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.Performance.EventIdAnd;
-import com.google.android.accessibility.utils.Supplier;
-import com.google.android.accessibility.utils.input.ScrollEventInterpreter.ScrollTimeout;
-import com.google.android.accessibility.utils.output.ScrollActionRecord;
-import com.google.android.accessibility.utils.output.ScrollActionRecord.AutoScrollSuccessChecker;
-import com.google.android.accessibility.utils.output.ScrollActionRecord.UserAction;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.SyntheticEvent;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.EnsureOnScreenSuccessChecker;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForLogicalNavigation;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.AutoScrollInterpreter;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.DelayHandler;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.Performance.EventIdAnd;
+import io.github.aaron_gh.sandfly.utils.Supplier;
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.ScrollTimeout;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord.AutoScrollSuccessChecker;
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord.UserAction;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 
 /**
  * Scroll action performer.

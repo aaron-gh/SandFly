@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.imagedescription;
+package io.github.aaron_gh.sandfly.screenreader.imagedescription;
 
-import com.google.android.accessibility.talkback.imagecaption.Request.ErrorCode;
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.Request.ErrorCode;
 
 /** Listener callback interface for performing image description. */
 public interface ImageDescriptionListener {

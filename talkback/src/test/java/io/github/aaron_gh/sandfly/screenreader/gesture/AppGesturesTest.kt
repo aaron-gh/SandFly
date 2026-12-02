@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.content.Context
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.keyboard.KeyCombo
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

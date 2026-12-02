@@ -17,7 +17,7 @@
     <application>
         <!-- TalkBack Wear QR code page -->
         <activity
-            android:name="com.google.android.accessibility.talkback.preference.base.WearQrCodeActivity"
+            android:name="io.github.aaron_gh.sandfly.screenreader.preference.base.WearQrCodeActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false"
             android:label="@string/talkback_preferences_title"

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -26,12 +26,12 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.EditText;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import android.os.SystemClock;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.output.EditTextActionHistory;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.output.EditTextActionHistory;
 import java.util.ArrayList;
 import java.util.List;
-import com.google.android.accessibility.talkback.dictation.AiDictation;
+import io.github.aaron_gh.sandfly.screenreader.dictation.AiDictation;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;

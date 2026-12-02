@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference;
+package io.github.aaron_gh.sandfly.screenreader.preference;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -28,15 +28,15 @@ import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
-import com.google.android.accessibility.talkback.HatsSurveyRequester;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.preference.base.TalkBackPreferenceFragment;
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment;
-import com.google.android.accessibility.talkback.preference.search.TalkBackSearchIndexablesProvider;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.PackageManagerUtils;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.HatsSurveyRequester;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackPreferenceFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.TalkBackSearchIndexablesProvider;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Locale;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

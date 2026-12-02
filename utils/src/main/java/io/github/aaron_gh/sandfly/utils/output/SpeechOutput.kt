@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -27,8 +27,8 @@ import android.os.HandlerThread
 import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.utils.output.SpeechEqualizer.Output
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer.Output
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Executor
 

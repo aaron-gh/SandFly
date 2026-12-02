@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Context
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.account.AccountDialogs
-import com.google.android.accessibility.talkback.account.AccountException
-import com.google.android.accessibility.talkback.account.SandflyAccount
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
+import io.github.aaron_gh.sandfly.screenreader.account.AccountException
+import io.github.aaron_gh.sandfly.screenreader.account.SandflyAccount
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException

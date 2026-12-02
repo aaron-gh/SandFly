@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 /** The interface to define the special customization of swipe action in tutorial activity. */
 public interface TrainingSwipeDismissListener {

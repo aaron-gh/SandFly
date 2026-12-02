@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import com.google.android.accessibility.talkback.soundthemes.SoundThemeOrigins
-import com.google.android.accessibility.talkback.soundthemes.SoundThemes
-import com.google.android.accessibility.talkback.soundthemes.ThemeLinks
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeOrigins
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.ThemeLinks
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
 import java.util.UUID

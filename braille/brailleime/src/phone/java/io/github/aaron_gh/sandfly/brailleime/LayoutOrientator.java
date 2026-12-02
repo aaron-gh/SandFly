@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
 import static android.content.Context.SENSOR_SERVICE;
 
@@ -23,7 +23,7 @@ import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
-import com.google.android.accessibility.braille.common.TouchDots;
+import io.github.aaron_gh.sandfly.braille.common.TouchDots;
 import java.util.Optional;
 
 /** Auto detects whether the device is tabletop or screen away. */

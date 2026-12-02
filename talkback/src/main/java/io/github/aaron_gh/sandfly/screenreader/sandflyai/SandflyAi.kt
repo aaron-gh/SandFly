@@ -1,9 +1,9 @@
-package com.google.android.accessibility.talkback.sandflyai
+package io.github.aaron_gh.sandfly.screenreader.sandflyai
 
 import android.content.Context
 import android.net.Uri
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * The paid features in the private SandFly AI module (aaron-gh/sandfly-ai). Published builds

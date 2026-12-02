@@ -14,25 +14,25 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import static android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS;
-import static com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
-import static com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
-import static com.google.android.accessibility.utils.DiagnosticOverlayUtils.FOCUS_FAIL_FAIL_ALL_FOCUS_TESTS;
-import static com.google.android.accessibility.utils.DiagnosticOverlayUtils.FOCUS_FAIL_NOT_SPEAKABLE;
-import static com.google.android.accessibility.utils.DiagnosticOverlayUtils.FOCUS_FAIL_NOT_VISIBLE;
-import static com.google.android.accessibility.utils.DiagnosticOverlayUtils.FOCUS_FAIL_SAME_WINDOW_BOUNDS_CHILDREN;
-import static com.google.android.accessibility.utils.DiagnosticOverlayUtils.NONE;
-import static com.google.android.accessibility.utils.Role.ROLE_GRID;
-import static com.google.android.accessibility.utils.Role.ROLE_HORIZONTAL_SCROLL_VIEW;
-import static com.google.android.accessibility.utils.Role.ROLE_LIST;
-import static com.google.android.accessibility.utils.Role.ROLE_NAVIGATION;
-import static com.google.android.accessibility.utils.Role.ROLE_PAGER;
-import static com.google.android.accessibility.utils.Role.ROLE_SCROLL_VIEW;
-import static com.google.android.accessibility.utils.Role.ROLE_SEARCH;
-import static com.google.android.accessibility.utils.Role.ROLE_TAB_BAR;
-import static com.google.android.accessibility.utils.Role.ROLE_WEB_VIEW;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
+import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
+import static io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.FOCUS_FAIL_FAIL_ALL_FOCUS_TESTS;
+import static io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.FOCUS_FAIL_NOT_SPEAKABLE;
+import static io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.FOCUS_FAIL_NOT_VISIBLE;
+import static io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.FOCUS_FAIL_SAME_WINDOW_BOUNDS_CHILDREN;
+import static io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.NONE;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_GRID;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_HORIZONTAL_SCROLL_VIEW;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_LIST;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_NAVIGATION;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_PAGER;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_SCROLL_VIEW;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_SEARCH;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_TAB_BAR;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_WEB_VIEW;
 
 import android.content.Context;
 import android.graphics.Point;
@@ -61,13 +61,13 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionIn
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
-import com.google.android.accessibility.utils.DiagnosticOverlayUtils.DiagnosticType;
-import com.google.android.accessibility.utils.Role.RoleName;
-import com.google.android.accessibility.utils.SpannableUtils.SpannableWithOffset;
-import com.google.android.accessibility.utils.compat.CompatUtils;
-import com.google.android.accessibility.utils.traversal.SpannableTraversalUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
-import com.google.android.libraries.accessibility.utils.url.SpannableUrl;
+import io.github.aaron_gh.sandfly.utils.DiagnosticOverlayUtils.DiagnosticType;
+import io.github.aaron_gh.sandfly.utils.Role.RoleName;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils.SpannableWithOffset;
+import io.github.aaron_gh.sandfly.utils.compat.CompatUtils;
+import io.github.aaron_gh.sandfly.utils.traversal.SpannableTraversalUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.url.SpannableUrl;
 import com.google.auto.value.AutoValue;
 import com.google.common.base.Function;
 import com.google.common.base.Strings;
@@ -993,7 +993,7 @@ public class AccessibilityNodeInfoUtils {
    *
    * @see #findFocusFromHover(AccessibilityNodeInfoCompat) for touch exploration
    * @see
-   *     com.google.android.accessibility.talkback.focusmanagement.NavigationTarget#createNodeFilter(int,
+   *     io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget#createNodeFilter(int,
    *     Map) for linear navigation
    */
   public static boolean shouldFocusNode(AccessibilityNodeInfoCompat node) {

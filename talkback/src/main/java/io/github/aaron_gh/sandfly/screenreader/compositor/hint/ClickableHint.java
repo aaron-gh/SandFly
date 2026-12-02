@@ -13,25 +13,25 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor.hint;
+package io.github.aaron_gh.sandfly.screenreader.compositor.hint;
 
-import static com.google.android.accessibility.utils.Role.ROLE_TEXT_ENTRY_KEY;
-import static com.google.android.accessibility.utils.monitor.CollectionState.SELECTION_SINGLE;
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_KEYBOARD;
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_NON_ALPHABETIC_KEYBOARD;
+import static io.github.aaron_gh.sandfly.utils.Role.ROLE_TEXT_ENTRY_KEY;
+import static io.github.aaron_gh.sandfly.utils.monitor.CollectionState.SELECTION_SINGLE;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_KEYBOARD;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_NON_ALPHABETIC_KEYBOARD;
 
 import android.content.Context;
 import android.text.TextUtils;
 import androidx.annotation.StringRes;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compositor.GlobalVariables;
-import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
-import com.google.android.accessibility.talkback.utils.LinkUtils;
-import com.google.android.accessibility.talkback.utils.LinkUtils.LinkSpan;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
+import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils.LinkSpan;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.List;
 
 /** Provides usage hints for clickable nodes. */

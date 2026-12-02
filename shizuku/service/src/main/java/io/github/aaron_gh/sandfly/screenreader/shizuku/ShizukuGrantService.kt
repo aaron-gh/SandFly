@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku
+package io.github.aaron_gh.sandfly.screenreader.shizuku
 
 import android.content.ClipboardManager
 import android.content.ComponentName
@@ -38,8 +38,8 @@ import android.hardware.input.InputManager
 import android.view.InputDevice
 import android.view.InputEvent
 import android.view.MotionEvent
-import com.google.android.accessibility.talkback.audio.AccessibilityAudioOutput
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses
+import io.github.aaron_gh.sandfly.screenreader.audio.AccessibilityAudioOutput
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses
 import java.io.File
 import java.io.IOException
 import java.io.InputStream

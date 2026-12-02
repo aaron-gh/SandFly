@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor
+package io.github.aaron_gh.sandfly.screenreader.actor
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityService.TakeScreenshotCallback
@@ -27,29 +27,29 @@ import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.ActorState
-import com.google.android.accessibility.talkback.ActorStateWritable
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.Interpretation
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.PrimesController
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackAnalyticsImpl
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.actor.gemini.AiCoreEndpoint
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason
-import com.google.android.accessibility.talkback.dynamicfeature.DownloaderFactory
-import com.google.android.accessibility.talkback.dynamicfeature.ModuleStateManager
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
-import com.google.android.accessibility.talkback.imagecaption.CaptionRequest
-import com.google.android.accessibility.talkback.imagecaption.ImageCaptionStorage
-import com.google.android.accessibility.talkback.imagecaption.RequestList
-import com.google.android.accessibility.talkback.imagecaption.ScreenshotCaptureRequest
-import com.google.android.accessibility.talkback.imagecaption.ScreenshotCaptureRequestAccess
-import com.google.android.accessibility.talkback.imagedescription.ImageDescriptionProcessor
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.ActorState
+import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.Interpretation
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.PrimesController
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackAnalyticsImpl
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiCoreEndpoint
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason
+import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.DownloaderFactory
+import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleStateManager
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.CaptionRequest
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionStorage
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.RequestList
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ScreenshotCaptureRequest
+import io.github.aaron_gh.sandfly.screenreader.imagecaption.ScreenshotCaptureRequestAccess
+import io.github.aaron_gh.sandfly.screenreader.imagedescription.ImageDescriptionProcessor
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.time.Duration
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executor

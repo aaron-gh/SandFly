@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static java.lang.Math.max;
 import static java.lang.Math.min;
@@ -38,11 +38,11 @@ import android.view.WindowManager.BadTokenException;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.utils.R;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.widget.DialogUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
-import com.google.android.libraries.accessibility.widgets.simple.SimpleOverlay;
+import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.widget.DialogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.widgets.simple.SimpleOverlay;
 
 /**
  * Displays text on the screen using an inflatable layout. This class is used by {@link

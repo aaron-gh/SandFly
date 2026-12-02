@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.training;
+package io.github.aaron_gh.sandfly.screenreader.training;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -24,10 +24,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.TextView;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivityInterfaceInjector.TalkBackDisabledWarmingDialog;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingUtils;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.TalkBackDisabledWarmingDialog;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import java.util.List;
 import java.util.function.Consumer;
 

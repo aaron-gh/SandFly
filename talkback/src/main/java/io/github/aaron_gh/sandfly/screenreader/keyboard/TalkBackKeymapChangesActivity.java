@@ -1,6 +1,6 @@
-package com.google.android.accessibility.talkback.keyboard;
+package io.github.aaron_gh.sandfly.screenreader.keyboard;
 
-import static com.google.android.accessibility.utils.preference.PreferencesActivity.FRAGMENT_NAME;
+import static io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -13,10 +13,10 @@ import android.widget.Button;
 import android.widget.TextView;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.text.HtmlCompat;
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.preference.base.TalkBackKeyboardShortcutPreferenceFragment;
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackKeyboardShortcutPreferenceFragment;
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity;
 import java.util.Locale;
 
 /** Activity shows notifications for user how to switch to Default keymap. */

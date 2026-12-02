@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.gemineye.screenoverview.gsonadapters;
+package io.github.aaron_gh.sandfly.gemineye.screenoverview.gsonadapters;
 
 import com.google.gson.Gson;
 import com.google.gson.TypeAdapter;

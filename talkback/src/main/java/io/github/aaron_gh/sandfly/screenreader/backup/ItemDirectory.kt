@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -23,14 +23,14 @@ import android.widget.Toast
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.account.AccountDialogs
-import com.google.android.accessibility.talkback.account.AccountException
-import com.google.android.accessibility.talkback.scripting.DirectoryItem
-import com.google.android.accessibility.talkback.scripting.DirectoryKind
-import com.google.android.accessibility.talkback.scripting.SandflyDirectory
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
+import io.github.aaron_gh.sandfly.screenreader.account.AccountException
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryItem
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
+import io.github.aaron_gh.sandfly.screenreader.scripting.SandflyDirectory
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.File
 import java.util.UUID
 import org.json.JSONArray

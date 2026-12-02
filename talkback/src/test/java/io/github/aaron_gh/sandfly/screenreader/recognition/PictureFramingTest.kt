@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
-import com.google.android.accessibility.talkback.recognition.FramingInstruction.HOLD_STILL
-import com.google.android.accessibility.talkback.recognition.FramingInstruction.MOVE_CLOSER
-import com.google.android.accessibility.talkback.recognition.FramingInstruction.MOVE_DOWN
-import com.google.android.accessibility.talkback.recognition.FramingInstruction.MOVE_FARTHER
-import com.google.android.accessibility.talkback.recognition.FramingInstruction.MOVE_LEFT
-import com.google.android.accessibility.talkback.recognition.FramingInstruction.MOVE_RIGHT
-import com.google.android.accessibility.talkback.recognition.FramingInstruction.MOVE_UP
+import io.github.aaron_gh.sandfly.screenreader.recognition.FramingInstruction.HOLD_STILL
+import io.github.aaron_gh.sandfly.screenreader.recognition.FramingInstruction.MOVE_CLOSER
+import io.github.aaron_gh.sandfly.screenreader.recognition.FramingInstruction.MOVE_DOWN
+import io.github.aaron_gh.sandfly.screenreader.recognition.FramingInstruction.MOVE_FARTHER
+import io.github.aaron_gh.sandfly.screenreader.recognition.FramingInstruction.MOVE_LEFT
+import io.github.aaron_gh.sandfly.screenreader.recognition.FramingInstruction.MOVE_RIGHT
+import io.github.aaron_gh.sandfly.screenreader.recognition.FramingInstruction.MOVE_UP
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

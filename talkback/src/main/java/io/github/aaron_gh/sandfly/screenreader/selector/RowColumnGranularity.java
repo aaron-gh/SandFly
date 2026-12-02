@@ -13,21 +13,21 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.selector;
+package io.github.aaron_gh.sandfly.screenreader.selector;
 
-import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.GRANULARITY_ROW_COLUMN;
+import static io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.GRANULARITY_ROW_COLUMN;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.talkback.focusmanagement.SheetsGrid;
-import com.google.android.accessibility.talkback.selector.SelectorController.ContextualSetting;
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.monitor.CollectionState;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SheetsGrid;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.ContextualSetting;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
 
 /**
  * Contextual setting for Row & Column granularity. Row & Column granularity needs the rule because

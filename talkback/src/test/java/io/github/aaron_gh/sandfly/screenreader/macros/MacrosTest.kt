@@ -14,30 +14,30 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Rect
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.CommandMenus
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.gesture.AppGestures
-import com.google.android.accessibility.talkback.gesture.GestureProfiles
-import com.google.android.accessibility.talkback.gesture.ItemPosition
-import com.google.android.accessibility.talkback.macros.Macros.FocusItem
-import com.google.android.accessibility.talkback.macros.Macros.Macro
-import com.google.android.accessibility.talkback.macros.Macros.OpenApp
-import com.google.android.accessibility.talkback.macros.Macros.RunCommand
-import com.google.android.accessibility.talkback.macros.Macros.SpeakItem
-import com.google.android.accessibility.talkback.macros.Macros.SpeakText
-import com.google.android.accessibility.talkback.macros.Macros.Tap
-import com.google.android.accessibility.talkback.macros.Macros.TapPosition
-import com.google.android.accessibility.talkback.macros.Macros.TouchHold
-import com.google.android.accessibility.talkback.macros.Macros.TypeText
-import com.google.android.accessibility.talkback.macros.Macros.Wait
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.ItemPosition
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.FocusItem
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Macro
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.OpenApp
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.RunCommand
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.SpeakItem
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.SpeakText
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Tap
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.TapPosition
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.TouchHold
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.TypeText
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Wait
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals

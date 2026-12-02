@@ -1,5 +1,5 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
-package com.google.android.accessibility.utils.input
+package io.github.aaron_gh.sandfly.utils.input
 
 import android.os.Looper
 import android.os.SystemClock
@@ -7,8 +7,8 @@ import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.utils.monitor.TouchMonitor
-import com.google.android.accessibility.utils.output.ScrollActionRecord
+import io.github.aaron_gh.sandfly.utils.monitor.TouchMonitor
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
 import java.time.Duration
 import org.junit.After
 import org.junit.Assert.*
@@ -123,7 +123,7 @@ class WebNavigationScrollOrderTest {
     interpreter.onAccessibilityEvent(event(200, 5, 0), null)
     assertFalse(seen[1].hasValidIndex)
     assertTrue(seen[1].isFromNavigation)
-    assertEquals(com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD,
+    assertEquals(io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD,
       seen.last().scrollDirection)
     assertEquals(ScrollActionRecord.ACTION_MANUAL_SCROLL, seen.last().userAction)
   }
@@ -149,7 +149,7 @@ class WebNavigationScrollOrderTest {
     org.robolectric.shadows.ShadowSystemClock.advanceBy(Duration.ofMillis(100))
     interpreter.onAccessibilityEvent(event(300, 15, 0), null)
     assertTrue(seen[2].isFromNavigation)
-    assertEquals(com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD,
+    assertEquals(io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD,
       seen.last().scrollDirection)
   }
 
@@ -177,7 +177,7 @@ class WebNavigationScrollOrderTest {
     org.robolectric.shadows.ShadowSystemClock.advanceBy(Duration.ofMillis(50))
     interpreter.onAccessibilityEvent(event(400, 15, 0), null)
     assertTrue(seen[1].isDuplicateEvent)
-    assertEquals(com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD,
+    assertEquals(io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD,
       seen.last().scrollDirection)
   }
 }

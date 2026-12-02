@@ -1,7 +1,7 @@
-package com.google.android.accessibility.utils.input
+package io.github.aaron_gh.sandfly.utils.input
 
 import android.view.accessibility.AccessibilityNodeInfo
-import com.google.android.accessibility.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before

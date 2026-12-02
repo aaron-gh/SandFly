@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.content.Context
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.macros.Macros.ActOnItem
-import com.google.android.accessibility.talkback.macros.Macros.FocusItem
-import com.google.android.accessibility.talkback.macros.Macros.Kind
-import com.google.android.accessibility.talkback.macros.Macros.Macro
-import com.google.android.accessibility.talkback.macros.Macros.SpeakItem
-import com.google.android.accessibility.talkback.macros.Macros.Tap
-import com.google.android.accessibility.talkback.macros.Macros.TouchHold
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.ActOnItem
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.FocusItem
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Kind
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Macro
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.SpeakItem
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Tap
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.TouchHold
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

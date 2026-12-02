@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
-import com.google.android.accessibility.talkback.network.NetworkForeground
+import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.MalformedURLException

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement.action;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.action;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;

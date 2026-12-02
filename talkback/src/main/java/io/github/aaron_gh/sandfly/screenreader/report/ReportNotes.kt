@@ -13,13 +13,13 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.report
+package io.github.aaron_gh.sandfly.screenreader.report
 
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.utils.AccessibilityEventUtils
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
-import com.google.android.accessibility.utils.Performance
-import com.google.android.accessibility.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
+import io.github.aaron_gh.sandfly.utils.Performance
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.backup
+package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.content.Context
 import android.view.inputmethod.InputMethodManager
 import androidx.annotation.WorkerThread
-import com.google.android.accessibility.talkback.BuildConfig
-import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.keyboard.KeyText
-import com.google.android.accessibility.talkback.preference.search.SettingsIndex
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyText
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsIndex
 import org.json.JSONArray
 import org.json.JSONObject
 

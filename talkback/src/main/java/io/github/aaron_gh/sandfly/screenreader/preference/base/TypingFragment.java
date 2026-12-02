@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.Intent;
@@ -24,17 +24,17 @@ import android.provider.Settings;
 import android.text.format.Formatter;
 import android.widget.Toast;
 import androidx.preference.Preference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.keyboard.KeypadKeys;
-import com.google.android.accessibility.talkback.keyboard.SandFlyKeyboardHost;
-import com.google.android.accessibility.talkback.keyboard.SpellDictionaries;
-import com.google.android.accessibility.talkback.keyboard.SpellingSettings;
-import com.google.android.accessibility.talkback.keyboard.words.WordLanguage;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
-import com.google.android.accessibility.utils.monitor.InputDeviceMonitor;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeypadKeys;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKeyboardHost;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SpellDictionaries;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.SpellingSettings;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
+import io.github.aaron_gh.sandfly.utils.monitor.InputDeviceMonitor;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 

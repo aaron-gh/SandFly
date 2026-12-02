@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.applauncher
+package io.github.aaron_gh.sandfly.screenreader.applauncher
 
-import com.google.android.accessibility.talkback.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

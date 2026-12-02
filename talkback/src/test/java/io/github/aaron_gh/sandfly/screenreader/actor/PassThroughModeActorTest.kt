@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor
+package io.github.aaron_gh.sandfly.screenreader.actor
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Rect
@@ -24,7 +24,7 @@ import android.os.Looper
 import android.util.DisplayMetrics
 import android.view.Display
 import android.view.accessibility.AccessibilityEvent
-import com.google.android.accessibility.talkback.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

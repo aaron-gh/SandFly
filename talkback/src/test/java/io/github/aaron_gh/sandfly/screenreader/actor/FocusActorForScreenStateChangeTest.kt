@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor
+package io.github.aaron_gh.sandfly.screenreader.actor
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Rect
@@ -24,19 +24,19 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.ActorState
-import com.google.android.accessibility.talkback.ActorStateWritable
-import com.google.android.accessibility.talkback.Pipeline
-import com.google.android.accessibility.talkback.PrimesController
-import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenState
-import com.google.android.accessibility.talkback.focusmanagement.record.AccessibilityFocusActionHistory
-import com.google.android.accessibility.talkback.focusmanagement.record.AccessibilityFocusActionHistory.WindowIdentifier
-import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
-import com.google.android.accessibility.talkback.monitor.InputMethodMonitor
-import com.google.android.accessibility.utils.FocusFinder
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.input.WindowsDelegate
+import io.github.aaron_gh.sandfly.screenreader.ActorState
+import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable
+import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.PrimesController
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory.WindowIdentifier
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.monitor.InputMethodMonitor
+import io.github.aaron_gh.sandfly.utils.FocusFinder
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.input.WindowsDelegate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

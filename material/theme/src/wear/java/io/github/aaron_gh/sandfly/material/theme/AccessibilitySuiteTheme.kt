@@ -1,4 +1,4 @@
-package com.google.android.accessibility.material.theme
+package io.github.aaron_gh.sandfly.material.theme
 
 import androidx.compose.runtime.Composable
 import androidx.wear.compose.material3.MaterialTheme

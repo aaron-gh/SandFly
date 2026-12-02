@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.braille
+package io.github.aaron_gh.sandfly.screenreader.braille
 
 import android.view.ContextThemeWrapper
-import com.google.android.accessibility.brailleime.R
+import io.github.aaron_gh.sandfly.brailleime.R
 import com.google.android.material.color.MaterialColors
 import org.junit.Test
 import org.junit.runner.RunWith

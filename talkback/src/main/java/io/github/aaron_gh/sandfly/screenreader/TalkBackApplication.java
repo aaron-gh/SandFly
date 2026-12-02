@@ -14,28 +14,28 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.app.Application;
 import android.os.Build;
-import com.google.android.accessibility.braille.interfaces.ScreenReaderCommands;
-import com.google.android.accessibility.talkback.apinames.DeprecatedApiNotification;
-import com.google.android.accessibility.talkback.braille.BrailleDisplayCommands;
-import com.google.android.accessibility.talkback.report.CrashLog;
-import com.google.android.accessibility.talkback.report.ProblemReportSender;
-import com.google.android.accessibility.talkback.migration.SettingsImporter;
-import com.google.android.accessibility.talkback.network.NetworkForeground;
-import com.google.android.accessibility.talkback.training.PageConfigMapperImpl;
-import com.google.android.accessibility.talkback.training.TalkBackDisabledWarmingDialogImpl;
-import com.google.android.accessibility.talkback.training.TrainingConfigMapperImpl;
-import com.google.android.accessibility.talkback.training.TrainingSectionLoggerImpl;
-import com.google.android.accessibility.talkback.training.content.TutorialContentSupplierImpl;
-import com.google.android.accessibility.talkback.trainingcommon.TrainingActivityInterfaceInjector;
-import com.google.android.accessibility.talkback.trainingcommon.content.TutorialContentInterfaceInjector;
-import com.google.android.accessibility.talkback.userguide.SettingsGuideSections;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.mlkit.MlKitHelper;
-import com.google.android.accessibility.utils.preference.SettingsHelp;
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderCommands;
+import io.github.aaron_gh.sandfly.screenreader.apinames.DeprecatedApiNotification;
+import io.github.aaron_gh.sandfly.screenreader.braille.BrailleDisplayCommands;
+import io.github.aaron_gh.sandfly.screenreader.report.CrashLog;
+import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender;
+import io.github.aaron_gh.sandfly.screenreader.migration.SettingsImporter;
+import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground;
+import io.github.aaron_gh.sandfly.screenreader.training.PageConfigMapperImpl;
+import io.github.aaron_gh.sandfly.screenreader.training.TalkBackDisabledWarmingDialogImpl;
+import io.github.aaron_gh.sandfly.screenreader.training.TrainingConfigMapperImpl;
+import io.github.aaron_gh.sandfly.screenreader.training.TrainingSectionLoggerImpl;
+import io.github.aaron_gh.sandfly.screenreader.training.content.TutorialContentSupplierImpl;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialContentInterfaceInjector;
+import io.github.aaron_gh.sandfly.screenreader.userguide.SettingsGuideSections;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelper;
+import io.github.aaron_gh.sandfly.utils.preference.SettingsHelp;
 
 /** A top level Application for TalkBack. */
 public class TalkBackApplication extends Application {

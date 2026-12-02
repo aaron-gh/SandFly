@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture;
+package io.github.aaron_gh.sandfly.screenreader.gesture;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.WindowUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.WindowUtils;
 import java.util.Locale;
 
 /**

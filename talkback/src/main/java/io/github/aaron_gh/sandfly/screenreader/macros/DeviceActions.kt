@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.Manifest
 import android.content.ActivityNotFoundException
@@ -28,11 +28,11 @@ import android.os.SystemClock
 import android.provider.AlarmClock
 import android.provider.MediaStore
 import android.view.KeyEvent
-import com.google.android.accessibility.talkback.quicksettings.ChoiceState
-import com.google.android.accessibility.talkback.quicksettings.QuickControl
-import com.google.android.accessibility.talkback.quicksettings.QuickControls
-import com.google.android.accessibility.talkback.shizuku.ShizukuCommand
-import com.google.android.accessibility.talkback.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.ChoiceState
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickControl
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickControls
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import kotlin.math.roundToInt
 
 /**

@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.content.Context
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor
-import com.google.android.accessibility.talkback.selector.SelectorController.ContextualSetting
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting
-import com.google.android.accessibility.utils.ValueSteps
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.ContextualSetting
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting
+import io.github.aaron_gh.sandfly.utils.ValueSteps
 
 /**
  * The Clipboard history reading control, in edit boxes: swipes go through the texts of the

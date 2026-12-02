@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.local
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
 import android.content.SharedPreferences
-import com.google.android.accessibility.talkback.acceleration.Accelerators
+import io.github.aaron_gh.sandfly.screenreader.acceleration.Accelerators
 
 /** The settings for running Describe image and Describe screen on the phone instead of the cloud. */
 object OnDeviceAiSettings {

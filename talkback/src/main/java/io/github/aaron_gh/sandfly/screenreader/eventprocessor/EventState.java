@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor;
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor;
 
-import com.google.android.accessibility.utils.TimedFlags;
+import io.github.aaron_gh.sandfly.utils.TimedFlags;
 
 /** Single instance that keeps info about events and their time */
 public class EventState extends TimedFlags {

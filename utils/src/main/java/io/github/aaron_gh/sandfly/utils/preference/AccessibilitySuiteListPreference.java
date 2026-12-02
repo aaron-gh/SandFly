@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.utils.preference;
+package io.github.aaron_gh.sandfly.utils.preference;
 
 import android.content.Context;
 import android.util.AttributeSet;

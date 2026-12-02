@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
 import static android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
 import static com.google.common.base.Ascii.toLowerCase;
@@ -25,14 +25,14 @@ import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.style.TtsSpan;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
-import com.google.android.accessibility.utils.EmojiUtils;
-import com.google.android.accessibility.utils.SpannableUtils;
-import com.google.android.accessibility.utils.SpannableUtils.SourceTextSpan;
-import com.google.android.accessibility.utils.output.EmojiSpeech;
-import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
-import com.google.android.accessibility.utils.output.TextFormattingUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.utils.EmojiUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils.SourceTextSpan;
+import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
+import io.github.aaron_gh.sandfly.utils.output.TextFormattingUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;

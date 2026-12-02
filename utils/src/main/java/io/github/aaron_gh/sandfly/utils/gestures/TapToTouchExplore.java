@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.gestures;
+package io.github.aaron_gh.sandfly.utils.gestures;
 
 import android.content.Context;
 import android.os.Build;
@@ -22,9 +22,9 @@ import android.os.Handler;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import androidx.annotation.RequiresApi;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.R;
-import com.google.android.accessibility.utils.gestures.GestureManifold.GestureConfigProvider;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GestureConfigProvider;
 
 /**
  * This class is a pseudo gesture matcher which can early determine to enter the Touch Explore

@@ -1,7 +1,7 @@
-package com.google.android.accessibility.braille.brailledisplay.controller;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import java.util.ArrayList;
 import java.util.List;
 

@@ -1,6 +1,6 @@
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
-import static com.google.android.accessibility.utils.FeatureSupport.supportInputConnectionByA11yService;
+import static io.github.aaron_gh.sandfly.utils.FeatureSupport.supportInputConnectionByA11yService;
 
 import android.content.Context;
 

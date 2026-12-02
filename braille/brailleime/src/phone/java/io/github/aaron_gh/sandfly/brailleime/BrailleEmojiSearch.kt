@@ -13,19 +13,19 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.brailleime
+package io.github.aaron_gh.sandfly.brailleime
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker
-import com.google.android.accessibility.braille.common.BrailleUserPreferences
-import com.google.android.accessibility.braille.common.TalkBackSpeaker.AnnounceType
-import com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter
-import com.google.android.accessibility.braille.interfaces.BrailleWord
-import com.google.android.accessibility.braille.translate.BrailleTranslator
-import com.google.android.accessibility.utils.output.EmojiSearch
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonTalkBackSpeaker
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker.AnnounceType
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator
+import io.github.aaron_gh.sandfly.utils.output.EmojiSearch
 import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors

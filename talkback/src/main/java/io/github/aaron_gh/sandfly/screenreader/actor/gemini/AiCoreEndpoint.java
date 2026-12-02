@@ -13,14 +13,14 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.actor.gemini;
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.GeminiEndpoint;
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.GeminiResponseListener;
-import com.google.android.accessibility.utils.Consumer;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.GeminiEndpoint;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.GeminiResponseListener;
+import io.github.aaron_gh.sandfly.utils.Consumer;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 

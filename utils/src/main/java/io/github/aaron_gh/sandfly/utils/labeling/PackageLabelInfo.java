@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.labeling;
+package io.github.aaron_gh.sandfly.utils.labeling;
 
 /** A class that stores summary information about the labels in a package. */
 public class PackageLabelInfo {

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
-import com.google.android.accessibility.talkback.focusmanagement.WebTreeOrder.Kind
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WebTreeOrder.Kind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate;
+package io.github.aaron_gh.sandfly.braille.translate;
 
 /** Interface for customize the final {@link TranslationResult}. */
 public interface TranslationResultCustomizer {

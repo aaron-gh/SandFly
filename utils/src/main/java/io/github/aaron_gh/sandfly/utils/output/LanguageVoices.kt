@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.google.android.accessibility.utils.output.VoiceProfiles.VoiceProfile
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile
 import java.util.IllformedLocaleException
 import java.util.Locale
 import java.util.MissingResourceException

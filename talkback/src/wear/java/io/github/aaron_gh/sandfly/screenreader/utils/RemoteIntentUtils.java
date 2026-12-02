@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
 import android.app.Activity;
 import android.content.Context;
@@ -27,11 +27,11 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.wear.remote.interactions.RemoteActivityHelper;
 import androidx.wear.widget.ConfirmationOverlay;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.compose.widget.ComposeDialogKt;
-import com.google.android.accessibility.talkback.flags.Flags;
-import com.google.android.accessibility.utils.SettingsUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compose.widget.ComposeDialogKt;
+import io.github.aaron_gh.sandfly.screenreader.flags.Flags;
+import io.github.aaron_gh.sandfly.utils.SettingsUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.util.concurrent.FutureCallback;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.clipboard
+package io.github.aaron_gh.sandfly.screenreader.clipboard
 
 import android.os.Handler
 import android.os.Looper

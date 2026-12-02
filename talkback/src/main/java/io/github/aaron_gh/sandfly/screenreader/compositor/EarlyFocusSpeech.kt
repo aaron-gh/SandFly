@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor
+package io.github.aaron_gh.sandfly.screenreader.compositor
 
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
-import com.google.android.accessibility.utils.AccessibilityEventUtils
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils
 
 /** What Backtalk already did for an app's focus event before it arrived. */
 enum class EarlyFocusMatch {

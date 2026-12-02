@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.usb;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.usb;
 
 import android.os.Handler;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.D2dConnection;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.D2dConnection;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
 
 /** A usb connection traffic handler. */
 public class UsbConnection implements D2dConnection {

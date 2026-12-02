@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor
+package io.github.aaron_gh.sandfly.screenreader.monitor
 
 import android.media.AudioAttributes.CONTENT_TYPE_MOVIE
 import android.media.AudioAttributes.CONTENT_TYPE_MUSIC
@@ -42,7 +42,7 @@ import android.media.AudioManager.STREAM_NOTIFICATION
 import android.media.AudioManager.STREAM_RING
 import android.media.AudioManager.STREAM_SYSTEM
 import android.media.AudioManager.STREAM_VOICE_CALL
-import com.google.android.accessibility.talkback.monitor.VolumeChangeFilter.Kind
+import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeChangeFilter.Kind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

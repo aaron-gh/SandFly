@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.shizuku
+package io.github.aaron_gh.sandfly.screenreader.shizuku
 
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -29,7 +29,7 @@ import android.os.Looper
 import android.os.PatternMatcher
 import android.os.RemoteException
 import androidx.core.content.ContextCompat
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import io.github.aaron_gh.sandfly.addon.AddonContract
 import io.github.aaron_gh.sandfly.addon.IAddon
 import io.github.aaron_gh.sandfly.addon.IAddonListener

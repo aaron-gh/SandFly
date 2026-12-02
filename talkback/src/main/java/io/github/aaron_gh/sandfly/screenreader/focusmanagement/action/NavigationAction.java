@@ -14,21 +14,21 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement.action;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.action;
 
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_UNKNOWN;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_UNKNOWN;
 
 import android.util.Pair;
 import androidx.annotation.IntDef;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget;
-import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget.TargetType;
-import com.google.android.accessibility.utils.input.CursorGranularity;
-import com.google.android.accessibility.utils.monitor.InputModeTracker;
-import com.google.android.accessibility.utils.monitor.InputModeTracker.InputMode;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy;
-import com.google.android.accessibility.utils.traversal.TraversalStrategy.SearchDirectionOrUnknown;
-import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget.TargetType;
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker;
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.InputMode;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirectionOrUnknown;
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

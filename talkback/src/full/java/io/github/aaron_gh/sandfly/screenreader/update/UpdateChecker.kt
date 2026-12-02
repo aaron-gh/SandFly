@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.update
+package io.github.aaron_gh.sandfly.screenreader.update
 
 import android.content.Context
 import android.net.Network
 import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
-import com.google.android.accessibility.talkback.BuildConfig
-import com.google.android.accessibility.talkback.migration.AppIdMove
-import com.google.android.accessibility.talkback.network.NetworkForeground
-import com.google.android.accessibility.utils.FormFactorUtils
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
+import io.github.aaron_gh.sandfly.screenreader.migration.AppIdMove
+import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL

@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime;
+package io.github.aaron_gh.sandfly.brailleime;
 
 import android.content.Context;
-import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleCommon;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleCommon;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme;
 
 /** A stub implementation of BrailleIme. */
 public class BrailleIme {

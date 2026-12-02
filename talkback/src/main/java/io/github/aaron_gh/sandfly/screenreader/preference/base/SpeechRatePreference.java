@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -24,10 +24,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
 import androidx.preference.PreferenceViewHolder;
-import com.google.android.accessibility.material.preference.AccessibilitySeekBarPreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.SpeechRateAndPitchActor;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**

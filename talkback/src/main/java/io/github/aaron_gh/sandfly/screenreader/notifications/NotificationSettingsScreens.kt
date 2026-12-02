@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notifications
+package io.github.aaron_gh.sandfly.screenreader.notifications
 
 import android.app.AlarmManager
 import android.app.TimePickerDialog
@@ -33,12 +33,12 @@ import androidx.annotation.XmlRes
 import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.notificationlist.NotificationList
-import com.google.android.accessibility.talkback.notificationlist.NotificationListService
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.output.VoiceProfiles
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationList
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
 import java.util.Calendar
 
 /** The voices a list setting chooses from: SandFly's voice and the voice profiles, by name. */
@@ -310,7 +310,7 @@ abstract class NotificationXmlFragment(@XmlRes xml: Int, @StringRes private val 
 
     /** Opens the system setting where the user gives SandFly notification access. */
     fun openAccessSettings(context: Context) {
-      val component = ComponentName(context, NotificationListService::class.java)
+      val component = ComponentName(context, NotificationListService.COMPONENT_CLASS)
       val intents =
         listOfNotNull(
           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

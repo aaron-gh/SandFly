@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.android.accessibility.material.preference;
+package io.github.aaron_gh.sandfly.material.preference;
 
 import android.content.Context;
 import android.util.AttributeSet;
 import androidx.preference.Preference;
-import com.google.android.accessibility.material.preference.compose.ComposePreferenceCategory;
+import io.github.aaron_gh.sandfly.material.preference.compose.ComposePreferenceCategory;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** The class is used to inherit the {@link ComposePreferenceCategory} for the wear platform. */

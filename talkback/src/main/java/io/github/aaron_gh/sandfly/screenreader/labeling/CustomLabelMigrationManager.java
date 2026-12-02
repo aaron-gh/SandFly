@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.labeling;
+package io.github.aaron_gh.sandfly.screenreader.labeling;
 
 import android.content.Context;
 import android.net.Uri;
@@ -22,9 +22,9 @@ import android.os.Handler;
 import android.text.TextUtils;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.labeling.Label;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.labeling.Label;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.net.Uri
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import java.io.IOException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors

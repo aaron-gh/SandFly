@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor;
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor;
 
 import android.util.SparseIntArray;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityEventCompat;
-import com.google.android.accessibility.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;

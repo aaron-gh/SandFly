@@ -14,14 +14,14 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.interpreters;
+package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.ACCESSIBILITY_EVENT_IDLE;
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value.ACCESSIBILITY_EVENT_IDLE;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
-import com.google.android.accessibility.talkback.Interpretation.ID;
-import com.google.android.accessibility.talkback.Pipeline.InterpretationReceiver;
-import com.google.android.accessibility.talkback.eventprocessor.AccessibilityEventProcessor.AccessibilityEventIdleListener;
+import io.github.aaron_gh.sandfly.screenreader.Interpretation.ID;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor.AccessibilityEventIdleListener;
 
 /** Interprets accessibility event idle state, and sends interpretations to the pipeline. */
 public class AccessibilityEventIdleInterpreter implements AccessibilityEventIdleListener {

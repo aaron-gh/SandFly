@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.input;
+package io.github.aaron_gh.sandfly.utils.input;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
 import android.content.Context;
-import com.google.android.accessibility.utils.output.EmojiSpeech;
+import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;

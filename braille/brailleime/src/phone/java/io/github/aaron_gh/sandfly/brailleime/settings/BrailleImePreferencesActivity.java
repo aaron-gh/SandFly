@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.settings;
+package io.github.aaron_gh.sandfly.brailleime.settings;
 
 import static android.provider.Settings.ACTION_INPUT_METHOD_SETTINGS;
 import static java.util.Arrays.stream;
@@ -40,26 +40,26 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreferenceCompat;
-import com.google.android.accessibility.braille.common.BrailleCommonUtils;
-import com.google.android.accessibility.braille.common.BraillePreferenceUtils;
-import com.google.android.accessibility.braille.common.BrailleUtils;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.TouchDots;
-import com.google.android.accessibility.braille.common.settings.BrailleLanguagesActivity;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme;
-import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme.ServiceStatus;
-import com.google.android.accessibility.brailleime.FeatureFlagReader;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.Utils;
-import com.google.android.accessibility.brailleime.input.DotsOrientation;
-import com.google.android.accessibility.brailleime.input.PortPosition;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.PackageManagerUtils;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.SettingsUtils;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
-import com.google.android.accessibility.utils.preference.PreferencesActivity;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.braille.common.BraillePreferenceUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.TouchDots;
+import io.github.aaron_gh.sandfly.braille.common.settings.BrailleLanguagesActivity;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme;
+import io.github.aaron_gh.sandfly.braille.interfaces.TalkBackForBrailleIme.ServiceStatus;
+import io.github.aaron_gh.sandfly.brailleime.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
+import io.github.aaron_gh.sandfly.brailleime.input.DotsOrientation;
+import io.github.aaron_gh.sandfly.brailleime.input.PortPosition;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.SettingsUtils;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 
 /** Activity used to set BrailleIme's user options. */
 public class BrailleImePreferencesActivity extends PreferencesActivity {
@@ -119,9 +119,9 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
   /** Panel holding a set of developer preferences. */
     public static class BrailleImePrefFragment extends PreferenceFragmentCompat {
     private static final String SANDFLY_SETTINGS_ACTIVITY =
-        "com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity";
+        "io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity";
     private static final String CUSTOM_CHARACTERS_FRAGMENT =
-        "com.google.android.accessibility.talkback.braille.CustomBrailleCharactersFragment";
+        "io.github.aaron_gh.sandfly.screenreader.braille.CustomBrailleCharactersFragment";
     private Preference brailleGradePreference;
 
     @Override

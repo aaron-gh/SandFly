@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.commands
+package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.app.Activity
 import android.os.Bundle
@@ -25,18 +25,18 @@ import android.text.InputType
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.EditTextPreference
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.braillecommands.BrailleCellAssigner
-import com.google.android.accessibility.talkback.braillecommands.BrailleCommands
-import com.google.android.accessibility.talkback.keyboard.ArrowKeyNav
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
-import com.google.android.accessibility.talkback.preference.base.KeyboardShortcutDialogPreference
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.talkback.scripting.Scripts
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCellAssigner
+import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
+import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
+import io.github.aaron_gh.sandfly.screenreader.preference.base.KeyboardShortcutDialogPreference
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * One command: Run command, its item in the SandFly menu, and the gestures, Quick Tasks gestures,

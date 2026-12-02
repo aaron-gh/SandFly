@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform;
 
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 import static java.util.stream.Collectors.toCollection;
@@ -28,22 +28,22 @@ import android.util.Pair;
 import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.platform.BrailleDisplayManager.AccessibilityServiceContextProvider;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.ConnectManager;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.ConnectManager.ConnectType;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.ConnectManager.Reason;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.ConnectManagerProxy;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.D2dConnection;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.usb.UsbAttachedReceiver;
-import com.google.android.accessibility.braille.brailledisplay.platform.lib.SetupWizardFinishReceiver;
-import com.google.android.accessibility.braille.brltty.BrailleDisplayProperties;
-import com.google.android.accessibility.braille.brltty.BrlttyEncoder;
-import com.google.android.accessibility.braille.brltty.Encoder;
-import com.google.android.accessibility.braille.common.lib.ScreenOnOffReceiver;
-import com.google.android.accessibility.utils.SettingsUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.BrailleDisplayManager.AccessibilityServiceContextProvider;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.ConnectManager;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.ConnectManager.ConnectType;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.ConnectManager.Reason;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.ConnectManagerProxy;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.D2dConnection;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.usb.UsbAttachedReceiver;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib.SetupWizardFinishReceiver;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.brltty.BrlttyEncoder;
+import io.github.aaron_gh.sandfly.braille.brltty.Encoder;
+import io.github.aaron_gh.sandfly.braille.common.lib.ScreenOnOffReceiver;
+import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 import com.google.common.collect.ImmutableSet;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.ArrayList;

@@ -13,9 +13,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingUtils.GUP_SUPPORT_PORTAL_URL;
+import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingUtils.GUP_SUPPORT_PORTAL_URL;
 
 import android.content.Context;
 import android.content.Intent;
@@ -31,34 +31,34 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.TwoStatePreference;
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.HatsRequesterViewModel;
-import com.google.android.accessibility.talkback.HatsSurveyRequester;
-import com.google.android.accessibility.talkback.HelpAndFeedbackUtils;
-import com.google.android.accessibility.talkback.NotificationActivity;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.distribution.Distribution;
-import com.google.android.accessibility.talkback.backup.SettingsBackup;
-import com.google.android.accessibility.talkback.TalkBackExitController;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.actor.ImageCaptioner;
-import com.google.android.accessibility.talkback.preference.base.PreferenceActionHelper.WebPage;
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
-import com.google.android.accessibility.talkback.recognition.LiveRecognition;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAiFeatures;
-import com.google.android.accessibility.talkback.training.OnboardingInitiator;
-import com.google.android.accessibility.talkback.training.TutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.VendorConfigReader;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.NetworkUtils;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
-import com.google.android.accessibility.utils.SettingsUtils;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.monitor.InputDeviceMonitor;
+import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.HatsRequesterViewModel;
+import io.github.aaron_gh.sandfly.screenreader.HatsSurveyRequester;
+import io.github.aaron_gh.sandfly.screenreader.HelpAndFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.NotificationActivity;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.distribution.Distribution;
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsBackup;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackExitController;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.PreferenceActionHelper.WebPage;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
+import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition;
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAiFeatures;
+import io.github.aaron_gh.sandfly.screenreader.training.OnboardingInitiator;
+import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.VendorConfigReader;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
+import io.github.aaron_gh.sandfly.utils.NetworkUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.SettingsUtils;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.monitor.InputDeviceMonitor;
 import java.util.Optional;
 
 /** Fragment that holds the preference of Talkback settings. */

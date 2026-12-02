@@ -16,7 +16,7 @@
 
 /*
  * Native code for the Java class
- * com.google.android.accessibility.braille.brltty.BrlttyEncoder.
+ * io.github.aaron_gh.sandfly.braille.brltty.BrlttyEncoder.
  */
 
 #include <alog.h>
@@ -41,9 +41,9 @@
 #define LOG_TAG "BrlttyEncoder_native"
 
 #define DISPLAY_PLATFORM_PACKAGE \
-  "com/google/android/accessibility/braille/brltty/"
+  "io/github/aaron_gh/sandfly/braille/brltty/"
 #define JNIMETHOD(fn) \
-  Java_com_google_android_accessibility_braille_brltty_BrlttyEncoder_##fn
+  Java_io_github_aaron_1gh_sandfly_braille_brltty_BrlttyEncoder_##fn
 #define CUSTOM_KEY (BRL_KEY_FUNCTION+100)
 
 // Data structures for command and key code mapping from the brltty constants

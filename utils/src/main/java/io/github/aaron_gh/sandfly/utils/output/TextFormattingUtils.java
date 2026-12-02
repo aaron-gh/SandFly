@@ -13,9 +13,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
-import static com.google.android.accessibility.utils.StringBuilderUtils.DEFAULT_BREAKING_SEPARATOR;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.DEFAULT_BREAKING_SEPARATOR;
 
 import android.content.Context;
 import android.graphics.Typeface;
@@ -33,7 +33,7 @@ import android.text.style.StyleSpan;
 import android.text.style.TextAppearanceSpan;
 import android.text.style.TypefaceSpan;
 import android.text.style.UnderlineSpan;
-import com.google.android.accessibility.utils.SpannableUtils.SpannableWithOffset;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils.SpannableWithOffset;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;

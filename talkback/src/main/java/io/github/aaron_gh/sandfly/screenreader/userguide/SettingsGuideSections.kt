@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.userguide
+package io.github.aaron_gh.sandfly.screenreader.userguide
 
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.commands.AppGesturesFragment
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
-import com.google.android.accessibility.utils.preference.SettingsHelp
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.AppGesturesFragment
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
+import io.github.aaron_gh.sandfly.utils.preference.SettingsHelp
 
 /**
  * The Help action of settings screens: opens the section of the user guide about the screen shown.
@@ -32,9 +32,9 @@ import com.google.android.accessibility.utils.preference.SettingsHelp
  */
 object SettingsGuideSections : SettingsHelp.Provider {
 
-  private const val TALKBACK = "com.google.android.accessibility.talkback"
-  private const val BRAILLE = "com.google.android.accessibility.braille"
-  private const val BRAILLE_IME = "com.google.android.accessibility.brailleime"
+  private const val TALKBACK = "io.github.aaron_gh.sandfly.screenreader"
+  private const val BRAILLE = "io.github.aaron_gh.sandfly.braille"
+  private const val BRAILLE_IME = "io.github.aaron_gh.sandfly.brailleime"
 
   /** The SandFly Pro settings screen, whose class is in the SandFly AI module. */
   const val PRO_SETTINGS = "pro-settings"

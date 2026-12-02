@@ -1,14 +1,14 @@
-package com.google.android.accessibility.talkback.selector;
+package io.github.aaron_gh.sandfly.screenreader.selector;
 
-import static com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor.NUMBER_PICKER_FILTER_FOR_ADJUST;
-import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.ADJUSTABLE_WIDGET;
+import static io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor.NUMBER_PICKER_FILTER_FOR_ADJUST;
+import static io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.ADJUSTABLE_WIDGET;
 
 import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.selector.SelectorController.ContextualSetting;
-import com.google.android.accessibility.talkback.selector.SelectorController.Setting;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.Role;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.ContextualSetting;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
 
 /** Contextual setting for adjustable widgets, like a TimePicker or SeekBar. */
 public class AdjustableWidgetSetting implements ContextualSetting {

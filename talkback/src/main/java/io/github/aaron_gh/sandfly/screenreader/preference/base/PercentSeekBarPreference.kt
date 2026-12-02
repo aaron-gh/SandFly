@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base
+package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.content.Context
 import android.os.Bundle
@@ -24,8 +24,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.preference.PreferenceViewHolder
-import com.google.android.accessibility.material.preference.AccessibilitySeekBarPreference
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference
+import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
  * A slider of a percentage. It speaks its value as a percentage, rather than its position between

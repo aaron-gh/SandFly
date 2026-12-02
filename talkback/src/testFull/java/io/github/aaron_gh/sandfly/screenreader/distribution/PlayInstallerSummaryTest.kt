@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.distribution
+package io.github.aaron_gh.sandfly.screenreader.distribution
 
-import com.google.android.accessibility.talkback.R
+import io.github.aaron_gh.sandfly.screenreader.R
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

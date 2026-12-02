@@ -1,4 +1,4 @@
-package com.google.android.accessibility.material.preference.compose
+package io.github.aaron_gh.sandfly.material.preference.compose
 
 import android.content.Context
 import android.util.AttributeSet
@@ -18,7 +18,7 @@ import androidx.wear.compose.material3.AlertDialog
 import androidx.wear.compose.material3.FilledTonalButton
 import androidx.wear.compose.material3.RadioButton
 import androidx.wear.compose.material3.Text
-import com.google.android.accessibility.material.theme.AccessibilitySuiteTheme
+import io.github.aaron_gh.sandfly.material.theme.AccessibilitySuiteTheme
 
 /** The [androidx.preference.ListPreference] that renders preference UI with Compose. */
 open class ComposeListPreference

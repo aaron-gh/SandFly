@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
-import com.google.android.accessibility.talkback.macros.Macros.Clause
-import com.google.android.accessibility.talkback.macros.Macros.Condition
-import com.google.android.accessibility.talkback.macros.Macros.ItemOnScreen
-import com.google.android.accessibility.talkback.macros.Macros.Macro
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Clause
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Condition
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.ItemOnScreen
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Macro
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame

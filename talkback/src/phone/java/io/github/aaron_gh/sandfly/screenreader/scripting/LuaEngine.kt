@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
-import com.google.android.accessibility.luamemory.LuaMemory
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.luamemory.LuaMemory
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.Closeable
 import java.nio.ByteBuffer
 import party.iroiro.luajava.JFunction

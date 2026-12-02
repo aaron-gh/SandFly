@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.local
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
-import com.google.android.accessibility.talkback.acceleration.Accelerators
+import io.github.aaron_gh.sandfly.screenreader.acceleration.Accelerators
 
 /**
  * A vision model that Backtalk can run on the phone. The files come from the LiteRT community on

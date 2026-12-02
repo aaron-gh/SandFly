@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform;
 
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 
@@ -22,9 +22,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
 import android.util.Pair;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.lib.SharedPreferencesStringList;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib.SharedPreferencesStringList;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import com.google.common.collect.ImmutableSet;
 import java.util.ArrayList;
 import java.util.List;

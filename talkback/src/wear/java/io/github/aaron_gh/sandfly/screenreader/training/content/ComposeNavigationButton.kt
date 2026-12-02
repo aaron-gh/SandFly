@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.training.content
+package io.github.aaron_gh.sandfly.screenreader.training.content
 
 import android.content.Context
 import android.view.View
@@ -41,16 +41,16 @@ import androidx.wear.compose.material3.FilledTonalIconButton
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.IconButtonDefaults
 import androidx.wear.compose.material3.MaterialTheme
-import com.google.android.accessibility.material.theme.AccessibilitySuiteTheme
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.training.content.NavigationIcons.ExitIcon
-import com.google.android.accessibility.talkback.training.content.NavigationIcons.FinishEdgeIcon
-import com.google.android.accessibility.talkback.training.content.NavigationIcons.NextEdgeIcon
-import com.google.android.accessibility.talkback.training.content.NavigationIcons.NextIcon
-import com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar
-import com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_EXIT
-import com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_FINISH
-import com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.BUTTON_TYPE_NEXT
+import io.github.aaron_gh.sandfly.material.theme.AccessibilitySuiteTheme
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.training.content.NavigationIcons.ExitIcon
+import io.github.aaron_gh.sandfly.screenreader.training.content.NavigationIcons.FinishEdgeIcon
+import io.github.aaron_gh.sandfly.screenreader.training.content.NavigationIcons.NextEdgeIcon
+import io.github.aaron_gh.sandfly.screenreader.training.content.NavigationIcons.NextIcon
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_EXIT
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_FINISH
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.NavigationButtonBar.BUTTON_TYPE_NEXT
 import java.lang.IllegalArgumentException
 
 fun createNavigationButton(

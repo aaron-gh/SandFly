@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.translate.liblouis;
+package io.github.aaron_gh.sandfly.braille.translate.liblouis;
 
 import static com.google.common.base.Strings.nullToEmpty;
 
 import android.util.Log;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
-import com.google.android.accessibility.braille.translate.TranslationResult;
-import com.google.android.accessibility.utils.braille.BrailleUnicode;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
+import io.github.aaron_gh.sandfly.utils.braille.BrailleUnicode;
 
 /**
  * Wraps the liblouis functions to translate to and from braille.

@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
-import com.google.android.accessibility.talkback.R;
+import io.github.aaron_gh.sandfly.screenreader.R;
 
 /** Audio output: where SandFly's speech and sounds play, and other apps' audio while it speaks. */
 public class AudioOutputFragment extends SoundAndVibrationFragment {

@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static android.media.AudioFormat.ENCODING_PCM_16BIT;
 import static android.media.AudioFormat.ENCODING_PCM_32BIT;
@@ -12,9 +12,9 @@ import android.media.PlaybackParams;
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.utils.Logger;
-import com.google.android.accessibility.utils.output.WavFileLoader.WavData;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.Logger;
+import io.github.aaron_gh.sandfly.utils.output.WavFileLoader.WavData;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.io.File;
 import java.util.Iterator;
 import java.util.Map;

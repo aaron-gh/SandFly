@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -25,15 +25,15 @@ import android.speech.tts.TextToSpeech;
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
-import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreference;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.speech.VoiceProfileNames;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
-import com.google.android.accessibility.utils.output.LanguageDetector;
-import com.google.android.accessibility.utils.output.LanguageSwitch;
-import com.google.android.accessibility.utils.output.LanguageVoices;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
+import io.github.aaron_gh.sandfly.utils.output.LanguageDetector;
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch;
+import io.github.aaron_gh.sandfly.utils.output.LanguageVoices;
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.HashSet;

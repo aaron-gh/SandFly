@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.Context
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.IOException
-import com.google.android.accessibility.talkback.scripting.ScriptBuilder.objects
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptBuilder.objects
 import org.json.JSONException
 import org.json.JSONObject
 

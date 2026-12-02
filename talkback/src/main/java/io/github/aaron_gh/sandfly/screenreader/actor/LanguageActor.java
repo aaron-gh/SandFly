@@ -14,22 +14,22 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor;
+package io.github.aaron_gh.sandfly.screenreader.actor;
 
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.Context;
 import android.text.TextUtils;
-import com.google.android.accessibility.talkback.ActorState;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService.SpeechLanguage;
-import com.google.android.accessibility.utils.StringUtils;
-import com.google.android.accessibility.utils.ValueSteps;
-import com.google.android.accessibility.utils.monitor.ScreenMonitor;
-import com.google.android.accessibility.utils.output.VoiceProfiles;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService.SpeechLanguage;
+import io.github.aaron_gh.sandfly.utils.StringUtils;
+import io.github.aaron_gh.sandfly.utils.ValueSteps;
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

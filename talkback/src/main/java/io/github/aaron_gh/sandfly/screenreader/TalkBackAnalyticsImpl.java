@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback;
+package io.github.aaron_gh.sandfly.screenreader;
 
 import android.content.Context;
-import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.analytics.TalkBackAnalytics;
 
 /** Analytics that tracks TalkBack usage. */
 public class TalkBackAnalyticsImpl implements TalkBackAnalytics {

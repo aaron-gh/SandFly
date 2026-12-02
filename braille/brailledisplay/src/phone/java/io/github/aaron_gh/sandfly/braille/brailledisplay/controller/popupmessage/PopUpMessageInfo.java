@@ -1,7 +1,7 @@
-package com.google.android.accessibility.braille.brailledisplay.controller.popupmessage;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage;
 
 import static android.text.format.DateUtils.MINUTE_IN_MILLIS;
-import static com.google.android.accessibility.braille.brailledisplay.controller.popupmessage.Parser.SEPARATOR_PERIOD;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.controller.popupmessage.Parser.SEPARATOR_PERIOD;
 
 import android.text.SpannableStringBuilder;
 import android.text.format.DateUtils;

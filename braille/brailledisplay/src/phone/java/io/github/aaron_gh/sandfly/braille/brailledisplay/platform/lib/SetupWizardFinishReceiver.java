@@ -1,13 +1,13 @@
-package com.google.android.accessibility.braille.brailledisplay.platform.lib;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib;
 
-import static com.google.android.accessibility.utils.SettingsUtils.USER_SETUP_COMPLETE;
+import static io.github.aaron_gh.sandfly.utils.SettingsUtils.USER_SETUP_COMPLETE;
 
 import android.content.Context;
 import android.database.ContentObserver;
 import android.os.Handler;
 import android.provider.Settings;
-import com.google.android.accessibility.braille.common.lib.Receiver;
-import com.google.android.accessibility.utils.SettingsUtils;
+import io.github.aaron_gh.sandfly.braille.common.lib.Receiver;
+import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
 /** Listens for SetupWizard status changes. */

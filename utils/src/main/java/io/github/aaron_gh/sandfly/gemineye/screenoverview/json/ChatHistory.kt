@@ -1,4 +1,4 @@
-package com.google.android.accessibility.gemineye.screenoverview.json
+package io.github.aaron_gh.sandfly.gemineye.screenoverview.json
 
 /** The original sender of a message in a chat history item */
 enum class MessageType {

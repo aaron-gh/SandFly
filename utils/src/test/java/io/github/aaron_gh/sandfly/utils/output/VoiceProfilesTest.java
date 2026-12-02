@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -22,7 +22,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.SharedPreferences;
-import com.google.android.accessibility.utils.output.VoiceProfiles.VoiceProfile;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;

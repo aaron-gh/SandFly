@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output
+package io.github.aaron_gh.sandfly.utils.output
 
 import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.VisibleForTesting
-import com.google.android.accessibility.utils.SpannableUtils
+import io.github.aaron_gh.sandfly.utils.SpannableUtils
 
 /**
  * The texts SandFly spoke lately, for the speech history. Kept in memory only, never written to

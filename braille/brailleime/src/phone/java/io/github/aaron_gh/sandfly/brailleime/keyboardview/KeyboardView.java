@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.brailleime.keyboardview;
+package io.github.aaron_gh.sandfly.brailleime.keyboardview;
 
-import static com.google.android.accessibility.utils.BuildVersionUtils.isRobolectric;
+import static io.github.aaron_gh.sandfly.utils.BuildVersionUtils.isRobolectric;
 
 import android.content.Context;
 import android.graphics.Region;
@@ -37,22 +37,22 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.braille.common.TouchDots;
-import com.google.android.accessibility.brailleime.BrailleIme;
-import com.google.android.accessibility.brailleime.BrailleImeLog;
-import com.google.android.accessibility.brailleime.BrailleInputOptions;
-import com.google.android.accessibility.brailleime.CustomGestureView;
-import com.google.android.accessibility.brailleime.CustomGestureView.CustomGestureCallback;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.Utils;
-import com.google.android.accessibility.brailleime.dialog.ViewAttachedDialog;
-import com.google.android.accessibility.brailleime.input.BrailleDisplayImeStripView;
-import com.google.android.accessibility.brailleime.input.BrailleInputView;
-import com.google.android.accessibility.brailleime.input.PortPosition;
-import com.google.android.accessibility.brailleime.tutorial.TutorialView;
-import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialCallback;
-import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialState.State;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.TouchDots;
+import io.github.aaron_gh.sandfly.brailleime.BrailleIme;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeLog;
+import io.github.aaron_gh.sandfly.brailleime.BrailleInputOptions;
+import io.github.aaron_gh.sandfly.brailleime.CustomGestureView;
+import io.github.aaron_gh.sandfly.brailleime.CustomGestureView.CustomGestureCallback;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
+import io.github.aaron_gh.sandfly.brailleime.dialog.ViewAttachedDialog;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleDisplayImeStripView;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView;
+import io.github.aaron_gh.sandfly.brailleime.input.PortPosition;
+import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView;
+import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialCallback;
+import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialState.State;
 import com.google.common.annotations.VisibleForTesting;
 import java.util.Optional;
 

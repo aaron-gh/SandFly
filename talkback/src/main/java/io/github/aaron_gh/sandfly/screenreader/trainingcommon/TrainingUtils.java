@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainingcommon;
+package io.github.aaron_gh.sandfly.screenreader.trainingcommon;
 
 import android.content.Intent;
 import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 
 /** Utils class provides training module related methods. */
 public class TrainingUtils {

@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.widget
+package io.github.aaron_gh.sandfly.utils.widget
 
 import android.content.ComponentName
 import android.content.Context
@@ -27,7 +27,7 @@ import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.widget.AppCompatEditText
-import com.google.android.accessibility.utils.input.KeyboardCalls
+import io.github.aaron_gh.sandfly.utils.input.KeyboardCalls
 
 /**
  * A text field in one of the screen reader's own windows. A keyboard in another app has its calls

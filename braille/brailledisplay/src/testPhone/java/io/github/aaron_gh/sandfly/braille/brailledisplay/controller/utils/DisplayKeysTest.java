@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.controller.utils;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.common.DisplayKeyOverrides;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
 import org.junit.Test;
 
 public class DisplayKeysTest {

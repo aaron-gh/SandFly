@@ -14,17 +14,17 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor
+package io.github.aaron_gh.sandfly.screenreader.compositor
 
 import android.content.Context
 import android.content.res.Configuration
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
-import com.google.android.accessibility.utils.monitor.CollectionState
-import com.google.android.accessibility.utils.monitor.InputModeTracker
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

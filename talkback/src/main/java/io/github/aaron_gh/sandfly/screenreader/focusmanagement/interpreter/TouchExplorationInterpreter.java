@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement.interpreter;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter;
 
-import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH;
 
 import android.content.Context;
 import android.os.Handler;
@@ -26,17 +26,17 @@ import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages;
-import com.google.android.accessibility.talkback.focusmanagement.action.TouchExplorationAction;
-import com.google.android.accessibility.talkback.gesture.HoverlessWindows;
-import com.google.android.accessibility.talkback.screenelements.ScreenElements;
-import com.google.android.accessibility.utils.AccessibilityEventListener;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
-import com.google.android.accessibility.utils.monitor.InputModeTracker;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.TouchExplorationAction;
+import io.github.aaron_gh.sandfly.screenreader.gesture.HoverlessWindows;
+import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -195,7 +195,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
    * Ends the touch now, when its finger lifted, and passes over the touch-end event that follows.
    * Android sends that event after a delay, and a key on Gboard explored without touch exploration
    * is typed only when the touch ends. See {@link
-   * com.google.android.accessibility.talkback.gesture.KeyboardExploration}.
+   * io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration}.
    */
   public void onTouchEndedEarly(EventId eventId) {
     if (handleTouchInteractionEndEvent(eventId)) {
@@ -252,7 +252,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
   /**
    * Handles {@code touchedNode}, found under the finger by SandFly itself, as the source of a hover
    * enter event. See {@link
-   * com.google.android.accessibility.talkback.gesture.KeyboardExploration}.
+   * io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration}.
    */
   public void onNodeTouched(AccessibilityNodeInfoCompat touchedNode, EventId eventId) {
     pendingHover = null;

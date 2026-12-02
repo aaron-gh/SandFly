@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 import static android.view.accessibility.AccessibilityWindowInfo.TYPE_MAGNIFICATION_OVERLAY;
 import static androidx.core.view.accessibility.AccessibilityWindowInfoCompat.TYPE_ACCESSIBILITY_OVERLAY;
@@ -22,11 +22,11 @@ import static androidx.core.view.accessibility.AccessibilityWindowInfoCompat.TYP
 import static androidx.core.view.accessibility.AccessibilityWindowInfoCompat.TYPE_INPUT_METHOD;
 import static androidx.core.view.accessibility.AccessibilityWindowInfoCompat.TYPE_SPLIT_SCREEN_DIVIDER;
 import static androidx.core.view.accessibility.AccessibilityWindowInfoCompat.TYPE_SYSTEM;
-import static com.google.android.accessibility.utils.StringBuilderUtils.optionalField;
-import static com.google.android.accessibility.utils.StringBuilderUtils.optionalInt;
-import static com.google.android.accessibility.utils.StringBuilderUtils.optionalSubObj;
-import static com.google.android.accessibility.utils.StringBuilderUtils.optionalTag;
-import static com.google.android.accessibility.utils.StringBuilderUtils.optionalText;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.optionalField;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.optionalInt;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.optionalSubObj;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.optionalTag;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.optionalText;
 
 import android.annotation.TargetApi;
 import android.graphics.Rect;
@@ -41,7 +41,7 @@ import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Collections;

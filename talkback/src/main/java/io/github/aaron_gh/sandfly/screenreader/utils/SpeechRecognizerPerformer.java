@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.utils;
+package io.github.aaron_gh.sandfly.screenreader.utils;
 
 import kotlin.Unit;
-import com.google.android.accessibility.talkback.dictation.SandflyDictation;
+import io.github.aaron_gh.sandfly.screenreader.dictation.SandflyDictation;
 import static android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS;
 import static android.speech.SpeechRecognizer.ERROR_NO_MATCH;
 import static android.speech.SpeechRecognizer.ERROR_RECOGNIZER_BUSY;
 import static android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT;
 import static androidx.core.content.ContextCompat.RECEIVER_EXPORTED;
-import static com.google.android.accessibility.talkback.permission.PermissionRequestActivity.ACTION_DONE;
-import static com.google.android.accessibility.talkback.permission.PermissionRequestActivity.GRANT_RESULTS;
-import static com.google.android.accessibility.talkback.permission.PermissionRequestActivity.PERMISSIONS;
+import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.ACTION_DONE;
+import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.GRANT_RESULTS;
+import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.PERMISSIONS;
 
 import android.Manifest;
 import android.Manifest.permission;
@@ -44,10 +44,10 @@ import android.text.TextUtils;
 import androidx.annotation.IntDef;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.talkback.permission.PermissionUtils;
-import com.google.android.accessibility.utils.DelayHandler;
-import com.google.android.accessibility.utils.SettingsUtils;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils;
+import io.github.aaron_gh.sandfly.utils.DelayHandler;
+import io.github.aaron_gh.sandfly.utils.SettingsUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.List;

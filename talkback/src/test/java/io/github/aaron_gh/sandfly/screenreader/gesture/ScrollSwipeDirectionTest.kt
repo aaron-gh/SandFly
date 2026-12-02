@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.gesture.ScrollSwipeDirection.DOWN
-import com.google.android.accessibility.talkback.gesture.ScrollSwipeDirection.LEFT
-import com.google.android.accessibility.talkback.gesture.ScrollSwipeDirection.NONE
-import com.google.android.accessibility.talkback.gesture.ScrollSwipeDirection.RIGHT
-import com.google.android.accessibility.talkback.gesture.ScrollSwipeDirection.UP
+import io.github.aaron_gh.sandfly.screenreader.gesture.ScrollSwipeDirection.DOWN
+import io.github.aaron_gh.sandfly.screenreader.gesture.ScrollSwipeDirection.LEFT
+import io.github.aaron_gh.sandfly.screenreader.gesture.ScrollSwipeDirection.NONE
+import io.github.aaron_gh.sandfly.screenreader.gesture.ScrollSwipeDirection.RIGHT
+import io.github.aaron_gh.sandfly.screenreader.gesture.ScrollSwipeDirection.UP
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

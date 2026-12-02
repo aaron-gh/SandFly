@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.google.android.libraries.accessibility.utils.screencapture"
+    package="io.github.aaron_gh.sandfly.libraries.utils.screencapture"
     android:versionCode="1"
     android:versionName="1.0.0" >
 
@@ -11,7 +11,7 @@
     <application>
 
         <activity
-            android:name="com.google.android.libraries.accessibility.utils.screencapture.ScreenshotAuthProxyActivity"
+            android:name="io.github.aaron_gh.sandfly.libraries.utils.screencapture.ScreenshotAuthProxyActivity"
             android:theme="@style/ScreenshotAuthoProxyActivityTheme"
             android:excludeFromRecents="true"
             android:exported="false"

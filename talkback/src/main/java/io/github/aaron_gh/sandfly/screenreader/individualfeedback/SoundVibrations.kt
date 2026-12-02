@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.individualfeedback
+package io.github.aaron_gh.sandfly.screenreader.individualfeedback
 
 import android.content.Context
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
+import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds
 
 /**
  * The vibration that goes with each sound. Every sound has its own vibration, and it plays even

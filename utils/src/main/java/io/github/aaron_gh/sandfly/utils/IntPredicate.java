@@ -1,4 +1,4 @@
-package com.google.android.accessibility.utils;
+package io.github.aaron_gh.sandfly.utils;
 
 /** Same as {@link java.util.function.IntPredicate} */
 public interface IntPredicate {

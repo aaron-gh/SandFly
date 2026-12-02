@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.labeling;
+package io.github.aaron_gh.sandfly.screenreader.labeling;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.labeling.LabelsFetchRequest.OnLabelsFetchedListener;
-import com.google.android.accessibility.utils.labeling.Label;
-import com.google.android.accessibility.utils.labeling.LabelManager;
+import io.github.aaron_gh.sandfly.screenreader.labeling.LabelsFetchRequest.OnLabelsFetchedListener;
+import io.github.aaron_gh.sandfly.utils.labeling.Label;
+import io.github.aaron_gh.sandfly.utils.labeling.LabelManager;
 import java.util.Collections;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

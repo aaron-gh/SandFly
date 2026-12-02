@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.shizuku;
+package io.github.aaron_gh.sandfly.screenreader.shizuku;
 
 /** Told by the service running as the shell user each time a vibrator of the device starts or stops. */
 oneway interface IVibrationWatcher {

@@ -1,11 +1,11 @@
-package com.google.android.accessibility.braille.brailledisplay.controller.wrapping;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping;
 
-import static com.google.android.accessibility.braille.brailledisplay.controller.wrapping.WrapStrategy.REMOVABLE_BREAK_POINT;
-import static com.google.android.accessibility.braille.brailledisplay.controller.wrapping.WrapStrategy.UNREMOVABLE_BREAK_POINT;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.WrapStrategy.REMOVABLE_BREAK_POINT;
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.WrapStrategy.UNREMOVABLE_BREAK_POINT;
 import static java.lang.Math.min;
 
 import android.util.SparseIntArray;
-import com.google.android.accessibility.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import com.google.common.base.Preconditions;
 
 /** Utility methods for wrap strategy. */

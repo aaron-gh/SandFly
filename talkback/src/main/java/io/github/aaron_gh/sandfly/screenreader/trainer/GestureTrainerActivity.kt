@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.trainer
+package io.github.aaron_gh.sandfly.screenreader.trainer
 
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
@@ -41,30 +41,30 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.Feedback
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.gesture.BackTapDetector
-import com.google.android.accessibility.talkback.gesture.GestureLayout
-import com.google.android.accessibility.talkback.gesture.ShakeDetector
-import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.talkback.gesture.CornerTapTracker.Corner
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.Edge
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
-import com.google.android.accessibility.talkback.gesture.GestureLog
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings
-import com.google.android.accessibility.talkback.preference.base.TalkBackGestureShortcutPreferenceFragment
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch
-import com.google.android.accessibility.talkback.report.ReportNotes
-import com.google.android.accessibility.talkback.tutorial.TutorialHooks
-import com.google.android.accessibility.utils.FeatureSupport
-import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
-import com.google.android.accessibility.utils.gestures.GestureConfiguration
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
-import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
+import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.BackTapDetector
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.gesture.ShakeDetector
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.gesture.CornerTapTracker.Corner
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLog
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferencesActivity.TalkBackSubSettings
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkBackGestureShortcutPreferenceFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
+import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.gestures.GestureConfiguration
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
 import java.util.Locale
 
 /**

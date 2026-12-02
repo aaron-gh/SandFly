@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay;
+package io.github.aaron_gh.sandfly.braille.brailledisplay;
 
 import android.app.Activity;
 import android.content.Context;
@@ -26,8 +26,8 @@ import android.provider.Settings;
 import androidx.appcompat.app.AlertDialog;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
-import com.google.android.accessibility.braille.common.BrailleCommonUtils;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 
 /**
  * An Activity that alerts the user that a braille display is connected but that the IME associated

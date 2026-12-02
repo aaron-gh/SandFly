@@ -11,13 +11,13 @@
       android:key="@string/pref_key_bd_enabler"
       android:title="@string/bd_preference_enabler_title" />
 
-  <com.google.android.accessibility.braille.brailledisplay.settings.ProgressPreferenceCategory
+  <io.github.aaron_gh.sandfly.braille.brailledisplay.settings.ProgressPreferenceCategory
       app:key="@string/pref_key_bd_connection_category"
       app:title="@string/bd_preference_connection_category_title">
 
     <!-- DevicePreference objects get put here at runtime. -->
 
-  </com.google.android.accessibility.braille.brailledisplay.settings.ProgressPreferenceCategory>
+  </io.github.aaron_gh.sandfly.braille.brailledisplay.settings.ProgressPreferenceCategory>
 
   <Preference
       app:key="@string/pref_key_bd_rescan"
@@ -104,4 +104,4 @@
   </PreferenceCategory>
 
 </PreferenceScreen>
-<!-- LINT.ThenChange(//depot/google3/java/com/google/android/accessibility/braille/brailledisplay/impl/res/xml/bd_preferences.xml:braille_display_settings_preferences) -->
+<!-- LINT.ThenChange(//depot/google3/java/io/github/aaron_gh/sandfly/braille/brailledisplay/impl/res/xml/bd_preferences.xml:braille_display_settings_preferences) -->

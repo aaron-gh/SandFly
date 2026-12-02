@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -27,12 +27,12 @@ import android.util.Log
 import android.view.Display
 import android.view.KeyEvent
 import android.view.ViewConfiguration
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.report.VolumeKeyLog
-import com.google.android.accessibility.talkback.shizuku.ScreenOffVolumeKeys
-import com.google.android.accessibility.utils.monitor.OwnPlayback
-import com.google.android.accessibility.utils.monitor.ScreenMonitor
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ScreenOffVolumeKeys
+import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 
 /**
  * Volume keys > Volume up/down press, double press, triple press and long press: runs their

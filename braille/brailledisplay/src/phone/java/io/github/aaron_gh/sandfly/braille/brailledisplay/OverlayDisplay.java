@@ -14,9 +14,9 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay;
+package io.github.aaron_gh.sandfly.braille.brailledisplay;
 
-import static com.google.android.accessibility.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -27,11 +27,11 @@ import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageButton;
-import com.google.android.accessibility.braille.brailledisplay.BrailleView.OnBrailleCellClickListener;
-import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
-import com.google.android.accessibility.utils.MotionEventUtils;
-import com.google.android.accessibility.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleView.OnBrailleCellClickListener;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.utils.MotionEventUtils;
+import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
 
 /**
  * A display which may present an on-screen overlay which mirrors the content of the Braille

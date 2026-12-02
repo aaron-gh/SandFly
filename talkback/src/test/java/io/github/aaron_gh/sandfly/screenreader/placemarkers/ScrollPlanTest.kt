@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.placemarkers
+package io.github.aaron_gh.sandfly.screenreader.placemarkers
 
-import com.google.android.accessibility.talkback.placemarkers.ScrollPlan.Companion.MAX_PAGES
-import com.google.android.accessibility.talkback.placemarkers.ScrollPlan.Shown
-import com.google.android.accessibility.talkback.placemarkers.ScrollPlan.Step
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.ScrollPlan.Companion.MAX_PAGES
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.ScrollPlan.Shown
+import io.github.aaron_gh.sandfly.screenreader.placemarkers.ScrollPlan.Step
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

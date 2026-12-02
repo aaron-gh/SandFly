@@ -1,4 +1,4 @@
-package com.google.android.accessibility.braille.brltty;
+package io.github.aaron_gh.sandfly.braille.brltty;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Collections;

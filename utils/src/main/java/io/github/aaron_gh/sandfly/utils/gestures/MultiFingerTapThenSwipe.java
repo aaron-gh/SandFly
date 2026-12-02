@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.gestures;
+package io.github.aaron_gh.sandfly.utils.gestures;
 
 import android.content.Context;
 import android.os.Build;
 import android.view.MotionEvent;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.gestures.GestureManifold.GestureConfigProvider;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GestureConfigProvider;
 
 /**
  * Matches one, two or three taps with several fingers followed by a swipe in one direction with as

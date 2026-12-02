@@ -13,34 +13,34 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_ADVANCE_CONTINUOUS_READING;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_EARCON;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_EARCON_RATE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_EARCON_VOLUME;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_HAPTIC;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_PREVENT_DEVICE_SLEEP;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_REFRESH_SOURCE_NODE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_ADD_TO_HISTORY;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_CLEAR_QUEUE_GROUP;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK_EVEN_IF_SSB_ACTIVE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_INTERRUPT_SAME_GROUP;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_OUTPUT;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_PITCH;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_QUEUE_MODE;
-import static com.google.android.accessibility.talkback.compositor.ParseTreeCreator.OUTPUT_TTS_SKIP_DUPLICATE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_ADVANCE_CONTINUOUS_READING;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_EARCON;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_EARCON_RATE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_EARCON_VOLUME;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_HAPTIC;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_PREVENT_DEVICE_SLEEP;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_REFRESH_SOURCE_NODE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_ADD_TO_HISTORY;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_CLEAR_QUEUE_GROUP;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_FORCE_FEEDBACK_EVEN_IF_SSB_ACTIVE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_INTERRUPT_SAME_GROUP;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_OUTPUT;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_PITCH;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_QUEUE_MODE;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.ParseTreeCreator.OUTPUT_TTS_SKIP_DUPLICATE;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.accessibility.talkback.compositor.Compositor.Event;
-import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
-import com.google.android.accessibility.talkback.compositor.parsetree.ParseTree;
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
-import com.google.android.accessibility.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.Event;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import java.util.Optional;
 
 /**

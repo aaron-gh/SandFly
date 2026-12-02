@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.brailleime.tutorial;
+package io.github.aaron_gh.sandfly.brailleime.tutorial;
 
-import static com.google.android.accessibility.brailleime.tutorial.TutorialView.ROTATION_0;
-import static com.google.android.accessibility.brailleime.tutorial.TutorialView.ROTATION_180;
-import static com.google.android.accessibility.brailleime.tutorial.TutorialView.ROTATION_270;
-import static com.google.android.accessibility.brailleime.tutorial.TutorialView.ROTATION_90;
-import static com.google.android.accessibility.utils.BuildVersionUtils.isRobolectric;
+import static io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.ROTATION_0;
+import static io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.ROTATION_180;
+import static io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.ROTATION_270;
+import static io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.ROTATION_90;
+import static io.github.aaron_gh.sandfly.utils.BuildVersionUtils.isRobolectric;
 
 import android.animation.Animator;
 import android.animation.ValueAnimator;
@@ -30,13 +30,13 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.util.Size;
 import android.view.View;
-import com.google.android.accessibility.braille.common.BrailleUtils;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.brailleime.BrailleIme.OrientationSensitive;
-import com.google.android.accessibility.brailleime.R;
-import com.google.android.accessibility.brailleime.Utils;
-import com.google.android.accessibility.brailleime.input.BrailleInputPlane;
-import com.google.android.accessibility.brailleime.input.BrailleInputPlane.DotTarget;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUtils;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.brailleime.BrailleIme.OrientationSensitive;
+import io.github.aaron_gh.sandfly.brailleime.R;
+import io.github.aaron_gh.sandfly.brailleime.Utils;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputPlane;
+import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputPlane.DotTarget;
 import java.util.ArrayList;
 import java.util.List;
 

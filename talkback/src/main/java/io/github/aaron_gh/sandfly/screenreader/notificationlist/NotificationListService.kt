@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.notificationlist
+package io.github.aaron_gh.sandfly.screenreader.notificationlist
 
 import android.app.Notification
 import android.app.NotificationManager
@@ -28,22 +28,22 @@ import android.os.SystemClock
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.calls.CallerAnnouncer
-import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
-import com.google.android.accessibility.talkback.notifications.NotificationInfo
-import com.google.android.accessibility.talkback.notifications.NotificationReader
-import com.google.android.accessibility.talkback.notifications.NotificationSettings
-import com.google.android.accessibility.talkback.notifications.SpokenSchedules
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService
+import io.github.aaron_gh.sandfly.screenreader.calls.CallerAnnouncer
+import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationInfo
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationSettings
+import io.github.aaron_gh.sandfly.screenreader.notifications.SpokenSchedules
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Receives the notifications for [NotificationList]. Android binds it while the user has given
  * Backtalk notification access. It unbinds itself while the list is turned off, and the list binds
  * it again when it opens.
  */
-class NotificationListService : NotificationListenerService() {
+open class NotificationListService : NotificationListenerService() {
 
   private val switchListener =
     SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -252,6 +252,9 @@ class NotificationListService : NotificationListenerService() {
   }
 
   companion object {
+    /** The component name that Android stores; the manifest declares a subclass with it. */
+    const val COMPONENT_CLASS = "com.google.android.accessibility.talkback.notificationlist.NotificationListService"
+
     private const val TAG = "NotificationListService"
     private const val MAX_POSTED_KEYS = 500
 
@@ -335,7 +338,7 @@ class NotificationListService : NotificationListenerService() {
      */
     fun rebind(context: Context) {
       val appContext = context.applicationContext
-      val component = ComponentName(appContext, NotificationListService::class.java)
+      val component = ComponentName(appContext, NotificationListService.COMPONENT_CLASS)
       runCatching { requestRebind(component) }.onFailure { Log.w(TAG, "Can't rebind", it) }
       rebindHandler.removeCallbacksAndMessages(null)
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {

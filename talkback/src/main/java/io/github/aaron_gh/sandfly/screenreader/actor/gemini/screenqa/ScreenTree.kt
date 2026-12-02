@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.screenqa
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa
 
 import android.graphics.Rect
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.gemineye.api.AccessibilityTree
-import com.google.android.accessibility.gemineye.api.NodeId
-import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.gemineye.api.AccessibilityTree
+import io.github.aaron_gh.sandfly.gemineye.api.NodeId
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import com.google.protobuf.ByteString
 
 /**

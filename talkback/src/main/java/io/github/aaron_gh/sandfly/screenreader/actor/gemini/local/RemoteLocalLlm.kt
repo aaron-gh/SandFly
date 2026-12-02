@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.local
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
 import android.content.ComponentName
 import android.content.Context
@@ -30,9 +30,9 @@ import android.os.Messenger
 import android.os.RemoteException
 import android.os.SystemClock
 import android.util.Log
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.dictation.ModelRetention
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.dictation.ModelRetention
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.CompletableFuture

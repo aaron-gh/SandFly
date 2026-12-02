@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.material.preference;
+package io.github.aaron_gh.sandfly.material.preference;
 
 import android.content.Context;
 import android.text.TextUtils;

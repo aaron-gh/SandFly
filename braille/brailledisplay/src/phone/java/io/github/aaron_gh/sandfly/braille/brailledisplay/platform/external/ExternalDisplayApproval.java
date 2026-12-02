@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.android.accessibility.braille.brailledisplay.platform.external;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -23,10 +23,10 @@ import android.content.Context;
 import android.content.Intent;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.R;
-import com.google.android.accessibility.braille.brailledisplay.settings.ExternalDisplaysActivity;
-import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.settings.ExternalDisplaysActivity;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import java.util.HashSet;
 import java.util.Set;
 

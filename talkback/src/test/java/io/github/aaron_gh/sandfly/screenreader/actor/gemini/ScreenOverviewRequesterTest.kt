@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.gemineye.api.AccessibilityTree
-import com.google.android.accessibility.gemineye.api.NodeId
-import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.GeminiResponse
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason
-import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason
-import com.google.android.accessibility.talkback.actor.gemini.local.LocalModel
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation
-import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslationTest
-import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse
+import io.github.aaron_gh.sandfly.gemineye.api.AccessibilityTree
+import io.github.aaron_gh.sandfly.gemineye.api.NodeId
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils.GeminiResponse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModel
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelTranslation
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelTranslationTest
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse
 import com.google.protobuf.ByteString
 import org.json.JSONArray
 import org.json.JSONObject

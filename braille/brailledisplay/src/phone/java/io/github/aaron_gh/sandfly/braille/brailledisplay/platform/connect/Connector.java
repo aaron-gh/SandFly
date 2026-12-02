@@ -1,6 +1,6 @@
-package com.google.android.accessibility.braille.brailledisplay.platform.connect;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect;
 
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
 
 /** Sets up a connection to a remote device. */
 public abstract class Connector {

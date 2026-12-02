@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.dialog;
+package io.github.aaron_gh.sandfly.screenreader.dialog;
 
 import android.content.Context;
 import android.content.DialogInterface;
@@ -25,11 +25,11 @@ import android.widget.CheckBox;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.DimScreenDialog;
-import com.google.android.accessibility.talkback.actor.FullScreenReadDialog;
-import com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandDialog;
-import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenDialog;
+import io.github.aaron_gh.sandfly.screenreader.actor.FullScreenReadDialog;
+import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandDialog;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /**
  * Provides interfaces and utils for first-time-use dialogs in

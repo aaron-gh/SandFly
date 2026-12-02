@@ -13,11 +13,11 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.recognition
+package io.github.aaron_gh.sandfly.screenreader.recognition
 
 import android.os.SystemClock
-import com.google.android.accessibility.talkback.actor.gemini.GeminiFailure
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiFailure
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Describes one frame at a time with a request that answers in text: to the on-device model, or

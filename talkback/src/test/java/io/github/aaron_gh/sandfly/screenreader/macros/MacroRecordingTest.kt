@@ -14,31 +14,31 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.macros
+package io.github.aaron_gh.sandfly.screenreader.macros
 
-import com.google.android.accessibility.talkback.macros.MacroRecording.AppOpened
-import com.google.android.accessibility.talkback.macros.MacroRecording.Command
-import com.google.android.accessibility.talkback.macros.MacroRecording.Press
-import com.google.android.accessibility.talkback.macros.MacroRecording.Scroll
-import com.google.android.accessibility.talkback.macros.MacroRecording.Type
-import com.google.android.accessibility.talkback.macros.Macros.ActOnItem
-import com.google.android.accessibility.talkback.macros.Macros.AppInFront
-import com.google.android.accessibility.talkback.macros.Macros.Clause
-import com.google.android.accessibility.talkback.macros.Macros.Condition
-import com.google.android.accessibility.talkback.macros.Macros.EndIf
-import com.google.android.accessibility.talkback.macros.Macros.EndRepeat
-import com.google.android.accessibility.talkback.macros.Macros.If
-import com.google.android.accessibility.talkback.macros.Macros.ItemAct
-import com.google.android.accessibility.talkback.macros.Macros.ItemOnScreen
-import com.google.android.accessibility.talkback.macros.Macros.Kind
-import com.google.android.accessibility.talkback.macros.Macros.OpenApp
-import com.google.android.accessibility.talkback.macros.Macros.RepeatTimes
-import com.google.android.accessibility.talkback.macros.Macros.RepeatWhile
-import com.google.android.accessibility.talkback.macros.Macros.RunCommand
-import com.google.android.accessibility.talkback.macros.Macros.Tap
-import com.google.android.accessibility.talkback.macros.Macros.TapPosition
-import com.google.android.accessibility.talkback.macros.Macros.TouchHold
-import com.google.android.accessibility.talkback.macros.Macros.TypeText
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecording.AppOpened
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecording.Command
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecording.Press
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecording.Scroll
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecording.Type
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.ActOnItem
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.AppInFront
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Clause
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Condition
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.EndIf
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.EndRepeat
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.If
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.ItemAct
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.ItemOnScreen
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Kind
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.OpenApp
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.RepeatTimes
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.RepeatWhile
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.RunCommand
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.Tap
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.TapPosition
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.TouchHold
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros.TypeText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

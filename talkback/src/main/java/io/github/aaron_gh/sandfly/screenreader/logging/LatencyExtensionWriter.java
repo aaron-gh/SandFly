@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.logging;
+package io.github.aaron_gh.sandfly.screenreader.logging;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.talkback.PrimesController.TimerAction;
+import io.github.aaron_gh.sandfly.screenreader.PrimesController.TimerAction;
 
 /**
  * Responsible for writing latency data to a persistent storage, either a local database or a

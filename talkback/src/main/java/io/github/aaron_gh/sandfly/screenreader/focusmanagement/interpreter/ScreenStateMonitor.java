@@ -14,18 +14,18 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.focusmanagement.interpreter;
+package io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter;
 
 import android.accessibilityservice.AccessibilityService;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityWindowInfo;
-import com.google.android.accessibility.talkback.focusmanagement.record.AccessibilityFocusActionHistory;
-import com.google.android.accessibility.talkback.monitor.InputMethodMonitor;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.EventInterpretation;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter.WindowEventHandler;
-import com.google.android.accessibility.utils.input.WindowsDelegate;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory;
+import io.github.aaron_gh.sandfly.screenreader.monitor.InputMethodMonitor;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.EventInterpretation;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.WindowEventHandler;
+import io.github.aaron_gh.sandfly.utils.input.WindowsDelegate;
 import java.util.ArrayList;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;

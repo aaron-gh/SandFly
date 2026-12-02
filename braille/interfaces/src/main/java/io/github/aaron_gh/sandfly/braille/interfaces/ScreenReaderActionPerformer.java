@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.interfaces;
+package io.github.aaron_gh.sandfly.braille.interfaces;
 
 /**
  * An interface that defines screen reader executable actions and provides a method for performing

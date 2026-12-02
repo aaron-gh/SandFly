@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.soundthemes
+package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
-import com.google.android.accessibility.talkback.backup.SettingsBackup
-import com.google.android.accessibility.talkback.soundthemes.SoundFolder.Entry
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsBackup
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundFolder.Entry
 import java.text.Collator
 import java.util.Locale
 import org.junit.Assert.assertEquals

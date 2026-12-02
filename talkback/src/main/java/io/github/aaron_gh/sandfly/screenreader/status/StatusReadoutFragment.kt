@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.status
+package io.github.aaron_gh.sandfly.screenreader.status
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -23,12 +23,12 @@ import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.preference.CheckBoxPreference
 import androidx.preference.PreferenceViewHolder
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.talkback.preference.base.announce
-import com.google.android.accessibility.talkback.preference.base.positionText
-import com.google.android.accessibility.talkback.preference.base.setMoveActions
-import com.google.android.accessibility.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TalkbackBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
+import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
+import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Chooses which items the status gesture speaks, and their order. Each item has Move up and Move

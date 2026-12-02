@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.scripting
+package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.R as AndroidR
 import android.content.Context
@@ -39,7 +39,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.setPadding
 import androidx.core.widget.doAfterTextChanged
 import org.json.JSONArray
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 import kotlin.math.roundToInt
 import org.json.JSONObject
 

@@ -14,13 +14,13 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common;
+package io.github.aaron_gh.sandfly.braille.common;
 
-import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.os.Handler;
 import androidx.annotation.IntegerRes;
-import com.google.android.accessibility.utils.output.FeedbackController;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
 
 /**
  * Provides 'out of band feedback', that is feedback that is typically not output on the braille

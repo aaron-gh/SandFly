@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.media.AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
 import android.media.AudioAttributes.USAGE_MEDIA
@@ -35,16 +35,16 @@ import android.media.session.MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE
 import android.media.session.PlaybackState.STATE_BUFFERING
 import android.media.session.PlaybackState.STATE_PAUSED
 import android.media.session.PlaybackState.STATE_PLAYING
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyCommands.Companion.longPressDuration
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyCommands.Companion.otherPresses
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses.Companion.isAppCall
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses.OtherPresses
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyVolume.Companion.FLAG_FROM_KEY
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyVolume.Companion.handlesVolumeKeys
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyVolume.Companion.isPlaybackActive
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyVolume.Companion.localSessionStream
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyVolume.Companion.streamWithoutSession
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyVolume.Companion.volumeFlags
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands.Companion.longPressDuration
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands.Companion.otherPresses
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses.Companion.isAppCall
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses.OtherPresses
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.FLAG_FROM_KEY
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.handlesVolumeKeys
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.isPlaybackActive
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.localSessionStream
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.streamWithoutSession
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.volumeFlags
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.compositor;
+package io.github.aaron_gh.sandfly.screenreader.compositor;
 
 import androidx.annotation.Nullable;
-import com.google.android.accessibility.utils.ReadOnly;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.input.TextEventInterpretation;
+import io.github.aaron_gh.sandfly.utils.ReadOnly;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation;
 
 /**
  * Data structure containing a more specific event type, along with extracted data from the event.

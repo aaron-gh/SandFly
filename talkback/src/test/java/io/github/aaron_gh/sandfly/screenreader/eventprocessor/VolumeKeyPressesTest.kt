@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.eventprocessor
+package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.view.KeyEvent.KEYCODE_VOLUME_DOWN
 import android.view.KeyEvent.KEYCODE_VOLUME_UP
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses.KeyCommands
-import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses.OtherPresses
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses.KeyCommands
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses.OtherPresses
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

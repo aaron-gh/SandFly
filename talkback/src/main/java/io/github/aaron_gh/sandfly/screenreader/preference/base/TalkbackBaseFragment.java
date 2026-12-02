@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -22,11 +22,11 @@ import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
-import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.preference.TalkBackPreferenceFilter;
-import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
-import com.google.android.accessibility.utils.preference.BasePreferencesFragment;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.preference.TalkBackPreferenceFilter;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesFragment;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Panel holding a set of base fragment for preferences. */

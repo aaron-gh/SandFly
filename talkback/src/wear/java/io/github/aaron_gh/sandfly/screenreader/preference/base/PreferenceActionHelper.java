@@ -14,16 +14,16 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.preference.base;
+package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.app.Activity;
 import androidx.fragment.app.Fragment;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.utils.RemoteIntentUtils;
-import com.google.android.accessibility.talkback.utils.RemoteIntentUtils.OnRemoteIntentAnimationFinishedListener;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.utils.RemoteIntentUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.RemoteIntentUtils.OnRemoteIntentAnimationFinishedListener;
 import java.lang.ref.WeakReference;
 
 // TODO

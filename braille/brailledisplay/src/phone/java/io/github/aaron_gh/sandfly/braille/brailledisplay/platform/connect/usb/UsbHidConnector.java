@@ -13,18 +13,18 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.braille.brailledisplay.platform.connect.usb;
+package io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.usb;
 
 import static android.os.Build.VERSION_CODES.VANILLA_ICE_CREAM;
 
 import android.accessibilityservice.BrailleDisplayController;
 import android.content.Context;
 import androidx.annotation.RequiresApi;
-import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.Connector;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
-import com.google.android.accessibility.braille.brailledisplay.platform.connect.hid.HidConnector;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.Connector;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.hid.HidConnector;
 
 /** Sets up a usb connection using Hid protocol. */
 @RequiresApi(api = VANILLA_ICE_CREAM)

@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.actor.gemini.ui
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui
 
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.coroutineScope
-import com.google.android.accessibility.utils.Consumer
+import io.github.aaron_gh.sandfly.utils.Consumer
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 

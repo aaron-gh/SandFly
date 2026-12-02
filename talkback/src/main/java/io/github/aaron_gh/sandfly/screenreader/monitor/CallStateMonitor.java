@@ -14,12 +14,12 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.monitor;
+package io.github.aaron_gh.sandfly.screenreader.monitor;
 
 import static androidx.core.content.ContextCompat.RECEIVER_EXPORTED;
-import static com.google.android.accessibility.talkback.permission.PermissionRequestActivity.ACTION_DONE;
-import static com.google.android.accessibility.talkback.permission.PermissionRequestActivity.GRANT_RESULTS;
-import static com.google.android.accessibility.talkback.permission.PermissionRequestActivity.PERMISSIONS;
+import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.ACTION_DONE;
+import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.GRANT_RESULTS;
+import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.PERMISSIONS;
 
 import android.Manifest;
 import android.Manifest.permission;
@@ -33,14 +33,14 @@ import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.permission.PermissionRequestActivity;
-import com.google.android.accessibility.talkback.permission.PermissionUtils;
-import com.google.android.accessibility.talkback.training.OnboardingInitiator;
-import com.google.android.accessibility.utils.FeatureSupport;
-import com.google.android.accessibility.utils.broadcast.SameThreadBroadcastReceiver;
-import com.google.android.accessibility.utils.monitor.ScreenMonitor;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity;
+import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils;
+import io.github.aaron_gh.sandfly.screenreader.training.OnboardingInitiator;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.broadcast.SameThreadBroadcastReceiver;
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 

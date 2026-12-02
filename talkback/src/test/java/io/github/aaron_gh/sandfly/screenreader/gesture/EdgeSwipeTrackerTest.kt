@@ -14,11 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.view.MotionEvent
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.Edge
-import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

@@ -14,10 +14,10 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.individualfeedback;
+package io.github.aaron_gh.sandfly.screenreader.individualfeedback;
 
 import android.content.Context;
-import com.google.android.accessibility.brailleime.BrailleImeVibrator;
+import io.github.aaron_gh.sandfly.brailleime.BrailleImeVibrator;
 
 /** The braille keyboard's vibrations, for Individual sounds and vibrations. */
 final class BrailleKeyboardVibrations {

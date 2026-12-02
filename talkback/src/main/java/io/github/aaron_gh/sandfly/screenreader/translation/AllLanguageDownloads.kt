@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.translation
+package io.github.aaron_gh.sandfly.screenreader.translation
 
 /**
  * Download all languages, for on-device translation: the languages that aren't downloaded, one at

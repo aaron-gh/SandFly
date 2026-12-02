@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityGestureEvent
 import android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_SINGLE_TAP
@@ -27,12 +27,12 @@ import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_UP
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_UP_AND_LEFT
 import android.os.Handler
 import android.os.Looper
-import com.google.android.accessibility.utils.gestures.GestureManifold
-import com.google.android.accessibility.utils.gestures.TwoStrokeSwipeIds
-import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_SWIPE_RIGHT_LIFT_SWIPE_RIGHT
-import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_SWIPE_RIGHT_LIFT_SWIPE_RIGHT_AND_UP
-import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_SWIPE_RIGHT_LIFT_SWIPE_UP
-import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_SWIPE_UP_AND_LEFT_LIFT_SWIPE_RIGHT
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
+import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_SWIPE_RIGHT_LIFT_SWIPE_RIGHT
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_SWIPE_RIGHT_LIFT_SWIPE_RIGHT_AND_UP
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_SWIPE_RIGHT_LIFT_SWIPE_UP
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_SWIPE_UP_AND_LEFT_LIFT_SWIPE_RIGHT
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

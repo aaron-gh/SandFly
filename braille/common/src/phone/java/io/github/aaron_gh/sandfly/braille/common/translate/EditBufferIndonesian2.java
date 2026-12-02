@@ -14,15 +14,15 @@
  * the License.
  */
 
-package com.google.android.accessibility.braille.common.translate;
+package io.github.aaron_gh.sandfly.braille.common.translate;
 
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils.DOT6;
-import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils.DOTS3456;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.DOT6;
+import static io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils.DOTS3456;
 
 import android.content.Context;
-import com.google.android.accessibility.braille.common.TalkBackSpeaker;
-import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
-import com.google.android.accessibility.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.common.TalkBackSpeaker;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import java.util.Map;
 
 /**

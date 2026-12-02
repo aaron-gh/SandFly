@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.selector
+package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.app.NotificationManager
 import android.content.Context
@@ -22,10 +22,10 @@ import android.content.Intent
 import android.media.AudioManager
 import android.os.Vibrator
 import android.provider.Settings
-import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.quicksettings.SoundMode
-import com.google.android.accessibility.utils.ValueSteps
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.quicksettings.SoundMode
+import io.github.aaron_gh.sandfly.utils.ValueSteps
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /** Moves the ringer between sound, vibrate and mute for the Sound mode reading control. */
 internal object SoundModeControl {

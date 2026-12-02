@@ -14,20 +14,20 @@
  * the License.
  */
 
-package com.google.android.accessibility.utils.output;
+package io.github.aaron_gh.sandfly.utils.output;
 
-import static com.google.android.accessibility.utils.StringBuilderUtils.optionalField;
+import static io.github.aaron_gh.sandfly.utils.StringBuilderUtils.optionalField;
 
 import android.media.AudioManager;
 import android.os.Bundle;
 import android.speech.tts.Voice;
 import androidx.annotation.IntDef;
-import com.google.android.accessibility.utils.BuildVersionUtils;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.StringBuilderUtils;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech.SpeechParam;
-import com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
-import com.google.android.accessibility.utils.output.SpeechCachePlayer.SpeechInfo;
+import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.SpeechParam;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCachePlayer.SpeechInfo;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

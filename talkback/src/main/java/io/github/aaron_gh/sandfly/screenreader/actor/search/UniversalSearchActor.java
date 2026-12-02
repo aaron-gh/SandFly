@@ -13,33 +13,33 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.google.android.accessibility.talkback.actor.search;
+package io.github.aaron_gh.sandfly.screenreader.actor.search;
 
 import static android.content.pm.ActivityInfo.CONFIG_DENSITY;
 import static android.content.pm.ActivityInfo.CONFIG_FONT_SCALE;
 import static android.content.pm.ActivityInfo.CONFIG_LAYOUT_DIRECTION;
-import static com.google.android.accessibility.talkback.Feedback.HINT;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.HINT;
 
 import android.content.Context;
 import android.content.res.Configuration;
 import android.view.accessibility.AccessibilityWindowInfo;
-import com.google.android.accessibility.talkback.Feedback;
-import com.google.android.accessibility.talkback.Pipeline;
-import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.actor.DimScreenActor.InitSearchScreenOverlay;
-import com.google.android.accessibility.talkback.actor.DirectionNavigationActor;
-import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor;
-import com.google.android.accessibility.talkback.labeling.TalkBackLabelManager;
-import com.google.android.accessibility.talkback.selector.SelectorController;
-import com.google.android.accessibility.utils.AccessibilityNode;
-import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
-import com.google.android.accessibility.utils.FocusFinder;
-import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.monitor.InputDeviceMonitor;
-import com.google.android.accessibility.utils.output.FeedbackItem;
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.TalkBackService;
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor.InitSearchScreenOverlay;
+import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
+import io.github.aaron_gh.sandfly.screenreader.labeling.TalkBackLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.monitor.InputDeviceMonitor;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -139,7 +139,7 @@ public class UniversalSearchActor implements InitSearchScreenOverlay {
   }
 
   /**
-   * Called when {@link com.google.android.accessibility.utils.input.WindowEventInterpreter} has
+   * Called when {@link io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter} has
    * interpreted a window event.
    */
   public void handleScreenState(EventId eventId) {
