@@ -78,6 +78,7 @@ class ScriptDetailFragment : ScriptScreenFragment() {
         )
       }
     }
+    screen.action(getString(R.string.script_share)) { ScriptFiles.share(this, scriptId) }
     screen.action(getString(R.string.directory_upload)) {
       DirectoryUpload.uploadScript(this, scriptId)
     }
@@ -145,8 +146,15 @@ class ScriptDetailFragment : ScriptScreenFragment() {
       scriptId,
     )
     category.action(getString(R.string.script_clear_storage)) {
-      store.storageClear(scriptId)
-      toast(R.string.script_storage_cleared)
+      val clear = {
+        store.storageClear(scriptId)
+        toast(R.string.script_storage_cleared)
+      }
+      if (store.storageKeys(scriptId).isEmpty()) {
+        clear()
+      } else {
+        confirm(getString(R.string.script_clear_storage_confirm, manifest.name), null, R.string.confirm_delete, clear)
+      }
     }
     category.action(getString(R.string.script_remove)) {
       confirm(

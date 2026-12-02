@@ -496,6 +496,15 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : Tal
       .show()
   }
 
+  /**
+   * Calls [onYes], which deletes all [count] items of a list, after asking first when there is more
+   * than one.
+   */
+  protected fun confirmDeleteAll(count: Int, onYes: () -> Unit) {
+    if (count <= 1) return onYes()
+    confirm(resources.getQuantityString(R.plurals.confirm_delete_all, count, count), R.string.confirm_delete, onYes)
+  }
+
   protected fun toast(@StringRes text: Int) {
     Toast.makeText(requireContext(), text, Toast.LENGTH_SHORT).show()
   }
@@ -832,7 +841,7 @@ class NotificationHistoryFragment : NotificationCodeFragment(R.string.notificati
     val entries = NotificationHistory.all()
     if (entries.isNotEmpty()) {
       screen.action(getString(R.string.notification_history_clear)) {
-        NotificationHistory.clear()
+        confirmDeleteAll(entries.size) { NotificationHistory.clear() }
       }
     }
     val list = screen.category(R.string.notification_history_category)

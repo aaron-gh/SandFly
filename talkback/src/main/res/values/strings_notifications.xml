@@ -635,6 +635,8 @@
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <!-- Label of the quick settings tile that turns notification speech on and off. -->
     <string name="notification_speech_tile_label">Notification speech</string>
+    <!-- Label of the quick settings tile that opens Notifications > History. -->
+    <string name="notification_history_tile_label">Notification history</string>
     <!-- Spoken when notification speech is turned on. -->
     <string name="notification_speech_now_on">Notification speech on</string>
     <!-- Spoken when notification speech is turned off. -->

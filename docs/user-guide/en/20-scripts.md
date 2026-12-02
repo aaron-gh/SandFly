@@ -126,6 +126,7 @@ Go to **Scripts** and select the script. Its page has:
 - **Edit code**: changes the code of the script. It is not shown for scripts made in the script builder. See [](#scripts-code).
 - **Edit in script builder**, for a script made in the script builder, or **Copy to script builder** for other scripts. See [](#scripts-builder-manage).
 - **Change with SandFly Pro**: shown for a script made in the script builder, with SandFly Pro. See [](#scripts-builder-pro).
+- **Share**: sends the script file to another app through the Android share sheet: a `.lua` file, or a `.zip` file for a script of several files. The file installs with **Import script**.
 - **Compatibility**: shown when the script was made for a different version of SandFly.
 - **Open homepage**: opens the web page of the script, after you confirm the address.
 - **Settings**: the settings of the script, if it has any. A command setting opens the list of commands used for gestures, with its search, and with the script's own choices first.
@@ -133,7 +134,7 @@ Go to **Scripts** and select the script. Its page has:
 - **Commands**: the commands of the script and their gestures and keys. See [](#scripts-commands).
 - **Run earlier** and **Run later**: the order of scripts that change the same speech. App scripts run first.
 - **Log**: the output and errors of the script since SandFly started. See [](#scripts-log).
-- **Clear stored data**: deletes the data that the script saved.
+- **Clear stored data**: deletes the data that the script saved, after you confirm.
 - **Remove**: deletes the script, with its code, data and settings, after you confirm.
 
 #### View and edit the code of a script {#scripts-code}

@@ -165,8 +165,11 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
     // Gestures for this app opens the screen of an app that has no gestures of its own yet.
     if (app != null) {
       screen.action(getString(R.string.app_gestures_remove_app)) {
-        AppGestures.write(prefs, AppGestures.read(prefs) - packageName)
-        requireActivity().onBackPressedDispatcher.onBackPressed()
+        val remove: () -> Unit = {
+          AppGestures.write(prefs, AppGestures.read(prefs) - packageName)
+          requireActivity().onBackPressedDispatcher.onBackPressed()
+        }
+        confirmDeleteAll(gestures.size + keys.size, remove)
       }
     }
   }

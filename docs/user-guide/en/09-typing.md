@@ -167,9 +167,9 @@ To open the history, run **Clipboard history**, from the **Text editing** comman
 - The search field at the top lists only the texts that contain what is typed in it, ignoring case, and SandFly reads how many are found. Clear the field to list every text again. During a search, **Select** and **Export to file** use the texts found, and **Clear history** isn't shown.
 - Double-tap a text to paste it into the text field that the history was opened from. When the history was opened without a text field, double-tap opens the actions of the text.
 - Double-tap and hold a text to open its actions: **Paste**, **Copy** it again, **Add to clipboard**, **Edit** its text, **Export to file**, or **Remove** it. The actions are also in the **Actions** of each text.
-- **Select** shows the texts as check boxes. Double-tap texts to check them, then choose **Remove** or **Export to file** for the checked texts.
+- **Select** shows the texts as check boxes. Double-tap texts to check them, then choose **Remove** or **Export to file** for the checked texts. With more than one text checked, **Remove** asks you to confirm first.
 - **Export to file** saves the whole history as a text file. Several texts are separated by a line of three hyphens between blank lines.
-- **Clear history** removes all the texts.
+- **Clear history** removes all the texts, after you confirm when there is more than one.
 - **Settings** sets **Maximum texts**, from 1 to 5000, and **Days kept**. Texts copied more than that many days ago are deleted, even when the history holds fewer texts than the maximum. Copying a text again starts its days again. Leave **Days kept** empty to keep texts until they are removed. With Shizuku or root, **Settings** also has **Add copies from other apps**. **Save** applies the changes.
 
 To paste without opening the history, add the **Clipboard history** reading control, in the **Actions for current item** group of **Reading controls**. In a text field, swipe up or down to go through the texts in the history, and double-tap to paste the text that SandFly read last. The reading control is off by default. See [](#commands).

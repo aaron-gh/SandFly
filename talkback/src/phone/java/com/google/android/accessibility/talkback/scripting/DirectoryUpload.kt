@@ -29,8 +29,6 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.io.File
 import java.io.IOException
 import java.util.UUID
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
 
 /** Uploading scripts and sound themes to the SandFly directory, signed in to a SandFly account. */
 object DirectoryUpload {
@@ -40,18 +38,7 @@ object DirectoryUpload {
       val context = fragment.requireContext().applicationContext
       upload(fragment, DirectoryKind.SCRIPT) { file ->
         val files = ScriptStore.get(context).codeFilesOf(scriptId)
-        val main = files[ScriptPackage.MAIN] ?: throw IOException("The script has no main.lua")
-        if (files.size == 1) {
-          file.writeBytes(main)
-        } else {
-          ZipOutputStream(file.outputStream()).use { zip ->
-            for ((name, content) in files.toSortedMap()) {
-              zip.putNextEntry(ZipEntry(name))
-              zip.write(content)
-              zip.closeEntry()
-            }
-          }
-        }
+        file.outputStream().use { ScriptFiles.write(files, it) }
       }
     }
 

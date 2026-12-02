@@ -289,7 +289,7 @@ To add gestures for an app:
 3. Under **Gestures**, choose **Add gesture**. The list shows each gesture with its command.
 4. Choose a gesture, then a category of commands, then a command. **Unassigned** makes the gesture do nothing in the app.
 
-Each gesture on the screen of the app shows its command in the app. Activate it for **Choose command** and **Remove**. Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app.
+Each gesture on the screen of the app shows its command in the app. Activate it for **Choose command** and **Remove**. Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
 
 The **Gestures for this app** command opens the screen of the app in front, so you can add a gesture while you use the app.
 

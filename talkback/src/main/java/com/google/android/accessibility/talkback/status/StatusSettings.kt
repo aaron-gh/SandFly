@@ -34,7 +34,7 @@ object StatusSettings {
   /** Items that are off until turned on. They are stored in [PREF_ENABLED]. */
   @JvmField
   val OFF_BY_DEFAULT: Set<StatusItem> =
-    setOf(StatusItem.DAY_OF_WEEK, StatusItem.DATE, StatusItem.WEEK_NUMBER)
+    setOf(StatusItem.DAY_OF_WEEK, StatusItem.DATE, StatusItem.WEEK_NUMBER, StatusItem.DATA_NETWORK)
 
   fun order(prefs: SharedPreferences): List<StatusItem> {
     val order = parse(prefs.getString(PREF_ORDER, null)).toMutableList()

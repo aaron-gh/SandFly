@@ -34,8 +34,16 @@ class StatusSettingsTest {
   @Test
   fun dateItemsAreOffByDefault() {
     val enabled = StatusSettings.enabledItems(prefs)
-    assertEquals(StatusReader.DEFAULT_ITEMS - dateItems.toSet(), enabled)
+    assertEquals(StatusReader.DEFAULT_ITEMS - dateItems.toSet() - StatusItem.DATA_NETWORK, enabled)
     dateItems.forEach { assertFalse(StatusSettings.isEnabled(prefs, it)) }
+  }
+
+  @Test
+  fun theDataNetworkIsOffByDefaultAndTurnsOn() {
+    assertFalse(StatusSettings.isEnabled(prefs, StatusItem.DATA_NETWORK))
+    StatusSettings.setEnabled(prefs, StatusItem.DATA_NETWORK, true)
+    val enabled = StatusSettings.enabledItems(prefs)
+    assertEquals(enabled.indexOf(StatusItem.MOBILE) + 1, enabled.indexOf(StatusItem.DATA_NETWORK))
   }
 
   @Test
@@ -83,6 +91,7 @@ class StatusSettingsTest {
         StatusItem.WEEK_NUMBER,
         StatusItem.WIFI,
         StatusItem.MOBILE,
+        StatusItem.DATA_NETWORK,
         StatusItem.RINGER,
         StatusItem.AIRPLANE_MODE,
         StatusItem.HIDDEN_SCREEN,

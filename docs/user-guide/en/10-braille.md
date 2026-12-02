@@ -279,7 +279,7 @@ You can also give a command a cell from its own screen in **Commands**, in its *
 
 A cell runs the command of the braille command profile in use, otherwise the command that the app in front gives it, otherwise the default command.
 
-- **Braille commands in apps**: choose **Add app**, choose an app, then add cells as for the defaults. In an app, **Unassigned** stops a cell running its default command. **Remove app** removes the app and its cells.
+- **Braille commands in apps**: choose **Add app**, choose an app, then add cells as for the defaults. In an app, **Unassigned** stops a cell running its default command. **Remove app** removes the app and its cells, after you confirm when it has more than one cell.
 - **Braille command profiles**: choose **Add braille command profile**, enter a name, then add cells. In a profile, choose **Rename** or **Delete braille command profile**.
 - **Braille command profile in use**: shown when there is a profile. Choose **Default** or a profile.
 
