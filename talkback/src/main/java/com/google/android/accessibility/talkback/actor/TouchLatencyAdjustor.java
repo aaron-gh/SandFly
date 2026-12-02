@@ -41,6 +41,8 @@ public class TouchLatencyAdjustor {
   private static final String TAG = "TouchLatencyAdjustor";
   private static final int MAX_LATENCY = 300;
   private static final int MIN_LATENCY = 150;
+  // Focus delay goes down to 0.05 seconds, a stored 100.
+  private static final int MIN_TOUCH_FOCUS_LATENCY = 100;
   private final Context context;
   private final SharedPreferences prefs;
   private Pipeline.FeedbackReturner pipeline;
@@ -81,15 +83,16 @@ public class TouchLatencyAdjustor {
                 : R.string.pref_touch_explore_time_out_default);
     LogUtils.d(TAG, "Adjust latency value:%s", touchLatency);
 
+    int minLatency = action == TOUCH_FOCUS_LATENCY_ACTION ? MIN_TOUCH_FOCUS_LATENCY : MIN_LATENCY;
     if ((upward && imeUserIntentTimeout >= MAX_LATENCY)
-        || (!upward && imeUserIntentTimeout <= MIN_LATENCY)) {
+        || (!upward && imeUserIntentTimeout <= minLatency)) {
       return false;
     }
     imeUserIntentTimeout += upward ? 50 : -50;
     if (imeUserIntentTimeout > MAX_LATENCY) {
       imeUserIntentTimeout = MAX_LATENCY;
-    } else if (imeUserIntentTimeout < MIN_LATENCY) {
-      imeUserIntentTimeout = MIN_LATENCY;
+    } else if (imeUserIntentTimeout < minLatency) {
+      imeUserIntentTimeout = minLatency;
     }
     if (action == TOUCH_FOCUS_LATENCY_ACTION) {
       updateFocusDelayPreference(imeUserIntentTimeout);

@@ -36,10 +36,13 @@ public class FocusDelayPrefFragment extends TalkbackBaseFragment {
 
   /** Preference items for focus delay. */
   public enum FocusDelayPref {
-    DELAY_150_MS(R.string.value_focus_delay_150ms_default, 150),
-    DELAY_200_MS(R.string.value_touch_explore_time_out_200ms, 200),
-    DELAY_250_MS(R.string.value_touch_explore_time_out_250ms, 250),
-    DELAY_300_MS(R.string.value_focus_delay_300ms, 300),
+    // Up to 300, the stored value is 50 ms more than the delay that applies, as in TalkBack; the
+    // titles give the delay that applies. See TouchInteractionMonitor.appliedTouchFocusDelay.
+    DELAY_100_MS(R.string.value_focus_delay_50ms, 100),
+    DELAY_150_MS(R.string.value_focus_delay_100ms_default, 150),
+    DELAY_200_MS(R.string.value_touch_explore_time_out_150ms, 200),
+    DELAY_250_MS(R.string.value_touch_explore_time_out_200ms, 250),
+    DELAY_300_MS(R.string.value_touch_explore_time_out_250ms, 300),
     DELAY_500_MS(R.string.value_focus_delay_500ms, 500),
     DELAY_750_MS(R.string.value_focus_delay_750ms, 750),
     DELAY_1000_MS(R.string.value_focus_delay_1000ms, 1000),

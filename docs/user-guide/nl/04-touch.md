@@ -8,7 +8,7 @@ Standaard focust het aanraken van een item dit en leest SandFly het voor, en act
 
 #### Focusvertraging {#touch-focus-delay}
 
-**Aanraking** > **Focusvertraging** stelt in hoe lang de vinger op een item rust voordat SandFly het focust en voorleest, van 0,15 tot 2 seconden. De standaardwaarde is 0,15 seconden. Een kortere vertraging laat SandFly eerder spreken na het aanraken van het scherm. Heeft Android 13 of hoger nodig.
+**Aanraking** > **Focusvertraging** stelt in hoe lang de vinger op een item rust voordat SandFly het focust en voorleest, van 0,05 tot 2 seconden. De standaardwaarde is 0,1 seconde. Een kortere vertraging laat SandFly eerder spreken na het aanraken van het scherm. Een veeg die binnen de vertraging begint te bewegen, blijft een veeg. Bij 0,05 seconde focust de eerste tik van een dubbeltik meestal het item onder de vinger, en de dubbeltik activeert dan dat item. Heeft Android 13 of hoger nodig.
 
 **Focusvertraging** is ook een leesinstelling, standaard uit; zie [](#commands).
 

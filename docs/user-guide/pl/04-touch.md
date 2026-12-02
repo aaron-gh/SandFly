@@ -8,7 +8,7 @@ Domyślnie, gdy dotkniesz elementu, SandFly ustawia na nim fokus i go odczytuje.
 
 #### Opóźnienie fokusu {#touch-focus-delay}
 
-Wybierz **Dotyk** > **Opóźnienie fokusu**, aby ustawić, jak długo SandFly czeka po dotknięciu, zanim przeniesie fokus i odczyta element. Do wyboru masz od 0,15 do 2 sekund. Domyślnie SandFly czeka 0,15 sekundy. Krótszy czas oznacza szybszą reakcję na dotyk. Opcja wymaga Androida 13 lub nowszego.
+Wybierz **Dotyk** > **Opóźnienie fokusu**, aby ustawić, jak długo SandFly czeka po dotknięciu, zanim przeniesie fokus i odczyta element. Do wyboru masz od 0,05 do 2 sekund. Domyślnie SandFly czeka 0,1 sekundy. Krótszy czas oznacza szybszą reakcję na dotyk. Przesunięcie, które zacznie się w tym czasie, nadal jest przesunięciem. Przy 0,05 sekundy pierwsze stuknięcie dwukrotnego stuknięcia zwykle przenosi fokus na element pod palcem, a dwukrotne stuknięcie aktywuje wtedy ten element. Opcja wymaga Androida 13 lub nowszego.
 
 Możesz dodać **Opóźnienie fokusu** do [sterowania czytaniem](#commands). Domyślnie tej opcji nie ma na liście.
 

@@ -16,7 +16,7 @@ Sebuah item dapat berupa tombol, baris teks, baris daftar, gambar, atau apa pun 
 
 Sentuh layar dan gerakkan jari Anda. SandFly memfokuskan dan membacakan item di bawah jari Anda. Saat jari Anda bergerak di atas bagian layar yang kosong, SandFly memutar suara.
 
-SandFly menunggu sebentar setelah Anda menyentuh layar, untuk membedakan gerakan dari sentuhan, sebelum memfokuskan item di bawah jari Anda. Untuk mengubah waktu tunggu ini, buka **Sentuhan** > **Penundaan fokus**. Nilai default-nya adalah 0,15 detik. Setelan sentuhan dijelaskan di [](#touch).
+SandFly menunggu sebentar setelah Anda menyentuh layar, untuk membedakan gerakan dari sentuhan, sebelum memfokuskan item di bawah jari Anda. Untuk mengubah waktu tunggu ini, buka **Sentuhan** > **Penundaan fokus**. Nilai default-nya adalah 0,1 detik. Setelan sentuhan dijelaskan di [](#touch).
 
 - Menyentuh area di antara ikon-ikon layar utama tidak membacakan halaman, seperti "Layar utama 1 dari 2". Menggeser tetap dapat mencapainya.
 - Jendela picture-in-picture, seperti video yang diputar di atas layar utama, diperlakukan sebagai satu item yang dinamai sesuai aplikasinya diikuti "picture in picture". Kontrol di dalam jendela tersebut menjadi tindakan pada item itu. Sentuhan tetap dapat mencapai setiap kontrol.
