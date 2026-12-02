@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">বিলম্বতাৰ আটাইবোৰ ছেটিং ৰিছেট কৰক</string>
   <string name="title_pref_single_tap">সক্ৰিয় কৰিবলৈ এবাৰ টিপক</string>
   <string name="summary_pref_single_tap">সক্ৰিয় কৰিবৰ বাবে ফ’কাছত থকা এটা বস্তুত এবাৰ টিপক। দুবাৰ টিপাতকৈ দ্ৰুত নেভিগেশ্বন।</string>
+  <string name="summary_pref_single_tap_command">ফ’কাছত থকা বস্তুটোত বা ইয়াৰ ওচৰত টিপিলে দুবাৰ টিপাৰ কমাণ্ডটো চলে</string>
+  <string name="title_pref_single_tap_distance">এবাৰ টিপাৰ দূৰত্ব</string>
+  <string name="value_single_tap_distance_on_item">বস্তুটোত</string>
+  <string name="value_single_tap_distance_5mm">০.৫ ছেমি</string>
+  <string name="value_single_tap_distance_10mm">১ ছেমি</string>
+  <string name="value_single_tap_distance_15mm">১.৫ ছেমি</string>
+  <string name="value_single_tap_distance_20mm">২ ছেমি</string>
+  <string name="title_pref_single_tap_within_tap_time">কেৱল টিপাৰ মাজৰ সময়ৰ ভিতৰত এবাৰ টিপা</string>
+  <string name="message_short_focus_delay_single_tap">০.০৫ ছেকেণ্ডত “সক্ৰিয় কৰিবলৈ এবাৰ টিপক” অন হয়: ফ’কাছত থকা বস্তুটোত বা ইয়াৰ ওচৰত টিপিলে দুবাৰ টিপাৰ কমাণ্ডটো চলে, আৰু দুবাৰ টিপিলে একো নহয়।</string>
   <string name="pref_verbosity_title">শব্দৰ বাহুল্যতা</string>
   <string name="pref_punctuation_title">যতিচিহ্ন আৰু চিহ্ন উচ্চাৰণ কৰক</string>
   <string name="title_pref_category_manage_focus_indicator">ফ’কাছৰ সূচক</string>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Скинути всі налаштування затримки</string>
   <string name="title_pref_single_tap">Активація одним дотиком</string>
   <string name="summary_pref_single_tap">Щоб активувати виділений об’єкт, натисніть його один раз. Швидша навігація, ніж подвійний дотик.</string>
+  <string name="summary_pref_single_tap_command">Дотик до виділеного об’єкта або поруч із ним виконує команду подвійного дотику</string>
+  <string name="title_pref_single_tap_distance">Відстань для одного дотику</string>
+  <string name="value_single_tap_distance_on_item">На об’єкті</string>
+  <string name="value_single_tap_distance_5mm">0,5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1,5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Один дотик лише в межах часу між натисканнями</string>
+  <string name="message_short_focus_delay_single_tap">Зі значенням 0,05 секунди вмикається «Активація одним дотиком»: дотик до виділеного об’єкта або поруч із ним виконує команду подвійного дотику, а подвійний дотик нічого не робить.</string>
   <string name="pref_verbosity_title">Деталізація</string>
   <string name="pref_punctuation_title">Озвучувати розділові знаки й символи</string>
   <string name="title_pref_category_manage_focus_indicator">Індикатор фокусування</string>

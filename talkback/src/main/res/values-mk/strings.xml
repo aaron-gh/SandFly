@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Ресетирај ги сите поставки за доцнење</string>
   <string name="title_pref_single_tap">Допрете еднаш за активирање</string>
   <string name="summary_pref_single_tap">Допрете еднаш на фокусираната ставка за активирање. Побрза навигација од двоен допир.</string>
+  <string name="summary_pref_single_tap_command">Допир на фокусираната ставка или близу до неа ја извршува наредбата за двоен допир</string>
+  <string name="title_pref_single_tap_distance">Растојание за еден допир</string>
+  <string name="value_single_tap_distance_on_item">На ставката</string>
+  <string name="value_single_tap_distance_5mm">0,5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1,5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Еден допир само во времето помеѓу допирите</string>
+  <string name="message_short_focus_delay_single_tap">Со 0,05 секунди се вклучува „Допрете еднаш за активирање“: допир на фокусираната ставка или близу до неа ја извршува наредбата за двоен допир, а двојниот допир не прави ништо.</string>
   <string name="pref_verbosity_title">Речитост</string>
   <string name="pref_punctuation_title">Изговарај ги интерпункциските знаци и симболите</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор за фокусирање</string>

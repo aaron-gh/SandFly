@@ -74,6 +74,15 @@
   <string name="reset_latency_settings_title">Resetovat všechna nastavení prodlev</string>
   <string name="title_pref_single_tap">Aktivovat jedním klepnutím</string>
   <string name="summary_pref_single_tap">Označenou položku aktivovat jedním klepnutím. Rychlejší procházení než dvojitým klepnutím.</string>
+  <string name="summary_pref_single_tap_command">Klepnutí na označenou položku nebo do její blízkosti spustí příkaz dvojitého klepnutí</string>
+  <string name="title_pref_single_tap_distance">Vzdálenost jednoho klepnutí</string>
+  <string name="value_single_tap_distance_on_item">Na položce</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Jedno klepnutí jen v rámci času mezi klepnutími</string>
+  <string name="message_short_focus_delay_single_tap">Při 0,05 sekundy se zapne „Aktivovat jedním klepnutím“: klepnutí na označenou položku nebo do její blízkosti spustí příkaz dvojitého klepnutí a dvojité klepnutí nedělá nic.</string>
   <string name="pref_verbosity_title">Míra popisnosti</string>
   <string name="pref_punctuation_title">Vyslovovat interpunkci a symboly</string>
   <string name="title_pref_category_manage_focus_indicator">Indikátor výběru</string>

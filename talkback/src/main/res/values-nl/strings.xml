@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Alle instellingen voor vertraging resetten</string>
   <string name="title_pref_single_tap">Tik 1 keer om te activeren</string>
   <string name="summary_pref_single_tap">Tik één keer op een gefocust item om het te activeren. Snellere navigatie dan dubbeltikken.</string>
+  <string name="summary_pref_single_tap_command">Een tik op of bij het gefocuste item voert de dubbeltikopdracht uit</string>
+  <string name="title_pref_single_tap_distance">Afstand voor enkele tik</string>
+  <string name="value_single_tap_distance_on_item">Op het item</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Enkele tik alleen binnen de tijd tussen tikken</string>
+  <string name="message_short_focus_delay_single_tap">Met 0,05 seconden wordt \'Tik 1 keer om te activeren\' aangezet: een tik op of bij het gefocuste item voert de dubbeltikopdracht uit en dubbeltikken doet niets.</string>
   <string name="pref_verbosity_title">Uitgebreid­heidsniveau</string>
   <string name="pref_punctuation_title">Interpunctie en symbolen uitspreken</string>
   <string name="title_pref_category_manage_focus_indicator">Focusindicator</string>

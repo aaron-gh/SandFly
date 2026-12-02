@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Զրոյացնել հապաղման բոլոր կարգավորումները</string>
   <string name="title_pref_single_tap">Մեկ անգամ հպեք՝ ակտիվացնելու համար</string>
   <string name="summary_pref_single_tap">Մեկ անգամ հպեք ընդգծված տարրին՝ այն ակտիվացնելու համար։ Ինտերֆեյսում նավիգացիան ավելի արագ կլինի, քան կրկնակի սեղմման ժամանակ։</string>
+  <string name="summary_pref_single_tap_command">Ընդգծված տարրին կամ դրա մոտ հպումը գործարկում է կրկնակի հպման հրամանը</string>
+  <string name="title_pref_single_tap_distance">Մեկ հպման հեռավորություն</string>
+  <string name="value_single_tap_distance_on_item">Տարրի վրա</string>
+  <string name="value_single_tap_distance_5mm">0,5 սմ</string>
+  <string name="value_single_tap_distance_10mm">1 սմ</string>
+  <string name="value_single_tap_distance_15mm">1,5 սմ</string>
+  <string name="value_single_tap_distance_20mm">2 սմ</string>
+  <string name="title_pref_single_tap_within_tap_time">Մեկ հպում միայն հպումների միջև ընկած ժամանակում</string>
+  <string name="message_short_focus_delay_single_tap">0,05 վայրկյանի դեպքում միանում է «Մեկ անգամ հպեք՝ ակտիվացնելու համար» կարգավորումը։ Ընդգծված տարրին կամ դրա մոտ հպումը գործարկում է կրկնակի հպման հրամանը, իսկ կրկնակի հպումը ոչինչ չի անում։</string>
   <string name="pref_verbosity_title">Մանրամասնում</string>
   <string name="pref_punctuation_title">Հնչեցնել կետադրական և մյուս նշանները</string>
   <string name="title_pref_category_manage_focus_indicator">Ֆոկուսի ցուցիչ</string>

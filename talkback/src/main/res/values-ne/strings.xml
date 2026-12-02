@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">डिलेसम्बन्धी सबै सेटिङ रिसेट गर्नुहोस्</string>
   <string name="title_pref_single_tap">एक्टिभेट गर्न एक पटक ट्याप गर्नुहोस्</string>
   <string name="summary_pref_single_tap">फोकस गरिएको सामग्री एक्टिभेट गर्न उक्त सामग्रीमा एक पटक ट्याप गर्नुहोस्। डबल ट्याप गर्नुको साटो यसरी नेभिगेट गर्दा छिटो हुन्छ।</string>
+  <string name="summary_pref_single_tap_command">फोकस गरिएको सामग्रीमा वा त्यसको नजिक ट्याप गर्दा डबल ट्याप आदेश चल्छ</string>
+  <string name="title_pref_single_tap_distance">एक पटक ट्याप गर्ने दूरी</string>
+  <string name="value_single_tap_distance_on_item">सामग्रीमा</string>
+  <string name="value_single_tap_distance_5mm">०.५ सेमी</string>
+  <string name="value_single_tap_distance_10mm">१ सेमी</string>
+  <string name="value_single_tap_distance_15mm">१.५ सेमी</string>
+  <string name="value_single_tap_distance_20mm">२ सेमी</string>
+  <string name="title_pref_single_tap_within_tap_time">ट्यापहरू बीचको समयभित्र मात्र एक पटक ट्याप</string>
+  <string name="message_short_focus_delay_single_tap">०.०५ सेकेन्डमा “एक्टिभेट गर्न एक पटक ट्याप गर्नुहोस्” अन हुन्छ: फोकस गरिएको सामग्रीमा वा त्यसको नजिक ट्याप गर्दा डबल ट्याप आदेश चल्छ र डबल ट्याप गर्दा केही हुँदैन।</string>
   <string name="pref_verbosity_title">भर्बोसिटी</string>
   <string name="pref_punctuation_title">विराम चिन्ह तथा सङ्केतहरू भन्ने</string>
   <string name="title_pref_category_manage_focus_indicator">फोकस सूचक</string>

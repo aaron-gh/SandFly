@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Badilisha mipangilio yote ya muda wa kusubiri</string>
   <string name="title_pref_single_tap">Gusa mara moja ili uanze kutumia</string>
   <string name="summary_pref_single_tap">Gusa mara moja kipengee unacholenga ili ukifungue. Usogezaji wa haraka zaidi ukilinganishwa na kugusa mara mbili.</string>
+  <string name="summary_pref_single_tap_command">Kugusa kipengee unacholenga au karibu nacho hutekeleza amri ya kugusa mara mbili</string>
+  <string name="title_pref_single_tap_distance">Umbali wa kugusa mara moja</string>
+  <string name="value_single_tap_distance_on_item">Kwenye kipengee</string>
+  <string name="value_single_tap_distance_5mm">Sentimita 0.5</string>
+  <string name="value_single_tap_distance_10mm">Sentimita 1</string>
+  <string name="value_single_tap_distance_15mm">Sentimita 1.5</string>
+  <string name="value_single_tap_distance_20mm">Sentimita 2</string>
+  <string name="title_pref_single_tap_within_tap_time">Kugusa mara moja tu ndani ya muda kati ya kugusa</string>
+  <string name="message_short_focus_delay_single_tap">Ukichagua sekunde 0.05, “Gusa mara moja ili uanze kutumia” huwashwa: kugusa kipengee unacholenga au karibu nacho hutekeleza amri ya kugusa mara mbili, na kugusa mara mbili hakufanyi chochote.</string>
   <string name="pref_verbosity_title">Maneno mengi</string>
   <string name="pref_punctuation_title">Tamka uakifishaji na ishara</string>
   <string name="title_pref_category_manage_focus_indicator">Kiashiria cha umakini</string>

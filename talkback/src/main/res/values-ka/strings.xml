@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">დაყოვნების ყველა პარამეტრის გადაყენება</string>
   <string name="title_pref_single_tap">ერთხელ შეეხეთ გასააქტიურებლად</string>
   <string name="summary_pref_single_tap">გასააქტიურებლად ერთხელ შეეხეთ ფოკუსში მოქცეულ ერთეულს. უფრო სწრაფი ნავიგაცია, ვიდრე ორმაგი შეხებით.</string>
+  <string name="summary_pref_single_tap_command">ფოკუსში მოქცეულ ერთეულზე ან მის მახლობლად შეხება ორმაგი შეხების ბრძანებას უშვებს</string>
+  <string name="title_pref_single_tap_distance">ერთი შეხების მანძილი</string>
+  <string name="value_single_tap_distance_on_item">ერთეულზე</string>
+  <string name="value_single_tap_distance_5mm">0,5 სმ</string>
+  <string name="value_single_tap_distance_10mm">1 სმ</string>
+  <string name="value_single_tap_distance_15mm">1,5 სმ</string>
+  <string name="value_single_tap_distance_20mm">2 სმ</string>
+  <string name="title_pref_single_tap_within_tap_time">ერთი შეხება მხოლოდ შეხებებს შორის დროის ფარგლებში</string>
+  <string name="message_short_focus_delay_single_tap">0,05 წამის დროს ირთვება „ერთხელ შეეხეთ გასააქტიურებლად“: ფოკუსში მოქცეულ ერთეულზე ან მის მახლობლად შეხება ორმაგი შეხების ბრძანებას უშვებს, ორმაგი შეხება კი არაფერს აკეთებს.</string>
   <string name="pref_verbosity_title">დეტალიზაცია</string>
   <string name="pref_punctuation_title">სასვენი ნიშნების და სიმბოლოების წარმოთქმა</string>
   <string name="title_pref_category_manage_focus_indicator">ფოკუსის მაჩვენებელი</string>

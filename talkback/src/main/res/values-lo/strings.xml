@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">ຣີເຊັດການຕັ້ງຄ່າຄວາມຫຼ້າຊ້າທັງໝົດ</string>
   <string name="title_pref_single_tap">ແຕະເທື່ອດຽວເພື່ອເປີດນຳໃຊ້</string>
   <string name="summary_pref_single_tap">ແຕະລາຍການທີ່ໂຟກັສ 1 ເທື່ອເພື່ອເປີດການນຳໃຊ້. ການນຳທາງໄປຫາສ່ວນຕ່າງໆທີ່ໄວກວ່າການແຕະສອງເທື່ອ.</string>
+  <string name="summary_pref_single_tap_command">ການແຕະໃສ່ ຫຼື ໃກ້ກັບລາຍການທີ່ໂຟກັສຈະເອີ້ນໃຊ້ຄຳສັ່ງແຕະສອງເທື່ອ</string>
+  <string name="title_pref_single_tap_distance">ໄລຍະຫ່າງຂອງການແຕະເທື່ອດຽວ</string>
+  <string name="value_single_tap_distance_on_item">ຢູ່ເທິງລາຍການ</string>
+  <string name="value_single_tap_distance_5mm">0.5 ຊັງຕີແມັດ</string>
+  <string name="value_single_tap_distance_10mm">1 ຊັງຕີແມັດ</string>
+  <string name="value_single_tap_distance_15mm">1.5 ຊັງຕີແມັດ</string>
+  <string name="value_single_tap_distance_20mm">2 ຊັງຕີແມັດ</string>
+  <string name="title_pref_single_tap_within_tap_time">ແຕະເທື່ອດຽວສະເພາະພາຍໃນເວລາລະຫວ່າງການແຕະ</string>
+  <string name="message_short_focus_delay_single_tap">ເມື່ອເປັນ 0.05 ວິນາທີ, “ແຕະເທື່ອດຽວເພື່ອເປີດນຳໃຊ້” ຈະເປີດ: ການແຕະໃສ່ ຫຼື ໃກ້ກັບລາຍການທີ່ໂຟກັສຈະເອີ້ນໃຊ້ຄຳສັ່ງແຕະສອງເທື່ອ ແລະ ການແຕະສອງເທື່ອຈະບໍ່ເຮັດຫຍັງ.</string>
   <string name="pref_verbosity_title">ການເວົ້າລາຍລະອຽດ</string>
   <string name="pref_punctuation_title">ອ່ານເຄື່ອງໝາຍວັກຕອນ ແລະ ສັນຍາລັກ</string>
   <string name="title_pref_category_manage_focus_indicator">ຕົວຊີ້ວັດຈຸດສຸມ</string>

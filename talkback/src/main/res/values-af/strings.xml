@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Stel alle vertraginginstellings terug</string>
   <string name="title_pref_single_tap">Enkeltik om te aktiveer</string>
   <string name="summary_pref_single_tap">Tik een keer op ’n gefokusde item om te aktiveer. Vinniger navigasie as dubbeltik.</string>
+  <string name="summary_pref_single_tap_command">’n Tik op of naby die gefokusde item voer die dubbeltik-opdrag uit</string>
+  <string name="title_pref_single_tap_distance">Enkeltik-afstand</string>
+  <string name="value_single_tap_distance_on_item">Op die item</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Enkeltik net binne die tyd tussen tikke</string>
+  <string name="message_short_focus_delay_single_tap">Met 0,05 sekonde word “Enkeltik om te aktiveer” aangeskakel: ’n tik op of naby die gefokusde item voer die dubbeltik-opdrag uit, en dubbeltik doen niks.</string>
   <string name="pref_verbosity_title">Breedsprakigheid</string>
   <string name="pref_punctuation_title">Sê leestekens en simbole hardop</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusaanduier</string>

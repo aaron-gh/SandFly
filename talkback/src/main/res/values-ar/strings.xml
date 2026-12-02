@@ -166,6 +166,15 @@
   <string name="reset_latency_settings_title">إعادة ضبط جميع إعدادات وقت الاستجابة</string>
   <string name="title_pref_single_tap">نقرة واحدة لتفعيل العنصر</string>
   <string name="summary_pref_single_tap">عليك النقر مرة واحدة على العنصر محلّ التركيز لتفعيله. ويؤدي هذا الإجراء إلى التنقّل بشكل أسرع من النقر مرّتين.</string>
+  <string name="summary_pref_single_tap_command">النقر على العنصر محلّ التركيز أو بالقرب منه ينفّذ أمر النقر مرتين</string>
+  <string name="title_pref_single_tap_distance">مسافة النقرة الواحدة</string>
+  <string name="value_single_tap_distance_on_item">على العنصر</string>
+  <string name="value_single_tap_distance_5mm">‫٠,٥ سم</string>
+  <string name="value_single_tap_distance_10mm">١ سم</string>
+  <string name="value_single_tap_distance_15mm">‫١,٥ سم</string>
+  <string name="value_single_tap_distance_20mm">٢ سم</string>
+  <string name="title_pref_single_tap_within_tap_time">النقرة الواحدة فقط خلال الوقت بين النقرات</string>
+  <string name="message_short_focus_delay_single_tap">مع ٠,٠٥ ثانية، يتم تفعيل «نقرة واحدة لتفعيل العنصر»: النقر على العنصر محلّ التركيز أو بالقرب منه ينفّذ أمر النقر مرتين، والنقر مرتين لا ينفّذ أي إجراء.</string>
   <string name="pref_verbosity_title">الإسهاب</string>
   <string name="pref_punctuation_title">قول علامات الترقيم والرموز</string>
   <string name="title_pref_category_manage_focus_indicator">مؤشر التركيز</string>

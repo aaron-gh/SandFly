@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">I-reset ang lahat ng setting ng pagkaantala</string>
   <string name="title_pref_single_tap">I-tap nang isang beses para i-activate</string>
   <string name="summary_pref_single_tap">Mag-tap nang isang beses sa naka-focus na item para i-activate. Mas mabilis na pag-navigate kaysa sa pag-double-tap.</string>
+  <string name="summary_pref_single_tap_command">Pinapatakbo ng pag-tap sa o malapit sa naka-focus na item ang command ng double tap</string>
+  <string name="title_pref_single_tap_distance">Distansya ng single tap</string>
+  <string name="value_single_tap_distance_on_item">Sa item</string>
+  <string name="value_single_tap_distance_5mm">0.5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1.5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Single tap lang sa loob ng oras sa pagitan ng mga tap</string>
+  <string name="message_short_focus_delay_single_tap">Sa 0.05 segundo, mao-on ang “I-tap nang isang beses para i-activate”: pinapatakbo ng pag-tap sa o malapit sa naka-focus na item ang command ng double tap, at walang ginagawa ang double tap.</string>
   <string name="pref_verbosity_title">Verbosity</string>
   <string name="pref_punctuation_title">Banggitin ang mga punctuation at simbolo</string>
   <string name="title_pref_category_manage_focus_indicator">Indicator ng focus</string>

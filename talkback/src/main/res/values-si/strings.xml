@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">සියලු ප්‍රමාද සැකසීම් යළි සකසන්න</string>
   <string name="title_pref_single_tap">සක්‍රිය කිරීමට එක් වරක් තට්ටු කරන්න</string>
   <string name="summary_pref_single_tap">සක්‍රිය කිරීමට නාභිගත අයිතමයක් මත එක් වරක් තට්ටු කරන්න. දෙවරක් තට්ටු කිරීමට වඩා වේගවත් සංචාලනය.</string>
+  <string name="summary_pref_single_tap_command">නාභිගත අයිතමය මත හෝ ඒ අසල තට්ටුවක් දෙවරක් තට්ටු කිරීමේ විධානය ක්‍රියාත්මක කරයි</string>
+  <string name="title_pref_single_tap_distance">එක් වරක් තට්ටු කිරීමේ දුර</string>
+  <string name="value_single_tap_distance_on_item">අයිතමය මත</string>
+  <string name="value_single_tap_distance_5mm">සෙ.මී. 0.5</string>
+  <string name="value_single_tap_distance_10mm">සෙ.මී. 1</string>
+  <string name="value_single_tap_distance_15mm">සෙ.මී. 1.5</string>
+  <string name="value_single_tap_distance_20mm">සෙ.මී. 2</string>
+  <string name="title_pref_single_tap_within_tap_time">තට්ටු කිරීම් අතර කාලය තුළ පමණක් එක් වරක් තට්ටු කිරීම</string>
+  <string name="message_short_focus_delay_single_tap">තත්පර 0.05 සමඟ “සක්‍රිය කිරීමට එක් වරක් තට්ටු කරන්න” ක්‍රියාත්මක වේ: නාභිගත අයිතමය මත හෝ ඒ අසල තට්ටුවක් දෙවරක් තට්ටු කිරීමේ විධානය ක්‍රියාත්මක කරයි, සහ දෙවරක් තට්ටු කිරීම කිසිවක් නොකරයි.</string>
   <string name="pref_verbosity_title">වාචිකතාව</string>
   <string name="pref_punctuation_title">විරාම ලකුණු සහ සංකේත කියන්න</string>
   <string name="title_pref_category_manage_focus_indicator">නාභිගත දර්ශකය</string>

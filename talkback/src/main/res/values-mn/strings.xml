@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Саатлын бүх тохиргоог шинэчлэх</string>
   <string name="title_pref_single_tap">Идэвхжүүлэхийн тулд нэг удаа товшино уу</string>
   <string name="summary_pref_single_tap">Идэвхжүүлэхийн тулд сонгосон зүйл дээр нэг товшино уу. Хоёр товшихоос илүү хурдан навигац.</string>
+  <string name="summary_pref_single_tap_command">Сонгосон зүйл дээр эсвэл түүний ойролцоо товшиход хоёр товших тушаал ажиллана</string>
+  <string name="title_pref_single_tap_distance">Нэг товшилтын зай</string>
+  <string name="value_single_tap_distance_on_item">Зүйл дээр</string>
+  <string name="value_single_tap_distance_5mm">0.5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1.5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Нэг товшилт зөвхөн товших хоорондох хугацаанд</string>
+  <string name="message_short_focus_delay_single_tap">0,05 секунд үед «Идэвхжүүлэхийн тулд нэг удаа товшино уу» асна: сонгосон зүйл дээр эсвэл түүний ойролцоо товшиход хоёр товших тушаал ажиллах ба хоёр товших нь юу ч хийхгүй.</string>
   <string name="pref_verbosity_title">Нуршуу</string>
   <string name="pref_punctuation_title">Цэг, таслал, тэмдэгтийг унших</string>
   <string name="title_pref_category_manage_focus_indicator">Фокус үзүүлэлт</string>

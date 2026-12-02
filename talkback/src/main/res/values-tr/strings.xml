@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Tüm gecikme ayarlarını sıfırla</string>
   <string name="title_pref_single_tap">Etkinleştirmek için bir kez dokunun</string>
   <string name="summary_pref_single_tap">Etkinleştirmek için, odaklanılan öğeye bir kez dokunun. İki kez dokunmaya göre daha hızlı gezinme.</string>
+  <string name="summary_pref_single_tap_command">Odaklanılan öğeye veya yakınına dokunmak, iki kez dokunma komutunu çalıştırır</string>
+  <string name="title_pref_single_tap_distance">Tek dokunma mesafesi</string>
+  <string name="value_single_tap_distance_on_item">Öğenin üzerinde</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Tek dokunma yalnızca dokunmalar arasındaki süre içinde</string>
+  <string name="message_short_focus_delay_single_tap">0,05 saniye ile “Etkinleştirmek için bir kez dokunun” açılır: odaklanılan öğeye veya yakınına dokunmak, iki kez dokunma komutunu çalıştırır ve iki kez dokunma hiçbir şey yapmaz.</string>
   <string name="pref_verbosity_title">Ayrıntı düzeyi</string>
   <string name="pref_punctuation_title">Noktalamaları ve sembolleri sesli oku</string>
   <string name="title_pref_category_manage_focus_indicator">Odak göstergesi</string>

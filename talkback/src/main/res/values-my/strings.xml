@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">စောင့်ရချိန် ဆက်တင်အားလုံးကို ပြင်ဆင်သတ်မှတ်ရန်</string>
   <string name="title_pref_single_tap">စဖွင့်ရန် တစ်ကြိမ်တို့ပါ</string>
   <string name="summary_pref_single_tap">စတင်ရန် ပြထားသည့် အကြောင်းအရာကို တစ်ကြိမ်တို့ပါ။ နှစ်ချက်တို့ခြင်းထက် ရွှေ့ရန် ပိုမြန်သည်။</string>
+  <string name="summary_pref_single_tap_command">ပြထားသည့် အကြောင်းအရာပေါ် သို့မဟုတ် အနီးတွင် တို့လျှင် နှစ်ချက်တို့ခြင်း ညွှန်ကြားချက်ကို လုပ်ဆောင်သည်</string>
+  <string name="title_pref_single_tap_distance">တစ်ကြိမ်တို့ခြင်း အကွာအဝေး</string>
+  <string name="value_single_tap_distance_on_item">အကြောင်းအရာပေါ်တွင်</string>
+  <string name="value_single_tap_distance_5mm">၀.၅ စင်တီမီတာ</string>
+  <string name="value_single_tap_distance_10mm">၁ စင်တီမီတာ</string>
+  <string name="value_single_tap_distance_15mm">၁.၅ စင်တီမီတာ</string>
+  <string name="value_single_tap_distance_20mm">၂ စင်တီမီတာ</string>
+  <string name="title_pref_single_tap_within_tap_time">တို့ခြင်းများကြား အချိန်အတွင်းသာ တစ်ကြိမ်တို့ခြင်း</string>
+  <string name="message_short_focus_delay_single_tap">၀.၀၅ စက္ကန့်တွင် “စဖွင့်ရန် တစ်ကြိမ်တို့ပါ” ပွင့်သည်- ပြထားသည့် အကြောင်းအရာပေါ် သို့မဟုတ် အနီးတွင် တို့လျှင် နှစ်ချက်တို့ခြင်း ညွှန်ကြားချက်ကို လုပ်ဆောင်ပြီး နှစ်ချက်တို့ခြင်းက ဘာမျှမလုပ်ပါ။</string>
   <string name="pref_verbosity_title">အကျယ်ချဲ့ရှင်းပြရန်</string>
   <string name="pref_punctuation_title">ပုဒ်ဖြတ်ပုဒ်ရပ်နှင့် သင်္ကေတများ ပြောရန်</string>
   <string name="title_pref_category_manage_focus_indicator">ဖိုကပ်စ် ညွှန်ပြချက်</string>

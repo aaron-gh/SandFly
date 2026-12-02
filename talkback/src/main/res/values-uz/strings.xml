@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Barcha kechikish sozlamalarini asliga qaytarish</string>
   <string name="title_pref_single_tap">Faollashtirish uchun bir marta bosing</string>
   <string name="summary_pref_single_tap">Fokusdagi elementni faollashtirish uchun ustiga bir marta bosing. Ikki marta teginishdan koʻra tezroq navigatsiya.</string>
+  <string name="summary_pref_single_tap_command">Fokusdagi element ustiga yoki yoniga teginish ikki marta teginish buyrugʻini bajaradi</string>
+  <string name="title_pref_single_tap_distance">Bir marta teginish masofasi</string>
+  <string name="value_single_tap_distance_on_item">Element ustida</string>
+  <string name="value_single_tap_distance_5mm">0,5 sm</string>
+  <string name="value_single_tap_distance_10mm">1 sm</string>
+  <string name="value_single_tap_distance_15mm">1,5 sm</string>
+  <string name="value_single_tap_distance_20mm">2 sm</string>
+  <string name="title_pref_single_tap_within_tap_time">Bir marta teginish faqat bosishlar orasidagi vaqt ichida</string>
+  <string name="message_short_focus_delay_single_tap">0.05 soniya tanlanganda «Faollashtirish uchun bir marta bosing» yoqiladi: fokusdagi element ustiga yoki yoniga teginish ikki marta teginish buyrugʻini bajaradi, ikki marta teginish esa hech narsa qilmaydi.</string>
   <string name="pref_verbosity_title">Tafsilotlar</string>
   <string name="pref_punctuation_title">Tinish belgilari va maxsus belgilarni aytish</string>
   <string name="title_pref_category_manage_focus_indicator">Fokus koʻrsatkichi</string>

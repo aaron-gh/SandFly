@@ -206,6 +206,8 @@ public class TalkBackLatencyReductionPreferenceFragment extends TalkbackBaseFrag
         SharedPreferencesUtils.remove(
             prefs,
             context.getString(R.string.pref_single_tap_key),
+            context.getString(R.string.pref_single_tap_distance_key),
+            context.getString(R.string.pref_single_tap_within_tap_time_key),
             context.getString(R.string.pref_reduce_window_delay_key),
             context.getString(R.string.pref_typing_confirmation_key),
             context.getString(R.string.pref_typing_long_press_duration_key),

@@ -8,13 +8,16 @@ By default, touching an item focuses it and SandFly reads it, and a double-tap a
 
 #### Focus delay {#touch-focus-delay}
 
-**Touch** > **Focus delay** sets how long the finger rests on an item before SandFly focuses it and reads it, from 0.05 to 2 seconds. The default is 0.1 seconds. A shorter delay makes SandFly speak sooner after you touch the screen. A swipe that starts moving within the delay is still a swipe. With 0.05 seconds, the first tap of a double-tap usually focuses the item under the finger, and the double-tap then activates that item. Needs Android 13 or later.
+**Touch** > **Focus delay** sets how long the finger rests on an item before SandFly focuses it and reads it, from 0.05 to 2 seconds. The default is 0.1 seconds. A shorter delay makes SandFly speak sooner after you touch the screen. A swipe that starts moving within the delay is still a swipe. Choosing 0.05 seconds turns on **Single-tap to activate**, after a warning, as a double-tap's first tap would already focus the item under the finger. Needs Android 13 or later.
 
 **Focus delay** is also a reading control, off by default; see [](#commands).
 
 #### Single-tap to activate {#touch-single-tap}
 
-With **Touch** > **Single-tap to activate** on, a single tap on the focused item activates it, without a double-tap. It's off by default. It needs explore by touch, and isn't on TVs.
+With **Touch** > **Single-tap to activate** on, a single tap on or near the focused item runs the double-tap command, and a double-tap does nothing. A second tap within **Time between one-finger taps** of the first does nothing, so a double-tap from habit runs the command once. A tap elsewhere is spoken as the finger lifts, without waiting for a second tap. It's off by default. It needs explore by touch, and isn't on TVs.
+
+- **Single-tap distance**: how far from the focused item a tap still counts: **On the item**, 0.5 cm, 1 cm, 1.5 cm or 2 cm. The default is 0.5 cm. Around an item that covers more than half of the screen, only taps on the item count.
+- **Single-tap only within the time between taps**: a tap counts only within **Time between one-finger taps** after the touch before it; a later tap focuses the item under the finger. It's off by default.
 
 #### Lift to activate {#touch-lift-to-activate}
 

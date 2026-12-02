@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Reset all delay settings</string>
   <string name="title_pref_single_tap">Single-tap to activate</string>
   <string name="summary_pref_single_tap">Tap once on a focused item to activate. Faster navigation than double-tapping.</string>
+  <string name="summary_pref_single_tap_command">A tap on or near the focused item runs the double-tap command</string>
+  <string name="title_pref_single_tap_distance">Single-tap distance</string>
+  <string name="value_single_tap_distance_on_item">On the item</string>
+  <string name="value_single_tap_distance_5mm">0.5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1.5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Single-tap only within the time between taps</string>
+  <string name="message_short_focus_delay_single_tap">With 0.05 seconds, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
   <string name="pref_verbosity_title">Verbosity</string>
   <string name="pref_punctuation_title">Speak punctuation and symbols</string>
   <string name="title_pref_category_manage_focus_indicator">Focus indicator</string>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Iš naujo nustatyti visus delsos nustatymus</string>
   <string name="title_pref_single_tap">Suaktyvinimas vienu palietimu</string>
   <string name="summary_pref_single_tap">Palieskite vieną kartą paryškintą elementą, kad suaktyvintumėte. Spartesnis naršymas, nei dukart palietus.</string>
+  <string name="summary_pref_single_tap_command">Palietus paryškintą elementą ar šalia jo vykdoma dukart palietimo komanda</string>
+  <string name="title_pref_single_tap_distance">Vieno palietimo atstumas</string>
+  <string name="value_single_tap_distance_on_item">Ant elemento</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Vienas palietimas tik per laiką tarp paspaudimų</string>
+  <string name="message_short_focus_delay_single_tap">Pasirinkus 0,05 sek. įjungiamas „Suaktyvinimas vienu palietimu“: palietus paryškintą elementą ar šalia jo vykdoma dukart palietimo komanda, o dukart palietus nieko nevyksta.</string>
   <string name="pref_verbosity_title">Daugiažodiškumas</string>
   <string name="pref_punctuation_title">Ištarti skyrybos ženklus ir simbolius</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusavimo indikatorius</string>

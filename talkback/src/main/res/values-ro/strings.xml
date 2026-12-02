@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Restabilește toate setările pentru decalaj</string>
   <string name="title_pref_single_tap">Atinge o singură dată pentru a activa</string>
   <string name="summary_pref_single_tap">Atinge o dată elementul focalizat pentru a activa. Navigare mai rapidă decât cu atingerea dublă.</string>
+  <string name="summary_pref_single_tap_command">O atingere pe elementul focalizat sau lângă el rulează comanda pentru atingerea dublă</string>
+  <string name="title_pref_single_tap_distance">Distanța pentru atingerea unică</string>
+  <string name="value_single_tap_distance_on_item">Pe element</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Atingere unică doar în timpul dintre atingeri</string>
+  <string name="message_short_focus_delay_single_tap">La 0,05 secunde se activează „Atinge o singură dată pentru a activa”: o atingere pe elementul focalizat sau lângă el rulează comanda pentru atingerea dublă, iar atingerea dublă nu are niciun efect.</string>
   <string name="pref_verbosity_title">Informații rostite</string>
   <string name="pref_punctuation_title">Se rostesc punctuația și simbolurile</string>
   <string name="title_pref_category_manage_focus_indicator">Indicator de focalizare</string>

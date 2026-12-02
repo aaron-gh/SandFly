@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Réinitialiser tous les paramètres de délai</string>
   <string name="title_pref_single_tap">Toucher une fois pour activer</string>
   <string name="summary_pref_single_tap">Touchez une fois un élément mis en évidence pour l\'activer. La navigation est plus rapide que lorsque vous touchez deux fois.</string>
+  <string name="summary_pref_single_tap_command">Un toucher sur l\'élément mis en évidence ou près de celui-ci exécute la commande du double toucher</string>
+  <string name="title_pref_single_tap_distance">Distance du toucher unique</string>
+  <string name="value_single_tap_distance_on_item">Sur l\'élément</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Toucher unique seulement dans le délai entre les touchers</string>
+  <string name="message_short_focus_delay_single_tap">Avec 0,05 seconde, « Toucher une fois pour activer » est activé : un toucher sur l\'élément mis en évidence ou près de celui-ci exécute la commande du double toucher, et le double toucher ne fait rien.</string>
   <string name="pref_verbosity_title">Verbosité</string>
   <string name="pref_punctuation_title">Ponctuation et symboles</string>
   <string name="title_pref_category_manage_focus_indicator">Indicateur de mise en évidence</string>

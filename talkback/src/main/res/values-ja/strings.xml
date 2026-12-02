@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">遅延の設定をすべてリセット</string>
   <string name="title_pref_single_tap">シングルタップで有効化</string>
   <string name="summary_pref_single_tap">フォーカスのあるアイテムを 1 回タップすると有効にできます。ダブルタップよりもすばやく操作できます。</string>
+  <string name="summary_pref_single_tap_command">フォーカスのあるアイテムまたはその近くをタップすると、ダブルタップのコマンドを実行します</string>
+  <string name="title_pref_single_tap_distance">シングルタップの距離</string>
+  <string name="value_single_tap_distance_on_item">アイテム上</string>
+  <string name="value_single_tap_distance_5mm">0.5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1.5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">タップする間隔内のみシングルタップ</string>
+  <string name="message_short_focus_delay_single_tap">0.05 秒の場合、「シングルタップで有効化」がオンになります。フォーカスのあるアイテムまたはその近くをタップするとダブルタップのコマンドを実行し、ダブルタップは何もしません。</string>
   <string name="pref_verbosity_title">読み上げの詳細設定</string>
   <string name="pref_punctuation_title">句読点と記号を読み上げる</string>
   <string name="title_pref_category_manage_focus_indicator">フォーカスインジケーター</string>

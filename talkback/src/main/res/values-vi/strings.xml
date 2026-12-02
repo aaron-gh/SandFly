@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Đặt lại mọi chế độ cài đặt độ trễ</string>
   <string name="title_pref_single_tap">Nhấn một lần để kích hoạt</string>
   <string name="summary_pref_single_tap">Nhấn một lần vào mục được lấy tiêu điểm để kích hoạt. Thao tác nhanh hơn so với thao tác nhấn đúp.</string>
+  <string name="summary_pref_single_tap_command">Một lần nhấn trên hoặc gần mục được lấy tiêu điểm sẽ chạy lệnh của thao tác nhấn đúp</string>
+  <string name="title_pref_single_tap_distance">Khoảng cách nhấn một lần</string>
+  <string name="value_single_tap_distance_on_item">Trên mục</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Nhấn một lần chỉ trong thời gian giữa các lần nhấn</string>
+  <string name="message_short_focus_delay_single_tap">Với 0,05 giây, “Nhấn một lần để kích hoạt” sẽ bật: một lần nhấn trên hoặc gần mục được lấy tiêu điểm sẽ chạy lệnh của thao tác nhấn đúp, còn nhấn đúp không có tác dụng.</string>
   <string name="pref_verbosity_title">Độ chi tiết</string>
   <string name="pref_punctuation_title">Đọc dấu câu và ký hiệu</string>
   <string name="title_pref_category_manage_focus_indicator">Chỉ báo lấy tiêu điểm</string>

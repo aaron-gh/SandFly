@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Poništi sve postavke odgode</string>
   <string name="title_pref_single_tap">Aktivacija jednim dodirom</string>
   <string name="summary_pref_single_tap">Jednom dodirnite fokusiranu stavku za aktivaciju. Brža navigacija od dvostrukog dodira.</string>
+  <string name="summary_pref_single_tap_command">Dodir na fokusiranu stavku ili blizu nje pokreće naredbu dvostrukog dodira</string>
+  <string name="title_pref_single_tap_distance">Udaljenost jednog dodira</string>
+  <string name="value_single_tap_distance_on_item">Na stavci</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Jedan dodir samo unutar vremena između dodira</string>
+  <string name="message_short_focus_delay_single_tap">Uz 0,05 s uključuje se „Aktivacija jednim dodirom”: dodir na fokusiranu stavku ili blizu nje pokreće naredbu dvostrukog dodira, a dvostruki dodir ne radi ništa.</string>
   <string name="pref_verbosity_title">Opširnost govora</string>
   <string name="pref_punctuation_title">Izgovaranje interpunkcije i simbola</string>
   <string name="title_pref_category_manage_focus_indicator">Indikator fokusa</string>
