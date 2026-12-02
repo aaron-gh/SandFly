@@ -107,6 +107,7 @@ import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverl
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration;
+import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
 import com.google.android.accessibility.talkback.gesture.AndroidGestureNavigation;
 import com.google.android.accessibility.talkback.gesture.CornerTapTracker;
 import com.google.android.accessibility.talkback.gesture.CornerTapTracker.Corner;
@@ -118,6 +119,7 @@ import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEd
 import com.google.android.accessibility.talkback.gesture.AppGestures;
 import com.google.android.accessibility.talkback.gesture.ExploredTapDoubleTap;
 import com.google.android.accessibility.talkback.gesture.GestureController;
+import com.google.android.accessibility.talkback.gesture.NearbyItemLookup;
 import com.google.android.accessibility.talkback.gesture.SingleTapZone;
 import com.google.android.accessibility.talkback.gesture.GestureLog;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
@@ -163,6 +165,7 @@ import com.google.common.collect.EvictingQueue;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -479,6 +482,16 @@ public class TouchInteractionMonitor
   // Where the focused item is on the screen, or null if not known, as after a scroll.
   @Nullable private Rect focusedBounds;
 
+  // The focused item, to tell it from another item under a touch near it.
+  @Nullable private AccessibilityNodeInfoCompat focusedNode;
+
+  private final NearbyItemLookup nearbyItemLookup = new NearbyItemLookup();
+
+  // What the focused item said when the user focused it, to tell when the app has put another item
+  // in its place; null to take what it says at the next touch, as after a single tap ran the
+  // command, which can change it.
+  @Nullable private List<Object> focusedFingerprint;
+
   // When the last touch interaction ended, in SystemClock.uptimeMillis() time.
   private long lastInteractionEndTime = Long.MIN_VALUE / 2;
 
@@ -568,13 +581,7 @@ public class TouchInteractionMonitor
   @Override
   public void newItemFocused(
       AccessibilityNodeInfo nodeInfo, Interpretation.AccessibilityFocused axFocused) {
-    if (nodeInfo == null) {
-      focusedBounds = null;
-    } else {
-      Rect bounds = new Rect();
-      nodeInfo.getBoundsInScreen(bounds);
-      focusedBounds = bounds;
-    }
+    noteFocusForSingleTap(nodeInfo, axFocused);
     if (nodeInfo == null || !FeatureFlagReader.typingFocusTimeout(context)) {
       setSupportLiftToType(/* isLiftToType= */ false);
       return;
@@ -2365,6 +2372,8 @@ public class TouchInteractionMonitor
       Log.d(DEBUG_GESTURE_TAG, "Single tap on the focused item");
     }
     lastSingleTapTime = event.getEventTime();
+    // The command can change what the item says, as a Play button that becomes Pause.
+    focusedFingerprint = null;
     service.onGestureDetectionStarted();
     completingSingleTap = true;
     try {
@@ -2431,12 +2440,33 @@ public class TouchInteractionMonitor
     }
     DisplayMetrics metrics = context.getResources().getDisplayMetrics();
     return SingleTapZone.contains(
-        focused,
-        event.getX(0),
-        event.getY(0),
-        singleTapDistancePx,
-        metrics.widthPixels,
-        metrics.heightPixels);
+            focused,
+            event.getX(0),
+            event.getY(0),
+            singleTapDistancePx,
+            metrics.widthPixels,
+            metrics.heightPixels)
+        && isFocusedItemUnchanged()
+        && !isOtherItemAt(event.getX(0), event.getY(0));
+  }
+
+  /**
+   * Whether touch exploration at {@code x}, {@code y} would focus an item other than the focused
+   * one, such as a small item next to it or a control inside it, which a tap there then explores.
+   * An item that holds the focused one doesn't count, nor does a place where the lookup finds
+   * nothing.
+   */
+  private boolean isOtherItemAt(float x, float y) {
+    AccessibilityNodeInfoCompat focused = focusedNode;
+    if (focused == null) {
+      return false;
+    }
+    try {
+      return nearbyItemLookup.otherItemAt(focused, (int) x, (int) y) != null;
+    } catch (RuntimeException e) {
+      LogUtils.w(LOG_TAG, "Could not read the item under a single tap: %s", e);
+      return false;
+    }
   }
 
   private void readSingleTapSettings(SharedPreferences prefs) {
@@ -2463,9 +2493,92 @@ public class TouchInteractionMonitor
             R.bool.pref_single_tap_within_tap_time_default);
   }
 
+  /**
+   * Keeps the item that single taps act on: one that the user focused, by touch, by moving to it or
+   * by a command. Focus that SandFly or the app moved by itself, such as to the first item of a new
+   * screen or back to the item left when returning to a list, is no such item until the user
+   * focuses it, unless it is the item already kept.
+   */
+  private void noteFocusForSingleTap(
+      @Nullable AccessibilityNodeInfo nodeInfo, Interpretation.AccessibilityFocused axFocused) {
+    if (nodeInfo == null) {
+      forgetFocusForSingleTap();
+      return;
+    }
+    AccessibilityNodeInfoCompat node = AccessibilityNodeInfoCompat.wrap(nodeInfo);
+    FocusActionInfo info = axFocused == null ? null : axFocused.focusActionInfo();
+    boolean byUser =
+        info != null
+            && (info.sourceAction == FocusActionInfo.TOUCH_EXPLORATION
+                || info.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION
+                || info.sourceAction == FocusActionInfo.COMMAND);
+    boolean sameItem = node.equals(focusedNode);
+    if (!byUser && !sameItem) {
+      forgetFocusForSingleTap();
+      return;
+    }
+    Rect bounds = new Rect();
+    node.getBoundsInScreen(bounds);
+    focusedBounds = bounds;
+    focusedNode = node;
+    if (!sameItem) {
+      focusedFingerprint = fingerprintOf(node);
+    }
+  }
+
+  private void forgetFocusForSingleTap() {
+    focusedBounds = null;
+    focusedNode = null;
+    focusedFingerprint = null;
+  }
+
+  /** What an item says, which changes when the app shows another item in its place. */
+  private static List<Object> fingerprintOf(AccessibilityNodeInfoCompat node) {
+    return Arrays.asList(
+        node.getClassName() == null ? null : node.getClassName().toString(),
+        node.getText() == null ? null : node.getText().toString(),
+        node.getContentDescription() == null ? null : node.getContentDescription().toString(),
+        node.getViewIdResourceName());
+  }
+
+  /**
+   * Reads the focused item again for a touch in its single-tap zone. Returns false, and forgets it,
+   * if it is gone or the app has put another item in its place since the user focused it.
+   */
+  private boolean isFocusedItemUnchanged() {
+    AccessibilityNodeInfoCompat focused = focusedNode;
+    if (focused == null) {
+      return false;
+    }
+    @SuppressWarnings("deprecation") // obtain(): copy, so that the kept node is left as it was.
+    AccessibilityNodeInfoCompat fresh = AccessibilityNodeInfoCompat.obtain(focused);
+    try {
+      if (!fresh.refresh() || !fresh.isVisibleToUser()) {
+        forgetFocusForSingleTap();
+        return false;
+      }
+    } catch (RuntimeException e) {
+      LogUtils.w(LOG_TAG, "Could not read the focused item for a single tap: %s", e);
+      return false;
+    }
+    List<Object> now = fingerprintOf(fresh);
+    if (focusedFingerprint != null && !focusedFingerprint.equals(now)) {
+      if (GestureLog.getEnabled()) {
+        Log.d(DEBUG_GESTURE_TAG, "Another item in place of the focused one: no single tap");
+      }
+      forgetFocusForSingleTap();
+      return false;
+    }
+    focusedFingerprint = now;
+    Rect bounds = new Rect();
+    fresh.getBoundsInScreen(bounds);
+    focusedBounds = bounds;
+    return true;
+  }
+
   /** Forgets where the focused item is, when content moved, as in a scroll. */
   public void onContentMoved() {
-    focusedBounds = null;
+    forgetFocusForSingleTap();
   }
 
   /** The longest a one-finger tap may stay down. */
