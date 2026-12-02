@@ -2928,6 +2928,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     SettingsProfiles.preload(this);
     AppGestures.setFrontAppRefresh(this::updateFrontApp);
     AppGestures.setSystemUiActive(this::isSystemUiActive);
+    TraversalTreeCache.startBackgroundBuilds(getPackageName());
     QuickTasks.setTwoFingerSwipesListener(this::onQuickTasksTakeTwoFingerSwipes);
     EventId talkbackOnEventId =
         Performance.getInstance().onHintEventReceived(Performance.HINT_SUB_TYPE_TALKBACK_ON);
@@ -4772,6 +4773,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     // The saved reading order holds nodes, which would outlive the service and could be reused,
     // stale, when Backtalk is turned on again.
+    TraversalTreeCache.shutdown();
     TraversalTreeCache.clear("shutdown");
     LynxCards.clear();
     if (selectorController != null) {

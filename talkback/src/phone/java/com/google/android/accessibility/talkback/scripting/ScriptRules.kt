@@ -66,6 +66,9 @@ private constructor(
   private val aspects: Set<RuleAspect> =
     entries.flatMapTo(mutableSetOf(RuleAspect.ANY)) { aspectsOf(it.rule) }
 
+  /** Whether a rule sets the place of a node in the reading order. */
+  val ordersNodes = RuleAspect.ORDER in aspects
+
   val hidesAny = entries.any { it.rule.hide != Hide.NONE || it.rule.group }
   private val hidesInside = entries.any { it.rule.hide == Hide.ALL || it.rule.group }
   private val silencesAny = entries.any { it.rule.silence != Hide.NONE }

@@ -34,6 +34,9 @@ interface ScriptHost {
 
   fun rule(node: AccessibilityNodeInfoCompat, aspect: RuleAspect): NodeRule?
 
+  /** Whether a rule can set the place of a node in the reading order. */
+  fun ordersNodes(): Boolean = true
+
   fun isHidden(node: AccessibilityNodeInfoCompat): Boolean
 
   fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean
@@ -383,4 +386,6 @@ private class RuleOverrides(private val host: ScriptHost) : NodeOverrides.Source
 
   override fun order(node: AccessibilityNodeInfoCompat): NodeOverrides.Order? =
     host.rule(node, RuleAspect.ORDER)?.order
+
+  override fun ordersNodes(): Boolean = host.ordersNodes()
 }
