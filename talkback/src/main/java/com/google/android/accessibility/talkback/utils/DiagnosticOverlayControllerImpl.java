@@ -51,6 +51,11 @@ public class DiagnosticOverlayControllerImpl implements DiagnosticOverlayControl
     this.highlightOverlay = highlightOverlay;
   }
 
+  @Override
+  public boolean collectsNodes() {
+    return enabled && collectNodes;
+  }
+
   /** Receives and appends the category of {@link DiagnosticType} and related unfocusable nodes */
   @Override
   public void appendLog(@DiagnosticType Integer diagnosticInfo, AccessibilityNodeInfoCompat node) {

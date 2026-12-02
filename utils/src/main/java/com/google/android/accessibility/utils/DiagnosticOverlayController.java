@@ -13,4 +13,9 @@ public interface DiagnosticOverlayController {
   void appendLog(@DiagnosticType Integer diagnosticInfo, AccessibilityNodeInfoCompat node);
 
   void appendLog(@DiagnosticType Integer diagnosticInfo, AccessibilityNode node);
+
+  /** Whether the reasons that nodes don't take focus are being collected. */
+  default boolean collectsNodes() {
+    return true;
+  }
 }

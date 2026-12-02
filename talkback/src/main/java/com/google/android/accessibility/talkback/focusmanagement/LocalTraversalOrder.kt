@@ -25,6 +25,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
+import com.google.android.accessibility.utils.NodeFocusCache
 import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.WebInterfaceUtils
 import com.google.android.accessibility.utils.traversal.NodeCachedBoundsCalculator
@@ -87,7 +88,7 @@ private constructor(
    * in that window until an event changes it, as the saved order is; see [TraversalTreeCache].
    */
   class Tree internal constructor(val root: AccessibilityNodeInfoCompat) {
-    internal val speakingNodes = HashMap<AccessibilityNodeInfoCompat, Boolean>()
+    internal val speakingNodes = NodeFocusCache(root.windowId)
     internal val bounds =
       NodeCachedBoundsCalculator().also { it.setSpeakingNodesCache(speakingNodes) }
 

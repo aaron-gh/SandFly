@@ -17,6 +17,7 @@
 package com.google.android.accessibility.utils.traversal;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import com.google.android.accessibility.utils.NodeFocusCache;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,7 +44,7 @@ public class OrderedTraversalStrategy implements TraversalStrategy {
 
   /** A restoration can stop construction without publishing an incomplete order. */
   public OrderedTraversalStrategy(@Nullable AccessibilityNodeInfoCompat rootNode, BooleanSupplier shouldStop) {
-    speakingNodesCache = new HashMap<>();
+    speakingNodesCache = newCache(rootNode);
     controller = new OrderedTraversalController(false);
     controller.setSpeakingNodesCache(speakingNodesCache);
     controller.initOrder(rootNode, false, shouldStop);
@@ -54,7 +55,7 @@ public class OrderedTraversalStrategy implements TraversalStrategy {
       @Nullable AccessibilityNodeInfoCompat rootNode,
       boolean includeChildrenOfNodesWithWebActions,
       boolean makeFabFirst) {
-    speakingNodesCache = new HashMap<>();
+    speakingNodesCache = newCache(rootNode);
     controller = new OrderedTraversalController(makeFabFirst);
     controller.setSpeakingNodesCache(speakingNodesCache);
     controller.initOrder(rootNode, includeChildrenOfNodesWithWebActions);
@@ -68,6 +69,15 @@ public class OrderedTraversalStrategy implements TraversalStrategy {
     speakingNodesCache = new HashMap<>();
     controller = new OrderedTraversalController(false);
     controller.setSpeakingNodesCache(speakingNodesCache);
+  }
+
+  /**
+   * The cache of which nodes speak, which also keeps which nodes of the window of {@code rootNode}
+   * take focus, for the order's lifetime, for the build and every search of the order.
+   */
+  private static Map<AccessibilityNodeInfoCompat, Boolean> newCache(
+      @Nullable AccessibilityNodeInfoCompat rootNode) {
+    return new NodeFocusCache(rootNode == null ? -1 : rootNode.getWindowId());
   }
 
   @Override

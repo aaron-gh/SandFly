@@ -30,6 +30,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
 import com.google.android.accessibility.talkback.translation.Translator
+import com.google.android.accessibility.utils.NodeFocusCache
 import com.google.android.accessibility.utils.Role
 import com.google.android.accessibility.utils.monitor.ScreenMonitor
 import com.google.android.libraries.accessibility.utils.log.LogUtils
@@ -617,6 +618,7 @@ class ScriptManager(
       ScriptRules.of(loaded.values, service.packageName) {
         activation.activity to activation.windowTitle
       }
+    NodeFocusCache.invalidateAll()
     mainHandler.post { TraversalTreeCache.clear("script rules") }
   }
 

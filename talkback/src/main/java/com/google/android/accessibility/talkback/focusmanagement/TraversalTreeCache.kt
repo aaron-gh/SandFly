@@ -25,6 +25,7 @@ import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
+import com.google.android.accessibility.utils.NodeFocusCache
 import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
 import com.google.android.libraries.accessibility.utils.log.LogUtils
@@ -719,6 +720,8 @@ object TraversalTreeCache {
         if (firstIgnoredChangeTime == 0L) {
           firstIgnoredChangeTime = SystemClock.uptimeMillis()
         }
+        // Which nodes take focus can depend on their texts and states.
+        (strategy?.speakingNodesCache as? NodeFocusCache)?.clearFocusResults()
         return
       }
       clear(

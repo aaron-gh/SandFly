@@ -1006,7 +1006,33 @@ public class AccessibilityNodeInfoUtils {
     return shouldFocusNode(node, speakingNodesCache, true);
   }
 
+  /**
+   * Same as {@link #shouldFocusNode(AccessibilityNodeInfoCompat, Map)}; with {@code checkChildren}
+   * false, a focusable node is accepted without looking at what it speaks. When {@code
+   * speakingNodesCache} is the {@link NodeFocusCache} of a reading order, the answers for the nodes
+   * of its window are kept there.
+   */
   public static boolean shouldFocusNode(
+      final AccessibilityNodeInfoCompat node,
+      final Map<AccessibilityNodeInfoCompat, Boolean> speakingNodesCache,
+      boolean checkChildren) {
+    if (node != null
+        && speakingNodesCache instanceof NodeFocusCache focusCache
+        && focusCache.covers(node)
+        // The diagnostic overlay collects the reasons that nodes don't take focus as it goes.
+        && !DiagnosticOverlayUtils.collectsNodes()) {
+      @Nullable Boolean known = focusCache.shouldFocus(node, checkChildren);
+      if (known != null) {
+        return known;
+      }
+      boolean result = shouldFocusNodeUncached(node, speakingNodesCache, checkChildren);
+      focusCache.putShouldFocus(node, checkChildren, result);
+      return result;
+    }
+    return shouldFocusNodeUncached(node, speakingNodesCache, checkChildren);
+  }
+
+  private static boolean shouldFocusNodeUncached(
       final AccessibilityNodeInfoCompat node,
       final Map<AccessibilityNodeInfoCompat, Boolean> speakingNodesCache,
       boolean checkChildren) {
@@ -1050,7 +1076,7 @@ public class AccessibilityNodeInfoUtils {
       return false;
     }
 
-    if (isPictureInPicture(node)) {
+    if (isPictureInPicture(node, speakingNodesCache)) {
       // For picture-in-picture, allow focusing the root node, and any app controls inside the
       // pic-in-pic window.
       return true;
@@ -1059,7 +1085,7 @@ public class AccessibilityNodeInfoUtils {
       // bounds as the window. The window is read last, as each read copies it.
       if (node.getChildCount() > 0
           && !isFocusableOrClickable(node)
-          && areBoundsIdenticalToWindow(node)) {
+          && areBoundsIdenticalToWindow(node, speakingNodesCache)) {
         logShouldFocusNode(
             checkChildren,
             FOCUS_FAIL_SAME_WINDOW_BOUNDS_CHILDREN,
@@ -1152,7 +1178,8 @@ public class AccessibilityNodeInfoUtils {
           }
         };
 
-    if (!hasMatchingAncestor(node, filter) && (hasText(node) || hasStateDescription(node))) {
+    if (!hasFocusableAncestor(node, speakingNodesCache, filter)
+        && (hasText(node) || hasStateDescription(node))) {
       logShouldFocusNode(checkChildren, NONE, "Focus, has text and no focusable ancestors: ", node);
       return true;
     }
@@ -1173,7 +1200,10 @@ public class AccessibilityNodeInfoUtils {
    * text, a state or actions of its own; activating its text activates it.
    */
   public static void setFocusTextInsideItems(boolean enabled) {
-    focusTextInsideItems = enabled;
+    if (focusTextInsideItems != enabled) {
+      focusTextInsideItems = enabled;
+      NodeFocusCache.invalidateAll();
+    }
   }
 
   public static boolean focusesTextInsideItems() {
@@ -1315,6 +1345,69 @@ public class AccessibilityNodeInfoUtils {
 
   public static boolean isPictureInPicture(@NonNull AccessibilityNodeInfoCompat node) {
     return isPictureInPicture(node.unwrap());
+  }
+
+  /** Same as {@link #isPictureInPicture(AccessibilityNodeInfoCompat)}, with the window kept. */
+  private static boolean isPictureInPicture(
+      AccessibilityNodeInfoCompat node,
+      @Nullable Map<AccessibilityNodeInfoCompat, Boolean> speakingNodesCache) {
+    if (speakingNodesCache instanceof NodeFocusCache focusCache && focusCache.covers(node)) {
+      @Nullable Boolean pictureInPicture = focusCache.isPictureInPicture(node);
+      if (pictureInPicture != null) {
+        return pictureInPicture;
+      }
+    }
+    return isPictureInPicture(node);
+  }
+
+  /**
+   * Whether an ancestor of {@code node} matches {@code filter}, which accepts the nodes that take
+   * focus without looking at their children. With the {@link NodeFocusCache} of a reading order,
+   * the answer is kept for {@code node} and the ancestors passed on the way, so that the ancestors
+   * of a node are read once for all its descendants rather than again for each.
+   */
+  private static boolean hasFocusableAncestor(
+      AccessibilityNodeInfoCompat node,
+      @Nullable Map<AccessibilityNodeInfoCompat, Boolean> speakingNodesCache,
+      Filter<AccessibilityNodeInfoCompat> filter) {
+    if (!(speakingNodesCache instanceof NodeFocusCache focusCache) || !focusCache.covers(node)) {
+      return hasMatchingAncestor(node, filter);
+    }
+    @Nullable Boolean known = focusCache.hasFocusableAncestor(node);
+    if (known != null) {
+      return known;
+    }
+    // Every node passed on the way up has the same answer: the ancestors between them don't match.
+    List<AccessibilityNodeInfoCompat> passed = new ArrayList<>();
+    Set<AccessibilityNodeInfoCompat> seen = new HashSet<>();
+    passed.add(node);
+    seen.add(node);
+    boolean result = false;
+    AccessibilityNodeInfoCompat ancestor = node.getParent();
+    while (ancestor != null) {
+      if (!seen.add(ancestor)) {
+        // Looped parents: no match, as hasMatchingAncestor answers, and nothing is kept.
+        return false;
+      }
+      if (filter.accept(ancestor)) {
+        result = true;
+        break;
+      }
+      @Nullable Boolean above =
+          focusCache.covers(ancestor) ? focusCache.hasFocusableAncestor(ancestor) : null;
+      if (above != null) {
+        result = above;
+        break;
+      }
+      passed.add(ancestor);
+      ancestor = ancestor.getParent();
+    }
+    for (AccessibilityNodeInfoCompat each : passed) {
+      if (focusCache.covers(each)) {
+        focusCache.putHasFocusableAncestor(each, result);
+      }
+    }
+    return result;
   }
 
   public static boolean isPictureInPicture(@Nullable AccessibilityNodeInfo node) {
@@ -2905,6 +2998,24 @@ public class AccessibilityNodeInfoUtils {
 
   private static boolean isTopOrBottomBorderNode(Rect nodeRect, Point screenPxSize) {
     return nodeRect.top <= 0 || nodeRect.bottom >= screenPxSize.y;
+  }
+
+  /**
+   * Same as {@link #areBoundsIdenticalToWindow(AccessibilityNodeInfoCompat)}, with the window's
+   * bounds kept.
+   */
+  private static boolean areBoundsIdenticalToWindow(
+      AccessibilityNodeInfoCompat node,
+      @Nullable Map<AccessibilityNodeInfoCompat, Boolean> speakingNodesCache) {
+    if (speakingNodesCache instanceof NodeFocusCache focusCache && focusCache.covers(node)) {
+      @Nullable Rect windowBounds = focusCache.windowBounds(node);
+      if (windowBounds != null) {
+        Rect nodeBounds = new Rect();
+        node.getBoundsInScreen(nodeBounds);
+        return windowBounds.equals(nodeBounds);
+      }
+    }
+    return areBoundsIdenticalToWindow(node);
   }
 
   /** Determines whether the specified node has bounds identical to the bounds of its window. */

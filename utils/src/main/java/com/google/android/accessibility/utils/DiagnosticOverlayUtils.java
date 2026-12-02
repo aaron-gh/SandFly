@@ -1,5 +1,6 @@
 package com.google.android.accessibility.utils;
 
+import android.os.Looper;
 import androidx.annotation.IntDef;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import java.lang.annotation.Retention;
@@ -43,19 +44,26 @@ public class DiagnosticOverlayUtils {
     diagnosticOverlayController = controller;
   }
 
+  /** Whether the reasons that nodes don't take focus are being collected. */
+  public static boolean collectsNodes() {
+    DiagnosticOverlayController controller = diagnosticOverlayController;
+    return controller != null && controller.collectsNodes();
+  }
+
   /**
    * Receives and forwards the category of {@link DiagnosticType} and related debugging objects
-   * {@code args} to the controller.
+   * {@code args} to the controller. Only on the main thread, which the controller's state belongs
+   * to; a reading order built on another thread is not shown.
    */
   public static void appendLog(
       @DiagnosticType Integer diagnosticInfo, AccessibilityNodeInfoCompat node) {
-    if (diagnosticOverlayController != null) {
+    if (diagnosticOverlayController != null && Looper.myLooper() == Looper.getMainLooper()) {
       diagnosticOverlayController.appendLog(diagnosticInfo, node);
     }
   }
 
   public static void appendLog(@DiagnosticType Integer diagnosticInfo, AccessibilityNode node) {
-    if (diagnosticOverlayController != null) {
+    if (diagnosticOverlayController != null && Looper.myLooper() == Looper.getMainLooper()) {
       diagnosticOverlayController.appendLog(diagnosticInfo, node);
     }
   }
