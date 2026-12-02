@@ -128,12 +128,17 @@ public class BrailleImeActor {
     this.handler = new Handler();
   }
 
+  /**
+   * Types [brailleChar]. [feedback], the typing sound and vibration, runs once earlier speech is
+   * stopped and before the cell is translated and sent to the field.
+   */
   @Nullable
-  public String performTyping(BrailleCharacter brailleChar) {
+  public String performTyping(BrailleCharacter brailleChar, Runnable feedback) {
     if (!callback.isConnectionValid()) {
       return null;
     }
     talkBackForBrailleIme.interruptSpeak();
+    feedback.run();
     if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
       talkBackForBrailleIme.resetGranularity();
     }
