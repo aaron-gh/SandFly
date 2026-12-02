@@ -107,6 +107,18 @@ class FocusManagerInternalSpeakFirstTest {
   }
 
   @Test
+  fun touchExplorationSpokenFirst_failedAction_stopsSpeechAndTellsListener() {
+    val touch =
+      FocusActionInfo.builder().setSourceAction(FocusActionInfo.TOUCH_EXPLORATION).build()
+    val result =
+      manager(Listener(speaks = true))
+        .performAccessibilityFocusActionInternal(node, touch, null, /* maySpeakFirst= */ true)
+
+    assertFalse(result)
+    assertEquals(listOf("before", focusAction, "interrupt", "not set"), steps)
+  }
+
+  @Test
   fun notSpokenFirst_failedAction_leavesSpeech() {
     manager(Listener(speaks = false))
       .performAccessibilityFocusActionInternal(node, info, null, /* maySpeakFirst= */ true)

@@ -26,6 +26,7 @@ import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityWindowInfo;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.calls.CallNotifications;
 import com.google.android.accessibility.talkback.calls.CallerAnnouncer;
@@ -452,12 +453,15 @@ public class EventFilter {
         && SystemClock.uptimeMillis() - failedFocusTime < FAILED_FOCUS_MS) {
       return false;
     }
+    boolean touch = isTouchExploration(info);
     // Only looked at: if nothing is spoken here, it is used after the action.
-    PreparedFocusSpeech.@Nullable Prepared prepared = preparedFor(focusedNode, info);
+    PreparedFocusSpeech.@Nullable Prepared prepared =
+        touch ? null : preparedFor(focusedNode, info);
     AccessibilityNodeInfoCompat node;
     if (prepared != null) {
       node = prepared.getNode();
-    } else if (TraversalTreeCache.holdsCurrent(focusedNode)) {
+    } else if (touch || TraversalTreeCache.holdsCurrent(focusedNode)) {
+      // A touched item was read from the app as the finger reached it.
       node = focusedNode;
     } else {
       // Read the node again from the app, as after the action. Before the action, the app has no
@@ -469,7 +473,7 @@ public class EventFilter {
       }
       node = copy;
     }
-    if (!shouldSpeakFocusBeforeAction(node)) {
+    if (!shouldSpeakFocusBeforeAction(node, touch)) {
       return false;
     }
     AccessibilityEvent event = focusEventFor(node);
@@ -484,7 +488,7 @@ public class EventFilter {
         EventTypeViewAccessibilityFocusedFeedbackRule.currentContainerTitle =
             prepared.getContainerTitle();
       } else {
-        feedback = getSwipeTargetFeedback(event, node, eventInterpreted);
+        feedback = getTargetFeedback(event, node, eventInterpreted, touch);
       }
     } catch (RuntimeException e) {
       LogUtils.e(TAG, "Cannot speak focus before setting it: %s", e);
@@ -548,9 +552,10 @@ public class EventFilter {
       FocusActionInfo info,
       @Nullable EventId eventId,
       long actionTime) {
+    boolean touch = isTouchExploration(info);
     // The focus is moving, so the prepared announcements are used now or not at all.
     PreparedFocusSpeech.@Nullable Prepared prepared =
-        shouldSpeakFocusEarly(info) ? preparedFor(focusedNode, info) : null;
+        shouldSpeakFocusEarly(info) && !touch ? preparedFor(focusedNode, info) : null;
     PreparedFocusSpeech.clear("focus moved");
     if (!shouldSpeakFocusEarly(info)) {
       return false;
@@ -565,9 +570,10 @@ public class EventFilter {
       node = prepared.getNode();
       preparedFeedback = preparedFeedback(prepared);
       preparedContainerTitle = prepared.getContainerTitle();
-    } else if (TraversalTreeCache.holdsCurrent(focusedNode)) {
+    } else if (touch || TraversalTreeCache.holdsCurrent(focusedNode)) {
       // Read from the app with the saved order, and nothing in its window has changed since, so a
-      // second read would only wait for the app, which on a watch is often busy scrolling.
+      // second read would only wait for the app, which on a watch is often busy scrolling. A
+      // touched item was read from the app as the finger reached it.
       node = focusedNode;
       preparedFeedback = null;
     } else {
@@ -582,7 +588,7 @@ public class EventFilter {
       node = copy;
       preparedFeedback = null;
     }
-    if (!shouldSpeakFocusEarly(node)) {
+    if (!shouldSpeakFocusEarly(node, touch)) {
       return false;
     }
     AccessibilityEvent event = focusEventFor(node);
@@ -603,7 +609,7 @@ public class EventFilter {
         EventTypeViewAccessibilityFocusedFeedbackRule.currentContainerTitle =
             preparedContainerTitle;
       } else {
-        feedback = getSwipeTargetFeedback(event, node, eventInterpreted);
+        feedback = getTargetFeedback(event, node, eventInterpreted, touch);
       }
       if (!hasSpeech(feedback)) {
         // Some nodes only show their content once focused, such as the second notification of a
@@ -663,6 +669,20 @@ public class EventFilter {
   }
 
   /**
+   * Works out what focusing {@code node} says: by touch exploration ({@code touch}), as its focus
+   * event would, or else by a swipe, see {@link #getSwipeTargetFeedback}.
+   */
+  private EventFeedback getTargetFeedback(
+      AccessibilityEvent event,
+      AccessibilityNodeInfoCompat node,
+      EventInterpretation interpreted,
+      boolean touch) {
+    return touch
+        ? compositor.getFeedback(event, node, interpreted)
+        : getSwipeTargetFeedback(event, node, interpreted);
+  }
+
+  /**
    * Works out what focusing {@code node} by a swipe says. This comes before the swipe has scrolled
    * the node into view, so its children still off screen are described as they will be once it has.
    */
@@ -687,6 +707,7 @@ public class EventFilter {
         info.forceFeedbackEvenIfMicrophoneActive());
     focusInterpretation.setForceFeedbackEvenIfSsbActive(info.forceFeedbackEvenIfSsbActive());
     focusInterpretation.setIsNavigateByUser(true);
+    focusInterpretation.setIsTouchExploration(isTouchExploration(info));
     focusInterpretation.setIsMovedByUser(AppSpeechFilter.isMovedByUser(info.sourceAction));
     focusInterpretation.setColumnWrap(info.columnWrap);
     EventInterpretation eventInterpreted =
@@ -696,18 +717,31 @@ public class EventFilter {
     return eventInterpreted;
   }
 
-  /** Whether focus set with {@code info} may be spoken early, before looking at its node. */
+  /**
+   * Whether focus set with {@code info} may be spoken early, before looking at its node: focus that
+   * a swipe or other user navigation moved, or touch exploration.
+   */
   private boolean shouldSpeakFocusEarly(FocusActionInfo info) {
-    return info.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION
-        && info.navigationAction != null
-        && !info.forceMuteFeedback
-        && !globalVariables.hasSkipFocusProcessing();
+    return isSpokenEarlyBySource(info) && !globalVariables.hasSkipFocusProcessing();
   }
 
-  /** Whether focus on {@code node} may be spoken early. */
-  private boolean shouldSpeakFocusEarly(AccessibilityNodeInfoCompat node) {
+  /** {@link #shouldSpeakFocusEarly(FocusActionInfo)} from {@code info} alone. */
+  @VisibleForTesting
+  static boolean isSpokenEarlyBySource(FocusActionInfo info) {
+    return ((info.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION
+                && info.navigationAction != null)
+            || isTouchExploration(info))
+        && !info.forceMuteFeedback;
+  }
+
+  private static boolean isTouchExploration(FocusActionInfo info) {
+    return info.sourceAction == FocusActionInfo.TOUCH_EXPLORATION;
+  }
+
+  /** Whether focus on {@code node}, set by touch exploration if {@code touch}, may be spoken early. */
+  private boolean shouldSpeakFocusEarly(AccessibilityNodeInfoCompat node, boolean touch) {
     return !WebInterfaceUtils.supportsWebActions(node)
-        && shouldSpeakFocusEarly(node, Role.getRole(node));
+        && shouldSpeakFocusEarly(node, Role.getRole(node), touch);
   }
 
   /**
@@ -715,7 +749,7 @@ public class EventFilter {
    * action, items of web content may: a page sends nothing more for focus that SandFly set than
    * the item's node. The page itself is still spoken from its event.
    */
-  private boolean shouldSpeakFocusBeforeAction(AccessibilityNodeInfoCompat node) {
+  private boolean shouldSpeakFocusBeforeAction(AccessibilityNodeInfoCompat node, boolean touch) {
     int role = Role.getRole(node);
     // The kind of a selectable image is said only while it has focus.
     if (role == Role.ROLE_WEB_VIEW
@@ -724,11 +758,14 @@ public class EventFilter {
                 node, AccessibilityNodeInfoCompat.ACTION_SELECT))) {
       return false;
     }
-    return shouldSpeakFocusEarly(node, role);
+    return shouldSpeakFocusEarly(node, role, touch);
   }
 
-  /** Whether focus on {@code node}, which has {@code role}, may be spoken early, web or not. */
-  private boolean shouldSpeakFocusEarly(AccessibilityNodeInfoCompat node, int role) {
+  /**
+   * Whether focus on {@code node}, which has {@code role}, set by touch exploration if {@code
+   * touch}, may be spoken early, web or not. Keyboard keys are spoken from their hover events.
+   */
+  private boolean shouldSpeakFocusEarly(AccessibilityNodeInfoCompat node, int role, boolean touch) {
     if (node.getWindowId() != globalVariables.getCurrentWindowId()) {
       return false;
     }
@@ -755,7 +792,8 @@ public class EventFilter {
     // An item only partly on screen, which the swipe is about to scroll into view, can have all
     // its text in children still off screen, which descriptions leave out unless they are spoken
     // as they will be after the scroll. Otherwise the app's event, after the scroll, says it.
-    return speakItemsBeforeScroll || !hasChildOffScreen(node);
+    // Touch exploration scrolls nothing, so its focus event would describe the item as it is now.
+    return touch || speakItemsBeforeScroll || !hasChildOffScreen(node);
   }
 
   /**
@@ -830,7 +868,7 @@ public class EventFilter {
     if (!node.refresh()) {
       return;
     }
-    if (!shouldSpeakFocusEarly(node)) {
+    if (!shouldSpeakFocusEarly(node, /* touch= */ false)) {
       return;
     }
     AccessibilityEvent event = focusEventFor(node);
