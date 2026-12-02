@@ -82,11 +82,22 @@ class FocusManagerInternalSpeakFirstTest {
     }
   }
 
+  /** Whether the last focus action focused the node, as the history would say. */
+  private var lastFocusOnNode = false
+
+  /** Whether the node, read again, has accessibility focus. */
+  private var focusedNow = false
+
   private fun manager(listener: FocusManagerInternal.FocusSetListener): FocusManagerInternal =
-    FocusManagerInternal(null, null, null, null, null).apply {
-      setPipeline(pipeline)
-      setFocusSetListener(listener)
-    }
+    object : FocusManagerInternal(null, null, null, null, null) {
+        override fun lastFocusActionWasOn(node: AccessibilityNodeInfoCompat) = lastFocusOnNode
+
+        override fun hasAccessibilityFocusNow(node: AccessibilityNodeInfoCompat) = focusedNow
+      }
+      .apply {
+        setPipeline(pipeline)
+        setFocusSetListener(listener)
+      }
 
   @Suppress("DEPRECATION") // obtain(): a node for the action.
   private val node = AccessibilityNodeInfoCompat.obtain()
@@ -116,6 +127,31 @@ class FocusManagerInternalSpeakFirstTest {
 
     assertFalse(result)
     assertEquals(listOf("before", focusAction, "interrupt", "not set"), steps)
+  }
+
+  @Test
+  fun lastFocusedNode_notSpokenFirst() {
+    // A second hover over the item that a touch has just focused, before the app's focus event.
+    lastFocusOnNode = true
+    val touch =
+      FocusActionInfo.builder().setSourceAction(FocusActionInfo.TOUCH_EXPLORATION).build()
+
+    manager(Listener(speaks = true))
+      .performAccessibilityFocusActionInternal(node, touch, null, /* maySpeakFirst= */ true)
+
+    assertEquals(listOf(focusAction), steps)
+  }
+
+  @Test
+  fun spokenFirst_failedActionOnFocusedNode_keepsSpeech() {
+    focusedNow = true
+    val touch =
+      FocusActionInfo.builder().setSourceAction(FocusActionInfo.TOUCH_EXPLORATION).build()
+
+    manager(Listener(speaks = true))
+      .performAccessibilityFocusActionInternal(node, touch, null, /* maySpeakFirst= */ true)
+
+    assertEquals(listOf("before", focusAction, "not set"), steps)
   }
 
   @Test

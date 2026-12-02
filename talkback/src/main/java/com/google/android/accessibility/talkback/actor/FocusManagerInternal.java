@@ -1274,7 +1274,12 @@ public class FocusManagerInternal {
    *
    * <p>The focus can be spoken before the action, which waits for the app's main thread, when
    * {@code maySpeakFirst}: the item is spoken while the app sets the focus. If the action then
-   * fails, the speech is stopped.
+   * fails, the speech is stopped, unless the node has the focus after all.
+   *
+   * <p>The node that the last focus action focused is not spoken first. A copy of a node read
+   * before the app's focus event for it arrives still says the node has no focus, so a second
+   * hover over the item a touch has just focused comes here, and its action fails because the
+   * item has the focus already. Speaking first would start the item again and then stop it.
    *
    * @return {@code true} if the action is successfully performed.
    */
@@ -1292,6 +1297,7 @@ public class FocusManagerInternal {
             && !muteNextFocus
             && !muteFocus
             && !shouldMuteFeedbackForMicroGranularityNavigation(focusActionInfo, node)
+            && !lastFocusActionWasOn(node)
             && focusSetListener.beforeAccessibilityFocusSet(
                 node, focusActionInfo, eventId, currentTime);
     boolean result =
@@ -1299,7 +1305,12 @@ public class FocusManagerInternal {
             eventId,
             Feedback.nodeAction(node, AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS));
     if (!result && spokenFirst) {
-      pipeline.returnFeedback(eventId, Feedback.part().setInterruptAllFeedback(true));
+      if (hasAccessibilityFocusNow(node)) {
+        // The action failed because the node has the focus already, so what was said is right.
+        LogUtils.d(TAG, "Focus action failed on the focused node; speech kept");
+      } else {
+        pipeline.returnFeedback(eventId, Feedback.part().setInterruptAllFeedback(true));
+      }
       focusSetListener.onAccessibilityFocusNotSet(node);
     }
     if (result) {
@@ -1320,6 +1331,20 @@ public class FocusManagerInternal {
         node,
         focusActionInfo);
     return result;
+  }
+
+  /** Whether the last successful focus action focused {@code node}. */
+  @VisibleForTesting
+  protected boolean lastFocusActionWasOn(@NonNull AccessibilityNodeInfoCompat node) {
+    return history != null && history.lastAccessibilityFocusedNodeEquals(node);
+  }
+
+  /** Whether {@code node}, read again from the app, has accessibility focus. */
+  @VisibleForTesting
+  protected boolean hasAccessibilityFocusNow(@NonNull AccessibilityNodeInfoCompat node) {
+    @SuppressWarnings("deprecation") // obtain(): copy, so that the caller's node is left as it was.
+    AccessibilityNodeInfoCompat copy = AccessibilityNodeInfoCompat.obtain(node);
+    return copy.refresh() && copy.isAccessibilityFocused();
   }
 
   private FocusActionInfo updateFocusActionInfoIfNecessary(
