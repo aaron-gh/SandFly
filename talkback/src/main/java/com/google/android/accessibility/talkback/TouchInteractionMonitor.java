@@ -121,6 +121,7 @@ import com.google.android.accessibility.talkback.gesture.ExploredTapDoubleTap;
 import com.google.android.accessibility.talkback.gesture.GestureController;
 import com.google.android.accessibility.talkback.gesture.NearbyItemLookup;
 import com.google.android.accessibility.talkback.gesture.SingleTapZone;
+import com.google.android.accessibility.talkback.gesture.SwipeReportDelay;
 import com.google.android.accessibility.talkback.gesture.GestureLog;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
@@ -1152,6 +1153,11 @@ public class TouchInteractionMonitor
       touchDownX = event.getX(0);
       touchDownY = event.getY(0);
       exploredByShortDelay = false;
+      firstMoveMs = -1;
+    } else if (event.getActionMasked() == ACTION_MOVE
+        && firstMoveMs < 0
+        && (event.getX(0) != touchDownX || event.getY(0) != touchDownY)) {
+      firstMoveMs = event.getEventTime() - event.getDownTime();
     }
     if (event.getActionMasked() == ACTION_DOWN || event.getActionMasked() == ACTION_MOVE) {
       lastFingerX = event.getX(0);
@@ -1366,7 +1372,7 @@ public class TouchInteractionMonitor
             // cross can end before a swipe has moved that far, so any movement past a fraction of
             // it waits for a swipe as the slop does.
             if (requestTouchExplorationDelayed.isPending()
-                && touchFocusUserIntentTimeout < SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS
+                && touchFocusUserIntentTimeout <= SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS
                 && !isLiftToType
                 && !downOnKeyboard
                 && !singleTapCandidate) {
@@ -1377,7 +1383,7 @@ public class TouchInteractionMonitor
                             swipeStartWindowMs - SWIPE_START_MARGIN_MS)
                         + SWIPE_START_MARGIN_MS);
               } else if (event.getEventTime() - event.getDownTime()
-                  >= touchFocusUserIntentTimeout) {
+                  >= Math.max(touchFocusUserIntentTimeout, swipeReportDelay.floorMs())) {
                 // The delay has passed by this event, which shows the finger still: explored now,
                 // rather than by a timer that can run before this event is handled.
                 requestTouchExplorationDelayed.cancel();
@@ -2029,6 +2035,11 @@ public class TouchInteractionMonitor
       return;
     }
     int gestureId = gestureEvent.getGestureId();
+    if (gestureId >= GESTURE_SWIPE_UP
+        && gestureId <= GESTURE_SWIPE_DOWN_AND_RIGHT
+        && firstMoveMs >= 0) {
+      swipeReportDelay.record(firstMoveMs);
+    }
     if (keyboardTouchWithoutGestures
         && gestureId != GESTURE_FAKED_SPLIT_TYPING
         && gestureId != GESTURE_FAKED_SPLIT_TYPING_AND_HOLD) {
@@ -3970,9 +3981,11 @@ public class TouchInteractionMonitor
   private static final int SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS = 50;
   private static final float EARLY_SWIPE_MOVE_CM = 0.04f;
 
-  // With those delays, how long after the finger down a finger that sends no movement report is
-  // explored.
-  private static final int STILL_FINGER_FALLBACK_MS = 20;
+  private final SwipeReportDelay swipeReportDelay = new SwipeReportDelay();
+
+  // When this touch's finger was first reported away from where it went down, in ms after the
+  // down, or -1 before that.
+  private long firstMoveMs = -1;
 
   /**
    * How long before Android ends the touch interaction of a tap its touch exploration is requested
@@ -4055,10 +4068,10 @@ public class TouchInteractionMonitor
         timerAction = TOUCH_EXPLORE_DELAY_250;
       }
       if (postTimerClass == PostTimerClass.NON_IME
-          && actualDelay < SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS) {
-        // A delay shorter than a touch screen's report interval can run out before the finger's
-        // first movement is handled: the first report decides, and this only when none comes.
-        actualDelay = Math.max(actualDelay, STILL_FINGER_FALLBACK_MS);
+          && actualDelay <= SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS) {
+        // A delay shorter than this touch screen takes to report a swipe's first movement would
+        // explore swipes: it waits that long, which the swipes recognized show.
+        actualDelay = Math.max(actualDelay, swipeReportDelay.floorMs());
       }
       postAt(startTime, actualDelay);
     }
