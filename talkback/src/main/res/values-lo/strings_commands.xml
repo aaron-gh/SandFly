@@ -94,4 +94,8 @@
     <plurals name="commands_search_results">
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> ຄຳສັ່ງ</item>
     </plurals>
+    <string name="command_add_quick_task">ເພີ່ມທ່າທາງໜ້າວຽກດ່ວນ</string>
+    <string name="command_choose_quick_task">ເລືອກທ່າທາງໜ້າວຽກດ່ວນ</string>
+    <string name="command_no_quick_tasks">ບໍ່ມີທ່າທາງໜ້າວຽກດ່ວນ</string>
+    <string name="command_remove_quick_task">ລຶບອອກຈາກໜ້າວຽກດ່ວນ</string>
 </resources>

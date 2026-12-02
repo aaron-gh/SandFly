@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">เหมือนกับเสียงพูด</string>
     <string name="notification_stream_notification">ระดับเสียงการแจ้งเตือน</string>
     <string name="notification_stream_alarm">ระดับเสียงปลุก</string>
+    <string name="notification_history_tile_label">ประวัติการแจ้งเตือน</string>
 </resources>

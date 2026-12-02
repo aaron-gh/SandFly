@@ -3029,4 +3029,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Առանձին էֆեկտներ այս ելքի համար</string>
     <string name="document_edge_edit_no_cursor">Այս դաշտում կուրսոր չկա</string>
     <string name="keycombo_record_dialog_keys">Գրանցել Enter, Backspace և Esc ստեղները</string>
+  <string name="confirm_delete">Ջնջել</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Ջնջե՞լ <xliff:g id="count" example="1">%d</xliff:g> տարրը</item>
+        <item quantity="other">Ջնջե՞լ բոլոր <xliff:g id="count" example="12">%d</xliff:g> տարրերը</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Ջնջե՞լ <xliff:g id="count" example="1">%d</xliff:g> տարրը</item>
+        <item quantity="other">Ջնջե՞լ <xliff:g id="count" example="3">%d</xliff:g> տարրերը</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Այս տարրը</string>
+  <string name="continuous_copy_check_item_and_below">Այս տարրը և ներքևի բոլոր տարրերը</string>
+  <string name="continuous_copy_check_same_type">Այս տեսակի բոլոր տարրերը</string>
+  <string name="continuous_copy_check_scope">Նշավանդակը փոխում է</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Պահել, <xliff:g id="count" example="1">%1$s</xliff:g> նիշ</item>
+        <item quantity="other">Պահել, <xliff:g id="count" example="1,234">%1$s</xliff:g> նիշ</item>
+    </plurals>
+  <string name="continuous_copy_selected">Ընտրված է <xliff:g id="selected" example="15">%1$d</xliff:g>-ը <xliff:g id="total" example="17">%2$d</xliff:g>-ից</string>
+  <string name="continuous_copy_started">Պատճենում։ Կանգնեցնելու համար հպեք էկրանին։</string>
+  <string name="continuous_copy_stopped_selected">Պատճենումը կանգնեցվեց, ընտրված է <xliff:g id="selected" example="15">%1$d</xliff:g>-ը <xliff:g id="total" example="17">%2$d</xliff:g>-ից</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Ջնջե՞լ բոլոր սովորած բառերը</string>
+  <string name="shortcut_toggle_speech_dictionary">Միացնել կամ անջատել խոսքի բառարանը</string>
+  <string name="speech_dictionary_now_off">Խոսքի բառարանն անջատված է</string>
+  <string name="speech_dictionary_now_on">Խոսքի բառարանը միացված է</string>
+  <string name="title_pref_selector_per_app">Հիշել ընթերցման կառավարման տարրը յուրաքանչյուր հավելվածում</string>
+  <string name="title_pref_speech_dictionary_on">Օգտագործել խոսքի բառարանը</string>
+  <string name="shortcut_zoom_in">Մեծացնել</string>
+  <string name="shortcut_zoom_out">Փոքրացնել</string>
 </resources>

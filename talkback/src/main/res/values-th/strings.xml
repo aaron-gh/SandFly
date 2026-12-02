@@ -3022,4 +3022,29 @@
     <string name="title_pref_speech_equalizer_output_separate">เอฟเฟกต์แยกสำหรับเอาต์พุตนี้</string>
     <string name="document_edge_edit_no_cursor">ไม่มีเคอร์เซอร์ในช่องนี้</string>
     <string name="keycombo_record_dialog_keys">บันทึก Enter, Backspace และ Esc</string>
+  <string name="confirm_delete">ลบ</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">ลบทั้งหมด <xliff:g id="count" example="12">%d</xliff:g> รายการใช่ไหม</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">ลบ <xliff:g id="count" example="3">%d</xliff:g> รายการใช่ไหม</item>
+    </plurals>
+  <string name="continuous_copy_check_item">รายการนี้</string>
+  <string name="continuous_copy_check_item_and_below">รายการนี้และรายการทั้งหมดด้านล่าง</string>
+  <string name="continuous_copy_check_same_type">รายการทั้งหมดประเภทนี้</string>
+  <string name="continuous_copy_check_scope">ช่องทำเครื่องหมายเปลี่ยน</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">บันทึก, <xliff:g id="count" example="1,234">%1$s</xliff:g> อักขระ</item>
+    </plurals>
+  <string name="continuous_copy_selected">เลือกแล้ว <xliff:g id="selected" example="15">%1$d</xliff:g> จาก <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">กำลังคัดลอก แตะหน้าจอเพื่อหยุด</string>
+  <string name="continuous_copy_stopped_selected">หยุดคัดลอกแล้ว, เลือกแล้ว <xliff:g id="selected" example="15">%1$d</xliff:g> จาก <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">ลบคำที่เรียนรู้ทั้งหมดใช่ไหม</string>
+  <string name="shortcut_toggle_speech_dictionary">เปิดหรือปิดพจนานุกรมการพูด</string>
+  <string name="speech_dictionary_now_off">ปิดพจนานุกรมการพูดแล้ว</string>
+  <string name="speech_dictionary_now_on">เปิดพจนานุกรมการพูดแล้ว</string>
+  <string name="title_pref_selector_per_app">จดจำการควบคุมการอ่านในแต่ละแอป</string>
+  <string name="title_pref_speech_dictionary_on">ใช้พจนานุกรมการพูด</string>
+  <string name="shortcut_zoom_in">ซูมเข้า</string>
+  <string name="shortcut_zoom_out">ซูมออก</string>
 </resources>

@@ -3030,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Eigene Effekte für diese Ausgabe</string>
     <string name="document_edge_edit_no_cursor">Kein Cursor in diesem Feld</string>
     <string name="keycombo_record_dialog_keys">Eingabe, Rücktaste und Esc aufnehmen</string>
+  <string name="confirm_delete">Löschen</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> Element löschen?</item>
+        <item quantity="other">Alle <xliff:g id="count" example="12">%d</xliff:g> Elemente löschen?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> Element löschen?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> Elemente löschen?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Dieses Element</string>
+  <string name="continuous_copy_check_item_and_below">Dieses Element und alle darunter</string>
+  <string name="continuous_copy_check_same_type">Alle Elemente dieses Typs</string>
+  <string name="continuous_copy_check_scope">Kästchen ändert</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Speichern, <xliff:g id="count" example="1">%1$s</xliff:g> Zeichen</item>
+        <item quantity="other">Speichern, <xliff:g id="count" example="1,234">%1$s</xliff:g> Zeichen</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> von <xliff:g id="total" example="17">%2$d</xliff:g> ausgewählt</string>
+  <string name="continuous_copy_started">Wird kopiert. Zum Beenden Bildschirm berühren.</string>
+  <string name="continuous_copy_stopped_selected">Kopieren beendet, <xliff:g id="selected" example="15">%1$d</xliff:g> von <xliff:g id="total" example="17">%2$d</xliff:g> ausgewählt</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Alle gelernten Wörter löschen?</string>
+  <string name="shortcut_toggle_speech_dictionary">Sprachwörterbuch ein- oder ausschalten</string>
+  <string name="speech_dictionary_now_off">Sprachwörterbuch aus</string>
+  <string name="speech_dictionary_now_on">Sprachwörterbuch an</string>
+  <string name="title_pref_selector_per_app">Vorleseoption für jede App merken</string>
+  <string name="title_pref_speech_dictionary_on">Sprachwörterbuch verwenden</string>
+  <string name="shortcut_zoom_in">Vergrößern</string>
+  <string name="shortcut_zoom_out">Verkleinern</string>
 </resources>

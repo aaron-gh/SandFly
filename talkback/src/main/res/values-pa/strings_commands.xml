@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ਕਮਾਂਡ</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> ਕਮਾਂਡਾਂ</item>
     </plurals>
+    <string name="command_add_quick_task">ਤਤਕਾਲ ਕਾਰਜ ਇਸ਼ਾਰਾ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="command_choose_quick_task">ਤਤਕਾਲ ਕਾਰਜ ਇਸ਼ਾਰਾ ਚੁਣੋ</string>
+    <string name="command_no_quick_tasks">ਕੋਈ ਤਤਕਾਲ ਕਾਰਜ ਇਸ਼ਾਰਾ ਨਹੀਂ</string>
+    <string name="command_remove_quick_task">ਤਤਕਾਲ ਕਾਰਜ ਵਿੱਚੋਂ ਹਟਾਓ</string>
 </resources>

@@ -3029,4 +3029,32 @@
     <string name="title_pref_speech_equalizer_output_separate">اس آؤٹ پٹ کیلئے الگ اثرات</string>
     <string name="document_edge_edit_no_cursor">اس فیلڈ میں کوئی کرسر نہیں ہے</string>
     <string name="keycombo_record_dialog_keys">انٹر، Backspace اور Esc ریکارڈ کریں</string>
+  <string name="confirm_delete">حذف کریں</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> آئٹم حذف کریں؟</item>
+        <item quantity="other">تمام <xliff:g id="count" example="12">%d</xliff:g> آئٹمز حذف کریں؟</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> آئٹم حذف کریں؟</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> آئٹمز حذف کریں؟</item>
+    </plurals>
+  <string name="continuous_copy_check_item">یہ آئٹم</string>
+  <string name="continuous_copy_check_item_and_below">یہ آئٹم اور نیچے والے تمام</string>
+  <string name="continuous_copy_check_same_type">اس قسم کے تمام آئٹمز</string>
+  <string name="continuous_copy_check_scope">چیک باکس کی تبدیلی</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">محفوظ کریں، <xliff:g id="count" example="1">%1$s</xliff:g> حرف</item>
+        <item quantity="other">محفوظ کریں، <xliff:g id="count" example="1,234">%1$s</xliff:g> حروف</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> میں سے <xliff:g id="selected" example="15">%1$d</xliff:g> منتخب</string>
+  <string name="continuous_copy_started">کاپی ہو رہا ہے۔ روکنے کے لیے اسکرین کو ٹچ کریں۔</string>
+  <string name="continuous_copy_stopped_selected">کاپی کرنا رک گیا، <xliff:g id="total" example="17">%2$d</xliff:g> میں سے <xliff:g id="selected" example="15">%1$d</xliff:g> منتخب</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">سیکھے گئے تمام الفاظ حذف کریں؟</string>
+  <string name="shortcut_toggle_speech_dictionary">تقریری لغت آن یا آف کریں</string>
+  <string name="speech_dictionary_now_off">تقریری لغت آف</string>
+  <string name="speech_dictionary_now_on">تقریری لغت آن</string>
+  <string name="title_pref_selector_per_app">ہر ایپ میں ریڈنگ کنٹرول یاد رکھیں</string>
+  <string name="title_pref_speech_dictionary_on">تقریری لغت استعمال کریں</string>
+  <string name="shortcut_zoom_in">زوم ان کریں</string>
+  <string name="shortcut_zoom_out">زوم آؤٹ کریں</string>
 </resources>

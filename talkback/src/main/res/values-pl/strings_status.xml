@@ -6,4 +6,10 @@
     <string name="status_item_day_of_week">Dzień tygodnia</string>
     <string name="status_item_date">Data</string>
     <string name="status_item_week_number">Numer tygodnia</string>
+    <string name="status_data_ethernet">Dane przez Ethernet</string>
+    <string name="status_data_mobile">Dane przez sieć komórkową</string>
+    <string name="status_data_none">Brak połączenia danych</string>
+    <string name="status_data_vpn">Dane przez VPN</string>
+    <string name="status_data_wifi">Dane przez Wi-Fi</string>
+    <string name="status_item_data_network">Sieć danych</string>
 </resources>

@@ -420,4 +420,5 @@
     <string name="notification_stream_speech">Igual à fala</string>
     <string name="notification_stream_notification">Volume de notificação</string>
     <string name="notification_stream_alarm">Volume do alarme</string>
+    <string name="notification_history_tile_label">Histórico de notificações</string>
 </resources>

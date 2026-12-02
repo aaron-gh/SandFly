@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Dieselfde as spraak</string>
     <string name="notification_stream_notification">Kennisgewingvolume</string>
     <string name="notification_stream_alarm">Alarmvolume</string>
+    <string name="notification_history_tile_label">Kennisgewingsgeskiedenis</string>
 </resources>

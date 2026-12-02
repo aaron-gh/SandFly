@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Շաբաթվա օր</string>
     <string name="status_item_date">Ամսաթիվ</string>
     <string name="status_item_week_number">Շաբաթվա համար</string>
+    <string name="status_data_ethernet">Տվյալներ Ethernet-ով</string>
+    <string name="status_data_mobile">Տվյալներ բջջային ցանցով</string>
+    <string name="status_data_none">Տվյալների կապ չկա</string>
+    <string name="status_data_vpn">Տվյալներ VPN-ով</string>
+    <string name="status_data_wifi">Տվյալներ Wi-Fi-ով</string>
+    <string name="status_item_data_network">Տվյալների ցանց</string>
 </resources>

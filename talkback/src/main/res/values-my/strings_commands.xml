@@ -94,4 +94,8 @@
     <plurals name="commands_search_results">
         <item quantity="other">ကွန်မန်း <xliff:g id="count" example="12">%d</xliff:g> ခု</item>
     </plurals>
+    <string name="command_add_quick_task">အမြန်လုပ်ငန်း လက်ဟန် ထည့်ရန်</string>
+    <string name="command_choose_quick_task">အမြန်လုပ်ငန်း လက်ဟန် ရွေးရန်</string>
+    <string name="command_no_quick_tasks">အမြန်လုပ်ငန်း လက်ဟန် မရှိပါ</string>
+    <string name="command_remove_quick_task">အမြန်လုပ်ငန်းများမှ ဖယ်ရှားရန်</string>
 </resources>

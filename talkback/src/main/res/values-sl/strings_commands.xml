@@ -97,4 +97,8 @@
         <item quantity="few"><xliff:g id="count" example="12">%d</xliff:g> ukazi</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> ukazov</item>
     </plurals>
+    <string name="command_add_quick_task">Dodaj potezo za Hitra opravila</string>
+    <string name="command_choose_quick_task">Izberite potezo za Hitra opravila</string>
+    <string name="command_no_quick_tasks">Ni potez za Hitra opravila</string>
+    <string name="command_remove_quick_task">Odstrani iz Hitrih opravil</string>
 </resources>

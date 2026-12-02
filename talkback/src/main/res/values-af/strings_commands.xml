@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> opdrag</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> opdragte</item>
     </plurals>
+    <string name="command_add_quick_task">Voeg Vinnige take-gebaar by</string>
+    <string name="command_choose_quick_task">Kies Vinnige take-gebaar</string>
+    <string name="command_no_quick_tasks">Geen Vinnige take-gebare nie</string>
+    <string name="command_remove_quick_task">Verwyder uit Vinnige take</string>
 </resources>

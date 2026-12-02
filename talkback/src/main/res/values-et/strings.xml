@@ -3029,4 +3029,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Selle väljundi eraldi efektid</string>
     <string name="document_edge_edit_no_cursor">Selles väljas pole kursorit</string>
     <string name="keycombo_record_dialog_keys">Salvesta Enter, Tagasilüke ja Esc</string>
+  <string name="confirm_delete">Kustuta</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Kas kustutada <xliff:g id="count" example="1">%d</xliff:g> üksus?</item>
+        <item quantity="other">Kas kustutada kõik <xliff:g id="count" example="12">%d</xliff:g> üksust?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Kas kustutada <xliff:g id="count" example="1">%d</xliff:g> üksus?</item>
+        <item quantity="other">Kas kustutada <xliff:g id="count" example="3">%d</xliff:g> üksust?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">See üksus</string>
+  <string name="continuous_copy_check_item_and_below">See üksus ja kõik allpool olevad</string>
+  <string name="continuous_copy_check_same_type">Kõik seda tüüpi üksused</string>
+  <string name="continuous_copy_check_scope">Märkeruut muudab</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Salvesta, <xliff:g id="count" example="1">%1$s</xliff:g> märk</item>
+        <item quantity="other">Salvesta, <xliff:g id="count" example="1,234">%1$s</xliff:g> märki</item>
+    </plurals>
+  <string name="continuous_copy_selected">Valitud: <xliff:g id="selected" example="15">%1$d</xliff:g> / <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Kopeerimine. Peatamiseks puudutage ekraani.</string>
+  <string name="continuous_copy_stopped_selected">Kopeerimine peatati, valitud: <xliff:g id="selected" example="15">%1$d</xliff:g> / <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Kas kustutada kõik õpitud sõnad?</string>
+  <string name="shortcut_toggle_speech_dictionary">Kõnesõnastiku sisse- või väljalülitamine</string>
+  <string name="speech_dictionary_now_off">Kõnesõnastik on väljas</string>
+  <string name="speech_dictionary_now_on">Kõnesõnastik on sees</string>
+  <string name="title_pref_selector_per_app">Jäta lugemise juhtelement iga rakenduse jaoks meelde</string>
+  <string name="title_pref_speech_dictionary_on">Kasuta kõnesõnastikku</string>
+  <string name="shortcut_zoom_in">Suumi sisse</string>
+  <string name="shortcut_zoom_out">Suumi välja</string>
 </resources>

@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> 件のコマンド</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> 件のコマンド</item>
     </plurals>
+    <string name="command_add_quick_task">クイックタスクのジェスチャーを追加</string>
+    <string name="command_choose_quick_task">クイックタスクのジェスチャーを選択</string>
+    <string name="command_no_quick_tasks">クイックタスクのジェスチャーなし</string>
+    <string name="command_remove_quick_task">クイックタスクから削除</string>
 </resources>

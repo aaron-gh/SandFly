@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">A hét napja</string>
     <string name="status_item_date">Dátum</string>
     <string name="status_item_week_number">A hét sorszáma</string>
+    <string name="status_data_ethernet">Adatforgalom Etherneten</string>
+    <string name="status_data_mobile">Adatforgalom mobilhálózaton</string>
+    <string name="status_data_none">Nincs adatkapcsolat</string>
+    <string name="status_data_vpn">Adatforgalom VPN-en</string>
+    <string name="status_data_wifi">Adatforgalom Wi-Fi-n</string>
+    <string name="status_item_data_network">Adathálózat</string>
 </resources>

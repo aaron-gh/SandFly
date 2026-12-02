@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> skipun</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> skipanir</item>
     </plurals>
+    <string name="command_add_quick_task">Bæta við Flýtiaðgerðabendingu</string>
+    <string name="command_choose_quick_task">Velja Flýtiaðgerðabendingu</string>
+    <string name="command_no_quick_tasks">Engar Flýtiaðgerðabendingar</string>
+    <string name="command_remove_quick_task">Fjarlægja úr Flýtiaðgerðum</string>
 </resources>

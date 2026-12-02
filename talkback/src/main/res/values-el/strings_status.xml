@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Ημέρα της εβδομάδας</string>
     <string name="status_item_date">Ημερομηνία</string>
     <string name="status_item_week_number">Αριθμός εβδομάδας</string>
+    <string name="status_data_ethernet">Δεδομένα μέσω Ethernet</string>
+    <string name="status_data_mobile">Δεδομένα μέσω δικτύου κινητής τηλεφωνίας</string>
+    <string name="status_data_none">Χωρίς σύνδεση δεδομένων</string>
+    <string name="status_data_vpn">Δεδομένα μέσω VPN</string>
+    <string name="status_data_wifi">Δεδομένα μέσω Wi-Fi</string>
+    <string name="status_item_data_network">Δίκτυο δεδομένων</string>
 </resources>

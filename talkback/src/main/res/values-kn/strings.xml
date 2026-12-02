@@ -3030,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">ಈ ಔಟ್‌ಪುಟ್‌ಗೆ ಪ್ರತ್ಯೇಕ ಪರಿಣಾಮಗಳು</string>
     <string name="document_edge_edit_no_cursor">ಈ ಫೀಲ್ಡ್‌ನಲ್ಲಿ ಕರ್ಸರ್ ಇಲ್ಲ</string>
     <string name="keycombo_record_dialog_keys">ಎಂಟರ್, ಬ್ಯಾಕ್‍ಸ್ಪೇಸ್ ಮತ್ತು ಎಸ್ಕೇಪ್ ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+  <string name="confirm_delete">ಅಳಿಸಿ</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಐಟಂ ಅಳಿಸಬೇಕೇ?</item>
+        <item quantity="other">ಎಲ್ಲಾ <xliff:g id="count" example="12">%d</xliff:g> ಐಟಂಗಳನ್ನು ಅಳಿಸಬೇಕೇ?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಐಟಂ ಅಳಿಸಬೇಕೇ?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ಐಟಂಗಳನ್ನು ಅಳಿಸಬೇಕೇ?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ಈ ಐಟಂ</string>
+  <string name="continuous_copy_check_item_and_below">ಈ ಐಟಂ ಮತ್ತು ಕೆಳಗಿನ ಎಲ್ಲವೂ</string>
+  <string name="continuous_copy_check_same_type">ಈ ಪ್ರಕಾರದ ಎಲ್ಲಾ ಐಟಂಗಳು</string>
+  <string name="continuous_copy_check_scope">ಚೆಕ್ ಬಾಕ್ಸ್ ಬದಲಾಯಿಸುವುದು</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">ಉಳಿಸಿ, <xliff:g id="count" example="1">%1$s</xliff:g> ಅಕ್ಷರ</item>
+        <item quantity="other">ಉಳಿಸಿ, <xliff:g id="count" example="1,234">%1$s</xliff:g> ಅಕ್ಷರಗಳು</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> ರಲ್ಲಿ <xliff:g id="selected" example="15">%1$d</xliff:g> ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</string>
+  <string name="continuous_copy_started">ನಕಲಿಸಲಾಗುತ್ತಿದೆ. ನಿಲ್ಲಿಸಲು ಸ್ಕ್ರೀನ್ ಸ್ಪರ್ಶಿಸಿ.</string>
+  <string name="continuous_copy_stopped_selected">ನಕಲಿಸುವಿಕೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ, <xliff:g id="total" example="17">%2$d</xliff:g> ರಲ್ಲಿ <xliff:g id="selected" example="15">%1$d</xliff:g> ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">ಕಲಿತ ಎಲ್ಲಾ ಪದಗಳನ್ನು ಅಳಿಸಬೇಕೇ?</string>
+  <string name="shortcut_toggle_speech_dictionary">ಮಾತಿನ ನಿಘಂಟು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ</string>
+  <string name="speech_dictionary_now_off">ಮಾತಿನ ನಿಘಂಟು ಆಫ್</string>
+  <string name="speech_dictionary_now_on">ಮಾತಿನ ನಿಘಂಟು ಆನ್</string>
+  <string name="title_pref_selector_per_app">ಪ್ರತಿ ಆ್ಯಪ್‌ನಲ್ಲಿ ಓದುವಿಕೆ ನಿಯಂತ್ರಣವನ್ನು ನೆನಪಿಡಿ</string>
+  <string name="title_pref_speech_dictionary_on">ಮಾತಿನ ನಿಘಂಟು ಬಳಸಿ</string>
+  <string name="shortcut_zoom_in">ಝೂಮ್ ಇನ್ ಮಾಡಿ</string>
+  <string name="shortcut_zoom_out">ಝೂಮ್ ಔಟ್ ಮಾಡಿ</string>
 </resources>

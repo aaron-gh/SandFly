@@ -183,4 +183,7 @@
     <string name="script_code_discard_title">Адхіліць змяненні?</string>
     <string name="script_code_discard">Адхіліць</string>
     <string name="script_code_keep_editing">Працягнуць рэдагаванне</string>
+    <string name="script_clear_storage_confirm">Выдаліць даныя, захаваныя скрыптам <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_share">Абагуліць</string>
+    <string name="script_share_failed">Не ўдалося абагуліць скрыпт</string>
 </resources>

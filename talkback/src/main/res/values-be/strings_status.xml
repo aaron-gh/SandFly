@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Дзень тыдня</string>
     <string name="status_item_date">Дата</string>
     <string name="status_item_week_number">Нумар тыдня</string>
+    <string name="status_data_ethernet">Даныя праз Ethernet</string>
+    <string name="status_data_mobile">Даныя праз мабільную сетку</string>
+    <string name="status_data_none">Няма падключэння для перадачы даных</string>
+    <string name="status_data_vpn">Даныя праз VPN</string>
+    <string name="status_data_wifi">Даныя праз Wi-Fi</string>
+    <string name="status_item_data_network">Сетка перадачы даных</string>
 </resources>

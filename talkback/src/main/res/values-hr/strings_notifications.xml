@@ -421,4 +421,5 @@
     <string name="notification_stream_speech">Isto kao govor</string>
     <string name="notification_stream_notification">Glasnoća obavijesti</string>
     <string name="notification_stream_alarm">Glasnoća alarma</string>
+    <string name="notification_history_tile_label">Povijest obavijesti</string>
 </resources>

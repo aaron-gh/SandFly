@@ -96,4 +96,8 @@
         <item quantity="few"><xliff:g id="count" example="12">%d</xliff:g> команде</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> команди</item>
     </plurals>
+    <string name="command_add_quick_task">Додај покрет за Брзе задатке</string>
+    <string name="command_choose_quick_task">Изаберите покрет за Брзе задатке</string>
+    <string name="command_no_quick_tasks">Нема покрета за Брзе задатке</string>
+    <string name="command_remove_quick_task">Уклони из Брзих задатака</string>
 </resources>

@@ -96,4 +96,8 @@
         <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> commandes</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> commandes</item>
     </plurals>
+    <string name="command_add_quick_task">Ajouter un geste Tâches rapides</string>
+    <string name="command_choose_quick_task">Choisir un geste Tâches rapides</string>
+    <string name="command_no_quick_tasks">Aucun geste Tâches rapides</string>
+    <string name="command_remove_quick_task">Retirer des Tâches rapides</string>
 </resources>

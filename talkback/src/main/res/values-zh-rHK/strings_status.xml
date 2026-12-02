@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">星期</string>
     <string name="status_item_date">日期</string>
     <string name="status_item_week_number">週數</string>
+    <string name="status_data_ethernet">透過以太網絡傳輸數據</string>
+    <string name="status_data_mobile">透過流動數據傳輸數據</string>
+    <string name="status_data_none">沒有數據連線</string>
+    <string name="status_data_vpn">透過 VPN 傳輸數據</string>
+    <string name="status_data_wifi">透過 Wi-Fi 傳輸數據</string>
+    <string name="status_item_data_network">數據網絡</string>
 </resources>

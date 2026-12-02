@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Dita e javës</string>
     <string name="status_item_date">Data</string>
     <string name="status_item_week_number">Numri i javës</string>
+    <string name="status_data_ethernet">Të dhëna nëpërmjet Ethernet</string>
+    <string name="status_data_mobile">Të dhëna nëpërmjet të dhënave celulare</string>
+    <string name="status_data_none">Nuk ka lidhje të dhënash</string>
+    <string name="status_data_vpn">Të dhëna nëpërmjet VPN</string>
+    <string name="status_data_wifi">Të dhëna nëpërmjet Wi-Fi</string>
+    <string name="status_item_data_network">Rrjeti i të dhënave</string>
 </resources>

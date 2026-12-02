@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ఆదేశం</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> ఆదేశాలు</item>
     </plurals>
+    <string name="command_add_quick_task">త్వరిత టాస్క్‌ల సంజ్ఞను జోడించండి</string>
+    <string name="command_choose_quick_task">త్వరిత టాస్క్‌ల సంజ్ఞను ఎంచుకోండి</string>
+    <string name="command_no_quick_tasks">త్వరిత టాస్క్‌ల సంజ్ఞలు లేవు</string>
+    <string name="command_remove_quick_task">త్వరిత టాస్క్‌ల నుండి తీసివేయండి</string>
 </resources>

@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Dag van die week</string>
     <string name="status_item_date">Datum</string>
     <string name="status_item_week_number">Weeknommer</string>
+    <string name="status_data_ethernet">Data oor Ethernet</string>
+    <string name="status_data_mobile">Data oor mobiele netwerk</string>
+    <string name="status_data_none">Geen dataverbinding nie</string>
+    <string name="status_data_vpn">Data oor VPN</string>
+    <string name="status_data_wifi">Data oor Wi-fi</string>
+    <string name="status_item_data_network">Datanetwerk</string>
 </resources>

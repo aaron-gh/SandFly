@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> આદેશ</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> આદેશો</item>
     </plurals>
+    <string name="command_add_quick_task">ઝડપી કાર્યોનો સંકેત ઉમેરો</string>
+    <string name="command_choose_quick_task">ઝડપી કાર્યોનો સંકેત પસંદ કરો</string>
+    <string name="command_no_quick_tasks">ઝડપી કાર્યોનો કોઈ સંકેત નથી</string>
+    <string name="command_remove_quick_task">ઝડપી કાર્યોમાંથી કાઢી નાખો</string>
 </resources>

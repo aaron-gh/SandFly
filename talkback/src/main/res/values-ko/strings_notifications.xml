@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">음성과 동일</string>
     <string name="notification_stream_notification">알림 볼륨</string>
     <string name="notification_stream_alarm">알람 볼륨</string>
+    <string name="notification_history_tile_label">알림 내역</string>
 </resources>

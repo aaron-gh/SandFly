@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Hari dalam minggu</string>
     <string name="status_item_date">Tarikh</string>
     <string name="status_item_week_number">Nombor minggu</string>
+    <string name="status_data_ethernet">Data melalui Ethernet</string>
+    <string name="status_data_mobile">Data melalui data mudah alih</string>
+    <string name="status_data_none">Tiada sambungan data</string>
+    <string name="status_data_vpn">Data melalui VPN</string>
+    <string name="status_data_wifi">Data melalui Wi-Fi</string>
+    <string name="status_item_data_network">Rangkaian data</string>
 </resources>

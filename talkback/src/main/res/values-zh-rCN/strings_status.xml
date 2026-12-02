@@ -61,4 +61,10 @@
     <string name="status_item_day_of_week">星期</string>
     <string name="status_item_date">日期</string>
     <string name="status_item_week_number">周数</string>
+    <string name="status_data_ethernet">通过以太网传输数据</string>
+    <string name="status_data_mobile">通过移动数据传输数据</string>
+    <string name="status_data_none">无数据连接</string>
+    <string name="status_data_vpn">通过 VPN 传输数据</string>
+    <string name="status_data_wifi">通过 Wi-Fi 传输数据</string>
+    <string name="status_item_data_network">数据网络</string>
 </resources>

@@ -3021,4 +3021,29 @@
     <string name="title_pref_speech_equalizer_output_separate">ဤအထွက်အတွက် သီးခြား အကျိုးသက်ရောက်မှုများ</string>
     <string name="document_edge_edit_no_cursor">ဤအကွက်တွင် ကာဆာ မရှိပါ</string>
     <string name="keycombo_record_dialog_keys">Enter၊ နောက်ပြန်ခလုတ်နှင့် Escape ကို မှတ်တမ်းတင်ရန်</string>
+  <string name="confirm_delete">ဖျက်ပါ</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">အရာ <xliff:g id="count" example="12">%d</xliff:g> ခုလုံးကို ဖျက်မလား။</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">အရာ <xliff:g id="count" example="3">%d</xliff:g> ခုကို ဖျက်မလား။</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ဤအရာ</string>
+  <string name="continuous_copy_check_item_and_below">ဤအရာနှင့် အောက်ရှိ အားလုံး</string>
+  <string name="continuous_copy_check_same_type">ဤအမျိုးအစား၏ အရာအားလုံး</string>
+  <string name="continuous_copy_check_scope">ရွေးချယ်ရန်အကွက် ပြောင်းလဲမှု</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">သိမ်းရန်၊ အက္ခရာ <xliff:g id="count" example="1,234">%1$s</xliff:g> လုံး</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> ခုအနက် <xliff:g id="selected" example="15">%1$d</xliff:g> ခု ရွေးထားသည်</string>
+  <string name="continuous_copy_started">ကူးယူနေသည်။ ရပ်ရန် ဖန်သားပြင်ကို ထိပါ။</string>
+  <string name="continuous_copy_stopped_selected">ကူးယူခြင်း ရပ်လိုက်သည်၊ <xliff:g id="total" example="17">%2$d</xliff:g> ခုအနက် <xliff:g id="selected" example="15">%1$d</xliff:g> ခု ရွေးထားသည်</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">သင်ယူထားသော စကားလုံးအားလုံးကို ဖျက်မလား။</string>
+  <string name="shortcut_toggle_speech_dictionary">စကားပြော အဘိဓာန် ဖွင့်ရန် (သို့) ပိတ်ရန်</string>
+  <string name="speech_dictionary_now_off">စကားပြော အဘိဓာန် ပိတ်</string>
+  <string name="speech_dictionary_now_on">စကားပြော အဘိဓာန် ဖွင့်</string>
+  <string name="title_pref_selector_per_app">အက်ပ်တစ်ခုစီတွင် စာဖတ်ခြင်းထိန်းချုပ်မှုကို မှတ်ထားရန်</string>
+  <string name="title_pref_speech_dictionary_on">စကားပြော အဘိဓာန် သုံးရန်</string>
+  <string name="shortcut_zoom_in">ချဲ့ရန်</string>
+  <string name="shortcut_zoom_out">ချုံ့ရန်</string>
 </resources>

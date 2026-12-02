@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> കമാൻഡ്</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> കമാൻഡുകൾ</item>
     </plurals>
+    <string name="command_add_quick_task">ദ്രുത ടാസ്‌ക്കുകളുടെ ജെസ്‌ച്ചർ ചേർക്കുക</string>
+    <string name="command_choose_quick_task">ദ്രുത ടാസ്‌ക്കുകളുടെ ജെസ്‌ച്ചർ തിരഞ്ഞെടുക്കുക</string>
+    <string name="command_no_quick_tasks">ദ്രുത ടാസ്‌ക്കുകളുടെ ജെസ്‌ച്ചറുകളൊന്നുമില്ല</string>
+    <string name="command_remove_quick_task">ദ്രുത ടാസ്‌ക്കുകളിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
 </resources>

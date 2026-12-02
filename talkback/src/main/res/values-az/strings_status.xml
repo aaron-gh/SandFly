@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Həftənin günü</string>
     <string name="status_item_date">Tarix</string>
     <string name="status_item_week_number">Həftə nömrəsi</string>
+    <string name="status_data_ethernet">Data Ethernet üzərindən</string>
+    <string name="status_data_mobile">Data mobil şəbəkə üzərindən</string>
+    <string name="status_data_none">Data bağlantısı yoxdur</string>
+    <string name="status_data_vpn">Data VPN üzərindən</string>
+    <string name="status_data_wifi">Data Wi-Fi üzərindən</string>
+    <string name="status_item_data_network">Data şəbəkəsi</string>
 </resources>

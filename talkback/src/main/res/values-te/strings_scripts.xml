@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">మార్పులను విస్మరించాలా?</string>
     <string name="script_code_discard">విస్మరించు</string>
     <string name="script_code_keep_editing">ఎడిట్ చేయడం కొనసాగించు</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> నిల్వ చేసిన డేటాను తొలగించాలా?</string>
+    <string name="script_share">షేర్ చేయండి</string>
+    <string name="script_share_failed">స్క్రిప్ట్‌ను షేర్ చేయడం సాధ్యపడలేదు</string>
 </resources>

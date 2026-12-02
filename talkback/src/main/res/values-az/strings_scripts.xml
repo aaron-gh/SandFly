@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Dəyişikliklər ləğv edilsin?</string>
     <string name="script_code_discard">Ləğv et</string>
     <string name="script_code_keep_editing">Redaktəyə davam et</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> tərəfindən saxlanılan data silinsin?</string>
+    <string name="script_share">Paylaşın</string>
+    <string name="script_share_failed">Skripti paylaşmaq mümkün olmadı</string>
 </resources>

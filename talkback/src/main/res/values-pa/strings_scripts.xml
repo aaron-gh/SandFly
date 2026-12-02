@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">ਕੀ ਤਬਦੀਲੀਆਂ ਰੱਦ ਕਰਨੀਆਂ ਹਨ?</string>
     <string name="script_code_discard">ਰੱਦ ਕਰੋ</string>
     <string name="script_code_keep_editing">ਸੰਪਾਦਨ ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="script_clear_storage_confirm">ਕੀ <xliff:g id="name">%1$s</xliff:g> ਵੱਲੋਂ ਸਟੋਰ ਕੀਤਾ ਡੇਟਾ ਮਿਟਾਉਣਾ ਹੈ?</string>
+    <string name="script_share">ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="script_share_failed">ਸਕ੍ਰਿਪਟ ਸਾਂਝੀ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ</string>
 </resources>

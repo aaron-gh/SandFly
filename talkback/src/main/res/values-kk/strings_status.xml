@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Апта күні</string>
     <string name="status_item_date">Күн</string>
     <string name="status_item_week_number">Апта нөмірі</string>
+    <string name="status_data_ethernet">Деректер Ethernet арқылы</string>
+    <string name="status_data_mobile">Деректер мобильді желі арқылы</string>
+    <string name="status_data_none">Деректер байланысы жоқ</string>
+    <string name="status_data_vpn">Деректер VPN арқылы</string>
+    <string name="status_data_wifi">Деректер Wi-Fi арқылы</string>
+    <string name="status_item_data_network">Деректер желісі</string>
 </resources>

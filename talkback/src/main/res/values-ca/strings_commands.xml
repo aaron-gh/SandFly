@@ -96,4 +96,8 @@
         <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> ordres</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> ordres</item>
     </plurals>
+    <string name="command_add_quick_task">Afegeix un gest de Tasques ràpides</string>
+    <string name="command_choose_quick_task">Tria un gest de Tasques ràpides</string>
+    <string name="command_no_quick_tasks">Cap gest de Tasques ràpides</string>
+    <string name="command_remove_quick_task">Suprimeix de Tasques ràpides</string>
 </resources>

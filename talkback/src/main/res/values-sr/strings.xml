@@ -3041,4 +3041,35 @@
     <string name="title_pref_speech_equalizer_output_separate">Засебни ефекти за овај излаз</string>
     <string name="document_edge_edit_no_cursor">Нема курсора у овом пољу</string>
     <string name="keycombo_record_dialog_keys">Сними Enter, Backspace и Esc</string>
+  <string name="confirm_delete">Избриши</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Избрисати <xliff:g id="count" example="1">%d</xliff:g> ставку?</item>
+        <item quantity="few">Избрисати све <xliff:g id="count" example="12">%d</xliff:g> ставке?</item>
+        <item quantity="other">Избрисати свих <xliff:g id="count" example="12">%d</xliff:g> ставки?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Избрисати <xliff:g id="count" example="1">%d</xliff:g> ставку?</item>
+        <item quantity="few">Избрисати <xliff:g id="count" example="3">%d</xliff:g> ставке?</item>
+        <item quantity="other">Избрисати <xliff:g id="count" example="3">%d</xliff:g> ставки?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Ова ставка</string>
+  <string name="continuous_copy_check_item_and_below">Ова ставка и све испод</string>
+  <string name="continuous_copy_check_same_type">Све ставке овог типа</string>
+  <string name="continuous_copy_check_scope">Поље за потврду мења</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Сачувај, <xliff:g id="count" example="1">%1$s</xliff:g> знак</item>
+        <item quantity="few">Сачувај, <xliff:g id="count" example="1,234">%1$s</xliff:g> знака</item>
+        <item quantity="other">Сачувај, <xliff:g id="count" example="1,234">%1$s</xliff:g> знакова</item>
+    </plurals>
+  <string name="continuous_copy_selected">Изабрано: <xliff:g id="selected" example="15">%1$d</xliff:g> од <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Копирање. Додирните екран да бисте зауставили.</string>
+  <string name="continuous_copy_stopped_selected">Копирање заустављено, изабрано: <xliff:g id="selected" example="15">%1$d</xliff:g> од <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Избрисати све научене речи?</string>
+  <string name="shortcut_toggle_speech_dictionary">Укључи или искључи речник говора</string>
+  <string name="speech_dictionary_now_off">Речник говора искључен</string>
+  <string name="speech_dictionary_now_on">Речник говора укључен</string>
+  <string name="title_pref_selector_per_app">Памти контролу читања у свакој апликацији</string>
+  <string name="title_pref_speech_dictionary_on">Користи речник говора</string>
+  <string name="shortcut_zoom_in">Увећај</string>
+  <string name="shortcut_zoom_out">Умањи</string>
 </resources>

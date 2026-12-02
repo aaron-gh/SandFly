@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> command</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> na command</item>
     </plurals>
+    <string name="command_add_quick_task">Magdagdag ng galaw sa Quick Tasks</string>
+    <string name="command_choose_quick_task">Pumili ng galaw sa Quick Tasks</string>
+    <string name="command_no_quick_tasks">Walang galaw sa Quick Tasks</string>
+    <string name="command_remove_quick_task">Alisin sa Quick Tasks</string>
 </resources>

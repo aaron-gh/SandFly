@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Samme som tale</string>
     <string name="notification_stream_notification">Notifikationsvolumen</string>
     <string name="notification_stream_alarm">Alarmvolumen</string>
+    <string name="notification_history_tile_label">Notifikationshistorik</string>
 </resources>

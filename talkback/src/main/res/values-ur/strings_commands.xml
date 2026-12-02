@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> کمانڈ</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> کمانڈز</item>
     </plurals>
+    <string name="command_add_quick_task">فوری کام کا اشارہ شامل کریں</string>
+    <string name="command_choose_quick_task">فوری کام کا اشارہ منتخب کریں</string>
+    <string name="command_no_quick_tasks">فوری کام کا کوئی اشارہ نہیں</string>
+    <string name="command_remove_quick_task">فوری کام سے ہٹائیں</string>
 </resources>

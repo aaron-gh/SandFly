@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">స్పీచ్ లాగానే</string>
     <string name="notification_stream_notification">నోటిఫికేషన్ వాల్యూమ్</string>
     <string name="notification_stream_alarm">అలారం వాల్యూమ్</string>
+    <string name="notification_history_tile_label">నోటిఫికేషన్ చరిత్ర</string>
 </resources>

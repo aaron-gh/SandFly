@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Hafta kuni</string>
     <string name="status_item_date">Sana</string>
     <string name="status_item_week_number">Hafta raqami</string>
+    <string name="status_data_ethernet">Maʼlumotlar Ethernet orqali</string>
+    <string name="status_data_mobile">Maʼlumotlar mobil internet orqali</string>
+    <string name="status_data_none">Maʼlumot aloqasi yoʻq</string>
+    <string name="status_data_vpn">Maʼlumotlar VPN orqali</string>
+    <string name="status_data_wifi">Maʼlumotlar Wi-Fi orqali</string>
+    <string name="status_item_data_network">Maʼlumot tarmogʻi</string>
 </resources>

@@ -430,4 +430,5 @@
     <string name="notification_stream_speech">Rovnaká ako reč</string>
     <string name="notification_stream_notification">Hlasitosť upozornení</string>
     <string name="notification_stream_alarm">Hlasitosť budíka</string>
+    <string name="notification_history_tile_label">História upozornení</string>
 </resources>

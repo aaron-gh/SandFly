@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Katulad ng pagsasalita</string>
     <string name="notification_stream_notification">Volume ng notification</string>
     <string name="notification_stream_alarm">Volume ng alarm</string>
+    <string name="notification_history_tile_label">Kasaysayan ng notification</string>
 </resources>

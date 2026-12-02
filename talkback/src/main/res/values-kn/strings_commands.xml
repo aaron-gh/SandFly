@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಆಜ್ಞೆ</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> ಆಜ್ಞೆಗಳು</item>
     </plurals>
+    <string name="command_add_quick_task">ತ್ವರಿತ ಕಾರ್ಯಗಳ ಗೆಸ್ಚರ್ ಸೇರಿಸಿ</string>
+    <string name="command_choose_quick_task">ತ್ವರಿತ ಕಾರ್ಯಗಳ ಗೆಸ್ಚರ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="command_no_quick_tasks">ತ್ವರಿತ ಕಾರ್ಯಗಳ ಗೆಸ್ಚರ್‌ಗಳಿಲ್ಲ</string>
+    <string name="command_remove_quick_task">ತ್ವರಿತ ಕಾರ್ಯಗಳಿಂದ ತೆಗೆದುಹಾಕಿ</string>
 </resources>

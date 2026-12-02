@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Deň v týždni</string>
     <string name="status_item_date">Dátum</string>
     <string name="status_item_week_number">Číslo týždňa</string>
+    <string name="status_data_ethernet">Dáta cez Ethernet</string>
+    <string name="status_data_mobile">Dáta cez mobilné dáta</string>
+    <string name="status_data_none">Žiadne dátové pripojenie</string>
+    <string name="status_data_vpn">Dáta cez VPN</string>
+    <string name="status_data_wifi">Dáta cez Wi-Fi</string>
+    <string name="status_item_data_network">Dátová sieť</string>
 </resources>

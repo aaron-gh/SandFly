@@ -3029,4 +3029,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Посебни ефекти за овој излез</string>
     <string name="document_edge_edit_no_cursor">Нема курсор во ова поле</string>
     <string name="keycombo_record_dialog_keys">Снимај Enter, Backspace и Esc</string>
+  <string name="confirm_delete">Избриши</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Да се избрише <xliff:g id="count" example="1">%d</xliff:g> ставка?</item>
+        <item quantity="other">Да се избришат сите <xliff:g id="count" example="12">%d</xliff:g> ставки?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Да се избрише <xliff:g id="count" example="1">%d</xliff:g> ставка?</item>
+        <item quantity="other">Да се избришат <xliff:g id="count" example="3">%d</xliff:g> ставки?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Оваа ставка</string>
+  <string name="continuous_copy_check_item_and_below">Оваа ставка и сите под неа</string>
+  <string name="continuous_copy_check_same_type">Сите ставки од овој тип</string>
+  <string name="continuous_copy_check_scope">Полето за избор менува</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Зачувај, <xliff:g id="count" example="1">%1$s</xliff:g> знак</item>
+        <item quantity="other">Зачувај, <xliff:g id="count" example="1,234">%1$s</xliff:g> знаци</item>
+    </plurals>
+  <string name="continuous_copy_selected">Избрани <xliff:g id="selected" example="15">%1$d</xliff:g> од <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Се копира. Допрете го екранот за да запре.</string>
+  <string name="continuous_copy_stopped_selected">Копирањето запре, избрани <xliff:g id="selected" example="15">%1$d</xliff:g> од <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Да се избришат сите научени зборови?</string>
+  <string name="shortcut_toggle_speech_dictionary">Вклучи го или исклучи го речникот за говор</string>
+  <string name="speech_dictionary_now_off">Речник за говор: исклучено</string>
+  <string name="speech_dictionary_now_on">Речник за говор: вклучено</string>
+  <string name="title_pref_selector_per_app">Запомни ја контролата за читање во секоја апликација</string>
+  <string name="title_pref_speech_dictionary_on">Користи речник за говор</string>
+  <string name="shortcut_zoom_in">Зумирај</string>
+  <string name="shortcut_zoom_out">Одзумирај</string>
 </resources>

@@ -96,4 +96,8 @@
         <item quantity="two"><xliff:g id="count" example="2">%d</xliff:g> פקודות</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> פקודות</item>
     </plurals>
+    <string name="command_add_quick_task">הוספת תנועה למשימות מהירות</string>
+    <string name="command_choose_quick_task">בחירת תנועה למשימות מהירות</string>
+    <string name="command_no_quick_tasks">אין תנועות למשימות מהירות</string>
+    <string name="command_remove_quick_task">הסרה ממשימות מהירות</string>
 </resources>

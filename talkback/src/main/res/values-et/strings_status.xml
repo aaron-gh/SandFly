@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Nädalapäev</string>
     <string name="status_item_date">Kuupäev</string>
     <string name="status_item_week_number">Nädala number</string>
+    <string name="status_data_ethernet">Andmeside Etherneti kaudu</string>
+    <string name="status_data_mobile">Andmeside mobiilsidevõrgu kaudu</string>
+    <string name="status_data_none">Andmesideühendus puudub</string>
+    <string name="status_data_vpn">Andmeside VPN-i kaudu</string>
+    <string name="status_data_wifi">Andmeside WiFi kaudu</string>
+    <string name="status_item_data_network">Andmesidevõrk</string>
 </resources>

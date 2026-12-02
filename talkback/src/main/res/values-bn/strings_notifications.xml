@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">স্পিচের মতোই</string>
     <string name="notification_stream_notification">বিজ্ঞপ্তি ভলিউম</string>
     <string name="notification_stream_alarm">অ্যালার্ম ভলিউম</string>
+    <string name="notification_history_tile_label">বিজ্ঞপ্তির ইতিহাস</string>
 </resources>

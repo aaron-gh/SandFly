@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Değişiklikler silinsin mi?</string>
     <string name="script_code_discard">Sil</string>
     <string name="script_code_keep_editing">Düzenlemeye devam et</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> tarafından saklanan veriler silinsin mi?</string>
+    <string name="script_share">Paylaş</string>
+    <string name="script_share_failed">Komut dosyası paylaşılamadı</string>
 </resources>

@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Henda breytingum?</string>
     <string name="script_code_discard">Henda</string>
     <string name="script_code_keep_editing">Haltu áfram að breyta</string>
+    <string name="script_clear_storage_confirm">Eyða gögnum sem <xliff:g id="name">%1$s</xliff:g> vistaði?</string>
+    <string name="script_share">Deila</string>
+    <string name="script_share_failed">Ekki tókst að deila skriftunni</string>
 </resources>

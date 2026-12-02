@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">কথনৰ দৰেই</string>
     <string name="notification_stream_notification">জাননীৰ ভলিউম</string>
     <string name="notification_stream_alarm">এলাৰ্ম ভলিউম</string>
+    <string name="notification_history_tile_label">অধিসূচনাৰ ইতিহাস</string>
 </resources>

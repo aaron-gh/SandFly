@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> komut</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> komut</item>
     </plurals>
+    <string name="command_add_quick_task">Hızlı Görevler hareketi ekle</string>
+    <string name="command_choose_quick_task">Hızlı Görevler hareketi seçin</string>
+    <string name="command_no_quick_tasks">Hızlı Görevler hareketi yok</string>
+    <string name="command_remove_quick_task">Hızlı Görevler\'den kaldır</string>
 </resources>

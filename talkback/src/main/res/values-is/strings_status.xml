@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Vikudagur</string>
     <string name="status_item_date">Dagsetning</string>
     <string name="status_item_week_number">Vikunúmer</string>
+    <string name="status_data_ethernet">Gögn um Ethernet</string>
+    <string name="status_data_mobile">Gögn um farsímakerfi</string>
+    <string name="status_data_none">Engin gagnatenging</string>
+    <string name="status_data_vpn">Gögn um VPN</string>
+    <string name="status_data_wifi">Gögn um Wi-Fi</string>
+    <string name="status_item_data_network">Gagnanet</string>
 </resources>

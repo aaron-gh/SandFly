@@ -3029,4 +3029,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Hiwalay na epekto para sa output na ito</string>
     <string name="document_edge_edit_no_cursor">Walang cursor sa field na ito</string>
     <string name="keycombo_record_dialog_keys">I-record ang Enter, Backspace at Escape</string>
+  <string name="confirm_delete">I-delete</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">I-delete ang <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">I-delete ang lahat ng <xliff:g id="count" example="12">%d</xliff:g> item?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">I-delete ang <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">I-delete ang <xliff:g id="count" example="3">%d</xliff:g> item?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Ang item na ito</string>
+  <string name="continuous_copy_check_item_and_below">Ang item na ito at lahat ng nasa ibaba</string>
+  <string name="continuous_copy_check_same_type">Lahat ng item na ganitong uri</string>
+  <string name="continuous_copy_check_scope">Binabago ng check box</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">I-save, <xliff:g id="count" example="1">%1$s</xliff:g> character</item>
+        <item quantity="other">I-save, <xliff:g id="count" example="1,234">%1$s</xliff:g> na character</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> sa <xliff:g id="total" example="17">%2$d</xliff:g> ang napili</string>
+  <string name="continuous_copy_started">Kinokopya. Pindutin ang screen para huminto.</string>
+  <string name="continuous_copy_stopped_selected">Huminto ang pagkopya, <xliff:g id="selected" example="15">%1$d</xliff:g> sa <xliff:g id="total" example="17">%2$d</xliff:g> ang napili</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">I-delete ang lahat ng natutunang salita?</string>
+  <string name="shortcut_toggle_speech_dictionary">I-on o i-off ang diksiyonaryo ng pagsasalita</string>
+  <string name="speech_dictionary_now_off">Naka-off ang diksiyonaryo ng pagsasalita</string>
+  <string name="speech_dictionary_now_on">Naka-on ang diksiyonaryo ng pagsasalita</string>
+  <string name="title_pref_selector_per_app">Tandaan ang kontrol sa pagbabasa sa bawat app</string>
+  <string name="title_pref_speech_dictionary_on">Gamitin ang diksiyonaryo ng pagsasalita</string>
+  <string name="shortcut_zoom_in">Mag-zoom in</string>
+  <string name="shortcut_zoom_out">Mag-zoom out</string>
 </resources>

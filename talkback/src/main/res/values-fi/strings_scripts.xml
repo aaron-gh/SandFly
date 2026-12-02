@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Hylätäänkö muutokset?</string>
     <string name="script_code_discard">Hylkää</string>
     <string name="script_code_keep_editing">Jatka muokkausta</string>
+    <string name="script_clear_storage_confirm">Poistetaanko skriptin <xliff:g id="name">%1$s</xliff:g> tallentamat tiedot?</string>
+    <string name="script_share">Jaa</string>
+    <string name="script_share_failed">Skriptin jakaminen epäonnistui</string>
 </resources>

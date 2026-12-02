@@ -2867,4 +2867,38 @@
     <string name="title_pref_speech_equalizer_output_separate">Samostatné efekty pro tento výstup</string>
     <string name="document_edge_edit_no_cursor">V tomto poli není kurzor</string>
     <string name="keycombo_record_dialog_keys">Zaznamenávat klávesy Enter, Backspace a Esc</string>
+  <string name="confirm_delete">Smazat</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Smazat <xliff:g id="count" example="1">%d</xliff:g> položku?</item>
+        <item quantity="few">Smazat všechny <xliff:g id="count" example="12">%d</xliff:g> položky?</item>
+        <item quantity="many">Smazat všech <xliff:g id="count" example="12">%d</xliff:g> položky?</item>
+        <item quantity="other">Smazat všech <xliff:g id="count" example="12">%d</xliff:g> položek?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Smazat <xliff:g id="count" example="1">%d</xliff:g> položku?</item>
+        <item quantity="few">Smazat <xliff:g id="count" example="3">%d</xliff:g> položky?</item>
+        <item quantity="many">Smazat <xliff:g id="count" example="3">%d</xliff:g> položky?</item>
+        <item quantity="other">Smazat <xliff:g id="count" example="3">%d</xliff:g> položek?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Tato položka</string>
+  <string name="continuous_copy_check_item_and_below">Tato položka a všechny pod ní</string>
+  <string name="continuous_copy_check_same_type">Všechny položky tohoto typu</string>
+  <string name="continuous_copy_check_scope">Zaškrtávací políčko mění</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Uložit, <xliff:g id="count" example="1">%1$s</xliff:g> znak</item>
+        <item quantity="few">Uložit, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaky</item>
+        <item quantity="many">Uložit, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaku</item>
+        <item quantity="other">Uložit, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaků</item>
+    </plurals>
+  <string name="continuous_copy_selected">Vybráno <xliff:g id="selected" example="15">%1$d</xliff:g> z <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Kopírování. Dotykem obrazovky ho zastavíte.</string>
+  <string name="continuous_copy_stopped_selected">Kopírování zastaveno, vybráno <xliff:g id="selected" example="15">%1$d</xliff:g> z <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Smazat všechna naučená slova?</string>
+  <string name="shortcut_toggle_speech_dictionary">Zapnout nebo vypnout slovník řeči</string>
+  <string name="speech_dictionary_now_off">Slovník řeči vypnutý</string>
+  <string name="speech_dictionary_now_on">Slovník řeči zapnutý</string>
+  <string name="title_pref_selector_per_app">Pamatovat si ovládání čtení v každé aplikaci</string>
+  <string name="title_pref_speech_dictionary_on">Používat slovník řeči</string>
+  <string name="shortcut_zoom_in">Přiblížit</string>
+  <string name="shortcut_zoom_out">Oddálit</string>
 </resources>

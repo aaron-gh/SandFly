@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">Sama dengan ucapan</string>
     <string name="notification_stream_notification">Volume notifikasi</string>
     <string name="notification_stream_alarm">Volume alarm</string>
+    <string name="notification_history_tile_label">Riwayat notifikasi</string>
 </resources>

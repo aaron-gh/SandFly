@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">ആഴ്ചയിലെ ദിവസം</string>
     <string name="status_item_date">തീയതി</string>
     <string name="status_item_week_number">ആഴ്ച നമ്പർ</string>
+    <string name="status_data_ethernet">ഇതർനെറ്റ് വഴി ഡാറ്റ</string>
+    <string name="status_data_mobile">മൊബൈൽ ഡാറ്റ വഴി ഡാറ്റ</string>
+    <string name="status_data_none">ഡാറ്റാ കണക്ഷനില്ല</string>
+    <string name="status_data_vpn">VPN വഴി ഡാറ്റ</string>
+    <string name="status_data_wifi">Wi-Fi വഴി ഡാറ്റ</string>
+    <string name="status_item_data_network">ഡാറ്റാ നെറ്റ്‌വർക്ക്</string>
 </resources>

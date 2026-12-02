@@ -185,4 +185,7 @@
     <string name="script_code_discard_title">هل تريد تجاهل التغييرات؟</string>
     <string name="script_code_discard">تجاهل</string>
     <string name="script_code_keep_editing">متابعة التعديل</string>
+    <string name="script_clear_storage_confirm">هل تريد حذف البيانات التي خزّنها <xliff:g id="name">%1$s</xliff:g>؟</string>
+    <string name="script_share">مشاركة</string>
+    <string name="script_share_failed">تعذّرت مشاركة النص البرمجي</string>
 </resources>

@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Гараг</string>
     <string name="status_item_date">Огноо</string>
     <string name="status_item_week_number">Долоо хоногийн дугаар</string>
+    <string name="status_data_ethernet">Ethernet-ээр өгөгдөл</string>
+    <string name="status_data_mobile">Гар утасны өгөгдлөөр өгөгдөл</string>
+    <string name="status_data_none">Өгөгдлийн холболт алга</string>
+    <string name="status_data_vpn">VPN-ээр өгөгдөл</string>
+    <string name="status_data_wifi">Wi-Fi-аар өгөгдөл</string>
+    <string name="status_item_data_network">Өгөгдлийн сүлжээ</string>
 </resources>

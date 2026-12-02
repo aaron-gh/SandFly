@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">Ден от седмицата</string>
     <string name="status_item_date">Дата</string>
     <string name="status_item_week_number">Номер на седмицата</string>
+    <string name="status_data_ethernet">Данни през Ethernet</string>
+    <string name="status_data_mobile">Данни през мобилна мрежа</string>
+    <string name="status_data_none">Няма връзка за данни</string>
+    <string name="status_data_vpn">Данни през VPN</string>
+    <string name="status_data_wifi">Данни през Wi-Fi</string>
+    <string name="status_item_data_network">Мрежа за данни</string>
 </resources>

@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">ከንግግር ጋር ተመሳሳይ</string>
     <string name="notification_stream_notification">የማሳወቂያ መጠን</string>
     <string name="notification_stream_alarm">የማንቂያ መጠን</string>
+    <string name="notification_history_tile_label">የማሳወቂያ ታሪክ</string>
 </resources>

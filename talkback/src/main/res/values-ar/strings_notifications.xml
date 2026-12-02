@@ -448,4 +448,5 @@
     <string name="notification_stream_speech">مثل الكلام</string>
     <string name="notification_stream_notification">مستوى صوت الإشعارات</string>
     <string name="notification_stream_alarm">مستوى صوت المنبّه</string>
+    <string name="notification_history_tile_label">سجل الإشعارات</string>
 </resources>

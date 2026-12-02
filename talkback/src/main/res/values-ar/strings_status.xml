@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">يوم الأسبوع</string>
     <string name="status_item_date">التاريخ</string>
     <string name="status_item_week_number">رقم الأسبوع</string>
+    <string name="status_data_ethernet">البيانات عبر إيثرنت</string>
+    <string name="status_data_mobile">البيانات عبر شبكة الجوّال</string>
+    <string name="status_data_none">لا يوجد اتصال بيانات</string>
+    <string name="status_data_vpn">البيانات عبر VPN</string>
+    <string name="status_data_wifi">البيانات عبر Wi-Fi</string>
+    <string name="status_item_data_network">شبكة البيانات</string>
 </resources>

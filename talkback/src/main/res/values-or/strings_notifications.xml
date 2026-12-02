@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">ସ୍ପିଚ ସହ ସମାନ</string>
     <string name="notification_stream_notification">ବିଜ୍ଞପ୍ତି ଭଲ୍ୟୁମ୍</string>
     <string name="notification_stream_alarm">ଆଲାର୍ମ ଭଲ୍ୟୁମ୍</string>
+    <string name="notification_history_tile_label">ବିଜ୍ଞପ୍ତି ଇତିହାସ</string>
 </resources>

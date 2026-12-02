@@ -3057,4 +3057,36 @@
     <string name="title_pref_speech_equalizer_output_separate">Отдельные эффекты для этого устройства вывода</string>
     <string name="document_edge_edit_no_cursor">В этом поле нет курсора</string>
     <string name="keycombo_record_dialog_keys">Записывать Enter, Backspace и Escape</string>
+  <string name="confirm_delete">Удалить</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Удалить <xliff:g id="count" example="1">%d</xliff:g> элемент?</item>
+        <item quantity="few">Удалить все <xliff:g id="count" example="12">%d</xliff:g> элемента?</item>
+        <item quantity="many">Удалить все <xliff:g id="count" example="12">%d</xliff:g> элементов?</item>
+        <item quantity="other">Удалить все <xliff:g id="count" example="12">%d</xliff:g> элемента?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Удалить <xliff:g id="count" example="1">%d</xliff:g> элемент?</item>
+        <item quantity="few">Удалить <xliff:g id="count" example="3">%d</xliff:g> элемента?</item>
+        <item quantity="many">Удалить <xliff:g id="count" example="3">%d</xliff:g> элементов?</item>
+        <item quantity="other">Удалить <xliff:g id="count" example="3">%d</xliff:g> элемента?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Этот элемент</string>
+  <string name="continuous_copy_check_item_and_below">Этот элемент и все ниже</string>
+  <string name="continuous_copy_check_same_type">Все элементы этого типа</string>
+  <string name="continuous_copy_check_scope">Флажок изменяет</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Сохранить, <xliff:g id="count" example="1">%1$s</xliff:g> символ</item>
+        <item quantity="few">Сохранить, <xliff:g id="count" example="1,234">%1$s</xliff:g> символа</item>
+        <item quantity="many">Сохранить, <xliff:g id="count" example="1,234">%1$s</xliff:g> символов</item>
+        <item quantity="other">Сохранить, <xliff:g id="count" example="1,234">%1$s</xliff:g> символа</item>
+    </plurals>
+  <string name="continuous_copy_selected">Выбрано <xliff:g id="selected" example="15">%1$d</xliff:g> из <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Копирование. Коснитесь экрана, чтобы остановить.</string>
+  <string name="continuous_copy_stopped_selected">Копирование остановлено, выбрано <xliff:g id="selected" example="15">%1$d</xliff:g> из <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Удалить все изученные слова?</string>
+  <string name="shortcut_toggle_speech_dictionary">Включить или выключить словарь произношения</string>
+  <string name="speech_dictionary_now_off">Словарь произношения выключен</string>
+  <string name="speech_dictionary_now_on">Словарь произношения включён</string>
+  <string name="title_pref_selector_per_app">Запоминать элемент управления чтением для каждого приложения</string>
+  <string name="title_pref_speech_dictionary_on">Использовать словарь произношения</string>
 </resources>

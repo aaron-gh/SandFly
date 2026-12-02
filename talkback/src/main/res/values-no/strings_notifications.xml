@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Samme som tale</string>
     <string name="notification_stream_notification">Varselvolum</string>
     <string name="notification_stream_alarm">Alarmvolum</string>
+    <string name="notification_history_tile_label">Varslingshistorikk</string>
 </resources>

@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">बोली की तरह</string>
     <string name="notification_stream_notification">सूचना वॉल्यूम</string>
     <string name="notification_stream_alarm">अलार्म वॉल्यूम</string>
+    <string name="notification_history_tile_label">अधिसूचना इतिहास</string>
 </resources>

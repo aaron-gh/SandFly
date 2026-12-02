@@ -183,4 +183,7 @@
     <string name="script_code_discard_title">Скасувати зміни?</string>
     <string name="script_code_discard">Не зберігати</string>
     <string name="script_code_keep_editing">Продовжити редагування</string>
+    <string name="script_clear_storage_confirm">Видалити дані, збережені скриптом <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_share">Поділитися</string>
+    <string name="script_share_failed">Не вдалося поділитися скриптом</string>
 </resources>

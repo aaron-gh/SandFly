@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">পরিবর্তনগুলি বাতিল করবেন?</string>
     <string name="script_code_discard">বাতিল করুন</string>
     <string name="script_code_keep_editing">এডিট চালিয়ে যান</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g>-এর সেভ করা ডেটা মুছবেন?</string>
+    <string name="script_share">শেয়ার করুন</string>
+    <string name="script_share_failed">স্ক্রিপ্ট শেয়ার করা যায়নি</string>
 </resources>

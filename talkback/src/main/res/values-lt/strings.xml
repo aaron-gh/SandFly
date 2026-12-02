@@ -3053,4 +3053,38 @@
     <string name="title_pref_speech_equalizer_output_separate">Atskiri efektai šiai išvesčiai</string>
     <string name="document_edge_edit_no_cursor">Šiame lauke nėra žymeklio</string>
     <string name="keycombo_record_dialog_keys">Įrašyti Enter, Naikinimo klavišą ir Esc</string>
+  <string name="confirm_delete">Ištrinti</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Ištrinti <xliff:g id="count" example="1">%d</xliff:g> elementą?</item>
+        <item quantity="few">Ištrinti visus <xliff:g id="count" example="12">%d</xliff:g> elementus?</item>
+        <item quantity="many">Ištrinti visus <xliff:g id="count" example="12">%d</xliff:g> elemento?</item>
+        <item quantity="other">Ištrinti visus <xliff:g id="count" example="12">%d</xliff:g> elementų?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Ištrinti <xliff:g id="count" example="1">%d</xliff:g> elementą?</item>
+        <item quantity="few">Ištrinti <xliff:g id="count" example="3">%d</xliff:g> elementus?</item>
+        <item quantity="many">Ištrinti <xliff:g id="count" example="3">%d</xliff:g> elemento?</item>
+        <item quantity="other">Ištrinti <xliff:g id="count" example="3">%d</xliff:g> elementų?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Šis elementas</string>
+  <string name="continuous_copy_check_item_and_below">Šis elementas ir visi žemiau esantys</string>
+  <string name="continuous_copy_check_same_type">Visi šio tipo elementai</string>
+  <string name="continuous_copy_check_scope">Žymimasis laukelis keičia</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Išsaugoti, <xliff:g id="count" example="1">%1$s</xliff:g> simbolis</item>
+        <item quantity="few">Išsaugoti, <xliff:g id="count" example="1,234">%1$s</xliff:g> simboliai</item>
+        <item quantity="many">Išsaugoti, <xliff:g id="count" example="1,234">%1$s</xliff:g> simbolio</item>
+        <item quantity="other">Išsaugoti, <xliff:g id="count" example="1,234">%1$s</xliff:g> simbolių</item>
+    </plurals>
+  <string name="continuous_copy_selected">Pasirinkta <xliff:g id="selected" example="15">%1$d</xliff:g> iš <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Kopijuojama. Palieskite ekraną, kad sustabdytumėte.</string>
+  <string name="continuous_copy_stopped_selected">Kopijavimas sustabdytas, pasirinkta <xliff:g id="selected" example="15">%1$d</xliff:g> iš <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Ištrinti visus išmoktus žodžius?</string>
+  <string name="shortcut_toggle_speech_dictionary">Įjungti arba išjungti kalbos žodyną</string>
+  <string name="speech_dictionary_now_off">Kalbos žodynas išjungtas</string>
+  <string name="speech_dictionary_now_on">Kalbos žodynas įjungtas</string>
+  <string name="title_pref_selector_per_app">Įsiminti skaitymo valdiklį kiekvienoje programoje</string>
+  <string name="title_pref_speech_dictionary_on">Naudoti kalbos žodyną</string>
+  <string name="shortcut_zoom_in">Artinti</string>
+  <string name="shortcut_zoom_out">Tolinti</string>
 </resources>

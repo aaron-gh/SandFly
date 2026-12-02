@@ -97,4 +97,8 @@
         <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> komandos</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> komandų</item>
     </plurals>
+    <string name="command_add_quick_task">Pridėti Greitųjų užduočių gestą</string>
+    <string name="command_choose_quick_task">Pasirinkti Greitųjų užduočių gestą</string>
+    <string name="command_no_quick_tasks">Nėra Greitųjų užduočių gestų</string>
+    <string name="command_remove_quick_task">Pašalinti iš Greitųjų užduočių</string>
 </resources>

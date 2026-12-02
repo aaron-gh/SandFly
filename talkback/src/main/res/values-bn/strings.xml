@@ -3029,4 +3029,32 @@
     <string name="title_pref_speech_equalizer_output_separate">এই আউটপুটের জন্য আলাদা এফেক্ট</string>
     <string name="document_edge_edit_no_cursor">এই ফিল্ডে কোনও কার্সার নেই</string>
     <string name="keycombo_record_dialog_keys">এন্টার, Backspace এবং এস্কেপ রেকর্ড করুন</string>
+  <string name="confirm_delete">মুছুন</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টি আইটেম মুছবেন?</item>
+        <item quantity="other">সব <xliff:g id="count" example="12">%d</xliff:g>টি আইটেম মুছবেন?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টি আইটেম মুছবেন?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g>টি আইটেম মুছবেন?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">এই আইটেম</string>
+  <string name="continuous_copy_check_item_and_below">এই আইটেম এবং নিচের সবগুলি</string>
+  <string name="continuous_copy_check_same_type">এই ধরনের সব আইটেম</string>
+  <string name="continuous_copy_check_scope">চেকবাক্স যা পরিবর্তন করে</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">সেভ করুন, <xliff:g id="count" example="1">%1$s</xliff:g>টি অক্ষর</item>
+        <item quantity="other">সেভ করুন, <xliff:g id="count" example="1,234">%1$s</xliff:g>টি অক্ষর</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g>টির মধ্যে <xliff:g id="selected" example="15">%1$d</xliff:g>টি বেছে নেওয়া হয়েছে</string>
+  <string name="continuous_copy_started">কপি করা হচ্ছে। থামাতে স্ক্রিন টাচ করুন।</string>
+  <string name="continuous_copy_stopped_selected">কপি থেমেছে, <xliff:g id="total" example="17">%2$d</xliff:g>টির মধ্যে <xliff:g id="selected" example="15">%1$d</xliff:g>টি বেছে নেওয়া হয়েছে</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">সব শেখা শব্দ মুছবেন?</string>
+  <string name="shortcut_toggle_speech_dictionary">কথার অভিধান চালু বা বন্ধ করুন</string>
+  <string name="speech_dictionary_now_off">কথার অভিধান বন্ধ</string>
+  <string name="speech_dictionary_now_on">কথার অভিধান চালু</string>
+  <string name="title_pref_selector_per_app">প্রতিটি অ্যাপে রিডিং কন্ট্রোল মনে রাখুন</string>
+  <string name="title_pref_speech_dictionary_on">কথার অভিধান ব্যবহার করুন</string>
+  <string name="shortcut_zoom_in">জুম ইন করুন</string>
+  <string name="shortcut_zoom_out">জুম আউট করুন</string>
 </resources>

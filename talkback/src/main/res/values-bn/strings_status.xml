@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">সপ্তাহের দিন</string>
     <string name="status_item_date">তারিখ</string>
     <string name="status_item_week_number">সপ্তাহের নম্বর</string>
+    <string name="status_data_ethernet">ইথারনেটের মাধ্যমে ডেটা</string>
+    <string name="status_data_mobile">মোবাইল নেটওয়ার্কের মাধ্যমে ডেটা</string>
+    <string name="status_data_none">কোনও ডেটা কানেকশন নেই</string>
+    <string name="status_data_vpn">VPN-এর মাধ্যমে ডেটা</string>
+    <string name="status_data_wifi">ওয়াই-ফাইয়ের মাধ্যমে ডেটা</string>
+    <string name="status_item_data_network">ডেটা নেটওয়ার্ক</string>
 </resources>

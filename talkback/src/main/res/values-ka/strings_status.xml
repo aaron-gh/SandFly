@@ -32,4 +32,10 @@
     <string name="status_item_day_of_week">კვირის დღე</string>
     <string name="status_item_date">თარიღი</string>
     <string name="status_item_week_number">კვირის ნომერი</string>
+    <string name="status_data_ethernet">მონაცემები Ethernet-ით</string>
+    <string name="status_data_mobile">მონაცემები მობილური ქსელით</string>
+    <string name="status_data_none">მონაცემთა კავშირი არ არის</string>
+    <string name="status_data_vpn">მონაცემები VPN-ით</string>
+    <string name="status_data_wifi">მონაცემები Wi-Fi-ით</string>
+    <string name="status_item_data_network">მონაცემთა ქსელი</string>
 </resources>

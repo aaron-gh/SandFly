@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">I-discard ang mga pagbabago?</string>
     <string name="script_code_discard">I-discard</string>
     <string name="script_code_keep_editing">Ituloy ang pag-edit</string>
+    <string name="script_clear_storage_confirm">I-delete ang data na naka-store ng <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_share">Ibahagi</string>
+    <string name="script_share_failed">Hindi maibahagi ang script</string>
 </resources>

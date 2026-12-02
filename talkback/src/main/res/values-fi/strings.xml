@@ -1673,7 +1673,7 @@
     <string name="quick_settings_added">%1$s lisätty</string>
     <string name="quick_settings_removed">%1$s poistettu</string>
     <string name="title_pref_vibration_strength">Tärinän voimakkuus</string>
-    <string name="shortcut_scroll_to_top">Vieritä ylös</string>
+    <string name="shortcut_scroll_to_top">Vieritä alkuun</string>
     <string name="shortcut_write_reading_control">Kirjoita lukuasetuksen kirjain</string>
     <string name="title_pref_reading_control_letters">Käsinkirjoitettavat kirjaimet</string>
     <string name="reading_control_letter_none">Ei mitään</string>
@@ -1721,7 +1721,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="index" example="2">%2$d</xliff:g> / <xliff:g id="count" example="5">%3$d</xliff:g></string>
     <string name="handwriting_empty">Tyhjä teksti</string>
     <string name="handwriting_not_available">Käsinkirjoituksen tunnistus ei ole käytettävissä tällä laitteella</string>
-    <string name="shortcut_scroll_to_bottom">Vieritä alas</string>
+    <string name="shortcut_scroll_to_bottom">Vieritä loppuun</string>
     <string name="shortcut_refresh">Päivitä</string>
     <string name="shortcut_system_quick_settings">Järjestelmän pika-asetukset</string>
     <string name="shortcut_lock_screen">Lukitse laitteen näyttö</string>
@@ -3029,4 +3029,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Erilliset tehosteet tälle ulostulolle</string>
     <string name="document_edge_edit_no_cursor">Tässä kentässä ei ole kohdistinta</string>
     <string name="keycombo_record_dialog_keys">Nauhoita Enter, Askelpalautin ja Esc</string>
+  <string name="confirm_delete">Poista</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Poistetaanko <xliff:g id="count" example="1">%d</xliff:g> kohde?</item>
+        <item quantity="other">Poistetaanko kaikki <xliff:g id="count" example="12">%d</xliff:g> kohdetta?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Poistetaanko <xliff:g id="count" example="1">%d</xliff:g> kohde?</item>
+        <item quantity="other">Poistetaanko <xliff:g id="count" example="3">%d</xliff:g> kohdetta?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Tämä kohde</string>
+  <string name="continuous_copy_check_item_and_below">Tämä kohde ja kaikki sen alapuolella</string>
+  <string name="continuous_copy_check_same_type">Kaikki tämäntyyppiset kohteet</string>
+  <string name="continuous_copy_check_scope">Valintaruutu muuttaa</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Tallenna, <xliff:g id="count" example="1">%1$s</xliff:g> merkki</item>
+        <item quantity="other">Tallenna, <xliff:g id="count" example="1,234">%1$s</xliff:g> merkkiä</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g> valittu</string>
+  <string name="continuous_copy_started">Kopioidaan. Lopeta koskettamalla näyttöä.</string>
+  <string name="continuous_copy_stopped_selected">Kopiointi lopetettu, <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g> valittu</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Poistetaanko kaikki opitut sanat?</string>
+  <string name="shortcut_toggle_speech_dictionary">Laita puhesanakirja päälle tai pois päältä</string>
+  <string name="speech_dictionary_now_off">Puhesanakirja pois päältä</string>
+  <string name="speech_dictionary_now_on">Puhesanakirja päällä</string>
+  <string name="title_pref_selector_per_app">Muista lukuasetus kussakin sovelluksessa</string>
+  <string name="title_pref_speech_dictionary_on">Käytä puhesanakirjaa</string>
+  <string name="shortcut_zoom_in">Lähennä</string>
+  <string name="shortcut_zoom_out">Loitonna</string>
 </resources>

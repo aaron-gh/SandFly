@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">გაუქმდეს ცვლილებები?</string>
     <string name="script_code_discard">გაუქმება</string>
     <string name="script_code_keep_editing">რედაქტირების გაგრძელება</string>
+    <string name="script_clear_storage_confirm">წაიშალოს <xliff:g id="name">%1$s</xliff:g>-ის მიერ შენახული მონაცემები?</string>
+    <string name="script_share">გაზიარება</string>
+    <string name="script_share_failed">სკრიპტის გაზიარება ვერ მოხერხდა</string>
 </resources>

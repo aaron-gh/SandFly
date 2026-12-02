@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> විධාන</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> විධාන</item>
     </plurals>
+    <string name="command_add_quick_task">ඉක්මන් කාර්යයන් ඉංගිතයක් එක් කරන්න</string>
+    <string name="command_choose_quick_task">ඉක්මන් කාර්යයන් ඉංගිතය තෝරන්න</string>
+    <string name="command_no_quick_tasks">ඉක්මන් කාර්යයන් ඉංගිත නැත</string>
+    <string name="command_remove_quick_task">ඉක්මන් කාර්යයන් වෙතින් ඉවත් කරන්න</string>
 </resources>

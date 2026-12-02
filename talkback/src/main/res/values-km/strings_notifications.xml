@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">ដូចការនិយាយ</string>
     <string name="notification_stream_notification">កម្រិតសំឡេងជូនដំណឹង</string>
     <string name="notification_stream_alarm">កម្រិតសំឡេងម៉ោងរោទ៍</string>
+    <string name="notification_history_tile_label">ប្រវត្តិនៃការជូនដំណឹង</string>
 </resources>

@@ -168,4 +168,7 @@
     <string name="script_code_discard_title">Zahodit změny?</string>
     <string name="script_code_discard">Zahodit</string>
     <string name="script_code_keep_editing">Pokračovat v úpravách</string>
+    <string name="script_clear_storage_confirm">Smazat data uložená skriptem <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_share">Sdílet</string>
+    <string name="script_share_failed">Skript se nepodařilo sdílet</string>
 </resources>

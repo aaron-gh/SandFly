@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Sama kuin puheella</string>
     <string name="notification_stream_notification">Ilmoitusten äänenvoimakkuus</string>
     <string name="notification_stream_alarm">Herätyksen äänenvoimakkuus</string>
+    <string name="notification_history_tile_label">Ilmoitushistoria</string>
 </resources>

@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Gooi veranderinge weg?</string>
     <string name="script_code_discard">Gooi weg</string>
     <string name="script_code_keep_editing">Hou aan wysig</string>
+    <string name="script_clear_storage_confirm">Vee die data uit wat deur <xliff:g id="name">%1$s</xliff:g> gestoor is?</string>
+    <string name="script_share">Deel</string>
+    <string name="script_share_failed">Kon nie die skrip deel nie</string>
 </resources>

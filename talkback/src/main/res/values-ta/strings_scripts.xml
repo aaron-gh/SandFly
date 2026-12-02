@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">மாற்றங்களை நிராகரிக்கவா?</string>
     <string name="script_code_discard">நிராகரி</string>
     <string name="script_code_keep_editing">தொடர்ந்து திருத்து</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> சேமித்த தரவை நீக்கவா?</string>
+    <string name="script_share">பகிர்</string>
+    <string name="script_share_failed">ஸ்கிரிப்ட்டைப் பகிர முடியவில்லை</string>
 </resources>

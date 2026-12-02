@@ -3030,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Aparte effecten voor dit uitvoerapparaat</string>
     <string name="document_edge_edit_no_cursor">Geen cursor in dit veld</string>
     <string name="keycombo_record_dialog_keys">Enter, Backspace en Escape opnemen</string>
+  <string name="confirm_delete">Verwijderen</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> item verwijderen?</item>
+        <item quantity="other">Alle <xliff:g id="count" example="12">%d</xliff:g> items verwijderen?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> item verwijderen?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> items verwijderen?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Dit item</string>
+  <string name="continuous_copy_check_item_and_below">Dit item en alle items eronder</string>
+  <string name="continuous_copy_check_same_type">Alle items van dit type</string>
+  <string name="continuous_copy_check_scope">Selectievakje wijzigt</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Opslaan, <xliff:g id="count" example="1">%1$s</xliff:g> teken</item>
+        <item quantity="other">Opslaan, <xliff:g id="count" example="1,234">%1$s</xliff:g> tekens</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> van <xliff:g id="total" example="17">%2$d</xliff:g> geselecteerd</string>
+  <string name="continuous_copy_started">Kopiëren. Raak het scherm aan om te stoppen.</string>
+  <string name="continuous_copy_stopped_selected">Kopiëren gestopt, <xliff:g id="selected" example="15">%1$d</xliff:g> van <xliff:g id="total" example="17">%2$d</xliff:g> geselecteerd</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Alle geleerde woorden verwijderen?</string>
+  <string name="shortcut_toggle_speech_dictionary">Spraakwoordenboek aan- of uitzetten</string>
+  <string name="speech_dictionary_now_off">Spraakwoordenboek uit</string>
+  <string name="speech_dictionary_now_on">Spraakwoordenboek aan</string>
+  <string name="title_pref_selector_per_app">Leesinstelling per app onthouden</string>
+  <string name="title_pref_speech_dictionary_on">Spraakwoordenboek gebruiken</string>
+  <string name="shortcut_zoom_in">Inzoomen</string>
+  <string name="shortcut_zoom_out">Uitzoomen</string>
 </resources>

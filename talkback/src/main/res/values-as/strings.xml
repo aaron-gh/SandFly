@@ -3026,4 +3026,32 @@
     <string name="title_pref_speech_equalizer_output_separate">এই আউটপুটৰ বাবে পৃথক প্ৰভাৱ</string>
     <string name="document_edge_edit_no_cursor">এই ক্ষেত্ৰত কোনো কাৰ্ছৰ নাই</string>
     <string name="keycombo_record_dialog_keys">এণ্টাৰ, বেকস্পেচ আৰু এস্কেপ ৰেকৰ্ড কৰক</string>
+  <string name="confirm_delete">মচক</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> টা বস্তু মচিবনে?</item>
+        <item quantity="other">আটাইকেইটা <xliff:g id="count" example="12">%d</xliff:g> টা বস্তু মচিবনে?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> টা বস্তু মচিবনে?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> টা বস্তু মচিবনে?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">এই বস্তুটো</string>
+  <string name="continuous_copy_check_item_and_below">এই বস্তুটো আৰু তলৰ আটাইবোৰ</string>
+  <string name="continuous_copy_check_same_type">এই প্ৰকাৰৰ আটাইবোৰ বস্তু</string>
+  <string name="continuous_copy_check_scope">চ্চেক বাকচে সলনি কৰে</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">ছেভ কৰক, <xliff:g id="count" example="1">%1$s</xliff:g> টা বৰ্ণ</item>
+        <item quantity="other">ছেভ কৰক, <xliff:g id="count" example="1,234">%1$s</xliff:g> টা বৰ্ণ</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> টাৰ ভিতৰত <xliff:g id="selected" example="15">%1$d</xliff:g> টা বাছনি কৰা হৈছে</string>
+  <string name="continuous_copy_started">প্ৰতিলিপি কৰি থকা হৈছে। বন্ধ কৰিবলৈ স্ক্ৰীনখন স্পৰ্শ কৰক।</string>
+  <string name="continuous_copy_stopped_selected">প্ৰতিলিপি বন্ধ হ’ল, <xliff:g id="total" example="17">%2$d</xliff:g> টাৰ ভিতৰত <xliff:g id="selected" example="15">%1$d</xliff:g> টা বাছনি কৰা হৈছে</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">আটাইবোৰ শিকা শব্দ মচিবনে?</string>
+  <string name="shortcut_toggle_speech_dictionary">কথনৰ অভিধান অন অথবা অফ কৰক</string>
+  <string name="speech_dictionary_now_off">কথনৰ অভিধান অফ</string>
+  <string name="speech_dictionary_now_on">কথনৰ অভিধান অন</string>
+  <string name="title_pref_selector_per_app">প্ৰতিটো এপত পঢ়া নিয়ন্ত্ৰণ মনত ৰাখক</string>
+  <string name="title_pref_speech_dictionary_on">কথনৰ অভিধান ব্যৱহাৰ কৰক</string>
+  <string name="shortcut_zoom_in">জুম ইন কৰক</string>
+  <string name="shortcut_zoom_out">জুম আউট কৰক</string>
 </resources>

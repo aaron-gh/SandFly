@@ -430,4 +430,5 @@
     <string name="notification_stream_speech">Toks pat kaip kalbos</string>
     <string name="notification_stream_notification">Pranešimų garsumas</string>
     <string name="notification_stream_alarm">Žadintuvo garsumas</string>
+    <string name="notification_history_tile_label">Pranešimų istorija</string>
 </resources>

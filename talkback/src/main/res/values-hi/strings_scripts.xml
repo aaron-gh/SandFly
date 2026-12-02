@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">बदलाव खारिज करें?</string>
     <string name="script_code_discard">खारिज करें</string>
     <string name="script_code_keep_editing">बदलाव करना जारी रखें</string>
+    <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> का सेव किया गया डेटा मिटाएं?</string>
+    <string name="script_share">शेयर करें</string>
+    <string name="script_share_failed">स्क्रिप्ट शेयर नहीं की जा सकी</string>
 </resources>

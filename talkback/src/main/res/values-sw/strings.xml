@@ -3029,4 +3029,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Madoido tofauti kwa kifaa hiki</string>
     <string name="document_edge_edit_no_cursor">Hakuna kiteuzi katika sehemu hii</string>
     <string name="keycombo_record_dialog_keys">Rekodi Enter, Backspace na Esc</string>
+  <string name="confirm_delete">Futa</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Futa kipengee <xliff:g id="count" example="1">%d</xliff:g>?</item>
+        <item quantity="other">Futa vipengee vyote <xliff:g id="count" example="12">%d</xliff:g>?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Futa kipengee <xliff:g id="count" example="1">%d</xliff:g>?</item>
+        <item quantity="other">Futa vipengee <xliff:g id="count" example="3">%d</xliff:g>?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Kipengee hiki</string>
+  <string name="continuous_copy_check_item_and_below">Kipengee hiki na vyote vilivyo chini yake</string>
+  <string name="continuous_copy_check_same_type">Vipengee vyote vya aina hii</string>
+  <string name="continuous_copy_check_scope">Kisanduku cha kuteua hubadilisha</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Hifadhi, herufi <xliff:g id="count" example="1">%1$s</xliff:g></item>
+        <item quantity="other">Hifadhi, herufi <xliff:g id="count" example="1,234">%1$s</xliff:g></item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> kati ya <xliff:g id="total" example="17">%2$d</xliff:g> vimechaguliwa</string>
+  <string name="continuous_copy_started">Inanakili. Gusa skrini ili kusimamisha.</string>
+  <string name="continuous_copy_stopped_selected">Kunakili kumesimamishwa, <xliff:g id="selected" example="15">%1$d</xliff:g> kati ya <xliff:g id="total" example="17">%2$d</xliff:g> vimechaguliwa</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Futa maneno yote yaliyojifunzwa?</string>
+  <string name="shortcut_toggle_speech_dictionary">Washa au zima kamusi ya usemi</string>
+  <string name="speech_dictionary_now_off">Kamusi ya usemi imezimwa</string>
+  <string name="speech_dictionary_now_on">Kamusi ya usemi imewashwa</string>
+  <string name="title_pref_selector_per_app">Kumbuka kidhibiti cha kusoma katika kila programu</string>
+  <string name="title_pref_speech_dictionary_on">Tumia kamusi ya usemi</string>
+  <string name="shortcut_zoom_in">Kuza</string>
+  <string name="shortcut_zoom_out">Punguza</string>
 </resources>

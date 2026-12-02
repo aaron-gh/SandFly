@@ -95,4 +95,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> käsk</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> käsku</item>
     </plurals>
+    <string name="command_add_quick_task">Lisa kiirtoimingute liigutus</string>
+    <string name="command_choose_quick_task">Valige kiirtoimingute liigutus</string>
+    <string name="command_no_quick_tasks">Kiirtoimingute liigutusi pole</string>
+    <string name="command_remove_quick_task">Eemalda kiirtoimingutest</string>
 </resources>

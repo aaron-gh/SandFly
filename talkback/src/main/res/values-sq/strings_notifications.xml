@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Njëlloj si ligjërimi</string>
     <string name="notification_stream_notification">Volumi i njoftimeve</string>
     <string name="notification_stream_alarm">Volumi i alarmit</string>
+    <string name="notification_history_tile_label">Historia e njoftimeve</string>
 </resources>

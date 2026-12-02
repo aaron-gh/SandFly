@@ -411,4 +411,5 @@
     <string name="notification_stream_speech">与语音相同</string>
     <string name="notification_stream_notification">通知音量</string>
     <string name="notification_stream_alarm">闹钟音量</string>
+    <string name="notification_history_tile_label">通知历史记录</string>
 </resources>

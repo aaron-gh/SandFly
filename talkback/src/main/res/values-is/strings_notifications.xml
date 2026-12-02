@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Sama og fyrir tal</string>
     <string name="notification_stream_notification">Hljóðstyrkur tilkynninga</string>
     <string name="notification_stream_alarm">Hljóðstyrkur vekjara</string>
+    <string name="notification_history_tile_label">Tilkynningasaga</string>
 </resources>

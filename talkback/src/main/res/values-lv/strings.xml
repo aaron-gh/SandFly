@@ -3024,4 +3024,35 @@
     <string name="title_pref_speech_equalizer_output_separate">Atsevišķi efekti šai izvadei</string>
     <string name="document_edge_edit_no_cursor">Šajā laukā nav kursora</string>
     <string name="keycombo_record_dialog_keys">Ierakstīt ievadīšanas, atkāpšanās un Esc taustiņu</string>
+  <string name="confirm_delete">Dzēst</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="zero">Vai dzēst visus <xliff:g id="count" example="12">%d</xliff:g> vienumus?</item>
+        <item quantity="one">Vai dzēst <xliff:g id="count" example="1">%d</xliff:g> vienumu?</item>
+        <item quantity="other">Vai dzēst visus <xliff:g id="count" example="12">%d</xliff:g> vienumus?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="zero">Vai dzēst <xliff:g id="count" example="3">%d</xliff:g> vienumus?</item>
+        <item quantity="one">Vai dzēst <xliff:g id="count" example="1">%d</xliff:g> vienumu?</item>
+        <item quantity="other">Vai dzēst <xliff:g id="count" example="3">%d</xliff:g> vienumus?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Šis vienums</string>
+  <string name="continuous_copy_check_item_and_below">Šis vienums un visi zem tā</string>
+  <string name="continuous_copy_check_same_type">Visi šāda veida vienumi</string>
+  <string name="continuous_copy_check_scope">Izvēles rūtiņa maina</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="zero">Saglabāt, <xliff:g id="count" example="1,234">%1$s</xliff:g> rakstzīmes</item>
+        <item quantity="one">Saglabāt, <xliff:g id="count" example="1">%1$s</xliff:g> rakstzīme</item>
+        <item quantity="other">Saglabāt, <xliff:g id="count" example="1,234">%1$s</xliff:g> rakstzīmes</item>
+    </plurals>
+  <string name="continuous_copy_selected">Atlasīti <xliff:g id="selected" example="15">%1$d</xliff:g> no <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Notiek kopēšana. Lai apturētu, pieskarieties ekrānam.</string>
+  <string name="continuous_copy_stopped_selected">Kopēšana apturēta, atlasīti <xliff:g id="selected" example="15">%1$d</xliff:g> no <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Vai dzēst visus apgūtos vārdus?</string>
+  <string name="shortcut_toggle_speech_dictionary">Ieslēgt vai izslēgt runas vārdnīcu</string>
+  <string name="speech_dictionary_now_off">Runas vārdnīca: izslēgta</string>
+  <string name="speech_dictionary_now_on">Runas vārdnīca: ieslēgta</string>
+  <string name="title_pref_selector_per_app">Atcerēties lasīšanas vadīklu katrā lietotnē</string>
+  <string name="title_pref_speech_dictionary_on">Izmantot runas vārdnīcu</string>
+  <string name="shortcut_zoom_in">Tuvināt</string>
+  <string name="shortcut_zoom_out">Tālināt</string>
 </resources>

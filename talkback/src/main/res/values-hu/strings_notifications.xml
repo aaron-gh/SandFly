@@ -412,4 +412,5 @@
     <string name="notification_stream_speech">Ugyanaz, mint a beszédé</string>
     <string name="notification_stream_notification">Értesítés hangereje</string>
     <string name="notification_stream_alarm">Ébresztő hangereje</string>
+    <string name="notification_history_tile_label">Értesítési előzmények</string>
 </resources>

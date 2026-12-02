@@ -181,4 +181,7 @@
     <string name="script_code_discard_title">Scartare le modifiche?</string>
     <string name="script_code_discard">Scarta</string>
     <string name="script_code_keep_editing">Continua a modificare</string>
+    <string name="script_clear_storage_confirm">Eliminare i dati memorizzati da <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_share">Condividi</string>
+    <string name="script_share_failed">Impossibile condividere lo script</string>
 </resources>
