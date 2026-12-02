@@ -1908,6 +1908,8 @@
 
     <!-- Label for the default focus delay, 0.2 seconds. [CHAR LIMIT=NONE]-->
     <string name="value_focus_delay_150ms_default">0.15 秒（默认）</string>
+    <string name="value_focus_delay_50ms">0.05 秒</string>
+    <string name="value_focus_delay_100ms_default">0.1 秒（默认）</string>
 
     <!-- Label for a focus delay of 0.3 seconds, which isn't the default. [CHAR LIMIT=NONE]-->
     <string name="value_focus_delay_300ms">0.3 秒</string>

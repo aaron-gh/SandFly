@@ -1673,6 +1673,8 @@
     <string name="title_pref_low_latency_audio">ສຽງທີ່ມີເວລາຕອບສະໜອງຕໍ່າ</string>
     <string name="summary_pref_low_latency_audio">ຫຼິ້ນສຽງ ແລະ ສຽງເວົ້າຂອງ SandFly ຜ່ານເສັ້ນທາງສຽງທີ່ໄວທີ່ສຸດຂອງໂທລະສັບ ເພື່ອໃຫ້ທ່ານໄດ້ຍິນໄວຂຶ້ນ. ປິດໄວ້ຫາກສຽງເວົ້າ ຫຼື ສຽງຂາດໆ ຫຼື ຜິດປົກກະຕິ.</string>
     <string name="value_focus_delay_150ms_default">0.15 ວິນາທີ (ຄ່າເລີ່ມຕົ້ນ)</string>
+    <string name="value_focus_delay_50ms">0.05 ວິນາທີ</string>
+    <string name="value_focus_delay_100ms_default">0.1 ວິນາທີ (ຄ່າເລີ່ມຕົ້ນ)</string>
     <string name="value_focus_delay_300ms">0.3 ວິນາທີ</string>
     <string name="title_pref_lift_to_activate">ຍົກເພື່ອເປີດໃຊ້</string>
     <string name="summary_support_change_lift_to_activate">ປ່ຽນບ່ອນທີ່ການຍົກນິ້ວມືຂອງທ່ານເປີດໃຊ້ລາຍການ</string>

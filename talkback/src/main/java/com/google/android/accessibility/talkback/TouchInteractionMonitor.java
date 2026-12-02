@@ -116,6 +116,7 @@ import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker;
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.Edge;
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge;
 import com.google.android.accessibility.talkback.gesture.AppGestures;
+import com.google.android.accessibility.talkback.gesture.ExploredTapDoubleTap;
 import com.google.android.accessibility.talkback.gesture.GestureController;
 import com.google.android.accessibility.talkback.gesture.GestureLog;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
@@ -458,6 +459,22 @@ public class TouchInteractionMonitor
   // Whether touch exploration was requested after the last finger lifted, and Android has not
   // changed the touch state since.
   private boolean liftedExplorationRequested;
+
+  /**
+   * Whether the Focus delay timer, set shorter than a tap, started the touch exploration of this
+   * touch, so that a short touch can be the first tap of a double tap. See {@link
+   * ExploredTapDoubleTap}.
+   */
+  private boolean exploredByShortDelay;
+
+  private final ExploredTapDoubleTap exploredTapDoubleTap = new ExploredTapDoubleTap();
+
+  // Where the first finger of this touch went down.
+  private float touchDownX;
+  private float touchDownY;
+
+  private final float tapSlopPx;
+  private final float doubleTapSlopPx;
   private @Nullable AccessibilityNodeInfoCompat lastExploredNode;
   // The bounds of lastExploredNode, within which the finger moves without lookups, if it has no
   // children and the keyboard hasn't changed since it was found.
@@ -643,6 +660,10 @@ public class TouchInteractionMonitor
     int touchSlop =
         ViewConfiguration.get(context).getScaledTouchSlop()
             * context.getResources().getInteger(R.integer.config_slop_default_multiplier);
+    tapSlopPx = touchSlop;
+    doubleTapSlopPx =
+        ViewConfiguration.get(context).getScaledDoubleTapSlop()
+            * FeatureFlagReader.gestureDoubleTapSlopMultiplier(service);
     int passthroughSlopMultiplier =
         context.getResources().getInteger(R.integer.config_passthrough_slop_multiplier);
     passthroughTotalSlop = passthroughSlopMultiplier * touchSlop;
@@ -706,12 +727,12 @@ public class TouchInteractionMonitor
             - 50;
     LogUtils.v(LOG_TAG, "IME Touch explore time out value:%d", typingFocusUserIntentTimeout);
     touchFocusUserIntentTimeout =
-        SharedPreferencesUtils.getIntFromStringPref(
+        appliedTouchFocusDelay(
+            SharedPreferencesUtils.getIntFromStringPref(
                 prefs,
                 context.getResources(),
                 R.string.pref_touch_focus_time_out_key,
-                R.string.pref_touch_focus_time_out_default)
-            - 50;
+                R.string.pref_touch_focus_time_out_default));
 
     LogUtils.v(LOG_TAG, "Non IME Touch focus time out value:%d", touchFocusUserIntentTimeout);
     updateMultiTapTimeout(prefs);
@@ -1006,12 +1027,12 @@ public class TouchInteractionMonitor
                   - 50;
         } else if (context.getString(R.string.pref_touch_focus_time_out_key).equals(key)) {
           touchFocusUserIntentTimeout =
-              SharedPreferencesUtils.getIntFromStringPref(
+              appliedTouchFocusDelay(
+                  SharedPreferencesUtils.getIntFromStringPref(
                       prefs,
                       context.getResources(),
                       R.string.pref_touch_focus_time_out_key,
-                      R.string.pref_touch_focus_time_out_default)
-                  - 50;
+                      R.string.pref_touch_focus_time_out_default));
         } else if (context.getString(R.string.pref_multi_tap_timeout_key).equals(key)
             || context.getString(R.string.pref_swipe_hold_time_key).equals(key)
             || context.getString(R.string.pref_tap_hold_time_key).equals(key)
@@ -1080,6 +1101,9 @@ public class TouchInteractionMonitor
     }
     if (event.getActionMasked() == ACTION_DOWN) {
       touchDownTimeMs = event.getDownTime();
+      touchDownX = event.getX(0);
+      touchDownY = event.getY(0);
+      exploredByShortDelay = false;
     }
     if (event.getActionMasked() == ACTION_DOWN || event.getActionMasked() == ACTION_MOVE) {
       lastFingerX = event.getX(0);
@@ -1219,6 +1243,9 @@ public class TouchInteractionMonitor
     if (handleTapToActivate(event)) {
       return;
     }
+    if (handleExploredTapDoubleTap(event)) {
+      return;
+    }
     if (shouldPerformGestureDetection()) {
       if (waitFirstMotionEvent && event.getActionMasked() == ACTION_POINTER_DOWN) {
         // The split-typing gesture expect no action-down when re-entering the touch exploration
@@ -1261,6 +1288,16 @@ public class TouchInteractionMonitor
           requestTouchExplorationDelayed.cancel();
         }
         requestTouchExplorationDelayed.post(event.getEventTime());
+        if (exploredTapDoubleTap.onDown(
+            event.getEventTime(),
+            event.getX(0),
+            event.getY(0),
+            GestureConfiguration.getMultiTapTimeoutMs(),
+            doubleTapSlopPx)) {
+          // The second tap of a double tap whose first tap was explored: it is explored only once
+          // it can no longer be a tap.
+          requestTouchExplorationDelayed.extendTo((int) maxTapMs() + LONG_TAP_EXPLORE_MARGIN_MS);
+        }
         twoFingerWait = null;
       }
       case ACTION_MOVE -> {
@@ -1454,6 +1491,17 @@ public class TouchInteractionMonitor
     liftedExplorationRequested = false;
     checkTouchExplorerKeepsFingers(state);
     if (state == STATE_CLEAR && this.state != STATE_CLEAR) {
+      if (exploredByShortDelay
+          && (this.state == STATE_TOUCH_EXPLORING || previousState == STATE_TOUCH_EXPLORING)) {
+        // Touch exploration ends when the finger lifts, so the interaction's end is the lift.
+        exploredTapDoubleTap.onExploredTouchEnded(
+            touchDownTimeMs,
+            SystemClock.uptimeMillis(),
+            touchDownX,
+            touchDownY,
+            maxTapMs() + EXPLORED_TAP_END_MARGIN_MS);
+      }
+      exploredByShortDelay = false;
       // The interaction has ended, so taps in a corner waiting for the next tap end now, in the
       // state they were made in, rather than at their timeout in CLEAR.
       onCornerTapResult(cornerTapTracker.resolveNow());
@@ -2150,6 +2198,50 @@ public class TouchInteractionMonitor
    * that lifts the finger, which no gesture matcher may see, so that a tap right after it is
    * another tap instead of a double tap.
    */
+  /**
+   * Completes a double tap on the lift of a second tap after an explored first tap, see {@link
+   * ExploredTapDoubleTap}. Returns whether it did.
+   */
+  private boolean handleExploredTapDoubleTap(MotionEvent event) {
+    int action = event.getActionMasked();
+    if (action == ACTION_POINTER_DOWN) {
+      exploredTapDoubleTap.reset();
+      return false;
+    }
+    if (action != MotionEvent.ACTION_UP
+        || state != STATE_TOUCH_INTERACTING
+        || gestureStarted
+        || !exploredTapDoubleTap.onUp(
+            event.getEventTime(), event.getX(0), event.getY(0), maxTapMs(), tapSlopPx)) {
+      return false;
+    }
+    if (GestureLog.getEnabled()) {
+      Log.d(DEBUG_GESTURE_TAG, "Double tap after an explored tap");
+    }
+    keepMonitorTouchExplore = false;
+    requestTouchExplorationDelayed.cancel();
+    gestureDetector.clear();
+    service.onGestureDetectionStarted();
+    onGestureCompleted(
+        new AccessibilityGestureEvent(
+            AccessibilityService.GESTURE_DOUBLE_TAP, displayId, new ArrayList<MotionEvent>()));
+    return true;
+  }
+
+  /** The longest a one-finger tap may stay down. */
+  private long maxTapMs() {
+    return Math.max(systemTapTimeoutMs, GestureConfiguration.getLongOneFingerTapTimeMs());
+  }
+
+  /**
+   * The Focus delay that applies for the stored setting {@code stored}: up to 0.3 seconds, 50 ms
+   * less, as TalkBack stores it; from 0.5 seconds, as stored.
+   */
+  @VisibleForTesting
+  static int appliedTouchFocusDelay(int stored) {
+    return stored <= 300 ? stored - 50 : stored;
+  }
+
   private boolean handleTapToActivate(MotionEvent event) {
     if (!tapToActivateTracker.onMotionEvent(event, (x, y) -> true)
         || state != STATE_TOUCH_INTERACTING
@@ -3508,6 +3600,12 @@ public class TouchInteractionMonitor
   /** How long after the Longest one-finger tap time touch exploration of a held finger starts. */
   private static final int LONG_TAP_EXPLORE_MARGIN_MS = 20;
 
+  // The touch exploration of a tap ends a little after the lift, when this thread hears of it.
+  private static final int EXPLORED_TAP_END_MARGIN_MS = 50;
+
+  // The Focus delay that TalkBack applies at its shortest. Shorter ones explore taps.
+  private static final int SHORTEST_TAP_SAFE_FOCUS_DELAY_MS = 100;
+
   /**
    * How long before Android ends the touch interaction of a tap its touch exploration is requested
    * at the latest, so that the request reaches Android before then.
@@ -3579,7 +3677,7 @@ public class TouchInteractionMonitor
       } else if (postTimerClass == PostTimerClass.NON_IME) {
         timerAction =
             switch (touchFocusUserIntentTimeout) {
-              case 100 -> TOUCH_EXPLORE_DELAY_100;
+              case 50, 100 -> TOUCH_EXPLORE_DELAY_100;
               case 150 -> TOUCH_EXPLORE_DELAY_150;
               case 200 -> TOUCH_EXPLORE_DELAY_200;
               case 250 -> TOUCH_EXPLORE_DELAY_250;
@@ -3626,6 +3724,9 @@ public class TouchInteractionMonitor
       if (timerAction != null) {
         primesController.recordDuration(timerAction, startTime, SystemClock.uptimeMillis());
       }
+      exploredByShortDelay =
+          postTimerClass == PostTimerClass.NON_IME
+              && touchFocusUserIntentTimeout < SHORTEST_TAP_SAFE_FOCUS_DELAY_MS;
       requestTouchExploration("RequestTouchExplorationDelayed");
       int savedTimeMs = (int) (SystemClock.uptimeMillis() - baseTime);
       if (savedTimeMs > 0) {

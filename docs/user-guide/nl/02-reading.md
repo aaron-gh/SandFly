@@ -16,7 +16,7 @@ Een item kan een knop zijn, een regel tekst, een lijstrij, een afbeelding of iet
 
 Raak het scherm aan en beweeg je vinger. SandFly focust en leest het item onder je vinger voor. Wanneer je vinger over een leeg deel van het scherm beweegt, speelt SandFly een geluid.
 
-SandFly wacht een korte tijd na het aanraken van het scherm, om een gebaar van een aanraking te onderscheiden, voordat het het item onder je vinger focust. Om deze wachttijd te veranderen, ga naar **Aanraking** > **Focusvertraging**. De standaardwaarde is 0,15 seconden. Aanraakinstellingen worden beschreven in [](#touch).
+SandFly wacht een korte tijd na het aanraken van het scherm, om een gebaar van een aanraking te onderscheiden, voordat het het item onder je vinger focust. Om deze wachttijd te veranderen, ga naar **Aanraking** > **Focusvertraging**. De standaardwaarde is 0,1 seconde. Aanraakinstellingen worden beschreven in [](#touch).
 
 - Tussen de pictogrammen van het startscherm aanraken leest de pagina niet voor, zoals "Startscherm 1 van 2". Swipen bereikt dit nog wel.
 - Een scherm-in-scherm-venster, zoals een video die over het startscherm speelt, is één item, genoemd naar de app en "scherm in scherm". De bedieningselementen in het venster zijn acties van dat item. Aanraking bereikt elke bediening nog wel.

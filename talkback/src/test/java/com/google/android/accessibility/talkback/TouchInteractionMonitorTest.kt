@@ -1154,4 +1154,12 @@ class TouchInteractionMonitorTest {
 
     assertEquals(0, service.tapsToType)
   }
+
+  @Test
+  fun focusDelayApplied_isFiftyMsLessUpTo300_andAsStoredAbove() {
+    assertEquals(50, TouchInteractionMonitor.appliedTouchFocusDelay(100))
+    assertEquals(100, TouchInteractionMonitor.appliedTouchFocusDelay(150))
+    assertEquals(250, TouchInteractionMonitor.appliedTouchFocusDelay(300))
+    assertEquals(500, TouchInteractionMonitor.appliedTouchFocusDelay(500))
+  }
 }

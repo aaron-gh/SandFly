@@ -633,6 +633,8 @@
   <string name="value_typing_long_press_3000ms">3 sekundy (výchozí)</string>
   <string name="value_typing_long_press_5000ms">5 sekund</string>
   <string name="value_touch_explore_time_out_150ms">0,15 sekundy</string>
+  <string name="value_focus_delay_50ms">0,05 sekundy</string>
+  <string name="value_focus_delay_100ms_default">0,1 sekundy (výchozí)</string>
   <string name="value_touch_explore_time_out_200ms">0,2 sekundy</string>
   <string name="value_touch_explore_time_out_250ms">0,25 sekundy</string>
   <string name="value_touch_explore_time_out_300ms">0,3 sekundy (výchozí)</string>
