@@ -598,7 +598,7 @@ For the commands and menus, see the user guide chapter [Commands and menus](docs
 
 ### Commands screen
 
-**Commands**, in the main settings, lists every command in categories, such as **Navigation**, **Reading**, **Text editing** and **System actions**. Each command lists the gestures, the arrow keys of arrow key navigation, the braille cells and the keyboard shortcut that run it, and you assign them from there. A gesture that already runs another command moves to the new command after you choose **Replace**. The same categories are used in the list of commands for a gesture, in the SandFly menu settings, in custom menus, edge menus, macros, voice commands and braille commands. The list holds only the commands that the device supports.
+**Commands**, in the main settings, lists every command in categories, such as **Navigation**, **Reading**, **Text editing** and **System actions**. Each command lists the gestures, the gestures of Quick Tasks, the arrow keys of arrow key navigation, the braille cells and the keyboard shortcut that run it, and you assign them from there. A gesture that already runs another command moves to the new command after you choose **Replace**. The same categories are used in the list of commands for a gesture, in the SandFly menu settings, in custom menus, edge menus, macros, voice commands and braille commands. The list holds only the commands that the device supports.
 
 **Search commands**, at the top of the screen, lists the commands of every category whose names have the words typed. The screen of each command also has **Perform gesture**, which assigns the next gesture made, **Run command**, which closes SandFly settings and runs the command in the app shown before, and **Add to SandFly menu** or **Remove from SandFly menu**.
 
@@ -763,6 +763,8 @@ With **After the letter, no delay** and **Instead of the letter**, SandFly speak
 **Speech** > **Pronunciation** > **Symbol dictionary** replaces symbols and sequences of symbols, in speech and on a braille display, such as a period replaced by a space. An entry matches its exact text anywhere, including directly after a word, and applies after the speech dictionary. An empty replacement removes the symbol. A symbol read alone, such as during navigation by character, is still spoken by its name. Up to 500 entries.
 
 Both dictionaries have **Import from file** and **Export to file**. See the [item file reference](docs/reference/item-files.md).
+
+**Speech** > **Pronunciation** > **Use speech dictionary**, on by default, turns the entries of the speech dictionary off without removing them. The **Turn speech dictionary on or off** command, in the **Speech** category, turns it on or off and announces "Speech dictionary on" or "Speech dictionary off". The symbol dictionary still applies while it is off.
 
 ### Line breaks read as spaces
 
@@ -2007,7 +2009,7 @@ The **Choose settings profile** command opens a menu with **No settings profile*
 
 A profile can hold the main, braille keyboard and braille display settings, including gestures, keyboard shortcuts, gesture profiles and the gesture profile in use. API keys, the SandFly Pro license, the time of the last update check, installed scripts and their settings, sound theme drafts, and the state of the phone, such as which tutorials and dialogs were shown, aren't in profiles. **Export settings** saves the settings without profiles, and the profiles beside them. **Import settings** replaces the settings, adds the profiles in the file, and applies the profiles in use again. Profiles made before profiles held only their changes become profiles of the settings in which they differ from the profile that was in use.
 
-**Settings profiles** > **BlackBerry mode** makes SandFly work similarly to the BlackBerry 10 Screen Reader. Turning it on opens **Turn on BlackBerry mode?** first. It makes and uses a **BlackBerry mode** profile that sets **BlackBerry gestures**, the **BlackBerry keymap** on keyboard phones, the **BlackBerry** sound theme, and fewer announcements. **Turn BlackBerry mode on or off** and **Quick Tasks** are commands in the **SandFly** category. While Quick Tasks with a two-finger swipe are on, SandFly takes two-finger swipes, also with **Handle two-finger swipes in SandFly** off.
+**Settings profiles** > **BlackBerry mode** makes SandFly work similarly to the BlackBerry 10 Screen Reader. Turning it on opens **Turn on BlackBerry mode?** first. It makes and uses a **BlackBerry mode** profile that sets **BlackBerry gestures**, the **BlackBerry keymap** on keyboard phones, the **BlackBerry** sound theme, and fewer announcements. **Turn BlackBerry mode on or off** and **Quick Tasks** are commands in the **SandFly** category. While Quick Tasks with a two-finger swipe are on, SandFly takes two-finger swipes, also with **Handle two-finger swipes in SandFly** off. **Gestures** > **Quick Tasks** lists the two-finger swipes and the **2 finger angle** gestures also with that setting off.
 
 ## Updates and installation
 

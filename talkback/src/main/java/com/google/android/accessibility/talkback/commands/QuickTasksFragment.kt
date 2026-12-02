@@ -28,8 +28,9 @@ import com.google.android.accessibility.talkback.preference.base.GestureListPref
 
 /**
  * Gestures > Quick Tasks: the command each gesture runs while Quick Tasks are on, in the categories
- * of the Gestures screen. A gesture that isn't one of them ends Quick Tasks and runs its own
- * command.
+ * of the Gestures screen, with the two-finger swipes and 2 finger angle gestures also while
+ * two-finger swipes scroll in the app. A gesture that isn't one of them ends Quick Tasks and runs
+ * its own command.
  */
 class QuickTasksFragment : NotificationCodeFragment(R.string.shortcut_quick_tasks) {
 
@@ -39,7 +40,7 @@ class QuickTasksFragment : NotificationCodeFragment(R.string.shortcut_quick_task
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     preferenceManager.setStorageDeviceProtected()
     // Read from the Gestures screen, which the screen built in code then replaces.
-    categories = readGestureCategories(this)
+    categories = readQuickTaskCategories(this)
     super.onCreatePreferences(savedInstanceState, rootKey)
   }
 
@@ -50,15 +51,7 @@ class QuickTasksFragment : NotificationCodeFragment(R.string.shortcut_quick_task
         rebuild()
       }
     }
-    // Back taps, the shake and fingerprint gestures don't come as gestures, which Quick Tasks take.
-    val left =
-      setOf(
-        getString(R.string.pref_category_back_tap_key),
-        getString(R.string.pref_category_shake_key),
-        getString(R.string.pref_category_fingerprint_touch_shortcuts_key),
-      )
     for (category in categories) {
-      if (category.key in left) continue
       addCategory(screen, category)
     }
     collapseCategories()

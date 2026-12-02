@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.speechdictionary
 import android.content.Context
 import android.content.SharedPreferences
 import android.text.SpannableStringBuilder
+import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.notifications.Replacement
 import com.google.android.accessibility.utils.output.SpeechCleanupUtils
 import com.google.android.accessibility.utils.output.SpeechControllerImpl
@@ -80,11 +81,14 @@ object SpeechDictionary {
     appliesInOwnWindows = now
   }
 
-  /** Reads the entries from [prefs], and applies them to speech while there are any. */
+  /**
+   * Reads the entries from [prefs], and applies them to speech while there are any and Use speech
+   * dictionary is on.
+   */
   @JvmStatic
   fun load(context: Context, prefs: SharedPreferences) {
     ownPackage = context.packageName
-    entries = read(prefs)
+    entries = if (isOn(context, prefs)) read(prefs) else emptyList()
     replacedCharacters.clear()
     val empty = entries.isEmpty() && SymbolDictionary.isEmpty
     SpeechControllerImpl.setDictionaryFilter(
@@ -97,6 +101,26 @@ object SpeechDictionary {
 
   @JvmStatic
   fun read(prefs: SharedPreferences): List<DictionaryEntry> = fromJson(prefs.getString(KEY, null))
+
+  /** Returns whether Use speech dictionary is on. */
+  @JvmStatic
+  fun isOn(context: Context, prefs: SharedPreferences): Boolean =
+    prefs.getBoolean(
+      context.getString(R.string.pref_speech_dictionary_on_key),
+      context.resources.getBoolean(R.bool.pref_speech_dictionary_on_default),
+    )
+
+  /**
+   * Turns Use speech dictionary off, or on again, for the Turn speech dictionary on or off command,
+   * and applies it to speech at once. Returns whether it is now on.
+   */
+  @JvmStatic
+  fun toggle(context: Context, prefs: SharedPreferences): Boolean {
+    val on = !isOn(context, prefs)
+    prefs.edit().putBoolean(context.getString(R.string.pref_speech_dictionary_on_key), on).apply()
+    load(context, prefs)
+    return on
+  }
 
   fun write(prefs: SharedPreferences, list: List<DictionaryEntry>) {
     prefs.edit().putString(KEY, toJson(list)).apply()
