@@ -2665,7 +2665,9 @@ public class TouchInteractionMonitor
    * Returns the root of Gboard's window if it is the topmost window at {@code x}, {@code y} and
    * SandFly explores it itself, or null. Fetching the root waits for the keyboard's app, so an
    * input method window found to be explored by Android's touch exploration, as Gboard 18.8 and
-   * later and other keyboards are, isn't fetched again until the windows change.
+   * later and other keyboards are, isn't fetched again until the windows change. A root the
+   * keyboard didn't send in time is fetched again on the next touch, since a busy Gboard before
+   * 18.8 would otherwise lose SandFly's exploration of its popup until the windows change.
    */
   private @Nullable AccessibilityNodeInfoCompat gboardRootAt(float x, float y) {
     @Nullable AccessibilityWindowInfo window =
@@ -2675,7 +2677,14 @@ public class TouchInteractionMonitor
         || window.getId() == imeWindowExploredByAndroid) {
       return null;
     }
-    @Nullable AccessibilityNodeInfoCompat root = KeyboardExploration.gboardRootOf(window);
+    @Nullable AccessibilityNodeInfo windowRoot = window.getRoot();
+    if (windowRoot == null) {
+      return null;
+    }
+    @Nullable AccessibilityNodeInfoCompat root =
+        KeyboardExploration.isGboardPackage(windowRoot.getPackageName())
+            ? AccessibilityNodeInfoCompat.wrap(windowRoot)
+            : null;
     if (root != null && KeyboardExploration.usesTouchExploration(service, root.getPackageName())) {
       // Gboard 18.8 and later get Android's touch exploration, as other keyboards do: their hover
       // events select the characters of the popup, report them, and play the keyboard's own key
