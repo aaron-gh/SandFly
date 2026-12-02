@@ -14,7 +14,7 @@ Standaard focust het aanraken van een item dit en leest SandFly het voor, en act
 
 #### Tik 1 keer om te activeren {#touch-single-tap}
 
-Met **Aanraking** > **Tik 1 keer om te activeren** aan, voert een enkele tik op of vlak bij het gefocuste item het dubbeltikcommando uit, en doet een dubbeltik niets. Een tweede tik binnen **Tijd tussen tikken met één vinger** na de eerste doet niets, zodat een dubbeltik uit gewoonte het commando één keer uitvoert. Een tik ergens anders wordt voorgelezen zodra de vinger loslaat, zonder op een tweede tik te wachten. Dit staat standaard uit. Dit heeft verkennen via aanraking nodig, en staat niet op tv's.
+Met **Aanraking** > **Tik 1 keer om te activeren** aan, voert een enkele tik op of vlak bij het gefocuste item het dubbeltikcommando uit, en doet een dubbeltik niets. Een vinger die daar zo lang als de lang-indruktijd van Android stil blijft, voert het commando van dubbeltikken en vasthouden uit. Een tweede tik binnen **Tijd tussen tikken met één vinger** na de eerste doet niets, zodat een dubbeltik uit gewoonte het commando één keer uitvoert. Een tik ergens anders wordt voorgelezen zodra de vinger loslaat, zonder op een tweede tik te wachten. Dit staat standaard uit. Dit heeft verkennen via aanraking nodig, en staat niet op tv's.
 
 - **Afstand voor enkele tik**: hoe ver van het gefocuste item een tik nog telt: **Op het item**, 0,5 cm, 1 cm, 1,5 cm of 2 cm. De standaardwaarde is 0,5 cm. Rond een item dat meer dan de helft van het scherm beslaat, tellen alleen tikken op het item.
 - **Enkele tik alleen binnen de tijd tussen tikken**: een tik telt alleen binnen **Tijd tussen tikken met één vinger** na de aanraking ervoor; een latere tik focust het item onder de vinger. Dit staat standaard uit.

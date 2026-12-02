@@ -494,6 +494,10 @@ public class TouchInteractionMonitor
   // Single-tap to activate drops double taps.
   private boolean completingSingleTap;
 
+  // Runs the double-tap-and-hold command for a finger held still in the single-tap zone for
+  // Android's long-press time.
+  private final Runnable singleTapHold = this::onSingleTapHold;
+
   // Where the first finger of this touch went down.
   private float touchDownX;
   private float touchDownY;
@@ -1330,9 +1334,12 @@ public class TouchInteractionMonitor
         requestTouchExplorationDelayed.post(event.getEventTime());
         singleTapCandidate = isSingleTapCandidate(event);
         if (singleTapCandidate) {
-          // A tap here runs the double-tap command: it is explored only once it can no longer be
-          // a tap.
-          requestTouchExplorationDelayed.extendTo((int) maxTapMs() + LONG_TAP_EXPLORE_MARGIN_MS);
+          // A tap here runs the double-tap command, and a finger held still the double-tap-and-hold
+          // command: it is explored only once it moves or lifts as neither.
+          int longPressMs = ViewConfiguration.getLongPressTimeout();
+          requestTouchExplorationDelayed.extendTo(longPressMs + LONG_TAP_EXPLORE_MARGIN_MS);
+          mainHandler.removeCallbacks(singleTapHold);
+          mainHandler.postAtTime(singleTapHold, event.getDownTime() + longPressMs);
         } else if (exploredTapDoubleTap.onDown(
             event.getEventTime(),
             event.getX(0),
@@ -2287,19 +2294,41 @@ public class TouchInteractionMonitor
    */
   private boolean handleSingleTap(MotionEvent event) {
     int action = event.getActionMasked();
+    if (!singleTapCandidate) {
+      return false;
+    }
     if (action == ACTION_POINTER_DOWN) {
-      singleTapCandidate = false;
+      endSingleTapCandidate();
       return false;
     }
-    if (action != MotionEvent.ACTION_UP || !singleTapCandidate) {
+    if (action == ACTION_MOVE) {
+      if (Math.hypot(event.getX(0) - touchDownX, event.getY(0) - touchDownY) > tapSlopPx) {
+        // Neither a tap nor a hold: explored, or a swipe, as a touch elsewhere would be.
+        endSingleTapCandidate();
+        requestTouchExplorationDelayed.postAt(
+            event.getDownTime(),
+            Math.max(
+                touchFocusUserIntentTimeout,
+                GestureConfiguration.scaleSwipeStartThresholdMs(
+                        swipeStartWindowMs - SWIPE_START_MARGIN_MS)
+                    + SWIPE_START_MARGIN_MS));
+      }
       return false;
     }
-    singleTapCandidate = false;
-    if (state != STATE_TOUCH_INTERACTING
-        || gestureStarted
-        || event.getEventTime() - event.getDownTime() > maxTapMs()
-        || Math.hypot(event.getX(0) - touchDownX, event.getY(0) - touchDownY) > tapSlopPx) {
+    if (action != MotionEvent.ACTION_UP) {
       return false;
+    }
+    endSingleTapCandidate();
+    if (state != STATE_TOUCH_INTERACTING || gestureStarted) {
+      return false;
+    }
+    if (event.getEventTime() - event.getDownTime() > maxTapMs()) {
+      // Held longer than a tap, shorter than a long press: the touch is explored now it lifts.
+      keepMonitorTouchExplore = false;
+      requestTouchExplorationDelayed.cancel();
+      gestureDetector.clear();
+      requestTouchExploration("singleTapHeld");
+      return true;
     }
     keepMonitorTouchExplore = false;
     requestTouchExplorationDelayed.cancel();
@@ -2325,6 +2354,43 @@ public class TouchInteractionMonitor
       completingSingleTap = false;
     }
     return true;
+  }
+
+  private void endSingleTapCandidate() {
+    singleTapCandidate = false;
+    mainHandler.removeCallbacks(singleTapHold);
+  }
+
+  /**
+   * Runs the double-tap-and-hold command for a finger held still in the single-tap zone for
+   * Android's long-press time: a long click of the focused item that can go on as a drag.
+   */
+  private void onSingleTapHold() {
+    if (!singleTapCandidate
+        || !fingerDown
+        || state != STATE_TOUCH_INTERACTING
+        || gestureStarted
+        || Math.hypot(lastFingerX - touchDownX, lastFingerY - touchDownY) > tapSlopPx) {
+      return;
+    }
+    singleTapCandidate = false;
+    if (GestureLog.getEnabled()) {
+      Log.d(DEBUG_GESTURE_TAG, "Hold on the focused item");
+    }
+    keepMonitorTouchExplore = false;
+    requestTouchExplorationDelayed.cancel();
+    gestureDetector.clear();
+    service.onGestureDetectionStarted();
+    completingSingleTap = true;
+    try {
+      onGestureCompleted(
+          new AccessibilityGestureEvent(
+              AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD,
+              displayId,
+              new ArrayList<MotionEvent>()));
+    } finally {
+      completingSingleTap = false;
+    }
   }
 
   /**
