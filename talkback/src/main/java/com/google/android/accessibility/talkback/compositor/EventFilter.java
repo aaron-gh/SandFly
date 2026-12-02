@@ -50,6 +50,7 @@ import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.SettingsUtils;
 import com.google.android.accessibility.utils.TelegramChatCell;
+import com.google.android.accessibility.utils.TelegramReplyQuote;
 import com.google.android.accessibility.utils.WebInterfaceUtils;
 import com.google.android.accessibility.utils.WindowUtils;
 import com.google.android.accessibility.utils.input.TextEventInterpretation;
@@ -92,6 +93,12 @@ public class EventFilter {
   private final @NonNull TouchMonitor touchMonitor;
   private AccessibilityNodeInfoCompat lastHoverEnteredNode = null;
   private final EarlyFocusSpeech earlyFocusSpeech;
+
+  /**
+   * The source of the last focus event handled, or null from when SandFly sets accessibility focus
+   * until the app's focus event for it is handled.
+   */
+  private @Nullable AccessibilityNodeInfoCompat focusEventNode;
 
   /** Works out which node a swipe from the focused node would most likely reach. */
   public interface TargetPredictor {
@@ -265,6 +272,10 @@ public class EventFilter {
       LogUtils.d(TAG, "Drop description change made for the focus spoken early: %s", event);
       return;
     }
+    if (isTelegramRowDescriptionForFocus(event)) {
+      LogUtils.d(TAG, "Drop description a Telegram chat row set for its focus event: %s", event);
+      return;
+    }
 
     if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED) {
       // The focus moved without being spoken early, so the prepared announcements are of no use.
@@ -273,6 +284,7 @@ public class EventFilter {
       if (focused != null) {
         onFocusMoved(focused);
       }
+      focusEventNode = focused;
     }
 
     // Update persistent state, unless the focus spoken early already did, but failed to speak.
@@ -442,6 +454,7 @@ public class EventFilter {
       @Nullable EventId eventId,
       long actionTime,
       boolean continuousReading) {
+    focusEventNode = null;
     // The speech history must know whether the node is a password before its focus is spoken,
     // without waiting for the app's focus event.
     SpeechHistory.onAccessibilityFocusSet(node.isPassword(), actionTime);
@@ -750,6 +763,25 @@ public class EventFilter {
     eventInterpreted.setAccessibilityFocusInterpretation(focusInterpretation);
     eventInterpreted.setReadOnly();
     return eventInterpreted;
+  }
+
+  /**
+   * Whether {@code event} is a Telegram chat list row setting its description for the focus event
+   * that it sends next, see {@link TelegramChatCell#isDescriptionForFocusEvent}.
+   */
+  private boolean isTelegramRowDescriptionForFocus(AccessibilityEvent event) {
+    if (event.getEventType() != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
+        || !TelegramReplyQuote.isTelegram(event.getPackageName())) {
+      return false;
+    }
+    // Asked for only now, as it is a round trip to the app.
+    @Nullable AccessibilityNodeInfoCompat source = AccessibilityEventUtils.sourceCompat(event);
+    return source != null
+        && TelegramChatCell.isDescriptionForFocusEvent(
+            event.getContentChangeTypes(),
+            TelegramChatCell.isDescribedOnFocus(source),
+            source.isAccessibilityFocused(),
+            source.equals(focusEventNode));
   }
 
   /**

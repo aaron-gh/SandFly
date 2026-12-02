@@ -16,6 +16,8 @@
 
 package com.google.android.accessibility.utils
 
+import android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION
+import android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_TEXT
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -45,5 +47,56 @@ class TelegramChatCellTest {
   fun onlyTelegramApps() {
     assertFalse(TelegramChatCell.isDescribedOnFocus("com.whatsapp", viewGroup, null, 0))
     assertFalse(TelegramChatCell.isDescribedOnFocus(null, viewGroup, null, 0))
+  }
+
+  @Test
+  fun theDescriptionSetForTheComingFocusEventIsNotSpoken() {
+    assertTrue(
+      TelegramChatCell.isDescriptionForFocusEvent(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION,
+        describedOnFocus = true,
+        accessibilityFocused = true,
+        focusEventHandled = false,
+      )
+    )
+  }
+
+  @Test
+  fun otherChangesAreSpoken() {
+    // After the row's focus event, such as a new message in the focused conversation.
+    assertFalse(
+      TelegramChatCell.isDescriptionForFocusEvent(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION,
+        describedOnFocus = true,
+        accessibilityFocused = true,
+        focusEventHandled = true,
+      )
+    )
+    // A row without accessibility focus.
+    assertFalse(
+      TelegramChatCell.isDescriptionForFocusEvent(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION,
+        describedOnFocus = true,
+        accessibilityFocused = false,
+        focusEventHandled = false,
+      )
+    )
+    // A message, or a change of more than the description.
+    assertFalse(
+      TelegramChatCell.isDescriptionForFocusEvent(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION,
+        describedOnFocus = false,
+        accessibilityFocused = true,
+        focusEventHandled = false,
+      )
+    )
+    assertFalse(
+      TelegramChatCell.isDescriptionForFocusEvent(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION or CONTENT_CHANGE_TYPE_TEXT,
+        describedOnFocus = true,
+        accessibilityFocused = true,
+        focusEventHandled = false,
+      )
+    )
   }
 }
