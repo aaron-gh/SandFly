@@ -118,6 +118,7 @@ import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEd
 import com.google.android.accessibility.talkback.gesture.AppGestures;
 import com.google.android.accessibility.talkback.gesture.ExploredTapDoubleTap;
 import com.google.android.accessibility.talkback.gesture.GestureController;
+import com.google.android.accessibility.talkback.gesture.SingleTapZone;
 import com.google.android.accessibility.talkback.gesture.GestureLog;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
@@ -469,6 +470,30 @@ public class TouchInteractionMonitor
 
   private final ExploredTapDoubleTap exploredTapDoubleTap = new ExploredTapDoubleTap();
 
+  // Single-tap to activate: whether it is on, how far around the focused item a tap counts, and
+  // whether a tap counts only within the time between taps after the touch before it.
+  private boolean singleTapActivation;
+  private float singleTapDistancePx;
+  private boolean singleTapWithinTapTime;
+
+  // Where the focused item is on the screen, or null if not known, as after a scroll.
+  @Nullable private Rect focusedBounds;
+
+  // When the last touch interaction ended, in SystemClock.uptimeMillis() time.
+  private long lastInteractionEndTime = Long.MIN_VALUE / 2;
+
+  // Whether this touch went down where lifting it as a tap runs the double-tap command.
+  private boolean singleTapCandidate;
+
+  // When a single tap last ran the double-tap command, in SystemClock.uptimeMillis() time. A tap
+  // within the time between taps after it is the second tap of a habitual double tap, and does
+  // nothing, so that the command doesn't run twice.
+  private long lastSingleTapTime = Long.MIN_VALUE / 2;
+
+  // Whether the double tap being completed is a single tap's, which goes through even though
+  // Single-tap to activate drops double taps.
+  private boolean completingSingleTap;
+
   // Where the first finger of this touch went down.
   private float touchDownX;
   private float touchDownY;
@@ -539,6 +564,13 @@ public class TouchInteractionMonitor
   @Override
   public void newItemFocused(
       AccessibilityNodeInfo nodeInfo, Interpretation.AccessibilityFocused axFocused) {
+    if (nodeInfo == null) {
+      focusedBounds = null;
+    } else {
+      Rect bounds = new Rect();
+      nodeInfo.getBoundsInScreen(bounds);
+      focusedBounds = bounds;
+    }
     if (nodeInfo == null || !FeatureFlagReader.typingFocusTimeout(context)) {
       setSupportLiftToType(/* isLiftToType= */ false);
       return;
@@ -699,6 +731,7 @@ public class TouchInteractionMonitor
             this::isCornerGestureAssigned);
     readEdgeClickDistances(prefs);
     readCornerSettings(prefs);
+    readSingleTapSettings(prefs);
     readEdgeScrolls(prefs);
     readEdgeMenus(prefs);
     androidGestureNavigationSwitchedOn =
@@ -1009,6 +1042,10 @@ public class TouchInteractionMonitor
         } else if (context.getString(R.string.pref_corner_size_mm_key).equals(key)
             || context.getString(R.string.pref_corner_tap_time_ms_key).equals(key)) {
           readCornerSettings(prefs);
+        } else if (context.getString(R.string.pref_single_tap_key).equals(key)
+            || context.getString(R.string.pref_single_tap_distance_key).equals(key)
+            || context.getString(R.string.pref_single_tap_within_tap_time_key).equals(key)) {
+          readSingleTapSettings(prefs);
         } else if (isEdgeScrollKey(key)) {
           readEdgeScrolls(prefs);
         } else if (EdgeMenus.isKey(key)) {
@@ -1243,6 +1280,9 @@ public class TouchInteractionMonitor
     if (handleTapToActivate(event)) {
       return;
     }
+    if (handleSingleTap(event)) {
+      return;
+    }
     if (handleExploredTapDoubleTap(event)) {
       return;
     }
@@ -1288,7 +1328,12 @@ public class TouchInteractionMonitor
           requestTouchExplorationDelayed.cancel();
         }
         requestTouchExplorationDelayed.post(event.getEventTime());
-        if (exploredTapDoubleTap.onDown(
+        singleTapCandidate = isSingleTapCandidate(event);
+        if (singleTapCandidate) {
+          // A tap here runs the double-tap command: it is explored only once it can no longer be
+          // a tap.
+          requestTouchExplorationDelayed.extendTo((int) maxTapMs() + LONG_TAP_EXPLORE_MARGIN_MS);
+        } else if (exploredTapDoubleTap.onDown(
             event.getEventTime(),
             event.getX(0),
             event.getY(0),
@@ -1491,7 +1536,9 @@ public class TouchInteractionMonitor
     liftedExplorationRequested = false;
     checkTouchExplorerKeepsFingers(state);
     if (state == STATE_CLEAR && this.state != STATE_CLEAR) {
+      lastInteractionEndTime = SystemClock.uptimeMillis();
       if (exploredByShortDelay
+          && !singleTapActivation
           && (this.state == STATE_TOUCH_EXPLORING || previousState == STATE_TOUCH_EXPLORING)) {
         // Touch exploration ends when the finger lifts, so the interaction's end is the lift.
         exploredTapDoubleTap.onExploredTouchEnded(
@@ -1972,6 +2019,12 @@ public class TouchInteractionMonitor
             || gestureId == AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD)) {
       // The gesture trainer takes them, instead of a click or a long click on the focus.
       dispatchGestureToMainThreadAndClear(gestureEvent);
+    } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
+        && singleTapActivation
+        && !completingSingleTap) {
+      // With Single-tap to activate, a tap on the focused item runs the double-tap command, and
+      // two taps elsewhere are two taps.
+      LogUtils.v(LOG_TAG, "Double tap dropped: Single-tap to activate is on");
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP) {
       if (serviceHandlesDoubleTap) {
         dispatchGestureToMainThreadAndClear(gestureEvent);
@@ -2226,6 +2279,106 @@ public class TouchInteractionMonitor
         new AccessibilityGestureEvent(
             AccessibilityService.GESTURE_DOUBLE_TAP, displayId, new ArrayList<MotionEvent>()));
     return true;
+  }
+
+  /**
+   * Runs the double-tap command on the lift of a tap in the Single-tap to activate zone of the
+   * focused item. Returns whether it did.
+   */
+  private boolean handleSingleTap(MotionEvent event) {
+    int action = event.getActionMasked();
+    if (action == ACTION_POINTER_DOWN) {
+      singleTapCandidate = false;
+      return false;
+    }
+    if (action != MotionEvent.ACTION_UP || !singleTapCandidate) {
+      return false;
+    }
+    singleTapCandidate = false;
+    if (state != STATE_TOUCH_INTERACTING
+        || gestureStarted
+        || event.getEventTime() - event.getDownTime() > maxTapMs()
+        || Math.hypot(event.getX(0) - touchDownX, event.getY(0) - touchDownY) > tapSlopPx) {
+      return false;
+    }
+    keepMonitorTouchExplore = false;
+    requestTouchExplorationDelayed.cancel();
+    gestureDetector.clear();
+    if (event.getDownTime() - lastSingleTapTime <= GestureConfiguration.getMultiTapTimeoutMs()) {
+      if (GestureLog.getEnabled()) {
+        Log.d(DEBUG_GESTURE_TAG, "Second tap of a double tap on the focused item: nothing");
+      }
+      clearGestureDetectorOnNextDown = true;
+      return true;
+    }
+    if (GestureLog.getEnabled()) {
+      Log.d(DEBUG_GESTURE_TAG, "Single tap on the focused item");
+    }
+    lastSingleTapTime = event.getEventTime();
+    service.onGestureDetectionStarted();
+    completingSingleTap = true;
+    try {
+      onGestureCompleted(
+          new AccessibilityGestureEvent(
+              AccessibilityService.GESTURE_DOUBLE_TAP, displayId, new ArrayList<MotionEvent>()));
+    } finally {
+      completingSingleTap = false;
+    }
+    return true;
+  }
+
+  /**
+   * Whether the finger down of {@code event} may be a tap that runs the double-tap command with
+   * Single-tap to activate: on or near the focused item, outside the keyboard, and, if so set,
+   * within the time between taps after the touch before.
+   */
+  private boolean isSingleTapCandidate(MotionEvent event) {
+    Rect focused = focusedBounds;
+    if (!singleTapActivation || focused == null || isLiftToType || downOnKeyboard) {
+      return false;
+    }
+    if (singleTapWithinTapTime
+        && event.getEventTime() - lastInteractionEndTime
+            > GestureConfiguration.getMultiTapTimeoutMs()) {
+      return false;
+    }
+    DisplayMetrics metrics = context.getResources().getDisplayMetrics();
+    return SingleTapZone.contains(
+        focused,
+        event.getX(0),
+        event.getY(0),
+        singleTapDistancePx,
+        metrics.widthPixels,
+        metrics.heightPixels);
+  }
+
+  private void readSingleTapSettings(SharedPreferences prefs) {
+    singleTapActivation =
+        service.shouldUseTalkbackGestureDetection()
+            && SharedPreferencesUtils.getBooleanPref(
+                prefs,
+                context.getResources(),
+                R.string.pref_single_tap_key,
+                R.bool.pref_single_tap_default);
+    singleTapDistancePx =
+        pixelsPerCm
+            * SharedPreferencesUtils.getIntFromStringPref(
+                prefs,
+                context.getResources(),
+                R.string.pref_single_tap_distance_key,
+                R.string.pref_single_tap_distance_default)
+            / 10f;
+    singleTapWithinTapTime =
+        SharedPreferencesUtils.getBooleanPref(
+            prefs,
+            context.getResources(),
+            R.string.pref_single_tap_within_tap_time_key,
+            R.bool.pref_single_tap_within_tap_time_default);
+  }
+
+  /** Forgets where the focused item is, when content moved, as in a scroll. */
+  public void onContentMoved() {
+    focusedBounds = null;
   }
 
   /** The longest a one-finger tap may stay down. */
@@ -3099,6 +3252,12 @@ public class TouchInteractionMonitor
       return;
     }
     if (gestureId != GESTURE_DOUBLE_TAP) {
+      return;
+    }
+    if (singleTapActivation && !isLiftToType && !downOnKeyboard) {
+      // No double tap waits for a second tap: the tap is explored as it lifts.
+      requestTouchExplorationDelayed.cancel();
+      requestTouchExploration("singleTapActivation");
       return;
     }
     // When the touch exploration timer is pending, it waits for a second tap; excluding the keyboard

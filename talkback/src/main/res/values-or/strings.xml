@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">ସମସ୍ତ ବିଳମ୍ବ ସେଟିଂସକୁ ରିସେଟ କରନ୍ତୁ</string>
   <string name="title_pref_single_tap">ସକ୍ରିୟ କରିବାକୁ ଗୋଟିଏ ଥର-ଟାପ କରନ୍ତୁ</string>
   <string name="summary_pref_single_tap">ସକ୍ରିୟ କରିବାକୁ ଏକ ଫୋକସ କରାଯାଇଥିବା ଆଇଟମ ଉପରେ ଥରେ ଟାପ କରନ୍ତୁ। ଦୁଇଥର-ଟାପ କରିବା ଅପେକ୍ଷା ଶୀଘ୍ର ନାଭିଗେସନ।</string>
+  <string name="summary_pref_single_tap_command">ଫୋକସ କରାଯାଇଥିବା ଆଇଟମ ଉପରେ କିମ୍ବା ତାହା ନିକଟରେ ଏକ ଟାପ ଦୁଇଥର-ଟାପର କମାଣ୍ଡ୍ ଚଲାଏ</string>
+  <string name="title_pref_single_tap_distance">ଗୋଟିଏ ଥର-ଟାପର ଦୂରତା</string>
+  <string name="value_single_tap_distance_on_item">ଆଇଟମ ଉପରେ</string>
+  <string name="value_single_tap_distance_5mm">0.5 ସେ.ମି.</string>
+  <string name="value_single_tap_distance_10mm">1 ସେ.ମି.</string>
+  <string name="value_single_tap_distance_15mm">1.5 ସେ.ମି.</string>
+  <string name="value_single_tap_distance_20mm">2 ସେ.ମି.</string>
+  <string name="title_pref_single_tap_within_tap_time">କେବଳ ଟାପ ମଧ୍ୟରେ ସମୟ ଭିତରେ ଗୋଟିଏ ଥର-ଟାପ</string>
+  <string name="message_short_focus_delay_single_tap">0.05 ସେକେଣ୍ଡରେ “ସକ୍ରିୟ କରିବାକୁ ଗୋଟିଏ ଥର-ଟାପ କରନ୍ତୁ” ଚାଲୁ ହୁଏ: ଫୋକସ କରାଯାଇଥିବା ଆଇଟମ ଉପରେ କିମ୍ବା ତାହା ନିକଟରେ ଏକ ଟାପ ଦୁଇଥର-ଟାପର କମାଣ୍ଡ୍ ଚଲାଏ, ଏବଂ ଦୁଇଥର-ଟାପ କିଛି କରେ ନାହିଁ।</string>
   <string name="pref_verbosity_title">ଭର୍ବୋସିଟି</string>
   <string name="pref_punctuation_title">ବିରାମ ଚିହ୍ନ ଏବଂ ପ୍ରତୀକ କୁହନ୍ତୁ</string>
   <string name="title_pref_category_manage_focus_indicator">ଫୋକସ୍ ସୂଚକ</string>

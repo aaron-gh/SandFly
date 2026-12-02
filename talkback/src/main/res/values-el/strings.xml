@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Επαναφορά όλων των ρυθμίσεων καθυστέρησης</string>
   <string name="title_pref_single_tap">Ενεργοποίηση με ένα πάτημα</string>
   <string name="summary_pref_single_tap">Πατήστε μία φορά το εστιασμένο στοιχείο για ενεργοποίηση. Πιο γρήγορη πλοήγηση από το διπλό πάτημα.</string>
+  <string name="summary_pref_single_tap_command">Ένα πάτημα πάνω ή κοντά στο εστιασμένο στοιχείο εκτελεί την εντολή του διπλού πατήματος</string>
+  <string name="title_pref_single_tap_distance">Απόσταση μονού πατήματος</string>
+  <string name="value_single_tap_distance_on_item">Πάνω στο στοιχείο</string>
+  <string name="value_single_tap_distance_5mm">0,5 εκ.</string>
+  <string name="value_single_tap_distance_10mm">1 εκ.</string>
+  <string name="value_single_tap_distance_15mm">1,5 εκ.</string>
+  <string name="value_single_tap_distance_20mm">2 εκ.</string>
+  <string name="title_pref_single_tap_within_tap_time">Μονό πάτημα μόνο εντός του χρόνου μεταξύ πατημάτων</string>
+  <string name="message_short_focus_delay_single_tap">Με 0,05 δευτερόλεπτα ενεργοποιείται η «Ενεργοποίηση με ένα πάτημα»: ένα πάτημα πάνω ή κοντά στο εστιασμένο στοιχείο εκτελεί την εντολή του διπλού πατήματος και το διπλό πάτημα δεν κάνει τίποτα.</string>
   <string name="pref_verbosity_title">Έκταση</string>
   <string name="pref_punctuation_title">Εκφώνηση σημείων στίξης και συμβόλων</string>
   <string name="title_pref_category_manage_focus_indicator">Ένδειξη εστίασης</string>

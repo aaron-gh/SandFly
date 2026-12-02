@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Lähtesta kõik viivituse seaded</string>
   <string name="title_pref_single_tap">Üks puudutus aktiveerimiseks</string>
   <string name="summary_pref_single_tap">Aktiveerimiseks puudutage esile tõstetud üksust ühe korra. Kiirem navigeerimine võrreldes topeltpuudutusega.</string>
+  <string name="summary_pref_single_tap_command">Puudutus esile tõstetud üksusel või selle lähedal käivitab topeltpuudutuse käsu</string>
+  <string name="title_pref_single_tap_distance">Ühekordse puudutuse kaugus</string>
+  <string name="value_single_tap_distance_on_item">Üksusel</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Ühekordne puudutus ainult puudutuste vahelise aja jooksul</string>
+  <string name="message_short_focus_delay_single_tap">0,05 sekundi korral lülitub sisse „Üks puudutus aktiveerimiseks”: puudutus esile tõstetud üksusel või selle lähedal käivitab topeltpuudutuse käsu ja topeltpuudutus ei tee midagi.</string>
   <string name="pref_verbosity_title">Paljusõnalisus</string>
   <string name="pref_punctuation_title">Loe ette kirjavahemärgid ja sümbolid</string>
   <string name="title_pref_category_manage_focus_indicator">Fookusenäidik</string>

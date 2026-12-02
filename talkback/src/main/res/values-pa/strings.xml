@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">ਦੇਰੀ ਸੰਬੰਧੀ ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ ਨੂੰ ਰੀਸੈੱਟ ਕਰੋ</string>
   <string name="title_pref_single_tap">ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਇੱਕ ਵਾਰ ਟੈਪ ਕਰੋ</string>
   <string name="summary_pref_single_tap">ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ \'ਤੇ ਇੱਕ ਵਾਰ ਟੈਪ ਕਰੋ। ਡਬਲ ਟੈਪ ਨਾਲੋਂ ਜ਼ਿਆਦਾ ਤੇਜ਼ੀ ਨਾਲ ਨੈਵੀਗੇਟ ਕਰੋ।</string>
+  <string name="summary_pref_single_tap_command">ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ \'ਤੇ ਜਾਂ ਉਸਦੇ ਨੇੜੇ ਟੈਪ ਕਰਨ ਨਾਲ ਡਬਲ ਟੈਪ ਕਮਾਂਡ ਚੱਲਦੀ ਹੈ</string>
+  <string name="title_pref_single_tap_distance">ਇੱਕ ਵਾਰ ਟੈਪ ਦੀ ਦੂਰੀ</string>
+  <string name="value_single_tap_distance_on_item">ਆਈਟਮ \'ਤੇ</string>
+  <string name="value_single_tap_distance_5mm">0.5 ਸੈ.ਮੀ.</string>
+  <string name="value_single_tap_distance_10mm">1 ਸੈ.ਮੀ.</string>
+  <string name="value_single_tap_distance_15mm">1.5 ਸੈ.ਮੀ.</string>
+  <string name="value_single_tap_distance_20mm">2 ਸੈ.ਮੀ.</string>
+  <string name="title_pref_single_tap_within_tap_time">ਇੱਕ ਵਾਰ ਟੈਪ ਸਿਰਫ਼ ਟੈਪਾਂ ਦੇ ਵਿਚਕਾਰ ਸਮੇਂ ਦੇ ਅੰਦਰ</string>
+  <string name="message_short_focus_delay_single_tap">0.05 ਸਕਿੰਟ ਨਾਲ “ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਇੱਕ ਵਾਰ ਟੈਪ ਕਰੋ” ਚਾਲੂ ਹੋ ਜਾਂਦਾ ਹੈ: ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ \'ਤੇ ਜਾਂ ਉਸਦੇ ਨੇੜੇ ਟੈਪ ਕਰਨ ਨਾਲ ਡਬਲ ਟੈਪ ਕਮਾਂਡ ਚੱਲਦੀ ਹੈ, ਅਤੇ ਡਬਲ ਟੈਪ ਕੁਝ ਨਹੀਂ ਕਰਦਾ।</string>
   <string name="pref_verbosity_title">ਸ਼ਬਦ-ਵਰਤੋਂ</string>
   <string name="pref_punctuation_title">ਵਿਰਾਮ ਚਿੰਨ੍ਹ ਅਤੇ ਚਿੰਨ੍ਹ ਬੋਲੋ</string>
   <string name="title_pref_category_manage_focus_indicator">ਫੋਕਸ ਸੂਚਕ</string>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">重設所有延遲設定</string>
   <string name="title_pref_single_tap">輕觸一下即可啟用</string>
   <string name="summary_pref_single_tap">輕觸一下焦點項目即可啟用，比輕觸兩下更快速。</string>
+  <string name="summary_pref_single_tap_command">輕觸焦點項目或附近位置即可執行輕觸兩下的指令</string>
+  <string name="title_pref_single_tap_distance">輕觸一下的距離</string>
+  <string name="value_single_tap_distance_on_item">在項目上</string>
+  <string name="value_single_tap_distance_5mm">0.5 公分</string>
+  <string name="value_single_tap_distance_10mm">1 公分</string>
+  <string name="value_single_tap_distance_15mm">1.5 公分</string>
+  <string name="value_single_tap_distance_20mm">2 公分</string>
+  <string name="title_pref_single_tap_within_tap_time">僅在點擊之間的時間內輕觸一下</string>
+  <string name="message_short_focus_delay_single_tap">選擇 0.05 秒會開啟「輕觸一下即可啟用」：輕觸焦點項目或附近位置即可執行輕觸兩下的指令，輕觸兩下則不會有任何作用。</string>
   <string name="pref_verbosity_title">詳細程度</string>
   <string name="pref_punctuation_title">朗讀標點和符號</string>
   <string name="title_pref_category_manage_focus_indicator">焦點指示器</string>

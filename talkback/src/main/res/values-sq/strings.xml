@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Rivendos të gjitha cilësimet e vonesës</string>
   <string name="title_pref_single_tap">Trokit një herë për ta aktivizuar</string>
   <string name="summary_pref_single_tap">Trokit një herë në një artikull të fokusuar për ta aktivizuar. Navigim më i shpejtë se trokitja dy herë.</string>
+  <string name="summary_pref_single_tap_command">Një trokitje në artikullin e fokusuar ose pranë tij ekzekuton komandën e trokitjes dy herë</string>
+  <string name="title_pref_single_tap_distance">Distanca e trokitjes një herë</string>
+  <string name="value_single_tap_distance_on_item">Në artikull</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Trokitja një herë vetëm brenda kohës midis prekjeve</string>
+  <string name="message_short_focus_delay_single_tap">Me 0,05 sekonda aktivizohet “Trokit një herë për ta aktivizuar”: një trokitje në artikullin e fokusuar ose pranë tij ekzekuton komandën e trokitjes dy herë, dhe trokitja dy herë nuk bën asgjë.</string>
   <string name="pref_verbosity_title">Detajimi zanor</string>
   <string name="pref_punctuation_title">Lexo me zë pikësimin dhe simbolet</string>
   <string name="title_pref_category_manage_focus_indicator">Treguesi i fokusit</string>

@@ -8,13 +8,16 @@ Domyślnie, gdy dotkniesz elementu, SandFly ustawia na nim fokus i go odczytuje.
 
 #### Opóźnienie fokusu {#touch-focus-delay}
 
-Wybierz **Dotyk** > **Opóźnienie fokusu**, aby ustawić, jak długo SandFly czeka po dotknięciu, zanim przeniesie fokus i odczyta element. Do wyboru masz od 0,05 do 2 sekund. Domyślnie SandFly czeka 0,1 sekundy. Krótszy czas oznacza szybszą reakcję na dotyk. Przesunięcie, które zacznie się w tym czasie, nadal jest przesunięciem. Przy 0,05 sekundy pierwsze stuknięcie dwukrotnego stuknięcia zwykle przenosi fokus na element pod palcem, a dwukrotne stuknięcie aktywuje wtedy ten element. Opcja wymaga Androida 13 lub nowszego.
+Wybierz **Dotyk** > **Opóźnienie fokusu**, aby ustawić, jak długo SandFly czeka po dotknięciu, zanim przeniesie fokus i odczyta element. Do wyboru masz od 0,05 do 2 sekund. Domyślnie SandFly czeka 0,1 sekundy. Krótszy czas oznacza szybszą reakcję na dotyk. Przesunięcie, które zacznie się w tym czasie, nadal jest przesunięciem. Wybranie 0,05 sekundy włącza, po ostrzeżeniu, **Kliknij raz, aby uaktywnić**, bo pierwsze stuknięcie dwukrotnego stuknięcia przenosiłoby już fokus na element pod palcem. Opcja wymaga Androida 13 lub nowszego.
 
 Możesz dodać **Opóźnienie fokusu** do [sterowania czytaniem](#commands). Domyślnie tej opcji nie ma na liście.
 
 #### Aktywowanie jednym stuknięciem {#touch-single-tap}
 
-Włącz **Dotyk** > **Kliknij raz, aby uaktywnić**, żeby aktywować pojedynczym stuknięciem element, na którym jest już fokus. Opcja jest domyślnie wyłączona. Wymaga czytania dotykiem. Jest niedostępna na telewizorach.
+Gdy **Dotyk** > **Kliknij raz, aby uaktywnić** jest włączone, pojedyncze stuknięcie na elemencie z fokusem lub obok niego wykonuje polecenie dwukrotnego stuknięcia, a dwukrotne stuknięcie nic nie robi. Drugie stuknięcie w czasie ustawionym w opcji **Maksymalny odstęp między kliknięciami jednym palcem** od pierwszego nic nie robi, więc dwukrotne stuknięcie z przyzwyczajenia wykonuje polecenie raz. Stuknięcie w innym miejscu jest odczytywane, gdy palec się uniesie, bez czekania na drugie stuknięcie. Opcja jest domyślnie wyłączona. Wymaga czytania dotykiem. Jest niedostępna na telewizorach.
+
+- **Odległość pojedynczego stuknięcia**: jak daleko od elementu z fokusem stuknięcie nadal się liczy: **Na elemencie**, 0,5 cm, 1 cm, 1,5 cm lub 2 cm. Domyślnie 0,5 cm. Wokół elementu, który zajmuje ponad połowę ekranu, liczą się tylko stuknięcia na nim.
+- **Pojedyncze stuknięcie tylko w czasie między stuknięciami**: stuknięcie liczy się tylko w czasie ustawionym w opcji **Maksymalny odstęp między kliknięciami jednym palcem** od poprzedniego dotyku; późniejsze stuknięcie przenosi fokus na element pod palcem. Opcja jest domyślnie wyłączona.
 
 #### Aktywowanie po uniesieniu palca {#touch-lift-to-activate}
 

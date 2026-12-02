@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Възстановяване на всички настройки за забавяне</string>
   <string name="title_pref_single_tap">Еднократно докосване за активиране</string>
   <string name="summary_pref_single_tap">Докоснете веднъж елемент, върху който е поставен фокусът, за да го активирате. По-бързо навигиране спрямо двукратното докосване.</string>
+  <string name="summary_pref_single_tap_command">Докосване върху елемента на фокус или близо до него изпълнява командата за двукратно докосване</string>
+  <string name="title_pref_single_tap_distance">Разстояние за еднократно докосване</string>
+  <string name="value_single_tap_distance_on_item">Върху елемента</string>
+  <string name="value_single_tap_distance_5mm">0,5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1,5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Еднократно докосване само в рамките на времето между докосванията</string>
+  <string name="message_short_focus_delay_single_tap">При 0,05 секунди се включва „Еднократно докосване за активиране“: докосване върху елемента на фокус или близо до него изпълнява командата за двукратно докосване, а двукратното докосване не прави нищо.</string>
   <string name="pref_verbosity_title">Детайлност на говора</string>
   <string name="pref_punctuation_title">Изговаряне на пункт. знаци и символите</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор за фокус</string>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">विलंबासंबंधित सर्व सेटिंग्ज रीसेट करा</string>
   <string name="title_pref_single_tap">अ‍ॅक्टिव्हेट करण्यासाठी एकदा टॅप करा</string>
   <string name="summary_pref_single_tap">फोकस केलेला आयटम अ‍ॅक्टिव्हेट करण्यासाठी त्यावर एकदा टॅप करा. दोनदा टॅप करण्याच्या तुलनेत अधिक जलद नेव्हिगेशन.</string>
+  <string name="summary_pref_single_tap_command">फोकस केलेल्या आयटमवर किंवा त्याच्या जवळ टॅप केल्यास दोनदा टॅप करण्याची कमांड रन होते</string>
+  <string name="title_pref_single_tap_distance">एकदा टॅप करण्याचे अंतर</string>
+  <string name="value_single_tap_distance_on_item">आयटमवर</string>
+  <string name="value_single_tap_distance_5mm">०.५ सेमी</string>
+  <string name="value_single_tap_distance_10mm">१ सेमी</string>
+  <string name="value_single_tap_distance_15mm">१.५ सेमी</string>
+  <string name="value_single_tap_distance_20mm">२ सेमी</string>
+  <string name="title_pref_single_tap_within_tap_time">फक्त टॅप दरम्यानच्या वेळेत एकदा टॅप</string>
+  <string name="message_short_focus_delay_single_tap">०.०५ सेकंद असल्यास, “अ‍ॅक्टिव्हेट करण्यासाठी एकदा टॅप करा” सुरू होते: फोकस केलेल्या आयटमवर किंवा त्याच्या जवळ टॅप केल्यास दोनदा टॅप करण्याची कमांड रन होते आणि दोनदा टॅप केल्याने काहीही होत नाही.</string>
   <string name="pref_verbosity_title">व्हर्बोसिटी</string>
   <string name="pref_punctuation_title">विरामचिन्हे आणि चिन्हे बोलून सांगा</string>
   <string name="title_pref_category_manage_focus_indicator">फोकस इंडिकेटर</string>

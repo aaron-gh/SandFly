@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Az összes késleltetési beállítás visszaállítása</string>
   <string name="title_pref_single_tap">Koppintson egyszer az aktiváláshoz</string>
   <string name="summary_pref_single_tap">Az aktiváláshoz koppintson egyszer az éppen kijelölt elemre. Gyorsabb navigáció, mint a dupla koppintás használatakor.</string>
+  <string name="summary_pref_single_tap_command">A kijelölt elemre vagy a közelébe koppintás a dupla koppintás parancsát futtatja</string>
+  <string name="title_pref_single_tap_distance">Egyszeri koppintás távolsága</string>
+  <string name="value_single_tap_distance_on_item">Az elemen</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Egyszeri koppintás csak a koppintások közötti időn belül</string>
+  <string name="message_short_focus_delay_single_tap">0,05 másodpercnél bekapcsol a „Koppintson egyszer az aktiváláshoz” beállítás: a kijelölt elemre vagy a közelébe koppintás a dupla koppintás parancsát futtatja, a dupla koppintás pedig nem csinál semmit.</string>
   <string name="pref_verbosity_title">Részletesség</string>
   <string name="pref_punctuation_title">Központozás és szimbólumok kimondása</string>
   <string name="title_pref_category_manage_focus_indicator">Fókuszjelző</string>

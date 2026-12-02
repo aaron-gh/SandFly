@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Nollaa kaikki viiveasetukset</string>
   <string name="title_pref_single_tap">Aktivoi yhdellä napautuksella</string>
   <string name="summary_pref_single_tap">Aktivoi napauttamalla valittua kohtaa kerran. Nopeampi siirtyminen kuin kaksoisnapauttamalla.</string>
+  <string name="summary_pref_single_tap_command">Napautus valittuun kohtaan tai sen lähelle suorittaa kaksoisnapautuksen komennon</string>
+  <string name="title_pref_single_tap_distance">Yksittäisen napautuksen etäisyys</string>
+  <string name="value_single_tap_distance_on_item">Kohdassa</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Yksittäinen napautus vain napautusten välisen ajan sisällä</string>
+  <string name="message_short_focus_delay_single_tap">Arvolla 0,05 sekuntia ”Aktivoi yhdellä napautuksella” otetaan käyttöön: napautus valittuun kohtaan tai sen lähelle suorittaa kaksoisnapautuksen komennon, eikä kaksoisnapautus tee mitään.</string>
   <string name="pref_verbosity_title">Puheen määrä</string>
   <string name="pref_punctuation_title">Sano välimerkit ja symbolit ääneen</string>
   <string name="title_pref_category_manage_focus_indicator">Valitun kohdan osoitin</string>

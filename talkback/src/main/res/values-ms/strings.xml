@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Tetapkan semula semua tetapan penangguhan</string>
   <string name="title_pref_single_tap">Satu ketikan untuk mengaktifkan</string>
   <string name="summary_pref_single_tap">Ketik sekali pada item yang difokuskan untuk pengaktifan. Navigasi lebih pantas daripada ketik dua kali.</string>
+  <string name="summary_pref_single_tap_command">Ketikan pada atau berdekatan item yang difokuskan menjalankan perintah ketik dua kali</string>
+  <string name="title_pref_single_tap_distance">Jarak satu ketikan</string>
+  <string name="value_single_tap_distance_on_item">Pada item</string>
+  <string name="value_single_tap_distance_5mm">0.5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1.5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Satu ketikan hanya dalam masa antara ketukan</string>
+  <string name="message_short_focus_delay_single_tap">Dengan 0.05 saat, “Satu ketikan untuk mengaktifkan” dihidupkan: ketikan pada atau berdekatan item yang difokuskan menjalankan perintah ketik dua kali dan ketik dua kali tidak melakukan apa-apa.</string>
   <string name="pref_verbosity_title">Maklumat berjela</string>
   <string name="pref_punctuation_title">Sebut tanda baca dan simbol</string>
   <string name="title_pref_category_manage_focus_indicator">Penunjuk fokus</string>

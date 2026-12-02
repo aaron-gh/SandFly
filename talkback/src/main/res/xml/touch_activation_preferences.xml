@@ -34,8 +34,22 @@
   <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_single_tap_default"
       android:key="@string/pref_single_tap_key"
-      android:summary="@string/summary_pref_single_tap"
+      android:summary="@string/summary_pref_single_tap_command"
       android:title="@string/title_pref_single_tap" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_single_tap_distance_default"
+      android:dependency="pref_single_tap"
+      android:dialogTitle="@string/title_pref_single_tap_distance"
+      android:entries="@array/pref_single_tap_distance_entries"
+      android:entryValues="@array/pref_single_tap_distance_values"
+      android:key="@string/pref_single_tap_distance_key"
+      android:summary="%s"
+      android:title="@string/title_pref_single_tap_distance" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_single_tap_within_tap_time_default"
+      android:dependency="pref_single_tap"
+      android:key="@string/pref_single_tap_within_tap_time_key"
+      android:title="@string/title_pref_single_tap_within_tap_time" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:fragment="com.google.android.accessibility.talkback.preference.base.FocusDelayPrefFragment"
       android:key="@string/pref_touch_focus_time_out_key"

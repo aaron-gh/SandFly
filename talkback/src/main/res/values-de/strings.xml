@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Alle Verzögerungseinstellungen zurücksetzen</string>
   <string name="title_pref_single_tap">Zum Aktivieren einmal tippen</string>
   <string name="summary_pref_single_tap">Einmal auf ein fokussiertes Element tippen, um es zu aktivieren. Das Navigieren geht dann schneller als beim Doppeltippen.</string>
+  <string name="summary_pref_single_tap_command">Tippen auf das fokussierte Element oder in seine Nähe führt den Doppeltippen-Befehl aus</string>
+  <string name="title_pref_single_tap_distance">Abstand für einmaliges Tippen</string>
+  <string name="value_single_tap_distance_on_item">Auf dem Element</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Einmaliges Tippen nur innerhalb der Zeit zwischen Tippen</string>
+  <string name="message_short_focus_delay_single_tap">Bei 0,05 Sekunden wird „Zum Aktivieren einmal tippen“ aktiviert: Tippen auf das fokussierte Element oder in seine Nähe führt den Doppeltippen-Befehl aus, Doppeltippen bewirkt nichts.</string>
   <string name="pref_verbosity_title">Ausführlichkeit</string>
   <string name="pref_punctuation_title">Satzzeichen und Symbole vorlesen</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusanzeige</string>

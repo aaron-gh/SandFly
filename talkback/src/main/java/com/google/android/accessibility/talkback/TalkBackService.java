@@ -1480,6 +1480,14 @@ public class TalkBackService extends AccessibilityServiceCompat
         displayIdToTouchInteractionMonitors.valueAt(i).onWindowsChanged();
       }
     }
+    if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED
+        && FeatureSupport.supportGestureDetection()) {
+      // The focused item may have moved, so single taps go by where it is once it is focused
+      // again.
+      for (int i = 0; i < displayIdToTouchInteractionMonitors.size(); i++) {
+        displayIdToTouchInteractionMonitors.valueAt(i).onContentMoved();
+      }
+    }
     updatePasswordFocus(event);
     // Paused Backtalk drops events, except the end of a touch that started before the pause, so
     // that nothing still thinks a finger is down after resuming. Its feedback is dropped too.
@@ -5239,7 +5247,10 @@ public class TalkBackService extends AccessibilityServiceCompat
     final boolean useSingleTap =
         getBooleanPref(R.string.pref_single_tap_key, R.bool.pref_single_tap_default);
     globalVariables.setUseSingleTap(useSingleTap);
-    accessibilityFocusInterpreter.setSingleTapEnabled(useSingleTap);
+    // Where SandFly recognizes gestures, the touch monitor runs single taps near the focused item;
+    // otherwise a tap on the focused item clicks it.
+    accessibilityFocusInterpreter.setSingleTapEnabled(
+        useSingleTap && !shouldUseTalkbackGestureDetection());
     accessibilityFocusInterpreter.setTypingMethod(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,

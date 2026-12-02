@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Nulstil alle indstillinger for forsinkelse</string>
   <string name="title_pref_single_tap">Tryk én gang for at aktivere</string>
   <string name="summary_pref_single_tap">Tryk én gang på et element, der er fokus på, for at aktivere det. Hurtigere navigation end ved at trykke to gange.</string>
+  <string name="summary_pref_single_tap_command">Et tryk på eller nær elementet med fokus udfører kommandoen for tryk to gange</string>
+  <string name="title_pref_single_tap_distance">Afstand for enkelt tryk</string>
+  <string name="value_single_tap_distance_on_item">På elementet</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Enkelt tryk kun inden for tiden mellem tryk</string>
+  <string name="message_short_focus_delay_single_tap">Med 0,05 sekunder slås »Tryk én gang for at aktivere« til: et tryk på eller nær elementet med fokus udfører kommandoen for tryk to gange, og tryk to gange gør intet.</string>
   <string name="pref_verbosity_title">Detaljering</string>
   <string name="pref_punctuation_title">Læs tegn og symboler op</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusindikator</string>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Bütün gecikmə ayarlarını sıfırlayın</string>
   <string name="title_pref_single_tap">Aktivləşdirmək üçün bir dəfə toxunun</string>
   <string name="summary_pref_single_tap">Aktivləşdirmək üçün fokuslanmış elementə bir dəfə toxunun. İki dəfə toxunmaqdan daha sürətli naviqasiya.</string>
+  <string name="summary_pref_single_tap_command">Fokuslanmış elementə və ya onun yaxınlığına toxunuş iki dəfə toxunma əmrini icra edir</string>
+  <string name="title_pref_single_tap_distance">Bir dəfə toxunma məsafəsi</string>
+  <string name="value_single_tap_distance_on_item">Elementin üzərində</string>
+  <string name="value_single_tap_distance_5mm">0,5 sm</string>
+  <string name="value_single_tap_distance_10mm">1 sm</string>
+  <string name="value_single_tap_distance_15mm">1,5 sm</string>
+  <string name="value_single_tap_distance_20mm">2 sm</string>
+  <string name="title_pref_single_tap_within_tap_time">Bir dəfə toxunma yalnız toxunuşlar arasındakı vaxt ərzində</string>
+  <string name="message_short_focus_delay_single_tap">0,05 saniyə ilə “Aktivləşdirmək üçün bir dəfə toxunun” aktiv olur: fokuslanmış elementə və ya onun yaxınlığına toxunuş iki dəfə toxunma əmrini icra edir, iki dəfə toxunma isə heç nə etmir.</string>
   <string name="pref_verbosity_title">Söz yığını</string>
   <string name="pref_punctuation_title">Punktuasiya və simvolları səsləndirin</string>
   <string name="title_pref_category_manage_focus_indicator">Fokus göstəricisi</string>

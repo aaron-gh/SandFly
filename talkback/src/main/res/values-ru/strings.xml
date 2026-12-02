@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Сбросить все настройки задержки</string>
   <string name="title_pref_single_tap">Активировать одним нажатием</string>
   <string name="summary_pref_single_tap">Чтобы активировать выбранный элемент, нажмите на него один раз. Вы сможете перемещаться по интерфейсу быстрее, чем когда выбрано двойное нажатие.</string>
+  <string name="summary_pref_single_tap_command">Нажатие на выбранный элемент или рядом с ним выполняет команду двойного нажатия</string>
+  <string name="title_pref_single_tap_distance">Расстояние для одного нажатия</string>
+  <string name="value_single_tap_distance_on_item">На элементе</string>
+  <string name="value_single_tap_distance_5mm">0,5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1,5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Одно нажатие только в пределах интервала между нажатиями</string>
+  <string name="message_short_focus_delay_single_tap">При значении 0,05 секунды включается параметр «Активировать одним нажатием»: нажатие на выбранный элемент или рядом с ним выполняет команду двойного нажатия, а двойное нажатие ничего не делает.</string>
   <string name="pref_verbosity_title">Детализация</string>
   <string name="pref_punctuation_title">Озвучивать знаки пунктуации и символы</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор фокуса</string>

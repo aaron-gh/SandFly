@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Скінуць усе налады затрымкі</string>
   <string name="title_pref_single_tap">Актывізацыя адным дотыкам</string>
   <string name="summary_pref_single_tap">Для актывацыі элемента ў фокусе дакраніцеся да яго адзін раз. Больш хуткая навігацыя, чым пры двайным націсканні.</string>
+  <string name="summary_pref_single_tap_command">Дотык да элемента ў фокусе або побач з ім выконвае каманду двайнога дотыку</string>
+  <string name="title_pref_single_tap_distance">Адлегласць аднаго дотыку</string>
+  <string name="value_single_tap_distance_on_item">На элеменце</string>
+  <string name="value_single_tap_distance_5mm">0,5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1,5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Адзін дотык толькі ў межах часу паміж націсканнямі</string>
+  <string name="message_short_focus_delay_single_tap">Пры 0,05 секунды ўключаецца «Актывізацыя адным дотыкам»: дотык да элемента ў фокусе або побач з ім выконвае каманду двайнога дотыку, а двайны дотык нічога не робіць.</string>
   <string name="pref_verbosity_title">Дэталізацыя</string>
   <string name="pref_punctuation_title">Агучваць знакі прыпынку і сімвалы</string>
   <string name="title_pref_category_manage_focus_indicator">Індыкатар фокуса</string>

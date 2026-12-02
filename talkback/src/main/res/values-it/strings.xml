@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Ripristina tutte le impostazioni del ritardo</string>
   <string name="title_pref_single_tap">Tocca una volta per attivare l\'elemento</string>
   <string name="summary_pref_single_tap">Tocca una volta un elemento selezionato per attivarlo. Navigazione più rapida rispetto al doppio tocco.</string>
+  <string name="summary_pref_single_tap_command">Un tocco sull\'elemento selezionato o vicino a esso esegue il comando del doppio tocco</string>
+  <string name="title_pref_single_tap_distance">Distanza del tocco singolo</string>
+  <string name="value_single_tap_distance_on_item">Sull\'elemento</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Tocco singolo solo entro il tempo tra i tocchi</string>
+  <string name="message_short_focus_delay_single_tap">Con 0,05 secondi si attiva “Tocca una volta per attivare l\'elemento”: un tocco sull\'elemento selezionato o vicino a esso esegue il comando del doppio tocco e il doppio tocco non fa nulla.</string>
   <string name="pref_verbosity_title">Preferenze di lettura</string>
   <string name="pref_punctuation_title">Leggi punteggiatura e simboli</string>
   <string name="title_pref_category_manage_focus_indicator">Indicatore dello stato attivo</string>

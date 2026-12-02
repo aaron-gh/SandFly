@@ -1138,6 +1138,24 @@
     <string name="title_pref_single_tap">Single-tap to activate</string>
     <!-- Summary sub-text for single-tap activation. When enabled, the user can place accessibility focus on an item and activate it using a single tap, rather than the default double-tap. [CHAR LIMIT=NONE]-->
     <string name="summary_pref_single_tap">Tap once on a focused item to activate. Faster navigation than double-tapping.</string>
+    <!-- Summary of Single-tap to activate. The double-tap command is whatever the user assigned to the one-finger double-tap gesture. -->
+    <string name="summary_pref_single_tap_command">A tap on or near the focused item runs the double-tap command</string>
+    <!-- Title of the setting for how far from the focused item a single tap still activates it. -->
+    <string name="title_pref_single_tap_distance">Single-tap distance</string>
+    <!-- Single-tap distance choice: only taps on the focused item itself count. -->
+    <string name="value_single_tap_distance_on_item">On the item</string>
+    <!-- Single-tap distance choice, in centimetres. -->
+    <string name="value_single_tap_distance_5mm">0.5 cm</string>
+    <!-- Single-tap distance choice, in centimetres. -->
+    <string name="value_single_tap_distance_10mm">1 cm</string>
+    <!-- Single-tap distance choice, in centimetres. -->
+    <string name="value_single_tap_distance_15mm">1.5 cm</string>
+    <!-- Single-tap distance choice, in centimetres. -->
+    <string name="value_single_tap_distance_20mm">2 cm</string>
+    <!-- Switch: a single tap runs the double-tap command only if it comes within the "Time between one-finger taps" setting after the touch before it. -->
+    <string name="title_pref_single_tap_within_tap_time">Single-tap only within the time between taps</string>
+    <!-- Shown when the user chooses a Focus delay of 0.05 seconds. "Single-tap to activate" is the setting's title. -->
+    <string name="message_short_focus_delay_single_tap">With 0.05 seconds, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
     <!-- Label for the button to launch an activity for managing TalkBack's verbosity. [CHAR LIMIT=40] -->
     <string name="pref_verbosity_title">Verbosity</string>
     <!--

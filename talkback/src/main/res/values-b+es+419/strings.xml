@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Restablecer todos los parámetros de configuración de retraso</string>
   <string name="title_pref_single_tap">Presionar una vez para activar</string>
   <string name="summary_pref_single_tap">Presiona un elemento destacado una vez para activarlo. Es una forma de navegar más rápida que presionar dos veces.</string>
+  <string name="summary_pref_single_tap_command">Presionar el elemento destacado o cerca de él ejecuta el comando de presionar dos veces</string>
+  <string name="title_pref_single_tap_distance">Distancia de presionar una vez</string>
+  <string name="value_single_tap_distance_on_item">En el elemento</string>
+  <string name="value_single_tap_distance_5mm">0.5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1.5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Presionar una vez solo dentro del tiempo entre toques</string>
+  <string name="message_short_focus_delay_single_tap">Con 0.05 segundos, se activa “Presionar una vez para activar”: presionar el elemento destacado o cerca de él ejecuta el comando de presionar dos veces, y presionar dos veces no hace nada.</string>
   <string name="pref_verbosity_title">Verbosidad</string>
   <string name="pref_punctuation_title">Leer signos de puntuación y símbolos</string>
   <string name="title_pref_category_manage_focus_indicator">Indicador de enfoque</string>

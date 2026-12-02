@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">ሁሉንም የመዘግየት ቅንብሮች ዳግም አስጀምር</string>
   <string name="title_pref_single_tap">ለማግበር አንዴ መታ ያድርጉ</string>
   <string name="summary_pref_single_tap">አንድ የተተኮረበትን ንጥል ለማግበር አንድ ጊዜ መታ ያድርጉ። ከሁለቴ መታ ማድረግ የበለጠ ፈጣን አሰሳ።</string>
+  <string name="summary_pref_single_tap_command">በተተኮረበት ንጥል ላይ ወይም አጠገብ መታ ማድረግ የሁለቴ መታ ማድረግ ትዕዛዙን ያሂዳል</string>
+  <string name="title_pref_single_tap_distance">የአንዴ መታ ማድረግ ርቀት</string>
+  <string name="value_single_tap_distance_on_item">በንጥሉ ላይ</string>
+  <string name="value_single_tap_distance_5mm">0.5 ሴ.ሜ</string>
+  <string name="value_single_tap_distance_10mm">1 ሴ.ሜ</string>
+  <string name="value_single_tap_distance_15mm">1.5 ሴ.ሜ</string>
+  <string name="value_single_tap_distance_20mm">2 ሴ.ሜ</string>
+  <string name="title_pref_single_tap_within_tap_time">አንዴ መታ ማድረግ በመታ ማድረጎች መካከል ባለው ጊዜ ውስጥ ብቻ</string>
+  <string name="message_short_focus_delay_single_tap">በ0.05 ሰከንዶች «ለማግበር አንዴ መታ ያድርጉ» ይበራል፦ በተተኮረበት ንጥል ላይ ወይም አጠገብ መታ ማድረግ የሁለቴ መታ ማድረግ ትዕዛዙን ያሂዳል፣ ሁለቴ መታ ማድረግ ደግሞ ምንም አያደርግም።</string>
   <string name="pref_verbosity_title">ብዙ ቃላት</string>
   <string name="pref_punctuation_title">ሥርዓተ ነጥብን እና ምልክቶችን ተናገር</string>
   <string name="title_pref_category_manage_focus_indicator">የትኩረት አመልካች</string>

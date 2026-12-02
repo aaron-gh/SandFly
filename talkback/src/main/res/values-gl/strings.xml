@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Restablecer todas as opcións de configuración do retardo</string>
   <string name="title_pref_single_tap">Un só toque para activar</string>
   <string name="summary_pref_single_tap">Para activar un elemento enfocado, dá un toque. Así navegarás máis rápido que con dous toques.</string>
+  <string name="summary_pref_single_tap_command">Un toque no elemento enfocado ou preto del executa o comando de tocar dúas veces</string>
+  <string name="title_pref_single_tap_distance">Distancia do toque único</string>
+  <string name="value_single_tap_distance_on_item">No elemento</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Toque único só dentro do tempo entre toques</string>
+  <string name="message_short_focus_delay_single_tap">Con 0,05 segundos, actívase «Un só toque para activar»: un toque no elemento enfocado ou preto del executa o comando de tocar dúas veces, e tocar dúas veces non fai nada.</string>
   <string name="pref_verbosity_title">Verbosidade</string>
   <string name="pref_punctuation_title">Ler puntuación e símbolos</string>
   <string name="title_pref_category_manage_focus_indicator">Indicador de enfoque</string>

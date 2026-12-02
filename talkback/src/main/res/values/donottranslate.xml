@@ -451,6 +451,8 @@
     <string name="pref_explore_by_touch_key">pref_explore_by_touch</string>
     <string name="pref_explore_by_touch_reflect_key">pref_explore_by_touch_reflect</string>
     <string name="pref_single_tap_key">pref_single_tap</string>
+    <string name="pref_single_tap_distance_key" translatable="false">pref_single_tap_distance</string>
+    <string name="pref_single_tap_within_tap_time_key" translatable="false">pref_single_tap_within_tap_time</string>
     <string name="pref_dim_when_talkback_enabled_key">pref_dim_when_talkback_enabled_key</string>
     <string name="pref_manage_labels_key">pref_manage_labels</string>
     <string name="pref_help_and_feedback_key">pref_help_and_feedback</string>
@@ -3553,6 +3555,23 @@
     <bool name="pref_allow_frequent_content_change_announcement_default">true</bool>
     <bool name="pref_explore_by_touch_default">true</bool>
     <bool name="pref_single_tap_default">false</bool>
+    <bool name="pref_single_tap_within_tap_time_default">false</bool>
+  <!-- Single-tap distance around the focused item, in millimetres. -->
+    <string name="pref_single_tap_distance_default" translatable="false">5</string>
+    <string-array name="pref_single_tap_distance_entries">
+      <item>@string/value_single_tap_distance_on_item</item>
+      <item>@string/value_single_tap_distance_5mm</item>
+      <item>@string/value_single_tap_distance_10mm</item>
+      <item>@string/value_single_tap_distance_15mm</item>
+      <item>@string/value_single_tap_distance_20mm</item>
+    </string-array>
+    <string-array name="pref_single_tap_distance_values" translatable="false">
+      <item>0</item>
+      <item>5</item>
+      <item>10</item>
+      <item>15</item>
+      <item>20</item>
+    </string-array>
     <bool name="pref_radial_menu_default">false</bool>
     <bool name="pref_dim_when_talkback_enabled_default">false</bool>
     <bool name="pref_shake_to_read_default">false</bool>

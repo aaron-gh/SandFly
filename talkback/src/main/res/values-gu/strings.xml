@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">વિલંબ માટેના બધા સેટિંગ રીસેટ કરો</string>
   <string name="title_pref_single_tap">સક્રિય કરવા માટે એક વાર ટૅપ કરો</string>
   <string name="summary_pref_single_tap">સક્રિય કરવા માટે ફોકસ કરેલી આઇટમ પર એકવાર ટૅપ કરો. બે વાર ટૅપિંગની સરખામણીમાં ઝડપી નૅવિગેશન.</string>
+  <string name="summary_pref_single_tap_command">ફોકસ કરેલી આઇટમ પર અથવા તેની નજીક ટૅપ કરવાથી બે વાર ટૅપ કરવાનો આદેશ ચાલે છે</string>
+  <string name="title_pref_single_tap_distance">એક વાર ટૅપ કરવાનું અંતર</string>
+  <string name="value_single_tap_distance_on_item">આઇટમ પર</string>
+  <string name="value_single_tap_distance_5mm">0.5 સેમી</string>
+  <string name="value_single_tap_distance_10mm">1 સેમી</string>
+  <string name="value_single_tap_distance_15mm">1.5 સેમી</string>
+  <string name="value_single_tap_distance_20mm">2 સેમી</string>
+  <string name="title_pref_single_tap_within_tap_time">ફક્ત ટૅપ વચ્ચેના સમયની અંદર એક વાર ટૅપ</string>
+  <string name="message_short_focus_delay_single_tap">0.05 સેકન્ડ સાથે “સક્રિય કરવા માટે એક વાર ટૅપ કરો” ચાલુ થાય છે: ફોકસ કરેલી આઇટમ પર અથવા તેની નજીક ટૅપ કરવાથી બે વાર ટૅપ કરવાનો આદેશ ચાલે છે અને બે વાર ટૅપ કરવાથી કંઈ થતું નથી.</string>
   <string name="pref_verbosity_title">શબ્દબહુલતા</string>
   <string name="pref_punctuation_title">વિરામચિહ્ન અને પ્રતીકો બોલો</string>
   <string name="title_pref_category_manage_focus_indicator">ફોકસ સૂચક</string>
