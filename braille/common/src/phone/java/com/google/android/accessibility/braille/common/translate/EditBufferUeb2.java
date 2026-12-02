@@ -20,8 +20,11 @@ import static com.google.android.accessibility.braille.common.translate.BrailleT
 import static com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils.DOTS3456;
 
 import android.content.Context;
+import android.text.TextUtils;
+import com.google.android.accessibility.braille.common.ImeConnection;
 import com.google.android.accessibility.braille.common.TalkBackSpeaker;
 import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
+import com.google.android.accessibility.braille.interfaces.BrailleWord;
 import com.google.android.accessibility.braille.translate.BrailleTranslator;
 import java.util.HashSet;
 import java.util.Map;
@@ -126,6 +129,31 @@ public class EditBufferUeb2 extends EditBufferContracted {
   @Override
   protected boolean forceNonInitialDefaultTranslation(String dotsNumber) {
     return forceNonInitialTranslationSet.contains(dotsNumber);
+  }
+
+  @Override
+  protected boolean endsWithCommitPunctuation(
+      ImeConnection imeConnection, BrailleWord holdings, BrailleCharacter lastCell) {
+    // A plain comma, period, or exclamation cell can also be part of a contraction,
+    // a number, or an abbreviation. Leave those cells pending for more context.
+    return switch (lastCell.toString()) {
+      case "2", "23", "25", "235" ->
+          holdings.size() >= 2 && holdings.get(holdings.size() - 2).toString().equals("56");
+      case "236", "256", "345", "356" -> {
+        if (holdings.size() == 1 && lastCell.toString().equals("236")) {
+          CharSequence before = imeConnection.inputConnection.getTextBeforeCursor(2, 0);
+          yield !TextUtils.isEmpty(before)
+              && Character.isLetterOrDigit(Character.codePointBefore(before, before.length()));
+        }
+        String partial = translator.translateToPrintPartial(holdings);
+        yield !partial.isEmpty()
+            && switch (partial.charAt(partial.length() - 1)) {
+              case '?', ')', ']', '}', '”', '»', '…' -> true;
+              default -> false;
+            };
+      }
+      default -> false;
+    };
   }
 
   @Override

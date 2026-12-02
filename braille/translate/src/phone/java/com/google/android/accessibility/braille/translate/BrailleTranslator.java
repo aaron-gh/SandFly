@@ -25,7 +25,7 @@ public interface BrailleTranslator {
   /** Translates a {@link BrailleWord} into a String (print). */
   String translateToPrint(BrailleWord brailleWord);
 
-  /** Translates just the new cells, with adjoining letters already in the text field. */
+  /** Translates the new cells using adjoining text already in the editor as context. */
   default String translateToPrint(BrailleWord brailleWord, String before, String after) {
     return translateToPrint(brailleWord);
   }

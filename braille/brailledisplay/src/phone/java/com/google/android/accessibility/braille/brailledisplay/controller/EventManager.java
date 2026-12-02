@@ -164,8 +164,15 @@ public class EventManager implements EventConsumer {
       if ((event.getEventType() & UPDATE_STATE_EVENT_MASK) == 0) {
         return;
       }
-      updateConsumer(event);
-      currentConsumer.onAccessibilityEvent(event);
+      if (FeatureFlagReader.usePopupMessage(context)
+          && BrailleUserPreferences.readPopupMessageEnabled(context)
+          && isAnnouncement(event)) {
+        // Popups use timed content and can appear while the editor still owns the pending word.
+        systemEventConsumer.onAccessibilityEvent(event);
+      } else {
+        updateConsumer(event);
+        currentConsumer.onAccessibilityEvent(event);
+      }
     } else {
       // Clear the cell bar.
       cellsContentConsumer.setContent(new CellsContent(""), Reason.SCREEN_OFF);
@@ -254,12 +261,7 @@ public class EventManager implements EventConsumer {
   }
 
   private void updateConsumer(@Nullable AccessibilityEvent event) {
-    if (FeatureFlagReader.usePopupMessage(context)
-        && BrailleUserPreferences.readPopupMessageEnabled(context)
-        && event != null
-        && isAnnouncement(event)) {
-      setCurrentConsumer(systemEventConsumer);
-    } else if (behaviorIme.acceptInput()) {
+    if (behaviorIme.acceptInput()) {
       setCurrentConsumer(editorConsumer);
     } else if (BrailleUserPreferences.readCaptionEnabled(context)
         && event != null
