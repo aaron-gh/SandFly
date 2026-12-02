@@ -24,6 +24,7 @@ import android.text.style.URLSpan
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap
 import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -247,5 +248,71 @@ class PreparedFocusSpeechCheckTest {
       shadowOf(summary).addChild(node("android.view.View"))
     }
     assertNull(NodeFingerprint.of(compat(row)))
+  }
+
+  @Test
+  fun changeEventsAndNodeActions_countAsChanges() {
+    val before = PreparedFocusSpeech.changeCount()
+    contentChange()
+    PreparedFocusSpeech.onAccessibilityEvent(
+      AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER)
+    )
+    PreparedFocusSpeech.onNodeAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS)
+    PreparedFocusSpeech.onNodeAction(AccessibilityNodeInfo.ACTION_CLICK)
+    // The content change and the click; hovers and focus actions change no node.
+    assertEquals(before + 2, PreparedFocusSpeech.changeCount())
+  }
+
+  @Test
+  fun readWhileTheWindowChanged_preparedIsUsedOnlyAfterACheck() {
+    val target = compat(row)
+    PreparedFocusSpeech.put(
+      target,
+      feedback,
+      "",
+      NodeFingerprint.of(target),
+      /* checkBeforeUse= */ true,
+      ColumnWrap.NONE,
+    )
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(PreparedFocusSpeech.MIN_AGE_MS))
+    assertFalse(PreparedFocusSpeech.has(target))
+    val found = PreparedFocusSpeech.peek(compat(row))
+    assertNotNull(found)
+    assertTrue(found!!.isCheckedAfterChange)
+  }
+
+  @Test
+  fun readWhileTheWindowChanged_nodeNowSaysOtherwise_preparedIsNotUsed() {
+    val target = compat(row)
+    PreparedFocusSpeech.put(
+      target,
+      feedback,
+      "",
+      NodeFingerprint.of(target),
+      /* checkBeforeUse= */ true,
+      ColumnWrap.NONE,
+    )
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(PreparedFocusSpeech.MIN_AGE_MS))
+    title.text = "Bluetooth"
+    assertNull(PreparedFocusSpeech.peek(compat(row)))
+  }
+
+  @Test
+  fun rowChangeIsKeptThroughACheck() {
+    val target = compat(row)
+    PreparedFocusSpeech.put(
+      target,
+      feedback,
+      "",
+      NodeFingerprint.of(target),
+      /* checkBeforeUse= */ false,
+      ColumnWrap.FORWARD,
+    )
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(PreparedFocusSpeech.MIN_AGE_MS))
+    assertEquals(ColumnWrap.FORWARD, PreparedFocusSpeech.peek(compat(row))!!.columnWrap)
+    contentChange()
+    val checked = PreparedFocusSpeech.peek(compat(row))
+    assertTrue(checked!!.isCheckedAfterChange)
+    assertEquals(ColumnWrap.FORWARD, checked.columnWrap)
   }
 }

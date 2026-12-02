@@ -20,6 +20,7 @@ import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
@@ -64,12 +65,18 @@ object PreparedFocusSpeech {
     internal val time: Long,
     /** Whether [node] was read again after a change and found to say the same. */
     val isCheckedAfterChange: Boolean,
+    /**
+     * Whether the swipe it was prepared for goes to another row, one of the [ColumnWrap] values,
+     * whose sound it holds.
+     */
+    val columnWrap: Int = ColumnWrap.NONE,
   ) {
     constructor(
       node: AccessibilityNodeInfoCompat,
       feedback: EventFeedback,
       containerTitle: CharSequence,
       fingerprint: List<Any?>?,
+      columnWrap: Int,
     ) : this(
       node,
       feedback,
@@ -77,6 +84,7 @@ object PreparedFocusSpeech {
       fingerprint,
       SystemClock.uptimeMillis(),
       isCheckedAfterChange = false,
+      columnWrap = columnWrap,
     )
 
     internal fun isFor(other: AccessibilityNodeInfoCompat): Boolean = node == other
@@ -87,6 +95,16 @@ object PreparedFocusSpeech {
 
   /** What changed in the window since the announcements were prepared, or null if nothing has. */
   private var changedBy: String? = null
+
+  /**
+   * How many events and node actions that can change a node have come, in any window. An
+   * announcement worked out from a node read while this changed may describe the node as it was
+   * before the change.
+   */
+  private var changes = 0L
+
+  /** See [changes]. Main thread. */
+  @JvmStatic fun changeCount(): Long = changes
 
   /** Why the announcements were last thrown away, for the log. */
   private var lastClearReason = "start"
@@ -100,6 +118,22 @@ object PreparedFocusSpeech {
     feedback: EventFeedback,
     containerTitle: CharSequence,
     fingerprint: List<Any?>?,
+  ) = put(node, feedback, containerTitle, fingerprint, checkBeforeUse = false, ColumnWrap.NONE)
+
+  /**
+   * As [put], marking the kept announcements as changed if [checkBeforeUse], for a [node] read
+   * while something in its window may have changed: one is then used only if the node, read again,
+   * has the same [fingerprint]. [columnWrap] says whether the swipe goes to another row, see
+   * [Prepared.columnWrap].
+   */
+  @JvmStatic
+  fun put(
+    node: AccessibilityNodeInfoCompat,
+    feedback: EventFeedback,
+    containerTitle: CharSequence,
+    fingerprint: List<Any?>?,
+    checkBeforeUse: Boolean,
+    columnWrap: Int,
   ) {
     if (node.windowId != windowId) {
       clear("window changed")
@@ -112,7 +146,11 @@ object PreparedFocusSpeech {
       changedBy = null
     }
     prepared.removeAll { it.isFor(node) }
-    prepared += Prepared(node, feedback, containerTitle, fingerprint)
+    prepared += Prepared(node, feedback, containerTitle, fingerprint, columnWrap)
+    if (checkBeforeUse) {
+      changedBy = "read while the window changed"
+      LogUtils.d(TAG, "Prepared speech to be checked before use: read while the window changed")
+    }
   }
 
   /**
@@ -152,6 +190,9 @@ object PreparedFocusSpeech {
    */
   @JvmStatic
   fun onAccessibilityEvent(event: AccessibilityEvent) {
+    if (event.eventType and TraversalTreeCache.IGNORED_EVENT_TYPES == 0) {
+      changes++
+    }
     if (prepared.isEmpty()) {
       return
     }
@@ -191,7 +232,11 @@ object PreparedFocusSpeech {
   /** Forgets all announcements before SandFly performs [actionId], if it can change the nodes. */
   @JvmStatic
   fun onNodeAction(actionId: Int) {
-    if (prepared.isNotEmpty() && TraversalTreeCache.changesNodes(actionId)) {
+    if (!TraversalTreeCache.changesNodes(actionId)) {
+      return
+    }
+    changes++
+    if (prepared.isNotEmpty()) {
       clear(
         if (LogUtils.shouldLog(Log.DEBUG)) AccessibilityNodeInfoUtils.actionToString(actionId)
         else ""
@@ -275,6 +320,7 @@ object PreparedFocusSpeech {
       fingerprint,
       found.time,
       isCheckedAfterChange = true,
+      columnWrap = found.columnWrap,
     )
   }
 
