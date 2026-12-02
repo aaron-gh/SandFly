@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Toque único só dentro do tempo entre toques</string>
-  <string name="message_short_focus_delay_single_tap">Com 0,05 segundos, a opção “Tocar uma vez para ativar” é ativada: um toque no item focado ou perto dele executa o comando de tocar duas vezes, e tocar duas vezes não faz nada.</string>
+  <string name="message_focus_delay_single_tap">Com o atraso %1$s, a opção “Tocar uma vez para ativar” é ativada: um toque no item focado ou perto dele executa o comando de tocar duas vezes, e tocar duas vezes não faz nada.</string>
   <string name="pref_verbosity_title">Verbosidade</string>
   <string name="pref_punctuation_title">Ler pontuação e símbolos</string>
   <string name="title_pref_category_manage_focus_indicator">Indicador de foco</string>
@@ -1734,6 +1734,8 @@
     <string name="title_pref_low_latency_audio">Áudio de baixa latência</string>
     <string name="summary_pref_low_latency_audio">Reproduz os sons e a fala do SandFly pelo caminho de áudio mais rápido do telemóvel, para que os ouça mais cedo. Desative se a fala ou os sons falharem ou soarem mal.</string>
     <string name="value_focus_delay_150ms_default">0,15 segundos (padrão)</string>
+    <string name="value_focus_delay_10ms_no_delay">Sem atraso (0,01 segundos)</string>
+    <string name="value_focus_delay_25ms">0,025 segundos</string>
     <string name="value_focus_delay_50ms">0,05 segundos</string>
     <string name="value_focus_delay_100ms_default">0,1 segundos (padrão)</string>
     <string name="value_focus_delay_300ms">0,3 segundos</string>

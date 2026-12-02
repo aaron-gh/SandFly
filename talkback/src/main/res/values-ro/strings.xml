@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Atingere unică doar în timpul dintre atingeri</string>
-  <string name="message_short_focus_delay_single_tap">La 0,05 secunde se activează „Atinge o singură dată pentru a activa”: o atingere pe elementul focalizat sau lângă el rulează comanda pentru atingerea dublă, iar atingerea dublă nu are niciun efect.</string>
+  <string name="message_focus_delay_single_tap">Cu întârzierea %1$s se activează „Atinge o singură dată pentru a activa”: o atingere pe elementul focalizat sau lângă el rulează comanda pentru atingerea dublă, iar atingerea dublă nu are niciun efect.</string>
   <string name="pref_verbosity_title">Informații rostite</string>
   <string name="pref_punctuation_title">Se rostesc punctuația și simbolurile</string>
   <string name="title_pref_category_manage_focus_indicator">Indicator de focalizare</string>
@@ -1686,6 +1686,8 @@
     <string name="title_pref_low_latency_audio">Audio cu latență scăzută</string>
     <string name="summary_pref_low_latency_audio">Redă sunetele și vorbirea SandFly prin cea mai rapidă cale audio a telefonului, ca să le auziți mai repede. Dezactivați dacă vorbirea sau sunetele se întrerup ori sună greșit.</string>
     <string name="value_focus_delay_150ms_default">0,15 secunde (implicit)</string>
+    <string name="value_focus_delay_10ms_no_delay">Fără întârziere (0,01 secunde)</string>
+    <string name="value_focus_delay_25ms">0,025 secunde</string>
     <string name="value_focus_delay_50ms">0,05 secunde</string>
     <string name="value_focus_delay_100ms_default">0,1 secunde (implicit)</string>
     <string name="value_focus_delay_300ms">0,3 secunde</string>

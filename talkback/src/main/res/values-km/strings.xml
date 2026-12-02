@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1.5 សង់ទីម៉ែត្រ</string>
   <string name="value_single_tap_distance_20mm">2 សង់ទីម៉ែត្រ</string>
   <string name="title_pref_single_tap_within_tap_time">ចុចតែម្តង តែក្នុងពេលវេលារវាងការប៉ះប៉ុណ្ណោះ</string>
-  <string name="message_short_focus_delay_single_tap">នៅ 0.05 វិនាទី “ចុចតែម្តង ដើម្បី​បើកដំណើរការ” នឹងបើក៖ ការចុចលើ ឬនៅជិតធាតុដែលបានផ្ដោត ដំណើរការពាក្យបញ្ជាចុចពីរដង ហើយការចុចពីរដងមិនធ្វើអ្វីទេ។</string>
+  <string name="message_focus_delay_single_tap">នៅ %1$s “ចុចតែម្តង ដើម្បី​បើកដំណើរការ” នឹងបើក៖ ការចុចលើ ឬនៅជិតធាតុដែលបានផ្ដោត ដំណើរការពាក្យបញ្ជាចុចពីរដង ហើយការចុចពីរដងមិនធ្វើអ្វីទេ។</string>
   <string name="pref_verbosity_title">កម្រិតនិយាយ</string>
   <string name="pref_punctuation_title">អាន​សញ្ញាវណ្ណយុត្ត និងនិមិត្តសញ្ញា</string>
   <string name="title_pref_category_manage_focus_indicator">សូចនាករការផ្ដោត</string>
@@ -1682,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">អូឌីយ៉ូដែលមានភាពយឺតយ៉ាវទាប</string>
     <string name="summary_pref_low_latency_audio">ចាក់សំឡេង និងការនិយាយរបស់ SandFly តាមផ្លូវអូឌីយ៉ូលឿនបំផុតរបស់ទូរសព្ទ ដើម្បីឱ្យអ្នកឮវាឆាប់ជាងមុន។ បិទវា ប្រសិនបើការនិយាយ ឬសំឡេងដាច់ៗ ឬឮខុស។</string>
     <string name="value_focus_delay_150ms_default">0.15 វិនាទី (លំនាំដើម)</string>
+    <string name="value_focus_delay_10ms_no_delay">គ្មានការពន្យារពេល (0.01 វិនាទី)</string>
+    <string name="value_focus_delay_25ms">0.025 វិនាទី</string>
     <string name="value_focus_delay_50ms">0.05 វិនាទី</string>
     <string name="value_focus_delay_100ms_default">0.1 វិនាទី (លំនាំដើម)</string>
     <string name="value_focus_delay_300ms">0.3 វិនាទី</string>

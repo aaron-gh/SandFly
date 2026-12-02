@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1.5 செ.மீ.</string>
   <string name="value_single_tap_distance_20mm">2 செ.மீ.</string>
   <string name="title_pref_single_tap_within_tap_time">தட்டுவதற்கு இடைப்பட்ட நேரத்திற்குள் மட்டும் ஒருமுறை தட்டுதல்</string>
-  <string name="message_short_focus_delay_single_tap">0.05 வினாடிகள் எனில் “செயல்படுத்த ஒருமுறை தட்டுதல்” இயக்கப்படும்: ஃபோகஸ் செய்யப்பட்ட உருப்படியின் மீது அல்லது அருகில் தட்டினால் இருமுறை தட்டுதலுக்கான கட்டளை இயங்கும், இருமுறை தட்டினால் எதுவும் நடக்காது.</string>
+  <string name="message_focus_delay_single_tap">%1$s எனில் “செயல்படுத்த ஒருமுறை தட்டுதல்” இயக்கப்படும்: ஃபோகஸ் செய்யப்பட்ட உருப்படியின் மீது அல்லது அருகில் தட்டினால் இருமுறை தட்டுதலுக்கான கட்டளை இயங்கும், இருமுறை தட்டினால் எதுவும் நடக்காது.</string>
   <string name="pref_verbosity_title">மிகைச்சொற்கள்</string>
   <string name="pref_punctuation_title">நிறுத்தற்குறிகளையும் குறியீடுகளையும் படி</string>
   <string name="title_pref_category_manage_focus_indicator">ஃபோகஸ் குறிகாட்டி</string>
@@ -1682,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">குறைந்த தாமத ஆடியோ</string>
     <string name="summary_pref_low_latency_audio">SandFly-இன் ஒலிகளையும் பேச்சையும் மொபைலின் வேகமான ஆடியோ பாதை வழியாக இயக்கும், இதனால் அவற்றை விரைவில் கேட்கலாம். பேச்சு அல்லது ஒலிகள் துண்டு துண்டாகக் கேட்டால் அல்லது தவறாக ஒலித்தால் இதை முடக்கவும்.</string>
     <string name="value_focus_delay_150ms_default">0.15 வினாடிகள் (இயல்புநிலை)</string>
+    <string name="value_focus_delay_10ms_no_delay">தாமதம் இல்லை (0.01 வினாடிகள்)</string>
+    <string name="value_focus_delay_25ms">0.025 வினாடிகள்</string>
     <string name="value_focus_delay_50ms">0.05 வினாடிகள்</string>
     <string name="value_focus_delay_100ms_default">0.1 வினாடிகள் (இயல்புநிலை)</string>
     <string name="value_focus_delay_300ms">0.3 வினாடிகள்</string>

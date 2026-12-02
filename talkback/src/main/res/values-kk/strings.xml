@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 см</string>
   <string name="value_single_tap_distance_20mm">2 см</string>
   <string name="title_pref_single_tap_within_tap_time">Бір рет түрту тек түрту арасындағы уақытта</string>
-  <string name="message_short_focus_delay_single_tap">0,05 секунд болғанда «Белсендіру үшін бір рет түрту» қосылады: ерекшеленген элементті не оның жанын түрту екі рет түрту пәрменін орындайды, ал екі рет түрту ешнәрсе істемейді.</string>
+  <string name="message_focus_delay_single_tap">%1$s таңдалғанда «Белсендіру үшін бір рет түрту» қосылады: ерекшеленген элементті не оның жанын түрту екі рет түрту пәрменін орындайды, ал екі рет түрту ешнәрсе істемейді.</string>
   <string name="pref_verbosity_title">Сөз мөлшері</string>
   <string name="pref_punctuation_title">Тыныс белгілері мен таңбаларды дыбыстау</string>
   <string name="title_pref_category_manage_focus_indicator">Фокус көрсеткіші</string>
@@ -1682,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">Төмен кідіріс аудио</string>
     <string name="summary_pref_low_latency_audio">SandFly дыбыстары мен сөйлеуін телефонның ең жылдам аудио жолы арқылы ойнатады, сондықтан оларды тезірек естисіз. Сөйлеу не дыбыстар үзілсе немесе дұрыс естілмесе, оны өшіріңіз.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунд (әдепкі)</string>
+    <string name="value_focus_delay_10ms_no_delay">Кідіріссіз (0,01 секунд)</string>
+    <string name="value_focus_delay_25ms">0,025 секунд</string>
     <string name="value_focus_delay_50ms">0,05 секунд</string>
     <string name="value_focus_delay_100ms_default">0,1 секунд (әдепкі)</string>
     <string name="value_focus_delay_300ms">0,3 секунд</string>

@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1.5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">タップする間隔内のみシングルタップ</string>
-  <string name="message_short_focus_delay_single_tap">0.05 秒の場合、「シングルタップで有効化」がオンになります。フォーカスのあるアイテムまたはその近くをタップするとダブルタップのコマンドを実行し、ダブルタップは何もしません。</string>
+  <string name="message_focus_delay_single_tap">%1$s の場合、「シングルタップで有効化」がオンになります。フォーカスのあるアイテムまたはその近くをタップするとダブルタップのコマンドを実行し、ダブルタップは何もしません。</string>
   <string name="pref_verbosity_title">読み上げの詳細設定</string>
   <string name="pref_punctuation_title">句読点と記号を読み上げる</string>
   <string name="title_pref_category_manage_focus_indicator">フォーカスインジケーター</string>
@@ -1679,6 +1679,8 @@
     <string name="title_pref_low_latency_audio">低遅延オーディオ</string>
     <string name="summary_pref_low_latency_audio">SandFly のサウンドと音声をスマートフォンの最速のオーディオ経路で再生し、早く聞こえるようにします。音声やサウンドが途切れたり、正しく聞こえなかったりする場合はオフにしてください。</string>
     <string name="value_focus_delay_150ms_default">0.15秒(デフォルト)</string>
+    <string name="value_focus_delay_10ms_no_delay">遅延なし (0.01 秒)</string>
+    <string name="value_focus_delay_25ms">0.025 秒</string>
     <string name="value_focus_delay_50ms">0.05 秒</string>
     <string name="value_focus_delay_100ms_default">0.1秒(デフォルト)</string>
     <string name="value_focus_delay_300ms">0.3秒</string>

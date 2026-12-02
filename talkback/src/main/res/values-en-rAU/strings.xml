@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1.5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Single-tap only within the time between taps</string>
-  <string name="message_short_focus_delay_single_tap">With 0.05 seconds, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
+  <string name="message_focus_delay_single_tap">With %1$s, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
   <string name="pref_verbosity_title">Verbosity</string>
   <string name="pref_punctuation_title">Speak punctuation and symbols</string>
   <string name="title_pref_category_manage_focus_indicator">Focus indicator</string>
@@ -1505,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">Low-latency audio</string>
     <string name="summary_pref_low_latency_audio">Play SandFly\'s sounds and speech through the phone\'s fastest audio path, so you hear them sooner. Turn it off if speech or sounds break up or sound wrong.</string>
     <string name="value_focus_delay_150ms_default">0.15 seconds (default)</string>
+    <string name="value_focus_delay_10ms_no_delay">No delay (0.01 seconds)</string>
+    <string name="value_focus_delay_25ms">0.025 seconds</string>
     <string name="value_focus_delay_50ms">0.05 seconds</string>
     <string name="value_focus_delay_100ms_default">0.1 seconds (default)</string>
     <string name="value_focus_delay_300ms">0.3 seconds</string>

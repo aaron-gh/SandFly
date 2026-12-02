@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Enkratni dotik samo v času med dotiki</string>
-  <string name="message_short_focus_delay_single_tap">Pri 0,05 sekunde se vklopi Enkratni dotik za aktiviranje: dotik elementa v fokusu ali blizu njega izvede ukaz za dvakratni dotik, dvakratni dotik pa ne naredi ničesar.</string>
+  <string name="message_focus_delay_single_tap">Pri zakasnitvi %1$s se vklopi Enkratni dotik za aktiviranje: dotik elementa v fokusu ali blizu njega izvede ukaz za dvakratni dotik, dvakratni dotik pa ne naredi ničesar.</string>
   <string name="pref_verbosity_title">Raven podrobnosti</string>
   <string name="pref_punctuation_title">Izgovarjanje ločil in simbolov</string>
   <string name="title_pref_category_manage_focus_indicator">Indikator fokusa</string>
@@ -1690,6 +1690,8 @@
     <string name="title_pref_low_latency_audio">Zvok z nizko zakasnitvijo</string>
     <string name="summary_pref_low_latency_audio">Predvaja zvoke in govor SandFly po najhitrejši zvočni poti telefona, da jih slišite prej. Izklopite, če se govor ali zvoki prekinjajo ali zvenijo napačno.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekunde (privzeto)</string>
+    <string name="value_focus_delay_10ms_no_delay">Brez zakasnitve (0,01 sekunde)</string>
+    <string name="value_focus_delay_25ms">0,025 sekunde</string>
     <string name="value_focus_delay_50ms">0,05 sekunde</string>
     <string name="value_focus_delay_100ms_default">0,1 sekunde (privzeto)</string>
     <string name="value_focus_delay_300ms">0,3 sekunde</string>

@@ -8,7 +8,7 @@ By default, touching an item focuses it and SandFly reads it, and a double-tap a
 
 #### Focus delay {#touch-focus-delay}
 
-**Touch** > **Focus delay** sets how long the finger rests on an item before SandFly focuses it and reads it, from 0.05 to 2 seconds. The default is 0.1 seconds. A shorter delay makes SandFly speak sooner after you touch the screen. A swipe that starts moving within the delay is still a swipe. Choosing 0.05 seconds turns on **Single-tap to activate**, after a warning, as a double-tap's first tap would already focus the item under the finger. Needs Android 13 or later.
+**Touch** > **Focus delay** sets how long the finger rests on an item before SandFly focuses it and reads it, from **No delay** (0.01 seconds) to 2 seconds. The default is 0.1 seconds. A shorter delay makes SandFly speak sooner after you touch the screen. A swipe that starts moving within the delay is still a swipe; with 0.025 seconds and **No delay**, a movement of 0.4 mm within the delay already counts. Choosing a delay shorter than 0.1 seconds turns on **Single-tap to activate**, after a warning, as a double-tap's first tap would already focus the item under the finger. Needs Android 13 or later.
 
 **Focus delay** is also a reading control, off by default; see [](#commands).
 

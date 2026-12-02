@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Vienas palietimas tik per laiką tarp paspaudimų</string>
-  <string name="message_short_focus_delay_single_tap">Pasirinkus 0,05 sek. įjungiamas „Suaktyvinimas vienu palietimu“: palietus paryškintą elementą ar šalia jo vykdoma dukart palietimo komanda, o dukart palietus nieko nevyksta.</string>
+  <string name="message_focus_delay_single_tap">Kai pasirinkta %1$s, įjungiamas „Suaktyvinimas vienu palietimu“: palietus paryškintą elementą ar šalia jo vykdoma dukart palietimo komanda, o dukart palietus nieko nevyksta.</string>
   <string name="pref_verbosity_title">Daugiažodiškumas</string>
   <string name="pref_punctuation_title">Ištarti skyrybos ženklus ir simbolius</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusavimo indikatorius</string>
@@ -1690,6 +1690,8 @@
     <string name="title_pref_low_latency_audio">Mažos delsos garsas</string>
     <string name="summary_pref_low_latency_audio">Leidžia SandFly garsus ir kalbą greičiausiu telefono garso keliu, kad juos išgirstumėte anksčiau. Išjunkite, jei kalba ar garsai trūkinėja arba skamba netinkamai.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekundės (numatytasis)</string>
+    <string name="value_focus_delay_10ms_no_delay">Be delsos (0,01 sek.)</string>
+    <string name="value_focus_delay_25ms">0,025 sek.</string>
     <string name="value_focus_delay_50ms">0,05 sek.</string>
     <string name="value_focus_delay_100ms_default">0,1 sekundės (numatytasis)</string>
     <string name="value_focus_delay_300ms">0,3 sekundės</string>

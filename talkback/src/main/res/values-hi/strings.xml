@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1.5 सेमी</string>
   <string name="value_single_tap_distance_20mm">2 सेमी</string>
   <string name="title_pref_single_tap_within_tap_time">एक बार टैप सिर्फ़ टैप के बीच के समय के अंदर</string>
-  <string name="message_short_focus_delay_single_tap">0.05 सेकंड पर, “किसी आइटम को चालू करने के लिए एक बार टैप करें” सेटिंग चालू हो जाती है: फ़ोकस वाले आइटम पर या उसके पास टैप करने से, दो बार टैप करने वाला निर्देश चलता है और दो बार टैप करने से कुछ नहीं होता.</string>
+  <string name="message_focus_delay_single_tap">%1$s पर, “किसी आइटम को चालू करने के लिए एक बार टैप करें” सेटिंग चालू हो जाती है: फ़ोकस वाले आइटम पर या उसके पास टैप करने से, दो बार टैप करने वाला निर्देश चलता है और दो बार टैप करने से कुछ नहीं होता.</string>
   <string name="pref_verbosity_title">कितने शब्दों में जानकारी दी जाए</string>
   <string name="pref_punctuation_title">विराम चिह्नों और प्रतीकों को सुनें</string>
   <string name="title_pref_category_manage_focus_indicator">फ़ोकस इंडिकेटर</string>
@@ -1505,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">कम देरी वाला ऑडियो</string>
     <string name="summary_pref_low_latency_audio">SandFly की आवाज़ें और बोली, फ़ोन के सबसे तेज़ ऑडियो पाथ से चलाएं, ताकि वे जल्दी सुनाई दें. अगर बोली या आवाज़ें टूटकर या गलत तरीके से सुनाई दें, तो इसे बंद करें.</string>
     <string name="value_focus_delay_150ms_default">0.15 सेकंड (डिफ़ॉल्ट)</string>
+    <string name="value_focus_delay_10ms_no_delay">कोई देरी नहीं (0.01 सेकंड)</string>
+    <string name="value_focus_delay_25ms">0.025 सेकंड</string>
     <string name="value_focus_delay_50ms">0.05 सेकंड</string>
     <string name="value_focus_delay_100ms_default">0.1 सेकंड (डिफ़ॉल्ट)</string>
     <string name="value_focus_delay_300ms">0.3 सेकंड</string>

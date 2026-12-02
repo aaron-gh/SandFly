@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">१.५ सेमी</string>
   <string name="value_single_tap_distance_20mm">२ सेमी</string>
   <string name="title_pref_single_tap_within_tap_time">फक्त टॅप दरम्यानच्या वेळेत एकदा टॅप</string>
-  <string name="message_short_focus_delay_single_tap">०.०५ सेकंद असल्यास, “अ‍ॅक्टिव्हेट करण्यासाठी एकदा टॅप करा” सुरू होते: फोकस केलेल्या आयटमवर किंवा त्याच्या जवळ टॅप केल्यास दोनदा टॅप करण्याची कमांड रन होते आणि दोनदा टॅप केल्याने काहीही होत नाही.</string>
+  <string name="message_focus_delay_single_tap">%1$s असल्यास, “अ‍ॅक्टिव्हेट करण्यासाठी एकदा टॅप करा” सुरू होते: फोकस केलेल्या आयटमवर किंवा त्याच्या जवळ टॅप केल्यास दोनदा टॅप करण्याची कमांड रन होते आणि दोनदा टॅप केल्याने काहीही होत नाही.</string>
   <string name="pref_verbosity_title">व्हर्बोसिटी</string>
   <string name="pref_punctuation_title">विरामचिन्हे आणि चिन्हे बोलून सांगा</string>
   <string name="title_pref_category_manage_focus_indicator">फोकस इंडिकेटर</string>
@@ -1685,6 +1685,8 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="title_pref_low_latency_audio">कमी विलंब ऑडिओ</string>
     <string name="summary_pref_low_latency_audio">SandFly चे आवाज आणि बोलणे फोनच्या सर्वात जलद ऑडिओ मार्गाने प्ले करते, जेणेकरून तुम्हाला ते लवकर ऐकू येतील. बोलणे किंवा आवाज तुटक झाल्यास किंवा चुकीचे वाटल्यास ते बंद करा.</string>
     <string name="value_focus_delay_150ms_default">0.15 सेकंद (डिफॉल्ट)</string>
+    <string name="value_focus_delay_10ms_no_delay">विलंब नाही (०.०१ सेकंद)</string>
+    <string name="value_focus_delay_25ms">०.०२५ सेकंद</string>
     <string name="value_focus_delay_50ms">०.०५ सेकंद</string>
     <string name="value_focus_delay_100ms_default">0.1 सेकंद (डिफॉल्ट)</string>
     <string name="value_focus_delay_300ms">0.3 सेकंद</string>

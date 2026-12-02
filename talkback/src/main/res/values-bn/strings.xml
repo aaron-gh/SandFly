@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">১.৫ সেমি</string>
   <string name="value_single_tap_distance_20mm">২ সেমি</string>
   <string name="title_pref_single_tap_within_tap_time">শুধু ট্যাপগুলির মধ্যের সময়ের ভিতরে একবার ট্যাপ</string>
-  <string name="message_short_focus_delay_single_tap">০.০৫ সেকেন্ডে “চালু করতে একবার ট্যাপ করুন” চালু হয়: ফোকাস করা আইটেমে বা তার কাছে ট্যাপ করলে ডবল ট্যাপের কমান্ড চলে এবং ডবল ট্যাপ করলে কিছু হয় না।</string>
+  <string name="message_focus_delay_single_tap">%1$s বেছে নিলে “চালু করতে একবার ট্যাপ করুন” চালু হয়: ফোকাস করা আইটেমে বা তার কাছে ট্যাপ করলে ডবল ট্যাপের কমান্ড চলে এবং ডবল ট্যাপ করলে কিছু হয় না।</string>
   <string name="pref_verbosity_title">ভার্বোসিটি</string>
   <string name="pref_punctuation_title">যতিচিহ্ন ও প্রতীক পড়ে শোনায়</string>
   <string name="title_pref_category_manage_focus_indicator">ফোকাস ইন্ডিকেটর</string>
@@ -1505,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">লো-ল্যাটেন্সি অডিও</string>
     <string name="summary_pref_low_latency_audio">SandFly-এর সাউন্ড ও স্পিচ ফোনের দ্রুততম অডিও পাথ দিয়ে চালায়, ফলে সেগুলি আগে শোনা যায়। স্পিচ বা সাউন্ড ভেঙে গেলে বা ভুল শোনালে এটি বন্ধ করুন।</string>
     <string name="value_focus_delay_150ms_default">০.১৫ সেকেন্ড (ডিফল্ট)</string>
+    <string name="value_focus_delay_10ms_no_delay">কোনো বিলম্ব নেই (০.০১ সেকেন্ড)</string>
+    <string name="value_focus_delay_25ms">০.০২৫ সেকেন্ড</string>
     <string name="value_focus_delay_50ms">০.০৫ সেকেন্ড</string>
     <string name="value_focus_delay_100ms_default">০.১ সেকেন্ড (ডিফল্ট)</string>
     <string name="value_focus_delay_300ms">০.৩ সেকেন্ড</string>

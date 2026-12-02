@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 см</string>
   <string name="value_single_tap_distance_20mm">2 см</string>
   <string name="title_pref_single_tap_within_tap_time">Бир жолу таптоо басуу ортосундагы убакыт ичинде гана</string>
-  <string name="message_short_focus_delay_single_tap">0,05 секунд болгондо «Иштетүү үчүн бир жолу басуу» күйөт: тандалган нерсени же анын жанын таптоо эки жолу таптоо буйругун аткарат, ал эми эки жолу таптоо эч нерсе кылбайт.</string>
+  <string name="message_focus_delay_single_tap">%1$s тандалганда «Иштетүү үчүн бир жолу басуу» күйөт: тандалган нерсени же анын жанын таптоо эки жолу таптоо буйругун аткарат, ал эми эки жолу таптоо эч нерсе кылбайт.</string>
   <string name="pref_verbosity_title">Кепти дааналатуу</string>
   <string name="pref_punctuation_title">Тыныш белгилери менен символдор айтылат</string>
   <string name="title_pref_category_manage_focus_indicator">Фокус көрсөткүчү</string>
@@ -1682,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">Кечигүүсү аз аудио</string>
     <string name="summary_pref_low_latency_audio">SandFly’дын үндөрүн жана кебин телефондун эң ылдам аудио жолу аркылуу ойнотот, ошондо аларды тезирээк угасыз. Кеп же үндөр үзүлүп же туура эмес угулса, өчүрүңүз.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунд (демейки)</string>
+    <string name="value_focus_delay_10ms_no_delay">Кечигүүсүз (0,01 секунд)</string>
+    <string name="value_focus_delay_25ms">0,025 секунд</string>
     <string name="value_focus_delay_50ms">0,05 секунд</string>
     <string name="value_focus_delay_100ms_default">0,1 секунд (демейки)</string>
     <string name="value_focus_delay_300ms">0,3 секунд</string>

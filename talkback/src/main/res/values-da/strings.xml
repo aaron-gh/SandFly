@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Enkelt tryk kun inden for tiden mellem tryk</string>
-  <string name="message_short_focus_delay_single_tap">Med 0,05 sekunder slås »Tryk én gang for at aktivere« til: et tryk på eller nær elementet med fokus udfører kommandoen for tryk to gange, og tryk to gange gør intet.</string>
+  <string name="message_focus_delay_single_tap">Med %1$s slås »Tryk én gang for at aktivere« til: et tryk på eller nær elementet med fokus udfører kommandoen for tryk to gange, og tryk to gange gør intet.</string>
   <string name="pref_verbosity_title">Detaljering</string>
   <string name="pref_punctuation_title">Læs tegn og symboler op</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusindikator</string>
@@ -1505,6 +1505,8 @@
     <string name="title_pref_low_latency_audio">Lyd med lav forsinkelse</string>
     <string name="summary_pref_low_latency_audio">Afspil SandFlys lyde og tale via telefonens hurtigste lydvej, så de afspilles hurtigere. Deaktiver, hvis tale eller lyde hakker eller lyder forkert.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekunder (standard)</string>
+    <string name="value_focus_delay_10ms_no_delay">Ingen forsinkelse (0,01 sekunder)</string>
+    <string name="value_focus_delay_25ms">0,025 sekunder</string>
     <string name="value_focus_delay_50ms">0,05 sekunder</string>
     <string name="value_focus_delay_100ms_default">0,1 sekunder (standard)</string>
     <string name="value_focus_delay_300ms">0,3 sekunder</string>

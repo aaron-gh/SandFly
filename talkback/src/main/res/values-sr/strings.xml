@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 цм</string>
   <string name="value_single_tap_distance_20mm">2 цм</string>
   <string name="title_pref_single_tap_within_tap_time">Један додир само у оквиру времена између додира</string>
-  <string name="message_short_focus_delay_single_tap">Уз 0,05 секунди укључује се Активирање једним додиром: додир на фокусирану ставку или поред ње покреће команду двоструког додира, а двоструки додир не ради ништа.</string>
+  <string name="message_focus_delay_single_tap">Уз кашњење %1$s укључује се Активирање једним додиром: додир на фокусирану ставку или поред ње покреће команду двоструког додира, а двоструки додир не ради ништа.</string>
   <string name="pref_verbosity_title">Обим говора</string>
   <string name="pref_punctuation_title">Изговарај интерпункцију и симболе</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор фокуса</string>
@@ -1686,6 +1686,8 @@
     <string name="title_pref_low_latency_audio">Звук са малим кашњењем</string>
     <string name="summary_pref_low_latency_audio">Пушта звукове и говор SandFly-а најбржом аудио путањом телефона да бисте их чули раније. Искључите ако се говор или звуци прекидају или звуче погрешно.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунди (подразумевано)</string>
+    <string name="value_focus_delay_10ms_no_delay">Без кашњења (0,01 секунди)</string>
+    <string name="value_focus_delay_25ms">0,025 секунди</string>
     <string name="value_focus_delay_50ms">0,05 секунди</string>
     <string name="value_focus_delay_100ms_default">0,1 секунди (подразумевано)</string>
     <string name="value_focus_delay_300ms">0,3 секунде</string>

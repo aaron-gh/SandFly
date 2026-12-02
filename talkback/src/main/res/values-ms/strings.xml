@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1.5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Satu ketikan hanya dalam masa antara ketukan</string>
-  <string name="message_short_focus_delay_single_tap">Dengan 0.05 saat, “Satu ketikan untuk mengaktifkan” dihidupkan: ketikan pada atau berdekatan item yang difokuskan menjalankan perintah ketik dua kali dan ketik dua kali tidak melakukan apa-apa.</string>
+  <string name="message_focus_delay_single_tap">Dengan tetapan %1$s, “Satu ketikan untuk mengaktifkan” dihidupkan: ketikan pada atau berdekatan item yang difokuskan menjalankan perintah ketik dua kali dan ketik dua kali tidak melakukan apa-apa.</string>
   <string name="pref_verbosity_title">Maklumat berjela</string>
   <string name="pref_punctuation_title">Sebut tanda baca dan simbol</string>
   <string name="title_pref_category_manage_focus_indicator">Penunjuk fokus</string>
@@ -1682,6 +1682,8 @@
     <string name="title_pref_low_latency_audio">Audio kependaman rendah</string>
     <string name="summary_pref_low_latency_audio">Mainkan bunyi dan pertuturan SandFly melalui laluan audio terpantas telefon, supaya anda mendengarnya lebih cepat. Matikannya jika pertuturan atau bunyi terputus atau salah bunyi.</string>
     <string name="value_focus_delay_150ms_default">0.15 saat (lalai)</string>
+    <string name="value_focus_delay_10ms_no_delay">Tiada penangguhan (0.01 saat)</string>
+    <string name="value_focus_delay_25ms">0.025 saat</string>
     <string name="value_focus_delay_50ms">0.05 saat</string>
     <string name="value_focus_delay_100ms_default">0.1 saat (lalai)</string>
     <string name="value_focus_delay_300ms">0.3 saat</string>
