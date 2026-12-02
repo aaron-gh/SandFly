@@ -16,10 +16,13 @@
 
 package com.google.android.accessibility.talkback.focusmanagement
 
+import android.annotation.SuppressLint
 import android.graphics.Rect
+import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
@@ -62,6 +65,30 @@ object TraversalTreeCache {
   private const val NON_STRUCTURAL_CHANGES =
     AccessibilityEvent.CONTENT_CHANGE_TYPE_TEXT or
       AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION
+
+  /**
+   * Events about a node that change its state at most, such as which item is selected or has input
+   * focus, and not which nodes there are or their order. When a click or selection changes more,
+   * the app sends a content change or window event for that as well. They are taken as the content
+   * changes above are.
+   */
+  private const val STATE_EVENT_TYPES =
+    AccessibilityEvent.TYPE_VIEW_CLICKED or
+      AccessibilityEvent.TYPE_VIEW_LONG_CLICKED or
+      AccessibilityEvent.TYPE_VIEW_FOCUSED or
+      AccessibilityEvent.TYPE_VIEW_SELECTED
+
+  /**
+   * Changes of a window that leave its nodes and their order as they are: which window is active or
+   * has input or accessibility focus, its title and its layer.
+   */
+  @SuppressLint("InlinedApi")
+  private const val NODE_PRESERVING_WINDOW_CHANGES =
+    AccessibilityEvent.WINDOWS_CHANGE_ACTIVE or
+      AccessibilityEvent.WINDOWS_CHANGE_FOCUSED or
+      AccessibilityEvent.WINDOWS_CHANGE_ACCESSIBILITY_FOCUSED or
+      AccessibilityEvent.WINDOWS_CHANGE_TITLE or
+      AccessibilityEvent.WINDOWS_CHANGE_LAYER
 
   /**
    * How long the order is kept after one of those changes. A text change can, rarely, make a node
@@ -632,13 +659,32 @@ object TraversalTreeCache {
 
   private fun affectsWindow(event: AccessibilityEvent, windowId: Int): Boolean {
     val type = event.eventType
-    return type == AccessibilityEvent.TYPE_WINDOWS_CHANGED ||
-      type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
+    if (type == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+      return (event.windowId == NO_WINDOW_ID || event.windowId == windowId) &&
+        changesWindowNodes(event)
+    }
+    return type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
       event.windowId == NO_WINDOW_ID ||
       event.windowId == windowId
   }
 
+  /**
+   * Whether a window change can change the nodes of its window or their order: any change other
+   * than those in [NODE_PRESERVING_WINDOW_CHANGES], and any change that does not say what changed.
+   */
+  @VisibleForTesting
+  internal fun changesWindowNodes(event: AccessibilityEvent): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+      return true
+    }
+    val changes = event.windowChanges
+    return changes == 0 || changes and NODE_PRESERVING_WINDOW_CHANGES.inv() != 0
+  }
+
   private fun isNonStructural(event: AccessibilityEvent): Boolean {
+    if (event.eventType and STATE_EVENT_TYPES != 0) {
+      return true
+    }
     val changes = event.contentChangeTypes
     return event.eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED &&
       changes != 0 &&
