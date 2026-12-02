@@ -25,6 +25,7 @@ import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedText
 import android.view.inputmethod.ExtractedTextRequest
+import android.view.inputmethod.InputConnectionWrapper
 import com.google.android.accessibility.braille.common.ImeConnection
 import com.google.android.accessibility.braille.common.TalkBackSpeaker
 import com.google.android.accessibility.braille.interfaces.BrailleCharacter
@@ -98,6 +99,28 @@ class EditBufferContractedContextTest {
     buffer.commit(field.connection)
 
     assertEquals("back", field.contents.toString())
+  }
+
+  @Test
+  fun newlineCommitsTheWholeWordAsTextWithoutSendingAnEnterKey() {
+    val field = Field("a ")
+    val fieldConnection = field.connection
+    fieldConnection.editorInfo.inputType =
+      InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+    val keysSent = mutableListOf<Int>()
+    val input = object : InputConnectionWrapper(fieldConnection.inputConnection, false) {
+      override fun sendKeyEvent(event: KeyEvent): Boolean {
+        keysSent.add(event.keyCode)
+        return super.sendKeyEvent(event)
+      }
+    }
+    val multiline = ImeConnection(input, fieldConnection.editorInfo, fieldConnection.announceType)
+
+    type("back", field)
+    buffer.appendNewline(multiline)
+
+    assertEquals("a back\n", field.contents.toString())
+    assertEquals(emptyList<Int>(), keysSent)
   }
 
   @Test

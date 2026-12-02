@@ -2609,7 +2609,7 @@ public class BrailleIme extends InputMethodService {
             result =
                 brailleImeActor.performAction(BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM);
           } else if (brailleCharacter.equals(BrailleCharacter.DOT8)) {
-            result = commitHoldingsAndPerformEnterKeyAction();
+            return commitHoldingsAndPerformEnterKeyAction();
           } else {
             result = !TextUtils.isEmpty(brailleImeActor.performTyping(brailleCharacter));
           }
@@ -2646,13 +2646,7 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public boolean commitHoldingsAndPerformEnterKeyAction() {
-          commitHoldings();
-          if (getCurrentInputConnection()
-              .sendKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))) {
-            return getCurrentInputConnection()
-                .sendKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER));
-          }
-          return false;
+          return performImeAction(BrailleImeAction.ADD_NEWLINE);
         }
 
         @Override

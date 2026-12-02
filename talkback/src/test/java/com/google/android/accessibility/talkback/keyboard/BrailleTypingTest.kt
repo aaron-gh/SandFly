@@ -68,6 +68,7 @@ class BrailleTypingTest {
 
     override fun appendNewline(imeConnection: ImeConnection) {
       calls += "newline"
+      holdings = false
     }
 
     override fun deleteCharacterBackward(imeConnection: ImeConnection) {
@@ -105,7 +106,9 @@ class BrailleTypingTest {
       putBoolean(context.getString(R.string.pref_sandfly_keyboard_braille_input_key), true)
     }
     val connection = BaseInputConnection(View(context), true)
-    val info = EditorInfo().apply { inputType = InputType.TYPE_CLASS_TEXT }
+    val info = EditorInfo().apply {
+      inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+    }
     val speaker =
       object : TalkBackSpeaker {
         override fun speak(text: CharSequence, delayMs: Int, speakOptions: SpeakOptions) {
@@ -174,9 +177,46 @@ class BrailleTypingTest {
   }
 
   @Test
-  fun enterAndOtherKeysFinishTheWordAndGoToTheApp() {
+  fun enterInsertsANewlineThroughTheEditBuffer() {
     press(KeyEvent.KEYCODE_F)
-    assertFalse(down(KeyEvent.KEYCODE_ENTER))
+    assertTrue(down(KeyEvent.KEYCODE_ENTER))
+    assertTrue(down(KeyEvent.KEYCODE_NUMPAD_ENTER))
+    assertEquals(listOf("cell 1", "newline", "newline"), calls)
+  }
+
+  @Test
+  fun enterBypassesMessageSendingWhileBrailleInputIsActive() {
+    prefs.edit { putBoolean(context.getString(R.string.pref_enter_sends_messages_key), true) }
+    val previousKeyboard = SandFlyKeyboardHost.keyboard
+    SandFlyKeyboardHost.keyboard =
+      object : SandFlyKeyboardHost.Keyboard {
+        override val isEditing = true
+        override val isChoosing = false
+        override val isEditingModeOn = true
+        override fun openChooser(kind: CharacterChooser.Kind) = false
+        override fun toggleEditingMode() = false
+        override fun isBrailleInputActive() = true
+      }
+    try {
+      val messageKeys = MessageEnterKeys(context)
+      for (key in listOf(KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)) {
+        assertFalse(
+          messageKeys.onKeyEvent(
+            event(key),
+            { error("Enter looked for a Send target") },
+            { error("Enter entered the message-sending path") },
+          )
+        )
+      }
+    } finally {
+      SandFlyKeyboardHost.keyboard = previousKeyboard
+    }
+  }
+
+  @Test
+  fun otherKeysFinishTheWordAndGoToTheApp() {
+    press(KeyEvent.KEYCODE_F)
+    assertFalse(down(KeyEvent.KEYCODE_PERIOD))
     assertEquals(listOf("cell 1", "commit"), calls)
     // Keys with a modifier go to the app.
     assertFalse(down(KeyEvent.KEYCODE_F, metaState = KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON))
