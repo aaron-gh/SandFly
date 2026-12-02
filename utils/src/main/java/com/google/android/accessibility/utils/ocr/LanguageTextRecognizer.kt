@@ -19,7 +19,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Recognizes text with the ML Kit recognizer for the script of the languages in use: the speech
  * language, then the system languages. The recognizers other than the Latin one also read Latin
  * letters. While Google Play services has no model for the script, the Latin recognizer reads the
- * image and the model download is requested.
+ * image and the model download is requested. While it has no Latin model either, Tesseract reads
+ * the image with its Latin model, when that is downloaded.
  *
  * ML Kit has no Cyrillic recognizer: Cyrillic text is read with Tesseract, with the model of the
  * language that the user downloads ([CyrillicOcr]). Until it is downloaded, the Latin recognizer
@@ -98,7 +99,9 @@ constructor(
     choice.missing?.let { reportMissingModel(it) }
     val script = choice.script
     val task = helper.recognizeText(bitmap, rotation, script, choice.models)
-    if (script == Script.LATIN) return task
+    if (script == Script.LATIN) {
+      return task.continueWithTask { withoutLatinModel(it, bitmap, rotation) }
+    }
     return task.continueWithTask { result ->
       if (result.isSuccessful || !isUnavailable(result.exception)) return@continueWithTask result
       synchronized(this) {
@@ -108,8 +111,25 @@ constructor(
         // Google Play services has no Tesseract models; the user downloads them in settings.
         if (script != Script.CYRILLIC) requestDownload(script)
       }
-      helper.recognizeText(bitmap, rotation, Script.LATIN)
+      helper.recognizeText(bitmap, rotation, Script.LATIN).continueWithTask {
+        withoutLatinModel(it, bitmap, rotation)
+      }
     }
+  }
+
+  /**
+   * When the Latin recognizer failed as Google Play services has no model for it, asks for the
+   * model, and reads [bitmap] with Tesseract's Latin model if it is downloaded.
+   */
+  private fun withoutLatinModel(result: Task<Text>, bitmap: Bitmap, rotation: Int): Task<Text> {
+    if (result.isSuccessful || !isUnavailable(result.exception)) return result
+    synchronized(this) {
+      if (closed) return result
+      requestDownload(Script.LATIN)
+    }
+    if (!TesseractRecognizer.IS_AVAILABLE || !modelInstalled(CyrillicOcr.LATIN_MODEL)) return result
+    LogUtils.w(TAG, "No Latin text recognizer, Tesseract is used")
+    return helper.recognizeText(bitmap, rotation, Script.CYRILLIC, CyrillicOcr.LATIN_MODEL)
   }
 
   /**
