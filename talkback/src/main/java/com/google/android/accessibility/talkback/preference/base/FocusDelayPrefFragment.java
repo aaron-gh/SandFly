@@ -136,15 +136,23 @@ public class FocusDelayPrefFragment extends TalkbackBaseFragment {
     }
   }
 
-  private void saveFocusDelay(FocusDelayPref source, CharSequence value) {
-    if (source.getDelay() >= FocusDelayPref.DELAY_150_MS.getDelay()
+  /**
+   * Turns Single-tap activation off again when it was turned on for a Focus delay under 0.1
+   * seconds and the delay is now 0.1 seconds or longer.
+   */
+  public static void restoreSingleTap(Context context, SharedPreferences prefs, int delay) {
+    if (delay >= FocusDelayPref.DELAY_150_MS.getDelay()
         && prefs.getBoolean(PREF_SINGLE_TAP_AUTO_ENABLED, false)) {
       prefs
           .edit()
-          .putBoolean(getString(R.string.pref_single_tap_key), false)
+          .putBoolean(context.getString(R.string.pref_single_tap_key), false)
           .remove(PREF_SINGLE_TAP_AUTO_ENABLED)
           .apply();
     }
+  }
+
+  private void saveFocusDelay(FocusDelayPref source, CharSequence value) {
+    restoreSingleTap(context, prefs, source.getDelay());
     SharedPreferencesUtils.putStringPref(
         prefs,
         context.getResources(),

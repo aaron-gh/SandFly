@@ -4171,6 +4171,7 @@ public class SelectorController implements UserInputEventListener {
             context.getResources(),
             R.string.pref_touch_focus_time_out_key,
             R.string.pref_touch_focus_time_out_default);
+    FocusDelayPrefFragment.restoreSingleTap(context, prefs, timeout);
 
     for (FocusDelayPrefFragment.FocusDelayPref source :
         FocusDelayPrefFragment.FocusDelayPref.values()) {
