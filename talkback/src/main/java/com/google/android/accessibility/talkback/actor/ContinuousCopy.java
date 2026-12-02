@@ -36,6 +36,8 @@ import com.google.android.accessibility.talkback.dialog.WordSelectionDialog;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.Performance.EventId;
+import com.google.android.accessibility.utils.output.ScrollActionRecord;
+import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,9 +46,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /**
  * Continuous copy: moves focus from the focused item through every following one, as read from
  * next item does, scrolling lists and pages on the way, but without speaking, and collects each
- * item's text. At the last item, at the limits, or when the user touches the screen, presses a key
- * or runs another command, the texts are shown in a window, one check box each, to save the
- * checked ones to the clipboard.
+ * item's text. It speaks when it starts and plays the scroll sound for each scroll on the way. At
+ * the last item, at the limits, or when the user touches the screen, presses a key or runs another
+ * command, the texts are shown in a window, one check box each, to save the checked ones to the
+ * clipboard; when the user stopped it, the window's title says so.
  */
 public final class ContinuousCopy {
 
@@ -68,6 +71,9 @@ public final class ContinuousCopy {
   /** How often focus is looked at while a scroll brings the next item on screen. */
   private static final long POLL_MS = 50;
 
+  /** The least time between two scroll sounds. */
+  private static final long SCROLL_SOUND_SEPARATION_MS = 250;
+
   /** How many times focus is looked at before the collection ends, 3 seconds. */
   private static final int MAX_POLLS = 60;
 
@@ -81,14 +87,20 @@ public final class ContinuousCopy {
   @VisibleForTesting
   static final class Lines {
     final List<String> texts = new ArrayList<>();
+    /** The type of the item of each text, see {@link ContinuousCopy#itemType}. */
+    final List<String> types = new ArrayList<>();
     int chars;
     boolean truncated;
 
-    /**
-     * Adds {@code text}, trimmed, cut to the room left; returns false once {@link #MAX_ITEMS} or
-     * {@link #MAX_CHARS} is reached, and sets {@link #truncated}.
-     */
     boolean add(@Nullable CharSequence text) {
+      return add(text, "");
+    }
+
+    /**
+     * Adds {@code text}, trimmed, cut to the room left, of an item of {@code type}; returns false
+     * once {@link #MAX_ITEMS} or {@link #MAX_CHARS} is reached, and sets {@link #truncated}.
+     */
+    boolean add(@Nullable CharSequence text, String type) {
       if (truncated || isFull()) {
         truncated = true;
         return false;
@@ -108,6 +120,7 @@ public final class ContinuousCopy {
         truncated = true;
       }
       texts.add(line);
+      types.add(type);
       chars += line.length();
       if (truncated || isFull()) {
         truncated = true;
@@ -130,6 +143,10 @@ public final class ContinuousCopy {
   private final Runnable step = this::step;
   private final Runnable checkFocus = this::checkFocus;
   private Pipeline.@Nullable FeedbackReturner pipeline;
+  private AutoScrollActor.@Nullable StateReader scrollState;
+
+  /** The scroll the scroll sound was played for last, or the one before the collection. */
+  private int lastScrollId = AutoScrollActor.UNKNOWN_SCROLL_INSTANCE_ID;
 
   /** The texts collected so far, null when no collection runs. */
   private @Nullable Lines lines;
@@ -163,6 +180,11 @@ public final class ContinuousCopy {
     this.pipeline = pipeline;
   }
 
+  /** The scroll actions SandFly runs, to play the scroll sound for those the collection makes. */
+  public void setScrollState(AutoScrollActor.StateReader scrollState) {
+    this.scrollState = scrollState;
+  }
+
   public boolean isActive() {
     return lines != null;
   }
@@ -173,7 +195,7 @@ public final class ContinuousCopy {
    */
   public boolean start(EventId eventId) {
     if (isActive()) {
-      finish(/* show= */ true);
+      finish(/* show= */ true, /* byUser= */ true);
       return true;
     }
     if (SystemClock.uptimeMillis() - userStopTime < RESTART_BLOCK_MS) {
@@ -195,16 +217,23 @@ public final class ContinuousCopy {
       continuousReader.interrupt();
     }
     feedback.returnFeedback(eventId, Feedback.part().setInterruptAllFeedback(true));
+    feedback.returnFeedback(
+        eventId,
+        Feedback.speech(
+            service.getString(R.string.continuous_copy_started),
+            SpeechController.SpeakOptions.create()
+                .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)));
     Lines collected = new Lines();
     lines = collected;
     last = node;
     startTime = SystemClock.uptimeMillis();
+    lastScrollId = currentScrollId();
     focuser.setMuteFocus(true);
     wakeLock.acquire(MAX_DURATION_MS + 10_000L);
-    if (collected.add(itemText(node))) {
+    if (collected.add(itemText(node), itemType(node))) {
       handler.post(step);
     } else {
-      finish(/* show= */ true);
+      finish(/* show= */ true, /* byUser= */ false);
     }
     return true;
   }
@@ -213,13 +242,13 @@ public final class ContinuousCopy {
   public void stopByUser() {
     if (isActive()) {
       userStopTime = SystemClock.uptimeMillis();
-      finish(/* show= */ true);
+      finish(/* show= */ true, /* byUser= */ true);
     }
   }
 
   /** Ends the collection that runs and drops its texts, as when the screen turns off. */
   public void cancel() {
-    finish(/* show= */ false);
+    finish(/* show= */ false, /* byUser= */ false);
   }
 
   private void step() {
@@ -230,7 +259,7 @@ public final class ContinuousCopy {
     }
     if (SystemClock.uptimeMillis() - startTime > MAX_DURATION_MS) {
       collected.truncated = true;
-      finish(/* show= */ true);
+      finish(/* show= */ true, /* byUser= */ false);
       return;
     }
     boolean moved;
@@ -247,7 +276,7 @@ public final class ContinuousCopy {
     }
     if (!moved) {
       // The last item.
-      finish(/* show= */ true);
+      finish(/* show= */ true, /* byUser= */ false);
       return;
     }
     polls = 0;
@@ -260,6 +289,7 @@ public final class ContinuousCopy {
     if (collected == null) {
       return;
     }
+    soundNewScroll();
     @Nullable AccessibilityNodeInfoCompat node;
     try {
       node = focusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
@@ -269,22 +299,55 @@ public final class ContinuousCopy {
     }
     if (node != null && !node.equals(last)) {
       last = node;
-      if (collected.add(itemText(node))) {
+      if (collected.add(itemText(node), itemType(node))) {
         handler.postDelayed(step, STEP_DELAY_MS);
       } else {
-        finish(/* show= */ true);
+        finish(/* show= */ true, /* byUser= */ false);
       }
       return;
     }
     if (++polls > MAX_POLLS) {
       // A scroll that brought nothing new, or focus that didn't move.
-      finish(/* show= */ true);
+      finish(/* show= */ true, /* byUser= */ false);
       return;
     }
     handler.postDelayed(checkFocus, POLL_MS);
   }
 
-  private void finish(boolean show) {
+  /** The id of SandFly's scroll action that runs or ended last, or none. */
+  private int currentScrollId() {
+    AutoScrollActor.@Nullable StateReader state = scrollState;
+    if (state == null) {
+      return AutoScrollActor.UNKNOWN_SCROLL_INSTANCE_ID;
+    }
+    @Nullable ScrollActionRecord record = state.get();
+    if (record == null) {
+      record = state.getFinishedScrollActionRecord();
+    }
+    return (record == null) ? AutoScrollActor.UNKNOWN_SCROLL_INSTANCE_ID : record.scrollInstanceId;
+  }
+
+  /** Plays the scroll sound once for each scroll the collection makes, as it pages on. */
+  private void soundNewScroll() {
+    Pipeline.@Nullable FeedbackReturner feedback = pipeline;
+    int id = currentScrollId();
+    if (feedback == null || id == AutoScrollActor.UNKNOWN_SCROLL_INSTANCE_ID || id == lastScrollId) {
+      return;
+    }
+    lastScrollId = id;
+    feedback.returnFeedback(
+        EVENT_ID_UNTRACKED,
+        Feedback.part()
+            .setSound(
+                Feedback.Sound.create(
+                    R.raw.scroll_tone,
+                    /* rate= */ 1.0f,
+                    /* volume= */ 1.0f,
+                    /* ignoreVolumeAdjustment= */ false,
+                    SCROLL_SOUND_SEPARATION_MS)));
+  }
+
+  private void finish(boolean show, boolean byUser) {
     @Nullable Lines collected = lines;
     if (collected == null) {
       return;
@@ -299,11 +362,12 @@ public final class ContinuousCopy {
     }
     LogUtils.d(
         TAG,
-        "Collected %d items, %d characters, truncated=%s, shown=%s",
+        "Collected %d items, %d characters, truncated=%s, shown=%s, byUser=%s",
         collected.texts.size(),
         collected.chars,
         collected.truncated,
-        show);
+        show,
+        byUser);
     Pipeline.@Nullable FeedbackReturner feedback = pipeline;
     if (!show || feedback == null || !TalkBackService.isServiceActive()) {
       return;
@@ -313,7 +377,19 @@ public final class ContinuousCopy {
           EVENT_ID_UNTRACKED, Feedback.speech(service.getString(R.string.no_text_on_screen)));
       return;
     }
-    WordSelectionDialog.showForLines(service, feedback, collected.texts, collected.truncated);
+    WordSelectionDialog.showForLines(
+        service, feedback, collected.texts, collected.types, collected.truncated, byUser);
+  }
+
+  /**
+   * The type of {@code node} for the window's All items of this type: its class and its view ID,
+   * which tell, for example, the messages of a chat from the date headings between them.
+   */
+  @VisibleForTesting
+  static String itemType(AccessibilityNodeInfoCompat node) {
+    @Nullable CharSequence className = node.getClassName();
+    @Nullable String viewId = node.getViewIdResourceName();
+    return (className == null ? "" : className.toString()) + "/" + (viewId == null ? "" : viewId);
   }
 
   /** The text Copy copies from {@code node}: its own, or that of the items inside it. */

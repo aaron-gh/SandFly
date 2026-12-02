@@ -47,6 +47,7 @@ import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.granularediting.RangeSelection;
 import com.google.android.accessibility.talkback.menurules.TextEntityMenu;
 import com.google.android.accessibility.utils.ClipboardHistory;
+import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.SpannableUtils;
 import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
 import com.google.android.accessibility.utils.output.EmojiSpeech;
@@ -54,6 +55,7 @@ import com.google.android.accessibility.utils.output.FeedbackItem;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.text.BreakIterator;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.List;
@@ -82,6 +84,17 @@ public class WordSelectionDialog extends BaseDialog {
   }
 
   private static final String TAG = "WordSelectionDialog";
+
+  /** What a check box of the Continuous copy window changes, see {@link CheckScope}. */
+  private static final String PREF_CHECK_SCOPE = "continuous_copy_check_scope";
+
+  /** The items that checking or unchecking an item of the Continuous copy window changes. */
+  @VisibleForTesting
+  enum CheckScope {
+    ITEM,
+    ITEM_AND_BELOW,
+    SAME_TYPE
+  }
 
   @VisibleForTesting static final int MAX_TOKENS = 1000;
   /** The most text collected from the screen or the last utterance. */
@@ -187,6 +200,15 @@ public class WordSelectionDialog extends BaseDialog {
   private final boolean showGranularityOptions;
   /** Whether every item starts checked, as the texts of Continuous copy do. */
   private boolean checkedAtFirst;
+  /**
+   * The type of the item of each text of Continuous copy, which the check boxes change together
+   * with {@link CheckScope#SAME_TYPE}; null for other lists.
+   */
+  @Nullable private List<String> lineTypes;
+  /** Whether the user stopped the Continuous copy collection before its end. */
+  private boolean stoppedByUser;
+  private CheckScope checkScope = CheckScope.ITEM;
+  @Nullable private A11yAlertDialogWrapper shown;
   /** The screen's text, whose list Scroll up and Scroll down scroll; null for other lists. */
   @Nullable private ScreenText.Session session;
   /** Whether a Scroll up or Scroll down runs. */
@@ -232,6 +254,7 @@ public class WordSelectionDialog extends BaseDialog {
           });
     }
     entitiesButton = null;
+    shown = null;
     tokens.clear();
     checked.clear();
     range.clear();
@@ -277,6 +300,8 @@ public class WordSelectionDialog extends BaseDialog {
             }
           });
     }
+
+    setUpCheckScope(view);
 
     boolean canScroll = session != null && session.canScroll();
     for (int id : new int[] {R.id.scroll_up, R.id.scroll_down}) {
@@ -328,6 +353,173 @@ public class WordSelectionDialog extends BaseDialog {
       truncatedNotice.setText(truncatedText());
       truncatedNotice.setVisibility(listTruncated ? View.VISIBLE : View.GONE);
     }
+    updateCounts();
+  }
+
+  /** Shows the check scope options in the Continuous copy window, hides them in other lists. */
+  private void setUpCheckScope(View view) {
+    View label = view.findViewById(R.id.check_scope_label);
+    @Nullable RadioGroup group = view.findViewById(R.id.check_scope_group);
+    boolean lines = lineTypes != null;
+    if (label != null) {
+      label.setVisibility(lines ? View.VISIBLE : View.GONE);
+    }
+    if (group == null) {
+      return;
+    }
+    group.setVisibility(lines ? View.VISIBLE : View.GONE);
+    if (!lines) {
+      return;
+    }
+    checkScope = readCheckScope();
+    group.check(
+        switch (checkScope) {
+          case ITEM_AND_BELOW -> R.id.radio_check_item_and_below;
+          case SAME_TYPE -> R.id.radio_check_same_type;
+          case ITEM -> R.id.radio_check_item;
+        });
+    group.setOnCheckedChangeListener(
+        (g, checkedId) -> {
+          checkScope =
+              checkedId == R.id.radio_check_item_and_below
+                  ? CheckScope.ITEM_AND_BELOW
+                  : checkedId == R.id.radio_check_same_type
+                      ? CheckScope.SAME_TYPE
+                      : CheckScope.ITEM;
+          SharedPreferencesUtils.getSharedPreferences(context)
+              .edit()
+              .putString(PREF_CHECK_SCOPE, checkScope.name())
+              .apply();
+        });
+  }
+
+  private CheckScope readCheckScope() {
+    @Nullable String saved =
+        SharedPreferencesUtils.getSharedPreferences(context).getString(PREF_CHECK_SCOPE, null);
+    if (saved != null) {
+      for (CheckScope scope : CheckScope.values()) {
+        if (scope.name().equals(saved)) {
+          return scope;
+        }
+      }
+    }
+    return CheckScope.ITEM;
+  }
+
+  /**
+   * Checks or unchecks the item at {@code index}, and in the Continuous copy window the other items
+   * that the check scope takes with it.
+   */
+  private void setChecked(int index, boolean isChecked) {
+    @Nullable List<String> types = lineTypes;
+    if (types == null || checkScope == CheckScope.ITEM) {
+      checked.set(index, isChecked);
+      updateCounts();
+      return;
+    }
+    BitSet changed = itemsToChange(types, tokens.size(), index, checkScope);
+    checked.andNot(changed);
+    if (isChecked) {
+      checked.or(changed);
+    }
+    if (adapter != null && wordsRecyclerView != null) {
+      // Not while the list's check box is still handling its click.
+      RecyclerView list = wordsRecyclerView;
+      TokenAdapter listAdapter = adapter;
+      list.post(
+          () -> {
+            if (adapter == listAdapter) {
+              listAdapter.notifyDataSetChanged();
+            }
+          });
+    }
+    updateCounts();
+    if (changed.cardinality() > 1 && pipeline != null) {
+      // After the check box's own Checked or Not checked.
+      pipeline.returnFeedback(
+          EVENT_ID_UNTRACKED,
+          Feedback.speech(
+              selectedText(),
+              SpeechController.SpeakOptions.create()
+                  .setQueueMode(SpeechController.QUEUE_MODE_QUEUE)));
+    }
+  }
+
+  /**
+   * The items that checking or unchecking the item at {@code index} changes with {@code scope}, of
+   * {@code size} items whose types are {@code types}.
+   */
+  @VisibleForTesting
+  static BitSet itemsToChange(List<String> types, int size, int index, CheckScope scope) {
+    BitSet items = new BitSet();
+    switch (scope) {
+      case ITEM_AND_BELOW -> items.set(index, size);
+      case SAME_TYPE -> {
+        @Nullable String type = index < types.size() ? types.get(index) : null;
+        for (int i = 0; i < size; i++) {
+          if (i == index || (type != null && i < types.size() && type.equals(types.get(i)))) {
+            items.set(i);
+          }
+        }
+      }
+      case ITEM -> items.set(index);
+    }
+    return items;
+  }
+
+  private String selectedText() {
+    return context.getString(
+        R.string.continuous_copy_selected, checked.cardinality(), tokens.size());
+  }
+
+  /**
+   * In the Continuous copy window, shows the number of checked items in the title and the number of
+   * characters they have on Save.
+   */
+  private void updateCounts() {
+    @Nullable A11yAlertDialogWrapper dialog = shown;
+    if (lineTypes == null || dialog == null) {
+      return;
+    }
+    // The title view only: a new window title would be announced as a window change.
+    int titleId = context.getResources().getIdentifier("alertTitle", "id", context.getPackageName());
+    @Nullable TextView title = titleId != 0 ? dialog.getDialog().findViewById(titleId) : null;
+    if (title != null) {
+      title.setText(titleText());
+    } else {
+      dialog.getDialog().setTitle(titleText());
+    }
+    Button save = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+    if (save != null) {
+      int characters = selectedCharacters(tokens, checked);
+      save.setText(
+          context
+              .getResources()
+              .getQuantityString(
+                  R.plurals.continuous_copy_save_characters,
+                  characters,
+                  NumberFormat.getIntegerInstance().format(characters)));
+    }
+  }
+
+  private String titleText() {
+    return stoppedByUser
+        ? context.getString(
+            R.string.continuous_copy_stopped_selected, checked.cardinality(), tokens.size())
+        : selectedText();
+  }
+
+  /** The characters Save copies: the checked items' and a line break between two. */
+  @VisibleForTesting
+  static int selectedCharacters(List<Token> tokens, BitSet checked) {
+    int characters = 0;
+    int count = 0;
+    for (int i = checked.nextSetBit(0); i >= 0 && i < tokens.size(); i = checked.nextSetBit(i + 1)) {
+      String text = tokens.get(i).text;
+      characters += text.codePointCount(0, text.length());
+      count++;
+    }
+    return count > 1 ? characters + count - 1 : characters;
   }
 
   private String truncatedText() {
@@ -472,8 +664,10 @@ public class WordSelectionDialog extends BaseDialog {
   @Override
   public A11yAlertDialogWrapper showDialog() {
     A11yAlertDialogWrapper dialog = super.showDialog();
+    shown = dialog;
     if (dialog != null) {
       fillScreen(dialog);
+      updateCounts();
       announceTruncated(SpeechController.QUEUE_MODE_QUEUE);
       Button neutralButton = dialog.getButton(DialogInterface.BUTTON_NEUTRAL);
       if (neutralButton != null) {
@@ -663,6 +857,7 @@ public class WordSelectionDialog extends BaseDialog {
     if (adapter != null) {
       adapter.notifyDataSetChanged();
     }
+    updateCounts();
     if (pipeline != null) {
       pipeline.returnFeedback(
           EVENT_ID_UNTRACKED,
@@ -680,6 +875,7 @@ public class WordSelectionDialog extends BaseDialog {
     if (adapter != null) {
       adapter.notifyDataSetChanged();
     }
+    updateCounts();
     if (pipeline != null) {
       int count = chosen.getLast() - chosen.getFirst() + 1;
       pipeline.returnFeedback(
@@ -702,6 +898,7 @@ public class WordSelectionDialog extends BaseDialog {
     if (adapter != null) {
       adapter.notifyDataSetChanged();
     }
+    updateCounts();
     if (pipeline != null) {
       String feedback =
           context.getString(anyUnchecked ? R.string.value_selected : R.string.value_not_selected);
@@ -785,13 +982,18 @@ public class WordSelectionDialog extends BaseDialog {
 
   /**
    * Shows the texts Continuous copy collected, one item each, all checked; Save puts the checked
-   * ones, one per line, on the clipboard and in the clipboard history.
+   * ones, one per line, on the clipboard and in the clipboard history. {@code types} has the type
+   * of the item of each text, which a check box can change together; {@code stoppedByUser} whether
+   * the user stopped the collection before its end, which the title says. The title gives the
+   * number of checked texts, Save the number of their characters.
    */
   public static void showForLines(
       TalkBackService service,
       @Nullable FeedbackReturner pipeline,
       List<String> lines,
-      boolean truncated) {
+      List<String> types,
+      boolean truncated,
+      boolean stoppedByUser) {
     Collected collected = new Collected();
     collected.paragraphs.addAll(lines);
     collected.truncated = truncated;
@@ -804,7 +1006,15 @@ public class WordSelectionDialog extends BaseDialog {
             /* showGranularityOptions= */ false);
     dialog.currentGranularity = Granularity.LINES;
     dialog.checkedAtFirst = true;
+    dialog.lineTypes = new ArrayList<>(types);
+    dialog.stoppedByUser = stoppedByUser;
     dialog.setPositiveButtonStringRes(R.string.continuous_copy_save);
+    // The title before the window is shown; it changes with the checked items.
+    int count = lines.size();
+    dialog.setTitle(
+        stoppedByUser
+            ? service.getString(R.string.continuous_copy_stopped_selected, count, count)
+            : service.getString(R.string.continuous_copy_selected, count, count));
     dialog.showDialog();
   }
 
@@ -904,7 +1114,7 @@ public class WordSelectionDialog extends BaseDialog {
           (buttonView, isChecked) -> {
             int at = holder.getBindingAdapterPosition();
             if (at != RecyclerView.NO_POSITION) {
-              checked.set(at, isChecked);
+              setChecked(at, isChecked);
             }
           });
       // Long press starts a range, and once one is started, ends it. Start selection stays

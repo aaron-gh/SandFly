@@ -203,6 +203,10 @@ class RadialMenuController(
             WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         }
         title = service.getString(R.string.title_pref_radial_menu)
+        // Nothing drawn above the curtain; a window's alpha keeps the menu working.
+        if (actorState.dimScreen.hidesOwnWindows()) {
+          alpha = 0f
+        }
       }
     try {
       windowManager.addView(menuView, params)

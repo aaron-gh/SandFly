@@ -3285,6 +3285,25 @@
     <string name="continuous_copy_save">Save</string>
     <!-- Spoken when the Continuous copy command runs while no item has accessibility focus. [CHAR LIMIT=NONE] -->
     <string name="continuous_copy_no_focus">No item has focus</string>
+    <!-- Spoken when the Continuous copy command starts collecting the texts of the items after the focused one; a touch on the screen ends the collection. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_started" tools:ignore="MissingTranslation">Copying. Touch the screen to stop.</string>
+    <!-- Title of the Continuous copy window, also spoken when a check box changed several items: how many of the collected texts are checked, of all of them. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_selected" tools:ignore="MissingTranslation"><xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+    <!-- Title of the Continuous copy window when the user ended the collection with a touch, a key or a command before the last item: how many of the collected texts are checked, of all of them. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_stopped_selected" tools:ignore="MissingTranslation">Copy stopped, <xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+    <!-- Save button of the Continuous copy window with the number of characters of the checked texts it saves, written with digit grouping. [CHAR LIMIT=NONE] -->
+    <plurals name="continuous_copy_save_characters" tools:ignore="MissingTranslation">
+        <item quantity="one">Save, <xliff:g id="count" example="1">%1$s</xliff:g> character</item>
+        <item quantity="other">Save, <xliff:g id="count" example="1,234">%1$s</xliff:g> characters</item>
+    </plurals>
+    <!-- Title of the options in the Continuous copy window that choose which items checking or unchecking an item changes. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_scope" tools:ignore="MissingTranslation">Check box changes</string>
+    <!-- Option of Check box changes in the Continuous copy window: only the item. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_item" tools:ignore="MissingTranslation">This item</string>
+    <!-- Option of Check box changes in the Continuous copy window: the item and every item after it in the list. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_item_and_below" tools:ignore="MissingTranslation">This item and all below</string>
+    <!-- Option of Check box changes in the Continuous copy window: every item of the same kind of control in the app (same class and view ID), such as all messages of a chat. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_same_type" tools:ignore="MissingTranslation">All items of this type</string>
     <!-- Label for the command that adds the text of the focused item, or the selected text, to the end of the text on the clipboard. [CHAR_LIMIT=40] -->
     <string name="shortcut_add_to_clipboard">Add to clipboard</string>
     <!-- Title of the window, command, SandFly menu item and reading control listing the texts copied, newest first. [CHAR_LIMIT=40] -->

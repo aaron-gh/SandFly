@@ -30,6 +30,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.view.Gravity;
+import android.view.Window;
 import android.view.WindowManager;
 import android.view.WindowManager.LayoutParams;
 import android.view.WindowMetrics;
@@ -83,6 +84,14 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
     public boolean isInstructionDisplayed() {
       return DimScreenActor.this.isInstructionDisplayed();
+    }
+
+    /**
+     * Whether SandFly's own windows, such as its menus, are drawn transparent, as the curtain is
+     * on and its instruction is no longer shown.
+     */
+    public boolean hidesOwnWindows() {
+      return isDimmingEnabled() && !isInstructionDisplayed();
     }
   }
 
@@ -157,6 +166,20 @@ public class DimScreenActor implements OnConfigurationChangedListener {
       return false;
     }
     return !ScreenMonitor.isDeviceLocked(service);
+  }
+
+  /**
+   * Draws {@code window}, one of SandFly's accessibility overlays, fully transparent, so that it
+   * shows nothing above the curtain. Unlike a view's alpha, a window's alpha leaves its items
+   * visible to accessibility, so they are still read and can be touched.
+   */
+  public static void hideOwnWindow(@Nullable Window window) {
+    if (window == null) {
+      return;
+    }
+    LayoutParams params = window.getAttributes();
+    params.alpha = 0f;
+    window.setAttributes(params);
   }
 
   public static boolean isDimScreenEnabled(Context context, SharedPreferences prefs) {

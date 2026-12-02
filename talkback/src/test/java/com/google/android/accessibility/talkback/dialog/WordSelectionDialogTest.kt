@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.dialog
 
+import com.google.android.accessibility.talkback.dialog.WordSelectionDialog.CheckScope
 import com.google.android.accessibility.talkback.dialog.WordSelectionDialog.Granularity
 import java.util.BitSet
 import org.junit.Assert.assertEquals
@@ -184,5 +185,25 @@ class WordSelectionDialogTest {
     assertTrue(WordSelectionDialog.sameTexts(before, after, 1))
     assertFalse(WordSelectionDialog.sameTexts(before, after, 0))
     assertFalse(WordSelectionDialog.sameTexts(before, after, 2))
+  }
+
+  @Test
+  fun checkScopeChangesTheItemTheOnesBelowOrTheSameType() {
+    val types = listOf("msg", "date", "msg", "msg", "date")
+    fun change(index: Int, scope: CheckScope) =
+      WordSelectionDialog.itemsToChange(types, types.size, index, scope).stream().toArray().toList()
+    assertEquals(listOf(2), change(2, CheckScope.ITEM))
+    assertEquals(listOf(2, 3, 4), change(2, CheckScope.ITEM_AND_BELOW))
+    assertEquals(listOf(0, 2, 3), change(2, CheckScope.SAME_TYPE))
+    assertEquals(listOf(1, 4), change(4, CheckScope.SAME_TYPE))
+  }
+
+  @Test
+  fun selectedCharactersCountLineBreaksBetweenItems() {
+    val tokens = listOf("ab", "c", "\uD83D\uDE00").map { WordSelectionDialog.Token(it, null) }
+    val checked = BitSet().apply { set(0, 3) }
+    // Four characters, the emoji counted once, and two line breaks.
+    assertEquals(6, WordSelectionDialog.selectedCharacters(tokens, checked))
+    assertEquals(0, WordSelectionDialog.selectedCharacters(tokens, BitSet()))
   }
 }
