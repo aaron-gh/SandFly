@@ -4880,6 +4880,26 @@ public class TalkBackService extends AccessibilityServiceCompat
     return true;
   }
 
+  /**
+   * Handles the item at {@code x}, {@code y}, where the finger of a tap lifted, when Android ended
+   * the touch interaction before the request for the tap's touch exploration reached it, as touch
+   * exploration would have: the item is touched, and the touch ends.
+   */
+  @RequiresApi(Build.VERSION_CODES.R)
+  public void onTapExplorationDropped(int displayId, float x, float y) {
+    if (touchExplorationInterpreter == null || PauseController.isPaused()) {
+      return;
+    }
+    @Nullable AccessibilityNodeInfoCompat target =
+        KeyboardExploration.stationaryTouchTargetAt(this, displayId, x, y);
+    if (target == null) {
+      return;
+    }
+    onTapExploration();
+    touchExplorationInterpreter.onNodeTouched(target, EVENT_ID_UNTRACKED);
+    touchExplorationInterpreter.onTouchEndedEarly(EVENT_ID_UNTRACKED);
+  }
+
   /** Types the key explored on Gboard when a second finger touches the screen: split tap. */
   public void onKeyboardSplitTap() {
     if (accessibilityFocusInterpreter != null) {

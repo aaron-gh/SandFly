@@ -446,6 +446,11 @@ public class TouchInteractionMonitor
   private float lastExploredY;
   // When the finger of the touch went down, for the Debug log of keys explored on Gboard.
   private long touchDownTimeMs;
+  // When the last finger of the touch lifted, from its event, in SystemClock.uptimeMillis() time.
+  private long liftTimeMs;
+  // Whether touch exploration was requested after the last finger lifted, and Android has not
+  // changed the touch state since.
+  private boolean liftedExplorationRequested;
   private @Nullable AccessibilityNodeInfoCompat lastExploredNode;
   // The bounds of lastExploredNode, within which the finger moves without lookups, if it has no
   // children and the keyboard hasn't changed since it was found.
@@ -1055,6 +1060,7 @@ public class TouchInteractionMonitor
         fingerDown = true;
       } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
         fingerDown = false;
+        liftTimeMs = event.getEventTime();
       }
     }
     if (event != null) {
@@ -1446,6 +1452,14 @@ public class TouchInteractionMonitor
         TouchInteractionController.stateToString(this.state),
         TouchInteractionController.stateToString(state));
     touchExplorationModeFailureReporter.onTouchStateChanged(state);
+    // Android drops a request for touch exploration that reaches it after it ended the touch
+    // interaction, as when a busy main thread delayed the request of a tap. The tap's item is then
+    // found here.
+    boolean liftedExplorationDropped =
+        liftedExplorationRequested
+            && state == STATE_CLEAR
+            && this.state == STATE_TOUCH_INTERACTING;
+    liftedExplorationRequested = false;
     checkTouchExplorerKeepsFingers(state);
     if (state == STATE_CLEAR && this.state != STATE_CLEAR) {
       // The interaction has ended, so taps in a corner waiting for the next tap end now, in the
@@ -1508,6 +1522,11 @@ public class TouchInteractionMonitor
       }
     } else {
       queuedMotionEvents.clear();
+    }
+    if (liftedExplorationDropped) {
+      LogUtils.d(LOG_TAG, "Touch exploration of the lifted touch came after the interaction ended");
+      touchExplorationModeFailureReporter.clear();
+      service.onTapExplorationDropped(displayId, lastFingerX, lastFingerY);
     }
   }
 
@@ -1593,6 +1612,7 @@ public class TouchInteractionMonitor
     lastExploredNode = null;
     skipLookupsInLastExploredBounds = false;
     stateChangeRequested = false;
+    liftedExplorationRequested = false;
     continuedTouchWithoutMove = false;
     explorationWaitingForMove = false;
     if (keepWaitingTaps) {
@@ -2955,25 +2975,25 @@ public class TouchInteractionMonitor
     if (gestureId != GESTURE_DOUBLE_TAP) {
       return;
     }
-    // When the touch exploration timer is pending, extend the timer to the original value to
-    // accommodate the double-tap gesture detection; excluding the keyboard keys with lift-to-type.
+    // When the touch exploration timer is pending, it waits for a second tap; excluding the keyboard
+    // keys with lift-to-type.
     if (requestTouchExplorationDelayed.isPending() && !isLiftToType && !downOnKeyboard) {
-      int remaining = requestTouchExplorationDelayed.remainingTime();
-      requestTouchExplorationDelayed.cancel();
-      requestTouchExplorationDelayed.post(remaining);
-      // The first tap has ended. The second may come as late as the time between taps after it, as
-      // the double tap allows, so touch exploration waits until then rather than counting from the
-      // first tap's start, which made a double tap with a longer first tap or gap impossible.
-      int completionMs = GestureConfiguration.getMultiTapCompletionTimeoutMs();
-      if (completionMs > ViewConfiguration.getDoubleTapTimeout()) {
-        // Android ends the touch interaction the system double-tap timeout after the finger lifts,
-        // and touch exploration of the tap can't start after that. With a longer time between
-        // taps, the tap is explored before then; a second tap within the time still makes a
-        // double tap.
-        completionMs = GestureConfiguration.DOUBLE_TAP_TIMEOUT_MS;
-      }
-      requestTouchExplorationDelayed.extendTo(completionMs);
+      requestTouchExplorationDelayed.postAt(liftTimeMs, tapExplorationDelayMs());
     }
+  }
+
+  /**
+   * How long after a tap lifts it is explored. A second tap may come as late as the time between
+   * taps after the first ends, as the tap matchers count it from the lift, so touch exploration
+   * waits until then. Android ends the touch interaction the system double-tap timeout after the
+   * lift, and drops a request for touch exploration that reaches it later, so the tap is explored
+   * {@link #TAP_EXPLORE_END_MARGIN_MS} before then at the latest; with a longer time between taps,
+   * a second tap within it still makes a double tap.
+   */
+  private static int tapExplorationDelayMs() {
+    return Math.min(
+        GestureConfiguration.getMultiTapCompletionTimeoutMs(),
+        ViewConfiguration.getDoubleTapTimeout() - TAP_EXPLORE_END_MARGIN_MS);
   }
 
   @Override
@@ -3078,6 +3098,7 @@ public class TouchInteractionMonitor
         if (!fingerDown && state == STATE_TOUCH_INTERACTING) {
           // The finger lifted before touch exploration: the touch is a tap.
           service.onTapExploration();
+          liftedExplorationRequested = true;
         }
         trackStateChangeRequest(STATE_TOUCH_EXPLORING, caller);
         // Motion events stop once touch exploration starts: where the finger is now finds the item
@@ -3444,10 +3465,17 @@ public class TouchInteractionMonitor
   /** How long after the Longest one-finger tap time touch exploration of a held finger starts. */
   private static final int LONG_TAP_EXPLORE_MARGIN_MS = 20;
 
+  /**
+   * How long before Android ends the touch interaction of a tap its touch exploration is requested
+   * at the latest, so that the request reaches Android before then.
+   */
+  private static final int TAP_EXPLORE_END_MARGIN_MS = 50;
+
   private class RequestTouchExplorationDelayed implements Runnable {
     private final int mDelay;
-    private long postTime;
-    private int actualDelay;
+    // When the timer counts from, and when it runs out, in SystemClock.uptimeMillis() time.
+    private long baseTime;
+    private long deadline;
     private long startTime;
     @Nullable private TimerAction timerAction;
 
@@ -3467,8 +3495,8 @@ public class TouchInteractionMonitor
       mainHandler.removeCallbacks(this);
     }
 
-    public void post(int remaining) {
-      postTime = SystemClock.uptimeMillis();
+    public void post() {
+      startTime = SystemClock.uptimeMillis();
       if (typingFocusTimeout || touchFocusTimeout) {
         if (isLiftToType || downOnKeyboard) {
           postTimerClass = typingFocusTimeout ? PostTimerClass.IME : PostTimerClass.LEGACY;
@@ -3478,64 +3506,66 @@ public class TouchInteractionMonitor
       } else {
         postTimerClass = PostTimerClass.LEGACY;
       }
-      actualDelay =
+      int actualDelay =
           switch (postTimerClass) {
             case LEGACY -> mDelay;
             case IME -> typingFocusUserIntentTimeout;
             case NON_IME -> touchFocusUserIntentTimeout;
           };
-      if (remaining != 0) {
-        actualDelay = mDelay - (actualDelay - remaining);
-      } else {
-        startTime = postTime;
-        int longTapMs = GestureConfiguration.getLongOneFingerTapTimeMs();
-        if (longTapMs > 0 && postTimerClass != PostTimerClass.IME) {
-          // With Longest one-finger tap set, a tap that long is still a tap of a double tap: touch
-          // exploration, which stops the gesture matchers, waits until it can no longer be one.
-          actualDelay = Math.max(actualDelay, longTapMs + LONG_TAP_EXPLORE_MARGIN_MS);
-        }
-        if (postTimerClass == PostTimerClass.IME) {
-          timerAction =
-              switch (typingFocusUserIntentTimeout) {
-                case 100 -> TOUCH_EXPLORE_DELAY_TYPING_100;
-                case 150 -> TOUCH_EXPLORE_DELAY_TYPING_150;
-                case 200 -> TOUCH_EXPLORE_DELAY_TYPING_200;
-                case 250 -> TOUCH_EXPLORE_DELAY_TYPING_250;
-                default -> TOUCH_EXPLORE_DELAY_TYPING_250;
-              };
-        } else if (postTimerClass == PostTimerClass.NON_IME) {
-          timerAction =
-              switch (touchFocusUserIntentTimeout) {
-                case 100 -> TOUCH_EXPLORE_DELAY_100;
-                case 150 -> TOUCH_EXPLORE_DELAY_150;
-                case 200 -> TOUCH_EXPLORE_DELAY_200;
-                case 250 -> TOUCH_EXPLORE_DELAY_250;
-                default -> TOUCH_EXPLORE_DELAY_250;
-              };
-        } else {
-          timerAction = TOUCH_EXPLORE_DELAY_250;
-        }
+      int longTapMs = GestureConfiguration.getLongOneFingerTapTimeMs();
+      if (longTapMs > 0 && postTimerClass != PostTimerClass.IME) {
+        // With Longest one-finger tap set, a tap that long is still a tap of a double tap: touch
+        // exploration, which stops the gesture matchers, waits until it can no longer be one.
+        actualDelay = Math.max(actualDelay, longTapMs + LONG_TAP_EXPLORE_MARGIN_MS);
       }
-      mainHandler.postDelayed(this, actualDelay);
+      if (postTimerClass == PostTimerClass.IME) {
+        timerAction =
+            switch (typingFocusUserIntentTimeout) {
+              case 100 -> TOUCH_EXPLORE_DELAY_TYPING_100;
+              case 150 -> TOUCH_EXPLORE_DELAY_TYPING_150;
+              case 200 -> TOUCH_EXPLORE_DELAY_TYPING_200;
+              case 250 -> TOUCH_EXPLORE_DELAY_TYPING_250;
+              default -> TOUCH_EXPLORE_DELAY_TYPING_250;
+            };
+      } else if (postTimerClass == PostTimerClass.NON_IME) {
+        timerAction =
+            switch (touchFocusUserIntentTimeout) {
+              case 100 -> TOUCH_EXPLORE_DELAY_100;
+              case 150 -> TOUCH_EXPLORE_DELAY_150;
+              case 200 -> TOUCH_EXPLORE_DELAY_200;
+              case 250 -> TOUCH_EXPLORE_DELAY_250;
+              default -> TOUCH_EXPLORE_DELAY_250;
+            };
+      } else {
+        timerAction = TOUCH_EXPLORE_DELAY_250;
+      }
+      postAt(startTime, actualDelay);
     }
 
-    public void post() {
-      post(0);
+    /**
+     * Runs the timer {@code delayMs} after {@code baseTime}, in {@link SystemClock#uptimeMillis()}
+     * time, or at once if that has passed.
+     */
+    public void postAt(long baseTime, int delayMs) {
+      mainHandler.removeCallbacks(this);
+      this.baseTime = baseTime;
+      deadline = baseTime + delayMs;
+      mainHandler.postAtTime(this, deadline);
     }
 
-    /** Fires no sooner than [totalMs] after it was posted. */
+    /** Fires no sooner than [totalMs] after the time it counts from. */
     public void extendTo(int totalMs) {
-      int elapsed = (int) (SystemClock.uptimeMillis() - postTime);
-      if (totalMs <= actualDelay) {
+      long extended = baseTime + totalMs;
+      if (extended <= deadline) {
         return;
       }
       mainHandler.removeCallbacks(this);
-      actualDelay = totalMs;
-      mainHandler.postDelayed(this, Math.max(0, totalMs - elapsed));
+      deadline = extended;
+      mainHandler.postAtTime(this, deadline);
     }
 
     public int remainingTime() {
-      return actualDelay - (int) (SystemClock.uptimeMillis() - postTime);
+      return (int) (deadline - SystemClock.uptimeMillis());
     }
 
     public boolean isPending() {
@@ -3548,7 +3578,7 @@ public class TouchInteractionMonitor
         primesController.recordDuration(timerAction, startTime, SystemClock.uptimeMillis());
       }
       requestTouchExploration("RequestTouchExplorationDelayed");
-      int savedTimeMs = (int) (SystemClock.uptimeMillis() - postTime);
+      int savedTimeMs = (int) (SystemClock.uptimeMillis() - baseTime);
       if (savedTimeMs > 0) {
         logger.logAnalyticsEvent(
             new GestureManifold.TapToTouchExploreAnalyticsEvent(

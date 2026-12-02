@@ -101,6 +101,12 @@ class TouchInteractionMonitorTest {
       tapExplorations++
     }
 
+    val droppedTapExplorations = mutableListOf<Pair<Float, Float>>()
+
+    override fun onTapExplorationDropped(displayId: Int, x: Float, y: Float) {
+      droppedTapExplorations.add(x to y)
+    }
+
     override fun setFingerAtScreenEdge(atEdge: Boolean) {
       fingerAtScreenEdge.add(atEdge)
     }
@@ -832,6 +838,76 @@ class TouchInteractionMonitorTest {
     } finally {
       GestureConfiguration.setMultiTapTimeoutMs(GestureConfiguration.DOUBLE_TAP_TIMEOUT_MS)
     }
+  }
+
+  @Test
+  fun singleTapIsExploredTheTimeBetweenTapsAfterItsLift() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+
+    // Android ends the interaction 300 ms after the lift. The time between taps, 250 ms, is over
+    // 50 ms before then.
+    runUntil(299)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    runUntil(300)
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(1, service.tapExplorations)
+  }
+
+  @Test
+  fun tapLiftedWhileTheMainThreadWasBusyIsExploredTheTimeBetweenTapsAfterItsLift() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    runUntil(10)
+    // The lift is handled 100 ms after it happened.
+    mainThreadBusyUntil(150)
+    runUntil(299)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    runUntil(300)
+    assertEquals(listOf(mainThread), reporter.requests)
+  }
+
+  @Test
+  fun tapWhoseTouchExplorationAndroidDroppedIsExploredWhereItLifted() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    // The request came after Android ended the interaction: the state clears without touch
+    // exploration.
+    stateChangeAt(STATE_CLEAR, 350)
+    runUntil(400)
+
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(listOf(160f to 200f), service.droppedTapExplorations)
+  }
+
+  @Test
+  fun tapThatAndroidExploredIsNotExploredAgain() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 310)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 311)
+    stateChangeAt(STATE_CLEAR, 312)
+    runUntil(400)
+
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(listOf<Pair<Float, Float>>(), service.droppedTapExplorations)
+  }
+
+  @Test
+  fun secondTapJustWithinTheTimeBetweenTapsMakesADoubleTapWithoutExploringTheFirst() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    touchAt(ACTION_DOWN, 160f, 200f, 295)
+    touchAt(ACTION_UP, 160f, 200f, 340)
+    runUntil(600)
+
+    assertEquals(listOf<Thread>(), reporter.requests)
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
   }
 
   @Test
