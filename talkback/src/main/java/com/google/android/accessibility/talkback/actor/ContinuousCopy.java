@@ -49,7 +49,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * item's text. It speaks when it starts and plays the scroll sound for each scroll on the way. At
  * the last item, at the limits, or when the user touches the screen, presses a key or runs another
  * command, the texts are shown in a window, one check box each, to save the checked ones to the
- * clipboard; when the user stopped it, the window's title says so and gives the number of items.
+ * clipboard; when the user stopped it, the window's title says so.
  */
 public final class ContinuousCopy {
 
@@ -87,14 +87,20 @@ public final class ContinuousCopy {
   @VisibleForTesting
   static final class Lines {
     final List<String> texts = new ArrayList<>();
+    /** The type of the item of each text, see {@link ContinuousCopy#itemType}. */
+    final List<String> types = new ArrayList<>();
     int chars;
     boolean truncated;
 
-    /**
-     * Adds {@code text}, trimmed, cut to the room left; returns false once {@link #MAX_ITEMS} or
-     * {@link #MAX_CHARS} is reached, and sets {@link #truncated}.
-     */
     boolean add(@Nullable CharSequence text) {
+      return add(text, "");
+    }
+
+    /**
+     * Adds {@code text}, trimmed, cut to the room left, of an item of {@code type}; returns false
+     * once {@link #MAX_ITEMS} or {@link #MAX_CHARS} is reached, and sets {@link #truncated}.
+     */
+    boolean add(@Nullable CharSequence text, String type) {
       if (truncated || isFull()) {
         truncated = true;
         return false;
@@ -114,6 +120,7 @@ public final class ContinuousCopy {
         truncated = true;
       }
       texts.add(line);
+      types.add(type);
       chars += line.length();
       if (truncated || isFull()) {
         truncated = true;
@@ -223,7 +230,7 @@ public final class ContinuousCopy {
     lastScrollId = currentScrollId();
     focuser.setMuteFocus(true);
     wakeLock.acquire(MAX_DURATION_MS + 10_000L);
-    if (collected.add(itemText(node))) {
+    if (collected.add(itemText(node), itemType(node))) {
       handler.post(step);
     } else {
       finish(/* show= */ true, /* byUser= */ false);
@@ -292,7 +299,7 @@ public final class ContinuousCopy {
     }
     if (node != null && !node.equals(last)) {
       last = node;
-      if (collected.add(itemText(node))) {
+      if (collected.add(itemText(node), itemType(node))) {
         handler.postDelayed(step, STEP_DELAY_MS);
       } else {
         finish(/* show= */ true, /* byUser= */ false);
@@ -370,17 +377,19 @@ public final class ContinuousCopy {
           EVENT_ID_UNTRACKED, Feedback.speech(service.getString(R.string.no_text_on_screen)));
       return;
     }
-    @Nullable String title =
-        byUser
-            ? service
-                .getResources()
-                .getQuantityString(
-                    R.plurals.continuous_copy_stopped,
-                    collected.texts.size(),
-                    collected.texts.size())
-            : null;
     WordSelectionDialog.showForLines(
-        service, feedback, collected.texts, collected.truncated, title);
+        service, feedback, collected.texts, collected.types, collected.truncated, byUser);
+  }
+
+  /**
+   * The type of {@code node} for the window's All items of this type: its class and its view ID,
+   * which tell, for example, the messages of a chat from the date headings between them.
+   */
+  @VisibleForTesting
+  static String itemType(AccessibilityNodeInfoCompat node) {
+    @Nullable CharSequence className = node.getClassName();
+    @Nullable String viewId = node.getViewIdResourceName();
+    return (className == null ? "" : className.toString()) + "/" + (viewId == null ? "" : viewId);
   }
 
   /** The text Copy copies from {@code node}: its own, or that of the items inside it. */
