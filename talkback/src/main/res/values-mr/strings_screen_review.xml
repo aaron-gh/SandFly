@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">मजकूर ओळखत आहे</string>
     <string name="recognize_screen_text_none">कोणताही मजकूर ओळखला नाही</string>
     <string name="recognize_screen_text_failed">मजकूर ओळख अयशस्वी झाली</string>
-    <string name="recognize_screen_text_downloading">मजकूर ओळख डाउनलोड करत आहे. एका मिनिटात पुन्हा प्रयत्न करा.</string>
     <string name="recognized_text_closed">ओळखलेला मजकूर बंद केला</string>
     <string name="object_navigation_no_parent">समाविष्ट करणारा ऑब्जेक्ट नाही</string>
     <string name="object_navigation_no_child">समाविष्ट ऑब्जेक्ट नाही</string>

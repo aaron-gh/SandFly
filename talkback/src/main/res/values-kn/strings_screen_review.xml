@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">ಪಠ್ಯವನ್ನು ಗುರುತಿಸಲಾಗುತ್ತಿದೆ</string>
     <string name="recognize_screen_text_none">ಯಾವುದೇ ಪಠ್ಯ ಗುರುತಿಸಲಾಗಿಲ್ಲ</string>
     <string name="recognize_screen_text_failed">ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆ ವಿಫಲವಾಗಿದೆ</string>
-    <string name="recognize_screen_text_downloading">ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ. ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="recognized_text_closed">ಗುರುತಿಸಲಾದ ಪಠ್ಯವನ್ನು ಮುಚ್ಚಲಾಗಿದೆ</string>
     <string name="object_navigation_no_parent">ಒಳಗೊಂಡಿರುವ ಆಬ್ಜೆಕ್ಟ್ ಇಲ್ಲ</string>
     <string name="object_navigation_no_child">ಒಳಗಿರುವ ಆಬ್ಜೆಕ್ಟ್ ಇಲ್ಲ</string>

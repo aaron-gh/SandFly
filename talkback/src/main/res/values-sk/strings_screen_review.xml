@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Rozpoznáva sa text</string>
     <string name="recognize_screen_text_none">Nebol rozpoznaný žiadny text</string>
     <string name="recognize_screen_text_failed">Rozpoznanie textu zlyhalo</string>
-    <string name="recognize_screen_text_downloading">Sťahuje sa rozpoznávanie textu. Skúste to znova o minútu.</string>
     <string name="recognized_text_closed">Rozpoznaný text bol zatvorený</string>
     <string name="object_navigation_no_parent">Žiadny nadradený objekt</string>
     <string name="object_navigation_no_child">Žiadny vnorený objekt</string>

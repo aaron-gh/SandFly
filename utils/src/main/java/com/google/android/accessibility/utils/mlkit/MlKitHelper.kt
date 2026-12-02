@@ -51,7 +51,7 @@ import java.util.concurrent.Executor
  * thread.
  *
  * The service is bound with the first request and unbound after [IDLE_UNBIND_MS] without one. When
- * its process stops, such as when Google Play services is updated, the requests it had fail with
+ * its process stops, such as after a crash in native code, the requests it had fail with
  * [MlKitException.ABORTED], and the next request starts it again.
  */
 class MlKitHelper
@@ -202,14 +202,6 @@ constructor(
     data.putParcelable(MlKitProtocol.KEY_IMAGE, image)
     return request(MlKitProtocol.MSG_RECOGNIZE_TEXT, data, ::readText)
   }
-
-  /** Asks Google Play services to download the text recognizer for [script]. */
-  fun installTextRecognizer(script: Script): Task<Void?> =
-    request(MlKitProtocol.MSG_INSTALL_TEXT_RECOGNIZER, Bundle().apply {
-      putString(MlKitProtocol.KEY_SCRIPT, script.name)
-    }) {
-      null
-    }
 
   private fun identifyData(text: String, threshold: Float?) =
     Bundle().apply {

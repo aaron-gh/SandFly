@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">পাঠ চিনাক্ত কৰি থকা হৈছে</string>
     <string name="recognize_screen_text_none">কোনো পাঠ চিনাক্ত কৰা নহ’ল</string>
     <string name="recognize_screen_text_failed">পাঠ চিনাক্তকৰণ বিফল হ’ল</string>
-    <string name="recognize_screen_text_downloading">পাঠ চিনাক্তকৰণ ডাউনল’ড হৈ আছে। এক মিনিটৰ পাছত পুনৰ চেষ্টা কৰক।</string>
     <string name="recognized_text_closed">চিনাক্ত কৰা পাঠ বন্ধ কৰা হ’ল</string>
     <string name="object_navigation_no_parent">সামৰি থকা অবজেক্ট নাই</string>
     <string name="object_navigation_no_child">ভিতৰত থকা অবজেক্ট নাই</string>

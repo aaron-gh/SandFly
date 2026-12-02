@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Текст таанылууда</string>
     <string name="recognize_screen_text_none">Текст таанылган жок</string>
     <string name="recognize_screen_text_failed">Текстти таануу ишке ашкан жок</string>
-    <string name="recognize_screen_text_downloading">Текстти таануу жүктөлүп алынууда. Бир мүнөттөн кийин кайра аракет кылыңыз.</string>
     <string name="recognized_text_closed">Таанылган текст жабылды</string>
     <string name="object_navigation_no_parent">Камтыган объект жок</string>
     <string name="object_navigation_no_child">Камтылган объект жок</string>

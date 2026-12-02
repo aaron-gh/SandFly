@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">පෙළ හඳුනා ගනිමින්</string>
     <string name="recognize_screen_text_none">පෙළක් හඳුනා නොගැනිණි</string>
     <string name="recognize_screen_text_failed">පෙළ හඳුනාගැනීම අසාර්ථක විය</string>
-    <string name="recognize_screen_text_downloading">පෙළ හඳුනාගැනීම බාගනිමින්. මිනිත්තුවකින් නැවත උත්සාහ කරන්න.</string>
     <string name="recognized_text_closed">හඳුනාගත් පෙළ වසා ඇත</string>
     <string name="object_navigation_no_parent">අඩංගු කරන වස්තුවක් නැත</string>
     <string name="object_navigation_no_child">අඩංගු වස්තුවක් නැත</string>

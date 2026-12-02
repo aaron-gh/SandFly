@@ -349,41 +349,6 @@ class MlKitHelperTest {
   }
 
   @Test
-  fun textRecognizer_withoutTheScriptsModel_usesLatinAndAsksForTheDownload() {
-    val service = FakeService()
-    service.answer = { request ->
-      when {
-        request.what == MlKitProtocol.MSG_INSTALL_TEXT_RECOGNIZER -> result()
-        request.data.getString(MlKitProtocol.KEY_SCRIPT) == "JAPANESE" ->
-          error(MlKitException.UNAVAILABLE, "Downloading")
-        else ->
-          result {
-            putByteArray(MlKitProtocol.KEY_TEXT_DATA, MlKitProtocol.encodeText(MlKitProtocolTest.sample()))
-          }
-      }
-    }
-    val recognizer =
-      LanguageTextRecognizer(context, { listOf(Locale.JAPAN) }, { 0L }, helper)
-
-    val task = recognizer.process(Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888), 0)
-    idle()
-    connector.connect(service)
-    idle()
-
-    assertEquals(2, task.result.textBlocks.size)
-    val asked = service.requests.map { it.what to it.data.getString(MlKitProtocol.KEY_SCRIPT) }
-    assertEquals(
-      listOf(
-        MlKitProtocol.MSG_RECOGNIZE_TEXT to "JAPANESE",
-        MlKitProtocol.MSG_INSTALL_TEXT_RECOGNIZER to "JAPANESE",
-        MlKitProtocol.MSG_RECOGNIZE_TEXT to "LATIN",
-      ),
-      asked,
-    )
-    assertEquals(Script.LATIN, recognizer.script())
-  }
-
-  @Test
   fun textRecognizer_sendsTheBitmapWithoutMlKitContext() {
     // ML Kit's context is not set up in this test, as in SandFly's process on the lock screen
     // after the phone starts.

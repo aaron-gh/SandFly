@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">מתבצע זיהוי טקסט</string>
     <string name="recognize_screen_text_none">לא זוהה טקסט</string>
     <string name="recognize_screen_text_failed">זיהוי הטקסט נכשל</string>
-    <string name="recognize_screen_text_downloading">מתבצעת הורדה של זיהוי הטקסט. אפשר לנסות שוב בעוד דקה.</string>
     <string name="recognized_text_closed">הטקסט שזוהה נסגר</string>
     <string name="object_navigation_no_parent">אין אובייקט מכיל</string>
     <string name="object_navigation_no_child">אין אובייקט מוכל</string>

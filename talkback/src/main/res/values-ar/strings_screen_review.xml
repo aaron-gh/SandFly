@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">جارٍ التعرّف على النص</string>
     <string name="recognize_screen_text_none">لم يتم التعرّف على أي نص</string>
     <string name="recognize_screen_text_failed">تعذّر التعرّف على النص</string>
-    <string name="recognize_screen_text_downloading">جارٍ تنزيل ميزة التعرّف على النص. حاول مرة أخرى بعد دقيقة.</string>
     <string name="recognized_text_closed">تم إغلاق النص الذي تم التعرّف عليه</string>
     <string name="object_navigation_no_parent">لا يوجد كائن حاوٍ</string>
     <string name="object_navigation_no_child">لا يوجد كائن داخلي</string>

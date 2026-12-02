@@ -25,7 +25,7 @@ import com.google.mlkit.nl.languageid.LanguageIdentifier
 
 /**
  * ML Kit language identification, run in the `:mlkit` process by [MlKitHelperService], in place of
- * `LanguageIdentification.getClient`, which loads Google Play services code into SandFly's process.
+ * `LanguageIdentification.getClient`, so that a crash in its native code stops only that process.
  * [threshold] is the confidence threshold, or null for ML Kit's default.
  *
  * Throws [IllegalStateException] when [MlKitHelper.initialize] was not called in this process.

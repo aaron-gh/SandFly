@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Gjenkjenner tekst</string>
     <string name="recognize_screen_text_none">Ingen tekst gjenkjent</string>
     <string name="recognize_screen_text_failed">Tekstgjenkjenning mislyktes</string>
-    <string name="recognize_screen_text_downloading">Laster ned tekstgjenkjenning. Prøv igjen om et minutt.</string>
     <string name="recognized_text_closed">Gjenkjent tekst lukket</string>
     <string name="object_navigation_no_parent">Ikke noe overordnet objekt</string>
     <string name="object_navigation_no_child">Ikke noe underordnet objekt</string>

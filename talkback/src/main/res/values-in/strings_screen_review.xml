@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Mengenali teks</string>
     <string name="recognize_screen_text_none">Tidak ada teks yang dikenali</string>
     <string name="recognize_screen_text_failed">Pengenalan teks gagal</string>
-    <string name="recognize_screen_text_downloading">Mengunduh pengenalan teks. Coba lagi dalam satu menit.</string>
     <string name="recognized_text_closed">Teks yang dikenali ditutup</string>
     <string name="object_navigation_no_parent">Tidak ada objek penampung</string>
     <string name="object_navigation_no_child">Tidak ada objek di dalamnya</string>

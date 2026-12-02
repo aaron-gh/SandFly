@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">正在辨識文字</string>
     <string name="recognize_screen_text_none">未辨識出文字</string>
     <string name="recognize_screen_text_failed">文字辨識失敗</string>
-    <string name="recognize_screen_text_downloading">正在下載文字辨識功能，請在一分鐘後再試一次。</string>
     <string name="recognized_text_closed">已關閉辨識出的文字</string>
     <string name="object_navigation_no_parent">沒有容器物件</string>
     <string name="object_navigation_no_child">沒有內含物件</string>

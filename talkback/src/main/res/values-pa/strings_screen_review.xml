@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">ਲਿਖਤ ਦੀ ਪਛਾਣ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
     <string name="recognize_screen_text_none">ਕਿਸੇ ਲਿਖਤ ਦੀ ਪਛਾਣ ਨਹੀਂ ਹੋਈ</string>
     <string name="recognize_screen_text_failed">ਲਿਖਤ ਦੀ ਪਛਾਣ ਅਸਫਲ ਰਹੀ</string>
-    <string name="recognize_screen_text_downloading">ਲਿਖਤ ਪਛਾਣ ਡਾਊਨਲੋਡ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ। ਇੱਕ ਮਿੰਟ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="recognized_text_closed">ਪਛਾਣੀ ਗਈ ਲਿਖਤ ਬੰਦ ਕੀਤੀ ਗਈ</string>
     <string name="object_navigation_no_parent">ਕੋਈ ਮੂਲ ਆਬਜੈਕਟ ਨਹੀਂ</string>
     <string name="object_navigation_no_child">ਕੋਈ ਅੰਦਰਲਾ ਆਬਜੈਕਟ ਨਹੀਂ</string>

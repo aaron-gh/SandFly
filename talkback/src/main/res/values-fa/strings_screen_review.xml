@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">در حال تشخیص نوشتار</string>
     <string name="recognize_screen_text_none">نوشتاری تشخیص داده نشد</string>
     <string name="recognize_screen_text_failed">تشخیص نوشتار انجام نشد</string>
-    <string name="recognize_screen_text_downloading">در حال بارگیری تشخیص نوشتار. یک دقیقه دیگر دوباره امتحان کنید.</string>
     <string name="recognized_text_closed">نوشتار تشخیص‌داده‌شده بسته شد</string>
     <string name="object_navigation_no_parent">شیء دربرگیرنده وجود ندارد</string>
     <string name="object_navigation_no_child">شیء درونی وجود ندارد</string>

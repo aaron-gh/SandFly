@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">ጽሑፍ ለይቶ በማወቅ ላይ</string>
     <string name="recognize_screen_text_none">ምንም ጽሑፍ አልታወቀም</string>
     <string name="recognize_screen_text_failed">ጽሑፍን ለይቶ ማወቅ አልተሳካም</string>
-    <string name="recognize_screen_text_downloading">የጽሑፍ ለይቶ ማወቂያ በመውረድ ላይ። ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።</string>
     <string name="recognized_text_closed">ለይቶ የታወቀው ጽሑፍ ተዘግቷል</string>
     <string name="object_navigation_no_parent">ምንም ያዢ ነገር የለም</string>
     <string name="object_navigation_no_child">ምንም የተያዘ ነገር የለም</string>

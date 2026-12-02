@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Мәтін танылуда</string>
     <string name="recognize_screen_text_none">Мәтін танылмады</string>
     <string name="recognize_screen_text_failed">Мәтінді тану сәтсіз аяқталды</string>
-    <string name="recognize_screen_text_downloading">Мәтінді тану жүктеп алынуда. Бір минуттан кейін қайталап көріңіз.</string>
     <string name="recognized_text_closed">Танылған мәтін жабылды</string>
     <string name="object_navigation_no_parent">Қамтитын объекті жоқ</string>
     <string name="object_navigation_no_child">Ішкі объекті жоқ</string>

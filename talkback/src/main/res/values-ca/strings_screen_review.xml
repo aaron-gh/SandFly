@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">S\'està reconeixent el text</string>
     <string name="recognize_screen_text_none">No s\'ha reconegut cap text</string>
     <string name="recognize_screen_text_failed">No s\'ha pogut reconèixer el text</string>
-    <string name="recognize_screen_text_downloading">S\'està baixant el reconeixement de text. Torna-ho a provar d\'aquí a un minut.</string>
     <string name="recognized_text_closed">Text reconegut tancat</string>
     <string name="object_navigation_no_parent">No hi ha cap objecte contenidor</string>
     <string name="object_navigation_no_child">No hi ha cap objecte contingut</string>

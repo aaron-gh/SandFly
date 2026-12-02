@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">ଟେକ୍ସଟ ଚିହ୍ନଟ କରାଯାଉଛି</string>
     <string name="recognize_screen_text_none">କୌଣସି ଟେକ୍ସଟ ଚିହ୍ନଟ ହେଲା ନାହିଁ</string>
     <string name="recognize_screen_text_failed">ଟେକ୍ସଟ ଚିହ୍ନଟକରଣ ବିଫଳ ହେଲା</string>
-    <string name="recognize_screen_text_downloading">ଟେକ୍ସଟ ଚିହ୍ନଟକରଣ ଡାଉନଲୋଡ ହେଉଛି। ଏକ ମିନିଟରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="recognized_text_closed">ଚିହ୍ନଟ ହୋଇଥିବା ଟେକ୍ସଟ ବନ୍ଦ ହେଲା</string>
     <string name="object_navigation_no_parent">ଧାରଣ କରୁଥିବା କୌଣସି ଅବଜେକ୍ଟ ନାହିଁ</string>
     <string name="object_navigation_no_child">ଭିତରେ କୌଣସି ଅବଜେକ୍ଟ ନାହିଁ</string>

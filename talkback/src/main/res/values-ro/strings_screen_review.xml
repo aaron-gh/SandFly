@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Se recunoaște textul</string>
     <string name="recognize_screen_text_none">Niciun text recunoscut</string>
     <string name="recognize_screen_text_failed">Recunoașterea textului nu a reușit</string>
-    <string name="recognize_screen_text_downloading">Se descarcă recunoașterea textului. Încearcă din nou peste un minut.</string>
     <string name="recognized_text_closed">Textul recunoscut s-a închis</string>
     <string name="object_navigation_no_parent">Niciun obiect părinte</string>
     <string name="object_navigation_no_child">Niciun obiect copil</string>

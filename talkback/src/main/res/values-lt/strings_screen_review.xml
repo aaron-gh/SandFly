@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Atpažįstamas tekstas</string>
     <string name="recognize_screen_text_none">Tekstas neatpažintas</string>
     <string name="recognize_screen_text_failed">Nepavyko atpažinti teksto</string>
-    <string name="recognize_screen_text_downloading">Atsisiunčiamas teksto atpažinimas. Bandykite dar kartą po minutės.</string>
     <string name="recognized_text_closed">Atpažintas tekstas uždarytas</string>
     <string name="object_navigation_no_parent">Nėra apimančio objekto</string>
     <string name="object_navigation_no_child">Nėra vidinio objekto</string>

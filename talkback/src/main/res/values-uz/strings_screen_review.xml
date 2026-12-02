@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Matn aniqlanmoqda</string>
     <string name="recognize_screen_text_none">Matn aniqlanmadi</string>
     <string name="recognize_screen_text_failed">Matnni aniqlab boʻlmadi</string>
-    <string name="recognize_screen_text_downloading">Matnni aniqlash yuklab olinmoqda. Bir daqiqadan keyin qayta urining.</string>
     <string name="recognized_text_closed">Aniqlangan matn yopildi</string>
     <string name="object_navigation_no_parent">Oʻz ichiga olgan obyekt yoʻq</string>
     <string name="object_navigation_no_child">Ichki obyekt yoʻq</string>

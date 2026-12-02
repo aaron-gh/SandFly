@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Po njihet teksti</string>
     <string name="recognize_screen_text_none">Nuk u njoh asnjë tekst</string>
     <string name="recognize_screen_text_failed">Njohja e tekstit dështoi</string>
-    <string name="recognize_screen_text_downloading">Po shkarkohet njohja e tekstit. Provo sërish pas një minute.</string>
     <string name="recognized_text_closed">Teksti i njohur u mbyll</string>
     <string name="object_navigation_no_parent">Nuk ka objekt që e përmban</string>
     <string name="object_navigation_no_child">Nuk ka objekt të përmbajtur</string>

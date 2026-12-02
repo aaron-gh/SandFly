@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">ٹیکسٹ کی شناخت ہو رہی ہے</string>
     <string name="recognize_screen_text_none">کسی ٹیکسٹ کی شناخت نہیں ہوئی</string>
     <string name="recognize_screen_text_failed">ٹیکسٹ کی شناخت ناکام ہو گئی</string>
-    <string name="recognize_screen_text_downloading">ٹیکسٹ کی شناخت ڈاؤن لوڈ ہو رہی ہے۔ ایک منٹ میں دوبارہ کوشش کریں۔</string>
     <string name="recognized_text_closed">شناخت شدہ ٹیکسٹ بند ہو گیا</string>
     <string name="object_navigation_no_parent">کوئی بیرونی آبجیکٹ نہیں</string>
     <string name="object_navigation_no_child">کوئی اندرونی آبجیکٹ نہیں</string>

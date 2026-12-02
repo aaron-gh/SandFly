@@ -31,8 +31,6 @@ import com.google.android.accessibility.utils.mlkit.MlKitProtocol.DEFAULT_THRESH
 import com.google.android.accessibility.utils.ocr.CyrillicOcr
 import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer.Script
 import com.google.android.accessibility.utils.ocr.TesseractRecognizer
-import com.google.android.gms.common.moduleinstall.ModuleInstall
-import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
 import com.google.android.gms.tasks.Task
 import com.google.mlkit.common.MlKitException
 import com.google.mlkit.common.sdkinternal.MlKitContext
@@ -53,12 +51,10 @@ import java.io.File
 import java.util.concurrent.Executor
 
 /**
- * Runs the ML Kit APIs that load their code from Google Play services, language identification and
- * text recognition, in their own process, `:mlkit`. Tesseract, which reads Cyrillic text, runs here
- * too, so that a crash in its native code stops only this process. Android stops every process that has code of
- * an app loaded when that app is updated; in SandFly's process, an update of Google Play services
- * then stopped the screen reader, and Android left it off as a crashed accessibility service. Here
- * it stops only this process, which starts again with the next request.
+ * Runs ML Kit language identification and text recognition, and Tesseract, which reads Cyrillic
+ * text, in their own process, `:mlkit`, so that a crash in their native code stops only this
+ * process, which starts again with the next request, and not the screen reader. Their models are
+ * in the app; none are loaded from Google Play services.
  *
  * SandFly talks to it through [MlKitHelper], with the messages in [MlKitProtocol].
  */
@@ -122,17 +118,6 @@ class MlKitHelperService : Service() {
             .identifyPossibleLanguages(data.getString(MlKitProtocol.KEY_TEXT).orEmpty())
             .answer(replyTo, id) { MlKitProtocol.putLanguages(this, it) }
         MlKitProtocol.MSG_RECOGNIZE_TEXT -> recognize(data, replyTo, id)
-        MlKitProtocol.MSG_INSTALL_TEXT_RECOGNIZER -> {
-          // Tesseract's models are downloaded in SandFly's settings.
-          if (script(data) == Script.CYRILLIC) {
-            throw MlKitException("No Cyrillic module", MlKitException.INVALID_ARGUMENT)
-          }
-          ModuleInstall.getClient(this)
-            .installModules(
-              ModuleInstallRequest.newBuilder().addApi(recognizer(script(data))).build()
-            )
-            .answer(replyTo, id) {}
-        }
         else -> Log.w(TAG, "Unknown request ${message.what}")
       }
     } catch (e: Throwable) {

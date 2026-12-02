@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Känner igen text</string>
     <string name="recognize_screen_text_none">Ingen text kändes igen</string>
     <string name="recognize_screen_text_failed">Textigenkänningen misslyckades</string>
-    <string name="recognize_screen_text_downloading">Laddar ned textigenkänning. Försök igen om en minut.</string>
     <string name="recognized_text_closed">Igenkänd text stängd</string>
     <string name="object_navigation_no_parent">Inget överordnat objekt</string>
     <string name="object_navigation_no_child">Inget underordnat objekt</string>

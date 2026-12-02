@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Riconoscimento del testo in corso</string>
     <string name="recognize_screen_text_none">Nessun testo riconosciuto</string>
     <string name="recognize_screen_text_failed">Riconoscimento del testo non riuscito</string>
-    <string name="recognize_screen_text_downloading">Download del riconoscimento del testo in corso. Riprova tra un minuto.</string>
     <string name="recognized_text_closed">Testo riconosciuto chiuso</string>
     <string name="object_navigation_no_parent">Nessun oggetto contenitore</string>
     <string name="object_navigation_no_child">Nessun oggetto contenuto</string>

@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Metin tanınıyor</string>
     <string name="recognize_screen_text_none">Metin tanınmadı</string>
     <string name="recognize_screen_text_failed">Metin tanıma başarısız oldu</string>
-    <string name="recognize_screen_text_downloading">Metin tanıma indiriliyor. Bir dakika sonra tekrar deneyin.</string>
     <string name="recognized_text_closed">Tanınan metin kapatıldı</string>
     <string name="object_navigation_no_parent">Kapsayan nesne yok</string>
     <string name="object_navigation_no_child">İçerilen nesne yok</string>

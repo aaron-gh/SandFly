@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Teksti tuvastatakse</string>
     <string name="recognize_screen_text_none">Teksti ei tuvastatud</string>
     <string name="recognize_screen_text_failed">Teksti tuvastamine ebaõnnestus</string>
-    <string name="recognize_screen_text_downloading">Tekstituvastust laaditakse alla. Proovige minuti pärast uuesti.</string>
     <string name="recognized_text_closed">Tuvastatud tekst suleti</string>
     <string name="object_navigation_no_parent">Sisaldavat objekti pole</string>
     <string name="object_navigation_no_child">Sisalduvat objekti pole</string>

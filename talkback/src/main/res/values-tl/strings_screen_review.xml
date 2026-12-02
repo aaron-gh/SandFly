@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Kinikilala ang text</string>
     <string name="recognize_screen_text_none">Walang nakilalang text</string>
     <string name="recognize_screen_text_failed">Hindi nakilala ang text</string>
-    <string name="recognize_screen_text_downloading">Dina-download ang pagkilala ng text. Subukan ulit pagkalipas ng isang minuto.</string>
     <string name="recognized_text_closed">Isinara ang nakilalang text</string>
     <string name="object_navigation_no_parent">Walang object na naglalaman</string>
     <string name="object_navigation_no_child">Walang object na nilalaman</string>

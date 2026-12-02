@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Notiek teksta atpazīšana</string>
     <string name="recognize_screen_text_none">Teksts nav atpazīts</string>
     <string name="recognize_screen_text_failed">Teksta atpazīšana neizdevās</string>
-    <string name="recognize_screen_text_downloading">Notiek teksta atpazīšanas lejupielāde. Mēģiniet vēlreiz pēc minūtes.</string>
     <string name="recognized_text_closed">Atpazītais teksts aizvērts</string>
     <string name="object_navigation_no_parent">Nav ietverošā objekta</string>
     <string name="object_navigation_no_child">Nav ietvertā objekta</string>

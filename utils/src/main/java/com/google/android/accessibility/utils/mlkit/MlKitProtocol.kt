@@ -45,9 +45,6 @@ object MlKitProtocol {
    */
   const val MSG_RECOGNIZE_TEXT = 3
 
-  /** Asks Google Play services to download the recognizer for [KEY_SCRIPT]. Answers nothing. */
-  const val MSG_INSTALL_TEXT_RECOGNIZER = 4
-
   /** The answer to a request. */
   const val MSG_RESULT = 100
 

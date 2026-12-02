@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">টেক্সট শনাক্ত করা হচ্ছে</string>
     <string name="recognize_screen_text_none">কোনো টেক্সট শনাক্ত হয়নি</string>
     <string name="recognize_screen_text_failed">টেক্সট শনাক্ত করা যায়নি</string>
-    <string name="recognize_screen_text_downloading">টেক্সট শনাক্তকরণ ডাউনলোড হচ্ছে। এক মিনিট পরে আবার চেষ্টা করুন।</string>
     <string name="recognized_text_closed">শনাক্ত করা টেক্সট বন্ধ হয়েছে</string>
     <string name="object_navigation_no_parent">কোনো ধারণকারী অবজেক্ট নেই</string>
     <string name="object_navigation_no_child">কোনো অন্তর্ভুক্ত অবজেক্ট নেই</string>

@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Testua ezagutzen</string>
     <string name="recognize_screen_text_none">Ez da testurik ezagutu</string>
     <string name="recognize_screen_text_failed">Ezin izan da testua ezagutu</string>
-    <string name="recognize_screen_text_downloading">Testu-ezagutza deskargatzen. Saiatu berriro minutu bat barru.</string>
     <string name="recognized_text_closed">Ezagututako testua itxi da</string>
     <string name="object_navigation_no_parent">Ez dago objektu edukitzailerik</string>
     <string name="object_navigation_no_child">Ez dago barneko objekturik</string>

@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Текстийг таньж байна</string>
     <string name="recognize_screen_text_none">Текст танигдсангүй</string>
     <string name="recognize_screen_text_failed">Текст танихад алдаа гарлаа</string>
-    <string name="recognize_screen_text_downloading">Текст танилтыг татаж байна. Нэг минутын дараа дахин оролдоно уу.</string>
     <string name="recognized_text_closed">Танигдсан текстийг хаасан</string>
     <string name="object_navigation_no_parent">Агуулж буй объект алга</string>
     <string name="object_navigation_no_child">Агуулагдсан объект алга</string>

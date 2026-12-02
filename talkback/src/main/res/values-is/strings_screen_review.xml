@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Greinir texta</string>
     <string name="recognize_screen_text_none">Enginn texti greindist</string>
     <string name="recognize_screen_text_failed">Textagreining mistókst</string>
-    <string name="recognize_screen_text_downloading">Sækir textagreiningu. Reyndu aftur eftir mínútu.</string>
     <string name="recognized_text_closed">Greindum texta lokað</string>
     <string name="object_navigation_no_parent">Enginn yfirhlutur</string>
     <string name="object_navigation_no_child">Enginn undirhlutur</string>

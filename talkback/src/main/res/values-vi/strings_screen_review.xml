@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Đang nhận dạng văn bản</string>
     <string name="recognize_screen_text_none">Không nhận dạng được văn bản nào</string>
     <string name="recognize_screen_text_failed">Nhận dạng văn bản không thành công</string>
-    <string name="recognize_screen_text_downloading">Đang tải tính năng nhận dạng văn bản xuống. Hãy thử lại sau một phút.</string>
     <string name="recognized_text_closed">Đã đóng văn bản được nhận dạng</string>
     <string name="object_navigation_no_parent">Không có đối tượng chứa</string>
     <string name="object_navigation_no_child">Không có đối tượng con</string>

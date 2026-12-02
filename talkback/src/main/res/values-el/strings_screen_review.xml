@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Αναγνώριση κειμένου</string>
     <string name="recognize_screen_text_none">Δεν αναγνωρίστηκε κείμενο</string>
     <string name="recognize_screen_text_failed">Η αναγνώριση κειμένου απέτυχε</string>
-    <string name="recognize_screen_text_downloading">Λήψη αναγνώρισης κειμένου. Δοκιμάστε ξανά σε ένα λεπτό.</string>
     <string name="recognized_text_closed">Το αναγνωρισμένο κείμενο έκλεισε</string>
     <string name="object_navigation_no_parent">Δεν υπάρχει αντικείμενο που το περιέχει</string>
     <string name="object_navigation_no_child">Δεν υπάρχει περιεχόμενο αντικείμενο</string>

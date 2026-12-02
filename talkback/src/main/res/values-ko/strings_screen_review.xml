@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">텍스트 인식 중</string>
     <string name="recognize_screen_text_none">인식된 텍스트 없음</string>
     <string name="recognize_screen_text_failed">텍스트 인식 실패</string>
-    <string name="recognize_screen_text_downloading">텍스트 인식을 다운로드하는 중입니다. 1분 후에 다시 시도하세요.</string>
     <string name="recognized_text_closed">인식된 텍스트 닫힘</string>
     <string name="object_navigation_no_parent">상위 객체 없음</string>
     <string name="object_navigation_no_child">하위 객체 없음</string>

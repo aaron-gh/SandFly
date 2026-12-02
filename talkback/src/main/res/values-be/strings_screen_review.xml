@@ -39,7 +39,6 @@
     <string name="recognize_screen_text_started">Распазнаванне тэксту</string>
     <string name="recognize_screen_text_none">Тэкст не распазнаны</string>
     <string name="recognize_screen_text_failed">Не ўдалося распазнаць тэкст</string>
-    <string name="recognize_screen_text_downloading">Спампоўваецца распазнаванне тэксту. Паўтарыце спробу праз хвіліну.</string>
     <string name="recognized_text_closed">Распазнаны тэкст закрыты</string>
     <string name="object_navigation_no_parent">Няма бацькоўскага аб’екта</string>
     <string name="object_navigation_no_child">Няма ўкладзенага аб’екта</string>
