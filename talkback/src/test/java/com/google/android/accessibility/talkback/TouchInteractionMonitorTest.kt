@@ -501,6 +501,27 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf(mainThread), reporter.requests)
   }
 
+  @Test
+  fun touchExplorationDelayCountsFromTheFingerDownRatherThanItsHandling() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    // The finger down is handled 60 ms after it happened.
+    mainThreadBusyUntil(60)
+    runUntil(99)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    runUntil(100)
+    assertEquals(listOf(mainThread), reporter.requests)
+  }
+
+  @Test
+  fun fingerDownHandledAfterTheDelayIsExploredAtOnce() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    mainThreadBusyUntil(150)
+    runUntil(151)
+    assertEquals(listOf(mainThread), reporter.requests)
+  }
+
   /** Swipes, then puts a finger down before Android closes the swipe's interaction. */
   private fun swipeThenTouch(y: Float = 230f) {
     stateChangeAt(STATE_TOUCH_INTERACTING, 0)

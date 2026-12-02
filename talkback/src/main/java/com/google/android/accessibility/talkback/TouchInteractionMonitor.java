@@ -1268,7 +1268,7 @@ public class TouchInteractionMonitor
           // executed earlier than we expected.
           requestTouchExplorationDelayed.cancel();
         }
-        requestTouchExplorationDelayed.post();
+        requestTouchExplorationDelayed.post(event.getEventTime());
         twoFingerWait = null;
       }
       case ACTION_MOVE -> {
@@ -3495,8 +3495,14 @@ public class TouchInteractionMonitor
       mainHandler.removeCallbacks(this);
     }
 
-    public void post() {
-      startTime = SystemClock.uptimeMillis();
+    /**
+     * Starts the touch exploration delay of a touch whose finger went down at {@code downTime}, in
+     * {@link SystemClock#uptimeMillis()} time. It counts from then, rather than from when the main
+     * thread handled the finger down, so that time spent waiting for the main thread is not added to
+     * the delay.
+     */
+    public void post(long downTime) {
+      startTime = downTime;
       if (typingFocusTimeout || touchFocusTimeout) {
         if (isLiftToType || downOnKeyboard) {
           postTimerClass = typingFocusTimeout ? PostTimerClass.IME : PostTimerClass.LEGACY;
