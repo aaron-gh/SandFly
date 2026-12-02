@@ -35,6 +35,7 @@ import com.google.android.accessibility.talkback.controlsounds.ControlSounds;
 import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap;
+import com.google.android.accessibility.talkback.focusmanagement.LocalTraversalOrder;
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache;
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
 import com.google.android.accessibility.talkback.notifications.NotificationReader;
@@ -782,7 +783,10 @@ public class EventFilter {
     if (TelegramChatCell.isDescribedOnFocus(node)) {
       return false;
     }
-    if (!WebInterfaceUtils.supportsWebActions(node) && isNamedOnlyByFocusEvent(node)) {
+    // Jetpack Compose builds its focus events from the node alone, so they name nothing more.
+    if (!WebInterfaceUtils.supportsWebActions(node)
+        && isNamedOnlyByFocusEvent(node)
+        && !LocalTraversalOrder.isCompose(node)) {
       return false;
     }
     AccessibilityWindowInfo window = AccessibilityNodeInfoUtils.getWindow(node.unwrap());
