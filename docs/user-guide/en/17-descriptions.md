@@ -42,6 +42,8 @@ To stop a download, choose the language again. To delete a model, choose a downl
 
 The models come from the Tesseract OCR project and are read by Tesseract on the phone. Recognition is slower than for other scripts.
 
+When Google Play services has no text recognition model for Latin letters, SandFly asks it to download one, and meanwhile reads text with the Tesseract model of Latin letters, if it is downloaded.
+
 ### Describe an image {#descriptions-describe-image}
 
 1. Move focus to an image.
