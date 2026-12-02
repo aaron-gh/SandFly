@@ -7,6 +7,7 @@ import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction;
 import com.google.android.accessibility.talkback.ActorStateWritable;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
+import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.notificationlist.NotificationListActivity;
 import com.google.android.accessibility.talkback.overview.OverviewActivity;
 import com.google.android.accessibility.talkback.overview.PreviousApp;
@@ -85,6 +86,17 @@ public final class SystemActionPerformer {
     if (actorState != null) {
       actorState.setLastSystemAction(id);
     }
+    ListMenuManager menuManager =
+        (service instanceof TalkBackService) ? ((TalkBackService) service).getMenuManager() : null;
+    if (menuManager != null && menuManager.isMenuShowing()) {
+      if (id == AccessibilityService.GLOBAL_ACTION_BACK) {
+        menuManager.dismissAll();
+        return true;
+      }
+      if (opensOtherScreen(id)) {
+        menuManager.dismissAll();
+      }
+    }
     if (ClipboardHistoryOverlay.onGlobalAction(id)) {
       return true;
     }
@@ -139,6 +151,35 @@ public final class SystemActionPerformer {
       return service.performGlobalAction(id);
     }
     return false;
+  }
+
+  /**
+   * Whether an action opens another screen. SandFly's menu is an accessibility overlay, so it
+   * would stay on top of that screen and keep the window focus from it.
+   */
+  static boolean opensOtherScreen(int id) {
+    switch (id) {
+      case AccessibilityService.GLOBAL_ACTION_HOME,
+          AccessibilityService.GLOBAL_ACTION_RECENTS,
+          AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS,
+          AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS,
+          AccessibilityService.GLOBAL_ACTION_POWER_DIALOG,
+          AccessibilityService.GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN,
+          AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN,
+          GLOBAL_ACTION_ACCESSIBILITY_BUTTON,
+          GLOBAL_ACTION_ACCESSIBILITY_BUTTON_CHOOSER,
+          GLOBAL_ACTION_ACCESSIBILITY_SHORTCUT,
+          GLOBAL_ACTION_ACCESSIBILITY_ALL_APPS,
+          GLOBAL_ACTION_ACCESSIBILITY_ALL_APPS_LEGACY,
+          GLOBAL_ACTION_SYSTEM_NOTIFICATIONS,
+          GLOBAL_ACTION_SYSTEM_QUICK_SETTINGS,
+          GLOBAL_ACTION_SYSTEM_OVERVIEW -> {
+        return true;
+      }
+      default -> {
+        return false;
+      }
+    }
   }
 
   public void setActorState(ActorStateWritable actorState) {
