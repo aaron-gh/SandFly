@@ -81,7 +81,8 @@ object HoverlessWindows {
   /**
    * Returns the item to focus for a hover entering [touched], which touch exploration found nothing
    * to focus for, or null. The item is the one at the finger's position as touch exploration
-   * started, when [touched] is an empty container covering most of an app window.
+   * started, when [touched] is an empty container covering most of an app window. The container may
+   * be focusable, as long as it has nothing to speak.
    */
   @JvmStatic
   fun itemUnderFinger(touched: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
@@ -91,7 +92,8 @@ object HoverlessWindows {
     if (
       !TextUtils.isEmpty(touched.text) ||
         !TextUtils.isEmpty(touched.contentDescription) ||
-        AccessibilityNodeInfoUtils.isActionableForAccessibility(touched) ||
+        touched.isClickable ||
+        touched.isLongClickable ||
         touched.isScreenReaderFocusable
     ) {
       return null
@@ -108,7 +110,11 @@ object HoverlessWindows {
       return null
     }
     val root = window.root ?: return null
-    val item = KeyboardExploration.nodeUnder(root, startX, startY)
+    // ChatGPT's answers are in a view that it reports as not visible, so a lookup from the window's
+    // root doesn't reach them, and their hover goes to a focusable container in that view.
+    val item =
+      KeyboardExploration.nodeUnder(root, startX, startY)?.takeIf { it != touched }
+        ?: KeyboardExploration.nodeUnder(touched, startX, startY)
     if (item == null || item == touched) {
       return null
     }
