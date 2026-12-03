@@ -147,6 +147,10 @@ Grup **Pengeditan teks** pada **Perintah** juga memiliki:
 
 Tidak satu pun perintah ini memiliki gerakan secara default. Untuk menetapkan gerakan, lihat [](#commands).
 
+#### Perintah saat fokus di luar kolom teks {#typing-editing-no-field}
+
+Saat fokus tidak berada di kolom teks, **Tempel**, **Potong**, **Hapus teks**, **Baris baru**, **Pindahkan kursor ke awal**, **Pindahkan kursor ke akhir**, **Salin ke awal dokumen**, **Salin ke akhir dokumen**, **Hapus ke awal dokumen**, **Hapus ke akhir dokumen**, **Jumlah karakter**, dan **Baca kolom teks** bekerja pada kolom teks yang memiliki fokus input, atau jika tidak ada, pada kolom teks pertama di jendela saat ini menurut urutan baca. Fokus tidak berpindah. Jika tidak ada kolom teks di layar, SandFly mengucapkan "Tidak dapat diedit".
+
 ### Histori papan klip {#typing-clipboard-history}
 
 SandFly menyimpan histori hingga 50 teks yang disalin, dari yang terbaru. Setiap teks disimpan hingga 200.000 karakter, dan histori secara keseluruhan hingga 1.000.000 karakter: teks lama yang melebihi batas itu dihapus. **Tambahkan ke papan klip** juga berhenti pada 200.000 karakter. Histori ini menyimpan teks yang disalin SandFly, dan teks yang disalin aplikasi lain saat jendela SandFly memiliki fokus. Android tidak mengizinkan aplikasi membaca papan klip di latar belakang, jadi dengan Shizuku atau root, tombol beralih **Tambahkan salinan dari aplikasi lain** di bagian atas histori akan menambahkan setiap teks yang disalin oleh aplikasi lain. Histori disimpan terpisah dari setelan dan tidak disertakan dalam cadangan setelan.

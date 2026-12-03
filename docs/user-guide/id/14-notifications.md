@@ -108,7 +108,7 @@ Untuk satu aplikasi:
 - **Jeda antara notifikasi dari aplikasi yang sama**: jeda tersingkat antara dua notifikasi aplikasi ini yang dibacakan. **Seperti aplikasi lainnya** menggunakan setelan di **Pengulangan**.
 - **Format ucapan**: format ucapan khusus untuk aplikasi tersebut. Lihat [](#notifications-reading).
 - **Suara**: **Seperti aplikasi lainnya**, **Suara SandFly**, atau profil suara, seperti profil dengan mesin ucapan lain.
-- **Setel ulang**: menghapus setelan khusus aplikasi tersebut. Hanya ditampilkan untuk aplikasi yang memiliki setelan.
+- **Reset**: menghapus setelan khusus aplikasi tersebut. Hanya ditampilkan untuk aplikasi yang memiliki setelan.
 
 ### Kata dan pengganti {#notifications-words}
 

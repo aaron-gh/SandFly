@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="sandfly_directory">Direktori SandFly</string>
+    <string name="script_from_directory">Dari direktori SandFly.</string>
+    <string name="directory_upload">Unggah ke direktori SandFly</string>
+    <string name="directory_uploading">Mengunggah</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> diunggah.</string>
+    <string name="directory_uploaded_script">Salinan yang terinstal diperbarui ke versi ini secara otomatis hanya setelah ditandatangani SandFly.</string>
+    <string name="directory_theme_needs_version">Unggahan ke direktori SandFly memerlukan versi.</string>
+    <string name="sound_theme_version">Versi</string>
+    <string name="sound_theme_set_version">Tetapkan versi</string>
+    <string name="sound_theme_version_value">Versi <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Akun ini tidak dapat mengunggah ke direktori SandFly.</string>
+    <string name="directory_error_taken">Akun lain sudah mengunggah skrip dengan ID ini atau tema dengan nama ini.</string>
+    <string name="directory_error_removed">SandFly menghapus item ini dari direktori.</string>
+    <string name="directory_error_version">Versi harus lebih tinggi dari <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Sama dengan <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> di direktori.</string>
+    <string name="directory_error_large">File terlalu besar.</string>
+    <string name="directory_error_invalid">Tidak dapat diunggah: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Telusuri</string>
+    <string name="directory_empty">Belum ada yang diunggah</string>
+    <string name="directory_none_found">Tidak ada yang ditemukan</string>
+    <string name="directory_more">Tampilkan lainnya</string>
+    <string name="directory_uploads_category">Unggahan</string>
+    <string name="directory_your_uploads">Unggahan Anda</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Diunggah oleh <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Instal</string>
+    <string name="directory_report">Laporkan</string>
+    <string name="directory_report_title">Laporkan <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Dikirim ke developer SandFly.</string>
+    <string name="directory_report_reason">Alasan</string>
+    <string name="directory_reported">Laporan terkirim</string>
+    <string name="directory_no_uploads">Tidak ada unggahan</string>
+    <string name="directory_kind_script">Skrip</string>
+    <string name="directory_kind_theme">Tema suara</string>
+    <string name="directory_removed_by_sandfly">Dihapus oleh SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> unduhan</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> unduhan</item>
+    </plurals>
+    <string name="directory_delete_title">Hapus <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Item ini dihapus dari direktori SandFly. Salinan yang terinstal tetap ada.</string>
+    <string name="directory_delete">Hapus</string>
+    <string name="sound_themes_updates_category">Pembaruan</string>
+    <string name="sound_themes_auto_update">Perbarui tema suara secara otomatis</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> tema suara diperbarui: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> tema suara diperbarui: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Semua tema suara sudah versi terbaru</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Profil gerakan</string>
+    <string name="directory_kind_keymap">Peta tombol</string>
+    <string name="directory_kind_app">Gerakan dan pintasan keyboard dalam aplikasi</string>
+    <string name="directory_upload_title">Unggah <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Deskripsi</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, versi <xliff:g id="version" example="2">%2$s</xliff:g> diunggah.</string>
+    <string name="directory_error_unchanged">Sama dengan versi di direktori.</string>
+    <string name="directory_replaces">Menggantikan di ponsel ini: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Ganti</string>
+    <string name="directory_updates_category">Pembaruan</string>
+    <string name="directory_version">Versi <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Versi <xliff:g id="version" example="2">%1$s</xliff:g>, terinstal</string>
+    <string name="directory_update_available">Versi <xliff:g id="version" example="3">%1$s</xliff:g> tersedia, versi <xliff:g id="installed" example="2">%2$s</xliff:g> terinstal</string>
+</resources>

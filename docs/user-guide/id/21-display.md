@@ -41,6 +41,12 @@ Catatan: Layar tetap tersembunyi setelah SandFly dimulai ulang. Fitur sembunyika
 
 Untuk mengubah suara saat menyembunyikan dan menampilkan layar, lihat [](#sound). Agar SandFly mengucapkan "Layar disembunyikan" saat layar menyala, lihat [](#verbosity).
 
+### Membiarkan layar tetap menyala {#display-keep-screen-on}
+
+Perintah **Biarkan layar menyala atau izinkan waktu tunggu layar**, di kelompok perintah **SandFly**, mencegah layar mati setelah waktu tunggu layar Android, lalu mengaktifkan waktu tunggu itu lagi. SandFly mengucapkan "Layar tetap menyala" atau "Waktu tunggu layar diizinkan". Tetapkan perintah ini ke gerakan, pintasan keyboard, tekanan tombol volume, Tugas Cepat, atau Menu SandFly; lihat [](#commands).
+
+Selama layar dibiarkan menyala, tombol daya tetap mematikan layar. Di layar kunci, layar mati sesuai waktu tunggu seperti biasa; setelah Anda membuka kunci perangkat, layar kembali dibiarkan menyala, sampai Anda menjalankan perintah itu lagi, menjeda SandFly, atau mematikan SandFly. Tidak memerlukan izin.
+
 ### Mengubah kecerahan layar {#display-brightness}
 
 Kontrol pembacaan **Kecerahan** mengubah kecerahan layar sistem, bahkan saat layar sedang disembunyikan. Kontrol ini aktif secara default di **Kontrol pembacaan**.

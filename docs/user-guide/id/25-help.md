@@ -36,7 +36,7 @@ Layar **Kirim masukan** memiliki:
 1. Buka **Bantuan & masukan** > **Kirim masukan**.
 2. Pilih **Masukan baru**.
 3. Isi formulir:
-   - **Jenis masukan**: **Perilaku salah**, **Error tiba-tiba**, **Lambat atau tidak merespons**, atau **Saran**. Pilihan default adalah **Perilaku salah**.
+   - **Jenis masukan**: **Perilaku salah**, **Berhenti mendadak**, **Lambat atau tidak merespons**, atau **Saran**. Pilihan default adalah **Perilaku salah**.
    - **Bagian**: bagian dari SandFly, seperti **Ucapan**, **Gerakan**, **Penampil braille**, atau **Pembaruan**.
    - **Judul**: ringkasan singkat. Wajib diisi.
    - **Aplikasi tempat masalah terjadi**: nama aplikasi, jika masalah hanya terjadi di satu aplikasi.
@@ -60,7 +60,7 @@ Laporan selalu menyertakan kolom yang Anda isi serta versi dan nomor build SandF
 **Sertakan log SandFly** menambahkan log terbaru SandFly yang membantu pengembang menemukan penyebab masalah. Log ini dapat berisi teks dari layar. Isinya mencakup:
 
 - Log SandFly sejak saat Anda membuka **Kirim masukan**, agar masalah yang ingin Anda laporkan masih tercatat di dalamnya. Dalam layar terpisah, log dibaca saat Anda memilih **Kirim**, sehingga Anda dapat memicu masalah di aplikasi satunya terlebih dahulu.
-- Gerakan terakhir yang dikenali SandFly.
+- Gerakan terakhir yang dikenali SandFly, dan percobaan terakhir di pelatih gerakan, dengan tempat setiap jari menyentuh dan diangkat, lamanya di layar, dan area kontak terbesarnya.
 - Crash terakhir dan waktu terakhir SandFly nonaktif, serta saat-saat SandFly sempat berhenti merespons.
 - Layanan aksesibilitas yang aktif serta penekanan tombol volume dan tombol Enter terakhir.
 - Pengumuman, notifikasi, toast, dan nama jendela terakhir yang dikirim aplikasi, masing-masing dengan aplikasi pengirimnya dan awal teksnya.

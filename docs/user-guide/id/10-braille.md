@@ -158,6 +158,30 @@ Memasukkan karakter yang sama lagi untuk tabel yang sama akan menggantikan entri
 
 Gerakan lainnya akan menutup pencarian. Nama yang digunakan adalah nama Unicode CLDR dalam bahasa tabel braille, atau dalam bahasa Inggris jika CLDR tidak memilikinya. Varian warna kulit tidak ditawarkan, dan pencarian menemukan paling banyak 100 emoji.
 
+#### Dikte {#braille-keyboard-dictate}
+
+1. Tahan titik 4 lalu geser ke kanan. Bunyi lonceng diputar, dan perekaman dimulai.
+2. Bicaralah.
+3. Tahan titik 4 lalu geser ke kanan lagi. Bunyi lonceng kedua diputar, dan SandFly mengetik teksnya di posisi kursor, setelah braille yang sudah diketik.
+
+Keyboard braille tetap terbuka. Dikte memakai setelan di **Mengetik** > **Dikte**; lihat [](#typing-dictate). Untuk mengubah gerakannya, buka **Braille** > **Keyboard braille** > **Gerakan** > **Kontrol dasar** > **Dikte**.
+
+#### Saran isi otomatis {#braille-keyboard-suggestions}
+
+Beberapa aplikasi menampilkan saran untuk teks yang Anda ketik, seperti kontak yang disaring sesuai nama yang diketik di kolom penerima Messages, daftar pilihan sebuah kolom, atau saran isi otomatis dan datalist di halaman web. Keyboard braille menutupi saran itu, jadi keyboard braille memiliki gerakan untuknya:
+
+| Gerakan | Tindakan |
+| --- | --- |
+| Tahan titik 5 dan 6, geser ke bawah | Saran isi otomatis berikutnya |
+| Tahan titik 5 dan 6, geser ke atas | Saran isi otomatis sebelumnya |
+| Tahan titik 5 dan 6, geser ke kanan | Pilih saran isi otomatis |
+
+Gerakan berikutnya dan sebelumnya membacakan sarannya. Di saran pertama atau terakhir, SandFly membacakannya lagi. **Pilih saran isi otomatis** mengetikkan braille yang sudah diketik ke kolom, mengetuk saran yang Anda tuju, atau saran pertama, lalu membacakannya. Jika tidak ada saran, SandFly mengucapkan "Tidak ada saran isi otomatis". Menahan titik 2 dan 3 bekerja dengan cara yang sama.
+
+Saat jumlah saran berubah selama Anda mengetik, SandFly mengucapkannya, seperti "3 saran isi otomatis". Untuk menonaktifkannya, nonaktifkan **Braille** > **Keyboard braille** > **Umumkan saran isi otomatis**. Aktif secara default.
+
+SandFly menganggap sebagai saran sebuah jendela pop-up di atas aplikasi, seperti daftar pilihan, atau jika tidak ada, daftar pertama setelah kolom teks di jendelanya. Hanya saran yang ada di layar yang dapat dijangkau; jumlah yang diucapkan dapat mencakup saran yang ada lebih ke bawah di daftar. Untuk mengubah gerakannya, buka **Braille** > **Keyboard braille** > **Gerakan** > **Kontrol dasar**.
+
 #### Setelan keyboard braille lainnya {#braille-keyboard-settings}
 
 Di **Braille** > **Keyboard braille**:
@@ -301,7 +325,7 @@ Perintah **Buka setelan penampil braille**, di grup **Braille** pada **Perintah*
 3. Pilih grup, lalu pilih perintah.
 4. Pilih **Ubah tombol**, lalu tekan tombol baru pada penampil braille: salah satu tombolnya, Spasi dengan titik, atau pada penampil braille EuroBraille, Backspace dengan titik.
 
-Jika tombol tersebut sudah menjalankan perintah lain, dialog menawarkan untuk memindahkannya ke perintah baru. Setelah dipindahkan, perintah lain itu tidak lagi memiliki tombol. **Setel ulang** mengembalikan tombol default suatu perintah, dan **Reset semua tombol** melakukannya untuk semua perintah.
+Jika tombol tersebut sudah menjalankan perintah lain, dialog menawarkan untuk memindahkannya ke perintah baru. Setelah dipindahkan, perintah lain itu tidak lagi memiliki tombol. **Reset** mengembalikan tombol default suatu perintah, dan **Reset semua tombol** melakukannya untuk semua perintah.
 
 **Perintah SandFly** mencantumkan perintah yang dijalankan gerakan, seperti **Buka menu SandFly**, **Notifikasi**, atau **Baca dari atas**, menurut grup, sehingga Anda dapat menetapkan tombol penampil braille untuk masing-masing perintah. Perintah tanpa tombol pada penampil braille yang terhubung tercantum dengan "Tidak ada tombol".
 

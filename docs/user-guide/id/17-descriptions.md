@@ -24,7 +24,8 @@ Saat pertama kali Anda menjalankan **Deskripsikan layar**, SandFly menampilkan d
 
 **Deskripsi gambar dan layar** memiliki setelan berikut:
 
-- **Deskripsi gambar mendetail** (nonaktif secara default): **Deskripsikan gambar** mengirim gambar yang difokuskan ke layanan AI yang sedang digunakan, atau ke model di perangkat, untuk mendapatkan deskripsi lengkap.
+- **Deskripsi gambar mendetail** (nonaktif secara default): **Deskripsikan gambar** mengirim gambar yang difokuskan ke layanan AI untuk deskripsi, atau ke model di perangkat, untuk mendapatkan deskripsi lengkap.
+- **Layanan AI untuk deskripsi**: layanan AI dan model yang mendeskripsikan gambar dan layar, menjawab pertanyaan tentang keduanya, dan mendeskripsikan tampilan kamera di Pengenalan langsung. Lihat [](#descriptions-service-per-use).
 - **Deskripsi otomatis untuk teks dalam gambar**: SandFly membacakan teks dalam gambar saat fokus berpindah ke gambar tersebut. Pilih **Semua gambar**, **Hanya gambar tidak berlabel** (default), atau **Jangan deskripsikan gambar**. Teks dikenali di ponsel.
 - **Pengenalan teks Sirilik**: mengunduh dan menghapus model pengenalan teks untuk bahasa yang ditulis dalam aksara Sirilik, seperti Rusia, Ukraina, dan Serbia. Lihat [](#descriptions-cyrillic-text). Tidak tersedia di jam tangan.
 - **Pengenalan langsung**: membuka layar Pengenalan langsung. Lihat [](#descriptions-live-recognition). Hanya tersedia di perangkat dengan kamera.
@@ -114,9 +115,25 @@ Selama fokus belum berpindah, ketuk dua kali menjalankan tindakan yang terakhir 
 
 SandFly meminta izin kamera pada penggunaan pertama.
 
+#### Panduan posisi kamera {#descriptions-take-picture-framing}
+
+Jika **Panduan posisi kamera** aktif, di **Deskripsi gambar dan layar** > **Ambil foto dan deskripsikan**, SandFly mencari teks di tampilan kamera sebelum mengambil foto dan memberi tahu cara menggerakkan ponsel:
+
+1. Jalankan **Ambil foto dan deskripsikan**. SandFly mengucapkan "Arahkan kamera ke teks".
+2. Ikuti petunjuknya: "Geser ke kiri", "Geser ke kanan", "Geser ke atas", "Geser ke bawah", "Dekatkan", "Jauhkan", atau "Tahan posisi". Atas dan bawah mengarah ke bagian atas dan bawah layar. Petunjuk diucapkan saat berubah, paling sering setiap 1,5 detik.
+3. Saat teks sudah berada dalam bingkai dan ponsel diam selama sekitar satu detik, SandFly memutar bunyi dan mengambil foto.
+
+**Ambil foto** mengambil foto kapan saja. Jika tidak ada teks yang ditemukan dalam 5 detik, SandFly mengucapkan "Tidak ada teks yang ditemukan" sekali; setelah itu foto hanya diambil dengan **Ambil foto**, atau setelah teks ditemukan dan berada dalam bingkai.
+
+Kotak centang **Panduan posisi kamera**, di bawah tombol di layar Ambil foto dan deskripsikan, mengaktifkan atau menonaktifkan setelan ini. Jika diubah sebelum foto diambil, kamera dimulai lagi dengan atau tanpa panduan, dan SandFly mengucapkan "Arahkan kamera ke teks" atau "Tahan ponsel agar tetap stabil".
+
+Panduan ini memakai teks yang ditemukan pengenalan teks di ponsel, beberapa bingkai setiap detik; tidak ada yang dikirim sebelum foto dideskripsikan. Panduan ini tidak dapat melihat tepi halaman, atau teks yang seluruhnya berada di luar tampilan. Jika pengenalan teks tidak tersedia, SandFly mengucapkan "Tahan ponsel agar tetap stabil" dan mengambil foto seperti tanpa panduan.
+
+**Nyalakan senter saat gelap** bekerja jika **Panduan posisi kamera** aktif: saat sensor cahaya membaca kurang dari 10 lux, SandFly menyalakan senter. Senter mati saat foto diambil atau layar ditinggalkan.
+
 ### Layanan AI {#descriptions-ai-services}
 
-**Layanan AI**, di setelan utama SandFly, menentukan layanan yang mendeskripsikan gambar dan layar serta menjawab pertanyaan tentang keduanya. Layanan yang sama digunakan oleh Pengenalan langsung, terjemahan dengan opsi **Layanan AI**, dan fitur lain yang menggunakan AI.
+**Layanan AI**, di setelan utama SandFly, menentukan layanan yang mendeskripsikan gambar dan layar serta menjawab pertanyaan tentang keduanya. Layanan yang sama digunakan oleh Pengenalan langsung, terjemahan dengan opsi **Layanan AI**, dan fitur lain yang menggunakan AI. Deskripsi dan terjemahan masing-masing dapat memakai layanan lain; lihat [](#descriptions-service-per-use).
 
 Layar ini memiliki item berikut:
 
@@ -132,6 +149,8 @@ Layar ini memiliki item berikut:
 3. Pilih item kunci API, seperti **Kunci API Claude**. Jika layanan menyediakannya, pilih **Dapatkan kunci** untuk membuka situs web layanan tersebut dan membuat kunci. Tempel kunci lalu pilih **Simpan**.
 4. Pilih item model, seperti **Model Claude**. SandFly mengambil daftar model untuk kunci Anda. Pilih salah satu model, atau pilih **Masukkan nama model** lalu ketik namanya. Jika daftar tidak dapat diambil, SandFly menjelaskan alasannya dan membuka kolom untuk nama model.
 
+Daftar ini hanya menampilkan model yang menjawab permintaan chat dan, jika layanan menyebutkan model mana yang menerima gambar, model yang menerima gambar. Model untuk ucapan, transkripsi, pembuatan gambar, embedding, dan moderasi tidak dicantumkan. Model yang sedang digunakan selalu dicantumkan. Untuk memakai model yang tidak tercantum, pilih **Masukkan nama model**.
+
 Suatu layanan dianggap sudah diatur setelah memiliki alamat, kunci API, dan model. Jika belum ada layanan lain yang digunakan, SandFly langsung memakai layanan tersebut begitu selesai diatur. Untuk menghapus kunci, kosongkan kolom lalu pilih **Simpan**. Jika layanan yang sedang digunakan kehilangan kunci atau modelnya, SandFly beralih ke layanan berikutnya yang sudah diatur. Jika tidak ada, SandFly beralih ke **Tidak ada**.
 
 Kunci API hanya tersimpan di ponsel. Setelan yang diekspor tidak menyertakannya. Lihat [](#profiles).
@@ -145,12 +164,22 @@ Jika belum ada layanan yang diatur, SandFly mengucapkan "Tidak ada layanan AI ya
 
 Kontrol pembacaan **Layanan AI**, yang nonaktif secara default, mengubah setelan yang sama. Geser ke atas atau ke bawah untuk beralih di antara layanan yang sudah disiapkan. SandFly mengucapkan nama layanannya. **Tidak ada** dan SandFly Pro tanpa lisensi tidak termasuk dalam pilihan ini. Jika layanan yang disiapkan kurang dari dua, SandFly mengucapkan "Hanya satu layanan AI yang disiapkan" atau "Tidak ada layanan AI yang disiapkan", dan setelannya tidak berubah. Tambahkan kontrol ini di **Kontrol pembacaan**. Lihat [](#commands). Perintah **Layanan AI: nilai berikutnya** dan **Layanan AI: nilai sebelumnya**, di **Nilai setelan**, melakukan hal yang sama tanpa memilih kontrol pembacaan.
 
+#### Layanan AI untuk deskripsi dan terjemahan {#descriptions-service-per-use}
+
+Deskripsi dan terjemahan masing-masing dapat memakai layanan selain layanan di **Layanan AI** > **Layanan AI**, seperti Gemini untuk deskripsi dan DeepSeek untuk terjemahan:
+
+1. Buka **Deskripsi gambar dan layar** > **Layanan AI untuk deskripsi**, atau **Terjemahan** > **Layanan AI untuk terjemahan**. Setelan terjemahan ditampilkan saat **Layanan terjemahan** disetel ke **Layanan AI**.
+2. Pilih **Sama dengan Layanan AI** (default), atau layanan yang sudah disiapkan.
+3. Untuk sebuah layanan, pilih modelnya: **Model di setelan** _layanan_, model dari daftar layanan itu, atau **Masukkan nama model**. SandFly Pro tidak memiliki pilihan model.
+
+Jika layanan yang dipilih tidak lagi disiapkan, setelan ini menampilkan "belum disiapkan", dan layanan di **Layanan AI** yang digunakan. Selama **Gunakan AI di perangkat** aktif, model di perangkat digunakan untuk keduanya. Fitur lain, seperti perintah suara dengan AI, memakai layanan di **Layanan AI**. Kontrol pembacaan **Layanan AI** hanya mengubah layanan di **Layanan AI**.
+
 #### Setelan Gemini {#descriptions-gemini}
 
 **Setelan Gemini** memiliki dua item:
 
 - **Kunci API Gemini**: kunci dari Google AI Studio. **Dapatkan kunci** membuka halaman untuk membuatnya.
-- **Model Gemini**: **Otomatis** (default) menggunakan Gemini Flash, lalu Gemini Flash-Lite saat Flash sibuk. Anda dapat memilih model lain dari daftar yang diberikan Google untuk kunci Anda. SandFly akan beralih ke Flash-Lite saat model tersebut sibuk atau terlalu lama menjawab.
+- **Model Gemini**: **Otomatis** (default) menggunakan Gemini Flash, lalu Gemini Flash-Lite saat Flash sibuk. Anda dapat memilih model lain dari daftar yang diberikan Google untuk kunci Anda. SandFly akan beralih ke Flash-Lite saat model tersebut sibuk atau terlalu lama menjawab. Daftar ini hanya menampilkan model Gemini yang dapat mendeskripsikan gambar, serta model yang sedang digunakan.
 
 Pada paket gratis Gemini API, Google dapat menyimpan data yang diterima dan menggunakannya untuk meningkatkan produknya.
 
@@ -234,6 +263,26 @@ Saat layar terbuka:
 - Gosok dengan dua jari: menonaktifkan semua mode dan menutup layar.
 
 Hasil dibacakan dengan suara SandFly, termasuk saat audio lain sedang diputar. Mikrofon tidak digunakan. Meninggalkan layar, mengunci ponsel, menjeda SandFly, atau menonaktifkan semua mode akan mematikan kamera.
+
+#### Senter {#descriptions-live-recognition-torch}
+
+Layar Pengenalan langsung memiliki dua kotak centang untuk senter kamera belakang. Kotak centang ini hanya ada di perangkat yang memiliki lampu kilat kamera.
+
+- **Senter**: menyalakan atau mematikan senter selama kamera aktif. Kotak ini tidak dapat dicentang saat kamera nonaktif. Senter tetap seperti yang disetel sampai kamera nonaktif, atau sampai **Tingkat cahaya** atau **Nada tingkat cahaya** diaktifkan.
+- **Nyalakan senter saat gelap** (nonaktif secara default): selama kamera aktif, SandFly menyalakan senter saat sensor cahaya membaca kurang dari 10 lux, dan mematikannya saat pembacaan mencapai 50 lux. SandFly mengucapkan "Senter, aktif" atau "Senter, nonaktif" saat melakukannya. Memilih **Senter** secara manual menghentikan ini sampai kamera nonaktif. Senter tidak menyala sendiri selama **Tingkat cahaya** atau **Nada tingkat cahaya** aktif, karena cahaya senter mengubah apa yang diukur keduanya, dan mengaktifkan salah satunya akan mematikan senter.
+
+Senter mati bersama kamera: saat layar ditinggalkan, ponsel dikunci, SandFly dijeda atau berhenti, atau setiap mode yang memakai kamera dinonaktifkan.
+
+#### Tanyakan {#descriptions-live-recognition-ask}
+
+Selama **Tanyakan** aktif, layar Pengenalan langsung menampilkan kolom **Pertanyaan** di bawahnya, dengan dua tombol:
+
+- **Tetapkan pertanyaan**: menjadikan teks di kolom itu sebagai pertanyaan. **Selesai** di keyboard melakukan hal yang sama.
+- **Diktekan pertanyaan**: merekam pertanyaan dengan dikte SandFly, yang berhenti setelah jeda bicara, lalu menetapkannya. **Hentikan dikte** menghentikan perekaman. SandFly meminta izin mikrofon saat pertama kali.
+
+Pertanyaan dikirim bersama setiap gambar kamera, dengan kecepatan yang sama seperti **Pemandangan**, dan jawabannya dibacakan. Jawaban yang sama tidak dibacakan lagi selama 30 detik, dan tidak ada yang dibacakan jika tampilan kamera tidak menjawab pertanyaan. Hasil tidak dibacakan selama pertanyaan direkam. Pertanyaan baru langsung berlaku, dan tetap berlaku sampai diubah, juga setelah layar ditutup. Mengosongkan kolom lalu memilih **Tetapkan pertanyaan** akan menghapus pertanyaan.
+
+Saat **Tanyakan** diaktifkan, SandFly mengucapkan pertanyaannya, atau **Belum ada pertanyaan**. Tanpa pertanyaan, **Tanyakan** tidak mengirim apa pun.
 
 #### Apa yang mendeskripsikan tampilan kamera {#descriptions-live-recognition-ai}
 

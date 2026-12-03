@@ -152,9 +152,9 @@
   <string name="keycombo_menu_navigate_previous_line">Berpindah ke baris sebelumnya</string>
   <string name="keycombo_menu_navigate_next_container">Pindah ke penampung berikutnya</string>
   <string name="keycombo_menu_navigate_previous_container">Pindah ke penampung sebelumnya</string>
-  <string name="keycombo_menu_perform_click">Lakukan klik</string>
-  <string name="keycombo_menu_perform_double_click">Klik dua kali</string>
-  <string name="keycombo_menu_perform_long_click">Lakukan klik panjang</string>
+  <string name="keycombo_menu_perform_click">Ketuk</string>
+  <string name="keycombo_menu_perform_double_click">Ketuk dua kali</string>
+  <string name="keycombo_menu_perform_long_click">Sentuh lama</string>
   <string name="keycombo_menu_category_global">Tindakan global</string>
   <string name="keycombo_menu_global_back">Kembali</string>
   <string name="keycombo_menu_global_home">Layar utama</string>
@@ -258,8 +258,8 @@
   <string name="cannot_paste_feedback">Tidak ada teks untuk ditempel, salin sebagian teks terlebih dahulu.</string>
   <string name="cannot_cut_feedback">Tidak ada teks untuk dipotong, pilih sebagian teks terlebih dahulu.</string>
   <string name="cannot_delete_feedback">Tidak ada teks untuk dihapus, pilih sebagian teks terlebih dahulu.</string>
-  <string name="message_in_reset_keymap_confirm_dialog">Yakin ingin menyetel ulang tombol pintasan untuk peta tombol ini menjadi nilai defaultnya? Perlu diperhatikan, tindakan ini tidak dapat diurungkan.</string>
-  <string name="reset_button_in_reset_keymap_confirm_dialog">Setel ulang</string>
+  <string name="message_in_reset_keymap_confirm_dialog">Yakin ingin mereset tombol pintasan untuk peta tombol ini menjadi nilai defaultnya? Perlu diperhatikan, tindakan ini tidak dapat diurungkan.</string>
+  <string name="reset_button_in_reset_keymap_confirm_dialog">Reset</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s dalam mode penjelajahan</string>
   <string name="keycombo_assign_dialog_default_keymap_instruction">Tekan kombinasi tombol dengan tombol SandFly %1$s untuk menyetel pintasan baru.</string>
   <string name="keycombo_unassigned">Tidak ditetapkan</string>
@@ -394,7 +394,7 @@
   <string name="shortcut_enable_dimming">Sembunyikan layar</string>
   <string name="shortcut_disable_dimming">Tampilkan layar</string>
   <string name="shortcut_perform_click_action">Aktifkan</string>
-  <string name="shortcut_perform_double_click_action">Klik dua kali</string>
+  <string name="shortcut_perform_double_click_action">Ketuk dua kali</string>
   <string name="shortcut_perform_long_click_action">Sentuh lama</string>
   <string name="sandfly_menu_title">Menu SandFly</string>
   <string name="sandfly_menu_close_button_text">@string/close_string</string>
@@ -683,7 +683,7 @@
   <string name="pref_time_feedback_format_entries_24_hour">24 jam</string>
   <string name="always_show_warning_checkbox">Selalu tampilkan peringatan ini</string>
   <string name="label_dialog_title_add">Tambahkan label</string>
-  <string name="label_dialog_title_edit">Edit label</string>
+  <string name="label_dialog_title_edit">Ubah label</string>
   <string name="label_dialog_title_remove">Hapus label</string>
   <string name="label_dialog_confirm_label_remove">Label dihapus</string>
   <string name="label_dialog_text">Ketikkan teks yang akan digunakan sebagai label untuk elemen ini\nNama tampilan internal: %1$s</string>
@@ -1892,7 +1892,7 @@
     <string name="gesture_profile_name_taken">Profil gerakan bernama <xliff:g id="name" example="Driving">%1$s</xliff:g> sudah ada</string>
     <string name="title_pref_delete_gesture_profile">Hapus profil gerakan</string>
     <string name="title_pref_tap_nav_bar_buttons">Ketuk untuk mengaktifkan tombol bilah navigasi</string>
-    <string name="title_pref_reset_accessibility_audio">Setel ulang audio aksesibilitas setelah panggilan</string>
+    <string name="title_pref_reset_accessibility_audio">Reset audio aksesibilitas setelah panggilan</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Memerlukan Shizuku. Tanpa Shizuku, jalankan perintah ini dengan adb saat ucapan diputar di speaker telinga setelah panggilan: %1$s</string>
     <string name="arrow_key_nav_unavailable">Tidak ada navigasi tombol panah di peta tombol ini</string>
     <string name="shortcut_braille_app_name">Ketik nama aplikasi dalam braille untuk membukanya</string>
@@ -3047,4 +3047,30 @@
   <string name="title_pref_speech_dictionary_on">Gunakan kamus ucapan</string>
   <string name="shortcut_zoom_in">Perbesar</string>
   <string name="shortcut_zoom_out">Perkecil</string>
+  <string name="title_pref_caller_voice">Suara pengumuman penelepon</string>
+  <string name="title_pref_caller_stream">Volume pengumuman penelepon</string>
+  <string name="caller_stream_speech">Sama dengan volume ucapan</string>
+  <string name="title_pref_command_feedback_queue">Antrekan respons perintah</string>
+  <string name="item_detail_description">Deskripsi</string>
+  <string name="shortcut_toggle_explore_by_touch">Aktifkan atau nonaktifkan Jelajahi dengan sentuhan</string>
+  <string name="explore_by_touch_now_on">Jelajahi dengan sentuhan aktif</string>
+  <string name="explore_by_touch_now_off">Jelajahi dengan sentuhan nonaktif. Untuk mengaktifkannya, jalankan perintah ini dengan tombol, atau matikan lalu nyalakan lagi SandFly.</string>
+  <string name="live_recognition_torch">Senter</string>
+  <string name="shortcut_list_gestures">Daftar gerakan</string>
+  <string name="shortcut_list_app_gestures">Daftar gerakan di aplikasi ini</string>
+  <string name="list_gestures_profile_title">Gerakan: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+  <string name="list_gestures_none">Tidak ada gerakan</string>
+  <string name="list_app_gestures_none">Tidak ada gerakan di aplikasi ini</string>
+  <string name="title_pref_one_finger_tap_time">Ketukan satu jari terlama</string>
+  <string name="title_pref_volume_keys_during_calls">Perintah tombol volume saat panggilan</string>
+  <string name="shortcut_toggle_keep_screen_on">Biarkan layar menyala atau izinkan waktu tunggu layar</string>
+  <string name="keep_screen_on_now_on">Layar tetap menyala</string>
+  <string name="keep_screen_on_now_off">Waktu tunggu layar diizinkan</string>
+  <string name="title_pref_ai_descriptions_service">Layanan AI untuk deskripsi</string>
+  <string name="title_pref_ai_translation_service">Layanan AI untuk terjemahan</string>
+  <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+  <string name="ai_use_settings_model">Model di setelan <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+  <string name="gesture_trainer_finding_touch_cancelled">Android membatalkan sentuhan sebelum jari diangkat, seperti yang dilakukannya pada sentuhan yang dianggap telapak tangan.</string>
+  <string name="gesture_trainer_advice_one_finger_tap_time">Jari terlalu lama menempel saat mengetuk. <xliff:g id="setting">%1$s</xliff:g> yang lebih lama memungkinkan ketukan yang lebih lama.</string>
+  <string name="gesture_trainer_tip_touch_cancelled">Android membatalkan sentuhan dengan area kontak yang besar atau tidak rata. Sentuh dengan area kontak yang lebih kecil.</string>
 </resources>

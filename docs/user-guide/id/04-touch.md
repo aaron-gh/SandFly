@@ -75,6 +75,10 @@ SandFly tidak mengucapkan apa pun saat sentuhan dikunci secara otomatis.
 
 Skrip juga dapat mengunci sentuhan hingga 10 detik. Lihat [](#scripts).
 
+### Menonaktifkan Jelajahi dengan sentuhan {#touch-explore-by-touch-off}
+
+Perintah **Aktifkan atau nonaktifkan Jelajahi dengan sentuhan**, di kategori **SandFly**, menonaktifkan Jelajahi dengan sentuhan tanpa dialog konfirmasi, lalu mengaktifkannya lagi. Selama nonaktif, SandFly tetap berbicara, sentuhan diteruskan ke aplikasi seperti saat tidak ada pembaca layar yang aktif, dan gerakan sentuh tidak melakukan apa pun. Tombol, perintah tombol volume, gerakan sidik jari, ketuk belakang, dan guncang tetap berfungsi, jadi tetapkan perintah ini ke tekanan tombol volume atau pintasan keyboard agar dapat mengaktifkan Jelajahi dengan sentuhan lagi; lihat [](#buttons). Jelajahi dengan sentuhan aktif lagi saat SandFly dimatikan lalu dinyalakan. Setelan **Jelajahi dengan sentuhan** di **Setelan developer** tidak berubah. Perintah ini tidak tersedia di jam tangan atau TV.
+
 ### Sentuhan langsung {#touch-direct-touch}
 
 Beberapa aplikasi, seperti gim audio, perlu menerima sentuhan persis seperti yang Anda lakukan, tetapi jelajahi dengan sentuhan menangkap ketukan dan geseran lebih dulu. Dengan sentuhan langsung, SandFly meneruskan sentuhan langsung ke aplikasi yang Anda pilih, sementara SandFly tetap aktif dan tetap berbicara. Sentuhan langsung memerlukan Android 11 atau yang lebih baru serta tidak tersedia di jam tangan atau TV.

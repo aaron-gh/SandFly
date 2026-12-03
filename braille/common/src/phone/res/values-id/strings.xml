@@ -165,4 +165,7 @@
     <string name="bk_gesture_next_braille_mode">Mode braille berikutnya</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Dikte</string>
+  <string name="bk_gesture_previous_field_suggestion">Saran isi otomatis sebelumnya</string>
+  <string name="bk_gesture_next_field_suggestion">Saran isi otomatis berikutnya</string>
+  <string name="bk_gesture_choose_field_suggestion">Pilih saran isi otomatis</string>
 </resources>

@@ -145,6 +145,12 @@ Catatan: Jam tangan tidak memiliki pemilih file. Di jam tangan, instal tema mela
    - **Simpan sebagai file tema**: menyimpan tema sebagai file ZIP yang dapat Anda bagikan.
    - **Hapus**: menghapus tema. Tidak tersedia untuk tema **SandFly**.
 
+#### Memperbarui tema suara {#sound-themes-updates}
+
+SandFly memeriksa versi baru tema yang diinstal dari direktori SandFly atau dari sebuah sumber sekali sehari. Sebuah tema lebih baru jika `version` di `theme.json`-nya lebih tinggi. Untuk memeriksa sekarang, buka **Tema suara** > **Periksa pembaruan**.
+
+Jika **Perbarui tema suara secara otomatis** aktif, SandFly menginstal versi yang lebih baru tanpa bertanya. Tema yang sedang digunakan tetap digunakan, dengan setelan dari versi baru. Jika nonaktif, versi yang lebih baru dicantumkan di bawah **Pembaruan**; pilih salah satunya untuk membuka dialog instal. Tema yang diinstal dari file atau tautan tidak diperbarui.
+
 #### Mengganti satu suara {#sound-themes-replace}
 
 Anda dapat mengganti suara mana pun dari tema yang sedang digunakan dengan file suara lain. Untuk mengganti suara tanpa menginstal tema, gunakan tema **SandFly**.
@@ -236,7 +242,7 @@ Suara kontrol diputar dari posisi kontrol di layar: dari sebelah kiri untuk kont
 - **Speaker ponsel dengan perangkat ini**: perangkat output yang memindahkan audio SandFly ke speaker ponsel saat terhubung. Lihat [](#sound-speaker-devices).
 - **Speaker saat jauh dari telinga**: mengalihkan panggilan antara lubang suara dan speaker. Lihat [](#sound-calls).
 - **Pertahankan ucapan di ponsel saat mentransmisikan layar**: lihat [](#sound-casting).
-- **Setel ulang audio aksesibilitas setelah panggilan**: lihat [](#sound-calls).
+- **Reset audio aksesibilitas setelah panggilan**: lihat [](#sound-calls).
 - **Kontrol volume untuk ucapan**: saluran volume yang digunakan oleh ucapan dan suara. Lihat [](#sound-speech-volume).
 - **Pengecilan volume audio**: lihat [](#sound-ducking).
 - **Audio latensi rendah**: lihat [](#sound-low-latency).
@@ -305,7 +311,7 @@ Setelan ini memerlukan izin yang tidak diberikan Android kepada pembaca layar. H
 
 SandFly menggunakan sensor kedekatan untuk mendeteksi ponsel di dekat telinga Anda.
 
-**Setel ulang audio aksesibilitas setelah panggilan** mengembalikan audio SandFly dari lubang suara saat Android membiarkan audio aksesibilitas tertinggal di lubang suara setelah panggilan berakhir, seperti panggilan di aplikasi perpesanan. Setelan ini nonaktif secara default, memerlukan Android 13 atau lebih baru, dan dijalankan melalui Shizuku atau root. Mengaktifkannya akan meminta Shizuku mengizinkan SandFly. Tanpa Shizuku, ringkasannya menampilkan perintah adb untuk menyetel ulang audio satu kali. Untuk menyalinnya, buka menu tindakan pada setelan ini, lalu pilih **Salin perintah**.
+**Reset audio aksesibilitas setelah panggilan** mengembalikan audio SandFly dari lubang suara saat Android membiarkan audio aksesibilitas tertinggal di lubang suara setelah panggilan berakhir, seperti panggilan di aplikasi perpesanan. Setelan ini nonaktif secara default, memerlukan Android 13 atau lebih baru, dan dijalankan melalui Shizuku atau root. Mengaktifkannya akan meminta Shizuku mengizinkan SandFly. Tanpa Shizuku, ringkasannya menampilkan perintah adb untuk menyetel ulang audio satu kali. Untuk menyalinnya, buka menu tindakan pada setelan ini, lalu pilih **Salin perintah**.
 
 ### Kontrol pembacaan untuk suara dan volume {#sound-reading-controls}
 

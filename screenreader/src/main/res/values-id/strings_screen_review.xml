@@ -19,8 +19,8 @@
     <string name="keycombo_menu_review_bottom">Tinjau baris terbawah</string>
     <string name="keycombo_menu_review_line_start">Tinjau awal baris</string>
     <string name="keycombo_menu_review_line_end">Tinjau akhir baris</string>
-    <string name="keycombo_menu_review_click">Klik di kursor tinjauan</string>
-    <string name="keycombo_menu_review_long_click">Klik lama di kursor tinjauan</string>
+    <string name="keycombo_menu_review_click">Ketuk di kursor tinjauan</string>
+    <string name="keycombo_menu_review_long_click">Sentuh lama di kursor tinjauan</string>
     <string name="keycombo_menu_review_move_to_focus">Pindahkan kursor tinjauan ke fokus SandFly</string>
     <string name="keycombo_menu_focus_review_cursor">Pindahkan fokus SandFly ke kursor tinjauan</string>
     <string name="keycombo_menu_review_cursor_on">Aktifkan kursor tinjauan</string>

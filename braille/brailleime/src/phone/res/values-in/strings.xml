@@ -250,4 +250,14 @@
     <string name="title_pref_dot_tracking">Perbarui posisi titik saat mengetik</string>
     <string name="title_pref_return_to_previous_keyboard">Kembali ke keyboard sebelumnya</string>
     <string name="title_pref_keep_open_after_sending">Biarkan keyboard tetap terbuka setelah mengirim</string>
+  <string name="title_pref_orientation_lock_screen_away">Kunci orientasi dalam mode layar membelakangi</string>
+  <string name="title_pref_orientation_lock_tabletop">Kunci orientasi dalam mode di atas meja</string>
+  <string name="orientation_lock_unlocked">Tidak dikunci</string>
+  <string name="orientation_lock_rotation">Rotasi layar %1$d°</string>
+  <string name="title_pref_announce_field_suggestions">Umumkan saran isi otomatis</string>
+  <string name="no_field_suggestions_announcement">Tidak ada saran isi otomatis</string>
+  <plurals name="field_suggestions_announcement">
+    <item quantity="one">%d saran isi otomatis</item>
+    <item quantity="other">%d saran isi otomatis</item>
+  </plurals>
 </resources>

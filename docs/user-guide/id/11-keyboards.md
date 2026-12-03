@@ -279,7 +279,7 @@ Kursor tinjauan membacakan teks di layar per baris, kata, dan karakter sesuai ta
 - **Tinjau kata sebelumnya**, **Tinjau kata saat ini**, **Tinjau kata berikutnya**
 - **Tinjau karakter sebelumnya**, **Tinjau karakter saat ini**, **Tinjau karakter berikutnya**
 - **Tinjau baris teratas**, **Tinjau baris terbawah**, **Tinjau awal baris**, **Tinjau akhir baris**
-- **Klik di kursor tinjauan**, **Klik lama di kursor tinjauan**: mengeklik item di posisi kursor tinjauan, atau menyentuh layar di posisi tersebut.
+- **Ketuk di kursor tinjauan**, **Sentuh lama di kursor tinjauan**: mengaktifkan item di posisi kursor tinjauan, atau menyentuh layar di posisi tersebut.
 - **Pindahkan kursor tinjauan ke fokus SandFly**, **Pindahkan fokus SandFly ke kursor tinjauan**
 - **Aktifkan kursor tinjauan**, **Nonaktifkan kursor tinjauan**
 - **Kenali teks di layar**: mengenali teks pada tangkapan layar dan menampilkannya untuk ditinjau, termasuk teks yang tidak dilaporkan aplikasi. Memerlukan Android 11 atau yang lebih baru.

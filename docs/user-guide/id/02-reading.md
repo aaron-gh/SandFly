@@ -117,6 +117,15 @@ Kontrol pembacaan di bawah **Navigasi elemen** dan **Tingkat judul** pada layar 
 
 Anda dapat menetapkan gerakan atau pintasan keyboard untuk berpindah ke karakter, kata, baris, paragraf, judul, tautan, kontrol, penunjuk, tombol, kotak centang, tombol radio, kolom teks, kotak kombo, item yang dapat difokuskan, grafik, daftar, item daftar, tabel, tautan yang sudah dikunjungi, tautan yang belum dikunjungi, atau judul pada tingkat tertentu berikutnya atau sebelumnya. Perpindahan ini tidak mengubah kontrol pembacaan yang dipilih. Di daftar perintah untuk gerakan, semuanya berada di bawah **Navigasi menurut teks** dan **Navigasi menurut elemen**. Lihat [](#gestures).
 
+### Penggeser {#reading-sliders}
+
+**Sesuaikan penggeser** menggeser penggeser satu langkah setiap kali, dengan geseran, pintasan keyboard, perintah penampil braille, atau tombol volume jika **Tombol volume menyesuaikan penggeser** aktif. Layar **Navigasi** memiliki setelan berikut di bawah **Penggeser**:
+
+- **Langkah penggeser**: **Sesuai setelan aplikasi** (default; penggeser Android standar bergeser 5% dari rentangnya), **1%**, atau **Langkah terkecil dari rentang**: 1 pada penggeser bilangan bulat, 1% pada penggeser lainnya. **1%** dan **Langkah terkecil dari rentang** berlaku untuk penggeser yang nilainya dapat disetel SandFly; penggeser lainnya memakai langkah dari aplikasi.
+- **Lewati langkah yang tidak mengubah nilai**: setelah langkah yang membuat nilai yang diucapkan tetap sama, SandFly terus melangkah ke arah yang sama sampai nilainya berubah, penggeser mencapai ujung rentangnya, atau sudah 200 langkah. Sentuhan atau perpindahan fokus menghentikannya. Nonaktif secara default.
+
+**Masukkan nilai**, di tindakan penggeser yang nilainya dapat disetel SandFly, membuka kolom untuk nilai di antara nilai terendah dan tertinggi yang ditampilkan.
+
 ### Membaca terus-menerus {#reading-continuous}
 
 SandFly dapat membacakan setiap item satu per satu dan menggulir daftar sambil membaca:

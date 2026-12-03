@@ -54,6 +54,23 @@ Untuk menambahkan sumber:
 
 Pilih sebuah sumber untuk melihat daftar skripnya. Pilih skrip untuk mengunduhnya dan membuka dialog instalasi. Jika daftar gagal dimuat, pilih **Coba lagi**. **Hapus sumber** menghapus sumber dari daftar. Skrip yang sudah diinstal dari sumber tersebut tetap terinstal.
 
+#### Direktori SandFly {#scripts-directory}
+
+Direktori SandFly menyimpan skrip, tema suara, dan item SandFly seperti makro yang diunggah pengguna SandFly; untuk item, lihat [](#profiles-item-directory). **Skrip** > **Direktori SandFly** mencantumkan skripnya menurut nama, dengan versinya, apakah SandFly menandatanganinya, siapa yang mengunggahnya, dan deskripsinya. **Telusuri** mencari skrip menurut nama, penulis, pengunggah, atau deskripsi; **Tampilkan lainnya** memuat 50 skrip berikutnya.
+
+Pilih sebuah skrip, lalu:
+
+- **Instal**: mendownload skrip dan membuka dialog instal.
+- **Laporkan**: mengirim alasan ke developer SandFly, seperti malware atau konten yang tidak pantas ada di direktori.
+
+Untuk mengunggah skrip, buka halamannya di **Skrip** lalu pilih **Unggah ke direktori SandFly**. Unggahan memerlukan akun SandFly; jika belum ada akun yang masuk, SandFly meminta Anda masuk lebih dulu. Lihat [](#sandfly-account).
+
+Skrip dikenali dari `id` di manifesnya. Akun pertama yang mengunggah sebuah `id` menjadi pemiliknya; hanya akun itu yang dapat mengunggah versi yang lebih baru. Setiap unggahan memerlukan `version` yang lebih tinggi dari versi-versi sebelumnya. Unggahan yang sama dengan skrip yang sudah ada di direktori ditolak, walaupun dengan `id` atau nama yang berbeda.
+
+Di bawah **Unggahan**, **Akun SandFly** digunakan untuk masuk, mengubah nama yang ditampilkan pada unggahan, atau keluar. **Unggahan Anda** mencantumkan apa yang Anda unggah, beserta jumlah unduhannya; pilih salah satunya untuk menghapusnya dari direktori. Salinan yang terinstal tetap terinstal.
+
+Developer SandFly dapat menandatangani skrip di direktori, menghapus unggahan, dan memblokir akun agar tidak dapat mengunggah. Akun yang diblokir tetap dapat dipakai untuk Settings sync. Versi baru sebuah skrip belum ditandatangani sampai developer SandFly menandatanganinya. Lihat [](#scripts-updates).
+
 #### Meninjau skrip sebelum menginstal {#scripts-install-dialog}
 
 Sebelum SandFly menginstal skrip, dialog instalasi menampilkan:
@@ -198,7 +215,7 @@ Aturan menentukan suatu item dan mengubahnya. Pilih **Tambahkan aturan** untuk m
 - **Ubah ucapan**: menghapus, mengganti, atau mengubah urutan ucapan SandFly untuk item tersebut. Lihat [](#scripts-builder-speech).
 - **Atur yang dibaca**: memilih bagian yang dibacakan SandFly untuk item, sesuai urutan. **Tambahkan bagian** menambahkan teks item, teksnya sendiri, atau item di dalamnya.
 
-**Tindakan** menambahkan entri ke menu Tindakan milik item. **Tambahkan tindakan** memilih **Fungsi**: **Klik item**, **Klik lama item**, **Pindahkan fokus ke item**, **Gulir maju item**, **Gulir mundur item**, **Ucapkan teks**, atau **Ucapkan teks item**, serta apakah tampil sebelum atau sesudah tindakan aplikasi. **Tombol di dalam sebagai tindakan** menjadikan tombol di dalam item sebagai tindakannya, dengan opsi **Tombol yang dikecualikan**.
+**Tindakan** menambahkan entri ke menu Tindakan milik item. **Tambahkan tindakan** memilih **Fungsi**: **Ketuk item**, **Sentuh lama item**, **Pindahkan fokus ke item**, **Gulir maju item**, **Gulir mundur item**, **Ucapkan teks**, atau **Ucapkan teks item**, serta apakah tampil sebelum atau sesudah tindakan aplikasi. **Tombol di dalam sebagai tindakan** menjadikan tombol di dalam item sebagai tindakannya, dengan opsi **Tombol yang dikecualikan**.
 
 Untuk merekam tindakan:
 
@@ -277,7 +294,7 @@ Label khusus menggantikan nama suatu item, seperti tombol tanpa label di sebuah 
 
 1. Pindahkan fokus ke item tersebut.
 2. Jalankan perintah **Tambahkan atau edit label**, di kelompok perintah **Aktivasi**. Lihat [](#commands).
-3. Di dialog **Tambahkan label** atau **Edit label**, masukkan label, lalu pilih **Oke**.
+3. Di dialog **Tambahkan label** atau **Ubah label**, masukkan label, lalu pilih **Oke**.
 
 Untuk menghapus label, jalankan **Tambahkan atau edit label** pada item tersebut, lalu pilih **Hapus label**. SandFly mengucapkan "Tidak dapat memberi label" jika item tidak dapat diberi label.
 
