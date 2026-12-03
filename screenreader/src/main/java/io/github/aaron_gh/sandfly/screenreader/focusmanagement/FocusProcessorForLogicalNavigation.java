@@ -9502,12 +9502,18 @@ public class FocusProcessorForLogicalNavigation {
             sourceAction.searchDirection,
             nodeFilter,
             /* holdingOnly= */ false);
+    if (edgeNode == null && (settleChecksLeft <= 0 || listJumped)) {
+      // The page shows nothing but more of the item that held the pivot.
+      edgeNode = itemFillingList(focusBeforeScroll, scrolledNode, nodeFilter);
+    }
     if (edgeNode == null) {
       // Only the old pivot's row (or its children) may be on screen while the list still moves.
       // Search again when it stops, rather than dropping the swipe.
       if (settleChecksLeft > 0) {
         searchAgainWhenListMoves(
             scrolledNode, focusBeforeScroll, sourceAction, eventId, settleChecksLeft - 1);
+      } else {
+        scrollFoundNothingUptime = SystemClock.uptimeMillis();
       }
       // Without a valid pivot node, don't repeat the navigation action.
       return;
@@ -9788,6 +9794,45 @@ public class FocusProcessorForLogicalNavigation {
     }
     LogUtils.i(TAG, "No next item yet; scrolled again at once.");
     return true;
+  }
+
+  /** Most ancestors of a lost pivot looked at for an item that fills the list. */
+  private static final int MAX_FILLING_ITEM_DEPTH = 30;
+
+  /**
+   * Returns the nearest ancestor of {@code lostPivot} inside {@code list} that fills the list and
+   * that {@code nodeFilter} accepts, or null.
+   */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat itemFillingList(
+      AccessibilityNodeInfoCompat lostPivot,
+      AccessibilityNodeInfoCompat list,
+      Filter<AccessibilityNodeInfoCompat> nodeFilter) {
+    Rect bounds = new Rect();
+    AccessibilityNodeInfoCompat ancestor = lostPivot.getParent();
+    for (int depth = 0;
+        ancestor != null && !ancestor.equals(list) && depth < MAX_FILLING_ITEM_DEPTH;
+        depth++) {
+      ancestor.getBoundsInScreen(bounds);
+      if (fillsList(bounds, list) && nodeFilter.accept(ancestor)) {
+        return ancestor;
+      }
+      ancestor = ancestor.getParent();
+    }
+    return null;
+  }
+
+  /** When a swipe's scroll last ended with nothing to focus, or 0. */
+  private long scrollFoundNothingUptime;
+
+  /**
+   * Whether the focus of {@code record}, the last focus, was lost because a swipe's scroll moved it
+   * off screen and found nothing to focus. Focus then stays off until the next move, which goes on
+   * from its place.
+   */
+  public static boolean lostInSwipeScroll(FocusActionRecord record) {
+    FocusProcessorForLogicalNavigation processor = current;
+    return processor != null && processor.scrollFoundNothingUptime > record.getActionTime();
   }
 
   /** Finds the first valid target after the previous focus node was recycled during scrolling. */

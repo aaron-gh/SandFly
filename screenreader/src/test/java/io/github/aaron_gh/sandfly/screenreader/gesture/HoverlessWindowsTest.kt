@@ -82,6 +82,26 @@ class HoverlessWindowsTest {
   }
 
   @Test
+  fun aFocusableContainerInAnInvisibleViewFocusesTheItemUnderTheFinger() {
+    // ChatGPT reports the view that holds its answers as not visible.
+    val answer =
+      node(Rect(72, 300, 1008, 2100)).apply {
+        text = "An answer"
+        isClickable = true
+        isFocusable = true
+        addAction(AccessibilityNodeInfo.ACTION_CLICK)
+      }
+    val container = node(SCREEN).apply { isFocusable = true }
+    shadowOf(container).addChild(answer)
+    val view = node(SCREEN).apply { isVisibleToUser = false }
+    shadowOf(view).addChild(container)
+    shadowOf(root).addChild(view)
+    // Away from the post of the setup.
+    HoverlessWindows.onTouchExplorationRequested(500f, 1700f)
+    assertEquals(AccessibilityNodeInfoCompat.wrap(answer), itemFor(container))
+  }
+
+  @Test
   fun withoutAFingerPositionNothingIsFound() {
     assertNull(itemFor(overlay))
     HoverlessWindows.onTouchExplorationRequested(500f, 1200f)

@@ -963,6 +963,13 @@ public class FocusManagerInternal {
       }
     }
 
+    if (type.get() == FocusActionInfo.FIRST_FOCUSABLE_NODE
+        && FocusProcessorForLogicalNavigation.lostInSwipeScroll(record)) {
+      // The window's first item would take the user from their place in the list to the top.
+      LogUtils.d(TAG, "%s: Focus left off after a scroll that found nothing.", subTag);
+      return true;
+    }
+
     boolean firstTime =
         stableScreenState != null && stableScreenState.isInterpretFirstTimeWhenWakeUp();
     // Cell broadcast is an emergent announcement, so we don't mute it.

@@ -29,6 +29,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.LongItem
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME_DEV
 
@@ -448,6 +449,7 @@ object KeyboardExploration {
     bounds: Rect,
     depth: Int,
     stationaryTouch: StationaryTouchLookup? = null,
+    isInLongItem: Boolean = false,
   ): AccessibilityNodeInfoCompat? {
     if (depth > MAX_DEPTH || stationaryTouch?.hasTime() == false || !node.isVisibleToUser) {
       return null
@@ -456,10 +458,13 @@ object KeyboardExploration {
     if (!bounds.contains(x, y)) {
       return null
     }
-    for (i in node.childCount - 1 downTo 0) {
+    val inLongItem = isInLongItem || LongItem.isLongItem(node)
+    // A long item can have hundreds of paragraphs, of which few are in view.
+    val children = (if (inLongItem) LongItem.childrenInView(node) else null) ?: (0 until node.childCount)
+    for (i in children.reversed()) {
       if (stationaryTouch?.takeChild() == false) return null
       val child = node.getChild(i) ?: continue
-      val found = focusableAt(child, x, y, bounds, depth + 1, stationaryTouch)
+      val found = focusableAt(child, x, y, bounds, depth + 1, stationaryTouch, inLongItem)
       if (found != null) {
         return found
       }

@@ -25,6 +25,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.utils.LongItem
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.ConcurrentHashMap
@@ -186,7 +187,7 @@ object WindowNodePrefetcher {
     }
     val start = SystemClock.uptimeMillis()
     val walk = Walk(start + MAX_WAIT_MS)
-    walk.submit(root.unwrap())
+    walk.submit(root.unwrap(), inLongItem = LongItem.isInLongItem(root) || LongItem.isLongItem(root))
     walk.await()
     if (LogUtils.shouldLog(Log.DEBUG)) {
       Log.d(TAG, "Read ${walk.nodes.get()} nodes in ${SystemClock.uptimeMillis() - start} ms")
@@ -255,13 +256,13 @@ object WindowNodePrefetcher {
     private val seen = ConcurrentHashMap.newKeySet<AccessibilityNodeInfo>()
     val nodes = AtomicInteger()
 
-    fun submit(node: AccessibilityNodeInfo) {
+    fun submit(node: AccessibilityNodeInfo, inLongItem: Boolean) {
       lock.withLock { pending++ }
       try {
         executor.execute {
           running.incrementAndGet()
           try {
-            readChildren(node)
+            readChildren(node, inLongItem)
           } catch (e: RuntimeException) {
             Log.w(TAG, "Could not read nodes", e)
           } finally {
@@ -283,7 +284,12 @@ object WindowNodePrefetcher {
       }
     }
 
-    private fun readChildren(node: AccessibilityNodeInfo) {
+    private fun readChildren(node: AccessibilityNodeInfo, inLongItem: Boolean) {
+      // The order reads only the paragraphs in view of a long item. Reading all of them, over 400 in
+      // a long ChatGPT answer, took the whole wait after every scroll.
+      if (inLongItem && node.childCount > LongItem.MANY_CHILDREN) {
+        return
+      }
       for (i in 0 until node.childCount) {
         if (stopped) {
           return
@@ -293,13 +299,10 @@ object WindowNodePrefetcher {
           stopped = true
           return
         }
+        val compat = AccessibilityNodeInfoCompat.wrap(child)
         // The order is not built inside web content, which is read through its own actions.
-        if (
-          child.childCount > 0 &&
-            seen.add(child) &&
-            !WebInterfaceUtils.supportsWebActions(AccessibilityNodeInfoCompat.wrap(child))
-        ) {
-          submit(child)
+        if (child.childCount > 0 && seen.add(child) && !WebInterfaceUtils.supportsWebActions(compat)) {
+          submit(child, inLongItem || LongItem.isLongItem(compat))
         }
       }
     }

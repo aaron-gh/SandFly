@@ -88,6 +88,21 @@ class ScrollAncestorRecoveryTest {
   }
 
   @Test
+  fun anItemThatFillsTheListIsFoundWhenNothingElseIsOnThePage() {
+    val heading = Node("Heading", Rect(0, 0, 20, 0))
+    val wrapper = Node(null, Rect(0, -500, 100, 900)).add(heading)
+    val answer = Node("Answer", Rect(0, -500, 100, 900)).add(wrapper)
+    val list = Node(null, Rect(0, 0, 100, 100)).add(answer)
+    assertEquals(answer, FocusProcessorForLogicalNavigation.itemFillingList(heading, list, filter))
+  }
+
+  @Test
+  fun aRowThatDoesNotFillTheListIsNotReturnedTo() {
+    val f = Fixture()
+    assertNull(FocusProcessorForLogicalNavigation.itemFillingList(f.vanished, f.list, filter))
+  }
+
+  @Test
   fun backwardRecoverySkipsTheRemovedChildButKeepsItsParent() {
     val f = Fixture()
     f.list.children.remove(f.nextRow)

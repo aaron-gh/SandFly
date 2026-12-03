@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.utils.traversal;
 import android.graphics.Rect;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.LongItem;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -117,6 +118,13 @@ public class NodeCachedBoundsCalculator {
     }
 
     if (AccessibilityNodeInfoUtils.shouldFocusNode(node, speakingNodesCache)) {
+      Rect bounds = new Rect();
+      node.getBoundsInScreen(bounds);
+      return bounds;
+    }
+
+    if (LongItem.isLongItem(node)) {
+      // Its paragraphs fill it, and reading all of them takes a request to the app for most.
       Rect bounds = new Rect();
       node.getBoundsInScreen(bounds);
       return bounds;
