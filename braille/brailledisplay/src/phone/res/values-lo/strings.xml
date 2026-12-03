@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">ເລື່ອນຊ້າຍ</string>
   <string name="overlay_pan_right_button">ເລື່ອນຂວາ</string>
   <string name="bd_preferences_title">ຈໍສະແດງຜົນຕົວອັກສອນນູນ</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">ເພື່ອໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນ, ໃຫ້ເປີດໃຊ້ SandFly ກ່ອນ</string>
-  <string name="bd_preferences_banner_talkback_off_button">ໄປຫາ SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">ເພື່ອໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນ, ໃຫ້ເປີດໃຊ້ SandFly ກ່ອນ</string>
+  <string name="bd_preferences_banner_sandfly_off_button">ໄປຫາ SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">ເພື່ອໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນ, ໃຫ້ເປີດໃຊ້ Bluetooth ກ່ອນ</string>
   <string name="bd_preferences_banner_bluetooth_off_button">ເປີດໃຊ້ Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">ເພື່ອໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນ, %s ຕ້ອງການສິດເຂົ້າເຖິງອຸປະກອນທີ່ຢູ່ໃກ້ຄຽງ</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">ການຍ້າຍໄປມາລະຫວ່າງລາຍການຕ່າງໆ</string>
   <string name="bd_commands_bindings_category_system_actions_title">ຄຳສັ່ງລະບົບ</string>
   <string name="bd_commands_bindings_category_system_actions_summary">ກັບຄືນ, ໜ້າຫຼັກ, ການແຈ້ງເຕືອນ ແລະ ອື່ນໆ</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">ຄຸນສົມບັດ SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">ເມນູ ແລະ ການຕັ້ງຄ່າ SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">ຄຸນສົມບັດ SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">ເມນູ ແລະ ການຕັ້ງຄ່າ SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">ການຕັ້ງຄ່າອັກສອນນູນ</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">ພາສາ ແລະ ການຕັ້ງຄ່າອັກສອນນູນ</string>
   <string name="bd_commands_bindings_category_text_editing_title">ການແກ້ໄຂຂໍ້ຄວາມ</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">ເປີດແອັບທັງໝົດ</string>
   <string name="bd_cmd_toggle_screen_search">ເປີດການຊອກຫາໃນໜ້າຈໍ</string>
   <string name="bd_cmd_edit_custom_label">ແກ້ໄຂປ້າຍກຳກັບແບບກຳນົດເອງ</string>
-  <string name="bd_cmd_open_talkback_menu">ເປີດເມນູ SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">ເປີດເມນູ SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">ເປີດ ຫຼື ປິດການເວົ້າ SandFly</string>
   <string name="bd_cmd_read_stop">ຢຸດການອ່ານ</string>
-  <string name="bd_cmd_talkback_settings">ເປີດການຕັ້ງຄ່າ SandFly</string>
+  <string name="bd_cmd_sandfly_settings">ເປີດການຕັ້ງຄ່າ SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">ປ່ຽນເປັນພາສາການພິມຖັດໄປ</string>
   <string name="bd_cmd_switch_to_next_output_language">ປ່ຽນເປັນພາສາທີ່ໃຊ້ອ່ານຖັດໄປ</string>
   <string name="bd_cmd_toggle_contracted_mode">ສະຫຼັບລະຫວ່າງແບບຫຍໍ້ ແລະ ແບບເຕັມ</string>

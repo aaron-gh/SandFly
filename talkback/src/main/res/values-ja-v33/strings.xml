@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="talkback_service_intro">SandFly から音声フィードバックが提供されるので、画面を見ずにデバイスを使用できます。SandFly は画面を見ることが困難な方に役立つ機能です。</string>
-  <string name="talkback_service_html_description"><![CDATA[<b>SandFly の使い方</b><br>• 左右にスワイプして項目間を移動します<br>• ダブルタップで項目を有効にします<br>• 2 本の指でドラッグしてスクロールします<br><br><b>SandFly を OFF にする方法</b><br>1. 設定で [<b>SandFly を使用</b>] をタップします。枠線が表示されます。ダブルタップします。<br>2. 確認メッセージが表示されたら、[<b>停止</b>] をタップします。枠線が表示されます。ダブルタップします。]]></string>
-</resources>

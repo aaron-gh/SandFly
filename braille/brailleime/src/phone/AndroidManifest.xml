@@ -24,7 +24,7 @@
           android:resource="@xml/braille_ime" />
     </service>
     <activity
-        android:name="com.google.android.accessibility.brailleime.settings.BrailleImePreferencesActivity"
+        android:name="io.github.aaron_gh.sandfly.brailleime.settings.BrailleImePreferencesActivity"
         android:configChanges="keyboard|keyboardHidden"
         android:exported="false"
         android:label="@string/braille_keyboard"
@@ -33,19 +33,19 @@
         android:theme="@style/SettingsTheme">
     </activity>
     <activity
-        android:name="com.google.android.accessibility.brailleime.settings.BrailleImeGestureActivity"
+        android:name="io.github.aaron_gh.sandfly.brailleime.settings.BrailleImeGestureActivity"
         android:label="@string/braille_keyboard_gestures"
         android:configChanges="keyboard|keyboardHidden"
         android:exported="false"
         android:theme="@style/BrailleImeTheme" >
     </activity>
     <activity
-        android:name="com.google.android.accessibility.brailleime.settings.BrailleImeGestureCommandActivity"
+        android:name="io.github.aaron_gh.sandfly.brailleime.settings.BrailleImeGestureCommandActivity"
         android:exported="false"
         android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout"
         android:theme="@style/BrailleImeTheme" />
 
-    <receiver android:name="com.google.android.accessibility.brailleime.MyPackageReplacedReceiver"
+    <receiver android:name="io.github.aaron_gh.sandfly.brailleime.MyPackageReplacedReceiver"
         android:enabled="true"
         android:exported="true">
       <intent-filter>

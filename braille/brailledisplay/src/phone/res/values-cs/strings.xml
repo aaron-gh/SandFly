@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Posunout doleva</string>
   <string name="overlay_pan_right_button">Posunout doprava</string>
   <string name="bd_preferences_title">Hmatový displej</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Pokud chcete používat hmatový displej, nejdříve zapněte funkci SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Přejít do funkce SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Pokud chcete používat hmatový displej, nejdříve zapněte funkci SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Přejít do funkce SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Pokud chcete používat hmatový displej, nejdříve zapněte Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Zapněte Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">K používání hmatového displeje potřebuje aplikace %s přístup k zařízením v okolí</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Přechod mezi položkami</string>
   <string name="bd_commands_bindings_category_system_actions_title">Akce systému</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Zpět, domů, oznámení a další</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Funkce aplikace SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Nabídky a nastavení SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Funkce aplikace SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Nabídky a nastavení SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Nastavení Braillova písma</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Jazyk a nastavení Braillova písma</string>
   <string name="bd_commands_bindings_category_text_editing_title">Úprava textu</string>
@@ -234,10 +234,10 @@
   <string name="bd_cmd_global_all_apps">Otevřít všechny aplikace</string>
   <string name="bd_cmd_toggle_screen_search">Otevřít přímé vyhledávání</string>
   <string name="bd_cmd_edit_custom_label">Upravit vlastní štítek</string>
-  <string name="bd_cmd_open_talkback_menu">Otevřít nabídku SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Otevřít nabídku SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Zapnout nebo vypnout hlasovou odezvu SandFly</string>
   <string name="bd_cmd_read_stop">Přestat číst</string>
-  <string name="bd_cmd_talkback_settings">Otevřít nastavení funkce SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Otevřít nastavení funkce SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Přepnout na další jazyk zadávání</string>
   <string name="bd_cmd_switch_to_next_output_language">Přepnout na další jazyk čtení</string>
   <string name="bd_cmd_toggle_contracted_mode">Přepnout mezi zkráceným a nezkráceným</string>

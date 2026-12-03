@@ -105,7 +105,7 @@ Od Androida 11 dodaj widoczność pakietu:
 </queries>
 ```
 
-Skopiuj `talkback/src/main/aidl/io/github/aaron_gh/sandfly/directtouch/IDirectTouch.aidl` i zachowaj pakiet `io.github.aaron_gh.sandfly.directtouch`. Połącz się z usługą:
+Skopiuj `screenreader/src/main/aidl/io/github/aaron_gh/sandfly/directtouch/IDirectTouch.aidl` i zachowaj pakiet `io.github.aaron_gh.sandfly.directtouch`. Połącz się z usługą:
 
 ```kotlin
 val intent =

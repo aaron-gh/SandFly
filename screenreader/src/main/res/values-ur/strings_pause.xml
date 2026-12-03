@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="title_pause_sandfly">SandFly روکیں</string>
+    <string name="summary_pause_sandfly">SandFly دوبارہ شروع کرنے تک تقریر، اشارے اور “ٹچ کرکے دریافت کریں” بند کر دیتا ہے</string>
+    <string name="keycombo_menu_global_pause_sandfly">SandFly روکیں یا دوبارہ شروع کریں</string>
+    <string name="sandfly_paused">SandFly روک دیا گیا</string>
+    <string name="sandfly_resumed">SandFly دوبارہ شروع ہوا</string>
+    <string name="notification_title_sandfly_paused">SandFly موقوف ہے</string>
+    <string name="notification_message_sandfly_paused">دوبارہ شروع کرنے کے لیے تھپتھپائیں</string>
+    <string name="notification_channel_sandfly_paused">SandFly روک دیا گیا</string>
+    <string name="dialog_title_pause_sandfly">SandFly روکیں؟</string>
+    <string name="dialog_button_pause_sandfly">موقوف کریں</string>
+    <string name="dialog_message_pause_sandfly">SandFly موقوف ہونے کے دوران، یہ نہ بولتا ہے اور نہ ہی اشاروں کا جواب دیتا ہے، اور اسکرین اس طرح کام کرتی ہے جیسے کوئی اسکرین ریڈر آن نہ ہو۔</string>
+    <string name="message_resume_keyguard">دوبارہ شروع کرنے کے لیے “SandFly موقوف ہے” اطلاع پر تھپتھپائیں، والیوم کم کرنے کا بٹن تیزی سے 3 بار دبائیں، یا فون لاک کر کے جگائیں تاکہ لاک اسکرین دکھائی دے۔</string>
+    <string name="message_resume_screen_on">دوبارہ شروع کرنے کے لیے “SandFly موقوف ہے” اطلاع پر تھپتھپائیں، والیوم کم کرنے کا بٹن تیزی سے 3 بار دبائیں، یا اسکرین بند کر کے دوبارہ آن کریں۔</string>
+    <string name="message_resume_manual">دوبارہ شروع کرنے کے لیے “SandFly موقوف ہے” اطلاع پر تھپتھپائیں، یا والیوم کم کرنے کا بٹن تیزی سے 3 بار دبائیں۔</string>
+    <string name="message_resume_key_combo">آپ <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g> بھی دبا سکتے ہیں۔</string>
+    <string name="title_pref_resume_sandfly">SandFly دوبارہ شروع کرنا</string>
+    <string name="value_resume_keyguard">جب لاک اسکرین ظاہر ہوتی ہے</string>
+    <string name="value_resume_screen_on">اسکرین آن ہونے پر</string>
+    <string name="value_resume_manual">صرف اطلاع یا شارٹ کٹ سے</string>
+</resources>

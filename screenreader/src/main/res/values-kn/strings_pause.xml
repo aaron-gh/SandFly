@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="title_pause_sandfly">SandFly ವಿರಾಮಗೊಳಿಸಿ</string>
+    <string name="summary_pause_sandfly">SandFly ಮುಂದುವರಿಸುವವರೆಗೆ ಮಾತು, ಸನ್ನೆಗಳು ಮತ್ತು “ಸ್ಪರ್ಶದ ಮೂಲಕ ಎಕ್ಸ್‌ಪ್ಲೋರ್ ಮಾಡಿ” ಆಫ್ ಆಗಿರುತ್ತವೆ</string>
+    <string name="keycombo_menu_global_pause_sandfly">SandFly ಅನ್ನು ವಿರಾಮಗೊಳಿಸಿ ಅಥವಾ ಪುನರಾರಂಭಿಸಿ</string>
+    <string name="sandfly_paused">SandFly ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="sandfly_resumed">SandFly ಪುನರಾರಂಭಿಸಲಾಗಿದೆ</string>
+    <string name="notification_title_sandfly_paused">SandFly ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="notification_message_sandfly_paused">ಪುನರಾರಂಭಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="notification_channel_sandfly_paused">SandFly ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="dialog_title_pause_sandfly">SandFly ವಿರಾಮಗೊಳಿಸುವುದೇ?</string>
+    <string name="dialog_button_pause_sandfly">ವಿರಾಮಗೊಳಿಸಿ</string>
+    <string name="dialog_message_pause_sandfly">SandFly ಅನ್ನು ವಿರಾಮಗೊಳಿಸಿರುವಾಗ, ಅದು ಮಾತನಾಡುವುದಿಲ್ಲ ಅಥವಾ ಸನ್ನೆಗಳಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸುವುದಿಲ್ಲ ಮತ್ತು ಯಾವುದೇ ಸ್ಕ್ರೀನ್ ರೀಡರ್ ಆನ್ ಇಲ್ಲದಿರುವಂತೆ ಪರದೆಯು ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.</string>
+    <string name="message_resume_keyguard">ಮುಂದುವರಿಸಲು, “SandFly ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ” ಅಧಿಸೂಚನೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ವಾಲ್ಯೂಮ್ ಕಡಿಮೆ ಮಾಡುವ ಬಟನ್ ಅನ್ನು ವೇಗವಾಗಿ 3 ಬಾರಿ ಒತ್ತಿ ಅಥವಾ ಲಾಕ್ ಸ್ಕ್ರೀನ್ ಕಾಣಿಸುವಂತೆ ಫೋನ್ ಅನ್ನು ಲಾಕ್ ಮಾಡಿ ಎಚ್ಚರಿಸಿ.</string>
+    <string name="message_resume_screen_on">ಮುಂದುವರಿಸಲು, “SandFly ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ” ಅಧಿಸೂಚನೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ವಾಲ್ಯೂಮ್ ಕಡಿಮೆ ಮಾಡುವ ಬಟನ್ ಅನ್ನು ವೇಗವಾಗಿ 3 ಬಾರಿ ಒತ್ತಿ ಅಥವಾ ಸ್ಕ್ರೀನ್ ಆಫ್ ಮಾಡಿ ಮತ್ತೆ ಆನ್ ಮಾಡಿ.</string>
+    <string name="message_resume_manual">ಮುಂದುವರಿಸಲು, “SandFly ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ” ಅಧಿಸೂಚನೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ವಾಲ್ಯೂಮ್ ಕಡಿಮೆ ಮಾಡುವ ಬಟನ್ ಅನ್ನು ವೇಗವಾಗಿ 3 ಬಾರಿ ಒತ್ತಿ.</string>
+    <string name="message_resume_key_combo">ನೀವು <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g> ಅನ್ನು ಸಹ ಒತ್ತಬಹುದು.</string>
+    <string name="title_pref_resume_sandfly">SandFly ಪುನರಾರಂಭ</string>
+    <string name="value_resume_keyguard">ಲಾಕ್ ಸ್ಕ್ರೀನ್ ಕಾಣಿಸಿದಾಗ</string>
+    <string name="value_resume_screen_on">ಪರದೆ ಆನ್ ಆದಾಗ</string>
+    <string name="value_resume_manual">ಅಧಿಸೂಚನೆ ಅಥವಾ ಶಾರ್ಟ್‌ಕಟ್‌ನಿಂದ ಮಾತ್ರ</string>
+</resources>

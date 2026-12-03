@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="@string/pref_category_manage_focus_indicator_key">
+
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:key="@string/pref_show_focus_indicator_key"
+      android:title="@string/title_pref_show_focus_indicator"
+      android:defaultValue="@bool/pref_show_focus_indicator_default"
+      android:persistent="true" />
+
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:key="@string/pref_thick_border_key"
+      android:title="@string/title_pref_thick_border"
+      android:dependency="@string/pref_show_focus_indicator_key"
+      android:persistent="true" />
+
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="@string/pref_border_color_category_key"
+      android:title="@string/title_pref_category_border_color"
+      android:dependency="@string/pref_show_focus_indicator_key">
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+      android:title="@string/title_pref_default_color" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+        android:title="@string/title_pref_red" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+        android:title="@string/title_pref_orange" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+        android:title="@string/title_pref_yellow" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+        android:title="@string/title_pref_green" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+        android:title="@string/title_pref_blue" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteRadioButtonPreference
+        android:title="@string/title_pref_grey" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+
+
+</PreferenceScreen>

@@ -16,7 +16,7 @@
 
 /*
  * Native code for the Java class
- * com.google.android.accessibility.braille.brltty.BrlttyEncoder.
+ * io.github.aaron_gh.sandfly.braille.brltty.BrlttyEncoder.
  */
 
 #include <alog.h>
@@ -41,9 +41,9 @@
 #define LOG_TAG "BrlttyEncoder_native"
 
 #define DISPLAY_PLATFORM_PACKAGE \
-  "com/google/android/accessibility/braille/brltty/"
+  "io/github/aaron_gh/sandfly/braille/brltty/"
 #define JNIMETHOD(fn) \
-  Java_com_google_android_accessibility_braille_brltty_BrlttyEncoder_##fn
+  Java_io_github_aaron_1gh_sandfly_braille_brltty_BrlttyEncoder_##fn
 #define CUSTOM_KEY (BRL_KEY_FUNCTION+100)
 
 // Data structures for command and key code mapping from the brltty constants
@@ -643,10 +643,10 @@ initCommandTables(JNIEnv* env) {
       {"CMD_SWITCH_TO_NEXT_INPUT_LANGUAGE", CUSTOM_KEY + 22},
       {"CMD_SWITCH_TO_NEXT_OUTPUT_LANGUAGE", CUSTOM_KEY + 23},
       {"CMD_BRAILLE_DISPLAY_SETTINGS", CUSTOM_KEY + 24},
-      {"CMD_TALKBACK_SETTINGS", CUSTOM_KEY + 25},
+      {"CMD_SANDFLY_SETTINGS", CUSTOM_KEY + 25},
       {"CMD_QUICK_SETTINGS", CUSTOM_KEY + 26},
       {"CMD_ALL_APPS", CUSTOM_KEY + 27},
-      {"CMD_OPEN_TALKBACK_MENU", CUSTOM_KEY + 28},
+      {"CMD_OPEN_SANDFLY_MENU", CUSTOM_KEY + 28},
       {"CMD_KEY_DEL", CUSTOM_KEY + 29},
       {"CMD_KEY_ENTER", CUSTOM_KEY + 30},
       {"CMD_TURN_OFF_BRAILLE_DISPLAY", CUSTOM_KEY + 31},

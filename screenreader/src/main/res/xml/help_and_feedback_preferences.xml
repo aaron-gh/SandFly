@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_user_guide"
+      android:persistent="false"
+      android:title="@string/title_pref_user_guide" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_tutorial_and_help_key"
+      android:title="@string/title_pref_category_tutorial" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_practice_gestures_help"
+      android:title="@string/practice_gestures_title" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_key_practice_help"
+      android:persistent="false"
+      android:title="@string/key_practice_title" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_gesture_trainer_entry_point_key"
+      android:title="@string/gesture_trainer_title" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.report.ReportsFragment"
+      android:key="@string/pref_problem_report_key"
+      android:title="@string/title_pref_problem_report" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_version_history_key"
+      android:title="@string/title_pref_version_history" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_privacy_policy_key"
+      android:title="@string/title_pref_privacy_policy" />
+</PreferenceScreen>

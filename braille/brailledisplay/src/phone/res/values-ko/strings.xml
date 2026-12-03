@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">좌측으로 이동</string>
   <string name="overlay_pan_right_button">우측으로 이동</string>
   <string name="bd_preferences_title">점자 디스플레이</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">점자 디스플레이를 사용하려면 먼저 SandFly을 사용 설정하세요.</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly으로 이동</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">점자 디스플레이를 사용하려면 먼저 SandFly을 사용 설정하세요.</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly으로 이동</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">점자 디스플레이를 사용하려면 먼저 블루투스를 사용 설정하세요.</string>
   <string name="bd_preferences_banner_bluetooth_off_button">블루투스 사용 설정</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">점자 디스플레이를 사용하려면 %s에서 근처 기기에 액세스할 수 있어야 합니다.</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">항목 간 이동</string>
   <string name="bd_commands_bindings_category_system_actions_title">시스템 작업</string>
   <string name="bd_commands_bindings_category_system_actions_summary">뒤로, 홈, 알림 등</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly 기능</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly 메뉴 및 설정</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly 기능</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly 메뉴 및 설정</string>
   <string name="bd_commands_bindings_category_braille_settings_title">점자 설정</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">점자 언어 및 설정</string>
   <string name="bd_commands_bindings_category_text_editing_title">텍스트 수정</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">모든 앱 열기</string>
   <string name="bd_cmd_toggle_screen_search">화면검색 열기</string>
   <string name="bd_cmd_edit_custom_label">맞춤 라벨 수정</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly 메뉴 열기</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly 메뉴 열기</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly 음성 안내 사용 설정 또는 중지</string>
   <string name="bd_cmd_read_stop">읽기 중지</string>
-  <string name="bd_cmd_talkback_settings">SandFly 설정 열기</string>
+  <string name="bd_cmd_sandfly_settings">SandFly 설정 열기</string>
   <string name="bd_cmd_switch_to_next_input_language">다음 입력 언어로 전환</string>
   <string name="bd_cmd_switch_to_next_output_language">다음 읽기 언어로 전환</string>
   <string name="bd_cmd_toggle_contracted_mode">약자와 정자 간 전환</string>

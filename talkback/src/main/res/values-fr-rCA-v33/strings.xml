@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="talkback_service_intro">SandFly fournit une rétroaction vocale qui vous permet d\'utiliser votre appareil sans regarder l\'écran. SandFly peut être utile aux personnes qui ont du mal à voir l\'écran.</string>
-  <string name="talkback_service_html_description"><![CDATA[<b>Comment utiliser SandFly</b><br>• Balayez l\'écran vers la droite ou la gauche pour passer d\'un élément à l\'autre.<br>• Touchez deux fois pour activer un élément.<br>• Faites glisser deux doigts pour faire défiler.<br><br><b>Comment désactiver SandFly</b><br>1. Dans Paramètres, touchez <b>Utiliser SandFly</b>. Vous verrez un contour. Touchez-le deux fois.<br>2. Dans le message de confirmation, touchez <b>Arrêter</b>. Vous verrez un contour. Touchez-le deux fois.]]></string>
-</resources>

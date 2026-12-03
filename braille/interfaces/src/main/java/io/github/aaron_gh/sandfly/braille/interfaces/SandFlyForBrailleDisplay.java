@@ -1,0 +1,106 @@
+/*
+ * Copyright 2021 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package io.github.aaron_gh.sandfly.braille.interfaces;
+
+import android.accessibilityservice.AccessibilityService;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
+import com.google.errorprone.annotations.CanIgnoreReturnValue;
+
+/** Exposes some TalkBack behavior to BrailleDisplay. */
+public interface SandFlyForBrailleDisplay {
+  /** Obtains the AccessibilityService. */
+  AccessibilityService getAccessibilityService();
+
+  /** Performs specific actions for screen reader. */
+  @CanIgnoreReturnValue
+  boolean performAction(ScreenReaderAction action, Object... arg);
+
+  /** Sets voice feedback state. */
+  boolean setVoiceFeedback(boolean enabled);
+
+  /** Gets voice feedback enabled status. */
+  boolean getVoiceFeedbackEnabled();
+
+  /** Gets accessibility focus node. */
+  AccessibilityNodeInfoCompat getAccessibilityFocusNode(boolean fallbackOnRoot);
+
+  /** Creates {@link FocusFinder} instance. */
+  FocusFinder createFocusFinder();
+
+  /** Shows custom label dialog for the Accessibility node to add or edit a label. */
+  boolean showLabelDialog(CustomLabelAction action, AccessibilityNodeInfoCompat node);
+
+  /** Gets defined custom label. */
+  CharSequence getCustomLabelText(AccessibilityNodeInfoCompat node);
+
+  /** Gets the custom label that replaces the text of the node, or null. */
+  CharSequence getReplacingLabelText(AccessibilityNodeInfoCompat node);
+
+  /** Returns whether {@param AccessibilityNodeInfoCompat node} needs a label. */
+  boolean needsLabel(AccessibilityNodeInfoCompat node);
+
+  /** Returns whether a label can be added for this {@param AccessibilityNodeInfoCompat}. */
+  boolean supportsLabel(AccessibilityNodeInfoCompat node);
+
+  /** Returns keyboard status. */
+  boolean isOnscreenKeyboardActive();
+
+  /** Returns whether browse mode is enabled. */
+  boolean isBrowseMode();
+
+  /** Returns whether browse mode flag is enabled. */
+  boolean isBrowseModeFlagEnabled();
+
+  /** Launches TalkBack keyboard settings. */
+  void launchSandFlyKeyboardSettings();
+
+  /** Returns whether table navigation is enabled. */
+  boolean isTableNavigationEnabled();
+
+  /**
+   * Returns active onscreen keyboard window name.
+   *
+   * @return empty if window title is null.
+   */
+  CharSequence getOnScreenKeyboardName();
+
+  /** Custom label actions. */
+  enum CustomLabelAction {
+    ADD_LABEL,
+    EDIT_LABEL
+  }
+
+  /** Switches the input method to braille keyboard. */
+  @CanIgnoreReturnValue
+  boolean switchInputMethodToBrailleKeyboard();
+
+  /** Switches to next input method. */
+  boolean switchToNextInputMethod();
+
+  /** Returns the collection state. */
+  CollectionState getCollectionState();
+
+  /**
+   * Runs the screen reader command saved as {@code value}, as a gesture assigned to it would.
+   * Returns false when it can't run.
+   */
+  @CanIgnoreReturnValue
+  boolean performCommand(String value);
+}

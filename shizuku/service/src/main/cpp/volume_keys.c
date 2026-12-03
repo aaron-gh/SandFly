@@ -24,7 +24,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define JNI_NAME(name) Java_com_google_android_accessibility_talkback_shizuku_VolumeKeyDevice_##name
+#define JNI_NAME(name) Java_io_github_aaron_1gh_sandfly_screenreader_shizuku_VolumeKeyDevice_##name
 #define BITS_PER_WORD (8 * sizeof(unsigned long))
 #define BIT_WORDS(count) (((count) + BITS_PER_WORD - 1) / BITS_PER_WORD)
 

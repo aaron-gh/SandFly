@@ -1,0 +1,276 @@
+/*
+ * Copyright (C) 2022 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+package io.github.aaron_gh.sandfly.screenreader.actor.search;
+
+import static android.content.pm.ActivityInfo.CONFIG_DENSITY;
+import static android.content.pm.ActivityInfo.CONFIG_FONT_SCALE;
+import static android.content.pm.ActivityInfo.CONFIG_LAYOUT_DIRECTION;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.HINT;
+
+import android.content.Context;
+import android.content.res.Configuration;
+import android.view.accessibility.AccessibilityWindowInfo;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor.InitSearchScreenOverlay;
+import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
+import io.github.aaron_gh.sandfly.utils.FocusFinder;
+import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.monitor.InputDeviceMonitor;
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.util.List;
+import org.checkerframework.checker.nullness.qual.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+/** Toggle search actions performer */
+public class UniversalSearchActor implements InitSearchScreenOverlay {
+  private Context context;
+  private SandFlyService sandFlyService;
+  private SearchScreenOverlay searchScreenOverlay;
+  private ScreenStateMonitor.State screenState;
+  private Pipeline.FeedbackReturner pipeline;
+  private static final String TAG = "UniversalSearchActor";
+
+  /**
+   * Monitor the components of configuration. When any of the components changed, the screen overlay
+   * has to be refreshed
+   */
+  private static final int CONFIG_CHANGE_TRACKING_MASK =
+      CONFIG_FONT_SCALE | CONFIG_DENSITY | CONFIG_LAYOUT_DIRECTION;
+
+  /**
+   * Record current configuration so that when configuration changed, we can tell whether the
+   * changed parts affect the overlay
+   */
+  private Configuration currentConfig;
+
+  /** Limited read only interface returning search state. */
+  public class State {
+    public boolean isUiVisible() {
+      return UniversalSearchActor.this.isUiVisible();
+    }
+
+    public @Nullable CharSequence getLastKeyword() {
+      return searchScreenOverlay.getLastKeyword();
+    }
+  }
+
+  public State state = new State();
+
+  public UniversalSearchActor(
+      SandFlyService sandFlyService,
+      ScreenStateMonitor.State screenState,
+      FocusFinder focusFinder,
+      SandFlyLabelManager labelManager,
+      InputDeviceMonitor inputDeviceMonitor) {
+    this.context = sandFlyService;
+    this.sandFlyService = sandFlyService;
+    this.screenState = screenState;
+
+    // Search mode should receive key combos immediately after the SandFlyService.
+    searchScreenOverlay =
+        new SearchScreenOverlay(sandFlyService, focusFinder, labelManager, inputDeviceMonitor);
+
+    currentConfig = new Configuration(context.getResources().getConfiguration());
+  }
+
+  @Override
+  public void initOverlay() {
+    searchScreenOverlay.initOverlay();
+  }
+
+  // For testing
+  public void setSearchScreenOverlay(SearchScreenOverlay searchScreenOverlay) {
+    this.searchScreenOverlay = searchScreenOverlay;
+  }
+
+  public void setPipeline(Pipeline.FeedbackReturner pipeline) {
+    this.pipeline = pipeline;
+    searchScreenOverlay.setPipeline(pipeline);
+  }
+
+  public void setSelectorController(SelectorController controller) {
+    searchScreenOverlay.setSelectorController(controller);
+  }
+
+  /** Toggles search mode. */
+  public void toggleSearch(EventId eventId) {
+    if (isUiVisible()) {
+      cancelSearch(eventId);
+    } else {
+      startSearch();
+    }
+  }
+
+  /** Shows various list on screen search according to the list type. */
+  public void showVariousList(EventId eventId, SearchScreenNodeStrategy.ListType listType) {
+    searchScreenOverlay.showVariousList(eventId, listType);
+  }
+
+  // Called when configuration change. Then determine whether densityDPI, fontScale or layout
+  // direction are changed which causes the overlay invalid.
+  public void renewOverlay(Configuration newConfig) {
+    if ((currentConfig.diff(newConfig) & CONFIG_CHANGE_TRACKING_MASK) != 0) {
+      searchScreenOverlay.invalidateUIElements();
+      currentConfig = new Configuration(newConfig);
+    }
+  }
+
+  /**
+   * Called when {@link io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter} has
+   * interpreted a window event.
+   */
+  public void handleScreenState(EventId eventId) {
+    if (!screenState.areMainWindowsStable()) {
+      return;
+    }
+
+    if (!isUiVisible()) {
+      return;
+    }
+
+    if (!isScreenSearchPresent()) {
+      // This might happened in old platform under API28 because of design changed in framework.
+      LogUtils.v(
+          TAG,
+          "Search overlay exist but framework didn't aware yet, we can ignore the false alarm and"
+              + " wait for next window event.");
+      return;
+    }
+
+    if (isTargetWindowAccessibleBelowSandFlyOverlays()) {
+      return;
+    }
+
+    // We need to cancel search when focused window gone or above the overlay so that we
+    // won't perform search on wrong screen content.
+    LogUtils.v(
+        TAG,
+        "Search canceled due to can't find initialFocusedWindow below screen search after window"
+            + " changed.");
+    cancelSearch(eventId);
+  }
+
+  /**
+   * Moves focus to next node after current focused-node, which matches target-keyword. Returns
+   * success flag.
+   */
+  public boolean searchAndFocus(
+      boolean startAtRoot,
+      @Nullable final CharSequence target,
+      DirectionNavigationActor directionNavigator) {
+    return searchScreenOverlay.searchAndFocus(startAtRoot, target, directionNavigator);
+  }
+
+  /** Starts search mode. */
+  private void startSearch() {
+    searchScreenOverlay.show();
+  }
+
+  /** Cancel the current search. Return accessibility focus to the initial node. */
+  public void cancelSearch(@Nullable EventId eventId) {
+    if (!isUiVisible()) {
+      return;
+    }
+    searchScreenOverlay.hide();
+
+    // Speak stop search hint.
+    CharSequence hint = context.getString(R.string.search_mode_cancel);
+    // Use {@link FeedbackItem#FLAG_NO_HISTORY} not to save this utterance to history.
+    // Use {@link FeedbackItem#FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE} force to speak
+    // while playing audio.
+    // Use {@link FeedbackItem#FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE} force to speak while
+    // using microphone.
+    // Use {@link FeedbackItem#FLAG_FORCE_FEEDBACK_EVEN_IF_SSB_ACTIVE} force to speak while speech
+    // recognition.
+    SpeakOptions speakOptions =
+        SpeakOptions.create()
+            .setFlags(
+                FeedbackItem.FLAG_NO_HISTORY
+                    | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL);
+
+    if (pipeline != null) {
+      pipeline.returnFeedback(
+          eventId,
+          Feedback.speech(hint, speakOptions)
+              .setInterruptGroup(HINT)
+              .setInterruptLevel(1)
+              .setSenderName(TAG));
+    }
+  }
+
+  /** Returns if current search UI is visible. */
+  public boolean isUiVisible() {
+    return searchScreenOverlay.isVisible();
+  }
+
+  private int getOverlayId() {
+    return searchScreenOverlay.getOverlayId();
+  }
+
+  private int getInitialFocusedWindowId() {
+    return searchScreenOverlay.getInitialFocusedWindowId();
+  }
+
+  private boolean isScreenSearchPresent() {
+    if (getOverlayId() < 0) {
+      return false;
+    }
+    List<AccessibilityWindowInfo> windows =
+        AccessibilityServiceCompatUtils.getWindows(sandFlyService);
+    return windows.stream().anyMatch(w -> w != null && w.getId() == getOverlayId());
+  }
+
+  /**
+   * In normal case the target window should be accessible under screen search overlay, otherwise we
+   * should close screen search overlay because it can't find anything.
+   * REFERTO
+   */
+  private boolean isTargetWindowAccessibleBelowSandFlyOverlays() {
+    if (getOverlayId() < 0 || getInitialFocusedWindowId() < 0) {
+      return false;
+    }
+    List<AccessibilityWindowInfo> windows =
+        AccessibilityServiceCompatUtils.getWindows(sandFlyService);
+    int targetWindowLayer = -1;
+    int overlayWindowLayer = -1;
+    for (AccessibilityWindowInfo window : windows) {
+      if (getInitialFocusedWindowId() == window.getId()) {
+        targetWindowLayer = window.getLayer();
+      } else if (getOverlayId() == window.getId()) {
+        overlayWindowLayer = window.getLayer();
+      }
+    }
+    return ((targetWindowLayer > -1) && (overlayWindowLayer > targetWindowLayer));
+  }
+
+  public void onAutoScrolled(@NonNull AccessibilityNode scrolledNode, EventId eventId) {
+    searchScreenOverlay.onAutoScrolled(scrolledNode, eventId);
+  }
+
+  public void onAutoScrollFailed(@NonNull AccessibilityNode scrolledNode) {
+    searchScreenOverlay.onAutoScrollFailed(scrolledNode);
+  }
+}

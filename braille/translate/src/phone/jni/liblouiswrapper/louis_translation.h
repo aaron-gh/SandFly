@@ -20,7 +20,7 @@
 #include <jni.h>
 
 #define JNI_METHOD(fn) \
-  Java_com_google_android_accessibility_braille_translate_liblouis_LouisTranslation_##fn  // NOLINT
+  Java_io_github_aaron_1gh_sandfly_braille_translate_liblouis_LouisTranslation_##fn  // NOLINT
 
 extern "C" {
 

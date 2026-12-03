@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">მარცხნივ პანირება</string>
   <string name="overlay_pan_right_button">მარჯვნივ პანირება</string>
   <string name="bd_preferences_title">ბრაილის ეკრანი</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">ბრაილის ეკრანის გამოსაყენებლად ჯერ ჩართეთ SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly-ზე გადასვლა</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">ბრაილის ეკრანის გამოსაყენებლად ჯერ ჩართეთ SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly-ზე გადასვლა</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">ბრაილის ეკრანის გამოსაყენებლად ჯერ ჩართეთ Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Bluetooth-ის ჩართვა</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">ბრაილის ეკრანის გამოსაყენებლად %s ახლომახლო მოწყობილობებზე წვდომას საჭიროებს</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">ერთეულებს შორის მოძრაობა</string>
   <string name="bd_commands_bindings_category_system_actions_title">სისტემის მოქმედებები</string>
   <string name="bd_commands_bindings_category_system_actions_summary">უკან, მთავარი ეკრანი, შეტყობინებები და ა.შ.</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly-ის ფუნქციები</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly-ის მენიუები და პარამეტრები</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly-ის ფუნქციები</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly-ის მენიუები და პარამეტრები</string>
   <string name="bd_commands_bindings_category_braille_settings_title">ბრაილის პარამეტრები</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">ბრაილი და პარამეტრები</string>
   <string name="bd_commands_bindings_category_text_editing_title">ტექსტის რედაქტირება</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">ყველა აპის გახსნა</string>
   <string name="bd_cmd_toggle_screen_search">ეკრანზე ძიების გახსნა</string>
   <string name="bd_cmd_edit_custom_label">მორგებული ლეიბლის რედაქტირება</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly-ის მენიუს გახსნა</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly-ის მენიუს გახსნა</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly მეტყველების ჩართვა ან გამორთვა</string>
   <string name="bd_cmd_read_stop">კითხვის შეწყვეტა</string>
-  <string name="bd_cmd_talkback_settings">SandFly-ის პარამეტრების გახსნა</string>
+  <string name="bd_cmd_sandfly_settings">SandFly-ის პარამეტრების გახსნა</string>
   <string name="bd_cmd_switch_to_next_input_language">აკრეფის შემდეგ ენაზე გადართვა</string>
   <string name="bd_cmd_switch_to_next_output_language">წაკითხვის შემდეგ ენაზე გადასვლა</string>
   <string name="bd_cmd_toggle_contracted_mode">გადართვა კონტრაქტულ და არაკონტრაქტულ შორის</string>

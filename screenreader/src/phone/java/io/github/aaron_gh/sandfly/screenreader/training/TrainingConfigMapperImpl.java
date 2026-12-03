@@ -1,0 +1,59 @@
+/*
+ * Copyright (C) 2023 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.training;
+
+import static io.github.aaron_gh.sandfly.screenreader.training.OnboardingConfigs.getSandFlyOnBoardingForSettings;
+import static io.github.aaron_gh.sandfly.screenreader.training.OnboardingConfigs.getSandFlyOnBoardingForUpdated;
+
+import android.content.Context;
+import androidx.annotation.Nullable;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivityInterfaceInjector.TrainingConfigMapper;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingConfig.TrainingId;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.VendorConfigReader;
+
+/** The implementation of {@link TrainingConfigMapper} for handset platform. */
+public final class TrainingConfigMapperImpl implements TrainingConfigMapper {
+
+  @Override
+  @Nullable
+  public TrainingConfig getTraining(TrainingId trainingId, @Nullable Context context) {
+    return switch (trainingId) {
+      case TRAINING_ID_ON_BOARDING_SANDFLY -> getSandFlyOnBoardingForSettings();
+      case TRAINING_ID_FIRST_RUN_AFTER_UPDATED_ON_BOARDING_SANDFLY ->
+          getSandFlyOnBoardingForUpdated();
+      case TRAINING_ID_ON_BOARDING_FOR_MULTIFINGER_GESTURES ->
+          OnboardingConfigs.ON_BOARDING_FOR_MULTIFINGER_GESTURES;
+      case TRAINING_ID_FIRST_RUN_TUTORIAL -> TutorialConfigUtils.getFirstRunTutorial(context);
+      case TRAINING_ID_FIRST_RUN_KEYBOARD_TUTORIAL ->
+          TutorialConfigUtils.getFirstRunKeyboardTutorial(context);
+      case TRAINING_ID_TUTORIAL -> TutorialConfigUtils.getTutorialInSettings(context);
+      case TRAINING_ID_TUTORIAL_PRACTICE_GESTURE -> TutorialConfigUtils.TUTORIAL_PRACTICE_GESTURE;
+      case TRAINING_ID_TUTORIAL_PRACTICE_GESTURE_PRE_R ->
+          TutorialConfigUtils.TUTORIAL_PRACTICE_GESTURE_PRE_R;
+      case TRAINING_ID_TUTORIAL_PRACTICE_KEYBOARD_GESTURE ->
+          TutorialConfigUtils.TUTORIAL_PRACTICE_KEYBOARD_GESTURES;
+      case TRAINING_ID_TUTORIAL_SPELL_CHECK -> TutorialConfigUtils.getSpellCheckTutorial(context);
+      case TRAINING_ID_VOICE_COMMAND_HELP -> VoiceCommandAndHelpConfigs.VOICE_COMMAND_HELP;
+      case TRAINING_ID_TUTORIAL_FOR_TV ->
+          TvTutorialInitiator.getTraining(context, VendorConfigReader.retrieveConfig(context));
+      case TRAINING_ID_TUTORIAL_KEYBOARD -> TutorialConfigUtils.getKeyboardTutorial(context);
+      default -> null;
+    };
+  }
+}

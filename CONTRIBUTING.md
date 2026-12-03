@@ -73,13 +73,13 @@ A crash or a hang leaves the user without speech.
 *   Every cache, map, queue and buffer has a size limit.
 *   No polling or `sleep` loops. Timers and threads run only while there is work, and stop when the feature is turned off and when the service stops.
 *   No R8 or minification.
-*   Code in `talkback/src/main` also builds for watches. Build the wear flavor as well as phone.
+*   Code in `screenreader/src/main` also builds for watches. Build the wear flavor as well as phone.
 
 ## Settings and text
 
 *   A setting goes on the screen named after what it changes. No "Advanced" or other general screens.
 *   A setting has a title only, unless the title cannot say what it does.
-*   New English strings go in `talkback/src/main/res/values/strings.xml` with a translator comment, and a `MissingTranslation` entry in `lint-baseline.xml`. Do not add translations.
+*   New English strings go in `screenreader/src/main/res/values/strings.xml` with a translator comment, and a `MissingTranslation` entry in `lint-baseline.xml`. Do not add translations.
 *   Update the user guide in `docs/user-guide/en` for each change users can see.
 *   Write plainly. Controls and messages say what happens, in as few words as possible.
 
@@ -113,10 +113,10 @@ Both sets use the same device, the same settings and the same actions. Repeat ea
 
 A pull request that changes touch exploration, gestures or scrolling without these measurements is rejected.
 
-Debug builds log touch state changes and each detected gesture under the `BacktalkGesture` logcat tag. To record them with millisecond timestamps:
+Debug builds log touch state changes and each detected gesture under the `SandFlyGesture` logcat tag. To record them with millisecond timestamps:
 
 ```
-adb logcat -v epoch -s BacktalkGesture
+adb logcat -v epoch -s SandFlyGesture
 ```
 
 Event processing also has trace sections, which show in [Perfetto](https://perfetto.dev) system traces.

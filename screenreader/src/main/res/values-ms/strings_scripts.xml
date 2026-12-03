@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="title_pref_scripts">Skrip</string>
+    <string name="summary_pref_scripts">Tukar cara SandFly berfungsi dalam apl</string>
+    <string name="script_import">Import skrip</string>
+    <string name="script_install_label">Pasang skrip SandFly</string>
+    <string name="script_import_nothing">Tiada fail skrip untuk dipasang.</string>
+    <string name="script_import_cannot_open">Fail tidak dapat dibuka.</string>
+    <string name="script_import_repository">Pautan ini adalah ke seluruh repositori. Buka skrip yang anda mahu, kemudian kongsi pautannya.</string>
+    <string name="script_import_summary">Fail .lua atau .zip dengan main.lua</string>
+    <string name="scripts_category_app">Skrip apl</string>
+    <string name="scripts_category_global">Pemalam global</string>
+    <string name="scripts_none">Tiada skrip dipasang</string>
+    <string name="scripts_all_off">Matikan semua skrip</string>
+    <string name="scripts_all_off_summary">Skrip kekal dipasang dan mengekalkan suis masing-masing. Gerak isyarat “Hidupkan atau matikan semua skrip” melakukan perkara yang sama.</string>
+    <string name="shortcut_toggle_scripts">Hidupkan atau matikan semua skrip</string>
+    <string name="scripts_now_off">Skrip dimatikan</string>
+    <string name="scripts_now_on">Skrip dihidupkan</string>
+    <string name="scripts_unavailable">Skrip tidak tersedia pada peranti ini</string>
+    <string name="script_add_example">Tambah skrip contoh</string>
+    <string name="script_add_example_summary">Menyebut nama setiap apl yang anda tukar kepadanya. Skrip untuk dijadikan permulaan.</string>
+    <string name="script_state_on">Hidup</string>
+    <string name="script_state_off">Mati</string>
+    <string name="script_runs_in">Berjalan dalam <xliff:g id="apps">%1$s</xliff:g></string>
+    <string name="script_runs_everywhere">Berjalan dalam semua apl</string>
+    <string name="script_version">Versi <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="script_author">Oleh <xliff:g id="author">%1$s</xliff:g></string>
+    <string name="script_install_title">Pasang <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_install_can">Ia boleh:</string>
+    <string name="script_signed">Ditandatangani oleh SandFly.</string>
+    <string name="script_signature_changed">Tandatangan SandFly tidak sepadan: diubah selepas ditandatangani, atau tidak ditandatangani oleh SandFly.</string>
+    <string name="script_unsigned">Tidak ditandatangani oleh SandFly.</string>
+    <string name="script_from_file">Daripada fail.</string>
+    <string name="script_from_link">Daripada <xliff:g id="link">%1$s</xliff:g>.</string>
+    <string name="script_from_source">Daripada sumber skrip <xliff:g id="source">%1$s</xliff:g>.</string>
+    <string name="script_from_sandfly">Disertakan dengan SandFly.</string>
+    <string name="script_install_no_permissions">Tiada kebenaran diperlukan.</string>
+    <string name="script_install_button">Pasang</string>
+    <string name="script_update_title">Kemas kini <xliff:g id="name">%1$s</xliff:g> kepada <xliff:g id="version">%2$s</xliff:g>?</string>
+    <string name="script_update_new_permissions">Keizinan baharu:</string>
+    <string name="script_update_button">Kemas kini</string>
+    <string name="script_update_replaces">Ini menggantikan versi <xliff:g id="version">%1$s</xliff:g> oleh <xliff:g id="author">%2$s</xliff:g>, dan mengekalkan data serta tetapannya.</string>
+    <string name="script_update_other_author">Yang baharu oleh <xliff:g id="author">%1$s</xliff:g>, pengarang yang berbeza. Kemas kini hanya jika anda mempercayainya.</string>
+    <string name="script_installed"><xliff:g id="name">%1$s</xliff:g> dipasang</string>
+    <string name="script_updated"><xliff:g id="name">%1$s</xliff:g> dikemas kini kepada <xliff:g id="version">%2$s</xliff:g></string>
+    <string name="script_import_failed">Import gagal. <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="script_permission_sensitive"><xliff:g id="permission">%1$s</xliff:g>. Benarkan hanya untuk skrip yang dipercayai.</string>
+    <string name="script_permission_screen">Baca skrin</string>
+    <string name="script_permission_actions">Mengklik, menatal, menaip dan mengalihkan fokus</string>
+    <string name="script_permission_speech">Menerima dan menukar pertuturan SandFly</string>
+    <string name="script_permission_passwords">Baca medan kata laluan</string>
+    <string name="script_permission_input">Menambah gerak isyarat, kekunci, item menu dan kawalan bacaan, serta menjalankan perintah SandFly</string>
+    <string name="script_permission_network">Menggunakan internet</string>
+    <string name="script_permission_clipboard">Membaca dan menukar papan keratan</string>
+    <string name="script_permission_notifications">Membaca dan menukar pemberitahuan yang dituturkan</string>
+    <string name="script_permission_events">Melihat semua aktiviti dalam setiap apl, termasuk menaip</string>
+    <string name="script_permission_dialogs">Menunjukkan dialog di atas mana-mana apl</string>
+    <string name="script_permission_java">Menjalankan kod Java dengan semua akses SandFly, dalam setiap apl</string>
+    <string name="script_dialog_title"><xliff:g id="script">%1$s</xliff:g>: <xliff:g id="title">%2$s</xliff:g></string>
+    <string name="script_enabled">Hidupkan</string>
+    <string name="script_permissions_title">Kebenaran</string>
+    <string name="script_permissions_none">Tiada</string>
+    <string name="script_settings_category">Tetapan</string>
+    <string name="script_list_filter">Penapis</string>
+    <string name="script_button_off">Hidupkan skrip dahulu</string>
+    <string name="script_permissions_summary">Mematikan kebenaran akan menghentikan bahagian yang memerlukannya.</string>
+    <string name="script_install_permissions_note">Anda boleh mematikan ini kemudian.</string>
+    <string name="script_manage_category">Pengurusan</string>
+    <string name="script_move_up">Jalankan lebih awal</string>
+    <string name="script_move_down">Jalankan kemudian</string>
+    <string name="script_order_summary">Susunan bagi skrip yang mengubah pertuturan yang sama. Skrip apl dijalankan dahulu.</string>
+    <string name="script_log">Log</string>
+    <string name="script_log_summary">Output dan ralat sejak SandFly bermula</string>
+    <string name="script_clear_storage">Kosongkan data yang disimpan</string>
+    <string name="script_storage_cleared">Data yang disimpan dikosongkan</string>
+    <string name="script_remove">Alih keluar</string>
+    <string name="script_remove_title">Alih keluar <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_remove_message">Memadamkan kod, data dan tetapannya.</string>
+    <string name="script_removed"><xliff:g id="name">%1$s</xliff:g> dialih keluar</string>
+    <string name="script_log_empty">Log kosong</string>
+    <string name="script_log_clear">Kosongkan log</string>
+    <string name="script_log_copy">Salin log</string>
+    <string name="script_log_copied">Log disalin</string>
+    <string name="script_log_entry"><xliff:g id="time">%1$s</xliff:g>, <xliff:g id="level">%2$s</xliff:g></string>
+    <string name="script_api_too_old">Memerlukan API skrip <xliff:g id="needed">%1$d</xliff:g> atau lebih baharu. SandFly ini mempunyai <xliff:g id="current">%2$d</xliff:g>, jadi sesetengah bahagian mungkin tidak berfungsi.</string>
+    <string name="script_api_untested">Diuji sehingga API skrip <xliff:g id="tested">%1$d</xliff:g>. SandFly ini mempunyai <xliff:g id="current">%2$d</xliff:g>, jadi ia mungkin tidak berfungsi seperti yang diharapkan.</string>
+    <string name="script_state_incompatible">Mungkin tidak berfungsi dengan versi SandFly ini</string>
+    <string name="script_api_range">API Skrip <xliff:g id="min">%1$d</xliff:g> hingga <xliff:g id="tested">%2$d</xliff:g></string>
+    <string name="script_compatibility_title">Keserasian</string>
+    <string name="script_install_anyway">Pasang juga</string>
+    <string name="script_update_anyway">Kemas kini juga</string>
+    <string name="script_homepage">Buka laman utama</string>
+    <string name="script_homepage_confirm_title">Buka alamat ini?</string>
+    <string name="script_homepage_open">Buka</string>
+    <string name="script_homepage_failed">Tiada apl yang boleh membuka <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="script_turned_off"><xliff:g id="name">%1$s</xliff:g> dimatikan selepas ralat berulang. Lihat lognya dalam Skrip.</string>
+    <string name="shortcut_inspect_item">Periksa item yang difokuskan</string>
+    <string name="script_inspect_no_item">Tiada item mempunyai fokus</string>
+    <string name="shortcut_copy_screen_tree">Salin pepohon skrin</string>
+    <string name="script_tree_copied"><xliff:g id="count">%1$d</xliff:g> item disalin</string>
+    <string name="script_tree_none">Tiada tetingkap untuk disalin</string>
+    <string name="script_tree_clip_label">Pepohon skrin</string>
+    <string name="summary_copy_screen_tree_menu">Menyalin semua item pada skrin sebagai teks, untuk menulis skrip</string>
+    <string name="script_inspect_clip_label">Butiran item</string>
+    <string name="summary_inspect_item_menu">Menunjukkan butiran item yang terakhir difokuskan, untuk menulis skrip dan makro</string>
+    <string name="script_keys_sandfly_modifier">Kekunci pengubah suai SandFly</string>
+    <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, kemudian <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="script_commands_category">Perintah</string>
+    <string name="script_commands_summary">Gerak isyarat dan kekunci skrip yang sedang berjalan didahulukan berbanding milik SandFly. Matikan milik skrip untuk mengekalkan milik SandFly.</string>
+    <string name="script_binding_gesture">Isyarat: <xliff:g id="gesture">%1$s</xliff:g></string>
+    <string name="script_binding_keys">Kekunci: <xliff:g id="keys">%1$s</xliff:g></string>
+    <string name="script_binding_menu">Menu SandFly</string>
+    <string name="script_binding_control">Kawalan bacaan</string>
+    <string name="script_binding_none">Tiada</string>
+    <string name="script_binding_turn_on">Hidupkan</string>
+    <string name="script_binding_turn_off">Matikan</string>
+    <string name="script_binding_restore">Pulihkan lalai</string>
+    <string name="script_binding_restored">Lalai dipulihkan</string>
+    <string name="script_binding_perform">Lakukan gerak isyarat atau tekan kekunci</string>
+    <string name="script_binding_perform_summary">Menetapkan gerak isyarat seterusnya, atau kekunci yang ditekan bersama kekunci pengubah suai SandFly</string>
+    <string name="script_binding_perform_message">Buat gerak isyarat atau tekan kekunci.</string>
+    <string name="script_binding_assign_title">Tetapkan <xliff:g id="binding">%1$s</xliff:g> kepada <xliff:g id="command">%2$s</xliff:g>?</string>
+    <string name="script_binding_assign">Tugaskan</string>
+    <string name="script_binding_choose_gesture">Pilih gerak isyarat</string>
+    <string name="script_binding_type_keys">Taip kekunci</string>
+    <string name="script_binding_type_keys_summary">Seperti sf+shift+n atau sf+t, s</string>
+    <string name="script_binding_bad_keys">Kekunci ini tidak boleh digunakan. <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="script_install_adds">Ia menambah:</string>
+    <string name="script_install_command"><xliff:g id="title">%1$s</xliff:g>: <xliff:g id="bindings">%2$s</xliff:g></string>
+    <string name="script_sources">Sumber skrip</string>
+    <string name="script_sources_none">Tiada sumber ditambah</string>
+    <string name="script_source_add">Tambah sumber</string>
+    <string name="script_source_add_button">Tambah</string>
+    <string name="script_source_hint">github.com/owner/repository</string>
+    <string name="script_source_invalid">Bukan alamat repositori pada GitHub, GitLab, Codeberg, Gitea atau Bitbucket.</string>
+    <string name="script_source_exists">Sumber ini sudah ditambah.</string>
+    <string name="script_source_loading">Memuatkan</string>
+    <string name="script_source_empty">Tiada skrip dalam sumber ini</string>
+    <string name="script_source_failed">Tidak dapat memuatkan skrip. <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="script_source_retry">Cuba lagi</string>
+    <string name="script_source_downloading">Memuat turun <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="script_source_remove">Alih keluar sumber</string>
+    <string name="script_source_remove_title">Alih keluar <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_source_remove_message">Skrip yang dipasang daripadanya kekal dipasang.</string>
+    <string name="scripts_auto_update">Kemas kini skrip secara automatik</string>
+    <string name="scripts_check_updates">Semak kemas kini</string>
+    <string name="scripts_checking_updates">Menyemak kemas kini…</string>
+    <string name="scripts_updates_category">Kemas kini</string>
+    <string name="script_update_available"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="3.4">%2$s</xliff:g></string>
+    <plurals name="scripts_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> skrip dikemas kini: <xliff:g id="names" example="WhatsApp messages">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> skrip dikemas kini: <xliff:g id="names" example="WhatsApp messages, YouTube actions">%2$s</xliff:g></item>
+    </plurals>
+    <string name="scripts_updates_to_approve">Kemas kini disenaraikan di bawah “Kemas kini”</string>
+    <string name="scripts_update_check_failed">Beberapa sumber tidak dapat disemak</string>
+    <string name="scripts_up_to_date">Semua skrip terkini</string>
+    <string name="script_keep_running">Terus berjalan semasa skrin mati</string>
+    <string name="script_import_not_script">Bukan fail .lua atau .zip.</string>
+    <string name="script_command_not_running">Skrip tidak berjalan pada skrin ini</string>
+    <string name="shortcut_copy_item_details">Salin butiran item</string>
+    <string name="item_details_copied_all">Butiran item disalin</string>
+    <string name="item_details_copied">Disalin</string>
+    <string name="item_details_add_rule">Tambah peraturan untuk item ini</string>
+    <string name="item_details_copy_all">Salin semua</string>
+    <string name="item_details_texts">Teks</string>
+    <string name="item_details_types">Jenis item</string>
+    <string name="item_details_inside">Item di dalam</string>
+    <string name="item_details_script">Butiran skrip</string>
+    <string name="item_details_app">Apl</string>
+    <string name="script_permission_system">Kembali atau ke skrin utama, membuka pemberitahuan, menyenaraikan dan membuka apl, tetapan dan pautan, menghantar intent kepada apl, menukar kelantangan, mod dering dan tetapan peranti seperti Wi-Fi dan lampu suluh, mengawal media, menetapkan pemasa dan penggera, serta memulakan panggilan dan mesej</string>
+    <string name="script_from_code">Dimasukkan dalam SandFly.</string>
+    <string name="script_code_view">Lihat kod</string>
+    <string name="script_code_edit">Edit kod</string>
+    <string name="script_code_new">Skrip baharu daripada kod</string>
+    <string name="script_code_field">Kod</string>
+    <string name="script_code_save">Simpan</string>
+    <string name="script_code_saved"><xliff:g id="name">%1$s</xliff:g> disimpan</string>
+    <string name="script_code_not_saved">Skrip tidak disimpan</string>
+    <string name="script_code_id_changed">Id manifes mesti kekal <xliff:g id="id">%1$s</xliff:g>.</string>
+    <string name="script_code_load_failed">Kod tidak dapat dibaca.</string>
+    <string name="script_code_discard_title">Buang perubahan?</string>
+    <string name="script_code_discard">Buang</string>
+    <string name="script_code_keep_editing">Teruskan mengedit</string>
+    <string name="script_clear_storage_confirm">Padam data yang disimpan oleh <xliff:g id="name">%1$s</xliff:g>?</string>
+    <string name="script_share">Kongsi</string>
+    <string name="script_share_failed">Tidak dapat berkongsi skrip</string>
+</resources>

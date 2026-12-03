@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">ഇടത്തേക്ക് പാൻ ചെയ്യുക</string>
   <string name="overlay_pan_right_button">വലത്തേക്ക് പാൻ ചെയ്യുക</string>
   <string name="bd_preferences_title">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കുന്നതിന്, ആദ്യം SandFly ഓണാക്കുക</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly എന്നതിലേക്ക് പോകുക</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കുന്നതിന്, ആദ്യം SandFly ഓണാക്കുക</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly എന്നതിലേക്ക് പോകുക</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കാൻ ആദ്യം Bluetooth ഓണാക്കുക</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Bluetooth ഓണാക്കുക</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കാൻ %s എന്ന ആപ്പിന് സമീപമുള്ള ഉപകരണങ്ങളിലേക്ക് ആക്സസ് ആവശ്യമാണ്.</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">ഇനങ്ങൾക്കിടയിലൂടെ നീങ്ങൽ</string>
   <string name="bd_commands_bindings_category_system_actions_title">സിസ്റ്റം പ്രവർത്തനങ്ങൾ</string>
   <string name="bd_commands_bindings_category_system_actions_summary">മടങ്ങുക, ഹോം, അറിയിപ്പുകൾ എന്നിവയും മറ്റും</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly ഫീച്ചറുകൾ</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly മെനുകളും ക്രമീകരണങ്ങളും</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly ഫീച്ചറുകൾ</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly മെനുകളും ക്രമീകരണങ്ങളും</string>
   <string name="bd_commands_bindings_category_braille_settings_title">ബ്രെയ്‌ലി ക്രമീകരണം</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">ബ്രെയ്‌ലി ഭാഷയും ക്രമീകരണവും</string>
   <string name="bd_commands_bindings_category_text_editing_title">ടെക്‌സ്റ്റ് തിരുത്തൽ</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">എല്ലാ ആപ്പുകളും തുറക്കുക</string>
   <string name="bd_cmd_toggle_screen_search">സ്ക്രീനിലെ വിവരങ്ങൾ തുറക്കുക</string>
   <string name="bd_cmd_edit_custom_label">ഇഷ്‌ടാനുസൃത ലേബൽ എഡിറ്റ് ചെയ്യുക</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly മെനു തുറക്കുക</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly മെനു തുറക്കുക</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly സ്പീച്ച് ഓണാക്കുകയോ ഓഫാക്കുകയോ ചെയ്യുക</string>
   <string name="bd_cmd_read_stop">വായിക്കുന്നത് നിർത്തൂ</string>
-  <string name="bd_cmd_talkback_settings">SandFly ക്രമീകരണം തുറക്കുക</string>
+  <string name="bd_cmd_sandfly_settings">SandFly ക്രമീകരണം തുറക്കുക</string>
   <string name="bd_cmd_switch_to_next_input_language">ടൈപ്പ് ചെയ്യുന്ന അടുത്ത ഭാഷയിലേക്ക് മാറുക</string>
   <string name="bd_cmd_switch_to_next_output_language">വായിക്കുന്ന അടുത്ത ഭാഷയിലേക്ക് മാറുക</string>
   <string name="bd_cmd_toggle_contracted_mode">ചുരുക്കിയ, ചുരുക്കാത്ത മോഡുകൾക്കിടയിൽ മാറുക</string>

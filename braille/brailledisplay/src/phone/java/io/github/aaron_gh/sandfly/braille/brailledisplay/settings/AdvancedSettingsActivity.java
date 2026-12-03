@@ -1,0 +1,170 @@
+/*
+ * Copyright (C) 2023 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
+
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+
+import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
+import android.icu.text.NumberFormat;
+import android.os.Bundle;
+import androidx.preference.ListPreference;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.SwitchPreference;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
+import java.util.Locale;
+
+/** Activity displays all braille display advanced settings preferences. */
+public class AdvancedSettingsActivity extends PreferencesActivity {
+  private static final String TAG = "AdvancedSettingsActivity";
+  private static final int MILLIS_PER_SECOND = 1000;
+
+  @Override
+  protected PreferenceFragmentCompat createPreferenceFragment() {
+    return new AdvancedSettingsFragment();
+  }
+
+  @Override
+  protected String getFragmentTag() {
+    return TAG;
+  }
+
+  /** Fragment that holds advanced settings preferences. */
+    public static class AdvancedSettingsFragment extends PreferenceFragmentCompat {
+
+    private ListPreference timedMessageDurationPreference;
+    private ListPreference blinkingIntervalPreference;
+    private SwitchPreference onScreenOverlayPreference;
+    private SwitchPreference popupHistoryMessagePreference;
+
+    @Override
+    public void onCreatePreferences(Bundle bundle, String rootKey) {
+      getPreferenceManager().setSharedPreferencesName(BRAILLE_SHARED_PREFS_FILENAME);
+      PreferenceSettingsUtils.addPreferencesFromResource(
+          this, R.xml.bd_advanced_settings_preferences);
+      timedMessageDurationPreference =
+          findPreference(getString(R.string.pref_bd_timed_message_duration_fraction_key));
+      blinkingIntervalPreference =
+          findPreference(getString(R.string.pref_bd_blinking_interval_key));
+      onScreenOverlayPreference = findPreference(getString(R.string.pref_braille_overlay_key));
+      getPreferenceManager()
+          .getSharedPreferences()
+          .registerOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener);
+    }
+
+    @Override
+    public void onResume() {
+      super.onResume();
+      updatePreferences();
+    }
+
+    @Override
+    public void onDestroy() {
+      super.onDestroy();
+      getPreferenceManager()
+          .getSharedPreferences()
+          .unregisterOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener);
+    }
+
+    private void updatePreferences() {
+      // Timed message duration
+      timedMessageDurationPreference.setValue(
+          BrailleUserPreferences.readTimedMessageDurationFraction(getContext()));
+
+      // Blinking interval
+      String[] values = BrailleUserPreferences.getAvailableBlinkingIntervalsMs(getContext());
+      blinkingIntervalPreference.setEntryValues(values);
+      String[] entries = new String[values.length];
+      NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.getDefault());
+      for (int i = 0; i < values.length; i++) {
+        int intervalMs = Integer.parseInt(values[i]);
+        if (intervalMs == 0) {
+          entries[i] = getString(R.string.bd_blinking_interval_never);
+          continue;
+        }
+        float second = (float) intervalMs / MILLIS_PER_SECOND;
+        entries[i] =
+            getResources()
+                .getQuantityString(
+                    R.plurals.bd_blinking_interval,
+                    (int) Math.ceil(second),
+                    numberFormat.format(second));
+      }
+      blinkingIntervalPreference.setEntries(entries);
+      blinkingIntervalPreference.setValue(
+          String.valueOf(BrailleUserPreferences.readBlinkingIntervalMs(getContext())));
+
+      // Popup message.
+      Preference popupMessagePreference =
+          findPreference(getString(R.string.pref_bd_popup_announcement_key));
+      popupMessagePreference.setVisible(FeatureFlagReader.usePopupMessage(getContext()));
+      popupHistoryMessagePreference =
+          findPreference(getString(R.string.pref_bd_popup_announcement_history_key));
+      popupHistoryMessagePreference.setVisible(FeatureFlagReader.usePopupMessage(getContext()));
+      popupHistoryMessagePreference.setEnabled(
+          BrailleUserPreferences.readPopupMessageEnabled(getContext()));
+      popupHistoryMessagePreference.setOnPreferenceChangeListener(
+          (preference, newValue) -> {
+            if (!(boolean) newValue) {
+              return true;
+            }
+            MaterialComponentUtils.alertDialogBuilder(getContext())
+                .setTitle(R.string.popup_message_history_consent_dialog_title)
+                .setMessage(R.string.popup_message_history_consent_dialog_msg)
+                .setNegativeButton(R.string.popup_message_history_consent_dialog_negative_btn, null)
+                .setPositiveButton(
+                    R.string.popup_message_history_consent_dialog_positive_btn,
+                    (dialog, which) -> popupHistoryMessagePreference.setChecked(true))
+                .setCancelable(false)
+                .create()
+                .show();
+            return false;
+          });
+    }
+
+    private final OnSharedPreferenceChangeListener onSharedPreferenceChangeListener =
+        (sharedPreferences, key) -> {
+          if (key.equals(getString(R.string.pref_bd_blinking_interval_key))) {
+            BrailleDisplayAnalytics.getInstance(getContext())
+                .logBlinkRate(BrailleUserPreferences.readBlinkingIntervalMs(getContext()));
+          } else if (key.equals(getString(R.string.pref_bd_reverse_panning_buttons))) {
+            BrailleDisplayAnalytics.getInstance(getContext())
+                .logReversePanningKey(
+                    BrailleUserPreferences.readReversePanningButtons(getContext()));
+          } else if (key.equals(getString(R.string.pref_bd_timed_message_duration_fraction_key))) {
+            int durationMs =
+                Math.round(
+                    Float.parseFloat(
+                            BrailleUserPreferences.readTimedMessageDurationFraction(getContext()))
+                        * MILLIS_PER_SECOND);
+            BrailleDisplayAnalytics.getInstance(getContext()).logTimedMessageDurationMs(durationMs);
+          } else if (key.equals(getString(R.string.pref_braille_overlay_key))) {
+            onScreenOverlayPreference.setChecked(
+                BrailleUserPreferences.readOnScreenOverlayEnabled(getContext()));
+          } else if (key.equals(getString(R.string.pref_bd_popup_announcement_key))) {
+            popupHistoryMessagePreference.setEnabled(
+                BrailleUserPreferences.readPopupMessageEnabled(getContext()));
+          }
+        };
+  }
+}

@@ -26,7 +26,7 @@
 #ifndef WHISPER_JNI_CLASS
 #define WHISPER_JNI_CLASS WhisperNative
 #endif
-#define JNI_NAME3(cls, fn) Java_com_google_android_accessibility_whisper_##cls##_##fn
+#define JNI_NAME3(cls, fn) Java_io_github_aaron_1gh_sandfly_whisper_##cls##_##fn
 #define JNI_NAME2(cls, fn) JNI_NAME3(cls, fn)
 #define JNI_NAME(fn) JNI_NAME2(WHISPER_JNI_CLASS, fn)
 

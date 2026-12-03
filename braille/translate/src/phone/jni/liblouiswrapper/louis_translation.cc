@@ -22,8 +22,8 @@
 
 #include "third_party/liblouis/liblouis/internal.h"  // for MAXSTRING
 #include "third_party/liblouis/liblouis/liblouis.h"
-#define TRANSLATE_PACKAGE "com/google/android/accessibility/braille/translate/"
-#define INTERFACE_PACKAGE "com/google/android/accessibility/braille/interfaces/"
+#define TRANSLATE_PACKAGE "io/github/aaron_gh/sandfly/braille/translate/"
+#define INTERFACE_PACKAGE "io/github/aaron_gh/sandfly/braille/interfaces/"
 #define LOG_TAG "LibLouisWrapper_Native"
 
 static jclass class_array_list;

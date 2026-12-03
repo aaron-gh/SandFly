@@ -1,0 +1,212 @@
+/*
+ * Copyright (C) 2020 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.actor;
+
+import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
+
+import android.content.Context;
+import android.text.TextUtils;
+import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService.SpeechLanguage;
+import io.github.aaron_gh.sandfly.utils.StringUtils;
+import io.github.aaron_gh.sandfly.utils.ValueSteps;
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+/** Changes the TTS output language and provides language state. */
+public class LanguageActor {
+
+  /** Read-only interface for actor-state data. */
+  public class State {
+    public boolean allowSelectLanguage() {
+      return LanguageActor.this.allowSelectLanguage();
+    }
+
+    public @Nullable Set<Locale> getInstalledLanguages() {
+      return LanguageActor.this.getInstalledLanguages();
+    }
+
+    public String getCurrentLanguageString() {
+      return LanguageActor.this.getCurrentLanguageString();
+    }
+
+    public @Nullable Locale getCurrentLanguage() {
+      return LanguageActor.this.getCurrentLanguage();
+    }
+  }
+
+  private static final String TAG = "LanguageActor";
+  private final Context context;
+  private FeedbackReturner pipeline;
+  private ActorState actorState;
+  private SpeechLanguage speechLanguage;
+  private @Nullable Set<Locale> installLanguages;
+
+  public final LanguageActor.State state = new LanguageActor.State();
+
+  public LanguageActor(Context context, SpeechLanguage speechLanguage) {
+    this.context = context;
+    this.speechLanguage = speechLanguage;
+  }
+
+  public void setPipeline(FeedbackReturner pipeline) {
+    this.pipeline = pipeline;
+  }
+
+  public void setActorState(ActorState actorState) {
+    this.actorState = actorState;
+  }
+
+  /**
+   * The language list should be shown only if there is more than 1 language installed. But there is
+   * a default item "Reset" in the list, the method would be true only if there are 3 or more items
+   * in the list.
+   */
+  public boolean allowSelectLanguage() {
+    // We do not want to show languages menu if the user is on the lock screen.
+    if (ScreenMonitor.isDeviceLocked(context)) {
+      return false;
+    }
+
+    // While a voice profile is in use, all speech uses its voice's language.
+    if (VoiceProfiles.isProfileActive()) {
+      return false;
+    }
+
+    // Prior to Q1 2025, Talkback and SelectToSpeak shared the same TTS voice policy due to both
+    // being in the same package. Q1 2025 onwards, Talkback and SelectToSpeak will have separate
+    // TTS voice policies so that the latter can have assistant voices without affecting the former.
+    // The code below ensures that logic relying on getVoices is compatible before and after the TTS
+    // configuration is submitted.
+    //
+    // Getting SelectToSpeak and Talkback languages because both will be configured as
+    // sub applications in TTS. Once configured, voices (and subsequently languages) will be the
+    // superset of both applications. If tts configured, we'll need to ensure that the
+    // languages are filtered by application. Otherwise, we'll default to the original logic.
+    Set<Locale> languagesAvailableSandFly = actorState.getSpeechState().getLanguages("TALKBACK");
+    Set<Locale> languagesAvailableSelectToSpeak =
+        (languagesAvailableSandFly != null)
+            ? null
+            : actorState.getSpeechState().getLanguages("SELECT_TO_SPEAK");
+
+    // If both are null, we are not tts configured, so use the original method instead.
+    if (languagesAvailableSandFly == null && languagesAvailableSelectToSpeak == null) {
+      languagesAvailableSandFly = actorState.getSpeechState().getLanguages();
+    }
+
+    if (languagesAvailableSandFly == null) {
+      return false;
+    }
+    // The item is "Reset" means using system language.
+    languagesAvailableSandFly.add(null);
+
+    LogUtils.v(TAG, "Installed languages: " + languagesAvailableSandFly);
+    if (languagesAvailableSandFly.size() >= 3) {
+      installLanguages = languagesAvailableSandFly;
+      return true;
+    }
+
+    return false;
+  }
+
+  /** Changes the current language to the previous/next installed language. */
+  public void selectPreviousOrNextLanguage(boolean isNext) {
+    @Nullable Set<Locale> languageSet = getInstalledLanguages();
+    if (languageSet == null) {
+      return;
+    }
+
+    List<Locale> languages = new ArrayList<>(languageSet);
+    int size = languages.size();
+
+    // Get the index of the current language.
+    Locale currentLanguage = speechLanguage.getCurrentLanguage();
+    int index = languages.indexOf(currentLanguage);
+
+    // Changes to the next/previous language, around the ends of the list as ValueSteps goes.
+    if (index < 0) {
+      index = isNext ? 0 : size - 1;
+    } else {
+      index = ValueSteps.step(index, size, isNext);
+    }
+
+    setLanguage(languages.get(index));
+  }
+
+  /**
+   * Sets and announces the current language.
+   *
+   * @param language new language, null means using the system language.
+   */
+  public void setLanguage(@Nullable Locale language) {
+    speechLanguage.setCurrentLanguage(language);
+    pipeline.returnFeedback(
+        EVENT_ID_UNTRACKED, Feedback.speech(getLocaleString(context, language)));
+  }
+
+  /**
+   * Gets all installed languages.
+   *
+   * @return returns a set of installed languages only if there is more than one language installed.
+   */
+  public @Nullable Set<Locale> getInstalledLanguages() {
+    if (allowSelectLanguage()) {
+      return installLanguages;
+    }
+    return null;
+  }
+
+  /**
+   * Gets the current speech language.
+   *
+   * @return returns null, if users haven't set their preferred language.
+   */
+  public @Nullable Locale getCurrentLanguage() {
+    return speechLanguage.getCurrentLanguage();
+  }
+
+  /** Gets a string of current speech language, including language and country. */
+  public String getCurrentLanguageString() {
+    return getLocaleString(context, speechLanguage.getCurrentLanguage());
+  }
+
+  /** Gets a string of locale, including language and country. */
+  public static String getLocaleString(Context context, @Nullable Locale locale) {
+    if (locale == null) {
+      // Null means to reset language.
+      return context.getString(R.string.reset_user_language_preference);
+    }
+    String country = locale.getDisplayCountry();
+    if (TextUtils.isEmpty(country)) {
+      return StringUtils.capitalizeFirstLetter(locale.getDisplayLanguage());
+    } else {
+      return context.getString(
+          R.string.template_language_options_menu_item,
+          StringUtils.capitalizeFirstLetter(locale.getDisplayLanguage()),
+          country);
+    }
+  }
+}

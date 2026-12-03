@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="talkback_service_intro">SandFly te ofrece mensajes de voz para que puedas utilizar el dispositivo sin mirar la pantalla, lo que resulta muy útil para personas a quienes les cuesta verla.</string>
-  <string name="talkback_service_html_description"><![CDATA[<b>Cómo usar SandFly</b><br>• Desliza hacia la derecha o la izquierda para cambiar de elemento<br>• Toca dos veces para activar un elemento<br>• Arrastra con dos dedos la pantalla para desplazarte<br><br><b>Cómo desactivar SandFly</b><br>1. En Ajustes, toca <b>Usar SandFly</b>. Aparecerá un contorno. Tócalo dos veces.<br>2. En el mensaje de confirmación, toca <b>Detener</b>. Aparecerá un contorno. Tócalo dos veces.]]></string>
-</resources>

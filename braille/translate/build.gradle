@@ -5,7 +5,7 @@ plugins {
 apply from: "../../shared.gradle"
 
 android {
-    namespace = "com.google.android.accessibility.braille.translate"
+    namespace = "io.github.aaron_gh.sandfly.braille.translate"
     ndkVersion = "27.3.13750724"
     externalNativeBuild {
         ndkBuild {

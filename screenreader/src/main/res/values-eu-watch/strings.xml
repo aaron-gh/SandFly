@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="sandfly_service_description">Itsuentzako edo ikusmen-arazoak dituztenentzako pantaila-irakurgailua da SandFly. Gailuarekiko interakzioa ahalbidetzen du ahozko argibideak erabilita.</string>
+  <string name="summary_custom_action">Oraingo elementurako ekintza pertsonalizatuak daudenean agertzen da.</string>
+  <string name="new_feature_in_sandfly_title">Berritasunak</string>
+  <string name="reset_button_in_reset_gesture_settings_confirm_dialog">Ados</string>
+  <string name="turn_off_sandfly">Desaktibatu</string>
+</resources>

@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Sola kaydır</string>
   <string name="overlay_pan_right_button">Sağa kaydır</string>
   <string name="bd_preferences_title">Braille ekran</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Braille ekranı kullanmak için önce SandFly\'i açın</string>
-  <string name="bd_preferences_banner_talkback_off_button">SandFly\'e git</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Braille ekranı kullanmak için önce SandFly\'i açın</string>
+  <string name="bd_preferences_banner_sandfly_off_button">SandFly\'e git</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Braille ekranı kullanmak için önce Bluetooth\'u açın</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Bluetooth\'u aç</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Braille ekranı kullanmak için %s uygulamasının yakındaki cihazlara erişmesi gerekiyor</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Öğeler arasında geçiş yapma</string>
   <string name="bd_commands_bindings_category_system_actions_title">Sistem işlemleri</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Geri, ana sayfa, bildirimler ve daha fazlası</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly özellikleri</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly menüleri ve ayarları</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly özellikleri</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly menüleri ve ayarları</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Braille ayarları</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Braille dili ve ayarları</string>
   <string name="bd_commands_bindings_category_text_editing_title">Metin düzenleme</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Tüm uygulamaları aç</string>
   <string name="bd_cmd_toggle_screen_search">Ekranda aramayı aç</string>
   <string name="bd_cmd_edit_custom_label">Özel etiketi düzenle</string>
-  <string name="bd_cmd_open_talkback_menu">SandFly menüsünü aç</string>
+  <string name="bd_cmd_open_sandfly_menu">SandFly menüsünü aç</string>
   <string name="bd_cmd_toggle_voice_feedback">SandFly konuşmasını aç veya kapat</string>
   <string name="bd_cmd_read_stop">Okumayı durdur</string>
-  <string name="bd_cmd_talkback_settings">SandFly ayarlarını aç</string>
+  <string name="bd_cmd_sandfly_settings">SandFly ayarlarını aç</string>
   <string name="bd_cmd_switch_to_next_input_language">Sonraki yazma diline geç</string>
   <string name="bd_cmd_switch_to_next_output_language">Sonraki okuma diline geç</string>
   <string name="bd_cmd_toggle_contracted_mode">Kısaltılmış mod ile kısaltılmamış mod arasında geçiş yap</string>

@@ -1,0 +1,211 @@
+/*
+ * Copyright (C) 2023 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+package io.github.aaron_gh.sandfly.screenreader.compositor.rule;
+
+import static io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.EVENT_TYPE_NOTIFICATION_STATE_CHANGED;
+import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH;
+
+import android.app.Notification;
+import android.content.Context;
+import android.text.TextUtils;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityEventFeedbackUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+/**
+ * Event feedback rules for {@link EVENT_TYPE_NOTIFICATION_STATE_CHANGED} event. These rules will
+ * provide the event feedback output function by inputting the {@link HandleEventOptions} and
+ * outputting {@link EventFeedback}.
+ */
+public final class EventTypeNotificationStateChangedFeedbackRule {
+
+  private static final String TAG = "EventTypeNotificationStateChangedFeedbackRule";
+
+  /**
+   * Adds the feedback rules to the provided event feedback rules map. So {@link
+   * SandFlyFeedbackProvider} can provide the event feedback by the rules.
+   *
+   * @param eventFeedbackRules the event feedback rules
+   * @param context the parent context
+   * @param globalVariables the global compositor variables
+   */
+  public static void addFeedbackRule(
+      Map<Integer, Function<HandleEventOptions, EventFeedback>> eventFeedbackRules,
+      Context context,
+      GlobalVariables globalVariables) {
+    eventFeedbackRules.put(
+        EVENT_TYPE_NOTIFICATION_STATE_CHANGED,
+        eventOptions -> {
+          int role = Role.getSourceRole(eventOptions.eventObject);
+          boolean isToast = role == Role.ROLE_TOAST;
+          CharSequence notificationCategory =
+              getNotificationCategoryStateText(
+                  context, AccessibilityEventUtils.extractNotification(eventOptions.eventObject));
+
+          CharSequence ttsOutput;
+          if (isToast) {
+            ttsOutput =
+                AccessibilityEventFeedbackUtils.getEventContentDescriptionOrEventAggregateText(
+                    eventOptions.eventObject, globalVariables.getUserPreferredLocale());
+            LogUtils.v(
+                TAG, " ttsOutputRule= eventContentDescriptionOrEventAggregateText, role=toast");
+          } else {
+            CharSequence notificationDetails =
+                getNotificationDetailsStateText(
+                    AccessibilityEventUtils.extractNotification(eventOptions.eventObject));
+            ttsOutput =
+                CompositorUtils.joinCharSequences(notificationCategory, notificationDetails);
+            // Add a hint on how to answer the call using the gesture shortcut to play or pause
+            // media.
+            if (notificationCategory
+                .toString()
+                .equals(context.getString(R.string.notification_category_call))) {
+              if (globalVariables.getEnableMediaControlHintForCall()
+                  && FeatureSupport.supportMediaControlHintForCall()
+                  && globalVariables.getUsageHintEnabled()) {
+                CharSequence gestureString =
+                    globalVariables.getGestureStringForMediaControlShortcut();
+                if (gestureString != null) {
+                  String hint = context.getString(R.string.template_hint_for_call, gestureString);
+                  ttsOutput = CompositorUtils.joinCharSequences(ttsOutput, hint);
+                }
+              }
+            }
+
+            LogUtils.v(
+                TAG,
+                StringBuilderUtils.joinFields(
+                    " ttsOutputRule= ",
+                    StringBuilderUtils.optionalText("notificationCategory", notificationCategory),
+                    StringBuilderUtils.optionalText("notificationDetails", notificationDetails),
+                    StringBuilderUtils.optionalText(", role", Role.roleToString(role))));
+          }
+
+          boolean isToastOrCall =
+              isToast
+                  || notificationCategory
+                      .toString()
+                      .equals(context.getString(R.string.notification_category_call));
+          // A popup can be said in a voice profile of its own, and a new one replaces the one
+          // before it, instead of waiting for it, when Queue popups is off.
+          boolean replacePopups =
+              isToast
+                  && !SharedPreferencesUtils.getSharedPreferences(context)
+                      .getBoolean(NotificationReader.KEY_POPUP_QUEUE, true);
+          EventFeedback.Builder feedback =
+              EventFeedback.builder()
+                  .setTtsOutput(Optional.of(ttsOutput))
+                  .setQueueMode(QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH)
+                  .setTtsAddToHistory(true)
+                  .setForceFeedbackEvenIfAudioPlaybackActive(isToastOrCall)
+                  .setForceFeedbackEvenIfMicrophoneActive(isToastOrCall)
+                  .setForceFeedbackEvenIfSsbActive(false)
+                  .setForceFeedbackEvenIfPhoneCallActive(isToastOrCall)
+                  .setPopupFeedback(isToast)
+                  // The announcement of a call notification says the caller.
+                  .setCallerFeedback(!isToast && isToastOrCall);
+          if (replacePopups) {
+            feedback
+                .setTtsClearQueueGroup(SpeechController.UTTERANCE_GROUP_POPUPS)
+                .setTtsInterruptSameGroup(true);
+          }
+          return feedback.build();
+        });
+  }
+
+  /** Returns the notification category state text. */
+  public static CharSequence getNotificationCategoryStateText(
+      Context context, @Nullable Notification notification) {
+    if (notification == null || notification.category == null) {
+      return "";
+    }
+    return switch (notification.category) {
+      case Notification.CATEGORY_CALL -> context.getString(R.string.notification_category_call);
+      case Notification.CATEGORY_MESSAGE -> context.getString(R.string.notification_category_msg);
+      case Notification.CATEGORY_EMAIL -> context.getString(R.string.notification_category_email);
+      case Notification.CATEGORY_EVENT -> context.getString(R.string.notification_category_event);
+      case Notification.CATEGORY_PROMO -> context.getString(R.string.notification_category_promo);
+      case Notification.CATEGORY_ALARM -> context.getString(R.string.notification_category_alarm);
+      case Notification.CATEGORY_PROGRESS ->
+          context.getString(R.string.notification_category_progress);
+      case Notification.CATEGORY_SOCIAL -> context.getString(R.string.notification_category_social);
+      case Notification.CATEGORY_ERROR -> context.getString(R.string.notification_category_err);
+      case Notification.CATEGORY_TRANSPORT ->
+          context.getString(R.string.notification_category_transport);
+      case Notification.CATEGORY_SYSTEM -> context.getString(R.string.notification_category_sys);
+      case Notification.CATEGORY_SERVICE ->
+          context.getString(R.string.notification_category_service);
+      default -> "";
+    };
+  }
+
+  /** Returns the notification details state text. */
+  public static CharSequence getNotificationDetailsStateText(@Nullable Notification notification) {
+    if (notification == null) {
+      return "";
+    }
+
+    List<CharSequence> notificationDetails = new ArrayList<>();
+    CharSequence notificationTickerText = notification.tickerText;
+
+    if (notification.extras != null) {
+      // Get notification title and text from the Notification Extras bundle.
+      CharSequence notificationTitle = notification.extras.getCharSequence("android.title");
+      CharSequence notificationText = notification.extras.getCharSequence("android.text");
+
+      if (!TextUtils.isEmpty(notificationTitle)) {
+        notificationDetails.add(notificationTitle);
+      }
+
+      if (!TextUtils.isEmpty(notificationText)) {
+        notificationDetails.add(notificationText);
+      } else if (!isSameText(notificationTickerText, notificationTitle)) {
+        // Many notifications repeat their title as the ticker.
+        notificationDetails.add(notificationTickerText);
+      }
+    }
+
+    CharSequence text =
+        notificationDetails.isEmpty()
+            ? null
+            : StringBuilderUtils.getAggregateText(notificationDetails);
+    return text == null ? "" : text;
+  }
+
+  private static boolean isSameText(@Nullable CharSequence a, @Nullable CharSequence b) {
+    if (a == null || b == null) {
+      return false;
+    }
+    return a.toString().trim().equals(b.toString().trim());
+  }
+}

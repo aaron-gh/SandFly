@@ -76,7 +76,7 @@ def feature_graphic():
 
 if __name__ == "__main__":
     root = pathlib.Path(__file__).resolve().parents[2]
-    for res in ["talkback/src/main/res", "addon/src/main/res"]:
+    for res in ["screenreader/src/main/res", "addon/src/main/res"]:
         (root / res / "drawable" / "sandfly_icon_foreground.xml").write_text(vector())
     store = root / "docs" / "play-store"
     store.mkdir(parents=True, exist_ok=True)

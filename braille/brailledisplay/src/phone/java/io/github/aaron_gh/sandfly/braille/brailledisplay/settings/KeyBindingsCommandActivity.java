@@ -1,0 +1,251 @@
+/*
+ * Copyright (C) 2023 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.braille.brailledisplay.settings;
+
+import static io.github.aaron_gh.sandfly.braille.brailledisplay.settings.KeyBindingsActivity.PROPERTY_KEY;
+import static io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
+import androidx.annotation.Nullable;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceScreen;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Category;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand.Subcategory;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.BrailleKeyBindingUtils;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.DisplayKeys;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Connectioneer;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Connectioneer.AspectDisplayer;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleKeyBinding;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
+import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
+import java.util.ArrayList;
+import java.util.Objects;
+
+/** Shows key bindings for the currently connected Braille display by selected the category. */
+public class KeyBindingsCommandActivity extends PreferencesActivity {
+  private static final String TAG = "KeyBindingCommandActivity";
+  public static final String TITLE_KEY = "title";
+  public static final String TYPE_KEY = "type";
+
+  @Override
+  protected PreferenceFragmentCompat createPreferenceFragment() {
+    return new KeyBindingsCommandFragment();
+  }
+
+  @Override
+  protected String getFragmentTag() {
+    return TAG;
+  }
+
+  /** Fragment that holds the braille elements preference. */
+    public static class KeyBindingsCommandFragment extends PreferenceFragmentCompat {
+
+    private Category supportedCommandCategory;
+    private Connectioneer connectioneer;
+    private Preference descriptionPreference;
+    @Nullable private BrailleDisplayProperties props;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+      super.onCreate(savedInstanceState);
+      connectioneer = Connectioneer.getInstance(getContext());
+    }
+
+    @Override
+    public void onResume() {
+      super.onResume();
+      connectioneer.aspectDisplayer.attach(displayerCallback);
+    }
+
+    @Override
+    public void onPause() {
+      super.onPause();
+      connectioneer.aspectDisplayer.detach(displayerCallback);
+    }
+
+    @Override
+    public void onCreatePreferences(Bundle bundle, String rootKey) {
+      getPreferenceManager().setSharedPreferencesName(BRAILLE_SHARED_PREFS_FILENAME);
+      PreferenceSettingsUtils.addPreferencesFromResource(this, R.xml.key_bindings_command);
+      Intent intent = getActivity().getIntent();
+      if (intent.getExtras() == null) {
+        return;
+      }
+      getActivity().setTitle(intent.getStringExtra(TITLE_KEY));
+      supportedCommandCategory = (Category) intent.getSerializableExtra(TYPE_KEY);
+      String description = supportedCommandCategory.getDescription(getResources());
+      descriptionPreference =
+          findPreference(getString(R.string.pref_key_bd_keybindings_editing_description));
+      if (TextUtils.isEmpty(description)) {
+        getPreferenceScreen().removePreference(descriptionPreference);
+      } else {
+        descriptionPreference.setSummary(description);
+      }
+
+      refresh(intent.getParcelableExtra(PROPERTY_KEY));
+    }
+
+    private void refresh(@Nullable BrailleDisplayProperties props) {
+      this.props = props;
+      // Clear all preference except category description to avoid duplicate preferences.
+      for (int i = getPreferenceScreen().getPreferenceCount() - 1; i >= 0; i--) {
+        Preference preference = getPreferenceScreen().getPreference(i);
+        if (!Objects.equals(preference.getKey(), descriptionPreference.getKey())) {
+          getPreferenceScreen().removePreference(preference);
+        }
+      }
+      DisplayKeys.Describer describer = new DisplayKeys.Describer(getContext(), props);
+      DisplayKeyOverrides overrides = BrailleUserPreferences.readDisplayKeyOverrides(getContext());
+      for (SupportedCommand supportedCommand :
+          SupportedCommand.getAvailableSupportedCommands(getContext())) {
+        if (supportedCommand.getCategory().equals(supportedCommandCategory)) {
+          int command = supportedCommand.getCommand();
+          String commandDescription = supportedCommand.getCommandDescription(getResources());
+          if (!DisplayKeys.isAssignable(command)) {
+            String keys =
+                describer.join(
+                    getKeyDescription(supportedCommand, props),
+                    describer.describeSeparateKeysFor(overrides, command));
+            if (TextUtils.isEmpty(keys)) {
+              continue;
+            }
+            addPreference(
+                getPreferenceScreen(),
+                supportedCommand.getSubcategory(),
+                createPreference(commandDescription, command, keys));
+            continue;
+          }
+          String target = DisplayKeyOverrides.commandTarget(command);
+          String keys = describer.describeKeysFor(overrides, target);
+          Preference preference =
+              createPreference(
+                  commandDescription,
+                  command,
+                  keys.isEmpty() ? getString(R.string.bd_key_bindings_no_keys) : keys);
+          preference.setSelectable(true);
+          preference.setOnPreferenceClickListener(
+              p -> {
+                DisplayKeyAssigner.showOptions(
+                    requireActivity(),
+                    target,
+                    commandDescription,
+                    new DisplayKeys.Describer(getContext(), this.props),
+                    this::refreshIfAdded);
+                return true;
+              });
+          addPreference(getPreferenceScreen(), supportedCommand.getSubcategory(), preference);
+        }
+      }
+    }
+
+    private String getKeyDescription(
+        SupportedCommand command, @Nullable BrailleDisplayProperties props) {
+      if (props == null) {
+        BrailleDisplayLog.v(TAG, "no property");
+        // Use default KeyBindings when display properties is null.
+        return command.getKeyDescription(getResources());
+      } else {
+        ArrayList<BrailleKeyBinding> sortedBindings =
+            BrailleKeyBindingUtils.getSortedBindingsForDisplay(props);
+        BrailleKeyBinding binding =
+            BrailleKeyBindingUtils.getBrailleKeyBindingForCommand(
+                command.getCommand(), sortedBindings);
+        if (binding == null) {
+          // No supported binding for this display. That's normal.
+          return "";
+        }
+        return BrailleKeyBindingUtils.getFriendlyKeyNamesForCommand(
+            binding, props.getFriendlyKeyNames(), getContext());
+      }
+    }
+
+    private void addPreference(
+        PreferenceScreen preferenceScreen, Subcategory subcategory, Preference preference) {
+      if (subcategory == Subcategory.UNDEFINED) {
+        preferenceScreen.addPreference(preference);
+      } else {
+        PreferenceCategory preferenceCategory =
+            preferenceScreen.getPreferenceManager().findPreference(subcategory.name());
+        if (preferenceCategory == null) {
+          preferenceCategory = new PreferenceCategory(getContext());
+          preferenceScreen.addPreference(preferenceCategory);
+          preferenceCategory.setKey(subcategory.name());
+          preferenceCategory.setTitle(subcategory.getTitle(getResources()));
+        }
+        preferenceCategory.addPreference(preference);
+      }
+    }
+
+    private Preference createPreference(
+        CharSequence commandDescription, int command, CharSequence keyDescription) {
+      String title =
+          getResources()
+              .getString(
+                  R.string.bd_commands_description_template, commandDescription, keyDescription);
+      Preference preference = new Preference(getContext());
+      preference.setKey(String.valueOf(command));
+      // In order to let title color to not change to gray, when the Preference is not
+      // selectable.
+      preference.setTitle(changeTextColor(title, R.color.settings_primary_text));
+      preference.setSelectable(false);
+      return preference;
+    }
+
+    private SpannableString changeTextColor(CharSequence text, int colorResId) {
+      SpannableString spannableString = new SpannableString(text);
+      spannableString.setSpan(
+          new ForegroundColorSpan(
+              getContext().getResources().getColor(colorResId, /* theme= */ null)),
+          /* start= */ 0,
+          text.length(),
+          Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      return spannableString;
+    }
+
+    private void refreshIfAdded() {
+      if (isAdded()) {
+        refresh(props);
+      }
+    }
+
+    private final AspectDisplayer.Callback displayerCallback =
+        new AspectDisplayer.Callback() {
+          @Override
+          public void onDisplayStarted(BrailleDisplayProperties brailleDisplayProperties) {
+            refresh(brailleDisplayProperties);
+          }
+
+          @Override
+          public void onDisplayStopped() {
+            refresh(null);
+          }
+        };
+  }
+}

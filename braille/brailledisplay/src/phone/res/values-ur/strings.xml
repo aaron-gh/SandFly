@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">بائیں طرف پین کریں</string>
   <string name="overlay_pan_right_button">دائیں طرف پین کریں</string>
   <string name="bd_preferences_title">بریل ڈسپلے</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">‏بریل ڈسپلے کا استعمال کرنے کیلئے، پہلے SandFly کو آن کریں</string>
-  <string name="bd_preferences_banner_talkback_off_button">‏SandFly پر جائیں</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">‏بریل ڈسپلے کا استعمال کرنے کیلئے، پہلے SandFly کو آن کریں</string>
+  <string name="bd_preferences_banner_sandfly_off_button">‏SandFly پر جائیں</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">بریل ڈسپلے کا استعمال کرنے کیلئے، پہلے بلوٹوتھ کو آن کریں</string>
   <string name="bd_preferences_banner_bluetooth_off_button">بلوٹوتھ آن کریں</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">بریل ڈسپلے کا استعمال کرنے کیلئے، %s کو قریبی آلات تک رسائی درکار ہے</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">ایک آئٹم سے دوسرے آئٹم پر منتقل ہونا</string>
   <string name="bd_commands_bindings_category_system_actions_title">سسٹم کی کارروائیاں</string>
   <string name="bd_commands_bindings_category_system_actions_summary">واپس جائیں، ہوم، اطلاعات اور مزید بہت کچھ</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">‏SandFly کی خصوصیات</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly مینوز اور ترتیبات</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">‏SandFly کی خصوصیات</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly مینوز اور ترتیبات</string>
   <string name="bd_commands_bindings_category_braille_settings_title">بریل کی ترتیبات</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">بریل کی زبان اور ترتیبات</string>
   <string name="bd_commands_bindings_category_text_editing_title">ٹیکسٹ میں ترمیم کرنا</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">سبھی ایپس کھولیں</string>
   <string name="bd_cmd_toggle_screen_search">اسکرین پر تلاش کھولیں</string>
   <string name="bd_cmd_edit_custom_label">حسب ضرورت لیبل میں ترمیم کریں</string>
-  <string name="bd_cmd_open_talkback_menu">‏SandFly مینو کھولیں</string>
+  <string name="bd_cmd_open_sandfly_menu">‏SandFly مینو کھولیں</string>
   <string name="bd_cmd_toggle_voice_feedback">‏SandFly اسپیچ کو آن یا آف کریں</string>
   <string name="bd_cmd_read_stop">پڑھنا بند کریں</string>
-  <string name="bd_cmd_talkback_settings">‏SandFly کی ترتیبات کھولیں</string>
+  <string name="bd_cmd_sandfly_settings">‏SandFly کی ترتیبات کھولیں</string>
   <string name="bd_cmd_switch_to_next_input_language">اگلی ٹائپنگ کی زبان پر سوئچ کریں</string>
   <string name="bd_cmd_switch_to_next_output_language">اگلی پڑھنے کی زبان پر سوئچ کریں</string>
   <string name="bd_cmd_toggle_contracted_mode">معاہدہ کردہ اور غیر معاہدہ کردہ کے درمیان سوئچ کریں</string>

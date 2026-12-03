@@ -1,5 +1,5 @@
 # Synthesises the BlackBerry sound theme, which BlackBerry mode installs, and writes it as a theme
-# file to talkback/src/main/assets/blackberry_theme.zip.
+# file to screenreader/src/main/assets/blackberry_theme.zip.
 #
 # The BlackBerry 10 Screen Reader played no sound when the focus moved. It played audio cues only
 # for a task error, a task starting or finishing, a screen changing or refreshing, a switch,
@@ -14,7 +14,7 @@ import json, os, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sounds import PURE, note, click, render, write_wav  # noqa: E402
 
-OUTPUT = "talkback/src/main/assets/blackberry_theme.zip"
+OUTPUT = "screenreader/src/main/assets/blackberry_theme.zip"
 
 # Partials of a small glass bell: an inharmonic upper partial gives the bright, clean edge.
 GLASS = ((1, 1.0), (2.76, 0.18), (5.4, 0.05))

@@ -6,7 +6,7 @@ apply from: "../shared.gradle"
 
 // Hunspell, for the spelling checks of the SandFly keyboard's auto-correct.
 android {
-    namespace = "com.google.android.accessibility.hunspell"
+    namespace = "io.github.aaron_gh.sandfly.hunspell"
     ndkVersion = "27.3.13750724"
     defaultConfig {
         externalNativeBuild {

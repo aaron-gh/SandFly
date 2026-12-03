@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory
+        android:key="@string/pref_keymap_category_key"
+        android:title="@string/keycombo_menu_category_select_keymap">
+        <ListPreference
+            android:key="@string/pref_select_keymap_key"
+            android:title="@string/keycombo_menu_select_keymap"
+            android:summary="%s"
+            android:defaultValue="@string/new_keymap_entry_value"
+            android:entries="@array/pref_select_keymap_entries"
+            android:entryValues="@array/pref_select_keymap_values" />
+        <PreferenceScreen
+            android:key="@string/pref_reset_keymap_key"
+            android:title="@string/keycombo_menu_reset_keymap" />
+        <PreferenceScreen
+            android:key="@string/pref_view_system_keyboard_shortcuts_key"
+            android:title="@string/keycombo_menu_view_system_keyboard_shortcuts" />
+    </PreferenceCategory>
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.commands.AppGesturesFragment"
+        android:key="pref_app_keyboard_shortcuts_screen"
+        android:persistent="false"
+        android:title="@string/title_pref_app_keyboard_shortcuts">
+        <extra android:name="shown_from" android:value="keyboard_shortcuts" />
+    </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference>
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:key="@string/pref_key_practice_key"
+        android:persistent="false"
+        android:title="@string/key_practice_title"
+        android:summary="@string/key_practice_summary" />
+
+</PreferenceScreen>

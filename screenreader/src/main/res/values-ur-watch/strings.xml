@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="sandfly_service_description">‏SandFly ایک اسکرین قاری ہے جو بنیادی طور پر اندھے پن اور کم بصارت والے لوگوں کیلئے ہے۔ یہ صوتی تاثرات استعمال کر کے آلہ کے ساتھ تعامل کی اجازت دیتا ہے۔</string>
+  <string name="summary_custom_action">جب موجودہ آئٹم کے لئے حسب ضرورت کارروائیاں موجود ہوں تو ظاہر ہوتا ہے۔</string>
+  <string name="new_feature_in_sandfly_title">نیا کیا ہے</string>
+  <string name="reset_button_in_reset_gesture_settings_confirm_dialog">ٹھیک ہے</string>
+  <string name="turn_off_sandfly">آف کریں</string>
+</resources>

@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Kéo sang trái</string>
   <string name="overlay_pan_right_button">Kéo sang phải</string>
   <string name="bd_preferences_title">Màn hình chữ nổi</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Để dùng màn hình chữ nổi, trước tiên hãy bật SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Chuyển đến SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Để dùng màn hình chữ nổi, trước tiên hãy bật SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Chuyển đến SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Để dùng màn hình chữ nổi, trước tiên hãy bật Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Bật Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Để dùng màn hình chữ nổi, %s phải có quyền truy cập vào các thiết bị ở gần</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Di chuyển giữa các mục</string>
   <string name="bd_commands_bindings_category_system_actions_title">Thao tác trên hệ thống</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Quay lại, trang chủ, thông báo và nhiều thao tác khác</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Các tính năng của SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Trình đơn và cài đặt SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">Các tính năng của SandFly</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">Trình đơn và cài đặt SandFly</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Cài đặt chữ nổi</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Các chế độ cài đặt và ngôn ngữ chữ nổi</string>
   <string name="bd_commands_bindings_category_text_editing_title">Chỉnh sửa văn bản</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Mở tất cả ứng dụng</string>
   <string name="bd_cmd_toggle_screen_search">Mở tính năng tìm kiếm trên màn hình</string>
   <string name="bd_cmd_edit_custom_label">Chỉnh sửa nhãn tuỳ chỉnh</string>
-  <string name="bd_cmd_open_talkback_menu">Mở trình đơn SandFly</string>
+  <string name="bd_cmd_open_sandfly_menu">Mở trình đơn SandFly</string>
   <string name="bd_cmd_toggle_voice_feedback">Bật hoặc tắt giọng nói của SandFly</string>
   <string name="bd_cmd_read_stop">Dừng đọc</string>
-  <string name="bd_cmd_talkback_settings">Mở phần cài đặt SandFly</string>
+  <string name="bd_cmd_sandfly_settings">Mở phần cài đặt SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Chuyển sang ngôn ngữ nhập tiếp theo</string>
   <string name="bd_cmd_switch_to_next_output_language">Chuyển sang ngôn ngữ đọc tiếp theo</string>
   <string name="bd_cmd_toggle_contracted_mode">Chuyển đổi giữa chế độ rút gọn và không rút gọn</string>

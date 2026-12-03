@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Mugitu ezkerrera</string>
   <string name="overlay_pan_right_button">Mugitu eskuinera</string>
   <string name="bd_preferences_title">Braille-pantaila</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Braille-pantaila erabili nahi baduzu, lehendabizi aktibatu SandFly</string>
-  <string name="bd_preferences_banner_talkback_off_button">Joan SandFly-era</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Braille-pantaila erabili nahi baduzu, lehendabizi aktibatu SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Joan SandFly-era</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Braille-pantaila erabili nahi baduzu, lehendabizi aktibatu Bluetootha</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Aktibatu Bluetootha</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Braille-pantaila erabiltzeko, %s aplikazioak inguruko gailuak erabiltzeko baimena behar du</string>
@@ -71,8 +71,8 @@
   <string name="bd_commands_bindings_category_navigation_summary">Elementu batetik bestera mugitzea</string>
   <string name="bd_commands_bindings_category_system_actions_title">Sistemaren ekintzak</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Atzera egitea, hasierako pantaila, jakinarazpenak eta abar</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly-en eginbideak</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly-en menuak eta ezarpenak</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly-en eginbideak</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly-en menuak eta ezarpenak</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Braille-ezarpenak</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Braillearekin erabili beharreko hizkuntza eta ezarpenak</string>
   <string name="bd_commands_bindings_category_text_editing_title">Testua editatzea</string>
@@ -230,10 +230,10 @@
   <string name="bd_cmd_global_all_apps">Ireki aplikazio guztiak</string>
   <string name="bd_cmd_toggle_screen_search">Ireki bilaketa zuzena</string>
   <string name="bd_cmd_edit_custom_label">Editatu etiketa pertsonalizatua</string>
-  <string name="bd_cmd_open_talkback_menu">Ireki SandFly-en menua</string>
+  <string name="bd_cmd_open_sandfly_menu">Ireki SandFly-en menua</string>
   <string name="bd_cmd_toggle_voice_feedback">Aktibatu edo desaktibatu SandFly-en hizketa</string>
   <string name="bd_cmd_read_stop">Utzi irakurtzeari</string>
-  <string name="bd_cmd_talkback_settings">Ireki SandFly-en ezarpenak</string>
+  <string name="bd_cmd_sandfly_settings">Ireki SandFly-en ezarpenak</string>
   <string name="bd_cmd_switch_to_next_input_language">Aldatu idazteko hurrengo hizkuntzara</string>
   <string name="bd_cmd_switch_to_next_output_language">Aldatu irakurtzeko hurrengo hizkuntzara</string>
   <string name="bd_cmd_toggle_contracted_mode">Aldatu modu laburtutik laburtu gabeko modura, eta alderantziz</string>

@@ -25,8 +25,8 @@
   <!-- No Android backup: settings hold API keys, which mustn't go to cloud backups. Export
        settings, which leaves the keys out, moves settings to another phone. -->
   <application
-     android:name="com.google.android.accessibility.talkback.TalkBackApplication"
-     android:label="@string/talkback_title"
+     android:name="io.github.aaron_gh.sandfly.screenreader.SandFlyApplication"
+     android:label="@string/sandfly_title"
      android:icon="@drawable/icon"
      android:roundIcon="@drawable/icon"
      android:allowBackup="false"
