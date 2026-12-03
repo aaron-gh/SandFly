@@ -36,6 +36,7 @@ import android.os.Message;
 import android.os.SystemClock;
 import android.view.ViewConfiguration;
 import androidx.annotation.IntDef;
+import androidx.annotation.VisibleForTesting;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.regex.Pattern;
@@ -433,8 +434,6 @@ public class FocusProcessorForTapAndTouchExploration {
     if (isTapToType && tapToTypeKey != null) {
       return false;
     }
-    postDelayHandler.cancelLongPress();
-    postDelayHandler.cancelRefocusTimeout();
     if (fingerAtScreenEdge
         && eventId != null
         && eventId.getEventTimeMs() >= leftScreenEdgeTimeMs
@@ -444,6 +443,11 @@ public class FocusProcessorForTapAndTouchExploration {
       // Back on the item it touched at the edge, it may only be rolling as it lifts.
       fingerAtScreenEdge = false;
     }
+    if (isRepeatedHover(touchedFocusableNode)) {
+      return true;
+    }
+    postDelayHandler.cancelLongPress();
+    postDelayHandler.cancelRefocusTimeout();
     if (touchedFocusableNode != null && !touchedFocusableNode.isAccessibilityFocused()) {
       // TalkBack do not enter the focused view with Split-typing & Lift-to-type the same time. When
       // focused moved into a new node, by default, TalkBack assumes the lift-to-type until a
@@ -504,6 +508,25 @@ public class FocusProcessorForTapAndTouchExploration {
       postDelayHandler.holdToCancelAfter(holdToCancelMs);
     }
     return result;
+  }
+
+  /**
+   * Whether this touch has already focused {@code node}, though its copy says it has no focus. Apps
+   * can send several hovers for one item, and until the app's focus event arrives, the later ones
+   * carry such copies. Handling them as a move to an unfocused item would stop the item's speech.
+   */
+  private boolean isRepeatedHover(@Nullable AccessibilityNodeInfoCompat node) {
+    return node != null
+        && hasHoveredEnterNode
+        && !node.isAccessibilityFocused()
+        && node.equals(lastFocusableNodeBeingTouched)
+        && hasAccessibilityFocusNow(node);
+  }
+
+  /** Reads {@code node} again from the app, and returns whether it has accessibility focus. */
+  @VisibleForTesting
+  protected boolean hasAccessibilityFocusNow(AccessibilityNodeInfoCompat node) {
+    return node.refresh() && node.isAccessibilityFocused();
   }
 
   /**
