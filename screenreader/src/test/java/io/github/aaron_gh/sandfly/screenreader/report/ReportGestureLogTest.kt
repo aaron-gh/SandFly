@@ -18,9 +18,9 @@ class ReportGestureLogTest {
   @Test
   fun lastLines_keepsTheLastLinesWithoutHeadings() {
     val text =
-      "--------- beginning of main\n" + (1..10).joinToString("\n") { "D BacktalkGesture: $it" }
+      "--------- beginning of main\n" + (1..10).joinToString("\n") { "D SandFlyGesture: $it" }
     val kept = ProblemReportSender.lastLines(reader(text), 3, 10_000)
-    assertEquals("D BacktalkGesture: 8\nD BacktalkGesture: 9\nD BacktalkGesture: 10", kept)
+    assertEquals("D SandFlyGesture: 8\nD SandFlyGesture: 9\nD SandFlyGesture: 10", kept)
   }
 
   @Test
