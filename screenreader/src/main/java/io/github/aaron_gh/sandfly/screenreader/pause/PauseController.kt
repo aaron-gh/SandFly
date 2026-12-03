@@ -96,6 +96,11 @@ class PauseController(
     MultiPressDetector(ViewConfiguration.getDoubleTapTimeout().toLong())
   private val handler = Handler(Looper.getMainLooper())
   private val resumeAfterPresses = Runnable { resume() }
+  // Android sends no repeats for a key-down that SandFly keeps, so the long press is timed.
+  private val resumeAfterHold = Runnable {
+    val key = heldResumeKey
+    if (key != NO_KEY && resumeKey().let { it.isLongPress && it.matches(key) }) resume()
+  }
   private val volume by lazy { VolumeKeyVolume(service) }
 
   // The volume key of a long-press resume that is held, whose key-down was kept from Android, or
@@ -166,6 +171,7 @@ class PauseController(
     keyUpsToPass.clear()
     volumePresses.reset()
     handler.removeCallbacks(resumeAfterPresses)
+    handler.removeCallbacks(resumeAfterHold)
     heldResumeKey = NO_KEY
     host.onPausedChanged(true)
     registerReceiver()
@@ -179,9 +185,10 @@ class PauseController(
     LogUtils.i(TAG, "Resuming Backtalk")
     pausedNow = false
     handler.removeCallbacks(resumeAfterPresses)
+    handler.removeCallbacks(resumeAfterHold)
     volumePresses.reset()
     if (heldResumeKey != NO_KEY) {
-      // Its key-down and repeats were kept from Android, so its key-up is too.
+      // Its key-down was kept from Android, so its key-up is too.
       keyUpToConsume = heldResumeKey
       heldResumeKey = NO_KEY
     }
@@ -198,10 +205,42 @@ class PauseController(
     host.onResumeAnnounced()
   }
 
+  /**
+   * Touch lock took both volume keys to unlock touch, and takes their key-ups too: a held resume
+   * key no longer resumes, and their key-ups are no longer waited for.
+   */
+  fun onVolumeKeysTaken() {
+    forgetVolumeKeys()
+    // Unlocking touch ends a series of presses too, as it does for Volume keys.
+    handler.removeCallbacks(resumeAfterPresses)
+    volumePresses.reset()
+  }
+
+  /**
+   * The screen turned off, after which a key-up may not arrive: the volume keys held now are
+   * forgotten, so that their key-ups aren't waited for.
+   */
+  fun onScreenOff() {
+    forgetVolumeKeys()
+  }
+
+  /** Forgets the presses of the volume keys, whose key-ups won't come here. */
+  private fun forgetVolumeKeys() {
+    handler.removeCallbacks(resumeAfterHold)
+    for (keyCode in listOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN)) {
+      heldKeys.remove(keyCode)
+      keyUpsToPass.remove(keyCode)
+      keyUpsForKeyCombos.remove(keyCode)
+      if (heldResumeKey == keyCode) heldResumeKey = NO_KEY
+      if (keyUpToConsume == keyCode) keyUpToConsume = NO_KEY
+    }
+  }
+
   /** Ends the pause without feedback when the service shuts down. */
   fun shutdown() {
     dialog?.dismissDialog()
     handler.removeCallbacks(resumeAfterPresses)
+    handler.removeCallbacks(resumeAfterHold)
     heldResumeKey = NO_KEY
     pausedNow = false
     unregisterReceiver()
@@ -271,10 +310,10 @@ class PauseController(
   }
 
   /**
-   * Handles the volume key whose long press resumes SandFly, while paused. Its key-down and
-   * repeats are kept from Android, so holding it doesn't change the volume. Once held for the long
-   * press, SandFly resumes at once, and the rest of the press is kept from apps. A shorter press
-   * changes the volume when it is released, as Android does for a press.
+   * Handles the volume key whose long press resumes SandFly, while paused. Its key-down is kept
+   * from Android, so holding it doesn't change the volume. Once held for the long press, SandFly
+   * resumes at once, and the rest of the press is kept from apps. A shorter press changes the
+   * volume when it is released, as Android does for a press.
    */
   private fun onLongPressResumeKey(event: KeyEvent): Boolean {
     val keyCode = event.keyCode
@@ -284,12 +323,17 @@ class PauseController(
       KeyEvent.ACTION_DOWN -> {
         if (event.repeatCount == 0) {
           heldResumeKey = keyCode
+          handler.removeCallbacks(resumeAfterHold)
+          // Counted from when the key-down is handled, so a busy main thread delays the resume
+          // rather than resuming on a short press whose key-up hasn't been handled yet.
+          handler.postDelayed(resumeAfterHold, longPressMs())
           return true
         }
         if (heldResumeKey != keyCode) {
           // Held since before the pause: its key-down went to Android.
           return false
         }
+        // For a device that does send repeats; the timer resumes otherwise.
         if (event.eventTime - event.downTime >= longPressMs()) {
           resume()
         }
@@ -299,6 +343,7 @@ class PauseController(
         if (heldResumeKey != keyCode) {
           return false
         }
+        handler.removeCallbacks(resumeAfterHold)
         heldResumeKey = NO_KEY
         if (event.isCanceled) {
           return true
