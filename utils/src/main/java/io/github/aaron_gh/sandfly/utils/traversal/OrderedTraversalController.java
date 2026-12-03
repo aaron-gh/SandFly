@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.utils.traversal;
 import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.LongItem;
 import io.github.aaron_gh.sandfly.utils.NodeOverrides;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
@@ -31,6 +32,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
+import kotlin.ranges.IntRange;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 public class OrderedTraversalController {
@@ -49,6 +51,22 @@ public class OrderedTraversalController {
   }
   private boolean movesOnlyAmongSiblings = true;
   private final Set<WorkingTree> movedNodes = new HashSet<>();
+
+  /**
+   * The long item that each node of one belongs to, the item itself included; see {@link LongItem}.
+   * Compose sets the order of only the nodes that take focus, which would put the headings of the
+   * item after all of its paragraphs. Inside the item the tree's order holds instead, and the item
+   * is moved as one.
+   */
+  private final Map<WorkingTree, WorkingTree> longItems = new HashMap<>();
+
+  /** What each long item comes before, where the order set by the app leaves the item. */
+  private final Map<WorkingTree, WorkingTree> afterLongItem = new HashMap<>();
+
+  /** Most nodes followed, and most ancestors looked at, to find where the order leaves an item. */
+  private static final int MAX_ORDER_LINKS = 200;
+
+  private static final int MAX_ITEM_DEPTH = 16;
 
   public OrderedTraversalController() {
     this(false);
@@ -92,7 +110,9 @@ public class OrderedTraversalController {
     boundsCalculator.setSpeakingNodesCache(speakingNodesCache);
     boundsCalculator.setBeforeNodeRead(beforeNodeRead);
     try {
-      tree = createWorkingTree(compatRoot, null, boundsCalculator, includeChildrenOfNodesWithWebActions);
+      tree =
+          createWorkingTree(
+              compatRoot, null, null, boundsCalculator, includeChildrenOfNodesWithWebActions);
       reorderTree(compatRoot);
     } catch (ReadStopped stopped) {
       // Never expose a partial reading order as the complete order of the window.
@@ -100,6 +120,8 @@ public class OrderedTraversalController {
       nodeTreeMap.clear();
       if (speakingNodesCache != null) speakingNodesCache.clear();
       movedNodes.clear();
+      longItems.clear();
+      afterLongItem.clear();
       initialFocusNode = null;
       missesChildren = true;
     } finally {
@@ -112,6 +134,7 @@ public class OrderedTraversalController {
    *
    * @param rootNode root node that is starting point for tree reproduction
    * @param parent parent WorkingTree node for subtree that would be returned in this method
+   * @param longItem the long item that {@code rootNode} is in, if any
    * @param includeChildrenOfNodesWithWebActions whether to calculator order for nodes that support
    *     web actions. Although TalkBack uses the naviagation order specified by the nodes, Switch
    *     Access needs to know about all nodes at the time the tree is being created.
@@ -120,6 +143,7 @@ public class OrderedTraversalController {
   private @Nullable WorkingTree createWorkingTree(
       @NonNull AccessibilityNodeInfoCompat rootNode,
       @Nullable WorkingTree parent,
+      @Nullable WorkingTree longItem,
       @NonNull NodeCachedBoundsCalculator boundsCalculator,
       boolean includeChildrenOfNodesWithWebActions) {
     beforeNodeRead.run();
@@ -137,6 +161,30 @@ public class OrderedTraversalController {
       return tree;
     }
 
+    if (longItem == null && LongItem.isLongItem(rootNode)) {
+      longItem = tree;
+    }
+    if (longItem != null) {
+      longItems.put(tree, longItem);
+      @Nullable IntRange inView = LongItem.childrenInView(rootNode);
+      if (inView != null) {
+        for (int i = inView.getFirst(); i <= inView.getLast(); i++) {
+          beforeNodeRead.run();
+          AccessibilityNodeInfoCompat child = rootNode.getChild(i);
+          if (child == null) {
+            continue;
+          }
+          WorkingTree childSubTree =
+              createWorkingTree(
+                  child, tree, longItem, boundsCalculator, includeChildrenOfNodesWithWebActions);
+          if (childSubTree != null) {
+            tree.addChild(childSubTree);
+          }
+        }
+        return tree;
+      }
+    }
+
     ReorderedChildrenIterator iterator =
         ReorderedChildrenIterator.createAscendingIterator(rootNode, boundsCalculator, beforeNodeRead);
     if (iterator.missedAllChildren()) {
@@ -145,7 +193,8 @@ public class OrderedTraversalController {
     while (iterator.hasNext()) {
       AccessibilityNodeInfoCompat child = iterator.next();
       WorkingTree childSubTree =
-          createWorkingTree(child, tree, boundsCalculator, includeChildrenOfNodesWithWebActions);
+          createWorkingTree(
+              child, tree, longItem, boundsCalculator, includeChildrenOfNodesWithWebActions);
       if (childSubTree != null) {
         tree.addChild(childSubTree);
       }
@@ -191,6 +240,12 @@ public class OrderedTraversalController {
    */
   private void reorderTree(AccessibilityNodeInfoCompat compatRoot) {
     Map<WorkingTree, ScriptedMove> scriptedMoves = findScriptedMoves();
+    for (WorkingTree item : new HashSet<>(longItems.values())) {
+      WorkingTree next = findAfterLongItem(item);
+      if (next != null) {
+        afterLongItem.put(item, next);
+      }
+    }
     for (WorkingTree subtree : nodeTreeMap.values()) {
       beforeNodeRead.run();
       AccessibilityNodeInfoCompat node = subtree.getNode();
@@ -216,21 +271,70 @@ public class OrderedTraversalController {
       if (NodeOverrides.order(node) != null) {
         movesOnlyAmongSiblings = false;
       }
+      if (longItems.containsKey(subtree)) {
+        WorkingTree next = afterLongItem.get(subtree);
+        if (next != null) {
+          noteMove(subtree, next);
+          moveNodeBefore(subtree, next);
+        }
+        continue;
+      }
       AccessibilityNodeInfoCompat beforeNode = node.getTraversalBefore();
       if (beforeNode != null) {
-        WorkingTree targetTree = nodeTreeMap.get(beforeNode);
+        WorkingTree targetTree = treeOrLongItem(beforeNode);
         noteMove(subtree, targetTree);
         moveNodeBefore(subtree, targetTree);
       } else {
         beforeNodeRead.run();
         AccessibilityNodeInfoCompat afterNode = node.getTraversalAfter();
         if (afterNode != null) {
-          WorkingTree targetTree = nodeTreeMap.get(afterNode);
+          WorkingTree targetTree = treeOrLongItem(afterNode);
           noteMove(subtree, targetTree);
           moveNodeAfter(subtree, targetTree);
         }
       }
     }
+  }
+
+  /**
+   * Returns the tree of {@code node}, or of the long item it is in. Most of a long item's nodes off
+   * screen are not in the tree.
+   */
+  private @Nullable WorkingTree treeOrLongItem(AccessibilityNodeInfoCompat node) {
+    WorkingTree found = nodeTreeMap.get(node);
+    if (longItems.isEmpty()) {
+      return found;
+    }
+    if (found == null) {
+      AccessibilityNodeInfoCompat ancestor = node.getParent();
+      for (int depth = 0; ancestor != null && depth < MAX_ITEM_DEPTH; depth++) {
+        WorkingTree ancestorTree = nodeTreeMap.get(ancestor);
+        if (ancestorTree != null) {
+          return longItems.get(ancestorTree);
+        }
+        ancestor = ancestor.getParent();
+      }
+      return null;
+    }
+    WorkingTree item = longItems.get(found);
+    return item == null ? found : item;
+  }
+
+  /** Returns what the order set by the app puts after the last node of {@code item}, if anything. */
+  private @Nullable WorkingTree findAfterLongItem(WorkingTree item) {
+    AccessibilityNodeInfoCompat node = item.getNode().getTraversalBefore();
+    for (int links = 0; node != null && links < MAX_ORDER_LINKS; links++) {
+      beforeNodeRead.run();
+      if (node.equals(item.getNode())) {
+        return null;
+      }
+      WorkingTree target = treeOrLongItem(node);
+      if (target != item) {
+        return target;
+      }
+      node = node.getTraversalBefore();
+    }
+    return null;
   }
 
   private Map<WorkingTree, ScriptedMove> findScriptedMoves() {
@@ -312,13 +416,21 @@ public class OrderedTraversalController {
       return movingTree;
     }
 
+    if (longItems.containsKey(parent)) {
+      return afterLongItem.get(parent) == movingTree
+          ? getParentsThatAreMovedBeforeOrSameNode(parent)
+          : movingTree;
+    }
+
     AccessibilityNodeInfoCompat parentNode = parent.getNode();
     AccessibilityNodeInfoCompat parentNodeBefore = parentNode.getTraversalBefore();
     if (parentNodeBefore == null) {
       return movingTree;
     }
 
-    if (parentNodeBefore.equals(movingTree.getNode())) {
+    if (parentNodeBefore.equals(movingTree.getNode())
+        || (longItems.get(movingTree) == movingTree
+            && treeOrLongItem(parentNodeBefore) == movingTree)) {
       return getParentsThatAreMovedBeforeOrSameNode(parent);
     }
 

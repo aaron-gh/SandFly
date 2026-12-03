@@ -1114,6 +1114,15 @@ public class AccessibilityNodeInfoUtils {
       return accessibilityFocusable;
     }
 
+    if (accessibilityFocusable && LongItem.isLongItem(node)) {
+      logShouldFocusNode(
+          checkChildren,
+          FOCUS_FAIL_NOT_SPEAKABLE,
+          "Don't focus, it holds a document read by its paragraphs: ",
+          node);
+      return false;
+    }
+
     if (focusTextInsideItems) {
       if (!accessibilityFocusable) {
         if ((hasText(node) || hasStateDescription(node)) && !hasScriptGroupAncestor(node)) {
@@ -1184,6 +1193,11 @@ public class AccessibilityNodeInfoUtils {
       return true;
     }
 
+    if ((hasText(node) || hasStateDescription(node)) && LongItem.isInLongItem(node)) {
+      logShouldFocusNode(checkChildren, NONE, "Focus, is a paragraph of a long item: ", node);
+      return true;
+    }
+
     logShouldFocusNode(
         checkChildren,
         FOCUS_FAIL_FAIL_ALL_FOCUS_TESTS,
@@ -1243,7 +1257,7 @@ public class AccessibilityNodeInfoUtils {
    * collection item, or has actions, such as custom actions, that its text doesn't reach. A tab
    * keeps its selected state, its role and its position this way.
    */
-  private static boolean hasOwnContentOrActions(AccessibilityNodeInfoCompat node) {
+  static boolean hasOwnContentOrActions(AccessibilityNodeInfoCompat node) {
     if (hasText(node)
         || hasStateDescription(node)
         || node.isEditable()

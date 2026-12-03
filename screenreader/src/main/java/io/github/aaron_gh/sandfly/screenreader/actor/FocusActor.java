@@ -61,6 +61,7 @@ import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils.LinkSpan;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.LongItem;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
@@ -343,15 +344,16 @@ public class FocusActor implements UserInputEventListener {
   }
 
   /**
-   * With Focus text inside items separately on, returns the nearest ancestor of focused text that
-   * supports {@code action} when the text itself isn't actionable, so that activating the text
-   * activates its item. Returns null otherwise.
+   * With Focus text inside items separately on, or in a {@link LongItem}, returns the nearest
+   * ancestor of focused text that supports {@code action} when the text itself isn't actionable, so
+   * that activating the text activates its item. Returns null otherwise.
    */
   private static @Nullable AccessibilityNodeInfoCompat itemOfTextInside(
       AccessibilityNodeInfoCompat node, int action) {
-    if (!AccessibilityNodeInfoUtils.focusesTextInsideItems()
-        || AccessibilityNodeInfoUtils.isActionableForAccessibility(node)
-        || PerformActionUtils.isNodeSupportAction(node, action)) {
+    if (AccessibilityNodeInfoUtils.isActionableForAccessibility(node)
+        || PerformActionUtils.isNodeSupportAction(node, action)
+        || !(AccessibilityNodeInfoUtils.focusesTextInsideItems()
+            || LongItem.isInLongItem(node))) {
       return null;
     }
     return AccessibilityNodeInfoUtils.getMatchingAncestor(
