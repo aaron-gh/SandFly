@@ -27,7 +27,8 @@ import java.net.HttpURLConnection
  * Next to the part, an info file holds what the part is a download of (the address and the
  * release's asset size) and the server's validator (ETag or Last-Modified). A part of another
  * download is deleted before the first attempt. A resumed request sends the validator in
- * `If-Range`, so a server whose file changed answers with all of it.
+ * `If-Range`, so a server whose file changed answers with all of it. A range answer with another
+ * validator deletes the part.
  */
 internal class ResumableDownload(
   private val part: File,
@@ -98,6 +99,14 @@ internal class ResumableDownload(
             // The file at the address was replaced by another build.
             discard()
             throw IOException("Range answer has $total bytes, not $expectedSize")
+          }
+          // GitHub's release download server ignores If-Range, so a build replaced by another of
+          // the same size still answers with a range.
+          val stored = readInfo()?.getOrNull(1).orEmpty()
+          val current = validator(connection)
+          if (stored.isNotEmpty() && current.isNotEmpty() && current != stored) {
+            discard()
+            throw IOException("Range answer is of $current, not $stored")
           }
           append = true
         }
