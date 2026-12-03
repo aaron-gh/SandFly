@@ -45,6 +45,8 @@ class ResumableDownloadTest {
   /** Requests that send only this many bytes of the body, then drop the connection. */
   private val drops = ArrayDeque<Int>()
   private var ignoreRange = false
+  /** Like GitHub's release download server: answers a range even when If-Range doesn't match. */
+  private var ignoreIfRange = false
   private var rangeStartOffset = 0
   private var status = 0
 
@@ -76,7 +78,8 @@ class ResumableDownloadTest {
       ex.close()
       return
     }
-    val useRange = range != null && !ignoreRange && (ifRange == null || ifRange == etag)
+    val useRange =
+      range != null && !ignoreRange && (ignoreIfRange || ifRange == null || ifRange == etag)
     val start =
       if (useRange) range!!.removePrefix("bytes=").removeSuffix("-").toInt() + rangeStartOffset
       else 0
@@ -186,6 +189,20 @@ class ResumableDownloadTest {
     assertThrows(IOException::class.java) { download.attempt(url, isApi = false) }
     data = ByteArray(250_000) { (it * 7).toByte() }
     etag = "\"v2\""
+    download.attempt(url, isApi = false)
+    assertArrayEquals(data, part.readBytes())
+  }
+
+  @Test
+  fun aReplacedBuildOfTheSameSize_isDownloadedFromTheStart_whenIfRangeIsIgnored() {
+    ignoreIfRange = true
+    drops.add(100_000)
+    val download = download()
+    assertThrows(IOException::class.java) { download.attempt(url, isApi = false) }
+    data = ByteArray(data.size) { (it * 7).toByte() }
+    etag = "\"v2\""
+    assertThrows(IOException::class.java) { download.attempt(url, isApi = false) }
+    assertFalse(part.exists())
     download.attempt(url, isApi = false)
     assertArrayEquals(data, part.readBytes())
   }
