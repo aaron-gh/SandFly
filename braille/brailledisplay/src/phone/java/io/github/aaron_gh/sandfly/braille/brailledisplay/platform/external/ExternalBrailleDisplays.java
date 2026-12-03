@@ -409,6 +409,9 @@ public final class ExternalBrailleDisplays {
           }
         }
       }
+      // The names from before SandFly renamed its TalkBack identifiers, which display apps send.
+      CODES.put("OPEN_TALKBACK_MENU", BrailleInputEvent.CMD_OPEN_SANDFLY_MENU);
+      CODES.put("TALKBACK_SETTINGS", BrailleInputEvent.CMD_SANDFLY_SETTINGS);
     }
   }
 

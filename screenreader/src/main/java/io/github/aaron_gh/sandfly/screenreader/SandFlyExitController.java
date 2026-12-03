@@ -106,12 +106,11 @@ public class SandFlyExitController implements AccessibilityEventListener, Screen
   private TrainingState trainingState;
 
   private static final String TAG = "SandFlyExitController";
-  private static final String EXIT_BUTTON_RES_NAME =
-      "com.google.android.marvin.talkback:id/training_exit_talkback_button";
   private static final long TAP_TIMEOUT_MS = ViewConfiguration.getJumpTapTimeout();
 
   private final SandFlyService service;
   private final Pipeline.FeedbackReturner pipeline;
+  private final String exitButtonResName;
   private ActorState actorState;
 
   private long touchInteractionStartTime;
@@ -125,6 +124,7 @@ public class SandFlyExitController implements AccessibilityEventListener, Screen
   public SandFlyExitController(SandFlyService service, Pipeline.FeedbackReturner pipeline) {
     this.service = service;
     this.pipeline = pipeline;
+    exitButtonResName = service.getResources().getResourceName(R.id.training_exit_sandfly_button);
   }
 
   @Override
@@ -152,7 +152,7 @@ public class SandFlyExitController implements AccessibilityEventListener, Screen
       }
       case AccessibilityEvent.TYPE_VIEW_HOVER_ENTER -> {
         String viewResIdName = node == null ? "" : node.getViewIdResourceName();
-        targetNode = TextUtils.equals(viewResIdName, EXIT_BUTTON_RES_NAME) ? node : null;
+        targetNode = TextUtils.equals(viewResIdName, exitButtonResName) ? node : null;
       }
       default -> {}
     }

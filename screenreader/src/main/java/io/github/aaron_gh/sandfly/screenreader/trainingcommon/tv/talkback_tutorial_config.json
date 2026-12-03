@@ -33,7 +33,7 @@
       {
         "title": "Custom Step 3",
         "summary": "This is the third custom step. It is possible to add one image by putting it in the drawables directory and specifying its name in the 'image' attribute.",
-        "image": "talkback_intro"
+        "image": "sandfly_intro"
       }
     ]
   }
