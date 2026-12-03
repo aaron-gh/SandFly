@@ -143,6 +143,12 @@ public class ScreenFeedbackManager
    */
   private static volatile boolean windowNamesSpoken = true;
 
+  // The name last announced as a window name or app announcement, lower-case, and when; see the
+  // parts loop, which skips a row of its repeats.
+  @Nullable private String lastWindowNameKey;
+  private long lastWindowNameAnnouncedMs;
+  private static final long WINDOW_NAME_DEDUP_MS = 10000;
+
   private static volatile boolean keyboardShownOrHiddenSpoken = true;
 
   /** Sets whether speech reports an on-screen keyboard being shown or hidden. */
@@ -364,6 +370,27 @@ public class ScreenFeedbackManager
         continue;
       }
       if (feedbackPart.isWindowName() || feedbackPart.isAppAnnouncement()) {
+        long nowMs = SystemClock.uptimeMillis();
+        CharSequence toSay = feedbackPart.getSpeech();
+        // One app can name itself again on every full-screen screen it moves through, and several
+        // times in a breath: YouTube leaving a Shorts video sends a row of window-state events,
+        // each announcing the app, seconds apart and in bursts milliseconds apart. As window names
+        // are spoken in a queue, the user hears the name several times for one move. Compare names
+        // ignoring case, and let a row of repeats pass in silence; a different name in between, as
+        // when another app shows itself, resets the count.
+        String nameKey = toSay == null ? null : toSay.toString().trim().toLowerCase(Locale.ROOT);
+        if (nameKey != null
+            && TextUtils.equals(nameKey, lastWindowNameKey)
+            && nowMs - lastWindowNameAnnouncedMs < WINDOW_NAME_DEDUP_MS) {
+          droppedWindowName = true;
+          continue;
+        }
+        if (toSay != null) {
+          lastWindowNameKey = nameKey;
+          // A repeat pushes the time over, so a row of repeats spread over seconds stays quiet,
+          // and a name after a pause of itself is heard again.
+          lastWindowNameAnnouncedMs = nowMs;
+        }
         if (appSpeechLeftUnsaid == null) {
           appSpeechLeftUnsaid = leavesAppSpeechUnsaid(interpretation);
         }
