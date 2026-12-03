@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="sandfly_directory">دایرکتوری SandFly</string>
+    <string name="script_from_directory">از دایرکتوری SandFly.</string>
+    <string name="directory_upload">بارگذاری در دایرکتوری SandFly</string>
+    <string name="directory_uploading">در حال بارگذاری</string>
+    <string name="directory_uploaded">‏<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> بارگذاری شد.</string>
+    <string name="directory_uploaded_script">نسخه‌های نصب‌شده تنها پس از امضای آن توسط SandFly به‌طور خودکار به این نسخه به‌روزرسانی می‌شوند.</string>
+    <string name="directory_theme_needs_version">بارگذاری در دایرکتوری SandFly به شماره نسخه نیاز دارد.</string>
+    <string name="sound_theme_version">نسخه</string>
+    <string name="sound_theme_set_version">تنظیم نسخه</string>
+    <string name="sound_theme_version_value">نسخه <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">این حساب نمی‌تواند در دایرکتوری SandFly بارگذاری کند.</string>
+    <string name="directory_error_taken">حساب دیگری اسکریپتی با این شناسه یا طرحی با این نام بارگذاری کرده است.</string>
+    <string name="directory_error_removed">‏SandFly این مورد را از دایرکتوری حذف کرده است.</string>
+    <string name="directory_error_version">نسخه باید بالاتر از <xliff:g id="version" example="1.2">%1$s</xliff:g> باشد.</string>
+    <string name="directory_error_duplicate">همانند <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> در دایرکتوری است.</string>
+    <string name="directory_error_large">فایل بیش از حد بزرگ است.</string>
+    <string name="directory_error_invalid">بارگذاری ممکن نیست: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">جستجو</string>
+    <string name="directory_empty">هنوز چیزی بارگذاری نشده است</string>
+    <string name="directory_none_found">موردی یافت نشد</string>
+    <string name="directory_more">نمایش بیشتر</string>
+    <string name="directory_uploads_category">بارگذاری‌ها</string>
+    <string name="directory_your_uploads">بارگذاری‌های شما</string>
+    <string name="directory_item_title">‏<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">بارگذاری‌شده توسط <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">نصب</string>
+    <string name="directory_report">گزارش</string>
+    <string name="directory_report_title">گزارش <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">به توسعه‌دهنده SandFly فرستاده شد.</string>
+    <string name="directory_report_reason">دلیل</string>
+    <string name="directory_reported">گزارش فرستاده شد</string>
+    <string name="directory_no_uploads">بدون بارگذاری</string>
+    <string name="directory_kind_script">اسکریپت</string>
+    <string name="directory_kind_theme">طرح صوتی</string>
+    <string name="directory_removed_by_sandfly">حذف‌شده توسط SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one">‏<xliff:g id="count" example="1">%1$d</xliff:g> بارگیری</item>
+        <item quantity="other">‏<xliff:g id="count" example="2">%1$d</xliff:g> بارگیری</item>
+    </plurals>
+    <string name="directory_delete_title">حذف <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>؟</string>
+    <string name="directory_delete_message">از دایرکتوری SandFly حذف می‌شود. نسخه‌های نصب‌شده باقی می‌مانند.</string>
+    <string name="directory_delete">حذف</string>
+    <string name="sound_themes_updates_category">به‌روزرسانی‌ها</string>
+    <string name="sound_themes_auto_update">به‌روزرسانی خودکار طرح‌های صوتی</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">‏<xliff:g id="count" example="1">%1$d</xliff:g> طرح صوتی به‌روز شد: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other">‏<xliff:g id="count" example="2">%1$d</xliff:g> طرح صوتی به‌روز شدند: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">همه طرح‌های صوتی به‌روز هستند</string>
+    <string name="directory_kind_macro">ماکرو</string>
+    <string name="directory_kind_gesture_profile">نمایه اشاره</string>
+    <string name="directory_kind_keymap">نگاشت کلید</string>
+    <string name="directory_kind_app">اشاره‌ها و میان‌برهای صفحه‌کلید در یک برنامه</string>
+    <string name="directory_upload_title">بارگذاری <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">توضیح</string>
+    <string name="directory_uploaded_item">‏<xliff:g id="name" example="WhatsApp">%1$s</xliff:g>، نسخه <xliff:g id="version" example="2">%2$s</xliff:g> بارگذاری شد.</string>
+    <string name="directory_error_unchanged">همانند نسخه موجود در دایرکتوری است.</string>
+    <string name="directory_replaces">جایگزینی در این تلفن: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">جایگزینی</string>
+    <string name="directory_updates_category">به‌روزرسانی‌ها</string>
+    <string name="directory_version">نسخه <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">نسخه <xliff:g id="version" example="2">%1$s</xliff:g>، نصب‌شده</string>
+    <string name="directory_update_available">نسخه <xliff:g id="version" example="3">%1$s</xliff:g> دردسترس، نسخه <xliff:g id="installed" example="2">%2$s</xliff:g> نصب‌شده</string>
+    <string name="directory_reviews">نقدها</string>
+    <string name="directory_reviews_of">نقدهای <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">نقد</string>
+    <string name="directory_review_of">نقد <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">بدون نقد</string>
+    <string name="directory_review_title">‏<xliff:g id="stars" example="4 stars">%1$s</xliff:g>، <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">ویرایش‌شده در <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">حذف‌شده توسط SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">دلیل: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">نقد شما</string>
+    <string name="directory_review_write">نوشتن نقد</string>
+    <string name="directory_review_write_title">نقد <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">ویرایش نقد <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">امتیاز</string>
+    <string name="directory_review_text">متن نقد</string>
+    <string name="directory_review_report_title">گزارش نقد <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">گزارش پاسخ <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">نقد شما و نسخه‌های پیشین آن حذف شوند؟</string>
+    <string name="directory_response_delete_message">پاسخ شما و نسخه‌های پیشین آن حذف شوند؟</string>
+    <string name="directory_response_from">پاسخ از <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">پاسخ</string>
+    <string name="directory_response_by">پاسخ از <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">پاسخ دادن</string>
+    <string name="directory_review_revisions">بازنگری‌های نقد</string>
+    <string name="directory_response_revisions">بازنگری‌های پاسخ</string>
+    <string name="directory_review_edited_by_sandfly">ویرایش‌شده توسط SandFly</string>
+    <string name="directory_review_edit">ویرایش نقد</string>
+    <string name="directory_review_delete">حذف نقد</string>
+    <string name="directory_response_edit">ویرایش پاسخ</string>
+    <string name="directory_response_delete">حذف پاسخ</string>
+    <string name="directory_response_title">پاسخ به <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">اعلان‌های نقد</string>
+    <string name="directory_no_notifications">بدون اعلان</string>
+    <string name="directory_notification_unread">خوانده‌نشده</string>
+    <string name="directory_notification_review_new">نقد جدید برای <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">نقد <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ویرایش شد</string>
+    <string name="directory_notification_review_deleted">‏SandFly نقد شما برای <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> را حذف کرد</string>
+    <string name="directory_notification_review_restored">‏SandFly نقد شما برای <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> را بازیابی کرد</string>
+    <string name="directory_notification_review_support_edited">‏SandFly نقد شما برای <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> را ویرایش کرد</string>
+    <string name="directory_notification_review_revision_deleted">‏SandFly نسخه پیشین نقد شما برای <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> را حذف کرد</string>
+    <string name="directory_notification_response_new">پاسخ به نقد شما برای <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">پاسخ به نقد شما برای <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ویرایش شد</string>
+    <string name="directory_notification_response_deleted">‏SandFly پاسخ شما به یک نقد درباره <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> را حذف کرد</string>
+    <string name="directory_notification_response_restored">‏SandFly پاسخ شما به یک نقد درباره <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> را بازیابی کرد</string>
+    <string name="directory_notification_response_support_edited">‏SandFly پاسخ شما به یک نقد درباره <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> را ویرایش کرد</string>
+    <string name="directory_notification_response_revision_deleted">‏SandFly نسخه پیشین پاسخ شما به یک نقد درباره <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> را حذف کرد</string>
+    <string name="directory_review_error_own">بارگذاری‌های خودتان را نمی‌توانید نقد کنید.</string>
+    <string name="directory_review_error_owner">فقط بارگذار می‌تواند پاسخ دهد.</string>
+    <string name="directory_review_error_removed">‏SandFly این را حذف کرده است. قابل تغییر نیست.</string>
+    <string name="directory_review_error_text">حداکثر ۲۰۰۰ نویسه.</string>
+    <string name="directory_review_error_revisions">بیش از حد ویرایش شده است.</string>
+    <string name="directory_review_error_not_found">پیدا نشد. ممکن است حذف شده باشد.</string>
+    <plurals name="directory_stars">
+        <item quantity="one">‏<xliff:g id="count" example="1">%1$d</xliff:g> ستاره</item>
+        <item quantity="other">‏<xliff:g id="count" example="4">%1$d</xliff:g> ستاره</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">امتیاز <xliff:g id="rating" example="4.5">%1$s</xliff:g> از ۵، <xliff:g id="count" example="1">%2$d</xliff:g> نقد</item>
+        <item quantity="other">امتیاز <xliff:g id="rating" example="4.5">%1$s</xliff:g> از ۵، <xliff:g id="count" example="12">%2$d</xliff:g> نقد</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one">‏<xliff:g id="count" example="1">%1$d</xliff:g> اعلان نقد جدید</item>
+        <item quantity="other">‏<xliff:g id="count" example="6">%1$d</xliff:g> اعلان نقد جدید</item>
+    </plurals>
+</resources>

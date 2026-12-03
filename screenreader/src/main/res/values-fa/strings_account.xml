@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="account_title">حساب SandFly</string>
+    <string name="account_not_signed_in">وارد نشده‌اید</string>
+    <string name="account_signed_in_as">‏<xliff:g id="name" example="Alex">%1$s</xliff:g>، <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">ورود به حساب SandFly</string>
+    <string name="account_sign_in_message">هر بار که وارد می‌شوید، کدی به این نشانی فرستاده می‌شود. این نشانی به دیگران نشان داده نمی‌شود.</string>
+    <string name="account_email">نشانی ایمیل</string>
+    <string name="account_code">کد</string>
+    <string name="account_code_message">کدی را که به <xliff:g id="email" example="name@example.com">%1$s</xliff:g> فرستاده شد وارد کنید.</string>
+    <string name="account_name">نام نمایش‌داده‌شده در بارگذاری‌ها</string>
+    <string name="account_name_message">۲ تا ۴۰ نویسه.</string>
+    <string name="account_sign_out">خروج</string>
+    <string name="account_failed">ناموفق: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">درخواست‌ها بیش از حد است. بعداً دوباره امتحان کنید.</string>
+    <string name="account_error_email">نشانی ایمیل معتبر نیست.</string>
+    <string name="account_error_code">کد نادرست یا منقضی شده است.</string>
+    <string name="account_error_name">نام باید ۲ تا ۴۰ نویسه باشد.</string>
+    <string name="account_error_unavailable">اکنون امکان فرستادن ایمیل ورود وجود ندارد. بعداً دوباره امتحان کنید.</string>
+    <string name="account_error_banned">این حساب SandFly مسدود شده است.</string>
+    <string name="account_error_token">خارج شدید. دوباره وارد شوید.</string>
+</resources>

@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
   <string name="dont_show_again">دیگر نشان داده نشود</string>
   <string name="number_announcement">عدد</string>
   <string name="capitalize_announcement">بزرگ‌نویسی</string>
@@ -165,4 +165,7 @@
     <string name="code_user_facing_name_indonesian">اندونزیایی</string>
     <string name="code_user_facing_name_afrikaans">آفریکانس</string>
     <string name="bk_gesture_dictate">دیکته کردن</string>
+<string name="bk_gesture_previous_field_suggestion">پیشنهاد تکمیل خودکار قبلی</string>
+    <string name="bk_gesture_next_field_suggestion">پیشنهاد تکمیل خودکار بعدی</string>
+    <string name="bk_gesture_choose_field_suggestion">انتخاب پیشنهاد تکمیل خودکار</string>
 </resources>
