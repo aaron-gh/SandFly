@@ -153,7 +153,7 @@ Untuk merekamnya, tekan tombol dengan cara yang sama di dialog pintasan. Pada pe
 3. Di bawah **Pintasan keyboard**, pilih **Tambahkan pintasan keyboard**, tekan tombolnya, lalu pilih **Simpan**.
 4. Pilih kategori, lalu perintah, atau pilih **Tidak ditetapkan**.
 
-**Tambahkan pintasan keyboard** hanya tersedia saat SandFly aktif. Pilih pintasan untuk **Pilih perintah** atau **Hapus**. **Hapus aplikasi** menghapus gerakan dan pintasan aplikasi tersebut.
+**Tambahkan pintasan keyboard** hanya tersedia saat SandFly aktif. Pilih pintasan untuk **Pilih perintah** atau **Hapus**. **Hapus aplikasi** menghapus gerakan dan pintasan aplikasi tersebut, setelah Anda mengonfirmasi jika jumlahnya lebih dari satu.
 
 Layar yang sama memuat gerakan untuk setiap aplikasi. Untuk gerakan di aplikasi, lihat [](#gestures).
 
@@ -370,8 +370,8 @@ Jika Sym menjadi tombol SandFly, lapisan simbol keyboard tidak tersedia dari Sym
 - **Ketikan tombol yang ditahan**: karakter yang diketik saat tombol ditahan dengan Keyboard SandFly.
 - **Karakter saat tombol ditekan dua kali**: karakter yang diketik saat tombol ditekan dua kali dengan Keyboard SandFly. Lihat [](#keyboards-double-press).
 - **Spasi dua kali mengetikkan titik**: dengan Keyboard SandFly, Spasi yang ditekan dua kali setelah sebuah kata mengetikkan titik dan spasi. Nonaktif secara default.
-- **Braille input**, **Braille key presses**, dan **Braille keys**: dengan Keyboard SandFly, enam tombol mengetikkan sel braille. **Braille input** nonaktif secara default. Lihat [](#keyboards-braille-input).
-- **UEB contractions** dan **Abbreviations**: dengan Keyboard SandFly, Spasi atau Enter setelah singkatan mengetikkan teks yang diwakilinya, seperti today untuk td. **UEB contractions** nonaktif secara default. Lihat [](#keyboards-abbreviations).
+- **Input braille**, **Penekanan tombol braille**, dan **Tombol braille**: dengan Keyboard SandFly, enam tombol mengetikkan sel braille. **Input braille** nonaktif secara default. Lihat [](#keyboards-braille-input).
+- **Kontraksi UEB** dan **Singkatan**: dengan Keyboard SandFly, Spasi atau Enter setelah singkatan mengetikkan teks yang diwakilinya, seperti today untuk td. **Kontraksi UEB** nonaktif secara default. Lihat [](#keyboards-abbreviations).
 - **Koreksi otomatis**, **Saran kata**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, dan **Hapus kata yang dipelajari**: koreksi dan saran untuk kata yang sedang diketik dengan Keyboard SandFly. **Koreksi otomatis** dan **Saran kata** nonaktif secara default. Lihat [](#keyboards-word-suggestions).
 - **Ucapkan karakter sandi**: dengan Keyboard SandFly, di kolom sandi, SandFly mengucapkan setiap karakter yang diketik, dihapus, atau dilewati, alih-alih "butir". Nonaktif secara default. Lihat [](#keyboards-passwords).
 - **Setelan keyboard fisik Android**: membuka setelan keyboard fisik Android, seperti tata letak keyboard.
@@ -424,24 +424,24 @@ Penekanan dua kali tidak berlaku di kolom sandi.
 
 #### Input braille {#keyboards-braille-input}
 
-Dengan **Mengetik** > **Keyboard fisik** > **Braille input** aktif, enam tombol keyboard fisik menjadi tombol braille, dan Keyboard SandFly mengetikkan braille dengannya. Sel-selnya melalui tabel braille dan tingkat braille keyboard braille, sehingga braille kontraksi berfungsi seperti di layar. Lihat [](#braille-keyboard-languages). Braille input nonaktif secara default.
+Dengan **Mengetik** > **Keyboard fisik** > **Input braille** aktif, enam tombol keyboard fisik menjadi tombol braille, dan Keyboard SandFly mengetikkan braille dengannya. Sel-selnya melalui tabel braille dan tingkat braille keyboard braille, sehingga braille kontraksi berfungsi seperti di layar. Lihat [](#braille-keyboard-languages). Braille input nonaktif secara default.
 
-**Braille keys** menentukan tombol mana yang menjadi titik:
+**Tombol braille** menentukan tombol mana yang menjadi titik:
 
-- **Perkins layout: F D S J K L**, default: F, D, dan S adalah titik 1, 2, dan 3, serta J, K, dan L adalah titik 4, 5, dan 6, seperti pada mesin braille Perkins. A dan titik koma adalah titik 7 dan 8. Dengan **One key at a time**, tombol-tombol ini juga dapat digunakan dengan satu tangan.
-- **Left hand: Q W E A S D**: Q, W, dan E adalah titik 1, 2, dan 3, serta A, S, dan D adalah titik 4, 5, dan 6.
-- **Right hand: Y U I H J K**: Y, U, dan I adalah titik 1, 2, dan 3, serta H, J, dan K adalah titik 4, 5, dan 6.
+- **Tata letak Perkins: F D S J K L**, default: F, D, dan S adalah titik 1, 2, dan 3, serta J, K, dan L adalah titik 4, 5, dan 6, seperti pada mesin braille Perkins. A dan titik koma adalah titik 7 dan 8. Dengan **Satu tombol setiap kali**, tombol-tombol ini juga dapat digunakan dengan satu tangan.
+- **Tangan kiri: Q W E A S D**: Q, W, dan E adalah titik 1, 2, dan 3, serta A, S, dan D adalah titik 4, 5, dan 6.
+- **Tangan kanan: Y U I H J K**: Y, U, dan I adalah titik 1, 2, dan 3, serta H, J, dan K adalah titik 4, 5, dan 6.
 
 Tombol-tombol ini adalah tombol keyboard AS, apa pun tata letak yang diketik keyboard.
 
-**Braille key presses** menentukan cara sel diketik:
+**Penekanan tombol braille** menentukan cara sel diketik:
 
-- **Keys together**, default: tekan tombol-tombol satu sel bersamaan. Sel diketik saat tombol terakhir dilepas.
-- **One key at a time**: setiap tombol braille menambahkan titiknya ke sel, dan SandFly mengucapkan titik-titiknya, seperti "dots 1 4". Tombol yang ditekan lagi menghapus titiknya. Spasi mengetikkan sel; Spasi tanpa titik mengetikkan spasi. Backspace mengosongkan sel, dan SandFly mengucapkan "No dots". Keyboard yang tidak dapat mendeteksi beberapa tombol sekaligus, seperti pada beberapa ponsel keyboard, mengetik braille dengan cara ini.
+- **Tombol bersamaan**, default: tekan tombol-tombol satu sel bersamaan. Sel diketik saat tombol terakhir dilepas.
+- **Satu tombol setiap kali**: setiap tombol braille menambahkan titiknya ke sel, dan SandFly mengucapkan titik-titiknya, seperti "titik 1 4". Tombol yang ditekan lagi menghapus titiknya. Spasi mengetikkan sel; Spasi tanpa titik mengetikkan spasi. Backspace mengosongkan sel, dan SandFly mengucapkan "Tidak ada titik". Keyboard yang tidak dapat mendeteksi beberapa tombol sekaligus, seperti pada beberapa ponsel keyboard, mengetik braille dengan cara ini.
 
 Spasi mengetikkan spasi, serta Backspace dan Delete menghapus. Enter dan tombol lain menyelesaikan kata yang diketik dalam braille lalu menjalankan fungsinya, sehingga Enter tetap mengirim pesan atau membuat baris baru. Tombol huruf yang bukan tombol braille mengetikkan hurufnya. Tombol dengan Shift, Alt, Ctrl, atau pengubah lain diteruskan ke aplikasi dan SandFly seperti tanpa input braille.
 
-**Turn braille input on or off**, di kategori perintah **Pengeditan teks**, mengaktifkan atau menonaktifkan setelan ini, dan SandFly mengucapkan "Braille input on" atau "Braille input off". Perintah ini tidak memiliki pintasan default; tetapkan di **Pintasan keyboard**.
+**Aktifkan atau nonaktifkan input braille**, di kategori perintah **Pengeditan teks**, mengaktifkan atau menonaktifkan setelan ini, dan SandFly mengucapkan "Input braille aktif" atau "Input braille nonaktif". Perintah ini tidak memiliki pintasan default; tetapkan di **Pintasan keyboard**.
 
 Sel dan kata diucapkan sesuai setelan **Gema keyboard braille**. Lihat [](#typing-keyboard-echo). Input braille berlaku di kolom teks, tidak di kolom angka, telepon, dan tanggal.
 
@@ -449,12 +449,12 @@ Sel dan kata diucapkan sesuai setelan **Gema keyboard braille**. Lihat [](#typin
 
 Dengan Keyboard SandFly, Spasi atau Enter setelah singkatan menggantinya dengan teks yang diwakilinya, dan SandFly mengucapkan teks itu. Tanda baca boleh ada di antaranya: td. lalu Spasi mengetikkan "today. ".
 
-- **Mengetik** > **Keyboard fisik** > **UEB contractions**, nonaktif secara default: kontraksi Unified English Braille, diketik dengan huruf sel-selnya. Ini mencakup wordsign alfabet, seperti b untuk but, c untuk can, dan x untuk it; ch untuk child, sh untuk shall, th untuk this, wh untuk which, ou untuk out, st untuk still, dan en untuk enough; serta shortform, seperti td untuk today, abv untuk above, dan brl untuk braille. Sel kontraksi di dalam shortform diketik sebagai hurufnya: sch untuk such, shd untuk should, themvs untuk themselves. Kontraksi dengan sel yang bukan huruf, seperti titik 5-6 + n untuk -ation, tidak dapat diketik. Shortform bet, ben, dan alt tidak disertakan karena merupakan kata tersendiri.
-- **Mengetik** > **Keyboard fisik** > **Abbreviations** mencantumkan singkatan yang Anda tambahkan. **Add an abbreviation** menambahkan satu: masukkan 1 hingga 32 huruf di **Abbreviation**, dan hingga 500 karakter dalam satu baris di **Text**. Pilih singkatan untuk **Edit** atau **Hapus**. Singkatan Anda didahulukan dari UEB contractions. Agar sebuah kontraksi tidak diperluas, tambahkan kontraksi itu dengan dirinya sendiri sebagai teks, seperti st untuk st.
+- **Mengetik** > **Keyboard fisik** > **Kontraksi UEB**, nonaktif secara default: kontraksi Unified English Braille, diketik dengan huruf sel-selnya. Ini mencakup wordsign alfabet, seperti b untuk but, c untuk can, dan x untuk it; ch untuk child, sh untuk shall, th untuk this, wh untuk which, ou untuk out, st untuk still, dan en untuk enough; serta shortform, seperti td untuk today, abv untuk above, dan brl untuk braille. Sel kontraksi di dalam shortform diketik sebagai hurufnya: sch untuk such, shd untuk should, themvs untuk themselves. Kontraksi dengan sel yang bukan huruf, seperti titik 5-6 + n untuk -ation, tidak dapat diketik. Shortform bet, ben, dan alt tidak disertakan karena merupakan kata tersendiri.
+- **Mengetik** > **Keyboard fisik** > **Singkatan** mencantumkan singkatan yang Anda tambahkan. **Tambahkan singkatan** menambahkan satu: masukkan 1 hingga 32 huruf di **Singkatan**, dan hingga 500 karakter dalam satu baris di **Teks**. Pilih singkatan untuk **Edit** atau **Hapus**. Singkatan Anda didahulukan dari UEB contractions. Agar sebuah kontraksi tidak diperluas, tambahkan kontraksi itu dengan dirinya sendiri sebagai teks, seperti st untuk st.
 
 Singkatan yang diketik dengan huruf kecil diperluas apa adanya. Singkatan yang diketik dengan huruf kapital di awal hanya diperluas di awal kalimat, dengan huruf kapital: B untuk But. Singkatan yang diketik dengan huruf kapital semua, seperti TD, tetap seperti yang diketik. Singkatan hanya diperluas setelah spasi, tanda kutip atau kurung buka, atau di awal teks, sehingga e.g. dan 4th tetap seperti yang diketik. Wordsign dan shortform dapat diikuti 's, 'd, 'll, 're, dan 've: y'll untuk you'll, x's untuk it's.
 
-Untuk membatalkan perluasan, tekan Backspace tepat setelahnya. Singkatan kembali seperti yang diketik, dengan spasinya, dan SandFly mengucapkan "td, expansion undone".
+Untuk membatalkan perluasan, tekan Backspace tepat setelahnya. Singkatan kembali seperti yang diketik, dengan spasinya, dan SandFly mengucapkan "td, perluasan diurungkan".
 
 Dengan **Ucapkan saran** aktif, keyboard mengucapkan teks singkatan saat Anda mengetiknya. **Koreksi otomatis** membiarkan singkatan seperti yang diketik. Singkatan tidak digunakan di kolom sandi, alamat email, alamat web, dan angka, maupun di kolom yang ditandai tanpa saran.
 
@@ -511,11 +511,11 @@ Geseran trackpad mengirim dua tekanan tombol panah atau lebih; di dalam daftar, 
 
 Untuk membatalkan koreksi, tekan Backspace tepat setelahnya. SandFly mengucapkan kata seperti yang Anda ketik, seperti "recieve, koreksi dibatalkan", dan kata itu tidak pernah dikoreksi lagi.
 
-Kata yang Anda ketik dan pilih mendapat peringkat lebih tinggi dalam saran. Kata yang dipelajari ini, serta kata yang koreksinya Anda batalkan, hanya disimpan di ponsel, untuk setiap bahasa. **Hapus kata yang dipelajari** menghapusnya. Tidak ada yang dipelajari di kolom sandi atau di kolom yang menonaktifkan pembelajaran, seperti penjelajahan pribadi.
+Kata yang Anda ketik dan pilih mendapat peringkat lebih tinggi dalam saran. Kata yang dipelajari ini, serta kata yang koreksinya Anda batalkan, hanya disimpan di ponsel, untuk setiap bahasa. **Hapus kata yang dipelajari** menghapusnya setelah Anda mengonfirmasi. Tidak ada yang dipelajari di kolom sandi atau di kolom yang menonaktifkan pembelajaran, seperti penjelajahan pribadi.
 
 **Bahasa daftar kata** mengatur bahasa kata: **Bahasa sistem** (default), atau salah satu dari bahasa Inggris (AS), Inggris (Inggris Raya), Jerman, Spanyol, Prancis, Portugis (Brasil), Portugis (Portugal), Hungaria, Turki, Rusia, Ukraina, dan Arab, masing-masing dicantumkan dengan namanya sendiri, seperti Deutsch. Tanpa daftar kata untuk bahasa sistem, tidak ada yang dikoreksi atau disarankan hingga Anda memilih salah satunya. Koreksi memperhitungkan tombol tata letak keyboard Anda: huruf yang diketik untuk tombol di sebelahnya dikoreksi lebih dulu. Huruf yang diketik tanpa aksennya, seperti fur untuk für, juga dikoreksi.
 
-**Mengetik** > **Spelling** berisi setelan pemeriksa ejaan, yang berlaku untuk keyboard SandFly, proofreading, keyboard braille, dan keyboard tulisan tangan, dengan atau tanpa keyboard fisik. **Spell checker** mengatur apa yang menentukan apakah ejaan kata benar: **Android spell checker** (default), yaitu pemeriksa ejaan yang dipilih di setelan Android, seperti milik Gboard; **Downloaded dictionary**, kamus Hunspell 0,5 hingga 9 MB yang Anda unduh di SandFly; atau **Off**, sehingga hanya daftar kata yang menentukan. Sebagian besar pemeriksa ejaan Android menerima setiap kata yang diketik dengan keyboard lain: milik Gboard hanya memeriksa saat Gboard menjadi keyboard saat ini, dan milik Samsung menerima setiap kata. SandFly memeriksanya dengan kata buatan dan tidak menggunakan pemeriksa seperti itu; daftar kata yang menentukan. **Spell checker language** mengatur bahasa yang diperiksa: **Word list language** (default), atau salah satu bahasa daftar kata, seperti English (UK) di ponsel yang disetel ke English (US). Dengan **Downloaded dictionary**, pilih **Download dictionary**, yang menampilkan bahasa dan ukurannya sebelum diunduh; sebelum itu, ejaan tidak diperiksa. Bersama kamus, diunduh juga model konteks bahasa tersebut, 1 hingga 2 MB, yang mengurutkan koreksi berdasarkan kata sebelumnya, apa pun pemeriksa ejaan yang dipilih. **Delete dictionary** menghapus keduanya. Dengan **Downloaded dictionary**, kamus juga menemukan kata yang salah eja untuk kontrol baca **Proofread**, petunjuk salah ketik, dan menu saran, juga di keyboard braille, dan keyboard tulisan tangan menempatkan kata yang ejaannya benar di urutan pertama di antara hasil bacaannya; jika tidak, semuanya menggunakan pemeriksa ejaan Android atau tidak ada, seperti sebelumnya. Selain itu, tidak ada yang diunduh.
+**Mengetik** > **Ejaan** berisi setelan pemeriksa ejaan, yang berlaku untuk keyboard SandFly, pemeriksaan tata bahasa, keyboard braille, dan keyboard tulisan tangan, dengan atau tanpa keyboard fisik. **Pemeriksa ejaan** mengatur apa yang menentukan apakah ejaan kata benar: **Pemeriksa ejaan Android** (default), yaitu pemeriksa ejaan yang dipilih di setelan Android, seperti milik Gboard; **Kamus yang diunduh**, kamus Hunspell 0,5 hingga 9 MB yang Anda unduh di SandFly; atau **Nonaktif**, sehingga hanya daftar kata yang menentukan. Sebagian besar pemeriksa ejaan Android menerima setiap kata yang diketik dengan keyboard lain: milik Gboard hanya memeriksa saat Gboard menjadi keyboard saat ini, dan milik Samsung menerima setiap kata. SandFly memeriksanya dengan kata buatan dan tidak menggunakan pemeriksa seperti itu; daftar kata yang menentukan. **Bahasa pemeriksa ejaan** mengatur bahasa yang diperiksa: **Bahasa daftar kata** (default), atau salah satu bahasa daftar kata, seperti English (UK) di ponsel yang disetel ke English (US). Dengan **Kamus yang diunduh**, pilih **Unduh kamus**, yang menampilkan bahasa dan ukurannya sebelum diunduh; sebelum itu, ejaan tidak diperiksa. Bersama kamus, diunduh juga model konteks bahasa tersebut, 1 hingga 2 MB, yang mengurutkan koreksi berdasarkan kata sebelumnya, apa pun pemeriksa ejaan yang dipilih. **Hapus kamus** menghapus keduanya. Dengan **Kamus yang diunduh**, kamus juga menemukan kata yang salah eja untuk kontrol baca **Periksa tata bahasa**, petunjuk salah ketik, dan menu saran, juga di keyboard braille, dan keyboard tulisan tangan menempatkan kata yang ejaannya benar di urutan pertama di antara hasil bacaannya; jika tidak, semuanya menggunakan pemeriksa ejaan Android atau tidak ada, seperti sebelumnya. Selain itu, tidak ada yang diunduh.
 
 Koreksi otomatis dan saran kata tidak digunakan di kolom sandi, alamat email, alamat web, dan angka, maupun di kolom yang ditandai tanpa saran.
 

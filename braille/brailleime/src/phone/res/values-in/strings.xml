@@ -260,4 +260,6 @@
     <item quantity="one">%d saran isi otomatis</item>
     <item quantity="other">%d saran isi otomatis</item>
   </plurals>
+  <string name="title_pref_one_dot_at_a_time">Bentuk sel satu titik demi satu titik</string>
+  <string name="one_handed_gestures_title">Gerakan satu tangan</string>
 </resources>

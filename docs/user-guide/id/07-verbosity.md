@@ -121,7 +121,7 @@ Grup **Pengumuman** menentukan apa yang diucapkan SandFly saat terjadi perubahan
 
 #### Pembacaan status {#verbosity-status-readout}
 
-**Panjang respons** > **Pembacaan status** mencantumkan item yang diucapkan perintah **Ucapkan status**, secara berurutan: **Waktu**, **Baterai**, **Wi-Fi**, **Jaringan seluler**, **Dering dan Jangan Ganggu**, **Mode pesawat**, dan **Layar tersembunyi**. Semuanya aktif secara default. Item dalam keadaan normal, seperti pendering saat berdering, dilewati.
+**Panjang respons** > **Pembacaan status** mencantumkan item yang diucapkan perintah **Ucapkan status**, secara berurutan: **Waktu**, **Hari**, **Tanggal**, **Nomor minggu**, **Baterai**, **Wi-Fi**, **Jaringan seluler**, **Jaringan data**, **Dering dan Jangan Ganggu**, **Mode pesawat**, dan **Layar tersembunyi**. **Hari**, **Tanggal**, **Nomor minggu**, dan **Jaringan data** nonaktif secara default; yang lainnya aktif. **Nomor minggu** mengikuti aturan minggu dari bahasa dan wilayah perangkat, seperti minggu ISO di sebagian besar Eropa. **Jaringan data** menyebutkan jaringan yang dipakai Android untuk mengirim data, seperti "Data melalui data seluler" saat Wi-Fi juga terhubung; melalui VPN, jaringan di bawahnya. Item dalam keadaan normal, seperti pendering saat berdering, dilewati.
 
 - Untuk menonaktifkan atau mengaktifkan item, pilih item tersebut.
 - Untuk mengubah urutannya, gunakan tindakan **Pindahkan ke atas** dan **Pindahkan ke bawah** pada item tersebut.

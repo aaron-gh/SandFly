@@ -63,4 +63,68 @@
     <string name="directory_version">Versi <xliff:g id="version" example="2">%1$s</xliff:g></string>
     <string name="directory_installed_version">Versi <xliff:g id="version" example="2">%1$s</xliff:g>, terinstal</string>
     <string name="directory_update_available">Versi <xliff:g id="version" example="3">%1$s</xliff:g> tersedia, versi <xliff:g id="installed" example="2">%2$s</xliff:g> terinstal</string>
+    <string name="directory_reviews">Ulasan</string>
+    <string name="directory_reviews_of">Ulasan <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Ulasan</string>
+    <string name="directory_review_of">Ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Belum ada ulasan</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">diedit <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Dihapus oleh SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Alasan: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Ulasan Anda</string>
+    <string name="directory_review_write">Tulis ulasan</string>
+    <string name="directory_review_write_title">Ulas <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Edit ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Penilaian</string>
+    <string name="directory_review_text">Teks ulasan</string>
+    <string name="directory_review_report_title">Laporkan ulasan dari <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Laporkan tanggapan dari <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Hapus ulasan Anda beserta versi sebelumnya?</string>
+    <string name="directory_response_delete_message">Hapus tanggapan Anda beserta versi sebelumnya?</string>
+    <string name="directory_response_from">Tanggapan dari <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Tanggapan</string>
+    <string name="directory_response_by">Tanggapan dari <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Tanggapi</string>
+    <string name="directory_review_revisions">Riwayat revisi ulasan</string>
+    <string name="directory_response_revisions">Riwayat revisi tanggapan</string>
+    <string name="directory_review_edited_by_sandfly">diedit oleh SandFly</string>
+    <string name="directory_review_edit">Edit ulasan</string>
+    <string name="directory_review_delete">Hapus ulasan</string>
+    <string name="directory_response_edit">Edit tanggapan</string>
+    <string name="directory_response_delete">Hapus tanggapan</string>
+    <string name="directory_response_title">Tanggapan untuk <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Notifikasi ulasan</string>
+    <string name="directory_no_notifications">Tidak ada notifikasi</string>
+    <string name="directory_notification_unread">Belum dibaca</string>
+    <string name="directory_notification_review_new">Ulasan baru untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> diedit</string>
+    <string name="directory_notification_review_deleted">SandFly menghapus ulasan Anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly memulihkan ulasan Anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly mengedit ulasan Anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly menghapus versi sebelumnya dari ulasan Anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Tanggapan untuk ulasan Anda tentang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Tanggapan untuk ulasan Anda tentang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> diedit</string>
+    <string name="directory_notification_response_deleted">SandFly menghapus tanggapan Anda untuk ulasan tentang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly memulihkan tanggapan Anda untuk ulasan tentang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly mengedit tanggapan Anda untuk ulasan tentang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly menghapus versi sebelumnya dari tanggapan Anda untuk ulasan tentang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Unggahan Anda sendiri tidak dapat diulas.</string>
+    <string name="directory_review_error_owner">Hanya pengunggah yang dapat menanggapi.</string>
+    <string name="directory_review_error_removed">SandFly sudah menghapus ini. Ini tidak dapat diubah.</string>
+    <string name="directory_review_error_text">Paling banyak 2000 karakter.</string>
+    <string name="directory_review_error_revisions">Sudah terlalu sering diedit.</string>
+    <string name="directory_review_error_not_found">Tidak ditemukan. Mungkin sudah dihapus.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bintang</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> bintang</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Dinilai <xliff:g id="rating" example="4.5">%1$s</xliff:g> dari 5, <xliff:g id="count" example="1">%2$d</xliff:g> ulasan</item>
+        <item quantity="other">Dinilai <xliff:g id="rating" example="4.5">%1$s</xliff:g> dari 5, <xliff:g id="count" example="12">%2$d</xliff:g> ulasan</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> notifikasi ulasan baru</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> notifikasi ulasan baru</item>
+    </plurals>
 </resources>

@@ -156,7 +156,7 @@ Saat aplikasi menandai teks dengan bahasa lain, SandFly mengganti suara ke bahas
 
 Jika pergantian dinonaktifkan, SandFly membaca teks dengan suara yang sedang digunakan tanpa jeda di sekitarnya.
 
-Dengan **Ganti bahasa secara otomatis** aktif, SandFly juga mendeteksi bahasa teks yang tidak ditandai aplikasi berdasarkan aksaranya, seperti huruf Arab atau Yunani dalam teks bahasa Inggris, serta berdasarkan huruf yang hanya digunakan oleh salah satu bahasa Anda. **Kenali bahasa dari kata** menggunakan pengenalan bahasa di perangkat dari layanan Google Play untuk potongan teks yang berisi sedikitnya 12 huruf.
+Dengan **Ganti bahasa secara otomatis** aktif, SandFly juga mendeteksi bahasa teks yang tidak ditandai aplikasi berdasarkan aksaranya, seperti huruf Arab atau Yunani dalam teks bahasa Inggris, serta berdasarkan huruf yang hanya digunakan oleh salah satu bahasa Anda. **Kenali bahasa dari kata** menggunakan pengenalan bahasa di perangkat untuk potongan teks yang berisi sedikitnya 12 huruf.
 
 Perintah **Ganti bahasa secara otomatis** dan **Kenali bahasa dari kata**, di grup perintah **Ucapan**, mengaktifkan atau menonaktifkan setelan ini.
 
@@ -188,7 +188,7 @@ Grup **Pengucapan** berisi:
 - **Ucapkan huruf secara fonetik saat mengetik**: untuk tombol keyboard dan huruf yang Anda ketik atau hapus.
 - **Kirim teks panjang per kalimat**: untuk mesin ucapan yang lambat berhenti, seperti Gryphon, agar geseran langsung menghentikan pembacaan teks panjang. Banyak mesin memberi jeda lebih lama di antara kalimat yang dikirim terpisah, jadi biarkan nonaktif jika mesin Anda berhenti dengan cepat. Nonaktif secara default.
 - **Baca pemisah baris sebagai spasi**: membaca teks tanpa jeda pada pergantian barisnya. Nonaktif secara default.
-- **Kamus ucapan** dan **Kamus simbol**: lihat [](#speech-dictionary).
+- **Gunakan kamus ucapan**, **Kamus ucapan**, dan **Kamus simbol**: lihat [](#speech-dictionary).
 
 Kedua setelan huruf fonetik masing-masing memiliki empat pilihan:
 
@@ -214,6 +214,8 @@ Pilih sebuah entri untuk **Edit**, **Pilih aplikasi**, dan **Hapus**. **Pilih ap
 **Impor dari file** dan **Ekspor ke file** memuat dan menyimpan entri sebagai file. Lihat [](#api-item-files).
 
 Kamus braille, untuk penampil braille, ada di setelan braille. Lihat [](#braille).
+
+Untuk mengucapkan teks tanpa entri kamus, misalnya untuk mendengar cara mesin ucapan melafalkan sebuah kata, nonaktifkan **Ucapan** > **Gunakan kamus ucapan**. Entri tetap disimpan. Perintah **Aktifkan atau nonaktifkan kamus ucapan**, di kategori **Ucapan**, mengaktifkan atau menonaktifkan setelan ini dan mengucapkan "Kamus ucapan aktif" atau "Kamus ucapan nonaktif". Kamus simbol tetap berlaku selama kamus ucapan nonaktif.
 
 #### Kamus simbol {#speech-symbol-dictionary}
 
@@ -258,7 +260,7 @@ Saat aplikasi lain merekam dari mikrofon dan selama panggilan berlangsung, SandF
 Perintah **Histori ucapan**, di grup perintah **Membaca**, membuka daftar 100 teks terakhir yang diucapkan SandFly, dimulai dari yang terbaru.
 
 - Pilih sebuah teks untuk **Salin**, dan untuk **Tampilkan semua** jika teks dipendekkan dalam daftar.
-- **Hapus histori**, di bagian akhir daftar, menghapus semua teks.
+- **Hapus histori**, di bagian akhir daftar, menghapus semua teks, setelah Anda mengonfirmasi jika teksnya lebih dari satu.
 
 Histori hanya disimpan di memori, tidak pernah disimpan ke penyimpanan atau dicatat dalam log, dan dihapus saat SandFly dinonaktifkan. Histori tidak menyertakan ucapan saat kolom sandi sedang difokuskan atau ucapan saat daftar histori sedang terbuka. Setiap teks disimpan hingga 2.000 karakter.
 

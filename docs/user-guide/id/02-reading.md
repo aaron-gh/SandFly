@@ -106,6 +106,7 @@ Kontrol pembacaan berikut berpindah ke item berikutnya atau sebelumnya dari satu
 - **Jendela**: jendela lain di layar, seperti kontrol volume atau bilah navigasi. Tidak ada dalam daftar secara default.
 - **Penampung**: keluar dari penampung saat ini ke penampung berikutnya atau sebelumnya. Penampung mencakup daftar, kisi, tampilan gulir, bilah alat, bilah tab, bilah navigasi, bilah penelusuran, dan panel. Bilah di dalam bilah, seperti bilah penelusuran di dalam bilah alat, dihitung sebagai satu. Mundur memindahkan fokus ke awal penampung sebelumnya, kecuali di halaman web. Tidak ada dalam daftar secara default.
 - **Navigasi vertikal**: item di bawah atau di atas. Lihat [](#reading-vertical).
+- **Penanda tempat**: item yang Anda tandai di layar. Lihat [](#reading-place-markers). Tidak ada di daftar secara default.
 - **Penelusuran layar**: hasil dari penelusuran layar terakhir. Lihat [](#reading-search).
 - **Gulir**: menggulir daftar maju saat Anda menggeser ke bawah dan mundur saat Anda menggeser ke atas. Jika daftar tidak merespons pengguliran, SandFly mengirim geseran ke daftar tersebut. Tidak ada dalam daftar secara default.
 
@@ -155,6 +156,8 @@ Saat item berikutnya berada di luar layar, geseran ke kanan dan ke kiri mengguli
 - Untuk menggulir aplikasi secara langsung, seret dua jari di layar, seperti saat Anda menyeret satu jari tanpa SandFly.
 
 Di tata letak gerakan default, geseran dua jari diteruskan ke aplikasi, lalu aplikasi menggulir isinya. Jika **Gerakan** > **SandFly menangani geser dua jari** aktif, seperti pada tata letak gerakan VoiceOver, geseran dua jari menjalankan perintah sebagai gantinya: secara default **Gulir ke atas**, **Gulir ke bawah**, **Gulir ke kiri**, dan **Gulir ke kanan**, yang menggerakkan konten searah geseran. Jika tidak ada item di layar yang dapat digulir ke samping, **Gulir ke kiri** dan **Gulir ke kanan** mengirim geseran satu jari ke pager di sekitar item yang difokuskan, seperti tab folder di Solid Explorer. Keempat perintah ini memerlukan Android 11 atau yang lebih baru, dan tidak tersedia di jam tangan.
+
+Di tampilan PDF yang tidak menyediakan tindakan gulir, seperti penampil PDF Google Drive dan aplikasi lain yang memakai pustaka penampil PDF Android, **Gulir maju**, **Gulir mundur**, **Gulir ke atas**, **Gulir ke bawah**, **Gulir ke kiri**, dan **Gulir ke kanan** mengirim geseran satu jari di atas tampilan PDF: ke atas untuk **Gulir maju** dan **Gulir ke atas**, ke bawah untuk **Gulir mundur** dan **Gulir ke bawah**, serta ke kiri atau ke kanan untuk **Gulir ke kiri** dan **Gulir ke kanan**. Geseran melintasi sebagian besar tampilan, sehingga dokumen bergeser hampir satu layar. Memerlukan Android 13 atau yang lebih baru.
 
 Jika tidak ada yang dapat digulir ke arah tersebut di layar, seperti di akhir daftar, **Gulir maju**, **Gulir mundur**, dan keempat perintah ini memutar suara **Tindakan selesai atau sudah di akhir**. Di bagian atas daftar, **Gulir mundur** dan **Gulir ke bawah** menarik daftar ke bawah sebagai gantinya, tanpa suara. Dari penampil braille, **Gulir maju** dan **Gulir mundur** memutar suara **Perintah braille gagal** sebagai gantinya.
 
@@ -208,6 +211,48 @@ Apakah SandFly membacakan nomor baris dan kolom serta header kolom bersama setia
 Kontrol pembacaan **Navigasi vertikal** berpindah ke item di bawah saat Anda menggeser ke bawah dan ke item di atas saat Anda menggeser ke atas. Kontrol ini melewati item lain pada baris yang sama, seperti tombol di samping judul video atau nama file, dan tetap berada pada kolom item yang difokuskan: dari sebuah tombol pada papan tombol angka, fokus pindah ke tombol tepat di bawah atau di atasnya. Di dalam daftar, fokus tetap berada di dalam daftar. Jika tidak ada baris di bawah atau di atas di layar, SandFly menggulir daftar satu halaman. Di ujung daftar, atau di luar daftar, fokus pindah ke item di bawah atau di atas di layar, dan memutar suara ujung jika tidak ada lagi.
 
 Perintah **Pindah ke item di bawah** dan **Pindah ke item di atas** melakukan perpindahan yang sama dari gerakan atau pintasan keyboard, tanpa kontrol pembacaan. **Pindah ke item di sebelah kiri** dan **Pindah ke item di sebelah kanan** pindah ke item terdekat di layar ke arah tersebut. Tidak satu pun memiliki gerakan secara default.
+
+#### Penanda tempat {#reading-place-markers}
+
+Penanda tempat menandai item di layar yang ingin Anda datangi lagi, seperti judul di halaman web, kolom pesan di chat, atau satu pesan. Setiap layar aplikasi memiliki penandanya sendiri, bernomor 1 sampai 10. Layar adalah activity aplikasi, sehingga di beberapa aplikasi, seperti WhatsApp, semua chat berbagi satu set berisi 10 penanda. Di halaman web dalam browser, setiap halaman memiliki penandanya sendiri.
+
+Perintahnya ada di kategori **Penanda tempat**. Secara default, tidak ada yang memiliki gerakan atau pintasan keyboard.
+
+- **Pasang penanda** menandai item yang difokuskan dengan nomor pertama yang masih kosong. Jika ke-10 nomor sudah terpakai, perintah ini memindahkan penanda yang paling lama tidak Anda gunakan dan mengucapkan item yang sebelumnya ditandainya. Pada item yang sudah memiliki penanda, perintah ini mengucapkan nomornya.
+- **Pasang penanda 1** sampai **Pasang penanda 10** menandai item yang difokuskan dengan nomor itu. Penanda yang sebelumnya memiliki nomor itu pindah ke item ini, dan item yang sebelumnya memiliki penanda lain mendapat nomor baru.
+- **Menuju penanda 1** sampai **Menuju penanda 10** berpindah ke penanda dengan nomor itu.
+- **Penanda berikutnya** dan **Penanda sebelumnya** berpindah ke penanda berikutnya atau sebelumnya di layar. Di dalam daftar, keduanya menggulir ke penanda yang lebih ke bawah atau ke atas jika daftar memberi nomor pada barisnya.
+- **Kembali dari penanda** kembali ke item tempat Anda berada sebelum melompat ke penanda. Lihat [](#reading-place-markers-return).
+- **Hapus penanda** menghapus penanda item yang difokuskan, dan **Hapus semua penanda di layar ini** menghapus semua penanda di layar itu.
+- **Kelola penanda tempat** mencantumkan penanda di setiap layar, untuk menghapusnya. Lihat [](#reading-place-markers-manage).
+
+Kontrol pembacaan **Penanda tempat** berpindah ke penanda berikutnya saat Anda menggeser ke bawah dan ke penanda sebelumnya saat menggeser ke atas, sesuai urutan di layar, dan memutar suara akhir jika tidak ada penanda lain. Aktifkan kontrol ini di **Kontrol pembacaan**.
+
+Penanda tetap tersimpan saat aplikasi atau ponsel dimulai ulang. SandFly menemukan kembali item sebuah penanda dari posisinya di layar dan teksnya, sehingga penanda tetap ditemukan setelah layar berputar atau ponsel dibuka lipatannya, dan setelah halaman web dimuat ulang, selama item itu dan item di sekitarnya masih sama. Jika item berada di dalam daftar dan tidak ada di layar, SandFly menggulir daftar ke item itu. Daftar yang dapat melompat ke sebuah baris akan melompat ke baris tempat item itu berada. Jika tidak, SandFly menggulir satu halaman setiap kali, sambil memutar suara pelan untuk setiap halaman, paling jauh 10 halaman dari posisi awal daftar: ke arah baris item jika daftar memberi nomor pada barisnya, dan ke atas lalu ke bawah jika tidak. SandFly tidak menggulir per halaman menuju baris yang lebih dari 10 halaman jauhnya, dan sama sekali tidak menggulir untuk baris yang melewati akhir daftar. Sentuh layar atau tekan tombol untuk berhenti. Jika item tidak ada, SandFly mengucapkan bahwa penanda tidak ditemukan, mengembalikan daftar ke posisi semula, dan membiarkan penanda serta fokus seperti sebelumnya. Fokus hanya berpindah ke item yang cocok dengan satu node: pesan dengan teks yang sama di chat lain tidak dianggap sebagai pesan yang ditandai, dan jika dua item sama-sama cocok, tidak ada yang difokuskan.
+
+Penanda menyimpan teks item yang ditandainya, tetapi tidak menyimpan apa yang diketik di kolom teks atau apa pun dari kolom sandi. Penanda tidak disertakan dalam cadangan setelan atau profil setelan, dan tidak dapat digunakan saat ponsel terkunci. Tepat setelah SandFly dimulai, layar sebuah aplikasi baru dikenali setelah aplikasi berganti jendela, dan di browser, sebuah halaman baru dikenali saat bilah alamat menampilkan alamatnya. Sampai saat itu, SandFly mengucapkan **Layar tidak dikenali** saat Anda memasang atau menghapus penanda.
+
+#### Mengelola penanda tempat {#reading-place-markers-manage}
+
+**Penanda tempat**, di setelan SandFly, mencantumkan layar yang memiliki penanda. Perintah **Kelola penanda tempat**, di kategori **Penanda tempat**, membuka daftar yang sama dengan layar tempat perintah dijalankan di urutan pertama, dengan nama **Layar ini**. Layar lainnya menyusul, dimulai dari yang paling baru digunakan. Setiap layar menampilkan nama aplikasinya, nama layarnya, dan jumlah penandanya. Nama layar adalah judul jendelanya, atau judul halaman di browser, saat penanda terakhir kali dipasang di layar itu. Jika tidak ada judul, namanya adalah nama layar aplikasi, seperti **Conversation**, atau **Halaman** di browser.
+
+- Ketuk dua kali sebuah layar untuk mencantumkan penandanya, dengan nomor dan teks setiap penanda. Penanda pada item tanpa teks menampilkan perannya, seperti **Tombol**.
+- Ketuk dua kali sebuah penanda lalu pilih **Hapus penanda** untuk menghapusnya. **Hapus penanda** juga ada di **Tindakan** setiap penanda.
+- **Hapus semua penanda di layar ini** menghapus penanda sebuah layar, setelah Anda mengonfirmasi jika penandanya lebih dari satu. Perintah ini ada di akhir daftar penanda layar itu dan di **Tindakan** setiap layar dalam daftar.
+- **Hapus semua penanda**, di akhir daftar, menghapus penanda di setiap layar setelah Anda mengonfirmasi.
+
+Daftar ini tidak dapat dibuka saat ponsel terkunci.
+
+#### Kembali dari penanda {#reading-place-markers-return}
+
+**Kembali dari penanda**, di kategori **Penanda tempat**, kembali ke item tempat Anda berada saat melompat ke penanda dengan **Menuju penanda**, **Penanda berikutnya**, **Penanda sebelumnya**, atau kontrol pembacaan **Penanda tempat**: posisi untuk kembali.
+
+- Melompat lagi dari penanda ke penanda lain tetap menyimpan posisi untuk kembali, sehingga **Kembali dari penanda** membawa Anda kembali ke tempat Anda memulai.
+- Kembali membuat item yang Anda tinggalkan menjadi posisi untuk kembali, sehingga menjalankan perintah itu lagi membawa Anda kembali ke penanda.
+- Hanya ada satu posisi untuk kembali, di layar tempat lompatan terakhir. Di layar lain, SandFly mengucapkan **Tidak ada posisi untuk kembali di layar ini**.
+- SandFly menemukan posisi untuk kembali seperti menemukan penanda, dengan menggulir daftar ke posisi itu. Jika posisi itu tidak ada, SandFly mengucapkan **Posisi untuk kembali tidak ditemukan** dan membiarkan fokus di tempatnya.
+
+Posisi untuk kembali tidak disimpan, dan dilupakan saat SandFly dimatikan.
 
 ### Fokus saat layar berubah {#reading-screen-changes}
 

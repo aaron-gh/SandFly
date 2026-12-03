@@ -118,9 +118,9 @@ Tema suara adalah sekumpulan suara dan getaran yang menggantikan bawaan SandFly.
 **Suara dan getaran** > **Tema suara** memiliki bagian berikut:
 
 - **Buat tema baru**: membuat tema baru. Lihat [](#sound-themes-create).
-- **Tema terinstal**: setiap tema yang terinstal. Tema yang sedang dipakai menampilkan "Digunakan" pada ringkasannya.
-- **Setelan** diikuti nama tema yang sedang digunakan: setelan suara kontrol dan daftar suara tema tersebut. Lihat [](#sound-control-sounds) dan [](#sound-themes-replace).
-- **Instal tema**: **Dari file**, **Dari tautan**, dan **Dari sebuah sumber**. Lihat [](#sound-themes-install).
+- **Tema terinstal**: setiap tema yang terinstal. Tema yang sedang dipakai menampilkan "Digunakan" pada ringkasannya. Pilih sebuah tema untuk membuka setelannya. Lihat [](#sound-themes-manage).
+- **Instal tema**: **Dari file**, **Dari tautan**, **Direktori SandFly**, dan **Dari sebuah sumber**. Lihat [](#sound-themes-install).
+- **Pembaruan**: **Perbarui tema suara secara otomatis**, **Periksa pembaruan**, dan pembaruan yang menunggu. Lihat [](#sound-themes-updates).
 
 #### Menginstal tema suara {#sound-themes-install}
 
@@ -128,6 +128,7 @@ File tema berbentuk file ZIP. Untuk menginstalnya, gunakan salah satu cara berik
 
 - **Dari file**: pilih file tema melalui pemilih file sistem.
 - **Dari tautan**: masukkan atau tempel tautan ke file tema, atau ke repositori GitHub yang berisi tema, lalu pilih **Instal**. Tautan harus diawali `https`.
+- **Direktori SandFly**: tema yang diunggah pengguna SandFly. Pilih sebuah tema, lalu **Instal**, **Ulasan** (lihat [](#scripts-directory-reviews)), atau **Laporkan** untuk mengirim alasan ke developer SandFly. **Telusuri** mencari tema menurut nama, penulis, pengunggah, atau deskripsi. Masuk ke akun, unggahan, **Unggahan Anda**, dan **Notifikasi ulasan** bekerja seperti pada skrip; lihat [](#scripts-directory).
 - **Dari sebuah sumber**: daftar repositori di GitHub, GitLab, Codeberg, Gitea, atau Bitbucket. Pilih **Tambahkan sumber** dan masukkan alamat repositori, seperti `github.com/owner/repository`. Pilih sumber untuk melihat daftar file temanya, lalu pilih file tema untuk menginstalnya. Daftar ini diawali dengan repositori tema SandFly. **Hapus sumber** menghapus sumber dari daftar. Tema yang sudah diinstal dari sumber itu tetap terinstal.
 - Buka file tema dengan SandFly dari pengelola file atau unduhan browser, atau bagikan file tema atau tautan ke SandFly dari aplikasi lain, lalu pilih **Instal tema suara**.
 
@@ -138,12 +139,17 @@ Catatan: Jam tangan tidak memiliki pemilih file. Di jam tangan, instal tema mela
 #### Memilih dan mengelola tema {#sound-themes-manage}
 
 1. Buka **Suara dan getaran** > **Tema suara**.
-2. Di bawah **Tema terinstal**, pilih sebuah tema.
-3. Pilih salah satu opsi berikut:
-   - **Gunakan tema ini**: beralih ke tema tersebut beserta setelan suara kontrolnya sendiri.
+2. Di bawah **Tema terinstal**, pilih sebuah tema. Setelannya terbuka:
+   - **Gunakan tema ini**: beralih ke tema tersebut beserta setelan suara kontrolnya sendiri. Tidak ditampilkan untuk tema yang sedang digunakan.
+   - **Suara dan getaran kontrol**, **Audio 3D**, dan **Tetap ucapkan jenis kontrol**: setelan suara kontrol tema tersebut. Lihat [](#sound-control-sounds).
+   - **Suara**: suara-suara tema tersebut. Lihat [](#sound-themes-replace).
    - **Tentang tema ini**: menampilkan penulis, deskripsi, jumlah suara dan getaran, lisensi, dan situs web.
    - **Simpan sebagai file tema**: menyimpan tema sebagai file ZIP yang dapat Anda bagikan.
+   - **Tetapkan versi**: menetapkan versi di `theme.json` tema, seperti `1.2`.
+   - **Unggah ke direktori SandFly**: mengunggah tema. Tema tanpa versi meminta versi lebih dulu. Tema dikenali dari namanya: akun pertama yang mengunggah sebuah nama menjadi pemiliknya, dan setiap unggahan memerlukan versi yang lebih tinggi. Tema dengan suara yang sama dengan tema yang sudah ada di direktori ditolak, walaupun namanya berbeda.
    - **Hapus**: menghapus tema. Tidak tersedia untuk tema **SandFly**.
+
+Setelan dan suara tema yang tidak sedang digunakan dapat diubah dan didengarkan contohnya; tema yang sedang digunakan tetap digunakan. Menu tindakan setiap tema di daftar memiliki **Gunakan tema ini**, **Suara**, **Simpan sebagai file tema**, dan **Hapus**.
 
 #### Memperbarui tema suara {#sound-themes-updates}
 
@@ -153,10 +159,10 @@ Jika **Perbarui tema suara secara otomatis** aktif, SandFly menginstal versi yan
 
 #### Mengganti satu suara {#sound-themes-replace}
 
-Anda dapat mengganti suara mana pun dari tema yang sedang digunakan dengan file suara lain. Untuk mengganti suara tanpa menginstal tema, gunakan tema **SandFly**.
+Anda dapat mengganti suara mana pun dari sebuah tema dengan file suara lain. Untuk mengganti suara tanpa menginstal tema, gunakan tema **SandFly**.
 
 1. Buka **Suara dan getaran** > **Tema suara**.
-2. Di bawah setelan tema yang sedang digunakan, pilih **Suara**.
+2. Pilih sebuah tema, lalu **Suara**.
 3. Pilih sebuah suara. Judul dialog menampilkan nama suara dan nama filenya, seperti "Klik (tick)".
 4. Pilih salah satu opsi berikut:
    - **Pilih file suara**: membuka pemilih file. Ukuran file suara maksimal 5 MB, dalam format WAV, OGG, MP3, atau FLAC.
@@ -211,9 +217,9 @@ Saat suara kontrol aktif, memfokuskan sebuah kontrol akan memutar suara dan geta
 Untuk mengaktifkan suara kontrol:
 
 1. Buka **Suara dan getaran** > **Tema suara**.
-2. Di bawah setelan tema yang sedang digunakan, aktifkan **Suara dan getaran kontrol**. Setelan ini nonaktif secara default.
+2. Pilih tema yang sedang digunakan, lalu aktifkan **Suara dan getaran kontrol**. Setelan ini nonaktif secara default.
 
-Setelan di bawah tema yang sedang digunakan:
+Setelan setiap tema:
 
 - **Suara dan getaran kontrol**: memutar suara dan getaran kontrol.
 - **Audio 3D**: kapan suara kontrol diputar sesuai posisi kontrol di layar. Lihat [](#sound-3d-audio).

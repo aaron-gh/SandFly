@@ -168,4 +168,9 @@
   <string name="bk_gesture_previous_field_suggestion">Saran isi otomatis sebelumnya</string>
   <string name="bk_gesture_next_field_suggestion">Saran isi otomatis berikutnya</string>
   <string name="bk_gesture_choose_field_suggestion">Pilih saran isi otomatis</string>
+  <string name="slate_and_stylus">Mode reglet dan stilus</string>
+  <string name="slate_and_stylus_detail">Pegang perangkat tegak menghadap Anda, titik 4 5 6 di kiri dan 1 2 3 di kanan (mode reglet dan stilus)</string>
+  <string name="reverse_slate_and_stylus">Mode reglet dan stilus terbalik</string>
+  <string name="reverse_slate_and_stylus_detail">Pegang perangkat tegak menghadap Anda, titik 1 2 3 di kiri dan 4 5 6 di kanan (mode reglet dan stilus terbalik)</string>
+  <string name="braille_cell_no_dots">Tidak ada titik</string>
 </resources>

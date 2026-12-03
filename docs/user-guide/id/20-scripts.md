@@ -56,20 +56,40 @@ Pilih sebuah sumber untuk melihat daftar skripnya. Pilih skrip untuk mengunduhny
 
 #### Direktori SandFly {#scripts-directory}
 
-Direktori SandFly menyimpan skrip, tema suara, dan item SandFly seperti makro yang diunggah pengguna SandFly; untuk item, lihat [](#profiles-item-directory). **Skrip** > **Direktori SandFly** mencantumkan skripnya menurut nama, dengan versinya, apakah SandFly menandatanganinya, siapa yang mengunggahnya, dan deskripsinya. **Telusuri** mencari skrip menurut nama, penulis, pengunggah, atau deskripsi; **Tampilkan lainnya** memuat 50 skrip berikutnya.
+Direktori SandFly menyimpan skrip, tema suara, dan item SandFly seperti makro yang diunggah pengguna SandFly; untuk item, lihat [](#profiles-item-directory). **Skrip** > **Direktori SandFly** mencantumkan skripnya menurut nama, dengan versinya, apakah SandFly menandatanganinya, siapa yang mengunggahnya, penilaiannya, dan deskripsinya. **Telusuri** mencari skrip menurut nama, penulis, pengunggah, atau deskripsi; **Tampilkan lainnya** memuat 50 skrip berikutnya.
 
 Pilih sebuah skrip, lalu:
 
-- **Instal**: mendownload skrip dan membuka dialog instal.
+- **Instal**: mengunduh skrip dan membuka dialog instal.
+- **Ulasan**: mencantumkan ulasannya; lihat [](#scripts-directory-reviews).
 - **Laporkan**: mengirim alasan ke developer SandFly, seperti malware atau konten yang tidak pantas ada di direktori.
 
 Untuk mengunggah skrip, buka halamannya di **Skrip** lalu pilih **Unggah ke direktori SandFly**. Unggahan memerlukan akun SandFly; jika belum ada akun yang masuk, SandFly meminta Anda masuk lebih dulu. Lihat [](#sandfly-account).
 
 Skrip dikenali dari `id` di manifesnya. Akun pertama yang mengunggah sebuah `id` menjadi pemiliknya; hanya akun itu yang dapat mengunggah versi yang lebih baru. Setiap unggahan memerlukan `version` yang lebih tinggi dari versi-versi sebelumnya. Unggahan yang sama dengan skrip yang sudah ada di direktori ditolak, walaupun dengan `id` atau nama yang berbeda.
 
-Di bawah **Unggahan**, **Akun SandFly** digunakan untuk masuk, mengubah nama yang ditampilkan pada unggahan, atau keluar. **Unggahan Anda** mencantumkan apa yang Anda unggah, beserta jumlah unduhannya; pilih salah satunya untuk menghapusnya dari direktori. Salinan yang terinstal tetap terinstal.
+Di bawah **Unggahan**, **Akun SandFly** digunakan untuk masuk, mengubah nama yang ditampilkan pada unggahan, atau keluar. **Unggahan Anda** mencantumkan apa yang Anda unggah, beserta jumlah unduhan dan penilaiannya; pilih salah satunya, lalu **Ulasan** untuk membaca ulasannya, atau **Hapus** untuk menghapusnya dari direktori. Salinan yang terinstal tetap terinstal. **Notifikasi ulasan** mencantumkan notifikasi untuk akun yang sedang masuk; lihat [](#scripts-directory-reviews).
 
 Developer SandFly dapat menandatangani skrip di direktori, menghapus unggahan, dan memblokir akun agar tidak dapat mengunggah. Akun yang diblokir tetap dapat dipakai untuk Settings sync. Versi baru sebuah skrip belum ditandatangani sampai developer SandFly menandatanganinya. Lihat [](#scripts-updates).
+
+#### Ulasan di direktori SandFly {#scripts-directory-reviews}
+
+Setiap skrip, tema suara, dan item di direktori SandFly dapat dinilai dari 1 sampai 5 bintang dan diulas. Daftar menampilkan penilaian rata-rata dan jumlah ulasan setiap unggahan. **Ulasan** mencantumkan ulasan sebuah unggahan, dimulai dari yang terbaru, masing-masing dengan penilaian, penulis, tanggal, versi yang diulas, dan tanggapan pengunggah.
+
+- **Tulis ulasan**: pilih **Penilaian** dan masukkan **Teks ulasan**, yang boleh kosong. Ulasan memerlukan akun SandFly; satu ulasan untuk setiap akun dan unggahan. Unggahan Anda sendiri tidak dapat diulas. Setelah ditulis, **Ulasan Anda** dicantumkan paling atas.
+- Pilih sebuah ulasan untuk membukanya. Pilih ulasan itu lagi untuk **Edit ulasan** dan **Hapus ulasan** (ulasan Anda sendiri), **Tanggapi** (pengunggah item), atau **Laporkan**. Di bawah **Tanggapan**, pengunggah mengedit atau menghapus tanggapannya, dan orang lain melaporkannya.
+- Setiap pengeditan disimpan. **Riwayat revisi ulasan** dan **Riwayat revisi tanggapan** mencantumkan setiap versi ulasan atau tanggapan, dengan tanggal dan penilaiannya; versi yang ditulis developer SandFly bertanda **diedit oleh SandFly**.
+- Menghapus ulasan atau tanggapan Anda juga menghapus versi sebelumnya. Tanggapan pada ulasan yang dihapus ikut terhapus.
+
+Developer SandFly dapat mengedit dan menghapus ulasan dan tanggapan, serta menghapus versi sebelumnya. Ulasan atau tanggapan yang dihapus SandFly ditampilkan kepada penulisnya sebagai **Dihapus oleh SandFly** beserta alasannya, dan tidak dapat diedit atau ditulis lagi.
+
+**Notifikasi ulasan**, di bawah **Unggahan**, mencantumkan:
+
+- ulasan baru dan yang diedit untuk unggahan Anda;
+- tanggapan baru dan yang diedit untuk ulasan Anda;
+- perubahan yang dibuat developer SandFly pada ulasan dan tanggapan Anda, beserta alasannya.
+
+Pilih sebuah notifikasi untuk membuka ulasannya. Selama SandFly aktif dan ada akun yang masuk, SandFly memeriksa notifikasi baru setiap jam dan menampilkan masing-masing sebagai notifikasi Android di saluran **Direktori SandFly**; lebih dari 5 sekaligus ditampilkan sebagai satu notifikasi. Notifikasi dari sebelum akun masuk di ponsel ini tetap dicantumkan, tetapi tidak ditampilkan. Membuka **Notifikasi ulasan** menandainya sudah dibaca.
 
 #### Meninjau skrip sebelum menginstal {#scripts-install-dialog}
 
@@ -110,7 +130,7 @@ Buka **Skrip** lalu pilih skripnya. Halamannya berisi:
 - **Perintah**: perintah milik skrip beserta gerakan dan tombolnya. Lihat [](#scripts-commands).
 - **Jalankan lebih awal** dan **Jalankan lebih akhir**: urutan skrip yang mengubah ucapan yang sama. Skrip aplikasi selalu dijalankan lebih dulu.
 - **Log**: output dan error skrip sejak SandFly mulai berjalan. Lihat [](#scripts-log).
-- **Hapus data tersimpan**: menghapus data yang disimpan oleh skrip.
+- **Hapus data tersimpan**: menghapus data yang disimpan oleh skrip, setelah Anda mengonfirmasi.
 - **Hapus**: menghapus skrip beserta kode, data, dan setelannya setelah Anda mengonfirmasi.
 
 #### Melihat dan mengedit kode skrip {#scripts-code}

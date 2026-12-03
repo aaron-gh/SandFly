@@ -217,6 +217,8 @@ Saat pertama kali SandFly dimulai, dialog **Pilih gerakan** terbuka agar Anda da
 
 Setiap gerakan ini memberi tambahan 3 detik. Gerakan lain mengakhiri Tugas cepat dan menjalankan perintahnya sendiri. Saat waktunya habis, ponsel bergetar. Di tata letak BlackBerry, Tugas cepat adalah geser ke bawah lalu ke kanan. Di tata letak lain, tetapkan gerakannya di layar **Gerakan**. Perintah ini ada di bawah **SandFly** pada layar **Perintah**.
 
+**Gerakan** > **Tugas Cepat** mencantumkan gerakan dalam kategori di layar **Gerakan**, kecuali ketuk belakang, guncang, dan gerakan sidik jari. Geseran dua jari dan gerakan **Gerakan berbentuk sudut dengan 2 jari** tetap dicantumkan walaupun **SandFly menangani geser dua jari** nonaktif. Aktifkan sebuah gerakan untuk memilih perintahnya di Tugas Cepat. **Tidak ada di Tugas Cepat**, di bagian atas daftar, mengeluarkan gerakan dari Tugas Cepat. **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun selama Tugas Cepat aktif. **Reset Tugas Cepat** mengembalikan gerakan default. Untuk memilih gerakan Tugas Cepat dari satu perintah, gunakan grup **Tugas Cepat** pada perintah itu di layar **Perintah**; lihat [](#commands-assign). Selama Tugas Cepat dengan geseran dua jari atau gerakan berbentuk sudut dengan 2 jari aktif, SandFly menangani geseran dua jari, walaupun **SandFly menangani geser dua jari** nonaktif; geseran dua jari yang bukan bagian dari Tugas Cepat akan mengakhirinya, seperti gerakan lain. Lihat [](#gestures-two-finger-swipes).
+
 #### Tangani geseran dua jari di SandFly {#gestures-two-finger-swipes}
 
 Saat **SandFly menangani geser dua jari** nonaktif, geseran dua jari diteruskan ke aplikasi, yang menggunakannya untuk menggulir, dan keempat geseran dua jari di layar **Gerakan** menampilkan "tidak dapat disesuaikan". Saat aktif, geseran dua jari menjalankan perintah yang ditetapkan padanya, dan gerakan **Gerakan berbentuk sudut dengan 2 jari** tersedia. Di layar kunci dan layar utama, gerakan untuk **Gulir ke atas** mengirim geseran ke atas sebagai gantinya, yang membuka kunci ponsel atau menampilkan PIN, pola, atau sandi, atau membuka daftar aplikasi. Setelan ini memerlukan Android 11 atau yang lebih baru.
@@ -277,7 +279,7 @@ Untuk menambahkan gerakan bagi suatu aplikasi:
 3. Di bawah **Gerakan**, pilih **Tambahkan gerakan**. Daftar menampilkan setiap gerakan beserta perintahnya.
 4. Pilih gerakan, lalu kategori perintah, lalu perintahnya. **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun di aplikasi tersebut.
 
-Setiap gerakan pada layar aplikasi menampilkan perintahnya di aplikasi itu. Aktifkan untuk memilih **Pilih perintah** dan **Hapus**. Di bawah **Pintasan keyboard**, **Tambahkan pintasan keyboard** merekam tombol untuk aplikasi tersebut dengan cara yang sama. Lihat [](#keyboards). **Hapus aplikasi** menghapus semua gerakan dan pintasan keyboard untuk aplikasi tersebut.
+Setiap gerakan pada layar aplikasi menampilkan perintahnya di aplikasi itu. Aktifkan untuk memilih **Pilih perintah** dan **Hapus**. Di bawah **Pintasan keyboard**, **Tambahkan pintasan keyboard** merekam tombol untuk aplikasi tersebut dengan cara yang sama. Lihat [](#keyboards). **Hapus aplikasi** menghapus semua gerakan dan pintasan keyboard untuk aplikasi tersebut, setelah Anda mengonfirmasi jika jumlahnya lebih dari satu.
 
 Perintah **Atur gerakan aplikasi saat ini** membuka layar untuk aplikasi yang sedang berada di depan, sehingga Anda dapat menambahkan gerakan sambil menggunakan aplikasi.
 

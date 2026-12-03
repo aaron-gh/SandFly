@@ -229,7 +229,7 @@ Agar tingkat baterai diucapkan pada interval tertentu, lihat **Panjang respons**
 **Notifikasi** > **Riwayat notifikasi** mencantumkan 100 notifikasi terakhir yang masuk sejak SandFly dimulai. Untuk setiap notifikasi, daftar ini menampilkan waktu masuknya, apakah notifikasi dibacakan, alasan jika tidak dibacakan (seperti "Tidak dibacakan: Jangan Ganggu"), dan apa yang diucapkan SandFly. Riwayat hanya disimpan di memori.
 
 - **Simpan riwayat notifikasi**: aktif secara default.
-- **Hapus riwayat**
+- **Hapus riwayat**: menghapus setiap notifikasi di riwayat, setelah Anda mengonfirmasi jika notifikasinya lebih dari satu.
 
 Pilih notifikasi untuk tindakan berikut. Tindakan ini ditampilkan dengan nama aplikasinya, seperti Chat:
 
