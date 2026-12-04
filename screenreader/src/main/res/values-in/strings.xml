@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Satu ketukan hanya dalam waktu antara ketukan</string>
-  <string name="message_focus_delay_single_tap">Dengan setelan %1$s, “Satu ketukan untuk mengaktifkan” diaktifkan: ketukan pada atau di dekat item yang difokuskan menjalankan perintah ketuk dua kali, dan ketuk dua kali tidak melakukan apa pun.</string>
+  <string name="message_focus_delay_single_tap">Dengan setelan %1$s, “Satu ketukan untuk mengaktifkan” diaktifkan: ketukan pada atau di dekat item yang difokuskan menjalankan perintah ketuk dua kali.</string>
   <string name="pref_verbosity_title">Panjang respons</string>
   <string name="pref_punctuation_title">Ucapkan tanda baca dan simbol</string>
   <string name="title_pref_category_manage_focus_indicator">Indikator fokus</string>
@@ -3153,4 +3153,21 @@
   <string name="dictation_recognition_gigaam">GigaAM (Rusia)</string>
   <string name="dictation_gigaam_needs_model">GigaAM, memerlukan model yang sudah diunduh</string>
   <string name="title_pref_gigaam_models">Model GigaAM (Rusia)</string>
+  <string name="title_pref_reset_speech_settings">Setel ulang setelan bicara</string>
+  <string name="message_reset_speech_settings" formatted="false">Ini mengatur kecepatan bicara, nada, dan volume ke 100% serta suara yang digunakan ke Default SandFly.</string>
+  <string name="speech_settings_reset">Setelan bicara disetel ulang</string>
+  <string name="title_pref_keyboard_echo_voice">Suara untuk gema keyboard</string>
+  <string name="title_pref_double_tap_after_swipe">Ketuk dua kali setelah gesek</string>
+  <string name="title_pref_double_tap_after_swipe_time">Berhenti menunggu ketuk dua kali setelah</string>
+  <string name="overview_no_next_app">Tidak ada aplikasi berikutnya</string>
+  <string name="shortcut_next_app">Aplikasi berikutnya</string>
+  <string name="command_add_to_edge_menu">Tambahkan ke menu tepi</string>
+  <string name="edge_menu_full">Tidak ditambahkan, menu memiliki <xliff:g id="count" example="20">%1$d</xliff:g> item</string>
+  <string name="shortcut_translate_text_field">Terjemahkan kolom teks</string>
+  <string name="title_pref_translation_field_target">Terjemahkan kolom teks ke</string>
+  <string name="translation_field_ask">Tanyakan setiap kali</string>
+  <string name="translation_field_undone">Terjemahan dibatalkan</string>
+  <string name="translation_field_changed">Teks berubah. Tidak diganti.</string>
+  <string name="translation_field_too_long">Teks terlalu panjang untuk diterjemahkan. Pilih maksimal <xliff:g id="count" example="5,000">%1$s</xliff:g> karakter.</string>
+  <string name="title_pref_dictation_languages">Bahasa dikte</string>
 </resources>

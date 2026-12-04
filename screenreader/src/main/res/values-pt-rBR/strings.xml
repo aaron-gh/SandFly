@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Toque único só dentro do tempo entre toques</string>
-  <string name="message_focus_delay_single_tap">Com o atraso %1$s, a opção “Tocar uma vez para ativar” é ativada: um toque no item em foco ou perto dele executa o comando de tocar duas vezes, e tocar duas vezes não faz nada.</string>
+  <string name="message_focus_delay_single_tap">Com o atraso %1$s, a opção “Tocar uma vez para ativar” é ativada: um toque no item em foco ou perto dele executa o comando de tocar duas vezes.</string>
   <string name="pref_verbosity_title">Verbosidade</string>
   <string name="pref_punctuation_title">Falar pontuações e símbolos</string>
   <string name="title_pref_category_manage_focus_indicator">Indicador de foco</string>
@@ -3072,4 +3072,21 @@
   <string name="title_pref_speech_dictionary_on">Usar dicionário de fala</string>
   <string name="shortcut_zoom_in">Aumentar zoom</string>
   <string name="shortcut_zoom_out">Diminuir zoom</string>
+  <string name="title_pref_reset_speech_settings">Redefinir configurações de fala</string>
+  <string name="message_reset_speech_settings" formatted="false">Isso define a velocidade, o tom e o volume da fala como 100% e a voz em uso como Padrão do SandFly.</string>
+  <string name="speech_settings_reset">Configurações de fala redefinidas</string>
+  <string name="title_pref_keyboard_echo_voice">Voz para o eco do teclado</string>
+  <string name="title_pref_double_tap_after_swipe">Tocar duas vezes após deslizar</string>
+  <string name="title_pref_double_tap_after_swipe_time">Parar de esperar o toque duplo após</string>
+  <string name="overview_no_next_app">Nenhum próximo aplicativo</string>
+  <string name="shortcut_next_app">Próximo aplicativo</string>
+  <string name="command_add_to_edge_menu">Adicionar ao menu de borda</string>
+  <string name="edge_menu_full">Não adicionado, o menu tem <xliff:g id="count" example="20">%1$d</xliff:g> itens</string>
+  <string name="shortcut_translate_text_field">Traduzir campo de texto</string>
+  <string name="title_pref_translation_field_target">Traduzir campos de texto para</string>
+  <string name="translation_field_ask">Perguntar sempre</string>
+  <string name="translation_field_undone">Tradução desfeita</string>
+  <string name="translation_field_changed">O texto mudou. Não substituído.</string>
+  <string name="translation_field_too_long">Texto longo demais para traduzir. Selecione até <xliff:g id="count" example="5,000">%1$s</xliff:g> caracteres.</string>
+  <string name="title_pref_dictation_languages">Idiomas de ditado</string>
 </resources>

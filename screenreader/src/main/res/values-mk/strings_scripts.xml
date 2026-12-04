@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Да се избришат податоците зачувани од <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Сподели</string>
     <string name="script_share_failed">Скриптата не може да се сподели</string>
+    <string name="script_permission_files">Читање, менување и бришење датотеки во споделената меморија</string>
+    <string name="script_files_access">Оваа скрипта бара „Пристап до сите датотеки“ за SandFly.</string>
+    <string name="script_files_access_java">Скриптите што извршуваат Java код го добиваат и овој пристап: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

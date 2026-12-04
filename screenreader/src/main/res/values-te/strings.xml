@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 సెం.మీ</string>
   <string name="value_single_tap_distance_20mm">2 సెం.మీ</string>
   <string name="title_pref_single_tap_within_tap_time">ట్యాప్‌ల మధ్య సమయంలో మాత్రమే ఒకసారి ట్యాప్</string>
-  <string name="message_focus_delay_single_tap">%1$s ఎంచుకుంటే “యాక్టివేట్ చేయడానికి ఒకసారి ట్యాప్ చేయండి” ఆన్ అవుతుంది: ఫోకస్ చేసిన ఐటెమ్‌పై లేదా దాని దగ్గర ట్యాప్ చేస్తే రెండుసార్లు ట్యాప్ కమాండ్ రన్ అవుతుంది, రెండుసార్లు ట్యాప్ చేస్తే ఏమీ జరగదు.</string>
+  <string name="message_focus_delay_single_tap">%1$s ఎంచుకుంటే “యాక్టివేట్ చేయడానికి ఒకసారి ట్యాప్ చేయండి” ఆన్ అవుతుంది: ఫోకస్ చేసిన ఐటెమ్‌పై లేదా దాని దగ్గర ట్యాప్ చేస్తే రెండుసార్లు ట్యాప్ కమాండ్ రన్ అవుతుంది.</string>
   <string name="pref_verbosity_title">వివరణాత్మకంగా చదవడం</string>
   <string name="pref_punctuation_title">విరామ చిహ్నాలను, గుర్తులను చెప్పాలి</string>
   <string name="title_pref_category_manage_focus_indicator">ఫోకస్ సూచిక</string>
@@ -3046,4 +3046,21 @@
   <string name="title_pref_speech_dictionary_on">ప్రసంగ నిఘంటువును ఉపయోగించండి</string>
   <string name="shortcut_zoom_in">జూమ్ ఇన్ చేయండి</string>
   <string name="shortcut_zoom_out">జూమ్ అవుట్ చేయండి</string>
+  <string name="title_pref_reset_speech_settings">స్పీచ్ సెట్టింగ్‌లను రీసెట్ చేయండి</string>
+  <string name="message_reset_speech_settings" formatted="false">ఇది స్పీచ్ రేట్, పిచ్, వాల్యూమ్‌ను 100%కి, ఉపయోగంలో ఉన్న వాయిస్‌ను SandFly డిఫాల్ట్‌కు సెట్ చేస్తుంది.</string>
+  <string name="speech_settings_reset">స్పీచ్ సెట్టింగ్‌లు రీసెట్ అయ్యాయి</string>
+  <string name="title_pref_keyboard_echo_voice">కీబోర్డ్ ఎకో కోసం వాయిస్</string>
+  <string name="title_pref_double_tap_after_swipe">స్వైప్ తర్వాత రెండుసార్లు ట్యాప్</string>
+  <string name="title_pref_double_tap_after_swipe_time">రెండుసార్లు ట్యాప్ కోసం ఎదురుచూడటం ఆపడం</string>
+  <string name="overview_no_next_app">తర్వాతి యాప్ లేదు</string>
+  <string name="shortcut_next_app">తర్వాతి యాప్</string>
+  <string name="command_add_to_edge_menu">అంచు మెనూకు జోడించండి</string>
+  <string name="edge_menu_full">జోడించలేదు, మెనూలో <xliff:g id="count" example="20">%1$d</xliff:g> ఐటెమ్‌లు ఉన్నాయి</string>
+  <string name="shortcut_translate_text_field">టెక్స్ట్ ఫీల్డ్‌ను అనువదించండి</string>
+  <string name="title_pref_translation_field_target">టెక్స్ట్ ఫీల్డ్‌లను అనువదించే భాష</string>
+  <string name="translation_field_ask">ప్రతిసారి అడగండి</string>
+  <string name="translation_field_undone">అనువాదం రద్దయింది</string>
+  <string name="translation_field_changed">టెక్స్ట్ మారింది. భర్తీ చేయలేదు.</string>
+  <string name="translation_field_too_long">అనువదించడానికి టెక్స్ట్ చాలా పెద్దది. గరిష్ఠంగా <xliff:g id="count" example="5,000">%1$s</xliff:g> అక్షరాలను ఎంచుకోండి.</string>
+  <string name="title_pref_dictation_languages">డిక్టేషన్ భాషలు</string>
 </resources>

@@ -162,7 +162,7 @@
     <string name="macro_test_value_set">Hodnota %1$s je nastavená</string>
     <string name="macro_test_value_value">Hodnota %1$s obsahuje %2$s</string>
     <string name="macro_test_not">Nie: %1$s</string>
-    <string name="macro_values_help">Hodnoty sa vkladajú ako {name}. Tiež {item}, {clipboard}, {time}, {date}, {battery} a {device.wifi}.</string>
+    <string name="macro_values_help">Názvy hodnôt sa zapisujú do zložených zátvoriek, napríklad {time}. Najviac 10 000 znakov.</string>
     <string name="macro_do_device_control">Nastavenie zariadenia</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Zapnúť</string>
@@ -242,4 +242,6 @@
     <string name="macro_recorded_too_many">Nepridané. Makro má najviac <xliff:g id="count" example="200">%1$d</xliff:g> krokov.</string>
     <string name="macro_recorded_name">Nahraté <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Zoznam na obrazovke</string>
+    <string name="macro_insert_value">Vložiť hodnotu</string>
+    <string name="macro_value_clipboard">Schránka</string>
 </resources>

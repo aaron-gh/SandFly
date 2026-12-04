@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">%1$s मूल्य सेट आहे</string>
     <string name="macro_test_value_value">%1$s मूल्यामध्ये %2$s आहे</string>
     <string name="macro_test_not">नाही: %1$s</string>
-    <string name="macro_values_help">मूल्ये {name} म्हणून घातली जातात. तसेच {item}, {clipboard}, {time}, {date}, {battery} आणि {device.wifi}.</string>
+    <string name="macro_values_help">मूल्यांची नावे कर्ली ब्रेसेसमध्ये लिहितात, जसे की {time}. जास्तीत जास्त 10,000 अक्षरे.</string>
     <string name="macro_do_device_control">डिव्हाइस सेटिंग</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">सुरू करा</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">जोडले नाही. मॅक्रोमध्ये जास्तीत जास्त <xliff:g id="count" example="200">%1$d</xliff:g> पायऱ्या असतात.</string>
     <string name="macro_recorded_name">रेकॉर्डिंग <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">स्क्रीनवरील सूची</string>
+    <string name="macro_insert_value">मूल्य घाला</string>
+    <string name="macro_value_clipboard">क्लिपबोर्ड</string>
 </resources>

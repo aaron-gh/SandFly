@@ -647,7 +647,7 @@
     <!-- Title of a button, in Speech, that puts the speech rate, pitch, volume and voice back to their defaults, and of its confirmation. -->
     <string name="title_pref_reset_speech_settings">Reset speech settings</string>
     <!-- Confirmation of Reset speech settings. "SandFly default" as in voice_profile_default. -->
-    <string name="message_reset_speech_settings">This sets the speech rate, pitch and volume to 100% and the voice in use to SandFly default.</string>
+    <string name="message_reset_speech_settings" formatted="false">This sets the speech rate, pitch and volume to 100% and the voice in use to SandFly default.</string>
     <!-- Spoken after Reset speech settings. -->
     <string name="speech_settings_reset">Speech settings reset</string>
     <!-- Title of a setting, in Speech, that chooses the voice profile that the result of a command (such as battery level and status) and of a text edit (paste, cut, copy) is said with. -->
@@ -1171,7 +1171,7 @@
     <!-- Title of the setting for how long after a swipe a tap waits for a possible second tap, with "Double-tap after a swipe". Its choices are "Off" (no time limit), "1 second", "2 seconds" and so on. -->
     <string name="title_pref_double_tap_after_swipe_time">Stop waiting for a double-tap after</string>
     <!-- Shown when the user chooses a Focus delay shorter than 0.1 seconds. %1$s is the chosen delay, such as "0.05 seconds" or "No delay (0.01 seconds)". "Single-tap to activate" is the setting's title. -->
-    <string name="message_focus_delay_single_tap">With %1$s, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
+    <string name="message_focus_delay_single_tap">With %1$s, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command.</string>
     <!-- Label for the button to launch an activity for managing TalkBack's verbosity. [CHAR LIMIT=40] -->
     <string name="pref_verbosity_title">Verbosity</string>
     <!--

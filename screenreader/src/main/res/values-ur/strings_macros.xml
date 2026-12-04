@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">قدر %1$s سیٹ ہے</string>
     <string name="macro_test_value_value">قدر %1$s میں %2$s ہے</string>
     <string name="macro_test_not">نہیں: %1$s</string>
-    <string name="macro_values_help">قدریں {name} کے طور پر شامل ہوتی ہیں۔ نیز {item}، {clipboard}، {time}، {date}، {battery} اور {device.wifi}۔</string>
+    <string name="macro_values_help">قدروں کے نام بریسز میں آتے ہیں، جیسے {time}۔ زیادہ سے زیادہ 10,000 حروف۔</string>
     <string name="macro_do_device_control">آلہ کی ترتیب</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">آن کریں</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">شامل نہیں کیا گیا۔ ایک میکرو میں زیادہ سے زیادہ <xliff:g id="count" example="200">%1$d</xliff:g> مراحل ہوتے ہیں۔</string>
     <string name="macro_recorded_name">ریکارڈ شدہ <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">اسکرین پر فہرست</string>
+    <string name="macro_insert_value">قدر داخل کریں</string>
+    <string name="macro_value_clipboard">کلپ بورڈ</string>
 </resources>

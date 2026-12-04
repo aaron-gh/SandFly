@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">በ<xliff:g id="name">%1$s</xliff:g> የተከማቸው ውሂብ ይሰረዝ?</string>
     <string name="script_share">አጋራ</string>
     <string name="script_share_failed">ስክሪፕቱን ማጋራት አልተቻለም</string>
+    <string name="script_permission_files">በጋራ ማከማቻ ውስጥ ያሉ ፋይሎችን ማንበብ፣ መለወጥ እና መሰረዝ</string>
+    <string name="script_files_access">ይህ ስክሪፕት ለSandFly «የሁሉም ፋይሎች መዳረሻ» ያስፈልገዋል።</string>
+    <string name="script_files_access_java">ጃቫ ኮድ የሚያሂዱ ስክሪፕቶችም ይህን መዳረሻ ያገኛሉ፦ <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

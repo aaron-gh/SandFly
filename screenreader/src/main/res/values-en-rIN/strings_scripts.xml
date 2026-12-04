@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Delete the data stored by <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Share</string>
     <string name="script_share_failed">Could not share the script</string>
+    <string name="script_permission_files">Read, change and delete files in shared storage</string>
+    <string name="script_files_access">This script needs All files access for SandFly.</string>
+    <string name="script_files_access_java">Scripts that run Java code also get this access: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

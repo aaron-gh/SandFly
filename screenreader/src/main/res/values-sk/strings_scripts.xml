@@ -186,4 +186,7 @@
     <string name="script_clear_storage_confirm">Odstrániť údaje uložené skriptom <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Zdieľať</string>
     <string name="script_share_failed">Skript sa nepodarilo zdieľať</string>
+    <string name="script_permission_files">Čítať, meniť a odstraňovať súbory v zdieľanom úložisku</string>
+    <string name="script_files_access">Tento skript pre SandFly potrebuje „Prístup ku všetkým súborom“.</string>
+    <string name="script_files_access_java">Tento prístup získajú aj skripty, ktoré spúšťajú kód v jazyku Java: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

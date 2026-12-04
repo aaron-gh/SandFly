@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 செ.மீ.</string>
   <string name="value_single_tap_distance_20mm">2 செ.மீ.</string>
   <string name="title_pref_single_tap_within_tap_time">தட்டுவதற்கு இடைப்பட்ட நேரத்திற்குள் மட்டும் ஒருமுறை தட்டுதல்</string>
-  <string name="message_focus_delay_single_tap">%1$s எனில் “செயல்படுத்த ஒருமுறை தட்டுதல்” இயக்கப்படும்: ஃபோகஸ் செய்யப்பட்ட உருப்படியின் மீது அல்லது அருகில் தட்டினால் இருமுறை தட்டுதலுக்கான கட்டளை இயங்கும், இருமுறை தட்டினால் எதுவும் நடக்காது.</string>
+  <string name="message_focus_delay_single_tap">%1$s எனில் “செயல்படுத்த ஒருமுறை தட்டுதல்” இயக்கப்படும்: ஃபோகஸ் செய்யப்பட்ட உருப்படியின் மீது அல்லது அருகில் தட்டினால் இருமுறை தட்டுதலுக்கான கட்டளை இயங்கும்.</string>
   <string name="pref_verbosity_title">மிகைச்சொற்கள்</string>
   <string name="pref_punctuation_title">நிறுத்தற்குறிகளையும் குறியீடுகளையும் படி</string>
   <string name="title_pref_category_manage_focus_indicator">ஃபோகஸ் குறிகாட்டி</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">பேச்சு அகராதியைப் பயன்படுத்து</string>
   <string name="shortcut_zoom_in">பெரிதாக்கு</string>
   <string name="shortcut_zoom_out">சிறிதாக்கு</string>
+  <string name="title_pref_reset_speech_settings">பேச்சு அமைப்புகளை மீட்டமை</string>
+  <string name="message_reset_speech_settings" formatted="false">இது பேச்சு வீதம், சுருதி, ஒலியளவு ஆகியவற்றை 100% ஆகவும், பயன்பாட்டில் உள்ள குரலை SandFly இயல்புநிலையாகவும் அமைக்கும்.</string>
+  <string name="speech_settings_reset">பேச்சு அமைப்புகள் மீட்டமைக்கப்பட்டன</string>
+  <string name="title_pref_keyboard_echo_voice">விசைப்பலகை எதிரொலிக்கான குரல்</string>
+  <string name="title_pref_double_tap_after_swipe">ஸ்வைப்புக்குப் பிறகு இருமுறை தட்டுதல்</string>
+  <string name="title_pref_double_tap_after_swipe_time">இதற்குப் பிறகு இருமுறை தட்டுதலுக்காகக் காத்திருப்பதை நிறுத்து</string>
+  <string name="overview_no_next_app">அடுத்த ஆப்ஸ் இல்லை</string>
+  <string name="shortcut_next_app">அடுத்த ஆப்ஸ்</string>
+  <string name="command_add_to_edge_menu">விளிம்பு மெனுவில் சேர்</string>
+  <string name="edge_menu_full">சேர்க்கப்படவில்லை, மெனுவில் <xliff:g id="count" example="20">%1$d</xliff:g> உருப்படிகள் உள்ளன</string>
+  <string name="shortcut_translate_text_field">உரைப் புலத்தை மொழிபெயர்</string>
+  <string name="title_pref_translation_field_target">உரைப் புலங்களை மொழிபெயர்க்கும் மொழி</string>
+  <string name="translation_field_ask">ஒவ்வொரு முறையும் கேள்</string>
+  <string name="translation_field_undone">மொழிபெயர்ப்பு செயல்தவிர்க்கப்பட்டது</string>
+  <string name="translation_field_changed">உரை மாறியது. மாற்றப்படவில்லை.</string>
+  <string name="translation_field_too_long">மொழிபெயர்க்க உரை மிக நீளமாக உள்ளது. அதிகபட்சம் <xliff:g id="count" example="5,000">%1$s</xliff:g> எழுத்துகளைத் தேர்ந்தெடுக்கவும்.</string>
+  <string name="title_pref_dictation_languages">சொல்வதை எழுதும் மொழிகள்</string>
 </resources>

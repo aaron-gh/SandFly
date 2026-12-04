@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 സെ.മീ.</string>
   <string name="value_single_tap_distance_20mm">2 സെ.മീ.</string>
   <string name="title_pref_single_tap_within_tap_time">ടാപ്പുകൾക്കിടയിലുള്ള സമയത്തിനുള്ളിൽ മാത്രം ഒറ്റ ടാപ്പ്</string>
-  <string name="message_focus_delay_single_tap">%1$s ആണെങ്കിൽ, “സജീവമാക്കാൻ, ഒറ്റത്തവണ ടാപ്പ് ചെയ്യുക” ഓണാകും: ഫോക്കസ് ചെയ്‌തിരിക്കുന്ന ഇനത്തിലോ അതിനടുത്തോ ടാപ്പ് ചെയ്‌താൽ ഡബിൾ ടാപ്പ് കമാൻഡ് റൺ ചെയ്യും, ഡബിൾ ടാപ്പ് ചെയ്‌താൽ ഒന്നും സംഭവിക്കില്ല.</string>
+  <string name="message_focus_delay_single_tap">%1$s ആണെങ്കിൽ, “സജീവമാക്കാൻ, ഒറ്റത്തവണ ടാപ്പ് ചെയ്യുക” ഓണാകും: ഫോക്കസ് ചെയ്‌തിരിക്കുന്ന ഇനത്തിലോ അതിനടുത്തോ ടാപ്പ് ചെയ്‌താൽ ഡബിൾ ടാപ്പ് കമാൻഡ് റൺ ചെയ്യും.</string>
   <string name="pref_verbosity_title">വാചാലത</string>
   <string name="pref_punctuation_title">ചിഹ്നങ്ങളും അടയാളങ്ങളും പറയുക</string>
   <string name="title_pref_category_manage_focus_indicator">ഫോക്കസ് ഇൻഡിക്കേറ്റർ</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">സംഭാഷണ നിഘണ്ടു ഉപയോഗിക്കുക</string>
   <string name="shortcut_zoom_in">സൂം ഇൻ ചെയ്യുക</string>
   <string name="shortcut_zoom_out">സൂം ഔട്ട് ചെയ്യുക</string>
+  <string name="title_pref_reset_speech_settings">സംസാര ക്രമീകരണം റീസെറ്റ് ചെയ്യുക</string>
+  <string name="message_reset_speech_settings" formatted="false">ഇത് വായനയുടെ വേഗത, പിച്ച്, വോളിയം എന്നിവ 100% ആക്കുകയും ഉപയോഗത്തിലുള്ള ശബ്ദം SandFly ഡിഫോൾട്ട് ആക്കുകയും ചെയ്യുന്നു.</string>
+  <string name="speech_settings_reset">സംസാര ക്രമീകരണം റീസെറ്റ് ചെയ്‌തു</string>
+  <string name="title_pref_keyboard_echo_voice">കീബോർഡ് എക്കോയ്ക്കുള്ള ശബ്ദം</string>
+  <string name="title_pref_double_tap_after_swipe">സ്വൈപ്പിന് ശേഷം ഡബിൾ ടാപ്പ്</string>
+  <string name="title_pref_double_tap_after_swipe_time">ഡബിൾ ടാപ്പിനായി കാത്തിരിക്കുന്നത് നിർത്തുന്നത്</string>
+  <string name="overview_no_next_app">അടുത്ത ആപ്പ് ഇല്ല</string>
+  <string name="shortcut_next_app">അടുത്ത ആപ്പ്</string>
+  <string name="command_add_to_edge_menu">അരിക് മെനുവിൽ ചേർക്കുക</string>
+  <string name="edge_menu_full">ചേർത്തില്ല, മെനുവിൽ <xliff:g id="count" example="20">%1$d</xliff:g> ഇനങ്ങളുണ്ട്</string>
+  <string name="shortcut_translate_text_field">ടെക്‌സ്‌റ്റ് ഫീൽഡ് വിവർത്തനം ചെയ്യുക</string>
+  <string name="title_pref_translation_field_target">ടെക്‌സ്‌റ്റ് ഫീൽഡുകൾ വിവർത്തനം ചെയ്യേണ്ട ഭാഷ</string>
+  <string name="translation_field_ask">ഓരോ തവണയും ചോദിക്കുക</string>
+  <string name="translation_field_undone">വിവർത്തനം പഴയപടിയാക്കി</string>
+  <string name="translation_field_changed">ടെക്‌സ്‌റ്റ് മാറി. മാറ്റിസ്ഥാപിച്ചില്ല.</string>
+  <string name="translation_field_too_long">വിവർത്തനം ചെയ്യാൻ ടെക്‌സ്‌റ്റ് വളരെ നീളമുള്ളതാണ്. പരമാവധി <xliff:g id="count" example="5,000">%1$s</xliff:g> പ്രതീകങ്ങൾ തിരഞ്ഞെടുക്കുക.</string>
+  <string name="title_pref_dictation_languages">ഡിക്റ്റേഷൻ ഭാഷകൾ</string>
 </resources>

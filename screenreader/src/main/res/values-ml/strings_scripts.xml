@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> സംഭരിച്ച ഡാറ്റ ഇല്ലാതാക്കണോ?</string>
     <string name="script_share">പങ്കിടുക</string>
     <string name="script_share_failed">സ്ക്രിപ്റ്റ് പങ്കിടാനായില്ല</string>
+    <string name="script_permission_files">ഷെയർ ചെയ്‌ത സ്റ്റോറേജിലെ ഫയലുകൾ വായിക്കുക, മാറ്റുക, ഇല്ലാതാക്കുക</string>
+    <string name="script_files_access">ഈ സ്ക്രിപ്റ്റിന് SandFly-ക്കായി “എല്ലാ ഫയലുകളിലേക്കുമുള്ള ആക്‌സസ്” ആവശ്യമാണ്.</string>
+    <string name="script_files_access_java">Java കോഡ് റൺ ചെയ്യുന്ന സ്ക്രിപ്റ്റുകൾക്കും ഈ ആക്‌സസ് ലഭിക്കും: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

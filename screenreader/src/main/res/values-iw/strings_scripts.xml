@@ -185,4 +185,7 @@
     <string name="script_clear_storage_confirm">למחוק את הנתונים המאוחסנים של <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">שיתוף</string>
     <string name="script_share_failed">לא ניתן לשתף את הסקריפט</string>
+    <string name="script_permission_files">קריאה, שינוי ומחיקה של קבצים באחסון משותף</string>
+    <string name="script_files_access">הסקריפט הזה זקוק ל\"גישה לכל הקבצים\" עבור SandFly.</string>
+    <string name="script_files_access_java">סקריפטים שמריצים קוד Java מקבלים גם הם גישה זו: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

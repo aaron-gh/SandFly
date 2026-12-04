@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> ගබඩා කළ දත්ත මකන්නද?</string>
     <string name="script_share">බෙදා ගන්න</string>
     <string name="script_share_failed">ස්ක්‍රිප්ට් එක බෙදා ගත නොහැකි විය</string>
+    <string name="script_permission_files">බෙදාගත් ගබඩාවේ ගොනු කියවන්න, වෙනස් කරන්න සහ මකන්න</string>
+    <string name="script_files_access">මෙම ස්ක්‍රිප්ට් එකට SandFly සඳහා “සියලු ගොනු වෙත ප්‍රවේශය” අවශ්‍යයි.</string>
+    <string name="script_files_access_java">Java කේතය ක්‍රියාත්මක කරන ස්ක්‍රිප්ට්වලටද මෙම ප්‍රවේශය ලැබේ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

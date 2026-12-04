@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g>-এর সেভ করা ডেটা মুছবেন?</string>
     <string name="script_share">শেয়ার করুন</string>
     <string name="script_share_failed">স্ক্রিপ্ট শেয়ার করা যায়নি</string>
+    <string name="script_permission_files">শেয়ার করা স্টোরেজের ফাইল পড়া, পরিবর্তন করা ও মুছে ফেলা</string>
+    <string name="script_files_access">এই স্ক্রিপ্টের জন্য SandFly-এর “সব ফাইলে অ্যাক্সেস” দরকার।</string>
+    <string name="script_files_access_java">যে স্ক্রিপ্ট Java কোড চালায়, সেগুলোও এই অ্যাক্সেস পায়: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

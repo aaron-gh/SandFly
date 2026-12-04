@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> నిల్వ చేసిన డేటాను తొలగించాలా?</string>
     <string name="script_share">షేర్ చేయండి</string>
     <string name="script_share_failed">స్క్రిప్ట్‌ను షేర్ చేయడం సాధ్యపడలేదు</string>
+    <string name="script_permission_files">షేర్ చేసిన స్టోరేజ్‌లోని ఫైల్‌లను చదవండి, మార్చండి, తొలగించండి</string>
+    <string name="script_files_access">ఈ స్క్రిప్ట్‌కు SandFly కోసం “అన్ని ఫైల్‌లకు యాక్సెస్” అవసరం.</string>
+    <string name="script_files_access_java">Java కోడ్‌ను రన్ చేసే స్క్రిప్ట్‌లకు కూడా ఈ యాక్సెస్ వస్తుంది: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

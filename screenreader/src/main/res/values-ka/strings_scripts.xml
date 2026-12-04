@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">წაიშალოს <xliff:g id="name">%1$s</xliff:g>-ის მიერ შენახული მონაცემები?</string>
     <string name="script_share">გაზიარება</string>
     <string name="script_share_failed">სკრიპტის გაზიარება ვერ მოხერხდა</string>
+    <string name="script_permission_files">ფაილების წაკითხვა, შეცვლა და წაშლა საერთო მეხსიერებაში</string>
+    <string name="script_files_access">ამ სკრიპტს SandFly-სთვის სჭირდება „წვდომა ყველა ფაილზე“.</string>
+    <string name="script_files_access_java">Java კოდის გამშვებ სკრიპტებსაც ეძლევა ეს წვდომა: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

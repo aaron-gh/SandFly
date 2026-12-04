@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Enkratni dotik samo v času med dotiki</string>
-  <string name="message_focus_delay_single_tap">Pri zakasnitvi %1$s se vklopi Enkratni dotik za aktiviranje: dotik elementa v fokusu ali blizu njega izvede ukaz za dvakratni dotik, dvakratni dotik pa ne naredi ničesar.</string>
+  <string name="message_focus_delay_single_tap">Pri zakasnitvi %1$s se vklopi Enkratni dotik za aktiviranje: dotik elementa v fokusu ali blizu njega izvede ukaz za dvakratni dotik.</string>
   <string name="pref_verbosity_title">Raven podrobnosti</string>
   <string name="pref_punctuation_title">Izgovarjanje ločil in simbolov</string>
   <string name="title_pref_category_manage_focus_indicator">Indikator fokusa</string>
@@ -3085,4 +3085,21 @@
   <string name="title_pref_speech_dictionary_on">Uporabi slovar govora</string>
   <string name="shortcut_zoom_in">Povečaj</string>
   <string name="shortcut_zoom_out">Pomanjšaj</string>
+  <string name="title_pref_reset_speech_settings">Ponastavi nastavitve govora</string>
+  <string name="message_reset_speech_settings" formatted="false">S tem se hitrost, višina in glasnost govora nastavijo na 100 %, uporabljeni glas pa na Privzeto za SandFly.</string>
+  <string name="speech_settings_reset">Nastavitve govora so ponastavljene</string>
+  <string name="title_pref_keyboard_echo_voice">Glas za odmev tipkovnice</string>
+  <string name="title_pref_double_tap_after_swipe">Dvakratni dotik po podrsu</string>
+  <string name="title_pref_double_tap_after_swipe_time">Prenehaj čakati na dvakratni dotik po</string>
+  <string name="overview_no_next_app">Ni naslednje aplikacije</string>
+  <string name="shortcut_next_app">Naslednja aplikacija</string>
+  <string name="command_add_to_edge_menu">Dodaj v meni roba</string>
+  <string name="edge_menu_full">Ni dodano, meni ima <xliff:g id="count" example="20">%1$d</xliff:g> elementov</string>
+  <string name="shortcut_translate_text_field">Prevedi besedilno polje</string>
+  <string name="title_pref_translation_field_target">Prevajaj besedilna polja v</string>
+  <string name="translation_field_ask">Vprašaj vsakič</string>
+  <string name="translation_field_undone">Prevod razveljavljen</string>
+  <string name="translation_field_changed">Besedilo se je spremenilo. Ni zamenjano.</string>
+  <string name="translation_field_too_long">Besedilo je predolgo za prevod. Izberite do <xliff:g id="count" example="5,000">%1$s</xliff:g> znakov.</string>
+  <string name="title_pref_dictation_languages">Jeziki narekovanja</string>
 </resources>

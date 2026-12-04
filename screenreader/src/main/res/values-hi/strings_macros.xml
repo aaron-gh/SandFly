@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">वैल्यू %1$s सेट है</string>
     <string name="macro_test_value_value">वैल्यू %1$s में %2$s है</string>
     <string name="macro_test_not">नहीं: %1$s</string>
-    <string name="macro_values_help">वैल्यू {name} के तौर पर डाली जाती हैं. {item}, {clipboard}, {time}, {date}, {battery} और {device.wifi} भी.</string>
+    <string name="macro_values_help">वैल्यू के नाम कर्ली ब्रैकेट में लिखे जाते हैं, जैसे {time}. ज़्यादा से ज़्यादा 10,000 वर्ण.</string>
     <string name="macro_do_device_control">डिवाइस सेटिंग</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">चालू करें</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">नहीं जोड़ा गया. किसी मैक्रो में ज़्यादा से ज़्यादा <xliff:g id="count" example="200">%1$d</xliff:g> चरण होते हैं.</string>
     <string name="macro_recorded_name"><xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g> को रिकॉर्ड किया गया</string>
     <string name="macro_list_on_screen">स्क्रीन पर सूची</string>
+    <string name="macro_insert_value">वैल्यू डालें</string>
+    <string name="macro_value_clipboard">क्लिपबोर्ड</string>
 </resources>

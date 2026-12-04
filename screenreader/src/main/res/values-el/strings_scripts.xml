@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Διαγραφή των δεδομένων που αποθήκευσε το <xliff:g id="name">%1$s</xliff:g>;</string>
     <string name="script_share">Κοινοποίηση</string>
     <string name="script_share_failed">Δεν ήταν δυνατή η κοινοποίηση του σεναρίου</string>
+    <string name="script_permission_files">Ανάγνωση, αλλαγή και διαγραφή αρχείων στον κοινόχρηστο αποθηκευτικό χώρο</string>
+    <string name="script_files_access">Αυτό το σενάριο χρειάζεται «Πρόσβαση σε όλα τα αρχεία» για το SandFly.</string>
+    <string name="script_files_access_java">Σενάρια που εκτελούν κώδικα Java λαμβάνουν επίσης αυτή την πρόσβαση: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

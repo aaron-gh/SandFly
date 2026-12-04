@@ -185,4 +185,7 @@
     <string name="script_clear_storage_confirm">Ștergi datele stocate de <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Distribuie</string>
     <string name="script_share_failed">Scriptul nu a putut fi distribuit</string>
+    <string name="script_permission_files">Citește, modifică și șterge fișiere din spațiul de stocare comun</string>
+    <string name="script_files_access">Acest script necesită „Acces la toate fișierele” pentru SandFly.</string>
+    <string name="script_files_access_java">Scripturile care rulează cod Java primesc și ele acest acces: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

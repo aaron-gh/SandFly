@@ -153,7 +153,7 @@
     <string name="macro_test_value_set">Nilai %1$s disetel</string>
     <string name="macro_test_value_value">Nilai %1$s berisi %2$s</string>
     <string name="macro_test_not">Bukan: %1$s</string>
-    <string name="macro_values_help">Nilai dimasukkan sebagai {name}. Juga {item}, {clipboard}, {time}, {date}, {battery}, dan {device.wifi}.</string>
+    <string name="macro_values_help">Nama nilai ditulis dalam kurung kurawal, seperti {time}. Maksimal 10.000 karakter.</string>
     <string name="macro_do_device_control">Setelan perangkat</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Aktifkan</string>
@@ -230,4 +230,6 @@
     <string name="macro_recorded_too_many">Tidak ditambahkan. Satu makro berisi maksimal <xliff:g id="count" example="200">%1$d</xliff:g> langkah.</string>
     <string name="macro_recorded_name">Rekaman <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Daftar di layar</string>
+    <string name="macro_insert_value">Sisipkan nilai</string>
+    <string name="macro_value_clipboard">Papan klip</string>
 </resources>

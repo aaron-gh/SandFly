@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Padam data yang disimpan oleh <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Kongsi</string>
     <string name="script_share_failed">Tidak dapat berkongsi skrip</string>
+    <string name="script_permission_files">Baca, ubah dan padam fail dalam storan dikongsi</string>
+    <string name="script_files_access">Skrip ini memerlukan “Akses semua fail” untuk SandFly.</string>
+    <string name="script_files_access_java">Skrip yang menjalankan kod Java juga mendapat akses ini: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

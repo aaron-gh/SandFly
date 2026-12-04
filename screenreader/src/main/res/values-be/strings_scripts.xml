@@ -186,4 +186,7 @@
     <string name="script_clear_storage_confirm">Выдаліць даныя, захаваныя скрыптам <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Абагуліць</string>
     <string name="script_share_failed">Не ўдалося абагуліць скрыпт</string>
+    <string name="script_permission_files">Чытанне, змяненне і выдаленне файлаў у агульным сховішчы</string>
+    <string name="script_files_access">Гэтаму скрыпту патрэбны «Доступ да ўсіх файлаў» для SandFly.</string>
+    <string name="script_files_access_java">Скрыпты, якія выконваюць код Java, таксама атрымліваюць гэты доступ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

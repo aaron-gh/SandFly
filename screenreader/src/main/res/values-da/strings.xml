@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Enkelt tryk kun inden for tiden mellem tryk</string>
-  <string name="message_focus_delay_single_tap">Med %1$s slås »Tryk én gang for at aktivere« til: et tryk på eller nær elementet med fokus udfører kommandoen for tryk to gange, og tryk to gange gør intet.</string>
+  <string name="message_focus_delay_single_tap">Med %1$s slås »Tryk én gang for at aktivere« til: et tryk på eller nær elementet med fokus udfører kommandoen for tryk to gange.</string>
   <string name="pref_verbosity_title">Detaljering</string>
   <string name="pref_punctuation_title">Læs tegn og symboler op</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusindikator</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">Brug taleordbog</string>
   <string name="shortcut_zoom_in">Zoom ind</string>
   <string name="shortcut_zoom_out">Zoom ud</string>
+  <string name="title_pref_reset_speech_settings">Nulstil taleindstillinger</string>
+  <string name="message_reset_speech_settings" formatted="false">Dette sætter talehastighed, tonehøjde og lydstyrke til 100 % og den stemme, der bruges, til SandFly-standard.</string>
+  <string name="speech_settings_reset">Taleindstillinger nulstillet</string>
+  <string name="title_pref_keyboard_echo_voice">Stemme til tastaturekko</string>
+  <string name="title_pref_double_tap_after_swipe">Tryk to gange efter et stryg</string>
+  <string name="title_pref_double_tap_after_swipe_time">Stop med at vente på tryk to gange efter</string>
+  <string name="overview_no_next_app">Ingen næste app</string>
+  <string name="shortcut_next_app">Næste app</string>
+  <string name="command_add_to_edge_menu">Tilføj til kantmenu</string>
+  <string name="edge_menu_full">Ikke tilføjet, menuen har <xliff:g id="count" example="20">%1$d</xliff:g> elementer</string>
+  <string name="shortcut_translate_text_field">Oversæt tekstfelt</string>
+  <string name="title_pref_translation_field_target">Oversæt tekstfelter til</string>
+  <string name="translation_field_ask">Spørg hver gang</string>
+  <string name="translation_field_undone">Oversættelse fortrudt</string>
+  <string name="translation_field_changed">Teksten er ændret. Ikke erstattet.</string>
+  <string name="translation_field_too_long">Teksten er for lang til at blive oversat. Markér op til <xliff:g id="count" example="5,000">%1$s</xliff:g> tegn.</string>
+  <string name="title_pref_dictation_languages">Dikteringssprog</string>
 </resources>

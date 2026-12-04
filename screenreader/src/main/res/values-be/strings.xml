@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 см</string>
   <string name="value_single_tap_distance_20mm">2 см</string>
   <string name="title_pref_single_tap_within_tap_time">Адзін дотык толькі ў межах часу паміж націсканнямі</string>
-  <string name="message_focus_delay_single_tap">Калі выбрана %1$s, уключаецца «Актывізацыя адным дотыкам»: дотык да элемента ў фокусе або побач з ім выконвае каманду двайнога дотыку, а двайны дотык нічога не робіць.</string>
+  <string name="message_focus_delay_single_tap">Калі выбрана %1$s, уключаецца «Актывізацыя адным дотыкам»: дотык да элемента ў фокусе або побач з ім выконвае каманду двайнога дотыку.</string>
   <string name="pref_verbosity_title">Дэталізацыя</string>
   <string name="pref_punctuation_title">Агучваць знакі прыпынку і сімвалы</string>
   <string name="title_pref_category_manage_focus_indicator">Індыкатар фокуса</string>
@@ -3083,4 +3083,21 @@
   <string name="title_pref_speech_dictionary_on">Выкарыстоўваць слоўнік маўлення</string>
   <string name="shortcut_zoom_in">Павялічыць</string>
   <string name="shortcut_zoom_out">Паменшыць</string>
+  <string name="title_pref_reset_speech_settings">Скінуць налады маўлення</string>
+  <string name="message_reset_speech_settings" formatted="false">Хуткасць, вышыня і гучнасць маўлення будуць усталяваны на 100%, а бягучы голас — на «Стандартны SandFly».</string>
+  <string name="speech_settings_reset">Налады маўлення скінуты</string>
+  <string name="title_pref_keyboard_echo_voice">Голас для эха клавіятуры</string>
+  <string name="title_pref_double_tap_after_swipe">Двайны дотык пасля правядзення пальцам</string>
+  <string name="title_pref_double_tap_after_swipe_time">Спыніць чаканне двайнога дотыку праз</string>
+  <string name="overview_no_next_app">Няма наступнай праграмы</string>
+  <string name="shortcut_next_app">Наступная праграма</string>
+  <string name="command_add_to_edge_menu">Дадаць у меню краю</string>
+  <string name="edge_menu_full">Не дададзена, у меню ўжо <xliff:g id="count" example="20">%1$d</xliff:g> элементаў</string>
+  <string name="shortcut_translate_text_field">Перакласці тэкставае поле</string>
+  <string name="title_pref_translation_field_target">Перакладаць тэкставыя палі на</string>
+  <string name="translation_field_ask">Пытаць кожны раз</string>
+  <string name="translation_field_undone">Пераклад адменены</string>
+  <string name="translation_field_changed">Тэкст змяніўся. Не заменена.</string>
+  <string name="translation_field_too_long">Тэкст занадта доўгі для перакладу. Вылучыце не больш за <xliff:g id="count" example="5,000">%1$s</xliff:g> сімвалаў.</string>
+  <string name="title_pref_dictation_languages">Мовы дыктоўкі</string>
 </resources>

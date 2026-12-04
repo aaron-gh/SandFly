@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Vienas palietimas tik per laiką tarp paspaudimų</string>
-  <string name="message_focus_delay_single_tap">Kai pasirinkta %1$s, įjungiamas „Suaktyvinimas vienu palietimu“: palietus paryškintą elementą ar šalia jo vykdoma dukart palietimo komanda, o dukart palietus nieko nevyksta.</string>
+  <string name="message_focus_delay_single_tap">Kai pasirinkta %1$s, įjungiamas „Suaktyvinimas vienu palietimu“: palietus paryškintą elementą ar šalia jo vykdoma dukart palietimo komanda.</string>
   <string name="pref_verbosity_title">Daugiažodiškumas</string>
   <string name="pref_punctuation_title">Ištarti skyrybos ženklus ir simbolius</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusavimo indikatorius</string>
@@ -3085,4 +3085,21 @@
   <string name="title_pref_speech_dictionary_on">Naudoti kalbos žodyną</string>
   <string name="shortcut_zoom_in">Artinti</string>
   <string name="shortcut_zoom_out">Tolinti</string>
+  <string name="title_pref_reset_speech_settings">Atkurti kalbos nustatymus</string>
+  <string name="message_reset_speech_settings" formatted="false">Kalbos sparta, tonas ir garsumas nustatomi į 100 %, o naudojamas balsas – į „SandFly“ numatytąjį.</string>
+  <string name="speech_settings_reset">Kalbos nustatymai atkurti</string>
+  <string name="title_pref_keyboard_echo_voice">Klaviatūros aido balsas</string>
+  <string name="title_pref_double_tap_after_swipe">Dukart palietimas po perbraukimo</string>
+  <string name="title_pref_double_tap_after_swipe_time">Nebelaukti dukart palietimo po</string>
+  <string name="overview_no_next_app">Nėra kitos programos</string>
+  <string name="shortcut_next_app">Kita programa</string>
+  <string name="command_add_to_edge_menu">Pridėti prie krašto meniu</string>
+  <string name="edge_menu_full">Nepridėta, meniu turi <xliff:g id="count" example="20">%1$d</xliff:g> elementų</string>
+  <string name="shortcut_translate_text_field">Išversti teksto lauką</string>
+  <string name="title_pref_translation_field_target">Versti teksto laukus į</string>
+  <string name="translation_field_ask">Klausti kaskart</string>
+  <string name="translation_field_undone">Vertimas atšauktas</string>
+  <string name="translation_field_changed">Tekstas pasikeitė. Nepakeista.</string>
+  <string name="translation_field_too_long">Tekstas per ilgas vertimui. Pasirinkite iki <xliff:g id="count" example="5,000">%1$s</xliff:g> simbolių.</string>
+  <string name="title_pref_dictation_languages">Diktavimo kalbos</string>
 </resources>

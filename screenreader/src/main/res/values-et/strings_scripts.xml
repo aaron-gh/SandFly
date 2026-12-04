@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Kas kustutada skripti <xliff:g id="name">%1$s</xliff:g> salvestatud andmed?</string>
     <string name="script_share">Jaga</string>
     <string name="script_share_failed">Skripti ei saanud jagada</string>
+    <string name="script_permission_files">Failide lugemine, muutmine ja kustutamine jagatud salvestusruumis</string>
+    <string name="script_files_access">See skript vajab SandFlyle valikut „Juurdepääs kõigile failidele”.</string>
+    <string name="script_files_access_java">Java-koodi käitavad skriptid saavad samuti selle juurdepääsu: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

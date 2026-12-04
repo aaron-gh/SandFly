@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> சேமித்த தரவை நீக்கவா?</string>
     <string name="script_share">பகிர்</string>
     <string name="script_share_failed">ஸ்கிரிப்ட்டைப் பகிர முடியவில்லை</string>
+    <string name="script_permission_files">பகிரப்பட்ட சேமிப்பகத்தில் உள்ள கோப்புகளைப் படிக்கலாம், மாற்றலாம், நீக்கலாம்</string>
+    <string name="script_files_access">இந்த ஸ்கிரிப்டுக்கு SandFly-க்கான “எல்லாக் கோப்புகளுக்குமான அணுகல்” தேவை.</string>
+    <string name="script_files_access_java">Java குறியீட்டை இயக்கும் ஸ்கிரிப்டுகளுக்கும் இந்த அணுகல் கிடைக்கும்: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

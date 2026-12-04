@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> သိမ်းထားသော ဒေတာကို ဖျက်မလား။</string>
     <string name="script_share">မျှဝေရန်</string>
     <string name="script_share_failed">စခရစ်ကို မျှဝေ၍ မရပါ</string>
+    <string name="script_permission_files">မျှဝေသိုလှောင်ခန်းရှိ ဖိုင်များကို ဖတ်ရန်၊ ပြောင်းရန်နှင့် ဖျက်ရန်</string>
+    <string name="script_files_access">ဤစခရစ်သည် SandFly အတွက် “ဖိုင်အားလုံး ဝင်ရောက်ခွင့်” လိုအပ်သည်။</string>
+    <string name="script_files_access_java">Java ကုဒ်ကို လုပ်ဆောင်သော စခရစ်များလည်း ဤဝင်ရောက်ခွင့်ကို ရရှိသည်- <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

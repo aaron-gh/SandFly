@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Vil du slette dataene som er lagret av <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Del</string>
     <string name="script_share_failed">Kunne ikke dele skriptet</string>
+    <string name="script_permission_files">Les, endre og slett filer i delt lagring</string>
+    <string name="script_files_access">Dette skriptet trenger «Tilgang til alle filer» for SandFly.</string>
+    <string name="script_files_access_java">Skript som kjører Java-kode får også denne tilgangen: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

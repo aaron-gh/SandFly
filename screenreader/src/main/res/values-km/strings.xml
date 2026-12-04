@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 សង់ទីម៉ែត្រ</string>
   <string name="value_single_tap_distance_20mm">2 សង់ទីម៉ែត្រ</string>
   <string name="title_pref_single_tap_within_tap_time">ចុចតែម្តង តែក្នុងពេលវេលារវាងការប៉ះប៉ុណ្ណោះ</string>
-  <string name="message_focus_delay_single_tap">នៅ %1$s “ចុចតែម្តង ដើម្បី​បើកដំណើរការ” នឹងបើក៖ ការចុចលើ ឬនៅជិតធាតុដែលបានផ្ដោត ដំណើរការពាក្យបញ្ជាចុចពីរដង ហើយការចុចពីរដងមិនធ្វើអ្វីទេ។</string>
+  <string name="message_focus_delay_single_tap">នៅ %1$s “ចុចតែម្តង ដើម្បី​បើកដំណើរការ” នឹងបើក៖ ការចុចលើ ឬនៅជិតធាតុដែលបានផ្ដោត ដំណើរការពាក្យបញ្ជាចុចពីរដង។</string>
   <string name="pref_verbosity_title">កម្រិតនិយាយ</string>
   <string name="pref_punctuation_title">អាន​សញ្ញាវណ្ណយុត្ត និងនិមិត្តសញ្ញា</string>
   <string name="title_pref_category_manage_focus_indicator">សូចនាករការផ្ដោត</string>
@@ -3044,4 +3044,21 @@
   <string name="title_pref_speech_dictionary_on">ប្រើវចនានុក្រមការនិយាយ</string>
   <string name="shortcut_zoom_in">ពង្រីក</string>
   <string name="shortcut_zoom_out">បង្រួម</string>
+  <string name="title_pref_reset_speech_settings">កំណត់ការកំណត់ការនិយាយឡើងវិញ</string>
+  <string name="message_reset_speech_settings" formatted="false">វាកំណត់ល្បឿន កម្ពស់សំឡេង និងកម្រិតសំឡេងនិយាយទៅ 100% ហើយសំឡេងដែលកំពុងប្រើទៅលំនាំដើមរបស់ SandFly។</string>
+  <string name="speech_settings_reset">បានកំណត់ការកំណត់ការនិយាយឡើងវិញ</string>
+  <string name="title_pref_keyboard_echo_voice">សំឡេងសម្រាប់អេកូក្តារចុច</string>
+  <string name="title_pref_double_tap_after_swipe">ចុចពីរដងបន្ទាប់ពីអូស</string>
+  <string name="title_pref_double_tap_after_swipe_time">ឈប់រង់ចាំការចុចពីរដងបន្ទាប់ពី</string>
+  <string name="overview_no_next_app">គ្មានកម្មវិធីបន្ទាប់</string>
+  <string name="shortcut_next_app">កម្មវិធីបន្ទាប់</string>
+  <string name="command_add_to_edge_menu">បន្ថែមទៅម៉ឺនុយគែម</string>
+  <string name="edge_menu_full">មិនបានបន្ថែមទេ ម៉ឺនុយមាន <xliff:g id="count" example="20">%1$d</xliff:g> ធាតុ</string>
+  <string name="shortcut_translate_text_field">បកប្រែវាលអត្ថបទ</string>
+  <string name="title_pref_translation_field_target">បកប្រែវាលអត្ថបទទៅជា</string>
+  <string name="translation_field_ask">សួរគ្រប់ពេល</string>
+  <string name="translation_field_undone">បានបោះបង់ការបកប្រែ</string>
+  <string name="translation_field_changed">អត្ថបទបានផ្លាស់ប្តូរ។ មិនបានជំនួសទេ។</string>
+  <string name="translation_field_too_long">អត្ថបទវែងពេកមិនអាចបកប្រែបាន។ ជ្រើសរើសរហូតដល់ <xliff:g id="count" example="5,000">%1$s</xliff:g> តួអក្សរ។</string>
+  <string name="title_pref_dictation_languages">ភាសាសម្រាប់សរសេរតាមការប្រាប់</string>
 </resources>

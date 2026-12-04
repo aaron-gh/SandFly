@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> کا ذخیرہ کردہ ڈیٹا حذف کریں؟</string>
     <string name="script_share">اشتراک کریں</string>
     <string name="script_share_failed">اسکرپٹ کا اشتراک نہیں ہو سکا</string>
+    <string name="script_permission_files">مشترکہ اسٹوریج میں فائلیں پڑھیں، تبدیل کریں اور حذف کریں</string>
+    <string name="script_files_access">اس اسکرپٹ کو SandFly کے لیے “تمام فائلوں تک رسائی” درکار ہے۔</string>
+    <string name="script_files_access_java">Java کوڈ چلانے والے اسکرپٹس کو بھی یہ رسائی ملتی ہے: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> scriptak gordetako datuak ezabatu nahi dituzu?</string>
     <string name="script_share">Partekatu</string>
     <string name="script_share_failed">Ezin izan da partekatu scripta</string>
+    <string name="script_permission_files">Biltegiratze partekatuko fitxategiak irakurri, aldatu eta ezabatzea</string>
+    <string name="script_files_access">Script honek «Fitxategi guztietarako sarbidea» behar du SandFly-rentzat.</string>
+    <string name="script_files_access_java">Java kodea exekutatzen duten scriptek ere badute sarbide hori: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

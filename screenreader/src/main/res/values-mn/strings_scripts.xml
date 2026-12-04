@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g>-ын хадгалсан өгөгдлийг устгах уу?</string>
     <string name="script_share">Хуваалцах</string>
     <string name="script_share_failed">Скриптийг хуваалцаж чадсангүй</string>
+    <string name="script_permission_files">Хуваалцсан хадгалах зай дахь файлыг унших, өөрчлөх, устгах</string>
+    <string name="script_files_access">Энэ скрипт SandFly-д «Бүх файлд хандах» эрх шаардана.</string>
+    <string name="script_files_access_java">Java код ажиллуулдаг скриптүүд мөн энэ эрхийг авна: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

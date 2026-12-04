@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Gegevens verwijderen die zijn opgeslagen door <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Delen</string>
     <string name="script_share_failed">Kan het script niet delen</string>
+    <string name="script_permission_files">Bestanden in gedeelde opslag lezen, wijzigen en verwijderen</string>
+    <string name="script_files_access">Dit script heeft \'Toegang tot alle bestanden\' nodig voor SandFly.</string>
+    <string name="script_files_access_java">Scripts die Java-code uitvoeren krijgen ook deze toegang: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

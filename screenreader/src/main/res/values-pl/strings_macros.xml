@@ -162,7 +162,7 @@
     <string name="macro_test_value_set">Zmienna %1$s ma niepustą wartość</string>
     <string name="macro_test_value_value">Zmienna %1$s zawiera: %2$s</string>
     <string name="macro_test_not">Nie: %1$s</string>
-    <string name="macro_values_help">Wstawiaj wartości zmiennych w postaci {name}, gdzie name to nazwa zmiennej. Możesz też użyć {item} (element z fokusem), {clipboard} (schowek), {time} (godzina), {date} (data), {battery} (poziom baterii) i {device.wifi} (stan Wi-Fi).</string>
+    <string name="macro_values_help">Nazwy wartości wpisuje się w nawiasach klamrowych, na przykład {time}. Do 10 000 znaków.</string>
     <string name="macro_do_device_control">Ustawienie urządzenia</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Włącz</string>
@@ -242,4 +242,6 @@
     <string name="macro_recorded_too_many">Nie dodano kroków. Makro może zawierać najwyżej <xliff:g id="count" example="200">%1$d</xliff:g> kroków.</string>
     <string name="macro_recorded_name">Makro nagrane <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Lista na ekranie</string>
+    <string name="macro_insert_value">Wstaw wartość</string>
+    <string name="macro_value_clipboard">Schowek</string>
 </resources>

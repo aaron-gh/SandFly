@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Xoá dữ liệu do <xliff:g id="name">%1$s</xliff:g> lưu trữ?</string>
     <string name="script_share">Chia sẻ</string>
     <string name="script_share_failed">Không thể chia sẻ tập lệnh</string>
+    <string name="script_permission_files">Đọc, thay đổi và xóa tệp trong bộ nhớ dùng chung</string>
+    <string name="script_files_access">Tập lệnh này cần “Quyền truy cập vào tất cả tệp” cho SandFly.</string>
+    <string name="script_files_access_java">Các tập lệnh chạy mã Java cũng có quyền truy cập này: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

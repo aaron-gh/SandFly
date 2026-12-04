@@ -185,4 +185,7 @@
     <string name="script_clear_storage_confirm">Vai dzēst datus, ko saglabāja <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Kopīgot</string>
     <string name="script_share_failed">Neizdevās kopīgot skriptu</string>
+    <string name="script_permission_files">Lasīt, mainīt un dzēst failus koplietotajā krātuvē</string>
+    <string name="script_files_access">Šim skriptam SandFly ir nepieciešams “Piekļuve visiem failiem”.</string>
+    <string name="script_files_access_java">Šādu piekļuvi saņem arī skripti, kas izpilda Java kodu: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

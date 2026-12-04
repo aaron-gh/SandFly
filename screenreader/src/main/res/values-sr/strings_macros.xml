@@ -159,7 +159,7 @@
     <string name="macro_test_value_set">Вредност %1$s је постављена</string>
     <string name="macro_test_value_value">Вредност %1$s садржи %2$s</string>
     <string name="macro_test_not">Не: %1$s</string>
-    <string name="macro_values_help">Вредности се уносе као {name}. Такође {item}, {clipboard}, {time}, {date}, {battery} и {device.wifi}.</string>
+    <string name="macro_values_help">Називи вредности пишу се у витичастим заградама, на пример {time}. До 10.000 знакова.</string>
     <string name="macro_do_device_control">Подешавање уређаја</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Укључи</string>
@@ -238,4 +238,6 @@
     <string name="macro_recorded_too_many">Није додато. Макро има највише <xliff:g id="count" example="200">%1$d</xliff:g> корака.</string>
     <string name="macro_recorded_name">Снимљено <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Листа на екрану</string>
+    <string name="macro_insert_value">Уметни вредност</string>
+    <string name="macro_value_clipboard">Привремена меморија</string>
 </resources>

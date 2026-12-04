@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 sm</string>
   <string name="value_single_tap_distance_20mm">2 sm</string>
   <string name="title_pref_single_tap_within_tap_time">Bir dəfə toxunma yalnız toxunuşlar arasındakı vaxt ərzində</string>
-  <string name="message_focus_delay_single_tap">%1$s seçildikdə “Aktivləşdirmək üçün bir dəfə toxunun” aktiv olur: fokuslanmış elementə və ya onun yaxınlığına toxunuş iki dəfə toxunma əmrini icra edir, iki dəfə toxunma isə heç nə etmir.</string>
+  <string name="message_focus_delay_single_tap">%1$s seçildikdə “Aktivləşdirmək üçün bir dəfə toxunun” aktiv olur: fokuslanmış elementə və ya onun yaxınlığına toxunuş iki dəfə toxunma əmrini icra edir.</string>
   <string name="pref_verbosity_title">Söz yığını</string>
   <string name="pref_punctuation_title">Punktuasiya və simvolları səsləndirin</string>
   <string name="title_pref_category_manage_focus_indicator">Fokus göstəricisi</string>
@@ -3056,4 +3056,21 @@
   <string name="title_pref_speech_dictionary_on">Nitq lüğətindən istifadə et</string>
   <string name="shortcut_zoom_in">Böyüt</string>
   <string name="shortcut_zoom_out">Kiçilt</string>
+  <string name="title_pref_reset_speech_settings">Nitq ayarlarını sıfırlayın</string>
+  <string name="message_reset_speech_settings" formatted="false">Bu, nitq sürətini, tonu və səs gücünü 100% təyin edir, istifadədəki səsi isə SandFly defolt edir.</string>
+  <string name="speech_settings_reset">Nitq ayarları sıfırlandı</string>
+  <string name="title_pref_keyboard_echo_voice">Klaviatura əks-sədası üçün səs</string>
+  <string name="title_pref_double_tap_after_swipe">Sürüşdürmədən sonra iki dəfə toxunma</string>
+  <string name="title_pref_double_tap_after_swipe_time">İki dəfə toxunmanın gözlənilməsini dayandırma müddəti</string>
+  <string name="overview_no_next_app">Növbəti tətbiq yoxdur</string>
+  <string name="shortcut_next_app">Növbəti tətbiq</string>
+  <string name="command_add_to_edge_menu">Kənar menyusuna əlavə edin</string>
+  <string name="edge_menu_full">Əlavə edilmədi, menyuda <xliff:g id="count" example="20">%1$d</xliff:g> element var</string>
+  <string name="shortcut_translate_text_field">Mətn sahəsini tərcümə edin</string>
+  <string name="title_pref_translation_field_target">Mətn sahələrinin tərcümə dili</string>
+  <string name="translation_field_ask">Hər dəfə soruş</string>
+  <string name="translation_field_undone">Tərcümə geri alındı</string>
+  <string name="translation_field_changed">Mətn dəyişdi. Əvəz edilmədi.</string>
+  <string name="translation_field_too_long">Mətn tərcümə üçün çox uzundur. Ən çox <xliff:g id="count" example="5,000">%1$s</xliff:g> simvol seçin.</string>
+  <string name="title_pref_dictation_languages">Diktə dilləri</string>
 </resources>

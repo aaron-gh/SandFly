@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> ଦ୍ୱାରା ଗଚ୍ଛିତ ତଥ୍ୟ ଡିଲିଟ କରିବେ?</string>
     <string name="script_share">ସେୟାର କରନ୍ତୁ</string>
     <string name="script_share_failed">ସ୍କ୍ରିପ୍ଟ ସେୟାର କରାଯାଇପାରିଲା ନାହିଁ</string>
+    <string name="script_permission_files">ସେୟାର୍ ହୋଇଥିବା ଷ୍ଟୋରେଜରେ ଥିବା ଫାଇଲ ପଢ଼ିବା, ବଦଳାଇବା ଓ ଡିଲିଟ କରିବା</string>
+    <string name="script_files_access">ଏହି ସ୍କ୍ରିପ୍ଟକୁ SandFly ପାଇଁ “ସମସ୍ତ ଫାଇଲର ଆକ୍ସେସ” ଦରକାର।</string>
+    <string name="script_files_access_java">Java କୋଡ ଚଲାଉଥିବା ସ୍କ୍ରିପ୍ଟ ମଧ୍ୟ ଏହି ଆକ୍ସେସ ପାଏ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

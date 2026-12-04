@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">La valeur %1$s est définie</string>
     <string name="macro_test_value_value">La valeur %1$s contient %2$s</string>
     <string name="macro_test_not">Non : %1$s</string>
-    <string name="macro_values_help">Insérez les valeurs avec {name}. Aussi {item}, {clipboard}, {time}, {date}, {battery} et {device.wifi}.</string>
+    <string name="macro_values_help">Les noms des valeurs se placent entre accolades, par exemple {time}. Jusqu\'à 10 000 caractères.</string>
     <string name="macro_do_device_control">Paramètre de l\'appareil</string>
     <string name="macro_do_device_control_value">%1$s : %2$s</string>
     <string name="macro_do_turn_on">Activer</string>
@@ -235,4 +235,6 @@
     <string name="macro_recorded_too_many">Non ajouté. Une macro comporte au maximum <xliff:g id="count" example="200">%1$d</xliff:g> étapes.</string>
     <string name="macro_recorded_name">Enregistrée le <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Liste à l\'écran</string>
+    <string name="macro_insert_value">Insérer une valeur</string>
+    <string name="macro_value_clipboard">Presse-papiers</string>
 </resources>

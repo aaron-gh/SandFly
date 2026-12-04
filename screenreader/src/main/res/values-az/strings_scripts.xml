@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> tərəfindən saxlanılan data silinsin?</string>
     <string name="script_share">Paylaşın</string>
     <string name="script_share_failed">Skripti paylaşmaq mümkün olmadı</string>
+    <string name="script_permission_files">Paylaşılan yaddaşdakı faylları oxuyun, dəyişin və silin</string>
+    <string name="script_files_access">Bu skript SandFly üçün “Bütün fayllara giriş” icazəsi tələb edir.</string>
+    <string name="script_files_access_java">Java kodu işlədən skriptlər də bu girişi alır: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

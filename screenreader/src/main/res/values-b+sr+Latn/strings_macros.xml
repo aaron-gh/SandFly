@@ -159,7 +159,7 @@
     <string name="macro_test_value_set">Vrednost %1$s je podešena</string>
     <string name="macro_test_value_value">Vrednost %1$s sadrži %2$s</string>
     <string name="macro_test_not">Nije: %1$s</string>
-    <string name="macro_values_help">Vrednosti se umeću kao {name}. Takođe {item}, {clipboard}, {time}, {date}, {battery} i {device.wifi}.</string>
+    <string name="macro_values_help">Nazivi vrednosti idu u vitičaste zagrade, na primer {time}. Do 10.000 znakova.</string>
     <string name="macro_do_device_control">Podešavanje uređaja</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Uključi</string>
@@ -238,4 +238,6 @@
     <string name="macro_recorded_too_many">Nije dodato. Makro ima najviše <xliff:g id="count" example="200">%1$d</xliff:g> koraka.</string>
     <string name="macro_recorded_name">Snimljeno <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Lista na ekranu</string>
+    <string name="macro_insert_value">Umetni vrednost</string>
+    <string name="macro_value_clipboard">Privremena memorija</string>
 </resources>

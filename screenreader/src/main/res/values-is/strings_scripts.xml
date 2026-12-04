@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Eyða gögnum sem <xliff:g id="name">%1$s</xliff:g> vistaði?</string>
     <string name="script_share">Deila</string>
     <string name="script_share_failed">Ekki tókst að deila skriftunni</string>
+    <string name="script_permission_files">Lesa, breyta og eyða skrám í sameiginlegri geymslu</string>
+    <string name="script_files_access">Þessi skrifta þarf „Aðgang að öllum skrám“ fyrir SandFly.</string>
+    <string name="script_files_access_java">Skriftur sem keyra Java-kóða fá einnig þennan aðgang: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

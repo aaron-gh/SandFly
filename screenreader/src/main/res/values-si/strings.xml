@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">සෙ.මී. 1.5</string>
   <string name="value_single_tap_distance_20mm">සෙ.මී. 2</string>
   <string name="title_pref_single_tap_within_tap_time">තට්ටු කිරීම් අතර කාලය තුළ පමණක් එක් වරක් තට්ටු කිරීම</string>
-  <string name="message_focus_delay_single_tap">%1$s සමඟ “සක්‍රිය කිරීමට එක් වරක් තට්ටු කරන්න” ක්‍රියාත්මක වේ: නාභිගත අයිතමය මත හෝ ඒ අසල තට්ටුවක් දෙවරක් තට්ටු කිරීමේ විධානය ක්‍රියාත්මක කරයි, සහ දෙවරක් තට්ටු කිරීම කිසිවක් නොකරයි.</string>
+  <string name="message_focus_delay_single_tap">%1$s සමඟ “සක්‍රිය කිරීමට එක් වරක් තට්ටු කරන්න” ක්‍රියාත්මක වේ: නාභිගත අයිතමය මත හෝ ඒ අසල තට්ටුවක් දෙවරක් තට්ටු කිරීමේ විධානය ක්‍රියාත්මක කරයි.</string>
   <string name="pref_verbosity_title">වාචිකතාව</string>
   <string name="pref_punctuation_title">විරාම ලකුණු සහ සංකේත කියන්න</string>
   <string name="title_pref_category_manage_focus_indicator">නාභිගත දර්ශකය</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">කථන ශබ්දකෝෂය භාවිත කරන්න</string>
   <string name="shortcut_zoom_in">විශාලනය කරන්න</string>
   <string name="shortcut_zoom_out">කුඩා කරන්න</string>
+  <string name="title_pref_reset_speech_settings">කථන සැකසුම් යළි පිහිටුවන්න</string>
+  <string name="message_reset_speech_settings" formatted="false">මෙය කථන ශීඝ්‍රතාව, තානය සහ ශබ්ද ප්‍රමාණය 100% ලෙසද, භාවිතයේ ඇති හඬ SandFly පෙරනිමිය ලෙසද සකසයි.</string>
+  <string name="speech_settings_reset">කථන සැකසුම් යළි පිහිටුවන ලදී</string>
+  <string name="title_pref_keyboard_echo_voice">යතුරුපුවරු ප්‍රතිරාවය සඳහා හඬ</string>
+  <string name="title_pref_double_tap_after_swipe">ස්වයිප් කිරීමෙන් පසු දෙවරක් තට්ටු කිරීම</string>
+  <string name="title_pref_double_tap_after_swipe_time">දෙවරක් තට්ටු කිරීම බලා සිටීම නවත්වන්නේ මෙයින් පසුවයි</string>
+  <string name="overview_no_next_app">ඊළඟ යෙදුමක් නැත</string>
+  <string name="shortcut_next_app">ඊළඟ යෙදුම</string>
+  <string name="command_add_to_edge_menu">දාර මෙනුවට එක් කරන්න</string>
+  <string name="edge_menu_full">එක් කළේ නැත, මෙනුවේ අයිතම <xliff:g id="count" example="20">%1$d</xliff:g> ක් ඇත</string>
+  <string name="shortcut_translate_text_field">පෙළ ක්ෂේත්‍රය පරිවර්තනය කරන්න</string>
+  <string name="title_pref_translation_field_target">පෙළ ක්ෂේත්‍ර පරිවර්තනය කරන භාෂාව</string>
+  <string name="translation_field_ask">සෑම වතාවකම අසන්න</string>
+  <string name="translation_field_undone">පරිවර්තනය අහෝසි කළා</string>
+  <string name="translation_field_changed">පෙළ වෙනස් විය. ප්‍රතිස්ථාපනය කළේ නැත.</string>
+  <string name="translation_field_too_long">පරිවර්තනය කිරීමට පෙළ දිග වැඩියි. අක්ෂර <xliff:g id="count" example="5,000">%1$s</xliff:g> දක්වා තෝරන්න.</string>
+  <string name="title_pref_dictation_languages">කියවා ලිවීමේ භාෂා</string>
 </resources>

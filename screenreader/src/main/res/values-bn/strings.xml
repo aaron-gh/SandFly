@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">১.৫ সেমি</string>
   <string name="value_single_tap_distance_20mm">২ সেমি</string>
   <string name="title_pref_single_tap_within_tap_time">শুধু ট্যাপগুলির মধ্যের সময়ের ভিতরে একবার ট্যাপ</string>
-  <string name="message_focus_delay_single_tap">%1$s বেছে নিলে “চালু করতে একবার ট্যাপ করুন” চালু হয়: ফোকাস করা আইটেমে বা তার কাছে ট্যাপ করলে ডবল ট্যাপের কমান্ড চলে এবং ডবল ট্যাপ করলে কিছু হয় না।</string>
+  <string name="message_focus_delay_single_tap">%1$s বেছে নিলে “চালু করতে একবার ট্যাপ করুন” চালু হয়: ফোকাস করা আইটেমে বা তার কাছে ট্যাপ করলে ডবল ট্যাপের কমান্ড চলে।</string>
   <string name="pref_verbosity_title">ভার্বোসিটি</string>
   <string name="pref_punctuation_title">যতিচিহ্ন ও প্রতীক পড়ে শোনায়</string>
   <string name="title_pref_category_manage_focus_indicator">ফোকাস ইন্ডিকেটর</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">কথার অভিধান ব্যবহার করুন</string>
   <string name="shortcut_zoom_in">জুম ইন করুন</string>
   <string name="shortcut_zoom_out">জুম আউট করুন</string>
+  <string name="title_pref_reset_speech_settings">স্পিচ সেটিংস রিসেট করুন</string>
+  <string name="message_reset_speech_settings" formatted="false">এটি স্পিচ রেট, পিচ ও ভলিউম 100% এবং ব্যবহৃত ভয়েস SandFly ডিফল্ট করে।</string>
+  <string name="speech_settings_reset">স্পিচ সেটিংস রিসেট হয়েছে</string>
+  <string name="title_pref_keyboard_echo_voice">কিবোর্ড ইকোর জন্য ভয়েস</string>
+  <string name="title_pref_double_tap_after_swipe">সোয়াইপের পরে ডবল ট্যাপ</string>
+  <string name="title_pref_double_tap_after_swipe_time">ডবল ট্যাপের জন্য অপেক্ষা বন্ধ করার সময়</string>
+  <string name="overview_no_next_app">পরের কোনো অ্যাপ নেই</string>
+  <string name="shortcut_next_app">পরের অ্যাপ</string>
+  <string name="command_add_to_edge_menu">প্রান্তের মেনুতে যোগ করুন</string>
+  <string name="edge_menu_full">যোগ হয়নি, মেনুতে <xliff:g id="count" example="20">%1$d</xliff:g>টি আইটেম আছে</string>
+  <string name="shortcut_translate_text_field">টেক্সট ফিল্ড অনুবাদ করুন</string>
+  <string name="title_pref_translation_field_target">টেক্সট ফিল্ড অনুবাদের ভাষা</string>
+  <string name="translation_field_ask">প্রতিবার জিজ্ঞাসা করুন</string>
+  <string name="translation_field_undone">অনুবাদ ফিরিয়ে নেওয়া হয়েছে</string>
+  <string name="translation_field_changed">টেক্সট পরিবর্তিত হয়েছে। প্রতিস্থাপন করা হয়নি।</string>
+  <string name="translation_field_too_long">অনুবাদের জন্য টেক্সট খুব বড়। সর্বোচ্চ <xliff:g id="count" example="5,000">%1$s</xliff:g>টি অক্ষর বেছে নিন।</string>
+  <string name="title_pref_dictation_languages">ডিক্টেশনের ভাষা</string>
 </resources>

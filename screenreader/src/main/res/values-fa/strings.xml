@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns1="http://schemas.android.com/tools">
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns1="http://schemas.android.com/tools">
   <string name="sandfly_service_description">‏وقتی SandFly روشن است، بازخورد گفتاری ارائه می‌دهد تا بتوانید بدون نگاه کردن به صفحه‌نمایش از دستگاهتان استفاده کنید. این ویژگی می‌تواند برای افراد نابینا یا کم‌بینا مفید باشد.\n\nبرای پیمایش بااستفاده از SandFly:‏\n• برای جابه‌جایی بین موارد، تند به‌سمت چپ یا راست بکشید\n• برای فعال کردن هر مورد، دوتک‌ضرب بزنید\n• برای پیمایش، دو انگشتتان را بکشید\n\nبرای خاموش کردن SandFly:‏\n• روی کلید تک‌ضرب بزنید. طرحی کلی خواهید دید. روی کلید دوتک‌ضرب بزنید.\n• در پیام تأیید، روی «تأیید» تک‌ضرب بزنید. سپس روی «تأیید» دوتک‌ضرب بزنید.</string>
   <string name="sandfly_service_html_description">‏وقتی SandFly روشن باشد، بازخورد گفتاری ارائه می‌دهد تا بتوانید بدون نگاه کردن به صفحه‌نمایش از دستگاهتان استفاده کنید. ‫SandFly برای شرایط یا افرادی درنظر گرفته شده است که نمی‌توانند صفحه‌نمایش را به‌راحتی ببینند.&lt;br&gt;&lt;br&gt;&lt;b&gt;نحوه استفاده از SandFly‏&lt;/b&gt;&lt;br&gt;• برای جابه‌جایی بین موارد، تند به‌سمت راست یا چپ بکشید&lt;br&gt;• برای فعال کردن هر مورد، دوتک‌ضرب بزنید&lt;br&gt;• برای پیمایش کردن، ۲ انگشت را بکشید&lt;br&gt;&lt;b&gt;نحوه خاموش کردن SandFly‏&lt;/b&gt;&lt;br&gt;‏۱. در «تنظیمات»، روی &lt;b&gt;استفاده از SandFly‏&lt;/b&gt; تک‌ضرب بزنید. طرحی خواهید دید. روی آن دوتک‌ضرب بزنید.&lt;br&gt;‏۲. در پیام تأیید، روی &lt;b&gt;متوقف کردن&lt;/b&gt; تک‌ضرب بزنید. طرحی خواهید دید. روی آن دوتک‌ضرب بزنید.</string>
   <string name="sandfly_service_summary">استفاده از صفحه‌خوان برای شنیدن موارد با صدای بلند</string>
@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">۱٫۵ سانتی‌متر</string>
   <string name="value_single_tap_distance_20mm">۲ سانتی‌متر</string>
   <string name="title_pref_single_tap_within_tap_time">تک‌ضرب فقط در زمان بین تک‌ضرب‌ها</string>
-  <string name="message_focus_delay_single_tap">با %1$s، «فعال کردن با تک‌ضربه» روشن می‌شود: تک‌ضرب روی مورد متمرکزشده یا نزدیک آن، فرمان دو تک‌ضرب را اجرا می‌کند و دو تک‌ضرب زدن کاری انجام نمی‌دهد.</string>
+  <string name="message_focus_delay_single_tap">با %1$s، «فعال کردن با تک‌ضربه» روشن می‌شود: تک‌ضرب روی مورد متمرکزشده یا نزدیک آن، فرمان دو تک‌ضرب را اجرا می‌کند.</string>
   <string name="pref_verbosity_title">سطح جزئیات</string>
   <string name="pref_punctuation_title">خواندن نشان‌ها و نشانه‌های سجاوندی</string>
   <string name="title_pref_category_manage_focus_indicator">نشانگر کانونی کردن</string>
@@ -3251,4 +3251,21 @@
   <string name="abbreviation_enter_text">۱ تا ۵۰۰ نویسه در یک خط وارد کنید</string>
   <string name="sandfly_keyboard_expansion_undone">%1$s، بسط لغو شد</string>
   <string name="shortcut_toggle_braille_input">روشن یا خاموش کردن ورودی بریل</string>
+  <string name="title_pref_reset_speech_settings">بازنشانی تنظیمات گفتار</string>
+  <string name="message_reset_speech_settings" formatted="false">این کار سرعت، زیر و بمی و بلندی گفتار را روی ۱۰۰٪ و صدای در حال استفاده را روی «‏پیش‌فرض SandFly» تنظیم می‌کند.</string>
+  <string name="speech_settings_reset">تنظیمات گفتار بازنشانی شد</string>
+  <string name="title_pref_keyboard_echo_voice">صدا برای پژواک صفحه‌کلید</string>
+  <string name="title_pref_double_tap_after_swipe">دو تک‌ضرب بعد از کشیدن انگشت</string>
+  <string name="title_pref_double_tap_after_swipe_time">توقف انتظار برای دو تک‌ضرب بعد از</string>
+  <string name="overview_no_next_app">برنامه بعدی وجود ندارد</string>
+  <string name="shortcut_next_app">برنامه بعدی</string>
+  <string name="command_add_to_edge_menu">افزودن به منوی لبه</string>
+  <string name="edge_menu_full">اضافه نشد، منو <xliff:g id="count" example="20">%1$d</xliff:g> مورد دارد</string>
+  <string name="shortcut_translate_text_field">ترجمه فیلد نوشتار</string>
+  <string name="title_pref_translation_field_target">ترجمه فیلدهای نوشتار به</string>
+  <string name="translation_field_ask">هر بار پرسیدن</string>
+  <string name="translation_field_undone">ترجمه واگرد شد</string>
+  <string name="translation_field_changed">نوشتار تغییر کرد. جایگزین نشد.</string>
+  <string name="translation_field_too_long">نوشتار برای ترجمه خیلی طولانی است. حداکثر <xliff:g id="count" example="5,000">%1$s</xliff:g> نویسه را انتخاب کنید.</string>
+  <string name="title_pref_dictation_languages">زبان‌های دیکته</string>
 </resources>

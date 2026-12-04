@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Nhấn một lần chỉ trong thời gian giữa các lần nhấn</string>
-  <string name="message_focus_delay_single_tap">Với %1$s, “Nhấn một lần để kích hoạt” sẽ bật: một lần nhấn trên hoặc gần mục được lấy tiêu điểm sẽ chạy lệnh của thao tác nhấn đúp, còn nhấn đúp không có tác dụng.</string>
+  <string name="message_focus_delay_single_tap">Với %1$s, “Nhấn một lần để kích hoạt” sẽ bật: một lần nhấn trên hoặc gần mục được lấy tiêu điểm sẽ chạy lệnh của thao tác nhấn đúp.</string>
   <string name="pref_verbosity_title">Độ chi tiết</string>
   <string name="pref_punctuation_title">Đọc dấu câu và ký hiệu</string>
   <string name="title_pref_category_manage_focus_indicator">Chỉ báo lấy tiêu điểm</string>
@@ -3040,4 +3040,21 @@
   <string name="title_pref_speech_dictionary_on">Dùng từ điển giọng nói</string>
   <string name="shortcut_zoom_in">Phóng to</string>
   <string name="shortcut_zoom_out">Thu nhỏ</string>
+  <string name="title_pref_reset_speech_settings">Đặt lại cài đặt lời nói</string>
+  <string name="message_reset_speech_settings" formatted="false">Thao tác này đặt tốc độ, cao độ và âm lượng lời nói về 100% và giọng đang dùng về Mặc định của SandFly.</string>
+  <string name="speech_settings_reset">Đã đặt lại cài đặt lời nói</string>
+  <string name="title_pref_keyboard_echo_voice">Giọng cho phản hồi âm thanh của bàn phím</string>
+  <string name="title_pref_double_tap_after_swipe">Nhấn đúp sau khi vuốt</string>
+  <string name="title_pref_double_tap_after_swipe_time">Ngừng chờ nhấn đúp sau</string>
+  <string name="overview_no_next_app">Không có ứng dụng tiếp theo</string>
+  <string name="shortcut_next_app">Ứng dụng tiếp theo</string>
+  <string name="command_add_to_edge_menu">Thêm vào trình đơn cạnh</string>
+  <string name="edge_menu_full">Chưa thêm, trình đơn có <xliff:g id="count" example="20">%1$d</xliff:g> mục</string>
+  <string name="shortcut_translate_text_field">Dịch trường văn bản</string>
+  <string name="title_pref_translation_field_target">Dịch trường văn bản sang</string>
+  <string name="translation_field_ask">Hỏi mỗi lần</string>
+  <string name="translation_field_undone">Đã hoàn tác bản dịch</string>
+  <string name="translation_field_changed">Văn bản đã thay đổi. Chưa thay thế.</string>
+  <string name="translation_field_too_long">Văn bản quá dài để dịch. Chọn tối đa <xliff:g id="count" example="5,000">%1$s</xliff:g> ký tự.</string>
+  <string name="title_pref_dictation_languages">Ngôn ngữ nhập bằng giọng nói</string>
 </resources>

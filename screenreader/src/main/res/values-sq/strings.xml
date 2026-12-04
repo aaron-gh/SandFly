@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Trokitja një herë vetëm brenda kohës midis prekjeve</string>
-  <string name="message_focus_delay_single_tap">Me vonesën %1$s aktivizohet “Trokit një herë për ta aktivizuar”: një trokitje në artikullin e fokusuar ose pranë tij ekzekuton komandën e trokitjes dy herë, dhe trokitja dy herë nuk bën asgjë.</string>
+  <string name="message_focus_delay_single_tap">Me vonesën %1$s aktivizohet “Trokit një herë për ta aktivizuar”: një trokitje në artikullin e fokusuar ose pranë tij ekzekuton komandën e trokitjes dy herë.</string>
   <string name="pref_verbosity_title">Detajimi zanor</string>
   <string name="pref_punctuation_title">Lexo me zë pikësimin dhe simbolet</string>
   <string name="title_pref_category_manage_focus_indicator">Treguesi i fokusit</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">Përdor fjalorin e të folurit</string>
   <string name="shortcut_zoom_in">Zmadho</string>
   <string name="shortcut_zoom_out">Zvogëlo</string>
+  <string name="title_pref_reset_speech_settings">Rivendos cilësimet e të folurit</string>
+  <string name="message_reset_speech_settings" formatted="false">Kjo i vendos shpejtësinë e të folurit, lartësinë e zërit dhe volumin në 100% dhe zërin në përdorim te Parazgjedhja e SandFly.</string>
+  <string name="speech_settings_reset">Cilësimet e të folurit u rivendosën</string>
+  <string name="title_pref_keyboard_echo_voice">Zëri për jehonën e tastierës</string>
+  <string name="title_pref_double_tap_after_swipe">Trokitja dy herë pas rrëshqitjes</string>
+  <string name="title_pref_double_tap_after_swipe_time">Ndalo pritjen për trokitje dy herë pas</string>
+  <string name="overview_no_next_app">Nuk ka aplikacion tjetër</string>
+  <string name="shortcut_next_app">Aplikacioni tjetër</string>
+  <string name="command_add_to_edge_menu">Shto te menyja e buzës</string>
+  <string name="edge_menu_full">Nuk u shtua, menyja ka <xliff:g id="count" example="20">%1$d</xliff:g> artikuj</string>
+  <string name="shortcut_translate_text_field">Përkthe fushën e tekstit</string>
+  <string name="title_pref_translation_field_target">Përkthe fushat e tekstit në</string>
+  <string name="translation_field_ask">Pyet çdo herë</string>
+  <string name="translation_field_undone">Përkthimi u zhbë</string>
+  <string name="translation_field_changed">Teksti ndryshoi. Nuk u zëvendësua.</string>
+  <string name="translation_field_too_long">Teksti është shumë i gjatë për përkthim. Zgjidh deri në <xliff:g id="count" example="5,000">%1$s</xliff:g> karaktere.</string>
+  <string name="title_pref_dictation_languages">Gjuhët e diktimit</string>
 </resources>

@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">मान %1$s सेट गरिएको छ</string>
     <string name="macro_test_value_value">मान %1$s मा %2$s छ</string>
     <string name="macro_test_not">होइन: %1$s</string>
-    <string name="macro_values_help">मानहरू {name} का रूपमा राखिन्छन्। साथै {item}, {clipboard}, {time}, {date}, {battery} र {device.wifi}।</string>
+    <string name="macro_values_help">मानका नामहरू मझौला कोष्ठकभित्र राखिन्छन्, जस्तै {time}। १०,००० वटासम्म अक्षर।</string>
     <string name="macro_do_device_control">डिभाइस सेटिङ</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">अन गर्नुहोस्</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">थपिएन। एउटा म्याक्रोमा बढीमा <xliff:g id="count" example="200">%1$d</xliff:g> चरणहरू हुन्छन्।</string>
     <string name="macro_recorded_name">रेकर्ड गरिएको <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">स्क्रिनमा रहेको सूची</string>
+    <string name="macro_insert_value">मान घुसाउनुहोस्</string>
+    <string name="macro_value_clipboard">क्लिपबोर्ड</string>
 </resources>

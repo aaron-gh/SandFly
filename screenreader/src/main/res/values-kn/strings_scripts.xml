@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> ಸಂಗ್ರಹಿಸಿದ ಡೇಟಾವನ್ನು ಅಳಿಸಬೇಕೇ?</string>
     <string name="script_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="script_share_failed">ಸ್ಕ್ರಿಪ್ಟ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="script_permission_files">ಹಂಚಿದ ಸಂಗ್ರಹಣೆಯಲ್ಲಿರುವ ಫೈಲ್‌ಗಳನ್ನು ಓದಿ, ಬದಲಾಯಿಸಿ ಮತ್ತು ಅಳಿಸಿ</string>
+    <string name="script_files_access">ಈ ಸ್ಕ್ರಿಪ್ಟ್‌ಗೆ SandFly ಗಾಗಿ “ಎಲ್ಲಾ ಫೈಲ್‌ಗಳ ಪ್ರವೇಶ” ಅಗತ್ಯವಿದೆ.</string>
+    <string name="script_files_access_java">Java ಕೋಡ್ ರನ್ ಮಾಡುವ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳಿಗೂ ಈ ಪ್ರವೇಶ ಸಿಗುತ್ತದೆ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

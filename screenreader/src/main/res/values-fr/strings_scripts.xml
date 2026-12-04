@@ -185,4 +185,7 @@
     <string name="script_clear_storage_confirm">Supprimer les données stockées par <xliff:g id="name">%1$s</xliff:g> ?</string>
     <string name="script_share">Partager</string>
     <string name="script_share_failed">Impossible de partager le script</string>
+    <string name="script_permission_files">Lire, modifier et supprimer des fichiers dans le stockage partagé</string>
+    <string name="script_files_access">Ce script nécessite « Accès à tous les fichiers » pour SandFly.</string>
+    <string name="script_files_access_java">Les scripts qui exécutent du code Java obtiennent aussi cet accès : <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Satu ketikan hanya dalam masa antara ketukan</string>
-  <string name="message_focus_delay_single_tap">Dengan tetapan %1$s, “Satu ketikan untuk mengaktifkan” dihidupkan: ketikan pada atau berdekatan item yang difokuskan menjalankan perintah ketik dua kali dan ketik dua kali tidak melakukan apa-apa.</string>
+  <string name="message_focus_delay_single_tap">Dengan tetapan %1$s, “Satu ketikan untuk mengaktifkan” dihidupkan: ketikan pada atau berdekatan item yang difokuskan menjalankan perintah ketik dua kali.</string>
   <string name="pref_verbosity_title">Maklumat berjela</string>
   <string name="pref_punctuation_title">Sebut tanda baca dan simbol</string>
   <string name="title_pref_category_manage_focus_indicator">Penunjuk fokus</string>
@@ -3044,4 +3044,21 @@
   <string name="title_pref_speech_dictionary_on">Gunakan kamus pertuturan</string>
   <string name="shortcut_zoom_in">Zum masuk</string>
   <string name="shortcut_zoom_out">Zum keluar</string>
+  <string name="title_pref_reset_speech_settings">Tetapkan semula tetapan pertuturan</string>
+  <string name="message_reset_speech_settings" formatted="false">Ini menetapkan kadar pertuturan, pic dan kelantangan kepada 100% dan suara yang digunakan kepada Lalai SandFly.</string>
+  <string name="speech_settings_reset">Tetapan pertuturan ditetapkan semula</string>
+  <string name="title_pref_keyboard_echo_voice">Suara untuk gema papan kekunci</string>
+  <string name="title_pref_double_tap_after_swipe">Ketik dua kali selepas leret</string>
+  <string name="title_pref_double_tap_after_swipe_time">Berhenti menunggu ketik dua kali selepas</string>
+  <string name="overview_no_next_app">Tiada apl seterusnya</string>
+  <string name="shortcut_next_app">Apl seterusnya</string>
+  <string name="command_add_to_edge_menu">Tambah pada menu tepi</string>
+  <string name="edge_menu_full">Tidak ditambah, menu mempunyai <xliff:g id="count" example="20">%1$d</xliff:g> item</string>
+  <string name="shortcut_translate_text_field">Terjemah medan teks</string>
+  <string name="title_pref_translation_field_target">Terjemah medan teks ke dalam</string>
+  <string name="translation_field_ask">Tanya setiap kali</string>
+  <string name="translation_field_undone">Terjemahan dibuat asal</string>
+  <string name="translation_field_changed">Teks berubah. Tidak diganti.</string>
+  <string name="translation_field_too_long">Teks terlalu panjang untuk diterjemah. Pilih sehingga <xliff:g id="count" example="5,000">%1$s</xliff:g> aksara.</string>
+  <string name="title_pref_dictation_languages">Bahasa imlak</string>
 </resources>

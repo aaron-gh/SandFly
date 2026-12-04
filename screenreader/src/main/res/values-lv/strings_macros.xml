@@ -147,7 +147,7 @@
     <string name="macro_test_value_set">Vērtība %1$s ir iestatīta</string>
     <string name="macro_test_value_value">Vērtība %1$s satur %2$s</string>
     <string name="macro_test_not">Ne: %1$s</string>
-    <string name="macro_values_help">Vērtības ievieto kā {name}. Arī {item}, {clipboard}, {time}, {date}, {battery} un {device.wifi}.</string>
+    <string name="macro_values_help">Vērtību nosaukumus raksta figūriekavās, piemēram, {time}. Līdz 10 000 rakstzīmju.</string>
     <string name="macro_do_device_control">Ierīces iestatījums</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Ieslēgt</string>
@@ -226,4 +226,6 @@
     <string name="macro_recorded_too_many">Nav pievienots. Maksimālais makro soļu skaits: <xliff:g id="count" example="200">%1$d</xliff:g>.</string>
     <string name="macro_recorded_name">Ierakstīts <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Saraksts ekrānā</string>
+    <string name="macro_insert_value">Ievietot vērtību</string>
+    <string name="macro_value_clipboard">Starpliktuve</string>
 </resources>

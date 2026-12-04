@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Törli a(z) <xliff:g id="name">%1$s</xliff:g> által tárolt adatokat?</string>
     <string name="script_share">Megosztás</string>
     <string name="script_share_failed">Nem sikerült megosztani a szkriptet</string>
+    <string name="script_permission_files">Fájlok olvasása, módosítása és törlése a megosztott tárhelyen</string>
+    <string name="script_files_access">Ennek a szkriptnek a SandFly számára „Hozzáférés az összes fájlhoz” szükséges.</string>
+    <string name="script_files_access_java">A Java-kódot futtató szkriptek is megkapják ezt a hozzáférést: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

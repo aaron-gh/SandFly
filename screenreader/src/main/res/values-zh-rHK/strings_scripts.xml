@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">刪除 <xliff:g id="name">%1$s</xliff:g> 儲存的資料？</string>
     <string name="script_share">分享</string>
     <string name="script_share_failed">無法分享腳本</string>
+    <string name="script_permission_files">讀取、更改及刪除共用儲存空間中的檔案</string>
+    <string name="script_files_access">此腳本需要 SandFly 的「所有檔案存取權」。</string>
+    <string name="script_files_access_java">執行 Java 程式碼的腳本亦會取得此存取權：<xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

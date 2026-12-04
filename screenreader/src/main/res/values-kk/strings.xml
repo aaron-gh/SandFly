@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 см</string>
   <string name="value_single_tap_distance_20mm">2 см</string>
   <string name="title_pref_single_tap_within_tap_time">Бір рет түрту тек түрту арасындағы уақытта</string>
-  <string name="message_focus_delay_single_tap">%1$s таңдалғанда «Белсендіру үшін бір рет түрту» қосылады: ерекшеленген элементті не оның жанын түрту екі рет түрту пәрменін орындайды, ал екі рет түрту ешнәрсе істемейді.</string>
+  <string name="message_focus_delay_single_tap">%1$s таңдалғанда «Белсендіру үшін бір рет түрту» қосылады: ерекшеленген элементті не оның жанын түрту екі рет түрту пәрменін орындайды.</string>
   <string name="pref_verbosity_title">Сөз мөлшері</string>
   <string name="pref_punctuation_title">Тыныс белгілері мен таңбаларды дыбыстау</string>
   <string name="title_pref_category_manage_focus_indicator">Фокус көрсеткіші</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">Сөйлеу сөздігін пайдалану</string>
   <string name="shortcut_zoom_in">Үлкейту</string>
   <string name="shortcut_zoom_out">Кішірейту</string>
+  <string name="title_pref_reset_speech_settings">Сөйлеу параметрлерін қалпына келтіру</string>
+  <string name="message_reset_speech_settings" formatted="false">Бұл сөйлеу жылдамдығын, дыбыс биіктігін және дыбыс деңгейін 100% етіп, қолданыстағы дауысты «SandFly әдепкі» етіп орнатады.</string>
+  <string name="speech_settings_reset">Сөйлеу параметрлері қалпына келтірілді</string>
+  <string name="title_pref_keyboard_echo_voice">Пернетақта жаңғырығына арналған дауыс</string>
+  <string name="title_pref_double_tap_after_swipe">Сырғытудан кейін екі рет түрту</string>
+  <string name="title_pref_double_tap_after_swipe_time">Мына уақыттан кейін екі рет түртуді күтуді тоқтату</string>
+  <string name="overview_no_next_app">Келесі қолданба жоқ</string>
+  <string name="shortcut_next_app">Келесі қолданба</string>
+  <string name="command_add_to_edge_menu">Жиек мәзіріне қосу</string>
+  <string name="edge_menu_full">Қосылмады, мәзірде <xliff:g id="count" example="20">%1$d</xliff:g> элемент бар</string>
+  <string name="shortcut_translate_text_field">Мәтін өрісін аудару</string>
+  <string name="title_pref_translation_field_target">Мәтін өрістерін аудару тілі</string>
+  <string name="translation_field_ask">Әр жолы сұрау</string>
+  <string name="translation_field_undone">Аударма болдырылмады</string>
+  <string name="translation_field_changed">Мәтін өзгерді. Ауыстырылмады.</string>
+  <string name="translation_field_too_long">Мәтін аударуға тым ұзын. <xliff:g id="count" example="5,000">%1$s</xliff:g> таңбаға дейін таңдаңыз.</string>
+  <string name="title_pref_dictation_languages">Ауызша айтып жазу тілдері</string>
 </resources>

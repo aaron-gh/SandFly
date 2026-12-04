@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> દ્વારા સ્ટોર કરેલો ડેટા ડિલીટ કરીએ?</string>
     <string name="script_share">શેર કરો</string>
     <string name="script_share_failed">સ્ક્રિપ્ટ શેર કરી શકાઈ નથી</string>
+    <string name="script_permission_files">શેર કરેલા સ્ટોરેજમાંની ફાઇલ વાંચવી, બદલવી અને ડિલીટ કરવી</string>
+    <string name="script_files_access">આ સ્ક્રિપ્ટને SandFly માટે “બધી ફાઇલોનો ઍક્સેસ” જોઈએ છે.</string>
+    <string name="script_files_access_java">Java કોડ ચલાવતી સ્ક્રિપ્ટને પણ આ ઍક્સેસ મળે છે: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

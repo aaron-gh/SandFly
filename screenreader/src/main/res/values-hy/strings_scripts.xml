@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Ջնջե՞լ <xliff:g id="name">%1$s</xliff:g>-ի պահված տվյալները</string>
     <string name="script_share">Կիսվել</string>
     <string name="script_share_failed">Չհաջողվեց կիսվել սկրիպտով</string>
+    <string name="script_permission_files">Կարդալ, փոխել և ջնջել ֆայլերը ընդհանուր պահոցում</string>
+    <string name="script_files_access">Այս սկրիպտին SandFly-ի համար անհրաժեշտ է «Բոլոր ֆայլերի հասանելիություն»։</string>
+    <string name="script_files_access_java">Java կոդ գործարկող սկրիպտները նույնպես ստանում են այս հասանելիությունը՝ <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

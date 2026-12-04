@@ -153,7 +153,7 @@
     <string name="macro_test_value_set">กำหนดค่า %1$s แล้ว</string>
     <string name="macro_test_value_value">ค่า %1$s มี %2$s</string>
     <string name="macro_test_not">ไม่: %1$s</string>
-    <string name="macro_values_help">ใส่ค่าเป็น {name} และใช้ {item}, {clipboard}, {time}, {date}, {battery} และ {device.wifi} ได้ด้วย</string>
+    <string name="macro_values_help">ใส่ชื่อของค่าในวงเล็บปีกกา เช่น {time} ได้สูงสุด 10,000 อักขระ</string>
     <string name="macro_do_device_control">การตั้งค่าอุปกรณ์</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">เปิด</string>
@@ -230,4 +230,6 @@
     <string name="macro_recorded_too_many">ไม่ได้เพิ่ม มาโครมีได้สูงสุด <xliff:g id="count" example="200">%1$d</xliff:g> ขั้นตอน</string>
     <string name="macro_recorded_name">บันทึกเมื่อ <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">รายการบนหน้าจอ</string>
+    <string name="macro_insert_value">แทรกค่า</string>
+    <string name="macro_value_clipboard">คลิปบอร์ด</string>
 </resources>

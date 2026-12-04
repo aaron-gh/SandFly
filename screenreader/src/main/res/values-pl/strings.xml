@@ -81,7 +81,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Pojedyncze kliknięcie tylko w czasie między kliknięciami</string>
-  <string name="message_focus_delay_single_tap">Przy opóźnieniu %1$s włącza się opcja „Kliknij raz, aby uaktywnić”: kliknięcie elementu z fokusem lub obok niego wykonuje polecenie dwukrotnego kliknięcia, a dwukrotne kliknięcie nic nie robi.</string>
+  <string name="message_focus_delay_single_tap">Przy opóźnieniu %1$s włącza się opcja „Kliknij raz, aby uaktywnić”: kliknięcie elementu z fokusem lub obok niego wykonuje polecenie dwukrotnego kliknięcia.</string>
   <string name="pref_verbosity_title">Szczegółowość</string>
   <string name="pref_punctuation_title">Odczytuj znaki interpunkcyjne i symbole</string>
   <string name="title_pref_category_manage_focus_indicator">Wskaźnik fokusu</string>
@@ -2956,4 +2956,21 @@
   <string name="speech_dictionary_now_on">Słownik mowy włączony</string>
   <string name="title_pref_selector_per_app">Zapamiętuj element sterowania czytaniem w każdej aplikacji</string>
   <string name="title_pref_speech_dictionary_on">Używaj słownika mowy</string>
+  <string name="title_pref_reset_speech_settings">Zresetuj ustawienia mowy</string>
+  <string name="message_reset_speech_settings" formatted="false">Ustawia szybkość mowy, wysokość głosu i głośność na 100%, a używany głos na Domyślny profil głosowy SandFly.</string>
+  <string name="speech_settings_reset">Ustawienia mowy zresetowane</string>
+  <string name="title_pref_keyboard_echo_voice">Głos echa klawiatury</string>
+  <string name="title_pref_double_tap_after_swipe">Dwukrotne kliknięcie po przesunięciu</string>
+  <string name="title_pref_double_tap_after_swipe_time">Przestań czekać na dwukrotne kliknięcie po</string>
+  <string name="overview_no_next_app">Brak następnej aplikacji</string>
+  <string name="shortcut_next_app">Następna aplikacja</string>
+  <string name="command_add_to_edge_menu">Dodaj do menu krawędzi</string>
+  <string name="edge_menu_full">Nie dodano, liczba elementów w menu: <xliff:g id="count" example="20">%1$d</xliff:g></string>
+  <string name="shortcut_translate_text_field">Przetłumacz pole tekstowe</string>
+  <string name="title_pref_translation_field_target">Tłumacz pola tekstowe na</string>
+  <string name="translation_field_ask">Pytaj za każdym razem</string>
+  <string name="translation_field_undone">Tłumaczenie cofnięte</string>
+  <string name="translation_field_changed">Tekst się zmienił. Nie zastąpiono.</string>
+  <string name="translation_field_too_long">Tekst jest za długi do przetłumaczenia. Zaznacz do <xliff:g id="count" example="5,000">%1$s</xliff:g> znaków.</string>
+  <string name="title_pref_dictation_languages">Języki dyktowania</string>
 </resources>

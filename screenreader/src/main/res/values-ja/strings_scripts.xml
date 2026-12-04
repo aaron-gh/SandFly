@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> が保存したデータを削除しますか？</string>
     <string name="script_share">共有</string>
     <string name="script_share_failed">スクリプトを共有できませんでした</string>
+    <string name="script_permission_files">共有ストレージ内のファイルの読み取り、変更、削除</string>
+    <string name="script_files_access">このスクリプトには SandFly の「すべてのファイルへのアクセス」が必要です。</string>
+    <string name="script_files_access_java">Java コードを実行するスクリプトにも、このアクセスが付与されます: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

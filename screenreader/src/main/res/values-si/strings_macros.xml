@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">%1$s අගය සකසා ඇත</string>
     <string name="macro_test_value_value">%1$s අගයේ %2$s ඇත</string>
     <string name="macro_test_not">නොවේ: %1$s</string>
-    <string name="macro_values_help">අගයන් {name} ලෙස ඇතුළත් වේ. {item}, {clipboard}, {time}, {date}, {battery} සහ {device.wifi} ද.</string>
+    <string name="macro_values_help">අගයන්ගේ නම් කැරලි වරහන් තුළ යයි, උදා: {time}. අක්ෂර 10,000 දක්වා.</string>
     <string name="macro_do_device_control">උපාංග සැකසීම</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">ක්‍රියාත්මක කරන්න</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">එක් කළේ නැත. මැක්‍රෝවකට තිබිය හැක්කේ උපරිම පියවර <xliff:g id="count" example="200">%1$d</xliff:g> කි.</string>
     <string name="macro_recorded_name">පටිගත කිරීම <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">තිරයේ ඇති ලැයිස්තුව</string>
+    <string name="macro_insert_value">අගය ඇතුළත් කරන්න</string>
+    <string name="macro_value_clipboard">පසුරු පුවරුව</string>
 </resources>

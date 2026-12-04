@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 ซม.</string>
   <string name="value_single_tap_distance_20mm">2 ซม.</string>
   <string name="title_pref_single_tap_within_tap_time">แตะครั้งเดียวเฉพาะภายในเวลาระหว่างการแตะ</string>
-  <string name="message_focus_delay_single_tap">เมื่อเลือก %1$s “แตะครั้งเดียวเพื่อเปิดใช้งาน” จะเปิดอยู่: การแตะบนหรือใกล้รายการที่โฟกัสจะเรียกใช้คำสั่งของการแตะสองครั้ง และการแตะสองครั้งจะไม่มีผล</string>
+  <string name="message_focus_delay_single_tap">เมื่อเลือก %1$s “แตะครั้งเดียวเพื่อเปิดใช้งาน” จะเปิดอยู่: การแตะบนหรือใกล้รายการที่โฟกัสจะเรียกใช้คำสั่งของการแตะสองครั้ง</string>
   <string name="pref_verbosity_title">การพูดรายละเอียด</string>
   <string name="pref_punctuation_title">พูดเครื่องหมายวรรคตอนและสัญลักษณ์</string>
   <string name="title_pref_category_manage_focus_indicator">สัญลักษณ์แสดงโฟกัส</string>
@@ -3045,4 +3045,21 @@
   <string name="title_pref_speech_dictionary_on">ใช้พจนานุกรมการพูด</string>
   <string name="shortcut_zoom_in">ซูมเข้า</string>
   <string name="shortcut_zoom_out">ซูมออก</string>
+  <string name="title_pref_reset_speech_settings">รีเซ็ตการตั้งค่าการพูด</string>
+  <string name="message_reset_speech_settings" formatted="false">ตั้งความเร็วในการพูด ความสูงต่ำของเสียง และความดังเป็น 100% และตั้งเสียงที่ใช้อยู่เป็น “ค่าเริ่มต้นของ SandFly”</string>
+  <string name="speech_settings_reset">รีเซ็ตการตั้งค่าการพูดแล้ว</string>
+  <string name="title_pref_keyboard_echo_voice">เสียงสำหรับเสียงสะท้อนแป้นพิมพ์</string>
+  <string name="title_pref_double_tap_after_swipe">แตะสองครั้งหลังปัด</string>
+  <string name="title_pref_double_tap_after_swipe_time">หยุดรอการแตะสองครั้งหลังจาก</string>
+  <string name="overview_no_next_app">ไม่มีแอปถัดไป</string>
+  <string name="shortcut_next_app">แอปถัดไป</string>
+  <string name="command_add_to_edge_menu">เพิ่มลงในเมนูขอบ</string>
+  <string name="edge_menu_full">ไม่ได้เพิ่ม เมนูมี <xliff:g id="count" example="20">%1$d</xliff:g> รายการ</string>
+  <string name="shortcut_translate_text_field">แปลช่องข้อความ</string>
+  <string name="title_pref_translation_field_target">แปลช่องข้อความเป็น</string>
+  <string name="translation_field_ask">ถามทุกครั้ง</string>
+  <string name="translation_field_undone">เลิกทำการแปลแล้ว</string>
+  <string name="translation_field_changed">ข้อความเปลี่ยนไป ไม่ได้แทนที่</string>
+  <string name="translation_field_too_long">ข้อความยาวเกินกว่าจะแปลได้ เลือกได้สูงสุด <xliff:g id="count" example="5,000">%1$s</xliff:g> อักขระ</string>
+  <string name="title_pref_dictation_languages">ภาษาของการพิมพ์ตามเสียงพูด</string>
 </resources>

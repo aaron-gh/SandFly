@@ -188,4 +188,7 @@
     <string name="script_clear_storage_confirm">هل تريد حذف البيانات التي خزّنها <xliff:g id="name">%1$s</xliff:g>؟</string>
     <string name="script_share">مشاركة</string>
     <string name="script_share_failed">تعذّرت مشاركة النص البرمجي</string>
+    <string name="script_permission_files">قراءة الملفات في وحدة التخزين المشتركة وتغييرها وحذفها</string>
+    <string name="script_files_access">يحتاج هذا النص البرمجي إلى «الوصول إلى جميع الملفات» لـ SandFly.</string>
+    <string name="script_files_access_java">النصوص البرمجية التي تشغّل شيفرة Java تحصل أيضًا على هذا الوصول: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

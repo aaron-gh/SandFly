@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Poistetaanko skriptin <xliff:g id="name">%1$s</xliff:g> tallentamat tiedot?</string>
     <string name="script_share">Jaa</string>
     <string name="script_share_failed">Skriptin jakaminen epäonnistui</string>
+    <string name="script_permission_files">Tiedostojen lukeminen, muuttaminen ja poistaminen jaetussa tallennustilassa</string>
+    <string name="script_files_access">Tämä skripti tarvitsee SandFlylle oikeuden ”Pääsy kaikkiin tiedostoihin”.</string>
+    <string name="script_files_access_java">Java-koodia suorittavat skriptit saavat myös tämän oikeuden: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

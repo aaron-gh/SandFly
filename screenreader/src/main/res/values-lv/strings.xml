@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Viens pieskāriens tikai laikā starp pieskārieniem</string>
-  <string name="message_focus_delay_single_tap">Ja izvēlēts %1$s, tiek ieslēgts iestatījums “Aktivizēt ar vienu pieskārienu”: pieskaroties fokusētajam vienumam vai tā tuvumā, tiek izpildīta dubultskāriena komanda, un dubultskāriens neko nedara.</string>
+  <string name="message_focus_delay_single_tap">Ja izvēlēts %1$s, tiek ieslēgts iestatījums “Aktivizēt ar vienu pieskārienu”: pieskaroties fokusētajam vienumam vai tā tuvumā, tiek izpildīta dubultskāriena komanda.</string>
   <string name="pref_verbosity_title">Detalizētība</string>
   <string name="pref_punctuation_title">Izrunāt pieturzīmes un simbolus</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusa indikators</string>
@@ -3053,4 +3053,21 @@
   <string name="title_pref_speech_dictionary_on">Izmantot runas vārdnīcu</string>
   <string name="shortcut_zoom_in">Tuvināt</string>
   <string name="shortcut_zoom_out">Tālināt</string>
+  <string name="title_pref_reset_speech_settings">Atiestatīt runas iestatījumus</string>
+  <string name="message_reset_speech_settings" formatted="false">Tiks iestatīts runas ātrums, augstums un skaļums 100 %, bet lietotā balss — SandFly noklusējums.</string>
+  <string name="speech_settings_reset">Runas iestatījumi atiestatīti</string>
+  <string name="title_pref_keyboard_echo_voice">Tastatūras atbalss balss</string>
+  <string name="title_pref_double_tap_after_swipe">Dubultskāriens pēc vilkšanas</string>
+  <string name="title_pref_double_tap_after_swipe_time">Beigt gaidīt dubultskārienu pēc</string>
+  <string name="overview_no_next_app">Nav nākamās lietotnes</string>
+  <string name="shortcut_next_app">Nākamā lietotne</string>
+  <string name="command_add_to_edge_menu">Pievienot malas izvēlnei</string>
+  <string name="edge_menu_full">Nav pievienots, izvēlnē ir <xliff:g id="count" example="20">%1$d</xliff:g> vienumi</string>
+  <string name="shortcut_translate_text_field">Tulkot teksta lauku</string>
+  <string name="title_pref_translation_field_target">Tulkot teksta laukus valodā</string>
+  <string name="translation_field_ask">Jautāt katru reizi</string>
+  <string name="translation_field_undone">Tulkojums atsaukts</string>
+  <string name="translation_field_changed">Teksts mainījies. Nav aizstāts.</string>
+  <string name="translation_field_too_long">Teksts ir pārāk garš tulkošanai. Atlasiet ne vairāk kā <xliff:g id="count" example="5,000">%1$s</xliff:g> rakstzīmes.</string>
+  <string name="title_pref_dictation_languages">Diktēšanas valodas</string>
 </resources>

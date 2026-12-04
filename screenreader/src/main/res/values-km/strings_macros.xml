@@ -153,7 +153,7 @@
     <string name="macro_test_value_set">តម្លៃ %1$s ត្រូវបានកំណត់</string>
     <string name="macro_test_value_value">តម្លៃ %1$s មាន %2$s</string>
     <string name="macro_test_not">មិនមែន៖ %1$s</string>
-    <string name="macro_values_help">តម្លៃត្រូវបានបញ្ចូលជា {name}។ ក៏មាន {item}, {clipboard}, {time}, {date}, {battery} និង {device.wifi} ផងដែរ។</string>
+    <string name="macro_values_help">ឈ្មោះតម្លៃដាក់ក្នុង { } ដូចជា {time}។ ច្រើនបំផុត 10,000 តួអក្សរ។</string>
     <string name="macro_do_device_control">ការកំណត់ឧបករណ៍</string>
     <string name="macro_do_device_control_value">%1$s៖ %2$s</string>
     <string name="macro_do_turn_on">បើក</string>
@@ -230,4 +230,6 @@
     <string name="macro_recorded_too_many">មិនបានបន្ថែមទេ។ ម៉ាក្រូមួយមានយ៉ាងច្រើន <xliff:g id="count" example="200">%1$d</xliff:g> ជំហាន។</string>
     <string name="macro_recorded_name">បានថត <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">បញ្ជីនៅលើអេក្រង់</string>
+    <string name="macro_insert_value">បញ្ចូលតម្លៃ</string>
+    <string name="macro_value_clipboard">ឃ្លីបបត</string>
 </resources>

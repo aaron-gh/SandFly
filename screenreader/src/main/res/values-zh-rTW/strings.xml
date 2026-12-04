@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 公分</string>
   <string name="value_single_tap_distance_20mm">2 公分</string>
   <string name="title_pref_single_tap_within_tap_time">僅在點擊之間的時間內輕觸一下</string>
-  <string name="message_focus_delay_single_tap">選擇 %1$s 會開啟「輕觸一下即可啟用」：輕觸焦點項目或附近位置即可執行輕觸兩下的指令，輕觸兩下則不會有任何作用。</string>
+  <string name="message_focus_delay_single_tap">選擇 %1$s 會開啟「輕觸一下即可啟用」：輕觸焦點項目或附近位置即可執行輕觸兩下的指令。</string>
   <string name="pref_verbosity_title">詳細程度</string>
   <string name="pref_punctuation_title">朗讀標點和符號</string>
   <string name="title_pref_category_manage_focus_indicator">焦點指示器</string>
@@ -3045,4 +3045,21 @@
   <string name="title_pref_speech_dictionary_on">使用朗讀字典</string>
   <string name="shortcut_zoom_in">放大</string>
   <string name="shortcut_zoom_out">縮小</string>
+  <string name="title_pref_reset_speech_settings">重設語音設定</string>
+  <string name="message_reset_speech_settings" formatted="false">這會將語音速率、音調和音量設為 100%，並將使用中的語音設為 SandFly 預設。</string>
+  <string name="speech_settings_reset">已重設語音設定</string>
+  <string name="title_pref_keyboard_echo_voice">鍵盤回音的語音</string>
+  <string name="title_pref_double_tap_after_swipe">滑動後輕觸兩下</string>
+  <string name="title_pref_double_tap_after_swipe_time">停止等待輕觸兩下的時間</string>
+  <string name="overview_no_next_app">沒有下一個應用程式</string>
+  <string name="shortcut_next_app">下一個應用程式</string>
+  <string name="command_add_to_edge_menu">新增至邊緣選單</string>
+  <string name="edge_menu_full">未新增，選單已有 <xliff:g id="count" example="20">%1$d</xliff:g> 個項目</string>
+  <string name="shortcut_translate_text_field">翻譯文字欄位</string>
+  <string name="title_pref_translation_field_target">將文字欄位翻譯成</string>
+  <string name="translation_field_ask">每次詢問</string>
+  <string name="translation_field_undone">已復原翻譯</string>
+  <string name="translation_field_changed">文字已變更。未取代。</string>
+  <string name="translation_field_too_long">文字太長，無法翻譯。最多選取 <xliff:g id="count" example="5,000">%1$s</xliff:g> 個字元。</string>
+  <string name="title_pref_dictation_languages">語音輸入語言</string>
 </resources>

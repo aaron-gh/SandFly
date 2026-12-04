@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Futa data iliyohifadhiwa na <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Shiriki</string>
     <string name="script_share_failed">Imeshindwa kushiriki skripti</string>
+    <string name="script_permission_files">Soma, badilisha na ufute faili katika hifadhi inayoshirikiwa</string>
+    <string name="script_files_access">Skripti hii inahitaji “Ufikiaji wa faili zote” kwa SandFly.</string>
+    <string name="script_files_access_java">Skripti zinazotekeleza msimbo wa Java pia hupata ufikiaji huu: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

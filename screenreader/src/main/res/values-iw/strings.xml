@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 ס״מ</string>
   <string name="value_single_tap_distance_20mm">2 ס״מ</string>
   <string name="title_pref_single_tap_within_tap_time">לחיצה אחת רק בתוך הזמן בין הקשות</string>
-  <string name="message_focus_delay_single_tap">כשנבחר %1$s, ההגדרה \"הפעלה בלחיצה אחת\" מופעלת: לחיצה על הפריט שבמיקוד או לידו מפעילה את הפקודה של לחיצה כפולה, ולחיצה כפולה לא עושה דבר.</string>
+  <string name="message_focus_delay_single_tap">כשנבחר %1$s, ההגדרה \"הפעלה בלחיצה אחת\" מופעלת: לחיצה על הפריט שבמיקוד או לידו מפעילה את הפקודה של לחיצה כפולה.</string>
   <string name="pref_verbosity_title">דרגת מלל</string>
   <string name="pref_punctuation_title">הקראת סימני הפיסוק והסמלים</string>
   <string name="title_pref_category_manage_focus_indicator">מחוון מיקוד</string>
@@ -3070,4 +3070,21 @@
   <string name="title_pref_speech_dictionary_on">שימוש במילון הדיבור</string>
   <string name="shortcut_zoom_in">הגדלת התצוגה</string>
   <string name="shortcut_zoom_out">הקטנת התצוגה</string>
+  <string name="title_pref_reset_speech_settings">איפוס הגדרות הדיבור</string>
+  <string name="message_reset_speech_settings" formatted="false">פעולה זו מגדירה את קצב הדיבור, הגובה והעוצמה ל-100% ואת הקול שבשימוש ל\"ברירת המחדל של SandFly\".</string>
+  <string name="speech_settings_reset">הגדרות הדיבור אופסו</string>
+  <string name="title_pref_keyboard_echo_voice">קול להד המקלדת</string>
+  <string name="title_pref_double_tap_after_swipe">לחיצה כפולה אחרי החלקה</string>
+  <string name="title_pref_double_tap_after_swipe_time">הפסקת ההמתנה ללחיצה כפולה אחרי</string>
+  <string name="overview_no_next_app">אין אפליקציה הבאה</string>
+  <string name="shortcut_next_app">האפליקציה הבאה</string>
+  <string name="command_add_to_edge_menu">הוספה לתפריט קצה</string>
+  <string name="edge_menu_full">לא נוספה, בתפריט יש <xliff:g id="count" example="20">%1$d</xliff:g> פריטים</string>
+  <string name="shortcut_translate_text_field">תרגום שדה טקסט</string>
+  <string name="title_pref_translation_field_target">תרגום שדות טקסט ל</string>
+  <string name="translation_field_ask">שאלה בכל פעם</string>
+  <string name="translation_field_undone">התרגום בוטל</string>
+  <string name="translation_field_changed">הטקסט השתנה. לא הוחלף.</string>
+  <string name="translation_field_too_long">הטקסט ארוך מדי לתרגום. יש לבחור עד <xliff:g id="count" example="5,000">%1$s</xliff:g> תווים.</string>
+  <string name="title_pref_dictation_languages">שפות הכתבה</string>
 </resources>

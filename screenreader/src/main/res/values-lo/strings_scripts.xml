@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">ລຶບຂໍ້ມູນທີ່ <xliff:g id="name">%1$s</xliff:g> ເກັບໄວ້ບໍ?</string>
     <string name="script_share">ແບ່ງປັນ</string>
     <string name="script_share_failed">ບໍ່ສາມາດແບ່ງປັນສະຄຣິບໄດ້</string>
+    <string name="script_permission_files">ອ່ານ, ປ່ຽນ ແລະ ລົບໄຟລ໌ໃນບ່ອນຈັດເກັບຂໍ້ມູນທີ່ແບ່ງປັນ</string>
+    <string name="script_files_access">ສະຄຣິບນີ້ຕ້ອງການ “ການເຂົ້າເຖິງໄຟລ໌ທັງໝົດ” ສຳລັບ SandFly.</string>
+    <string name="script_files_access_java">ສະຄຣິບທີ່ແລ່ນໂຄດ Java ກໍໄດ້ຮັບສິດນີ້ເຊັ່ນກັນ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

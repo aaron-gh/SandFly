@@ -159,7 +159,7 @@
     <string name="macro_test_value_set">הערך %1$s מוגדר</string>
     <string name="macro_test_value_value">הערך %1$s מכיל %2$s</string>
     <string name="macro_test_not">לא: %1$s</string>
-    <string name="macro_values_help">ערכים מוכנסים בתור {name}. וגם {item}, {clipboard}, {time}, {date}, {battery} ו-{device.wifi}.</string>
+    <string name="macro_values_help">שמות של ערכים נכתבים בסוגריים מסולסלים, למשל {time}. עד 10,000 תווים.</string>
     <string name="macro_do_device_control">הגדרת מכשיר</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">הפעלה</string>
@@ -238,4 +238,6 @@
     <string name="macro_recorded_too_many">לא נוסף. מאקרו מכיל לכל היותר <xliff:g id="count" example="200">%1$d</xliff:g> שלבים.</string>
     <string name="macro_recorded_name">הוקלט <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">רשימה במסך</string>
+    <string name="macro_insert_value">הוספת ערך</string>
+    <string name="macro_value_clipboard">לוח</string>
 </resources>

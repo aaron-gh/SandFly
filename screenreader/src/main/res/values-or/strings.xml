@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 ସେ.ମି.</string>
   <string name="value_single_tap_distance_20mm">2 ସେ.ମି.</string>
   <string name="title_pref_single_tap_within_tap_time">କେବଳ ଟାପ ମଧ୍ୟରେ ସମୟ ଭିତରେ ଗୋଟିଏ ଥର-ଟାପ</string>
-  <string name="message_focus_delay_single_tap">%1$s ବାଛିଲେ “ସକ୍ରିୟ କରିବାକୁ ଗୋଟିଏ ଥର-ଟାପ କରନ୍ତୁ” ଚାଲୁ ହୁଏ: ଫୋକସ କରାଯାଇଥିବା ଆଇଟମ ଉପରେ କିମ୍ବା ତାହା ନିକଟରେ ଏକ ଟାପ ଦୁଇଥର-ଟାପର କମାଣ୍ଡ୍ ଚଲାଏ, ଏବଂ ଦୁଇଥର-ଟାପ କିଛି କରେ ନାହିଁ।</string>
+  <string name="message_focus_delay_single_tap">%1$s ବାଛିଲେ “ସକ୍ରିୟ କରିବାକୁ ଗୋଟିଏ ଥର-ଟାପ କରନ୍ତୁ” ଚାଲୁ ହୁଏ: ଫୋକସ କରାଯାଇଥିବା ଆଇଟମ ଉପରେ କିମ୍ବା ତାହା ନିକଟରେ ଏକ ଟାପ ଦୁଇଥର-ଟାପର କମାଣ୍ଡ୍ ଚଲାଏ।</string>
   <string name="pref_verbosity_title">ଭର୍ବୋସିଟି</string>
   <string name="pref_punctuation_title">ବିରାମ ଚିହ୍ନ ଏବଂ ପ୍ରତୀକ କୁହନ୍ତୁ</string>
   <string name="title_pref_category_manage_focus_indicator">ଫୋକସ୍ ସୂଚକ</string>
@@ -3054,4 +3054,21 @@
   <string name="title_pref_speech_dictionary_on">କଥନ ଅଭିଧାନ ବ୍ୟବହାର କରନ୍ତୁ</string>
   <string name="shortcut_zoom_in">ଜୁମ୍ ଇନ୍ କରନ୍ତୁ</string>
   <string name="shortcut_zoom_out">ଜୁମ୍ ଆଉଟ୍ କରନ୍ତୁ</string>
+  <string name="title_pref_reset_speech_settings">ସ୍ପିଚ ସେଟିଂସ ରିସେଟ କରନ୍ତୁ</string>
+  <string name="message_reset_speech_settings" formatted="false">ଏହା ସ୍ପିଚ ରେଟ, ପିଚ ଓ ଭଲ୍ୟୁମକୁ 100% କରେ ଏବଂ ବ୍ୟବହାରରେ ଥିବା ସ୍ୱରକୁ SandFly ଡିଫଲ୍ଟ କରେ।</string>
+  <string name="speech_settings_reset">ସ୍ପିଚ ସେଟିଂସ ରିସେଟ ହେଲା</string>
+  <string name="title_pref_keyboard_echo_voice">କୀବୋର୍ଡ ଇକୋ ପାଇଁ ସ୍ୱର</string>
+  <string name="title_pref_double_tap_after_swipe">ସ୍ୱାଇପ ପରେ ଦୁଇଥର-ଟାପ କରନ୍ତୁ</string>
+  <string name="title_pref_double_tap_after_swipe_time">ଏହା ପରେ ଦୁଇଥର-ଟାପ ପାଇଁ ଅପେକ୍ଷା ବନ୍ଦ କରନ୍ତୁ</string>
+  <string name="overview_no_next_app">କୌଣସି ପରବର୍ତ୍ତୀ ଆପ ନାହିଁ</string>
+  <string name="shortcut_next_app">ପରବର୍ତ୍ତୀ ଆପ</string>
+  <string name="command_add_to_edge_menu">ଧାର ମେନୁରେ ଯୋଡନ୍ତୁ</string>
+  <string name="edge_menu_full">ଯୋଡାଗଲା ନାହିଁ, ମେନୁରେ <xliff:g id="count" example="20">%1$d</xliff:g>ଟି ଆଇଟମ ଅଛି</string>
+  <string name="shortcut_translate_text_field">ଟେକ୍ସଟ ଫିଲ୍ଡକୁ ଅନୁବାଦ କରନ୍ତୁ</string>
+  <string name="title_pref_translation_field_target">ଟେକ୍ସଟ ଫିଲ୍ଡକୁ ଏହି ଭାଷାକୁ ଅନୁବାଦ କରନ୍ତୁ</string>
+  <string name="translation_field_ask">ପ୍ରତ୍ୟେକ ଥର ପଚାରନ୍ତୁ</string>
+  <string name="translation_field_undone">ଅନୁବାଦ ଅନଡୁ ହେଲା</string>
+  <string name="translation_field_changed">ଟେକ୍ସଟ ବଦଳିଲା। ବଦଳାଯାଇ ନାହିଁ।</string>
+  <string name="translation_field_too_long">ଅନୁବାଦ ପାଇଁ ଟେକ୍ସଟ ଅତ୍ୟଧିକ ଲମ୍ବା। ସର୍ବାଧିକ <xliff:g id="count" example="5,000">%1$s</xliff:g> ଅକ୍ଷର ଚୟନ କରନ୍ତୁ।</string>
+  <string name="title_pref_dictation_languages">ଡିକ୍ଟେସନ୍ ଭାଷା</string>
 </resources>

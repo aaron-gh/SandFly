@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">እሴት %1$s ተዘጋጅቷል</string>
     <string name="macro_test_value_value">እሴት %1$s %2$s ይዟል</string>
     <string name="macro_test_not">አይደለም፦ %1$s</string>
-    <string name="macro_values_help">እሴቶች እንደ {name} ይገባሉ። እንዲሁም {item}፣ {clipboard}፣ {time}፣ {date}፣ {battery} እና {device.wifi}።</string>
+    <string name="macro_values_help">የእሴቶች ስሞች በጥምዝ ቅንፎች ውስጥ ይገባሉ፣ ለምሳሌ {time}። እስከ 10,000 ቁምፊዎች።</string>
     <string name="macro_do_device_control">የመሣሪያ ቅንብር</string>
     <string name="macro_do_device_control_value">%1$s፦ %2$s</string>
     <string name="macro_do_turn_on">አብራ</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">አልታከለም። ማክሮ ቢበዛ <xliff:g id="count" example="200">%1$d</xliff:g> ደረጃዎች አሉት።</string>
     <string name="macro_recorded_name">የተቀዳ <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">በማያ ገጽ ላይ ያለ ዝርዝር</string>
+    <string name="macro_insert_value">እሴት አስገባ</string>
+    <string name="macro_value_clipboard">ቅንጥብ ሰሌዳ</string>
 </resources>

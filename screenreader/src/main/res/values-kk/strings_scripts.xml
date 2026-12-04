@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> сақтаған деректерді жою керек пе?</string>
     <string name="script_share">Бөлісу</string>
     <string name="script_share_failed">Скриптпен бөлісу мүмкін болмады</string>
+    <string name="script_permission_files">Ортақ жадтағы файлдарды оқу, өзгерту және жою</string>
+    <string name="script_files_access">Бұл скрипт SandFly үшін «Барлық файлдарға қол жеткізу» рұқсатын қажет етеді.</string>
+    <string name="script_files_access_java">Java кодын орындайтын скрипттерге де осы рұқсат беріледі: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

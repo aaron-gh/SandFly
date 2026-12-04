@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> ने संग्रहित केलेला डेटा हटवायचा?</string>
     <string name="script_share">शेअर करा</string>
     <string name="script_share_failed">स्क्रिप्ट शेअर करता आली नाही</string>
+    <string name="script_permission_files">शेअर्ड स्टोरेजमधील फाइल वाचा, बदला आणि हटवा</string>
+    <string name="script_files_access">या स्क्रिप्टला SandFly साठी “सर्व फाइल अ‍ॅक्सेस” आवश्यक आहे.</string>
+    <string name="script_files_access_java">Java कोड चालवणाऱ्या स्क्रिप्टनाही हा अ‍ॅक्सेस मिळतो: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

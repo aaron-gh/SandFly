@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">ਕੀ <xliff:g id="name">%1$s</xliff:g> ਵੱਲੋਂ ਸਟੋਰ ਕੀਤਾ ਡੇਟਾ ਮਿਟਾਉਣਾ ਹੈ?</string>
     <string name="script_share">ਸਾਂਝਾ ਕਰੋ</string>
     <string name="script_share_failed">ਸਕ੍ਰਿਪਟ ਸਾਂਝੀ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ</string>
+    <string name="script_permission_files">ਸਾਂਝੀ ਸਟੋਰੇਜ ਵਿੱਚ ਫ਼ਾਈਲਾਂ ਪੜ੍ਹੋ, ਬਦਲੋ ਅਤੇ ਮਿਟਾਓ</string>
+    <string name="script_files_access">ਇਸ ਸਕ੍ਰਿਪਟ ਨੂੰ SandFly ਲਈ “ਸਾਰੀਆਂ ਫ਼ਾਈਲਾਂ ਤੱਕ ਪਹੁੰਚ” ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="script_files_access_java">Java ਕੋਡ ਚਲਾਉਣ ਵਾਲੀਆਂ ਸਕ੍ਰਿਪਟਾਂ ਨੂੰ ਵੀ ਇਹ ਪਹੁੰਚ ਮਿਲਦੀ ਹੈ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5cm</string>
   <string name="value_single_tap_distance_20mm">2cm</string>
   <string name="title_pref_single_tap_within_tap_time">탭 사이의 시간 내에서만 한 번 탭</string>
-  <string name="message_focus_delay_single_tap">%1$s(으)로 설정하면 \'한 번 탭하여 활성화\'가 사용 설정됩니다. 포커스가 설정된 항목이나 그 근처를 탭하면 두 번 탭하기 명령이 실행되며, 두 번 탭해도 아무 작업도 실행되지 않습니다.</string>
+  <string name="message_focus_delay_single_tap">%1$s(으)로 설정하면 \'한 번 탭하여 활성화\'가 사용 설정됩니다. 포커스가 설정된 항목이나 그 근처를 탭하면 두 번 탭하기 명령이 실행됩니다.</string>
   <string name="pref_verbosity_title">상세 출력</string>
   <string name="pref_punctuation_title">구두점 및 기호 소리 내어 읽기</string>
   <string name="title_pref_category_manage_focus_indicator">초점 표시</string>
@@ -3044,4 +3044,21 @@
   <string name="title_pref_speech_dictionary_on">음성 사전 사용</string>
   <string name="shortcut_zoom_in">확대</string>
   <string name="shortcut_zoom_out">축소</string>
+  <string name="title_pref_reset_speech_settings">음성 설정 초기화</string>
+  <string name="message_reset_speech_settings" formatted="false">말하기 속도, 음높이, 볼륨을 100%로, 사용 중인 음성을 SandFly 기본값으로 설정합니다.</string>
+  <string name="speech_settings_reset">음성 설정을 초기화했습니다</string>
+  <string name="title_pref_keyboard_echo_voice">키보드 에코 음성</string>
+  <string name="title_pref_double_tap_after_swipe">스와이프 후 두 번 탭</string>
+  <string name="title_pref_double_tap_after_swipe_time">두 번 탭 대기를 중지하는 시간</string>
+  <string name="overview_no_next_app">다음 앱 없음</string>
+  <string name="shortcut_next_app">다음 앱</string>
+  <string name="command_add_to_edge_menu">가장자리 메뉴에 추가</string>
+  <string name="edge_menu_full">추가하지 못했습니다. 메뉴에 항목이 <xliff:g id="count" example="20">%1$d</xliff:g>개 있습니다</string>
+  <string name="shortcut_translate_text_field">텍스트 필드 번역</string>
+  <string name="title_pref_translation_field_target">텍스트 필드 번역 언어</string>
+  <string name="translation_field_ask">매번 확인</string>
+  <string name="translation_field_undone">번역을 취소했습니다</string>
+  <string name="translation_field_changed">텍스트가 변경되어 바꾸지 않았습니다.</string>
+  <string name="translation_field_too_long">텍스트가 너무 길어 번역할 수 없습니다. 최대 <xliff:g id="count" example="5,000">%1$s</xliff:g>자까지 선택하세요.</string>
+  <string name="title_pref_dictation_languages">받아쓰기 언어</string>
 </resources>

@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 sm</string>
   <string name="value_single_tap_distance_20mm">2 sm</string>
   <string name="title_pref_single_tap_within_tap_time">Bir marta teginish faqat bosishlar orasidagi vaqt ichida</string>
-  <string name="message_focus_delay_single_tap">%1$s tanlanganda «Faollashtirish uchun bir marta bosing» yoqiladi: fokusdagi element ustiga yoki yoniga teginish ikki marta teginish buyrugʻini bajaradi, ikki marta teginish esa hech narsa qilmaydi.</string>
+  <string name="message_focus_delay_single_tap">%1$s tanlanganda «Faollashtirish uchun bir marta bosing» yoqiladi: fokusdagi element ustiga yoki yoniga teginish ikki marta teginish buyrugʻini bajaradi.</string>
   <string name="pref_verbosity_title">Tafsilotlar</string>
   <string name="pref_punctuation_title">Tinish belgilari va maxsus belgilarni aytish</string>
   <string name="title_pref_category_manage_focus_indicator">Fokus koʻrsatkichi</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">Nutq lugʻatidan foydalanish</string>
   <string name="shortcut_zoom_in">Kattalashtirish</string>
   <string name="shortcut_zoom_out">Kichiklashtirish</string>
+  <string name="title_pref_reset_speech_settings">Nutq sozlamalarini tiklash</string>
+  <string name="message_reset_speech_settings" formatted="false">Bu nutq tezligi, ovoz balandligi va ovoz zoʻrligini 100% ga, ishlatilayotgan ovozni esa «SandFly birlamchi» ga oʻrnatadi.</string>
+  <string name="speech_settings_reset">Nutq sozlamalari tiklandi</string>
+  <string name="title_pref_keyboard_echo_voice">Klaviatura aks-sadosi uchun ovoz</string>
+  <string name="title_pref_double_tap_after_swipe">Surishdan keyin ikki marta teginish</string>
+  <string name="title_pref_double_tap_after_swipe_time">Quyidagi vaqtdan keyin ikki marta teginishni kutishni toʻxtatish</string>
+  <string name="overview_no_next_app">Keyingi ilova yoʻq</string>
+  <string name="shortcut_next_app">Keyingi ilova</string>
+  <string name="command_add_to_edge_menu">Chet menyusiga qoʻshish</string>
+  <string name="edge_menu_full">Qoʻshilmadi, menyuda <xliff:g id="count" example="20">%1$d</xliff:g> ta element bor</string>
+  <string name="shortcut_translate_text_field">Matn maydonini tarjima qilish</string>
+  <string name="title_pref_translation_field_target">Matn maydonlarini tarjima qilish tili</string>
+  <string name="translation_field_ask">Har safar soʻrash</string>
+  <string name="translation_field_undone">Tarjima bekor qilindi</string>
+  <string name="translation_field_changed">Matn oʻzgardi. Almashtirilmadi.</string>
+  <string name="translation_field_too_long">Matn tarjima qilish uchun juda uzun. <xliff:g id="count" example="5,000">%1$s</xliff:g> tagacha belgi tanlang.</string>
+  <string name="title_pref_dictation_languages">Diktovka tillari</string>
 </resources>

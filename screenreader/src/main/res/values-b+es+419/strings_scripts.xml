@@ -185,4 +185,7 @@
     <string name="script_clear_storage_confirm">¿Quieres borrar los datos almacenados por <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Compartir</string>
     <string name="script_share_failed">No se pudo compartir el script</string>
+    <string name="script_permission_files">Leer, cambiar y borrar archivos en el almacenamiento compartido</string>
+    <string name="script_files_access">Este script necesita “Acceso a todos los archivos” para SandFly.</string>
+    <string name="script_files_access_java">Los scripts que ejecutan código Java también obtienen este acceso: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

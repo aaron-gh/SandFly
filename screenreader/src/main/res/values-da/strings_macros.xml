@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">Værdien %1$s er angivet</string>
     <string name="macro_test_value_value">Værdien %1$s indeholder %2$s</string>
     <string name="macro_test_not">Ikke: %1$s</string>
-    <string name="macro_values_help">Værdier indsættes som {name}. Også {item}, {clipboard}, {time}, {date}, {battery} og {device.wifi}.</string>
+    <string name="macro_values_help">Værdinavne skrives i tuborgparenteser, f.eks. {time}. Op til 10.000 tegn.</string>
     <string name="macro_do_device_control">Enhedsindstilling</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Aktivér</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">Ikke tilføjet. En makro har højst <xliff:g id="count" example="200">%1$d</xliff:g> trin.</string>
     <string name="macro_recorded_name">Optaget <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Liste på skærmen</string>
+    <string name="macro_insert_value">Indsæt værdi</string>
+    <string name="macro_value_clipboard">Udklipsholder</string>
 </resources>

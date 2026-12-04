@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 см</string>
   <string name="value_single_tap_distance_20mm">2 см</string>
   <string name="title_pref_single_tap_within_tap_time">Еднократно докосване само в рамките на времето между докосванията</string>
-  <string name="message_focus_delay_single_tap">При %1$s се включва „Еднократно докосване за активиране“: докосване върху елемента на фокус или близо до него изпълнява командата за двукратно докосване, а двукратното докосване не прави нищо.</string>
+  <string name="message_focus_delay_single_tap">При %1$s се включва „Еднократно докосване за активиране“: докосване върху елемента на фокус или близо до него изпълнява командата за двукратно докосване.</string>
   <string name="pref_verbosity_title">Детайлност на говора</string>
   <string name="pref_punctuation_title">Изговаряне на пункт. знаци и символите</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор за фокус</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">Използване на речника на речта</string>
   <string name="shortcut_zoom_in">Увеличаване</string>
   <string name="shortcut_zoom_out">Намаляване</string>
+  <string name="title_pref_reset_speech_settings">Нулиране на настройките за говор</string>
+  <string name="message_reset_speech_settings" formatted="false">Това задава скоростта, тона и силата на говора на 100%, а използвания глас – на „Стандартен за SandFly“.</string>
+  <string name="speech_settings_reset">Настройките за говор са нулирани</string>
+  <string name="title_pref_keyboard_echo_voice">Глас за ехото на клавиатурата</string>
+  <string name="title_pref_double_tap_after_swipe">Двукратно докосване след плъзване</string>
+  <string name="title_pref_double_tap_after_swipe_time">Спиране на изчакването за двукратно докосване след</string>
+  <string name="overview_no_next_app">Няма следващо приложение</string>
+  <string name="shortcut_next_app">Следващо приложение</string>
+  <string name="command_add_to_edge_menu">Добавяне към меню на ръб</string>
+  <string name="edge_menu_full">Не е добавена, менюто има <xliff:g id="count" example="20">%1$d</xliff:g> елемента</string>
+  <string name="shortcut_translate_text_field">Превод на текстовото поле</string>
+  <string name="title_pref_translation_field_target">Превод на текстовите полета на</string>
+  <string name="translation_field_ask">Питане всеки път</string>
+  <string name="translation_field_undone">Преводът е отменен</string>
+  <string name="translation_field_changed">Текстът е променен. Не е заменен.</string>
+  <string name="translation_field_too_long">Текстът е твърде дълъг за превод. Изберете до <xliff:g id="count" example="5,000">%1$s</xliff:g> знака.</string>
+  <string name="title_pref_dictation_languages">Езици за диктовка</string>
 </resources>

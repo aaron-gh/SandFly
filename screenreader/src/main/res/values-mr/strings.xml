@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">१.५ सेमी</string>
   <string name="value_single_tap_distance_20mm">२ सेमी</string>
   <string name="title_pref_single_tap_within_tap_time">फक्त टॅप दरम्यानच्या वेळेत एकदा टॅप</string>
-  <string name="message_focus_delay_single_tap">%1$s असल्यास, “अ‍ॅक्टिव्हेट करण्यासाठी एकदा टॅप करा” सुरू होते: फोकस केलेल्या आयटमवर किंवा त्याच्या जवळ टॅप केल्यास दोनदा टॅप करण्याची कमांड रन होते आणि दोनदा टॅप केल्याने काहीही होत नाही.</string>
+  <string name="message_focus_delay_single_tap">%1$s असल्यास, “अ‍ॅक्टिव्हेट करण्यासाठी एकदा टॅप करा” सुरू होते: फोकस केलेल्या आयटमवर किंवा त्याच्या जवळ टॅप केल्यास दोनदा टॅप करण्याची कमांड रन होते.</string>
   <string name="pref_verbosity_title">व्हर्बोसिटी</string>
   <string name="pref_punctuation_title">विरामचिन्हे आणि चिन्हे बोलून सांगा</string>
   <string name="title_pref_category_manage_focus_indicator">फोकस इंडिकेटर</string>
@@ -3058,4 +3058,21 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
   <string name="title_pref_speech_dictionary_on">उच्चार शब्दकोश वापरा</string>
   <string name="shortcut_zoom_in">झूम इन करा</string>
   <string name="shortcut_zoom_out">झूम आउट करा</string>
+  <string name="title_pref_reset_speech_settings">स्पीच सेटिंग्ज रीसेट करा</string>
+  <string name="message_reset_speech_settings" formatted="false">यामुळे स्पीच रेट, पिच आणि व्हॉल्यूम 100% वर आणि वापरात असलेला व्हॉइस SandFly डीफॉल्टवर सेट होतो.</string>
+  <string name="speech_settings_reset">स्पीच सेटिंग्ज रीसेट केल्या</string>
+  <string name="title_pref_keyboard_echo_voice">कीबोर्ड इकोसाठी व्हॉइस</string>
+  <string name="title_pref_double_tap_after_swipe">स्वाइपनंतर दोनदा टॅप करा</string>
+  <string name="title_pref_double_tap_after_swipe_time">दोनदा टॅपची प्रतीक्षा थांबवा, इतक्या वेळानंतर</string>
+  <string name="overview_no_next_app">पुढील अॅप नाही</string>
+  <string name="shortcut_next_app">पुढील अॅप</string>
+  <string name="command_add_to_edge_menu">काठाच्या मेनूमध्ये जोडा</string>
+  <string name="edge_menu_full">जोडले नाही, मेनूमध्ये <xliff:g id="count" example="20">%1$d</xliff:g> आयटम आहेत</string>
+  <string name="shortcut_translate_text_field">मजकूर फील्ड भाषांतरित करा</string>
+  <string name="title_pref_translation_field_target">मजकूर फील्ड या भाषेत भाषांतरित करा</string>
+  <string name="translation_field_ask">प्रत्येक वेळी विचारा</string>
+  <string name="translation_field_undone">भाषांतर पूर्ववत केले</string>
+  <string name="translation_field_changed">मजकूर बदलला. बदलले नाही.</string>
+  <string name="translation_field_too_long">मजकूर भाषांतरासाठी खूप मोठा आहे. जास्तीत जास्त <xliff:g id="count" example="5,000">%1$s</xliff:g> अक्षरे निवडा.</string>
+  <string name="title_pref_dictation_languages">डिक्टेशन भाषा</string>
 </resources>

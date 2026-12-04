@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 સેમી</string>
   <string name="value_single_tap_distance_20mm">2 સેમી</string>
   <string name="title_pref_single_tap_within_tap_time">ફક્ત ટૅપ વચ્ચેના સમયની અંદર એક વાર ટૅપ</string>
-  <string name="message_focus_delay_single_tap">%1$s સાથે “સક્રિય કરવા માટે એક વાર ટૅપ કરો” ચાલુ થાય છે: ફોકસ કરેલી આઇટમ પર અથવા તેની નજીક ટૅપ કરવાથી બે વાર ટૅપ કરવાનો આદેશ ચાલે છે અને બે વાર ટૅપ કરવાથી કંઈ થતું નથી.</string>
+  <string name="message_focus_delay_single_tap">%1$s સાથે “સક્રિય કરવા માટે એક વાર ટૅપ કરો” ચાલુ થાય છે: ફોકસ કરેલી આઇટમ પર અથવા તેની નજીક ટૅપ કરવાથી બે વાર ટૅપ કરવાનો આદેશ ચાલે છે.</string>
   <string name="pref_verbosity_title">શબ્દબહુલતા</string>
   <string name="pref_punctuation_title">વિરામચિહ્ન અને પ્રતીકો બોલો</string>
   <string name="title_pref_category_manage_focus_indicator">ફોકસ સૂચક</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">વાણી શબ્દકોશનો ઉપયોગ કરો</string>
   <string name="shortcut_zoom_in">ઝૂમ ઇન કરો</string>
   <string name="shortcut_zoom_out">ઝૂમ આઉટ કરો</string>
+  <string name="title_pref_reset_speech_settings">સ્પીચ સેટિંગ રીસેટ કરો</string>
+  <string name="message_reset_speech_settings" formatted="false">આનાથી સ્પીચ રેટ, પિચ અને વૉલ્યૂમ 100% થાય છે અને ઉપયોગમાં લેવાતો અવાજ SandFly ડિફૉલ્ટ થાય છે.</string>
+  <string name="speech_settings_reset">સ્પીચ સેટિંગ રીસેટ થયા</string>
+  <string name="title_pref_keyboard_echo_voice">કીબોર્ડ ઇકો માટેનો અવાજ</string>
+  <string name="title_pref_double_tap_after_swipe">સ્વાઇપ પછી બે વાર ટૅપ કરો</string>
+  <string name="title_pref_double_tap_after_swipe_time">આટલા સમય પછી બે વાર ટૅપ કરવાની રાહ જોવાનું બંધ કરો</string>
+  <string name="overview_no_next_app">આગળની કોઈ ઍપ નથી</string>
+  <string name="shortcut_next_app">આગળની ઍપ</string>
+  <string name="command_add_to_edge_menu">ધારના મેનૂમાં ઉમેરો</string>
+  <string name="edge_menu_full">ઉમેરાયું નથી, મેનૂમાં <xliff:g id="count" example="20">%1$d</xliff:g> આઇટમ છે</string>
+  <string name="shortcut_translate_text_field">ટેક્સ્ટ ફીલ્ડનો અનુવાદ કરો</string>
+  <string name="title_pref_translation_field_target">ટેક્સ્ટ ફીલ્ડનો આ ભાષામાં અનુવાદ કરો</string>
+  <string name="translation_field_ask">દર વખતે પૂછો</string>
+  <string name="translation_field_undone">અનુવાદ પૂર્વવત્ કર્યો</string>
+  <string name="translation_field_changed">ટેક્સ્ટ બદલાયો. બદલ્યો નથી.</string>
+  <string name="translation_field_too_long">અનુવાદ કરવા માટે ટેક્સ્ટ ઘણો લાંબો છે. વધુમાં વધુ <xliff:g id="count" example="5,000">%1$s</xliff:g> અક્ષર પસંદ કરો.</string>
+  <string name="title_pref_dictation_languages">ડિક્ટેશનની ભાષાઓ</string>
 </resources>

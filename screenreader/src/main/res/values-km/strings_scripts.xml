@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">លុបទិន្នន័យដែលរក្សាទុកដោយ <xliff:g id="name">%1$s</xliff:g> ឬ?</string>
     <string name="script_share">ចែករំលែក</string>
     <string name="script_share_failed">មិនអាចចែករំលែកស្គ្រីបបានទេ</string>
+    <string name="script_permission_files">អាន ផ្លាស់ប្តូរ និងលុបឯកសារក្នុងទំហំផ្ទុករួម</string>
+    <string name="script_files_access">ស្គ្រីបនេះត្រូវការ “ការចូលប្រើឯកសារទាំងអស់” សម្រាប់ SandFly។</string>
+    <string name="script_files_access_java">ស្គ្រីបដែលដំណើរការកូដ Java ក៏ទទួលបានការចូលប្រើនេះដែរ៖ <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

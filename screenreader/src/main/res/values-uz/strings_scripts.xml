@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> saqlagan maʼlumotlar oʻchirilsinmi?</string>
     <string name="script_share">Ulashish</string>
     <string name="script_share_failed">Skriptni ulashib boʻlmadi</string>
+    <string name="script_permission_files">Umumiy xotiradagi fayllarni oʻqish, oʻzgartirish va oʻchirish</string>
+    <string name="script_files_access">Bu skript SandFly uchun «Barcha fayllarga kirish» ruxsatini talab qiladi.</string>
+    <string name="script_files_access_java">Java kodini bajaradigan skriptlar ham bu ruxsatni oladi: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

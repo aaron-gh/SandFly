@@ -186,4 +186,7 @@
   <string name="script_clear_storage_confirm">Удалить данные, сохранённые скриптом <xliff:g id="name">%1$s</xliff:g>?</string>
   <string name="script_share">Поделиться</string>
   <string name="script_share_failed">Не удалось поделиться скриптом</string>
+  <string name="script_permission_files">Чтение, изменение и удаление файлов в общем хранилище</string>
+  <string name="script_files_access">Этому скрипту требуется разрешение «Доступ ко всем файлам» для SandFly.</string>
+  <string name="script_files_access_java">Скрипты, выполняющие код Java, тоже получают этот доступ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

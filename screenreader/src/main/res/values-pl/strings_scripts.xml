@@ -66,4 +66,7 @@
     <string name="script_clear_storage_confirm">Usunąć dane zapisane przez <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Udostępnij</string>
     <string name="script_share_failed">Nie udało się udostępnić skryptu</string>
+    <string name="script_permission_files">Odczytywanie, zmienianie i usuwanie plików w pamięci współdzielonej</string>
+    <string name="script_files_access">Ten skrypt wymaga dla SandFly uprawnienia „Dostęp do wszystkich plików”.</string>
+    <string name="script_files_access_java">Skrypty uruchamiające kod Java też otrzymują ten dostęp: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

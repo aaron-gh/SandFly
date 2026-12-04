@@ -173,7 +173,7 @@
   <string name="value_single_tap_distance_15mm">‫١,٥ سم</string>
   <string name="value_single_tap_distance_20mm">٢ سم</string>
   <string name="title_pref_single_tap_within_tap_time">النقرة الواحدة فقط خلال الوقت بين النقرات</string>
-  <string name="message_focus_delay_single_tap">عند اختيار %1$s، يتم تفعيل «نقرة واحدة لتفعيل العنصر»: النقر على العنصر محلّ التركيز أو بالقرب منه ينفّذ أمر النقر مرتين، والنقر مرتين لا ينفّذ أي إجراء.</string>
+  <string name="message_focus_delay_single_tap">عند اختيار %1$s، يتم تفعيل «نقرة واحدة لتفعيل العنصر»: النقر على العنصر محلّ التركيز أو بالقرب منه ينفّذ أمر النقر مرتين.</string>
   <string name="pref_verbosity_title">الإسهاب</string>
   <string name="pref_punctuation_title">قول علامات الترقيم والرموز</string>
   <string name="title_pref_category_manage_focus_indicator">مؤشر التركيز</string>
@@ -3116,4 +3116,21 @@
   <string name="title_pref_speech_dictionary_on">استخدام قاموس النطق</string>
   <string name="shortcut_zoom_in">تكبير</string>
   <string name="shortcut_zoom_out">تصغير</string>
+  <string name="title_pref_reset_speech_settings">إعادة ضبط إعدادات الكلام</string>
+  <string name="message_reset_speech_settings" formatted="false">يضبط هذا سرعة الكلام ودرجة الصوت ومستواه على 100% ويضبط الصوت المستخدم على «الإعداد التلقائي في SandFly».</string>
+  <string name="speech_settings_reset">تمت إعادة ضبط إعدادات الكلام</string>
+  <string name="title_pref_keyboard_echo_voice">الصوت لصدى لوحة المفاتيح</string>
+  <string name="title_pref_double_tap_after_swipe">النقر مرتين بعد التمرير</string>
+  <string name="title_pref_double_tap_after_swipe_time">التوقف عن انتظار النقر مرتين بعد</string>
+  <string name="overview_no_next_app">لا يوجد تطبيق تالٍ</string>
+  <string name="shortcut_next_app">التطبيق التالي</string>
+  <string name="command_add_to_edge_menu">إضافة إلى قائمة الحافة</string>
+  <string name="edge_menu_full">لم تتم الإضافة، تحتوي القائمة على <xliff:g id="count" example="20">%1$d</xliff:g> عنصرًا</string>
+  <string name="shortcut_translate_text_field">ترجمة حقل النص</string>
+  <string name="title_pref_translation_field_target">ترجمة حقول النص إلى</string>
+  <string name="translation_field_ask">السؤال في كل مرة</string>
+  <string name="translation_field_undone">تم التراجع عن الترجمة</string>
+  <string name="translation_field_changed">تغيّر النص. لم يتم الاستبدال.</string>
+  <string name="translation_field_too_long">النص أطول من أن يُترجم. حدّد ما يصل إلى <xliff:g id="count" example="5,000">%1$s</xliff:g> حرف.</string>
+  <string name="title_pref_dictation_languages">لغات الإملاء الصوتي</string>
 </resources>

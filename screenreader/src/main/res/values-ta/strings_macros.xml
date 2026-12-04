@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">%1$s மதிப்பு அமைக்கப்பட்டுள்ளது</string>
     <string name="macro_test_value_value">%1$s மதிப்பில் %2$s உள்ளது</string>
     <string name="macro_test_not">அல்ல: %1$s</string>
-    <string name="macro_values_help">மதிப்புகளை {name} என உள்ளிடலாம். {item}, {clipboard}, {time}, {date}, {battery}, {device.wifi} ஆகியவையும் உள்ளன.</string>
+    <string name="macro_values_help">மதிப்புகளின் பெயர்கள் {time} போல் பிரேஸ்களுக்குள் இடம்பெறும். அதிகபட்சம் 10,000 எழுத்துகள்.</string>
     <string name="macro_do_device_control">சாதன அமைப்பு</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">ஆன் செய்</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">சேர்க்கப்படவில்லை. ஒரு மேக்ரோவில் அதிகபட்சம் <xliff:g id="count" example="200">%1$d</xliff:g> படிகள் இருக்கலாம்.</string>
     <string name="macro_recorded_name">பதிவுசெய்தது <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">திரையில் உள்ள பட்டியல்</string>
+    <string name="macro_insert_value">மதிப்பைச் செருகு</string>
+    <string name="macro_value_clipboard">கிளிப்போர்டு</string>
 </resources>

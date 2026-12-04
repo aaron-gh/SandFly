@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">Вредноста %1$s е поставена</string>
     <string name="macro_test_value_value">Вредноста %1$s содржи %2$s</string>
     <string name="macro_test_not">Не: %1$s</string>
-    <string name="macro_values_help">Вредностите се внесуваат како {name}. Исто така {item}, {clipboard}, {time}, {date}, {battery} и {device.wifi}.</string>
+    <string name="macro_values_help">Имињата на вредностите се пишуваат во големи загради, на пример {time}. До 10.000 знаци.</string>
     <string name="macro_do_device_control">Поставка на уредот</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Вклучи</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">Не е додадено. Макрото има најмногу <xliff:g id="count" example="200">%1$d</xliff:g> чекори.</string>
     <string name="macro_recorded_name">Снимено <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Список на екранот</string>
+    <string name="macro_insert_value">Вметни вредност</string>
+    <string name="macro_value_clipboard">Клипборд</string>
 </resources>

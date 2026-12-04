@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1.5 ሴ.ሜ</string>
   <string name="value_single_tap_distance_20mm">2 ሴ.ሜ</string>
   <string name="title_pref_single_tap_within_tap_time">አንዴ መታ ማድረግ በመታ ማድረጎች መካከል ባለው ጊዜ ውስጥ ብቻ</string>
-  <string name="message_focus_delay_single_tap">መዘግየቱ %1$s ሲሆን «ለማግበር አንዴ መታ ያድርጉ» ይበራል፦ በተተኮረበት ንጥል ላይ ወይም አጠገብ መታ ማድረግ የሁለቴ መታ ማድረግ ትዕዛዙን ያሂዳል፣ ሁለቴ መታ ማድረግ ደግሞ ምንም አያደርግም።</string>
+  <string name="message_focus_delay_single_tap">መዘግየቱ %1$s ሲሆን «ለማግበር አንዴ መታ ያድርጉ» ይበራል፦ በተተኮረበት ንጥል ላይ ወይም አጠገብ መታ ማድረግ የሁለቴ መታ ማድረግ ትዕዛዙን ያሂዳል።</string>
   <string name="pref_verbosity_title">ብዙ ቃላት</string>
   <string name="pref_punctuation_title">ሥርዓተ ነጥብን እና ምልክቶችን ተናገር</string>
   <string name="title_pref_category_manage_focus_indicator">የትኩረት አመልካች</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">የንግግር መዝገበ ቃላትን ተጠቀም</string>
   <string name="shortcut_zoom_in">አጉላ</string>
   <string name="shortcut_zoom_out">አሳንስ</string>
+  <string name="title_pref_reset_speech_settings">የንግግር ቅንብሮችን ዳግም አስጀምር</string>
+  <string name="message_reset_speech_settings" formatted="false">ይህ የንግግር ፍጥነትን፣ ቃናን እና የድምፅ መጠንን ወደ 100% እንዲሁም ጥቅም ላይ ያለውን ድምፅ ወደ SandFly ነባሪ ያዘጋጃል።</string>
+  <string name="speech_settings_reset">የንግግር ቅንብሮች ዳግም ተጀምረዋል</string>
+  <string name="title_pref_keyboard_echo_voice">ለቁልፍ ሰሌዳ ማስተጋባት ድምፅ</string>
+  <string name="title_pref_double_tap_after_swipe">ከጣት ጠረግ በኋላ ሁለቴ መታ ማድረግ</string>
+  <string name="title_pref_double_tap_after_swipe_time">ሁለቴ መታ ማድረግን መጠበቅ የሚያቆመው ከ</string>
+  <string name="overview_no_next_app">ቀጣይ መተግበሪያ የለም</string>
+  <string name="shortcut_next_app">ቀጣይ መተግበሪያ</string>
+  <string name="command_add_to_edge_menu">ወደ ጠርዝ ምናሌ አክል</string>
+  <string name="edge_menu_full">አልተጨመረም፣ ምናሌው <xliff:g id="count" example="20">%1$d</xliff:g> ንጥሎች አሉት</string>
+  <string name="shortcut_translate_text_field">የጽሑፍ መስክ ተርጉም</string>
+  <string name="title_pref_translation_field_target">የጽሑፍ መስኮችን የሚተረጉምበት ቋንቋ</string>
+  <string name="translation_field_ask">ሁልጊዜ ጠይቅ</string>
+  <string name="translation_field_undone">ትርጉሙ ተሰርዟል</string>
+  <string name="translation_field_changed">ጽሑፉ ተቀይሯል። አልተተካም።</string>
+  <string name="translation_field_too_long">ጽሑፉ ለመተርጎም በጣም ረጅም ነው። እስከ <xliff:g id="count" example="5,000">%1$s</xliff:g> ቁምፊዎችን ይምረጡ።</string>
+  <string name="title_pref_dictation_languages">በቃል ለማስጻፍ ቋንቋዎች</string>
 </resources>

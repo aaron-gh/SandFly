@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g>এ ষ্ট’ৰ কৰা ডেটা মচিবনে?</string>
     <string name="script_share">শ্বেয়াৰ কৰক</string>
     <string name="script_share_failed">স্ক্ৰিপ্টটো শ্বেয়াৰ কৰিব পৰা নগ’ল</string>
+    <string name="script_permission_files">ভাগ কৰা ষ্ট’ৰেজৰ ফাইল পঢ়া, সলনি কৰা আৰু মচা</string>
+    <string name="script_files_access">এই স্ক্ৰিপ্টটোৰ SandFly-ৰ বাবে সকলো ফাইলৰ এক্সেছ লাগিব।</string>
+    <string name="script_files_access_java">Java ক’ড চলোৱা স্ক্ৰিপ্টেও এই এক্সেছ পায়: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

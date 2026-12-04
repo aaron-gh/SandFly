@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">A(z) %1$s érték be van állítva</string>
     <string name="macro_test_value_value">A(z) %1$s érték tartalmazza: %2$s</string>
     <string name="macro_test_not">Nem: %1$s</string>
-    <string name="macro_values_help">Az értékek {name} formában illeszthetők be. Továbbá {item}, {clipboard}, {time}, {date}, {battery} és {device.wifi}.</string>
+    <string name="macro_values_help">Az értékek nevei kapcsos zárójelbe kerülnek, például {time}. Legfeljebb 10 000 karakter.</string>
     <string name="macro_do_device_control">Eszközbeállítás</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Bekapcsolás</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">Nincs hozzáadva. Egy makró legfeljebb <xliff:g id="count" example="200">%1$d</xliff:g> lépésből állhat.</string>
     <string name="macro_recorded_name">Rögzítve: <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Lista a képernyőn</string>
+    <string name="macro_insert_value">Érték beszúrása</string>
+    <string name="macro_value_clipboard">Vágólap</string>
 </resources>

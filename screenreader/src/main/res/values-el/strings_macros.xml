@@ -156,7 +156,7 @@
     <string name="macro_test_value_set">Η τιμή %1$s έχει οριστεί</string>
     <string name="macro_test_value_value">Η τιμή %1$s περιέχει %2$s</string>
     <string name="macro_test_not">Όχι: %1$s</string>
-    <string name="macro_values_help">Οι τιμές εισάγονται ως {name}. Επίσης {item}, {clipboard}, {time}, {date}, {battery} και {device.wifi}.</string>
+    <string name="macro_values_help">Τα ονόματα των τιμών μπαίνουν σε άγκιστρα, όπως {time}. Έως 10.000 χαρακτήρες.</string>
     <string name="macro_do_device_control">Ρύθμιση συσκευής</string>
     <string name="macro_do_device_control_value">%1$s: %2$s</string>
     <string name="macro_do_turn_on">Ενεργοποίηση</string>
@@ -234,4 +234,6 @@
     <string name="macro_recorded_too_many">Δεν προστέθηκε. Μια μακροεντολή έχει έως <xliff:g id="count" example="200">%1$d</xliff:g> βήματα.</string>
     <string name="macro_recorded_name">Εγγραφή <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Λίστα στην οθόνη</string>
+    <string name="macro_insert_value">Εισαγωγή τιμής</string>
+    <string name="macro_value_clipboard">Πρόχειρο</string>
 </resources>

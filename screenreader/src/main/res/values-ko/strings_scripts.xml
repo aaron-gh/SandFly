@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g>에서 저장한 데이터를 삭제하시겠습니까?</string>
     <string name="script_share">공유</string>
     <string name="script_share_failed">스크립트를 공유할 수 없습니다.</string>
+    <string name="script_permission_files">공유 저장소의 파일 읽기, 변경, 삭제</string>
+    <string name="script_files_access">이 스크립트에는 SandFly의 \'모든 파일 액세스\'가 필요합니다.</string>
+    <string name="script_files_access_java">Java 코드를 실행하는 스크립트도 이 액세스 권한을 갖습니다: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm"><xliff:g id="name">%1$s</xliff:g> сактаган маалыматтарды өчүрөсүзбү?</string>
     <string name="script_share">Бөлүшүү</string>
     <string name="script_share_failed">Скриптти бөлүшүү мүмкүн болбоду</string>
+    <string name="script_permission_files">Жалпы сактагычтагы файлдарды окуу, өзгөртүү жана өчүрүү</string>
+    <string name="script_files_access">Бул скрипт SandFly үчүн «Бардык файлдарга мүмкүнчүлүк» уруксатын талап кылат.</string>
+    <string name="script_files_access_java">Java кодун иштеткен скрипттер да бул мүмкүнчүлүккө ээ болот: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

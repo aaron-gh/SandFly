@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Vee die data uit wat deur <xliff:g id="name">%1$s</xliff:g> gestoor is?</string>
     <string name="script_share">Deel</string>
     <string name="script_share_failed">Kon nie die skrip deel nie</string>
+    <string name="script_permission_files">Lees, verander en vee lêers in gedeelde berging uit</string>
+    <string name="script_files_access">Hierdie skrip benodig “Toegang tot alle lêers” vir SandFly.</string>
+    <string name="script_files_access_java">Skrips wat Java-kode uitvoer, kry ook hierdie toegang: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

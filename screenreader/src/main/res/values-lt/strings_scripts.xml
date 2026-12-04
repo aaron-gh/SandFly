@@ -186,4 +186,7 @@
     <string name="script_clear_storage_confirm">Ištrinti scenarijaus <xliff:g id="name">%1$s</xliff:g> saugomus duomenis?</string>
     <string name="script_share">Bendrinti</string>
     <string name="script_share_failed">Nepavyko bendrinti scenarijaus</string>
+    <string name="script_permission_files">Skaityti, keisti ir trinti failus bendrojoje saugykloje</string>
+    <string name="script_files_access">Šiam scenarijui „SandFly“ reikalinga „Prieiga prie visų failų“.</string>
+    <string name="script_files_access_java">Scenarijai, kurie vykdo „Java“ kodą, taip pat gauna šią prieigą: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

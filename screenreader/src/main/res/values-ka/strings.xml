@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 სმ</string>
   <string name="value_single_tap_distance_20mm">2 სმ</string>
   <string name="title_pref_single_tap_within_tap_time">ერთი შეხება მხოლოდ შეხებებს შორის დროის ფარგლებში</string>
-  <string name="message_focus_delay_single_tap">როცა არჩეულია %1$s, ირთვება „ერთხელ შეეხეთ გასააქტიურებლად“: ფოკუსში მოქცეულ ერთეულზე ან მის მახლობლად შეხება ორმაგი შეხების ბრძანებას უშვებს, ორმაგი შეხება კი არაფერს აკეთებს.</string>
+  <string name="message_focus_delay_single_tap">როცა არჩეულია %1$s, ირთვება „ერთხელ შეეხეთ გასააქტიურებლად“: ფოკუსში მოქცეულ ერთეულზე ან მის მახლობლად შეხება ორმაგი შეხების ბრძანებას უშვებს.</string>
   <string name="pref_verbosity_title">დეტალიზაცია</string>
   <string name="pref_punctuation_title">სასვენი ნიშნების და სიმბოლოების წარმოთქმა</string>
   <string name="title_pref_category_manage_focus_indicator">ფოკუსის მაჩვენებელი</string>
@@ -3055,4 +3055,21 @@
   <string name="title_pref_speech_dictionary_on">მეტყველების ლექსიკონის გამოყენება</string>
   <string name="shortcut_zoom_in">გადიდება</string>
   <string name="shortcut_zoom_out">დაპატარავება</string>
+  <string name="title_pref_reset_speech_settings">მეტყველების პარამეტრების საწყისზე დაბრუნება</string>
+  <string name="message_reset_speech_settings" formatted="false">მეტყველების ტემპი, ტონი და ხმის სიმაღლე იქნება 100%, გამოყენებული ხმა კი — SandFly ნაგულისხმევი.</string>
+  <string name="speech_settings_reset">მეტყველების პარამეტრები საწყისზე დაბრუნდა</string>
+  <string name="title_pref_keyboard_echo_voice">ხმა კლავიატურის ექოსთვის</string>
+  <string name="title_pref_double_tap_after_swipe">ორმაგი შეხება გადაფურცვლის შემდეგ</string>
+  <string name="title_pref_double_tap_after_swipe_time">ორმაგი შეხების ლოდინის შეწყვეტა</string>
+  <string name="overview_no_next_app">შემდეგი აპი არ არის</string>
+  <string name="shortcut_next_app">შემდეგი აპი</string>
+  <string name="command_add_to_edge_menu">კიდის მენიუში დამატება</string>
+  <string name="edge_menu_full">არ დაემატა, მენიუში <xliff:g id="count" example="20">%1$d</xliff:g> ერთეულია</string>
+  <string name="shortcut_translate_text_field">ტექსტის ველის თარგმნა</string>
+  <string name="title_pref_translation_field_target">ტექსტის ველების თარგმნა ენაზე</string>
+  <string name="translation_field_ask">ყოველ ჯერზე შეკითხვა</string>
+  <string name="translation_field_undone">თარგმანი გაუქმდა</string>
+  <string name="translation_field_changed">ტექსტი შეიცვალა. არ ჩანაცვლდა.</string>
+  <string name="translation_field_too_long">ტექსტი ძალიან გრძელია თარგმნისთვის. აირჩიეთ მაქსიმუმ <xliff:g id="count" example="5,000">%1$s</xliff:g> სიმბოლო.</string>
+  <string name="title_pref_dictation_languages">კარნახის ენები</string>
 </resources>

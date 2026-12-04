@@ -184,4 +184,7 @@
     <string name="script_clear_storage_confirm">Hapus data yang disimpan oleh <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Bagikan</string>
     <string name="script_share_failed">Tidak dapat membagikan skrip</string>
+    <string name="script_permission_files">Membaca, mengubah, dan menghapus file di penyimpanan bersama</string>
+    <string name="script_files_access">Skrip ini memerlukan “Akses ke semua file” untuk SandFly.</string>
+    <string name="script_files_access_java">Skrip yang menjalankan kode Java juga mendapat akses ini: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

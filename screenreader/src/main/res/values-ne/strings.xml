@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">१.५ सेमी</string>
   <string name="value_single_tap_distance_20mm">२ सेमी</string>
   <string name="title_pref_single_tap_within_tap_time">ट्यापहरू बीचको समयभित्र मात्र एक पटक ट्याप</string>
-  <string name="message_focus_delay_single_tap">%1$s रोज्दा “एक्टिभेट गर्न एक पटक ट्याप गर्नुहोस्” अन हुन्छ: फोकस गरिएको सामग्रीमा वा त्यसको नजिक ट्याप गर्दा डबल ट्याप आदेश चल्छ र डबल ट्याप गर्दा केही हुँदैन।</string>
+  <string name="message_focus_delay_single_tap">%1$s रोज्दा “एक्टिभेट गर्न एक पटक ट्याप गर्नुहोस्” अन हुन्छ: फोकस गरिएको सामग्रीमा वा त्यसको नजिक ट्याप गर्दा डबल ट्याप आदेश चल्छ।</string>
   <string name="pref_verbosity_title">भर्बोसिटी</string>
   <string name="pref_punctuation_title">विराम चिन्ह तथा सङ्केतहरू भन्ने</string>
   <string name="title_pref_category_manage_focus_indicator">फोकस सूचक</string>
@@ -3056,4 +3056,21 @@
   <string name="title_pref_speech_dictionary_on">वाचन शब्दकोश प्रयोग गर्नुहोस्</string>
   <string name="shortcut_zoom_in">जुम इन गर्नुहोस्</string>
   <string name="shortcut_zoom_out">जुम आउट गर्नुहोस्</string>
+  <string name="title_pref_reset_speech_settings">बोलीका सेटिङ रिसेट गर्नुहोस्</string>
+  <string name="message_reset_speech_settings" formatted="false">यसले बोल्ने गति, पिच र भोल्युमलाई 100% मा र प्रयोगमा रहेको आवाजलाई “SandFly पूर्वनिर्धारित” मा सेट गर्छ।</string>
+  <string name="speech_settings_reset">बोलीका सेटिङ रिसेट गरियो</string>
+  <string name="title_pref_keyboard_echo_voice">किबोर्ड इकोका लागि आवाज</string>
+  <string name="title_pref_double_tap_after_swipe">स्वाइप पछि डबल ट्याप</string>
+  <string name="title_pref_double_tap_after_swipe_time">डबल ट्यापको प्रतीक्षा रोक्ने समय</string>
+  <string name="overview_no_next_app">अर्को एप छैन</string>
+  <string name="shortcut_next_app">अर्को एप</string>
+  <string name="command_add_to_edge_menu">किनाराको मेनुमा थप्नुहोस्</string>
+  <string name="edge_menu_full">थपिएन, मेनुमा <xliff:g id="count" example="20">%1$d</xliff:g> सामग्री छन्</string>
+  <string name="shortcut_translate_text_field">पाठ क्षेत्र अनुवाद गर्नुहोस्</string>
+  <string name="title_pref_translation_field_target">पाठ क्षेत्रहरू यस भाषामा अनुवाद गर्नुहोस्</string>
+  <string name="translation_field_ask">हरेक पटक सोध्नुहोस्</string>
+  <string name="translation_field_undone">अनुवाद उल्टाइयो</string>
+  <string name="translation_field_changed">पाठ परिवर्तन भयो। प्रतिस्थापन गरिएन।</string>
+  <string name="translation_field_too_long">अनुवाद गर्न पाठ धेरै लामो छ। <xliff:g id="count" example="5,000">%1$s</xliff:g> वटासम्म अक्षर चयन गर्नुहोस्।</string>
+  <string name="title_pref_dictation_languages">बोलेर लेखाइका भाषाहरू</string>
 </resources>

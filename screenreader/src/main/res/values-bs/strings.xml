@@ -80,7 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Jedan dodir samo unutar vremena između dodira</string>
-  <string name="message_focus_delay_single_tap">Kada je odabrano %1$s, uključuje se „Jednom dodirnite da aktivirate“: dodir na fokusiranu stavku ili blizu nje pokreće komandu dvostrukog dodira, a dvostruki dodir ne radi ništa.</string>
+  <string name="message_focus_delay_single_tap">Kada je odabrano %1$s, uključuje se „Jednom dodirnite da aktivirate“: dodir na fokusiranu stavku ili blizu nje pokreće komandu dvostrukog dodira.</string>
   <string name="pref_verbosity_title">Opširnost</string>
   <string name="pref_punctuation_title">Izgovaranje znakova interpunkcije i simbola</string>
   <string name="title_pref_category_manage_focus_indicator">Indikator fokusa</string>
@@ -3070,4 +3070,21 @@
   <string name="title_pref_speech_dictionary_on">Koristi rječnik govora</string>
   <string name="shortcut_zoom_in">Uvećaj</string>
   <string name="shortcut_zoom_out">Umanji</string>
+  <string name="title_pref_reset_speech_settings">Vrati postavke govora na zadano</string>
+  <string name="message_reset_speech_settings" formatted="false">Ovo postavlja brzinu govora, visinu tona i glasnoću na 100% i glas koji se koristi na Zadano za SandFly.</string>
+  <string name="speech_settings_reset">Postavke govora vraćene</string>
+  <string name="title_pref_keyboard_echo_voice">Glas za jeku tastature</string>
+  <string name="title_pref_double_tap_after_swipe">Dvostruki dodir nakon prevlačenja</string>
+  <string name="title_pref_double_tap_after_swipe_time">Prestani čekati dvostruki dodir nakon</string>
+  <string name="overview_no_next_app">Nema sljedeće aplikacije</string>
+  <string name="shortcut_next_app">Sljedeća aplikacija</string>
+  <string name="command_add_to_edge_menu">Dodaj u meni ruba</string>
+  <string name="edge_menu_full">Nije dodano, meni ima <xliff:g id="count" example="20">%1$d</xliff:g> stavki</string>
+  <string name="shortcut_translate_text_field">Prevedi tekstualno polje</string>
+  <string name="title_pref_translation_field_target">Prevedi tekstualna polja na</string>
+  <string name="translation_field_ask">Pitaj svaki put</string>
+  <string name="translation_field_undone">Prevođenje poništeno</string>
+  <string name="translation_field_changed">Tekst je promijenjen. Nije zamijenjen.</string>
+  <string name="translation_field_too_long">Tekst je predug za prevođenje. Odaberite do <xliff:g id="count" example="5,000">%1$s</xliff:g> znakova.</string>
+  <string name="title_pref_dictation_languages">Jezici diktiranja</string>
 </resources>

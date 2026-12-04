@@ -185,4 +185,7 @@
     <string name="script_clear_storage_confirm">Vols esborrar les dades emmagatzemades per <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Comparteix</string>
     <string name="script_share_failed">No s\'ha pogut compartir l\'script</string>
+    <string name="script_permission_files">Llegeix, canvia i suprimeix fitxers de l\'emmagatzematge compartit</string>
+    <string name="script_files_access">Aquest script necessita «Accés a tots els fitxers» per a SandFly.</string>
+    <string name="script_files_access_java">Els scripts que executen codi Java també obtenen aquest accés: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>

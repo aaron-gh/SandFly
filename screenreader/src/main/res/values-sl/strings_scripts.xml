@@ -186,4 +186,7 @@
     <string name="script_clear_storage_confirm">Želite izbrisati podatke, ki jih je shranil skript <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Deli</string>
     <string name="script_share_failed">Skripta ni bilo mogoče deliti</string>
+    <string name="script_permission_files">Branje, spreminjanje in brisanje datotek v skupni shrambi</string>
+    <string name="script_files_access">Ta skripta za SandFly potrebuje Dostop do vseh datotek.</string>
+    <string name="script_files_access_java">Skripte, ki izvajajo kodo Java, prav tako dobijo ta dostop: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
 </resources>
