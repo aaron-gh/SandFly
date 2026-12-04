@@ -873,21 +873,33 @@ public abstract class Feedback {
   }
 
   public static Part.Builder geminiRequestImageQna(String text, byte[] imageBytes) {
+    return geminiRequestImageQna(text, ImmutableList.of(), imageBytes);
+  }
+
+  public static Part.Builder geminiRequestImageQna(
+      String text, List<ChatHistoryItem> chatHistory, byte[] imageBytes) {
     return Part.builder()
         .setGeminiRequest(
             GeminiRequest.builder()
                 .setAction(GeminiRequest.Action.REQUEST_IMAGE_QNA)
                 .setText(text)
+                .setChatHistory(chatHistory)
                 .setImageBytes(imageBytes)
                 .build());
   }
 
   public static Part.Builder geminiRequestScreenQna(String text, byte[] imageBytes) {
+    return geminiRequestScreenQna(text, ImmutableList.of(), imageBytes);
+  }
+
+  public static Part.Builder geminiRequestScreenQna(
+      String text, List<ChatHistoryItem> chatHistory, byte[] imageBytes) {
     return Part.builder()
         .setGeminiRequest(
             GeminiRequest.builder()
                 .setAction(GeminiRequest.Action.REQUEST_SCREEN_QNA)
                 .setText(text)
+                .setChatHistory(chatHistory)
                 .setImageBytes(imageBytes)
                 .build());
   }

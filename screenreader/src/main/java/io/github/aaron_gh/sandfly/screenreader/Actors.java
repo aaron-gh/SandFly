@@ -1007,10 +1007,16 @@ class Actors {
         case REQUEST_SCREEN_OVERVIEW -> geminiActor.requestScreenOverview(geminiRequest);
         case REQUEST_IMAGE_QNA ->
             geminiActor.requestImageQna(
-                Action.IMAGE_QNA, geminiRequest.text(), geminiRequest.imageBytes());
+                Action.IMAGE_QNA,
+                geminiRequest.text(),
+                geminiRequest.chatHistory(),
+                geminiRequest.imageBytes());
         case REQUEST_SCREEN_QNA ->
             geminiActor.requestImageQna(
-                Action.SCREEN_QNA, geminiRequest.text(), geminiRequest.imageBytes());
+                Action.SCREEN_QNA,
+                geminiRequest.text(),
+                geminiRequest.chatHistory(),
+                geminiRequest.imageBytes());
         case DISMISS_BOTTOM_SHEET -> geminiActor.requestDismissDialog();
       }
     }

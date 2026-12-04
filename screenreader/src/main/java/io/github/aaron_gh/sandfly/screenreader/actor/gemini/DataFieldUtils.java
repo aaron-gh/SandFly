@@ -17,25 +17,18 @@
 package io.github.aaron_gh.sandfly.screenreader.actor.gemini;
 
 
-import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Bitmap.CompressFormat;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.TextUtils;
 import android.util.Base64;
 import android.util.Pair;
-import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import java.io.ByteArrayOutputStream;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.ListIterator;
-import java.util.Queue;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -276,98 +269,6 @@ public class DataFieldUtils {
     }
 
     return resultBuilder.build();
-  }
-
-  /**
-   * Appends the dialog history to the question for Image Q&A or Screen Q&A.
-   *
-   * @param context The context of the application.
-   * @param question The question to be appended with the dialog history.
-   * @param history The dialog history to be appended to the question.
-   * @param action Specifies which action the append history comes from.
-   * @return The question with the dialog history appended.
-   */
-  public static String appendHistoryToImageQna(
-      Context context, String question, List<ImageQnaMessage> history, GeminiActor.Action action) {
-    if (history.isEmpty()) {
-      return question;
-    }
-    StringBuilder result = new StringBuilder();
-    boolean isImageQnA = isActionImageQnA(action);
-    result.append(
-        context.getString(
-            isImageQnA ? R.string.image_qna_with_history : R.string.screen_qna_with_history));
-
-    ImmutableList<String> errorTexts =
-        ImmutableList.of(
-            context.getString(R.string.image_qna_voice_input_empty),
-            context.getString(R.string.image_qna_answer_unavailable));
-
-    // Generate an iterator. Start just after the last element.
-    ListIterator<ImageQnaMessage> li = history.listIterator(history.size());
-
-    int totalLen = question.length();
-    int sizeLimit = GeminiConfiguration.imageQnaQuestionSizeLimit(context);
-
-    Queue<String> deque = new ArrayDeque<>();
-    for (int i = 1; i < history.size(); i++) {
-      ImageQnaMessage message = history.get(i);
-      String text = message.getText();
-      // Remove trailing newlines from model messages for cleaner history formatting.
-      if (!TextUtils.isEmpty(text) && text.charAt(text.length() - 1) == '\n') {
-        text = text.substring(0, text.length() - 1);
-      }
-      deque.add(text);
-      totalLen += text.length();
-    }
-
-    while (totalLen >= sizeLimit) {
-      if (deque.size() <= 2) {
-        // Even the size of the last entry in the history is still too long, we need to clear the
-        // whole history.
-        // history.
-        deque.clear();
-        break;
-      }
-      // Remove the oldest user question and the server response.
-      totalLen -= deque.poll().length();
-      totalLen -= deque.poll().length();
-    }
-
-    // History index 0 is always included in chat.
-    result
-        .append("\n")
-        .append(context.getString(R.string.image_qna_answer_prefix, history.get(0).getText()));
-
-    // Append the dialog history.
-    while (!deque.isEmpty()) {
-      String content = deque.poll();
-      if (!errorTexts.contains(content)) {
-        result.append("\n").append(context.getString(R.string.image_qna_question_prefix, content));
-      }
-      content = deque.poll();
-      if (!errorTexts.contains(content)) {
-        result.append("\n").append(context.getString(R.string.image_qna_answer_prefix, content));
-      }
-    }
-
-    result.append("\n").append(context.getString(R.string.image_qna_with_history_postfix));
-    // Insert text of the user question.
-    result.append("\n").append(context.getString(R.string.image_qna_question_prefix, question));
-    result.append("\n").append(context.getString(R.string.image_qna_answer_prefix, ""));
-
-    LogUtils.v(TAG, "Composed question's size: %d", result.length());
-    return result.toString();
-  }
-
-  private static boolean isActionImageQnA(GeminiActor.Action action) {
-    return switch (action) {
-      case UNKNOWN -> true;
-      case IMAGE_DESCRIPTION -> true;
-      case SCREEN_DESCRIPTION -> false;
-      case IMAGE_QNA -> true;
-      case SCREEN_QNA -> false;
-    };
   }
 
   private static void matchProbability(

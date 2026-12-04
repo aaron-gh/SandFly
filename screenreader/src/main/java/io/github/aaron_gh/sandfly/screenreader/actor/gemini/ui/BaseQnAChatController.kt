@@ -20,8 +20,8 @@ import android.content.Context
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.Action
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.QnaPrompt
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage
 import io.github.aaron_gh.sandfly.utils.Performance
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -46,8 +46,7 @@ open class BaseQnAChatController(
       return
     }
 
-    val questionWithHistory =
-      DataFieldUtils.appendHistoryToImageQna(context, command, state.messages, action)
+    val history = QnaPrompt.history(context, command, state.messages)
 
     val userMessage =
       ImageQnaMessage(ImageQnaChatAdapter.TYPE_USER_MESSAGE, command).apply {
@@ -58,12 +57,12 @@ open class BaseQnAChatController(
     if (action == Action.SCREEN_QNA) {
       pipeline.returnFeedback(
         Performance.EVENT_ID_UNTRACKED,
-        Feedback.geminiRequestScreenQna(questionWithHistory, imageBytesForQna),
+        Feedback.geminiRequestScreenQna(command, history, imageBytesForQna),
       )
     } else {
       pipeline.returnFeedback(
         Performance.EVENT_ID_UNTRACKED,
-        Feedback.geminiRequestImageQna(questionWithHistory, imageBytesForQna),
+        Feedback.geminiRequestImageQna(command, history, imageBytesForQna),
       )
     }
   }
