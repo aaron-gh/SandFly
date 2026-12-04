@@ -62,11 +62,13 @@ On phones with a mute key, such as the Zinwa Q25, **Volume keys** has two more s
 
 When neither setting takes a press, it goes to the keymap, where the mute key can be a keyboard shortcut of its own in the keyboard phone keymaps and in custom keymaps (see [](#keyboards-keymaps)), and then to Android.
 
-### Speech volume on Samsung phones {#buttons-samsung}
+### Speech volume while SandFly speaks {#buttons-samsung}
 
-On Samsung phones, One UI changes the speech volume when you press a volume key while SandFly speaks, and for a second after. SandFly keeps these presses from One UI and changes the volume that the keys change when SandFly is silent, such as the media volume.
+Outside continuous reading, and with no finger on the screen, the volume keys change the same volume while SandFly speaks as when it is silent, such as the media volume.
 
-To have the volume keys change the speech volume while SandFly speaks, turn on **Volume keys change speech volume while speaking**. This setting is shown only on Samsung phones, and is off by default.
+To have them change the speech volume while SandFly speaks, turn on **Volume keys change speech volume while speaking**. Presses that follow each other within a second change the same volume. Off by default.
+
+On Samsung phones, One UI changes the speech volume when you press a volume key while SandFly speaks, and for a second after. With the setting off, SandFly keeps these presses from One UI.
 
 ### Volume change feedback {#buttons-feedback}
 
@@ -79,7 +81,7 @@ To have the volume keys change the speech volume while SandFly speaks, turn on *
 
 With a tone, **Silence tone during media playback** turns off the tone while an app plays media. With speech, **Silence speech during media playback** turns off the announcement while an app plays media, and **Interrupt speech to announce the volume** stops the speech that is playing to announce the volume. The two media switches are off by default, and **Interrupt speech to announce the volume** is on.
 
-With speech, **Change speech volume silently while speaking** leaves out the announcement when the volume keys change the speech volume while SandFly speaks or has speech queued, so speech continues at the new volume. Presses that follow each other within a second count as one series, which stays silent after speech ends. The tone still plays if chosen. Presses while a finger is on the screen, presses while SandFly is silent, and changes from the volume panel or apps are announced. On Samsung phones, outside continuous reading, the keys change the speech volume while SandFly speaks only with **Volume keys change speech volume while speaking** on. Off by default.
+With speech, **Change speech volume silently while speaking** leaves out the announcement when the volume keys change the speech volume while SandFly speaks or has speech queued, so speech continues at the new volume. Presses that follow each other within a second count as one series, which stays silent after speech ends. The tone still plays if chosen. Presses while a finger is on the screen, presses while SandFly is silent, and changes from the volume panel or apps are announced. Outside continuous reading, the keys change the speech volume while SandFly speaks only with **Volume keys change speech volume while speaking** on. Off by default.
 
 Volume changes that SandFly makes, such as with a volume command, get no feedback. Volume changes that other apps make do. There's no tone during a call or while SandFly is paused.
 
