@@ -287,6 +287,7 @@ import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationList
 import io.github.aaron_gh.sandfly.screenreader.applauncher.HomeScreenApps;
 import io.github.aaron_gh.sandfly.screenreader.overview.AppSwitcherKeys;
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentAppSteps;
+import io.github.aaron_gh.sandfly.screenreader.overview.RecentApps;
 import io.github.aaron_gh.sandfly.screenreader.overview.SplitScreen;
 import io.github.aaron_gh.sandfly.screenreader.overview.SystemOverviewRedirect;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
@@ -1600,6 +1601,9 @@ public class SandFlyService extends AccessibilityServiceCompat
                 || (windowType == AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE
                     && TextUtils.equals(lastWindowPackage, getPackageName())));
         ClipboardHistoryOverlay.onAppWindowShown(lastWindowPackage);
+        if (windowType != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
+          RecentApps.onAppShown(this, lastWindowPackage);
+        }
         appWindowId = event.getWindowId();
         appWindowSeen = false;
       }
@@ -7185,6 +7189,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       AppGestures.onWindowShown(frontApp);
       SettingsProfiles.onAppShown(frontApp, frontAppIsOverlay);
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
+      RecentApps.onAppShown(this, frontApp);
     }
   }
 

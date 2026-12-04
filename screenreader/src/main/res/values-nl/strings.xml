@@ -2105,8 +2105,6 @@
   <string name="title_pref_phonetic_letters_typing">Letters fonetisch uitspreken bij typen</string>
   <string name="overview_shizuku_not_running">Shizuku draait niet</string>
   <string name="overview_shizuku_not_allowed">Shizuku staat SandFly niet toe</string>
-  <string name="overview_no_older_app">Geen oudere app</string>
-  <string name="overview_no_newer_app">Geen nieuwere app</string>
   <string name="corner_gestures_title">Hoeken</string>
   <string name="title_pref_shortcut_corner_top_left_tap">Tikken in de hoek linksboven</string>
   <string name="title_pref_shortcut_corner_top_left_double_tap">Dubbeltikken in de hoek linksboven</string>

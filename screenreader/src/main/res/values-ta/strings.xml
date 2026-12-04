@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">டைப் செய்யும்போது எழுத்துகளை ஒலிப்பு முறையில் பேசு</string>
     <string name="overview_shizuku_not_running">Shizuku இயங்கவில்லை</string>
     <string name="overview_shizuku_not_allowed">SandFly ஐ Shizuku அனுமதிக்கவில்லை</string>
-    <string name="overview_no_older_app">பழைய ஆப்ஸ் இல்லை</string>
-    <string name="overview_no_newer_app">புதிய ஆப்ஸ் இல்லை</string>
     <string name="stream_volume_needs_access">இந்த ஒலியளவை மாற்ற தொந்தரவு செய்யாதே அணுகலை அனுமதிக்கவும்.</string>
     <string name="corner_gestures_title">மூலைகள்</string>
     <string name="shortcut_move_to_item_below">கீழுள்ள உருப்படிக்குச் செல்</string>

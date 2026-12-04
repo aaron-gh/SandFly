@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">ასოების ფონეტიკურად წარმოთქმა აკრეფისას</string>
     <string name="overview_shizuku_not_running">Shizuku არ მუშაობს</string>
     <string name="overview_shizuku_not_allowed">Shizuku არ აძლევს SandFly-ს ნებას</string>
-    <string name="overview_no_older_app">უფრო ძველი აპი არ არის</string>
-    <string name="overview_no_newer_app">უფრო ახალი აპი არ არის</string>
     <string name="stream_volume_needs_access">ამ ხმის შესაცვლელად დართეთ ნება „არ შემაწუხოთ“ რეჟიმზე წვდომას.</string>
     <string name="corner_gestures_title">კუთხეები</string>
     <string name="shortcut_move_to_item_below">გადასვლა ქვემოთ მდებარე ერთეულზე</string>

@@ -94,13 +94,18 @@ class VoiceTargets(private val context: Context, private val locale: Locale) : V
 
     /**
      * Other names of commands, by command value: "new line", "new paragraph" and "press enter" for
-     * New line. They are names, so "press enter" runs New line instead of tapping an item.
+     * New line. They are names, so "press enter" runs New line instead of tapping an item. Previous app
+     * and Next app were named Older app and Newer app.
      */
     @JvmStatic
     fun aliases(context: Context): Map<String, List<String>> =
       mapOf(
         context.getString(R.string.shortcut_value_new_line) to
-          context.resources.getStringArray(R.array.voice_commands_new_line).toList()
+          context.resources.getStringArray(R.array.voice_commands_new_line).toList(),
+        context.getString(R.string.shortcut_value_previous_app) to
+          listOf(context.getString(R.string.shortcut_older_app)),
+        context.getString(R.string.shortcut_value_newer_app) to
+          listOf(context.getString(R.string.shortcut_newer_app)),
       )
 
     /** The text editing phrases, in the language of [context]. */

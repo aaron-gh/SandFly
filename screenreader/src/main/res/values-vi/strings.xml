@@ -2093,8 +2093,6 @@
     <string name="title_pref_phonetic_letters_typing">Đọc chữ cái theo âm khi nhập</string>
     <string name="overview_shizuku_not_running">Shizuku không chạy</string>
     <string name="overview_shizuku_not_allowed">Shizuku không cho phép SandFly</string>
-    <string name="overview_no_older_app">Không có ứng dụng cũ hơn</string>
-    <string name="overview_no_newer_app">Không có ứng dụng mới hơn</string>
     <string name="stream_volume_needs_access">Hãy cho phép truy cập chế độ Không làm phiền để thay đổi âm lượng này.</string>
     <string name="corner_gestures_title">Góc màn hình</string>
     <string name="shortcut_move_to_item_below">Chuyển đến mục bên dưới</string>

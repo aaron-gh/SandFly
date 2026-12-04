@@ -2669,8 +2669,6 @@
     <string name="title_pref_phonetic_letters_typing">输入时以拼读单词朗读字母</string>
     <string name="overview_shizuku_not_running">Shizuku 未运行</string>
     <string name="overview_shizuku_not_allowed">Shizuku 不允许 SandFly</string>
-    <string name="overview_no_older_app">没有更早的应用</string>
-    <string name="overview_no_newer_app">没有更新的应用</string>
     <string name="stream_volume_needs_access">请授予“免打扰”权限以更改此音量。</string>
     <string name="corner_gestures_title">屏幕角落</string>
     <string name="shortcut_move_to_item_below">移到下方项目</string>

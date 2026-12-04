@@ -2114,8 +2114,6 @@
     <string name="title_pref_phonetic_letters_typing">Énoncer les lettres phonétiquement à la saisie</string>
     <string name="overview_shizuku_not_running">Shizuku n\'est pas en cours d\'exécution</string>
     <string name="overview_shizuku_not_allowed">Shizuku n\'autorise pas SandFly</string>
-    <string name="overview_no_older_app">Aucune application plus ancienne</string>
-    <string name="overview_no_newer_app">Aucune application plus récente</string>
     <string name="stream_volume_needs_access">Autorisez l\'accès à Ne pas déranger pour modifier ce volume.</string>
     <string name="corner_gestures_title">Coins</string>
     <string name="shortcut_move_to_item_below">Aller à l\'élément du dessous</string>

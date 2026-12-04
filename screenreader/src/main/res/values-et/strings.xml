@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Loe tähed ette foneetiliselt sisestamisel</string>
     <string name="overview_shizuku_not_running">Shizuku ei tööta</string>
     <string name="overview_shizuku_not_allowed">Shizuku ei luba rakendust SandFly</string>
-    <string name="overview_no_older_app">Vanemat rakendust pole</string>
-    <string name="overview_no_newer_app">Uuemat rakendust pole</string>
     <string name="stream_volume_needs_access">Selle helitugevuse muutmiseks lubage juurdepääs funktsioonile Mitte segada.</string>
     <string name="corner_gestures_title">Nurgad</string>
     <string name="shortcut_move_to_item_below">Liigu allolevale üksusele</string>

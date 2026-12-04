@@ -94,7 +94,7 @@ Without Shizuku or root, these features are unavailable or work in a limited way
 - **Audio output** > **Speaker when away from your ear** needs permission to manage calls. Requires Android 12 or later. See [](#sound).
 - **Audio output** > **Reset accessibility audio after calls** works only through Shizuku or root. Requires Android 13 or later. See [](#sound).
 - **Volume keys** > **Volume key shortcuts with the screen off** works only through Shizuku, not root. See [](#buttons).
-- **Overview** > **Use SandFly's overview** reads and opens the recent apps through Shizuku or root. Without them, the overview of the system opens instead. Alt+Tab, opening apps in split screen, and the **Older app** and **Newer app** commands also need Shizuku or root. See [](#display).
+- **Overview** > **Use SandFly's overview** reads the recent apps of the system, and closes apps, through Shizuku or root. Without them, the SandFly overview, **Previous app** and **Next app** use the apps that came to the front since SandFly started. Alt+Tab and opening apps in split screen also need Shizuku or root. See [](#display).
 - The switches of the SandFly quick settings panel, such as Wi-Fi, Bluetooth, mobile data and airplane mode, and its brightness, auto-rotate, night light, extra dim, color and display size controls. Without Shizuku or root, some switches open the settings of the system instead. See [](#display).
 - The clipboard history adds text copied in other apps only through Shizuku or root, with **Add copies from other apps** in **Settings** of the history. See [](#typing).
 - Gboard plays its own key feedback, such as **Vibrate on keypress**, while you explore its keys only through Shizuku or root. See [](#typing).

@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Lesa bókstafi upp hljóðrænt við innslátt</string>
     <string name="overview_shizuku_not_running">Shizuku er ekki í gangi</string>
     <string name="overview_shizuku_not_allowed">Shizuku leyfir ekki SandFly</string>
-    <string name="overview_no_older_app">Ekkert eldra forrit</string>
-    <string name="overview_no_newer_app">Ekkert nýrra forrit</string>
     <string name="stream_volume_needs_access">Veittu aðgang að Ónáðið ekki til að breyta þessum hljóðstyrk.</string>
     <string name="corner_gestures_title">Horn</string>
     <string name="shortcut_move_to_item_below">Fara í atriðið fyrir neðan</string>

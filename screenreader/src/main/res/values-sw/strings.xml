@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Tamka herufi kifonetiki wakati wa kuandika</string>
     <string name="overview_shizuku_not_running">Shizuku haifanyi kazi</string>
     <string name="overview_shizuku_not_allowed">Shizuku hairuhusu SandFly</string>
-    <string name="overview_no_older_app">Hakuna programu ya zamani zaidi</string>
-    <string name="overview_no_newer_app">Hakuna programu mpya zaidi</string>
     <string name="stream_volume_needs_access">Ruhusu ufikiaji wa Usinisumbue ili ubadilishe sauti hii.</string>
     <string name="corner_gestures_title">Pembe</string>
     <string name="shortcut_move_to_item_below">Nenda kwenye kipengee cha chini</string>

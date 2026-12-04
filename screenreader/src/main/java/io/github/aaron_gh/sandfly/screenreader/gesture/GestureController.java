@@ -200,7 +200,6 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKeyboardHost;
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelDialogManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.NextKeyboard;
-import io.github.aaron_gh.sandfly.screenreader.overview.PreviousApp;
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentAppSteps;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -1063,12 +1062,11 @@ public class GestureController {
           service.getVoiceActionMonitor().getCurrentCallState(),
           callResult ->
               onCallResult(callResult, R.string.end_call_no_call, R.string.end_call_permission));
-    } else if (action.equals(service.getString(R.string.shortcut_value_previous_app))) {
-      result = PreviousApp.switchTo(service);
-    } else if (action.equals(service.getString(R.string.shortcut_value_older_app))) {
-      result = RecentAppSteps.step(service, /* older= */ true);
+    } else if (action.equals(service.getString(R.string.shortcut_value_previous_app))
+        || action.equals(service.getString(R.string.shortcut_value_older_app))) {
+      result = RecentAppSteps.step(service, /* back= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_newer_app))) {
-      result = RecentAppSteps.step(service, /* older= */ false);
+      result = RecentAppSteps.step(service, /* back= */ false);
     } else if (action.equals(service.getString(R.string.shortcut_value_notifications))) {
       result =
           pipeline.returnFeedback(

@@ -125,45 +125,29 @@ class PreviousTaskTest {
     assertEquals(b, previous(listOf(a, b, c), emptyList()))
   }
 
-  private fun afterRead(
-    elapsedMs: Long = 100,
-    locked: Boolean = false,
-    tasksRead: Boolean = true,
-    fromOverview: Boolean = false,
-  ) = PreviousApp.afterRead(elapsedMs, locked, tasksRead, fromOverview)
-
   @Test
-  fun tasksReadInTime_switches() {
-    assertEquals(PreviousApp.AfterRead.SWITCH, afterRead())
-    assertEquals(PreviousApp.AfterRead.SWITCH, afterRead(elapsedMs = PreviousApp.READ_LIMIT_MS))
-  }
-
-  @Test
-  fun lateResult_saysFailed() {
-    val late = PreviousApp.READ_LIMIT_MS + 1
-    assertEquals(PreviousApp.AfterRead.SAY_FAILED, afterRead(elapsedMs = late))
-    assertEquals(PreviousApp.AfterRead.SAY_FAILED, afterRead(elapsedMs = late, tasksRead = false))
-  }
-
-  @Test
-  fun lockedDuringRead_doesNothing() {
-    assertEquals(PreviousApp.AfterRead.NOTHING, afterRead(locked = true))
+  fun readInTime_switches() {
+    assertEquals(PreviousApp.AfterRead.SWITCH, PreviousApp.afterRead(100, locked = false))
     assertEquals(
-      PreviousApp.AfterRead.NOTHING,
-      afterRead(elapsedMs = PreviousApp.READ_LIMIT_MS + 1, locked = true, tasksRead = false),
+      PreviousApp.AfterRead.SWITCH,
+      PreviousApp.afterRead(PreviousApp.READ_LIMIT_MS, locked = false),
     )
   }
 
   @Test
-  fun failedRead_performsRecentsTwice() {
-    assertEquals(PreviousApp.AfterRead.PERFORM_RECENTS_TWICE, afterRead(tasksRead = false))
+  fun lateResult_saysFailed() {
+    assertEquals(
+      PreviousApp.AfterRead.SAY_FAILED,
+      PreviousApp.afterRead(PreviousApp.READ_LIMIT_MS + 1, locked = false),
+    )
   }
 
   @Test
-  fun failedReadFromOverview_saysUnavailable() {
+  fun lockedDuringRead_doesNothing() {
+    assertEquals(PreviousApp.AfterRead.NOTHING, PreviousApp.afterRead(100, locked = true))
     assertEquals(
-      PreviousApp.AfterRead.SAY_UNAVAILABLE,
-      afterRead(tasksRead = false, fromOverview = true),
+      PreviousApp.AfterRead.NOTHING,
+      PreviousApp.afterRead(PreviousApp.READ_LIMIT_MS + 1, locked = true),
     )
   }
 }

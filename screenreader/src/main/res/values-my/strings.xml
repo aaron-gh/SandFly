@@ -2097,8 +2097,6 @@
     <string name="title_pref_phonetic_letters_typing">စာရိုက်ရာတွင် စာလုံးများကို အသံထွက်အတိုင်း ပြောရန်</string>
     <string name="overview_shizuku_not_running">Shizuku မလုပ်ဆောင်နေပါ</string>
     <string name="overview_shizuku_not_allowed">Shizuku က SandFly ကို ခွင့်မပြုပါ</string>
-    <string name="overview_no_older_app">ပိုဟောင်းသော အက်ပ် မရှိပါ</string>
-    <string name="overview_no_newer_app">ပိုသစ်သော အက်ပ် မရှိပါ</string>
     <string name="stream_volume_needs_access">ဤအသံအတိုးအကျယ်ကို ပြောင်းရန် “မနှောင့်ယှက်ရ” ခွင့်ပြုချက်ကို ပေးပါ။</string>
     <string name="corner_gestures_title">ထောင့်များ</string>
     <string name="shortcut_move_to_item_below">အောက်ရှိ အရာသို့ ရွှေ့ရန်</string>

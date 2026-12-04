@@ -218,6 +218,9 @@ object Commands {
     voiceProfileLabel(context, value)?.let {
       return Command(value, it, keyboardAction = null)
     }
+    unlistedLabel(context, value)?.let {
+      return Command(value, it, keyboardAction = null)
+    }
     categoriesWithoutApps(context).forEach { category ->
       category.commands.firstOrNull { it.value == value }?.let {
         return it
@@ -225,6 +228,21 @@ object Commands {
     }
     return null
   }
+
+  /**
+   * The name of a command that still runs where it is assigned but is no longer listed, or null.
+   * Older app does what Previous app does.
+   */
+  private fun unlistedLabel(context: Context, value: String): String? =
+    if (value == context.getString(R.string.shortcut_value_older_app)) {
+      context.getString(R.string.shortcut_previous_app)
+    } else {
+      null
+    }
+
+  /** Whether [value] is a command that still runs but is no longer listed. */
+  @JvmStatic
+  fun isUnlisted(context: Context, value: String): Boolean = unlistedLabel(context, value) != null
 
   /** Returns the name of the command saved as [value], or null when it isn't one. */
   @JvmStatic
@@ -262,6 +280,7 @@ object Commands {
       ?: scriptCommandLabel(context, value)
       ?: ReadingControlCommands.selectionLabel(context, value)
       ?: voiceProfileLabel(context, value)
+      ?: unlistedLabel(context, value)
       ?: NavigationGestureActions.label(context, value)
       ?: keyboardActionOf(context, value)?.getDescription(context.resources)
 
@@ -1043,8 +1062,7 @@ object Commands {
         gesture(R.string.shortcut_value_overview, R.string.shortcut_overview, Key.RECENT_APPS)
         gesture(R.string.shortcut_value_system_overview, R.string.shortcut_system_overview)
         gesture(R.string.shortcut_value_previous_app, R.string.shortcut_previous_app)
-        gesture(R.string.shortcut_value_older_app, R.string.shortcut_older_app)
-        gesture(R.string.shortcut_value_newer_app, R.string.shortcut_newer_app)
+        gesture(R.string.shortcut_value_newer_app, R.string.shortcut_next_app)
         gesture(R.string.shortcut_value_take_screenshot, R.string.shortcut_take_screenshot)
         gesture(R.string.shortcut_value_answer_call, R.string.shortcut_answer_call)
         gesture(R.string.shortcut_value_end_call, R.string.shortcut_end_call)

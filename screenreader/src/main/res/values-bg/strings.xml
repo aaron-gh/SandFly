@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Фонетично изговаряне на буквите при въвеждане</string>
     <string name="overview_shizuku_not_running">Shizuku не работи</string>
     <string name="overview_shizuku_not_allowed">Shizuku не разрешава SandFly</string>
-    <string name="overview_no_older_app">Няма по-старо приложение</string>
-    <string name="overview_no_newer_app">Няма по-ново приложение</string>
     <string name="stream_volume_needs_access">Разрешете достъп до „Не безпокойте“, за да промените тази сила на звука.</string>
     <string name="corner_gestures_title">Ъгли</string>
     <string name="shortcut_move_to_item_below">Преместване към елемента отдолу</string>

@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Betűk fonetikus kimondása gépeléskor</string>
     <string name="overview_shizuku_not_running">A Shizuku nem fut</string>
     <string name="overview_shizuku_not_allowed">A Shizuku nem engedélyezi a SandFly használatát</string>
-    <string name="overview_no_older_app">Nincs régebbi alkalmazás</string>
-    <string name="overview_no_newer_app">Nincs újabb alkalmazás</string>
     <string name="stream_volume_needs_access">Engedélyezze a Ne zavarjanak hozzáférést a hangerő módosításához.</string>
     <string name="corner_gestures_title">Sarkok</string>
     <string name="shortcut_move_to_item_below">Ugrás az alatta lévő elemre</string>

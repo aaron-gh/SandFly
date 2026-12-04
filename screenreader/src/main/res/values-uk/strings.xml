@@ -2103,8 +2103,6 @@
     <string name="title_pref_phonetic_letters_typing">Вимовляти літери фонетично під час введення</string>
     <string name="overview_shizuku_not_running">Shizuku не запущено</string>
     <string name="overview_shizuku_not_allowed">Shizuku не дозволяє SandFly</string>
-    <string name="overview_no_older_app">Немає старішого додатка</string>
-    <string name="overview_no_newer_app">Немає новішого додатка</string>
     <string name="stream_volume_needs_access">Щоб змінити цю гучність, дозвольте доступ до режиму «Не турбувати».</string>
     <string name="corner_gestures_title">Кути</string>
     <string name="shortcut_move_to_item_below">Перейти до елемента нижче</string>

@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Yozishda harflarni fonetik oʻqish</string>
     <string name="overview_shizuku_not_running">Shizuku ishlamayapti</string>
     <string name="overview_shizuku_not_allowed">Shizuku SandFly uchun ruxsat bermaydi</string>
-    <string name="overview_no_older_app">Eskiroq ilova yoʻq</string>
-    <string name="overview_no_newer_app">Yangiroq ilova yoʻq</string>
     <string name="stream_volume_needs_access">Bu tovush balandligini oʻzgartirish uchun «Bezovta qilinmasin» rejimiga kirishga ruxsat bering.</string>
     <string name="corner_gestures_title">Burchaklar</string>
     <string name="shortcut_move_to_item_below">Pastdagi elementga oʻtish</string>

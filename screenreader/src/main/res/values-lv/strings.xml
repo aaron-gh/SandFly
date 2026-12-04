@@ -2100,8 +2100,6 @@
     <string name="title_pref_phonetic_letters_typing">Burtus izrunāt fonētiski rakstīšanas laikā</string>
     <string name="overview_shizuku_not_running">Shizuku nedarbojas</string>
     <string name="overview_shizuku_not_allowed">Shizuku neatļauj SandFly</string>
-    <string name="overview_no_older_app">Nav vecākas lietotnes</string>
-    <string name="overview_no_newer_app">Nav jaunākas lietotnes</string>
     <string name="stream_volume_needs_access">Lai mainītu šo skaļumu, atļaujiet piekļuvi režīmam “Netraucēt”.</string>
     <string name="corner_gestures_title">Stūri</string>
     <string name="shortcut_move_to_item_below">Pāriet uz vienumu zemāk</string>

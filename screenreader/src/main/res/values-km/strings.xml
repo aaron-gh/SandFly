@@ -2097,8 +2097,6 @@
     <string name="title_pref_phonetic_letters_typing">អានអក្សរតាមសូរសព្ទពេលវាយ</string>
     <string name="overview_shizuku_not_running">Shizuku មិនដំណើរការ</string>
     <string name="overview_shizuku_not_allowed">Shizuku មិនអនុញ្ញាត SandFly</string>
-    <string name="overview_no_older_app">គ្មានកម្មវិធីចាស់ជាងនេះ</string>
-    <string name="overview_no_newer_app">គ្មានកម្មវិធីថ្មីជាងនេះ</string>
     <string name="stream_volume_needs_access">អនុញ្ញាតការចូលប្រើ «កុំរំខាន» ដើម្បីផ្លាស់ប្តូរកម្រិតសំឡេងនេះ។</string>
     <string name="corner_gestures_title">ជ្រុង</string>
     <string name="shortcut_move_to_item_below">ផ្លាស់ទីទៅធាតុខាងក្រោម</string>

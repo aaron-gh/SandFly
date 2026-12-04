@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Φωνητική εκφώνηση γραμμάτων κατά την πληκτρολόγηση</string>
     <string name="overview_shizuku_not_running">Το Shizuku δεν εκτελείται</string>
     <string name="overview_shizuku_not_allowed">Το Shizuku δεν επιτρέπει το SandFly</string>
-    <string name="overview_no_older_app">Καμία παλαιότερη εφαρμογή</string>
-    <string name="overview_no_newer_app">Καμία νεότερη εφαρμογή</string>
     <string name="stream_volume_needs_access">Επιτρέψτε την πρόσβαση στη λειτουργία «Μην ενοχλείτε» για να αλλάξετε αυτήν την ένταση.</string>
     <string name="corner_gestures_title">Γωνίες</string>
     <string name="shortcut_move_to_item_below">Μετάβαση στο στοιχείο από κάτω</string>

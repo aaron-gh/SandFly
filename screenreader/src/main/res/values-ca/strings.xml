@@ -2102,8 +2102,6 @@
     <string name="title_pref_phonetic_letters_typing">Enuncia les lletres amb exemples en escriure</string>
     <string name="overview_shizuku_not_running">Shizuku no s\'està executant</string>
     <string name="overview_shizuku_not_allowed">Shizuku no permet SandFly</string>
-    <string name="overview_no_older_app">No hi ha cap aplicació més antiga</string>
-    <string name="overview_no_newer_app">No hi ha cap aplicació més recent</string>
     <string name="stream_volume_needs_access">Permet l\'accés a No molestis per canviar aquest volum.</string>
     <string name="corner_gestures_title">Cantonades</string>
     <string name="shortcut_move_to_item_below">Ves a l\'element de sota</string>

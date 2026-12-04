@@ -2162,8 +2162,6 @@
     <string name="title_pref_phonetic_letters_typing">Dizer as letras foneticamente ao escrever</string>
     <string name="overview_shizuku_not_running">Shizuku não está em execução</string>
     <string name="overview_shizuku_not_allowed">O Shizuku não permite o SandFly</string>
-    <string name="overview_no_older_app">Nenhuma app mais antiga</string>
-    <string name="overview_no_newer_app">Nenhuma app mais recente</string>
     <string name="stream_volume_needs_access">Permita o acesso a Não incomodar para alterar este volume.</string>
     <string name="corner_gestures_title">Cantos</string>
     <string name="shortcut_move_to_item_below">Mover para o item abaixo</string>

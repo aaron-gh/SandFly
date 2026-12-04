@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Терүүдө тамгаларды фонетикалык окуу</string>
     <string name="overview_shizuku_not_running">Shizuku иштебей жатат</string>
     <string name="overview_shizuku_not_allowed">Shizuku SandFly\'ге уруксат бербейт</string>
-    <string name="overview_no_older_app">Эски колдонмо жок</string>
-    <string name="overview_no_newer_app">Жаңыраак колдонмо жок</string>
     <string name="stream_volume_needs_access">Бул үндүн деңгээлин өзгөртүү үчүн \"Тынчымды алба\" режимине мүмкүнчүлүк бериңиз.</string>
     <string name="corner_gestures_title">Бурчтар</string>
     <string name="shortcut_move_to_item_below">Төмөнкү объектиге өтүү</string>

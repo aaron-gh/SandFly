@@ -2114,8 +2114,6 @@
     <string name="title_pref_phonetic_letters_typing">Deletrear con ejemplos al escribir</string>
     <string name="overview_shizuku_not_running">Shizuku no se está ejecutando</string>
     <string name="overview_shizuku_not_allowed">Shizuku no permite SandFly</string>
-    <string name="overview_no_older_app">No hay una aplicación más antigua</string>
-    <string name="overview_no_newer_app">No hay una aplicación más reciente</string>
     <string name="stream_volume_needs_access">Permite el acceso a No molestar para cambiar este volumen.</string>
     <string name="corner_gestures_title">Esquinas</string>
     <string name="shortcut_move_to_item_below">Ir al elemento de abajo</string>

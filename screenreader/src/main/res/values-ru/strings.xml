@@ -2123,8 +2123,6 @@
     <string name="title_pref_phonetic_letters_typing">Произносить буквы по алфавиту при вводе</string>
     <string name="overview_shizuku_not_running">Shizuku не запущен</string>
     <string name="overview_shizuku_not_allowed">Shizuku не разрешает SandFly</string>
-    <string name="overview_no_older_app">Нет более старого приложения</string>
-    <string name="overview_no_newer_app">Нет более нового приложения</string>
     <string name="stream_volume_needs_access">Разрешите доступ к режиму «Не беспокоить», чтобы изменять эту громкость.</string>
     <string name="corner_gestures_title">Углы</string>
     <string name="shortcut_move_to_item_below">Перейти к объекту ниже</string>

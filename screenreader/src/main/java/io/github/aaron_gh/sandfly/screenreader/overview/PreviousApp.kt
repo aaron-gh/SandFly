@@ -28,9 +28,9 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
- * Switches to the app before the one on screen, for the Previous app command and for the Overview
- * action performed again while SandFly's overview is on screen. Reads the recent tasks through
- * Shizuku when it runs and allows SandFly. Otherwise performs the system's Recents action twice.
+ * Switches to the app before the one that SandFly's overview was opened from, for the Overview action
+ * performed again while the overview is on screen. Reads the recent tasks through Shizuku when it
+ * runs and allows SandFly, and SandFly's own list of apps otherwise.
  *
  * Runs on the main thread.
  */
@@ -48,8 +48,6 @@ object PreviousApp {
   internal enum class AfterRead {
     NOTHING,
     SAY_FAILED,
-    SAY_UNAVAILABLE,
-    PERFORM_RECENTS_TWICE,
     SWITCH,
   }
 
@@ -58,57 +56,33 @@ object PreviousApp {
   /** Whether the second Recents action is still to be performed. */
   private var secondRecentsPending = false
 
-  /** Returns whether the switch started: false on the lock screen, or if Recents failed. */
+  /** Returns whether the switch started: false on the lock screen. */
   @JvmStatic
   fun switchTo(service: AccessibilityService): Boolean {
     if (isLocked(service)) {
       return false
     }
-    val openedFrom = OverviewActivity.openedFrom()
+    val front = OverviewActivity.openedFrom() ?: RecentTasks.frontPackages(service)
     if (!RecentTasks.isAvailable(service)) {
-      if (openedFrom != null) {
-        say(R.string.overview_unavailable)
-        return true
-      }
-      return performRecentsTwice(service)
+      open(service, RecentApps.tasks(), front)
+      return true
     }
-    val front = openedFrom ?: RecentTasks.frontPackages(service)
     val requestedAt = SystemClock.uptimeMillis()
     RecentTasks.load(service) { tasks ->
-      when (
-        afterRead(
-          elapsedMs = SystemClock.uptimeMillis() - requestedAt,
-          locked = isLocked(service),
-          tasksRead = tasks != null,
-          fromOverview = openedFrom != null,
-        )
-      ) {
+      when (afterRead(SystemClock.uptimeMillis() - requestedAt, isLocked(service))) {
         AfterRead.NOTHING -> {}
         AfterRead.SAY_FAILED -> say(R.string.overview_failed)
-        AfterRead.SAY_UNAVAILABLE -> say(R.string.overview_unavailable)
-        AfterRead.PERFORM_RECENTS_TWICE -> performRecentsTwice(service)
-        AfterRead.SWITCH -> open(service, tasks.orEmpty(), front)
+        AfterRead.SWITCH -> open(service, tasks ?: RecentApps.tasks(), front)
       }
     }
     return true
   }
 
-  /**
-   * The Recents action counts from the task in front, which is SandFly's overview when
-   * [fromOverview], so it would return to the app that the overview was opened from.
-   */
-  internal fun afterRead(
-    elapsedMs: Long,
-    locked: Boolean,
-    tasksRead: Boolean,
-    fromOverview: Boolean,
-  ): AfterRead =
+  internal fun afterRead(elapsedMs: Long, locked: Boolean): AfterRead =
     when {
       locked -> AfterRead.NOTHING
       elapsedMs > READ_LIMIT_MS -> AfterRead.SAY_FAILED
-      tasksRead -> AfterRead.SWITCH
-      fromOverview -> AfterRead.SAY_UNAVAILABLE
-      else -> AfterRead.PERFORM_RECENTS_TWICE
+      else -> AfterRead.SWITCH
     }
 
   private fun open(service: AccessibilityService, tasks: List<RecentTask>, front: List<String>) {
@@ -128,10 +102,15 @@ object PreviousApp {
   private fun isLocked(service: AccessibilityService): Boolean =
     service.getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
-  private fun performRecentsTwice(service: AccessibilityService): Boolean {
+  /**
+   * Switches to the previous app by performing the system's Recents action twice. Returns whether it
+   * started.
+   */
+  fun performRecentsTwice(service: AccessibilityService): Boolean {
     if (secondRecentsPending) {
       return true
     }
+    SystemOverviewRedirect.keepSystemOverview()
     if (!service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)) {
       return false
     }
