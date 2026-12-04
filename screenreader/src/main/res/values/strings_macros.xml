@@ -323,8 +323,12 @@
     <string name="macro_do_keys_hint">Keys, such as tab enter</string>
     <!-- Error for a number out of range. [CHAR LIMIT=NONE] -->
     <string name="macro_number_range">Enter %1$d to %2$d</string>
-    <!-- Message of text dialogs of macro steps: how to put values in a text. Keep {name}, {item}, {clipboard}, {time} and {date} as they are. [CHAR LIMIT=NONE] -->
-    <string name="macro_values_help">Values go in as {name}. Also {item}, {clipboard}, {time}, {date}, {battery} and {device.wifi}.</string>
+    <!-- Message of text dialogs of macro steps: how to put values in a text, and the most characters it can have. Keep {time} as it is. [CHAR LIMIT=NONE] -->
+    <string name="macro_values_help">Names of values go in braces, such as {time}. Up to 10,000 characters.</string>
+    <!-- Button under a text field of a macro step. Lists the values the text can have, such as the time, and types the chosen one in the field. [CHAR LIMIT=40] -->
+    <string name="macro_insert_value">Insert value</string>
+    <!-- The text on the clipboard, in the list of values of Insert value. [CHAR LIMIT=40] -->
+    <string name="macro_value_clipboard">Clipboard</string>
     <!-- Label of the field for the name of a value. [CHAR LIMIT=40] -->
     <string name="macro_value_name">Value name</string>
     <!-- Error for a value name with other characters. [CHAR LIMIT=NONE] -->

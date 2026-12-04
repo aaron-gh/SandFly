@@ -32,7 +32,9 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Spinner
@@ -335,7 +337,8 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
    * [onDone] gets the text and the switch, and returns an error to show, or null. The dialog
    * closes before [onDone] runs, and opens again with the error shown if there is one.
    * [inputType] and [secondInputType] are the input types of the text fields. [choice] and
-   * [secondChoice] are lists shown below the text fields.
+   * [secondChoice] are lists shown below the text fields. [insert] is a button that types in one of
+   * the text fields.
    */
   protected fun askText(
     title: CharSequence,
@@ -350,6 +353,7 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
     secondInputType: Int = InputType.TYPE_CLASS_TEXT,
     choice: DialogChoice? = null,
     secondChoice: DialogChoice? = null,
+    insert: InsertButton? = null,
     error: CharSequence? = null,
     onDone: (String, String, List<Boolean>) -> String?,
   ) {
@@ -376,6 +380,7 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
         setSelection(text.length)
       }
     layout.addView(edit, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+    if (insert?.inSecond == false) addInsertButton(layout, insert, edit)
     val second =
       secondHint?.let {
         KeyboardSafeEditText(context).apply {
@@ -385,6 +390,7 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
           this.inputType = secondInputType
         }.also { layout.addView(it, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT) }
       }
+    if (insert?.inSecond == true && second != null) addInsertButton(layout, insert, second)
     for (list in listOfNotNull(choice, secondChoice)) {
       val spinner =
         Spinner(context).apply {
@@ -449,6 +455,7 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
             secondInputType = secondInputType,
             choice = choice,
             secondChoice = secondChoice,
+            insert = insert,
             error = newError,
             onDone = onDone,
           )
@@ -484,6 +491,35 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
       }
     layout.addView(label, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
   }
+
+  /** Adds [button] to [layout], which types in [field] at the cursor, in place of selected text. */
+  private fun addInsertButton(layout: LinearLayout, button: InsertButton, field: EditText) {
+    layout.addView(
+      Button(layout.context).apply {
+        text = button.label
+        setOnClickListener {
+          button.choose { inserted ->
+            val from = field.selectionStart.coerceAtLeast(0)
+            val to = field.selectionEnd.coerceAtLeast(0)
+            field.text.replace(minOf(from, to), maxOf(from, to), inserted)
+            field.requestFocus()
+          }
+        }
+      },
+      ViewGroup.LayoutParams.WRAP_CONTENT,
+      ViewGroup.LayoutParams.WRAP_CONTENT,
+    )
+  }
+
+  /**
+   * A button named [label] below the text field of a text dialog, or below its second one for
+   * [inSecond]. [choose] asks for the text to type and gives it to its argument.
+   */
+  protected class InsertButton(
+    val label: CharSequence,
+    val inSecond: Boolean = false,
+    val choose: (insert: (String) -> Unit) -> Unit,
+  )
 
   /** A list in a text dialog, named [label], of which [selected] is the item chosen. */
   class DialogChoice(val label: CharSequence, val items: List<CharSequence>, var selected: Int = 0)

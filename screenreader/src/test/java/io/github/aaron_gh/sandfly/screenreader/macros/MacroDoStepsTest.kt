@@ -77,6 +77,19 @@ class MacroDoStepsTest {
   }
 
   @Test
+  fun valueNames_areThoseStepsAndEarlierRunsKeep() {
+    val fetch = Macros.Do(Macros.DoKind.FETCH, "https://example.com", "page")
+    val other = Macros.add(prefs, "Other")
+    Macros.update(prefs, other.copy(steps = listOf(Macros.Do(Macros.DoKind.SET_VALUE, "1", "Count"))))
+    Macros.setValue(prefs, Macros.USER_SCOPE, "old", "x")
+    Macros.setValue(prefs, "script:a", "secret", "x")
+    val own = Macros.Macro("m", "M", listOf(fetch, Macros.Do(Macros.DoKind.SEND_MESSAGE, "Hi", "555"), fetch))
+
+    assertEquals(listOf("Count", "old", "page"), Macros.valueNames(prefs, own))
+    assertEquals(listOf("page", "secret"), Macros.valueNames(prefs, own.copy(id = "script:a:commands:c1")))
+  }
+
+  @Test
   fun describe_saysWhatDoStepsDo() {
     assertEquals("Vibrate 300 ms", Macros.describe(context, Macros.Do(Macros.DoKind.VIBRATE, number = 300)))
     assertEquals("Set value: {item}, into last", Macros.describe(context, Macros.Do(Macros.DoKind.SET_VALUE, "{item}", "last")))

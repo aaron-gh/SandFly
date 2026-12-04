@@ -109,6 +109,8 @@ Value names use letters, digits, dots, dashes and underscores. Values are kept b
 
 The texts of **Speak text**, **Type text** and the steps above can hold values as `{name}`, and these values that every run has: `{item}`, the text of the focused item; `{clipboard}`; `{time}`; `{date}`; `{battery}`, the battery level; and `{device.wifi}` and the like, the state of a device setting.
 
+To add a value to a text, choose **Insert value** under the text field, then the value. The values that your steps keep are listed first. SandFly types the name of the value at the cursor, in braces. A text can have up to 10,000 characters, and so can a value.
+
 ### Conditions {#macros-conditions}
 
 A condition is a list of tests. **If**, **Else if**, **Repeat while**, **Wait until**, **Run only when** and **Show in Actions only when** each have one. Choose the step, or the setting, to open its condition.

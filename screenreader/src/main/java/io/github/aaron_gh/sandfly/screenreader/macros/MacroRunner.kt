@@ -213,21 +213,25 @@ object MacroRunner {
     private fun fill(text: String): String {
       if ('{' !in text) return text
       val all = HashMap(values)
-      if ("{item}" in text) all["item"] = focusedText()
-      if ("{clipboard}" in text) {
-        all["clipboard"] =
-          service.getSystemService(android.content.ClipboardManager::class.java)
-            ?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(service)?.toString().orEmpty()
+      val now = java.util.Date()
+      for (value in Macros.RunValue.entries) {
+        if ("{${value.key}}" !in text) continue
+        when (value) {
+          Macros.RunValue.ITEM -> all[value.key] = focusedText()
+          Macros.RunValue.CLIPBOARD ->
+            all[value.key] =
+              service.getSystemService(android.content.ClipboardManager::class.java)
+                ?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(service)?.toString().orEmpty()
+          Macros.RunValue.BATTERY -> DeviceActions.batteryLevel(service)?.let { all[value.key] = it.toString() }
+          Macros.RunValue.TIME -> all.putIfAbsent(value.key, android.text.format.DateFormat.getTimeFormat(service).format(now))
+          Macros.RunValue.DATE -> all.putIfAbsent(value.key, android.text.format.DateFormat.getLongDateFormat(service).format(now))
+        }
       }
-      if ("{battery}" in text) DeviceActions.batteryLevel(service)?.let { all["battery"] = it.toString() }
       // {device.wifi} and the like: the state of a device control.
       Regex("\\{device\\.([A-Za-z]+)\\}").findAll(text).forEach { match ->
         val name = match.groupValues[1]
-        DeviceActions.state(service, name)?.let { all["device.$name"] = it.text }
+        DeviceActions.state(service, name)?.let { all[Macros.DEVICE_VALUE_PREFIX + name] = it.text }
       }
-      val now = java.util.Date()
-      all.putIfAbsent("time", android.text.format.DateFormat.getTimeFormat(service).format(now))
-      all.putIfAbsent("date", android.text.format.DateFormat.getLongDateFormat(service).format(now))
       return Macros.fill(text, all)
     }
 
