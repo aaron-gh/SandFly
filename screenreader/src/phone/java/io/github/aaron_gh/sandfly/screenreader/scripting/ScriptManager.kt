@@ -29,6 +29,8 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.translation.Translator
 import io.github.aaron_gh.sandfly.utils.NodeFocusCache
 import io.github.aaron_gh.sandfly.utils.Role
@@ -331,10 +333,12 @@ class ScriptManager(
     if (activation.inSandFly) {
       return false
     }
+    // A script can run its commands from a macro it starts itself.
+    val byUser = MacroRunner.runningId()?.let(Macros::isExternal) != true
     val script = store.onDemandScriptOf(value)
     if (script == null) {
       val bound = bindings.commands[value] ?: return false
-      runCommand(bound, "command")
+      runCommand(bound, "command", byUser = byUser)
       return true
     }
     synchronized(onDemand) { onDemand.merge(script.id, 1, Int::plus) }
@@ -343,7 +347,7 @@ class ScriptManager(
     onScriptThread {
       val bound = bindings.commands[value]
       if (bound != null) {
-        runCommand(bound, "command", answered = { commandStarted(script.id) })
+        runCommand(bound, "command", byUser = byUser, answered = { commandStarted(script.id) })
       } else {
         feedback.speak(service.getString(R.string.script_command_not_running), interrupt = false)
         commandStarted(script.id)
@@ -629,6 +633,7 @@ class ScriptManager(
     direction: String? = null,
     fallback: Runnable? = null,
     atFrontOfQueue: Boolean = false,
+    byUser: Boolean = true,
     answered: ((handsBack: Boolean) -> Unit)? = null,
   ) {
     @Suppress("DEPRECATION") val copy = node?.let { AccessibilityNodeInfoCompat.obtain(it) }
@@ -641,8 +646,10 @@ class ScriptManager(
               "id" to bound.command.id,
               "via" to via,
               "direction" to direction,
+              "user" to byUser,
               "node" to runtime.snapshotIfAllowed(copy ?: focusedNode()),
             )
+          if (byUser) runtime.userActed()
           runtime.dispatch("command", data)
         } else {
           FALLBACK

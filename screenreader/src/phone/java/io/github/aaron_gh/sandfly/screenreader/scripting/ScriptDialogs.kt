@@ -29,7 +29,10 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ListView
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils
 import io.github.aaron_gh.sandfly.utils.widget.DialogUtils
@@ -89,12 +92,13 @@ class ChoiceList(
 }
 
 class ScriptDialogs(private val context: Context) {
-  private class Open(
-    val owner: String,
-    val id: Int?,
-    val dialog: AlertDialog,
-    val form: ScriptForm?,
-  )
+  private interface Window {
+    fun setTitle(title: String)
+
+    fun close()
+  }
+
+  private class Open(val owner: String, val id: Int?, val window: Window, val form: ScriptForm?)
 
   private val mainHandler = Handler(Looper.getMainLooper())
   // Dialogs and windows on screen, the top one last. A script's confirm or prompt opens over its
@@ -108,6 +112,11 @@ class ScriptDialogs(private val context: Context) {
 
   private fun updateOwners() {
     openOwners = open.mapTo(HashSet()) { it.owner }
+  }
+
+  private fun closed(window: Window) {
+    open.removeAll { it.window === window }
+    updateOwners()
   }
 
   fun choose(
@@ -161,21 +170,66 @@ class ScriptDialogs(private val context: Context) {
     emit: (JSONObject) -> Unit,
   ) {
     lateinit var form: ScriptForm
-    val send = { event: JSONObject -> emit(event.put("dialog", id).put("values", form.values())) }
-    val closed = { _: Unit? -> send(jsonObject("event" to "close")) }
+    val closed = { _: Unit? -> emit(closeEvent(id, form)) }
     show(owner, id, title, null, null, closed, { form }, fullScreen) { finish ->
-      form =
-        ScriptForm(
-          context,
-          items,
-          { item, event, value ->
-            send(jsonObject("item" to item, "event" to event, "value" to value))
-          },
-          { finish(Unit) },
-        )
+      form = formOf(context, id, items, emit) { finish(Unit) }
       setView(form.view)
     }
   }
+
+  /** Opens a form in the activity of the script [owner], named [name]. */
+  fun activityForm(
+    owner: String,
+    name: String,
+    id: Int,
+    title: String,
+    items: JSONArray?,
+    emit: (JSONObject) -> Unit,
+  ) = onMain {
+    if (open.size >= MAX_OPEN) open.removeAt(0).window.close()
+    lateinit var page: ScriptWindows.Page
+    val window =
+      object : Window {
+        override fun setTitle(title: String) = ScriptWindows.setTitle(page, title)
+
+        override fun close() = ScriptWindows.close(context, page)
+      }
+    // Not the activity, which the form can outlive.
+    val themed = ContextThemeWrapper(context, R.style.NotificationListTheme)
+    val form = formOf(themed, id, items, emit, window::close)
+    page =
+      ScriptWindows.Page(title, form.view) {
+        closed(window)
+        emit(closeEvent(id, form))
+      }
+    open.add(Open(owner, id, window, form))
+    updateOwners()
+    ScriptWindows.open(context, owner, name, page)
+  }
+
+  private fun formOf(
+    context: Context,
+    id: Int,
+    items: JSONArray?,
+    emit: (JSONObject) -> Unit,
+    close: () -> Unit,
+  ): ScriptForm {
+    lateinit var form: ScriptForm
+    form =
+      ScriptForm(
+        context,
+        items,
+        { item, event, value ->
+          val sent = jsonObject("item" to item, "event" to event, "value" to value)
+          emit(sent.put("dialog", id).put("values", form.values()))
+        },
+        close,
+      )
+    return form
+  }
+
+  private fun closeEvent(id: Int, form: ScriptForm): JSONObject =
+    jsonObject("event" to "close", "dialog" to id, "values" to form.values())
 
   fun update(owner: String, id: Int, item: String, props: JSONObject) = onMain {
     formOf(owner, id)?.update(item, props)
@@ -190,14 +244,14 @@ class ScriptDialogs(private val context: Context) {
   fun focus(owner: String, id: Int, item: String) = onMain { formOf(owner, id)?.focus(item) }
 
   fun setTitle(owner: String, id: Int, title: String) = onMain {
-    open.firstOrNull { it.owner == owner && it.id == id }?.dialog?.setTitle(title)
+    open.firstOrNull { it.owner == owner && it.id == id }?.window?.setTitle(title)
   }
 
   fun close(owner: String? = null, id: Int? = null) = onMain {
     open
       .filter { (owner == null || it.owner == owner) && (id == null || it.id == id) }
       .asReversed()
-      .forEach { it.dialog.dismiss() }
+      .forEach { it.window.close() }
   }
 
   private fun formOf(owner: String, id: Int): ScriptForm? =
@@ -222,26 +276,44 @@ class ScriptDialogs(private val context: Context) {
   ) = onMain {
     // Scripts that open dialogs without closing them can't fill the screen with windows.
     // Taken out now: its dismiss listener runs later, after other dialogs queued at once.
-    if (open.size >= MAX_OPEN) open.removeAt(0).dialog.dismiss()
+    if (open.size >= MAX_OPEN) open.removeAt(0).window.close()
+    // Over the activity of the script, dialogs are part of it, so that pages opened from it cover
+    // them too.
+    val activity = ScriptWindows.frontActivity(owner)
     var result: T? = null
     lateinit var dialog: AlertDialog
     val builder =
-      MaterialComponentUtils.alertDialogBuilder(context).setTitle(title).setMessage(message)
+      MaterialComponentUtils.alertDialogBuilder(activity ?: context).setTitle(title).setMessage(message)
     builder.build { value ->
       result = value
       dialog.dismiss()
     }
     cancel?.let { builder.setNegativeButton(it, null) }
+    val window =
+      object : Window {
+        override fun setTitle(title: String) = dialog.setTitle(title)
+
+        override fun close() = dialog.dismiss()
+      }
+    val closeWithActivity = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_DESTROY) dialog.dismiss()
+    }
     builder.setOnDismissListener {
-      open.removeAll { it.dialog == dialog }
-      updateOwners()
+      activity?.lifecycle?.removeObserver(closeWithActivity)
+      closed(window)
       done(result)
     }
     dialog = builder.create()
-    dialog.window?.let(DialogUtils::setWindowTypeToDialog)
-    open.add(Open(owner, id, dialog, form()))
+    if (activity == null) {
+      dialog.window?.let(DialogUtils::setWindowTypeToDialog)
+    } else {
+      activity.lifecycle.addObserver(closeWithActivity)
+    }
+    open.add(Open(owner, id, window, form()))
     updateOwners()
     dialog.show()
+    // Not before: AppCompat can't set up a window that has its decor view.
+    if (activity != null) dialog.window?.let { ScriptWindows.track(it.decorView) }
     if (fullScreen) dialog.window?.setLayout(MATCH_PARENT, MATCH_PARENT)
   }
 

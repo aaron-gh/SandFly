@@ -171,7 +171,7 @@ The permissions are:
 - **Go back or home, open notifications, list and open apps, settings and links, send intents to apps, change the volume, ringer mode and device settings such as Wi-Fi and the flashlight, control media, set timers and alarms, and start calls and messages**
 - **Read and change spoken notifications**
 - **See all activity in every app, including typing**
-- **Show dialogs over any app**
+- **Show dialogs over any app**: a script can also open windows of its own, with the name of the script in the recent apps.
 - **Run Java code with all of SandFly's access, in every app**: no other permission limits a script with this permission.
 
 Allow the permissions for the internet, the clipboard, passwords, system actions, notifications, all activity, dialogs and Java code only for scripts from people you trust.

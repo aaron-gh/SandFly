@@ -681,6 +681,43 @@ class LuaEngineTest {
   }
 
   @Test
+  fun aFormSaysWhetherTheUserOpenedIt() {
+    host.answers["manifest"] = { """{"commands":[{"id":"go"}]}""" }
+    run(
+      """
+      local function open(name) return function() sf.ui.window({ title = name, activity = true }) end end
+      open('load')()
+      sf.onCommand('go', function()
+        open('command')()
+        sf.run(open('run'))
+        sf.setTimeout(open('timer'), 0)
+        sf.ui.window({ title = 'form', items = {
+          { type = 'button', id = 'b', label = 'B', onClick = open('click') } } })
+      end)
+      sf.onAppEnter(open('hook'))
+      """
+    )
+    dispatch("command", JSONObject().put("id", "go").put("user", true))
+    dispatch("appEnter", JSONObject())
+    dispatch("timer", JSONObject().put("id", host.calls.single { it.first == "timer.set" }.second!!.getInt("id")))
+    val form = host.calls.single { it.second?.optString("title") == "form" }.second!!.getInt("dialog")
+    dispatch("dialogEvent", JSONObject().put("dialog", form).put("item", "b").put("event", "click"))
+    // A command that a macro of the script runs.
+    dispatch("command", JSONObject().put("id", "go").put("user", false))
+
+    val opened =
+      host.calls.filter { it.first == "ui.dialog" && it.second!!.getBoolean("activity") }
+        .map { it.second!!.getString("title") to it.second!!.getBoolean("user") }
+    assertEquals(
+      listOf(
+        "load" to false, "command" to true, "run" to true, "hook" to false, "timer" to false,
+        "click" to true, "command" to false, "run" to false,
+      ),
+      opened,
+    )
+  }
+
+  @Test
   fun aFormAddsRemovesAndFocusesItems() {
     run(
       """

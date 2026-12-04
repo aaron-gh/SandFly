@@ -149,7 +149,8 @@ class ScriptActivation(private val service: AccessibilityService) {
         it.isActive && it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
       } ?: windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_APPLICATION } ?: return
     activePackage = active.root?.packageName?.toString() ?: return
-    inSandFly = activePackage == ownPackage
+    // A script's own window is no SandFly setting: scripts run there as in any app.
+    inSandFly = activePackage == ownPackage && active.id !in ScriptWindows.windowIds
     windowTitle = active.title?.toString()
   }
 
