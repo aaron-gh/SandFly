@@ -3863,8 +3863,22 @@ public class FailoverTextToSpeech {
       scheduleHangCheck(ENGINE_HANG_MS);
       return;
     }
-    @Nullable String hungUtteranceId = engineQuietUtteranceId;
     LogUtils.e(TAG, "TTS engine %s said nothing for %d ms, so it is hung", ttsEngine, quiet);
+    leaveHungEngine(engineQuietUtteranceId);
+  }
+
+  /** Moves to another engine if {@code engine}, which has not returned from a call, is in use. */
+  private void onEngineStuck(EngineTextToSpeech engine) {
+    if (engine != tts) {
+      return;
+    }
+    LogUtils.e(TAG, "TTS engine %s doesn't return from a call, so it is hung", ttsEngine);
+    // Reported as stopped, so that it holds up nothing.
+    engine.dropWaitingSpeech();
+    leaveHungEngine(/* hungUtteranceId= */ null);
+  }
+
+  private void leaveHungEngine(@Nullable String hungUtteranceId) {
     engineQuietSince = 0;
     unansweredSpeech.reset();
     hangProbe = null;
@@ -4113,7 +4127,7 @@ public class FailoverTextToSpeech {
    * {@link #utteranceProgressCallback}.
    */
   private final UtteranceProgressListener lowLatencyRouter =
-      new UtteranceProgressListener() {
+      new EngineTextToSpeech.ProgressListener() {
         @Override
         public void onStart(String utteranceId) {
           engineResponded(utteranceId, /* finished= */ false);
@@ -4199,6 +4213,17 @@ public class FailoverTextToSpeech {
         @Override
         public void onStop(String utteranceId, boolean interrupted) {
           engineResponded(utteranceId, /* finished= */ true);
+          onStopped(utteranceId, interrupted);
+        }
+
+        @Override
+        public void onDropped(String utteranceId) {
+          // The engine hasn't answered, so the wait for it goes on.
+          unfinishedUtterances.remove(utteranceId);
+          onStopped(utteranceId, /* interrupted= */ false);
+        }
+
+        private void onStopped(String utteranceId, boolean interrupted) {
           if (isRespokenFirstTry(utteranceId)) {
             return;
           }
@@ -4345,7 +4370,11 @@ public class FailoverTextToSpeech {
       voiceProfileEngineWaitEnd = SystemClock.uptimeMillis() + MAX_VOICE_PROFILE_ENGINE_WAIT_MS;
     }
     tempTts =
-        new TextToSpeech(context, status -> mHandler.onTtsInitialized(status, generation), engine);
+        new EngineTextToSpeech(
+            context,
+            status -> mHandler.onTtsInitialized(status, generation),
+            engine,
+            this::onEngineStuck);
   }
 
   /**
@@ -4728,10 +4757,11 @@ public class FailoverTextToSpeech {
         LogUtils.i(TAG, "Starting TTS engine for voice profiles: %s", engine);
         TextToSpeech[] started = new TextToSpeech[1];
         started[0] =
-            new TextToSpeech(
+            new EngineTextToSpeech(
                 context,
                 status -> mHandler.post(() -> handleWarmEngineStarted(engine, started[0], status)),
-                engine);
+                engine,
+                this::onEngineStuck);
         warmEngines.put(engine, started[0]);
       }
     }
