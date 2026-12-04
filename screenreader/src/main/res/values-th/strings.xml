@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">พูดตัวอักษรตามสัทศาสตร์เมื่อพิมพ์</string>
     <string name="overview_shizuku_not_running">Shizuku ไม่ทำงาน</string>
     <string name="overview_shizuku_not_allowed">Shizuku ไม่อนุญาต SandFly</string>
-    <string name="overview_no_older_app">ไม่มีแอปที่เก่ากว่า</string>
-    <string name="overview_no_newer_app">ไม่มีแอปที่ใหม่กว่า</string>
     <string name="stream_volume_needs_access">อนุญาตการเข้าถึงโหมดห้ามรบกวนเพื่อเปลี่ยนระดับเสียงนี้</string>
     <string name="corner_gestures_title">มุม</string>
     <string name="shortcut_move_to_item_below">ไปยังรายการด้านล่าง</string>

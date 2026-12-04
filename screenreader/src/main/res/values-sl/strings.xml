@@ -2108,8 +2108,6 @@
     <string name="title_pref_phonetic_letters_typing">Fonetično izgovarjanje črk pri tipkanju</string>
     <string name="overview_shizuku_not_running">Shizuku se ne izvaja</string>
     <string name="overview_shizuku_not_allowed">Shizuku ne dovoli SandFly</string>
-    <string name="overview_no_older_app">Ni starejše aplikacije</string>
-    <string name="overview_no_newer_app">Ni novejše aplikacije</string>
     <string name="stream_volume_needs_access">Za spremembo te glasnosti dovolite dostop do načina Ne moti.</string>
     <string name="corner_gestures_title">Koti</string>
     <string name="shortcut_move_to_item_below">Premik na element spodaj</string>

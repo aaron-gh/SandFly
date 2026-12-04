@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Irakurri letrak fonetikoki idaztean</string>
     <string name="overview_shizuku_not_running">Shizuku ez dago martxan</string>
     <string name="overview_shizuku_not_allowed">Shizuku-k ez dio SandFly-ri uzten</string>
-    <string name="overview_no_older_app">Ez dago aplikazio zaharragorik</string>
-    <string name="overview_no_newer_app">Ez dago aplikazio berriagorik</string>
     <string name="stream_volume_needs_access">Baimendu Ez molestatu modurako sarbidea bolumen hau aldatzeko.</string>
     <string name="corner_gestures_title">Izkinak</string>
     <string name="shortcut_move_to_item_below">Joan beheko elementura</string>

@@ -71,7 +71,7 @@ These settings are on phones and tablets only.
 
 The SandFly overview lists the recent apps in a column or grid that SandFly reads in order. It opens in place of the system overview when you turn on **Overview** > **Use SandFly's overview**. The setting is off by default.
 
-The SandFly overview needs Shizuku, or root, to read and open the recent apps. See [](#updates). Without Shizuku, the system overview opens, and SandFly says "Shizuku not running" or "Shizuku doesn't allow SandFly". On the lock screen, the system overview opens.
+With Shizuku or root, the SandFly overview lists the recent apps of the system. See [](#updates). Without them, it lists the last 20 apps that came to the front since SandFly started, and opens the app you choose. Apps that have no icon on the home screen aren't in this list, and an app in the work profile opens in the personal profile. SandFly keeps the list on the device, in memory only, and clears it when you turn off SandFly. While there are fewer than two apps in the list, the system overview opens, and SandFly says "Shizuku not running" or "Shizuku doesn't allow SandFly". On the lock screen, the system overview opens.
 
 The other settings in **Overview** are:
 
@@ -92,15 +92,22 @@ In the overview:
 - **Close all**, at the bottom left, closes all recent apps.
 - **System overview**, at the bottom right, opens the system overview.
 
+**Close**, **Split screen**, the Delete key and **Close all** need Shizuku or root.
+
 Run the **Overview** command again while the overview is open to switch to the previous app. The **System overview** command opens the system overview even when **Use SandFly's overview** is on.
 
 #### Switch between recent apps {#display-switch-apps}
 
 These commands are in **System actions**, unassigned by default. See [](#commands).
 
-- **Previous app**: switches to the app used before the current one. SandFly says "No previous app" when there is none. Without Shizuku, SandFly opens the system overview and switches to the previous app there.
-- **Older app**: opens the next older app in the list of recent apps. Run it again to go further back. SandFly says the name of each app, and "No older app" at the end of the list. Without Shizuku, Older app does the same as Previous app.
-- **Newer app**: goes back toward the most recent app, after **Older app**. SandFly says "No newer app" at the most recent app. Newer app needs Shizuku.
+- **Previous app**: opens the app used before the current one. Run it again to go further back. SandFly says the name of each app, and "No previous app" at the end of the list.
+- **Next app**: goes forward again, after **Previous app**. SandFly says "No next app" at the most recent app.
+
+The order of the apps stays the same until you go to the home screen or open an app another way. The app in front then becomes the most recent one.
+
+Without Shizuku or root, the commands use the list of apps described in [](#display-overview). When that list has no previous app, such as after SandFly starts, **Previous app** opens the system overview and switches to the previous app there.
+
+**Previous app** was named **Older app** in some versions, and **Next app** was named **Newer app**. Gestures, keyboard shortcuts and voice commands that use these names still work.
 
 With **Use SandFly's overview** on and Shizuku running, Alt+Tab on a physical keyboard switches apps without opening a window:
 

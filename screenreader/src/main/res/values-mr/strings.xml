@@ -2101,8 +2101,6 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="title_pref_phonetic_letters_typing">टाइप करताना अक्षरे ध्वन्यात्मक पद्धतीने बोला</string>
     <string name="overview_shizuku_not_running">Shizuku सुरू नाही</string>
     <string name="overview_shizuku_not_allowed">Shizuku SandFly ला परवानगी देत नाही</string>
-    <string name="overview_no_older_app">जुने ॲप नाही</string>
-    <string name="overview_no_newer_app">नवे ॲप नाही</string>
     <string name="stream_volume_needs_access">हा व्हॉल्यूम बदलण्यासाठी डू नॉट डिस्टर्ब अ‍ॅक्सेसला परवानगी द्या.</string>
     <string name="corner_gestures_title">कोपरे</string>
     <string name="shortcut_move_to_item_below">खालच्या आयटमवर जा</string>

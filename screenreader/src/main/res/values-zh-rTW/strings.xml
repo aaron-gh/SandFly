@@ -2109,8 +2109,6 @@
     <string name="title_pref_phonetic_letters_typing">輸入時以拼讀單字讀出字母</string>
     <string name="overview_shizuku_not_running">Shizuku 未執行</string>
     <string name="overview_shizuku_not_allowed">Shizuku 不允許 SandFly</string>
-    <string name="overview_no_older_app">沒有更早的應用程式</string>
-    <string name="overview_no_newer_app">沒有更新的應用程式</string>
     <string name="stream_volume_needs_access">請允許「零打擾」存取權，以變更此音量。</string>
     <string name="corner_gestures_title">螢幕角落</string>
     <string name="shortcut_move_to_item_below">移至下方項目</string>

@@ -32,145 +32,156 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 
 /**
- * The Older app and Newer app commands: Older app opens the next older app in the recent tasks, and
- * repeated, goes further back; Newer app goes back toward the most recent one. Each opened app's
- * name is spoken.
+ * The Previous app and Next app commands: Previous app opens the app before the one on screen in the
+ * recent apps, and repeated, goes further back; Next app goes forward again. Each opened app's name
+ * is spoken. The steps keep the order of the apps as [AppStepOrder] describes.
  *
- * A sequence of steps keeps the order of the recent tasks as read at its start, since opening a
- * task moves it to the front of the list. It ends [SEQUENCE_MS] after the last step, or when an
- * app that the sequence hasn't opened comes to the front, and the next step starts a new one from
- * the app on screen.
- *
- * The tasks are read and opened through Shizuku, as for SandFly's overview. Without it, Older app
- * does what Previous app does, and Newer app says that the recent apps are unavailable.
+ * The recent tasks are read and opened through Shizuku, as for SandFly's overview. Without it, the
+ * steps go through SandFly's own list of apps.
  *
  * Runs on the main thread.
  */
 object RecentAppSteps {
-  /** The time without a step after which the next step starts a new sequence. */
-  internal const val SEQUENCE_MS = 5_000L
+  /** How long the tasks that were read and the Shizuku service are kept after a step. */
+  private const val KEEP_MS = 5_000L
 
   private val handler = Handler(Looper.getMainLooper())
 
-  /** Counts sequences, so that a late read for an earlier one is ignored. */
-  private var sequence = 0
-  /** Whether a sequence is under way: its tasks are being read or have been read. */
-  private var active = false
-  /** The recent tasks of the sequence, without the launcher, once read. */
+  private val order = AppStepOrder()
+  /** Counts reads, so that a late one is ignored. */
+  private var reads = 0
+  private var reading = false
+  /** The tasks, without the launcher, for steps that follow each other quickly. */
   private var tasks: List<RecentTask>? = null
-  /** Steps asked for while the tasks were read: positive is older, negative newer. */
+  /** Whether [tasks] is SandFly's own list. */
+  private var ownList = false
+  /** Steps requested while the tasks were read: positive is back, negative forward. */
   private var pendingSteps = 0
   /** The position of the task opened last, or of the app on screen at the start; -1 for none. */
   private var index = -1
-  /** The position Newer app goes back to at most: the app on screen at the start. */
+  /** The position Next app goes forward to at most: the app on screen at the start. */
   private var newest = 0
-  /** Packages of the app windows the sequence started from and of the tasks it opened. */
-  private val visited = HashSet<String>()
-  private var lastStepAt = 0L
-  /** When the read of the sequence's tasks started. */
+  /** When the read of the tasks started. */
   private var readSince = 0L
-  /** Whether the Shizuku service is held for the sequence's steps. */
+  /** Whether the Shizuku service is held for the next steps. */
   private var holding = false
 
-  private val endSequence = Runnable { end() }
+  private val releaseLater = Runnable { release() }
 
-  /** Takes a step: [older] toward older apps, otherwise toward newer ones. */
+  /** Takes a step: [back] toward the apps used before, otherwise forward. */
   @JvmStatic
-  fun step(service: AccessibilityService, older: Boolean): Boolean {
+  fun step(service: AccessibilityService, back: Boolean): Boolean {
     if (isLocked(service)) {
       return false
     }
-    if (!RecentTasks.isAvailable(service)) {
-      end()
-      if (older) {
-        return PreviousApp.switchTo(service)
-      }
-      say(R.string.overview_unavailable)
-      return true
-    }
-    val step = if (older) 1 else -1
+    val step = if (back) 1 else -1
     val front = OverviewActivity.openedFrom() ?: RecentTasks.frontPackages(service)
     val now = SystemClock.uptimeMillis()
-    if (tasks == null && active && now - readSince <= PreviousApp.READ_LIMIT_MS) {
-      // Still reading: the steps are taken once the tasks are read.
+    if (reading && now - readSince <= PreviousApp.READ_LIMIT_MS) {
+      // The steps are taken once the tasks are read.
       pendingSteps += step
       return true
     }
-    if (
-      tasks != null &&
-        now - lastStepAt <= SEQUENCE_MS &&
-        (front.isEmpty() || front.any { it in visited })
-    ) {
-      lastStepAt = now
-      scheduleEnd()
-      move(service, step)
-      return true
+    val continues = order.continues(front, now)
+    if (continues && tasks != null) {
+      return move(service, step)
     }
-    start(service, step, front)
+    release()
+    if (!continues) {
+      order.end()
+      // The app in front when SandFly started may have sent no event since.
+      front.singleOrNull()?.let { RecentApps.onAppShown(service, it) }
+    }
+    if (!RecentTasks.isAvailable(service)) {
+      return onRead(service, RecentApps.tasks(), own = true, step, front, continues)
+    }
+    read(service, step, front, continues)
     return true
   }
 
-  private fun start(service: AccessibilityService, step: Int, front: List<String>) {
-    end()
-    active = true
-    val current = ++sequence
+  private fun read(service: AccessibilityService, step: Int, front: List<String>, continues: Boolean) {
+    val current = ++reads
+    reading = true
     pendingSteps = step
-    visited += front
     holding = true
     ShizukuShell.hold(service)
     readSince = SystemClock.uptimeMillis()
     RecentTasks.load(service) { result ->
-      if (current != sequence) return@load
+      if (current != reads) return@load
+      val steps = pendingSteps
+      reading = false
+      pendingSteps = 0
       when {
         // SandFly was turned off or suspended while the tasks were read.
-        SandFlyService.getInstance() == null || !SandFlyService.isServiceActive() -> end()
-        isLocked(service) -> end()
+        SandFlyService.getInstance() == null || !SandFlyService.isServiceActive() -> release()
+        isLocked(service) -> release()
         SystemClock.uptimeMillis() - readSince > PreviousApp.READ_LIMIT_MS -> {
-          end()
+          release()
           say(R.string.overview_failed)
         }
-        result == null -> {
-          end()
-          say(R.string.overview_unavailable)
-        }
-        else -> {
-          val home = RecentTasks.homePackage(service)
-          val list = result.filter { it.packageName != home }
-          if (list.isEmpty()) {
-            end()
-            say(R.string.overview_empty)
-            return@load
-          }
-          tasks = list
-          index = RecentTasks.frontIndex(list, front)
-          newest = maxOf(index, 0)
-          lastStepAt = SystemClock.uptimeMillis()
-          scheduleEnd()
-          val steps = pendingSteps
-          pendingSteps = 0
-          move(service, steps)
-        }
+        else ->
+          onRead(service, result ?: RecentApps.tasks(), own = result == null, steps, front, continues)
       }
     }
   }
 
-  private fun move(service: AccessibilityService, steps: Int) {
-    val list = tasks ?: return
-    if (steps == 0) return
+  private fun onRead(
+    service: AccessibilityService,
+    result: List<RecentTask>,
+    own: Boolean,
+    steps: Int,
+    front: List<String>,
+    continues: Boolean,
+  ): Boolean {
+    val home = RecentTasks.homePackage(service)
+    val apps = result.filter { it.packageName != home }
+    val sequence = order.sequence(apps)
+    val position = if (continues) order.currentIndex(sequence) else -1
+    if (position >= 0) {
+      tasks = sequence
+      index = position
+      newest = minOf(newest, position)
+    } else {
+      tasks = apps
+      index = RecentTasks.frontIndex(apps, front)
+      newest = maxOf(index, 0)
+      order.start(apps, index, front)
+    }
+    ownList = own
+    return move(service, steps)
+  }
+
+  private fun move(service: AccessibilityService, steps: Int): Boolean {
+    val list = tasks ?: return false
+    handler.removeCallbacks(releaseLater)
+    handler.postDelayed(releaseLater, KEEP_MS)
+    if (steps == 0) return true
     val target = target(index, steps, newest, list.size)
     if (target == index) {
-      say(if (steps > 0) R.string.overview_no_older_app else R.string.overview_no_newer_app)
-      return
+      if (steps > 0 && ownList && !order.moved) {
+        // SandFly's own list has only the apps used since SandFly started.
+        return PreviousApp.performRecentsTwice(service)
+      }
+      say(if (steps > 0) R.string.overview_no_previous_app else R.string.overview_no_next_app)
+      return true
     }
     index = target
     val task = list[target]
-    visited += task.packageName
-    task.topPackage?.let { visited += it }
+    order.onStep(task, SystemClock.uptimeMillis())
     speak(task.name(service))
     RecentTasks.open(service, task) { worked ->
       if (!worked) say(R.string.overview_failed)
     }
+    return true
   }
+
+  /** Ends the steps when the home screen or an app that they didn't open is shown. */
+  internal fun onAppShown(packageName: String, home: Boolean) {
+    order.onAppShown(packageName, home, SystemClock.uptimeMillis())
+  }
+
+  /** [tasks], most recent first, with the apps that were only stepped through where they were. */
+  internal fun settled(tasks: List<RecentTask>): List<RecentTask> = order.settled(tasks)
 
   /**
    * The position [steps] away from [current] in a list of [size] tasks, positive toward older
@@ -184,27 +195,24 @@ object RecentAppSteps {
       else -> current
     }
 
-  private fun scheduleEnd() {
-    handler.removeCallbacks(endSequence)
-    handler.postDelayed(endSequence, SEQUENCE_MS)
-  }
-
-  /** Ends the sequence, as when SandFly is turned off, so that a read under way opens no task. */
+  /**
+   * Ends the steps and clears SandFly's own list of apps, as when SandFly is turned off, so that a
+   * read under way opens no task.
+   */
   @JvmStatic
   fun stop() {
-    end()
+    release()
+    order.clear()
+    RecentApps.clear()
   }
 
-  /** Ends the sequence, so that the next step starts from the app on screen. */
-  private fun end() {
-    handler.removeCallbacks(endSequence)
-    sequence++
-    active = false
-    tasks = null
+  /** Drops the tasks that were read. The next step reads them again and keeps their order. */
+  private fun release() {
+    handler.removeCallbacks(releaseLater)
+    reads++
+    reading = false
     pendingSteps = 0
-    index = -1
-    newest = 0
-    visited.clear()
+    tasks = null
     if (holding) {
       holding = false
       ShizukuShell.release()

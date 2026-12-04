@@ -2097,8 +2097,6 @@
     <string name="title_pref_phonetic_letters_typing">입력할 때 글자를 발음 부호로 읽기</string>
     <string name="overview_shizuku_not_running">Shizuku가 실행되고 있지 않음</string>
     <string name="overview_shizuku_not_allowed">Shizuku가 SandFly를 허용하지 않음</string>
-    <string name="overview_no_older_app">더 이전 앱 없음</string>
-    <string name="overview_no_newer_app">더 최근 앱 없음</string>
     <string name="stream_volume_needs_access">이 볼륨을 변경하려면 방해 금지 모드 접근을 허용하세요.</string>
     <string name="corner_gestures_title">모서리</string>
     <string name="shortcut_move_to_item_below">아래 항목으로 이동</string>

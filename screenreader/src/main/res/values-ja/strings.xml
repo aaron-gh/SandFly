@@ -2106,8 +2106,6 @@
     <string name="title_pref_phonetic_letters_typing">入力時に文字をフォネティックで読み上げる</string>
     <string name="overview_shizuku_not_running">Shizuku が実行されていません</string>
     <string name="overview_shizuku_not_allowed">Shizuku が SandFly を許可していません</string>
-    <string name="overview_no_older_app">これより古いアプリはありません</string>
-    <string name="overview_no_newer_app">これより新しいアプリはありません</string>
     <string name="stream_volume_needs_access">この音量を変更するには、サイレント モードへのアクセスを許可してください。</string>
     <string name="corner_gestures_title">四隅</string>
     <string name="shortcut_move_to_item_below">下の項目に移動</string>

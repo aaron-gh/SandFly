@@ -2106,8 +2106,6 @@
     <string name="title_pref_phonetic_letters_typing">Speak letters phonetically when typing</string>
     <string name="overview_shizuku_not_running">Shizuku not running</string>
     <string name="overview_shizuku_not_allowed">Shizuku doesn\'t allow SandFly</string>
-    <string name="overview_no_older_app">No older app</string>
-    <string name="overview_no_newer_app">No newer app</string>
     <string name="stream_volume_needs_access">Allow Do Not Disturb access to change this volume.</string>
     <string name="corner_gestures_title">Corners</string>
     <string name="shortcut_move_to_item_below">Move to item below</string>

@@ -657,7 +657,7 @@ class ScriptRuntime(
    */
   private fun isKnownCommand(value: String): Boolean {
     fun listed() = commandList().items().any { (it as JSONObject).optString("id") == value }
-    if (listed()) return true
+    if (listed() || Commands.isUnlisted(manager.service, value)) return true
     commandListCache = null
     return listed()
   }

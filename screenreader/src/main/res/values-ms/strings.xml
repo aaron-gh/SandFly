@@ -2097,8 +2097,6 @@
     <string name="title_pref_phonetic_letters_typing">Sebut huruf secara fonetik semasa menaip</string>
     <string name="overview_shizuku_not_running">Shizuku tidak berjalan</string>
     <string name="overview_shizuku_not_allowed">Shizuku tidak membenarkan SandFly</string>
-    <string name="overview_no_older_app">Tiada apl yang lebih lama</string>
-    <string name="overview_no_newer_app">Tiada apl yang lebih baharu</string>
     <string name="stream_volume_needs_access">Benarkan akses Jangan Ganggu untuk menukar kelantangan ini.</string>
     <string name="corner_gestures_title">Penjuru</string>
     <string name="shortcut_move_to_item_below">Alih ke item di bawah</string>

@@ -25,6 +25,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -64,5 +65,28 @@ class VoiceTargetsTest {
   @Test
   fun listLabelsOfAppsAreLeftOut() {
     assertNull(names["open gmail"])
+  }
+
+  @Test
+  fun earlierNamesOfPreviousAppAndNextAppStillWork() {
+    val context = RuntimeEnvironment.getApplication()
+    val commands =
+      Commands.Category(
+        R.string.shortcut_title_system_actions,
+        listOf(
+          Commands.Command("PREVIOUS_APP", "Previous app", keyboardAction = null),
+          Commands.Command("NEWER_APP", "Next app", keyboardAction = null),
+        ),
+      )
+    val names =
+      VoiceTargets.commandNames(
+        listOf(commands),
+        emptyList(),
+        Locale.ENGLISH,
+        VoiceTargets.aliases(context),
+      )
+    assertEquals("PREVIOUS_APP", names["older app"]?.value)
+    assertEquals("NEWER_APP", names["newer app"]?.value)
+    assertEquals("NEWER_APP", names["next app"]?.value)
   }
 }

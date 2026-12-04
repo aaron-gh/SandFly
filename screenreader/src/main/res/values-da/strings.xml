@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Læs bogstaver fonetisk op under indtastning</string>
     <string name="overview_shizuku_not_running">Shizuku kører ikke</string>
     <string name="overview_shizuku_not_allowed">Shizuku tillader ikke SandFly</string>
-    <string name="overview_no_older_app">Ingen ældre app</string>
-    <string name="overview_no_newer_app">Ingen nyere app</string>
     <string name="stream_volume_needs_access">Giv adgang til Forstyr ikke for at ændre denne lydstyrke.</string>
     <string name="corner_gestures_title">Hjørner</string>
     <string name="shortcut_move_to_item_below">Gå til elementet nedenfor</string>

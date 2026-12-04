@@ -2089,8 +2089,6 @@
     <string name="title_pref_phonetic_letters_typing">టైప్ చేసేటప్పుడు అక్షరాలను ఫోనెటిక్‌గా పలకండి</string>
     <string name="overview_shizuku_not_running">Shizuku అమలులో లేదు</string>
     <string name="overview_shizuku_not_allowed">SandFlyను Shizuku అనుమతించడం లేదు</string>
-    <string name="overview_no_older_app">పాత యాప్ లేదు</string>
-    <string name="overview_no_newer_app">కొత్త యాప్ లేదు</string>
     <string name="stream_volume_needs_access">ఈ వాల్యూమ్‌ను మార్చడానికి అంతరాయం కలిగించవద్దు యాక్సెస్‌ను అనుమతించండి.</string>
     <string name="corner_gestures_title">మూలలు</string>
     <string name="shortcut_move_to_item_below">కింది ఐటెమ్‌కు వెళ్లండి</string>

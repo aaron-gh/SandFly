@@ -271,9 +271,9 @@ object SystemOverviewRedirect {
       AccessibilityEvent.WINDOWS_CHANGE_TITLE
 
   /**
-   * Says why the system's overview opens in place of SandFly's when Shizuku isn't running or
-   * doesn't allow SandFly, at most once in [SHIZUKU_MESSAGE_GAP_MS]. Nothing is said on the lock
-   * screen, where the system's overview is kept anyway.
+   * Says why the system's overview opens in place of SandFly's when Shizuku isn't running or doesn't
+   * allow SandFly, and SandFly's own list of apps has no app to switch to. Says it at most once in
+   * [SHIZUKU_MESSAGE_GAP_MS], and not on the lock screen, where the system's overview is kept anyway.
    */
   @JvmStatic
   fun sayShizukuMissing(service: AccessibilityService) {
@@ -307,7 +307,7 @@ object SystemOverviewRedirect {
   private const val SHIZUKU_MESSAGE_GAP_MS = 3_000L
 
   private fun canOpen(service: AccessibilityService): Boolean =
-    RecentTasks.isAvailable(service) &&
+    RecentTasks.canList(service) &&
       !service.getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
   private fun isOverview(

@@ -1949,8 +1949,6 @@
     <string name="title_pref_phonetic_letters_typing">Odczytuj litery z przykładami podczas pisania</string>
     <string name="overview_shizuku_not_running">Shizuku nie działa</string>
     <string name="overview_shizuku_not_allowed">SandFly nie ma zezwolenia na korzystanie z Shizuku</string>
-    <string name="overview_no_older_app">Brak wcześniej używanej aplikacji</string>
-    <string name="overview_no_newer_app">Brak później używanej aplikacji</string>
     <string name="stream_volume_needs_access">Zezwól na dostęp do trybu Nie przeszkadzać, aby zmienić tę głośność.</string>
     <string name="corner_gestures_title">Rogi</string>
     <string name="shortcut_move_to_item_below">Przejdź do elementu poniżej</string>

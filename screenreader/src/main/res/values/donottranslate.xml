@@ -2729,8 +2729,7 @@
         <item>@string/shortcut_overview</item>
         <item>@string/shortcut_system_overview</item>
         <item>@string/shortcut_previous_app</item>
-        <item>@string/shortcut_older_app</item>
-        <item>@string/shortcut_newer_app</item>
+        <item>@string/shortcut_next_app</item>
         <item>@string/shortcut_take_screenshot</item>
         <item>@string/shortcut_answer_call</item>
         <item>@string/shortcut_end_call</item>
@@ -2752,7 +2751,6 @@
         <item>@string/shortcut_value_overview</item>
         <item>@string/shortcut_value_system_overview</item>
         <item>@string/shortcut_value_previous_app</item>
-        <item>@string/shortcut_value_older_app</item>
         <item>@string/shortcut_value_newer_app</item>
         <item>@string/shortcut_value_take_screenshot</item>
         <item>@string/shortcut_value_answer_call</item>

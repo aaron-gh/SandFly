@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">ටයිප් කරන විට අකුරු ශබ්දානුසාරයෙන් කියන්න</string>
     <string name="overview_shizuku_not_running">Shizuku ක්‍රියාත්මක නොවේ</string>
     <string name="overview_shizuku_not_allowed">Shizuku විසින් SandFly වෙත ඉඩ නොදේ</string>
-    <string name="overview_no_older_app">පරණ යෙදුමක් නැත</string>
-    <string name="overview_no_newer_app">අලුත් යෙදුමක් නැත</string>
     <string name="stream_volume_needs_access">මෙම හඬ පරිමාව වෙනස් කිරීමට බාධා නොකරන්න ප්‍රවේශයට ඉඩ දෙන්න.</string>
     <string name="corner_gestures_title">කොන්</string>
     <string name="shortcut_move_to_item_below">පහළ අයිතමයට යන්න</string>

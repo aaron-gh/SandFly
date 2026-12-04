@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Бичихдээ үсгийг авианаар хэлэх</string>
     <string name="overview_shizuku_not_running">Shizuku ажиллахгүй байна</string>
     <string name="overview_shizuku_not_allowed">Shizuku SandFly-д зөвшөөрөөгүй</string>
-    <string name="overview_no_older_app">Өмнөх апп алга</string>
-    <string name="overview_no_newer_app">Дараах апп алга</string>
     <string name="stream_volume_needs_access">Энэ дууны түвшнийг өөрчлөхийн тулд «Бүү саад бол» руу хандахыг зөвшөөрнө үү.</string>
     <string name="corner_gestures_title">Булангууд</string>
     <string name="shortcut_move_to_item_below">Доорх зүйл рүү шилжих</string>

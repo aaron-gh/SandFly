@@ -2097,8 +2097,6 @@
     <string name="title_pref_phonetic_letters_typing">ଟାଇପ କରିବା ସମୟରେ ଅକ୍ଷରକୁ ଧ୍ୱନି ଅନୁସାରେ କୁହନ୍ତୁ</string>
     <string name="overview_shizuku_not_running">Shizuku ଚାଲୁନାହିଁ</string>
     <string name="overview_shizuku_not_allowed">Shizuku SandFly କୁ ଅନୁମତି ଦିଏ ନାହିଁ</string>
-    <string name="overview_no_older_app">ପୁରୁଣା ଆପ ନାହିଁ</string>
-    <string name="overview_no_newer_app">ନୂଆ ଆପ ନାହିଁ</string>
     <string name="stream_volume_needs_access">ଏହି ଭଲ୍ୟୁମ୍ ପରିବର୍ତ୍ତନ କରିବାକୁ ବିରକ୍ତ କରନ୍ତୁ ନାହିଁ ଆକ୍ସେସ୍ ଅନୁମତି ଦିଅନ୍ତୁ।</string>
     <string name="corner_gestures_title">କୋଣ</string>
     <string name="shortcut_move_to_item_below">ତଳ ଆଇଟମକୁ ଯାଆନ୍ତୁ</string>

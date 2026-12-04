@@ -2110,8 +2110,6 @@
     <string name="title_pref_phonetic_letters_typing">Buchstaben beim Tippen phonetisch vorlesen</string>
     <string name="overview_shizuku_not_running">Shizuku nicht aktiv</string>
     <string name="overview_shizuku_not_allowed">Shizuku erlaubt SandFly nicht</string>
-    <string name="overview_no_older_app">Keine ältere App</string>
-    <string name="overview_no_newer_app">Keine neuere App</string>
     <string name="stream_volume_needs_access">Erlaube den Zugriff auf „Bitte nicht stören“, um diese Lautstärke zu ändern.</string>
     <string name="corner_gestures_title">Ecken</string>
     <string name="shortcut_move_to_item_below">Zum Element darunter wechseln</string>

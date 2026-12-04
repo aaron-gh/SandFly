@@ -163,6 +163,18 @@ class CommandsTest {
   }
 
   @Test
+  fun olderAppStillRunsWhereItIsAssignedButIsNotListed() {
+    val value = context.getString(R.string.shortcut_value_older_app)
+    val commands = allCommands()
+    assertFalse(value in commands.map { it.value })
+    assertTrue(Commands.isUnlisted(context, value))
+    assertEquals("Previous app", Commands.label(context, value))
+    assertEquals(listOf("Previous app"), Commands.labels(context, listOf(value)))
+    assertEquals("Previous app", Commands.find(context, value)?.label)
+    assertEquals("Next app", commands.single { it.value == "NEWER_APP" }.label)
+  }
+
+  @Test
   fun everyCommandIsListedOnce() {
     val values = allCommands().map { it.value }
     assertEquals(values.size, values.toSet().size)

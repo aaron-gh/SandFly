@@ -2103,8 +2103,6 @@
     <string name="title_pref_phonetic_letters_typing">הקראת אותיות באופן פונטי בהקלדה</string>
     <string name="overview_shizuku_not_running">Shizuku לא פועל</string>
     <string name="overview_shizuku_not_allowed">Shizuku לא מאפשר את SandFly</string>
-    <string name="overview_no_older_app">אין אפליקציה ישנה יותר</string>
-    <string name="overview_no_newer_app">אין אפליקציה חדשה יותר</string>
     <string name="stream_volume_needs_access">צריך לאפשר גישה אל \"נא לא להפריע\" כדי לשנות את העוצמה הזו.</string>
     <string name="corner_gestures_title">פינות</string>
     <string name="shortcut_move_to_item_below">מעבר לפריט שמתחת</string>

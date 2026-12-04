@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Терген кезде әріптерді фонетикалық айту</string>
     <string name="overview_shizuku_not_running">Shizuku жұмыс істемейді</string>
     <string name="overview_shizuku_not_allowed">Shizuku SandFly қызметіне рұқсат бермейді</string>
-    <string name="overview_no_older_app">Ескірек қолданба жоқ</string>
-    <string name="overview_no_newer_app">Жаңарақ қолданба жоқ</string>
     <string name="stream_volume_needs_access">Бұл дыбыс деңгейін өзгерту үшін «Мазаламау» функциясына қол жеткізуге рұқсат беріңіз.</string>
     <string name="corner_gestures_title">Бұрыштар</string>
     <string name="shortcut_move_to_item_below">Төмендегі элементке өту</string>

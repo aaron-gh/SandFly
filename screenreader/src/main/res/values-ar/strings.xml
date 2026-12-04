@@ -2130,8 +2130,6 @@
     <string name="title_pref_phonetic_letters_typing">نطق الحروف صوتيًا عند الكتابة</string>
     <string name="overview_shizuku_not_running">Shizuku لا يعمل</string>
     <string name="overview_shizuku_not_allowed">Shizuku لا يسمح لـ SandFly</string>
-    <string name="overview_no_older_app">لا يوجد تطبيق أقدم</string>
-    <string name="overview_no_newer_app">لا يوجد تطبيق أحدث</string>
     <string name="stream_volume_needs_access">اسمح بالوصول إلى \"عدم الإزعاج\" لتغيير مستوى الصوت هذا.</string>
     <string name="corner_gestures_title">الزوايا</string>
     <string name="shortcut_move_to_item_below">الانتقال إلى العنصر التالي</string>

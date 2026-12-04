@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Lexo me zë shkronjat fonetikisht gjatë shkrimit</string>
     <string name="overview_shizuku_not_running">Shizuku nuk është në ekzekutim</string>
     <string name="overview_shizuku_not_allowed">Shizuku nuk e lejon SandFly</string>
-    <string name="overview_no_older_app">Nuk ka aplikacion më të vjetër</string>
-    <string name="overview_no_newer_app">Nuk ka aplikacion më të ri</string>
     <string name="stream_volume_needs_access">Lejo qasjen te Mos shqetëso për të ndryshuar këtë volum.</string>
     <string name="corner_gestures_title">Cepat</string>
     <string name="shortcut_move_to_item_below">Shko te artikulli më poshtë</string>

@@ -2103,8 +2103,6 @@
     <string name="title_pref_phonetic_letters_typing">Изговарај слова фонетски при куцању</string>
     <string name="overview_shizuku_not_running">Shizuku није покренут</string>
     <string name="overview_shizuku_not_allowed">Shizuku не дозвољава SandFly</string>
-    <string name="overview_no_older_app">Нема старије апликације</string>
-    <string name="overview_no_newer_app">Нема новије апликације</string>
     <string name="stream_volume_needs_access">Дозволите приступ режиму „Не узнемиравај“ да бисте променили ову јачину звука.</string>
     <string name="corner_gestures_title">Углови</string>
     <string name="shortcut_move_to_item_below">Пређи на ставку испод</string>

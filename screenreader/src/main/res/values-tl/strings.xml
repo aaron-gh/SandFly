@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">Bigkasin nang phonetic ang mga titik habang nagta-type</string>
     <string name="overview_shizuku_not_running">Hindi tumatakbo ang Shizuku</string>
     <string name="overview_shizuku_not_allowed">Hindi pinapayagan ng Shizuku ang SandFly</string>
-    <string name="overview_no_older_app">Walang mas lumang app</string>
-    <string name="overview_no_newer_app">Walang mas bagong app</string>
     <string name="stream_volume_needs_access">Payagan ang access sa Huwag Istorbohin para mabago ang volume na ito.</string>
     <string name="corner_gestures_title">Mga sulok</string>
     <string name="shortcut_move_to_item_below">Lumipat sa item sa ibaba</string>

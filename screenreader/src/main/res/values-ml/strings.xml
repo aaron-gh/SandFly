@@ -2098,8 +2098,6 @@
     <string name="title_pref_phonetic_letters_typing">ടൈപ്പ് ചെയ്യുമ്പോൾ അക്ഷരങ്ങൾ ഫൊണറ്റിക്കായി പറയുക</string>
     <string name="overview_shizuku_not_running">Shizuku പ്രവർത്തിക്കുന്നില്ല</string>
     <string name="overview_shizuku_not_allowed">SandFly-യെ Shizuku അനുവദിക്കുന്നില്ല</string>
-    <string name="overview_no_older_app">പഴയ ആപ്പ് ഇല്ല</string>
-    <string name="overview_no_newer_app">പുതിയ ആപ്പ് ഇല്ല</string>
     <string name="stream_volume_needs_access">ഈ വോളിയം മാറ്റാൻ ശല്യപ്പെടുത്തരുത് ആക്‌സസ് അനുവദിക്കുക.</string>
     <string name="corner_gestures_title">മൂലകൾ</string>
     <string name="shortcut_move_to_item_below">താഴെയുള്ള ഇനത്തിലേക്ക് പോകുക</string>

@@ -2099,8 +2099,6 @@
     <string name="title_pref_phonetic_letters_typing">ಟೈಪ್ ಮಾಡುವಾಗ ಅಕ್ಷರಗಳನ್ನು ಫೋನೆಟಿಕ್ ಆಗಿ ಹೇಳಿ</string>
     <string name="overview_shizuku_not_running">Shizuku ಚಾಲನೆಯಲ್ಲಿಲ್ಲ</string>
     <string name="overview_shizuku_not_allowed">SandFly ಅನ್ನು Shizuku ಅನುಮತಿಸುತ್ತಿಲ್ಲ</string>
-    <string name="overview_no_older_app">ಹಳೆಯ ಆ್ಯಪ್ ಇಲ್ಲ</string>
-    <string name="overview_no_newer_app">ಹೊಸ ಆ್ಯಪ್ ಇಲ್ಲ</string>
     <string name="stream_volume_needs_access">ಈ ವಾಲ್ಯೂಮ್ ಬದಲಾಯಿಸಲು ಅಡಚಣೆ ಮಾಡಬೇಡಿ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ.</string>
     <string name="corner_gestures_title">ಮೂಲೆಗಳು</string>
     <string name="shortcut_move_to_item_below">ಕೆಳಗಿನ ಐಟಂಗೆ ಹೋಗಿ</string>

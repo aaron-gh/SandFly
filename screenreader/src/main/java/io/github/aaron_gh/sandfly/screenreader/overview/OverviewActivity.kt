@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.overview
 import android.accessibilityservice.AccessibilityService
 import android.app.KeyguardManager
 import android.content.ComponentName
+import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.Intent
 import android.net.Uri
@@ -59,6 +60,9 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
  * Columns above 1, the rows are a grid, filled a row at a time, its cells at least as tall as they
  * are wide and stretched to fill the window when the grid is shorter. The Overview action, performed
  * again while this is on screen, switches to the previous app.
+ *
+ * Without Shizuku, it lists the apps of SandFly's own list, without Close, Split screen and Close
+ * all.
  */
 class OverviewActivity : AppCompatActivity() {
   private lateinit var scroll: ScrollView
@@ -77,8 +81,11 @@ class OverviewActivity : AppCompatActivity() {
   private var columns = 1
 
   /** A row per task, kept so that a focused row stays focused when the list changes. */
-  private val rows = HashMap<Int, TextView>()
+  private val rows = HashMap<Any, TextView>()
   private var tasks: List<RecentTask> = emptyList()
+
+  /** Whether [tasks] is SandFly's own list of apps, which can be opened but not closed. */
+  private var ownList = false
 
   /** The view in the list that has accessibility focus, if one has. */
   private var focusedView: View? = null
@@ -116,8 +123,6 @@ class OverviewActivity : AppCompatActivity() {
       }
     }
 
-  /** Whether the tasks couldn't be read. */
-  private var failed = false
   private var loading = false
   private var loadAgain = false
 
@@ -247,37 +252,48 @@ class OverviewActivity : AppCompatActivity() {
       return
     }
     loading = true
-    RecentTasks.load(this) { result ->
-      loading = false
-      if (isFinishing || isDestroyed) return@load
-      if (loadAgain) {
-        loadAgain = false
-        load()
-        return@load
-      }
-      loaded = true
-      failed = result == null
-      tasks = result.orEmpty()
-      show()
+    if (!RecentTasks.isAvailable(this)) {
+      RecentApps.load(this) { onLoaded(it, own = true) }
+      return
     }
+    RecentTasks.load(this) { result ->
+      if (result != null) {
+        onLoaded(result, own = false)
+      } else {
+        RecentApps.load(this) { onLoaded(it, own = true) }
+      }
+    }
+  }
+
+  private fun onLoaded(result: List<RecentTask>, own: Boolean) {
+    loading = false
+    if (isFinishing || isDestroyed) return
+    if (loadAgain) {
+      loadAgain = false
+      load()
+      return
+    }
+    loaded = true
+    ownList = own
+    tasks = result
+    show()
   }
 
   private fun show() {
     val views = ArrayList<View>()
     when {
       !loaded -> R.string.overview_loading
-      failed -> R.string.overview_unavailable
       tasks.isEmpty() -> R.string.overview_empty
       else -> null
     }?.let {
       message.setText(it)
       views += message
     }
-    rows.keys.retainAll(tasks.map { it.id }.toSet())
+    rows.keys.retainAll(tasks.map { it.key }.toSet())
     shownTasks().forEachIndexed { position, task ->
       views += row(task).also { bind(it, task, position) }
     }
-    closeAll.visibility = if (tasks.isNotEmpty()) View.VISIBLE else View.GONE
+    closeAll.visibility = if (tasks.isNotEmpty() && !ownList) View.VISIBLE else View.GONE
     var focusAfter: View? = null
     var scrollToEnd = false
     if (opening && loaded) {
@@ -362,7 +378,7 @@ class OverviewActivity : AppCompatActivity() {
   }
 
   private fun row(task: RecentTask): TextView =
-    rows.getOrPut(task.id) {
+    rows.getOrPut(task.key) {
       textRow().apply {
         val delegate = RowDelegate()
         accessibilityDelegate = delegate
@@ -377,7 +393,7 @@ class OverviewActivity : AppCompatActivity() {
   override fun dispatchKeyEvent(event: KeyEvent): Boolean {
     if (event.keyCode == KeyEvent.KEYCODE_DEL || event.keyCode == KeyEvent.KEYCODE_FORWARD_DEL) {
       val task = (focusedView?.getTag(R.id.overview_row_delegate) as? RowDelegate)?.task
-      if (task != null) {
+      if (task != null && !ownList) {
         if (event.action == KeyEvent.ACTION_UP) {
           close(task)
         }
@@ -548,9 +564,11 @@ class OverviewActivity : AppCompatActivity() {
           1,
           false,
         )
-      info.addAction(AccessibilityAction(R.id.overview_close_action, getString(R.string.overview_close)))
+      if (!ownList) {
+        info.addAction(AccessibilityAction(R.id.overview_close_action, getString(R.string.overview_close)))
+      }
       // The most recent task is the one a split goes beside.
-      if (task.id != tasks.firstOrNull()?.id) {
+      if (!ownList && task.id != tasks.firstOrNull()?.id) {
         info.addAction(AccessibilityAction(R.id.overview_split_action, getString(R.string.overview_split)))
       }
       info.addAction(AccessibilityAction(R.id.overview_app_info_action, getString(R.string.overview_app_info)))
@@ -662,16 +680,18 @@ class OverviewActivity : AppCompatActivity() {
     fun openedFrom(): List<String>? = if (isShown()) openedFromPackages else null
 
     /**
-     * Opens the overview in place of the system's, if the user has chosen it and Shizuku runs,
-     * asking Shizuku to allow SandFly first if it doesn't. The system's overview is kept on the
-     * lock screen, and opens when Shizuku doesn't allow SandFly.
+     * Opens the overview in place of the system's, if the user has chosen it. When Shizuku runs but
+     * doesn't allow SandFly, the user is first asked to allow it. The system's overview is kept on
+     * the lock screen, and opens when there is neither Shizuku nor an app to switch to in SandFly's
+     * own list.
      */
     @JvmStatic
     fun openInsteadOfSystem(service: AccessibilityService): Boolean {
       if (!RecentTasks.isEnabled(service)) {
         return false
       }
-      if (!ShizukuShell.isAvailable(service) || !ShizukuGrants.isReady()) {
+      val shizuku = ShizukuShell.isAvailable(service) && ShizukuGrants.isReady()
+      if (!shizuku && !RecentApps.canSwitch()) {
         SystemOverviewRedirect.sayShizukuMissing(service)
         return false
       }
@@ -679,18 +699,28 @@ class OverviewActivity : AppCompatActivity() {
         return false
       }
       openedFromPackages = RecentTasks.frontPackages(service)
+      // The overview lists the app it was opened from first.
+      openedFromPackages.singleOrNull()?.let { RecentApps.onAppShown(service, it) }
       val appContext = service.applicationContext
+      if (!shizuku) {
+        open(appContext)
+        return true
+      }
       ShizukuGrants.withShizukuPermission { allowed ->
-        if (allowed) {
-          appContext.startActivity(
-            Intent(appContext, OverviewActivity::class.java)
-              .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-          )
+        if (allowed || RecentApps.canSwitch()) {
+          open(appContext)
         } else {
           SandFlyService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
         }
       }
       return true
+    }
+
+    private fun open(appContext: Context) {
+      appContext.startActivity(
+        Intent(appContext, OverviewActivity::class.java)
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+      )
     }
 
     /**

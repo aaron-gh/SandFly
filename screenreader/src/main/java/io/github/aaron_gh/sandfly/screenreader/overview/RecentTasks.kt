@@ -36,15 +36,19 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
-/** A task of the system's recent tasks, as the overview lists it. */
+/**
+ * A task of the system's recent tasks, as the overview lists it, or an app of SandFly's own list, which
+ * has no task: [RecentApps].
+ */
 data class RecentTask(
+  /** The task's id, or [NO_ID] for an app of SandFly's own list. */
   val id: Int,
   val packageName: String,
   /** The task's first activity, if known. */
   val component: ComponentName?,
   /** The profile the task runs in, such as the work profile. */
   val user: UserHandle,
-  /** The app's name, with the work profile's badge for a work app. */
+  /** The app's name, with the work profile's badge for a work app; empty when not read yet. */
   val appLabel: String,
   /** The label the app gave the task, if it gave one that isn't the app's name. */
   val title: String?,
@@ -52,14 +56,24 @@ data class RecentTask(
   val topPackage: String? = null,
 ) {
   /** The app and the task's own label, as the overview and Alt+Tab say it. */
-  fun name(context: Context): String =
-    title?.let { context.getString(R.string.overview_task_with_title, appLabel, it) } ?: appLabel
+  fun name(context: Context): String {
+    val label = appLabel.ifEmpty { RecentApps.label(context, packageName) }
+    return title?.let { context.getString(R.string.overview_task_with_title, label, it) } ?: label
+  }
+
+  /** Tells the task, or the app without one, from the others. */
+  val key: Any
+    get() = if (id == NO_ID) packageName else id
+
+  companion object {
+    const val NO_ID = -1
+  }
 }
 
 /**
  * The system's recent tasks, read and changed through SandFly's Shizuku shell service, which has
  * the shell's permissions to list every app's tasks, bring one to the front, remove one and put one
- * in split screen. Without Shizuku, the system's overview is used instead.
+ * in split screen. Without Shizuku, SandFly's own list of apps is used instead: [RecentApps].
  *
  * Callbacks run on the main thread.
  */
@@ -111,10 +125,15 @@ object RecentTasks {
   /** Whether the tasks can be read now: Shizuku runs and allows SandFly. */
   @JvmStatic fun isAvailable(context: Context): Boolean = ShizukuShell.isAvailable(context) && ShizukuShell.isAllowed()
 
+  /** Whether SandFly's overview has something to list: the tasks, or SandFly's own list of apps. */
+  fun canList(context: Context): Boolean = isAvailable(context) || RecentApps.canSwitch()
+
   /** Reads the recent tasks, most recent first: [onResult] gets null if they can't be read. */
   fun load(context: Context, onResult: (List<RecentTask>?) -> Unit) {
     val appContext = context.applicationContext
-    ShizukuShell.call(appContext, { service -> read(appContext, service) }, onResult)
+    ShizukuShell.call(appContext, { service -> read(appContext, service) }) { tasks ->
+      onResult(tasks?.let { RecentAppSteps.settled(it) })
+    }
   }
 
   /**
@@ -124,6 +143,10 @@ object RecentTasks {
    * activity in front or the accessibility service. [onDone] gets whether it worked.
    */
   fun open(context: Context, task: RecentTask, onDone: (Boolean) -> Unit = {}) {
+    if (task.id == RecentTask.NO_ID) {
+      onDone(RecentApps.open(context, task.packageName))
+      return
+    }
     run(context, "open ${task.id}", { worked -> onDone(worked || startApp(context, task)) }) {
       it.openTask(task.id)
     }
