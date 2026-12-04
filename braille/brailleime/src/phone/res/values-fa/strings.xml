@@ -250,4 +250,10 @@
     <string name="title_pref_dot_tracking">به‌روزرسانی موقعیت نقطه هنگام تایپ</string>
     <string name="title_pref_return_to_previous_keyboard">بازگشت به صفحه‌کلید قبلی</string>
     <string name="title_pref_keep_open_after_sending">باز نگه داشتن صفحه‌کلید پس از ارسال</string>
-</resources>
+  <string name="title_pref_orientation_lock_screen_away">قفل جهت در حالت رو به بیرون</string>
+    <string name="title_pref_orientation_lock_tabletop">قفل جهت در حالت روی میز</string>
+    <string name="orientation_lock_unlocked">باز</string>
+    <string name="orientation_lock_rotation">چرخش صفحه %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">اعلام پیشنهادهای تکمیل خودکار</string>
+    <string name="no_field_suggestions_announcement">پیشنهاد تکمیل خودکاری نیست</string>
+    </resources>
