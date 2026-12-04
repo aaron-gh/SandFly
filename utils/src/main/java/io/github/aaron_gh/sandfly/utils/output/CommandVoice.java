@@ -50,10 +50,15 @@ public interface CommandVoice {
   /**
    * Says {@code text}, an item of utterance group {@code group}. {@code usage} is the audio usage
    * to play it with, such as the volume of the caller of a call, or null for the one of SandFly's
-   * speech. {@code callback} is told how it ended.
+   * speech. {@code pitch} is a multiple of the voice profile's pitch. {@code callback} is told how
+   * it ended.
    */
   void say(
-      CharSequence text, int group, @Nullable Integer usage, @Nullable Callback callback);
+      CharSequence text,
+      int group,
+      @Nullable Integer usage,
+      float pitch,
+      @Nullable Callback callback);
 
   /**
    * Stops what the voice is saying, and nothing else that the voice profile says, such as

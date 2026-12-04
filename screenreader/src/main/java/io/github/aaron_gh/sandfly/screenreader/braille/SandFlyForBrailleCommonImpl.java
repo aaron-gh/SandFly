@@ -69,6 +69,7 @@ public class SandFlyForBrailleCommonImpl implements SandFlyForBrailleCommon {
                 FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
                     | FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE
                     | FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_SSB_ACTIVE
+                    | FeedbackItem.FLAG_KEYBOARD_ECHO
                     | FeedbackItem.FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP
                     | FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP);
     feedbackReturner.returnFeedback(Performance.EVENT_ID_UNTRACKED, Feedback.speech(say, options));

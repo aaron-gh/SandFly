@@ -69,6 +69,8 @@ class NotificationVoice(private val context: Context) {
     val listener: Listener?,
     /** The audio usage it plays with, or null for that of SandFly's speech. */
     val usage: Int?,
+    /** The pitch it is said at, as a multiple of the profile's. */
+    val pitch: Float,
   ) {
     /** Whether it was sent again on a new connection after the engine didn't take it. */
     var retried = false
@@ -428,7 +430,8 @@ class NotificationVoice(private val context: Context) {
   /**
    * Says [text], after what this voice is saying unless [flush]. [locale] is the language the
    * text is written in, when it was detected. The profile's rate, pitch, volume and phrases apply.
-   * It plays with audio [usage], or that of SandFly's speech when null.
+   * It plays with audio [usage], or that of SandFly's speech when null, at [pitch] times the
+   * profile's pitch.
    */
   @MainThread
   fun speak(
@@ -437,11 +440,12 @@ class NotificationVoice(private val context: Context) {
     locale: Locale?,
     listener: Listener?,
     usage: Int? = null,
+    pitch: Float = 1f,
   ) {
     handler.removeCallbacks(release)
     // Its own engine connection bypasses SandFly's speech, which copies the rest.
     OutputMirror.speech(text, if (flush) SpeechController.QUEUE_MODE_INTERRUPT else SpeechController.QUEUE_MODE_QUEUE, 0)
-    val request = Request("notification_${nextId++}", text, flush, locale, listener, usage)
+    val request = Request("notification_${nextId++}", text, flush, locale, listener, usage, pitch)
     if (ready) {
       speakNow(request)
       return
@@ -488,7 +492,7 @@ class NotificationVoice(private val context: Context) {
     val defaultRate = Settings.Secure.getInt(resolver, Settings.Secure.TTS_DEFAULT_RATE, 100) / 100f
     val defaultPitch = Settings.Secure.getInt(resolver, Settings.Secure.TTS_DEFAULT_PITCH, 100) / 100f
     tts.setSpeechRate((profile.rate * defaultRate).coerceIn(0.1f, 6f))
-    tts.setPitch((profile.pitch * defaultPitch).coerceIn(0.2f, 2f))
+    tts.setPitch((profile.pitch * defaultPitch * request.pitch).coerceIn(0.2f, 2f))
     val minVolume = context.resources.getInteger(R.integer.pref_speech_volume_min)
     val volume = maxOf(profile.volume, minVolume) / 100f
     val params =
@@ -582,7 +586,9 @@ class NotificationVoice(private val context: Context) {
     val again =
       unstarted.values
         .filter { it.id != id }
-        .map { Request("notification_${nextId++}", it.text, false, it.locale, it.listener, it.usage) }
+        .map {
+          Request("notification_${nextId++}", it.text, false, it.locale, it.listener, it.usage, it.pitch)
+        }
     (unstarted.keys.toList() + id).forEach(::forget)
     handler.removeCallbacks(startTimeout)
     if (ready) runCatching { tts?.stop() }

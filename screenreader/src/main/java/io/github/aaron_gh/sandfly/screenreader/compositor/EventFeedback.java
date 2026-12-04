@@ -63,6 +63,11 @@ public abstract class EventFeedback {
   public abstract boolean popupFeedback();
 
   /**
+   * Whether the speech is keyboard echo, which can be said in the voice profile chosen for it.
+   */
+  public abstract boolean keyboardEcho();
+
+  /**
    * Whether the speech says the caller of an incoming call, which can be said in the voice profile
    * chosen for the caller.
    */
@@ -150,6 +155,9 @@ public abstract class EventFeedback {
     if (popupFeedback()) {
       flags |= FeedbackItem.FLAG_POPUP_FEEDBACK;
     }
+    if (keyboardEcho()) {
+      flags |= FeedbackItem.FLAG_KEYBOARD_ECHO;
+    }
     if (callerFeedback()) {
       flags |= FeedbackItem.FLAG_CALLER_FEEDBACK;
     }
@@ -218,6 +226,7 @@ public abstract class EventFeedback {
         .setTtsForceFeedback(false)
         .setCommandFeedback(false)
         .setPopupFeedback(false)
+        .setKeyboardEcho(false)
         .setCallerFeedback(false)
         .setTtsInterruptSameGroup(false)
         .setTtsClearQueueGroup(SpeechController.UTTERANCE_GROUP_DEFAULT)
@@ -264,6 +273,8 @@ public abstract class EventFeedback {
     public abstract Builder setCommandFeedback(boolean value);
 
     public abstract Builder setPopupFeedback(boolean value);
+
+    public abstract Builder setKeyboardEcho(boolean value);
 
     public abstract Builder setCallerFeedback(boolean value);
 

@@ -108,6 +108,7 @@ public final class InputTextPasswordFeedbackRules {
         .setForceFeedbackEvenIfAudioPlaybackActive(true)
         .setForceFeedbackEvenIfMicrophoneActive(true)
         .setForceFeedbackEvenIfSsbActive(true)
+        .setKeyboardEcho(true)
         .build();
   }
 
@@ -136,6 +137,7 @@ public final class InputTextPasswordFeedbackRules {
         .setForceFeedbackEvenIfAudioPlaybackActive(true)
         .setForceFeedbackEvenIfMicrophoneActive(true)
         .setForceFeedbackEvenIfSsbActive(true)
+        .setKeyboardEcho(true)
         .setTtsPitch(1.2d)
         .build();
   }
@@ -174,6 +176,7 @@ public final class InputTextPasswordFeedbackRules {
         .setForceFeedbackEvenIfAudioPlaybackActive(true)
         .setForceFeedbackEvenIfMicrophoneActive(true)
         .setForceFeedbackEvenIfSsbActive(true)
+        .setKeyboardEcho(true)
         .setTtsPitch(1.2d)
         .build();
   }

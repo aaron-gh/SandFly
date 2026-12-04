@@ -384,6 +384,14 @@ public class SpeechControllerImpl implements SpeechController {
     callerVoice = voice;
   }
 
+  /** The voice the keyboard echo is said with, or null for the speech engine. */
+  private volatile @Nullable CommandVoice keyboardEchoVoice;
+
+  /** Sets the voice profile that items flagged {@link FeedbackItem#FLAG_KEYBOARD_ECHO} use. */
+  public void setKeyboardEchoVoice(@Nullable CommandVoice voice) {
+    keyboardEchoVoice = voice;
+  }
+
   /** The voice profile that {@code item} is said with, or null for the speech engine. */
   private @Nullable CommandVoice profileVoiceFor(FeedbackItem item) {
     if (item.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)) {
@@ -399,6 +407,12 @@ public class SpeechControllerImpl implements SpeechController {
     }
     if (item.hasFlag(FeedbackItem.FLAG_POPUP_FEEDBACK)) {
       return popupVoice;
+    }
+    if (item.hasFlag(FeedbackItem.FLAG_KEYBOARD_ECHO)) {
+      // Null without a voice profile, so that the speech engine gets typed characters as directly
+      // as other speech.
+      final CommandVoice echo = keyboardEchoVoice;
+      return echo != null && echo.isActive() ? echo : null;
     }
     return null;
   }
@@ -1782,7 +1796,8 @@ public class SpeechControllerImpl implements SpeechController {
         item.setFlushGlobalTtsQueue(true);
         if (currentFeedbackItem.hasFlag(FeedbackItem.FLAG_COMMAND_FEEDBACK)
             || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_POPUP_FEEDBACK)
-            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)) {
+            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)
+            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_KEYBOARD_ECHO)) {
           stopCommandVoice(/* includingOverSpeech= */ false);
         }
         notifyItemInterrupted(currentFeedbackItem);
@@ -2653,6 +2668,10 @@ public class SpeechControllerImpl implements SpeechController {
           feedbackItem.getUtteranceGroup(),
           preventDeviceSleep,
           callerUsage,
+          // Deleted text, and capital letters with Change pitch, differ from typed text in pitch.
+          feedbackItem.hasFlag(FeedbackItem.FLAG_KEYBOARD_ECHO)
+              ? pitch / Math.max(speechPitch, 0.1f)
+              : 1f,
           () ->
               failoverTts.speak(
                   commandText,
@@ -2730,6 +2749,7 @@ public class SpeechControllerImpl implements SpeechController {
    *     would; not for speech said over SandFly's speech, which ends at once in the queue
    * @param usage the audio usage the voice plays the fragment with, such as the volume of the
    *     caller of a call, or null for the one of SandFly's speech
+   * @param pitch the pitch of the fragment, as a multiple of the voice profile's
    * @param fallback says the fragment in SandFly's voice, when the command voice can't
    * @return false if there is no command voice or it isn't active, so the speech engine says the
    *     fragment
@@ -2743,6 +2763,7 @@ public class SpeechControllerImpl implements SpeechController {
       int group,
       boolean holdScreen,
       @Nullable Integer usage,
+      float pitch,
       Runnable fallback) {
     if (voice == null) {
       return false;
@@ -2772,6 +2793,7 @@ public class SpeechControllerImpl implements SpeechController {
         text,
         group,
         usage,
+        pitch,
         new CommandVoice.Callback() {
           @Override
           public void onStart() {
@@ -2838,6 +2860,10 @@ public class SpeechControllerImpl implements SpeechController {
     final CommandVoice caller = callerVoice;
     if (caller != null) {
       caller.stop(includingOverSpeech);
+    }
+    final CommandVoice echo = keyboardEchoVoice;
+    if (echo != null) {
+      echo.stop(includingOverSpeech);
     }
   }
 

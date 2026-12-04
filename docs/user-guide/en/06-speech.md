@@ -126,6 +126,12 @@ It works as **Voice for command feedback and text editing** does: speech that is
 
 **Queue popups** sets what happens when a popup comes while another is being said. On, the default, the new popup waits for the one before it. Off, it replaces the one before it. With **Read popups over SandFly's speech** on, the voice stops saying the old one, also when SandFly's voice says the new popup. Only popups are replaced.
 
+### Keyboard echo voice {#speech-keyboard-echo}
+
+**Speech** > **Voice for keyboard echo** sets the voice that says what you type and delete with the on-screen, physical, braille and handwriting keyboards and with a braille display. **SandFly's voice**, the default, says it as always. A voice profile says it in that profile's voice instead. See [](#speech-voice-profiles). What is said as you type is set in **Typing** > **Keyboard echo**. See [](#typing-keyboard-echo).
+
+The next key interrupts the voice. While the profile is reading a notification, SandFly's own voice says the text.
+
 ### Voice effects {#voice-effects}
 
 **Speech** > **Voice effects** sets an 11-band equalizer and compression effects for **SandFly default**. **Voice effects** on the screen of a voice profile sets them for that profile. A new profile starts with the voice effects of **SandFly default**, including the separate effects of each output and Bluetooth device. Voice effects aren't available on watches.

@@ -27,6 +27,7 @@ import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.EmojiSearch
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Locale
@@ -444,7 +445,11 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
       )
     }
     if (said != null) {
-      SandFlyKeyboardHost.speakPassword(said.text, said.pitch)
+      SandFlyKeyboardHost.speakPassword(
+        said.text,
+        said.pitch,
+        flags = FeedbackItem.FLAG_KEYBOARD_ECHO,
+      )
     }
   }
 

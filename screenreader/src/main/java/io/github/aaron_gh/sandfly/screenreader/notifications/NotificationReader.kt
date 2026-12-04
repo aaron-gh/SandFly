@@ -84,6 +84,8 @@ object NotificationReader {
   const val KEY_COMMAND_OVER_SPEECH = "pref_command_feedback_over_speech"
   /** The voice profile popups (toasts) are said with; empty for SandFly's. */
   const val KEY_POPUP_VOICE = "pref_popup_voice_profile"
+  /** The voice profile keyboard echo is said with; empty for SandFly's. */
+  const val KEY_KEYBOARD_ECHO_VOICE = "pref_keyboard_echo_voice_profile"
   /** The voice profile the caller of an incoming call is said with; empty for SandFly's. */
   const val KEY_CALLER_VOICE = "pref_caller_voice_profile"
   /** Whether that voice talks over SandFly's speech instead of waiting for it to end. */
@@ -276,6 +278,7 @@ object NotificationReader {
           key == KEY_COMMAND_VOICE ||
           key == KEY_POPUP_VOICE ||
           key == KEY_CALLER_VOICE ||
+          key == KEY_KEYBOARD_ECHO_VOICE ||
           key == NotificationSettings.Companion.Keys.APPS ||
           key == NotificationSettings.Companion.Keys.RULES ||
           key == VoiceProfiles.PREF_IDS ||
@@ -1376,6 +1379,7 @@ object NotificationReader {
       text: CharSequence,
       group: Int,
       usage: Int?,
+      pitch: Float,
       callback: CommandVoice.Callback?,
     ) {
       val voice = chosenVoice()
@@ -1403,7 +1407,7 @@ object NotificationReader {
       request.giveUp = giveUp
       handler.postDelayed(giveUp, FEEDBACK_START_MS)
       // Never flushed: the voice profile may be reading notifications too.
-      voice.speak(text, flush = false, locale = null, listener = request, usage = usage)
+      voice.speak(text, flush = false, locale = null, listener = request, usage = usage, pitch = pitch)
     }
 
     override fun stop(includingOverSpeech: Boolean) {
@@ -1434,6 +1438,12 @@ object NotificationReader {
    * waits in the queue.
    */
   @JvmField val callerVoice: CommandVoice = FeedbackVoice(KEY_CALLER_VOICE, null)
+
+  /**
+   * The voice profile chosen for keyboard echo, for [SpeechControllerImpl]. It waits in the queue,
+   * where the echo of the next key interrupts it.
+   */
+  @JvmField val keyboardEchoVoice: CommandVoice = FeedbackVoice(KEY_KEYBOARD_ECHO_VOICE, null)
 
   /**
    * Says [text] in voice profile [profile], empty for SandFly's speech, or in the notification
@@ -1629,6 +1639,7 @@ object NotificationReader {
           commandVoiceId(prefs),
           prefs.getString(KEY_POPUP_VOICE, null).orEmpty(),
           prefs.getString(KEY_CALLER_VOICE, null).orEmpty(),
+          prefs.getString(KEY_KEYBOARD_ECHO_VOICE, null).orEmpty(),
         ) +
           settings.apps.values.mapNotNull { it.voiceProfile } +
           settings.rules.flatMap { rule ->

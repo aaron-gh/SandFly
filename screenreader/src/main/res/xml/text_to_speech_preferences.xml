@@ -72,6 +72,12 @@
         android:defaultValue="true"
         android:key="pref_popup_queue"
         android:title="@string/title_pref_popup_queue" />
+    <!-- Keys match NotificationReader. TextToSpeechSettingsFragment lists the voices. -->
+    <ListPreference
+        android:defaultValue=""
+        android:key="pref_keyboard_echo_voice_profile"
+        android:summary="%s"
+        android:title="@string/title_pref_keyboard_echo_voice" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
         android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.SpeechEqualizerFragment"
         android:key="pref_speech_equalizer_screen"

@@ -58,6 +58,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
           setUpEmojiVoice();
           setUpCommandFeedbackVoice();
           setUpPopupVoice();
+          setUpKeyboardEchoVoice();
         } else if (TextUtils.equals(key, NotificationReader.KEY_COMMAND_VOICE)
             || TextUtils.equals(key, NotificationReader.KEY_POPUP_VOICE)) {
           updateCommandFeedbackOverSpeech();
@@ -123,6 +124,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     setUpEmojiVoice();
     setUpCommandFeedbackVoice();
     setUpPopupVoice();
+    setUpKeyboardEchoVoice();
 
     boolean serviceActive =
         SandFlyService.getServiceState() == ServiceStateListener.SERVICE_STATE_ACTIVE;
@@ -213,6 +215,13 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     if (findPreference(NotificationReader.KEY_POPUP_VOICE) instanceof ListPreference list) {
       VoiceChoices.setUp(requireContext(), prefs, list, /* notificationVoice= */ false);
       updateCommandFeedbackOverSpeech();
+    }
+  }
+
+  /** Lists SandFly's voice and the voice profiles, by name, to say keyboard echo with. */
+  private void setUpKeyboardEchoVoice() {
+    if (findPreference(NotificationReader.KEY_KEYBOARD_ECHO_VOICE) instanceof ListPreference list) {
+      VoiceChoices.setUp(requireContext(), prefs, list, /* notificationVoice= */ false);
     }
   }
 

@@ -650,6 +650,8 @@
     <string name="title_pref_command_feedback_over_speech">Read command feedback over SandFly\'s speech</string>
     <!-- Title of a setting, in Speech, that chooses the voice profile that popups (toasts), the short messages that Android and apps show over the screen, are said with. -->
     <string name="title_pref_popup_voice">Voice for popups</string>
+    <!-- Title of a setting, in Speech, that chooses the voice profile that keyboard echo (typed and deleted characters and words) is said with. -->
+    <string name="title_pref_keyboard_echo_voice">Voice for keyboard echo</string>
     <!-- Title of a switch, in Speech, available while a voice profile is chosen for popups. On: popups are said over the speech of SandFly. Off: they wait for it. -->
     <string name="title_pref_popup_over_speech">Read popups over SandFly\'s speech</string>
     <!-- Title of a switch, in Speech. On: a popup waits for the one before it to be said. Off: it replaces the one before it. -->
