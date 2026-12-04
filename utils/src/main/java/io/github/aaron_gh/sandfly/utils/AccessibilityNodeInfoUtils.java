@@ -35,6 +35,7 @@ import static io.github.aaron_gh.sandfly.utils.Role.ROLE_TAB_BAR;
 import static io.github.aaron_gh.sandfly.utils.Role.ROLE_WEB_VIEW;
 
 import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -1325,7 +1326,14 @@ public class AccessibilityNodeInfoUtils {
         });
   }
 
-  /** A clickable focus target whose only child is an unimportant, non-interactive drawing. */
+  /** The largest width and height of a control that counts as an icon button, in dp. */
+  private static final int MAX_ICON_BUTTON_DP = 64;
+
+  /**
+   * A clickable focus target whose only child is a non-interactive drawing with no text. Compose
+   * marks a drawing with an empty description as important for accessibility. Such a drawing counts
+   * only in an icon button outside lists, where pictures in rows would become extra focus stops.
+   */
   public static boolean isClickableWithOnlyDecorativeChild(AccessibilityNodeInfoCompat node) {
     if (!node.isScreenReaderFocusable() || !isClickable(node) || node.getChildCount() != 1) {
       return false;
@@ -1333,12 +1341,20 @@ public class AccessibilityNodeInfoUtils {
     AccessibilityNodeInfoCompat child = node.getChild(0);
     return child != null
         && child.getChildCount() == 0
-        && !child.isImportantForAccessibility()
         && !takesFocusWhenVisible(child)
         && !child.isScrollable()
         && !child.isCheckable()
         && !hasText(child)
-        && !hasStateDescription(child);
+        && !hasStateDescription(child)
+        && (!child.isImportantForAccessibility()
+            || (isIconButtonSize(node) && !isInCollection(node)));
+  }
+
+  private static boolean isIconButtonSize(AccessibilityNodeInfoCompat node) {
+    Rect bounds = new Rect();
+    node.getBoundsInScreen(bounds);
+    float maxSize = MAX_ICON_BUTTON_DP * Resources.getSystem().getDisplayMetrics().density;
+    return !bounds.isEmpty() && bounds.width() <= maxSize && bounds.height() <= maxSize;
   }
 
   private static void logShouldFocusNode(

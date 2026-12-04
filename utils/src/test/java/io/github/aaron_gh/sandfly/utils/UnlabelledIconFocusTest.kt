@@ -85,6 +85,24 @@ class UnlabelledIconFocusTest {
     assertFalse(accepts(control(node().apply { isImportantForAccessibility = true })))
   }
 
+  private fun iconButton() =
+    control(node().apply { isImportantForAccessibility = true; contentDescription = "" }).apply {
+      setBoundsInScreen(Rect(100, 100, 148, 148))
+    }
+
+  @Test fun anIconButtonWithAnImportantEmptyDrawingIsReachable() {
+    assertTrue(accepts(iconButton()))
+  }
+
+  @Test fun aPictureWithAnImportantEmptyDrawingInAListIsSkipped() {
+    val button = iconButton()
+    val list = node().apply {
+      collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(5, 1, false)
+    }
+    shadowOf(list).addChild(node().apply { shadowOf(this).addChild(button) })
+    assertFalse(accepts(button))
+  }
+
   @Test fun aScrollableChildIsNotAssumedToBeDecoration() {
     assertFalse(accepts(control(node().apply { isScrollable = true })))
   }
