@@ -272,6 +272,7 @@ With **Typing** > **Dictation** > **Correct dictation with AI** on, SandFly send
 
 - **AI service for dictation**: **Same as AI services** (the default), any AI service that is set up, or **On-device AI** when its model is downloaded. With On-device AI, all of dictation stays on the phone. See [](#descriptions).
 - **Correction prompt**: the instructions that the AI service receives, such as a language or style. The field starts with the built-in prompt. Saving it unchanged or empty keeps the built-in prompt.
+- **Dictation languages**: the languages you dictate in. They are sent to Rambler and to the AI service that corrects dictation, so that speech is written in its own language and script. None by default: the language is detected. If Rambler doesn't support one of the chosen languages, it detects the language. Voice commands don't use this setting.
 
 If the service doesn't respond within 20 seconds (60 seconds for On-device AI), or returns text much longer than the speech, SandFly types the text as recognized. Running **Dictate** before the service responds does the same at once.
 

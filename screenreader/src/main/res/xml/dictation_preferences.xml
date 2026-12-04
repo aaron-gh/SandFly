@@ -71,6 +71,10 @@
         android:dependency="@string/pref_ai_dictation_key"
         android:key="@string/pref_dictation_correction_prompt_key"
         android:title="@string/title_pref_dictation_correction_prompt" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:key="pref_dictation_languages_choice"
+        android:persistent="false"
+        android:title="@string/title_pref_dictation_languages" />
   </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
 
 </PreferenceScreen>

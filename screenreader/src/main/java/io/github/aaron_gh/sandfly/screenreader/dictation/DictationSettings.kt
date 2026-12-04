@@ -42,6 +42,7 @@ object DictationSettings {
   const val PREF_RAMBLER_LIVE = "pref_dictation_rambler_live"
   const val PREF_AUTO_STOP_MS = "pref_dictation_auto_stop_ms"
   const val PREF_SPEAK_TEXT = "pref_dictation_speak_text"
+  const val PREF_LANGUAGES = "pref_dictation_languages"
   const val PREF_PUNCTUATION = "pref_dictation_punctuation"
   const val PREF_BLOCK_OFFENSIVE = "pref_dictation_block_offensive"
 
@@ -121,6 +122,16 @@ object DictationSettings {
       putBoolean(PREF_SPEAK_TEXT_DEFAULT_ON, true)
     }
   }
+
+  /**
+   * The languages sent with AI dictation requests, by the codes of [DictationLanguages]; none by
+   * default.
+   */
+  fun languages(prefs: SharedPreferences): Set<String> =
+    DictationLanguages.known(prefs.getStringSet(PREF_LANGUAGES, null).orEmpty())
+
+  fun setLanguages(prefs: SharedPreferences, languages: Set<String>) =
+    prefs.edit { putStringSet(PREF_LANGUAGES, languages) }
 
   /** Whether Google speech recognition adds punctuation and capital letters: Automatic punctuation. */
   fun punctuation(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_PUNCTUATION, true)
