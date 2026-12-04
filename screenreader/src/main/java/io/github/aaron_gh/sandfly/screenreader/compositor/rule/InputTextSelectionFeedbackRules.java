@@ -41,12 +41,14 @@ import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
 import io.github.aaron_gh.sandfly.utils.PerformActionUtils;
 import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
+import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
  * Event feedback rules for the input text selection events, {@link TextEventInterpretation}.
@@ -99,7 +101,8 @@ public final class InputTextSelectionFeedbackRules {
     eventFeedbackRules.put(
         EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_WITH_SELECTION,
         eventOptions ->
-            inputSelectionMoveCursorWithSelection(eventOptions, context, globalVariables));
+            inputSelectionMoveCursorWithSelection(
+                eventOptions, context, globalVariables, processorPhoneticLetters));
     eventFeedbackRules.put(
         EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_SELECTION_CLEARED,
         eventOptions -> inputSelectionMoveCursorSelectionCleared(eventOptions, context));
@@ -177,26 +180,32 @@ public final class InputTextSelectionFeedbackRules {
   }
 
   private static EventFeedback inputSelectionMoveCursorWithSelection(
-      HandleEventOptions eventOptions, Context context, GlobalVariables globalVariables) {
+      HandleEventOptions eventOptions,
+      Context context,
+      GlobalVariables globalVariables,
+      ProcessorPhoneticLetters processorPhoneticLetters) {
+    TextEventInterpretation interpretation =
+        AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(
+            eventOptions.eventInterpretation);
     CharSequence deselectedText =
-        refineInputText(
+        selectionText(
+            eventOptions,
+            interpretation.getDeselectedText(),
             context,
-            AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(
-                    eventOptions.eventInterpretation)
-                .getDeselectedText(),
-            globalVariables.getCountRepeatedSymbols());
+            globalVariables,
+            processorPhoneticLetters);
     CharSequence textDeselectedState =
         TextUtils.isEmpty(deselectedText)
             ? ""
             : SpannableUtils.getSpannedFormattedString(
                 context.getString(R.string.template_text_unselected), deselectedText);
     CharSequence selectedText =
-        refineInputText(
+        selectionText(
+            eventOptions,
+            interpretation.getSelectedText(),
             context,
-            AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(
-                    eventOptions.eventInterpretation)
-                .getSelectedText(),
-            globalVariables.getCountRepeatedSymbols());
+            globalVariables,
+            processorPhoneticLetters);
     CharSequence textSelectedState =
         TextUtils.isEmpty(selectedText)
             ? ""
@@ -223,6 +232,21 @@ public final class InputTextSelectionFeedbackRules {
         .setForceFeedbackEvenIfSsbActive(true)
         .setInlineFormatting(true)
         .build();
+  }
+
+  /** What {@code text}, selected or deselected by the event, is said as, or "" without text. */
+  private static CharSequence selectionText(
+      HandleEventOptions eventOptions,
+      @Nullable CharSequence text,
+      Context context,
+      GlobalVariables globalVariables,
+      ProcessorPhoneticLetters processorPhoneticLetters) {
+    AccessibilityEvent event = eventOptions.eventObject;
+    return processorPhoneticLetters.getSelectionSpeech(
+        event != null && PackageManagerUtils.isSandFlyPackage(event.getPackageName()),
+        text,
+        refineInputText(context, text, globalVariables.getCountRepeatedSymbols()),
+        event != null && PerformActionUtils.isCharacterMoveAt(event.getEventTime()));
   }
 
   private static EventFeedback inputSelectionMoveCursorSelectionCleared(
