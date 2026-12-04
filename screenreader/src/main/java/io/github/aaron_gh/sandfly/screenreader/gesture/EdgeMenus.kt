@@ -25,6 +25,8 @@ import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut as Key
 import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.UUID
 
@@ -121,6 +123,30 @@ object EdgeMenus {
       }
     }
     editor.apply()
+  }
+
+  /** Whether this device has edge menus. */
+  @JvmStatic
+  fun areSupported(): Boolean =
+    FeatureSupport.supportGestureDetection() && !FormFactorUtils.isAndroidWear()
+
+  /**
+   * Every list of the edge menus with the names that lead to it: each edge's menu, followed by the
+   * submenus in it.
+   */
+  @JvmStatic
+  fun lists(context: Context, prefs: SharedPreferences, unassigned: String): List<Pair<String, List<String>>> {
+    val found = ArrayList<Pair<String, List<String>>>()
+    val submenus = HashSet<String>()
+    fun add(list: String, names: List<String>) {
+      found += list to names
+      for (value in items(prefs, list, unassigned)) {
+        val id = submenuId(value) ?: continue
+        if (submenus.add(id)) add(submenuList(id), names + submenuName(prefs, id))
+      }
+    }
+    for (edge in MenuEdge.entries) add(listName(edge), listOf(context.getString(title(edge))))
+    return found
   }
 
   /** Adds the command [value] to the end of [list]. Returns false when it is full. */

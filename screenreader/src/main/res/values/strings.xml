@@ -4695,6 +4695,8 @@
     <string name="title_pref_edge_menu_horizontal">Slide in from the edge</string>
     <!-- Button that adds a command at the end of an edge menu. [CHAR LIMIT=NONE]-->
     <string name="edge_menu_add_command">Add command</string>
+    <!-- Button on the screen of a command that adds it to an edge menu, and the title of the list of edge menus to choose from. [CHAR LIMIT=NONE]-->
+    <string name="command_add_to_edge_menu">Add to edge menu</string>
     <!-- Spoken when a command can't be added to an edge menu because it has the most items it can have. [CHAR LIMIT=NONE]-->
     <string name="edge_menu_full">Not added, the menu has <xliff:g id="count" example="20">%1$d</xliff:g> items</string>
     <!-- Option that replaces a command of an edge menu with another. [CHAR LIMIT=NONE]-->

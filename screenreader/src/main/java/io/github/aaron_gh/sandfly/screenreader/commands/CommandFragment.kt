@@ -17,29 +17,38 @@
 package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputFilter
 import android.text.InputType
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.ViewCompat
 import androidx.preference.EditTextPreference
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCellAssigner
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
 import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
 import io.github.aaron_gh.sandfly.screenreader.preference.base.KeyboardShortcutDialogPreference
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
- * One command: Run command, its item in the SandFly menu, and the gestures, Quick Tasks gestures,
+ * One command: Run command, its item in the SandFly menu, Add to edge menu, and the gestures, Quick Tasks gestures,
  * arrow keys and keyboard shortcut that run it, to change or add to.
  */
 class CommandFragment : SandFlyBaseFragment() {
@@ -63,8 +72,11 @@ class CommandFragment : SandFlyBaseFragment() {
     @StringRes val add: Int,
     @StringRes val choose: Int,
     @StringRes val remove: Int,
-    val slots: List<CommandBindings.GestureSlot>,
-  )
+    /** The gestures or keys, by the title of their group; null for no title. */
+    val groups: List<Pair<String?, List<CommandBindings.GestureSlot>>>,
+  ) {
+    val slots: List<CommandBindings.GestureSlot> = groups.flatMap { it.second }
+  }
 
   private var sections: List<Section> = emptyList()
 
@@ -75,12 +87,15 @@ class CommandFragment : SandFlyBaseFragment() {
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     preferenceManager.setStorageDeviceProtected()
-    val gestures = readGestures(this)
-    // From the same Gestures screen, which readGestures has read.
+    val gestures = CommandBindings.groupsOf(readGestureCategories(this))
+    // From the same Gestures screen, which readGestureCategories has read.
     val quickTasks =
-      CommandBindings.quickTaskSlots(
-        CommandBindings.quickTaskCategories(requireContext(), preferenceScreen)
-      )
+      CommandBindings.groupsOf(
+          CommandBindings.quickTaskCategories(requireContext(), preferenceScreen)
+        )
+        .map { (title, slots) ->
+          title to slots.map { CommandBindings.QuickTaskSlot(it.baseKey, it.name) }
+        }
     sections =
       listOfNotNull(
         Section(
@@ -110,7 +125,7 @@ class CommandFragment : SandFlyBaseFragment() {
           R.string.command_add_arrow_keys,
           R.string.command_choose_arrow_keys,
           R.string.command_remove_arrow_keys,
-          CommandBindings.arrowKeys(requireContext()),
+          listOf(null to CommandBindings.arrowKeys(requireContext())),
         )
           .takeIf { ArrowKeyNav.isAvailable(requireContext()) },
       )
@@ -136,6 +151,7 @@ class CommandFragment : SandFlyBaseFragment() {
 
     addRun(command)
     addSandflyMenu(command)
+    if (EdgeMenus.areSupported()) addEdgeMenu(command)
     ButtonCommands.kindOf(context, command.value)?.let { addButtonWords(it) }
     for (section in sections) {
       addSection(section, command)
@@ -204,7 +220,7 @@ class CommandFragment : SandFlyBaseFragment() {
         isIconSpaceReserved = false
         title = getString(section.add)
         setOnPreferenceClickListener {
-          chooseGesture(command, section.slots, section.choose)
+          chooseGesture(command, section.groups, section.choose)
           true
         }
       }
@@ -277,6 +293,33 @@ class CommandFragment : SandFlyBaseFragment() {
             ),
             context,
           )
+          true
+        }
+      }
+    )
+  }
+
+  /** Adds Add to edge menu, which asks for the edge or submenu and adds [command] to its end. */
+  private fun addEdgeMenu(command: Commands.Command) {
+    val context = requireContext()
+    preferenceScreen.addPreference(
+      AccessibilitySuitePreference(context).apply {
+        key = "pref_command_edge_menu"
+        isPersistent = false
+        isIconSpaceReserved = false
+        title = getString(R.string.command_add_to_edge_menu)
+        setOnPreferenceClickListener {
+          val lists = EdgeMenus.lists(context, prefs, getString(R.string.shortcut_value_unassigned))
+          AlertDialog.Builder(context)
+            .setTitle(R.string.command_add_to_edge_menu)
+            .setItems(lists.map { SettingsSearch.path(it.second) }.toTypedArray()) { _, which ->
+              PreferencesActivityUtils.announceText(
+                addToEdgeMenu(context, prefs, lists[which].first, command),
+                context,
+              )
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
           true
         }
       }
@@ -461,25 +504,28 @@ class CommandFragment : SandFlyBaseFragment() {
 
   private fun chooseGesture(
     command: Commands.Command,
-    gestures: List<CommandBindings.GestureSlot>,
+    groups: List<Pair<String?, List<CommandBindings.GestureSlot>>>,
     @StringRes chooseTitle: Int,
   ) {
     val context = requireContext()
     val unassigned = getString(R.string.shortcut_value_unassigned)
-    val choices = gestures.filter { it.value(context, prefs) != command.value }
-    val names =
-      choices.map { gesture ->
+    val rows = ArrayList<GestureRow>()
+    for ((title, slots) in groups) {
+      val choices = slots.filter { it.value(context, prefs) != command.value }
+      if (choices.isEmpty()) continue
+      title?.let { rows += GestureRow(it, null) }
+      for (gesture in choices) {
         val current = gesture.value(context, prefs)
-        if (current == unassigned) {
-          gesture.name
-        } else {
-          "${gesture.name}: ${Commands.label(context, current) ?: current}"
-        }
+        val text =
+          if (current == unassigned) gesture.name
+          else "${gesture.name}: ${Commands.label(context, current) ?: current}"
+        rows += GestureRow(text, gesture)
       }
+    }
     AlertDialog.Builder(context)
       .setTitle(chooseTitle)
-      .setItems(names.toTypedArray()) { _, which ->
-        val gesture = choices[which]
+      .setAdapter(GestureAdapter(context, rows)) { _, which ->
+        val gesture = rows[which].gesture ?: return@setAdapter
         val current = gesture.value(context, prefs)
         if (current == unassigned) {
           assign(gesture, command.value)
@@ -489,6 +535,37 @@ class CommandFragment : SandFlyBaseFragment() {
       }
       .setNegativeButton(android.R.string.cancel, null)
       .show()
+  }
+
+  /** A gesture in the list of gestures to assign, or the heading of a group of them for null. */
+  private class GestureRow(val text: CharSequence, val gesture: CommandBindings.GestureSlot?)
+
+  private class GestureAdapter(context: Context, private val rows: List<GestureRow>) :
+    ArrayAdapter<GestureRow>(context, 0, rows) {
+    private val inflater = LayoutInflater.from(context)
+
+    override fun getViewTypeCount(): Int = 2
+
+    override fun getItemViewType(position: Int): Int = if (rows[position].gesture == null) 1 else 0
+
+    override fun areAllItemsEnabled(): Boolean = false
+
+    override fun isEnabled(position: Int): Boolean = rows[position].gesture != null
+
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+      val row = rows[position]
+      val view =
+        convertView
+          ?: if (row.gesture == null) {
+            inflater.inflate(R.layout.list_item_category, parent, false).also {
+              ViewCompat.setAccessibilityHeading(it, true)
+            }
+          } else {
+            inflater.inflate(android.R.layout.simple_list_item_1, parent, false)
+          }
+      (view as TextView).text = row.text
+      return view
+    }
   }
 
   private fun confirmReplace(

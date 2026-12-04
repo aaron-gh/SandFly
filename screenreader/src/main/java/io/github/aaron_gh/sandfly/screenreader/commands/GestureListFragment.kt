@@ -30,7 +30,6 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
-import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 import io.github.aaron_gh.sandfly.utils.SettingsUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
@@ -60,7 +59,13 @@ class GestureListFragment : NotificationCodeFragment(R.string.title_pref_categor
         SwipesBeforeLift.isOnByDefault(context)
       }
     // Read from the Gestures screen, which the screen built in code then replaces.
-    sections = sections(context, prefs, readGestureCategories(this, swipesBeforeLift), emptyList())
+    sections =
+      CommandBindings.groupsOf(readGestureCategories(this, swipesBeforeLift)).map { (title, slots) ->
+        GestureList.Section(
+          title,
+          slots.map { GestureList.Gesture(it.baseKey, it.name, it.value(context, prefs)) },
+        )
+      }
     super.onCreatePreferences(savedInstanceState, rootKey)
   }
 
@@ -116,28 +121,6 @@ class GestureListFragment : NotificationCodeFragment(R.string.title_pref_categor
 
   companion object {
     const val ARG_PACKAGE = "package"
-
-    /**
-     * The gestures of [categories] and the categories inside them, with the commands the Gestures
-     * screen gives them; each category inside another is titled with the path to it.
-     */
-    private fun sections(
-      context: Context,
-      prefs: SharedPreferences,
-      categories: List<CommandBindings.GestureCategory>,
-      path: List<CharSequence>,
-    ): List<GestureList.Section> =
-      categories.flatMap { category ->
-        val titles = path + listOfNotNull(category.title)
-        val gestures =
-          category.gestures.map {
-            GestureList.Gesture(it.baseKey, it.name, it.value(context, prefs))
-          }
-        val own =
-          if (gestures.isEmpty()) emptyList()
-          else listOf(GestureList.Section(SettingsSearch.path(titles), gestures))
-        own + sections(context, prefs, category.subcategories, titles)
-      }
 
     /** The gestures of the gesture profile in use, or null for Default. */
     private fun activeProfile(prefs: SharedPreferences): Map<String, String>? {

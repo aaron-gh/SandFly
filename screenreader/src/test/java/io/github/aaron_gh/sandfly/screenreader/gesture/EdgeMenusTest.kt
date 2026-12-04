@@ -66,6 +66,19 @@ class EdgeMenusTest {
   }
 
   @Test
+  fun submenusAreListedAfterTheMenuThatHoldsThem() {
+    prefs.edit().clear().commit()
+    val context = RuntimeEnvironment.getApplication()
+    val left = EdgeMenus.listName(MenuEdge.LEFT)
+    val media = EdgeMenus.addSubmenu(prefs, left, "Media", "UNASSIGNED")!!
+    EdgeMenus.addSubmenu(prefs, EdgeMenus.submenuList(media), "Radio", "UNASSIGNED")
+    val names = EdgeMenus.lists(context, prefs, "UNASSIGNED").map { it.second }
+    assertEquals(listOf("Left edge menu", "Media", "Radio"), names[2])
+    assertEquals(listOf("Left edge menu", "Media"), names[1])
+    assertEquals(MenuEdge.entries.size + 2, names.size)
+  }
+
+  @Test
   fun shorterMenuRemovesTheLaterPositions() {
     prefs.edit().clear().commit()
     EdgeMenus.setItems(prefs, MenuEdge.LEFT, (1..20).map { "COMMAND_$it" })
