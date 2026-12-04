@@ -131,7 +131,7 @@ internal class ContinuousRecognition(
         RecognizerIntent.EXTRA_SEGMENTED_SESSION,
         RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS,
       )
-      if (service == DictationSettings.GOOGLE_SERVICE) {
+      if (DictationSettings.usesGoogleService(context, service)) {
         intent.putExtra(
           RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS,
           GOOGLE_SESSION_MS,

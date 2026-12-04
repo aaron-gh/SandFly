@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.util.Base64
 import android.util.Base64OutputStream
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPerformer
 import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
 import java.io.ByteArrayOutputStream
 import java.io.FilterOutputStream
@@ -26,6 +27,7 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.ConcurrentHashMap
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -44,6 +46,9 @@ internal object DictationRequests {
   private const val READ_TIMEOUT_MS = 120_000
   private const val MAX_ANSWER_BYTES = 1024 * 1024
   private const val AUDIO_PLACEHOLDER = "<audio>"
+
+  /** Models that rejected the thinking setting, and are asked without one from then on. */
+  private val modelsWithoutThinkingSetting: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
   /**
    * The text spoken in [wav], in smart mode: without filler words, with self-corrections resolved,
@@ -101,9 +106,19 @@ internal object DictationRequests {
     }
   }
 
-  /** Asks Gemini [model] for an answer to [prompt]. */
+  /**
+   * Asks Gemini [model] for an answer to [prompt], thinking as little as it can, which is most of the
+   * time a thinking model takes. A model that rejects that setting is asked without it. Throws
+   * [java.net.SocketTimeoutException] when there is no answer in [timeoutMs].
+   */
   @Throws(IOException::class)
-  fun askGemini(apiKey: String, model: String, prompt: String, base: String = GEMINI_URL): String {
+  fun askGemini(
+    apiKey: String,
+    model: String,
+    prompt: String,
+    timeoutMs: Int = READ_TIMEOUT_MS,
+    base: String = GEMINI_URL,
+  ): String {
     val body =
       JSONObject()
         .put(
@@ -115,7 +130,18 @@ internal object DictationRequests {
                 .put("parts", JSONArray().put(JSONObject().put("text", prompt)))
             ),
         )
-    val answer = post("$base$model:generateContent", mapOf(API_KEY_HEADER to apiKey), body)
+    val url = "$base$model:generateContent"
+    val headers = mapOf(API_KEY_HEADER to apiKey)
+    val fast =
+      if (model in modelsWithoutThinkingSetting) body
+      else GeminiRestRequestPerformer.withLeastThinking(body, model)
+    val answer =
+      try {
+        post(url, headers, fast, timeoutMs)
+      } catch (e: HttpException) {
+        if (e.code != HttpURLConnection.HTTP_BAD_REQUEST || fast === body) throw e
+        post(url, headers, body, timeoutMs).also { modelsWithoutThinkingSetting.add(model) }
+      }
     return try {
       val parts =
         answer.getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts")
@@ -178,9 +204,14 @@ internal object DictationRequests {
   }
 
   @Throws(IOException::class)
-  private fun post(url: String, headers: Map<String, String>, body: JSONObject): JSONObject {
+  private fun post(
+    url: String,
+    headers: Map<String, String>,
+    body: JSONObject,
+    timeoutMs: Int = READ_TIMEOUT_MS,
+  ): JSONObject {
     val bytes = body.toString().toByteArray(Charsets.UTF_8)
-    return post(url, headers, bytes.size.toLong()) { it.write(bytes) }
+    return post(url, headers, bytes.size.toLong(), timeoutMs) { it.write(bytes) }
   }
 
   @Throws(IOException::class)
@@ -188,20 +219,22 @@ internal object DictationRequests {
     url: String,
     headers: Map<String, String>,
     length: Long,
+    timeoutMs: Int = READ_TIMEOUT_MS,
     writeBody: (OutputStream) -> Unit,
-  ): JSONObject = NetworkForeground.run { postNow(url, headers, length, writeBody) }
+  ): JSONObject = NetworkForeground.run { postNow(url, headers, length, timeoutMs, writeBody) }
 
   @Throws(IOException::class)
   private fun postNow(
     url: String,
     headers: Map<String, String>,
     length: Long,
+    timeoutMs: Int,
     writeBody: (OutputStream) -> Unit,
   ): JSONObject {
     val connection = URL(url).openConnection() as HttpURLConnection
     try {
-      connection.connectTimeout = CONNECT_TIMEOUT_MS
-      connection.readTimeout = READ_TIMEOUT_MS
+      connection.connectTimeout = minOf(CONNECT_TIMEOUT_MS, timeoutMs)
+      connection.readTimeout = timeoutMs
       connection.requestMethod = "POST"
       connection.doOutput = true
       connection.setFixedLengthStreamingMode(length)

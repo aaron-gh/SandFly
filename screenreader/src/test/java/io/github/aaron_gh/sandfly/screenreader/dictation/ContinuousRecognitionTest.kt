@@ -18,7 +18,10 @@ package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.content.ComponentName
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
+import android.provider.Settings
+import android.speech.RecognitionService
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import java.time.Duration
@@ -119,6 +122,23 @@ class ContinuousRecognitionTest {
     assertEquals(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, length)
     // Google's recognizer reads an int of at most five minutes.
     assertEquals(5 * 60_000, intent.getIntExtra(length, 0))
+  }
+
+  @Test
+  fun google_getsASessionItAcceptsAsTheServiceChosenInAndroid() {
+    val length = RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS
+    val resolver = RuntimeEnvironment.getApplication().contentResolver
+    val packages = shadowOf(RuntimeEnvironment.getApplication().packageManager)
+    packages.addServiceIfNotPresent(DictationSettings.GOOGLE_SERVICE)
+    packages.addIntentFilterForService(
+      DictationSettings.GOOGLE_SERVICE,
+      IntentFilter(RecognitionService.SERVICE_INTERFACE),
+    )
+    val chosen = "voice_recognition_service"
+    Settings.Secure.putString(resolver, chosen, DictationSettings.GOOGLE_SERVICE.flattenToString())
+    assertEquals(5 * 60_000, startIntent(null).getIntExtra(length, 0))
+    Settings.Secure.putString(resolver, chosen, "com.example/.Recognizer")
+    assertEquals(0, startIntent(null).getIntExtra(length, 0))
   }
 
   @Test

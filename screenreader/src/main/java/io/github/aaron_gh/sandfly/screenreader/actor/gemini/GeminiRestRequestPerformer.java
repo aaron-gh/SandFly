@@ -332,7 +332,7 @@ public class GeminiRestRequestPerformer {
    * takes a thinking budget, which 0 turns off; Gemini 3 and later, and the -latest names, take a
    * thinking level, whose least is minimal.
    */
-  static JSONObject withLeastThinking(JSONObject postData, String model) throws JSONException {
+  public static JSONObject withLeastThinking(JSONObject postData, String model) throws JSONException {
     JSONObject thinkingConfig;
     if (model.startsWith("gemini-2.5")) {
       thinkingConfig = new JSONObject().put("thinkingBudget", 0);
