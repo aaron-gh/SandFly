@@ -51,6 +51,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.IOException
+import java.net.SocketTimeoutException
 import java.util.Locale
 import java.util.concurrent.Executors
 
@@ -702,14 +703,17 @@ class AiDictation(
     if (provider == AiProvider.GEMINI) {
       val key = GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
       var failure: IOException? = null
-      // The next model is asked when one is busy, as for descriptions.
+      // The next model is asked when one is busy or slow, as for descriptions.
       for (model in GeminiModel.chain(prefs)) {
         try {
-          return DictationRequests.askGemini(key, model, prompt)
+          return DictationRequests.askGemini(key, model, prompt, GEMINI_TIMEOUT_MS)
         } catch (e: DictationRequests.HttpException) {
           if (e.code != HTTP_TOO_MANY_REQUESTS && e.code != HTTP_UNAVAILABLE) throw e
           failure = e
+        } catch (e: SocketTimeoutException) {
+          failure = e
         }
+        LogUtils.w(TAG, "%s gave no correction: %s", model, failure)
       }
       throw failure ?: IOException("No Gemini model")
     }
@@ -874,6 +878,8 @@ class AiDictation(
     private const val CONTEXT_CHARACTERS = 300
     /** The recognized text is typed when the correction takes longer than this. */
     private const val CORRECTION_TIMEOUT_MS = 20_000L
+    /** How long each Gemini model gets, so that the next can answer before the correction times out. */
+    private const val GEMINI_TIMEOUT_MS = 10_000
     /** A model on the phone is slower than one in the cloud. */
     private const val DEVICE_CORRECTION_TIMEOUT_MS = 60_000L
     private const val SPEECH_DELAY_MS = 100
@@ -927,12 +933,15 @@ class AiDictation(
 
     /**
      * Whether [answer] is a correction of [heard], not something else, such as an answer to it or
-     * an explanation, which would be much longer.
+     * an explanation, which would be much longer. A spoken list has a line for each item, so the
+     * answer can have as many lines as [heard] has words.
      */
     fun isCorrection(heard: String, answer: String): Boolean =
       answer.isNotEmpty() &&
         answer.length <= heard.length * 2 + 40 &&
-        answer.lines().size <= heard.lines().size * 2 + 1
+        answer.lines().count { it.isNotBlank() } <= maxOf(3, heard.trim().split(WHITESPACE).size)
+
+    private val WHITESPACE = Regex("\\s+")
 
     /**
      * Asks for the cleanup that Gboard's Rambler does on Google's servers: filler words and false

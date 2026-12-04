@@ -45,6 +45,19 @@ class AiDictationTest {
   }
 
   @Test
+  fun aSpokenListIsACorrection() {
+    val heard = "buy milk eggs bread butter and cheese"
+    assertTrue(AiDictation.isCorrection(heard, "Buy:\n- milk\n- eggs\n- bread\n- butter\n- cheese"))
+  }
+
+  @Test
+  fun anExplanationIsNotACorrection() {
+    assertTrue(!AiDictation.isCorrection("see you", ""))
+    assertTrue(!AiDictation.isCorrection("see you", "Sure.\nHere\nit is:\nSee you."))
+    assertTrue(!AiDictation.isCorrection("see you", "The text was already correct. ".repeat(3)))
+  }
+
+  @Test
   fun promptHasTheRecognizedSpeechAndRecentContext() {
     val before = "x".repeat(1000) + "Dear Sam,"
     val prompt = AiDictation.prompt(before, "thanks for the help")

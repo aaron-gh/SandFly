@@ -186,6 +186,33 @@ class DictationTest {
       val answer = DictationRequests.askGemini("key", "gemini-x", "fix it", base = "${it.address}/models/")
       assertEquals("Hello, Sam.", answer)
       assertEquals("/models/gemini-x:generateContent", it.path)
+      val config = JSONObject(it.body).getJSONObject("generationConfig").getJSONObject("thinkingConfig")
+      assertEquals("minimal", config.getString("thinkingLevel"))
+    }
+  }
+
+  @Test
+  fun geminiCorrectionIsAskedAgainWithoutTheThinkingSettingWhenItIsRejected() {
+    val bodies = mutableListOf<String>()
+    val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+    server.createContext("/") { exchange ->
+      val body = exchange.requestBody.readBytes().toString(Charsets.UTF_8)
+      bodies += body
+      val rejected = body.contains("thinkingConfig")
+      val bytes = """{"candidates":[{"content":{"parts":[{"text":"Hello."}]}}]}""".toByteArray()
+      exchange.sendResponseHeaders(if (rejected) 400 else 200, bytes.size.toLong())
+      exchange.responseBody.use { it.write(bytes) }
+    }
+    server.start()
+    try {
+      val base = "http://127.0.0.1:${server.address.port}/models/"
+      repeat(2) {
+        assertEquals("Hello.", DictationRequests.askGemini("key", "gemini-old", "fix it", base = base))
+      }
+      // The second request isn't sent with the setting first.
+      assertEquals(3, bodies.size)
+    } finally {
+      server.stop(0)
     }
   }
 }
