@@ -144,6 +144,12 @@
     <string name="script_permission_events">See all activity in every app, including typing</string>
     <!-- What the dialogs permission lets a script do. [CHAR LIMIT=NONE] -->
     <string name="script_permission_dialogs">Show dialogs over any app</string>
+    <!-- What the files permission lets a script do. Shared storage has folders such as Documents and Download. [CHAR LIMIT=NONE] -->
+    <string name="script_permission_files">Read, change and delete files in shared storage</string>
+    <!-- Message of a dialog titled with the name of a script, with an Open settings button. "All files access" is the name of a permission in Android's settings. [CHAR LIMIT=NONE] -->
+    <string name="script_files_access">This script needs All files access for SandFly.</string>
+    <!-- Added to the message above. Lists the other scripts that get All files access too. [CHAR LIMIT=NONE] -->
+    <string name="script_files_access_java">Scripts that run Java code also get this access: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
     <!-- What the java permission lets a script do: call any Java code in SandFly, which no other permission limits. [CHAR LIMIT=NONE] -->
     <string name="script_permission_java">Run Java code with all of SandFly\'s access, in every app</string>
     <!-- Title of a dialog a script shows, so that it is clear the dialog is the script's and not the app's or the system's. [CHAR LIMIT=NONE] -->

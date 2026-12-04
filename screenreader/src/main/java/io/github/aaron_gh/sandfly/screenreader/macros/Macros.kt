@@ -254,6 +254,28 @@ object Macros {
       out.toString().take(MAX_TEXT)
     }
 
+  /** The values every run has, which [MacroRunner] fills in as {key}. */
+  enum class RunValue(val key: String, @StringRes val title: Int) {
+    ITEM("item", R.string.macro_test_focused),
+    CLIPBOARD("clipboard", R.string.macro_value_clipboard),
+    TIME("time", R.string.notification_summary_time_title),
+    DATE("date", R.string.status_item_date),
+    BATTERY("battery", R.string.title_pref_battery_level_interval),
+  }
+
+  /** A device control [DeviceActions.CONTROLS] names is the value with this before its name. */
+  const val DEVICE_VALUE_PREFIX = "device."
+
+  /**
+   * The names of the values that steps keep and [macro] can use, by name: those of its own steps,
+   * those of the user's other macros when it is one of them, and those kept by earlier runs.
+   */
+  fun valueNames(prefs: SharedPreferences, macro: Macro): List<String> {
+    val macros = if (isExternal(macro.id)) listOf(macro) else read(prefs) + macro
+    val set = macros.flatMap { it.steps }.filterIsInstance<Do>().filter { it.kind.setsValue }.map { it.name }
+    return (set + values(prefs, valueScope(macro.id)).keys).distinct().sortedBy { it.lowercase() }
+  }
+
   private val VALUE_PATTERN: Pattern = Pattern.compile("\\{([A-Za-z0-9_.\\-]{1,64})\\}")
 
   /** The most values a set of macros keeps, and characters in each. */

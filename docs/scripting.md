@@ -1,6 +1,6 @@
 # Writing SandFly scripts
 
-This document is the reference for the SandFly script API, version 7. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/20-scripts.md) chapter of the SandFly User Guide.
+This document is the reference for the SandFly script API, version 8. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/20-scripts.md) chapter of the SandFly User Guide.
 
 ## Overview
 
@@ -20,14 +20,14 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 *   Use anything its manifest doesn't ask for. The user sees the [permissions](#permissions) before installing, and can turn each one off.
 *   Change SandFly screens, such as SandFly settings. See [SandFly screens](#sandfly-screens).
-*   Read or write files, other than reading the files in its own package. It has no `io`, `os.execute`, `debug` or `package`.
+*   Read or write files, other than reading the files in its own package and, with the `files` permission, text files in [shared storage](#shared-storage). It has no `io`, `os.execute`, `debug` or `package`.
 *   Call Android or Java, unless it has the [`java` permission](#java).
 *   Run for long: each call into a script has 2 seconds. See [Limits](#limits).
 *   Run while SandFly is paused, while **Turn off all scripts** is on, or while the screen is off, unless the user allows it. See [With the screen off](#with-the-screen-off).
 
 ### API versions
 
-This document describes script API version 7. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 7 only add to version 1; nothing a version 1 script uses has changed.
+This document describes script API version 8. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 8 only add to version 1; nothing a version 1 script uses has changed.
 
 ## Write your first script
 
@@ -40,7 +40,7 @@ local manifest = {
   author = 'Your name',
   version = '1',
   minApiVersion = 6,
-  testedApiVersion = 7,
+  testedApiVersion = 8,
   apps = { 'com.android.settings' },
   permissions = { 'speech' },
   commands = {
@@ -162,6 +162,8 @@ Scripts never change SandFly screens, so that **Scripts** in SandFly settings al
 *   Calls that need the `screen`, `actions`, `system` or `dialogs` permission raise an error, as do `sf.commands.run`, `sf.macros.run`, `sf.feedback.mute` and `sf.touch.lock`. These errors don't count toward turning the script off.
 *   `sf.speak` doesn't interrupt, and `sf.speech.stop` does nothing.
 
+[Windows in an activity](#windows-in-an-activity) aren't SandFly screens.
+
 A script can't name SandFly in `apps`. Scripts for all apps stay loaded, so their settings still work. A script with the `java` permission can get past all of this.
 
 ### With the screen off
@@ -201,15 +203,18 @@ A call that needs a permission the script doesn't have raises the error "This sc
 | `notifications` | The `onNotification` hook, which gets the notifications of every app. |
 | `events` | The `onEvent` hook, which gets every accessibility event in every app, including typing. |
 | `dialogs` | `sf.ui`. |
+| `files` | *Version 8.* `sf.files`. See [Shared storage](#shared-storage). |
 | `java` | The `java` module of LuaJava. See [Java](#java). |
 
 These need no permission: sounds, tones and vibration, `sf.speech.isSpeaking`, reading device information, storage, settings, timers, `sf.text`, `sf.readFile`, `require`, `sf.commands.list`, logging, JSON and translations, and `sf.app()` in a script with `apps`.
 
-SandFly marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs` and `java` as permissions to allow only for trusted scripts. SandFly refuses a manifest that has `navigation`, or commands with their own `gesture`, `keys`, `menu` or `control`, without `input`.
+SandFly marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs`, `files` and `java` as permissions to allow only for trusted scripts. SandFly refuses a manifest that has `navigation`, or commands with their own `gesture`, `keys`, `menu` or `control`, without `input`.
 
 ### Java
 
 With the `java` permission, a script gets the [`java` module](https://luajava.iroiro.party/api.html) of LuaJava: `java.import`, `java.new`, `java.proxy` and the rest. It can call any Java class in SandFly, with all the access SandFly has, in every app, and no other permission limits it. Anything `sf` doesn't offer needs this permission, such as saving a screenshot to a file or sharing a file with another app.
+
+This includes shared storage: once the user has allowed All files access for SandFly, for a script with the `files` permission, Java code in every script with the `java` permission can use it too. Before the user allows it, SandFly lists those scripts. A script that uses shared storage asks for `files`, with or without `java`, because SandFly opens the Android setting only for that permission.
 
 ```lua
 local Build = java.import('android.os.Build')
@@ -866,9 +871,32 @@ These need the `dialogs` permission. The title of every dialog and window starts
 
 All but `dialog` and `window` [wait](#waiting). *Version 2:* dialogs and windows open over the ones already open, so a script can call `sf.ui.confirm` from a window and the window stays open under it. Up to 8 are open at once; opening another closes the oldest. They close when the script unloads, such as when its app leaves the screen, so keep what the user typed in [`sf.storage`](#storage).
 
+### Windows in an activity
+
+*Version 8.* A form with `activity = true` opens in an activity of the script, for both `sf.ui.window` and `sf.ui.dialog`. The activity has its own entry in the recent apps, with the name of the script. Links, settings and apps that the script opens cover it, and it can be opened again from the recent apps.
+
+```lua
+-- In a command.
+sf.ui.window({
+  title = 'Links',
+  activity = true,
+  items = {
+    { type = 'button', label = 'Open the web page', onClick = function()
+      sf.system.openUrl('https://example.com')
+    end },
+  },
+})
+```
+
+*   It opens only for something the user does in the script: from a command, from an entry of the Actions menu that the script added, or from a function called by an item of a form. The code can [wait](#waiting) first, up to 60 seconds after the last thing the user did. Elsewhere, such as in hooks and timers, and while the device is locked, the call raises an error. While the activity is in front, the script can open more windows in it from anywhere.
+*   Other dialogs and windows that the script opens while its activity is in front belong to the activity, and are covered with it. While another app is in front, they open over that app.
+*   Back closes the top window, and the activity after the last one. Removing the entry from the recent apps closes all of them. Each window that closes calls its `onClose`.
+*   The windows close when the script unloads: when the screen turns off, unless the script is [kept running](#with-the-screen-off), and when SandFly is paused or turned off. Rotating the device doesn't close them.
+*   A script with `apps` can't use it.
+
 ### Forms
 
-A form is `{ title, items, onClose }`. `items` is a list of 1 to 50 items; `onClose` is called with the values when the form closes. Each item has a `type`, an `id` (unique in the form; `item1`, `item2` and so on if left out), and usually a `label`. Any item can have `enabled = false` or `visible = false`.
+A form is `{ title, items, onClose, activity }`. `items` is a list of 1 to 50 items; `onClose` is called with the values when the form closes; `activity` is described in [Windows in an activity](#windows-in-an-activity). Each item has a `type`, an `id` (unique in the form; `item1`, `item2` and so on if left out), and usually a `label`. Any item can have `enabled = false` or `visible = false`.
 
 | Type | Other fields |
 |---|---|
@@ -1086,6 +1114,24 @@ end)
 *   **`sf.readFile(path)`** *Version 2* gives the text of a file of the package, such as `'data/words.txt'`, up to 1 MB, or `nil` if there is none.
 *   **`json.encode(value)`** and **`json.decode(text)`**, also as `sf.json`, convert between Lua values and JSON text. An empty table is encoded as `[]`, a table with only listed values as a list, and `json.null` stands for `null`. `json.decode` gives `nil` for `null`.
 
+### Shared storage
+
+*Version 8.* `sf.files` reads and changes text files in shared storage, where folders such as Documents and Download are. It needs the `files` permission, and All files access for SandFly in Android settings. Without that access, a call raises an error. If the call comes from a command, an entry of the Actions menu that the script added or an item of a form, SandFly also shows a dialog with **Open settings**, which opens the Android setting. Run the command again after allowing the access.
+
+*   **`sf.files.read(path)`** gives the text of a file, up to 1 MB, or `nil` if there is none.
+*   **`sf.files.write(path, text, options)`** saves text to a file, in place of the text it had, and makes the folders it is in. `options.append = true` adds the text at the end. A file can be up to 1 MB.
+*   **`sf.files.list(path)`** gives the files and folders in a folder, by name: `{ name, folder, size, modified }`, where `folder` is `true` for a folder, `size` is in bytes and `modified` is a time as `os.time()` gives it. It gives `nil` if there is no such folder, and raises an error for more than 2,000 files. Without `path`, it lists the top folder.
+*   **`sf.files.delete(path)`** deletes a file or an empty folder, and gives whether it was deleted.
+
+A path is from the top of shared storage, such as `'Documents/notes.txt'`, or a full path, such as `'/storage/emulated/0/Documents/notes.txt'` or one on a memory card. The `Android` folder, with the files of apps, and everything outside shared storage raise an error.
+
+```lua
+-- In a command.
+sf.files.write('Documents/log.txt', os.date() .. '\n', { append = true })
+```
+
+Shared storage needs Android 11 or later. The Google Play build of SandFly doesn't have it.
+
 ## Gestures
 
 These are the names for `gesture` in commands and `sf.bind`.
@@ -1141,7 +1187,7 @@ SandFly turns a script off after 5 errors in a minute, or after it runs out of t
 *   A manifest can have up to 500 rules, 100 of them with `match`, 50 commands and 20 navigation entries. A rule can have up to 10 actions, an action up to 10 steps, and `read` up to 12 parts.
 *   A script can add 200 rules, have 100 timers, 8 requests, 8 dialogs and windows, and 2 text recognitions at once, and keep 524,288 characters in storage.
 *   Text for speech and dialogs is cut at 20,000 characters, braille text at 1,000, log messages at 4,000, and texts for `sf.text` at 10,000. Keys in `sf.storage` are 1 to 200 characters; keys of settings and ids of commands up to 64.
-*   A `.lua` file is up to 1 MB; a `.zip` file up to 5 MB, 5 MB unpacked, and 200 files. `sf.readFile` and macro files read up to 1 MB.
+*   A `.lua` file is up to 1 MB; a `.zip` file up to 5 MB, 5 MB unpacked, and 200 files. `sf.readFile`, `sf.files` and macro files read up to 1 MB.
 
 ## Publish a script
 

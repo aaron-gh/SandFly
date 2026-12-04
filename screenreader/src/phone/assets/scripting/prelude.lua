@@ -349,6 +349,12 @@ local waiting = {}
 -- touches of an overKeyboard command's own task through the braille keyboard.
 local running_task
 local command_of_task = setmetatable({}, { __mode = 'k' })
+-- The tasks started by something the user did in the script, and those they started.
+local user_tasks = setmetatable({}, { __mode = 'k' })
+
+local function by_user()
+  return running_task ~= nil and user_tasks[running_task] == true
+end
 
 local function raw_resume_checked(co, ...)
   local outer = running_task
@@ -391,12 +397,21 @@ local function step(co, where, ...)
 end
 
 local function spawn(where, fn, ...)
-  return step(guard(co_create(fn)), where, ...)
+  local co = guard(co_create(fn))
+  user_tasks[co] = by_user() or nil
+  return step(co, where, ...)
 end
 
-local function spawn_command(id, fn, ...)
+local function spawn_by_user(where, fn, ...)
+  local co = guard(co_create(fn))
+  user_tasks[co] = true
+  return step(co, where, ...)
+end
+
+local function spawn_command(id, user, fn, ...)
   local co = guard(co_create(fn))
   command_of_task[co] = id
+  user_tasks[co] = user == true or nil
   return step(co, 'command ' .. id, ...)
 end
 
@@ -929,7 +944,7 @@ local function run_command(data)
     return { fallback = true }
   end
   local event = { id = data.id, via = data.via, direction = data.direction, node = node(data.node) }
-  local ok, results = spawn_command(data.id, fn, event)
+  local ok, results = spawn_command(data.id, data.user, fn, event)
   if ok and results and results[2] == false then
     return { fallback = true }
   end
@@ -977,7 +992,7 @@ local function run_action(data)
   local offered = offers[data.offer]
   local run = offered and offered[data.title]
   if run then
-    spawn('action ' .. data.title, run)
+    spawn_by_user('action ' .. data.title, run)
   end
 end
 
@@ -1162,6 +1177,7 @@ local function open_form(spec, full_screen)
   forms[id] = { form = form, by_id = by_id, values = values, on_close = spec.onClose }
   send('ui.dialog', {
     dialog = id, title = text_or_nil(spec.title), items = sent, fullScreen = full_screen == true,
+    activity = spec.activity == true, user = by_user(),
   })
   return form
 end
@@ -1195,12 +1211,12 @@ local function form_event(data)
     submit = { item.onSubmit, data.value, open.form },
   }
   if data.event == 'action' and type(item.onAction) == 'function' and type(data.value) == 'table' then
-    spawn('onAction ' .. data.item, item.onAction, data.value.action, data.value.value, open.form)
+    spawn_by_user('onAction ' .. data.item, item.onAction, data.value.action, data.value.value, open.form)
     return
   end
   local h = handlers_of[data.event]
   if h and type(h[1]) == 'function' then
-    spawn(data.event .. ' ' .. data.item, h[1], unpack(h, 2, 3))
+    spawn_by_user(data.event .. ' ' .. data.item, h[1], unpack(h, 2, 3))
   end
 end
 
@@ -1724,6 +1740,18 @@ local sf = {
     return await(call('translate', { text = tostring(text), from = text_or_nil(opts.from), to = text_or_nil(opts.to) }))
   end,
   readFile = function(path) return call('files.read', { path = tostring(path) }) end,
+  files = {
+    read = function(path) return call('sharedFiles.read', { path = tostring(path), user = by_user() }) end,
+    write = function(path, text, opts)
+      send('sharedFiles.write', {
+        path = tostring(path), text = tostring(text), append = (opts or {}).append == true, user = by_user(),
+      })
+    end,
+    list = function(path)
+      return call('sharedFiles.list', { path = tostring(path or ''), user = by_user() })
+    end,
+    delete = function(path) return call('sharedFiles.delete', { path = tostring(path), user = by_user() }) end,
+  },
   text = {
     edit = function(text, edits) return call('text.edit', { text = tostring(text or ''), edits = edits }) end,
     replace = function(text, pattern, with)

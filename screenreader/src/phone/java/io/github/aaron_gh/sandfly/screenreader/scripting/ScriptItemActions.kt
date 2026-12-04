@@ -132,7 +132,10 @@ class ScriptItemActions(
     return result.optJSONArray("titles").strings().map { title ->
       val chosen = jsonObject("offer" to offer, "title" to title)
       ScriptItemAction(title, title in first) {
-        handler.post { runtime.dispatch("runAction", chosen) }
+        handler.post {
+          runtime.userActed()
+          runtime.dispatch("runAction", chosen)
+        }
       }
     }
   }

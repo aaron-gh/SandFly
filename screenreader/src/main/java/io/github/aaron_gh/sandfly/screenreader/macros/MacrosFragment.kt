@@ -1014,8 +1014,10 @@ class MacroFragment : MacroEditorFragment() {
       getString(R.string.macro_step_type),
       text = step?.text.orEmpty(),
       hint = getString(R.string.macro_text),
+      message = getString(R.string.macro_values_help),
       checkLabels = listOf(getString(R.string.macro_replace_text)),
       checked = listOf(step?.replace == true),
+      insert = insertValue(),
     ) { text, _, checked ->
       if (text.isEmpty()) {
         ""
@@ -1037,7 +1039,13 @@ class MacroFragment : MacroEditorFragment() {
         if (value == null) getString(R.string.macro_number_range, range.first, range.last) else null.also { done(value) }
       }
     fun text(hint: Int, done: (String) -> Unit) =
-      askText(title, text = old?.text.orEmpty(), hint = getString(hint), message = getString(R.string.macro_values_help)) { text, _, _ ->
+      askText(
+        title,
+        text = old?.text.orEmpty(),
+        hint = getString(hint),
+        message = getString(R.string.macro_values_help),
+        insert = insertValue(),
+      ) { text, _, _ ->
         if (text.isBlank()) "" else null.also { done(text.take(Macros.MAX_TEXT)) }
       }
     when (kind) {
@@ -1068,6 +1076,7 @@ class MacroFragment : MacroEditorFragment() {
                   }
                 ),
                 inputType = InputType.TYPE_CLASS_TEXT,
+                insert = insertValue(),
               ) { value, _, _ ->
                 if (value.isBlank()) "" else null.also { then(Macros.Do(kind, value, name)) }
               }
@@ -1093,6 +1102,7 @@ class MacroFragment : MacroEditorFragment() {
           secondHint = getString(R.string.macro_do_label),
           secondText = old?.text.orEmpty(),
           inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL,
+          insert = insertValue(inSecond = true),
         ) { seconds, label, _ ->
           val ms = Macros.parseSeconds(seconds)?.takeIf { it in 1_000L..86_400_000L }
             ?: return@askText getString(R.string.macro_number_range, 1, 86_400)
@@ -1106,6 +1116,7 @@ class MacroFragment : MacroEditorFragment() {
           secondHint = getString(R.string.macro_do_label),
           secondText = old?.text.orEmpty(),
           inputType = InputType.TYPE_CLASS_DATETIME or InputType.TYPE_DATETIME_VARIATION_TIME,
+          insert = insertValue(inSecond = true),
         ) { time, label, _ ->
           val match = Regex("^(\\d{1,2}):(\\d{2})$").find(time.trim())
           val hour = match?.groupValues?.get(1)?.toInt()
@@ -1123,6 +1134,7 @@ class MacroFragment : MacroEditorFragment() {
           secondHint = getString(R.string.macro_text),
           secondText = old?.text.orEmpty(),
           inputType = InputType.TYPE_CLASS_PHONE,
+          insert = insertValue(inSecond = true),
         ) { number, message, _ ->
           if (number.isBlank()) "" else null.also { then(Macros.Do(kind, message, number.trim().take(64))) }
         }
@@ -1149,6 +1161,7 @@ class MacroFragment : MacroEditorFragment() {
           secondHint = getString(R.string.macro_value_name),
           secondText = old?.name.orEmpty(),
           inputType = InputType.TYPE_CLASS_TEXT,
+          insert = insertValue(),
         ) { text, name, _ ->
           when {
             kind != Macros.DoKind.SET_VALUE && text.isBlank() -> ""
@@ -1158,6 +1171,21 @@ class MacroFragment : MacroEditorFragment() {
         }
     }
   }
+
+  /**
+   * Insert value, which lists the values a step's text can have: those that steps keep, then those
+   * every run has.
+   */
+  private fun insertValue(inSecond: Boolean = false): InsertButton =
+    InsertButton(getString(R.string.macro_insert_value), inSecond) { insert ->
+      val own = macro()?.let { Macros.valueNames(prefs, it) }.orEmpty().map { it to it }
+      val controls = DeviceActions.availableControls(requireContext())
+      val shared =
+        Macros.RunValue.entries.map { it.key to getString(it.title) } +
+          controls.map { Macros.DEVICE_VALUE_PREFIX + it to controlTitle(it) }
+      val values = own + shared.map { (key, title) -> key to getString(R.string.macro_do_value, title, "{$key}") }
+      choose(getString(R.string.macro_insert_value), values.map { it.second }) { insert("{${values[it].first}}") }
+    }
 
   /** The title of the device control [name], as the quick settings panel names it. */
   private fun controlTitle(name: String): String =
@@ -1169,6 +1197,7 @@ class MacroFragment : MacroEditorFragment() {
       text = step?.text.orEmpty(),
       hint = getString(R.string.macro_text),
       message = getString(R.string.macro_values_help),
+      insert = insertValue(),
     ) { text, _, _ ->
       if (text.isBlank()) {
         ""

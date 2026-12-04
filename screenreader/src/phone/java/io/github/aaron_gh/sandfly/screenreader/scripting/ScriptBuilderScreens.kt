@@ -315,7 +315,7 @@ class ScriptBuilderFragment : ScriptBuilderBaseFragment() {
       getString(R.string.script_builder_extra_permissions),
       extra.mapNotNull { ScriptPermission.fromKey(it) }.joinToString(", ") { it.key }.ifEmpty { notSet() },
     ) {
-      val permissions = ScriptPermission.entries
+      val permissions = ScriptPermission.available
       val checked = permissions.map { it.key in extra }.toBooleanArray()
       dialog()
         .setTitle(R.string.script_builder_extra_permissions)

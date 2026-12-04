@@ -35,6 +35,7 @@ import io.github.aaron_gh.sandfly.screenreader.translation.Translator
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.ACTIONS
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.CLIPBOARD
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.DIALOGS
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.FILES
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.INPUT
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.JAVA
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.NETWORK
@@ -47,6 +48,7 @@ import java.util.concurrent.Future
 import java.util.concurrent.atomic.AtomicInteger
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptBuilder.objects
 import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
 import io.github.aaron_gh.sandfly.utils.output.OutputMute
 import org.json.JSONArray
 import org.json.JSONObject
@@ -94,6 +96,9 @@ class ScriptRuntime(
   private val watchedProxies = ConcurrentHashMap<Int, Runnable>()
   private val nextWatchedProxy = AtomicInteger(1)
   private var recognizing = 0
+  @Volatile private var askingForFiles = false
+  // Set on the main thread by the answers to dialogs.
+  @Volatile private var lastUserAction = Long.MIN_VALUE / 2
   // When the script's current call runs out of time. The prelude's hook only stops Lua, so host
   // calls that walk the screen stop at this themselves.
   private var deadline = Long.MAX_VALUE
@@ -126,6 +131,18 @@ class ScriptRuntime(
 
   fun notify(hook: String, data: Any?, timeLimitMs: Long = CALL_LIMIT_MS): String? =
     if (hook in hooks) dispatch(hook, data, timeLimitMs) else null
+
+  /** Called when the user runs a command of the script, or uses one of its actions or dialogs. */
+  fun userActed() {
+    lastUserAction = SystemClock.uptimeMillis()
+  }
+
+  /**
+   * Whether the call with [args] comes from something the user did in the script, and not long
+   * ago. The prelude sets `user` in a task that a command, an action or a dialog started.
+   */
+  private fun isByUser(args: JSONObject): Boolean =
+    args.optBoolean("user") && SystemClock.uptimeMillis() - lastUserAction < USER_ACTION_MS
 
   /**
    * Tells the script which app is in front. A script for all apps needs the screen permission for
@@ -442,6 +459,12 @@ class ScriptRuntime(
       apiCheck(file.length() <= MAX_FILE_BYTES) { "readFile reads files up to 1 MB" }
       file.readBytes().decodeToString()
     }
+    on("sharedFiles.read") { sharedFiles(it).read(it.optString("path")) ?: JSONObject.NULL }
+    on("sharedFiles.write") {
+      sharedFiles(it).write(it.optString("path"), it.optString("text"), it.optBoolean("append"))
+    }
+    on("sharedFiles.list") { sharedFiles(it).list(it.optString("path"), ::isOvertime) ?: JSONObject.NULL }
+    on("sharedFiles.delete") { sharedFiles(it).delete(it.optString("path")) }
     on("clock") { SystemClock.uptimeMillis() }
     on("proxy.watch") { watchProxy() }
     on("proxy.done") { finishProxy(it.optInt("id")) }
@@ -569,24 +592,24 @@ class ScriptRuntime(
       val options = args.optJSONArray("options").options()
       apiCheck(options.size in 1..MAX_OPTIONS) { "choose takes 1 to $MAX_OPTIONS options" }
       val selected = args.optString("selected").ifEmpty { null }
-      promise { settle -> dialogs.choose(id, title(args), options, selected) { settle(true, it) } }
+      promise { settle -> dialogs.choose(id, title(args), options, selected) { answered(settle, it) } }
     }
     on("ui.prompt", DIALOGS) { args ->
       val text = args.text("text")
       val hint = args.text("hint")
-      promise { settle -> dialogs.prompt(id, title(args), text, hint) { settle(true, it) } }
+      promise { settle -> dialogs.prompt(id, title(args), text, hint) { answered(settle, it) } }
     }
     on("ui.confirm", DIALOGS) { args ->
       val message = args.text("message")
       val ok = args.text("ok").ifEmpty { null }
       val cancel = args.text("cancel").ifEmpty { null }
       promise { settle ->
-        dialogs.confirm(id, title(args), message, ok, cancel) { settle(true, it) }
+        dialogs.confirm(id, title(args), message, ok, cancel) { answered(settle, it) }
       }
     }
     on("ui.alert", DIALOGS) { args ->
       val message = args.text("message")
-      promise { settle -> dialogs.alert(id, title(args), message) { settle(true, null) } }
+      promise { settle -> dialogs.alert(id, title(args), message) { answered(settle, null) } }
     }
     on("ui.dialog", DIALOGS) { args ->
       val items = args.optJSONArray("items")
@@ -594,9 +617,17 @@ class ScriptRuntime(
         "A dialog has 1 to $MAX_DIALOG_ITEMS items"
       }
       ScriptForm.check(items)
-      dialogs.form(id, args.getInt("dialog"), title(args), items, args.optBoolean("fullScreen")) {
-        event ->
+      val emit = { event: JSONObject ->
+        // The script can close a form itself.
+        if (event.optString("event") != "close") userActed()
         handler.post { dispatch("dialogEvent", event) }
+        Unit
+      }
+      if (args.optBoolean("activity")) {
+        checkActivity(args)
+        dialogs.activityForm(id, script.manifest.name, args.getInt("dialog"), title(args), items, emit)
+      } else {
+        dialogs.form(id, args.getInt("dialog"), title(args), items, args.optBoolean("fullScreen"), emit)
       }
     }
     on("ui.add", DIALOGS) { args ->
@@ -617,6 +648,61 @@ class ScriptRuntime(
     on("ui.close", DIALOGS) { dialogs.close(id, it.getInt("dialog")) }
     on("timer.set") { setTimer(it.getInt("id"), it.optLong("ms", 0L)) }
     on("timer.clear") { timers.remove(it.getInt("id"))?.let(handler::removeCallbacks) }
+  }
+
+  /** Shared storage, for a script that may use it, once the user allowed All files access. */
+  private fun sharedFiles(args: JSONObject): ScriptSharedFiles {
+    ScriptSharedFiles.unavailable()?.let { apiError(it) }
+    requirePermission(FILES)
+    if (!ScriptSharedFiles.isAllowed()) {
+      if (isByUser(args)) askForFiles()
+      apiError("SandFly doesn't have All files access, which the user allows in Android's settings")
+    }
+    return manager.sharedFiles
+  }
+
+  /**
+   * Asks to open All files access in Android's settings. Java code isn't limited by the permissions
+   * of scripts, so the question names the other scripts that get the access with it.
+   */
+  private fun askForFiles() {
+    if (askingForFiles) return
+    askingForFiles = true
+    val service = manager.service
+    val others =
+      store.all()
+        .filter { it.enabled && it.id != id && it.has(JAVA) && !it.has(FILES) }
+        .joinToString(", ") { it.manifest.name }
+    val message =
+      listOfNotNull(
+          service.getString(R.string.script_files_access),
+          others.ifEmpty { null }?.let { service.getString(R.string.script_files_access_java, it) },
+        )
+        .joinToString("\n\n")
+    val open = service.getString(R.string.quick_settings_open_settings)
+    dialogs.confirm(id, script.manifest.name, message, open, null) {
+      askingForFiles = false
+      if (it) ScriptSharedFiles.openSettings(service)
+    }
+  }
+
+  private fun answered(settle: (Boolean, Any?) -> Unit, value: Any?) {
+    userActed()
+    settle(true, value)
+  }
+
+  /**
+   * Refuses to open an activity for anything but what the user did. Android lets an accessibility
+   * service start activities from the background, so it doesn't check this.
+   */
+  private fun checkActivity(args: JSONObject) {
+    // Such a script unloads, and its windows close, when its app leaves the screen.
+    apiCheck(script.manifest.isGlobal) { "A script with apps can't open a window with activity = true" }
+    if (ScriptWindows.front == id) return
+    apiCheck(isByUser(args)) {
+      "A window with activity = true opens only from a command, an action or a dialog that the user uses"
+    }
+    apiCheck(!ScreenMonitor.isDeviceLocked(manager.service)) { "The device is locked" }
   }
 
   // Every dialog starts with the script's name. A dialog is drawn over whatever app is in front,
@@ -865,6 +951,7 @@ class ScriptRuntime(
     private const val MAX_PATTERN = 20
     private const val MAX_VIBRATION_PART_MS = 2000L
     private const val MAX_VIBRATION_MS = 5000L
+    private const val USER_ACTION_MS = 60_000L
     private const val MAX_FETCHES = 8
     private const val MAX_TIMERS = 100
     private const val MAX_WATCHED_PROXIES = 100

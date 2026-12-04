@@ -171,10 +171,11 @@ The permissions are:
 - **Go back or home, open notifications, list and open apps, settings and links, send intents to apps, change the volume, ringer mode and device settings such as Wi-Fi and the flashlight, control media, set timers and alarms, and start calls and messages**
 - **Read and change spoken notifications**
 - **See all activity in every app, including typing**
-- **Show dialogs over any app**
+- **Show dialogs over any app**: a script can also open windows of its own, with the name of the script in the recent apps.
+- **Read, change and delete files in shared storage**: the first time that you use a part of the script that needs it, SandFly asks to open Android settings, where you turn on All files access for SandFly. Scripts that run Java code get this access too, and SandFly lists them. The folders of apps are left out. Needs Android 11 or later; not in the Google Play build.
 - **Run Java code with all of SandFly's access, in every app**: no other permission limits a script with this permission.
 
-Allow the permissions for the internet, the clipboard, passwords, system actions, notifications, all activity, dialogs and Java code only for scripts from people you trust.
+Allow the permissions for the internet, the clipboard, passwords, system actions, notifications, all activity, dialogs, shared storage and Java code only for scripts from people you trust.
 
 #### Script commands {#scripts-commands}
 
@@ -302,7 +303,7 @@ Timed triggers run only while the script runs.
 
 With SandFly Pro, **Build a script with SandFly Pro**, on the **Scripts** screen, writes a script from your description of what it should do. **Change with SandFly Pro**, on the page of a built script and in the script builder, changes a script. SandFly Pro reads the screen in front and tests the script. In its notification, SandFly Pro shows requests to open other screens or to try parts of the script; select **Done** or **Reply** there when you have done so.
 
-The script then opens in the script builder under **Written by SandFly Pro**, with a summary, **Accept**, **Ask for changes** and **Discard**. Until you accept it, the script runs without the internet and Java code permissions. Building a script uses much more of the monthly usage limit of SandFly Pro than other tasks. See [](#pro-scripts).
+The script then opens in the script builder under **Written by SandFly Pro**, with a summary, **Accept**, **Ask for changes** and **Discard**. Until you accept it, the script runs without the internet, shared storage and Java code permissions. Building a script uses much more of the monthly usage limit of SandFly Pro than other tasks. See [](#pro-scripts).
 
 ### Inspect items {#scripts-inspect}
 
