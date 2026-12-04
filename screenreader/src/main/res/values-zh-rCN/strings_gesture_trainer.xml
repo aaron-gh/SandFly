@@ -10,8 +10,8 @@
     <string name="gesture_trainer_group_count"><xliff:g id="group">%1$s</xliff:g>，<xliff:g id="count">%2$d</xliff:g> 个练习</string>
     <string name="gesture_trainer_close">关闭</string>
     <string name="gesture_trainer_no_detection">手势训练器需要 Android 13 或更高版本。</string>
-    <string name="gesture_trainer_left_out_swipes_before_lift">已略过来回手势和折角手势：“<xliff:g id="setting">%1$s</xliff:g>”已开启。</string>
-    <string name="gesture_trainer_left_out_two_finger_swipes">已略过双指滑动：“<xliff:g id="setting">%1$s</xliff:g>”已关闭，因此双指滑动会滚动应用。</string>
+    <string name="gesture_trainer_left_out_swipes_before_lift">已跳过来回手势和折角手势：“<xliff:g id="setting">%1$s</xliff:g>”已开启。</string>
+    <string name="gesture_trainer_left_out_two_finger_swipes">已跳过双指滑动：“<xliff:g id="setting">%1$s</xliff:g>”已关闭，因此双指滑动会滚动应用。</string>
     <string name="gesture_trainer_exercise_heading">练习 <xliff:g id="number">%1$d</xliff:g>/<xliff:g id="count">%2$d</xliff:g>：<xliff:g id="gesture">%3$s</xliff:g></string>
     <string name="gesture_trainer_start">开始</string>
     <string name="gesture_trainer_skip">跳过此练习</string>
@@ -68,15 +68,15 @@
     <string name="gesture_trainer_corner_warning">角落越大，点击角落附近的控件（例如左上角的“返回”）时，越可能改为执行角落手势。</string>
     <string name="gesture_trainer_rating_precise">已识别，精确</string>
     <string name="gesture_trainer_rating_good">已识别，良好</string>
-    <string name="gesture_trainer_rating_borderline">已识别，但接近限值</string>
+    <string name="gesture_trainer_rating_borderline">已识别，但接近极限</string>
     <string name="gesture_trainer_try_recognized">第 <xliff:g id="number">%1$d</xliff:g> 次尝试：<xliff:g id="rating">%2$s</xliff:g>。</string>
     <string name="gesture_trainer_try_nothing">第 <xliff:g id="number">%1$d</xliff:g> 次尝试：未识别。</string>
     <string name="gesture_trainer_try_other">第 <xliff:g id="number">%1$d</xliff:g> 次尝试：识别为<xliff:g id="gesture">%2$s</xliff:g>。</string>
     <string name="gesture_trainer_results_heading"><xliff:g id="gesture">%1$s</xliff:g>：<xliff:g id="tries">%3$d</xliff:g> 次中识别 <xliff:g id="recognized">%2$d</xliff:g> 次</string>
     <string name="gesture_trainer_results_tries">你的尝试</string>
     <string name="gesture_trainer_results_change">需要改变的地方</string>
-    <string name="gesture_trainer_results_close">接近限值</string>
-    <string name="gesture_trainer_results_all_good">所有尝试均在限值内被识别。</string>
+    <string name="gesture_trainer_results_close">接近极限</string>
+    <string name="gesture_trainer_results_all_good">所有尝试均被识别且未接近极限。</string>
     <string name="gesture_trainer_results_settings">可能有帮助的设置</string>
     <string name="gesture_trainer_next">下一个练习</string>
     <string name="gesture_trainer_repeat">重复</string>
@@ -168,7 +168,7 @@
     <string name="gesture_trainer_tip_edge_sideways">从边缘直接向内滑，或直接沿边缘滑，不要斜着滑。</string>
     <string name="gesture_trainer_tip_corner_missed">将手指正好放入角落，同时接触两条边缘。</string>
     <string name="gesture_trainer_tip_corner_tap_slow">触摸角落后更快地抬起。</string>
-    <string name="gesture_trainer_close_to_limit">接近限值：<xliff:g id="finding">%1$s</xliff:g></string>
+    <string name="gesture_trainer_close_to_limit">接近极限：<xliff:g id="finding">%1$s</xliff:g></string>
     <string name="gesture_trainer_advice_start_time">滑动开始得慢。将“<xliff:g id="setting">%1$s</xliff:g>”设得更长可允许更慢的开始。</string>
     <string name="gesture_trainer_advice_tap_time">点击较慢。将“<xliff:g id="setting">%1$s</xliff:g>”设得更长可允许更慢的点击。</string>
     <string name="gesture_trainer_advice_edge_width">滑动起点离边缘太远。将“<xliff:g id="setting">%1$s</xliff:g>”设得更大也会把从边缘附近开始的滑动变为边缘滑动。</string>
@@ -197,7 +197,7 @@
     <string name="gesture_trainer_group_edge_menus">边缘菜单</string>
     <string name="gesture_trainer_group_corners">角落</string>
     <string name="gesture_trainer_group_back_tap">背面点击</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">已略过双指点击后接双指滑动的手势：“<xliff:g id="setting">%1$s</xliff:g>”已关闭。</string>
+    <string name="gesture_trainer_left_out_two_finger_tap_swipes">已跳过双指点击后接双指滑动的手势：“<xliff:g id="setting">%1$s</xliff:g>”已关闭。</string>
     <string name="gesture_trainer_how_swipe_hold">然后不要抬起，让手指保持不动至少 <xliff:g id="hold">%1$d</xliff:g> 毫秒，再抬起。</string>
     <string name="gesture_trainer_half_top">上</string>
     <string name="gesture_trainer_half_bottom">下</string>
@@ -212,8 +212,8 @@
     <string name="gesture_trainer_along_right">右边缘</string>
     <string name="gesture_trainer_along_top">顶部边缘</string>
     <string name="gesture_trainer_along_bottom">底部边缘</string>
-    <string name="gesture_trainer_left_out_along_menu">已略过沿<xliff:g id="edge">%1$s</xliff:g>的滑动：该边缘有边缘菜单，因此沿它滑动会打开菜单，而不是执行手势。</string>
-    <string name="gesture_trainer_left_out_along_scroll">已略过沿<xliff:g id="edge">%1$s</xliff:g>的滑动：该边缘用于滚动，因此沿它滑动会滚动应用，而不是执行手势。</string>
+    <string name="gesture_trainer_left_out_along_menu">已跳过沿<xliff:g id="edge">%1$s</xliff:g>的滑动：该边缘有边缘菜单，因此沿它滑动会打开菜单，而不是执行手势。</string>
+    <string name="gesture_trainer_left_out_along_scroll">已跳过沿<xliff:g id="edge">%1$s</xliff:g>的滑动：该边缘用于滚动，因此沿它滑动会滚动应用，而不是执行手势。</string>
     <string name="gesture_trainer_finding_along_off_edge">手指离边缘太远了。</string>
     <string name="gesture_trainer_tip_along_off_edge">让手指紧贴玻璃的最边缘，沿边缘笔直移动。</string>
     <string name="gesture_trainer_go_back_tap">将背面点击手势执行 <xliff:g id="tries">%1$d</xliff:g> 次。触摸屏幕会使该次尝试失败。</string>
@@ -254,8 +254,8 @@
     <string name="gesture_trainer_group_three_part">三段滑动</string>
     <string name="gesture_trainer_group_two_stroke">两笔滑动</string>
     <string name="gesture_trainer_group_shake">摇晃</string>
-    <string name="gesture_trainer_left_out_three_part_before_lift">已略过三段滑动：“<xliff:g id="setting">%1$s</xliff:g>”已开启。</string>
-    <string name="gesture_trainer_left_out_two_stroke_off">已略过两笔滑动：“<xliff:g id="setting">%1$s</xliff:g>”为“<xliff:g id="value">%2$s</xliff:g>”。</string>
+    <string name="gesture_trainer_left_out_three_part_before_lift">已跳过三段滑动：“<xliff:g id="setting">%1$s</xliff:g>”已开启。</string>
+    <string name="gesture_trainer_left_out_two_stroke_off">已跳过两笔滑动：“<xliff:g id="setting">%1$s</xliff:g>”为“<xliff:g id="value">%2$s</xliff:g>”。</string>
     <string name="gesture_trainer_shake_info">练习期间摇晃不运行任何命令。“<xliff:g id="setting">%1$s</xliff:g>”决定摇晃需要多大力度。</string>
     <string name="gesture_trainer_go_shake">摇晃手机 <xliff:g id="tries">%1$d</xliff:g> 次，每次摇晃后短暂停顿。</string>
     <string name="gesture_trainer_how_shake">握紧手机，快速来回摇晃，就像甩掉一滴水：每个方向至少两次，全部在约三分之二秒内完成。然后保持手机不动。</string>
@@ -287,7 +287,7 @@
     <string name="gesture_trainer_finding_menu_left_line">手指在菜单打开位置上方或下方 <xliff:g id="mm">%1$.0f</xliff:g> 毫米处抬起，而超过 <xliff:g id="limit">%2$.0f</xliff:g> 毫米菜单就会关闭。</string>
     <string name="gesture_trainer_tip_menu_left_line">向内滑动时保持手指在同一高度，并在该处抬起。</string>
     <string name="gesture_trainer_tip_menu_wrong_item_across">每一项从边缘起横跨屏幕都有固定位置，手指在哪一项抬起就选择哪一项。朗读该项时抬起手指。</string>
-    <string name="gesture_trainer_left_out_in_menu">已略过从<xliff:g id="edge">%1$s</xliff:g>向内的滑动：该边缘的菜单横跨屏幕，因此从它向内滑动会打开菜单，而不是执行手势。</string>
+    <string name="gesture_trainer_left_out_in_menu">已跳过从<xliff:g id="edge">%1$s</xliff:g>向内的滑动：该边缘的菜单横跨屏幕，因此从它向内滑动会打开菜单，而不是执行手势。</string>
     <string name="gesture_trainer_statistics">统计信息</string>
     <string name="gesture_trainer_statistics_item"><xliff:g id="fingers">%1$s</xliff:g>。尝试次数：<xliff:g id="tries">%2$d</xliff:g>，已识别：<xliff:g id="recognized">%3$d</xliff:g>。最短：<xliff:g id="shortest">%4$d</xliff:g> 毫秒，中位数：<xliff:g id="median">%5$d</xliff:g> 毫秒，最长：<xliff:g id="longest">%6$d</xliff:g> 毫秒。</string>
     <string name="gesture_trainer_statistics_touches">每次触摸：最短 <xliff:g id="shortest">%1$d</xliff:g> 毫秒，中位数 <xliff:g id="median">%2$d</xliff:g> 毫秒，最长 <xliff:g id="longest">%3$d</xliff:g> 毫秒。</string>
