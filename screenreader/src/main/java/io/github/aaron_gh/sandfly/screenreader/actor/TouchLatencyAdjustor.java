@@ -22,6 +22,7 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency.Late
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
+import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.TouchLatency.LatencyAction;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
@@ -81,6 +82,18 @@ public class TouchLatencyAdjustor {
                 : R.string.pref_touch_explore_time_out_default);
     LogUtils.d(TAG, "Adjust latency value:%s", touchLatency);
 
+    if (action == TYPING_FOCUS_LATENCY_ACTION) {
+      int next = nextTypingFocusDelay(imeUserIntentTimeout, upward);
+      if (next < 0) {
+        return false;
+      }
+      SharedPreferencesUtils.putStringPref(
+          prefs,
+          context.getResources(),
+          R.string.pref_typing_focus_time_out_key,
+          Integer.toString(next));
+      return true;
+    }
     if ((upward && imeUserIntentTimeout >= MAX_LATENCY)
         || (!upward && imeUserIntentTimeout <= MIN_LATENCY)) {
       return false;
@@ -91,12 +104,7 @@ public class TouchLatencyAdjustor {
     } else if (imeUserIntentTimeout < MIN_LATENCY) {
       imeUserIntentTimeout = MIN_LATENCY;
     }
-    if (action == TOUCH_FOCUS_LATENCY_ACTION) {
-      updateFocusDelayPreference(imeUserIntentTimeout);
-    } else {
-      updateTypingFocusDelayPreference(imeUserIntentTimeout);
-    }
-
+    updateFocusDelayPreference(imeUserIntentTimeout);
     return true;
   }
 
@@ -114,17 +122,20 @@ public class TouchLatencyAdjustor {
     }
   }
 
-  private void updateTypingFocusDelayPreference(int timeout) {
+  /**
+   * Returns the choice of Typing focus delay next to {@code current}, the longer or the shorter one,
+   * or -1 if there is none.
+   */
+  @VisibleForTesting
+  static int nextTypingFocusDelay(int current, boolean upward) {
+    int next = -1;
     for (TypingFocusDelayPrefFragment.TypingFocusDelayPref source :
         TypingFocusDelayPrefFragment.TypingFocusDelayPref.values()) {
-      if (timeout == source.getDelay()) {
-        SharedPreferencesUtils.putStringPref(
-            prefs,
-            context.getResources(),
-            R.string.pref_typing_focus_time_out_key,
-            Integer.toString(timeout));
-        break;
+      int delay = source.getDelay();
+      if (upward ? delay > current && next < 0 : delay < current) {
+        next = delay;
       }
     }
+    return next;
   }
 }

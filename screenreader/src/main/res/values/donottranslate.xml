@@ -2661,6 +2661,10 @@
 
   <!-- Touch explore time entries -->
   <string-array name="pref_touch_explore_time_out_entries">
+    <item>@string/value_focus_delay_10ms_no_delay</item>
+    <item>@string/value_focus_delay_25ms</item>
+    <item>@string/value_focus_delay_50ms</item>
+    <item>@string/value_multi_tap_timeout_100ms</item>
     <item>@string/value_touch_explore_time_out_150ms</item>
     <item>@string/value_touch_explore_time_out_200ms</item>
     <item>@string/value_touch_explore_time_out_250ms</item>
@@ -2669,6 +2673,10 @@
 
   <!-- Touch explore time out values -->
   <string-array name="pref_touch_explore_time_out_values">
+    <item>60</item>
+    <item>75</item>
+    <item>100</item>
+    <item>125</item>
     <item>150</item>
     <item>200</item>
     <item>250</item>

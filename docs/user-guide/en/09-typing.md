@@ -56,7 +56,7 @@ Gboard and Pixelboard versions before 18.8 play key feedback only when a key rec
 
 #### Change the typing focus delay {#typing-focus-delay}
 
-**Typing** > **Typing focus delay** sets how soon SandFly reads a key after you touch the keyboard: 0.15, 0.2, 0.25 or 0.3 seconds. The default is 0.3 seconds. A shorter delay reads keys sooner. The setting is available on Android 13 and later.
+**Typing** > **Typing focus delay** sets how soon SandFly reads a key after you touch the keyboard: **No delay (0.01 seconds)**, 0.025, 0.05, 0.1, 0.15, 0.2, 0.25 or 0.3 seconds. The default is 0.3 seconds. A shorter delay reads keys sooner. While a key has focus, a swipe that starts moving after the delay is touch exploration instead, so the shortest delays are for typing without swipes. The setting is available on Android 13 and later.
 
 You can also change the delay while you type with the **Typing focus delay** reading control, in the **Touch** group of **Reading controls**. See [](#commands).
 
