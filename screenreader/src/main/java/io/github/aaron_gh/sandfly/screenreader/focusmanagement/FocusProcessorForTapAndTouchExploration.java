@@ -741,6 +741,9 @@ public class FocusProcessorForTapAndTouchExploration {
    * nothing, as when it leaves Gboard for a part of the screen with nothing to focus.
    */
   public void forgetTouchedNode() {
+    if (longPressedKey != null) {
+      GboardPopupNotes.onKeyboardLeft();
+    }
     postDelayHandler.cancelLongPress();
     postDelayHandler.cancelRefocusTimeout();
     postDelayHandler.cancelHoldToCancel();

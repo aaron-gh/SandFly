@@ -3814,6 +3814,7 @@ public class TouchInteractionMonitor
     Rect paneBounds = new Rect();
     pane.getBoundsInScreen(paneBounds);
     if (paneBounds.width() < windowWidth) {
+      GboardPopupNotes.onPopupFound("pane event");
       openGboardPopup(pane);
       // The character the finger selects is said at once, before the finger moves.
       exploreKeyboardAt(lastFingerX, lastFingerY);
@@ -3846,13 +3847,16 @@ public class TouchInteractionMonitor
         KeyboardExploration.popupOfKey(
             key, lastExploredNode, windowWidth, lastFingerX, lastFingerY);
     if (popup == null) {
+      String ancestors = KeyboardExploration.describeAncestors(key);
       LogUtils.d(
           LOG_TAG,
           "No popup found from Gboard's hover on %s: %s",
           key.getContentDescription(),
-          KeyboardExploration.describeAncestors(key));
+          ancestors);
+      GboardPopupNotes.onNoPopupFound(ancestors);
       return;
     }
+    GboardPopupNotes.onPopupFound("hover");
     LogUtils.d(LOG_TAG, "Gboard's popup found from its hover on %s", key.getContentDescription());
     openGboardPopup(popup);
     lastExploredNode = key;
