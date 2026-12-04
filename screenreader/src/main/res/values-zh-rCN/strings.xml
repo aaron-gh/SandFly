@@ -3570,7 +3570,7 @@
     <string name="clipboard_history_max_entries">最多文本数，1 到 <xliff:g id="max" example="5000">%1$d</xliff:g></string>
     <string name="clipboard_history_days">保留天数</string>
     <string name="clipboard_history_days_unlimited">无限制</string>
-    <string name="title_pref_tap_hold_time">点按并长按的时间</string>
+    <string name="title_pref_tap_hold_time">点击后长按时间</string>
     <string name="title_pref_android_gesture_navigation">使用 Android 导航手势</string>
     <string name="summary_pref_android_gesture_navigation">将从底部、左侧和右侧边缘开始的滑动传给 Android。关闭边缘和角落手势。</string>
     <string name="title_pref_speech_equalizer_output">输出</string>
