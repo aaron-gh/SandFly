@@ -22,6 +22,8 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.util.Printer
+import androidx.annotation.VisibleForTesting
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 
 /**
  * Debug tool that logs the main thread stack while one message blocks it for too long. Filter
@@ -32,21 +34,28 @@ internal class MainThreadStallLogger private constructor(private val watchdog: H
   private val logStack = Runnable { logMainThreadStack() }
   private var dispatchStartMs = 0L
 
+  // Where the main thread was when it had been blocked for the threshold, on the watchdog thread.
+  @Volatile private var stalledAt: Array<StackTraceElement>? = null
+
   override fun println(message: String) {
     if (message.startsWith(">>>>>")) {
       dispatchStartMs = SystemClock.uptimeMillis()
+      stalledAt = null
       watchdog.postDelayed(logStack, STALL_THRESHOLD_MS)
     } else if (message.startsWith("<<<<<")) {
       watchdog.removeCallbacks(logStack)
       val blockedMs = SystemClock.uptimeMillis() - dispatchStartMs
       if (blockedMs >= STALL_THRESHOLD_MS) {
         Log.w(TAG, "Main thread was blocked for $blockedMs ms by $message")
+        ReportNotes.shortStalls.add(stallNote(blockedMs, stalledAt))
       }
     }
   }
 
   private fun logMainThreadStack() {
-    val stack = mainThread.stackTrace.joinToString(separator = "") { "\n  at $it" }
+    val trace = mainThread.stackTrace
+    if (stalledAt == null) stalledAt = trace
+    val stack = trace.joinToString(separator = "") { "\n  at $it" }
     val blockedMs = SystemClock.uptimeMillis() - dispatchStartMs
     Log.w(TAG, "Main thread blocked for $blockedMs ms so far:$stack")
     watchdog.postDelayed(logStack, STALL_THRESHOLD_MS)
@@ -55,6 +64,18 @@ internal class MainThreadStallLogger private constructor(private val watchdog: H
   companion object {
     private const val TAG = "SandFlyStall"
     private const val STALL_THRESHOLD_MS = 100L
+
+    private const val NOTED_FRAMES = 12
+
+    /** A note of a stall of [blockedMs] with the innermost frames of [stack], on one line. */
+    @VisibleForTesting
+    fun stallNote(blockedMs: Long, stack: Array<StackTraceElement>?): String =
+      "Blocked for $blockedMs ms" +
+        if (stack == null) ""
+        else
+          stack.take(NOTED_FRAMES).joinToString(separator = " < ", prefix = ": ") {
+            "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}"
+          }
 
     private var installed: MainThreadStallLogger? = null
 

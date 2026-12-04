@@ -383,10 +383,10 @@ object ProblemReportSender {
    * which the log doesn't reach back to, how its last processes ended, the accessibility services
    * turned on, the last volume key and Enter key events, focus returns after Back, activations of
    * the focused item, macro Actions condition checks, speech that apps caused by themselves, audio
-   * changes, typing from Gboard's popup, passthrough region changes, send button presses,
-   * screen-off speech, keys pressed in keyboard shortcut dialogs and gesture trainer tries, then the
-   * last gesture lines, and then the ends of the logs of SandFly's other processes, such as the one
-   * that runs on-device AI.
+   * changes, typing from Gboard's popup, passthrough region changes, edge menu touches, short main
+   * thread stalls, send button presses, screen-off speech, keys pressed in keyboard shortcut dialogs
+   * and gesture trainer tries, then the last gesture lines, and then the ends of the logs of
+   * SandFly's other processes, such as the one that runs on-device AI.
    */
   @WorkerThread
   private fun logWithCrash(context: Context, snapshot: LogcatSnapshot?): String? {
@@ -404,6 +404,8 @@ object ProblemReportSender {
     val audio = ReportNotes.audio.read()
     val gboardPopup = ReportNotes.gboardPopup.read()
     val passthrough = ReportNotes.passthrough.read()
+    val edgeMenu = ReportNotes.edgeMenu.read()
+    val shortStalls = ReportNotes.shortStalls.read()
     val sendButton = ReportNotes.sendButton.read()
     val screenOff = ReportNotes.screenOff.read()
     val shortcutDialog = ReportNotes.shortcutDialog.read()
@@ -427,6 +429,8 @@ object ProblemReportSender {
         "Audio log" to audio,
         "Gboard popup log" to gboardPopup,
         "Passthrough region log" to passthrough,
+        "Edge menu log" to edgeMenu,
+        "Short main thread stalls" to shortStalls,
         "Send button log" to sendButton,
         "Screen off log" to screenOff,
         "Keyboard shortcut dialog log" to shortcutDialog,

@@ -143,6 +143,18 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     @JvmField val passthrough = ReportNotes(MAX_ENTRIES)
 
     /**
+     * Each touch at an edge with an edge menu: whether the menu was used, and whether the touch
+     * ended on an item. Touches that don't reach SandFly leave no note.
+     */
+    @JvmField val edgeMenu = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * Each time one message blocked the main thread for 100 ms or more, and what it was doing then,
+     * as the log itself often doesn't reach back to it. Only while debug logging is on.
+     */
+    @JvmField val shortStalls = ReportNotes(MAX_ENTRIES)
+
+    /**
      * Each press of the send button next to a field by the braille keyboard's submit gesture, and
      * what the field's window had when there was none.
      */
