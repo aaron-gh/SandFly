@@ -39,7 +39,6 @@
   <string name="punctuation_most">ज़्यादातर</string>
   <string name="punctuation_some">कुछ को सुनें</string>
   <string name="title_pref_count_repeated_symbols">बार-बार आने वाले प्रतीकों की संख्या सुनें</string>
-  <string name="summary_pref_count_repeated_symbols">कोई सिंबल लगातार चार या ज़्यादा बार आने पर बोलें कि वह कितनी बार आया</string>
   <string name="learn_more">ज़्यादा जानें</string>
   <string name="title_pref_capital_letters">अंग्रेज़ी के बड़े अक्षर</string>
   <string name="capital_letters_nothing">कुछ न करें</string>

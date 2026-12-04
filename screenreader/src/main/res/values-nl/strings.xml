@@ -39,7 +39,6 @@
   <string name="punctuation_most">De meeste</string>
   <string name="punctuation_some">Sommige</string>
   <string name="title_pref_count_repeated_symbols">Aantal herhaalde symbolen</string>
-  <string name="summary_pref_count_repeated_symbols">Zeggen hoe vaak een symbool wordt herhaald als het vier of meer keer wordt herhaald</string>
   <string name="learn_more">Meer informatie</string>
   <string name="title_pref_capital_letters">Hoofdletters</string>
   <string name="capital_letters_nothing">Niets doen</string>

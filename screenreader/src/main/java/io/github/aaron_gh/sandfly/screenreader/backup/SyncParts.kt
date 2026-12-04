@@ -24,6 +24,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelBackup
@@ -384,7 +385,10 @@ object SyncParts {
       // and in the parts split off from them, such as gestures in apps and keymaps.
       val prefs = SharedPreferencesUtils.getSharedPreferences(context)
       RemovedCommands.migrate(prefs, force = true)
-      if (part == Part.SETTINGS) ScreenAnnouncementSettings.migrateBattery(prefs)
+      if (part == Part.SETTINGS) {
+        ScreenAnnouncementSettings.migrateBattery(prefs)
+        RepeatedSymbols.migrate(prefs)
+      }
     }
   }
 

@@ -39,7 +39,6 @@
   <string name="punctuation_most">Көбі</string>
   <string name="punctuation_some">Кейбірі</string>
   <string name="title_pref_count_repeated_symbols">Қайталанатын таңбаларды санау</string>
-  <string name="summary_pref_count_repeated_symbols">Таңба 4 немесе одан көп рет қайталанғанда, қанша рет қайталанатынын айту</string>
   <string name="learn_more">Толық ақпарат</string>
   <string name="title_pref_capital_letters">Бас әріптер</string>
   <string name="capital_letters_nothing">Ештеңе істемеу</string>

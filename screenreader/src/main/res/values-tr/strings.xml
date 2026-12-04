@@ -39,7 +39,6 @@
   <string name="punctuation_most">Çoğu</string>
   <string name="punctuation_some">Bazıları</string>
   <string name="title_pref_count_repeated_symbols">Tekrarlanan simgeleri say</string>
-  <string name="summary_pref_count_repeated_symbols">Bir sembol 4 veya daha fazla kez tekrarlandığında kaç kez tekrarlandığını söyler</string>
   <string name="learn_more">Daha fazla bilgi</string>
   <string name="title_pref_capital_letters">Büyük harfler</string>
   <string name="capital_letters_nothing">Hiçbir şey yapmayın</string>

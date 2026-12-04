@@ -39,7 +39,6 @@
   <string name="punctuation_most">বেশির ভাগ</string>
   <string name="punctuation_some">কয়েকটি</string>
   <string name="title_pref_count_repeated_symbols">রিপিট হওয়া চিহ্ন গণনা করুন</string>
-  <string name="summary_pref_count_repeated_symbols">কোনও চিহ্ন ৪ বা তার বেশি বার রিপিট হলে কতবার রিপিট হয়েছে তা বলে</string>
   <string name="learn_more">আরও জানুন</string>
   <string name="title_pref_capital_letters">বড় হাতের অক্ষর</string>
   <string name="capital_letters_nothing">যেমন আছে থাক</string>

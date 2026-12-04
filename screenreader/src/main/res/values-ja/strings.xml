@@ -39,7 +39,6 @@
   <string name="punctuation_most">ほとんど</string>
   <string name="punctuation_some">一部</string>
   <string name="title_pref_count_repeated_symbols">繰り返される記号を数える</string>
-  <string name="summary_pref_count_repeated_symbols">記号が 4 回以上繰り返されるときに、繰り返しの回数を読み上げる</string>
   <string name="learn_more">詳細</string>
   <string name="title_pref_capital_letters">大文字</string>
   <string name="capital_letters_nothing">何もしない</string>

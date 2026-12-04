@@ -39,7 +39,6 @@
   <string name="punctuation_most">አብዛኛዎቹ</string>
   <string name="punctuation_some">የተወሰኑ</string>
   <string name="title_pref_count_repeated_symbols">ተደጋጋሚ ምልክቶችን ይቁጠሩ</string>
-  <string name="summary_pref_count_repeated_symbols">አንድ ምልክት 4 ወይም ከዚያ በላይ ጊዜ ሲደገም ስንት ጊዜ እንደተደገመ ተናገር</string>
   <string name="learn_more">የበለጠ ለመረዳት</string>
   <string name="title_pref_capital_letters">አቢይ ሆሄያት</string>
   <string name="capital_letters_nothing">ምንም አታድርግ</string>

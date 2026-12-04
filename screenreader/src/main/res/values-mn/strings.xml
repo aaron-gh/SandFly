@@ -39,7 +39,6 @@
   <string name="punctuation_most">Ихэнх нь</string>
   <string name="punctuation_some">Зарим нь</string>
   <string name="title_pref_count_repeated_symbols">Давтагдсан тэмдгийг тоолох</string>
-  <string name="summary_pref_count_repeated_symbols">Тэмдэгт 4 ба түүнээс олон удаа давтагдахад хэдэн удаа давтагдсаныг хэлэх</string>
   <string name="learn_more">Нэмэлт мэдээлэл авах</string>
   <string name="title_pref_capital_letters">Том үсэг</string>
   <string name="capital_letters_nothing">Юу ч бүү хий</string>

@@ -39,7 +39,6 @@
   <string name="punctuation_most">بیشترین</string>
   <string name="punctuation_some">تعدادی</string>
   <string name="title_pref_count_repeated_symbols">شمردن نمادهای تکراری</string>
-  <string name="summary_pref_count_repeated_symbols">تعداد تکرار نماد را اعلام می‌کند، اگر ۴ بار یا بیشتر تکرار شود</string>
   <string name="learn_more">بیشتر بدانید</string>
   <string name="title_pref_capital_letters">حروف بزرگ</string>
   <string name="capital_letters_nothing">كاری انجام نشود</string>

@@ -39,7 +39,6 @@
   <string name="punctuation_most">အများစု</string>
   <string name="punctuation_some">အချို့</string>
   <string name="title_pref_count_repeated_symbols">ထပ်နေသောသင်္ကေတများ ရေတွက်ရန်</string>
-  <string name="summary_pref_count_repeated_symbols">သင်္ကေတတစ်ခု 4 ကြိမ် သို့မဟုတ် ထို့ထက်ပို၍ ထပ်လာလျှင် ထပ်သည့်အကြိမ်ရေကို ပြောသည်</string>
   <string name="learn_more">ပိုလေ့လာရန်</string>
   <string name="title_pref_capital_letters">စာလုံးအကြီးများ</string>
   <string name="capital_letters_nothing">ပြောင်းလဲမှု မလုပ်ပါနှင့်</string>

@@ -39,7 +39,6 @@
   <string name="punctuation_most">Dauguma</string>
   <string name="punctuation_some">Kai kas</string>
   <string name="title_pref_count_repeated_symbols">Suskaičiuoti pasikartojančius simbolius</string>
-  <string name="summary_pref_count_repeated_symbols">Pasakyti, kiek kartų simbolis kartojasi, kai jis kartojasi 4 ar daugiau kartų</string>
   <string name="learn_more">Sužinokite daugiau</string>
   <string name="title_pref_capital_letters">Didžiosios raidės</string>
   <string name="capital_letters_nothing">Nieko nedaryti</string>

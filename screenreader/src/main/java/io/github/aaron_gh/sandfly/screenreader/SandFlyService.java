@@ -189,6 +189,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEvent
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor.SandFlyListener;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.PhoneticLetterMode;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorEmojiTraversal;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorEventQueue;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorMagnification;
@@ -4628,6 +4629,8 @@ public class SandFlyService extends AccessibilityServiceCompat
     WindowNamesSetting.migrate(prefs, getResources());
     // The switch for "emoji" after emoji names became After emoji names, with a sound.
     EmojiSpeech.migrateSuffix(prefs);
+    // The Count repeated symbols switch became a list of how many repeats are counted.
+    RepeatedSymbols.migrate(prefs);
     // The battery switch for when the screen turns on became a list with Only while charging.
     ScreenAnnouncementSettings.migrateBattery(prefs);
     // Speak dictated text became on by default.
@@ -5737,10 +5740,11 @@ public class SandFlyService extends AccessibilityServiceCompat
           PhoneticLetterMode.readReview(prefs, res), PhoneticLetterMode.readTyping(prefs, res));
 
       // Update preference: count repeated symbols.
-      boolean countrepeatedSymbols =
-          getBooleanPref(
-              R.string.pref_count_repeated_symbols_key, R.bool.pref_count_repeated_symbols_default);
-      globalVariables.setCountRepeatedSymbols(countrepeatedSymbols);
+      int repeatedSymbols = RepeatedSymbols.read(prefs);
+      globalVariables.setCountRepeatedSymbols(repeatedSymbols != RepeatedSymbols.OFF);
+      if (repeatedSymbols != RepeatedSymbols.OFF) {
+        SpeechCleanupUtils.setRepeatedSymbolMinimum(repeatedSymbols);
+      }
     }
 
     // Update watermark preference and UI.

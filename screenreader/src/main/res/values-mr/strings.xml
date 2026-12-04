@@ -39,7 +39,6 @@
   <string name="punctuation_most">बहुतांश</string>
   <string name="punctuation_some">काही</string>
   <string name="title_pref_count_repeated_symbols">पुनरावृत्ती होणारी चिन्हे मोजा</string>
-  <string name="summary_pref_count_repeated_symbols">एखादे चिन्ह 4 किंवा अधिक वेळा पुनरावृत्त झाल्यावर, ते किती वेळा पुनरावृत्त झाले ते सांगते</string>
   <string name="learn_more">अधिक जाणून घ्या</string>
   <string name="title_pref_capital_letters">कॅपिटल अक्षरे</string>
   <string name="capital_letters_nothing">काहीही करू नका</string>

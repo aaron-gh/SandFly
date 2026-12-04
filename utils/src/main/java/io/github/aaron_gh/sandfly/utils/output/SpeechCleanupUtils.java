@@ -53,11 +53,27 @@ public final class SpeechCleanupUtils {
           + "|"
           + EmojiUtils.EMOJI_REGEX // Emoji
           + ")"
-          + "\\1\\1\\1+"; // Backreference \1 requires the identical character to repeat 3+ times
+          + "\\1"; // Backreference \1 requires the identical character to repeat
 
-  /** The Pattern used to match consecutive identical characters */
-  private static final Pattern CONSECUTIVE_CHARACTER_PATTERN =
-      Pattern.compile(CONSECUTIVE_CHARACTER_REGEX);
+  private static final int DEFAULT_REPEATED_SYMBOL_MINIMUM = 4;
+
+  private static int repeatedSymbolMinimum = DEFAULT_REPEATED_SYMBOL_MINIMUM;
+
+  /** Matches a symbol that repeats at least {@link #repeatedSymbolMinimum} times. */
+  private static volatile Pattern consecutiveCharacterPattern =
+      consecutiveCharacterPattern(DEFAULT_REPEATED_SYMBOL_MINIMUM);
+
+  private static Pattern consecutiveCharacterPattern(int minimum) {
+    return Pattern.compile(CONSECUTIVE_CHARACTER_REGEX + "{" + (minimum - 1) + ",}");
+  }
+
+  /** Sets how many times a symbol must repeat, at least 2, for speech to say the number. */
+  public static synchronized void setRepeatedSymbolMinimum(int minimum) {
+    if (minimum != repeatedSymbolMinimum) {
+      consecutiveCharacterPattern = consecutiveCharacterPattern(minimum);
+      repeatedSymbolMinimum = minimum;
+    }
+  }
 
   /** Speak punctuation verbosity levels. */
   @IntDef({ALL, MOST, SOME, NONE})
@@ -336,7 +352,8 @@ public final class SpeechCleanupUtils {
     }
 
     // TODO: Add tests
-    Matcher matcher = CONSECUTIVE_CHARACTER_PATTERN.matcher(text);
+    Pattern pattern = consecutiveCharacterPattern;
+    Matcher matcher = pattern.matcher(text);
     SpannableString spannable = new SpannableString(text);
     while (matcher.find()) {
       final String replacement;
@@ -361,7 +378,7 @@ public final class SpeechCleanupUtils {
       TtsSpan ttsSpan = new TtsSpan.TextBuilder(replacement).build();
       spannable.setSpan(ttsSpan, matcher.start(), matcher.end(), SPAN_EXCLUSIVE_EXCLUSIVE);
 
-      matcher = CONSECUTIVE_CHARACTER_PATTERN.matcher(text);
+      matcher = pattern.matcher(text);
       matcher.region(matchFromIndex, text.length());
     }
 

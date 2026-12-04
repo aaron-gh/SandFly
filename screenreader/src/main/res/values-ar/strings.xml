@@ -123,7 +123,6 @@
   <string name="emoji_repeat_count_5">5 أو أكثر</string>
   <string name="emoji_repeat_count_6">6 أو أكثر</string>
   <string name="title_pref_count_repeated_symbols">عدّ الرموز المتكرّرة</string>
-  <string name="summary_pref_count_repeated_symbols">قول عدد مرات تكرار الرمز عندما يتكرّر 4 مرات أو أكثر</string>
   <string name="learn_more">مزيد من المعلومات</string>
   <string name="title_pref_capital_letters">حروف كبيرة</string>
   <string name="capital_letters_nothing">عدم اتخاذ أي إجراء</string>

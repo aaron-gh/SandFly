@@ -39,7 +39,6 @@
   <string name="punctuation_most">Hầu hết</string>
   <string name="punctuation_some">Một số</string>
   <string name="title_pref_count_repeated_symbols">Đếm các ký hiệu lặp lại</string>
-  <string name="summary_pref_count_repeated_symbols">Đọc số lần một ký hiệu lặp lại khi ký hiệu đó lặp từ 4 lần trở lên</string>
   <string name="learn_more">Tìm hiểu thêm</string>
   <string name="title_pref_capital_letters">Chữ cái viết hoa</string>
   <string name="capital_letters_nothing">Không làm gì cả</string>

@@ -40,7 +40,6 @@
   <string name="punctuation_most">Większość</string>
   <string name="punctuation_some">Niektóre</string>
   <string name="title_pref_count_repeated_symbols">Podawaj liczbę powtórzonych symboli</string>
-  <string name="summary_pref_count_repeated_symbols">Podaje liczbę powtórzeń, gdy ten sam symbol występuje co najmniej 4 razy z rzędu.</string>
   <string name="learn_more">Więcej informacji</string>
   <string name="title_pref_capital_letters">Wielkie litery</string>
   <string name="capital_letters_nothing">Nic nie rób</string>

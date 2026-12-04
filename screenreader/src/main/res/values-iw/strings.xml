@@ -39,7 +39,6 @@
   <string name="punctuation_most">הרוב</string>
   <string name="punctuation_some">חלק</string>
   <string name="title_pref_count_repeated_symbols">ספירת סמלים חוזרים</string>
-  <string name="summary_pref_count_repeated_symbols">הקראת מספר החזרות של סמל כשהוא חוזר 4 פעמים או יותר</string>
   <string name="learn_more">מידע נוסף</string>
   <string name="title_pref_capital_letters">אותיות רישיות</string>
   <string name="capital_letters_nothing">לא לבצע שום פעולה</string>

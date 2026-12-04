@@ -39,7 +39,6 @@
   <string name="punctuation_most">Karamihan</string>
   <string name="punctuation_some">Ilan</string>
   <string name="title_pref_count_repeated_symbols">Bilangin ang mga paulit-ulit na simbolo</string>
-  <string name="summary_pref_count_repeated_symbols">Sabihin kung ilang beses umuulit ang isang simbolo kapag umuulit ito nang 4 o higit pang beses</string>
   <string name="learn_more">Matuto pa</string>
   <string name="title_pref_capital_letters">Malalaking titik</string>
   <string name="capital_letters_nothing">Walang gawin</string>

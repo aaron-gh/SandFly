@@ -39,7 +39,6 @@
   <string name="punctuation_most">대부분</string>
   <string name="punctuation_some">일부</string>
   <string name="title_pref_count_repeated_symbols">반복된 기호 개수 세기</string>
-  <string name="summary_pref_count_repeated_symbols">기호가 4번 이상 반복되면 기호가 몇 번 반복되는지 말하기</string>
   <string name="learn_more">자세히 알아보기</string>
   <string name="title_pref_capital_letters">대문자</string>
   <string name="capital_letters_nothing">설정 안 함</string>

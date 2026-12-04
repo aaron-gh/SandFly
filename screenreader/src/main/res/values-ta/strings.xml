@@ -39,7 +39,6 @@
   <string name="punctuation_most">பெரும்பாலானவை</string>
   <string name="punctuation_some">சில</string>
   <string name="title_pref_count_repeated_symbols">ரிப்பீட் குறியீடுகளை எண்ணு</string>
-  <string name="summary_pref_count_repeated_symbols">ஒரு சின்னம் 4 அல்லது அதற்கு மேல் முறை திரும்ப வரும்போது, எத்தனை முறை வந்தது என்று சொல்லும்</string>
   <string name="learn_more">மேலும் அறிக</string>
   <string name="title_pref_capital_letters">பேரெழுத்துகள்</string>
   <string name="capital_letters_nothing">எதுவும் செய்ய வேண்டாம்</string>

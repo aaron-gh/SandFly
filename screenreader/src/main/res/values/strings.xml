@@ -960,10 +960,6 @@
       Source: Preference for count repeated symbols. [CHAR LIMIT=45]
     -->
     <string name="title_pref_count_repeated_symbols">Count repeated symbols</string>
-    <!--
-      Source: Summary subtext for count repeated symbols. [CHAR LIMIT=100]
-    -->
-    <string name="summary_pref_count_repeated_symbols">Say how many times a symbol repeats when it repeats 4 or more times</string>
     <!-- Click the button will open the instruction activity that educate the users. [CHAR LIMIT=40] [BACKUP_MESSAGE_ID: 6077728955878539581]-->
     <string name="learn_more">Learn more</string>
     <!--

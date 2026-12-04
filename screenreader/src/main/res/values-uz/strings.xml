@@ -39,7 +39,6 @@
   <string name="punctuation_most">Aksariyati</string>
   <string name="punctuation_some">Ayrimlari</string>
   <string name="title_pref_count_repeated_symbols">Takroriy belgilarni sanash</string>
-  <string name="summary_pref_count_repeated_symbols">Belgi 4 yoki undan ortiq marta takrorlanganda, necha marta takrorlanganini aytish</string>
   <string name="learn_more">Batafsil</string>
   <string name="title_pref_capital_letters">Katta harflar</string>
   <string name="capital_letters_nothing">Hech narsa qilinmasin</string>

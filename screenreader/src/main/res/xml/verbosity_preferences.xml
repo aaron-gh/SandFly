@@ -98,10 +98,12 @@
         android:key="pref_emoji_after_name"
         android:summary="%s"
         android:title="@string/title_pref_emoji_after_name" />
-    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
-        android:defaultValue="@bool/pref_count_repeated_symbols_default"
-        android:key="@string/pref_count_repeated_symbols_key"
-        android:summary="@string/summary_pref_count_repeated_symbols"
+    <ListPreference
+        android:defaultValue="@string/pref_repeated_symbols_count_default"
+        android:entries="@array/pref_repeated_symbols_count_entries"
+        android:entryValues="@array/pref_repeated_symbols_count_values"
+        android:key="pref_repeated_symbols_count"
+        android:summary="%s"
         android:title="@string/title_pref_count_repeated_symbols" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_formatting_inline_default"

@@ -43,7 +43,7 @@ The **Text and symbols** group sets how text, punctuation, capital letters and e
 - **Say symbols that change meaning**, shown while **Speak punctuation and symbols** is **None**: leaves these to the speech engine: a plus or minus sign directly before a number, degree, percent, per mille and currency signs, and + − × ÷ = < > between numbers. Off by default.
 - **Capital letters**: what SandFly does for a capital letter: **Do nothing**, **Say “capital”**, the default, **Change pitch**, or **Play sound**. With any other choice than **Say “capital”**, SandFly sends a capital letter on its own to the speech engine in lower case. **Spell last spoken phrase** gives the pitch or sound to each capital letter it spells, and not to the other letters.
 - **Emoji**, **Count repeated emoji** and **After emoji names**: see [](#verbosity-emoji).
-- **Count repeated symbols**: says how many times a symbol repeats when it repeats 4 or more times. On by default.
+- **Count repeated symbols**: how many times a symbol must repeat for SandFly to say the number in place of each symbol: **Off**, **2 or more**, **3 or more**, **4 or more**, the default, or **5 or more**.
 - **Speak text formatting** and **Text formatting options**: see [](#verbosity-text-formatting).
 
 The **Speak punctuation and symbols** reading control and the **Cycle punctuation level** keyboard shortcut change the punctuation level. To replace symbols with your own words, use **Speech** > **Symbol dictionary**. See [](#speech-symbol-dictionary).

@@ -39,7 +39,6 @@
   <string name="punctuation_most">Повечето</string>
   <string name="punctuation_some">Някои</string>
   <string name="title_pref_count_repeated_symbols">Преброяване на повтарящите се символи</string>
-  <string name="summary_pref_count_repeated_symbols">Изговаряне на броя повторения на символ, ако се повтаря поне 4 пъти</string>
   <string name="learn_more">Научете повече</string>
   <string name="title_pref_capital_letters">Главни букви</string>
   <string name="capital_letters_nothing">Да не се прави нищо</string>

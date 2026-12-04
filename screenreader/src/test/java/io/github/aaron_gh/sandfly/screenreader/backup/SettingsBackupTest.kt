@@ -254,6 +254,21 @@ class SettingsBackupTest {
   }
 
   @Test
+  fun importSetsTheRepeatedSymbolsListFromAnOlderSwitch() {
+    prefs.edit().clear().putString("pref_repeated_symbols_count", "3").commit()
+    val settings =
+      """{"format": "sandfly-settings", "version": 1, "files": {"device": {"default": {
+        "pref_collapse_repeated_symbols": {"type": "boolean", "value": false}
+      }}}}"""
+    assertTrue(SettingsBackup.import(context, settings))
+    assertEquals("0", prefs.getString("pref_repeated_symbols_count", null))
+    val backtalk =
+      """{"format":1,"stores":{"main":{"pref_collapse_repeated_symbols":{"t":"bool","v":true}}}}"""
+    assertTrue(SettingsBackup.import(context, backtalk))
+    assertEquals("4", prefs.getString("pref_repeated_symbols_count", null))
+  }
+
+  @Test
   fun anImportedScreenOnBatterySwitchSetsTheList() {
     prefs.edit().clear().putString("pref_screen_on_battery_mode", "while_charging").commit()
     val sandFly =

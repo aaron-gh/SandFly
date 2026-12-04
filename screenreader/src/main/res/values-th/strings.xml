@@ -39,7 +39,6 @@
   <string name="punctuation_most">ส่วนใหญ่</string>
   <string name="punctuation_some">บางส่วน</string>
   <string name="title_pref_count_repeated_symbols">นับสัญลักษณ์ซ้ำ</string>
-  <string name="summary_pref_count_repeated_symbols">บอกว่าสัญลักษณ์เกิดซ้ำกี่ครั้งเมื่อซ้ำ 4 ครั้งขึ้นไป</string>
   <string name="learn_more">ดูข้อมูลเพิ่มเติม</string>
   <string name="title_pref_capital_letters">ตัวอักษรพิมพ์ใหญ่</string>
   <string name="capital_letters_nothing">ไม่ต้องทำอะไร</string>
