@@ -75,6 +75,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Supplier;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -1311,7 +1312,23 @@ public abstract class Feedback {
 
     public abstract @Nullable SpeakOptions hintSpeakOptions();
 
+    /**
+     * Gives {@link #hint} again when it is spoken, for a hint with parts that take time to find out.
+     * The speech of the hint has it too, to replace its {@link #text}.
+     */
+    public abstract @Nullable Supplier<CharSequence> lateHint();
+
     public abstract @Nullable LoadSpeechResultNotifier synthesizeStatusNotifier();
+
+    /** The text to speak now, or null for none. */
+    public final @Nullable CharSequence textToSpeak() {
+      @Nullable Supplier<CharSequence> lateHint = lateHint();
+      if (text() == null || lateHint == null) {
+        return text();
+      }
+      @Nullable CharSequence hint = lateHint.get();
+      return TextUtils.isEmpty(hint) ? null : hint;
+    }
 
     @InterruptGroup
     public abstract int hintInterruptGroup();
@@ -1339,6 +1356,8 @@ public abstract class Feedback {
       public abstract Builder setHint(@Nullable CharSequence hint);
 
       public abstract Builder setHintSpeakOptions(@Nullable SpeakOptions hintSpeakOptions);
+
+      public abstract Builder setLateHint(@Nullable Supplier<CharSequence> lateHint);
 
       public abstract Builder setHintInterruptGroup(@InterruptGroup int hintInterruptGroup);
 

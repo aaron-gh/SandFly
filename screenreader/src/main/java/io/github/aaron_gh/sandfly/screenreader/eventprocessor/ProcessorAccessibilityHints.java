@@ -22,6 +22,7 @@ import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_CLICKED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.HINT;
+import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_ACCESSIBILITY_FOCUS;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_NONE;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_TEXT_SUGGESTION;
 import static io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation.HINT_TYPE_TYPO;
@@ -43,7 +44,9 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.TextCompose
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventInterpretation;
 import io.github.aaron_gh.sandfly.screenreader.compositor.HintEventInterpretation;
 import io.github.aaron_gh.sandfly.utils.LogDepth;
+import io.github.aaron_gh.sandfly.utils.SpellChecker;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
+import java.util.function.Supplier;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -253,7 +256,12 @@ public class ProcessorAccessibilityHints {
       CharSequence hintTTSOutput =
           compositor.parseTTSText(
               hintInfo.getPendingHintSource(), eventInterp.getEvent(), eventInterp);
-      if (TextUtils.isEmpty(hintTTSOutput)) {
+      @Nullable Supplier<CharSequence> lateHint =
+          hintType == HINT_TYPE_ACCESSIBILITY_FOCUS
+                  && SpellChecker.isChecking(hintInfo.getPendingHintSource().getText())
+              ? lateTypoHint(hintInfo.getPendingHintSource(), hintTTSOutput, eventInterp, compositor)
+              : null;
+      if (lateHint == null && TextUtils.isEmpty(hintTTSOutput)) {
         return feedback;
       }
 
@@ -270,7 +278,8 @@ public class ProcessorAccessibilityHints {
           Speech.builder()
               .setAction(Speech.Action.SPEAK)
               .setHintSpeakOptions(SpeechController.SpeakOptions.create().setFlags(hintFlags))
-              .setHint(hintTTSOutput)
+              .setHint(hintTTSOutput == null ? "" : hintTTSOutput)
+              .setLateHint(lateHint)
               .setHintInterruptLevel((isFocusHint ? 2 : 1))
               .build());
       if (hintType == HINT_TYPE_TEXT_SUGGESTION || hintType == HINT_TYPE_TYPO) {
@@ -278,6 +287,28 @@ public class ProcessorAccessibilityHints {
       }
     }
     return feedback;
+  }
+
+  /**
+   * Composes the hint of {@code node} again when it is spoken, with the number of misspelled words
+   * that the spell checker has found since. Gives {@code hint} if the text has changed or focus has
+   * moved.
+   */
+  private static Supplier<CharSequence> lateTypoHint(
+      @NonNull AccessibilityNodeInfoCompat node,
+      @Nullable CharSequence hint,
+      @NonNull EventInterpretation eventInterp,
+      @NonNull TextComposer compositor) {
+    @Nullable CharSequence text = node.getText();
+    return () -> {
+      @SuppressWarnings("deprecation") // obtain(): copy, so that the node is left as it was.
+      AccessibilityNodeInfoCompat current = AccessibilityNodeInfoCompat.obtain(node);
+      return current.refresh()
+              && current.isAccessibilityFocused()
+              && TextUtils.equals(current.getText(), text)
+          ? compositor.parseTTSText(node, eventInterp.getEvent(), eventInterp)
+          : hint;
+    };
   }
 
   public static Feedback.Part.@Nullable Builder toFeedback(
@@ -344,7 +375,8 @@ public class ProcessorAccessibilityHints {
   }
 
   /** Returns a hint about node. The hint will be spoken after the next utterance is completed. */
-  private static Feedback.Part.@NonNull Builder nodeEventToHint(
+  @VisibleForTesting
+  public static Feedback.Part.@NonNull Builder nodeEventToHint(
       int eventType,
       AccessibilityNodeInfoCompat node,
       @NonNull Context context,

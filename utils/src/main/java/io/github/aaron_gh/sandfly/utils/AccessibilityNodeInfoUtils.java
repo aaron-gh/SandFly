@@ -3881,13 +3881,20 @@ public class AccessibilityNodeInfoUtils {
   }
 
   /**
-   * Returns the total number of typos which are in the edit field.
+   * Returns the total number of typos which are in the edit field. On the main thread, this doesn't
+   * wait for the spell checker: while {@link SpellChecker#isChecking} the text, it counts only the
+   * typos that the app marked.
    *
    * @return 0, there is no typo or the input method for the node won't display spelling
    *     suggestions.
    */
   public static int getTypoCount(Context context, AccessibilityNodeInfoCompat node) {
-    return getSuggestionSpans(context, node).size();
+    @Nullable CharSequence text = (node == null) ? null : node.getText();
+    if (TextUtils.isEmpty(text) || hasNoSuggestionsNeed(node.getInputType())) {
+      return 0;
+    }
+    return suggestionSpansOf(SpellChecker.getTextWithSuggestionSpansWithoutWaiting(context, text))
+        .size();
   }
 
   /**
@@ -3989,8 +3996,11 @@ public class AccessibilityNodeInfoUtils {
       return ImmutableList.of();
     }
 
-    @Nullable CharSequence textWithSuggestionSpans =
-        SpellChecker.getTextWithSuggestionSpans(context, text);
+    return suggestionSpansOf(SpellChecker.getTextWithSuggestionSpans(context, text));
+  }
+
+  private static ImmutableList<SuggestionSpan> suggestionSpansOf(
+      @Nullable CharSequence textWithSuggestionSpans) {
     if (TextUtils.isEmpty(textWithSuggestionSpans)
         || !(textWithSuggestionSpans instanceof Spannable spannedText)) {
       return ImmutableList.of();

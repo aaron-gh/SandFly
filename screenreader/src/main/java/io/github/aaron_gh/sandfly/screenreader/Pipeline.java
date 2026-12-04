@@ -392,10 +392,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
           && (part.speech().hint() != null)
           && speakUsageHints(context)) {
         final int cancelsAtStart = focusHintCancels;
-        final CharSequence hintTTSOutput = part.speech().hint();
-        final int hintFlags = part.speech().hintSpeakOptions().mFlags;
-        @InterruptGroup final int hintInterruptGroup = part.speech().hintInterruptGroup();
-        @InterruptLevel final int hintInterruptLevel = part.speech().hintInterruptLevel();
+        final Feedback.Part hintPart = hintPart(part.speech());
         part.speech()
             .hintSpeakOptions()
             .setCompletedAction(
@@ -412,21 +409,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
                   if (focusHintCancels != cancelsAtStart) {
                     return;
                   }
-                  execute(
-                      Feedback.create(
-                          EVENT_ID_UNTRACKED,
-                          Feedback.Part.builder()
-                              .setDelayMs((int) DELAY_HINT)
-                              .setInterruptGroup(hintInterruptGroup)
-                              .setInterruptLevel(hintInterruptLevel)
-                              .setSenderName(LOG)
-                              .speech(
-                                  hintTTSOutput,
-                                  SpeechController.SpeakOptions.create()
-                                      .setQueueMode(SpeechController.QUEUE_MODE_QUEUE)
-                                      .setFlags(hintFlags)
-                                      .setUtteranceGroup(SpeechController.UTTERANCE_GROUP_DEFAULT))
-                              .build()));
+                  execute(Feedback.create(EVENT_ID_UNTRACKED, hintPart));
                 });
       }
 
@@ -470,6 +453,28 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
       }
     }
     return false;
+  }
+
+  /** Returns what speaks the hint of {@code speech} after the speech that the hint waits for. */
+  @VisibleForTesting
+  static Feedback.Part hintPart(Feedback.Speech speech) {
+    return Feedback.Part.builder()
+        .setDelayMs((int) DELAY_HINT)
+        .setInterruptGroup(speech.hintInterruptGroup())
+        .setInterruptLevel(speech.hintInterruptLevel())
+        .setSenderName(LOG)
+        .setSpeech(
+            Feedback.Speech.builder()
+                .setAction(Feedback.Speech.Action.SPEAK)
+                .setText(speech.hint())
+                .setLateHint(speech.lateHint())
+                .setOptions(
+                    SpeechController.SpeakOptions.create()
+                        .setQueueMode(SpeechController.QUEUE_MODE_QUEUE)
+                        .setFlags(speech.hintSpeakOptions().mFlags)
+                        .setUtteranceGroup(SpeechController.UTTERANCE_GROUP_DEFAULT))
+                .build())
+        .build();
   }
 
   /** Returns whether {@code part} stops or pauses all speech, dropping usage hints that wait. */
