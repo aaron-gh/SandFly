@@ -34,6 +34,10 @@
         android:key="@string/pref_speech_volume_seekbar_key_int"
         android:persistent="false"
         android:title="@string/title_pref_speech_volume" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:key="pref_reset_speech_settings"
+        android:persistent="false"
+        android:title="@string/title_pref_reset_speech_settings" />
     <ListPreference
         android:defaultValue=""
         android:key="pref_emoji_voice_profile"
