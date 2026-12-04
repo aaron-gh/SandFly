@@ -167,15 +167,24 @@ public class NodeMenuRuleProcessor implements NodeMenuProvider {
           || !nodeMenuRule.hasHint(service, node)) {
         continue;
       }
-      List<ContextMenuItem> ruleResults =
-          nodeMenuRule.getMenuItemsForNode(service, node, /* includeAncestors= */ false);
-      if (ruleResults == null || ruleResults.isEmpty()) {
+      if (!hasMenuItems(rule, nodeMenuRule, node)) {
         continue;
       }
       menuTypes.add(nodeMenuRule.getUserFriendlyMenuName(service).toString());
     }
 
     return menuTypes;
+  }
+
+  private boolean hasMenuItems(
+      MenuRules rule, NodeMenuRule nodeMenuRule, AccessibilityNodeInfoCompat node) {
+    if (rule == MenuRules.RULE_CUSTOM_ACTION) {
+      return menuItemCreator.hasActionMenuItem(
+          service, node, /* includeAncestors= */ false, (item) -> true);
+    }
+    List<ContextMenuItem> items =
+        nodeMenuRule.getMenuItemsForNode(service, node, /* includeAncestors= */ false);
+    return items != null && !items.isEmpty();
   }
 
   @Override

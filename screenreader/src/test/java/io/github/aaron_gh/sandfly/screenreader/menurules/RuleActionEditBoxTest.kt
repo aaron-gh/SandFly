@@ -28,6 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.TextEditActor
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.SpellChecker
 import io.github.aaron_gh.sandfly.utils.input.TextCursorTracker
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -96,6 +97,27 @@ class RuleActionEditBoxTest {
 
     assertTrue(assertHasItemsMatchesGetItems(editBox, includeAncestors = true))
     assertTrue(assertHasItemsMatchesGetItems(editBox, includeAncestors = false))
+  }
+
+  @Test
+  fun anEditBoxHasItemsWithoutASpellCheck() {
+    @Suppress("DEPRECATION") val editBox = AccessibilityNodeInfoCompat.obtain()
+    editBox.className = EditText::class.java.name
+    editBox.isEditable = true
+    editBox.text = "helo wrld"
+    var checks = 0
+    SpellChecker.setLocalChecker {
+      checks++
+      emptyList()
+    }
+    try {
+      assertTrue(ruleAction.hasMenuItem(context, editBox, true) { true })
+      assertEquals(0, checks)
+      ruleAction.getMenuItemsForNode(context, editBox, true)
+      assertTrue(checks > 0)
+    } finally {
+      SpellChecker.setLocalChecker(null)
+    }
   }
 
   @Test

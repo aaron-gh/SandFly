@@ -90,14 +90,14 @@ public class EditingAndSelectingMenu implements NodeMenu {
   public List<ContextMenuItem> getMenuItemsForNode(
       Context context, AccessibilityNodeInfoCompat node, boolean includeAncestors) {
     List<ContextMenuItem> editingItems = new ArrayList<>();
-    if (isDirectEditOrSelectableText(node)) {
-      populateEditingAndSelectingMenuItemsForNode(context, node, editingItems);
-      return editingItems;
-    }
     AccessibilityNodeInfoCompat editingNode =
         accessibilityFocusMonitor.getEditingNodeFromFocusedKeyboard(node);
     if (editingNode != null) {
+      // Apply edit options on the editing node, instead of the focused node, which can itself be a
+      // text field, such as the search field of a keyboard.
       populateEditingAndSelectingMenuItemsForNode(context, editingNode, editingItems);
+    } else if (isDirectEditOrSelectableText(node)) {
+      populateEditingAndSelectingMenuItemsForNode(context, node, editingItems);
     }
     return editingItems;
   }

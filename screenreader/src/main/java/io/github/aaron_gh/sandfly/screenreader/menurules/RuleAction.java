@@ -112,7 +112,8 @@ public class RuleAction extends NodeMenuRule {
 
   /**
    * Returns whether {@link #getMenuItemsForNode} would list an item matching {@code wanted}. The
-   * menus are read in the same order, and the menus after the first match aren't read.
+   * menus after the first match aren't read. Spelling suggestions, which can wait for the spell
+   * checker, are read last, as text fields have other items too.
    */
   public boolean hasMenuItem(
       Context context,
@@ -120,11 +121,24 @@ public class RuleAction extends NodeMenuRule {
       boolean includeAncestors,
       Predicate<ContextMenuItem> wanted) {
     for (NodeMenu menu : menusInOrder) {
-      if (menu.accept(context, node)) {
-        for (ContextMenuItem item : menu.getMenuItemsForNode(context, node, includeAncestors)) {
-          if (wanted.test(item)) {
-            return true;
-          }
+      if (menu != typoSuggestionMenu
+          && hasMenuItem(menu, context, node, includeAncestors, wanted)) {
+        return true;
+      }
+    }
+    return hasMenuItem(typoSuggestionMenu, context, node, includeAncestors, wanted);
+  }
+
+  private static boolean hasMenuItem(
+      NodeMenu menu,
+      Context context,
+      AccessibilityNodeInfoCompat node,
+      boolean includeAncestors,
+      Predicate<ContextMenuItem> wanted) {
+    if (menu.accept(context, node)) {
+      for (ContextMenuItem item : menu.getMenuItemsForNode(context, node, includeAncestors)) {
+        if (wanted.test(item)) {
+          return true;
         }
       }
     }

@@ -26,13 +26,11 @@ import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import io.github.aaron_gh.sandfly.screenreader.menurules.CustomActionMenu;
 import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleCreator;
-import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleCreator.MenuRules;
 import io.github.aaron_gh.sandfly.screenreader.menurules.RuleAction;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
-import java.util.List;
 
 /**
  * Contextual setting for node with custom actions.
@@ -100,26 +98,17 @@ public class ActionsSetting implements SelectorController.ContextualSetting {
    * reading control to Actions.
    */
   public boolean hasOnlyMacros(Context context, AccessibilityNodeInfoCompat node) {
-    if (node == null) {
-      return false;
-    }
-    List<ContextMenuItem> actions = actionsOf(context, node);
-    return !actions.isEmpty() && !hasOtherThanMacros(actions);
+    return node != null
+        && !nodeMenuCreator.hasActionMenuItem(
+            context, node, /* includeAncestors= */ true, ActionsSetting::isOtherThanMacro)
+        && nodeMenuCreator.hasActionMenuItem(
+            context, node, /* includeAncestors= */ true, (action) -> true);
   }
 
   /**
    * Enter value of a slider doesn't switch the reading control to Actions either: Adjust slider is
    * kept on sliders.
    */
-  private static boolean hasOtherThanMacros(List<ContextMenuItem> actions) {
-    for (ContextMenuItem action : actions) {
-      if (isOtherThanMacro(action)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
   private static boolean isOtherThanMacro(ContextMenuItem action) {
     return !CustomActionMenu.isMacroItem(action) && !RuleAction.isSliderValueItem(action);
   }
@@ -133,10 +122,6 @@ public class ActionsSetting implements SelectorController.ContextualSetting {
     return prefs.getBoolean(
         context.getString(ACTIONS.prefKeyResId),
         context.getResources().getBoolean(ACTIONS.defaultValueResId));
-  }
-
-  private List<ContextMenuItem> actionsOf(Context context, AccessibilityNodeInfoCompat node) {
-    return nodeMenuCreator.getNodeMenuByRule(MenuRules.RULE_CUSTOM_ACTION, context, node, true);
   }
 
   /**
