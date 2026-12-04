@@ -34,7 +34,7 @@ import org.json.JSONObject
 
 /**
  * Rambler live transcription: the recording is streamed to Gemini 3.5 Transcribe Live while the
- * user speaks, and the text of each phrase comes back, cleaned up in smart mode, when they pause.
+ * user speaks, and at each pause the text of the whole session comes back, cleaned up in smart mode.
  * When recording stops, only the last phrase is left to transcribe, so the text is ready sooner
  * than when the whole recording is sent at the end.
  *
@@ -56,7 +56,10 @@ internal class RamblerLive(
   private var failed = false
   /** Whether a phrase was heard that has no final text yet. */
   private var pending = false
-  private val phrases = mutableListOf<String>()
+  /** Whether interim text came since the last final text. */
+  private var heardText = false
+  /** The text of the session so far, or null before the first. */
+  private var transcript: String? = null
   private var onDone: ((String?) -> Unit)? = null
   private val complete = Runnable { done(failedResult = false) }
 
@@ -133,7 +136,7 @@ internal class RamblerLive(
     synchronized(lock) {
       callback = onDone
       onDone = null
-      text = if (failedResult) null else phrases.joinToString(" ")
+      text = if (failedResult) null else transcript.orEmpty()
       failed = true
     }
     socket?.close(NORMAL_CLOSURE, null)
@@ -197,7 +200,7 @@ internal class RamblerLive(
     val incomplete: Boolean
     synchronized(lock) {
       finishing = onDone != null
-      incomplete = pending || phrases.isEmpty()
+      incomplete = pending || transcript == null
       if (!finishing) failed = true
     }
     if (finishing) main.post { done(failedResult = incomplete) }
@@ -227,14 +230,22 @@ internal class RamblerLive(
     }
     val content = json.optJSONObject("serverContent") ?: return
     content.optJSONObject("interimInputTranscription")?.let {
-      synchronized(lock) { pending = true }
-      if (it.optString("text").isNotBlank()) onSpeech()
+      val hasText = it.optString("text").isNotBlank()
+      synchronized(lock) {
+        pending = true
+        if (hasText) heardText = true
+      }
+      if (hasText) onSpeech()
     }
     content.optJSONObject("inputTranscription")?.optString("text")?.trim()?.let { text ->
       if (text.isNotEmpty()) onSpeech()
       val finishing: Boolean
       synchronized(lock) {
-        if (text.isNotEmpty()) phrases.add(text)
+        // In smart mode each final text is the whole session so far, with corrections and spoken
+        // edits applied, and replaces the one before. It is empty after "Delete everything"; an
+        // empty one for a sound without words changes nothing.
+        if (text.isNotEmpty() || heardText) transcript = text
+        heardText = false
         pending = false
         finishing = onDone != null
       }
