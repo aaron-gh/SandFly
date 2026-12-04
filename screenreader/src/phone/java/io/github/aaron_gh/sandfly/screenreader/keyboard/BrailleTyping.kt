@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleTranslateUtils
 import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer
+import io.github.aaron_gh.sandfly.braille.common.translate.EditBufferUtils
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings
@@ -38,8 +39,9 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * Braille input of the SandFly keyboard: braille keys of the physical keyboard ([BrailleKeys]) type
  * cells, which go through the braille table and contracted braille setting of the braille keyboard,
  * as cells typed on its screen do. Space types a space, or with one key at a time the cell being
- * built; Backspace and Delete delete. Enter and other keys finish the word typed in braille and go
- * to the app. Keys with a modifier are left to the app and SandFly.
+ * built; Backspace and Delete delete. Enter types a line break in multi-line fields. Other keys, and
+ * Enter in other fields, finish the word typed in braille and go to the app. Keys with a modifier are
+ * left to the app and SandFly.
  *
  * It applies in text fields other than number, phone and date fields, while Typing > Physical
  * keyboard > Braille input is on. The braille keyboard's keyboard echo setting decides whether the
@@ -170,8 +172,19 @@ internal class BrailleTyping(
         buffer.deleteCharacterForward(conn)
         return true
       }
+      KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+        if (EditBufferUtils.isMultiLineField(editorInfo()?.inputType ?: 0)) {
+          val (buffer, conn) = bufferAndConnection() ?: return false
+          val cell = keys.takePending()
+          if (cell != 0) append(buffer, conn, cell)
+          mark()
+          buffer.appendNewline(conn)
+          return true
+        }
+      }
     }
-    // Enter, arrows, punctuation and other keys go to the app after the word typed in braille.
+    // Arrows, punctuation and other keys, and Enter in single-line fields, go to the app after the
+    // word typed in braille.
     finishBeforeKey()
     return false
   }

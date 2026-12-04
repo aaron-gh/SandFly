@@ -449,7 +449,7 @@ The keys are those of a US keyboard, whatever layout the keyboard types.
 - **Keys together**, the default: press the keys of a cell together. The cell is typed when the last of them is released.
 - **One key at a time**: each braille key adds its dot to the cell, and SandFly says the dots, such as "dots 1 4". A key pressed again takes its dot away. Space types the cell; Space with no dots types a space. Backspace clears the cell, and SandFly says "No dots". Keyboards that don't register several keys at once, as on some keyboard phones, type braille this way.
 
-Space types a space, and Backspace and Delete delete. Enter and other keys finish the word typed in braille and then do what they do, so Enter still sends a message or starts a new line. Letter keys that aren't braille keys type their letters. Keys with Shift, Alt, Ctrl or another modifier go to the app and SandFly as without braille input.
+Space types a space, and Backspace and Delete delete. Enter finishes the word typed in braille and starts a new line in fields with several lines, such as message fields; in other fields, such as search fields, it does what it does without braille input. With **Enter sends messages** on, Enter in a message field sends the message. Other keys finish the word typed in braille and then do what they do. Letter keys that aren't braille keys type their letters. Keys with Shift, Alt, Ctrl or another modifier go to the app and SandFly as without braille input.
 
 **Turn braille input on or off**, in the **Text editing** category of commands, turns the setting on or off, and SandFly says "Braille input on" or "Braille input off". It has no default shortcut; assign it in **Keyboard shortcuts**.
 

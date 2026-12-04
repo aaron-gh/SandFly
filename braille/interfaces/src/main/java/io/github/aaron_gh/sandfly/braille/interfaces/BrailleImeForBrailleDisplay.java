@@ -46,7 +46,10 @@ public interface BrailleImeForBrailleDisplay {
   /** Tells BrailleIme commit holdings to the editor. */
   void commitHoldings();
 
-  /** Tells BrailleIme commit holdings to the editor and performs enter key action. */
+  /**
+   * Tells BrailleIme to commit holdings to the editor, and to type a line break in a multi-line
+   * field or perform the enter key action in another.
+   */
   boolean commitHoldingsAndPerformEnterKeyAction();
 
   /** Tells BrailleIme to update result. */

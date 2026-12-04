@@ -49,6 +49,7 @@ class BrailleTypingTest {
   private lateinit var context: Context
   private lateinit var prefs: SharedPreferences
   private lateinit var typing: BrailleTyping
+  private val info = EditorInfo()
   private val calls = mutableListOf<String>()
   private val said = mutableListOf<String>()
   private var holdings = false
@@ -68,6 +69,7 @@ class BrailleTypingTest {
 
     override fun appendNewline(imeConnection: ImeConnection) {
       calls += "newline"
+      holdings = false
     }
 
     override fun deleteCharacterBackward(imeConnection: ImeConnection) {
@@ -105,7 +107,7 @@ class BrailleTypingTest {
       putBoolean(context.getString(R.string.pref_sandfly_keyboard_braille_input_key), true)
     }
     val connection = BaseInputConnection(View(context), true)
-    val info = EditorInfo().apply { inputType = InputType.TYPE_CLASS_TEXT }
+    info.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
     val speaker =
       object : SandFlySpeaker {
         override fun speak(text: CharSequence, delayMs: Int, speakOptions: SpeakOptions) {
@@ -174,9 +176,27 @@ class BrailleTypingTest {
   }
 
   @Test
-  fun enterAndOtherKeysFinishTheWordAndGoToTheApp() {
+  fun enterInsertsANewlineThroughTheEditBuffer() {
+    press(KeyEvent.KEYCODE_F)
+    assertTrue(down(KeyEvent.KEYCODE_ENTER))
+    assertTrue(down(KeyEvent.KEYCODE_NUMPAD_ENTER))
+    assertEquals(listOf("cell 1", "newline", "newline"), calls)
+  }
+
+  @Test
+  fun enterFinishesTheWordAndGoesToTheAppInASingleLineField() {
+    info.inputType = InputType.TYPE_CLASS_TEXT
+    typing.onStartInput(info)
     press(KeyEvent.KEYCODE_F)
     assertFalse(down(KeyEvent.KEYCODE_ENTER))
+    assertFalse(down(KeyEvent.KEYCODE_NUMPAD_ENTER))
+    assertEquals(listOf("cell 1", "commit"), calls)
+  }
+
+  @Test
+  fun otherKeysFinishTheWordAndGoToTheApp() {
+    press(KeyEvent.KEYCODE_F)
+    assertFalse(down(KeyEvent.KEYCODE_PERIOD))
     assertEquals(listOf("cell 1", "commit"), calls)
     // Keys with a modifier go to the app.
     assertFalse(down(KeyEvent.KEYCODE_F, metaState = KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON))

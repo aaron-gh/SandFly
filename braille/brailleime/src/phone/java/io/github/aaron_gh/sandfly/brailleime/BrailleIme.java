@@ -2647,6 +2647,9 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public boolean commitHoldingsAndPerformEnterKeyAction() {
+          if (EditBufferUtils.isMultiLineField(getCurrentInputEditorInfo().inputType)) {
+            return performImeAction(BrailleImeAction.ADD_NEWLINE);
+          }
           commitHoldings();
           if (getCurrentInputConnection()
               .sendKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))) {
