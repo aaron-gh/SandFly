@@ -39,7 +39,6 @@
   <string name="punctuation_most">Die meisten</string>
   <string name="punctuation_some">Einige</string>
   <string name="title_pref_count_repeated_symbols">Wiederholte Symbole zählen</string>
-  <string name="summary_pref_count_repeated_symbols">Anzahl ansagen, wenn ein Symbol 4-mal oder öfter wiederholt wird</string>
   <string name="learn_more">Weitere Informationen</string>
   <string name="title_pref_capital_letters">Großbuchstaben</string>
   <string name="capital_letters_nothing">Nichts tun</string>

@@ -33,6 +33,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.NotUnderstoodPhrases
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelBackup
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
@@ -712,9 +713,9 @@ object SettingsBackup {
     }
     // A file from an earlier version can hold bindings of removed commands.
     RemovedCommands.migrate(SharedPreferencesUtils.getSharedPreferences(context), force = true)
-    // And the screen-on battery switch without the list that replaced it, whose value the import
-    // removed.
+    // And switches without the lists that replaced them, whose values the import removed.
     ScreenAnnouncementSettings.migrateBattery(SharedPreferencesUtils.getSharedPreferences(context))
+    RepeatedSymbols.migrate(SharedPreferencesUtils.getSharedPreferences(context))
     return true
   }
 
@@ -796,13 +797,14 @@ object SettingsBackup {
     }
     // Backtalk's file can hold bindings of commands that SandFly replaced.
     stores["main"]?.let { RemovedCommands.migrate(it, force = true) }
-    // And its screen-on battery switch, which replaces the list's value.
+    // And its switches that SandFly has lists for, which replace the lists' values.
     val main = stores["main"]
-    if (main != null &&
-      edits.any { (prefs, values) ->
-        prefs === main && ScreenAnnouncementSettings.OLD_SCREEN_ON_BATTERY in values
-      }) {
-      ScreenAnnouncementSettings.migrateBattery(main, force = true)
+    if (main != null) {
+      val imported = edits.filter { (prefs, _) -> prefs === main }.flatMap { it.second.keys }
+      if (ScreenAnnouncementSettings.OLD_SCREEN_ON_BATTERY in imported) {
+        ScreenAnnouncementSettings.migrateBattery(main, force = true)
+      }
+      if (RepeatedSymbols.OLD_SWITCH in imported) RepeatedSymbols.migrate(main, force = true)
     }
     return true
   }

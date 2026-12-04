@@ -39,7 +39,6 @@
   <string name="punctuation_most">ਜ਼ਿਆਦਾਤਰ</string>
   <string name="punctuation_some">ਕੁਝ</string>
   <string name="title_pref_count_repeated_symbols">ਦੁਹਰਾਏ ਗਏ ਚਿੰਨ੍ਹਾਂ ਦੀ ਗਿਣਤੀ ਕਰੋ</string>
-  <string name="summary_pref_count_repeated_symbols">ਜਦੋਂ ਕੋਈ ਚਿੰਨ੍ਹ 4 ਜਾਂ ਵੱਧ ਵਾਰ ਦੁਹਰਾਇਆ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਦੱਸਦਾ ਹੈ ਕਿ ਉਹ ਕਿੰਨੀ ਵਾਰ ਦੁਹਰਾਇਆ ਗਿਆ</string>
   <string name="learn_more">ਹੋਰ ਜਾਣੋ</string>
   <string name="title_pref_capital_letters">ਵੱਡੇ ਅੱਖਰ</string>
   <string name="capital_letters_nothing">ਕੁਝ ਨਾ ਕਰੋ</string>

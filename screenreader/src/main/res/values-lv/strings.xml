@@ -39,7 +39,6 @@
   <string name="punctuation_most">Lielākā daļa</string>
   <string name="punctuation_some">Dažas</string>
   <string name="title_pref_count_repeated_symbols">Skaitīt atkārtotos simbolus</string>
-  <string name="summary_pref_count_repeated_symbols">Pateikt, cik reižu simbols atkārtojas, ja tas atkārtojas 4 vai vairāk reižu</string>
   <string name="learn_more">Uzzināt vairāk</string>
   <string name="title_pref_capital_letters">Lielie burti</string>
   <string name="capital_letters_nothing">Neveikt nekādas darbības</string>

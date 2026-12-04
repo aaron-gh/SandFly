@@ -39,7 +39,6 @@
   <string name="punctuation_most">Most</string>
   <string name="punctuation_some">Some</string>
   <string name="title_pref_count_repeated_symbols">Count repeated symbols</string>
-  <string name="summary_pref_count_repeated_symbols">Say how many times a symbol repeats when it repeats 4 or more times</string>
   <string name="learn_more">Learn more</string>
   <string name="title_pref_capital_letters">Capital letters</string>
   <string name="capital_letters_nothing">Do nothing</string>

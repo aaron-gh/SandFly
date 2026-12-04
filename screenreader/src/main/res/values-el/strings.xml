@@ -39,7 +39,6 @@
   <string name="punctuation_most">Τα περισσότερα</string>
   <string name="punctuation_some">Ορισμένα</string>
   <string name="title_pref_count_repeated_symbols">Πλήθος επαναλαμβανόμενων συμβόλων</string>
-  <string name="summary_pref_count_repeated_symbols">Εκφώνηση του πλήθους των επαναλήψεων ενός συμβόλου όταν επαναλαμβάνεται 4 ή περισσότερες φορές</string>
   <string name="learn_more">Μάθετε περισσότερα</string>
   <string name="title_pref_capital_letters">Κεφαλαία γράμματα</string>
   <string name="capital_letters_nothing">Να μην γίνει καμία ενέργεια</string>

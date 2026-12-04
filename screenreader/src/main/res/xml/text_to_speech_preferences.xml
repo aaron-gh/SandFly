@@ -34,6 +34,10 @@
         android:key="@string/pref_speech_volume_seekbar_key_int"
         android:persistent="false"
         android:title="@string/title_pref_speech_volume" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:key="pref_reset_speech_settings"
+        android:persistent="false"
+        android:title="@string/title_pref_reset_speech_settings" />
     <ListPreference
         android:defaultValue=""
         android:key="pref_emoji_voice_profile"
@@ -72,6 +76,12 @@
         android:defaultValue="true"
         android:key="pref_popup_queue"
         android:title="@string/title_pref_popup_queue" />
+    <!-- Keys match NotificationReader. TextToSpeechSettingsFragment lists the voices. -->
+    <ListPreference
+        android:defaultValue=""
+        android:key="pref_keyboard_echo_voice_profile"
+        android:summary="%s"
+        android:title="@string/title_pref_keyboard_echo_voice" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
         android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.SpeechEqualizerFragment"
         android:key="pref_speech_equalizer_screen"

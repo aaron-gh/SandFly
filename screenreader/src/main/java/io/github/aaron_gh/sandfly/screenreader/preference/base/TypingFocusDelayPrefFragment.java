@@ -39,6 +39,12 @@ public class TypingFocusDelayPrefFragment extends SandFlyBaseFragment {
 
   /** Preference items for Typing focus delay. */
   public enum TypingFocusDelayPref {
+    // In ascending order. The delay that applies is 50 ms less than the stored value, as in
+    // TalkBack. The titles from 0.1 seconds give a longer delay than the one that applies.
+    DELAY_60_MS(R.string.value_focus_delay_10ms_no_delay, 60),
+    DELAY_75_MS(R.string.value_focus_delay_25ms, 75),
+    DELAY_100_MS(R.string.value_focus_delay_50ms, 100),
+    DELAY_125_MS(R.string.value_multi_tap_timeout_100ms, 125),
     DELAY_150_MS(R.string.value_touch_explore_time_out_150ms, 150),
     DELAY_200_MS(R.string.value_touch_explore_time_out_200ms, 200),
     DELAY_250_MS(R.string.value_touch_explore_time_out_250ms, 250),

@@ -39,7 +39,6 @@
   <string name="punctuation_most">Flest</string>
   <string name="punctuation_some">Sum</string>
   <string name="title_pref_count_repeated_symbols">Telja endurtekin tákn</string>
-  <string name="summary_pref_count_repeated_symbols">Segja hversu oft tákn endurtekur sig þegar það kemur 4 sinnum eða oftar í röð</string>
   <string name="learn_more">Nánar</string>
   <string name="title_pref_capital_letters">Hástafir</string>
   <string name="capital_letters_nothing">Ekki aðhafast neitt</string>

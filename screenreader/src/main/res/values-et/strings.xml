@@ -39,7 +39,6 @@
   <string name="punctuation_most">Enamik</string>
   <string name="punctuation_some">Mõni</string>
   <string name="title_pref_count_repeated_symbols">Loenda korduvad sümbolid</string>
-  <string name="summary_pref_count_repeated_symbols">Öeldakse, mitu korda sümbol kordub, kui see kordub vähemalt 4 korda</string>
   <string name="learn_more">Lisateave</string>
   <string name="title_pref_capital_letters">Suurtähed</string>
   <string name="capital_letters_nothing">Ära tee midagi</string>

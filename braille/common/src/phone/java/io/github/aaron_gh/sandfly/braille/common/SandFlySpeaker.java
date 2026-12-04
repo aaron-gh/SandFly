@@ -47,7 +47,8 @@ public interface SandFlySpeaker {
    * the change.
    */
   default void speakTyped(CharSequence text) {
-    speak(text, AnnounceType.INTERRUPT);
+    SpeakOptions options = buildSpeakOptions(AnnounceType.INTERRUPT, null);
+    speak(text, /* delayMs= */ 0, options.setFlags(options.mFlags | FeedbackItem.FLAG_KEYBOARD_ECHO));
   }
 
   default void speak(CharSequence text) {

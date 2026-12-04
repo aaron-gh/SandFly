@@ -39,7 +39,6 @@
   <string name="punctuation_most">Көбүнчө</string>
   <string name="punctuation_some">Анча-мынча</string>
   <string name="title_pref_count_repeated_symbols">Кайталанган символдорду эсептөө</string>
-  <string name="summary_pref_count_repeated_symbols">Символ 4 же андан көп жолу кайталанганда, канча жолу кайталанганын айтуу</string>
   <string name="learn_more">Кеңири маалымат</string>
   <string name="title_pref_capital_letters">Баш тамгалар</string>
   <string name="capital_letters_nothing">Эч нерсе кылынбасын</string>

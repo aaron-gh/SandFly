@@ -39,7 +39,6 @@
   <string name="punctuation_most">अधिकांश</string>
   <string name="punctuation_some">केही</string>
   <string name="title_pref_count_repeated_symbols">दोहोरिएका चिन्हहरू गन्नुहोस्</string>
-  <string name="summary_pref_count_repeated_symbols">प्रतीक 4 वा बढी पटक दोहोरिँदा, कति पटक दोहोरियो भनेर बताउँछ</string>
   <string name="learn_more">थप जान्नुहोस्</string>
   <string name="title_pref_capital_letters">ठुला अक्षरहरू</string>
   <string name="capital_letters_nothing">केही पनि नगर्नुहोस्</string>

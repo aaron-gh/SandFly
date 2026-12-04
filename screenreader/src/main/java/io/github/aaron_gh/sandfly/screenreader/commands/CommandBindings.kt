@@ -33,6 +33,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter
 import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
+import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptInput
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -98,11 +99,6 @@ object CommandBindings {
       )
     }
   }
-
-  /** Returns the gestures of Gestures > Quick Tasks, in the order of [quickTaskCategories]. */
-  @JvmStatic
-  fun quickTaskSlots(categories: List<GestureCategory>): List<GestureSlot> =
-    gesturesOf(categories).map { QuickTaskSlot(it.baseKey, it.name) }
 
   /**
    * A category of the Gestures screen, such as One finger gestures, with its gestures and the
@@ -179,6 +175,21 @@ object CommandBindings {
   @JvmStatic
   fun gesturesOf(categories: List<GestureCategory>): List<GestureSlot> =
     categories.flatMap { it.gestures + gesturesOf(it.subcategories) }
+
+  /**
+   * The gestures of [categories] and the categories inside them, each group with its title: the
+   * title of its category, or for a category inside another, the path to it.
+   */
+  @JvmStatic
+  fun groupsOf(
+    categories: List<GestureCategory>,
+    path: List<CharSequence> = emptyList(),
+  ): List<Pair<String, List<GestureSlot>>> =
+    categories.flatMap { category ->
+      val titles = path + listOfNotNull(category.title)
+      listOf(SettingsSearch.path(titles) to category.gestures).filter { it.second.isNotEmpty() } +
+        groupsOf(category.subcategories, titles)
+    }
 
   // The visible categories of [group] that have gestures, themselves or in categories inside them.
   private fun subcategories(

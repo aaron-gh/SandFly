@@ -39,7 +39,6 @@
   <string name="punctuation_most">De fleste</string>
   <string name="punctuation_some">Visse</string>
   <string name="title_pref_count_repeated_symbols">Optæl gentagne symboler</string>
-  <string name="summary_pref_count_repeated_symbols">Sig, hvor mange gange et symbol gentages, når det gentages 4 eller flere gange</string>
   <string name="learn_more">Få flere oplysninger</string>
   <string name="title_pref_capital_letters">Store bogstaver</string>
   <string name="capital_letters_nothing">Lad være med at gøre noget</string>

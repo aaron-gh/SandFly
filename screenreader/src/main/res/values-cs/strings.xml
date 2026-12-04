@@ -40,7 +40,6 @@
   <string name="punctuation_most">Většinu</string>
   <string name="punctuation_some">Část</string>
   <string name="title_pref_count_repeated_symbols">Počítat opakující se symboly</string>
-  <string name="summary_pref_count_repeated_symbols">Říkat, kolikrát se symbol opakuje, pokud se opakuje čtyřikrát nebo více</string>
   <string name="learn_more">Další informace</string>
   <string name="title_pref_capital_letters">Velká písmena</string>
   <string name="capital_letters_nothing">Nic nedělat</string>

@@ -39,7 +39,6 @@
   <string name="punctuation_most">La maggior parte</string>
   <string name="punctuation_some">Una parte</string>
   <string name="title_pref_count_repeated_symbols">Numero di simboli ripetuti</string>
-  <string name="summary_pref_count_repeated_symbols">Indicare quante volte si ripete un simbolo quando si ripete 4 o più volte</string>
   <string name="learn_more">Scopri di più</string>
   <string name="title_pref_capital_letters">Lettere maiuscole</string>
   <string name="capital_letters_nothing">Non fare niente</string>

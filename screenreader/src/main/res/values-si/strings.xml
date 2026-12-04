@@ -39,7 +39,6 @@
   <string name="punctuation_most">අතිශයින්</string>
   <string name="punctuation_some">සමහරක්</string>
   <string name="title_pref_count_repeated_symbols">පුනරාවර්තන සංකේත ගණන් කරන්න</string>
-  <string name="summary_pref_count_repeated_symbols">සංකේතයක් 4 හෝ වැඩි වාර ගණනක් පුනරාවර්තනය වන විට, එය කී වතාවක් පුනරාවර්තනය වූයේදැයි කියයි</string>
   <string name="learn_more">තව දැන ගන්න</string>
   <string name="title_pref_capital_letters">කැපිටල් අකුරු</string>
   <string name="capital_letters_nothing">කිසිවක් නොකරන්න</string>

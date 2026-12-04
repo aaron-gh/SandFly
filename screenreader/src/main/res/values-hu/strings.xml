@@ -39,7 +39,6 @@
   <string name="punctuation_most">A legtöbb</string>
   <string name="punctuation_some">Néhány</string>
   <string name="title_pref_count_repeated_symbols">Ismétlődő szimbólumok számlálása</string>
-  <string name="summary_pref_count_repeated_symbols">Ha egy szimbólum legalább 4-szer ismétlődik, az ismétlések számának bemondása</string>
   <string name="learn_more">További információ</string>
   <string name="title_pref_capital_letters">Nagybetűk</string>
   <string name="capital_letters_nothing">Ne tegyen semmit</string>

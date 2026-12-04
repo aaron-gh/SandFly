@@ -39,7 +39,6 @@
   <string name="punctuation_most">ಬಹುತೇಕ</string>
   <string name="punctuation_some">ಕೆಲವೊಂದು</string>
   <string name="title_pref_count_repeated_symbols">ಪುನರಾವರ್ತಿತ ಚಿಹ್ನೆಗಳನ್ನು ಎಣಿಸಿ</string>
-  <string name="summary_pref_count_repeated_symbols">ಒಂದು ಚಿಹ್ನೆ 4 ಅಥವಾ ಹೆಚ್ಚು ಬಾರಿ ಪುನರಾವರ್ತನೆಯಾದಾಗ, ಎಷ್ಟು ಬಾರಿ ಪುನರಾವರ್ತನೆಯಾಗಿದೆ ಎಂದು ಹೇಳುತ್ತದೆ</string>
   <string name="learn_more">ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</string>
   <string name="title_pref_capital_letters">ದೊಡ್ಡಕ್ಷರಗಳು</string>
   <string name="capital_letters_nothing">ಏನೂ ಮಾಡಬೇಡಿ</string>

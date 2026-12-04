@@ -111,7 +111,7 @@ The left, right, top and bottom edges can each be a menu of commands. To set up 
 
 1. Go to **Gestures** > **Edges** > **Left edge menu**, **Right edge menu**, **Top edge menu** or **Bottom edge menu**.
 2. Turn on **Use the left edge as a menu**, or the switch of that edge.
-3. Choose **Add command**, and choose a command from the same list as for gestures. A menu has up to 20 commands.
+3. Choose **Add command**, and choose a command from the same list as for gestures. The list stays open, so you can choose more commands; go back when you are done. A menu has up to 20 commands.
 
 Each command has **Change command**, **Move up**, **Move down** and **Remove**.
 

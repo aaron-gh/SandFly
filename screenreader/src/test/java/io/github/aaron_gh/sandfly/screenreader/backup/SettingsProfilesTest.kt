@@ -88,6 +88,14 @@ class SettingsProfilesTest {
   }
 
   @Test
+  fun aProfileCountRepeatedSymbolsSwitchSetsTheList() {
+    assertEquals(
+      mapOf("default/pref_repeated_symbols_count" to "0"),
+      SettingsProfiles.withCurrentKeys(mapOf("default/pref_collapse_repeated_symbols" to false)),
+    )
+  }
+
+  @Test
   fun profilesLeaveOutTheAnswersAboutOtherAppsSpeaking() {
     for (key in
       listOf(

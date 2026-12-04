@@ -39,7 +39,6 @@
   <string name="punctuation_most">ഭൂരിഭാഗവും</string>
   <string name="punctuation_some">കുറച്ച്</string>
   <string name="title_pref_count_repeated_symbols">ആവർത്തിച്ചുള്ള ചിഹ്നങ്ങൾ എണ്ണുക</string>
-  <string name="summary_pref_count_repeated_symbols">ഒരു ചിഹ്നം നാലോ അതിലധികമോ തവണ ആവർത്തിക്കുമ്പോൾ, എത്ര തവണ ആവർത്തിച്ചുവെന്ന് പറയും</string>
   <string name="learn_more">കൂടുതലറിയുക</string>
   <string name="title_pref_capital_letters">വലിയക്ഷരങ്ങൾ</string>
   <string name="capital_letters_nothing">ഒന്നും ചെയ്യണ്ട</string>

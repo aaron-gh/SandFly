@@ -39,7 +39,6 @@
   <string name="punctuation_most">Shumica</string>
   <string name="punctuation_some">Disa</string>
   <string name="title_pref_count_repeated_symbols">Numëro simbolet e përsëritura</string>
-  <string name="summary_pref_count_repeated_symbols">Të thuhet sa herë përsëritet një simbol kur përsëritet 4 ose më shumë herë</string>
   <string name="learn_more">Mëso më shumë</string>
   <string name="title_pref_capital_letters">Shkronjat kapitale</string>
   <string name="capital_letters_nothing">Mos bëj asgjë</string>

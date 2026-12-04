@@ -163,6 +163,7 @@ public final class InputTextFeedbackRules {
         .setForceFeedbackEvenIfMicrophoneActive(true)
         .setForceFeedbackEvenIfSsbActive(false)
         .setCommandFeedback(isCutAction)
+        .setKeyboardEcho(!isCutAction)
         .build();
   }
 
@@ -230,6 +231,7 @@ public final class InputTextFeedbackRules {
         .setForceFeedbackEvenIfSsbActive(true)
         .setTtsPitch(1.2d)
         .setCommandFeedback(isCutAction)
+        .setKeyboardEcho(!isCutAction)
         .build();
   }
 
@@ -353,6 +355,7 @@ public final class InputTextFeedbackRules {
         .setForceFeedbackEvenIfMicrophoneActive(true)
         .setForceFeedbackEvenIfSsbActive(true)
         .setCommandFeedback(isPasteAction)
+        .setKeyboardEcho(!isPasteAction)
         .build();
   }
 
@@ -409,6 +412,7 @@ public final class InputTextFeedbackRules {
         .setForceFeedbackEvenIfSsbActive(true)
         .setTtsPitch(1.2d)
         .setCommandFeedback(isPasteAction)
+        .setKeyboardEcho(!isPasteAction)
         .build();
   }
 

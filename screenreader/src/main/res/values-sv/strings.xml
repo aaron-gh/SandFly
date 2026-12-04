@@ -39,7 +39,6 @@
   <string name="punctuation_most">De flesta</string>
   <string name="punctuation_some">Några</string>
   <string name="title_pref_count_repeated_symbols">Räkna upprepade symboler</string>
-  <string name="summary_pref_count_repeated_symbols">Säga hur många gånger en symbol upprepas när den upprepas 4 eller fler gånger</string>
   <string name="learn_more">Läs mer</string>
   <string name="title_pref_capital_letters">Versaler</string>
   <string name="capital_letters_nothing">Gör ingenting</string>

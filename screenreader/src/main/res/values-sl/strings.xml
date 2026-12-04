@@ -39,7 +39,6 @@
   <string name="punctuation_most">Večina</string>
   <string name="punctuation_some">Nekateri</string>
   <string name="title_pref_count_repeated_symbols">Štetje ponovljenih simbolov</string>
-  <string name="summary_pref_count_repeated_symbols">Povedati, kolikokrat se simbol ponovi, ko se ponovi vsaj 4-krat</string>
   <string name="learn_more">Več o tem</string>
   <string name="title_pref_capital_letters">Velike črke</string>
   <string name="capital_letters_nothing">Ne naredi ničesar</string>

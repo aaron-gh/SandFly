@@ -39,7 +39,6 @@
   <string name="punctuation_most">Useimmat</string>
   <string name="punctuation_some">Jonkin verran</string>
   <string name="title_pref_count_repeated_symbols">Laske toistuvat symbolit</string>
-  <string name="summary_pref_count_repeated_symbols">Sano, kuinka monta kertaa symboli toistuu, kun se toistuu vähintään 4 kertaa</string>
   <string name="learn_more">Lue lisää</string>
   <string name="title_pref_capital_letters">Isot kirjaimet</string>
   <string name="capital_letters_nothing">Älä tee mitään</string>

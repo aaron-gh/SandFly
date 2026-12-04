@@ -39,7 +39,6 @@
   <string name="punctuation_most">મોટા ભાગના</string>
   <string name="punctuation_some">અમુક</string>
   <string name="title_pref_count_repeated_symbols">રિપીટ થતા પ્રતીકોની ગણતરી કરો</string>
-  <string name="summary_pref_count_repeated_symbols">ચિહ્ન 4 કે તેથી વધુ વખત પુનરાવર્તિત થાય ત્યારે તે કેટલી વખત પુનરાવર્તિત થયું તે જણાવવું</string>
   <string name="learn_more">વધુ જાણો</string>
   <string name="title_pref_capital_letters">કૅપિટલ અક્ષરો</string>
   <string name="capital_letters_nothing">કંઈ જ કરશો નહીં</string>

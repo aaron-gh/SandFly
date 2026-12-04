@@ -39,7 +39,6 @@
   <string name="punctuation_most">Det meste</string>
   <string name="punctuation_some">Noe</string>
   <string name="title_pref_count_repeated_symbols">Tell gjentatte symboler</string>
-  <string name="summary_pref_count_repeated_symbols">Si hvor mange ganger et symbol gjentas når det gjentas 4 eller flere ganger</string>
   <string name="learn_more">Finn ut mer</string>
   <string name="title_pref_capital_letters">Store bokstaver</string>
   <string name="capital_letters_nothing">Ikke gjør noe</string>

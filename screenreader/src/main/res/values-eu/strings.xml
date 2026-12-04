@@ -39,7 +39,6 @@
   <string name="punctuation_most">Gehienak</string>
   <string name="punctuation_some">Batzuk</string>
   <string name="title_pref_count_repeated_symbols">Zenbatu errepikatutako ikurrak</string>
-  <string name="summary_pref_count_repeated_symbols">Esan ikur bat zenbat aldiz errepikatzen den, 4 aldiz edo gehiagotan errepikatzen denean</string>
   <string name="learn_more">Lortu informazio gehiago</string>
   <string name="title_pref_capital_letters">Maiuskulak</string>
   <string name="capital_letters_nothing">Ez egin ezer</string>

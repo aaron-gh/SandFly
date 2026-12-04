@@ -243,7 +243,7 @@ object SandFlyKeyboardHost {
 
   /**
    * Speaks characters of a password field at once, at [pitch] relative to the speech pitch, in
-   * [queueMode]. They are kept out of the speech history, so that Repeat, Spell and Copy last spoken
+   * [queueMode], with [flags] such as [FeedbackItem.FLAG_KEYBOARD_ECHO]. They are kept out of the speech history, so that Repeat, Spell and Copy last spoken
    * phrase and the Speech history list don't have them.
    */
   @JvmStatic
@@ -251,6 +251,7 @@ object SandFlyKeyboardHost {
     text: CharSequence,
     pitch: Float = 1f,
     queueMode: Int = SpeechController.QUEUE_MODE_INTERRUPT,
+    flags: Int = 0,
   ) {
     feedback?.returnFeedback(
       EVENT_ID_UNTRACKED,
@@ -260,7 +261,9 @@ object SandFlyKeyboardHost {
           .setQueueMode(queueMode)
           .setUtteranceGroup(SpeechController.UTTERANCE_GROUP_TEXT_SELECTION)
           .setSpeechParams(Bundle().apply { putFloat(SpeechParam.PITCH, pitch) })
-          .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL or FeedbackItem.FLAG_NO_HISTORY),
+          .setFlags(
+            FeedbackItem.FLAG_FORCE_FEEDBACK_ALL or FeedbackItem.FLAG_NO_HISTORY or flags
+          ),
       ),
     )
   }

@@ -39,7 +39,6 @@
   <string name="punctuation_most">Majoritatea</string>
   <string name="punctuation_some">Unele</string>
   <string name="title_pref_count_repeated_symbols">Numără simbolurile repetate</string>
-  <string name="summary_pref_count_repeated_symbols">Spune de câte ori se repetă un simbol când se repetă de 4 sau mai multe ori</string>
   <string name="learn_more">Află mai multe</string>
   <string name="title_pref_capital_letters">Majuscule</string>
   <string name="capital_letters_nothing">Nicio acțiune</string>

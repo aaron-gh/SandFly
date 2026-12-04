@@ -39,7 +39,6 @@
   <string name="punctuation_most">ສ່ວນຫຼາຍ</string>
   <string name="punctuation_some">ບາງສ່ວນ</string>
   <string name="title_pref_count_repeated_symbols">ນັບສັນຍາລັກທີ່ຊ້ຳກັນ</string>
-  <string name="summary_pref_count_repeated_symbols">ບອກວ່າສັນຍາລັກຊ້ຳຄືນຈັກເທື່ອເມື່ອມັນຊ້ຳກັນ 4 ເທື່ອ ຫຼືຫຼາຍກວ່ານັ້ນ</string>
   <string name="learn_more">ສຶກສາເພີ່ມເຕີມ</string>
   <string name="title_pref_capital_letters">ຕົວພິມໃຫຍ່</string>
   <string name="capital_letters_nothing">ບໍ່ເຮັດຫຍັງ</string>

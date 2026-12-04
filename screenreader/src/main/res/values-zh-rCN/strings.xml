@@ -39,7 +39,6 @@
   <string name="punctuation_most">大部分</string>
   <string name="punctuation_some">部分</string>
   <string name="title_pref_count_repeated_symbols">统计重复的符号</string>
-  <string name="summary_pref_count_repeated_symbols">同一符号连续出现四次或以上时，播报重复次数</string>
   <string name="learn_more">了解详情</string>
   <string name="title_pref_capital_letters">大写字母</string>
   <string name="capital_letters_nothing">不进行任何操作</string>

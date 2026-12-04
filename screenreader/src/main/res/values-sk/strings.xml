@@ -39,7 +39,6 @@
   <string name="punctuation_most">Väčšinu</string>
   <string name="punctuation_some">Niektoré</string>
   <string name="title_pref_count_repeated_symbols">Počítať opakované symboly</string>
-  <string name="summary_pref_count_repeated_symbols">Povedať, koľkokrát sa symbol opakuje, keď sa opakuje 4 alebo viackrát</string>
   <string name="learn_more">Ďalšie informácie</string>
   <string name="title_pref_capital_letters">Veľké písmená</string>
   <string name="capital_letters_nothing">Nerobiť nič</string>

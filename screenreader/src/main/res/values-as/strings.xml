@@ -39,7 +39,6 @@
   <string name="punctuation_most">অধিকসংখ্যক</string>
   <string name="punctuation_some">কিছুমান</string>
   <string name="title_pref_count_repeated_symbols">পুনৰাবৃত্তি হোৱা চিহ্ন হিচাপ কৰক</string>
-  <string name="summary_pref_count_repeated_symbols">কোনো চিহ্ন ৪ বা তাতকৈ অধিক বাৰ পুনৰাবৃত্তি হ’লে কিমান বাৰ পুনৰাবৃত্তি হৈছে কওক</string>
   <string name="learn_more">অধিক জানক</string>
   <string name="title_pref_capital_letters">বৰফলাৰ বৰ্ণ</string>
   <string name="capital_letters_nothing">একো নকৰিব</string>

@@ -8,6 +8,7 @@ import android.content.res.Resources;
 import android.os.Bundle;
 import android.text.TextUtils;
 import androidx.annotation.StringRes;
+import androidx.annotation.VisibleForTesting;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
@@ -17,12 +18,14 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.notifications.VoiceChoices;
+import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
 import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.ServiceStateListener;
 import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer;
@@ -42,6 +45,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
   };
 
   private static final String EQUALIZER_SCREEN_KEY = "pref_speech_equalizer_screen";
+  private static final String RESET_KEY = "pref_reset_speech_settings";
 
   private SharedPreferences prefs;
 
@@ -58,6 +62,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
           setUpEmojiVoice();
           setUpCommandFeedbackVoice();
           setUpPopupVoice();
+          setUpKeyboardEchoVoice();
         } else if (TextUtils.equals(key, NotificationReader.KEY_COMMAND_VOICE)
             || TextUtils.equals(key, NotificationReader.KEY_POPUP_VOICE)) {
           updateCommandFeedbackOverSpeech();
@@ -91,6 +96,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     setUpEmojiRate();
     setUpRepeatSlowerBy();
     setUpRateStep();
+    setUpReset();
 
     setUpSeekBar(
         R.string.pref_speech_volume_seekbar_key_int,
@@ -123,6 +129,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     setUpEmojiVoice();
     setUpCommandFeedbackVoice();
     setUpPopupVoice();
+    setUpKeyboardEchoVoice();
 
     boolean serviceActive =
         SandFlyService.getServiceState() == ServiceStateListener.SERVICE_STATE_ACTIVE;
@@ -213,6 +220,13 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     if (findPreference(NotificationReader.KEY_POPUP_VOICE) instanceof ListPreference list) {
       VoiceChoices.setUp(requireContext(), prefs, list, /* notificationVoice= */ false);
       updateCommandFeedbackOverSpeech();
+    }
+  }
+
+  /** Lists SandFly's voice and the voice profiles, by name, to say keyboard echo with. */
+  private void setUpKeyboardEchoVoice() {
+    if (findPreference(NotificationReader.KEY_KEYBOARD_ECHO_VOICE) instanceof ListPreference list) {
+      VoiceChoices.setUp(requireContext(), prefs, list, /* notificationVoice= */ false);
     }
   }
 
@@ -386,6 +400,47 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     if (findPreferenceByResId(seekBarKeyResId) instanceof SeekBarPreference seekBar) {
       seekBar.setValue(value);
     }
+  }
+
+  private void setUpReset() {
+    Preference reset = findPreference(RESET_KEY);
+    if (reset == null) {
+      return;
+    }
+    reset.setOnPreferenceClickListener(
+        preference -> {
+          A11yAlertDialogWrapper.materialDialogBuilder(requireContext())
+              .setTitle(R.string.title_pref_reset_speech_settings)
+              .setMessage(R.string.message_reset_speech_settings)
+              .setPositiveButton(
+                  R.string.reset_button_in_reset_gesture_settings_confirm_dialog,
+                  (dialog, which) -> {
+                    resetSpeechSettings(requireContext(), prefs);
+                    updateSeekBarValues();
+                    PreferencesActivityUtils.announceText(
+                        getString(R.string.speech_settings_reset), requireContext());
+                  })
+              .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.cancel())
+              .create()
+              .show();
+          return true;
+        });
+  }
+
+  /**
+   * Puts the rate, pitch and volume of SandFly default back to their defaults and makes SandFly
+   * default the voice in use. Voice profiles keep their settings.
+   */
+  @VisibleForTesting
+  static void resetSpeechSettings(Context context, SharedPreferences prefs) {
+    prefs
+        .edit()
+        .remove(context.getString(R.string.pref_speech_rate_key))
+        .remove(context.getString(R.string.pref_speech_rate_seekbar_key_int))
+        .remove(context.getString(R.string.pref_speech_pitch_key))
+        .remove(context.getString(R.string.pref_speech_volume_key))
+        .putString(VoiceProfiles.PREF_ACTIVE, "")
+        .apply();
   }
 
   static int toPercent(float multiplier) {

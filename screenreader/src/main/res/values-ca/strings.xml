@@ -39,7 +39,6 @@
   <string name="punctuation_most">La majoria</string>
   <string name="punctuation_some">Una part</string>
   <string name="title_pref_count_repeated_symbols">Compta els símbols repetits</string>
-  <string name="summary_pref_count_repeated_symbols">Enuncia quantes vegades es repeteix un símbol quan es repeteix 4 vegades o més</string>
   <string name="learn_more">Més informació</string>
   <string name="title_pref_capital_letters">Lletres en majúscula</string>
   <string name="capital_letters_nothing">No facis res</string>

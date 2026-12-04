@@ -112,7 +112,8 @@ public class BrailleLanguages {
       TranslatorFactory translatorFactory,
       boolean contractedMode) {
     BrailleTranslator translator = translatorFactory.create(context, code.name(), contractedMode);
-    return code.createEditBuffer(context, sandFly, translator, contractedMode);
+    return code.createEditBuffer(
+        context, new KeyboardEchoSpeaker(sandFly), translator, contractedMode);
   }
 
   /** Retrieves a {@link List<Code>} contains all available translator {@link Code}. */

@@ -39,7 +39,6 @@
   <string name="punctuation_most">Већину</string>
   <string name="punctuation_some">Нешто</string>
   <string name="title_pref_count_repeated_symbols">Броји симболе који се понављају</string>
-  <string name="summary_pref_count_repeated_symbols">Изговарање колико пута се симбол понавља када се понови 4 или више пута</string>
   <string name="learn_more">Сазнајте више</string>
   <string name="title_pref_capital_letters">Велика слова</string>
   <string name="capital_letters_nothing">Не ради ништа</string>

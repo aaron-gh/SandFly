@@ -39,7 +39,6 @@
   <string name="punctuation_most">Մեծ մասը</string>
   <string name="punctuation_some">Մի քանիսը</string>
   <string name="title_pref_count_repeated_symbols">Կրկնվող նշանների թիվը</string>
-  <string name="summary_pref_count_repeated_symbols">Ասել, թե քանի անգամ է նշանը կրկնվում, երբ այն կրկնվում է 4 կամ ավելի անգամ</string>
   <string name="learn_more">Իմանալ ավելին</string>
   <string name="title_pref_capital_letters">Մեծատառեր</string>
   <string name="capital_letters_nothing">Ոչինչ չանել</string>

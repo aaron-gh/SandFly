@@ -136,6 +136,12 @@ public class FeedbackItem {
    */
   public static final int FLAG_CAPITAL_LETTERS_APART = 0x100000;
 
+  /**
+   * Flag to indicate that the speech is the keyboard echo of typed or deleted text. It can be said
+   * in the voice profile chosen for keyboard echo.
+   */
+  public static final int FLAG_KEYBOARD_ECHO = 0x200000;
+
   /** Unique ID defining this generated feedback */
   private String mUtteranceId = "";
 
@@ -556,6 +562,7 @@ public class FeedbackItem {
       case FLAG_COMMAND_FEEDBACK -> "FLAG_COMMAND_FEEDBACK";
       case FLAG_POPUP_FEEDBACK -> "FLAG_POPUP_FEEDBACK";
       case FLAG_CALLER_FEEDBACK -> "FLAG_CALLER_FEEDBACK";
+      case FLAG_KEYBOARD_ECHO -> "FLAG_KEYBOARD_ECHO";
       case FLAG_CAPITAL_LETTERS_APART -> "FLAG_CAPITAL_LETTERS_APART";
       default -> null;
     };

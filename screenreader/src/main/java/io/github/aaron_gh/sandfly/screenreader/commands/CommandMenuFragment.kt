@@ -442,25 +442,26 @@ class CustomReadingControlsFragment :
   }
 }
 
-/** The commands that can be added to a menu, by category. A double tap adds one. */
-class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_command) {
-
-  private val place: Place by lazy {
-    Place(
-      arguments?.getString(CommandMenuFragment.ARG_MENU) ?: CommandMenus.SANDFLY_MENU,
-      arguments?.getString(CommandMenuFragment.ARG_PARENT),
-    )
-  }
+/**
+ * The commands that can be added to a menu, by category. A double tap adds one, and the list stays
+ * open to add more.
+ */
+abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_command) {
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     super.onCreatePreferences(savedInstanceState, rootKey)
     AppShortcutActions.refresh(requireContext()) { if (isAdded) rebuild() }
   }
 
+  /** The values of the commands that aren't listed. */
+  protected abstract fun leftOut(context: Context): Set<String>
+
+  /** Adds [command], which [row] of [group] lists. */
+  protected abstract fun add(group: PreferenceGroup, row: Preference, command: Commands.Command)
+
   override fun build(screen: PreferenceGroup) {
     val context = requireContext()
-    val present = CommandMenus.children(context, prefs, place).toSet()
-    val own = CommandMenus.commandOf(place.menuId)
+    val leftOut = leftOut(context)
     for (category in Commands.categories(context)) {
       val group =
         AccessibilitySuitePreferenceCategory(context).apply {
@@ -470,7 +471,7 @@ class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_c
         }
       screen.addPreference(group)
       for (command in category.commands) {
-        if (command.value == own || CommandMenus.Command(command.value) in present) continue
+        if (command.value in leftOut) continue
         group.addPreference(
           Preference(context).apply {
             key = "pref_menu_add_row_${command.value}"
@@ -495,8 +496,24 @@ class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_c
       }
     }
   }
+}
 
-  private fun add(group: PreferenceGroup, row: Preference, command: Commands.Command) {
+/** The commands that can be added to the SandFly menu or a custom menu, without those in it. */
+class MenuAddCommandFragment : AddCommandFragment() {
+
+  private val place: Place by lazy {
+    Place(
+      arguments?.getString(CommandMenuFragment.ARG_MENU) ?: CommandMenus.SANDFLY_MENU,
+      arguments?.getString(CommandMenuFragment.ARG_PARENT),
+    )
+  }
+
+  override fun leftOut(context: Context): Set<String> =
+    CommandMenus.children(context, prefs, place)
+      .mapNotNull { (it as? CommandMenus.Command)?.value }
+      .toSet() + CommandMenus.commandOf(place.menuId)
+
+  override fun add(group: PreferenceGroup, row: Preference, command: Commands.Command) {
     val context = requireContext()
     CommandMenus.setChildren(
       context,

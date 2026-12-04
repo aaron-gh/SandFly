@@ -39,7 +39,6 @@
   <string name="punctuation_most">Більшість</string>
   <string name="punctuation_some">Деякі</string>
   <string name="title_pref_count_repeated_symbols">Рахувати повторювані символи</string>
-  <string name="summary_pref_count_repeated_symbols">Повідомляти, скільки разів повторюється символ, якщо він повторюється 4 або більше разів</string>
   <string name="learn_more">Докладніше</string>
   <string name="title_pref_capital_letters">Великі букви</string>
   <string name="capital_letters_nothing">Нічого не робити</string>

@@ -27,7 +27,6 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
-import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -181,27 +180,26 @@ object SettingsProfiles {
   }
 
   /**
-   * [settings] of a profile, by profile key, with the screen-on battery switch of a profile saved
-   * before the list replaced it set as the list. A profile that also sets the list keeps its value.
+   * [settings] of a profile, by profile key, with the switches that lists replaced since the profile
+   * was saved set as the lists. A profile that also sets the list keeps its value.
    */
   @VisibleForTesting
   internal fun withCurrentKeys(settings: Map<String, Any?>): Map<String, Any?> {
-    val old = ScreenAnnouncementSettings.OLD_SCREEN_ON_BATTERY
-    if (settings.keys.none { SettingsBackup.keyOf(it) == old }) {
+    if (settings.keys.none { SettingsBackup.keyOf(it) in ReplacedSwitches.BY_KEY }) {
       return settings
     }
     val result = LinkedHashMap<String, Any?>()
     for ((profileKey, value) in settings) {
       val (file, key) = SettingsBackup.splitProfileKey(profileKey) ?: (null to profileKey)
-      if (key != old) {
+      val replaced = ReplacedSwitches.BY_KEY[key]
+      if (replaced == null) {
         result[profileKey] = value
         continue
       }
       val listKey =
-        file?.let { SettingsBackup.profileKey(it, ScreenAnnouncementSettings.SCREEN_ON_BATTERY) }
-          ?: ScreenAnnouncementSettings.SCREEN_ON_BATTERY
+        file?.let { SettingsBackup.profileKey(it, replaced.listKey) } ?: replaced.listKey
       if (listKey in settings) continue
-      result[listKey] = (value as? Boolean)?.let { ScreenAnnouncementSettings.oldBatteryValue(it) }
+      result[listKey] = (value as? Boolean)?.let { replaced.listValue(it) }
     }
     return result
   }

@@ -27,6 +27,7 @@ import androidx.preference.TwoStatePreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
@@ -56,8 +57,10 @@ public class VerbosityPrefFragment extends SandFlyBaseFragment {
   @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     preferences = SharedPreferencesUtils.getSharedPreferences(getContext());
-    // Before the list shows its value, as when SandFly hasn't run since the switch it replaced.
+    // Before the lists show their values, as when SandFly hasn't run since the switches they
+    // replaced.
     EmojiSpeech.migrateSuffix(preferences);
+    RepeatedSymbols.migrate(preferences);
     super.onCreatePreferences(savedInstanceState, rootKey);
     setupTellTimePreference();
     setupEmojiRepeatCountPreference();

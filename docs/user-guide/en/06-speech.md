@@ -27,6 +27,8 @@ The sliders in the **Voice** group set the speech of **SandFly default**. They'r
 
 **Speech rate step**, below **Speech rate**, sets how much the rate changes at a time with the **Speech rate** sliders of this screen and of voice profiles, the **Speech rate** reading control and the speech rate commands. **10% of the rate**, the default, changes the rate in use by a tenth of it. **1%**, **2%**, **5%**, **10%** and **20%** move to the next multiple of that step, such as from 133% to 135% with **5%**.
 
+**Reset speech settings**, below **Speech volume**, sets the speech rate, pitch and volume to 100% and the voice in use to **SandFly default**, after a confirmation. It doesn't change voice profiles, voices by language or the speech engine.
+
 While a voice profile is in use, the **Voice profiles** item shows "In use:" and the name of the profile, and these sliders don't change how it sounds. Changing the rate or pitch with commands or reading controls then changes the profile in use. See [](#speech-voice-profiles).
 
 You can also change speech without opening settings:
@@ -125,6 +127,12 @@ It works as **Voice for command feedback and text editing** does: speech that is
 **Read popups over SandFly's speech** is available while a voice profile is chosen. With it off, the popup waits in SandFly's speech queue, after what SandFly is saying and what is queued before it, and what comes after it waits for the popup to end. With it on, the popup still waits for its turn in the queue, but its voice says it over what comes after it, which doesn't wait for it. It's off by default.
 
 **Queue popups** sets what happens when a popup comes while another is being said. On, the default, the new popup waits for the one before it. Off, it replaces the one before it. With **Read popups over SandFly's speech** on, the voice stops saying the old one, also when SandFly's voice says the new popup. Only popups are replaced.
+
+### Keyboard echo voice {#speech-keyboard-echo}
+
+**Speech** > **Voice for keyboard echo** sets the voice that says what you type and delete with the on-screen, physical, braille and handwriting keyboards and with a braille display. **SandFly's voice**, the default, says it as always. A voice profile says it in that profile's voice instead. See [](#speech-voice-profiles). What is said as you type is set in **Typing** > **Keyboard echo**. See [](#typing-keyboard-echo).
+
+The next key interrupts the voice. While the profile is reading a notification, SandFly's own voice says the text.
 
 ### Voice effects {#voice-effects}
 

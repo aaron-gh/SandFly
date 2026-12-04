@@ -306,7 +306,7 @@ open class HandwritingIme : InputMethodService() {
               commit(candidates[0])
               word.append(candidates[0])
               lastWriting = if (before < 0) null else Writing(candidates, 0, before + candidates[0].length)
-              if (KeyboardEchoSettings.echoesCharacters(echo())) speak(candidates[0])
+              if (KeyboardEchoSettings.echoesCharacters(echo())) speakEcho(candidates[0])
             }
           }
         }
@@ -371,8 +371,8 @@ open class HandwritingIme : InputMethodService() {
     val echoesWords =
       echo == TextEventFilter.PREF_ECHO_WORDS || echo == TextEventFilter.PREF_ECHO_CHARACTERS_AND_WORDS
     when {
-      echoesWords && ended.isNotBlank() -> speak(ended)
-      KeyboardEchoSettings.echoesCharacters(echo) -> speak(separator)
+      echoesWords && ended.isNotBlank() -> speakEcho(ended)
+      KeyboardEchoSettings.echoesCharacters(echo) -> speakEcho(separator)
     }
   }
 
@@ -460,14 +460,17 @@ open class HandwritingIme : InputMethodService() {
 
   private fun isOwnField(): Boolean = currentInputEditorInfo?.packageName == packageName
 
-  private fun speak(text: CharSequence) {
+  /** Says typed text, in the voice chosen for keyboard echo. */
+  private fun speakEcho(text: CharSequence) = speak(text, FeedbackItem.FLAG_KEYBOARD_ECHO)
+
+  private fun speak(text: CharSequence, flags: Int = 0) {
     HandwritingKeyboardHost.feedback?.returnFeedback(
       EVENT_ID_UNTRACKED,
       Feedback.speech(
         text,
         SpeakOptions.create()
           .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
-          .setFlags(FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL),
+          .setFlags(FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL or flags),
       ),
     )
   }

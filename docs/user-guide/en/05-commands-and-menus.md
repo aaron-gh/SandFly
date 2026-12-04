@@ -94,6 +94,7 @@ The command screen has these items and groups:
 
 - **Run command**: closes SandFly settings, which brings back the app shown before, and runs the command there after one second. Available only while SandFly is on.
 - **Add to SandFly menu**: adds the command at the end of the SandFly menu. While the command is in the SandFly menu or one of its submenus, the item is **Remove from SandFly menu**, which takes it out of the SandFly menu and its submenus. Custom menus aren't changed. See [](#commands-edit-menu).
+- **Add to edge menu**: adds the command at the end of the edge menu or submenu you choose. The edge is a menu while its switch is on. See [](#gestures-edge-menus).
 - **Button labels**: only for **Activate confirm button** and **Activate cancel button**, the labels that the command looks for. See [](#commands-button-commands).
 - **Gestures**: the gestures that run the command. To remove one, choose it, then **Remove gesture**.
 - **Quick Tasks**: the gestures that run the command while Quick Tasks are on, with **Add Quick Tasks gesture**. To take one out of Quick Tasks, choose it, then **Remove from Quick Tasks**. See [](#gestures-quick-tasks).

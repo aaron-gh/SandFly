@@ -644,12 +644,20 @@
     <string name="announce_caller_five_times">Five times</string>
     <!-- Choice in the Announce caller list: say the caller again every few seconds until the call is answered, declined or ends. [CHAR LIMIT=40] -->
     <string name="announce_caller_repeat">Repeat while ringing</string>
+    <!-- Title of a button, in Speech, that puts the speech rate, pitch, volume and voice back to their defaults, and of its confirmation. -->
+    <string name="title_pref_reset_speech_settings">Reset speech settings</string>
+    <!-- Confirmation of Reset speech settings. "SandFly default" as in voice_profile_default. -->
+    <string name="message_reset_speech_settings">This sets the speech rate, pitch and volume to 100% and the voice in use to SandFly default.</string>
+    <!-- Spoken after Reset speech settings. -->
+    <string name="speech_settings_reset">Speech settings reset</string>
     <!-- Title of a setting, in Speech, that chooses the voice profile that the result of a command (such as battery level and status) and of a text edit (paste, cut, copy) is said with. -->
     <string name="title_pref_command_feedback_voice">Voice for command feedback and text editing</string>
     <!-- Title of a switch, in Speech, that is available while a voice profile is chosen for command feedback. On: the feedback is said over the speech of SandFly. Off: it waits for it. -->
     <string name="title_pref_command_feedback_over_speech">Read command feedback over SandFly\'s speech</string>
     <!-- Title of a setting, in Speech, that chooses the voice profile that popups (toasts), the short messages that Android and apps show over the screen, are said with. -->
     <string name="title_pref_popup_voice">Voice for popups</string>
+    <!-- Title of a setting, in Speech, that chooses the voice profile that keyboard echo (typed and deleted characters and words) is said with. -->
+    <string name="title_pref_keyboard_echo_voice">Voice for keyboard echo</string>
     <!-- Title of a switch, in Speech, available while a voice profile is chosen for popups. On: popups are said over the speech of SandFly. Off: they wait for it. -->
     <string name="title_pref_popup_over_speech">Read popups over SandFly\'s speech</string>
     <!-- Title of a switch, in Speech. On: a popup waits for the one before it to be said. Off: it replaces the one before it. -->
@@ -960,10 +968,6 @@
       Source: Preference for count repeated symbols. [CHAR LIMIT=45]
     -->
     <string name="title_pref_count_repeated_symbols">Count repeated symbols</string>
-    <!--
-      Source: Summary subtext for count repeated symbols. [CHAR LIMIT=100]
-    -->
-    <string name="summary_pref_count_repeated_symbols">Say how many times a symbol repeats when it repeats 4 or more times</string>
     <!-- Click the button will open the instruction activity that educate the users. [CHAR LIMIT=40] [BACKUP_MESSAGE_ID: 6077728955878539581]-->
     <string name="learn_more">Learn more</string>
     <!--
@@ -4695,6 +4699,10 @@
     <string name="title_pref_edge_menu_horizontal">Slide in from the edge</string>
     <!-- Button that adds a command at the end of an edge menu. [CHAR LIMIT=NONE]-->
     <string name="edge_menu_add_command">Add command</string>
+    <!-- Button on the screen of a command that adds it to an edge menu, and the title of the list of edge menus to choose from. [CHAR LIMIT=NONE]-->
+    <string name="command_add_to_edge_menu">Add to edge menu</string>
+    <!-- Spoken when a command can't be added to an edge menu because it has the most items it can have. [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_full">Not added, the menu has <xliff:g id="count" example="20">%1$d</xliff:g> items</string>
     <!-- Option that replaces a command of an edge menu with another. [CHAR LIMIT=NONE]-->
     <string name="edge_menu_change_command">Change command</string>
     <!-- Spoken when the finger reaches an edge menu command that changes to a voice profile. Keep the name first. %1$s is the profile's name, or SandFly default. [CHAR LIMIT=NONE]-->

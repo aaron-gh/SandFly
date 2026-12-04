@@ -39,7 +39,6 @@
   <string name="punctuation_most">უმრავლესობა</string>
   <string name="punctuation_some">ზოგიერთი</string>
   <string name="title_pref_count_repeated_symbols">გამეორებული სიმბოლოების დათვლა</string>
-  <string name="summary_pref_count_repeated_symbols">იმის თქმა, რამდენჯერ მეორდება სიმბოლო, როცა ის 4-ჯერ ან მეტჯერ მეორდება</string>
   <string name="learn_more">შეიტყვეთ მეტი</string>
   <string name="title_pref_capital_letters">მთავრული ასოები</string>
   <string name="capital_letters_nothing">არ შეიცვალოს არაფერი</string>

@@ -543,8 +543,10 @@ public class BrailleIme extends InputMethodService {
   /**
    * Changes to the keyboard used before the braille keyboard while Return to the previous keyboard
    * is on, so that the braille keyboard only stays for the field it was opened in.
+   * Returns whether it changed the keyboard.
    */
-  private void returnToPreviousKeyboard(boolean interruptSpeech) {
+  @CanIgnoreReturnValue
+  private boolean returnToPreviousKeyboard(boolean interruptSpeech) {
     if (!BuildVersionUtils.isAtLeastP()
         || !PreviousKeyboard.INSTANCE.shouldReturn(
             BrailleUserPreferences.readReturnToPreviousKeyboard(this),
@@ -552,7 +554,7 @@ public class BrailleIme extends InputMethodService {
             KeyboardUtils.areMultipleImesEnabled(this),
             PreviousKeyboard.INSTANCE.isCurrent(
                 KeyboardUtils.getCurrentInputMethod(this), getPackageName(), getClass().getName()))) {
-      return;
+      return false;
     }
     BrailleImeLog.d(TAG, "Returning to the previous keyboard");
     if (isConnectionValid() && editBuffer != null) {
@@ -567,6 +569,7 @@ public class BrailleIme extends InputMethodService {
         switchToNextKeyboard();
       }
     }
+    return true;
   }
 
   @Override
@@ -1528,7 +1531,12 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public void switchToNextInputMethod() {
-          BrailleIme.this.switchToNextInputMethod();
+          if (sandFlyForBrailleIme != null) {
+            sandFlyForBrailleIme.interruptSpeak();
+          }
+          if (!returnToPreviousKeyboard(/* interruptSpeech= */ true)) {
+            BrailleIme.this.switchToNextInputMethod();
+          }
           escapeReminder.increaseExitKeyboardCounter();
         }
 
