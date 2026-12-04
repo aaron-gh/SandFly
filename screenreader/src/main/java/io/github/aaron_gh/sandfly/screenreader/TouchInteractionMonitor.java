@@ -1008,12 +1008,23 @@ public class TouchInteractionMonitor
         menu = EdgeMenus.Menu.sample(practiceItems);
       }
     }
-    if (edgeGesturesOff() || menu.getSize() == 0 || isOnKeyboard(lastFingerX, lastFingerY)) {
+    if (edgeGesturesOff() || menu.getSize() == 0) {
       touchEdgeMenus.remove(edge);
       return 0;
     }
+    if (isOnKeyboard(lastFingerX, lastFingerY)) {
+      touchEdgeMenus.remove(edge);
+      noteEdgeMenu(edge, "not used, the touch is on the keyboard's window");
+      return 0;
+    }
+    noteEdgeMenu(edge, "touched");
     touchEdgeMenus.put(edge, menu);
     return menu.getSize();
+  }
+
+  /** Notes what a touch did with an edge menu for problem reports, after the touch is handled. */
+  private void noteEdgeMenu(MenuEdge edge, String what) {
+    mainHandler.post(() -> ReportNotes.edgeMenu.add("Edge menu " + edge.name() + ": " + what));
   }
 
   /**
@@ -3219,6 +3230,8 @@ public class TouchInteractionMonitor
         @Override
         public void onEdgeMenuEnded(MenuEdge edge, int item) {
           touchWithoutEdgeMenu = false;
+          noteEdgeMenu(
+              edge, item == EdgeSwipeTracker.NO_ITEM ? "ended away from its items" : "item chosen");
           EdgeMenus.Menu menu = touchEdgeMenu(edge);
           @Nullable String command = menu.command(item);
           EdgeMenus.@Nullable Submenu submenu = menu.submenu(item);
