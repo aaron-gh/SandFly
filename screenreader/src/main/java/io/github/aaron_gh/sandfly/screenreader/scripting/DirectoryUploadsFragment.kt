@@ -47,7 +47,15 @@ class DirectoryUploadsFragment : NotificationCodeFragment(R.string.directory_you
       if (item.kind == DirectoryKind.SCRIPT) {
         lines += getString(if (item.signed) R.string.script_signed else R.string.script_unsigned)
       }
-      if (item.deleted) lines += getString(R.string.directory_removed_by_sandfly)
+      if (item.deleted) {
+        lines +=
+          item.deletedReason?.let { getString(R.string.directory_review_removed_reason, it) }
+            ?: getString(R.string.directory_removed_by_sandfly)
+      } else {
+        item.deletedVersions.forEach { (version, reason) ->
+          lines += getString(R.string.directory_version_removed, version, reason)
+        }
+      }
       lines += resources.getQuantityString(R.plurals.directory_downloads, item.downloads.toInt(), item.downloads.toInt())
       lines += DirectoryReviews.ratingSummary(requireContext(), item.rating, item.ratings)
       val title = getString(R.string.directory_item_title, item.name, item.version)

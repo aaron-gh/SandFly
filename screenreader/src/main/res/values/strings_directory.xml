@@ -6,6 +6,10 @@
     <string name="script_from_directory">From the SandFly directory.</string>
     <!-- Action on a script, sound theme, macro, gesture profile, keymap or app that uploads it to the SandFly directory. [CHAR LIMIT=NONE] -->
     <string name="directory_upload">Upload to the SandFly directory</string>
+    <!-- Question before every upload to the SandFly directory, with the buttons "Agree and upload" and "Cancel". [CHAR LIMIT=NONE] -->
+    <string name="directory_rights_message">Only upload content that you have the right to distribute: content that you made, or that you have permission to share. This applies to everything in the upload, such as code and sounds.</string>
+    <!-- Button that agrees to the rights message and uploads. [CHAR LIMIT=NONE] -->
+    <string name="directory_rights_agree">Agree and upload</string>
     <!-- Shown while an upload runs. [CHAR LIMIT=NONE] -->
     <string name="directory_uploading">Uploading</string>
     <!-- Shown after an upload, with its name and version. [CHAR LIMIT=NONE] -->
@@ -71,6 +75,8 @@
     <!-- An upload SandFly's developer removed from the directory. [CHAR LIMIT=NONE] -->
     <string name="directory_removed_by_sandfly">Removed by SandFly</string>
     <!-- How many times an upload was downloaded. [CHAR LIMIT=NONE] -->
+    <!-- Line in the uploader's own list: SandFly's developer removed one version of the item, and why. [CHAR LIMIT=NONE] -->
+    <string name="directory_version_removed">Version <xliff:g id="version" example="1.2">%1$s</xliff:g> removed by SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
     <plurals name="directory_downloads">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> download</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> downloads</item>

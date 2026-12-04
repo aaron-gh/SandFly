@@ -58,6 +58,10 @@ data class DirectoryItem(
   val downloads: Long,
   /** Set in the uploader's own list when SandFly's developer deleted the item. */
   val deleted: Boolean = false,
+  /** Why SandFly's developer deleted it. */
+  val deletedReason: String? = null,
+  /** In the uploader's own list: the versions SandFly's developer deleted, each with the reason. */
+  val deletedVersions: List<Pair<String, String>> = emptyList(),
   /** The average rating of its reviews, or null without reviews. */
   val rating: Double? = null,
   /** How many reviews it has. */
@@ -179,7 +183,11 @@ object SandflyDirectory {
     return when (error.code) {
       "banned" -> context.getString(R.string.directory_error_banned)
       "taken" -> context.getString(R.string.directory_error_taken)
-      "removed" -> context.getString(R.string.directory_error_removed)
+      "removed" ->
+        listOfNotNull(
+          context.getString(R.string.directory_error_removed),
+          details.text("reason")?.let { context.getString(R.string.directory_review_reason, it) },
+        ).joinToString("\n\n")
       "version" -> context.getString(R.string.directory_error_version, details.optString("current"))
       "unchanged" -> context.getString(R.string.directory_error_unchanged)
       "duplicate" -> context.getString(R.string.directory_error_duplicate, details.optString("of"))
@@ -359,6 +367,14 @@ object SandflyDirectory {
       fileName = o.optString("file_name"),
       downloads = o.optLong("downloads"),
       deleted = !o.isNull("deleted_at") && o.has("deleted_at"),
+      deletedReason = o.text("deleted_reason"),
+      deletedVersions =
+        o.optJSONArray("deleted_versions").let { versions ->
+          (0 until (versions?.length() ?: 0)).mapNotNull { index ->
+            val version = versions?.optJSONObject(index) ?: return@mapNotNull null
+            version.text("reason")?.let { version.optString("version") to it }
+          }
+        },
       rating = if (o.isNull("rating")) null else o.optDouble("rating").takeUnless { it.isNaN() },
       ratings = o.optInt("ratings"),
     )
