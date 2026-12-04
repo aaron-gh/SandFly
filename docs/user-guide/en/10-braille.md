@@ -336,7 +336,7 @@ If the keys already run another command, a dialog offers to move them to the new
 
 **SandFly commands** lists the commands that gestures run, such as **Open SandFly menu**, **Notifications** or **Read from top**, by group, so that you can give each one display keys. Commands without keys on the connected display are listed with "No keys".
 
-Panning and routing keys can't be changed, except right joystick left and right on EuroBraille displays. Keys without Space still type their dots in text fields.
+Panning and routing keys can't be changed, except right joystick left and right on EuroBraille displays. Keys without Space still type their dots in text fields. Enter and dot 8 alone start a new line in fields with several lines, such as message fields; in other fields, such as search fields, they press Enter.
 
 On EuroBraille displays, Space with dot 2, 3, 5 or 6, and Backspace with dots, run nothing until you assign them a command. The cursor routing keys move the cursor and activate items. Pressing the right joystick activates, and left and right on it pan. On the left joystick, left and right move by character, and up and down by word.
 

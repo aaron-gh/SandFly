@@ -179,8 +179,6 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
 
   override fun finishBrailleWord(): Boolean = editing && braille.finish()
 
-  override fun isBrailleInputActive(): Boolean = editing && braille.active
-
   /** A key SandFly took, such as Shift + Sym, wasn't Shift pressed alone, and ends a Shift press. */
   override fun onKeyTaken() {
     shiftAlone = false

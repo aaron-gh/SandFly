@@ -49,6 +49,7 @@ class BrailleTypingTest {
   private lateinit var context: Context
   private lateinit var prefs: SharedPreferences
   private lateinit var typing: BrailleTyping
+  private val info = EditorInfo()
   private val calls = mutableListOf<String>()
   private val said = mutableListOf<String>()
   private var holdings = false
@@ -106,9 +107,7 @@ class BrailleTypingTest {
       putBoolean(context.getString(R.string.pref_sandfly_keyboard_braille_input_key), true)
     }
     val connection = BaseInputConnection(View(context), true)
-    val info = EditorInfo().apply {
-      inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
-    }
+    info.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
     val speaker =
       object : SandFlySpeaker {
         override fun speak(text: CharSequence, delayMs: Int, speakOptions: SpeakOptions) {
@@ -185,32 +184,13 @@ class BrailleTypingTest {
   }
 
   @Test
-  fun enterBypassesMessageSendingWhileBrailleInputIsActive() {
-    prefs.edit { putBoolean(context.getString(R.string.pref_enter_sends_messages_key), true) }
-    val previousKeyboard = SandFlyKeyboardHost.keyboard
-    SandFlyKeyboardHost.keyboard =
-      object : SandFlyKeyboardHost.Keyboard {
-        override val isEditing = true
-        override val isChoosing = false
-        override val isEditingModeOn = true
-        override fun openChooser(kind: CharacterChooser.Kind) = false
-        override fun toggleEditingMode() = false
-        override fun isBrailleInputActive() = true
-      }
-    try {
-      val messageKeys = MessageEnterKeys(context)
-      for (key in listOf(KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)) {
-        assertFalse(
-          messageKeys.onKeyEvent(
-            event(key),
-            { error("Enter looked for a Send target") },
-            { error("Enter entered the message-sending path") },
-          )
-        )
-      }
-    } finally {
-      SandFlyKeyboardHost.keyboard = previousKeyboard
-    }
+  fun enterFinishesTheWordAndGoesToTheAppInASingleLineField() {
+    info.inputType = InputType.TYPE_CLASS_TEXT
+    typing.onStartInput(info)
+    press(KeyEvent.KEYCODE_F)
+    assertFalse(down(KeyEvent.KEYCODE_ENTER))
+    assertFalse(down(KeyEvent.KEYCODE_NUMPAD_ENTER))
+    assertEquals(listOf("cell 1", "commit"), calls)
   }
 
   @Test

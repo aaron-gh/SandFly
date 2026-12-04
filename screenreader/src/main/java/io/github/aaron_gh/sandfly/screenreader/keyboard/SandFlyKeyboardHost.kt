@@ -95,9 +95,6 @@ object SandFlyKeyboardHost {
      * field. Returns whether there was one.
      */
     fun finishBrailleWord(): Boolean = false
-
-    /** Whether the keyboard is handling braille input in the current editor. */
-    fun isBrailleInputActive(): Boolean = false
   }
 
   @JvmStatic @Volatile var keyboard: Keyboard? = null
@@ -206,8 +203,6 @@ object SandFlyKeyboardHost {
 
   /** Puts the word held by the SandFly keyboard's braille input in the field; see [Keyboard]. */
   @JvmStatic fun finishBrailleWord(): Boolean = keyboard?.finishBrailleWord() == true
-
-  fun isBrailleInputActive(): Boolean = keyboard?.isBrailleInputActive() == true
 
   /** When braille input last edited the field, saying what it typed or deleted, or 0. */
   @Volatile private var brailleEditTime = 0L
