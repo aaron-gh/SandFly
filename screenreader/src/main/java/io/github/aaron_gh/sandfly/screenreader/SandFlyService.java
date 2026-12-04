@@ -5007,6 +5007,12 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
   }
 
+  /** Clicks the key long-pressed during a touch on Gboard. Returns false if none was. */
+  public boolean clickLongPressedKey() {
+    return accessibilityFocusInterpreter != null
+        && accessibilityFocusInterpreter.clickLongPressedKey(EVENT_ID_UNTRACKED);
+  }
+
   /** Ends a touch on Gboard explored without touch exploration when its finger lifts. */
   public void onKeyboardTouchEnded() {
     if (touchExplorationInterpreter != null) {
