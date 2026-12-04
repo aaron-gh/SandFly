@@ -111,6 +111,25 @@ class DeferredReadingContextTest {
     assertEquals(listOf("native pending"), matches)
   }
 
+  /** Focus that SandFly didn't move arrives without information about the move. */
+  private fun focusMovedByApp(label: String, packageName: String) {
+    val node = AccessibilityNodeInfo.obtain(View(context)).apply {
+      text = label
+      setPackageName(packageName)
+    }
+    controller.newItemFocused(node, Interpretation.AccessibilityFocused.create(null, false))
+  }
+
+  @Test fun anItemThatSandFlysOwnWindowFocusesIsMatched() {
+    focusMovedByApp("notification", context.packageName)
+    assertEquals(listOf("notification"), matches)
+  }
+
+  @Test fun anItemThatAnotherAppFocusesIsNotMatched() {
+    focusMovedByApp("item", "com.example.app")
+    assertTrue(matches.isEmpty())
+  }
+
   private fun enterTable() {
     ReflectionHelpers.setField(controller, "rowColumnGranularity",
       object : RowColumnGranularity(null, null) {

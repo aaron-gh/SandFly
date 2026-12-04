@@ -1733,7 +1733,12 @@ public class SelectorController implements UserInputEventListener {
 
     FocusActionInfo focusActionInfo = axFocused.focusActionInfo();
     if (focusActionInfo == null) {
-      LogUtils.w(TAG, "newItemFocused Return. FocusActionInfo is null");
+      if (focusesItsOwnItems(nodeInfo)) {
+        handler.removeCallbacks(switchAfterTouch);
+        switchCurrentSetting(nodeInfo);
+      } else {
+        LogUtils.w(TAG, "newItemFocused Return. FocusActionInfo is null");
+      }
       return;
     }
 
@@ -1762,6 +1767,15 @@ public class SelectorController implements UserInputEventListener {
       handler.removeCallbacks(switchAfterTouch);
       switchCurrentSetting(nodeInfo);
     }
+  }
+
+  /**
+   * Whether {@code nodeInfo} is in one of SandFly's own windows, which move focus themselves, such
+   * as the notification list to its first notification.
+   */
+  private boolean focusesItsOwnItems(@Nullable AccessibilityNodeInfo nodeInfo) {
+    return nodeInfo != null
+        && TextUtils.equals(nodeInfo.getPackageName(), context.getPackageName());
   }
 
   /**
