@@ -50,6 +50,20 @@
       android:dependency="pref_single_tap"
       android:key="@string/pref_single_tap_within_tap_time_key"
       android:title="@string/title_pref_single_tap_within_tap_time" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_double_tap_after_swipe_default"
+      android:dependency="pref_single_tap"
+      android:key="@string/pref_double_tap_after_swipe_key"
+      android:title="@string/title_pref_double_tap_after_swipe" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_double_tap_after_swipe_time_default"
+      android:dependency="pref_double_tap_after_swipe"
+      android:dialogTitle="@string/title_pref_double_tap_after_swipe_time"
+      android:entries="@array/pref_double_tap_after_swipe_time_entries"
+      android:entryValues="@array/pref_double_tap_after_swipe_time_values"
+      android:key="@string/pref_double_tap_after_swipe_time_key"
+      android:summary="%s"
+      android:title="@string/title_pref_double_tap_after_swipe_time" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.FocusDelayPrefFragment"
       android:key="@string/pref_touch_focus_time_out_key"

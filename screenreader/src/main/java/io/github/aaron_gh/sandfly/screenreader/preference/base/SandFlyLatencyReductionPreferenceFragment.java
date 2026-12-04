@@ -209,6 +209,8 @@ public class SandFlyLatencyReductionPreferenceFragment extends SandFlyBaseFragme
             FocusDelayPrefFragment.PREF_SINGLE_TAP_AUTO_ENABLED,
             context.getString(R.string.pref_single_tap_distance_key),
             context.getString(R.string.pref_single_tap_within_tap_time_key),
+            context.getString(R.string.pref_double_tap_after_swipe_key),
+            context.getString(R.string.pref_double_tap_after_swipe_time_key),
             context.getString(R.string.pref_reduce_window_delay_key),
             context.getString(R.string.pref_typing_confirmation_key),
             context.getString(R.string.pref_typing_long_press_duration_key),
