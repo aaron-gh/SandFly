@@ -51,7 +51,7 @@ class OnDeviceAiFragment : SandFlyBaseFragment() {
   private lateinit var processorPref: Preference
 
   private var lastAnnounced = -1
-  private var wasDownloading = false
+  private var downloadingModel: LocalModel? = null
 
   private val listener: () -> Unit = { if (isAdded) refresh() }
 
@@ -230,13 +230,13 @@ class OnDeviceAiFragment : SandFlyBaseFragment() {
         view.announceForAccessibility(getString(R.string.on_device_ai_announce_progress, milestone))
       }
       lastAnnounced = milestone
-      wasDownloading = true
+      downloadingModel = state.model
     } else {
-      if (wasDownloading && manager.isReady()) {
+      if (shouldAnnounceDownloadDone(state, downloadingModel, manager.store)) {
         view.announceForAccessibility(getString(R.string.on_device_ai_announce_done))
       }
       lastAnnounced = -1
-      wasDownloading = false
+      downloadingModel = null
     }
   }
 
@@ -410,5 +410,14 @@ class OnDeviceAiFragment : SandFlyBaseFragment() {
 
   private fun toast(message: Int) {
     Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+  }
+
+  companion object {
+    internal fun shouldAnnounceDownloadDone(
+      state: State,
+      downloadingModel: LocalModel?,
+      store: LocalModelStore,
+    ): Boolean =
+      state is State.Idle && downloadingModel != null && store.isInstalled(downloadingModel)
   }
 }
