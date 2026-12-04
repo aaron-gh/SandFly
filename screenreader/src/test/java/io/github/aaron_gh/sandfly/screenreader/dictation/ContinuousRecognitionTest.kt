@@ -97,6 +97,44 @@ class ContinuousRecognitionTest {
     assertEquals("First part, second part", done)
   }
 
+  private fun continuousWithFailure() =
+    ContinuousRecognition(
+      RuntimeEnvironment.getApplication(),
+      null,
+      onDone = { done = it },
+      onFailed = { failure = it },
+    )
+
+  private var failure = 0
+
+  @Test
+  fun continuous_endsWhenPartsKeepEndingAtOnceWithoutText() {
+    val recognition = continuousWithFailure()
+    repeat(20) { recognition.onError(SpeechRecognizer.ERROR_NO_MATCH) }
+    assertEquals(SpeechRecognizer.ERROR_NO_MATCH, failure)
+    assertNull(done)
+  }
+
+  @Test
+  fun continuous_keepsTheTextWhenPartsKeepEndingAtOnce() {
+    val recognition = continuousWithFailure()
+    recognition.onResults(results("first part"))
+    repeat(20) { recognition.onError(SpeechRecognizer.ERROR_SPEECH_TIMEOUT) }
+    assertEquals("first part", done)
+    assertEquals(0, failure)
+  }
+
+  @Test
+  fun continuous_goesOnThroughSilence() {
+    val recognition = continuousWithFailure()
+    repeat(20) {
+      ShadowSystemClock.advanceBy(Duration.ofSeconds(5))
+      recognition.onError(SpeechRecognizer.ERROR_SPEECH_TIMEOUT)
+    }
+    assertEquals(0, failure)
+    assertNull(done)
+  }
+
   @Test
   fun addPart_keepsAPartSaidAgain() {
     val parts = mutableListOf("Yes.")
