@@ -344,7 +344,7 @@ final class ProfileVoice {
     LogUtils.d(tag, "Connecting %s", voiceProfile.engine());
     try {
       tts =
-          new TextToSpeech(
+          new EngineTextToSpeech(
               context,
               status -> handler.post(() -> onInit(connection, status)),
               voiceProfile.engine().isEmpty() ? null : voiceProfile.engine());
