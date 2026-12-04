@@ -3076,6 +3076,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Smetti di attendere un doppio tocco dopo</string>
   <string name="overview_no_next_app">Nessuna app successiva</string>
   <string name="shortcut_next_app">App successiva</string>
+  <string name="shortcut_last_app">Vai all\'ultima app usata</string>
   <string name="command_add_to_edge_menu">Aggiungi al menu dei bordi</string>
   <string name="edge_menu_full">Non aggiunto, il menu ha <xliff:g id="count" example="20">%1$d</xliff:g> elementi</string>
   <string name="shortcut_translate_text_field">Traduci campo di testo</string>

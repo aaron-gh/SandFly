@@ -3093,6 +3093,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Nebelaukti dukart palietimo po</string>
   <string name="overview_no_next_app">Nėra kitos programos</string>
   <string name="shortcut_next_app">Kita programa</string>
+  <string name="shortcut_last_app">Eiti į paskutinę naudotą programą</string>
   <string name="command_add_to_edge_menu">Pridėti prie krašto meniu</string>
   <string name="edge_menu_full">Nepridėta, meniu turi <xliff:g id="count" example="20">%1$d</xliff:g> elementų</string>
   <string name="shortcut_translate_text_field">Išversti teksto lauką</string>

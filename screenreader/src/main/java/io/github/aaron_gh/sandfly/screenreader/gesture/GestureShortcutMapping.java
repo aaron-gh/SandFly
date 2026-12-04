@@ -2704,6 +2704,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     PREVIOUS_APP(R.string.shortcut_value_previous_app, R.string.shortcut_previous_app),
     OLDER_APP(R.string.shortcut_value_older_app, R.string.shortcut_previous_app),
     NEWER_APP(R.string.shortcut_value_newer_app, R.string.shortcut_next_app),
+    LAST_APP(R.string.shortcut_value_last_app, R.string.shortcut_last_app),
     TAKE_SCREENSHOT(R.string.shortcut_value_take_screenshot, R.string.shortcut_take_screenshot),
     ANSWER_CALL(R.string.shortcut_value_answer_call, R.string.shortcut_answer_call),
     END_CALL(R.string.shortcut_value_end_call, R.string.shortcut_end_call),

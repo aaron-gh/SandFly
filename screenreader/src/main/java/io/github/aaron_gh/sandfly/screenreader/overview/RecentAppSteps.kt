@@ -195,6 +195,12 @@ object RecentAppSteps {
       else -> current
     }
 
+  /** Ends the steps, so that the app opened next counts as opened by the user. */
+  internal fun end() {
+    release()
+    order.end()
+  }
+
   /**
    * Ends the steps and clears SandFly's own list of apps, as when SandFly is turned off, so that a
    * read under way opens no task.

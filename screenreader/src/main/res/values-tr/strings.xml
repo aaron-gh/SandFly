@@ -3064,6 +3064,7 @@
   <string name="title_pref_double_tap_after_swipe_time">İki kez dokunma beklemeyi bırak:</string>
   <string name="overview_no_next_app">Sonraki uygulama yok</string>
   <string name="shortcut_next_app">Sonraki uygulama</string>
+  <string name="shortcut_last_app">Son kullanılan uygulamaya git</string>
   <string name="command_add_to_edge_menu">Kenar menüsüne ekle</string>
   <string name="edge_menu_full">Eklenmedi, menüde <xliff:g id="count" example="20">%1$d</xliff:g> öğe var</string>
   <string name="shortcut_translate_text_field">Metin alanını çevir</string>

@@ -173,6 +173,7 @@ class CommandsTest {
     assertEquals(listOf("Previous app"), Commands.labels(context, listOf(value)))
     assertEquals("Previous app", Commands.find(context, value)?.label)
     assertEquals("Next app", commands.single { it.value == "NEWER_APP" }.label)
+    assertEquals("Go to last app", commands.single { it.value == "LAST_APP" }.label)
   }
 
   @Test

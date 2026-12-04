@@ -3095,6 +3095,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Прекращать ожидание двойного нажатия через</string>
   <string name="overview_no_next_app">Нет следующего приложения</string>
   <string name="shortcut_next_app">Следующее приложение</string>
+  <string name="shortcut_last_app">Перейти к последнему приложению</string>
   <string name="command_add_to_edge_menu">Добавить в меню края</string>
   <string name="edge_menu_full">Не добавлено, элементов в меню: <xliff:g id="count" example="20">%1$d</xliff:g></string>
   <string name="shortcut_translate_text_field">Перевести текстовое поле</string>

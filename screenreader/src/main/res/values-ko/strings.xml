@@ -3052,6 +3052,7 @@
   <string name="title_pref_double_tap_after_swipe_time">두 번 탭 대기를 중지하는 시간</string>
   <string name="overview_no_next_app">다음 앱 없음</string>
   <string name="shortcut_next_app">다음 앱</string>
+  <string name="shortcut_last_app">마지막으로 사용한 앱으로 이동</string>
   <string name="command_add_to_edge_menu">가장자리 메뉴에 추가</string>
   <string name="edge_menu_full">추가하지 못했습니다. 메뉴에 항목이 <xliff:g id="count" example="20">%1$d</xliff:g>개 있습니다</string>
   <string name="shortcut_translate_text_field">텍스트 필드 번역</string>

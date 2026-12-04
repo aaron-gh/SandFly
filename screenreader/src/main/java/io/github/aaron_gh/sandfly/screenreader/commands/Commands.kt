@@ -1067,6 +1067,7 @@ object Commands {
         gesture(R.string.shortcut_value_system_overview, R.string.shortcut_system_overview)
         gesture(R.string.shortcut_value_previous_app, R.string.shortcut_previous_app)
         gesture(R.string.shortcut_value_newer_app, R.string.shortcut_next_app)
+        gesture(R.string.shortcut_value_last_app, R.string.shortcut_last_app)
         gesture(R.string.shortcut_value_take_screenshot, R.string.shortcut_take_screenshot)
         gesture(R.string.shortcut_value_answer_call, R.string.shortcut_answer_call)
         gesture(R.string.shortcut_value_end_call, R.string.shortcut_end_call)

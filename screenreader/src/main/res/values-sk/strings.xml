@@ -3093,6 +3093,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Prestať čakať na dvojité klepnutie po</string>
   <string name="overview_no_next_app">Žiadna ďalšia aplikácia</string>
   <string name="shortcut_next_app">Ďalšia aplikácia</string>
+  <string name="shortcut_last_app">Prejsť na naposledy použitú aplikáciu</string>
   <string name="command_add_to_edge_menu">Pridať do ponuky okraja</string>
   <string name="edge_menu_full">Nepridané, ponuka má <xliff:g id="count" example="20">%1$d</xliff:g> položiek</string>
   <string name="shortcut_translate_text_field">Preložiť textové pole</string>

@@ -3052,6 +3052,7 @@
   <string name="title_pref_double_tap_after_swipe_time">နှစ်ချက်တို့ခြင်းကို စောင့်ဆိုင်းမှု ရပ်ရန် အချိန်</string>
   <string name="overview_no_next_app">နောက်အက်ပ် မရှိပါ</string>
   <string name="shortcut_next_app">နောက်အက်ပ်</string>
+  <string name="shortcut_last_app">နောက်ဆုံးသုံးခဲ့သော အက်ပ်သို့ သွားရန်</string>
   <string name="command_add_to_edge_menu">အစွန်း မီနူးသို့ ထည့်ရန်</string>
   <string name="edge_menu_full">မထည့်ပါ၊ မီနူးတွင် အကြောင်းအရာ <xliff:g id="count" example="20">%1$d</xliff:g> ခု ရှိသည်</string>
   <string name="shortcut_translate_text_field">စာသားအကွက်ကို ဘာသာပြန်ရန်</string>

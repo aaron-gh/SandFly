@@ -3063,6 +3063,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Hou op wag vir ’n dubbeltik ná</string>
   <string name="overview_no_next_app">Geen volgende program nie</string>
   <string name="shortcut_next_app">Volgende program</string>
+  <string name="shortcut_last_app">Gaan na laaste gebruikte program</string>
   <string name="command_add_to_edge_menu">Voeg by randkieslys</string>
   <string name="edge_menu_full">Nie bygevoeg nie, die kieslys het <xliff:g id="count" example="20">%1$d</xliff:g> items</string>
   <string name="shortcut_translate_text_field">Vertaal teksveld</string>

@@ -3078,6 +3078,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Nu mai aștepta o atingere dublă după</string>
   <string name="overview_no_next_app">Nicio aplicație următoare</string>
   <string name="shortcut_next_app">Aplicația următoare</string>
+  <string name="shortcut_last_app">Accesează ultima aplicație folosită</string>
   <string name="command_add_to_edge_menu">Adaugă în meniul de margine</string>
   <string name="edge_menu_full">Neadăugat, meniul are <xliff:g id="count" example="20">%1$d</xliff:g> elemente</string>
   <string name="shortcut_translate_text_field">Tradu câmpul de text</string>

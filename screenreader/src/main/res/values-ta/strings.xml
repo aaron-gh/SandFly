@@ -3063,6 +3063,7 @@
   <string name="title_pref_double_tap_after_swipe_time">இதற்குப் பிறகு இருமுறை தட்டுதலுக்காகக் காத்திருப்பதை நிறுத்து</string>
   <string name="overview_no_next_app">அடுத்த ஆப்ஸ் இல்லை</string>
   <string name="shortcut_next_app">அடுத்த ஆப்ஸ்</string>
+  <string name="shortcut_last_app">கடைசியாகப் பயன்படுத்திய ஆப்ஸுக்குச் செல்</string>
   <string name="command_add_to_edge_menu">விளிம்பு மெனுவில் சேர்</string>
   <string name="edge_menu_full">சேர்க்கப்படவில்லை, மெனுவில் <xliff:g id="count" example="20">%1$d</xliff:g> உருப்படிகள் உள்ளன</string>
   <string name="shortcut_translate_text_field">உரைப் புலத்தை மொழிபெயர்</string>

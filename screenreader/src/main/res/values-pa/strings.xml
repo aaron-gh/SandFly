@@ -3063,6 +3063,7 @@
   <string name="title_pref_double_tap_after_swipe_time">ਡਬਲ ਟੈਪ ਦੀ ਉਡੀਕ ਇਸ ਤੋਂ ਬਾਅਦ ਬੰਦ ਕਰੋ</string>
   <string name="overview_no_next_app">ਕੋਈ ਅਗਲੀ ਐਪ ਨਹੀਂ</string>
   <string name="shortcut_next_app">ਅਗਲੀ ਐਪ</string>
+  <string name="shortcut_last_app">ਆਖਰੀ ਵਾਰ ਵਰਤੀ ਐਪ \'ਤੇ ਜਾਓ</string>
   <string name="command_add_to_edge_menu">ਕਿਨਾਰੇ ਦੇ ਮੀਨੂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
   <string name="edge_menu_full">ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ, ਮੀਨੂ ਵਿੱਚ <xliff:g id="count" example="20">%1$d</xliff:g> ਆਈਟਮਾਂ ਹਨ</string>
   <string name="shortcut_translate_text_field">ਲਿਖਤ ਖੇਤਰ ਦਾ ਅਨੁਵਾਦ ਕਰੋ</string>

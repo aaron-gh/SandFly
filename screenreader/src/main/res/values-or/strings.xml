@@ -3062,6 +3062,7 @@
   <string name="title_pref_double_tap_after_swipe_time">ଏହା ପରେ ଦୁଇଥର-ଟାପ ପାଇଁ ଅପେକ୍ଷା ବନ୍ଦ କରନ୍ତୁ</string>
   <string name="overview_no_next_app">କୌଣସି ପରବର୍ତ୍ତୀ ଆପ ନାହିଁ</string>
   <string name="shortcut_next_app">ପରବର୍ତ୍ତୀ ଆପ</string>
+  <string name="shortcut_last_app">ଶେଷଥର ବ୍ୟବହୃତ ଆପକୁ ଯାଆନ୍ତୁ</string>
   <string name="command_add_to_edge_menu">ଧାର ମେନୁରେ ଯୋଡନ୍ତୁ</string>
   <string name="edge_menu_full">ଯୋଡାଗଲା ନାହିଁ, ମେନୁରେ <xliff:g id="count" example="20">%1$d</xliff:g>ଟି ଆଇଟମ ଅଛି</string>
   <string name="shortcut_translate_text_field">ଟେକ୍ସଟ ଫିଲ୍ଡକୁ ଅନୁବାଦ କରନ୍ତୁ</string>

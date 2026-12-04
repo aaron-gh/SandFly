@@ -3124,6 +3124,7 @@
   <string name="title_pref_double_tap_after_swipe_time">التوقف عن انتظار النقر مرتين بعد</string>
   <string name="overview_no_next_app">لا يوجد تطبيق تالٍ</string>
   <string name="shortcut_next_app">التطبيق التالي</string>
+  <string name="shortcut_last_app">الانتقال إلى آخر تطبيق مستخدم</string>
   <string name="command_add_to_edge_menu">إضافة إلى قائمة الحافة</string>
   <string name="edge_menu_full">لم تتم الإضافة، تحتوي القائمة على <xliff:g id="count" example="20">%1$d</xliff:g> عنصرًا</string>
   <string name="shortcut_translate_text_field">ترجمة حقل النص</string>

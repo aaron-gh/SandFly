@@ -3064,6 +3064,7 @@
   <string name="title_pref_double_tap_after_swipe_time">İki dəfə toxunmanın gözlənilməsini dayandırma müddəti</string>
   <string name="overview_no_next_app">Növbəti tətbiq yoxdur</string>
   <string name="shortcut_next_app">Növbəti tətbiq</string>
+  <string name="shortcut_last_app">Son istifadə edilən tətbiqə keç</string>
   <string name="command_add_to_edge_menu">Kənar menyusuna əlavə edin</string>
   <string name="edge_menu_full">Əlavə edilmədi, menyuda <xliff:g id="count" example="20">%1$d</xliff:g> element var</string>
   <string name="shortcut_translate_text_field">Mətn sahəsini tərcümə edin</string>

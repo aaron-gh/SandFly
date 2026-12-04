@@ -3078,6 +3078,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Престани да чекаш двоструки додир после</string>
   <string name="overview_no_next_app">Нема следеће апликације</string>
   <string name="shortcut_next_app">Следећа апликација</string>
+  <string name="shortcut_last_app">Иди на последњу коришћену апликацију</string>
   <string name="command_add_to_edge_menu">Додај у мени ивице</string>
   <string name="edge_menu_full">Није додато, мени има <xliff:g id="count" example="20">%1$d</xliff:g> ставки</string>
   <string name="shortcut_translate_text_field">Преведи текстуално поље</string>

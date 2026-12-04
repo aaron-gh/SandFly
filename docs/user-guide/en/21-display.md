@@ -102,10 +102,11 @@ These commands are in **System actions**, unassigned by default. See [](#command
 
 - **Previous app**: opens the app used before the current one. Run it again to go further back. SandFly says the name of each app, and "No previous app" at the end of the list.
 - **Next app**: goes forward again, after **Previous app**. SandFly says "No next app" at the most recent app.
+- **Go to last app**: switches to the app used before the current one. Run it again to switch back.
 
 The order of the apps stays the same until you go to the home screen or open an app another way. The app in front then becomes the most recent one.
 
-Without Shizuku or root, the commands use the list of apps described in [](#display-overview). When that list has no previous app, such as after SandFly starts, **Previous app** opens the system overview and switches to the previous app there.
+Without Shizuku or root, the commands use the list of apps described in [](#display-overview). When that list has no previous app, such as after SandFly starts, **Previous app** and **Go to last app** open the system overview and switch to the previous app there.
 
 **Previous app** was named **Older app** in some versions, and **Next app** was named **Newer app**. Gestures, keyboard shortcuts and voice commands that use these names still work.
 

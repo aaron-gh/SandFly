@@ -3076,6 +3076,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Deixa d\'esperar un doble toc després de</string>
   <string name="overview_no_next_app">No hi ha cap aplicació següent</string>
   <string name="shortcut_next_app">Aplicació següent</string>
+  <string name="shortcut_last_app">Ves a la darrera aplicació utilitzada</string>
   <string name="command_add_to_edge_menu">Afegeix al menú de vora</string>
   <string name="edge_menu_full">No s\'ha afegit, el menú té <xliff:g id="count" example="20">%1$d</xliff:g> elements</string>
   <string name="shortcut_translate_text_field">Tradueix el camp de text</string>

@@ -3048,6 +3048,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Ngừng chờ nhấn đúp sau</string>
   <string name="overview_no_next_app">Không có ứng dụng tiếp theo</string>
   <string name="shortcut_next_app">Ứng dụng tiếp theo</string>
+  <string name="shortcut_last_app">Chuyển đến ứng dụng dùng gần nhất</string>
   <string name="command_add_to_edge_menu">Thêm vào trình đơn cạnh</string>
   <string name="edge_menu_full">Chưa thêm, trình đơn có <xliff:g id="count" example="20">%1$d</xliff:g> mục</string>
   <string name="shortcut_translate_text_field">Dịch trường văn bản</string>

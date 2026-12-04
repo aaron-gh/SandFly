@@ -3052,6 +3052,7 @@
   <string name="title_pref_double_tap_after_swipe_time">ឈប់រង់ចាំការចុចពីរដងបន្ទាប់ពី</string>
   <string name="overview_no_next_app">គ្មានកម្មវិធីបន្ទាប់</string>
   <string name="shortcut_next_app">កម្មវិធីបន្ទាប់</string>
+  <string name="shortcut_last_app">ទៅកម្មវិធីដែលបានប្រើចុងក្រោយ</string>
   <string name="command_add_to_edge_menu">បន្ថែមទៅម៉ឺនុយគែម</string>
   <string name="edge_menu_full">មិនបានបន្ថែមទេ ម៉ឺនុយមាន <xliff:g id="count" example="20">%1$d</xliff:g> ធាតុ</string>
   <string name="shortcut_translate_text_field">បកប្រែវាលអត្ថបទ</string>

@@ -3066,6 +3066,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
   <string name="title_pref_double_tap_after_swipe_time">दोनदा टॅपची प्रतीक्षा थांबवा, इतक्या वेळानंतर</string>
   <string name="overview_no_next_app">पुढील अॅप नाही</string>
   <string name="shortcut_next_app">पुढील अॅप</string>
+  <string name="shortcut_last_app">शेवटच्या वापरलेल्या अॅपवर जा</string>
   <string name="command_add_to_edge_menu">काठाच्या मेनूमध्ये जोडा</string>
   <string name="edge_menu_full">जोडले नाही, मेनूमध्ये <xliff:g id="count" example="20">%1$d</xliff:g> आयटम आहेत</string>
   <string name="shortcut_translate_text_field">मजकूर फील्ड भाषांतरित करा</string>

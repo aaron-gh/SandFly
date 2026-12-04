@@ -3063,6 +3063,7 @@
   <string name="title_pref_double_tap_after_swipe_time">दो बार टैप का इंतज़ार इसके बाद बंद करें</string>
   <string name="overview_no_next_app">अगला कोई ऐप्लिकेशन नहीं है</string>
   <string name="shortcut_next_app">अगला ऐप्लिकेशन</string>
+  <string name="shortcut_last_app">पिछली बार इस्तेमाल किए गए ऐप्लिकेशन पर जाएं</string>
   <string name="command_add_to_edge_menu">किनारे के मेन्यू में जोड़ें</string>
   <string name="edge_menu_full">जोड़ा नहीं गया, मेन्यू में <xliff:g id="count" example="20">%1$d</xliff:g> आइटम हैं</string>
   <string name="shortcut_translate_text_field">टेक्स्ट फ़ील्ड का अनुवाद करें</string>

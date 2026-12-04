@@ -28,8 +28,9 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
- * Switches to the app before the one that SandFly's overview was opened from, for the Overview action
- * performed again while the overview is on screen. Reads the recent tasks through Shizuku when it
+ * Switches to the app used before the one on screen, for the Go to last app command, or before the one
+ * that SandFly's overview was opened from, for the Overview action performed again while the overview
+ * is on screen. Reads the recent tasks through Shizuku when it
  * runs and allows SandFly, and SandFly's own list of apps otherwise.
  *
  * Runs on the main thread.
@@ -56,23 +57,42 @@ object PreviousApp {
   /** Whether the second Recents action is still to be performed. */
   private var secondRecentsPending = false
 
+  /**
+   * Switches to the app used last, and back when run again. The switch ends the steps of Previous app
+   * and Next app. When SandFly's own list has no other app, such as after SandFly starts, the system's
+   * overview switches. Returns whether it started.
+   */
+  @JvmStatic
+  fun switchToLast(service: AccessibilityService): Boolean {
+    RecentAppSteps.end()
+    return switchTo(service, withSystemOverview = OverviewActivity.openedFrom() == null)
+  }
+
   /** Returns whether the switch started: false on the lock screen. */
   @JvmStatic
-  fun switchTo(service: AccessibilityService): Boolean {
+  fun switchTo(service: AccessibilityService): Boolean =
+    switchTo(service, withSystemOverview = false)
+
+  private fun switchTo(service: AccessibilityService, withSystemOverview: Boolean): Boolean {
     if (isLocked(service)) {
       return false
     }
     val front = OverviewActivity.openedFrom() ?: RecentTasks.frontPackages(service)
     if (!RecentTasks.isAvailable(service)) {
-      open(service, RecentApps.tasks(), front)
-      return true
+      return open(service, RecentApps.tasks(), front, withSystemOverview)
     }
     val requestedAt = SystemClock.uptimeMillis()
     RecentTasks.load(service) { tasks ->
       when (afterRead(SystemClock.uptimeMillis() - requestedAt, isLocked(service))) {
         AfterRead.NOTHING -> {}
         AfterRead.SAY_FAILED -> say(R.string.overview_failed)
-        AfterRead.SWITCH -> open(service, tasks ?: RecentApps.tasks(), front)
+        AfterRead.SWITCH ->
+          open(
+            service,
+            tasks ?: RecentApps.tasks(),
+            front,
+            withSystemOverview = withSystemOverview && tasks == null,
+          )
       }
     }
     return true
@@ -85,18 +105,25 @@ object PreviousApp {
       else -> AfterRead.SWITCH
     }
 
-  private fun open(service: AccessibilityService, tasks: List<RecentTask>, front: List<String>) {
+  private fun open(
+    service: AccessibilityService,
+    tasks: List<RecentTask>,
+    front: List<String>,
+    withSystemOverview: Boolean,
+  ): Boolean {
     val previous =
       RecentTasks.previousTask(tasks, front, setOfNotNull(RecentTasks.homePackage(service)))
     if (previous == null) {
+      if (withSystemOverview) return performRecentsTwice(service)
       say(R.string.overview_no_previous_app)
-      return
+      return true
     }
     RecentTasks.open(service, previous) { worked ->
       if (!worked) {
         say(R.string.overview_failed)
       }
     }
+    return true
   }
 
   private fun isLocked(service: AccessibilityService): Boolean =

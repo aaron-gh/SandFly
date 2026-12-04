@@ -3078,6 +3078,7 @@
   <string name="title_pref_double_tap_after_swipe_time">הפסקת ההמתנה ללחיצה כפולה אחרי</string>
   <string name="overview_no_next_app">אין אפליקציה הבאה</string>
   <string name="shortcut_next_app">האפליקציה הבאה</string>
+  <string name="shortcut_last_app">מעבר לאפליקציה האחרונה שהייתה בשימוש</string>
   <string name="command_add_to_edge_menu">הוספה לתפריט קצה</string>
   <string name="edge_menu_full">לא נוספה, בתפריט יש <xliff:g id="count" example="20">%1$d</xliff:g> פריטים</string>
   <string name="shortcut_translate_text_field">תרגום שדה טקסט</string>

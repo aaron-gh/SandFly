@@ -3063,6 +3063,7 @@
   <string name="title_pref_double_tap_after_swipe_time">ორმაგი შეხების ლოდინის შეწყვეტა</string>
   <string name="overview_no_next_app">შემდეგი აპი არ არის</string>
   <string name="shortcut_next_app">შემდეგი აპი</string>
+  <string name="shortcut_last_app">ბოლოს გამოყენებულ აპზე გადასვლა</string>
   <string name="command_add_to_edge_menu">კიდის მენიუში დამატება</string>
   <string name="edge_menu_full">არ დაემატა, მენიუში <xliff:g id="count" example="20">%1$d</xliff:g> ერთეულია</string>
   <string name="shortcut_translate_text_field">ტექსტის ველის თარგმნა</string>

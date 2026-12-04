@@ -3064,6 +3064,7 @@
   <string name="title_pref_double_tap_after_swipe_time">डबल ट्यापको प्रतीक्षा रोक्ने समय</string>
   <string name="overview_no_next_app">अर्को एप छैन</string>
   <string name="shortcut_next_app">अर्को एप</string>
+  <string name="shortcut_last_app">पछिल्लो पटक प्रयोग गरिएको एपमा जानुहोस्</string>
   <string name="command_add_to_edge_menu">किनाराको मेनुमा थप्नुहोस्</string>
   <string name="edge_menu_full">थपिएन, मेनुमा <xliff:g id="count" example="20">%1$d</xliff:g> सामग्री छन्</string>
   <string name="shortcut_translate_text_field">पाठ क्षेत्र अनुवाद गर्नुहोस्</string>

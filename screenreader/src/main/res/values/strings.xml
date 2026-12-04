@@ -2963,6 +2963,8 @@
     <string name="shortcut_previous_app">Previous app</string>
     <!-- Label for the shortcut that goes forward in the list of recent apps, toward the most recent one, after the Previous app shortcut. [CHAR_LIMIT=40] -->
     <string name="shortcut_next_app">Next app</string>
+    <!-- Label for the shortcut that switches to the app used before the current one, and back when run again. [CHAR_LIMIT=40] -->
+    <string name="shortcut_last_app">Go to last app</string>
     <!-- The earlier name of the Previous app command, which voice commands still accept. [CHAR_LIMIT=40] -->
     <string name="shortcut_older_app">Older app</string>
     <!-- The earlier name of the Next app command, which voice commands still accept. [CHAR_LIMIT=40] -->

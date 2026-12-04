@@ -3063,6 +3063,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Эки жолу таптоону күтүүнү токтотуу убактысы</string>
   <string name="overview_no_next_app">Кийинки колдонмо жок</string>
   <string name="shortcut_next_app">Кийинки колдонмо</string>
+  <string name="shortcut_last_app">Акыркы колдонулган колдонмого өтүү</string>
   <string name="command_add_to_edge_menu">Чет менюсуна кошуу</string>
   <string name="edge_menu_full">Кошулган жок, менюда <xliff:g id="count" example="20">%1$d</xliff:g> нерсе бар</string>
   <string name="shortcut_translate_text_field">Текст талаасын которуу</string>

@@ -3052,6 +3052,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Berhenti menunggu ketik dua kali selepas</string>
   <string name="overview_no_next_app">Tiada apl seterusnya</string>
   <string name="shortcut_next_app">Apl seterusnya</string>
+  <string name="shortcut_last_app">Pergi ke apl terakhir digunakan</string>
   <string name="command_add_to_edge_menu">Tambah pada menu tepi</string>
   <string name="edge_menu_full">Tidak ditambah, menu mempunyai <xliff:g id="count" example="20">%1$d</xliff:g> item</string>
   <string name="shortcut_translate_text_field">Terjemah medan teks</string>

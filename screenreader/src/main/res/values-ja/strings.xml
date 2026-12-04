@@ -3050,6 +3050,7 @@
   <string name="title_pref_double_tap_after_swipe_time">ダブルタップの待機を停止するまでの時間</string>
   <string name="overview_no_next_app">次のアプリはありません</string>
   <string name="shortcut_next_app">次のアプリ</string>
+  <string name="shortcut_last_app">最後に使用したアプリに移動</string>
   <string name="command_add_to_edge_menu">エッジメニューに追加</string>
   <string name="edge_menu_full">追加できません。メニューのアイテム数が <xliff:g id="count" example="20">%1$d</xliff:g> 個です</string>
   <string name="shortcut_translate_text_field">テキストフィールドを翻訳</string>

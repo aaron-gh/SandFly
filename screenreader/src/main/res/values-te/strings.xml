@@ -3054,6 +3054,7 @@
   <string name="title_pref_double_tap_after_swipe_time">రెండుసార్లు ట్యాప్ కోసం ఎదురుచూడటం ఆపడం</string>
   <string name="overview_no_next_app">తర్వాతి యాప్ లేదు</string>
   <string name="shortcut_next_app">తర్వాతి యాప్</string>
+  <string name="shortcut_last_app">చివరిగా ఉపయోగించిన యాప్‌కు వెళ్లండి</string>
   <string name="command_add_to_edge_menu">అంచు మెనూకు జోడించండి</string>
   <string name="edge_menu_full">జోడించలేదు, మెనూలో <xliff:g id="count" example="20">%1$d</xliff:g> ఐటెమ్‌లు ఉన్నాయి</string>
   <string name="shortcut_translate_text_field">టెక్స్ట్ ఫీల్డ్‌ను అనువదించండి</string>

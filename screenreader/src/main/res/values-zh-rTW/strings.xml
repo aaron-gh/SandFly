@@ -3053,6 +3053,7 @@
   <string name="title_pref_double_tap_after_swipe_time">停止等待輕觸兩下的時間</string>
   <string name="overview_no_next_app">沒有下一個應用程式</string>
   <string name="shortcut_next_app">下一個應用程式</string>
+  <string name="shortcut_last_app">前往上次使用的應用程式</string>
   <string name="command_add_to_edge_menu">新增至邊緣選單</string>
   <string name="edge_menu_full">未新增，選單已有 <xliff:g id="count" example="20">%1$d</xliff:g> 個項目</string>
   <string name="shortcut_translate_text_field">翻譯文字欄位</string>

@@ -3053,6 +3053,7 @@
   <string name="title_pref_double_tap_after_swipe_time">หยุดรอการแตะสองครั้งหลังจาก</string>
   <string name="overview_no_next_app">ไม่มีแอปถัดไป</string>
   <string name="shortcut_next_app">แอปถัดไป</string>
+  <string name="shortcut_last_app">ไปที่แอปที่ใช้ล่าสุด</string>
   <string name="command_add_to_edge_menu">เพิ่มลงในเมนูขอบ</string>
   <string name="edge_menu_full">ไม่ได้เพิ่ม เมนูมี <xliff:g id="count" example="20">%1$d</xliff:g> รายการ</string>
   <string name="shortcut_translate_text_field">แปลช่องข้อความ</string>

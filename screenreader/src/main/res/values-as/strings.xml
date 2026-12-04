@@ -3060,6 +3060,7 @@
   <string name="title_pref_double_tap_after_swipe_time">ইমান সময়ৰ পিছত দুবাৰ টিপাৰ অপেক্ষা বন্ধ কৰক</string>
   <string name="overview_no_next_app">পৰৱৰ্তী কোনো এপ্‌ নাই</string>
   <string name="shortcut_next_app">পৰৱৰ্তী এপ্‌</string>
+  <string name="shortcut_last_app">শেষবাৰ ব্যৱহাৰ কৰা এপ্‌লৈ যাওক</string>
   <string name="command_add_to_edge_menu">কাষৰ মেনুত যোগ দিয়ক</string>
   <string name="edge_menu_full">যোগ কৰা নহ’ল, মেনুত <xliff:g id="count" example="20">%1$d</xliff:g>টা বস্তু আছে</string>
   <string name="shortcut_translate_text_field">পাঠ ক্ষেত্ৰ অনুবাদ কৰক</string>

@@ -3613,6 +3613,7 @@
   <string name="title_pref_double_tap_after_swipe_time">停止等待双击的时间</string>
   <string name="overview_no_next_app">没有下一个应用</string>
   <string name="shortcut_next_app">下一个应用</string>
+  <string name="shortcut_last_app">转到上次使用的应用</string>
   <string name="command_add_to_edge_menu">添加到边缘菜单</string>
   <string name="edge_menu_full">未添加，菜单已有 <xliff:g id="count" example="20">%1$d</xliff:g> 个项目</string>
   <string name="shortcut_translate_text_field">翻译文本框</string>

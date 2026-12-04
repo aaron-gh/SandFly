@@ -3063,6 +3063,7 @@
   <string name="title_pref_double_tap_after_swipe_time">Slutt å vente på dobbelttrykk etter</string>
   <string name="overview_no_next_app">Ingen neste app</string>
   <string name="shortcut_next_app">Neste app</string>
+  <string name="shortcut_last_app">Gå til sist brukte app</string>
   <string name="command_add_to_edge_menu">Legg til i kantmeny</string>
   <string name="edge_menu_full">Ikke lagt til, menyen har <xliff:g id="count" example="20">%1$d</xliff:g> elementer</string>
   <string name="shortcut_translate_text_field">Oversett tekstfelt</string>

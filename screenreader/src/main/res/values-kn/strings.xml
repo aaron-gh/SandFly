@@ -3064,6 +3064,7 @@
   <string name="title_pref_double_tap_after_swipe_time">ಇದರ ನಂತರ ಡಬಲ್-ಟ್ಯಾಪ್‌ಗಾಗಿ ಕಾಯುವುದನ್ನು ನಿಲ್ಲಿಸಿ</string>
   <string name="overview_no_next_app">ಮುಂದಿನ ಆ್ಯಪ್ ಇಲ್ಲ</string>
   <string name="shortcut_next_app">ಮುಂದಿನ ಆ್ಯಪ್</string>
+  <string name="shortcut_last_app">ಕೊನೆಯದಾಗಿ ಬಳಸಿದ ಆ್ಯಪ್‌ಗೆ ಹೋಗಿ</string>
   <string name="command_add_to_edge_menu">ಅಂಚಿನ ಮೆನುಗೆ ಸೇರಿಸಿ</string>
   <string name="edge_menu_full">ಸೇರಿಸಲಾಗಿಲ್ಲ, ಮೆನುವಿನಲ್ಲಿ <xliff:g id="count" example="20">%1$d</xliff:g> ಐಟಂಗಳಿವೆ</string>
   <string name="shortcut_translate_text_field">ಪಠ್ಯ ಕ್ಷೇತ್ರವನ್ನು ಅನುವಾದಿಸಿ</string>
