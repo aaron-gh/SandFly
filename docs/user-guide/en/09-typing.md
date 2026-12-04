@@ -145,6 +145,7 @@ The **Text editing** group of **Commands** also has:
 - **Delete to start of document** and **Delete to end of document**: delete the text from the cursor to the start or the end of the text in the text field, and SandFly says the text deleted. They work only in the field being typed in; in another field, or one without a cursor, SandFly says "No cursor in this field". These four commands don't work in password fields, and at the start or end already SandFly says "Beginning of field" or "End of field". The voice commands "copy to the start" and "delete to the end" do the same. See [](#voice-commands-editing).
 - **Character count**: reads the length of the text, such as "12 characters, 3 words". In a password field, only the characters are counted.
 - **Read text field**: reads the whole text of the text field, or "Empty" and the hint when it has no text.
+- **Translate text field**: replaces the text of the text field, or the selected text, with its translation. See [](#translation-text-field).
 - **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos. **Typing** > **Spelling** sets which spell checker finds them; see [](#keyboards-word-suggestions).
 - **Dictate**: see [](#typing-dictate).
 - **Start voice editing**: records voice commands for the text field one after another. See [](#voice-commands-editing).
@@ -231,7 +232,7 @@ Go to **Typing** > **Dictation** > **Speech recognition**, and choose one of the
 - **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
 - **Android speech recognition**: the speech recognition service chosen in Android settings.
 
-A choice that can't be used falls back to the same order as **Automatic**. Google on-device and Android speech recognition start again after each pause until you stop dictation. If the recognizer keeps ending at once without any text, dictation stops. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Whisper when a model is downloaded.
+A choice that can't be used falls back to the same order as **Automatic**. Android speech recognition starts again after each pause until you stop dictation, and can play its start sound each time. Google on-device speech recognition goes on through pauses on Android 13 and later, and starts again every five minutes; on earlier versions it starts again after each pause. If the recognizer keeps ending at once without any text, dictation stops. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Whisper when a model is downloaded.
 
 **Dictate** recognizes the language of the keyboard, such as the language chosen in Gboard, when it differs from the language of the phone. Google on-device speech recognition then needs a language pack for the language of the keyboard; without one, the next way of recognizing speech in the **Automatic** order is used. Voice commands and other voice input use the language of the phone.
 
@@ -272,6 +273,7 @@ With **Typing** > **Dictation** > **Correct dictation with AI** on, SandFly send
 
 - **AI service for dictation**: **Same as AI services** (the default), any AI service that is set up, or **On-device AI** when its model is downloaded. With On-device AI, all of dictation stays on the phone. See [](#descriptions).
 - **Correction prompt**: the instructions that the AI service receives, such as a language or style. The field starts with the built-in prompt. Saving it unchanged or empty keeps the built-in prompt.
+- **Dictation languages**: the languages you dictate in. They are sent to Rambler and to the AI service that corrects dictation, so that speech is written in its own language and script. None by default: the language is detected. If Rambler doesn't support one of the chosen languages, it detects the language. Voice commands don't use this setting.
 
 If the service doesn't respond within 20 seconds (60 seconds for On-device AI), or returns text much longer than the speech, SandFly types the text as recognized. Running **Dictate** before the service responds does the same at once.
 

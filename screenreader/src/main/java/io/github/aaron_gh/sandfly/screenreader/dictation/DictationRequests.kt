@@ -47,10 +47,18 @@ internal object DictationRequests {
 
   /**
    * The text spoken in [wav], in smart mode: without filler words, with self-corrections resolved,
-   * punctuated and formatted, as Rambler types it.
+   * punctuated and formatted, as Rambler types it. [languages] are language hints, or empty to have
+   * the language detected.
    */
   @Throws(IOException::class)
-  fun transcribe(apiKey: String, wav: ByteArray, url: String = INTERACTIONS_URL): String {
+  fun transcribe(
+    apiKey: String,
+    wav: ByteArray,
+    languages: List<String> = emptyList(),
+    url: String = INTERACTIONS_URL,
+  ): String {
+    val config = JSONObject().put("mode", "smart")
+    if (languages.isNotEmpty()) config.put("language_codes", JSONArray(languages))
     // The audio goes into "data" as it is sent, so that its text form, larger than the recording,
     // is never held in memory whole.
     val body =
@@ -71,7 +79,7 @@ internal object DictationRequests {
         )
         .put(
           "generation_config",
-          JSONObject().put("transcription_config", JSONObject().put("mode", "smart")),
+          JSONObject().put("transcription_config", config),
         )
         .toString()
     val (before, after) = body.split(AUDIO_PLACEHOLDER, limit = 2).let { it[0] to it[1] }

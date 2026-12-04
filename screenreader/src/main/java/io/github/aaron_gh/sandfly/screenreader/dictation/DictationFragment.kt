@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.dictation
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.icu.text.ListFormatter
 import android.net.ConnectivityManager
 import android.os.Build
 import android.os.Bundle
@@ -38,6 +39,7 @@ import io.github.aaron_gh.sandfly.screenreader.dictation.DictationSettings.Recog
 import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.Model
 import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.State
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.translation.TranslationLanguages
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 
@@ -50,6 +52,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
   private lateinit var models: WhisperModels
   private lateinit var recognitionPref: Preference
   private lateinit var aiServicePref: Preference
+  private lateinit var languagesPref: Preference
   private lateinit var googleDownloadPref: Preference
   private val modelPrefs = mutableMapOf<Model, Preference>()
   private var whisperProcessorPref: Preference? = null
@@ -70,6 +73,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
     models = WhisperModels.get(context)
     recognitionPref = onClick("pref_dictation_recognition_choice") { chooseRecognition() }
     aiServicePref = onClick("pref_dictation_ai_service_choice") { chooseAiService() }
+    languagesPref = onClick("pref_dictation_languages_choice") { chooseLanguages() }
     setUpCorrectionPrompt()
     googleDownloadPref =
       onClick("pref_dictation_google_download") {
@@ -303,6 +307,12 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
             Formatter.formatShortFileSize(context, models.customFile().length())
       }
     aiServicePref.summary = aiServiceSummary(context)
+    val languages = DictationSettings.languages(prefs)
+    languagesPref.summary =
+      if (languages.isEmpty()) getString(R.string.translation_untranslated_none)
+      else
+        ListFormatter.getInstance()
+          .format(DictationLanguages.sorted(languages).map { TranslationLanguages.name(it) })
     whisperProcessorPref?.summary =
       getString(if (DictationSettings.whisperOnGpu(prefs)) R.string.processor_gpu else R.string.processor_cpu)
     announceProgress(state)
@@ -351,6 +361,25 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
       ) { dialog, which ->
         dialog.dismiss()
         DictationSettings.setRecognition(prefs, choices[which])
+        refresh()
+      }
+      .setNegativeButton(R.string.on_device_ai_cancel, null)
+      .show()
+  }
+
+  private fun chooseLanguages() {
+    val languages = DictationLanguages.sorted()
+    val chosen = DictationSettings.languages(prefs).toMutableSet()
+    AlertDialog.Builder(requireContext())
+      .setTitle(R.string.title_pref_dictation_languages)
+      .setMultiChoiceItems(
+        languages.map { TranslationLanguages.name(it) }.toTypedArray(),
+        languages.map { it in chosen }.toBooleanArray(),
+      ) { _, which, checked ->
+        if (checked) chosen += languages[which] else chosen -= languages[which]
+      }
+      .setPositiveButton(R.string.gemini_api_key_save) { _, _ ->
+        DictationSettings.setLanguages(prefs, chosen)
         refresh()
       }
       .setNegativeButton(R.string.on_device_ai_cancel, null)

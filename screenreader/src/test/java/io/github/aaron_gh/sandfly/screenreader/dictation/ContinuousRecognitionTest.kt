@@ -16,16 +16,23 @@
 
 package io.github.aaron_gh.sandfly.screenreader.dictation
 
+import android.content.ComponentName
+import android.content.Intent
 import android.os.Bundle
+import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import java.time.Duration
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
+import org.robolectric.shadows.ShadowSpeechRecognizer
 import org.robolectric.shadows.ShadowSystemClock
 
 @RunWith(RobolectricTestRunner::class)
@@ -95,6 +102,41 @@ class ContinuousRecognitionTest {
     recognition.stop()
     recognition.onResults(results("First part, second part"))
     assertEquals("First part, second part", done)
+  }
+
+  /** The intent that starts recognition with [service]. */
+  private fun startIntent(service: ComponentName?, once: Boolean = false): Intent {
+    val context = RuntimeEnvironment.getApplication()
+    ContinuousRecognition(context, service, onDone = {}, onFailed = {}, once = once).start()
+    ShadowLooper.idleMainLooper()
+    return shadowOf(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).lastRecognizerIntent
+  }
+
+  @Test
+  fun google_getsASessionItAccepts() {
+    val intent = startIntent(DictationSettings.GOOGLE_SERVICE)
+    val length = intent.getStringExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION)
+    assertEquals(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, length)
+    // Google's recognizer reads an int of at most five minutes.
+    assertEquals(5 * 60_000, intent.getIntExtra(length, 0))
+  }
+
+  @Test
+  fun google_onceHasNoSession() {
+    val intent = startIntent(DictationSettings.GOOGLE_SERVICE, once = true)
+    assertFalse(intent.hasExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION))
+    assertFalse(intent.hasExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS))
+  }
+
+  @Test
+  fun segmentedSession_keepsEveryPart() {
+    val recognition = recognition(once = false)
+    recognition.onSegmentResults(results("first part"))
+    recognition.onSegmentResults(results("second part"))
+    recognition.stop()
+    recognition.onSegmentResults(results("third part"))
+    recognition.onEndOfSegmentedSession()
+    assertEquals("first part second part third part", done)
   }
 
   private fun continuousWithFailure() =

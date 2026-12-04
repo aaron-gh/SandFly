@@ -62,6 +62,7 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
     onClick("pref_translation_target_choice") { chooseTarget() }
     onClick(KEY_SECOND_TARGET) { chooseSecondTarget() }
     onClick(KEY_SWAP) { swap() }
+    onClick(KEY_FIELD_TARGET) { chooseFieldTarget() }
     AiUsePreference.setUp(
       this,
       find(KEY_AI_SERVICE),
@@ -127,6 +128,9 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
         ?: getString(R.string.translation_second_none)
     }
     find(KEY_SWAP).isVisible = source != null
+    find(KEY_FIELD_TARGET).summary =
+      TranslationSettings.fieldTarget(prefs)?.let { TranslationLanguages.name(it) }
+        ?: getString(R.string.translation_field_ask)
 
     findPreference<Preference>("pref_translation_auto_service_choice")!!.apply {
       isEnabled = autoServiceUsed()
@@ -419,6 +423,15 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
       TranslationSettings.setSecondTarget(prefs, it)
     }
 
+  private fun chooseFieldTarget() =
+    chooseLanguage(
+      R.string.title_pref_translation_field_target,
+      getString(R.string.translation_field_ask),
+      TranslationSettings.fieldTarget(prefs),
+    ) {
+      TranslationSettings.setFieldTarget(prefs, it)
+    }
+
   private fun swap() {
     TranslationSettings.swap(prefs)
     refresh()
@@ -580,6 +593,7 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
   companion object {
     /** Second language, shown while the source language is detected. */
     const val KEY_SECOND_TARGET = "pref_translation_second_target_choice"
+    const val KEY_FIELD_TARGET = "pref_translation_field_target_choice"
     const val KEY_AI_SERVICE = "pref_translation_ai_service_choice"
     /** Swap languages, shown while a source language is chosen. */
     const val KEY_SWAP = "pref_translation_swap_action"

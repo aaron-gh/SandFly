@@ -98,6 +98,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntConsumer;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -139,6 +140,10 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
   private List<CommandMenus.Node> commandNodes = ImmutableList.of();
   private @Nullable String commandMenuTitle;
   private boolean openSingleItem;
+  // What CHOICES menus show.
+  private List<String> choices = ImmutableList.of();
+  private @Nullable String choicesTitle;
+  private @Nullable IntConsumer onChosen;
   private final RadialMenuController radialMenu;
   private @Nullable EventId radialMenuEventId;
 
@@ -155,6 +160,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     EDITING,
     TEXT_ENTITIES,
     COMMANDS,
+    CHOICES,
   }
 
   public ListMenuManager(
@@ -222,6 +228,18 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     commandMenuTitle = Commands.label(service, command);
     openSingleItem = true;
     return showMenu(COMMANDS, eventId);
+  }
+
+  /**
+   * Opens a menu of {@code choices}. Once it has closed, {@code onChosen} gets the index of the one
+   * chosen, if any.
+   */
+  public boolean showChoices(
+      String title, List<String> choices, IntConsumer onChosen, EventId eventId) {
+    this.choices = choices;
+    choicesTitle = title;
+    this.onChosen = onChosen;
+    return showMenu(MenuId.CHOICES, eventId);
   }
 
   @CanIgnoreReturnValue
@@ -400,6 +418,22 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
       }
       nodeMenuRuleProcessor.prepareRuleMenuForNode(menu, currentNode, R.id.text_entities_menu);
       menu.setTitle(service.getString(R.string.title_text_entities));
+    } else if (menuId == MenuId.CHOICES) {
+      IntConsumer chosen = onChosen;
+      for (int i = 0; i < choices.size(); i++) {
+        int index = i;
+        ContextMenuItem item =
+            ContextMenu.createMenuItem(
+                service, Menu.NONE, Menu.NONE, Menu.NONE, choices.get(i));
+        item.setOnMenuItemClickListener(
+            clicked -> {
+              chosen.accept(index);
+              return true;
+            });
+        item.setDeferredType(DeferredType.WINDOWS_STABLE);
+        menu.add(item);
+      }
+      menu.setTitle(choicesTitle);
     }
   }
 

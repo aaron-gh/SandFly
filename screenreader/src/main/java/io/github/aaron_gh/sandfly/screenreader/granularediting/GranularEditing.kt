@@ -148,7 +148,8 @@ object GranularEditing {
    * text is as long as the furthest the cursor can go, which this finds by moving the cursor, then
    * puts it back.
    */
-  private fun fieldText(field: AccessibilityNodeInfoCompat): String {
+  @JvmStatic
+  fun fieldText(field: AccessibilityNodeInfoCompat): String {
     val reported = field.text?.toString().orEmpty()
     if (!mayHaveLabel(field)) return reported
     val start = field.textSelectionStart

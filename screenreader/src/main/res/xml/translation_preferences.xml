@@ -25,6 +25,10 @@
       android:key="pref_translation_swap_action"
       android:persistent="false"
       android:title="@string/title_pref_translation_swap" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_translation_field_target_choice"
+      android:persistent="false"
+      android:title="@string/title_pref_translation_field_target" />
 
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_translation_auto_category"

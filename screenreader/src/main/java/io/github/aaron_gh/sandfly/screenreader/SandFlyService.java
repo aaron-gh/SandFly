@@ -297,6 +297,7 @@ import io.github.aaron_gh.sandfly.screenreader.speechdictionary.BrailleDictionar
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary;
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SymbolDictionary;
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures;
+import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing;
 import io.github.aaron_gh.sandfly.screenreader.pause.PauseController;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.SystemPanelClicker;
@@ -4418,6 +4419,19 @@ public class SandFlyService extends AccessibilityServiceCompat
     BrailleImeForSandFly brailleIme =
         brailleImeForSandFlyProvider == null ? null : getBrailleImeForSandFly();
     return brailleIme != null && brailleIme.commitText(text);
+  }
+
+  /**
+   * The text typed in {@code field}, without the label that some apps report after it. Finding its
+   * end can move the cursor and put it back, which isn't read.
+   */
+  public String typedText(AccessibilityNodeInfoCompat field) {
+    editTextActionHistory.beforeSetText();
+    try {
+      return GranularEditing.fieldText(field);
+    } finally {
+      editTextActionHistory.afterSetText();
+    }
   }
 
   /**

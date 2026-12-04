@@ -150,7 +150,13 @@ class RamblerLiveTest {
   fun theLastTextOfTheSessionReplacesTheOnesBefore() {
     FakeLiveApi().use { api ->
       val heard = AtomicInteger()
-      val live = RamblerLive("key", api.url, onSpeech = { heard.incrementAndGet() })
+      val live =
+        RamblerLive(
+          "key",
+          api.url,
+          onSpeech = { heard.incrementAndGet() },
+          languages = listOf("bn-IN"),
+        )
       live.start()
       val pcm = ByteArray(3200) { it.toByte() }
       live.send(pcm)
@@ -167,7 +173,9 @@ class RamblerLiveTest {
       assertEquals("key", api.headers["x-goog-api-key"])
       val setup = api.messages[0].getJSONObject("setup")
       assertEquals("models/gemini-3.5-transcribe-live", setup.getString("model"))
-      assertEquals("SMART", setup.getJSONObject("inputAudioTranscription").getString("mode"))
+      val transcription = setup.getJSONObject("inputAudioTranscription")
+      assertEquals("SMART", transcription.getString("mode"))
+      assertEquals("[\"bn-IN\"]", transcription.getJSONArray("languageCodes").toString())
       val audio = api.messages[1].getJSONObject("realtimeInput").getJSONObject("audio")
       assertEquals("audio/pcm;rate=16000", audio.getString("mimeType"))
       assertTrue(audio.getString("data").isNotEmpty())

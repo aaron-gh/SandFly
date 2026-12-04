@@ -564,6 +564,8 @@ class Actors {
                 editor.cutRange(edit.node(), edit.rangeStart(), edit.rangeEnd(), eventId);
             case DELETE_RANGE ->
                 editor.deleteRange(edit.node(), edit.rangeStart(), edit.rangeEnd(), eventId);
+            case SET_TEXT ->
+                editor.setText(edit.node(), edit.text(), edit.cursorIndex(), eventId);
           };
     }
 

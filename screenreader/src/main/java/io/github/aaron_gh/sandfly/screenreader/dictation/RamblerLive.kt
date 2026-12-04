@@ -46,6 +46,8 @@ internal class RamblerLive(
   private val url: String = URL,
   /** Runs on the session's thread whenever text of a phrase comes, interim or final. */
   private val onSpeech: () -> Unit = {},
+  /** Language hints, or empty to have the language detected. */
+  private val languages: List<String> = emptyList(),
 ) {
   private val main = Handler(Looper.getMainLooper())
   private val lock = Any()
@@ -163,6 +165,8 @@ internal class RamblerLive(
   private val listener =
     object : WebSocketListener() {
       override fun onOpen(webSocket: WebSocket, response: Response) {
+        val transcription = JSONObject().put("mode", "SMART")
+        if (languages.isNotEmpty()) transcription.put("languageCodes", JSONArray(languages))
         val setup =
           JSONObject()
             .put(
@@ -170,7 +174,7 @@ internal class RamblerLive(
               JSONObject()
                 .put("model", "models/$MODEL")
                 .put("generationConfig", JSONObject().put("responseModalities", JSONArray().put("TEXT")))
-                .put("inputAudioTranscription", JSONObject().put("mode", "SMART")),
+                .put("inputAudioTranscription", transcription),
             )
         webSocket.send(setup.toString())
       }

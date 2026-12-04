@@ -127,12 +127,20 @@ internal class ContinuousRecognition(
     if (!once && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       // One listening session with results for each part, so that a recognizer that supports it
       // doesn't play its start sound again after each pause. Others end after a pause as before.
-      intent
-        .putExtra(
-          RecognizerIntent.EXTRA_SEGMENTED_SESSION,
+      intent.putExtra(
+        RecognizerIntent.EXTRA_SEGMENTED_SESSION,
+        RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS,
+      )
+      if (service == DictationSettings.GOOGLE_SERVICE) {
+        intent.putExtra(
           RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS,
+          GOOGLE_SESSION_MS,
         )
-        .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, SESSION_MS)
+      } else {
+        // Not an int: the Google app then passes the session on to Google's recognizer, but not the
+        // session's results, so the text would be lost.
+        intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, SESSION_MS)
+      }
     }
     recognizer?.startListening(intent)
   }
@@ -332,6 +340,11 @@ internal class ContinuousRecognition(
     private const val ONCE_PAUSE_MS = AiDictation.LISTEN_PAUSE_MS
     // Longer than AudioCapture records, so that only stop() ends the session.
     private const val SESSION_MS = 60 * 60 * 1000L
+    /**
+     * The longest session Google's recognizer takes, which must be an int. It ignores a long or a
+     * longer time, and then ends after each pause. When the time is over, it ends at the next pause.
+     */
+    private const val GOOGLE_SESSION_MS = 5 * 60 * 1000
     private const val STOP_WAIT_MS = 5_000L
     private const val RETRY_DELAY_MS = 300L
     private const val MAX_ERRORS = 5

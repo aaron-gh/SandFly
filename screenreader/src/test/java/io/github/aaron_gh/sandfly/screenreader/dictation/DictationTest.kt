@@ -154,6 +154,21 @@ class DictationTest {
   }
 
   @Test
+  fun ramblerRequestHasTheLanguagesOnlyWhenChosen() {
+    for (languages in listOf(emptyList(), listOf("bn-IN", "en-IN"))) {
+      FakeService("""{"output_text":"Hi."}""").use {
+        DictationRequests.transcribe("key", byteArrayOf(1), languages, "${it.address}/v1beta/interactions")
+        val config =
+          JSONObject(it.body).getJSONObject("generation_config").getJSONObject("transcription_config")
+        assertEquals(
+          languages.ifEmpty { null },
+          config.optJSONArray("language_codes")?.let { codes -> List(codes.length(), codes::getString) },
+        )
+      }
+    }
+  }
+
+  @Test
   fun chatCorrectionSendsThePromptAndReadsTheAnswer() {
     FakeService("""{"choices":[{"message":{"content":"Hello, Sam."},"finish_reason":"stop"}]}""").use {
       val answer = DictationRequests.askChat("${it.address}/v1/chat/completions", "secret", "model-1", "fix it")

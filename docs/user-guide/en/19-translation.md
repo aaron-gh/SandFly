@@ -17,6 +17,22 @@ If you run the command again right after, SandFly translates the same original t
 
 The translation is added to the speech history, so the commands that repeat, spell and copy the last spoken phrase work on it. Text over 5,000 characters is cut.
 
+### Translate text that you write {#translation-text-field}
+
+**Translate text field** replaces the text of the focused text field with its translation, made by the translation service. When text is selected, only the selection is translated. The command isn't available in password fields.
+
+The command is in the **Text editing** category in **Commands** and has no gesture by default.
+
+1. Write text in a text field. To translate part of it, select that part.
+2. Run **Translate text field**.
+3. Choose the language from the list. The languages chosen before come first.
+
+SandFly reads the translation. To put the text back as it was, run the command again before you change the text or select any of it.
+
+To always use the same language, choose it in **Translation** > **Translate text fields into**. The default is **Ask every time**. The language of the text is detected; **Translate from** and **Translate into** don't apply.
+
+Text over 5,000 characters isn't translated; select a part of it instead. If the text changes while it is being translated, it isn't replaced.
+
 ### Choose the translation service {#translation-service}
 
 1. Go to **Translation** > **Translation service**.

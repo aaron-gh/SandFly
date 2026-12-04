@@ -298,6 +298,19 @@ class AiDictation(
   private fun skip(node: AccessibilityNodeInfoCompat?): Set<Recognition> =
     if (node?.isPassword == true) setOf(Recognition.RAMBLER) else emptySet()
 
+  /**
+   * The language hints Rambler gets from Dictation languages. Voice commands get none, as they are
+   * in the phone's language.
+   */
+  private fun ramblerHints(): List<String> {
+    if (onText != null && !listenCorrects) return emptyList()
+    val locales = service.resources.configuration.locales
+    return DictationLanguages.ramblerHints(
+      DictationSettings.languages(prefs),
+      List(locales.size()) { locales[it] },
+    )
+  }
+
   /** Starts recording for [used]. Returns false when it can't. */
   private fun startRecording(used: Recognition): Boolean {
     recognition = used
@@ -334,9 +347,12 @@ class AiDictation(
     // Rambler live transcription transcribes while the user speaks.
     val session =
       if (used == Recognition.RAMBLER && DictationSettings.ramblerLive(prefs)) {
-        RamblerLive(DictationSettings.ramblerKey(prefs), onSpeech = ::transcribedSpeech).also {
-          it.start()
-        }
+        RamblerLive(
+            DictationSettings.ramblerKey(prefs),
+            onSpeech = ::transcribedSpeech,
+            languages = ramblerHints(),
+          )
+          .also { it.start() }
       } else {
         null
       }
@@ -446,10 +462,11 @@ class AiDictation(
     speech: IntRange?,
     locale: Locale,
   ) {
+    val hints = ramblerHints()
     worker.execute {
       val result =
         try {
-          transcribe(used, pcm, spoken, speech, locale)
+          transcribe(used, pcm, spoken, speech, locale, hints)
         } catch (e: Exception) {
           LogUtils.e(TAG, "Transcription failed: %s", e)
           null
@@ -477,7 +494,7 @@ class AiDictation(
    * Russian when a GigaAM model is downloaded, else with Whisper. Returns the text and whether it
    * is already cleaned up, or null when it couldn't be recognized. Neither runs when [spoken] is
    * false, and each is given only the audio around [speech]: Whisper makes up text for silence.
-   * Whisper is told the speech is in [locale]'s language.
+   * Whisper is told the speech is in [locale]'s language, and Rambler gets [hints].
    */
   private fun transcribe(
     used: Recognition,
@@ -485,11 +502,15 @@ class AiDictation(
     spoken: Boolean,
     speech: IntRange?,
     locale: Locale,
+    hints: List<String>,
   ): Pair<String, Boolean>? {
     if (used == Recognition.RAMBLER) {
       try {
-        return DictationRequests.transcribe(DictationSettings.ramblerKey(prefs), AudioCapture.toWav(pcm)) to
-          true
+        return DictationRequests.transcribe(
+          DictationSettings.ramblerKey(prefs),
+          AudioCapture.toWav(pcm),
+          hints,
+        ) to true
       } catch (e: IOException) {
         LogUtils.w(TAG, "Rambler failed: %s", e)
       }
@@ -623,7 +644,13 @@ class AiDictation(
         ?.takeIf { it.isNotBlank() }
         ?.take(MAX_INSTRUCTIONS)
         ?: DEFAULT_INSTRUCTIONS
-    val prompt = prompt(target?.let { textBeforeCursor(it) }.orEmpty(), heard, instructions)
+    val prompt =
+      prompt(
+        target?.let { textBeforeCursor(it) }.orEmpty(),
+        heard,
+        instructions,
+        DictationSettings.languages(prefs),
+      )
     correctors.execute {
       val start = SystemClock.elapsedRealtime()
       val answer =
@@ -913,11 +940,17 @@ class AiDictation(
      */
     /**
      * Asks a model to correct [heard], typed after [before], following [instructions]: the
-     * Correction prompt setting, or [DEFAULT_INSTRUCTIONS].
+     * Correction prompt setting, or [DEFAULT_INSTRUCTIONS]. [languages] are Dictation languages.
      */
-    fun prompt(before: String, heard: String, instructions: String = DEFAULT_INSTRUCTIONS): String =
+    fun prompt(
+      before: String,
+      heard: String,
+      instructions: String = DEFAULT_INSTRUCTIONS,
+      languages: Set<String> = emptySet(),
+    ): String =
       instructions.trim() +
         "\n\n" +
+        DictationLanguages.correctionNote(languages).let { if (it.isEmpty()) "" else "$it\n\n" } +
         "Text already in the field before the cursor, for context only:\n" +
         "\"\"\"${quoted(before.takeLast(CONTEXT_CHARACTERS))}\"\"\"\n\n" +
         "Recognized speech:\n\"\"\"${quoted(heard)}\"\"\""

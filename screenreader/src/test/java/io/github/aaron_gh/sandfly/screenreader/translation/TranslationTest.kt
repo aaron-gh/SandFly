@@ -168,6 +168,15 @@ class TranslationTest {
   }
 
   @Test
+  fun fieldTarget_asksUntilALanguageIsChosen() {
+    assertNull(TranslationSettings.fieldTarget(prefs))
+    TranslationSettings.setFieldTarget(prefs, "uk")
+    assertEquals("uk", TranslationSettings.fieldTarget(prefs))
+    TranslationSettings.setFieldTarget(prefs, null)
+    assertNull(TranslationSettings.fieldTarget(prefs))
+  }
+
+  @Test
   fun swap_exchangesTheLanguages() {
     TranslationSettings.setSource(prefs, "de")
     TranslationSettings.setTarget(prefs, "en")
