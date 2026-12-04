@@ -649,6 +649,14 @@ class AiDictation(
         if (corrected != null && isCorrection(heard, corrected)) {
           type(target, corrected)
         } else {
+          if (corrected != null) {
+            LogUtils.w(
+              TAG,
+              "Answer isn't a correction: %d characters for %d",
+              corrected.length,
+              heard.length,
+            )
+          }
           speak(service.getString(R.string.dictation_not_corrected))
           type(target, heard)
         }
