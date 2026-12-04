@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
@@ -81,8 +82,8 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
       category.addPreference(ItemRow(context, items, index, name))
     }
     if (items.size < EdgeMenus.MAX_ITEMS) {
-      screen.action(getString(R.string.edge_menu_add_command)) {
-        pickCommand(items.size + 1, getString(R.string.edge_menu_add_command))
+      screen.link(getString(R.string.edge_menu_add_command), null, EdgeMenuAddCommandFragment::class.java) {
+        putString(EdgeMenuAddCommandFragment.ARG_LIST, list)
       }
       screen.action(getString(R.string.menu_add_submenu)) { addSubmenu() }
     }
@@ -291,3 +292,34 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
     const val ARG_SUBMENU = "submenu"
   }
 }
+
+/** The commands that can be added to an edge menu or a submenu of one. */
+class EdgeMenuAddCommandFragment : AddCommandFragment() {
+
+  // A menu can have a command more than once.
+  override fun leftOut(context: Context): Set<String> = emptySet()
+
+  override fun add(group: PreferenceGroup, row: Preference, command: Commands.Command) {
+    val list = arguments?.getString(ARG_LIST) ?: return
+    val text = addToEdgeMenu(requireContext(), prefs, list, command)
+    listView?.let { announce(it, text) }
+  }
+
+  companion object {
+    /** The argument with the name of the list of items that the commands are added to. */
+    const val ARG_LIST = "list"
+  }
+}
+
+/** Adds [command] to the end of the edge menu list [list], and returns what to say about it. */
+internal fun addToEdgeMenu(
+  context: Context,
+  prefs: SharedPreferences,
+  list: String,
+  command: Commands.Command,
+): String =
+  if (EdgeMenus.addCommand(prefs, list, command.value, context.getString(R.string.shortcut_value_unassigned))) {
+    context.getString(R.string.quick_settings_added, command.label)
+  } else {
+    context.getString(R.string.edge_menu_full, EdgeMenus.MAX_ITEMS)
+  }

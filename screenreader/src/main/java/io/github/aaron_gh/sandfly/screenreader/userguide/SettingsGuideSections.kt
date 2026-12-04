@@ -95,6 +95,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.commands.QuickTasksFragment" to "gestures-quick-tasks",
       "$SANDFLY.commands.AppShortcutsFragment" to "gestures-app-shortcuts",
       "$SANDFLY.commands.EdgeMenuFragment" to "gestures-edge-menus",
+      "$SANDFLY.commands.EdgeMenuAddCommandFragment" to "gestures-edge-menus",
       // Keyboard shortcuts.
       "$SANDFLY.preference.base.SandFlyKeyboardShortcutPreferenceFragment" to "keyboards-settings",
       // Volume keys.

@@ -57,6 +57,15 @@ class EdgeMenusTest {
   }
 
   @Test
+  fun commandsAreAddedToTheEndUntilTheMenuIsFull() {
+    prefs.edit().clear().commit()
+    val left = EdgeMenus.listName(MenuEdge.LEFT)
+    for (i in 1..20) assertTrue(EdgeMenus.addCommand(prefs, left, "COMMAND_$i", "UNASSIGNED"))
+    assertFalse(EdgeMenus.addCommand(prefs, left, "COMMAND_21", "UNASSIGNED"))
+    assertEquals((1..20).map { "COMMAND_$it" }, EdgeMenus.items(prefs, MenuEdge.LEFT, "UNASSIGNED"))
+  }
+
+  @Test
   fun shorterMenuRemovesTheLaterPositions() {
     prefs.edit().clear().commit()
     EdgeMenus.setItems(prefs, MenuEdge.LEFT, (1..20).map { "COMMAND_$it" })

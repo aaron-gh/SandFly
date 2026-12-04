@@ -4695,6 +4695,8 @@
     <string name="title_pref_edge_menu_horizontal">Slide in from the edge</string>
     <!-- Button that adds a command at the end of an edge menu. [CHAR LIMIT=NONE]-->
     <string name="edge_menu_add_command">Add command</string>
+    <!-- Spoken when a command can't be added to an edge menu because it has the most items it can have. [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_full">Not added, the menu has <xliff:g id="count" example="20">%1$d</xliff:g> items</string>
     <!-- Option that replaces a command of an edge menu with another. [CHAR LIMIT=NONE]-->
     <string name="edge_menu_change_command">Change command</string>
     <!-- Spoken when the finger reaches an edge menu command that changes to a voice profile. Keep the name first. %1$s is the profile's name, or SandFly default. [CHAR LIMIT=NONE]-->

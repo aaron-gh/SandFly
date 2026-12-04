@@ -123,6 +123,17 @@ object EdgeMenus {
     editor.apply()
   }
 
+  /** Adds the command [value] to the end of [list]. Returns false when it is full. */
+  @JvmStatic
+  fun addCommand(prefs: SharedPreferences, list: String, value: String, unassigned: String): Boolean {
+    val items = items(prefs, list, unassigned)
+    if (items.size >= MAX_ITEMS) {
+      return false
+    }
+    setItems(prefs, list, items + value)
+    return true
+  }
+
   /** Adds a submenu named [name] to the end of [list], unless it is full. Returns its ID or null. */
   @JvmStatic
   fun addSubmenu(prefs: SharedPreferences, list: String, name: String, unassigned: String): String? {
