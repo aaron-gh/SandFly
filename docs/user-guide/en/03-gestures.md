@@ -299,6 +299,19 @@ The **Gestures for this app** command opens the screen of the app in front, so y
 
 A gesture profile is a set of gestures that run other commands while the profile is in use. **Default** is no profile.
 
+SandFly comes with two gesture profiles, **Navigate by text** and **Object navigation**. You can change or delete them; SandFly doesn't add deleted ones again.
+
+| Gesture | Navigate by text | Object navigation |
+| --- | --- | --- |
+| Swipe right or left | Next or previous character | Move to first contained object, or to containing object |
+| Swipe down or up | Next or previous line | Move to next or previous object |
+| Swipe right then left, or left then right | Next or previous word | Default |
+| Swipe right then down, or left then up | Next or previous paragraph | Default |
+| Swipe up then down, or down then up | Move cursor to beginning or end | Default |
+| Swipe up then right | Start or end selection mode | Default |
+| Swipe right then up | Copy | Default |
+| Swipe left then down | Use gesture profile Default | Use gesture profile Default |
+
 To add a gesture profile:
 
 1. Go to **Gestures** > **Gesture profiles**.
@@ -312,7 +325,7 @@ The **Gesture profiles** screen also has **SandFly directory**, with gesture pro
 To change the profile in use:
 
 - **Gestures** > **Gesture profiles** > **Gesture profile in use**.
-- The **Gesture profile** reading control and the **Gesture profile** item in the SandFly menu, shown once a profile exists.
+- The **Gesture profile** item in the SandFly menu and the **Gesture profile** reading control, shown while a profile exists. The reading control is off by default.
 - The **Choose gesture profile**, **Next gesture profile** and **Previous gesture profile** commands, and **Use gesture profile** for each profile and **Default**. You can assign them to gestures, including gestures in a profile, and to keyboard shortcuts.
 
 SandFly speaks the name of the profile when it changes. Next and previous go through **Default** and then the profiles in the order of the **Gesture profiles** screen. Profiles don't change fingerprint gestures or keyboard shortcuts. Settings profiles, which change other settings, are described in [](#profiles).

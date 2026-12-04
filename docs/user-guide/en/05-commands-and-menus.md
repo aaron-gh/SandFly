@@ -207,7 +207,7 @@ When you change the reading control or its value with a gesture, SandFly also sh
 - **Touch**: **Focus delay**, **Typing focus delay**, **Lift to activate** and **Gesture profile**.
 - **Custom reading controls**: the reading controls that you make. See [](#commands-custom-reading-controls).
 
-By default, the list has **Actions**, **Proofread**, **Screen search**, **Characters**, **Words**, **Lines**, **Paragraphs**, **Headings**, **Links**, **Controls**, **Rows and columns**, **Speech rate**, **Live recognition**, **AI actions**, **Brightness** and **Gesture profile**. Scripts can add reading controls of their own, which follow the list.
+By default, the list has **Actions**, **Proofread**, **Screen search**, **Characters**, **Words**, **Lines**, **Paragraphs**, **Headings**, **Links**, **Controls**, **Rows and columns**, **Speech rate**, **Live recognition**, **AI actions** and **Brightness**. Scripts can add reading controls of their own, which follow the list.
 
 **Actions**, **Addresses and numbers**, **Clipboard history**, **Word suggestions**, **Live recognition**, **AI actions** and custom reading controls need Android 11 or later.
 

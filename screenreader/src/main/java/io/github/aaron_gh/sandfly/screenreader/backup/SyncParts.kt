@@ -31,6 +31,7 @@ import io.github.aaron_gh.sandfly.screenreader.labeling.LabelBackup
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLists
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLetters
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
+import io.github.aaron_gh.sandfly.screenreader.gesture.DefaultGestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
@@ -161,7 +162,9 @@ object SyncParts {
   /** The parts that are settings of the main file, by their keys, which Settings leaves out. */
   private val KEYS_OF: Map<Part, (String) -> Boolean> =
     mapOf(
-      Part.GESTURE_PROFILES to { key -> key == GestureProfiles.KEY },
+      Part.GESTURE_PROFILES to { key ->
+        key == GestureProfiles.KEY || key == DefaultGestureProfiles.ADDED_KEY
+      },
       // Gestures in apps and Keyboard shortcuts in apps.
       Part.APP_GESTURES to { key -> key == AppGestures.KEY },
       Part.MACROS to { key -> key == Macros.KEY },

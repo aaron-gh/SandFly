@@ -297,6 +297,7 @@ import io.github.aaron_gh.sandfly.screenreader.speechdictionary.BrailleDictionar
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary;
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SymbolDictionary;
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures;
+import io.github.aaron_gh.sandfly.screenreader.gesture.DefaultGestureProfiles;
 import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing;
 import io.github.aaron_gh.sandfly.screenreader.pause.PauseController;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
@@ -3018,6 +3019,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     // Bindings of removed commands move to the commands that replaced them, before the keyboard
     // shortcuts are loaded.
     RemovedCommands.migrate(prefs);
+    DefaultGestureProfiles.add(this, prefs);
 
     if (FeatureFlagReader.usePeriodAsSeparator(getBaseContext())) {
       CompositorUtils.usePeriodAsSeparator();
