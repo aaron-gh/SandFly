@@ -20,6 +20,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.provider.Settings
 import android.speech.RecognitionService
 import android.view.inputmethod.InputMethodManager
 import androidx.core.content.edit
@@ -92,6 +93,21 @@ object DictationSettings {
     context.packageManager
       .queryIntentServices(Intent(RecognitionService.SERVICE_INTERFACE).setComponent(GOOGLE_SERVICE), 0)
       .isNotEmpty()
+
+  /**
+   * Whether recognition with [service], or with the service chosen in Android's settings when it is
+   * null, runs on [GOOGLE_SERVICE].
+   */
+  fun usesGoogleService(context: Context, service: ComponentName?): Boolean {
+    val used =
+      service
+        ?: Settings.Secure.getString(context.contentResolver, VOICE_RECOGNITION_SERVICE)
+          ?.let(ComponentName::unflattenFromString)
+    return used == GOOGLE_SERVICE
+  }
+
+  /** Settings.Secure.VOICE_RECOGNITION_SERVICE, which isn't in the SDK. */
+  private const val VOICE_RECOGNITION_SERVICE = "voice_recognition_service"
 
   /** The Gemini API key Rambler uses, or empty when there is none. */
   fun ramblerKey(prefs: SharedPreferences): String =

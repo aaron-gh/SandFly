@@ -326,17 +326,18 @@ class AiDictation(
     }
     if (used == Recognition.GOOGLE || used == Recognition.ANDROID) {
       val request = generation
+      val component = if (used == Recognition.GOOGLE) DictationSettings.GOOGLE_SERVICE else null
       val recognizer =
         ContinuousRecognition(
           service,
-          if (used == Recognition.GOOGLE) DictationSettings.GOOGLE_SERVICE else null,
+          component,
           onDone = { text -> if (request == generation) recognized(text, cleaned = false) },
           onFailed = { error -> if (request == generation) recognitionFailed(used, error) },
           onSpeech = ::heardSpeech,
           // Listening ends at a pause; starting again would play the recognizer's start sound.
           once = onText != null,
-          // Google on-device reports that sound as speech, so its restarted parts are filtered.
-          filtersOwnSound = used == Recognition.GOOGLE,
+          // Google's recognizer reports that sound as speech, so its restarted parts are filtered.
+          filtersOwnSound = DictationSettings.usesGoogleService(service, component),
           punctuation = DictationSettings.punctuation(prefs),
           blockOffensiveWords = DictationSettings.blocksOffensiveWords(prefs),
           language = language,
