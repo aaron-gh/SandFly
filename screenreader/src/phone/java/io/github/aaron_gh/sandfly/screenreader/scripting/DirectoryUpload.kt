@@ -36,9 +36,11 @@ object DirectoryUpload {
   fun uploadScript(fragment: Fragment, scriptId: String) =
     AccountDialogs.withAccount(fragment) {
       val context = fragment.requireContext().applicationContext
-      upload(fragment, DirectoryKind.SCRIPT) { file ->
-        val files = ScriptStore.get(context).codeFilesOf(scriptId)
-        file.outputStream().use { ScriptFiles.write(files, it) }
+      DirectoryRights.confirm(fragment) {
+        upload(fragment, DirectoryKind.SCRIPT) { file ->
+          val files = ScriptStore.get(context).codeFilesOf(scriptId)
+          file.outputStream().use { ScriptFiles.write(files, it) }
+        }
       }
     }
 
@@ -72,9 +74,11 @@ object DirectoryUpload {
     }
     AccountDialogs.withAccount(fragment) {
       val app = context.applicationContext
-      upload(fragment, DirectoryKind.THEME) { file ->
-        file.outputStream().use {
-          SoundThemes.export(app, SharedPreferencesUtils.getSharedPreferences(app), themeId, it)
+      DirectoryRights.confirm(fragment) {
+        upload(fragment, DirectoryKind.THEME) { file ->
+          file.outputStream().use {
+            SoundThemes.export(app, SharedPreferencesUtils.getSharedPreferences(app), themeId, it)
+          }
         }
       }
     }

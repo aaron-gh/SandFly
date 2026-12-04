@@ -29,6 +29,7 @@ import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
 import io.github.aaron_gh.sandfly.screenreader.account.AccountException
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryItem
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryRights
 import io.github.aaron_gh.sandfly.screenreader.scripting.SandflyDirectory
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.File
@@ -155,7 +156,7 @@ object ItemDirectory {
   /**
    * Uploads the item of [kind] named [name], or the app with package [name], whose items file
    * [build] makes off the main thread. Asks for a description first, starting from the last one
-   * uploaded, and signs in if needed. For a macro, [macroId] is its ID.
+   * uploaded, signs in if needed, and asks for the agreement of [DirectoryRights]. For a macro, [macroId] is its ID.
    */
   @JvmStatic
   fun upload(fragment: Fragment, kind: DirectoryKind, name: String, title: String, macroId: String?, build: (Context) -> String) {
@@ -171,7 +172,9 @@ object ItemDirectory {
       MAX_DESCRIPTION,
       multiLine = true,
     ) { description ->
-      AccountDialogs.withAccount(fragment) { send(fragment, kind, name, description, macroId, build) }
+      AccountDialogs.withAccount(fragment) {
+        DirectoryRights.confirm(fragment) { send(fragment, kind, name, description, macroId, build) }
+      }
     }
   }
 

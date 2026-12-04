@@ -67,11 +67,15 @@ Select a script, then:
 
 To upload a script, open its page under **Scripts** and select **Upload to the SandFly directory**. Uploads need a SandFly account; without one signed in, SandFly asks you to sign in first. See [](#sandfly-account).
 
+Before every upload, SandFly shows a message about the right to distribute. Only upload content that you made, or that you have permission to share. To upload, select **Agree and upload**.
+
 A script is identified by the `id` in its manifest. The first account to upload an `id` owns it; only that account can upload newer versions. Each upload needs a higher `version` than the versions before it. Uploads that are the same as a script already in the directory are refused, even with another `id` or name.
 
 Under **Uploads**, **SandFly account** signs in, changes the name shown on uploads or signs out. **Your uploads** lists what you uploaded, with its downloads and rating; select one, then **Reviews** to read its reviews, or **Delete** to delete it from the directory. Installed copies stay installed. **Review notifications** lists the notifications of the account signed in; see [](#scripts-directory-reviews).
 
 SandFly's developer can sign scripts in the directory, remove uploads and ban accounts from uploading. A banned account still works for Settings sync. A new version of a script is not signed until SandFly's developer signs it. See [](#scripts-updates).
+
+When SandFly's developer deletes, restores, signs or unsigns your upload, you get an email at the address of your SandFly account. **Your uploads** shows the reason for a deletion.
 
 #### Reviews in the SandFly directory {#scripts-directory-reviews}
 

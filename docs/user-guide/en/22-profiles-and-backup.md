@@ -176,6 +176,7 @@ To upload an item:
 1. Open its screen: a macro, a gesture profile, an app under **Gestures in apps** or **Keyboard shortcuts in apps**, or **Keyboard shortcuts** with the keymap in use.
 2. Select **Upload to the SandFly directory**.
 3. Type a **Description**, or leave it empty, and select **OK**.
+4. Read the message about the right to distribute, then select **Agree and upload**.
 
 An upload includes the macros that the item runs, and the macros that those run. The uploads of each account are identified by kind and name, and an app's by its package. Uploading the same name or app again is the next version of your upload, numbered 1, 2 and so on. An upload that is the same as its last version is refused. Others can upload items with the same names; each is a separate item.
 
