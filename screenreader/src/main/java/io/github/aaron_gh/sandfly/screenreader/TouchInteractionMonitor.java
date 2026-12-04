@@ -2069,10 +2069,11 @@ public class TouchInteractionMonitor
       dispatchGestureToMainThreadAndClear(gestureEvent);
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
         && singleTapActivation
-        && !completingSingleTap) {
+        && !completingSingleTap
+        && !isSecondTapOnFocusedItem()) {
       // With Single-tap to activate, a tap on the focused item runs the double-tap command, and
       // two taps elsewhere are two taps.
-      LogUtils.v(LOG_TAG, "Double tap dropped: Single-tap to activate is on");
+      exploreSecondTap();
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP) {
       if (serviceHandlesDoubleTap) {
         dispatchGestureToMainThreadAndClear(gestureEvent);
@@ -2443,25 +2444,56 @@ public class TouchInteractionMonitor
    * within the time between taps after the touch before.
    */
   private boolean isSingleTapCandidate(MotionEvent event) {
+    return isSingleTapCandidate(event.getEventTime(), event.getX(0), event.getY(0));
+  }
+
+  private boolean isSingleTapCandidate(long downTime, float x, float y) {
     Rect focused = focusedBounds;
     if (!singleTapActivation || focused == null || isLiftToType || downOnKeyboard) {
       return false;
     }
     if (singleTapWithinTapTime
-        && event.getEventTime() - lastInteractionEndTime
-            > GestureConfiguration.getMultiTapTimeoutMs()) {
+        && downTime - lastInteractionEndTime > GestureConfiguration.getMultiTapTimeoutMs()) {
       return false;
     }
     DisplayMetrics metrics = context.getResources().getDisplayMetrics();
     return SingleTapZone.contains(
             focused,
-            event.getX(0),
-            event.getY(0),
+            x,
+            y,
             singleTapDistancePx,
             metrics.widthPixels,
             metrics.heightPixels)
         && isFocusedItemUnchanged()
-        && !isOtherItemAt(event.getX(0), event.getY(0));
+        && !isOtherItemAt(x, y);
+  }
+
+  /**
+   * Whether the second of two quick taps runs the double-tap command after all, with Single-tap to
+   * activate: the first was explored as it lifted, and the focus event of its item came only after
+   * the second went down, so that tap wasn't taken for one on the focused item.
+   */
+  private boolean isSecondTapOnFocusedItem() {
+    if (!isSingleTapCandidate(touchDownTimeMs, touchDownX, touchDownY)) {
+      return false;
+    }
+    if (GestureLog.getEnabled()) {
+      Log.d(DEBUG_GESTURE_TAG, "Single tap on the item the tap before focused");
+    }
+    lastSingleTapTime = liftTimeMs;
+    focusedFingerprint = null;
+    return true;
+  }
+
+  /** Explores the second of two quick taps away from the focused item as it lifts. */
+  private void exploreSecondTap() {
+    if (fingerDown || state != STATE_TOUCH_INTERACTING) {
+      LogUtils.v(LOG_TAG, "Double tap dropped: Single-tap to activate is on");
+      return;
+    }
+    keepMonitorTouchExplore = false;
+    requestTouchExplorationDelayed.cancel();
+    requestTouchExploration("secondTapWithSingleTap");
   }
 
   /**

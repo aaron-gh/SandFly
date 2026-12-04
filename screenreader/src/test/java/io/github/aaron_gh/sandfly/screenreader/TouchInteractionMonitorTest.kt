@@ -39,10 +39,12 @@ import android.view.MotionEvent.ACTION_DOWN
 import android.view.MotionEvent.ACTION_MOVE
 import android.view.MotionEvent.ACTION_UP
 import android.view.ViewConfiguration
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.TAP_TO_TYPE
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.time.Duration
@@ -96,6 +98,8 @@ class TouchInteractionMonitorTest {
     }
 
     override fun quickTapActivatesAtOnce(): Boolean = tapActivatesAtOnce
+
+    override fun shouldUseSandFlyGestureDetection(): Boolean = true
 
     override fun onTapExploration() {
       tapExplorations++
@@ -934,6 +938,63 @@ class TouchInteractionMonitorTest {
 
     assertEquals(listOf<Thread>(), reporter.requests)
     assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  /**
+   * With Single-tap to activate, two quick taps at the same place. The first is explored as it
+   * lifts. The focus event of its item comes after [focusEventMs], or not at all if that is null.
+   */
+  private fun twoQuickTapsWithSingleTapToActivate(focusEventMs: Long?) {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), true)
+      .commit()
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 55)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 56)
+    stateChangeAt(STATE_CLEAR, 57)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 120)
+    touchAt(ACTION_DOWN, 160f, 200f, 120)
+    if (focusEventMs != null) {
+      main.postAtTime({ focusByTouch(Rect(100, 150, 300, 250)) }, start + focusEventMs)
+    }
+    touchAt(ACTION_UP, 160f, 200f, 170)
+    runUntil(200)
+  }
+
+  /** The focus event of an item at [bounds] that the user touched arrives. */
+  private fun focusByTouch(bounds: Rect) {
+    @Suppress("DEPRECATION") val node = AccessibilityNodeInfo.obtain()
+    node.setBoundsInScreen(bounds)
+    node.isVisibleToUser = true
+    node.text = "Item"
+    monitor.newItemFocused(
+      node,
+      Interpretation.AccessibilityFocused.create(
+        FocusActionInfo.builder().setSourceAction(FocusActionInfo.TOUCH_EXPLORATION).build(),
+        /* needsCaption= */ false,
+      ),
+    )
+  }
+
+  @Test
+  fun secondTapOnTheItemTheFirstFocusedActivatesItWhenTheFocusEventComesLate() {
+    twoQuickTapsWithSingleTapToActivate(focusEventMs = 130)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+    // Only the first tap is explored.
+    assertEquals(1, reporter.requests.size)
+  }
+
+  @Test
+  fun secondTapIsExploredWhenTheFirstFocusedNothing() {
+    twoQuickTapsWithSingleTapToActivate(focusEventMs = null)
+
+    assertEquals(listOf<Int>(), service.gestures)
+    assertEquals(2, reporter.requests.size)
+    assertEquals(2, service.tapExplorations)
   }
 
   @Test
