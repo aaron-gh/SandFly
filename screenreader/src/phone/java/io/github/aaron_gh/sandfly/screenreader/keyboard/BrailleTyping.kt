@@ -38,8 +38,8 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * Braille input of the SandFly keyboard: braille keys of the physical keyboard ([BrailleKeys]) type
  * cells, which go through the braille table and contracted braille setting of the braille keyboard,
  * as cells typed on its screen do. Space types a space, or with one key at a time the cell being
- * built; Backspace and Delete delete. Enter and other keys finish the word typed in braille and go
- * to the app. Keys with a modifier are left to the app and SandFly.
+ * built; Backspace and Delete delete. Enter inserts a new line. Other keys finish the word typed
+ * in braille and go to the app. Keys with a modifier are left to the app and SandFly.
  *
  * It applies in text fields other than number, phone and date fields, while Typing > Physical
  * keyboard > Braille input is on. The braille keyboard's keyboard echo setting decides whether the
@@ -170,8 +170,16 @@ internal class BrailleTyping(
         buffer.deleteCharacterForward(conn)
         return true
       }
+      KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+        val (buffer, conn) = bufferAndConnection() ?: return false
+        val cell = keys.takePending()
+        if (cell != 0) append(buffer, conn, cell)
+        mark()
+        buffer.appendNewline(conn)
+        return true
+      }
     }
-    // Enter, arrows, punctuation and other keys go to the app after the word typed in braille.
+    // Arrows, punctuation and other keys go to the app after the word typed in braille.
     finishBeforeKey()
     return false
   }

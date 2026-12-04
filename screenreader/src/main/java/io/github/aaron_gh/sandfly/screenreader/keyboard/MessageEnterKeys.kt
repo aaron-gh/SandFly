@@ -56,7 +56,8 @@ class MessageEnterKeys(private val context: Context) {
     if (takenKeys.contains(keyCode)) {
       return true
     }
-    if (!sendsMessage(keyCode, isOn(context)) || event.repeatCount > 0 || !event.hasNoModifiers()) {
+    val enterSendsMessages = isOn(context) && !SandFlyKeyboardHost.isBrailleInputActive()
+    if (!sendsMessage(keyCode, enterSendsMessages) || event.repeatCount > 0 || !event.hasNoModifiers()) {
       return false
     }
     val typingNow = typing.asBoolean

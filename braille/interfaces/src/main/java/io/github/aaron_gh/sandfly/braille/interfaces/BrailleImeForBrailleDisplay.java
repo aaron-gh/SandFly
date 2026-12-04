@@ -46,7 +46,7 @@ public interface BrailleImeForBrailleDisplay {
   /** Tells BrailleIme commit holdings to the editor. */
   void commitHoldings();
 
-  /** Tells BrailleIme commit holdings to the editor and performs enter key action. */
+  /** Handles Enter in the braille editor by inserting a newline when supported. */
   boolean commitHoldingsAndPerformEnterKeyAction();
 
   /** Tells BrailleIme to update result. */
