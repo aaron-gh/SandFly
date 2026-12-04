@@ -1405,6 +1405,9 @@ public class SandFlyService extends AccessibilityServiceCompat
             if (volumeKeyCommands != null) {
               volumeKeyCommands.cancel();
             }
+            if (pauseController != null) {
+              pauseController.onVolumeKeysTaken();
+            }
           }
         });
   }
@@ -3787,6 +3790,9 @@ public class SandFlyService extends AccessibilityServiceCompat
           }
           if (!isInteractive && appSwitcherKeys != null) {
             appSwitcherKeys.reset();
+          }
+          if (!isInteractive && pauseController != null) {
+            pauseController.onScreenOff();
           }
           if (!isInteractive) {
             cancelContinuousCopy();
