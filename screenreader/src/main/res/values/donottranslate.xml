@@ -454,6 +454,8 @@
     <string name="pref_single_tap_key">pref_single_tap</string>
     <string name="pref_single_tap_distance_key" translatable="false">pref_single_tap_distance</string>
     <string name="pref_single_tap_within_tap_time_key" translatable="false">pref_single_tap_within_tap_time</string>
+    <string name="pref_double_tap_after_swipe_key" translatable="false">pref_double_tap_after_swipe</string>
+    <string name="pref_double_tap_after_swipe_time_key" translatable="false">pref_double_tap_after_swipe_time</string>
     <string name="pref_dim_when_talkback_enabled_key">pref_dim_when_talkback_enabled_key</string>
     <string name="pref_manage_labels_key">pref_manage_labels</string>
     <string name="pref_help_and_feedback_key">pref_help_and_feedback</string>
@@ -3560,6 +3562,23 @@
     <bool name="pref_explore_by_touch_default">true</bool>
     <bool name="pref_single_tap_default">false</bool>
     <bool name="pref_single_tap_within_tap_time_default">false</bool>
+    <bool name="pref_double_tap_after_swipe_default">false</bool>
+  <!-- How long after a swipe or a command taps wait for a double tap, in milliseconds; 0 for no limit. -->
+    <string name="pref_double_tap_after_swipe_time_default" translatable="false">0</string>
+    <string-array name="pref_double_tap_after_swipe_time_entries">
+      <item>@string/value_hold_to_cancel_off</item>
+      <item>@string/value_typing_long_press_1000ms</item>
+      <item>@string/value_typing_long_press_2000ms</item>
+      <item>@string/value_hold_to_cancel_3000</item>
+      <item>@string/value_typing_long_press_5000ms</item>
+    </string-array>
+    <string-array name="pref_double_tap_after_swipe_time_values" translatable="false">
+      <item>0</item>
+      <item>1000</item>
+      <item>2000</item>
+      <item>3000</item>
+      <item>5000</item>
+    </string-array>
   <!-- Single-tap distance around the focused item, in millimetres. -->
     <string name="pref_single_tap_distance_default" translatable="false">5</string>
     <string-array name="pref_single_tap_distance_entries">

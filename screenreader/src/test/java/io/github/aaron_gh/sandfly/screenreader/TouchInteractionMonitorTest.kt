@@ -161,6 +161,9 @@ class TouchInteractionMonitorTest {
   private var start = 0L
   private var downTime = 0L
 
+  // Where an item focused by a swipe is, away from where the tests tap.
+  private val swipedItem = Rect(20, 400, 120, 440)
+
   @Before
   fun setUp() {
     service = Robolectric.buildService(RecordingService::class.java).get()
@@ -958,14 +961,14 @@ class TouchInteractionMonitorTest {
     stateChangeAt(STATE_TOUCH_INTERACTING, 120)
     touchAt(ACTION_DOWN, 160f, 200f, 120)
     if (focusEventMs != null) {
-      main.postAtTime({ focusByTouch(Rect(100, 150, 300, 250)) }, start + focusEventMs)
+      main.postAtTime({ focusItem(Rect(100, 150, 300, 250)) }, start + focusEventMs)
     }
     touchAt(ACTION_UP, 160f, 200f, 170)
     runUntil(200)
   }
 
-  /** The focus event of an item at [bounds] that the user touched arrives. */
-  private fun focusByTouch(bounds: Rect) {
+  /** The focus event of an item at [bounds] arrives; by default, the user touched it. */
+  private fun focusItem(bounds: Rect, source: Int = FocusActionInfo.TOUCH_EXPLORATION) {
     @Suppress("DEPRECATION") val node = AccessibilityNodeInfo.obtain()
     node.setBoundsInScreen(bounds)
     node.isVisibleToUser = true
@@ -973,7 +976,7 @@ class TouchInteractionMonitorTest {
     monitor.newItemFocused(
       node,
       Interpretation.AccessibilityFocused.create(
-        FocusActionInfo.builder().setSourceAction(FocusActionInfo.TOUCH_EXPLORATION).build(),
+        FocusActionInfo.builder().setSourceAction(source).build(),
         /* needsCaption= */ false,
       ),
     )
@@ -995,6 +998,94 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf<Int>(), service.gestures)
     assertEquals(2, reporter.requests.size)
     assertEquals(2, service.tapExplorations)
+  }
+
+  /**
+   * Turns Single-tap to activate on, with Double-tap after a swipe set to [afterSwipe], and focuses
+   * an item away from where the tests tap.
+   */
+  private fun singleTapToActivateAfterASwipe(afterSwipe: Boolean = true, focusDelay: String? = null) {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), true)
+      .putBoolean(service.getString(R.string.pref_double_tap_after_swipe_key), afterSwipe)
+      .apply { focusDelay?.let { putString(service.getString(R.string.pref_touch_focus_time_out_key), it) } }
+      .commit()
+    mainLooper.idle()
+    focusItem(swipedItem, FocusActionInfo.LOGICAL_NAVIGATION)
+  }
+
+  @Test
+  fun doubleTapAfterASwipeRunsTheDoubleTapCommandWithoutExploring() {
+    singleTapToActivateAfterASwipe()
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    touchAt(ACTION_DOWN, 160f, 200f, 150)
+    touchAt(ACTION_UP, 160f, 200f, 200)
+    runUntil(700)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+    assertEquals(listOf<Thread>(), reporter.requests)
+  }
+
+  @Test
+  fun tapAfterASwipeIsExploredOnceNoSecondTapFollows() {
+    singleTapToActivateAfterASwipe()
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    runUntil(299)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    runUntil(300)
+    assertEquals(1, reporter.requests.size)
+  }
+
+  @Test
+  fun tapAfterATouchIsExploredAsItLifts() {
+    singleTapToActivateAfterASwipe()
+    focusItem(swipedItem)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    runUntil(51)
+    assertEquals(1, reporter.requests.size)
+  }
+
+  @Test
+  fun tapAfterASwipeIsExploredAsItLiftsWithDoubleTapAfterASwipeOff() {
+    singleTapToActivateAfterASwipe(afterSwipe = false)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    runUntil(51)
+    assertEquals(1, reporter.requests.size)
+  }
+
+  @Test
+  fun doubleTapAfterASwipeIsNotExploredByAShortFocusDelay() {
+    // Applied as 10 ms, which the taps outlast.
+    singleTapToActivateAfterASwipe(focusDelay = "60")
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_MOVE, 160f, 200f, 70)
+    touchAt(ACTION_UP, 160f, 200f, 80)
+    touchAt(ACTION_DOWN, 160f, 200f, 180)
+    touchAt(ACTION_MOVE, 160f, 200f, 250)
+    touchAt(ACTION_UP, 160f, 200f, 260)
+    runUntil(700)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+    assertEquals(listOf<Thread>(), reporter.requests)
+  }
+
+  @Test
+  fun aShortFocusDelayExploresAHeldFingerAtOnceWithDoubleTapAfterASwipeOff() {
+    singleTapToActivateAfterASwipe(afterSwipe = false, focusDelay = "60")
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    runUntil(70)
+    assertEquals(1, reporter.requests.size)
   }
 
   @Test

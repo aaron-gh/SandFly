@@ -1162,6 +1162,10 @@
     <string name="value_single_tap_distance_20mm">2 cm</string>
     <!-- Switch: a single tap runs the double-tap command only if it comes within the "Time between one-finger taps" setting after the touch before it. -->
     <string name="title_pref_single_tap_within_tap_time">Single-tap only within the time between taps</string>
+    <!-- Switch below "Single-tap to activate": after a swipe or a command has focused an item, a double-tap anywhere on the screen activates it. -->
+    <string name="title_pref_double_tap_after_swipe">Double-tap after a swipe</string>
+    <!-- Title of the setting for how long after a swipe a tap waits for a possible second tap, with "Double-tap after a swipe". Its choices are "Off" (no time limit), "1 second", "2 seconds" and so on. -->
+    <string name="title_pref_double_tap_after_swipe_time">Stop waiting for a double-tap after</string>
     <!-- Shown when the user chooses a Focus delay shorter than 0.1 seconds. %1$s is the chosen delay, such as "0.05 seconds" or "No delay (0.01 seconds)". "Single-tap to activate" is the setting's title. -->
     <string name="message_focus_delay_single_tap">With %1$s, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
     <!-- Label for the button to launch an activity for managing TalkBack's verbosity. [CHAR LIMIT=40] -->

@@ -1,0 +1,89 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.gesture
+
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+
+/**
+ * Whether taps wait for a double tap with Single-tap to activate: the Double-tap after a swipe
+ * setting. They do from when a swipe or a command focuses an item until the user touches an item,
+ * SandFly or the app focuses another one, or the time limit passes.
+ *
+ * Times are in [android.os.SystemClock.uptimeMillis] milliseconds. Main thread.
+ */
+class DoubleTapAfterSwipe {
+  private var enabled = false
+  private var limitMs = 0L
+
+  // The item a swipe or a command focused, and when, or NONE if there is none. Always NONE while
+  // the setting is off.
+  private var item: Any? = null
+  private var focusedTime = NONE
+
+  // Whether the last tap waits for its second tap.
+  private var firstTapWaits = false
+
+  /** Sets whether taps wait, and for how long after the swipe or command, or 0 for no limit. */
+  fun configure(enabled: Boolean, limitMs: Long) {
+    this.enabled = enabled
+    this.limitMs = limitMs
+    if (!enabled) stop()
+  }
+
+  /** Notes that [node] took focus at [time], from [source], a [FocusActionInfo.SourceAction]. */
+  fun onFocused(source: Int, node: Any?, time: Long) {
+    if (!enabled) return
+    when (source) {
+      FocusActionInfo.LOGICAL_NAVIGATION,
+      FocusActionInfo.COMMAND -> {
+        item = node
+        focusedTime = time
+      }
+      FocusActionInfo.TOUCH_EXPLORATION -> stop()
+      else -> if (node == null || node != item) stop()
+    }
+  }
+
+  /** Returns whether a tap whose finger went down at [downTime] waits for a second tap. */
+  fun waits(downTime: Long): Boolean =
+    focusedTime != NONE && (limitMs == 0L || downTime - focusedTime <= limitMs)
+
+  /**
+   * Returns whether the tap that has just lifted, whose finger went down at [downTime], waits for a
+   * second tap.
+   */
+  fun onFirstTap(downTime: Long): Boolean {
+    firstTapWaits = waits(downTime)
+    return firstTapWaits
+  }
+
+  /**
+   * Returns whether the double tap that has just ended runs the double-tap command: its first tap
+   * waited for it, even if the time limit has passed since, and focus is still where it was.
+   */
+  fun onDoubleTap(): Boolean = firstTapWaits.also { firstTapWaits = false }
+
+  private fun stop() {
+    item = null
+    focusedTime = NONE
+    firstTapWaits = false
+  }
+
+  private companion object {
+    const val NONE = Long.MIN_VALUE
+  }
+}
