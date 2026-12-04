@@ -45,6 +45,7 @@ import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandsFragment
 import io.github.aaron_gh.sandfly.screenreader.distribution.Distribution
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.SpeechVolumeKeys
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader
 import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
@@ -507,7 +508,7 @@ object SettingsIndex {
 
     // VolumeKeysFragment.
     hideIf(
-      !OneUiVolumeKeys.isSupported(),
+      !OneUiVolumeKeys.isSupported() && !SpeechVolumeKeys.isSupported(context),
       R.string.pref_volume_keys_speech_volume_while_speaking_key,
     )
     hideIf(!MuteKey.isAvailable(), R.string.pref_mute_key_dictates_key)

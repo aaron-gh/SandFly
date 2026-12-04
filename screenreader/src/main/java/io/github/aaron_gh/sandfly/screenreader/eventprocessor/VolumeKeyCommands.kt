@@ -50,6 +50,11 @@ class VolumeKeyCommands(
   private val volumeChangeReplacement: VolumeChangeReplacement? = null,
   /** Whether a phone call is going on, not only ringing. */
   private val phoneCall: () -> Boolean = { false },
+  /**
+   * Changes the speech volume for a kept press that changes it in place of another volume. Returns
+   * false for other presses.
+   */
+  private val changeSpeechVolume: (Int) -> Boolean = { false },
 ) {
   /**
    * Something that the presses of a volume key with a command do in place of changing the volume
@@ -113,6 +118,9 @@ class VolumeKeyCommands(
           val replacement = volumeChangeReplacement
           if (replacement != null && replacement.replaces(keyCode)) {
             replacement.replace(keyCode)
+            return
+          }
+          if (changeSpeechVolume(keyCode)) {
             return
           }
           volume.adjust(keyCode, repeated, suggestedStream(), showUi = !hidesVolumePanel)

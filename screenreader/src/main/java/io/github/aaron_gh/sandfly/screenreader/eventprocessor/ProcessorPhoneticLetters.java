@@ -21,6 +21,7 @@ import static androidx.core.view.accessibility.AccessibilityWindowInfoCompat.TYP
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.HINT;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
+import android.content.Context;
 import android.os.SystemClock;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -37,6 +38,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
@@ -295,6 +297,51 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
     }
     return inPlaceOf(
         letter, getPhoneticLetter(traversalLocale(isSandFlyPackage), letter.toString()), typing);
+  }
+
+  /**
+   * Returns what to say for {@code text}, just selected or deselected, {@code refined} for speech. A
+   * single character has the capital letter feedback that it has when moved over, and, selected
+   * {@code byCharacter}, its phonetic word, like {@link #getPhoneticInPlaceOfLetter}.
+   */
+  public CharSequence getSelectionSpeech(
+      boolean isSandFlyPackage,
+      @Nullable CharSequence text,
+      CharSequence refined,
+      boolean byCharacter) {
+    if (byCharacter) {
+      Optional<CharSequence> phonetic =
+          getPhoneticInPlaceOfLetter(isSandFlyPackage, text, /* typing= */ false);
+      if (phonetic.isPresent()) {
+        return phonetic.get();
+      }
+    }
+    return withCapitalLetterFeedback(
+        service,
+        refined,
+        globalVariables.getGlobalSayCapital(),
+        globalVariables.getCapitalLetterFeedback());
+  }
+
+  /**
+   * Returns {@code text} with "capital" before it, or marked for the pitch or sound of {@code
+   * capitalFeedback}, if it is one capital letter that more is said after, such as "selected".
+   */
+  @VisibleForTesting
+  static CharSequence withCapitalLetterFeedback(
+      Context context, CharSequence text, boolean sayCapital, int capitalFeedback) {
+    if (sayCapital) {
+      return CompositorUtils.prependCapital(text, context);
+    }
+    if ((capitalFeedback != SpeechControllerImpl.CAPITAL_LETTERS_TYPE_PITCH
+            && capitalFeedback != SpeechControllerImpl.CAPITAL_LETTERS_TYPE_SOUND_FEEDBACK)
+        || text.length() != 1
+        || !Character.isUpperCase(text.charAt(0))) {
+      return text;
+    }
+    SpannableString marked = new SpannableString(text);
+    marked.setSpan(new CapitalLetterSpan(), 0, 1, SPAN_EXCLUSIVE_EXCLUSIVE);
+    return marked;
   }
 
   /**

@@ -249,6 +249,8 @@ public class FocusProcessorForTapAndTouchExploration {
   // alternative characters, happened during this touch. Gboard types the popup's character itself
   // when the hover exits.
   private boolean longPressedGboardKey;
+  // The keyboard key long-pressed last during this touch.
+  @Nullable private AccessibilityNodeInfoCompat longPressedKey;
 
   // When Split-tapping triggered, we record & skip the Lift-to-type decision, to avoid the double
   // input phenomenon, until the touch interaction end.
@@ -420,6 +422,7 @@ public class FocusProcessorForTapAndTouchExploration {
     mayBeSingleTap = true;
     mayBeLiftToType = true;
     longPressedGboardKey = false;
+    longPressedKey = null;
     isSplitTap = false;
     heldToCancel = false;
   }
@@ -738,6 +741,9 @@ public class FocusProcessorForTapAndTouchExploration {
    * nothing, as when it leaves Gboard for a part of the screen with nothing to focus.
    */
   public void forgetTouchedNode() {
+    if (longPressedKey != null) {
+      GboardPopupNotes.onKeyboardLeft();
+    }
     postDelayHandler.cancelLongPress();
     postDelayHandler.cancelRefocusTimeout();
     postDelayHandler.cancelHoldToCancel();
@@ -834,6 +840,23 @@ public class FocusProcessorForTapAndTouchExploration {
     return false;
   }
 
+  /**
+   * Clicks the keyboard key long-pressed during this touch, in place of the item the finger lifts
+   * on. Returns false if none was.
+   */
+  public boolean clickLongPressedKey(EventId eventId) {
+    AccessibilityNodeInfoCompat key = longPressedKey;
+    if (key == null) {
+      return false;
+    }
+    longPressedKey = null;
+    // The end of the touch types nothing more.
+    mayBeLiftToType = false;
+    interpretationReceiver.input(
+        eventId, /* event= */ null, Interpretation.Touch.create(LIFT, key));
+    return true;
+  }
+
   private boolean touchFocusedNode(AccessibilityNodeInfoCompat node, @Nullable EventId eventId) {
     return mayBeRefocusAction
         && (node != null)
@@ -902,6 +925,7 @@ public class FocusProcessorForTapAndTouchExploration {
                       /* eventId= */ null,
                       /* event= */ null,
                       Interpretation.Touch.create(LONG_PRESS, node));
+                  parent.longPressedKey = node;
                   parent.mayBeLiftToType = false;
                 });
           }

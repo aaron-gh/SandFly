@@ -514,23 +514,31 @@ public final class GranularityTraversal {
     }
   }
 
-  private CharSequence describeChange(CopySelection.Change change) {
-    return describeChange(change.selected, change.deselected);
-  }
-
-  private CharSequence describeChange(CharSequence selectedText, CharSequence deselectedText) {
+  private CharSequence describeChange(
+      CharSequence selectedText,
+      CharSequence deselectedText,
+      boolean isSandFlyPackage,
+      boolean byCharacter) {
     CharSequence deselected =
         TextUtils.isEmpty(deselectedText)
             ? ""
             : SpannableUtils.getSpannedFormattedString(
                 context.getString(R.string.template_text_unselected),
-                CompositorUtils.refineInputText(context, deselectedText));
+                processorPhoneticLetters.getSelectionSpeech(
+                    isSandFlyPackage,
+                    deselectedText,
+                    CompositorUtils.refineInputText(context, deselectedText),
+                    byCharacter));
     CharSequence selected =
         TextUtils.isEmpty(selectedText)
             ? ""
             : SpannableUtils.getSpannedFormattedString(
                 context.getString(R.string.template_text_selected),
-                CompositorUtils.refineInputText(context, selectedText));
+                processorPhoneticLetters.getSelectionSpeech(
+                    isSandFlyPackage,
+                    selectedText,
+                    CompositorUtils.refineInputText(context, selectedText),
+                    byCharacter));
     return CompositorUtils.joinCharSequences(deselected, selected);
   }
 
@@ -539,7 +547,10 @@ public final class GranularityTraversal {
     if (pipelineReceiver.isPresent()) {
       pipelineReceiver
           .get()
-          .input(SyntheticEvent.Type.TEXT_TRAVERSAL, describeChange(selected, deselected));
+          .input(
+              SyntheticEvent.Type.TEXT_TRAVERSAL,
+              describeChange(
+                  selected, deselected, /* isSandFlyPackage= */ false, /* byCharacter= */ false));
     }
   }
 
@@ -585,7 +596,9 @@ public final class GranularityTraversal {
               node, text, Math.min(fromIndex, toIndex), Math.max(fromIndex, toIndex), forward);
       if (change != null) {
         // Copying mode: say what the move selected and deselected, not what it moved over.
-        spokenText = describeChange(change);
+        spokenText =
+            describeChange(
+                change.selected, change.deselected, isSandFlyPackage, isCharacterGranularity);
       }
       LogUtils.d(TAG, "sendViewTextTraversedAtGranularityEvent: " + spokenText);
       pipelineReceiver.get().input(SyntheticEvent.Type.TEXT_TRAVERSAL, spokenText);

@@ -188,6 +188,7 @@ import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchSettings;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor.SandFlyListener;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.SpeechVolumeKeys;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.PhoneticLetterMode;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorEmojiTraversal;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorEventQueue;
@@ -947,6 +948,9 @@ public class SandFlyService extends AccessibilityServiceCompat
   private AudioDeviceRouter audioDeviceRouter;
   private @Nullable AccessibilityAudioWatcher accessibilityAudioWatcher;
   private @Nullable OneUiVolumeKeys oneUiVolumeKeys;
+
+  // Volume key presses that change the speech volume while SandFly speaks, on other phones.
+  private @Nullable SpeechVolumeKeys speechVolumeKeys;
   private @Nullable ScriptHost scriptHost;
   private InputMethodMonitor inputMethodMonitor;
   private DisplayMonitor displayMonitor;
@@ -2096,6 +2100,19 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (adjustSliderWithVolumeKey(keyEvent, triggerModifierPressed)) {
       return true;
     }
+    if (speechVolumeKeys != null
+        && keyAction == KeyEvent.ACTION_DOWN
+        && VolumeKeyPresses.isVolumeKey(keyCode)) {
+      speechVolumeKeys.onVolumeKeyDown(
+          SystemClock.uptimeMillis(),
+          () ->
+              pipeline
+                      .getActorState()
+                      .getSpeechState()
+                      .isSpeakingOrQueuedAndNotSourceIsVolumeAnnouncement()
+                  && canUseVolumeKeyPresses(triggerModifierPressed)
+                  && (oneUiVolumeKeys == null || !oneUiVolumeKeys.isAppCall()));
+    }
     // The lambda uses keyCode, not keyEvent: the event may be recycled by the time a long press
     // asks.
     if (volumeKeyCommands != null
@@ -2111,6 +2128,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (oneUiVolumeKeys != null
         && oneUiVolumeKeys.onKeyEvent(
             keyEvent, () -> canUseVolumeKeyPresses(triggerModifierPressed))) {
+      return true;
+    }
+    if (speechVolumeKeys != null && speechVolumeKeys.onKeyEvent(keyEvent)) {
       return true;
     }
     if (keyAction == KeyEvent.ACTION_DOWN) {
@@ -3259,6 +3279,7 @@ public class SandFlyService extends AccessibilityServiceCompat
               return Unit.INSTANCE;
             });
     oneUiVolumeKeys.start();
+    speechVolumeKeys = new SpeechVolumeKeys(this);
     speechController =
         new SpeechControllerImpl(
             this,
@@ -3765,7 +3786,8 @@ public class SandFlyService extends AccessibilityServiceCompat
                 (voiceActionMonitor != null
                         && voiceActionMonitor.getCurrentCallState()
                             == TelephonyManager.CALL_STATE_OFFHOOK)
-                    || isPhoneCallAudioModeWithoutCallState());
+                    || isPhoneCallAudioModeWithoutCallState(),
+            keyCode -> speechVolumeKeys != null && speechVolumeKeys.adjust(keyCode));
     ringerModeAndScreenMonitor.addScreenChangedListener(
         (isInteractive, eventId) -> {
           if (!isInteractive) {
@@ -5013,6 +5035,12 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
   }
 
+  /** Clicks the key long-pressed during a touch on Gboard. Returns false if none was. */
+  public boolean clickLongPressedKey() {
+    return accessibilityFocusInterpreter != null
+        && accessibilityFocusInterpreter.clickLongPressedKey(EVENT_ID_UNTRACKED);
+  }
+
   /** Ends a touch on Gboard explored without touch exploration when its finger lifts. */
   public void onKeyboardTouchEnded() {
     if (touchExplorationInterpreter != null) {
@@ -5511,11 +5539,15 @@ public class SandFlyService extends AccessibilityServiceCompat
       volumeKeyCommands.setScreenOffAllowed(isServiceActive() && !PauseController.isPaused());
       volumeKeyCommands.reload(prefs);
     }
+    boolean speechVolumeWhileSpeaking =
+        getBooleanPref(
+            R.string.pref_volume_keys_speech_volume_while_speaking_key,
+            R.bool.pref_volume_keys_speech_volume_while_speaking_default);
     if (oneUiVolumeKeys != null) {
-      oneUiVolumeKeys.setSpeechVolumeWhileSpeaking(
-          getBooleanPref(
-              R.string.pref_volume_keys_speech_volume_while_speaking_key,
-              R.bool.pref_volume_keys_speech_volume_while_speaking_default));
+      oneUiVolumeKeys.setSpeechVolumeWhileSpeaking(speechVolumeWhileSpeaking);
+    }
+    if (speechVolumeKeys != null) {
+      speechVolumeKeys.setEnabled(speechVolumeWhileSpeaking && SpeechVolumeKeys.isSupported(this));
     }
     if (volumeChangeFeedback != null) {
       volumeChangeFeedback.reload(prefs);

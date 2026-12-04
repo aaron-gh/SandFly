@@ -199,6 +199,11 @@ public class AccessibilityFocusInterpreter
     }
   }
 
+  /** Clicks the keyboard key long-pressed during this touch. Returns false if none was. */
+  public boolean clickLongPressedKey(EventId eventId) {
+    return focusProcessorForTapAndTouchExploration.clickLongPressedKey(eventId);
+  }
+
   private void performClick(EventId eventId) {
     AccessibilityNodeInfoCompat currentA11yFocusedNode =
         accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);

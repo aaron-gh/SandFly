@@ -30,8 +30,8 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * echo. A text change received but not kept was dropped by the text event filter; none received
  * means the app or Gboard sent none. Also, for any Gboard version, each announcement Gboard makes
  * during a touch, such as when its popup opens, with Gboard's version, the typing method and whether
- * SandFly explores the keyboard itself. Notes name no texts, only classes and counts. (#609,
- * #647, #793)
+ * SandFly explores the keyboard itself, and whether SandFly found the popup when it does. Notes name
+ * no texts, only classes, places and counts. (#609, #647, #793)
  */
 object GboardPopupNotes {
   private const val TAG = "GboardPopupNotes"
@@ -74,6 +74,30 @@ object GboardPopupNotes {
         "explored by ${if (exploredBySandFly) "SandFly" else "Android"}, popup found " +
         (if (popupFound) "yes" else "no")
     )
+  }
+
+  /**
+   * SandFly, exploring a touch on Gboard itself, found the popup from [source], Gboard's pane event
+   * or hover.
+   */
+  @JvmStatic
+  fun onPopupFound(source: String) {
+    note("Popup found from Gboard's $source")
+  }
+
+  /**
+   * SandFly found no popup from Gboard's hover on an item with [ancestors], their classes, places
+   * and numbers of children.
+   */
+  @JvmStatic
+  fun onNoPopupFound(ancestors: String) {
+    note("No popup found from Gboard's hover: $ancestors")
+  }
+
+  /** The touch that SandFly explored on Gboard went on to Android's touch exploration. */
+  @JvmStatic
+  fun onKeyboardLeft() {
+    note("Touch left Gboard's window after a long press: explored by Android")
   }
 
   /** Notes a text change [event] that SandFly received. */

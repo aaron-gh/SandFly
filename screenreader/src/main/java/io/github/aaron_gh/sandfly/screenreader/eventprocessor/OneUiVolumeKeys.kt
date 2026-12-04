@@ -130,7 +130,7 @@ class OneUiVolumeKeys(
   }
 
   /** Whether an app call is going on, whose volume the keys are left to change. */
-  private fun isAppCall(): Boolean {
+  fun isAppCall(): Boolean {
     val audio = audioManager ?: return false
     return VolumeKeyPresses.isAppCall(
       OwnPlayback.otherUsages(audio.activePlaybackConfigurations),

@@ -3661,7 +3661,7 @@ public class TouchInteractionMonitor
       }
       case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
         if (event.getActionMasked() == MotionEvent.ACTION_UP) {
-          if (!splitTappedKeyboard) {
+          if (!splitTappedKeyboard && !enterSelectedPopupIcon()) {
             clickPopupKeyOnLift();
           }
           // The key is typed now: Android's touch-end event, which types it otherwise, comes later.
@@ -3814,6 +3814,7 @@ public class TouchInteractionMonitor
     Rect paneBounds = new Rect();
     pane.getBoundsInScreen(paneBounds);
     if (paneBounds.width() < windowWidth) {
+      GboardPopupNotes.onPopupFound("pane event");
       openGboardPopup(pane);
       // The character the finger selects is said at once, before the finger moves.
       exploreKeyboardAt(lastFingerX, lastFingerY);
@@ -3846,13 +3847,16 @@ public class TouchInteractionMonitor
         KeyboardExploration.popupOfKey(
             key, lastExploredNode, windowWidth, lastFingerX, lastFingerY);
     if (popup == null) {
+      String ancestors = KeyboardExploration.describeAncestors(key);
       LogUtils.d(
           LOG_TAG,
           "No popup found from Gboard's hover on %s: %s",
           key.getContentDescription(),
-          KeyboardExploration.describeAncestors(key));
+          ancestors);
+      GboardPopupNotes.onNoPopupFound(ancestors);
       return;
     }
+    GboardPopupNotes.onPopupFound("hover");
     LogUtils.d(LOG_TAG, "Gboard's popup found from its hover on %s", key.getContentDescription());
     openGboardPopup(popup);
     lastExploredNode = key;
@@ -3910,6 +3914,21 @@ public class TouchInteractionMonitor
       ancestor = ancestor.getParent();
     }
     return false;
+  }
+
+  /**
+   * Enters the icon of Gboard's popup that the finger lifts with, such as the Emoji button in the
+   * popup of Enter, when Gboard has selected it. Gboard makes the icon it selects not clickable, and
+   * a click of the key that was long-pressed enters the selected icon. Returns false for anything
+   * else, which is typed by a click of its own.
+   */
+  private boolean enterSelectedPopupIcon() {
+    @Nullable AccessibilityNodeInfoCompat node = lastExploredNode;
+    if (node == null || fingerAtScreenEdge || !isInGboardPopup(node)) {
+      return false;
+    }
+    node.refresh();
+    return !AccessibilityNodeInfoUtils.isClickable(node) && service.clickLongPressedKey();
   }
 
   /**

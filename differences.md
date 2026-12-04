@@ -1595,9 +1595,11 @@ Android doesn't pass the volume keys to screen readers while the display is off.
 
 **Silence tone during media playback** and **Silence speech during media playback**, off by default, turn the tone or the announcement off while an app plays media. **Interrupt speech to announce the volume**, on by default, stops the current speech to announce the volume. **Change speech volume silently while speaking**, off by default, leaves out the announcement when the volume keys change the speech volume while SandFly speaks or has speech queued, so that speech goes on at the new volume; presses within a second of each other count as one series, which stays silent after speech ends. Volume changes that SandFly makes, such as with a volume command or a script, get no feedback; volume changes that other apps make do. There's no tone during a phone call, during a call in an app, or while SandFly is paused. A press at the highest or lowest volume changes nothing and gets no feedback.
 
-### Speech volume on Samsung phones
+### Speech volume while SandFly speaks
 
-On Samsung phones, One UI changes the accessibility volume with the volume keys while speech or a sound plays and for 1 second after. SandFly changes the media or ring volume instead, as One UI does when no speech plays. With **Volume keys** > **Volume keys change speech volume while speaking** on, presses while speech plays change the accessibility volume; presses in the 1.5 seconds after it stops still change the media or ring volume. The setting is shown only on Samsung phones, and is off by default.
+With **Volume keys** > **Volume keys change speech volume while speaking** on, the volume keys change the speech volume while SandFly speaks. Presses within a second of each other change the same volume. It's off by default: Android changes the media volume for these presses, as with TalkBack.
+
+On Samsung phones, One UI changes the accessibility volume with the volume keys while speech or a sound plays and for 1 second after. SandFly changes the media or ring volume instead, as One UI does when no speech plays. With the setting on, presses while speech plays change the accessibility volume; presses in the 1.5 seconds after it stops still change the media or ring volume.
 
 ### Mute key
 
