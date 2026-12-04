@@ -368,10 +368,12 @@ The **List gestures** command, in the **SandFly** category, lists the gestures t
 
 A gesture profile is a set of gestures that run other commands while the profile is in use. To add one, go to **Gestures** > **Gesture profiles** and choose **Add gesture profile**. Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, or in a script. A gesture set to a command runs that command, before gestures in apps and scripts. While the reading control is **Rows and columns**, swipe left and swipe right still move by column. Profiles also have **Rename**, **Move up**, **Move down**, **Export to file** and **Delete gesture profile**, and a **Recognize swipes before lifting** switch of their own.
 
+SandFly comes with two profiles, which can be changed or deleted. **Navigate by text** moves by character, line, word and paragraph, and selects and copies text. **Object navigation** moves to the containing object, the first contained object, and the next and previous object. In both, swipe left then down goes back to **Default**.
+
 **Default** uses no profile. To change the profile in use:
 
 - **Gestures** > **Gesture profiles** > **Gesture profile in use**.
-- The **Gesture profile** reading control and the **Gesture profile** item in the SandFly menu, shown once a profile exists.
+- The **Gesture profile** item in the SandFly menu and the **Gesture profile** reading control, shown while a profile exists. The reading control is off by default.
 - The **Choose gesture profile**, **Next gesture profile** and **Previous gesture profile** commands, in the **SandFly** category, and **Use gesture profile** for **Default** and each profile, in the **Gesture profiles** category. You can assign them to gestures, including gestures in a profile, and to keyboard shortcuts.
 
 SandFly speaks the name of the profile when it changes. Profiles don't change fingerprint gestures or keyboard shortcuts, and spoken hints that name a gesture name the gesture on the **Gestures** screen.
