@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="account_title">Akun SandFly</string>
+    <string name="account_not_signed_in">Belum masuk</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Masuk ke akun SandFly</string>
+    <string name="account_sign_in_message">Kode dikirim ke email ini setiap kali Anda masuk. Email tidak akan ditampilkan kepada orang lain.</string>
+    <string name="account_email">Alamat email</string>
+    <string name="account_code">Kode</string>
+    <string name="account_code_message">Masukkan kode yang dikirim ke <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Nama yang ditampilkan pada unggahan</string>
+    <string name="account_name_message">2 sampai 40 karakter.</string>
+    <string name="account_sign_out">Keluar</string>
+    <string name="account_failed">Gagal: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Terlalu banyak permintaan. Coba lagi nanti.</string>
+    <string name="account_error_email">Alamat email tidak valid.</string>
+    <string name="account_error_code">Kode salah atau sudah kedaluwarsa.</string>
+    <string name="account_error_name">Nama harus 2 sampai 40 karakter.</string>
+    <string name="account_error_unavailable">Email untuk masuk tidak dapat dikirim sekarang. Coba lagi nanti.</string>
+    <string name="account_error_banned">Akun SandFly ini diblokir.</string>
+    <string name="account_error_token">Anda telah keluar. Masuk lagi.</string>
+</resources>

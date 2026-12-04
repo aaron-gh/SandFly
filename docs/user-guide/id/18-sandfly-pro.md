@@ -87,7 +87,7 @@ Jika aktivasi yang sama terdeteksi di dua perangkat, misalnya setelah setelan sa
 **Settings sync** menjaga setelan tetap sama di perangkat yang masuk ke akun SandFly yang sama, dalam grup sinkronisasi yang sama. Setiap perangkat memerlukan kode SandFly Pro yang aktif; perangkat tidak perlu memakai kode yang sama, sehingga satu akun dapat menyinkronkan lebih banyak perangkat daripada yang diizinkan satu kode. Sinkronisasi nonaktif sampai Anda mengaktifkannya, di setiap perangkat.
 
 1. Buka **Cadangkan dan pulihkan** > **Settings sync**.
-2. Pilih **SandFly account** dan masuk, jika belum ada akun yang masuk di perangkat ini. Lihat [](#sandfly-account).
+2. Pilih **Akun SandFly** dan masuk, jika belum ada akun yang masuk di perangkat ini. Lihat [](#sandfly-account).
 3. Pilih grup sinkronisasi di **Sync group**. Lihat [](#pro-sync-groups).
 4. Aktifkan **Sync this device**. Jika perangkat lain dalam grup sudah memiliki data yang disinkronkan, pilih **Replace this device's data** untuk mengambilnya, atau **Replace synced data** untuk mengirim data perangkat ini.
 
@@ -114,12 +114,12 @@ Data yang disinkronkan sebelum adanya akun SandFly adalah milik kodenya. Akun pe
 
 Akun SandFly adalah alamat email dan nama. **Settings sync** dan unggahan ke direktori SandFly menggunakannya. Untuk masuk:
 
-1. Pilih **SandFly account**, di layar **Settings sync** atau di layar **SandFly directory**.
+1. Pilih **Akun SandFly**, di layar **Settings sync** atau di layar **Direktori SandFly**.
 2. Masukkan alamat email Anda. Server SandFly mengirim kode ke alamat tersebut. Alamat tidak ditampilkan kepada orang lain.
 3. Masukkan kode. Setiap kali masuk memerlukan kode baru.
 4. Untuk akun baru, masukkan nama yang ditampilkan pada unggahan Anda, 2 sampai 40 karakter.
 
-Saat akun sudah masuk, **SandFly account** menampilkan nama dan alamatnya. Pilih, lalu **Name shown on uploads** untuk mengubah nama, atau **Sign out** untuk keluar di perangkat ini.
+Saat akun sudah masuk, **Akun SandFly** menampilkan nama dan alamatnya. Pilih, lalu **Nama yang ditampilkan pada unggahan** untuk mengubah nama, atau **Keluar** untuk keluar di perangkat ini.
 
 ### SandFly Pro sebagai layanan AI {#pro-ai-service}
 
@@ -207,3 +207,36 @@ Selama skrip dibuat, notifikasi **SandFly Pro sedang membuat skrip** memiliki to
 Untuk mengubah skrip yang sudah dibuat, pilih **Ubah dengan SandFly Pro** di halaman skrip atau di pembuat skrip.
 
 Membuat skrip memakai jauh lebih banyak batas penggunaan bulanan daripada tugas agen. Satu skrip dapat memakai sebagian besar batas tersebut. Setiap skrip memiliki batas pengeluarannya sendiri: saat batas tercapai, agen menyimpan bagian yang berfungsi lalu selesai, dan ringkasan mencantumkan apa yang belum selesai. Untuk skrip dan pembuat skrip, lihat [](#scripts).
+
+### Kontrol jarak jauh {#pro-remote}
+
+Kontrol jarak jauh memungkinkan ponsel ini mengontrol ponsel lain yang menjalankan SandFly. Hanya ponsel yang mengontrol yang memerlukan SandFly Pro. Kedua ponsel memerlukan Android 11 atau yang lebih baru dan koneksi internet. Setelan **Remote control** ada di layar utama setelan SandFly, setelah **SandFly Pro**. **Remote control settings**, di Menu SandFly, juga membukanya. Ponsel terhubung melalui server SandFly Pro, yang meneruskan data yang dienkripsi end-to-end: server tidak dapat membacanya. Waktu saat kedua ponsel terhubung dihitung ke batas penggunaan ponsel yang mengontrol, per menit; sesi berakhir saat batasnya tercapai.
+
+Di ponsel yang akan dikontrol:
+
+1. Buka **Remote control** lalu pilih **Allow remote control**, atau jalankan perintah **Allow remote control**. SandFly mengucapkan kode 12 karakter, dan notifikasi menampilkannya.
+2. Berikan kode itu kepada orang yang mengontrol ponsel. **Copy code** menyalinnya. Kode kedaluwarsa setelah 10 menit jika tidak ada yang terhubung.
+
+Di ponsel yang mengontrol:
+
+1. Buka **Remote control** lalu pilih **Control another phone**, atau jalankan perintah **Remote control**.
+2. Ketik kodenya lalu pilih **Connect**. Layar kontrol jarak jauh terbuka.
+
+Selama layar kontrol jarak jauh berada di depan, input diteruskan ke ponsel lain. Sesi dimulai dalam mode yang dipilih di **Mode when connecting**. Untuk membuka menu kontrol jarak jauh, tahan tombol turunkan volume, atau jalankan perintah **Remote control**. Menu ini beralih antarmode, menghentikan dan memulai penerusan perintah, membuka **Type on the other phone**, menyalakan dan mematikan mikrofon, serta memutuskan sambungan. Selama menu terbuka, semuanya tetap di ponsel ini. **Stop passing commands** menahan perintah, tombol, dan sentuhan di ponsel ini tanpa keluar dari mode, sehingga Anda dapat menggunakan ponsel ini, misalnya dengan **Layar utama**; **Pass commands**, atau perintah **Pass commands to the other phone**, meneruskannya lagi. Dalam mode layar, item yang sama bernama **Stop mirroring the screen** dan **Mirror the screen**. **Type on the other phone** dimulai dengan teks dari kolom yang memiliki fokus input di ponsel lain, dan mengubahnya saat Anda mengetik. Perintah **Remote control screen mode**, **Remote control commands mode**, dan **Remote control touch mode** langsung beralih mode; tanpa sesi, perintah ini memilih mode untuk sesi berikutnya. Saat Anda meninggalkan layar kontrol jarak jauh, sambungan tetap ada: notifikasi, perintah **Remote control**, dan **Open remote control screen** di **Remote control** membukanya lagi.
+
+- **Mode layar:** layar kontrol jarak jauh menampilkan jendela ponsel lain. Baca dan navigasikan dengan gerakan, tombol, dan perintah Anda sendiri. Mengaktifkan, menggulir, meluaskan, dan tindakan lainnya terjadi di ponsel lain, dan layar diperbarui saat ponsel lain berubah. **Kembali**, **Layar utama**, **Ringkasan**, **Notifikasi**, dan perintah sistem lainnya berjalan di ponsel lain. Mengaktifkan kolom teks juga membuka **Type on the other phone**: apa yang Anda ketik di sana muncul di kolom itu saat Anda mengetik. Tautan dalam teks berfungsi seperti di ponsel ini. Tombol yang bukan perintah SandFly, seperti huruf, Delete, dan Enter, mengetik ke kolom yang memiliki fokus input di ponsel lain. Jika **Move focus on the other phone** aktif, fokus SandFly di ponsel lain mengikuti fokus Anda.
+- **Mode perintah:** setiap perintah SandFly, dari gerakan, tombol, atau penampil braille, berjalan di ponsel lain seperti saat SandFly di sana menjalankannya. Apa yang diucapkan ponsel lain, suara dan getarannya, serta apa yang ditampilkan penampil braille-nya diputar di ponsel ini, dengan suara ponsel ini dan di penampil braille ponsel ini. Tombol yang bukan perintah SandFly mengetik ke kolom yang memiliki fokus input di ponsel lain. Menjeda dan mematikan SandFly tetap di ponsel ini.
+- **Mode sentuh:** setiap sentuhan dan tombol diteruskan ke ponsel lain saat dilakukan, dan SandFly di sana membacanya sebagai gerakannya sendiri, dengan setelan gerakannya sendiri. Semua audio dan getaran ponsel lain diputar di ponsel ini. Dengan **Turn on microphone** di menu, aplikasi di ponsel lain merekam mikrofon ponsel ini.
+  - Dengan Shizuku atau root di ponsel lain, dan SandFly diizinkan, sentuhan mencapai ponsel lain sebagai sentuhan layarnya, sehingga keyboard dan gerakan aplikasi lain juga berfungsi, dan semua audio, getaran, serta mikrofonnya ikut diteruskan.
+  - Tanpa keduanya, ponsel lain mengenali gerakan SandFly dari sentuhan Anda, dan jari yang ditahan diam menjelajahi layar. Ucapan, suara, dan getaran SandFly di sana ikut diteruskan, begitu juga audio media dan game setelah orang yang memegang ponsel itu mengizinkannya di dialog yang terbuka di sana. Mikrofon tidak tersedia.
+
+Untuk mengakhiri sesi di ponsel yang dikontrol, tahan tombol turunkan volume selama satu setengah detik, atau pilih **Stop remote control** di notifikasi; ponsel yang mengontrol langsung terputus. Selama sesi, menekan singkat tombol turunkan volume di ponsel yang dikontrol menurunkan volume satu langkah. Kunci sentuh serta menjeda atau mematikan SandFly tidak tersedia di ponsel yang dikontrol selama sesi, sehingga ponsel yang mengontrol tidak dapat mengunci siapa pun. Sentuhan yang dikunci sebelum sesi tetap dapat dibuka dengan kedua tombol volume. Di ponsel yang mengontrol, pilih **Disconnect** di menu kontrol jarak jauh atau di notifikasi. Perintah **End remote control** mengakhirinya dari salah satu ponsel. Sambungan yang terputus akan disambungkan lagi hingga 2 menit.
+
+Setelan untuk ponsel yang mengontrol, di **Remote control** > **Controlling another phone**:
+
+- **Mode when connecting**: mode awal setiap sesi.
+- **Move focus on the other phone**: dalam mode layar, fokus SandFly di ponsel lain mengikuti fokus Anda.
+- **Compressed audio**: audio dalam mode sentuh dikompresi, sehingga memakai lebih sedikit data. Jika nonaktif, audio dikirim tanpa kompresi.
+
+Jika server SandFly Pro menyediakannya, audio dalam mode sentuh dikirim melalui UDP, agar paket yang hilang tidak menunda audio setelahnya, dan jika tidak, melalui sambungan yang sama dengan data lainnya.
+- **Audio buffer**: seberapa banyak audio yang ditahan untuk mengatasi penundaan jaringan. **Automatic** mengikuti jaringan.

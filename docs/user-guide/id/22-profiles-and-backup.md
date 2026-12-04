@@ -166,6 +166,24 @@ SandFly mengimpor semua item dalam file, dari layar mana pun Anda mengimpornya, 
 
 Setelah impor selesai, SandFly mencantumkan apa yang dilewati, seperti perintah, gerakan, tombol, dan setelan yang tidak dikenal, serta ekspresi reguler yang ditolak. Jika file tersebut adalah file setelan, SandFly akan mengucapkan "Ini adalah file setelan. Impor melalui Cadangkan dan pulihkan > Impor setelan".
 
+#### Membagikan item di direktori SandFly {#profiles-item-directory}
+
+Makro, profil gerakan, peta tombol, serta gerakan dan pintasan keyboard sebuah aplikasi dapat diunggah ke direktori SandFly, tempat pengguna SandFly lain menemukan dan menginstalnya. Unggahan memerlukan akun SandFly; lihat [](#sandfly-account).
+
+Untuk mengunggah item:
+
+1. Buka layarnya: sebuah makro, profil gerakan, aplikasi di **Gerakan di aplikasi** atau **Pintasan keyboard di aplikasi**, atau **Pintasan keyboard** dengan peta tombol yang sedang digunakan.
+2. Pilih **Unggah ke direktori SandFly**.
+3. Ketik **Deskripsi**, atau biarkan kosong, lalu pilih **Oke**.
+
+Unggahan menyertakan makro yang dijalankan item itu, dan makro yang dijalankan makro tersebut. Unggahan setiap akun dikenali dari jenis dan namanya, dan unggahan aplikasi dari nama paketnya. Mengunggah nama atau aplikasi yang sama lagi menjadi versi berikutnya dari unggahan Anda, dengan nomor 1, 2, dan seterusnya. Unggahan yang sama dengan versi terakhirnya ditolak. Pengguna lain dapat mengunggah item dengan nama yang sama; masing-masing menjadi item tersendiri.
+
+Untuk menginstal item, pilih **Direktori SandFly** di layar **Makro**, **Profil gerakan**, **Gerakan di aplikasi**, atau **Pintasan keyboard di aplikasi**, atau di bawah **Peta tombol** di layar **Pintasan keyboard**. Di layar sebuah aplikasi, **Direktori SandFly** mencantumkan unggahan untuk aplikasi itu. Pilih sebuah item, lalu **Instal**, **Ulasan**, atau **Laporkan**. Menginstal akan mengimpor item dan makronya seperti **Impor dari file**. Jika item itu menggantikan item di ponsel ini yang namanya sama, SandFly mencantumkannya dan bertanya lebih dulu; pilih **Ganti** untuk menginstal.
+
+Item yang diinstal dari direktori, dan item yang Anda unggah, menampilkan versinya di daftar. Saat versi yang lebih baru diunggah, item itu dicantumkan di bawah **Pembaruan** di bagian atas daftar. Pilih item itu lalu **Instal** untuk memperbaruinya. Item yang terinstal tidak diperbarui secara otomatis.
+
+**Telusuri**, **Tampilkan lainnya**, **Akun SandFly**, **Unggahan Anda**, dan **Notifikasi ulasan** bekerja seperti pada skrip; lihat [](#scripts-directory). Untuk ulasan, lihat [](#scripts-directory-reviews).
+
 #### Menulis file item {#profiles-item-reference}
 
 **Cadangkan dan pulihkan** > **Referensi format file ekspor** menyimpan dokumen `sandfly-file-format.md` yang menjelaskan file item, diikuti daftar gerakan, perintah, dan setelan ponsel ini beserta nilai masing-masing setelan saat ini. Agar obrolan AI menulis item untuk Anda, berikan file ini bersama deskripsi item yang diinginkan, simpan balasannya sebagai file, lalu impor dengan **Impor dari file**.

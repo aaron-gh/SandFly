@@ -52,7 +52,7 @@ Di jam tangan:
 - **Uji ketepatan gerakan** dan **Latihan keyboard** tidak ada di **Bantuan & masukan**.
 - **Riwayat versi** dan **Kebijakan privasi** menampilkan alamat halaman jika jam tangan tidak memiliki browser.
 
-Fitur-fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, makro, menu kustom, kontrol pembacaan kustom, perintah suara, sentuhan langsung, ketuk belakang, goyang, setelan gerakan tepi dan sudut, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Setel ulang audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
+Fitur-fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, makro, menu kustom, kontrol pembacaan kustom, perintah suara, sentuhan langsung, ketuk belakang, goyang, setelan gerakan tepi dan sudut, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Reset audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
 
 Untuk notifikasi di jam tangan Samsung, lihat [](#notifications).
 

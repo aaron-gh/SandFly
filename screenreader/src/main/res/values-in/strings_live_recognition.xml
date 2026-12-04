@@ -78,4 +78,16 @@
     <string name="live_recognition_ask_none">Belum ada pertanyaan</string>
     <string name="live_recognition_ask_question">Pertanyaan: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
     <string name="live_recognition_microphone_permission">Tidak ada izin mikrofon</string>
+    <string name="picture_description_take">Ambil foto</string>
+    <string name="title_pref_picture_framing_guidance">Panduan posisi kamera</string>
+    <string name="title_pref_picture_framing_torch">Nyalakan senter saat gelap</string>
+    <string name="picture_framing_point">Arahkan kamera ke teks</string>
+    <string name="picture_framing_move_left">Geser ke kiri</string>
+    <string name="picture_framing_move_right">Geser ke kanan</string>
+    <string name="picture_framing_move_up">Geser ke atas</string>
+    <string name="picture_framing_move_down">Geser ke bawah</string>
+    <string name="picture_framing_move_closer">Dekatkan</string>
+    <string name="picture_framing_move_farther">Jauhkan</string>
+    <string name="picture_framing_hold_still">Tahan posisi</string>
+    <string name="picture_framing_no_text">Tidak ada teks yang ditemukan</string>
 </resources>

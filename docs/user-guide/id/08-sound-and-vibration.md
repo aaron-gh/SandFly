@@ -118,9 +118,9 @@ Tema suara adalah sekumpulan suara dan getaran yang menggantikan bawaan SandFly.
 **Suara dan getaran** > **Tema suara** memiliki bagian berikut:
 
 - **Buat tema baru**: membuat tema baru. Lihat [](#sound-themes-create).
-- **Tema terinstal**: setiap tema yang terinstal. Tema yang sedang dipakai menampilkan "Digunakan" pada ringkasannya.
-- **Setelan** diikuti nama tema yang sedang digunakan: setelan suara kontrol dan daftar suara tema tersebut. Lihat [](#sound-control-sounds) dan [](#sound-themes-replace).
-- **Instal tema**: **Dari file**, **Dari tautan**, dan **Dari sebuah sumber**. Lihat [](#sound-themes-install).
+- **Tema terinstal**: setiap tema yang terinstal. Tema yang sedang dipakai menampilkan "Digunakan" pada ringkasannya. Pilih sebuah tema untuk membuka setelannya. Lihat [](#sound-themes-manage).
+- **Instal tema**: **Dari file**, **Dari tautan**, **Direktori SandFly**, dan **Dari sebuah sumber**. Lihat [](#sound-themes-install).
+- **Pembaruan**: **Perbarui tema suara secara otomatis**, **Periksa pembaruan**, dan pembaruan yang menunggu. Lihat [](#sound-themes-updates).
 
 #### Menginstal tema suara {#sound-themes-install}
 
@@ -128,6 +128,7 @@ File tema berbentuk file ZIP. Untuk menginstalnya, gunakan salah satu cara berik
 
 - **Dari file**: pilih file tema melalui pemilih file sistem.
 - **Dari tautan**: masukkan atau tempel tautan ke file tema, atau ke repositori GitHub yang berisi tema, lalu pilih **Instal**. Tautan harus diawali `https`.
+- **Direktori SandFly**: tema yang diunggah pengguna SandFly. Pilih sebuah tema, lalu **Instal**, **Ulasan** (lihat [](#scripts-directory-reviews)), atau **Laporkan** untuk mengirim alasan ke developer SandFly. **Telusuri** mencari tema menurut nama, penulis, pengunggah, atau deskripsi. Masuk ke akun, unggahan, **Unggahan Anda**, dan **Notifikasi ulasan** bekerja seperti pada skrip; lihat [](#scripts-directory).
 - **Dari sebuah sumber**: daftar repositori di GitHub, GitLab, Codeberg, Gitea, atau Bitbucket. Pilih **Tambahkan sumber** dan masukkan alamat repositori, seperti `github.com/owner/repository`. Pilih sumber untuk melihat daftar file temanya, lalu pilih file tema untuk menginstalnya. Daftar ini diawali dengan repositori tema SandFly. **Hapus sumber** menghapus sumber dari daftar. Tema yang sudah diinstal dari sumber itu tetap terinstal.
 - Buka file tema dengan SandFly dari pengelola file atau unduhan browser, atau bagikan file tema atau tautan ke SandFly dari aplikasi lain, lalu pilih **Instal tema suara**.
 
@@ -138,19 +139,30 @@ Catatan: Jam tangan tidak memiliki pemilih file. Di jam tangan, instal tema mela
 #### Memilih dan mengelola tema {#sound-themes-manage}
 
 1. Buka **Suara dan getaran** > **Tema suara**.
-2. Di bawah **Tema terinstal**, pilih sebuah tema.
-3. Pilih salah satu opsi berikut:
-   - **Gunakan tema ini**: beralih ke tema tersebut beserta setelan suara kontrolnya sendiri.
+2. Di bawah **Tema terinstal**, pilih sebuah tema. Setelannya terbuka:
+   - **Gunakan tema ini**: beralih ke tema tersebut beserta setelan suara kontrolnya sendiri. Tidak ditampilkan untuk tema yang sedang digunakan.
+   - **Suara dan getaran kontrol**, **Audio 3D**, dan **Tetap ucapkan jenis kontrol**: setelan suara kontrol tema tersebut. Lihat [](#sound-control-sounds).
+   - **Suara**: suara-suara tema tersebut. Lihat [](#sound-themes-replace).
    - **Tentang tema ini**: menampilkan penulis, deskripsi, jumlah suara dan getaran, lisensi, dan situs web.
    - **Simpan sebagai file tema**: menyimpan tema sebagai file ZIP yang dapat Anda bagikan.
+   - **Tetapkan versi**: menetapkan versi di `theme.json` tema, seperti `1.2`.
+   - **Unggah ke direktori SandFly**: mengunggah tema. Tema tanpa versi meminta versi lebih dulu. Tema dikenali dari namanya: akun pertama yang mengunggah sebuah nama menjadi pemiliknya, dan setiap unggahan memerlukan versi yang lebih tinggi. Tema dengan suara yang sama dengan tema yang sudah ada di direktori ditolak, walaupun namanya berbeda.
    - **Hapus**: menghapus tema. Tidak tersedia untuk tema **SandFly**.
+
+Setelan dan suara tema yang tidak sedang digunakan dapat diubah dan didengarkan contohnya; tema yang sedang digunakan tetap digunakan. Menu tindakan setiap tema di daftar memiliki **Gunakan tema ini**, **Suara**, **Simpan sebagai file tema**, dan **Hapus**.
+
+#### Memperbarui tema suara {#sound-themes-updates}
+
+SandFly memeriksa versi baru tema yang diinstal dari direktori SandFly atau dari sebuah sumber sekali sehari. Sebuah tema lebih baru jika `version` di `theme.json`-nya lebih tinggi. Untuk memeriksa sekarang, buka **Tema suara** > **Periksa pembaruan**.
+
+Jika **Perbarui tema suara secara otomatis** aktif, SandFly menginstal versi yang lebih baru tanpa bertanya. Tema yang sedang digunakan tetap digunakan, dengan setelan dari versi baru. Jika nonaktif, versi yang lebih baru dicantumkan di bawah **Pembaruan**; pilih salah satunya untuk membuka dialog instal. Tema yang diinstal dari file atau tautan tidak diperbarui.
 
 #### Mengganti satu suara {#sound-themes-replace}
 
-Anda dapat mengganti suara mana pun dari tema yang sedang digunakan dengan file suara lain. Untuk mengganti suara tanpa menginstal tema, gunakan tema **SandFly**.
+Anda dapat mengganti suara mana pun dari sebuah tema dengan file suara lain. Untuk mengganti suara tanpa menginstal tema, gunakan tema **SandFly**.
 
 1. Buka **Suara dan getaran** > **Tema suara**.
-2. Di bawah setelan tema yang sedang digunakan, pilih **Suara**.
+2. Pilih sebuah tema, lalu **Suara**.
 3. Pilih sebuah suara. Judul dialog menampilkan nama suara dan nama filenya, seperti "Klik (tick)".
 4. Pilih salah satu opsi berikut:
    - **Pilih file suara**: membuka pemilih file. Ukuran file suara maksimal 5 MB, dalam format WAV, OGG, MP3, atau FLAC.
@@ -205,9 +217,9 @@ Saat suara kontrol aktif, memfokuskan sebuah kontrol akan memutar suara dan geta
 Untuk mengaktifkan suara kontrol:
 
 1. Buka **Suara dan getaran** > **Tema suara**.
-2. Di bawah setelan tema yang sedang digunakan, aktifkan **Suara dan getaran kontrol**. Setelan ini nonaktif secara default.
+2. Pilih tema yang sedang digunakan, lalu aktifkan **Suara dan getaran kontrol**. Setelan ini nonaktif secara default.
 
-Setelan di bawah tema yang sedang digunakan:
+Setelan setiap tema:
 
 - **Suara dan getaran kontrol**: memutar suara dan getaran kontrol.
 - **Audio 3D**: kapan suara kontrol diputar sesuai posisi kontrol di layar. Lihat [](#sound-3d-audio).
@@ -236,7 +248,7 @@ Suara kontrol diputar dari posisi kontrol di layar: dari sebelah kiri untuk kont
 - **Speaker ponsel dengan perangkat ini**: perangkat output yang memindahkan audio SandFly ke speaker ponsel saat terhubung. Lihat [](#sound-speaker-devices).
 - **Speaker saat jauh dari telinga**: mengalihkan panggilan antara lubang suara dan speaker. Lihat [](#sound-calls).
 - **Pertahankan ucapan di ponsel saat mentransmisikan layar**: lihat [](#sound-casting).
-- **Setel ulang audio aksesibilitas setelah panggilan**: lihat [](#sound-calls).
+- **Reset audio aksesibilitas setelah panggilan**: lihat [](#sound-calls).
 - **Kontrol volume untuk ucapan**: saluran volume yang digunakan oleh ucapan dan suara. Lihat [](#sound-speech-volume).
 - **Pengecilan volume audio**: lihat [](#sound-ducking).
 - **Audio latensi rendah**: lihat [](#sound-low-latency).
@@ -305,7 +317,7 @@ Setelan ini memerlukan izin yang tidak diberikan Android kepada pembaca layar. H
 
 SandFly menggunakan sensor kedekatan untuk mendeteksi ponsel di dekat telinga Anda.
 
-**Setel ulang audio aksesibilitas setelah panggilan** mengembalikan audio SandFly dari lubang suara saat Android membiarkan audio aksesibilitas tertinggal di lubang suara setelah panggilan berakhir, seperti panggilan di aplikasi perpesanan. Setelan ini nonaktif secara default, memerlukan Android 13 atau lebih baru, dan dijalankan melalui Shizuku atau root. Mengaktifkannya akan meminta Shizuku mengizinkan SandFly. Tanpa Shizuku, ringkasannya menampilkan perintah adb untuk menyetel ulang audio satu kali. Untuk menyalinnya, buka menu tindakan pada setelan ini, lalu pilih **Salin perintah**.
+**Reset audio aksesibilitas setelah panggilan** mengembalikan audio SandFly dari lubang suara saat Android membiarkan audio aksesibilitas tertinggal di lubang suara setelah panggilan berakhir, seperti panggilan di aplikasi perpesanan. Setelan ini nonaktif secara default, memerlukan Android 13 atau lebih baru, dan dijalankan melalui Shizuku atau root. Mengaktifkannya akan meminta Shizuku mengizinkan SandFly. Tanpa Shizuku, ringkasannya menampilkan perintah adb untuk menyetel ulang audio satu kali. Untuk menyalinnya, buka menu tindakan pada setelan ini, lalu pilih **Salin perintah**.
 
 ### Kontrol pembacaan untuk suara dan volume {#sound-reading-controls}
 

@@ -133,6 +133,30 @@ Pilih perintah suara kustom untuk **Ubah frasa**, **Ubah perintah**, dan **Hapus
 
 Perintah suara kustom dapat menjalankan perintah apa pun, termasuk makro atau menu kustom. Untuk menjalankan beberapa langkah dari satu frasa, buat makro lalu beri makro tersebut sebuah frasa. Lihat [](#macros).
 
+### Frasa yang tidak dipahami {#voice-commands-not-understood}
+
+SandFly menghitung perintah suara yang tidak dipahaminya. Frasa yang tidak dipahami tiga kali dicantumkan di **Perintah suara** > **Frasa yang tidak dipahami**, dan SandFly mengucapkan "Ditambahkan ke Frasa yang tidak dipahami".
+
+Untuk menjadikan frasa yang tercantum sebagai perintah suara kustom:
+
+1. Di setelan SandFly, pilih **Perintah suara**.
+2. Di bawah **Frasa yang tidak dipahami**, pilih frasanya.
+3. Pilih **Tambahkan perintah suara**.
+4. Pilih kategori, lalu perintahnya.
+
+Frasa itu dihapus dari daftar. **Hapus** menghapus frasa dari daftar tanpa membuat perintah suara.
+
+Frasa dihitung dengan cara yang sama seperti perintah suara kustom dicocokkan: huruf besar kecil, tanda baca, dan kata seperti "tolong" di awal atau akhir tidak berpengaruh. Hanya perintah suara utuh yang dihitung, bukan bagian dari rangkaian perintah. Yang tidak dihitung:
+
+- Perintah suara yang diucapkan saat kolom sandi memiliki fokus input.
+- Frasa yang diawali "ketik", "tulis", atau "masukkan".
+- Frasa yang lebih panjang dari 200 karakter.
+- Perintah yang diucapkan selama pengeditan suara.
+
+Hitungan dilupakan 7 hari setelah frasa itu terakhir kali tidak dipahami, dan frasa yang tercantum setelah 30 hari. SandFly menyimpan hingga 50 frasa. Frasa disimpan di perangkat dan tidak masuk ke file setelan atau profil setelan.
+
+**Simpan frasa yang tidak dipahami** mengaktifkan dan menonaktifkan penghitungan. Aktif secara default. Menonaktifkannya menghapus hitungan dan daftarnya.
+
 ### Bahasa {#voice-commands-languages}
 
 Perintah suara menggunakan bahasa perangkat. Frasa perintah suara bawaan, pola frasa, dan kata penghubungnya ikut diterjemahkan bersama SandFly. Nama perintah dikenali dalam bahasa yang ditampilkan SandFly. Frasa di [](#appendix-voice-commands) adalah frasa dalam bahasa Inggris.

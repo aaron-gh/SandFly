@@ -19,4 +19,18 @@
     <string name="value_resume_keyguard">Saat layar kunci ditampilkan</string>
     <string name="value_resume_screen_on">Saat layar menyala</string>
     <string name="value_resume_manual">Hanya dari notifikasi atau pintasan</string>
+    <string name="title_pref_resume_volume_key">Tekanan tombol volume untuk melanjutkan</string>
+    <string name="value_resume_volume_key_none">Tidak ada</string>
+    <string name="message_resume_keyguard_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, atau kunci ponsel lalu nyalakan layarnya hingga layar kunci muncul.</string>
+    <string name="message_resume_screen_on_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, atau matikan lalu nyalakan lagi layar.</string>
+    <string name="message_resume_manual_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda” atau tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, atau kunci ponsel lalu nyalakan layarnya hingga layar kunci muncul.</string>
+    <string name="message_resume_screen_on_no_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, atau matikan lalu nyalakan lagi layar.</string>
+    <string name="message_resume_manual_no_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”.</string>
+    <string name="resume_press_volume_down_triple">tombol turunkan volume 3 kali dengan cepat</string>
+    <string name="resume_press_volume_down_double">tombol turunkan volume 2 kali dengan cepat</string>
+    <string name="resume_press_volume_down_long">dan tahan tombol turunkan volume</string>
+    <string name="resume_press_volume_up_triple">tombol naikkan volume 3 kali dengan cepat</string>
+    <string name="resume_press_volume_up_double">tombol naikkan volume 2 kali dengan cepat</string>
+    <string name="resume_press_volume_up_long">dan tahan tombol naikkan volume</string>
 </resources>

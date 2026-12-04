@@ -108,7 +108,7 @@ Untuk satu aplikasi:
 - **Jeda antara notifikasi dari aplikasi yang sama**: jeda tersingkat antara dua notifikasi aplikasi ini yang dibacakan. **Seperti aplikasi lainnya** menggunakan setelan di **Pengulangan**.
 - **Format ucapan**: format ucapan khusus untuk aplikasi tersebut. Lihat [](#notifications-reading).
 - **Suara**: **Seperti aplikasi lainnya**, **Suara SandFly**, atau profil suara, seperti profil dengan mesin ucapan lain.
-- **Setel ulang**: menghapus setelan khusus aplikasi tersebut. Hanya ditampilkan untuk aplikasi yang memiliki setelan.
+- **Reset**: menghapus setelan khusus aplikasi tersebut. Hanya ditampilkan untuk aplikasi yang memiliki setelan.
 
 ### Kata dan pengganti {#notifications-words}
 
@@ -229,7 +229,7 @@ Agar tingkat baterai diucapkan pada interval tertentu, lihat **Panjang respons**
 **Notifikasi** > **Riwayat notifikasi** mencantumkan 100 notifikasi terakhir yang masuk sejak SandFly dimulai. Untuk setiap notifikasi, daftar ini menampilkan waktu masuknya, apakah notifikasi dibacakan, alasan jika tidak dibacakan (seperti "Tidak dibacakan: Jangan Ganggu"), dan apa yang diucapkan SandFly. Riwayat hanya disimpan di memori.
 
 - **Simpan riwayat notifikasi**: aktif secara default.
-- **Hapus riwayat**
+- **Hapus riwayat**: menghapus setiap notifikasi di riwayat, setelah Anda mengonfirmasi jika notifikasinya lebih dari satu.
 
 Pilih notifikasi untuk tindakan berikut. Tindakan ini ditampilkan dengan nama aplikasinya, seperti Chat:
 

@@ -77,8 +77,8 @@
     <string name="script_builder_add_action">Tambahkan tindakan</string>
     <string name="script_builder_action_value">tindakan %1$s</string>
     <string name="script_builder_action_kind">Fungsi</string>
-    <string name="script_builder_action_click">Klik item</string>
-    <string name="script_builder_action_long_click">Klik lama item</string>
+    <string name="script_builder_action_click">Ketuk item</string>
+    <string name="script_builder_action_long_click">Sentuh lama item</string>
     <string name="script_builder_action_focus">Pindahkan fokus ke item</string>
     <string name="script_builder_action_scroll_forward">Gulir maju item</string>
     <string name="script_builder_action_scroll_backward">Gulir mundur item</string>

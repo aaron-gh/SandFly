@@ -34,9 +34,11 @@ Tombol yang tidak memiliki perintah sama sekali langsung mengubah volume seperti
 Dalam kondisi berikut, penekanan tidak menjalankan perintah, dan tombol mengubah volume seperti biasa:
 
 - Saat layar mati, kecuali jika layar kunci tampil di layar selalu aktif (always-on display), atau jika **Pintasan tombol volume saat layar mati** aktif. Lihat [](#buttons-screen-off).
-- Selama panggilan telepon, atau saat aplikasi memutar audio panggilan.
+- Selama panggilan telepon, atau saat aplikasi memutar audio panggilan, kecuali **Perintah tombol volume saat panggilan** aktif.
 - Saat ada jari di layar, atau selama pembacaan berkelanjutan.
 - Saat aplikasi Shortcut Menu ditampilkan.
+
+**Perintah tombol volume saat panggilan**: selama panggilan telepon, atau saat aplikasi seperti WhatsApp atau Telegram memutar audio panggilan, tekan dua kali, tekan tiga kali, dan tekan lama menjalankan perintahnya. Tekan sekali, dan tekanan yang tidak membentuk perintah, mengubah volume panggilan, 0,3 detik setelah Anda melepas tombol jika tombol itu memiliki perintah tekan dua kali atau tekan tiga kali. **Tekan volume naik** dan **Tekan volume turun** tidak berjalan selama panggilan. Tombol tanpa perintah tekan dua kali, tekan tiga kali, atau tekan lama langsung mengubah volume panggilan. Nonaktif secara default. Saat layar mati selama panggilan, misalnya saat ponsel di dekat telinga, tombol mengubah volume seperti biasa.
 
 Saat panggilan telepon berdering, hanya tombol volume yang memiliki perintah **Jawab panggilan** atau **Akhiri panggilan** pada salah satu penekanannya yang menjalankan perintah.
 

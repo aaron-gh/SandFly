@@ -104,6 +104,28 @@ Dua setelan di grup **Suara** mengubah cara emoji terdengar:
 
 Keduanya berlaku baik saat mesin ucapan membaca emoji secara langsung maupun saat SandFly menggantinya dengan namanya. Apakah emoji dibaca dan bagaimana caranya diatur di **Panjang respons** > **Emoji**. Lihat [](#verbosity-emoji).
 
+### Suara respons perintah dan pengeditan teks {#speech-command-feedback}
+
+**Ucapan** > **Suara untuk respons perintah dan pengeditan teks** menyetel suara yang mengucapkan hasil sebuah perintah atau pengeditan teks. Ini mencakup jawaban perintah, seperti waktu dan tanggal, tingkat baterai, status dan judul jendela, serta hasil salin, potong, dan tempel. Ini tidak mencakup perintah suara, pertanyaan dan jawaban AI, atau ucapan makro. **Suara SandFly**, default-nya, mengucapkannya seperti biasa. Profil suara mengucapkannya dengan suara profil itu. Lihat [](#speech-voice-profiles).
+
+Ucapan yang nonaktif atau dibisukan, filter ucapan dan penulisan ulang oleh skrip, kamus pengucapan, serta riwayat ucapan berlaku seperti pada ucapan lainnya, sehingga **Ulangi frasa yang terakhir diucapkan** juga mengulangi teks ini. Sentuhan, gerakan, atau tombol yang menghentikan ucapan SandFly juga menghentikan suara ini, dan hanya apa yang diucapkannya. Selama profil itu membacakan notifikasi, suara SandFly sendiri yang mengucapkan teksnya, agar notifikasi tidak terpotong. Perintah yang menyalin, menempel, atau memilih teks tidak menghentikan notifikasi yang sedang dibacakan profil suara, tidak seperti gerakan dan pintasan lainnya, sehingga notifikasi terus dibacakan.
+
+**Bacakan respons perintah bersamaan dengan ucapan SandFly** tersedia saat profil suara dipilih. Jika nonaktif, respons menunggu di antrean ucapan SandFly. Jika aktif, respons langsung diucapkan, bersamaan dengan apa yang sedang diucapkan SandFly. Nonaktif secara default.
+
+**Antrekan respons perintah** menentukan apa yang terjadi jika Anda menjalankan perintah saat jawaban perintah sebelumnya masih diucapkan, seperti waktu dan tanggal, lalu tingkat baterai. Jika aktif, yang merupakan default, jawaban baru menunggu jawaban sebelumnya. Jika nonaktif, jawaban baru menggantikan jawaban sebelumnya, sehingga Anda langsung mendengar jawaban terbaru. Hanya jawaban perintah yang digantikan: ucapan dan notifikasi di sekitarnya tetap berlanjut. Setelan ini berlaku untuk suara SandFly dan profil suara, juga saat **Bacakan respons perintah bersamaan dengan ucapan SandFly** aktif, ketika jawaban baru menghentikan jawaban sebelumnya di profil itu tanpa memotong ucapan SandFly. Ini termasuk jawaban baru yang diucapkan dengan suara SandFly, seperti saat profil membacakan notifikasi. Notifikasi memiliki setelannya sendiri, **Notifikasi** > **Saat notifikasi lain dibaca**.
+
+Jika mesin profil suara tidak mulai dalam 2 detik, suara SandFly sendiri yang mengucapkan teksnya. Jika **Bacakan respons perintah bersamaan dengan ucapan SandFly** aktif, teksnya dilewati.
+
+### Suara pop-up {#speech-popups}
+
+**Ucapan** > **Suara untuk pop-up** menyetel suara yang mengucapkan pop-up, pesan singkat yang ditampilkan Android dan aplikasi di atas layar selama beberapa detik, seperti "Tekan kembali sekali lagi untuk keluar". **Suara SandFly**, default-nya, mengucapkannya seperti biasa. Profil suara mengucapkannya dengan suara profil itu. Lihat [](#speech-voice-profiles).
+
+Setelan ini bekerja seperti **Suara untuk respons perintah dan pengeditan teks**: ucapan yang nonaktif atau dibisukan, filter ucapan, kamus, dan riwayat ucapan berlaku, sentuhan atau gerakan yang menghentikan ucapan SandFly juga menghentikan suara ini, dan notifikasi yang dibacakan dengan profil yang sama tetap berlanjut.
+
+**Bacakan pop-up bersamaan dengan ucapan SandFly** tersedia saat profil suara dipilih. Jika nonaktif, pop-up menunggu di antrean ucapan SandFly, setelah apa yang sedang diucapkan SandFly dan apa yang mengantre sebelumnya, dan apa yang datang setelahnya menunggu pop-up selesai. Jika aktif, pop-up tetap menunggu gilirannya di antrean, tetapi suaranya mengucapkannya bersamaan dengan apa yang datang setelahnya, yang tidak menunggunya. Nonaktif secara default.
+
+**Antrekan pop-up** menentukan apa yang terjadi jika pop-up muncul saat pop-up lain sedang diucapkan. Jika aktif, yang merupakan default, pop-up baru menunggu pop-up sebelumnya. Jika nonaktif, pop-up baru menggantikan pop-up sebelumnya. Jika **Bacakan pop-up bersamaan dengan ucapan SandFly** aktif, suara itu berhenti mengucapkan pop-up lama, juga saat suara SandFly yang mengucapkan pop-up baru. Hanya pop-up yang digantikan.
+
 ### Efek ucapan {#voice-effects}
 
 **Ucapan** > **Efek ucapan** menyetel equalizer 11 pita dan efek kompresi untuk **Default SandFly**. **Efek ucapan** di layar profil suara menyetelnya untuk profil tersebut. Profil baru dimulai dengan efek ucapan milik **Default SandFly**. Efek ucapan tidak tersedia di jam tangan.
@@ -134,7 +156,7 @@ Saat aplikasi menandai teks dengan bahasa lain, SandFly mengganti suara ke bahas
 
 Jika pergantian dinonaktifkan, SandFly membaca teks dengan suara yang sedang digunakan tanpa jeda di sekitarnya.
 
-Dengan **Ganti bahasa secara otomatis** aktif, SandFly juga mendeteksi bahasa teks yang tidak ditandai aplikasi berdasarkan aksaranya, seperti huruf Arab atau Yunani dalam teks bahasa Inggris, serta berdasarkan huruf yang hanya digunakan oleh salah satu bahasa Anda. **Kenali bahasa dari kata** menggunakan pengenalan bahasa di perangkat dari layanan Google Play untuk potongan teks yang berisi sedikitnya 12 huruf.
+Dengan **Ganti bahasa secara otomatis** aktif, SandFly juga mendeteksi bahasa teks yang tidak ditandai aplikasi berdasarkan aksaranya, seperti huruf Arab atau Yunani dalam teks bahasa Inggris, serta berdasarkan huruf yang hanya digunakan oleh salah satu bahasa Anda. **Kenali bahasa dari kata** menggunakan pengenalan bahasa di perangkat untuk potongan teks yang berisi sedikitnya 12 huruf.
 
 Perintah **Ganti bahasa secara otomatis** dan **Kenali bahasa dari kata**, di grup perintah **Ucapan**, mengaktifkan atau menonaktifkan setelan ini.
 
@@ -166,7 +188,7 @@ Grup **Pengucapan** berisi:
 - **Ucapkan huruf secara fonetik saat mengetik**: untuk tombol keyboard dan huruf yang Anda ketik atau hapus.
 - **Kirim teks panjang per kalimat**: untuk mesin ucapan yang lambat berhenti, seperti Gryphon, agar geseran langsung menghentikan pembacaan teks panjang. Banyak mesin memberi jeda lebih lama di antara kalimat yang dikirim terpisah, jadi biarkan nonaktif jika mesin Anda berhenti dengan cepat. Nonaktif secara default.
 - **Baca pemisah baris sebagai spasi**: membaca teks tanpa jeda pada pergantian barisnya. Nonaktif secara default.
-- **Kamus ucapan** dan **Kamus simbol**: lihat [](#speech-dictionary).
+- **Gunakan kamus ucapan**, **Kamus ucapan**, dan **Kamus simbol**: lihat [](#speech-dictionary).
 
 Kedua setelan huruf fonetik masing-masing memiliki empat pilihan:
 
@@ -192,6 +214,8 @@ Pilih sebuah entri untuk **Edit**, **Pilih aplikasi**, dan **Hapus**. **Pilih ap
 **Impor dari file** dan **Ekspor ke file** memuat dan menyimpan entri sebagai file. Lihat [](#api-item-files).
 
 Kamus braille, untuk penampil braille, ada di setelan braille. Lihat [](#braille).
+
+Untuk mengucapkan teks tanpa entri kamus, misalnya untuk mendengar cara mesin ucapan melafalkan sebuah kata, nonaktifkan **Ucapan** > **Gunakan kamus ucapan**. Entri tetap disimpan. Perintah **Aktifkan atau nonaktifkan kamus ucapan**, di kategori **Ucapan**, mengaktifkan atau menonaktifkan setelan ini dan mengucapkan "Kamus ucapan aktif" atau "Kamus ucapan nonaktif". Kamus simbol tetap berlaku selama kamus ucapan nonaktif.
 
 #### Kamus simbol {#speech-symbol-dictionary}
 
@@ -236,7 +260,7 @@ Saat aplikasi lain merekam dari mikrofon dan selama panggilan berlangsung, SandF
 Perintah **Histori ucapan**, di grup perintah **Membaca**, membuka daftar 100 teks terakhir yang diucapkan SandFly, dimulai dari yang terbaru.
 
 - Pilih sebuah teks untuk **Salin**, dan untuk **Tampilkan semua** jika teks dipendekkan dalam daftar.
-- **Hapus histori**, di bagian akhir daftar, menghapus semua teks.
+- **Hapus histori**, di bagian akhir daftar, menghapus semua teks, setelah Anda mengonfirmasi jika teksnya lebih dari satu.
 
 Histori hanya disimpan di memori, tidak pernah disimpan ke penyimpanan atau dicatat dalam log, dan dihapus saat SandFly dinonaktifkan. Histori tidak menyertakan ucapan saat kolom sandi sedang difokuskan atau ucapan saat daftar histori sedang terbuka. Setiap teks disimpan hingga 2.000 karakter.
 
