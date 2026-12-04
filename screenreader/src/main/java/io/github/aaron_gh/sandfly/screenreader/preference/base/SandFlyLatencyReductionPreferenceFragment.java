@@ -259,18 +259,23 @@ public class SandFlyLatencyReductionPreferenceFragment extends SandFlyBaseFragme
       resetTypeLatencyPreferenceScreen.setOnPreferenceClickListener(resetPreferenceClickListener);
     }
 
+    TwoStatePreference singleTapPreference =
+        findPreference(getString(R.string.pref_single_tap_key));
+    if (singleTapPreference != null) {
+      singleTapPreference.setChecked(
+          SharedPreferencesUtils.getBooleanPref(
+              prefs,
+              context.getResources(),
+              R.string.pref_single_tap_key,
+              R.bool.pref_single_tap_default));
+    }
+
     if (reset) {
       ListPreference multiTapTimeoutPreference =
           findPreference(getString(R.string.pref_multi_tap_timeout_key));
       if (multiTapTimeoutPreference != null) {
         multiTapTimeoutPreference.setValue(
             context.getResources().getString(R.string.pref_multi_tap_timeout_default));
-      }
-      TwoStatePreference singleTapPreference =
-          findPreference(getString(R.string.pref_single_tap_key));
-      if (singleTapPreference != null) {
-        singleTapPreference.setChecked(
-            context.getResources().getBoolean(R.bool.pref_single_tap_default));
       }
 
       TwoStatePreference reduceWindowDelayPreference =
