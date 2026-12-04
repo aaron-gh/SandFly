@@ -68,7 +68,6 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  * invoke {@link #perform()} to start a spell checking session. The {@link #listener} will be
  * invoked when the spell checking session is finished.
  */
-// TODO: b/313824604 - Designs a cache mechanism in SpellChecker
 public class SpellChecker {
 
   private static final String TAG = "SpellChecker";
@@ -76,6 +75,8 @@ public class SpellChecker {
   private static final long SPELL_CHECKING_MAX_WAITING_TIME_MS = 500;
   private static final long BACKGROUND_CHECK_MAX_WAITING_TIME_MS = 2000;
   private static final int MISSPELLED_WORD_SUGGESTIONS_MAX_NUM = 5;
+  @VisibleForTesting static final int MAX_CACHED_TEXTS = 4;
+  @VisibleForTesting static final int MAX_CACHED_CHARACTERS = 50_000;
   // Without a spell checker service, creating a session fails. A text field reporting cursor moves
   // many times a second would otherwise try again on every move.
   @VisibleForTesting static final long NO_SESSION_RETRY_DELAY_MS = 10_000;
@@ -96,6 +97,8 @@ public class SpellChecker {
   /** The language of the keyboard in use, which the check is in, or null for the settings'. */
   private final @Nullable Locale locale;
   private @Nullable SpellCheckerSession session;
+  /** Runs when the result of a background check is in the cache. */
+  private Runnable onChecked = () -> {};
 
   private static final Cache resultCache = new Cache();
   private static final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -301,9 +304,10 @@ public class SpellChecker {
     }
 
     @Nullable Locale locale = keyboardLocale(context);
-    if (hasCachedResult(text, locale)) {
+    @Nullable CharSequence cached = resultCache.get(text, locale);
+    if (cached != null) {
       LogUtils.v(TAG, "Get result from the cache.");
-      return getResultFromCache();
+      return cached;
     }
 
     if (isSessionUnavailable()) {
@@ -353,9 +357,38 @@ public class SpellChecker {
   }
 
   /**
+   * As {@link #getTextWithSuggestionSpans(Context, CharSequence)}, but on the main thread, text that
+   * has yet to be checked is returned as it is, and {@link #isChecking} until the spell checker has
+   * answered or timed out.
+   */
+  public static CharSequence getTextWithSuggestionSpansWithoutWaiting(
+      Context context, CharSequence text) {
+    if (Looper.myLooper() == Looper.getMainLooper()) {
+      if (!isChecking(text)) {
+        checkInBackground(context, text, () -> {});
+      }
+      if (isChecking(text)) {
+        return text;
+      }
+    }
+    return getTextWithSuggestionSpans(context, text);
+  }
+
+  /** Whether {@code text} is being checked in the background. Call on the main thread. */
+  public static boolean isChecking(@Nullable CharSequence text) {
+    return backgroundCheck != null && TextUtils.equals(backgroundCheck.text, text);
+  }
+
+  /** Stops the check in the background and forgets the texts checked. Call on the main thread. */
+  public static void shutdown() {
+    cancelBackgroundCheck();
+    resultCache.clear();
+  }
+
+  /**
    * Spell checks the text without waiting for the result. Runs {@code onChecked} on the main thread
    * once the result is in the cache, where {@link #getTextWithSuggestionSpans} finds it. A new check
-   * cancels one still running. {@code onChecked} doesn't run if the spell checker doesn't answer.
+   * cancels one still running, or continues it for the same text. {@code onChecked} doesn't run if the spell checker doesn't answer.
    * Call on the main thread.
    */
   public static void checkInBackground(Context context, CharSequence text, Runnable onChecked) {
@@ -370,13 +403,18 @@ public class SpellChecker {
       return;
     }
     @Nullable Locale locale = keyboardLocale(context);
-    if (hasCachedResult(text, locale)) {
+    if (resultCache.get(text, locale) != null) {
       onChecked.run();
+      return;
+    }
+    if (isChecking(text) && Objects.equals(backgroundCheck.locale, locale)) {
+      backgroundCheck.onChecked = onChecked;
       return;
     }
     cancelBackgroundCheck();
     SpellCheckingListener listener = new SpellCheckingListener();
     SpellChecker check = new SpellChecker(context, text, listener, locale);
+    check.onChecked = onChecked;
     listener.onFinishedCallback =
         () -> {
           if (backgroundCheck != check) {
@@ -386,7 +424,7 @@ public class SpellChecker {
           updateCachedResult(
               wrapSuggestionSpansForAllMisspelledWords(context, text, listener.getResult()),
               locale);
-          onChecked.run();
+          check.onChecked.run();
         };
     // The session answers on the looper of the thread that creates it, here the main thread.
     if (!check.perform()) {
@@ -660,16 +698,12 @@ public class SpellChecker {
   @VisibleForTesting
   static void updateCachedResult(
       CharSequence textWithSuggestionSpans, @Nullable Locale locale) {
-    resultCache.textWithSuggestionSpans = textWithSuggestionSpans;
-    resultCache.locale = locale;
+    resultCache.put(textWithSuggestionSpans, locale);
   }
 
-  private static boolean hasCachedResult(CharSequence text, @Nullable Locale locale) {
-    return resultCache.isSameText(text) && Objects.equals(resultCache.locale, locale);
-  }
-
-  private static CharSequence getResultFromCache() {
-    return resultCache.textWithSuggestionSpans;
+  @VisibleForTesting
+  static @Nullable CharSequence getCachedResult(CharSequence text, @Nullable Locale locale) {
+    return resultCache.get(text, locale);
   }
 
   /**
@@ -848,24 +882,71 @@ public class SpellChecker {
     }
   }
 
-  /** A class to store the result of the spell checker. */
+  /**
+   * The results of the spell checker for the last texts checked. The latest one is kept whatever its
+   * length, as it is read right after the check.
+   */
   private static class Cache {
 
-    /**
-     * Typo or grammar errors in {@code text} found by the spell checker are wrapped around {@link
-     * SuggestionSpan}s.
-     */
-    @Nullable private CharSequence textWithSuggestionSpans;
+    private static class Result {
+      /**
+       * Typo or grammar errors in the text found by the spell checker are wrapped around {@link
+       * SuggestionSpan}s.
+       */
+      private final CharSequence textWithSuggestionSpans;
 
-    /** The keyboard language the result is in, or null for the spell checker settings'. */
-    @Nullable private Locale locale;
+      /** The keyboard language the result is in, or null for the spell checker settings'. */
+      @Nullable private final Locale locale;
+
+      private Result(CharSequence textWithSuggestionSpans, @Nullable Locale locale) {
+        this.textWithSuggestionSpans = textWithSuggestionSpans;
+        this.locale = locale;
+      }
+    }
+
+    /** The result used last comes last. */
+    private final ArrayList<Result> results = new ArrayList<>();
+
+    private int characters;
 
     private Cache() {}
 
-    /** Returns {@code true}, if the result in the cache is for the given text. */
-    private boolean isSameText(CharSequence newText) {
-      return !TextUtils.isEmpty(textWithSuggestionSpans)
-          && TextUtils.equals(textWithSuggestionSpans, newText);
+    private synchronized @Nullable CharSequence get(CharSequence text, @Nullable Locale locale) {
+      for (int i = results.size() - 1; i >= 0; i--) {
+        Result result = results.get(i);
+        if (TextUtils.equals(result.textWithSuggestionSpans, text)
+            && Objects.equals(result.locale, locale)) {
+          results.remove(i);
+          results.add(result);
+          return result.textWithSuggestionSpans;
+        }
+      }
+      return null;
+    }
+
+    private synchronized void put(CharSequence textWithSuggestionSpans, @Nullable Locale locale) {
+      if (TextUtils.isEmpty(textWithSuggestionSpans)) {
+        return;
+      }
+      if (get(textWithSuggestionSpans, locale) != null) {
+        // Now the last one.
+        remove(results.size() - 1);
+      }
+      results.add(new Result(textWithSuggestionSpans, locale));
+      characters += textWithSuggestionSpans.length();
+      while (results.size() > 1
+          && (results.size() > MAX_CACHED_TEXTS || characters > MAX_CACHED_CHARACTERS)) {
+        remove(0);
+      }
+    }
+
+    private void remove(int index) {
+      characters -= results.remove(index).textWithSuggestionSpans.length();
+    }
+
+    private synchronized void clear() {
+      results.clear();
+      characters = 0;
     }
   }
 }

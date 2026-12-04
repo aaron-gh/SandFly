@@ -4881,6 +4881,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     TraversalTreeCache.shutdown();
     TraversalTreeCache.clear("shutdown");
     LynxCards.clear();
+    SpellChecker.shutdown();
     if (selectorController != null) {
       selectorController.shutdown();
     }

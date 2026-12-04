@@ -397,8 +397,9 @@ class Actors {
                 UTTERANCE_GROUP_CONTENT_HINTS,
                 speech.hintSpeakOptions().mCompletedAction);
           }
-          if (speech.text() != null) {
-            speaker.speak(speech.text(), eventId, commandFeedbackQueueing(speech.options()));
+          @Nullable CharSequence text = speech.textToSpeak();
+          if (text != null) {
+            speaker.speak(text, eventId, commandFeedbackQueueing(speech.options()));
           }
         }
         case SAVE_LAST -> speaker.saveLastUtterance();
