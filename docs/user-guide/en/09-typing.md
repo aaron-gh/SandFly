@@ -145,6 +145,7 @@ The **Text editing** group of **Commands** also has:
 - **Delete to start of document** and **Delete to end of document**: delete the text from the cursor to the start or the end of the text in the text field, and SandFly says the text deleted. They work only in the field being typed in; in another field, or one without a cursor, SandFly says "No cursor in this field". These four commands don't work in password fields, and at the start or end already SandFly says "Beginning of field" or "End of field". The voice commands "copy to the start" and "delete to the end" do the same. See [](#voice-commands-editing).
 - **Character count**: reads the length of the text, such as "12 characters, 3 words". In a password field, only the characters are counted.
 - **Read text field**: reads the whole text of the text field, or "Empty" and the hint when it has no text.
+- **Translate text field**: replaces the text of the text field, or the selected text, with its translation. See [](#translation-text-field).
 - **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos. **Typing** > **Spelling** sets which spell checker finds them; see [](#keyboards-word-suggestions).
 - **Dictate**: see [](#typing-dictate).
 - **Start voice editing**: records voice commands for the text field one after another. See [](#voice-commands-editing).

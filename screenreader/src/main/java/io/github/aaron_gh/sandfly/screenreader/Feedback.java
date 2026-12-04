@@ -1550,7 +1550,8 @@ public abstract class Feedback {
       SELECT_RANGE, // Requires range start and end.
       COPY_RANGE, // Requires range start and end.
       CUT_RANGE, // Requires range start and end.
-      DELETE_RANGE; // Requires range start and end.
+      DELETE_RANGE, // Requires range start and end.
+      SET_TEXT; // Requires text, the whole text of the field, and cursor index. Says nothing.
     }
 
     /** The node edited. Null for actions that work without one, such as copying kept text. */

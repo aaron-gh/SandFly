@@ -881,6 +881,33 @@ public class TextEditActor {
   }
 
   /**
+   * Makes {@code text} the whole text of edit-text and places the cursor at {@code cursorIndex},
+   * without reading either change. Not in password fields.
+   */
+  public boolean setText(
+      @Nullable AccessibilityNodeInfoCompat node,
+      @Nullable CharSequence text,
+      int cursorIndex,
+      EventId eventId) {
+    if (text == null || !AccessibilityNodeInfoUtils.isEditField(node) || node.isPassword()) {
+      return false;
+    }
+    turnOffSelectionMode(node, eventId, /* clearSelection= */ false);
+    Bundle arguments = new Bundle();
+    arguments.putCharSequence(ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text.toString());
+    editTextActionHistory.beforeSetText();
+    editTextActionHistory.beforeSpokenEdit();
+    boolean result = PerformActionUtils.performAction(node, ACTION_SET_TEXT, arguments, eventId);
+    // The text is set even when the app doesn't take the cursor move.
+    if (result && node.refresh() && !moveCursor(node, cursorIndex, eventId)) {
+      LogUtils.d(TAG, "setText: moving the cursor to %d failed", cursorIndex);
+    }
+    editTextActionHistory.afterSetText();
+    editTextActionHistory.afterSpokenEdit();
+    return result;
+  }
+
+  /**
    * The text from {@code start} to {@code end} of edit-text, or null when the range isn't in its
    * text, is empty, or the field is a password field.
    */

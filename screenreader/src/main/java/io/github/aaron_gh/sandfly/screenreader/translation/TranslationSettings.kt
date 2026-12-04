@@ -67,6 +67,7 @@ object TranslationSettings {
   const val PREF_SOURCE = "pref_translation_source"
   const val PREF_TARGET = "pref_translation_target"
   const val PREF_SECOND_TARGET = "pref_translation_second_target"
+  const val PREF_FIELD_TARGET = "pref_translation_field_target"
   const val PREF_TARGET_VOICE = "pref_translation_target_voice"
   const val PREF_SAY_SOURCE = "pref_translation_say_source"
   const val PREF_COPY = "pref_translation_copy"
@@ -87,6 +88,8 @@ object TranslationSettings {
   const val DEVICE = "device"
   /** [PREF_SECOND_TARGET] when text in the target language is left as it is. */
   const val NONE = "none"
+  /** [PREF_FIELD_TARGET] when Translate text field asks for the language. */
+  const val ASK = "ask"
 
   const val LIBRETRANSLATE_DEFAULT_ADDRESS = "https://libretranslate.com"
 
@@ -154,6 +157,13 @@ object TranslationSettings {
    */
   fun secondTarget(prefs: SharedPreferences): String? =
     TranslationLanguages.normalize(prefs.getString(PREF_SECOND_TARGET, NONE))
+
+  /** The language Translate text field translates into, or null to ask every time. */
+  fun fieldTarget(prefs: SharedPreferences): String? =
+    TranslationLanguages.normalize(prefs.getString(PREF_FIELD_TARGET, ASK))
+
+  fun setFieldTarget(prefs: SharedPreferences, code: String?) =
+    prefs.edit { putString(PREF_FIELD_TARGET, code ?: ASK) }
 
   fun setSource(prefs: SharedPreferences, code: String?) =
     prefs.edit { putString(PREF_SOURCE, code ?: DETECT) }

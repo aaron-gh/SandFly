@@ -6853,6 +6853,18 @@
   <string name="title_pref_ai_dictation">Correct dictation with AI</string>
   <!-- Setting: the instructions the AI service gets for correcting dictated text. -->
   <string name="title_pref_dictation_correction_prompt">Correction prompt</string>
+  <!-- Command that replaces the text of the focused text field, or the selected text in it, with its translation. [CHAR LIMIT=NONE] -->
+  <string name="shortcut_translate_text_field">Translate text field</string>
+  <!-- Translation setting: the language that the Translate text field command translates into. [CHAR LIMIT=60] -->
+  <string name="title_pref_translation_field_target">Translate text fields into</string>
+  <!-- Choice of Translate text fields into: the command shows a list of languages each time. [CHAR LIMIT=40] -->
+  <string name="translation_field_ask">Ask every time</string>
+  <!-- Spoken when Translate text field, done again, puts back the text from before the translation. [CHAR LIMIT=NONE] -->
+  <string name="translation_field_undone">Translation undone</string>
+  <!-- Spoken when the text of the field changed while Translate text field was translating it, so it isn't replaced. [CHAR LIMIT=NONE] -->
+  <string name="translation_field_changed">Text changed. Not replaced.</string>
+  <!-- Spoken when the text is too long for Translate text field. [CHAR LIMIT=NONE] -->
+  <string name="translation_field_too_long">Text too long to translate. Select up to <xliff:g id="count" example="5,000">%1$s</xliff:g> characters.</string>
   <!-- Setting: the languages the user dictates in, sent to the AI services that transcribe and correct dictation. [CHAR LIMIT=NONE] -->
   <string name="title_pref_dictation_languages">Dictation languages</string>
   <!-- Spoken when the AI service didn't correct dictated text, which is typed as recognized. [CHAR_LIMIT=NONE] -->

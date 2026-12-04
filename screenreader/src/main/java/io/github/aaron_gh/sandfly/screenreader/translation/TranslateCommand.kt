@@ -78,10 +78,18 @@ class TranslateCommand(private val service: SandFlyService) {
           cachedFor = key
           speak(source, result.translation)
         }
-        is Translator.Result.Downloading ->
-          status(service.getString(R.string.translation_downloading, names(result.languages)))
-        is Translator.Result.Failed -> status(failureText(result.failure, result.service))
+        else -> report(result)
       }
+    }
+  }
+
+  /** Says why there is no translation, or not yet. */
+  internal fun report(result: Translator.Result) {
+    when (result) {
+      is Translator.Result.Done -> {}
+      is Translator.Result.Downloading ->
+        status(service.getString(R.string.translation_downloading, names(result.languages)))
+      is Translator.Result.Failed -> status(failureText(result.failure, result.service))
     }
   }
 
@@ -94,10 +102,7 @@ class TranslateCommand(private val service: SandFlyService) {
     if (TranslationLanguages.same(translation.from, translation.to) && translation.text == source) {
       return status(service.getString(R.string.translation_already_in, TranslationLanguages.name(translation.to)))
     }
-    val text = SpannableString(translation.text)
-    if (TranslationSettings.targetVoice(prefs)) {
-      text.setSpan(LocaleSpan(Locale.forLanguageTag(translation.to)), 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-    }
+    val text = inTargetVoice(translation)
     val speech = SpannableStringBuilder()
     val from = translation.from
     if (TranslationSettings.saySource(prefs) && from != null) {
@@ -109,12 +114,28 @@ class TranslateCommand(private val service: SandFlyService) {
     if (TranslationSettings.copy(prefs)) {
       ClipboardHistory.copy(service, translation.text)
     }
-    // Kept in the speech history, so that Repeat, Spell and Copy last spoken phrase have it.
-    service.speechController.speak(speech, EVENT_ID_UNTRACKED, options(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL))
+    say(speech)
+  }
+
+  /** The text of [translation], marked with its language when the voice follows it. */
+  internal fun inTargetVoice(translation: Translation): CharSequence {
+    val text = SpannableString(translation.text)
+    if (TranslationSettings.targetVoice(prefs)) {
+      text.setSpan(LocaleSpan(Locale.forLanguageTag(translation.to)), 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    }
+    return text
+  }
+
+  /**
+   * Speaks [text], which isn't translated, and keeps it in the speech history, so that Repeat, Spell
+   * and Copy last spoken phrase have it.
+   */
+  internal fun say(text: CharSequence) {
+    service.speechController.speak(text, EVENT_ID_UNTRACKED, options(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL))
   }
 
   /** Speaks a message about translating, which stays out of the history so it isn't translated next. */
-  private fun status(text: String) {
+  internal fun status(text: String) {
     service.speechController.speak(
       text,
       EVENT_ID_UNTRACKED,
