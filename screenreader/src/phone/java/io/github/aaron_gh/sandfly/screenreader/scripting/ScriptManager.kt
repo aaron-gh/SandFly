@@ -57,6 +57,7 @@ class ScriptManager(
   val device = ScriptDevice(service)
   val touch = ScriptTouch(service, feedback)
   val screen = ScriptScreen(service)
+  val sharedFiles by lazy { ScriptSharedFiles.of(service) }
   /** Used on the main thread only. */
   private val translatorLazy = lazy { Translator(service) }
   val translator by translatorLazy

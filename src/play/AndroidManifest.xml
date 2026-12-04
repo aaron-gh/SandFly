@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+  <!-- Google Play doesn't allow it, whichever module or library asks for it. -->
+  <uses-permission
+      android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+      tools:node="remove" />
   <!-- The SandFly add-on, which the Google Play build binds to. -->
   <queries>
     <package android:name="io.github.aaron_gh.sandfly.addon" />

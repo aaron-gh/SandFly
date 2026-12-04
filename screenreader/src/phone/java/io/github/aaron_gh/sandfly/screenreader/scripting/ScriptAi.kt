@@ -26,16 +26,16 @@ import org.json.JSONObject
 /**
  * Scripts that SandFly Pro's agent writes: a whole main.lua, saved as a built script so that the
  * person can review and edit it in the script builder. Its manifest becomes builder parts, the rest
- * the builder's Lua code. Until the person accepts it, the script runs without the network and
- * java permissions, so that code written from what was on screen can't send anything away or reach
- * past the script API.
+ * the builder's Lua code. Until the person accepts it, the script runs without the network, files
+ * and java permissions, so that code written from what was on screen can't send anything away,
+ * change files or reach past the script API.
  */
 object ScriptAi {
   /** What saving gave: the script's id, or null when nothing was saved, and what is wrong. */
   data class Saved(val id: String?, val problems: List<String>)
 
   /** Permissions held back until the person accepts the script. */
-  val HELD = setOf(ScriptPermission.NETWORK, ScriptPermission.JAVA)
+  val HELD = setOf(ScriptPermission.NETWORK, ScriptPermission.FILES, ScriptPermission.JAVA)
 
   private const val PREF_REVIEW = "script_ai_review"
   private const val MAX_LOG = 20

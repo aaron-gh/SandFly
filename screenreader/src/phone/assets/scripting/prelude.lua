@@ -1740,6 +1740,18 @@ local sf = {
     return await(call('translate', { text = tostring(text), from = text_or_nil(opts.from), to = text_or_nil(opts.to) }))
   end,
   readFile = function(path) return call('files.read', { path = tostring(path) }) end,
+  files = {
+    read = function(path) return call('sharedFiles.read', { path = tostring(path), user = by_user() }) end,
+    write = function(path, text, opts)
+      send('sharedFiles.write', {
+        path = tostring(path), text = tostring(text), append = (opts or {}).append == true, user = by_user(),
+      })
+    end,
+    list = function(path)
+      return call('sharedFiles.list', { path = tostring(path or ''), user = by_user() })
+    end,
+    delete = function(path) return call('sharedFiles.delete', { path = tostring(path), user = by_user() }) end,
+  },
   text = {
     edit = function(text, edits) return call('text.edit', { text = tostring(text or ''), edits = edits }) end,
     replace = function(text, pattern, with)

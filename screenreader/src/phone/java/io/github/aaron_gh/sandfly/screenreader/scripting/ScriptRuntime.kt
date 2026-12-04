@@ -35,6 +35,7 @@ import io.github.aaron_gh.sandfly.screenreader.translation.Translator
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.ACTIONS
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.CLIPBOARD
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.DIALOGS
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.FILES
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.INPUT
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.JAVA
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptPermission.NETWORK
@@ -95,6 +96,7 @@ class ScriptRuntime(
   private val watchedProxies = ConcurrentHashMap<Int, Runnable>()
   private val nextWatchedProxy = AtomicInteger(1)
   private var recognizing = 0
+  @Volatile private var askingForFiles = false
   // Set on the main thread by the answers to dialogs.
   @Volatile private var lastUserAction = Long.MIN_VALUE / 2
   // When the script's current call runs out of time. The prelude's hook only stops Lua, so host
@@ -457,6 +459,12 @@ class ScriptRuntime(
       apiCheck(file.length() <= MAX_FILE_BYTES) { "readFile reads files up to 1 MB" }
       file.readBytes().decodeToString()
     }
+    on("sharedFiles.read") { sharedFiles(it).read(it.optString("path")) ?: JSONObject.NULL }
+    on("sharedFiles.write") {
+      sharedFiles(it).write(it.optString("path"), it.optString("text"), it.optBoolean("append"))
+    }
+    on("sharedFiles.list") { sharedFiles(it).list(it.optString("path"), ::isOvertime) ?: JSONObject.NULL }
+    on("sharedFiles.delete") { sharedFiles(it).delete(it.optString("path")) }
     on("clock") { SystemClock.uptimeMillis() }
     on("proxy.watch") { watchProxy() }
     on("proxy.done") { finishProxy(it.optInt("id")) }
@@ -640,6 +648,42 @@ class ScriptRuntime(
     on("ui.close", DIALOGS) { dialogs.close(id, it.getInt("dialog")) }
     on("timer.set") { setTimer(it.getInt("id"), it.optLong("ms", 0L)) }
     on("timer.clear") { timers.remove(it.getInt("id"))?.let(handler::removeCallbacks) }
+  }
+
+  /** Shared storage, for a script that may use it, once the user allowed All files access. */
+  private fun sharedFiles(args: JSONObject): ScriptSharedFiles {
+    ScriptSharedFiles.unavailable()?.let { apiError(it) }
+    requirePermission(FILES)
+    if (!ScriptSharedFiles.isAllowed()) {
+      if (isByUser(args)) askForFiles()
+      apiError("SandFly doesn't have All files access, which the user allows in Android's settings")
+    }
+    return manager.sharedFiles
+  }
+
+  /**
+   * Asks to open All files access in Android's settings. Java code isn't limited by the permissions
+   * of scripts, so the question names the other scripts that get the access with it.
+   */
+  private fun askForFiles() {
+    if (askingForFiles) return
+    askingForFiles = true
+    val service = manager.service
+    val others =
+      store.all()
+        .filter { it.enabled && it.id != id && it.has(JAVA) && !it.has(FILES) }
+        .joinToString(", ") { it.manifest.name }
+    val message =
+      listOfNotNull(
+          service.getString(R.string.script_files_access),
+          others.ifEmpty { null }?.let { service.getString(R.string.script_files_access_java, it) },
+        )
+        .joinToString("\n\n")
+    val open = service.getString(R.string.quick_settings_open_settings)
+    dialogs.confirm(id, script.manifest.name, message, open, null) {
+      askingForFiles = false
+      if (it) ScriptSharedFiles.openSettings(service)
+    }
   }
 
   private fun answered(settle: (Boolean, Any?) -> Unit, value: Any?) {

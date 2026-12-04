@@ -36,6 +36,7 @@ class ManifestParser(private val strict: Boolean) {
     val permissions =
       obj.stringList("permissions")
         .map { ScriptPermission.fromKey(it) ?: manifestError("Unknown permission: $it") }
+        .filter { it in ScriptPermission.available }
         .toSet()
     val minApi = apiVersion(obj, "minApiVersion", 1)
     val testedApi = apiVersion(obj, "testedApiVersion", minApi)

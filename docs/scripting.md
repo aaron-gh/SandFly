@@ -20,7 +20,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 *   Use anything its manifest doesn't ask for. The user sees the [permissions](#permissions) before installing, and can turn each one off.
 *   Change SandFly screens, such as SandFly settings. See [SandFly screens](#sandfly-screens).
-*   Read or write files, other than reading the files in its own package. It has no `io`, `os.execute`, `debug` or `package`.
+*   Read or write files, other than reading the files in its own package and, with the `files` permission, text files in [shared storage](#shared-storage). It has no `io`, `os.execute`, `debug` or `package`.
 *   Call Android or Java, unless it has the [`java` permission](#java).
 *   Run for long: each call into a script has 2 seconds. See [Limits](#limits).
 *   Run while SandFly is paused, while **Turn off all scripts** is on, or while the screen is off, unless the user allows it. See [With the screen off](#with-the-screen-off).
@@ -203,15 +203,18 @@ A call that needs a permission the script doesn't have raises the error "This sc
 | `notifications` | The `onNotification` hook, which gets the notifications of every app. |
 | `events` | The `onEvent` hook, which gets every accessibility event in every app, including typing. |
 | `dialogs` | `sf.ui`. |
+| `files` | *Version 8.* `sf.files`. See [Shared storage](#shared-storage). |
 | `java` | The `java` module of LuaJava. See [Java](#java). |
 
 These need no permission: sounds, tones and vibration, `sf.speech.isSpeaking`, reading device information, storage, settings, timers, `sf.text`, `sf.readFile`, `require`, `sf.commands.list`, logging, JSON and translations, and `sf.app()` in a script with `apps`.
 
-SandFly marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs` and `java` as permissions to allow only for trusted scripts. SandFly refuses a manifest that has `navigation`, or commands with their own `gesture`, `keys`, `menu` or `control`, without `input`.
+SandFly marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs`, `files` and `java` as permissions to allow only for trusted scripts. SandFly refuses a manifest that has `navigation`, or commands with their own `gesture`, `keys`, `menu` or `control`, without `input`.
 
 ### Java
 
 With the `java` permission, a script gets the [`java` module](https://luajava.iroiro.party/api.html) of LuaJava: `java.import`, `java.new`, `java.proxy` and the rest. It can call any Java class in SandFly, with all the access SandFly has, in every app, and no other permission limits it. Anything `sf` doesn't offer needs this permission, such as saving a screenshot to a file or sharing a file with another app.
+
+This includes shared storage: once the user has allowed All files access for SandFly, for a script with the `files` permission, Java code in every script with the `java` permission can use it too. Before the user allows it, SandFly lists those scripts. A script that uses shared storage asks for `files`, with or without `java`, because SandFly opens the Android setting only for that permission.
 
 ```lua
 local Build = java.import('android.os.Build')
@@ -1111,6 +1114,24 @@ end)
 *   **`sf.readFile(path)`** *Version 2* gives the text of a file of the package, such as `'data/words.txt'`, up to 1 MB, or `nil` if there is none.
 *   **`json.encode(value)`** and **`json.decode(text)`**, also as `sf.json`, convert between Lua values and JSON text. An empty table is encoded as `[]`, a table with only listed values as a list, and `json.null` stands for `null`. `json.decode` gives `nil` for `null`.
 
+### Shared storage
+
+*Version 8.* `sf.files` reads and changes text files in shared storage, where folders such as Documents and Download are. It needs the `files` permission, and All files access for SandFly in Android settings. Without that access, a call raises an error. If the call comes from a command, an entry of the Actions menu that the script added or an item of a form, SandFly also shows a dialog with **Open settings**, which opens the Android setting. Run the command again after allowing the access.
+
+*   **`sf.files.read(path)`** gives the text of a file, up to 1 MB, or `nil` if there is none.
+*   **`sf.files.write(path, text, options)`** saves text to a file, in place of the text it had, and makes the folders it is in. `options.append = true` adds the text at the end. A file can be up to 1 MB.
+*   **`sf.files.list(path)`** gives the files and folders in a folder, by name: `{ name, folder, size, modified }`, where `folder` is `true` for a folder, `size` is in bytes and `modified` is a time as `os.time()` gives it. It gives `nil` if there is no such folder, and raises an error for more than 2,000 files. Without `path`, it lists the top folder.
+*   **`sf.files.delete(path)`** deletes a file or an empty folder, and gives whether it was deleted.
+
+A path is from the top of shared storage, such as `'Documents/notes.txt'`, or a full path, such as `'/storage/emulated/0/Documents/notes.txt'` or one on a memory card. The `Android` folder, with the files of apps, and everything outside shared storage raise an error.
+
+```lua
+-- In a command.
+sf.files.write('Documents/log.txt', os.date() .. '\n', { append = true })
+```
+
+Shared storage needs Android 11 or later. The Google Play build of SandFly doesn't have it.
+
 ## Gestures
 
 These are the names for `gesture` in commands and `sf.bind`.
@@ -1166,7 +1187,7 @@ SandFly turns a script off after 5 errors in a minute, or after it runs out of t
 *   A manifest can have up to 500 rules, 100 of them with `match`, 50 commands and 20 navigation entries. A rule can have up to 10 actions, an action up to 10 steps, and `read` up to 12 parts.
 *   A script can add 200 rules, have 100 timers, 8 requests, 8 dialogs and windows, and 2 text recognitions at once, and keep 524,288 characters in storage.
 *   Text for speech and dialogs is cut at 20,000 characters, braille text at 1,000, log messages at 4,000, and texts for `sf.text` at 10,000. Keys in `sf.storage` are 1 to 200 characters; keys of settings and ids of commands up to 64.
-*   A `.lua` file is up to 1 MB; a `.zip` file up to 5 MB, 5 MB unpacked, and 200 files. `sf.readFile` and macro files read up to 1 MB.
+*   A `.lua` file is up to 1 MB; a `.zip` file up to 5 MB, 5 MB unpacked, and 200 files. `sf.readFile`, `sf.files` and macro files read up to 1 MB.
 
 ## Publish a script
 

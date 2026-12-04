@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.scripting
 import android.content.Context
 import androidx.annotation.StringRes
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.distribution.Distribution
 
 enum class ScriptPermission(val key: String, val sensitive: Boolean, @StringRes val text: Int) {
   SCREEN("screen", false, R.string.script_permission_screen),
@@ -32,10 +33,15 @@ enum class ScriptPermission(val key: String, val sensitive: Boolean, @StringRes 
   NOTIFICATIONS("notifications", true, R.string.script_permission_notifications),
   EVENTS("events", true, R.string.script_permission_events),
   DIALOGS("dialogs", true, R.string.script_permission_dialogs),
+  // Files in shared storage, which also needs All files access in Android's settings.
+  FILES("files", true, R.string.script_permission_files),
   // LuaJava's java module: the script can do anything SandFly can, and no other permission limits it.
   JAVA("java", true, R.string.script_permission_java);
 
   companion object {
+    /** The permissions scripts can have in this build. The Google Play build has no shared storage. */
+    val available: List<ScriptPermission> = entries.filter { it != FILES || !Distribution.IS_PLAY }
+
     fun fromKey(key: String): ScriptPermission? = entries.firstOrNull { it.key == key }
   }
 }
