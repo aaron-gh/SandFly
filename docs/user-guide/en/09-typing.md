@@ -231,11 +231,11 @@ Go to **Typing** > **Dictation** > **Speech recognition**, and choose one of the
 - **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
 - **Android speech recognition**: the speech recognition service chosen in Android settings.
 
-A choice that can't be used falls back to the same order as **Automatic**. Google on-device and Android speech recognition start again after each pause until you stop dictation. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Whisper when a model is downloaded.
+A choice that can't be used falls back to the same order as **Automatic**. Google on-device and Android speech recognition start again after each pause until you stop dictation. If the recognizer keeps ending at once without any text, dictation stops. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Whisper when a model is downloaded.
 
 **Dictate** recognizes the language of the keyboard, such as the language chosen in Gboard, when it differs from the language of the phone. Google on-device speech recognition then needs a language pack for the language of the keyboard; without one, the next way of recognizing speech in the **Automatic** order is used. Voice commands and other voice input use the language of the phone.
 
-With **Rambler live transcription** on, SandFly streams the recording while you speak, and receives the text of each phrase when you pause, so the text is typed sooner after you stop. If the stream fails, SandFly sends the whole recording when you stop. It's on by default, and shown only when there is a Gemini API key.
+With **Rambler live transcription** on, SandFly streams the recording while you speak, and receives the text so far each time you pause, so the text is typed sooner after you stop. If the stream fails, SandFly sends the whole recording when you stop. It's on by default, and shown only when there is a Gemini API key.
 
 Note: The recording is sent to Google with Rambler. With a free-tier Gemini API key, Google may use the audio and text to improve its products; with a paid-tier key, it doesn't.
 

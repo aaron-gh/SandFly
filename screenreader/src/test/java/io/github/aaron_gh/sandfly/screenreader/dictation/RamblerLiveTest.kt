@@ -40,10 +40,13 @@ import org.robolectric.annotation.Config
 class RamblerLiveTest {
   /**
    * A WebSocket server for one connection that answers like the Live API: setupComplete after the
-   * setup, the text of a phrase after the first audio, and the last phrase after the end of the
-   * audio. Keeps the headers and messages it got.
+   * setup, the text of a phrase after the first audio, and [lastText], the text of the session,
+   * after the end of the audio. Keeps the headers and messages it got.
    */
-  private class FakeLiveApi(private val answerAtEnd: Boolean = true) : AutoCloseable {
+  private class FakeLiveApi(
+    private val lastText: String? = " Hello there. How are you? ",
+    private val interim: String = "how are",
+  ) : AutoCloseable {
     private val server = ServerSocket(0)
     val headers = mutableMapOf<String, String>()
     val messages = CopyOnWriteArrayList<JSONObject>()
@@ -65,10 +68,10 @@ class RamblerLiveTest {
                   message.optJSONObject("realtimeInput")?.has("audio") == true && !sentFirst -> {
                     sentFirst = true
                     send(output, """{"serverContent":{"inputTranscription":{"text":"Hello there."}}}""")
-                    send(output, """{"serverContent":{"interimInputTranscription":{"text":"how are"}}}""")
+                    send(output, """{"serverContent":{"interimInputTranscription":{"text":"$interim"}}}""")
                   }
-                  message.optJSONObject("realtimeInput")?.has("audioStreamEnd") == true && answerAtEnd ->
-                    send(output, """{"serverContent":{"inputTranscription":{"text":" How are you? "}}}""")
+                  message.optJSONObject("realtimeInput")?.has("audioStreamEnd") == true && lastText != null ->
+                    send(output, """{"serverContent":{"inputTranscription":{"text":"$lastText"}}}""")
                 }
               }
             }
@@ -144,7 +147,7 @@ class RamblerLiveTest {
   }
 
   @Test
-  fun phrasesFromTheSessionAreJoinedAfterTheEndOfTheAudio() {
+  fun theLastTextOfTheSessionReplacesTheOnesBefore() {
     FakeLiveApi().use { api ->
       val heard = AtomicInteger()
       val live = RamblerLive("key", api.url, onSpeech = { heard.incrementAndGet() })
@@ -172,9 +175,36 @@ class RamblerLiveTest {
     }
   }
 
+  /** The text of a dictation to [api], whose last text comes after the end of the audio. */
+  private fun dictate(api: FakeLiveApi): String? {
+    val live = RamblerLive("key", api.url)
+    live.start()
+    live.send(ByteArray(3200))
+    waitFor { live.isPhrasePending }
+    var result: String? = "not yet"
+    live.finish { result = it }
+    waitFor { result != "not yet" }
+    return result
+  }
+
+  @Test
+  fun aCorrectionSaidAfterAPauseReplacesTheText() {
+    FakeLiveApi(lastText = "Hello here.").use { assertEquals("Hello here.", dictate(it)) }
+  }
+
+  @Test
+  fun anEmptyTextAfterSpeechDeletesTheText() {
+    FakeLiveApi(lastText = "").use { assertEquals("", dictate(it)) }
+  }
+
+  @Test
+  fun anEmptyTextWithoutSpeechKeepsTheText() {
+    FakeLiveApi(lastText = "", interim = "").use { assertEquals("Hello there.", dictate(it)) }
+  }
+
   @Test
   fun aLastPhraseThatNeverComesMeansTheRecordingIsSentInstead() {
-    FakeLiveApi(answerAtEnd = false).use { api ->
+    FakeLiveApi(lastText = null).use { api ->
       val live = RamblerLive("key", api.url)
       live.start()
       live.send(ByteArray(3200))

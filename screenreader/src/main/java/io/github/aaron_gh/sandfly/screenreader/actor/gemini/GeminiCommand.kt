@@ -41,13 +41,17 @@ sealed interface GeminiCommand {
    * @param screenshot The screenshot to send to Gemini.
    * @param manualTrigger Whether the request is triggered by user manually.
    * @param listener The listener to call back when the Gemini response is received.
+   * @param history The conversation before [text], a question.
    */
-  data class CommonRequest(
+  data class CommonRequest
+  @JvmOverloads
+  constructor(
     val action: GeminiActor.Action,
     val text: String,
     val screenshot: ByteArray,
     val manualTrigger: Boolean,
     val listener: GeminiActor.GeminiResponseListener,
+    val history: List<ChatHistoryItem> = emptyList(),
   ) : GeminiCommand
 
   /** Generates a summary of the screen along with top actions and images */

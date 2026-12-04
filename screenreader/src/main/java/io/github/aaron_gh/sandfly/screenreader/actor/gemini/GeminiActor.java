@@ -76,6 +76,8 @@ import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.Result;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import com.google.common.collect.ImmutableList;
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ChatHistoryItem;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -418,9 +420,11 @@ public class GeminiActor {
    * Requests a new Gemini online session for image Q&A.
    *
    * @param text The question text from the user.
+   * @param history The conversation before the question.
    * @param imageBytes The image to be associated with the Gemini session.
    */
-  public void requestImageQna(Action action, String text, byte[] imageBytes) {
+  public void requestImageQna(
+      Action action, String text, @Nullable List<ChatHistoryItem> history, byte[] imageBytes) {
     GeminiResponseListener responseListener =
         new GeminiResponseListener() {
           @Override
@@ -496,7 +500,13 @@ public class GeminiActor {
     analytics.onGeminiEvent(
         SandFlyAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
     if (geminiEndpoint.createRequestGeminiCommand(
-        new CommonRequest(action, text, imageBytes, /* manualTrigger= */ true, responseListener))) {
+        new CommonRequest(
+            action,
+            text,
+            imageBytes,
+            /* manualTrigger= */ true,
+            responseListener,
+            history == null ? ImmutableList.of() : history))) {
       progressTonePlayer.stop();
       aiCoreEndpoint.cancelCommand();
       startProgressTones();

@@ -28,6 +28,7 @@ import android.graphics.Bitmap;
 import android.text.TextUtils;
 import android.util.Base64;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils.GeminiResponse;
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ChatHistoryItem;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.GeminiEndpoint;
@@ -171,9 +172,13 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
   public boolean createRequestGeminiCommand(GeminiCommand command) {
     LogUtils.v(TAG, "createRequestGeminiCommand - %s", AiUse.DESCRIPTIONS.geminiChain(prefs));
     String text;
+    GeminiActor.Action action;
+    List<ChatHistoryItem> history;
     byte[] imageByteArray;
     GeminiResponseListener geminiResponseListener;
     if (command instanceof GeminiCommand.CommonRequest commonRequest) {
+      action = commonRequest.getAction();
+      history = commonRequest.getHistory();
       text = commonRequest.getText();
       imageByteArray = commonRequest.getScreenshot();
       geminiResponseListener = commonRequest.getListener();
@@ -204,10 +209,19 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
         context,
         bridge -> {
           if (bridge == null) {
-            sent[0] = sendCommonRequest(text, encodedImage, geminiResponseListener, null);
+            sent[0] =
+                sendCommonRequest(
+                    QnaPrompt.build(context, action, text, history),
+                    encodedImage,
+                    geminiResponseListener,
+                    null);
           } else {
-            bridge.toEnglish(
+            QnaPrompt.buildInEnglish(
+                context,
+                action,
                 text,
+                history,
+                bridge,
                 english -> {
                   if (generation == commonRequestGeneration) {
                     sendCommonRequest(english, encodedImage, geminiResponseListener, bridge);

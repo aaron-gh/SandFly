@@ -72,6 +72,9 @@ internal class ContinuousRecognition(
   private val handler = Handler(Looper.getMainLooper())
   /** Errors since the last result, so that a recognizer that keeps failing isn't restarted forever. */
   private var errors = 0
+  /** When listening last started, and the parts in a row that ended at once without any text. */
+  private var listenedAt = 0L
+  private var emptyParts = 0
   private val listenAgain = Runnable { if (!finished && !stopping) listen(newPart = false) }
 
   /** Starts recognizing. Returns false when Android has no speech recognition. */
@@ -93,7 +96,8 @@ internal class ContinuousRecognition(
    * and a retry over a running part don't, so their speech events are reported as they are.
    */
   private fun listen(newPart: Boolean) {
-    if (newPart) partStartedAt = SystemClock.elapsedRealtime()
+    listenedAt = SystemClock.elapsedRealtime()
+    if (newPart) partStartedAt = listenedAt
     val pause = if (once) ONCE_PAUSE_MS else PAUSE_MS
     val intent =
       Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
@@ -177,7 +181,25 @@ internal class ContinuousRecognition(
       addPart(parts, text)
       onSpeech()
     }
-    if (stopping || once) finish() else listen(newPart = true)
+    nextPart(heard = text.isNotEmpty(), SpeechRecognizer.ERROR_NO_MATCH)
+  }
+
+  /**
+   * Starts the next part after one that ended, with or without text [heard]. A recognizer that ends
+   * at once again and again, as when it can't use the microphone or the language, isn't restarted
+   * forever: after [MAX_ERRORS] such parts recognition ends, with [error] when there is no text.
+   */
+  private fun nextPart(heard: Boolean, error: Int) {
+    val atOnce = SystemClock.elapsedRealtime() - listenedAt < EMPTY_PART_MS
+    emptyParts = if (heard || !atOnce) 0 else emptyParts + 1
+    when {
+      stopping || once -> finish()
+      emptyParts <= MAX_ERRORS -> listen(newPart = true)
+      else -> {
+        LogUtils.w(TAG, "%d parts ended at once without text, error %d", emptyParts, error)
+        if (parts.isNotEmpty()) finish() else fail(error)
+      }
+    }
   }
 
   override fun onSegmentResults(segmentResults: Bundle) {
@@ -194,9 +216,10 @@ internal class ContinuousRecognition(
 
   override fun onEndOfSegmentedSession() {
     if (finished) return
-    if (partial.isNotBlank()) addPart(parts, partial.trim())
+    val heard = partial.isNotBlank()
+    if (heard) addPart(parts, partial.trim())
     partial = ""
-    if (stopping || once) finish() else listen(newPart = true)
+    nextPart(heard, SpeechRecognizer.ERROR_NO_MATCH)
   }
 
   override fun onPartialResults(partialResults: Bundle?) {
@@ -214,9 +237,10 @@ internal class ContinuousRecognition(
       // Silence: wait for more speech, unless the user has stopped.
       SpeechRecognizer.ERROR_NO_MATCH,
       SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
-        if (partial.isNotBlank()) addPart(parts, partial.trim())
+        val heard = partial.isNotBlank()
+        if (heard) addPart(parts, partial.trim())
         partial = ""
-        if (stopping || once) finish() else listen(newPart = true)
+        nextPart(heard, error)
       }
       SpeechRecognizer.ERROR_RECOGNIZER_BUSY,
       SpeechRecognizer.ERROR_CLIENT ->
@@ -311,6 +335,8 @@ internal class ContinuousRecognition(
     private const val STOP_WAIT_MS = 5_000L
     private const val RETRY_DELAY_MS = 300L
     private const val MAX_ERRORS = 5
+    /** A part without text this short ended before anything could be said. */
+    private const val EMPTY_PART_MS = 1_000L
     /**
      * A start or end of speech reported this soon after a part is restarted is the recognizer's own
      * start sound rather than the user's voice: Google's recognizer reports that as speech, and it
