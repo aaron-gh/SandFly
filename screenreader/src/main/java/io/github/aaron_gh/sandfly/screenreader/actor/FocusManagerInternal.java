@@ -434,7 +434,9 @@ public class FocusManagerInternal {
 
   private static final int SEARCH_SAME_LABEL = 2;
 
-  private static final int SEARCH_STATS = 3;
+  private static final int SEARCH_READ = 3;
+
+  private static final int SEARCH_STATS = 4;
 
   /**
    * Logs {@code format} with {@code args} at Debug level and notes it for problem reports, which
@@ -459,8 +461,20 @@ public class FocusManagerInternal {
   /** Most nodes read to find an activated list item again after Back. */
   private static final int MAX_ACTIVATED_ITEM_NODES = 2000;
 
-  /** Finding an activated list item again after Back stops after this long. */
-  private static final long MAX_ACTIVATED_ITEM_SEARCH_MS = 60;
+  /**
+   * Finding an activated list item again stops after this long in total for one Back. Right after a
+   * Back, each item is a request to the app, and a file list can take over 100 ms to read.
+   */
+  private static final long MAX_ACTIVATED_ITEM_SEARCH_MS = 250;
+
+  /** Each search after a Back may take this long, however long the searches before it took. */
+  private static final long MIN_ACTIVATED_ITEM_SEARCH_MS = 60;
+
+  /** The Back that {@link #activatedItemSearchMs} is for. */
+  private long activatedItemSearchBackTime = -1;
+
+  /** How long the searches for an activated item have taken since the Back. */
+  private long activatedItemSearchMs;
 
   /** Descendants read for an item label, and how deep. */
   private static final int MAX_LABEL_NODES = 16;
@@ -600,7 +614,16 @@ public class FocusManagerInternal {
     }
     ActivatedItem[] found = new ActivatedItem[1];
     int[] search = new int[SEARCH_STATS];
-    AccessibilityNodeInfoCompat node = findActivatedItem(root, items, found, search);
+    if (activatedItemSearchBackTime != history.getBackTime()) {
+      activatedItemSearchBackTime = history.getBackTime();
+      activatedItemSearchMs = 0;
+    }
+    long searchStart = SystemClock.uptimeMillis();
+    AccessibilityNodeInfoCompat node =
+        findActivatedItem(
+            root, items, found, search, searchStart + activatedItemSearchTime(activatedItemSearchMs));
+    long searchMs = SystemClock.uptimeMillis() - searchStart;
+    activatedItemSearchMs += searchMs;
     if (node == null) {
       noteBack(
           "After Back: none of %d activated items found in window %d; newest item: %d of its class"
@@ -609,7 +632,13 @@ public class FocusManagerInternal {
           windowId,
           search[SEARCH_SAME_KIND],
           search[SEARCH_SAME_LABEL],
-          (search[SEARCH_STOPPED] != 0) ? ", search stopped at its limit" : "");
+          (search[SEARCH_STOPPED] != 0)
+              ? String.format(
+                  Locale.ROOT,
+                  ", search stopped at its limit: %d nodes in %d ms",
+                  search[SEARCH_READ],
+                  searchMs)
+              : "");
       return false;
     }
     history.onActivatedItemRestored(found[0]);
@@ -688,30 +717,39 @@ public class FocusManagerInternal {
     }
   }
 
+  /** How long the next search may take, after searches that took {@code usedMs} since the Back. */
+  @VisibleForTesting
+  static long activatedItemSearchTime(long usedMs) {
+    return Math.max(MIN_ACTIVATED_ITEM_SEARCH_MS, MAX_ACTIVATED_ITEM_SEARCH_MS - usedMs);
+  }
+
   /**
    * Returns the node under {@code root} that is the newest of {@code items}, newest first, found
    * with its class, view ID and label, the one nearest where it was when several are, and sets
-   * {@code found[0]} to that item. When the search stops at its limits, only the newest item counts.
-   * {@code search} gets, for problem reports, whether the search stopped at its limits and how many
-   * nodes had the class and view ID of the newest item, and also its label.
+   * {@code found[0]} to that item. The search ends early when the newest item is where it was. When
+   * it stops at its limits, the node limit or {@code deadline}, only the newest item counts. {@code
+   * search} gets, for problem reports, whether the search stopped at its limits and after how many
+   * nodes, and how many nodes had the class and view ID of the newest item, and also its label.
    */
-  private static @Nullable AccessibilityNodeInfoCompat findActivatedItem(
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat findActivatedItem(
       AccessibilityNodeInfoCompat root,
       List<ActivatedItem> items,
       ActivatedItem[] found,
-      int[] search) {
+      int[] search,
+      long deadline) {
     AccessibilityNodeInfoCompat[] best = new AccessibilityNodeInfoCompat[items.size()];
     int[] bestDistance = new int[items.size()];
     Rect bounds = new Rect();
     ArrayDeque<AccessibilityNodeInfoCompat> queue = new ArrayDeque<>();
     queue.add(root);
     int read = 0;
-    long deadline = SystemClock.uptimeMillis() + MAX_ACTIVATED_ITEM_SEARCH_MS;
     boolean stopped = false;
     while (!queue.isEmpty()) {
       if (read >= MAX_ACTIVATED_ITEM_NODES || SystemClock.uptimeMillis() > deadline) {
         stopped = true;
         search[SEARCH_STOPPED] = 1;
+        search[SEARCH_READ] = read;
         break;
       }
       AccessibilityNodeInfoCompat node = queue.poll();
@@ -754,6 +792,10 @@ public class FocusManagerInternal {
           }
           child.getBoundsInScreen(bounds);
           int distance = Math.abs(bounds.centerY() - item.centerY);
+          if (k == 0 && distance == 0) {
+            found[0] = item;
+            return child;
+          }
           if (best[k] == null || distance < bestDistance[k]) {
             best[k] = child;
             bestDistance[k] = distance;
