@@ -29,6 +29,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionIt
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.Role;
@@ -111,6 +112,9 @@ public class CollectionState {
   // a rotary container, a scrollable container and can be scrolled horizontally by the
   // rotary controller or a scrollable container and can be scrolled vertically by the
   // rotary controller.
+  /** The nodes searched for a collection inside a collection, in apps. */
+  private static final int MAX_NESTED_COLLECTION_NODES = 150;
+
   private static final String ROTARY_CONTAINER = "com.android.car.ui.utils.ROTARY_CONTAINER";
   private static final String ROTARY_HORIZONTALLY_SCROLLABLE =
       "com.android.car.ui.utils.HORIZONTALLY_SCROLLABLE";
@@ -1007,9 +1011,14 @@ public class CollectionState {
     // If the collection is flat and contains other flat collections, then we discard it.
     // We only announce hierarchies of collections if they are explicitly marked hierarchical.
     // Otherwise we announce only the innermost collection.
+    // In apps, only the part shown is searched, and only so far: a launcher keeps all its pages
+    // attached, and walking them each time focus returns to it held the main thread 0.4 to 0.75
+    // seconds.
     if (FILTER_FLAT_COLLECTION.accept(collectionRoot)
-        && ConcurrentNodeQueries.hasMatchingDescendant(
-            collectionRoot, FILTER_FLAT_COLLECTION)) {
+        && (WebInterfaceUtils.supportsWebActions(collectionRoot)
+            ? ConcurrentNodeQueries.hasMatchingDescendant(collectionRoot, FILTER_FLAT_COLLECTION)
+            : AccessibilityNodeInfoUtils.hasMatchingVisibleDescendant(
+                collectionRoot, FILTER_FLAT_COLLECTION, MAX_NESTED_COLLECTION_NODES))) {
       return false;
     }
 

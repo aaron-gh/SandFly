@@ -1972,6 +1972,48 @@ public class AccessibilityNodeInfoUtils {
     return (node != null) && (getMatchingDescendant(node, filter) != null);
   }
 
+  /**
+   * Checks whether a descendant of {@code node} shown on the screen matches {@code filter}, looking
+   * at no more than {@code maxNodes} nodes. Children not shown, such as the other pages of a pager,
+   * are skipped with their descendants. Returns false when the limit is reached first.
+   */
+  public static boolean hasMatchingVisibleDescendant(
+      @Nullable AccessibilityNodeInfoCompat node,
+      @NonNull Filter<AccessibilityNodeInfoCompat> filter,
+      int maxNodes) {
+    if (node == null) {
+      return false;
+    }
+    ArrayDeque<AccessibilityNodeInfoCompat> pending = new ArrayDeque<>();
+    HashSet<AccessibilityNodeInfoCompat> visited = new HashSet<>();
+    pending.push(node);
+    visited.add(node);
+    int seen = 0;
+    while (!pending.isEmpty()) {
+      AccessibilityNodeInfoCompat parent = pending.pop();
+      int childCount = parent.getChildCount();
+      ArrayList<AccessibilityNodeInfoCompat> shown = new ArrayList<>(childCount);
+      for (int i = 0; i < childCount; i++) {
+        if (++seen > maxNodes) {
+          return false;
+        }
+        AccessibilityNodeInfoCompat child = parent.getChild(i);
+        if (child == null || !child.isVisibleToUser() || !visited.add(child)) {
+          continue;
+        }
+        if (filter.accept(child)) {
+          return true;
+        }
+        shown.add(child);
+      }
+      // Depth first, in order: the first child is taken next.
+      for (int i = shown.size() - 1; i >= 0; i--) {
+        pending.push(shown.get(i));
+      }
+    }
+    return false;
+  }
+
   /** Checks whether a given node or any of its descendants matches the given filter. */
   public static boolean isOrHasMatchingDescendant(
       @Nullable AccessibilityNodeInfoCompat node,
