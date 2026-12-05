@@ -280,6 +280,7 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
     setUpPercentSlider(R.string.pref_vibration_strength_key);
     if (findPreference(getString(R.string.pref_vibration_strength_key))
         instanceof SeekBarPreference strength) {
+      strength.setMin(1);
       strength.setMax(Math.round(HapticPatternParser.MAX_STRENGTH * 100));
     }
     // Apps can set an audio capture policy only from Android 10.

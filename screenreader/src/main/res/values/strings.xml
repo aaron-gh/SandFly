@@ -2243,6 +2243,8 @@
     <string name="title_pref_vibration">Vibration feedback</string>
     <!-- Title of the slider that sets how strong SandFly's vibrations are, in percent. [CHAR LIMIT=40] -->
     <string name="title_pref_vibration_strength">Vibration strength</string>
+    <!-- Error under the field that opens when a percentage slider is activated. -->
+    <string name="percent_slider_invalid">Enter a number from <xliff:g id="min" example="1">%1$d</xliff:g> to <xliff:g id="max" example="200">%2$d</xliff:g></string>
     <!-- Setting title. Chooses which kind of vibration SandFly plays: the phone's haptic effects, pulses of set strength, or plain on and off vibration. -->
     <string name="title_pref_vibration_type">Vibration type</string>
     <!-- Vibration type: the haptic effects the phone maker provides (Android haptic primitives). -->

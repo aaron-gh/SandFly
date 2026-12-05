@@ -9,7 +9,7 @@ For the speech engine, voices, speech rate, speech volume and voice effects, see
 The **Sounds** group of **Sound and vibration** has these settings:
 
 - **Sound feedback**: plays the SandFly sounds. On by default. With it off, vibrations still play.
-- **Sound feedback volume**: the volume of the sounds, from 5 to 100 percent in steps of 5. The default is 50 percent.
+- **Sound feedback volume**: the volume of the sounds, from 5 to 100 percent in steps of 5. The default is 50 percent. Activate the slider to enter an exact percentage.
 - **Sound themes**: opens the installed sound themes, control sounds and 3D audio. See [](#sound-themes).
 - **Actions available sound**: when the **Actions available** sound plays: **Off**, **When the item gets focus**, the default, or **After the item is spoken**. See [](#sound-actions-available).
 
@@ -22,7 +22,7 @@ To turn off a single sound and keep the rest, see [](#sound-individual).
 The **Vibration** group of **Sound and vibration** has these settings. On devices without a vibrator, the group isn't shown.
 
 - **Vibration feedback**: plays the SandFly vibrations. On by default. With it off, sounds still play.
-- **Vibration strength**: how strong vibrations are, from 5 to 200 percent. The default is 100 percent. The setting is shown only on devices whose vibrator can vary its strength.
+- **Vibration strength**: how strong vibrations are, from 1 to 200 percent. The default is 100 percent. Activate the slider to enter an exact percentage. The setting is shown only on devices whose vibrator can vary its strength.
 - **Vibration type**: how vibrations are played. The list shows only the types the vibrator can play, and the setting is hidden when only one type is available. Until you choose a type, SandFly uses the first one in the list.
   - **Haptic effects**: composed effects such as clicks and ticks, on Android 11 and later with a vibrator that supports them.
   - **Pulses**: vibrations of varying strength, on vibrators that can vary their strength.
