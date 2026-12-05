@@ -943,30 +943,6 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
   }
 
-  @Test
-  fun doubleTapWhoseTapsOutlastAShortFocusDelayRunsTheDoubleTapCommand() {
-    // No delay: applied as 10 ms. Each tap reports its finger still after the delay, as touch
-    // screens do, and the first is explored then.
-    SharedPreferencesUtils.getSharedPreferences(service)
-      .edit()
-      .putString(service.getString(R.string.pref_touch_focus_time_out_key), "60")
-      .commit()
-    mainLooper.idle()
-    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
-    touchAt(ACTION_DOWN, 160f, 200f, 0)
-    touchAt(ACTION_MOVE, 160f, 200f, 60)
-    stateChangeAt(STATE_TOUCH_EXPLORING, 65)
-    stateChangeAt(STATE_CLEAR, 80)
-    stateChangeAt(STATE_TOUCH_INTERACTING, 180)
-    touchAt(ACTION_DOWN, 160f, 200f, 180)
-    touchAt(ACTION_MOVE, 160f, 200f, 250)
-    touchAt(ACTION_UP, 160f, 200f, 260)
-    runUntil(700)
-
-    assertEquals(1, reporter.requests.size)
-    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
-  }
-
   /**
    * With Single-tap to activate, two quick taps at the same place. The first is explored as it
    * lifts. The focus event of its item comes after [focusEventMs], or not at all if that is null.
@@ -1022,6 +998,59 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf<Int>(), service.gestures)
     assertEquals(2, reporter.requests.size)
     assertEquals(2, service.tapExplorations)
+  }
+
+  private fun doubleTapAt(x: Float, y: Float, timeMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, timeMs)
+    touchAt(ACTION_DOWN, x, y, timeMs)
+    touchAt(ACTION_MOVE, x, y, timeMs + 60)
+    touchAt(ACTION_UP, x, y, timeMs + 80)
+    touchAt(ACTION_DOWN, x, y, timeMs + 180)
+    touchAt(ACTION_MOVE, x, y, timeMs + 240)
+    touchAt(ACTION_UP, x, y, timeMs + 260)
+    stateChangeAt(STATE_CLEAR, timeMs + 500)
+  }
+
+  @Test
+  fun doubleTapsRunAgainOnceSingleTapToActivateIsOffAndTheFocusDelayIsRaised() {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), true)
+      .putString(service.getString(R.string.pref_touch_focus_time_out_key), "60")
+      .commit()
+    mainLooper.idle()
+    focusItem(Rect(100, 150, 300, 250), FocusActionInfo.LOGICAL_NAVIGATION)
+    // Single tap on the item, a tap elsewhere, a double tap on the item, a double tap elsewhere.
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_MOVE, 160f, 200f, 60)
+    touchAt(ACTION_UP, 160f, 200f, 80)
+    stateChangeAt(STATE_CLEAR, 400)
+    doubleTapAt(160f, 200f, 1000)
+    doubleTapAt(600f, 900f, 2000)
+    runUntil(2900)
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), false)
+      .commit()
+    mainLooper.idle()
+    // With a Focus delay under 0.1 seconds, two taps away from the item are no double tap.
+    val gesturesBefore = service.gestures.size
+    doubleTapAt(600f, 900f, 3000)
+    runUntil(3900)
+    assertEquals(gesturesBefore, service.gestures.size)
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putString(service.getString(R.string.pref_touch_focus_time_out_key), "150")
+      .commit()
+    mainLooper.idle()
+    val before = service.gestures.size
+    val requestsBefore = reporter.requests.size
+    doubleTapAt(600f, 900f, 4000)
+    doubleTapAt(160f, 200f, 5000)
+    runUntil(5900)
+    assertEquals(listOf(GESTURE_DOUBLE_TAP, GESTURE_DOUBLE_TAP), service.gestures.drop(before))
+    assertEquals(requestsBefore, reporter.requests.size)
   }
 
   /**
