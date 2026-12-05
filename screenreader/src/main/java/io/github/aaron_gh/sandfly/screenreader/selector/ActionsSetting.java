@@ -94,9 +94,8 @@ public class ActionsSetting implements SelectorController.ContextualSetting {
 
   /**
    * Returns whether the only actions of {@code node} are the user's macros without a Show in
-   * Actions only when condition, which are listed for every item of their app, and Read new items
-   * in this list, listed for every item in a list. They don't switch the reading control to
-   * Actions.
+   * Actions only when condition, which are listed for every item of their app and don't switch the
+   * reading control to Actions.
    */
   public boolean hasOnlyMacros(Context context, AccessibilityNodeInfoCompat node) {
     return node != null
@@ -108,12 +107,10 @@ public class ActionsSetting implements SelectorController.ContextualSetting {
 
   /**
    * Enter value of a slider doesn't switch the reading control to Actions either: Adjust slider is
-   * kept on sliders. Nor does Read new items in this list, which every item in a list has.
+   * kept on sliders.
    */
   private static boolean isOtherThanMacro(ContextMenuItem action) {
-    return !CustomActionMenu.isMacroItem(action)
-        && !CustomActionMenu.isListReadingItem(action)
-        && !RuleAction.isSliderValueItem(action);
+    return !CustomActionMenu.isMacroItem(action) && !RuleAction.isSliderValueItem(action);
   }
 
   private static boolean isOtherThanEditingOption(ContextMenuItem action) {

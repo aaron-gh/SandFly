@@ -3182,6 +3182,7 @@
   <string name="shortcut_value_typo_suggestions" translatable="false">TYPO_SUGGESTIONS</string>
   <string name="shortcut_value_script_commands" translatable="false">SCRIPT_COMMANDS</string>
   <string name="shortcut_value_page_navigation" translatable="false">PAGE_NAVIGATION</string>
+  <string name="shortcut_value_toggle_list_reading" translatable="false">TOGGLE_LIST_READING</string>
   <string name="shortcut_value_label" translatable="false">LABEL</string>
   <string name="shortcut_value_granularity_menu" translatable="false">GRANULARITY_MENU</string>
   <string name="shortcut_value_keyboard_echo_on_screen" translatable="false">KEYBOARD_ECHO_ON_SCREEN</string>
@@ -3787,6 +3788,7 @@
     <bool name="pref_show_context_menu_text_entities_default">false</bool>
     <bool name="pref_show_context_menu_editing_default">true</bool>
     <bool name="pref_show_context_menu_page_navigation_default">false</bool>
+    <bool name="pref_show_context_menu_list_reading_default">true</bool>
     <bool name="pref_show_context_menu_labeling_default">false</bool>
     <bool name="pref_show_context_menu_granularity_default">false</bool>
     <bool name="pref_show_context_menu_read_from_top_default">false</bool>
@@ -4411,6 +4413,7 @@
     <string name="pref_show_context_menu_text_entities_setting_key" translatable="false">pref_text_entities_menu_setting_key</string>
     <string name="pref_show_context_menu_editing_setting_key" translatable="false">pref_editing_menu_setting_key</string>
     <string name="pref_show_context_menu_page_navigation_setting_key" translatable="false">pref_page_navigation_menu_setting_key</string>
+    <string name="pref_show_context_menu_list_reading_setting_key" translatable="false">pref_list_reading_menu_setting_key</string>
     <string name="pref_show_context_menu_labeling_setting_key" translatable="false">pref_labeling_menu_setting_key</string>
     <string name="pref_show_context_menu_granularity_setting_key" translatable="false">pref_granularity_menu_setting_key</string>
     <string name="pref_show_context_menu_granularity_detail_setting_key" translatable="false">pref_granularity_menu_detail_setting_key</string>

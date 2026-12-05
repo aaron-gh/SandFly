@@ -28,7 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.RowAction
 
 /**
  * The lists whose new items are read, opened from Verbosity, to remove them. Lists are added with
- * Read new items in this list, in the Actions of an item in a list.
+ * Read new items in this list, in the SandFly menu on an item in a list, or its command.
  */
 class ListReadingFragment : NotificationCodeFragment(R.string.title_list_reading) {
 

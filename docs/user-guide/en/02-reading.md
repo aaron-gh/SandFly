@@ -208,9 +208,13 @@ Whether SandFly reads row and column numbers and column headers with each cell i
 SandFly can read the items an app adds to a list while you do something else, such as the messages, gifts and joins in the chat of a TikTok live stream.
 
 1. Move focus to an item in the list.
-2. Open **Actions** and choose **Read new items in this list**.
+2. Open the SandFly menu and choose **Read new items in this list**.
 
-SandFly then reads each item added to that list whenever its app shows the list, also after the app or the phone restarts. To stop, choose **Stop reading new items in this list** in the **Actions** of an item in the list.
+SandFly then reads each item added to that list whenever its app shows the list, also after the app or the phone restarts. To stop, choose **Stop reading new items in this list** in the SandFly menu on an item in the list.
+
+The item is in the SandFly menu only when the focused item is in a list or is a list. To leave it out of the menu, remove it in **SandFly menu**. See [](#commands-edit-menu).
+
+The **Read new items in this list** command, in the **Reading** category, does the same for the list of the focused item: it turns reading the new items of the list on, or off when they are read. Outside a list, it says **Not in a list**. It has no gesture or keyboard shortcut by default.
 
 - New items are read after the speech in progress, one at a time and at most two a second. When more arrive than SandFly can read, the oldest waiting are left out, so that at most five wait.
 - Moving focus or other speech that you cause stops the item being read; the next new item is read after it.

@@ -28,8 +28,9 @@ import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.Role
 
 /**
- * The Read new items in this list action, in the Actions of an item in a list: finds the list of an
- * item, describes it so that it is found again, and turns reading its new items on or off.
+ * Read new items in this list, an item of the SandFly menu on an item in a list and a command:
+ * finds the list of an item, describes it so that it is found again, and turns reading its new
+ * items on or off.
  */
 object ListReading {
 
@@ -47,6 +48,17 @@ object ListReading {
       depth++
     }
     return null
+  }
+
+  /**
+   * Returns the list whose new items Read new items in this list reads for [node]: the list it is
+   * in, or [node] when it is a list. Null outside a list, in SandFly, and before the device is first
+   * unlocked.
+   */
+  @JvmStatic
+  fun listOf(context: Context, node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    if (node.packageName?.toString() == context.packageName || !isAvailable(context)) return null
+    return listAround(node)
   }
 
   /** Whether [node] is a list or a grid. */
@@ -132,7 +144,21 @@ object ListReading {
     )
   }
 
-  /** Returns the label of the action for [node], a list: whether it turns reading on or off. */
+  /**
+   * Runs the command Read new items in this list on [focus], the focused item: turns reading the new
+   * items of its list on or off, or says that it isn't in a list.
+   */
+  @JvmStatic
+  fun toggleAround(context: Context, focus: AccessibilityNodeInfoCompat?, pipeline: Pipeline.FeedbackReturner) {
+    val list = focus?.let { listOf(context, it) }
+    if (list == null) {
+      pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(context.getString(R.string.list_reading_no_list)))
+      return
+    }
+    toggle(context, list, pipeline)
+  }
+
+  /** Returns the label of the menu item for [node], a list: whether it turns reading on or off. */
   @JvmStatic
   fun actionLabel(context: Context, node: AccessibilityNodeInfoCompat): String? {
     val list = describe(node) ?: return null

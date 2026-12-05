@@ -18,6 +18,9 @@ package io.github.aaron_gh.sandfly.screenreader.menurules
 
 import android.content.Context
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.commands.MenuCommands
 import io.github.aaron_gh.sandfly.screenreader.listreading.ListReading
 import io.github.aaron_gh.sandfly.screenreader.listreading.ReadingLists
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
@@ -25,6 +28,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -35,9 +39,9 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class CustomActionMenuListReadingTest {
+class RuleListReadingTest {
   private val context: Context = RuntimeEnvironment.getApplication()
-  private val menu = CustomActionMenu(null, null)
+  private val rule = RuleListReading(null)
 
   @Before
   @After
@@ -56,24 +60,42 @@ class CustomActionMenuListReadingTest {
     }
 
   @Test
-  fun aListHasReadNewItemsAndThenStopReading() {
+  fun aListShowsReadNewItemsAndThenStopReading() {
     val list = node("com.zhiliaoapp.musically", "android.widget.ListView")
-    assertTrue(menu.accept(context, list))
-    val items = menu.getMenuItemsForNode(context, list, /* includeAncestors= */ false)
+    assertTrue(rule.isEnabled(context))
+    assertTrue(rule.accept(context, list))
+    val items = rule.getMenuItemsForNode(context, list, /* includeAncestors= */ true)
     assertEquals(listOf("Read new items in this list"), items.map { it.title.toString() })
-    assertTrue(CustomActionMenu.isListReadingItem(items[0]))
-    assertFalse(CustomActionMenu.isMacroItem(items[0]))
+    assertEquals(R.id.list_reading_menu, items[0].itemId)
 
     ReadingLists.add(context, ListReading.describe(list)!!)
     assertEquals(
       listOf("Stop reading new items in this list"),
-      menu.getMenuItemsForNode(context, list, false).map { it.title.toString() },
+      rule.getMenuItemsForNode(context, list, true).map { it.title.toString() },
     )
   }
 
   @Test
   fun notOutsideAListNorInSandFly() {
-    assertFalse(menu.accept(context, node("com.example", "android.widget.TextView")))
-    assertFalse(menu.accept(context, node(context.packageName, "android.widget.ListView")))
+    assertFalse(rule.accept(context, node("com.example", "android.widget.TextView")))
+    assertFalse(rule.accept(context, node(context.packageName, "android.widget.ListView")))
+  }
+
+  @Test
+  fun theActionsMenuHasNoListReadingItem() {
+    val list = node("com.zhiliaoapp.musically", "android.widget.ListView")
+    val actions = CustomActionMenu(null, null)
+    assertFalse(actions.accept(context, list))
+    assertTrue(actions.getMenuItemsForNode(context, list, true).isEmpty())
+  }
+
+  @Test
+  fun itIsACommandAndASandFlyMenuItem() {
+    val value = context.getString(R.string.shortcut_value_toggle_list_reading)
+    assertEquals("Read new items in this list", Commands.find(context, value)?.label)
+    val row = MenuCommands.rows(context).firstOrNull { it.value == value }
+    assertNotNull(row)
+    assertTrue(R.id.list_reading_menu in row!!.ids)
+    assertFalse(MenuCommands.isMenuOnly(context, value))
   }
 }

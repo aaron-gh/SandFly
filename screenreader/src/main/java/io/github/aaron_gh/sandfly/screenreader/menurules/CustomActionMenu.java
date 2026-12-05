@@ -43,7 +43,6 @@ import io.github.aaron_gh.sandfly.screenreader.applauncher.HomeScreenApps;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.PictureInPictureItem;
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions;
-import io.github.aaron_gh.sandfly.screenreader.listreading.ListReading;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner;
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros;
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentTasks;
@@ -58,7 +57,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Adds custom actions to the talkback context menu. */
 public class CustomActionMenu implements NodeMenu {
@@ -68,7 +66,6 @@ public class CustomActionMenu implements NodeMenu {
   /** Macros with a Show in Actions only when condition, which select Actions automatically. */
   private static final int CONDITIONED_MACRO_ACTION_ID = 0x59000000;
   private static final int OPEN_IN_SPLIT_ACTION_ID = 0x5bffffff;
-  private static final int LIST_READING_ACTION_ID = 0x5bfffffe;
   private static final int PIP_CONTROL_ACTION_ID = 0x5b000000;
   private static final String TAG = "CustomActionMenu";
   private final Pipeline.FeedbackReturner pipeline;
@@ -84,30 +81,7 @@ public class CustomActionMenu implements NodeMenu {
     return acceptCustomActionMenu(node)
         || !Scripts.itemActions(node).isEmpty()
         || PictureInPictureItem.isItem(node)
-        || !macrosOf(context, node).isEmpty()
-        || listOf(context, node) != null;
-  }
-
-  /**
-   * The list whose new items Read new items in this list reads for {@code node}: the list it is in,
-   * or the list itself. Null outside a list, in SandFly, and before the device is first unlocked.
-   */
-  private static @Nullable AccessibilityNodeInfoCompat listOf(
-      Context context, AccessibilityNodeInfoCompat node) {
-    if (TextUtils.equals(node.getPackageName(), context.getPackageName())
-        || !ListReading.isAvailable(context)) {
-      return null;
-    }
-    return ListReading.listAround(node);
-  }
-
-  /**
-   * Whether {@code item} is Read new items in this list or Stop reading new items in this list,
-   * which every item in a list lists.
-   */
-  public static boolean isListReadingItem(ContextMenuItem item) {
-    return item.getGroupId() == CUSTOM_ACTION_GROUP_ID
-        && item.getItemId() == LIST_READING_ACTION_ID;
+        || !macrosOf(context, node).isEmpty();
   }
 
   /**
@@ -160,33 +134,7 @@ public class CustomActionMenu implements NodeMenu {
     addPictureInPictureControls(context, node, customItems);
     addScriptItems(context, scriptActions, /* first= */ false, customItems);
     addMacroItems(context, node, customItems);
-    addListReadingItem(context, node, customItems);
     return customItems;
-  }
-
-  /** Adds Read new items in this list, or Stop reading new items in this list, in a list. */
-  private void addListReadingItem(
-      Context context, AccessibilityNodeInfoCompat node, List<ContextMenuItem> menu) {
-    AccessibilityNodeInfoCompat list = listOf(context, node);
-    if (list == null) {
-      return;
-    }
-    String label = ListReading.actionLabel(context, list);
-    if (label == null) {
-      return;
-    }
-    ContextMenuItem item =
-        ContextMenu.createMenuItem(
-            context, CUSTOM_ACTION_GROUP_ID, LIST_READING_ACTION_ID, Menu.NONE, label);
-    item.setOnMenuItemClickListener(
-        clicked -> {
-          ListReading.toggle(context, list, pipeline);
-          return true;
-        });
-    item.setDeferredType(DeferredType.WINDOWS_STABLE);
-    item.setSkipRefocusEvents(true);
-    item.setCheckable(false);
-    menu.add(item);
   }
 
   /** Adds the user's macros for the node's app, and for all apps, that are shown in Actions. */
