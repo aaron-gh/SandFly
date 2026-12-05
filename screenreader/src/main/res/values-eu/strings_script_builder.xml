@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Ekintzak: %1$s</string>
     <string name="script_builder_choose_read">Aukeratu zer irakurtzen den</string>
     <string name="script_builder_record_action">Grabatu ekintza bat</string>
-    <string name="script_builder_recording_toast">Grabatzen. Egin urratsak elementu batean eta, ondoren, ireki \"Ekintza bat grabatzen\" jakinarazpena.</string>
     <string name="script_builder_recording_notification">Ekintza bat grabatzen: %1$s</string>
     <string name="script_builder_recording_notification_text">Ireki urratsak gordetzeko.</string>
     <string name="script_builder_save">Gorde</string>

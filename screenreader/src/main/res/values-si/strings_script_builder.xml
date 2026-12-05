@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">ක්‍රියා: %1$s</string>
     <string name="script_builder_choose_read">කියවන දේ තෝරන්න</string>
     <string name="script_builder_record_action">ක්‍රියාවක් පටිගත කරන්න</string>
-    <string name="script_builder_recording_toast">පටිගත කරමින්. එක් අයිතමයක පියවර සිදු කර, ඉන්පසු “ක්‍රියාවක් පටිගත කරමින්” දැනුම්දීම විවෘත කරන්න.</string>
     <string name="script_builder_recording_notification">ක්‍රියාවක් පටිගත කරමින්: %1$s</string>
     <string name="script_builder_recording_notification_text">පියවර සුරැකීමට විවෘත කරන්න.</string>
     <string name="script_builder_save">සුරකින්න</string>

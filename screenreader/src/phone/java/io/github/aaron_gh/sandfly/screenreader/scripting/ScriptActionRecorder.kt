@@ -20,6 +20,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
@@ -35,17 +36,32 @@ import org.json.JSONObject
 /**
  * Records an action of a built script's rule as the user does it: each item pressed or
  * long-pressed, with SandFly or by touch, becomes a step. The first press on an item the rule names
- * makes it the action's item; later presses in it are found in the item, and others, such as menu
- * entries, on screen. Steps are kept as queries that find the same item in any item like it.
+ * makes it the action's item; presses before it aren't steps. Later presses in it are found in the
+ * item, and others, such as menu entries, on screen: in the app, and in windows of other apps, such
+ * as the share sheet, which the action looks through too. Presses in SandFly, System UI and the home
+ * app, where the recording is ended, aren't steps. Steps are kept as queries that find the same
+ * item in any item like it; a press on an item without an ID or a label can't be found again, and
+ * is counted in [Recording.unnamed] instead.
  */
 object ScriptActionRecorder {
-  /** What is being recorded: the action [title] of rule [ruleIndex] of the script [scriptId]. */
-  class Recording(val scriptId: String, val ruleIndex: Int, val title: String, val query: NodeQuery) {
+  /**
+   * What is being recorded: the action [title] of rule [ruleIndex] of the script [scriptId].
+   * Presses in the apps [ignored] aren't steps, unless the action's item is in one.
+   */
+  class Recording(
+    val scriptId: String,
+    val ruleIndex: Int,
+    val title: String,
+    val query: NodeQuery,
+    val ignored: Set<String> = emptySet(),
+  ) {
     var item: AccessibilityNodeInfoCompat? = null
     var row: JSONObject? = null
     val steps = mutableListOf<JSONObject>()
     var lastNode: AccessibilityNodeInfoCompat? = null
     var lastTime = 0L
+    /** The presses after the item's that weren't kept, as their item has no ID or label. */
+    @Volatile var unnamed = 0
   }
 
   @Volatile private var recording: Recording? = null
@@ -56,7 +72,7 @@ object ScriptActionRecorder {
   /** Starts recording, ending any recording before it, and shows the notification that ends it. */
   fun start(context: Context, scriptId: String, ruleIndex: Int, title: String, match: JSONObject) {
     val query = NodeQuery.of(match)
-    recording = Recording(scriptId, ruleIndex, title, query)
+    recording = Recording(scriptId, ruleIndex, title, query, ignoredApps(context))
     PerformActionUtils.addActionListener(listener)
     notify(context, scriptId, ruleIndex, title)
   }
@@ -100,13 +116,17 @@ object ScriptActionRecorder {
         item = (sequenceOf(node) + node.ancestors().take(MAX_ITEM_LEVELS)).firstOrNull { current.query.matches(it) } ?: return
         current.item = item
         current.row = ItemInspector.snapshot(item)
-      } else if (node.packageName != item.packageName) {
+      } else if (node.packageName != item.packageName && node.packageName?.toString() in current.ignored) {
         return
       }
       val inItem = node == item || node.ancestors().take(MAX_LEVELS).any { it == item }
       val target =
         if (node == item) JSONObject()
-        else ItemPattern.target(current.row, ItemInspector.snapshot(node, TARGET_DEPTH)) ?: return
+        else ItemPattern.target(current.row, ItemInspector.snapshot(node, TARGET_DEPTH))
+      if (target == null) {
+        current.unnamed++
+        return
+      }
       // A long press by touch, or SandFly's double-tap and hold, which passes a held touch to the
       // app, is kept as a held touch: some apps act only on that.
       val verb =
@@ -119,6 +139,21 @@ object ScriptActionRecorder {
       current.lastNode = node
       current.lastTime = now
     }
+  }
+
+  /** SandFly, System UI and the home app, which has the recent apps on most phones. */
+  private fun ignoredApps(context: Context): Set<String> {
+    val home =
+      try {
+        context.packageManager
+          .resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY)
+          ?.activityInfo?.packageName
+          // With no home app chosen, Android's chooser answers, which also shows the share sheet.
+          ?.takeIf { it != "android" }
+      } catch (e: RuntimeException) {
+        null
+      }
+    return setOfNotNull(context.packageName, SYSTEM_UI, home)
   }
 
   private fun notify(context: Context, scriptId: String, ruleIndex: Int, title: String) {
@@ -145,6 +180,7 @@ object ScriptActionRecorder {
     }
   }
 
+  private const val SYSTEM_UI = "com.android.systemui"
   private const val NOTIFICATION_ID = 0x5f_ac70
   private const val SAME_PRESS_MS = 600L
   /** How far up from a pressed item the item the rule names is looked for. */

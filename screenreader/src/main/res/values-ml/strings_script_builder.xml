@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">പ്രവർത്തനങ്ങൾ: %1$s</string>
     <string name="script_builder_choose_read">വായിക്കുന്നത് തിരഞ്ഞെടുക്കുക</string>
     <string name="script_builder_record_action">ഒരു പ്രവർത്തനം റെക്കോർഡ് ചെയ്യുക</string>
-    <string name="script_builder_recording_toast">റെക്കോർഡ് ചെയ്യുന്നു. ഒരു ഇനത്തിൽ ഘട്ടങ്ങൾ ചെയ്യുക, തുടർന്ന് “ഒരു പ്രവർത്തനം റെക്കോർഡ് ചെയ്യുന്നു” അറിയിപ്പ് തുറക്കുക.</string>
     <string name="script_builder_recording_notification">ഒരു പ്രവർത്തനം റെക്കോർഡ് ചെയ്യുന്നു: %1$s</string>
     <string name="script_builder_recording_notification_text">ഘട്ടങ്ങൾ സംരക്ഷിക്കാൻ തുറക്കുക.</string>
     <string name="script_builder_save">സംരക്ഷിക്കുക</string>

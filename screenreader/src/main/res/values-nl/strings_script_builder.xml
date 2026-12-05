@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Acties: %1$s</string>
     <string name="script_builder_choose_read">Kiezen wat wordt gelezen</string>
     <string name="script_builder_record_action">Een actie opnemen</string>
-    <string name="script_builder_recording_toast">Opname loopt. Voer de stappen uit op één item en open daarna de melding ‘Actie wordt opgenomen’.</string>
     <string name="script_builder_recording_notification">Actie wordt opgenomen: %1$s</string>
     <string name="script_builder_recording_notification_text">Openen om de stappen op te slaan.</string>
     <string name="script_builder_save">Opslaan</string>

@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">অ্যাকশন: %1$s</string>
     <string name="script_builder_choose_read">কী পড়া হবে তা বেছে নিন</string>
     <string name="script_builder_record_action">অ্যাকশন রেকর্ড করুন</string>
-    <string name="script_builder_recording_toast">রেকর্ড করা হচ্ছে। একটি আইটেমে ধাপগুলি সম্পন্ন করুন, তারপর \"অ্যাকশন রেকর্ড করা হচ্ছে\" বিজ্ঞপ্তি খুলুন।</string>
     <string name="script_builder_recording_notification">অ্যাকশন রেকর্ড করা হচ্ছে: %1$s</string>
     <string name="script_builder_recording_notification_text">ধাপগুলি সেভ করতে খুলুন।</string>
     <string name="script_builder_save">সেভ করুন</string>

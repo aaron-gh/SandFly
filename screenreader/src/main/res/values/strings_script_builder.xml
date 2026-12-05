@@ -480,8 +480,8 @@
     <string name="script_builder_choose_read">Choose what is read</string>
     <!-- Script builder: adds an action to a rule by recording what the user presses in the app. -->
     <string name="script_builder_record_action">Record an action</string>
-    <!-- Script builder: shown when recording an action starts and the app opens. -->
-    <string name="script_builder_recording_toast">Recording. Do the steps on one item, then open the Recording an action notification.</string>
+    <!-- Script builder: shown when recording an action starts and the app opens. Menu entries: entries of a menu the item opens. -->
+    <string name="script_builder_recording_started">Recording. Press the item, then each item after it, such as menu entries, then open the Recording an action notification.</string>
     <!-- Script builder: title of the notification shown while an action is recorded. %1$s: the action's title. -->
     <string name="script_builder_recording_notification">Recording an action: %1$s</string>
     <!-- Script builder: text of the notification shown while an action is recorded. -->
@@ -492,6 +492,8 @@
     <string name="script_builder_record_again">Record again</string>
     <!-- Script builder: shown when a recording ended with no item pressed. -->
     <string name="script_builder_nothing_recorded">No steps recorded</string>
+    <!-- Script builder: shown with a recorded action when some presses were left out, as the items pressed have no ID or label to find them by. -->
+    <string name="script_builder_recording_unnamed">Presses on items without an ID or a label were not recorded.</string>
     <!-- Script builder: a step of an action that presses the item the rule names. -->
     <string name="script_builder_step_click_item">Press the item</string>
     <!-- Script builder: a step of an action that long-presses the item the rule names. -->

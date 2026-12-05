@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">እርምጃዎች፦ %1$s</string>
     <string name="script_builder_choose_read">የሚነበበውን ይምረጡ</string>
     <string name="script_builder_record_action">እርምጃ ቅዳ</string>
-    <string name="script_builder_recording_toast">በመቅዳት ላይ። በአንድ ንጥል ላይ እርምጃዎቹን ያከናውኑ፣ ከዚያ የ«እርምጃ በመቅዳት ላይ» ማሳወቂያን ይክፈቱ።</string>
     <string name="script_builder_recording_notification">እርምጃ በመቅዳት ላይ፦ %1$s</string>
     <string name="script_builder_recording_notification_text">እርምጃዎቹን ለማስቀመጥ ይክፈቱ።</string>
     <string name="script_builder_save">አስቀምጥ</string>

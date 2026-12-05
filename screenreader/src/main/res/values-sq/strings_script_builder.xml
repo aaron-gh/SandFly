@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Veprimet: %1$s</string>
     <string name="script_builder_choose_read">Zgjidh çfarë lexohet</string>
     <string name="script_builder_record_action">Regjistro një veprim</string>
-    <string name="script_builder_recording_toast">Po regjistrohet. Kryeni hapat në një artikull, pastaj hapni njoftimin “Po regjistrohet një veprim”.</string>
     <string name="script_builder_recording_notification">Po regjistrohet një veprim: %1$s</string>
     <string name="script_builder_recording_notification_text">Hapeni për të ruajtur hapat.</string>
     <string name="script_builder_save">Ruaj</string>

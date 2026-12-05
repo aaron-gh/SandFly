@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Aðgerðir: %1$s</string>
     <string name="script_builder_choose_read">Veldu hvað er lesið</string>
     <string name="script_builder_record_action">Taka upp aðgerð</string>
-    <string name="script_builder_recording_toast">Upptaka í gangi. Framkvæmdu skrefin á einu atriði og opnaðu síðan tilkynninguna Tekur upp aðgerð.</string>
     <string name="script_builder_recording_notification">Tekur upp aðgerð: %1$s</string>
     <string name="script_builder_recording_notification_text">Opnaðu til að vista skrefin.</string>
     <string name="script_builder_save">Vista</string>

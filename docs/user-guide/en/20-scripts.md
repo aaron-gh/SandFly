@@ -249,9 +249,13 @@ A rule names an item and changes it. Select **Add rule** to add one.
 To record an action:
 
 1. Under **Actions**, select **Record an action**. The app of the script opens.
-2. Press or long-press the items, with SandFly or by touch.
+2. Press or long-press the item the rule names, then each item after it, such as entries of a menu that opens, with SandFly or by touch.
 3. Open the **Recording an action** notification.
 4. Select **Save**, or **Record again**.
+
+Presses before the press on the item of the rule aren't recorded, nor presses in SandFly, System UI and the home app. Presses in other apps, such as the share sheet, are recorded. A press on an item without an ID or a label isn't recorded, as the action can't find that item again; the recorded steps then end with a note.
+
+When an action runs, each step waits up to 2 seconds for its item. A step that presses an item inside the item of the rule looks on the whole screen once the item of the rule is gone, as after a step that opened another screen. When a step finds no item, the action stops and plays a sound, Back closes what the steps before it opened, and the log of the script names the step.
 
 When the rule names the item you inspected, the **Inspected item** group has **Read as one item, with its buttons as actions** and **Choose what is read**, which lists the parts that SandFly reads for the item: unchecked parts are removed from every item like it. **Rule for** chooses whether the rule names **Each row like the one it is in** or **Each item like the inspected one**.
 
@@ -279,6 +283,8 @@ When the rule names the item you inspected, the **Inspected item** group has **R
 - **When a button setting is pressed**
 
 Timed triggers run only while the script runs.
+
+A trigger doesn't run while a macro runs, such as a command whose first step opened a window or moved focus. A command or a button setting stops the macro that runs.
 
 #### Speech changes {#scripts-builder-speech}
 

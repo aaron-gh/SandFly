@@ -247,7 +247,6 @@
   <string name="script_builder_actions_value">کنش‌ها: %1$s</string>
   <string name="script_builder_choose_read">انتخاب آنچه خوانده می‌شود</string>
   <string name="script_builder_record_action">ضبط کنش</string>
-  <string name="script_builder_recording_toast">در حال ضبط. مرحله‌ها را روی یک مورد انجام دهید، سپس اعلان «در حال ضبط کنش» را باز کنید.</string>
   <string name="script_builder_recording_notification">در حال ضبط کنش: %1$s</string>
   <string name="script_builder_recording_notification_text">برای ذخیره مرحله‌ها باز کنید.</string>
   <string name="script_builder_save">ذخیره</string>

@@ -86,10 +86,14 @@ object MacroRunner {
 
   private val mainHandler = Handler(Looper.getMainLooper())
 
-  private var current: Run? = null
+  // Set on the main thread; read on script threads by [isRunning].
+  @Volatile private var current: Run? = null
 
   /** Returns the ID of the macro running, or null. */
   @JvmStatic fun runningId(): String? = current?.macro?.id?.takeIf { it != UNSAVED_ID }
+
+  /** Whether a macro is running, saved or not. Can be called on any thread. */
+  @JvmStatic fun isRunning(): Boolean = current?.finished == false
 
   /**
    * Runs the command [value]: the macro whose command it is, or [Macros.STOP_COMMAND]. Returns
@@ -137,12 +141,22 @@ object MacroRunner {
 
   /**
    * Runs [macro], which isn't one of the user's own, such as one a script gives, when its
-   * condition is met, stopping the macro running. Returns false when SandFly isn't running.
+   * condition is met, stopping the macro running. With [ifNoneRunning], as for a script's trigger,
+   * a macro running is left to run and [macro] isn't run. Returns false when SandFly isn't running
+   * or [macro] isn't run.
    */
   @JvmStatic
   @JvmOverloads
-  fun runMacro(macro: Macros.Macro, values: Map<String, String> = emptyMap()): Boolean {
+  fun runMacro(
+    macro: Macros.Macro,
+    values: Map<String, String> = emptyMap(),
+    ifNoneRunning: Boolean = false,
+  ): Boolean {
     val service = SandFlyService.getInstance() ?: return false
+    if (ifNoneRunning && isRunning()) {
+      Log.w(TAG, "Macro not run: another macro is running")
+      return false
+    }
     start(service, macro, sayNotMet = false, onDone = null, values = values)
     return true
   }
@@ -178,6 +192,10 @@ object MacroRunner {
     quiet: Boolean = false,
     values: Map<String, String> = emptyMap(),
   ) {
+    // A step stopped this way says nothing, so problem reports show which run ended it.
+    if (isRunning()) {
+      Log.w(TAG, "Macro stopped by ${if (macro.id.startsWith(Macros.EXTERNAL_PREFIX)) "a script's macro" else "another macro"}")
+    }
     stop()
     val run = Run(service, macro, onDone, quiet, values)
     current = run

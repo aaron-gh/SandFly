@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Amallar: %1$s</string>
     <string name="script_builder_choose_read">Nima oʻqilishini tanlash</string>
     <string name="script_builder_record_action">Amalni yozib olish</string>
-    <string name="script_builder_recording_toast">Yozib olinmoqda. Bitta elementda qadamlarni bajaring, keyin “Amal yozib olinmoqda” bildirishnomasini oching.</string>
     <string name="script_builder_recording_notification">Amal yozib olinmoqda: %1$s</string>
     <string name="script_builder_recording_notification_text">Qadamlarni saqlash uchun oching.</string>
     <string name="script_builder_save">Saqlash</string>

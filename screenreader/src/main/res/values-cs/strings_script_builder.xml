@@ -259,7 +259,6 @@
     <string name="script_builder_actions_value">Akce: %1$s</string>
     <string name="script_builder_choose_read">Zvolte, co se čte</string>
     <string name="script_builder_record_action">Nahrát akci</string>
-    <string name="script_builder_recording_toast">Nahrávání. Proveďte kroky na jedné položce a potom otevřete oznámení Nahrávání akce.</string>
     <string name="script_builder_recording_notification">Nahrávání akce: %1$s</string>
     <string name="script_builder_recording_notification_text">Otevřením uložíte kroky.</string>
     <string name="script_builder_save">Uložit</string>

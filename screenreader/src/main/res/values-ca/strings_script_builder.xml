@@ -250,7 +250,6 @@
     <string name="script_builder_actions_value">Accions: %1$s</string>
     <string name="script_builder_choose_read">Tria què es llegeix</string>
     <string name="script_builder_record_action">Enregistra una acció</string>
-    <string name="script_builder_recording_toast">S\'està enregistrant. Fes els passos en un element i, després, obre la notificació Enregistrament d\'una acció.</string>
     <string name="script_builder_recording_notification">Enregistrament d\'una acció: %1$s</string>
     <string name="script_builder_recording_notification_text">Obre per desar els passos.</string>
     <string name="script_builder_save">Desa</string>

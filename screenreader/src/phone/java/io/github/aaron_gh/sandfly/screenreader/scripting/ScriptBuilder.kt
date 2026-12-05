@@ -412,6 +412,7 @@ local function __sf_bvalues(extra)
   return v
 end
 local function __sf_brun(file, extra) sf.macros.run(file, __sf_bvalues(extra)) end
+local function __sf_btrun(file, extra) return sf.macros.run(file, __sf_bvalues(extra), { ifNoneRunning = true }) end
 local function __sf_bhas(text, part)
   return part == '' or (text ~= nil and string.find(string.lower(tostring(text)), part, 1, true) ~= nil)
 end
@@ -448,6 +449,8 @@ end
       append("sf.onCommand(${lua(command.getString("id"))}, function(e) ")
       append("__sf_brun(${lua(macroFile(command))}, { direction = e.direction, text = __sf_btext(e.node) }) end)\n")
     }
+    // A trigger, unlike a command or a button, doesn't stop a macro running, such as the one whose
+    // first step opened the window or moved the focus that runs the trigger.
     for (trigger in draft.optJSONArray(BuiltScriptMacros.TRIGGERS).objects()) {
       if (trigger !in runnable) continue
       val file = lua(macroFile(trigger))
@@ -456,35 +459,36 @@ end
       when (val kind = trigger.optString("when")) {
         WHEN_FOCUS -> {
           append("do\n  local query = $query\n")
-          append("  sf.onFocus(function(item) if item:find(query) then __sf_brun($file, { text = tostring(item) }) end end)\nend\n")
+          append("  sf.onFocus(function(item) if item:find(query) then __sf_btrun($file, { text = tostring(item) }) end end)\nend\n")
         }
-        WHEN_APP -> append("sf.onAppEnter(function(a) __sf_brun($file, { app = a.package }) end)\n")
-        WHEN_APP_LEAVE -> append("sf.onAppLeave(function(a) __sf_brun($file, { app = a.package }) end)\n")
-        WHEN_WINDOW -> append("sf.onWindowChange(function(a) __sf_brun($file, { app = a.package, window = a.window }) end)\n")
+        WHEN_APP -> append("sf.onAppEnter(function(a) __sf_btrun($file, { app = a.package }) end)\n")
+        WHEN_APP_LEAVE -> append("sf.onAppLeave(function(a) __sf_btrun($file, { app = a.package }) end)\n")
+        WHEN_WINDOW -> append("sf.onWindowChange(function(a) __sf_btrun($file, { app = a.package, window = a.window }) end)\n")
         WHEN_NOTIFICATION -> {
           val text = lua(trigger.optString("text").lowercase())
           append("sf.onNotification(function(n) local t = (n.title or '') .. ' ' .. (n.text or '') ")
-          append("if __sf_bhas(t, $text) then __sf_brun($file, { text = t, title = n.title, body = n.text, app = n.package }) end end)\n")
+          append("if __sf_bhas(t, $text) then __sf_btrun($file, { text = t, title = n.title, body = n.text, app = n.package }) end end)\n")
         }
         WHEN_ANNOUNCEMENT -> {
           val text = lua(trigger.optString("text").lowercase())
-          append("sf.onAnnouncement(function(a) if __sf_bhas(a.text, $text) then __sf_brun($file, { text = a.text, app = a.package }) end end)\n")
+          append("sf.onAnnouncement(function(a) if __sf_bhas(a.text, $text) then __sf_btrun($file, { text = a.text, app = a.package }) end end)\n")
         }
         WHEN_TEXT_CHANGE -> {
           append("do\n  local query = $query\n")
-          append("  sf.onTextChange(function(e) if __sf_bnode(e.node, query) then __sf_brun($file, { text = e.text, added = e.added, app = e.package }) end end)\nend\n")
+          append("  sf.onTextChange(function(e) if __sf_bnode(e.node, query) then __sf_btrun($file, { text = e.text, added = e.added, app = e.package }) end end)\nend\n")
         }
         in NODE_TRIGGERS -> {
           val hook = NODE_HOOKS.getValue(kind)
           append("do\n  local query = $query\n")
-          append("  sf.$hook(function(e) if __sf_bnode(e.node, query) then __sf_brun($file, { text = __sf_btext(e.node), app = e.package }) end end)\nend\n")
+          append("  sf.$hook(function(e) if __sf_bnode(e.node, query) then __sf_btrun($file, { text = __sf_btext(e.node), app = e.package }) end end)\nend\n")
         }
-        WHEN_EVERY -> append("sf.setInterval(function() __sf_brun($file) end, ${trigger.optInt("minutes") * 60_000})\n")
+        WHEN_EVERY -> append("sf.setInterval(function() __sf_btrun($file) end, ${trigger.optInt("minutes") * 60_000})\n")
         WHEN_DAILY -> {
           val time = lua(trigger.optString("time"))
           append("do\n  local last\n  sf.setInterval(function()\n")
           append("    local day = os.date('%Y-%m-%d')\n")
-          append("    if os.date('%H:%M') == $time and last ~= day then last = day; __sf_brun($file) end\n")
+          // Skipped while a macro runs, it is tried again within the minute.
+          append("    if os.date('%H:%M') == $time and last ~= day and __sf_btrun($file) then last = day end\n")
           append("  end, 20000)\nend\n")
         }
         WHEN_BUTTON -> append("sf.onButton(function(key) if key == ${lua(trigger.optString("setting"))} then __sf_brun($file) end end)\n")

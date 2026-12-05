@@ -259,7 +259,6 @@
     <string name="script_builder_actions_value">Dejanja: %1$s</string>
     <string name="script_builder_choose_read">Izberi, kaj se bere</string>
     <string name="script_builder_record_action">Posnemi dejanje</string>
-    <string name="script_builder_recording_toast">Snemanje. Izvedite korake na enem elementu, nato odprite obvestilo »Snemanje dejanja«.</string>
     <string name="script_builder_recording_notification">Snemanje dejanja: %1$s</string>
     <string name="script_builder_recording_notification_text">Odprite, da shranite korake.</string>
     <string name="script_builder_save">Shrani</string>

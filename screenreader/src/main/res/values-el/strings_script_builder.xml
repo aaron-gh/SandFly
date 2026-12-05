@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Ενέργειες: %1$s</string>
     <string name="script_builder_choose_read">Επιλογή του τι διαβάζεται</string>
     <string name="script_builder_record_action">Εγγραφή ενέργειας</string>
-    <string name="script_builder_recording_toast">Εγγραφή σε εξέλιξη. Εκτελέστε τα βήματα σε ένα στοιχείο και, στη συνέχεια, ανοίξτε την ειδοποίηση \"Εγγραφή ενέργειας\".</string>
     <string name="script_builder_recording_notification">Εγγραφή ενέργειας: %1$s</string>
     <string name="script_builder_recording_notification_text">Ανοίξτε για αποθήκευση των βημάτων.</string>
     <string name="script_builder_save">Αποθήκευση</string>

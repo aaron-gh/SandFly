@@ -22,6 +22,7 @@ import io.github.aaron_gh.sandfly.utils.PerformActionUtils
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -87,6 +88,51 @@ class ScriptActionRecorderTest {
           .put("actions", JSONArray().put(JSONObject().put("title", "Queue").put("steps", JSONArray().put(JSONObject().put("longClick", JSONArray())))))
       )
     assertEquals(RuleItemAction.Verb.LONG_CLICK, fromLua.actions.single().steps.single().verb)
+  }
+
+  @Test
+  fun pressesInOtherApps_areKept_butNotInSystemUi_andUnnamedItemsAreCounted() {
+    val row = node("android.view.ViewGroup", description = "Episode 12: The tide, 41 minutes")
+    val more = node("android.widget.ImageButton", description = "More options")
+    shadowOf(row).addChild(more)
+    val icon = node("android.widget.ImageView")
+    val share = node("android.widget.TextView", text = "Share")
+    val chooser = node("android.widget.TextView", text = "Messages").apply { packageName = "android" }
+    val shade = node("android.widget.TextView", text = "Recording an action: Share").apply { packageName = "com.android.systemui" }
+
+    ScriptActionRecorder.start(context, "podcasts", 0, "Share", JSONObject().put("contains", "minutes"))
+    // Presses before the press on the item of the rule aren't steps.
+    for (pressed in listOf(share, more, icon, share, chooser, shade)) {
+      PerformActionUtils.performAction(AccessibilityNodeInfoCompat.wrap(pressed), AccessibilityNodeInfo.ACTION_CLICK, null)
+    }
+    val recording = ScriptActionRecorder.recordingFor("podcasts", 0)!!
+    val steps = ScriptActionRecorder.stop(context)
+
+    assertEquals(steps.toString(), listOf("item", "screen", "screen"), steps.map { it.getString("where") })
+    assertEquals("Share", steps[1].getJSONObject("click").getString("text"))
+    assertEquals("Messages", steps[2].getJSONObject("click").getString("text"))
+    assertEquals(1, recording.unnamed)
+  }
+
+  @Test
+  fun anItemStep_looksOnScreenOnlyAfterTheFirstStep_onceTheItemIsGone() {
+    val row = node("android.view.ViewGroup", description = "Episode 12, 41 minutes")
+    shadowOf(row).addChild(node("android.widget.Button", text = "Download"))
+    val screen = node("android.widget.FrameLayout")
+    val onScreen = node("android.widget.Button", text = "Download")
+    shadowOf(screen).addChild(onScreen)
+    val item = AccessibilityNodeInfoCompat.wrap(row)
+    val roots = { listOf(AccessibilityNodeInfoCompat.wrap(screen)) }
+    val download = NodeQuery.of(JSONObject().put("text", "Download"))
+
+    shadowOf(row).setRefreshReturnValue(true)
+    assertEquals(row.getChild(0), findStepTarget(item, false, 1, download, roots, Long.MAX_VALUE)?.unwrap())
+
+    shadowOf(row).setRefreshReturnValue(false)
+    assertEquals(onScreen, findStepTarget(item, false, 1, download, roots, Long.MAX_VALUE)?.unwrap())
+    // The first step, and a step on the item itself, would press another row.
+    assertNull(findStepTarget(item, false, 0, download, roots, Long.MAX_VALUE))
+    assertNull(findStepTarget(item, false, 1, NodeQuery(), roots, Long.MAX_VALUE))
   }
 
   @Test

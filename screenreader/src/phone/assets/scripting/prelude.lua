@@ -1723,10 +1723,13 @@ local sf = {
     end,
   },
   macros = {
-    run = function(file, values)
+    run = function(file, values, opts)
       local given = {}
       for k, v in pairs(values or {}) do given[tostring(k)] = tostring(v) end
-      return call('macros.run', { file = tostring(file), values = next(given) and given or nil })
+      return call('macros.run', {
+        file = tostring(file), values = next(given) and given or nil,
+        ifNoneRunning = type(opts) == 'table' and opts.ifNoneRunning == true or nil,
+      })
     end,
     stop = function() send('macros.stop') end,
   },

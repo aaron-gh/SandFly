@@ -241,7 +241,6 @@
     <string name="script_builder_actions_value">សកម្មភាព៖ %1$s</string>
     <string name="script_builder_choose_read">ជ្រើសរើសអ្វីដែលត្រូវអាន</string>
     <string name="script_builder_record_action">ថតសកម្មភាព</string>
-    <string name="script_builder_recording_toast">កំពុងថត។ ធ្វើជំហាននៅលើធាតុមួយ បន្ទាប់មកបើកការជូនដំណឹង \"កំពុងថតសកម្មភាព\"។</string>
     <string name="script_builder_recording_notification">កំពុងថតសកម្មភាព៖ %1$s</string>
     <string name="script_builder_recording_notification_text">បើកដើម្បីរក្សាទុកជំហាន។</string>
     <string name="script_builder_save">រក្សាទុក</string>
