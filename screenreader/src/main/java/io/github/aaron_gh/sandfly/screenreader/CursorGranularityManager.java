@@ -23,11 +23,13 @@ import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARC
 
 import android.content.Context;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
@@ -96,6 +98,9 @@ public class CursorGranularityManager {
 
   /** The index of the current node within {@link #navigableNodes}. */
   private int currentNodeIndex;
+
+  /** When navigation was locked to {@link #lockedNode} or last moved through it. */
+  private long lockedNodeTime;
 
   /** The granularity that was chosen by user (e.g. in Reading Controls). */
   private CursorGranularity savedGranularity = CursorGranularity.DEFAULT;
@@ -355,7 +360,7 @@ public class CursorGranularityManager {
     AccessibilityNodeInfoCompat current =
         navigableNodes.get(Math.max(0, Math.min(currentNodeIndex, navigableNodes.size() - 1)));
     if (currentGranularity != CursorGranularity.SENTENCE
-        && !GranularityTraversal.shouldHandleGranularityTraversalInSandFly(current)) {
+        && !granularityTraversal.handles(current)) {
       return null;
     }
     int cursor = granularityTraversal.getCursorPosition(current);
@@ -586,6 +591,7 @@ public class CursorGranularityManager {
     if (lockedNode == null) {
       return NOT_SUPPORTED;
     }
+    lockedNodeTime = SystemClock.uptimeMillis();
 
     final CursorGranularity requestedGranularity = currentGranularity;
     if ((requestedGranularity == null) || (requestedGranularity == CursorGranularity.DEFAULT)) {
@@ -659,7 +665,7 @@ public class CursorGranularityManager {
         if (granularityTraversal.traverseAtSentenceGranularity(currentNode, forward, eventId)) {
           return SUCCESS;
         }
-      } else if (GranularityTraversal.shouldHandleGranularityTraversalInSandFly(currentNode)) {
+      } else if (granularityTraversal.handles(currentNode)) {
         if (granularityTraversal.traverseAtGranularity(
             currentNode, requestedGranularity.value, forward, eventId)) {
           return SUCCESS;
@@ -858,6 +864,9 @@ public class CursorGranularityManager {
     if (editingNode != null) {
       node = editingNode;
     }
+    if (!isSelectionModeActive()) {
+      forgetPositionIfFocusLeft();
+    }
     // Clear current state if text has changed even with the same node. Supported granularities
     // can be changed.
     if ((lockedNode != null)
@@ -878,9 +887,10 @@ public class CursorGranularityManager {
 
     if (lockedNode == null && node != null) {
       lockedNode = node;
+      lockedNodeTime = SystemClock.uptimeMillis();
 
       // Copying mode goes on from item to item, but not into text the app keeps the selection in.
-      if (copySelection.isActive() && AccessibilityNodeInfoUtils.keepsAppSelection(node)) {
+      if (copySelection.isActive() && !selectsForCopy(node)) {
         copySelection.end();
         setSelectionModeActive(false);
       }
@@ -912,6 +922,109 @@ public class CursorGranularityManager {
       LogUtils.d(
           TAG, "setLockedNode - reuse lock node or the lock node is null, lockNode=%s", lockedNode);
     }
+  }
+
+  /**
+   * Unlocks navigation from the locked node if SandFly focus has been on another node since the
+   * last move, so that the next move starts at the beginning of the text again. A text field being
+   * edited keeps its cursor.
+   */
+  public void forgetPositionIfFocusLeft() {
+    if (lockedNode != null
+        && !(AccessibilityNodeInfoUtils.isEditField(lockedNode) && lockedNode.isFocused())
+        && accessibilityFocusMonitor.hasFocusedOther(lockedNode, lockedNodeTime)) {
+      clear();
+    }
+  }
+
+  /**
+   * Whether text selected by moving through {@code node} is kept here, to copy it: the app keeps no
+   * selection in it, or it is a text field that isn't being edited, where moves don't select.
+   */
+  public static boolean selectsForCopy(@Nullable AccessibilityNodeInfoCompat node) {
+    return node != null
+        && !node.isPassword()
+        && (!AccessibilityNodeInfoUtils.keepsAppSelection(node)
+            || GranularityTraversal.shouldHandleGranularityTraversalInSandFly(node));
+  }
+
+  /**
+   * Moves to the start or end of the text of {@code node}, selecting the text passed over in
+   * selection mode.
+   *
+   * @return {@code false} if {@code node} has no text to move through.
+   */
+  public boolean moveToTextEdge(AccessibilityNodeInfoCompat node, boolean end, EventId eventId) {
+    if (!setCurrentGranularityAt(node, CursorGranularity.CHARACTER, eventId)
+        || navigableNodes.isEmpty()) {
+      return false;
+    }
+    int last = navigableNodes.size() - 1;
+    int from = Math.max(0, Math.min(currentNodeIndex, last));
+    if (isSelectionModeActive() && copySelection.isActive()) {
+      selectToTextEdge(from, end);
+    }
+    for (int i = 0; i <= last; i++) {
+      AccessibilityNodeInfoCompat item = navigableNodes.get(i);
+      CharSequence text = GranularityTraversal.getTraversedText(item);
+      int position = end && text != null ? text.length() : 0;
+      if (granularityTraversal.moveCursorTo(item, position)) {
+        continue;
+      }
+      int anchor = position;
+      if (isSelectionModeActive() && !copySelection.isActive() && item.refresh()) {
+        anchor = Math.max(0, item.getTextSelectionStart());
+      }
+      Bundle arguments = new Bundle();
+      arguments.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, anchor);
+      arguments.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, position);
+      boolean moved =
+          pipeline.returnFeedback(
+              eventId, Feedback.nodeAction(item, ACTION_SET_SELECTION, arguments));
+      LogUtils.d(TAG, "Move to the text's edge: position=%d moved=%s", position, moved);
+      frameworkTextMoves.onCursorSet(item);
+    }
+    currentNodeIndex = end ? last : 0;
+    lockedNodeTime = SystemClock.uptimeMillis();
+    return true;
+  }
+
+  /** Selects the text between the cursor, in the item at {@code from}, and the text's edge. */
+  private void selectToTextEdge(int from, boolean end) {
+    CharSequence selected = "";
+    CharSequence deselected = "";
+    for (int i = from; i >= 0 && i < navigableNodes.size(); i += end ? 1 : -1) {
+      AccessibilityNodeInfoCompat item = navigableNodes.get(i);
+      CharSequence text = GranularityTraversal.getTraversedText(item);
+      if (TextUtils.isEmpty(text)) {
+        continue;
+      }
+      int cursor = i == from ? cursorIn(item) : -1;
+      if (cursor < 0 || cursor > text.length()) {
+        // Nothing was moved through in this item.
+        cursor = i == from || end ? 0 : text.length();
+      }
+      int edge = end ? text.length() : 0;
+      CopySelection.Change change =
+          cursor == edge
+              ? null
+              : copySelection.move(
+                  item, text, Math.min(cursor, edge), Math.max(cursor, edge), end);
+      if (change != null) {
+        selected = CompositorUtils.joinCharSequences(selected, change.selected);
+        deselected = CompositorUtils.joinCharSequences(deselected, change.deselected);
+      }
+    }
+    if (!TextUtils.isEmpty(selected) || !TextUtils.isEmpty(deselected)) {
+      granularityTraversal.announceCopyChange(selected, deselected);
+    }
+  }
+
+  /** The position of the cursor in {@code item}, or -1 when it has none. */
+  private int cursorIn(AccessibilityNodeInfoCompat item) {
+    return granularityTraversal.handles(item)
+        ? granularityTraversal.getCursorPosition(item)
+        : item.refresh() ? item.getTextSelectionEnd() : -1;
   }
 
   /**

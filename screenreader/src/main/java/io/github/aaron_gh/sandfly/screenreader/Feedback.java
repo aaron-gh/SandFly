@@ -2085,6 +2085,9 @@ public abstract class Feedback {
     public enum Action {
       FOLLOW,
       NEXT,
+      /** To the start or end of the focused item's text. */
+      TEXT_START,
+      TEXT_END,
       NEXT_PAGE,
       PREVIOUS_PAGE,
       TOP,

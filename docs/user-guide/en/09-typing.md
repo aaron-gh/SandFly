@@ -89,7 +89,7 @@ When focus is on a text field, the reading controls **Characters**, **Words**, *
 1. Swipe up then down, or down then up, to choose a reading control. You can also swipe up or down with three fingers.
 2. Swipe down to move the cursor forward, or swipe up to move it back.
 
-The commands **Move cursor to beginning** and **Move cursor to end** in the **Text editing** group of **Commands** move the cursor to the start or end of the text. They are also in the actions of a text field. See [](#typing-editing-actions).
+The commands **Start of text** and **End of text** in the **Navigate by text** group of **Commands** move the cursor to the start or end of the text. **Move cursor to beginning** and **Move cursor to end** in the actions of a text field do the same. See [](#typing-editing-actions).
 
 For the default gestures, see [](#appendix-gestures). For reading controls, see [](#commands).
 
@@ -116,6 +116,8 @@ In any other control, or in a text field without input focus and a shown keyboar
 In the NVDA keymap, **Start or end selection mode** is SandFly key + F9. In the SandFly keymap, it is SandFly key + Shift + S.
 
 **Select all** selects all the text in the field, and **Clear selection** removes the selection.
+
+**Start of text** and **End of text** also move to the start or end of the text of a focused item that isn't a text field, such as a message, or else of the text field with input focus or the first one on the screen. In selection mode, they select the text up to there.
 
 Selection mode also works in text that isn't in a text field, such as a message or a web page, and across items. SandFly keeps this selection itself: only the text that the cursor passes is selected, and moving to another item starts another range there. **Copy** then copies all the ranges, one range to a line.
 
@@ -157,7 +159,7 @@ None of these commands has a gesture by default. To give one a gesture, see [](#
 
 #### Commands with focus outside a text field {#typing-editing-no-field}
 
-When focus isn't on a text field, **Paste**, **Cut**, **Clear text**, **New line**, **Move cursor to beginning**, **Move cursor to end**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order. Focus doesn't move. With no text field on the screen, SandFly says "Not editable".
+When focus isn't on a text field, **Paste**, **Cut**, **Clear text**, **New line**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order. Focus doesn't move. With no text field on the screen, SandFly says "Not editable".
 
 ### Clipboard history {#typing-clipboard-history}
 

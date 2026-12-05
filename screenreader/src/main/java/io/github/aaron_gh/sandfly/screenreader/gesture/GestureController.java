@@ -47,6 +47,8 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.CLIC
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.NEXT_GRANULARITY;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.NEXT_PAGE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.PREVIOUS_GRANULARITY;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.TEXT_END;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.TEXT_START;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.PREVIOUS_PAGE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.SCROLL_DOWN;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.SCROLL_LEFT;
@@ -118,6 +120,7 @@ import io.github.aaron_gh.sandfly.screenreader.commands.AppGestureFragment;
 import io.github.aaron_gh.sandfly.screenreader.commands.GestureListFragment;
 import io.github.aaron_gh.sandfly.screenreader.commands.ButtonCommands;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
+import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.ContinuousCopy;
 import io.github.aaron_gh.sandfly.screenreader.actor.DocumentEdgeEdit;
@@ -431,6 +434,8 @@ public class GestureController {
   }
 
   private void performAction(String action, EventId eventId, boolean automated) {
+    // Scripts and macros can name a command that another replaced.
+    action = RemovedCommands.current(action);
     if (automated
         ? ProHooks.interceptAutomatedCommand(action)
         : ProHooks.interceptCommand(action)) {
@@ -572,8 +577,8 @@ public class GestureController {
     R.string.shortcut_value_read_last_notification,
     R.string.shortcut_value_stop_notification,
     R.string.shortcut_value_start_selection_mode,
-    R.string.shortcut_value_move_cursor_to_beginning,
-    R.string.shortcut_value_move_cursor_to_end,
+    R.string.shortcut_value_text_start,
+    R.string.shortcut_value_text_end,
     R.string.shortcut_value_select_all,
     R.string.shortcut_value_clear_selection,
     R.string.shortcut_value_copy,
@@ -1394,20 +1399,10 @@ public class GestureController {
         // Editable or non-editable selectable text found.
         result = node != null && pipeline.returnFeedback(eventId, Feedback.edit(node, START_SELECT));
       }
-    } else if (action.equals(service.getString(R.string.shortcut_value_move_cursor_to_beginning))) {
-      AccessibilityNodeInfoCompat node = getEditTextFocus();
-      if (node == null) {
-        result = false;
-      } else {
-        pipeline.returnFeedback(eventId, Feedback.edit(node, CURSOR_TO_BEGINNING));
-      }
-    } else if (action.equals(service.getString(R.string.shortcut_value_move_cursor_to_end))) {
-      AccessibilityNodeInfoCompat node = getEditTextFocus();
-      if (node == null) {
-        result = false;
-      } else {
-        pipeline.returnFeedback(eventId, Feedback.edit(node, CURSOR_TO_END));
-      }
+    } else if (action.equals(service.getString(R.string.shortcut_value_text_start))) {
+      result = moveToTextEdge(/* end= */ false, eventId);
+    } else if (action.equals(service.getString(R.string.shortcut_value_text_end))) {
+      result = moveToTextEdge(/* end= */ true, eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_select_all))) {
       AccessibilityNodeInfoCompat node = getSelectTextFocus(/* speakIfNone= */ true);
       if (node == null) {
@@ -2432,6 +2427,25 @@ public class GestureController {
       speak(service.getString(R.string.not_selectable));
     }
     return null;
+  }
+
+  /**
+   * Moves the cursor to the start or end of the focused text field or of the one the keyboard in
+   * focus types into, or else to the start or end of the focused item's text. Without text there,
+   * moves the cursor of the text field with input focus, or of the first one on the screen.
+   */
+  private boolean moveToTextEdge(boolean end, EventId eventId) {
+    @Nullable AccessibilityNodeInfoCompat focus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
+    if (accessibilityFocusMonitor.getNodeForEditingActions(focus) == null
+        && pipeline.returnFeedback(
+            eventId, Feedback.focusDirection(end ? TEXT_END : TEXT_START))) {
+      return true;
+    }
+    AccessibilityNodeInfoCompat field = getEditTextFocus();
+    return field != null
+        && pipeline.returnFeedback(
+            eventId, Feedback.edit(field, end ? CURSOR_TO_END : CURSOR_TO_BEGINNING));
   }
 
   /**

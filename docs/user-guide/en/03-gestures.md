@@ -307,7 +307,7 @@ SandFly comes with two gesture profiles, **Navigate by text** and **Object navig
 | Swipe down or up | Next or previous line | Move to next or previous object |
 | Swipe right then left, or left then right | Next or previous word | Default |
 | Swipe right then down, or left then up | Next or previous paragraph | Default |
-| Swipe up then down, or down then up | Move cursor to beginning or end | Default |
+| Swipe up then down, or down then up | Start or end of text | Default |
 | Swipe up then right | Start or end selection mode | Default |
 | Swipe right then up | Copy | Default |
 | Swipe left then down | Use gesture profile Default | Use gesture profile Default |

@@ -646,7 +646,11 @@ object Commands {
       }
 
     private fun textNavigation() =
-      category(R.string.shortcut_title_navigate_by_text) { navigationActions(0) }
+      category(R.string.shortcut_title_navigate_by_text) {
+        navigationActions(0)
+        gesture(R.string.shortcut_value_text_start, R.string.shortcut_text_start)
+        gesture(R.string.shortcut_value_text_end, R.string.shortcut_text_end)
+      }
 
     private fun elementNavigation() =
       category(R.string.shortcut_title_navigate_by_element) {
@@ -942,14 +946,6 @@ object Commands {
           R.string.shortcut_value_start_selection_mode,
           R.string.title_edittext_breakout_start_selection_mode,
           Key.TOGGLE_SELECTION,
-        )
-        gesture(
-          R.string.shortcut_value_move_cursor_to_beginning,
-          R.string.title_edittext_breakout_move_to_beginning,
-        )
-        gesture(
-          R.string.shortcut_value_move_cursor_to_end,
-          R.string.title_edittext_breakout_move_to_end,
         )
         gesture(R.string.shortcut_value_select_all, android.R.string.selectAll)
         gesture(R.string.shortcut_value_clear_selection, R.string.title_clear_selection)

@@ -89,6 +89,14 @@ public class AccessibilityFocusMonitor {
     return (history == null) ? null : history.getLastFocusActionRecord();
   }
 
+  /**
+   * Returns whether SandFly focused another node than {@code node} after {@code time}, by {@link
+   * android.os.SystemClock#uptimeMillis()}.
+   */
+  public boolean hasFocusedOther(AccessibilityNodeInfoCompat node, long time) {
+    return history != null && history.hasFocusedOther(node, time);
+  }
+
   /** Return true if currently there's a focused node on screen. */
   public boolean hasAccessibilityFocus(boolean useInputFocusIfEmpty) {
     return getAccessibilityFocus(useInputFocusIfEmpty) != null;

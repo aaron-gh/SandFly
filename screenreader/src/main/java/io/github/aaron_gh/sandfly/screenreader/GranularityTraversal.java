@@ -25,6 +25,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.SyntheticEvent;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.LocalTraversalOrder;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.granularediting.SentenceSegmentIterator;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -43,8 +44,10 @@ import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.output.CopySelection;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -76,6 +79,12 @@ public final class GranularityTraversal {
    * Manages the cursor position for each node while traversing with granularity within Talkback.
    */
   private final Map<AccessibilityNodeInfoCompat, Integer> cache = new ConcurrentHashMap<>();
+
+  /**
+   * Web text whose start or end was moved to, which is moved through here from then on: browsers
+   * don't move their position to it. Dropped with the cursor cache.
+   */
+  private final Set<AccessibilityNodeInfoCompat> webTexts = new HashSet<>();
 
   /** The sentences of the item last moved through by sentence. Dropped with the cursor cache. */
   @Nullable private SentenceSegmentIterator sentences;
@@ -111,6 +120,7 @@ public final class GranularityTraversal {
    */
   void clearAllCursors() {
     cache.clear();
+    webTexts.clear();
     sentences = null;
   }
 
@@ -122,6 +132,7 @@ public final class GranularityTraversal {
    * <ul>
    *   <li>Views with content description.
    *   <li>Views with text that have no content description and no movement granularities.
+   *   <li>Text in Jetpack Compose, whose lines Compose can give as one line.
    *   <li>Edit texts with no input focus.
    *   <li>Edit texts with input focus and a non-active keyboard.
    *   <li>Web elements that are not editable and have no movement granularities, such as an element
@@ -135,7 +146,7 @@ public final class GranularityTraversal {
    *   <li>Views with no content description whose text has movement granularities.
    *   <li>Edit texts which have input focus with an active keyboard.
    *   <li>Web elements with movement granularities, and editable web elements.
-   *   <li>View with selectable text that aren't edit texts.
+   *   <li>Views with selectable text that have input focus.
    * </ul>
    */
   static boolean shouldHandleGranularityTraversalInSandFly(AccessibilityNodeInfoCompat node) {
@@ -147,10 +158,11 @@ public final class GranularityTraversal {
         LogUtils.v(TAG, "Granularity traversal not handled by Talkback since its a webview");
         return false;
       }
-    } else if ((Role.getRole(node) == Role.ROLE_EDIT_TEXT) && node.isFocused()
-        || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node)) {
-      // Edit texts that have input focus or non-editable selectable texts are handled by the
-      // framework.
+    } else if (node.isFocused()
+        && (Role.getRole(node) == Role.ROLE_EDIT_TEXT
+            || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))) {
+      // Edit texts and selectable texts that have input focus are handled by the framework. It
+      // would give other selectable text input focus, which reads all of it.
       LogUtils.v(TAG, "Granularity traversal not handled by Talkback as node is focused");
       return false;
     }
@@ -177,12 +189,15 @@ public final class GranularityTraversal {
   public boolean traverseAtGranularity(
       AccessibilityNodeInfoCompat node, int granularity, boolean forward, EventId eventId) {
 
-    CharSequence text = getIterableTextForAccessibility(node);
+    CharSequence text =
+        webTexts.contains(node)
+            ? AccessibilityNodeInfoUtils.getText(node)
+            : getIterableTextForAccessibility(node);
     LogUtils.d(TAG, "Text to be traversed: " + text);
     if (text == null || text.length() == 0) {
       return false;
     }
-    TextSegmentIterator iterator = getIteratorForGranularity(node, granularity);
+    TextSegmentIterator iterator = getIteratorForGranularity(node, text, granularity);
     if (iterator == null) {
       LogUtils.v(TAG, "Iterator for granularity traversal is null.");
       return false;
@@ -438,25 +453,24 @@ public final class GranularityTraversal {
 
   /**
    * Gets the iterator for granularity traversal. Talkback can handle character, word, line and
-   * paragraph granularity movements. If the granularity is not supported by Talkback or the text is
-   * null, it returns {@code null}.
+   * paragraph granularity movements. If the granularity is not supported by Talkback, it returns
+   * {@code null}.
    *
    * @param node on which granularity traversal has to be performed.
+   * @param text the text of the node to move through.
    * @param granularity that has been requested by the user.
    * @return the iterator for text traversal or {@code null}.
    */
   @Nullable
   private static TextSegmentIterator getIteratorForGranularity(
-      AccessibilityNodeInfoCompat node, int granularity) {
-
-    CharSequence text = getIterableTextForAccessibility(node);
-    if (TextUtils.isEmpty(text)) {
-      LogUtils.v(TAG, "Iterator is null as the text is an empty string or null.");
-      return null;
-    }
-
-    // Without the text's layout, a line ends at a line break, as a paragraph does.
+      AccessibilityNodeInfoCompat node, CharSequence text, int granularity) {
     if (granularity == AccessibilityNodeInfo.MOVEMENT_GRANULARITY_LINE) {
+      if (AccessibilityNodeInfoUtils.supportsTextLocation(node)
+          && TextUtils.equals(text, AccessibilityNodeInfoUtils.getText(node))) {
+        return GranularityIterator.getLineIterator(
+            GranularityIterator.LineIteratorMode.EXCLUDE_NEWLINE, node, text);
+      }
+      // Without the text's layout, a line ends at a line break, as a paragraph does.
       granularity = AccessibilityNodeInfo.MOVEMENT_GRANULARITY_PARAGRAPH;
     }
     return GranularityIterator.getIteratorForGranularity(text, granularity);
@@ -484,7 +498,7 @@ public final class GranularityTraversal {
     CharSequence contentDescription = node.getContentDescription();
     if (TextUtils.isEmpty(contentDescription)
         && !TextUtils.isEmpty(nodeText)
-        && node.getMovementGranularities() == 0) {
+        && (node.getMovementGranularities() == 0 || LocalTraversalOrder.isCompose(node))) {
       return nodeText;
     }
     return contentDescription;
@@ -495,6 +509,27 @@ public final class GranularityTraversal {
       return cache.get(node);
     }
     return ACCESSIBILITY_CURSOR_POSITION_UNDEFINED;
+  }
+
+  /**
+   * Places the cursor at {@code index} in {@code node}, if it is moved through here or is web text.
+   */
+  boolean moveCursorTo(AccessibilityNodeInfoCompat node, int index) {
+    if (!shouldHandleGranularityTraversalInSandFly(node)) {
+      if (!WebInterfaceUtils.isWebContainer(node)
+          || node.isEditable()
+          || TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(node))) {
+        return false;
+      }
+      webTexts.add(node);
+    }
+    setCursorPosition(node, index);
+    return true;
+  }
+
+  /** Whether {@code node} is moved through here, also when it is web text. */
+  boolean handles(AccessibilityNodeInfoCompat node) {
+    return webTexts.contains(node) || shouldHandleGranularityTraversalInSandFly(node);
   }
 
   /** Stores the cursor position for each node in the map. */

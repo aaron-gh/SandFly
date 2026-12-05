@@ -92,7 +92,7 @@ To stop a voice command while it runs, start another voice command and say "stop
 
 Voice editing runs only these commands:
 
-- The commands of the **Text editing** and **Navigate by text** categories, by name, such as "Select all", "Copy", "Paste", "Clear text", "Move cursor to end", "Next word" or "Previous character". **Dictate** and **Start voice editing** don't run. See [](#typing-editing-commands).
+- The commands of the **Text editing** and **Navigate by text** categories, by name, such as "Select all", "Copy", "Paste", "Clear text", "End of text", "Next word" or "Previous character". **Dictate** and **Start voice editing** don't run. See [](#typing-editing-commands).
 - "Type", "write" or "enter", and a text, which SandFly types at the cursor and says.
 - "New line", "new paragraph" or "press enter", which run **New line**.
 - The phrases for text in a text field, such as "delete next five words", "end of line" or "select crocodile". Here, "select" and a text always acts on the text of the field. See [](#voice-commands-text).

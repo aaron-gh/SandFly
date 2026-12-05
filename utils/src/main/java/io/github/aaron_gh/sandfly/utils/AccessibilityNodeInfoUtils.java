@@ -2888,6 +2888,24 @@ public class AccessibilityNodeInfoUtils {
       int fromCharIndex,
       int toCharIndex,
       boolean useWindowBound) {
+    @Nullable List<@Nullable Rect> locations =
+        getCharacterLocations(node, text, fromCharIndex, toCharIndex, useWindowBound);
+    if (locations != null) {
+      locations.removeIf(location -> location == null);
+    }
+    return locations;
+  }
+
+  /**
+   * Same as {@link #getTextLocations}, with a location for each character, which is null for those
+   * the app gives no location.
+   */
+  public static @Nullable List<@Nullable Rect> getCharacterLocations(
+      AccessibilityNodeInfoCompat node,
+      CharSequence text,
+      int fromCharIndex,
+      int toCharIndex,
+      boolean useWindowBound) {
     if (node == null) {
       return null;
     }
@@ -2934,9 +2952,10 @@ public class AccessibilityNodeInfoUtils {
       AccessibilityWindowInfo windowInfo = info.getWindow();
       windowInfo.getBoundsInScreen(windowBounds);
     }
-    List<Rect> result = new ArrayList<>(data.length);
+    List<@Nullable Rect> result = new ArrayList<>(data.length);
     for (Parcelable item : data) {
       if (item == null) {
+        result.add(null);
         continue;
       }
       RectF rectF = (RectF) item;

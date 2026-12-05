@@ -20,7 +20,8 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 
 /**
- * Moves what was saved for removed commands to the commands that replaced them: gestures, keys and
+ * Moves what was saved for removed commands to the commands that replaced them, such as Move cursor
+ * to beginning, which Start of text replaced: gestures, keys and
  * other bindings saved as a command's value, the same values inside JSON settings such as app
  * gestures and gesture profiles, and keyboard shortcuts saved under a command's value.
  */
@@ -30,9 +31,12 @@ object RemovedCommands {
     mapOf(
       "VOICE_INPUT" to "DICTATE",
       "MEDIA_CONTROL_OR_VOICE_INPUT" to "DICTATE_OR_MEDIA_CONTROL",
+      "MOVE_CURSOR_TO_BEGINNING" to "TEXT_START",
+      "MOVE_CURSOR_TO_END" to "TEXT_END",
     )
 
-  private const val PREF_DONE = "removed_commands_moved_1"
+  /** Raised when commands are added to [REPLACED], so that the bindings are moved again. */
+  private const val PREF_DONE = "removed_commands_moved_2"
 
   /**
    * Moves the bindings in [prefs] once, or again with [force], as after settings are imported from a
@@ -65,6 +69,9 @@ object RemovedCommands {
       putBoolean(PREF_DONE, true)
     }
   }
+
+  /** Returns the command that replaced the removed command [value], or [value] itself. */
+  @JvmStatic fun current(value: String): String = REPLACED[value] ?: value
 
   /** Returns [value] with removed command values replaced, as the whole value or JSON strings. */
   internal fun replaceValue(value: String): String {

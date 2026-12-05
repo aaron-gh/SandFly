@@ -110,6 +110,10 @@ public final class AccessibilityFocusActionHistory {
           root, focusFinder, record);
     }
 
+    public boolean hasFocusedOther(AccessibilityNodeInfoCompat node, long time) {
+      return AccessibilityFocusActionHistory.this.hasFocusedOther(node, time);
+    }
+
     public @Nullable FocusActionRecord getLastFocusActionRecord() {
       return AccessibilityFocusActionHistory.this.getLastFocusActionRecord();
     }
@@ -405,6 +409,16 @@ public final class AccessibilityFocusActionHistory {
       }
     }
     return null;
+  }
+
+  /** Returns whether SandFly focused another node than {@code node} after {@code time}. */
+  public boolean hasFocusedOther(AccessibilityNodeInfoCompat node, long time) {
+    for (FocusActionRecord record : focusActionRecordList) {
+      if (record.getActionTime() > time && !record.focusedNodeEquals(node)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /** Returns the last focus action. */
