@@ -303,6 +303,8 @@ public class SandFlyPreferenceFilter {
         R.string.pref_handwriting_keyboard_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     HANDWRITING_WAIT(
         R.string.pref_handwriting_wait_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    HANDWRITING_GESTURES(
+        R.string.pref_handwriting_gestures_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     // The SandFly keyboard is in the phone build only.
     SANDFLY_KEYBOARD(
         R.string.pref_sandfly_keyboard_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),

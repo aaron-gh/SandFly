@@ -12,7 +12,7 @@ Bàn phím chữ nổi được mô tả trong [](#braille), còn bàn phím v�
 - **Nhấn đúp để chuyển con trỏ đến đầu hoặc cuối**. Xem [](#typing-double-tap-cursor).
 - **Bàn phím ảo**: **Phương thức nhập**, **Vuốt từ phím này sang phím khác với mọi phương thức nhập**, **Độ trễ của thao tác chạm và giữ khi nhập**, **Giữ phím sau độ trễ của thao tác chạm và giữ**, **Độ trễ tiêu điểm khi nhập** và **Thông báo các phím trên bàn phím nhanh hơn**. Xem [](#typing-on-screen-keyboard).
 - **Bàn phím thực**: chỉ xuất hiện khi bàn phím vật lý đang kết nối. Xem [](#typing-physical-keyboard).
-- **Cách nhập khác**: **Nhập bằng giọng nói**, **Bàn phím viết tay** và **Thời gian chờ sau khi viết**. Xem [](#typing-dictation) và [](#typing-handwriting).
+- **Cách nhập khác**: **Nhập bằng giọng nói**, **Bàn phím viết tay**, **Thời gian chờ sau khi viết** và **Handwriting keyboard gestures**. Xem [](#typing-dictation) và [](#typing-handwriting).
 
 ### Nhập trên bàn phím ảo {#typing-on-screen-keyboard}
 
@@ -320,6 +320,14 @@ Viết một chữ cái, vài chữ cái hoặc cả một từ ở bất kỳ �
 **Nhập** > **Đọc ký tự bàn phím** > **Bàn phím viết tay** đặt những gì bàn phím đọc khi bạn nhập: từng lần viết, từng từ khi dấu cách hoặc dòng mới kết thúc từ đó, cả hai, hoặc không đọc gì. Ký tự đã xoá và các cách đọc thay thế lần viết gần nhất luôn được đọc, bất kể chế độ cài đặt đọc ký tự. Trong trường văn bản của SandFly, văn bản trước con trỏ không được đọc, và thao tác xoá chỉ được đọc là "Đã xoá".
 
 Khi bàn phím viết tay đang hiển thị, chỉ các lệnh không mở cửa sổ nào mới chạy, chẳng hạn như điều hướng và chế độ điều khiển chức năng đọc.
+
+#### Thay đổi cử chỉ của bàn phím viết tay {#typing-handwriting-gestures}
+
+Một ngón tay dùng để viết; cử chỉ bằng hai đến bốn ngón tay chạy thao tác. **Nhập** > **Handwriting keyboard gestures** đặt thao tác của từng cử chỉ: nhấn, nhấn đúp hoặc nhấn ba lần, hoặc vuốt lên, xuống, sang trái hoặc sang phải, bằng hai, ba hoặc bốn ngón tay. Các cử chỉ không có trong bảng trên mặc định là **No action**. Bàn phím đọc các cử chỉ khi mở. Khi nhấn đúp hoặc nhấn ba lần có thao tác, một lần nhấn với cùng số ngón tay sẽ chờ lần nhấn tiếp theo trước khi chạy thao tác.
+
+Các thao tác là: **Type a space**, **Delete the character before the cursor**, **New line or field action**, **Next reading of the last writing**, **Read the text before the cursor**, **Read all text**, **Move to the next character**, **Move to the previous character**, **Move to the next word**, **Move to the previous word**, **Move to the next sentence**, **Move to the previous sentence**, **Move to the next paragraph**, **Move to the previous paragraph**, **Move to the start of the text**, **Move to the end of the text**, **Turn selection mode on or off**, **Select all**, **Cut**, **Copy**, **Paste**, **Select all and delete**, **Open the tutorial**, **Hide the keyboard**, **Next keyboard**, **Previous keyboard**.
+
+Khi di chuyển con trỏ, SandFly đọc ký tự, từ, câu hoặc đoạn đã đi qua, hoặc "Phần đầu của trường" hay "Phần cuối của trường". Một đoạn kết thúc ở dấu ngắt dòng. Khi chế độ chọn bật, di chuyển con trỏ sẽ chọn văn bản. Nhập, xóa, cắt, sao chép và dán sẽ tắt chế độ chọn. **Select all** bật chế độ chọn. Cắt và sao chép lưu văn bản vào nhật ký khay nhớ tạm. Xem [](#typing-clipboard-history). Hướng dẫn chỉ dạy các cử chỉ mặc định. Trong trường văn bản của SandFly, chỉ **Select all**, **Cut**, **Copy**, **Paste** và **Select all and delete** chạy, và không có gì được đọc.
 
 ### Bàn phím vật lý {#typing-physical-keyboard}
 
